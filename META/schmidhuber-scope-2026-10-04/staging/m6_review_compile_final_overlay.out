@@ -1,0 +1,18 @@
+@bayes_total_reward_eq : ∀ {α : Type u_1} {Θ : Type u_2} [inst : Fintype α] [inst_1 : Fintype Θ] (w : FinDist Θ)
+  (k : Θ → FinDist α) (x : ℕ → α) (hev : ∀ (t : ℕ), 0 < seqEvidence w k x t) (n : ℕ),
+  totalProgress (codeLen (bayesLearner w k x hev) x) n =
+    -log (seqEvidence w k x n) - codeLen (bayesLearner w k x hev) x n n
+@netInfoGain_le_total_reward : ∀ {α : Type u_1} {Θ : Type u_2} [inst : Fintype α] [inst_1 : Fintype Θ] (w : FinDist Θ)
+  (k : Θ → FinDist α) (x : ℕ → α) (hev : ∀ (t : ℕ), 0 < seqEvidence w k x t) (n : ℕ),
+  klDivD (seqPosterior w k x n ⋯) w ≤ totalProgress (codeLen (bayesLearner w k x hev) x) n
+@bayes_total_reward_le_prior_surprisal_add_kl_gap : ∀ {α : Type u_1} {Θ : Type u_2} [inst : Fintype α]
+  [inst_1 : DecidableEq α] [inst_2 : Fintype Θ] (w : FinDist Θ) (k : Θ → FinDist α) (x : ℕ → α)
+  (hev : ∀ (t : ℕ), 0 < seqEvidence w k x t) (θ : Θ),
+  0 < w.prob θ →
+    (∀ (a : α), 0 < (k θ).prob a) →
+      ∀ (n : ℕ) (hn : 0 < n),
+        totalProgress (codeLen (bayesLearner w k x hev) x) n ≤
+          -log (w.prob θ) +
+            ↑n * (klDivD (empirical x n hn) (k θ) - klDivD (empirical x n hn) (bayesLearner w k x hev n))
+alt_total_reward_unbounded : ∀ (B : ℝ),
+  ∃ n, B < totalProgress (codeLen (bayesLearner (uniformDist (Fin 2)) twoCoins altData alt_seqEvidence_pos) altData) n

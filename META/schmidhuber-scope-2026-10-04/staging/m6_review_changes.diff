@@ -1,0 +1,313 @@
+11c11
+< relevance: Schmidhuber's 2009 paper says of a known joke that "additional compression progress is impossible" (S3.13) and asks experimenters "Does the intrinsic reward indeed vanish as the predictions become perfect or do not improve any more?" (S6). For one instantiation of the long version's eq. (5) — a Bayes plug-in learner over a finite i.i.d. class re-coding its whole history — this module says exactly what the summed reward is (mixture code length minus final plug-in code length), bounds it below by the net information gain and above by the prior surprisal of any class member plus a KL gap, and shows by a kernel-checked two-coin example that off-class no data-independent bound on the summed reward exists. The in-class EXPECTED budget is not proved here.
+---
+> relevance: Schmidhuber's 2009 paper says of a known joke that "additional compression progress is impossible" (S3.13) and asks experimenters "Does the intrinsic reward indeed vanish as the predictions become perfect or do not improve any more?" (S6). For one instantiation of the long version's eq. (5) — a Bayes plug-in learner over a finite i.i.d. class re-coding its whole history — this module says exactly what the summed reward is (mixture code length minus final plug-in code length), bounds it below by the net information gain and above by the prior surprisal of any class member plus a KL gap, and shows by a kernel-checked two-coin example, whose alternating data lie off class, that for that class and prior no data-independent bound on the summed reward exists. The in-class EXPECTED budget is not proved here.
+44,50c44,50
+< (`seqPosterior_succ_eq_bayesUpdate`), so the step-by-step S4.3 quantity on the
+< hypothesis-space reading, "the relative entropy between its prior and
+< posterior", is `Bayes.infoGain` of the running posterior
+< (`infoGain_seqPosterior_eq_klDivD_succ`). The learner `bayesLearner w k x hev`
+< is indexed by a proof `hev` that every prefix has positive evidence, not by a
+< hypothesis; `seqEvidence_pos_of_full_support` supplies `hev` from any
+< hypothesis of positive weight and full support.
+---
+> (`seqPosterior_succ_eq_bayesUpdate`), so on the hypothesis-space
+> (Bayesian-surprise) reading of S4.3, "the relative entropy between its prior
+> and posterior", the stepwise quantity is `Bayes.infoGain` of the running
+> posterior (`infoGain_seqPosterior_eq_klDivD_succ`). The learner
+> `bayesLearner w k x hev` is indexed by a proof `hev` that every prefix has
+> positive evidence, not by a hypothesis; `seqEvidence_pos_of_full_support`
+> supplies `hev` from any hypothesis of positive weight and full support.
+52c52
+< THE HEADLINE IS AN IDENTITY WITH NO HYPOTHESIS IN IT. `bayes_total_reward_eq`:
+---
+> THE HEADLINE IS AN IDENTITY WITH NO θ IN IT. `bayes_total_reward_eq`:
+55c55,56
+< predictive. Two facts make it: the summed reward of any per-symbol learner is
+---
+> predictive. Its only premise is the evidence positivity `hev` that the learner
+> itself needs. Two facts make it: the summed reward of any per-symbol learner is
+72c73
+< the log of the final predictive. It is the cumulative, whole-history relative
+---
+> the log of the final predictive. It is a cumulative, whole-history relative
+75c76,77
+< whole history; the mechanism is the same. The divergence here is one divergence
+---
+> whole history; there the inequality comes with an exact decomposition (their
+> Lemma 1), here with one Jensen step. The divergence here is one divergence
+101,106c103,107
+< do not improve any more?" One
+< reading of these sentences for this learner is that the summed reward on fixed
+< data stays within a budget. The paper asserts no such budget, and S6's
+< sentence is a question for experimenters. For this learner such a budget
+< holds pointwise, in class, only at a time whose empirical law is a class member,
+< where it is `log (1 / w θ)`; off class it fails pointwise, as one
+---
+> do not improve any more?" One reading of these sentences for this learner is
+> that the summed reward on fixed data stays within a budget. The paper asserts no such budget, and S6's
+> sentence is a question for experimenters. For this learner such a budget is
+> proved pointwise, in class, only at a time whose empirical law is a class
+> member, where it is `log (1 / w θ)`; off class it can fail pointwise, as one
+120c121,122
+< bound `log (1 / w θ)` is textbook (Hutter 2007 records it; the original
+---
+> bound `log (1 / w θ)` is textbook (Hutter 2007 records the dominance, eq. (2),
+> it follows from in one line, and its in-expectation form, eq. (5); the original
+123,139c125,143
+< the Jensen step is the mechanism of Bellemare et al. 2016, Theorem 1; the
+< headline identity is two rewrites. (2) The in-class EXPECTED lifetime budget —
+< that for data drawn i.i.d. from a class member `k θ` the expected summed reward
+< stays below `log (1 / w θ)` plus a term bounded in `n` — is NOT proved here; it
+< is the open target of this line, and no statement of it, proved or unproved,
+< appears in this file. (3) The in-class pointwise bound holds at one time `n`
+< whose empirical law is a class member; no monotonicity of the summed reward in
+< `n` is proved, so nothing follows for other times, and an all-times reading is
+< neither proved nor refuted. (4) Off class the upper bound grows linearly in
+< `n`; it is not a lifetime bound. No statement here says the two-coin family attains its
+< slope. (5) The θ-split is Bayes' rule, not a decomposition of where reward
+< comes from. (6) One instantiation: a finite class of i.i.d. models, the
+< posterior predictive used as a per-symbol code for the whole history, natural
+< logarithms, individual data strings; no expectations over data, no actions, no
+< programs, no Kolmogorov complexity. (7) The full-support hypothesis on `k θ` in
+< the upper bounds is stronger than needed (positive evidence along the data
+< would do); no weaker form is stated. (8) No correction of the paper.
+---
+> the lower bound is a whole-history relative of Bellemare et al. 2016,
+> Theorem 1; the headline identity is two rewrites. (2) The in-class EXPECTED
+> lifetime budget — that for data drawn i.i.d. from a class member `k θ` the
+> expected summed reward stays below `log (1 / w θ)` plus a term bounded in
+> `n` — is NOT proved here; it is the open target of this line, and no
+> statement of it, proved or unproved, appears in this file. (3) The in-class
+> pointwise bound is stated at one time `n` whose empirical law is a class
+> member; no monotonicity of the summed reward in `n` is proved, so nothing
+> follows for other times, and an all-times reading is neither proved nor
+> refuted. (4) Off class the upper bound can grow linearly in `n` (its
+> divergence gap is multiplied by `n`); it is not a lifetime bound. No statement
+> here says the two-coin family attains its slope. (5) The θ-split is Bayes'
+> rule, not a decomposition of where reward comes from. (6) One instantiation: a
+> finite class of i.i.d. models, the posterior predictive used as a per-symbol
+> code for the whole history, natural logarithms, individual data strings; no
+> expectations over data, no actions, no programs, no Kolmogorov complexity.
+> (7) The full-support hypothesis on `k θ` in the upper bounds is not shown to be
+> necessary, and no weaker form is stated or proved; positive evidence `hev`
+> alone is not offered as a replacement. (8) No correction of the paper.
+154c158,159
+< where it began every other evening, and the pay keeps coming without limit.
+---
+> where it began every other evening, and the season's total pay grows without
+> limit.
+156c161
+< breaks: the "pay" is in nats; the cap holds only on an evening whose tallies exactly match a theory, not over the whole season; the forecasters treat tosses as independent, so the order of the tosses never matters to any theory, only to the evening-by-evening blend.
+---
+> breaks: the "pay" is in nats; the cap is proved only on an evening whose tallies exactly match a theory, not over the whole season; only the season's total is pinned down, not the sign of a single evening's pay; the forecasters treat tosses as independent, so the order of the tosses never matters to any theory, only to the evening-by-evening blend.
+161,166c166,171
+<   <path d="M8 72 L16 60 L24 66 L32 54 L40 60 L48 48 L56 54 L64 42 L72 48" stroke="var(--red)"/>
+<   <line x1="28" y1="72" x2="28" y2="50" stroke="var(--green)" stroke-dasharray="2 2"/>
+<   <circle cx="28" cy="50" r="2.4" stroke="var(--green)"/>
+<   <text x="52" y="40" font-size="6" fill="var(--amber)" stroke="none">log 1/w</text>
+<   <text x="12" y="64" font-size="6" fill="var(--green)" stroke="none">type n</text>
+<   <text x="44" y="36" font-size="6" fill="var(--red)" stroke="none">off class</text>
+---
+>   <line x1="8" y1="72" x2="72" y2="24" stroke="var(--red)"/>
+>   <line x1="60" y1="72" x2="60" y2="52" stroke="var(--green)" stroke-dasharray="2 2"/>
+>   <circle cx="60" cy="52" r="2.4" stroke="var(--green)"/>
+>   <text x="10" y="40" font-size="6" fill="var(--amber)" stroke="none">log 1/w</text>
+>   <text x="62" y="66" font-size="6" fill="var(--green)" stroke="none">type n</text>
+>   <text x="38" y="24" font-size="6" fill="var(--red)" stroke="none">off class</text>
+187c192
+<   "Theorem 1, 'IG_n(x) ≤ PG_n(x)', and Lemma 1 for a Bayes mixture: information gain is at most prediction gain on the single new datum. `netInfoGain_le_total_reward` is the cumulative, whole-history relative proved by the same Jensen step."
+---
+>   "Theorem 1, 'IG_n(x) ≤ PG_n(x)', and Lemma 1 for a Bayes mixture: information gain is at most prediction gain on the single new datum. `netInfoGain_le_total_reward` is a cumulative, whole-history relative, proved here by one Jensen step rather than by their decomposition."
+205c210
+< off class it is unbounded along a single string.
+---
+> in one off-class two-coin instance it is unbounded along a single string.
+207,208c212,213
+< `postWeight`, `seqPosterior`; witnesses `twoCoins`, `halfPrior`, `altData`,
+< `fairOrBiasedCoins`
+---
+> `postWeight`, `seqPosterior`; witnesses `twoCoins`, `altData`,
+> `fairOrBiasedCoins` (the prior of the witnesses is the in-tree `uniformDist (Fin 2)`)
+219,220c224,225
+< known-joke sentence holds (pointwise, in class, at one time) and where it
+< fails (pointwise, off class).
+---
+> known-joke sentence is proved (pointwise, in class, at one time) and where it
+> can fail (pointwise, off class, one kernel-checked instance).
+404,407c409,412
+< /-- **The stepwise S4.3 quantity (definitional, given the bridge).** On the
+<     hypothesis-space reading, `Bayes.infoGain` of the running posterior on the
+<     next data point is the divergence of the next posterior from the current
+<     one. -/
+---
+> /-- **A Bayesian-surprise reading of S4.3, stepwise (definitional, given the
+>     bridge).** On the hypothesis-space reading, `Bayes.infoGain` of the running
+>     posterior on the next data point is the divergence of the next posterior
+>     from the current one. -/
+451c456
+< /-- **Pointwise regret of a Bayes mixture (content, textbook).** On every data
+---
+> /-- **Pointwise regret of a Bayes mixture (thin, textbook).** On every data
+454c459,460
+<     (Hutter 2007, eq. (2)) in log form. -/
+---
+>     (Hutter 2007, eq. (2)) in log form, one line after
+>     `online_codeLen_bayesLearner`. -/
+484c490,491
+<     first `n` symbols under the final predictive. No hypothesis appears. Two
+---
+>     first `n` symbols under the final predictive. No class member `θ` appears;
+>     the only premise is the positivity `hev` the learner itself needs. Two
+692c699
+<     of types. Off class the bound grows linearly in `n`; it is not a lifetime
+---
+>     of types. Off class the bound can grow linearly in `n`; it is not a lifetime
+768,770d774
+< /-- The uniform prior on two hypotheses. -/
+< noncomputable def halfPrior : FinDist (Fin 2) := biasCoin (1 / 2) (by norm_num) (by norm_num)
+< 
+793,794c797,800
+< /-- Bookkeeping: the uniform prior gives hypothesis `0` positive weight. -/
+< theorem halfPrior_pos : 0 < halfPrior.prob 0 := by simp [halfPrior, biasCoin]
+---
+> /-- Bookkeeping: the in-tree uniform prior `uniformDist (Fin 2)` gives each of the
+>     two hypotheses positive weight. -/
+> theorem uniformDist_fin_two_prob_pos (i : Fin 2) : 0 < (uniformDist (Fin 2)).prob i := by
+>   simp [uniformDist]
+801,803c807,809
+<     `halfPrior` and `twoCoins`; the argument `hev` of the witnesses. -/
+< theorem alt_seqEvidence_pos : ∀ t, 0 < seqEvidence halfPrior twoCoins altData t :=
+<   seqEvidence_pos_of_full_support halfPrior twoCoins altData 0 halfPrior_pos
+---
+>     `uniformDist (Fin 2)` and `twoCoins`; the argument `hev` of the witnesses. -/
+> theorem alt_seqEvidence_pos : ∀ t, 0 < seqEvidence (uniformDist (Fin 2)) twoCoins altData t :=
+>   seqEvidence_pos_of_full_support (uniformDist (Fin 2)) twoCoins altData 0 (uniformDist_fin_two_prob_pos 0)
+808c814
+<     seqEvidence halfPrior twoCoins altData (2 * m) = (3 / 16 : ℝ) ^ m := by
+---
+>     seqEvidence (uniformDist (Fin 2)) twoCoins altData (2 * m) = (3 / 16 : ℝ) ^ m := by
+811c817
+<   simp [halfPrior, biasCoin]
+---
+>   simp [uniformDist]
+818c824
+<     seqPosterior halfPrior twoCoins altData (2 * m) (alt_seqEvidence_pos _) = halfPrior := by
+---
+>     seqPosterior (uniformDist (Fin 2)) twoCoins altData (2 * m) (alt_seqEvidence_pos _) = uniformDist (Fin 2) := by
+820c826
+<   change postWeight halfPrior twoCoins altData θ (2 * m) = halfPrior.prob θ
+---
+>   change postWeight (uniformDist (Fin 2)) twoCoins altData θ (2 * m) = (uniformDist (Fin 2)).prob θ
+830,831c836,837
+<     klDivD (seqPosterior halfPrior twoCoins altData (2 * m) (alt_seqEvidence_pos _))
+<       halfPrior = 0 := by
+---
+>     klDivD (seqPosterior (uniformDist (Fin 2)) twoCoins altData (2 * m) (alt_seqEvidence_pos _))
+>       (uniformDist (Fin 2)) = 0 := by
+838c844
+<     totalProgress (codeLen (bayesLearner halfPrior twoCoins altData alt_seqEvidence_pos)
+---
+>     totalProgress (codeLen (bayesLearner (uniformDist (Fin 2)) twoCoins altData alt_seqEvidence_pos)
+842c848
+<       (bayesLearner halfPrior twoCoins altData alt_seqEvidence_pos (2 * m)).prob a = 1 / 2 := by
+---
+>       (bayesLearner (uniformDist (Fin 2)) twoCoins altData alt_seqEvidence_pos (2 * m)).prob a = 1 / 2 := by
+844,845c850,851
+<     change (∑ θ', halfPrior.prob θ' * lik twoCoins altData θ' (2 * m) * (twoCoins θ').prob a)
+<         / seqEvidence halfPrior twoCoins altData (2 * m) = 1 / 2
+---
+>     change (∑ θ', (uniformDist (Fin 2)).prob θ' * lik twoCoins altData θ' (2 * m) * (twoCoins θ').prob a)
+>         / seqEvidence (uniformDist (Fin 2)) twoCoins altData (2 * m) = 1 / 2
+848,849c854,855
+<     fin_cases a <;> simp [halfPrior, twoCoins, biasCoin] <;> field_simp <;> ring
+<   have hcode : codeLen (bayesLearner halfPrior twoCoins altData alt_seqEvidence_pos) altData
+---
+>     fin_cases a <;> simp [uniformDist, twoCoins, biasCoin] <;> field_simp <;> ring
+>   have hcode : codeLen (bayesLearner (uniformDist (Fin 2)) twoCoins altData alt_seqEvidence_pos) altData
+870c876
+<     0 < totalProgress (codeLen (bayesLearner halfPrior twoCoins altData alt_seqEvidence_pos)
+---
+>     0 < totalProgress (codeLen (bayesLearner (uniformDist (Fin 2)) twoCoins altData alt_seqEvidence_pos)
+880,881c886,887
+<     - Real.log (halfPrior.prob θ)
+<       < totalProgress (codeLen (bayesLearner halfPrior twoCoins altData alt_seqEvidence_pos)
+---
+>     - Real.log ((uniformDist (Fin 2)).prob θ)
+>       < totalProgress (codeLen (bayesLearner (uniformDist (Fin 2)) twoCoins altData alt_seqEvidence_pos)
+884,885c890,891
+<   have hw : halfPrior.prob θ = 1 / 2 := by
+<     fin_cases θ <;> norm_num [halfPrior, biasCoin]
+---
+>   have hw : (uniformDist (Fin 2)).prob θ = 1 / 2 := by
+>     fin_cases θ <;> norm_num [uniformDist, biasCoin]
+898c904
+<     ∃ n, B < totalProgress (codeLen (bayesLearner halfPrior twoCoins altData
+---
+>     ∃ n, B < totalProgress (codeLen (bayesLearner (uniformDist (Fin 2)) twoCoins altData
+918c924
+<     `halfPrior`. -/
+---
+>     `uniformDist (Fin 2)`. -/
+921,922c927,928
+<       ∧ 0 < halfPrior.prob 0 := by
+<   refine ⟨?_, ?_, halfPrior_pos⟩
+---
+>       ∧ 0 < (uniformDist (Fin 2)).prob 0 := by
+>   refine ⟨?_, ?_, uniformDist_fin_two_prob_pos 0⟩
+943,944c949,950
+<     totalProgress (codeLen (bayesLearner halfPrior fairOrBiasedCoins altData
+<       (seqEvidence_pos_of_full_support halfPrior fairOrBiasedCoins altData 0 halfPrior_pos
+---
+>     totalProgress (codeLen (bayesLearner (uniformDist (Fin 2)) fairOrBiasedCoins altData
+>       (seqEvidence_pos_of_full_support (uniformDist (Fin 2)) fairOrBiasedCoins altData 0 (uniformDist_fin_two_prob_pos 0)
+946,947c952,953
+<       ≤ - Real.log (halfPrior.prob 0) :=
+<   bayes_total_reward_le_prior_surprisal_of_empirical_eq _ _ _ _ 0 halfPrior_pos
+---
+>       ≤ - Real.log ((uniformDist (Fin 2)).prob 0) :=
+>   bayes_total_reward_le_prior_surprisal_of_empirical_eq _ _ _ _ 0 (uniformDist_fin_two_prob_pos 0)
+952c958
+<     totalProgress (codeLen (bayesLearner halfPrior twoCoins altData alt_seqEvidence_pos)
+---
+>     totalProgress (codeLen (bayesLearner (uniformDist (Fin 2)) twoCoins altData alt_seqEvidence_pos)
+958c964
+<     0 ≤ totalProgress (codeLen (bayesLearner halfPrior twoCoins altData alt_seqEvidence_pos)
+---
+>     0 ≤ totalProgress (codeLen (bayesLearner (uniformDist (Fin 2)) twoCoins altData alt_seqEvidence_pos)
+960c966
+<   have h := netInfoGain_le_total_reward halfPrior twoCoins altData alt_seqEvidence_pos (2 * m)
+---
+>   have h := netInfoGain_le_total_reward (uniformDist (Fin 2)) twoCoins altData alt_seqEvidence_pos (2 * m)
+962a969,987
+> /-- The lower bound is not always `0 ≤ total`: after one alternating symbol the
+>     posterior has moved off the prior, so the net information gain is positive. -/
+> example :
+>     0 < klDivD (seqPosterior (uniformDist (Fin 2)) twoCoins altData 1 (alt_seqEvidence_pos 1))
+>       (uniformDist (Fin 2)) := by
+>   have hac : ∀ i, (uniformDist (Fin 2)).prob i = 0 →
+>       (seqPosterior (uniformDist (Fin 2)) twoCoins altData 1 (alt_seqEvidence_pos 1)).prob i = 0 :=
+>     fun i h => absurd h (uniformDist_fin_two_prob_pos i).ne'
+>   have hne : seqPosterior (uniformDist (Fin 2)) twoCoins altData 1 (alt_seqEvidence_pos 1)
+>       ≠ uniformDist (Fin 2) := by
+>     intro h
+>     have h0 := congrArg (fun d => d.prob 0) h
+>     change postWeight (uniformDist (Fin 2)) twoCoins altData 0 1 = (uniformDist (Fin 2)).prob 0 at h0
+>     simp [postWeight, seqEvidence, lik, altData, twoCoins, biasCoin, uniformDist,
+>       Fin.sum_univ_two] at h0
+>     norm_num at h0
+>   exact lt_of_le_of_ne (klDivD_nonneg_of_absolutelyContinuous _ _ hac)
+>     (fun h => hne ((Bayes.klDivD_eq_zero_iff_of_ac _ _ hac).mp h.symm))
+> 
+964c989
+< example : seqPosterior halfPrior twoCoins altData 0 (alt_seqEvidence_pos 0) = halfPrior :=
+---
+> example : seqPosterior (uniformDist (Fin 2)) twoCoins altData 0 (alt_seqEvidence_pos 0) = uniformDist (Fin 2) :=
+1001c1026
+< assert_no_sorry halfPrior_pos
+---
+> assert_no_sorry uniformDist_fin_two_prob_pos
+1041c1066
+< assert_pure_kernel halfPrior_pos
+---
+> assert_pure_kernel uniformDist_fin_two_prob_pos

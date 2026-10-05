@@ -1,0 +1,1318 @@
+{
+  "summary": "Stage the three second-layer Schmidhuber modules (CuriosityRewards, PrequentialProgress, BayesLearnerProgress) on top of the landed first layer, each implemented then adversarially reviewed",
+  "agentCount": 6,
+  "logs": [
+    "PrequentialProgress reviewed (ready-to-land); staging BayesLearnerProgress against it",
+    "Layer 2: m4_curiosity_rewards=ready-with-notes, m5_prequential_progress=ready-to-land, m6_bayes_learner_progress=ready-with-notes"
+  ],
+  "result": {
+    "staging_dir": "/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging",
+    "modules": [
+      {
+        "key": "m4_curiosity_rewards",
+        "path": "PhysProof/Foundations/InformationTheory/CuriosityRewards.lean",
+        "implement": {
+          "key": "m4_curiosity_rewards",
+          "staged_file": "/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/PhysProof/Foundations/InformationTheory/CuriosityRewards.lean",
+          "compiles": true,
+          "warnings": 0,
+          "theorems": [
+            {
+              "name": "mul_eq_zero_of_not_evidence_pos",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c08.lean (evidence_zero_terms)"
+            },
+            {
+              "name": "condInfoGain_nonneg",
+              "grade": "thin",
+              "source_probe": "probes/c08.lean"
+            },
+            {
+              "name": "predJoint_eq_mixJoint",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c08.lean"
+            },
+            {
+              "name": "fst_predJoint",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c08.lean"
+            },
+            {
+              "name": "snd_predJoint",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c08.lean (inline step of infoGain_sub_predictiveInfo)"
+            },
+            {
+              "name": "fst_predJoint_prob",
+              "grade": "definitional",
+              "source_probe": "probes/c08.lean"
+            },
+            {
+              "name": "snd_predJoint_prob",
+              "grade": "definitional",
+              "source_probe": "probes/c08.lean"
+            },
+            {
+              "name": "expected_infoGain_sub_predictiveInfo",
+              "grade": "content (textbook chain rule)",
+              "source_probe": "probes/c08.lean infoGain_sub_predictiveInfo (renamed)"
+            },
+            {
+              "name": "predictiveInfo_le_expected_infoGain",
+              "grade": "content (textbook data processing)",
+              "source_probe": "probes/c08.lean predictiveInfo_le_infoGain (renamed)"
+            },
+            {
+              "name": "predictiveInfo_chain",
+              "grade": "thin",
+              "source_probe": "probes/c08.lean expected_reward_chain (renamed)"
+            },
+            {
+              "name": "predictiveInfo_const_future",
+              "grade": "thin",
+              "source_probe": "probes/c08.lean"
+            },
+            {
+              "name": "predictiveInfo_eq_expected_logLoss_saving",
+              "grade": "content",
+              "source_probe": "probes/c08.lean"
+            },
+            {
+              "name": "expected_logLoss_saving_bounds",
+              "grade": "thin",
+              "source_probe": "probes/c08.lean (docstring rescoped to the learner's own prior expectation)"
+            },
+            {
+              "name": "klPostTo_self_eq",
+              "grade": "definitional",
+              "source_probe": "new (one unfold)"
+            },
+            {
+              "name": "expected_klPostTo_split",
+              "grade": "content (textbook; Sun-Gomez-Schmidhuber eq. 2)",
+              "source_probe": "probes/c08.lean"
+            },
+            {
+              "name": "bayesUpdate_ac",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c08.lean"
+            },
+            {
+              "name": "klPostTo_self_nonneg",
+              "grade": "thin",
+              "source_probe": "probes/c08.lean"
+            },
+            {
+              "name": "netGain_eq_totalGain_add",
+              "grade": "content",
+              "source_probe": "probes/c08.lean"
+            },
+            {
+              "name": "klDivD_le_crossEntropy",
+              "grade": "thin",
+              "source_probe": "probes/c08.lean"
+            },
+            {
+              "name": "netGain_le_crossEntropy",
+              "grade": "content",
+              "source_probe": "probes/c08.lean"
+            },
+            {
+              "name": "totalGain_nonneg",
+              "grade": "thin",
+              "source_probe": "probes/c08.lean"
+            },
+            {
+              "name": "totalGain_le_prior_entropy",
+              "grade": "content (n-step budget, finite class)",
+              "source_probe": "probes/c08.lean"
+            },
+            {
+              "name": "predictionGain_eq_infoGain_add_kl",
+              "grade": "content (Bellemare et al. 2016 Lemma 1)",
+              "source_probe": "probes/c07.lean"
+            },
+            {
+              "name": "infoGain_le_predictionGain",
+              "grade": "thin (corollary of the gap; Bellemare Thm 1 left inequality)",
+              "source_probe": "probes/c07.lean reward_ladder middle rung"
+            },
+            {
+              "name": "infoContent_sub_predictionGain",
+              "grade": "definitional",
+              "source_probe": "probes/c07_skeptic_local.lean sk_top_gap"
+            },
+            {
+              "name": "reward_ladder",
+              "grade": "thin",
+              "source_probe": "probes/c07.lean"
+            },
+            {
+              "name": "infoContent_eq_infoGain_add_posterior_infoContent",
+              "grade": "content (folklore)",
+              "source_probe": "probes/c07.lean surprisal_eq_infoGain_add_posterior_noise (renamed)"
+            },
+            {
+              "name": "infoGain_eq_infoContent_of_deterministic",
+              "grade": "thin",
+              "source_probe": "probes/c07.lean ladder_collapses_of_deterministic (renamed)"
+            },
+            {
+              "name": "infoGain_predictionGain_zero_of_const_on_support",
+              "grade": "thin",
+              "source_probe": "probes/c07_skeptic_local.lean sk_noise_separation_local (renamed)"
+            },
+            {
+              "name": "retold_posterior_fixed",
+              "grade": "thin",
+              "source_probe": "probes/critic_02_known_joke_bayes.lean"
+            },
+            {
+              "name": "retold_deterministic_zero",
+              "grade": "thin",
+              "source_probe": "probes/critic_02_known_joke_bayes.lean"
+            },
+            {
+              "name": "known_joke_not_funny",
+              "grade": "thin",
+              "source_probe": "probes/critic_02_known_joke_bayes.lean"
+            },
+            {
+              "name": "certain_observation_zero",
+              "grade": "thin",
+              "source_probe": "probes/critic_02_known_joke_bayes.lean"
+            },
+            {
+              "name": "uniformDist_fin_two_prob",
+              "grade": "bookkeeping",
+              "source_probe": "new"
+            },
+            {
+              "name": "uniformDist_fin_three_prob",
+              "grade": "bookkeeping",
+              "source_probe": "new"
+            },
+            {
+              "name": "swing_ev0",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c08.lean / c07.lean"
+            },
+            {
+              "name": "swing_ev0_pos",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c08.lean"
+            },
+            {
+              "name": "swing_post0",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c08.lean (now general in the proof argument)"
+            },
+            {
+              "name": "swing_ev0_retold",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c07.lean swing_ev0' (renamed)"
+            },
+            {
+              "name": "swing_ev1",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c08.lean"
+            },
+            {
+              "name": "swing_post1",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c08.lean"
+            },
+            {
+              "name": "leanZero_ne_uniform",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c08.lean leanZero_ne_halfHalf"
+            },
+            {
+              "name": "swingK_zero_ne_one",
+              "grade": "bookkeeping",
+              "source_probe": "new"
+            },
+            {
+              "name": "negMulLog_pos_of_pos_of_lt_one",
+              "grade": "thin",
+              "source_probe": "new"
+            },
+            {
+              "name": "H_skewCoin_pos",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c07.lean (reproved directly)"
+            },
+            {
+              "name": "H_skewCoin_lt_log_two",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c07.lean"
+            },
+            {
+              "name": "predictiveInfo_chain_strict_witness",
+              "grade": "content (witness; new proof, no probe had it)",
+              "source_probe": "new, requested by verdicts/c08_skeptic.md section 6"
+            },
+            {
+              "name": "infoGain_path_not_additive",
+              "grade": "content (counter-model)",
+              "source_probe": "probes/c08.lean infoGain_not_additive_pointwise (restated on the actual posterior chain)"
+            },
+            {
+              "name": "fairOrConst_ev",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c08_skeptic_truth.lean ev3"
+            },
+            {
+              "name": "fairOrConst_ev_pos",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c08_skeptic_truth.lean ev3_pos"
+            },
+            {
+              "name": "fairOrConst_predAfter",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c08_skeptic_truth.lean pa3"
+            },
+            {
+              "name": "saving_negative_under_truth",
+              "grade": "content (counter-model)",
+              "source_probe": "probes/c08_skeptic_truth.lean"
+            },
+            {
+              "name": "dirac_ev",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c08_skeptic_hac.lean evR"
+            },
+            {
+              "name": "split_fails_without_ac",
+              "grade": "content (control)",
+              "source_probe": "probes/c08_skeptic_hac.lean"
+            },
+            {
+              "name": "swing_infoGain",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c07.lean"
+            },
+            {
+              "name": "swing_predictionGain",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c07.lean"
+            },
+            {
+              "name": "reward_ladder_strict_witness",
+              "grade": "content (witness)",
+              "source_probe": "probes/c07.lean"
+            },
+            {
+              "name": "fst_mixJoint_const",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c07.lean noise_world_rewards (second half)"
+            },
+            {
+              "name": "expected_surprisal_and_expected_infoGain_rank_oppositely",
+              "grade": "content (witness)",
+              "source_probe": "probes/c07.lean surprisal_and_infoGain_rank_oppositely_channels (renamed)"
+            },
+            {
+              "name": "known_joke_witness",
+              "grade": "thin (non-vacuity witness)",
+              "source_probe": "probes/critic_02_known_joke_bayes.lean"
+            },
+            {
+              "name": "retold_noisy_still_informative",
+              "grade": "content (control)",
+              "source_probe": "probes/critic_02_known_joke_bayes.lean (restated as a literal second update of the posterior)"
+            },
+            {
+              "name": "zero_gains_with_hypothesis_dependent_likelihood",
+              "grade": "thin (control)",
+              "source_probe": "probes/c07_skeptic_local.lean sk_dependent_likelihood_zero_gain"
+            }
+          ],
+          "new_definitions": [
+            "predJoint: joint law of (past, future) under the mixture, conditionally independent given the hypothesis",
+            "condPast: predictive law of the past given the future (prior predictive at zero evidence)",
+            "condInfoGain: I(X;Θ | X' = x') as mutualInfo of the posterior channel joint (0 at zero evidence)",
+            "predAfter: posterior predictive probability of a future after a past (prior predictive at zero evidence)",
+            "klPostTo: klDivD of the posterior from a reference belief v (0 at zero evidence); a divergence only under absolute continuity",
+            "totalGain: recursive expected total step-wise information gain over n steps, history-dependent kernel",
+            "netGain: recursive expected net divergence from a reference after n steps",
+            "predictionGain: Bellemare et al. single-datum prediction gain",
+            "leanZero: witness law (3/4, 1/4) on Fin 2 (mirror of in-tree skewCoin)",
+            "swingK: witness kernel ![leanZero, skewCoin]",
+            "fairOrConstK: witness kernel ![uniformDist (Fin 2), dirac 0, dirac 1]",
+            "forkK: witness kernel on Fin 3, (1/2,1/2,0) and (1/2,0,1/2)"
+          ],
+          "left_out": [
+            "A `surprisal` definition: it would re-declare the in-tree `infoContent` on the evidence marginal (c07 fidelity flagged the duplicate); statements use `infoContent (mixJoint w K).fst x`.",
+            "mixJoint, evidence, bayesUpdate, infoGain, H_mixJoint, condSnd, bayesSurprise, expected_bayesSurprise_eq_mutualInfo, expected_infoGain_eq_mutualInfo, bayesSurprise_mixJoint, reveal, mutualInfo_reveal, bayesUpdate_const, sk_bayesUpdate_local, evidence_nonneg/le_one, exists_evidence_pos, pos_of_bayesUpdate_pos, evidence_bayesUpdate_pos, infoGain_nonneg: already in BayesMixture; imported, not re-declared.",
+            "c07 expected_surprisal_eq_infoGain_add_noise, expected_surprisal_eq_H, expected_surprisal_eq_expected_infoGain_add_noise: already landed in BayesMixture as H_fst_mixJoint_eq_mutualInfo_add_condEntropy and expected_infoContent_eq_expected_bayesSurprise_add_condEntropy (critic B5: definitional).",
+            "c07 infoGain_eq_surprisal_iff and its control unguarded_iff_is_false: not in the specification; the name is a trap flagged by the c07 skeptic and fidelity (it is about expectations, not the pointwise quantities).",
+            "c07 noise_separation (over-hypothesised): replaced by the local form, as the specification requires.",
+            "c07 noise_world_rewards, mixJoint_const (k.prod w form): covered by BayesMixture mutualInfo_mixJoint_const plus the new fst_mixJoint_const.",
+            "c07 surprisal_and_infoGain_rank_oppositely (arbitrary-joint sketched form): a corollary of the channel form, which is kept.",
+            "c07 skewCoin_ne_uniform as a separate lemma (inlined into H_skewCoin_lt_log_two).",
+            "c07_skeptic_local sk_one_hypothesis: kept as an `example`, not a theorem.",
+            "Probe witness data halfHalf, dZero, dOne, u3, leanOne, revK, punchK, K3, skA, skB: replaced by in-tree uniformDist, dirac, skewCoin (or renamed fairOrConstK / forkK).",
+            "c08 skeptic's symmetric bound I(X;X') <= I(X';Θ), equality cases of the chain, and I(history;Θ) form of the budget: uncompiled in every probe; not attempted.",
+            "critic M-E (in-class expected lifetime budget for the plug-in learner): uncompiled; out of this module.",
+            "Bellemare et al. Theorem 1 right inequality (PG <= pseudo-count^-1): not formalised."
+          ],
+          "citations_used": [
+            "Schmidhuber 2009, J. SICE 48(1):21-32, doi:10.11499/sicejl.48.21 — lit/citation_hygiene.md lines 9-13 (title, journal, volume/issue/pages/year, DOI) and 45-47 (suggested citation). Quotes of S2.1, S3.13, S4.1-S4.3 checked against the paper text; cited by section only.",
+            "Lindley 1956, The Annals of Mathematical Statistics 27(4), 986-1005, doi:10.1214/aoms/1177728069 — lit/prior_art.md line 139 (FETCHED entry c4) and line 173 (Crossref confirmation of pages); quotes from lines 142 (Theorem 2), 143 (independent repeat less informative on average), 144 (normal-mean 'increases without limit').",
+            "Bellemare, Srinivasan, Ostrovski, Schaul, Saxton, Munos 2016, arXiv:1606.01868v2 — lit/prior_art.md lines 125-129 (FETCHED c2): prediction-gain definition quote, Theorem 1, Lemma 1 non-adaptive case.",
+            "Sun, Gomez, Schmidhuber 2011, arXiv:1103.5708 — lit/prior_art.md lines 57-62 (FETCHED c1): eq. (2) 'the information gain is additive in expectation', 'additive only in expectation'.",
+            "Orseau, Lattimore, Hutter 2013, 'Universal Knowledge-Seeking Agents for Stochastic Environments' — lit/prior_art.md lines 103-106 (FETCHED d1, author PDF hutter1.net/publ/ksaprob.pdf; I added only the https:// scheme); venue ALT 2013 stated as from a secondary citation, not checked.",
+            "Cover and Thomas, Elements of Information Theory — named in prose only, '(not consulted at source)', no identifiers.",
+            "Mathlib klDiv_compProd_eq_add — existence verified in .lake/packages/mathlib/Mathlib/InformationTheory/KullbackLeibler/ChainRule.lean:204; named in prose without a line number."
+          ],
+          "axioms_check": "Temporary copy of the staged file with `#print axioms` appended for all 74 declarations (62 theorems + 12 defs), compiled with the prescribed lock-free command: 74/74 depend on exactly [propext, Classical.choice, Quot.sound]; none nonstandard, none missing. The temporary copy was deleted; output kept at META/schmidhuber-scope-2026-10-04/staging/m4_curiosity_rewards_axioms.out. The staged file has no sorry, axiom, native_decide, unsafe, implemented_by, opaque or admit (grep), and ends with a guard block: assert_no_sorry for all 62 theorems, assert_pure_kernel for the same 62 theorems plus the 12 defs (name sets checked identical by diff).",
+          "gate_checks": "Compile: `lake env lean -DmaxHeartbeats=500000 -DautoImplicit=false -DrelaxedAutoImplicit=false -Dweak.linter.mathlibStandardSet=true` gives exit 0, 0 errors, 0 warnings (staging/m4_curiosity_rewards_final_compile.out). Gate scripts, run in modes that write no production report (a scratchpad root holding only this file, or --file): detect-construction-tautology.py --root found 1 low-severity item, the `rfl` example at horizon 0. I disclosed it in that example's docstring, so it now reads 0 undisclosed / 1 disclosed. detect-degenerate-witness.py --root: 0. lint-name-claim.py --root: 0 findings. tautology-audit.py --file: 0. detect-conditional-form.py --root: 0 of 62 theorems. detect-exfalso-vacuous.py --root: 0. check-module-header.py --dir (json to scratchpad): CONFORMING, all sections present. dashboard-yaml-lint.sh with cwd staging: 6/6 valid, 0 errors, 0 warnings. Combined output: staging/m4_curiosity_rewards_gates.out. Dashboard id curiosity_rewards: git grep and grep -r of PhysProof/ find no existing id. No session numbers, META paths or paper line numbers appear in the module text (grep).",
+          "deviations": "1. Renamed for name honesty: the quantity the spec calls `infoGain` here is I(X;Θ), the expected information gain, not BayesMixture's pointwise `infoGain`. So infoGain_sub_predictiveInfo became expected_infoGain_sub_predictiveInfo, and predictiveInfo_le_infoGain became predictiveInfo_le_expected_infoGain. expected_reward_chain became predictiveInfo_chain. surprisal_eq_infoGain_add_posterior_noise became infoContent_eq_infoGain_add_posterior_infoContent. ladder_collapses_of_deterministic became infoGain_eq_infoContent_of_deterministic. sk_noise_separation_local became infoGain_predictionGain_zero_of_const_on_support. surprisal_and_infoGain_rank_oppositely_channels became expected_surprisal_and_expected_infoGain_rank_oppositely. infoGain_not_additive_pointwise became infoGain_path_not_additive. Primed swing_ev0' became swing_ev0_retold.\n2. No new `surprisal` definition; in-tree `infoContent` of the evidence marginal is used instead, to avoid re-declaring it.\n3. Witness data now uses in-tree uniformDist, dirac and skewCoin. Only leanZero, swingK, fairOrConstK and forkK are new.\n4. The c08 strict witness (predictiveInfo_chain_strict_witness) was in no probe, so I proved it here. It is shown strict through structural facts (non-product joint, two live disagreeing hypotheses after the future, positive likelihood entropy), not by evaluating logs.\n5. H_skewCoin_pos is reproved through a new negMulLog positivity lemma rather than the probe's Gibbs route.\n6. Bellemare Theorem 1's left inequality is stated separately (infoGain_le_predictionGain).\n7. infoGain_path_not_additive and retold_noisy_still_informative are restated on the literal posterior chain, using a generalise-then-rfl trick, rather than on the probes' stand-in belief leanZero.\n8. klPostTo_self_eq was added as a definitional link to BayesMixture.infoGain.\n9. Two short c08 items not named in the spec are included as controls: infoGain_path_not_additive and certain_observation_zero. The one-hypothesis degenerate case is an `example`.\n10. The Orseau et al. URL got an https:// scheme that the lit entry lacks.",
+          "open_issues": "Only checked with lock-free `lake env lean` against the current .oleans of BayesMixture. I did not run `lake build`, and the module is not imported in PhysProof.lean (landing must add the import and re-run the full build plus `make integrity` in a quiet window). The dashboard-yaml-lint run from staging scanned all 6 staged files, not only this one. BayesMixture's own module doc mentions a META path in its Provenance line; that is outside this module. Not compiled anywhere: the symmetric bound I(X;X') <= I(X';Θ), equality cases of the chains, the I(history;Θ) joint form of the budget, and the critic's M-E expected lifetime budget. At 62 theorems, many bookkeeping computations for witnesses, the owner may want to decide (critic O2) how many enter the public genuine count. The Orseau 2013 venue is unverified. The Bellemare quotes rest on the lit agent's reading of the arXiv v2 text; I did not re-fetch it."
+        },
+        "review": {
+          "key": "m4_curiosity_rewards",
+          "verdict": "ready-with-notes",
+          "compiles": true,
+          "theorem_count": 62,
+          "warnings": 0,
+          "axioms_check": "Final file: I appended #print axioms for all 74 declarations (62 theorems + 12 defs) to a temporary copy and compiled it with the prescribed lock-free command. All 74 depend on exactly [propext, Classical.choice, Quot.sound]; none is missing and none is nonstandard. Output is in staging/_m4_review/axioms_check_final.out, and the copy was deleted. The same replay on the file as received also gave 74/74 standard. A whole-word grep for sorry|axiom|native_decide|unsafe|implemented_by|opaque|admit, outside the guard keywords, finds 0 hits. There are no #print or #eval lines; the 10 #check lines follow the house inline-test style used by BayesMixture and StarvationBound.",
+          "guard_counts": "62 theorems and 0 lemmas: the assert_no_sorry set is identical to the theorem set (62). The 74 assert_pure_kernel lines cover the 62 theorems plus the 12 defs, which is BayesMixture house style. All sets were checked with diff, and every guard name exists in the file.",
+          "defects": [
+            {
+              "kind": "name-claim / superfluous hypothesis",
+              "where": "certain_observation_zero",
+              "what": "Carried hdet (every hypothesis gives x probability 0 or 1). It is not needed: evidence 1 already forces every hypothesis of positive prior weight to give x probability 1. So the name ('a certain observation pays zero') promised more than the statement proved. Fixed by dropping hdet, which strengthens the statement, with a new proof via infoGain_predictionGain_zero_of_const_on_support at c = 1. Kernel-checked first in _m4_review/checks.lean.",
+              "fixed": true
+            },
+            {
+              "kind": "prose overclaim",
+              "where": "NARRATIVE, S3.13 paragraph",
+              "what": "Said 'every retelling pays exactly zero', but the theorems state only the second telling (plus the fixed point retold_posterior_fixed). Reworded to 'the second telling pays exactly zero; the posterior is a fixed point of a further update on the same punchline (retold_posterior_fixed)'.",
+              "fixed": true
+            },
+            {
+              "kind": "misquotation",
+              "where": "@dashboard desc; Part 7 banner",
+              "what": "The paper's S3.13 was quoted as \"once a joke is known, it is not funny any more\", with ', however,' silently dropped. Now quoted verbatim: \"Once a joke is known, however, it is not funny any more\".",
+              "fixed": true
+            },
+            {
+              "kind": "prose overclaim",
+              "where": "@dashboard relevance; module-doc one-line answer",
+              "what": "1. 'The S2.1 sentence holds in the learner's own prior expectation': NARRATIVE correctly says only the first half, read for an exact Bayes learner, holds. 2. 'Over a lifetime' and 'expected lifetime information gain' describe a bound proved for every finite horizon. 3. 'Fails for a noisy one' rests on a single control. 4. 'Every statement is textbook', although two cited results are published rather than textbook and the witnesses are new computations. 5. 'Updating helps predict' where the theorem says it cannot hurt. Each reworded to match the theorems.",
+              "fixed": true
+            },
+            {
+              "kind": "prose overclaim (agent-level)",
+              "where": "NARRATIVE ranking sentence; ranking docstring; PLAIN",
+              "what": "1. The two-channel ranking witness was called 'the finite one-shot form' of the S4.2 remark, which is about where a controller concentrates its search. Now 'a finite one-shot illustration' or 'instance', with 'here no agent chooses anything'. 2. PLAIN said the surprise-paid reader 'gets hooked on smudges', an agent-level claim (Orseau et al.) that is not proved here and was not in breaks. The analogy now states exactly the ranking proved, and the breaks line names the missing page choice and the agent-level result.",
+              "fixed": true
+            },
+            {
+              "kind": "imprecise attribution",
+              "where": "NARRATIVE, WHAT IS NOT CLAIMED (1)",
+              "what": "'Mathlib's klDiv_compProd_eq_add is the same chain rule in kernel form' did not say which statement it matches. It now reads as the KL chain rule in kernel form, a relative of expected_klPostTo_split, with no transport between the two attempted.",
+              "fixed": true
+            },
+            {
+              "kind": "missing thin label",
+              "where": "expected_logLoss_saving_bounds, infoGain_le_predictionGain, known_joke_witness, zero_gains_with_hypothesis_dependent_likelihood",
+              "what": "The implementer's own report grades all four thin (and the c08 skeptic grades expected_logLoss_saving_bounds thin), but none of the docstrings said so in the first sentence. Each now opens with 'Thin ...'.",
+              "fixed": true
+            },
+            {
+              "kind": "non-degeneracy gap",
+              "where": "totalGain_le_prior_entropy",
+              "what": "Nothing in the module showed that the budget is ever positive or attained, so the bound was also consistent with an identically-zero totalGain. Added one example: for the reveal observer, totalGain at horizon 1 equals H w exactly, so the bound is attained. Kernel-checked companion checks are in _m4_review/checks.lean: strict positivity on swingK, split at v != w with KL(w||v) > 0, the exact value (1/2) log(5/9) of the truth counter-model, the Unit-model inconsistency of the joke hypotheses, and a false equality mutant of data processing.",
+              "fixed": true
+            },
+            {
+              "kind": "cosmetic naming",
+              "where": "dirac_ev",
+              "what": "A generic name for one computation (the uniform prior on Fin 2 over point masses gives evidence 1/2). Not wrong, and not flagged by name-claim lint. Left unchanged.",
+              "fixed": false
+            }
+          ],
+          "headline_theorems": [
+            "expected_infoGain_sub_predictiveInfo (I(X;Θ) − I(X;X') = Σ P(x') I(X;Θ | X'=x'); data processing for past and future)",
+            "predictiveInfo_chain + predictiveInfo_chain_strict_witness",
+            "predictiveInfo_eq_expected_logLoss_saving / expected_logLoss_saving_bounds (learner's own expectation) against saving_negative_under_truth (strictly negative, value (1/2) log(5/9))",
+            "expected_klPostTo_split against split_fails_without_ac",
+            "totalGain_le_prior_entropy (finite curiosity budget; bound attained by the reveal observer, now an in-module example)",
+            "predictionGain_eq_infoGain_add_kl (Bellemare et al. 2016, Lemma 1) and reward_ladder + reward_ladder_strict_witness",
+            "expected_surprisal_and_expected_infoGain_rank_oppositely",
+            "known_joke_not_funny against retold_noisy_still_informative; certain_observation_zero (now without the determinism hypothesis)"
+          ],
+          "public_api_changes": [
+            "certain_observation_zero: hypothesis (hdet : ∀ θ, (K θ).prob x = 0 ∨ (K θ).prob x = 1) removed, so the statement is now (w K x) (h : 0 < evidence w K x) (hold : evidence w K x = 1) : infoGain w K x h = 0. This is strictly stronger; no in-file callers.",
+            "No renames; no other statement changed. Docstrings changed (first-sentence thin labels) on expected_logLoss_saving_bounds, infoGain_le_predictionGain, known_joke_witness, zero_gains_with_hypothesis_dependent_likelihood, certain_observation_zero, expected_surprisal_and_expected_infoGain_rank_oppositely.",
+            "One new `example` (not a public declaration): totalGain (fun _ θ => dirac θ) 1 [] w = H w for w : FinDist (Fin 2)."
+          ],
+          "remaining_concerns": "These are owner-level items, not open defects:\n1. The 62 theorems include about 30 bookkeeping or witness computations (swing_*, fairOrConst_*, uniformDist_fin_*, H_skewCoin_*, and others). The owner should decide how many enter the public genuine count (critic O2).\n2. Checked only with lock-free `lake env lean` against the current BayesMixture .oleans, with and without every lakefile leanOption. The module is not imported in PhysProof.lean; landing needs `lake build` plus `make integrity` in a quiet window.\n3. Two citation details: the Orseau, Lattimore and Hutter URL carries an added https:// scheme (a URL, not a DOI, arXiv id, volume, page or year), and its ALT 2013 venue is unverified, which REFERENCES discloses. The Bellemare and Lindley quotations rest on the lit agent's FETCHED readings; I did not re-fetch them.\n4. dirac_ev is a cosmetically generic name.\n5. Before I replaced them with files under staging, three small temporary name-list files sat in the session scratchpad; they have been deleted.\n\nEvidence:\n- Checkpoint: /home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/m4_curiosity_rewards_review.md (ends DONE)\n- File as received: staging/m4_curiosity_rewards_as_implemented.lean\n- Diff: staging/m4_review_changes.diff\n- Final compile output: staging/m4_review_compile_final.out and m4_review_compile_final_lakeopts.out\n- Checks: staging/_m4_review/checks.lean and checks.out\n- Gate outputs: staging/_m4_review/gates_received.out and gates_final.out",
+          "one_line": "The repaired CuriosityRewards module compiles with 0 errors and 0 warnings and passes every review item, so it is ready to land with owner-level notes only. All 74 declarations use only the three standard axioms, guards cover all 62 theorems, every read-only gate is clean, and I fixed one superfluous hypothesis, one misquotation, five prose overclaims, four missing thin labels and one non-degeneracy gap."
+        }
+      },
+      {
+        "key": "m5_prequential_progress",
+        "path": "PhysProof/Foundations/InformationTheory/PrequentialProgress.lean",
+        "implement": {
+          "key": "m5_prequential_progress",
+          "staged_file": "/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/PhysProof/Foundations/InformationTheory/PrequentialProgress.lean",
+          "compiles": true,
+          "warnings": 0,
+          "theorems": [
+            {
+              "name": "sum_symCount",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c06.lean (sum_symCount)"
+            },
+            {
+              "name": "sum_range_eq_sum_symCount",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c06.lean (sum_range_comp, renamed)"
+            },
+            {
+              "name": "codeLen_zero_length",
+              "grade": "definitional",
+              "source_probe": "new (needed to derive total_reward_eq from CompressionProgress)"
+            },
+            {
+              "name": "marginalCost_codeLen",
+              "grade": "definitional",
+              "source_probe": "new (needed to derive total_reward_eq from CompressionProgress)"
+            },
+            {
+              "name": "total_reward_eq",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c06.lean (total_reward_eq), re-derived from CompressionProgress.totalProgress_eq_marginalCost_add_endpoints"
+            },
+            {
+              "name": "stepReward_const_data",
+              "grade": "definitional",
+              "source_probe": "probes/c06.lean (stepReward_const_data)"
+            },
+            {
+              "name": "codeLen_eq_mul_crossEntropy",
+              "grade": "content (textbook, method of types)",
+              "source_probe": "probes/c06.lean (staticLoss_eq, restated for codeLen)"
+            },
+            {
+              "name": "stepReward_eq_crossEntropy_drop",
+              "grade": "thin",
+              "source_probe": "probes/c06.lean"
+            },
+            {
+              "name": "crossEntropy_eq_H_add_kl_of_ac",
+              "grade": "thin",
+              "source_probe": "probes/c06.lean"
+            },
+            {
+              "name": "stepReward_eq_kl_drop_of_ac",
+              "grade": "thin",
+              "source_probe": "probes/c06.lean (prober addition)"
+            },
+            {
+              "name": "stepReward_eq_mul_kl_of_new_model_empirical",
+              "grade": "thin",
+              "source_probe": "probes/c06.lean (stepReward_ml, renamed per skeptic F7)"
+            },
+            {
+              "name": "stepReward_genuine_ml",
+              "grade": "content",
+              "source_probe": "probes/c06_skeptic_attacks.lean (A6)"
+            },
+            {
+              "name": "stepReward_eq_sum_counts",
+              "grade": "thin",
+              "source_probe": "probes/critic_04_progress_from_counts.lean"
+            },
+            {
+              "name": "stepReward_depends_only_on_counts",
+              "grade": "thin",
+              "source_probe": "probes/critic_04_progress_from_counts.lean"
+            },
+            {
+              "name": "total_reward_le_static_regret_of_ac",
+              "grade": "content (textbook)",
+              "source_probe": "probes/c06_skeptic_attacks.lean (A5)"
+            },
+            {
+              "name": "total_reward_eq_static_regret_iff_of_ac",
+              "grade": "content (textbook)",
+              "source_probe": "new: the iff under absolute continuity the c06 skeptic (F6) recorded as uncompiled; proved here via Bayes.klDivD_eq_zero_iff_of_ac (replaces the probe's full-support iff)"
+            },
+            {
+              "name": "stepReward_counts_matter",
+              "grade": "thin (control)",
+              "source_probe": "probes/critic_04_progress_from_counts.lean (proof rewritten, same witness models)"
+            },
+            {
+              "name": "empirical_x01_one_zero",
+              "grade": "definitional",
+              "source_probe": "new helper for the c06 controls"
+            },
+            {
+              "name": "empirical_x01_one_one",
+              "grade": "definitional",
+              "source_probe": "new helper for the c06 controls"
+            },
+            {
+              "name": "empirical_x01_two",
+              "grade": "definitional",
+              "source_probe": "probes/c06.lean (empirical_x01_two)"
+            },
+            {
+              "name": "genuine_ml_identity_fails_at_first_seen_symbol",
+              "grade": "thin (control)",
+              "source_probe": "probes/c06.lean (stepReward_ml_fails_without_ac), strengthened: witness satisfies every hypothesis of stepReward_genuine_ml except hseen"
+            },
+            {
+              "name": "static_regret_bound_fails_without_support",
+              "grade": "thin (control)",
+              "source_probe": "probes/c06_skeptic_attacks.lean (A4)"
+            },
+            {
+              "name": "static_regret_iff_fails_without_ac",
+              "grade": "thin (control)",
+              "source_probe": "probes/c06.lean (static_regret_iff_fails_without_full_support, renamed)"
+            },
+            {
+              "name": "per_symbol_gain_and_history_saving_disagree",
+              "grade": "thin (hand-built witness)",
+              "source_probe": "probes/c06.lean (reward_not_monotone_in_improvement, renamed per fidelity/skeptic F9)"
+            },
+            {
+              "name": "reward_negative_while_models_differ",
+              "grade": "thin (hand-built witness)",
+              "source_probe": "probes/c06_skeptic_attacks.lean (A3)"
+            },
+            {
+              "name": "darkStream_apply",
+              "grade": "definitional",
+              "source_probe": "new (rfl; replaces a lambda flagged by #lint unusedArguments)"
+            },
+            {
+              "name": "laplaceLearner_dark_prob_zero",
+              "grade": "definitional",
+              "source_probe": "new (general add-one learner specialised to the dark room)"
+            },
+            {
+              "name": "laplaceLearner_dark_prob_one",
+              "grade": "definitional",
+              "source_probe": "new"
+            },
+            {
+              "name": "infoContent_laplace_dark",
+              "grade": "definitional",
+              "source_probe": "probes/c11.lean (infoContent_laplaceCoin_false / lapLoss_eq_infoContent)"
+            },
+            {
+              "name": "darkCode_eq",
+              "grade": "bookkeeping",
+              "source_probe": "new: ties c11's darkCode formula to codeLen of the Laplace learner (critic V7 listed this link as uncompiled)"
+            },
+            {
+              "name": "lapLoss_eq",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c11.lean"
+            },
+            {
+              "name": "lapLoss_pos",
+              "grade": "thin",
+              "source_probe": "probes/c11.lean"
+            },
+            {
+              "name": "lapLoss_strictAnti",
+              "grade": "thin",
+              "source_probe": "probes/c11.lean"
+            },
+            {
+              "name": "dark_stepReward_eq",
+              "grade": "bookkeeping",
+              "source_probe": "new (unfolds darkReward of c11 through darkCode_eq)"
+            },
+            {
+              "name": "dark_real_reward_pos",
+              "grade": "thin",
+              "source_probe": "probes/c11.lean (darkReward_pos)"
+            },
+            {
+              "name": "dark_real_reward_le",
+              "grade": "content (modest)",
+              "source_probe": "probes/c11.lean (darkReward_le)"
+            },
+            {
+              "name": "dark_real_reward_ge",
+              "grade": "content (modest)",
+              "source_probe": "probes/c11_skeptic_objections.lean (darkReward_ge)"
+            },
+            {
+              "name": "dark_real_total",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c11.lean (dark_total), re-derived from total_reward_eq"
+            },
+            {
+              "name": "dark_hindsight_le_one",
+              "grade": "thin",
+              "source_probe": "probes/c11.lean"
+            },
+            {
+              "name": "dark_real_total_bracket",
+              "grade": "content (modest)",
+              "source_probe": "probes/c11.lean (dark_total_bracket)"
+            },
+            {
+              "name": "dark_integer_bits_eq_two",
+              "grade": "thin",
+              "source_probe": "probes/c11_skeptic_objections.lean (dark_integer_bits_zero, the two-ceilings statement)"
+            },
+            {
+              "name": "dark_integer_bits_zero",
+              "grade": "thin",
+              "source_probe": "new corollary: the whole-bit stepReward itself is 0 for t >= 3"
+            },
+            {
+              "name": "dark_two_part_net_neg",
+              "grade": "thin",
+              "source_probe": "probes/c11_skeptic_objections.lean (restated as stepReward of an explicit two-part code table)"
+            },
+            {
+              "name": "dark_two_part_total",
+              "grade": "thin",
+              "source_probe": "probes/c11_skeptic_objections.lean (restated as totalProgress of the two-part table)"
+            },
+            {
+              "name": "laplace_joke_real_progress_pos",
+              "grade": "thin",
+              "source_probe": "probes/c11.lean (laplace_joke_always_funny, renamed real-valued, stated via stepReward on the fixed datum)"
+            },
+            {
+              "name": "laplace_joke_real_total",
+              "grade": "thin",
+              "source_probe": "probes/c11.lean (laplace_joke_budget, re-derived from CompressionProgress.totalProgress_fixed_data)"
+            },
+            {
+              "name": "laplace_joke_whole_bit_reward_zero",
+              "grade": "thin",
+              "source_probe": "probes/c11_skeptic_objections.lean (laplace_joke_integer_bits) plus the whole-bit stepReward = 0"
+            },
+            {
+              "name": "card_strict_descents_add_le",
+              "grade": "thin (well-foundedness of Nat)",
+              "source_probe": "probes/c11.lean"
+            },
+            {
+              "name": "nat_code_eventually_constant",
+              "grade": "thin (well-foundedness of Nat)",
+              "source_probe": "probes/c11.lean (restated L (t+1) = L t per c11 skeptic)"
+            },
+            {
+              "name": "card_strict_descents_needs_antitone",
+              "grade": "thin (control)",
+              "source_probe": "probes/c11.lean"
+            },
+            {
+              "name": "laplace_reward_ne_history_times_kl_new_old",
+              "grade": "thin (control)",
+              "source_probe": "probes/c06_skeptic_attacks.lean (A2 stepReward_ne_history_times_kl_posterior_prior), now on the general laplaceLearner instead of a hand table"
+            }
+          ],
+          "new_definitions": [
+            "symCount (stable; count of symbol a among the first n data points)",
+            "empirical (stable; the type of a nonempty history, FinDist)",
+            "codeLen (stable; code length in nats of the first t symbols under the model held at step s)",
+            "laplaceLearner (general add-one / rule-of-succession learner on any finite nonempty alphabet)",
+            "darkStream (all-zeros stream on Fin 2, Function.const)",
+            "lapLoss (log((s+2)/(s+1)), one more zero under the Laplace learner)",
+            "darkCode (= codeLen (laplaceLearner darkStream) darkStream; closed form is the theorem darkCode_eq)",
+            "darkTwoPartCode (darkCode s t + log(s+1), counter charged)",
+            "biasCoin (coin on Fin 2, witnesses only)",
+            "x01 (data 0,1,1,..., witnesses only)",
+            "lateLearner (hand-built table, witness only)",
+            "awayLearner (hand-built table, witness only)"
+          ],
+          "left_out": [
+            "K-side joke family: joke_budget, joke_budget_nonvacuous_tight, onlyAt, jokeFamily, K_onlyAt, Klen_jokeFamily, bitLen / Klen / CanSimulateBits / K_le_of_eval / K_spec / Klen_le_of_canSimulateBits, count_floor_end_only — excluded by the specification (belongs elsewhere)",
+            "Any general claim that the paper's two measures differ by the history length — only stepReward_genuine_ml at repeat-symbol steps is kept, with the Laplace non-example and first-seen control beside it",
+            "reward_not_monotone_in_kl_drop and the S6-question-1 counter-model framing — critic A3 says S6 Q1 has no counter-model; only the renamed hand-built witness per_symbol_gain_and_history_saving_disagree is kept",
+            "'boredom is a rate not a zero' as a correction of the paper — replaced by the three-convention table",
+            "stepReward_eq_kl_drop (full-support version) and total_reward_le_static_regret / total_reward_eq_static_regret_iff (full-support versions) — subsumed by the absolute-continuity versions",
+            "stepReward_of_no_update, total_reward_zero, stepReward_of_subsingleton, total_reward_sub_of_same_final — definitional or covered by CompressionProgress (constant_predictor_earns_zero, compare_schedules); not in the specification",
+            "stepReward_ml_witness (non-vacuity of the plug-in lemma) — the inline example instantiating stepReward_genuine_ml on x01 at t = 2 serves that role",
+            "telescoping_any_array — superseded by deriving total_reward_eq from the CompressionProgress identity",
+            "dark_total_unbounded, dark_total_lifetime_lt_22 (the 3e9 lifetime reading is the prober's, steps = seconds), real_code_progress_tendsto_zero, real_code_not_eventually_constant, clipped_progress_unbounded — not required; thin; left out to keep the module to the specified table",
+            "Whole-bit rewards at t = 0, 1, 2 (0, 1, 1 bits) and the whole-bit lifetime total 2 — hand arithmetic only in the skeptic report, never kernel-checked; the NARRATIVE says they are not stated",
+            "lit citations Cover-Thomas, Dawid 1984, Laplace/universal-coding redundancy — named in prose only with '(not consulted at source)'; Dawid's DOI in prior_art.md is marked CONTENT UNFETCHED so no identifier given"
+          ],
+          "citations_used": [
+            "SICE 2009 paper: title, J. SICE 48(1):21-32 (2009), doi 10.11499/sicejl.48.21 — lit/citation_hygiene.md lines 12-13 (FETCHED, J-STAGE landing page); section numbers S2, S3.5, S3.13, S4.3, S5, S6 and quotes checked against the paper text (no line numbers cited in the module)",
+            "Schmidhuber, 'Driven by Compression Progress', arXiv:0812.4360 v2, Appendix A.5 eq. (5) and A.3 eq. (3) — lit/formal_framework.md line 9 (FETCHED), line 11 (v2 date), line 45 (eq. 3), lines 67-71 (eq. 5 quote, 'most obvious is f(a, b) = a - b', 'both the old and the new compressor ...')",
+            "Storck, Hochreiter, Schmidhuber, 'Reinforcement Driven Information Acquisition in Nondeterministic Environments', Proc. ICANN'95, vol. 2, pages 159-164. EC2 & CIE, Paris, 1995, author copy https://people.idsia.ch/~juergen/icann95new.pdf — lit/formal_framework.md lines 309-312 (FETCHED; venue line copied exactly from line 312), lines 317 and 322-323 (ML estimate and the truncated KL variant); corroborated by lit/citation_hygiene.md line 105 (FETCHED, author page); no DOI asserted",
+            "Prose only, no identifiers, marked '(not consulted at source)': Dawid's prequential approach; Cover and Thomas, Elements of Information Theory (method of types); the universal-coding literature for the Laplace estimator's logarithmic redundancy"
+          ],
+          "axioms_check": "Temporary copy with #print axioms for all 51 theorems/lemmas and 12 definitions (63 lines), compiled with the prescribed command (exit 0), then deleted. Every line is within [propext, Classical.choice, Quot.sound]; darkStream, darkStream_apply and x01 depend on [propext] only; 0 occurrences of sorryAx. Saved as /home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/m5_prequential_progress_axioms.out. The file itself carries assert_no_sorry and assert_pure_kernel for all 51 theorems/lemmas (the three name sets are identical, checked by script). No sorry, axiom, native_decide, unsafe, implemented_by, opaque or admit token in the file (grep).",
+          "gate_checks": "All run from /home/mischa/projects/PhysProof against a scratch copy of the staged file (scratchpad m5_gate/PhysProof/...), in modes that write no production report (the repo's modified .*-report.json files have mtimes 10:51-10:54 local, before these runs at 11:03+). (1) detect-construction-tautology.py --root: 0 findings (codeLen_zero_length excluded as interface lemma). (2) detect-degenerate-witness.py --root: initially 2 mode-b constant-lambda-witness (high, 0 critical); fixed static_regret_iff_fails_without_ac and half of stepReward_counts_matter by using the named darkStream; 1 remains (`fun _ => 1` in stepReward_counts_matter), disclosed in its docstring as by design (a constant stream is ordinary data; the conclusion is an inequality of rewards). (3) lint-name-claim.py --root: 0 findings. (4) tautology-audit.py --file: 1 MEDIUM definitional_rfl on darkStream_apply, whose docstring opens 'Definitional (`rfl`)'. (5) check-module-header.py --dir --json <scratch>: CONFORMING, all six sections plus Provenance. (6) dashboard-yaml-lint.sh run with cwd staging: 6/6 valid, 0 errors, 0 warnings; blockedBy ids compression_progress, bayes_mixture, info_joint_distribution, cross_entropy_kl, shannon_entropy confirmed present in the tree by grep; id prequential_progress unique. Extra: `#lint in PhysProof.InformationTheory.PrequentialProgress` with PhysProof.Linter on a scratch copy: first run flagged unusedArguments on darkStream (lambda), fixed with Function.const + darkStream_apply; rerun 'Found 0 errors in 63 declarations ... with 19 linters'. Final compile with the prescribed command: exit 0, 0 errors, 0 warnings (staging/m5_prequential_progress_compile.out).",
+          "deviations": "(1) Extra import PhysProof.Foundations.InformationTheory.BayesMixture (plus Mathlib.Analysis.Complex.ExponentialBounds for the log 2 nine-digit bounds), so the static-regret equality case could be proved under absolute continuity with Bayes.klDivD_eq_zero_iff_of_ac (the skeptic left it uncompiled); the full-support probe versions are dropped as subsumed. (2) New general definition laplaceLearner (add-one rule on any finite nonempty alphabet) replacing the probes' two hand tables (c11 laplaceCoin with darkCode as a direct formula, and the c06 skeptic's laplace01): the dark-room code is now darkCode := codeLen (laplaceLearner darkStream) darkStream and its closed form t*lapLoss s is the theorem darkCode_eq, so the dark-room total is derived from total_reward_eq rather than stated by formula; the Laplace non-example uses the same learner. (3) Naming: the skeptic's two-ceiling statement is dark_integer_bits_eq_two and the name dark_integer_bits_zero is given to the reward statement (whole-bit stepReward = 0 for t >= 3), so the name says what the statement says; stepReward_ml renamed stepReward_eq_mul_kl_of_new_model_empirical (it constrains only the new model); laplace_joke_always_funny renamed laplace_joke_real_progress_pos and paired with laplace_joke_whole_bit_reward_zero; stepReward_ml_fails_without_ac renamed genuine_ml_identity_fails_at_first_seen_symbol and strengthened so its witness meets every hypothesis of stepReward_genuine_ml except hseen; the Laplace non-example is laplace_reward_ne_history_times_kl_new_old. (4) The two-part results are stated as stepReward/totalProgress of an explicit table darkTwoPartCode rather than as 'reward minus a log difference'. (5) The joke is stated on the fixed one-symbol datum via stepReward (fun s _ => darkCode s 1) and its total via CompressionProgress.totalProgress_fixed_data. (6) reward_negative_while_models_differ (skeptic A3) was included though not listed, to support the NARRATIVE sentence that the eq. (5) reward is signed while a divergence is not. (7) darkStream is Function.const ℕ 0 with an rfl lemma darkStream_apply, to satisfy the unusedArguments linter.",
+          "open_issues": "The degenerate-witness detector still reports one high mode-b constant-lambda finding (stepReward_counts_matter, `fun _ => 1`), disclosed in the docstring; it can be cleared by switching x' to x01 at t = 1 (rewards log(9/4) vs log(3/4)) if the owner prefers a clean detector over the simpler witness. The tautology audit's definitional_rfl count rises by 1 (darkStream_apply), disclosed. The narrative's link of stepReward_genuine_ml to the 1995 KL variant is per transition row and at repeat-symbol steps only; the 1995 paper reports no numbers for that variant (lit/formal_framework.md), which the module does not claim either way. At landing: add the import line to PhysProof.lean, run sorry-scan/scan-references as for the other four staged modules; the module adds 51 theorems to the counts."
+        },
+        "review": {
+          "key": "m5_prequential_progress_review",
+          "verdict": "ready-to-land",
+          "compiles": true,
+          "theorem_count": 51,
+          "warnings": 0,
+          "axioms_check": "I copied the final file to a temporary location, added #print axioms for all 51 theorems/lemmas and all 12 definitions, and compiled it with the prescribed command. Exit 0; 63 entries, every one within {propext, Classical.choice, Quot.sound}; darkStream, darkStream_apply and x01 use [propext] only; 0 sorryAx. Output is in staging/m5_review_axioms_final.out and the temporary copy is deleted. The as-received file gave the same result (staging/m5_review_axioms_received.out). A whole-word grep for sorry, axiom, native_decide, unsafe, implemented_by, opaque and admit finds 0 hits. In the file itself, 51 assert_no_sorry and 51 assert_pure_kernel lines cover exactly the set of theorem/lemma declarations (checked with diff).",
+          "guard_counts": "51 theorem/lemma declarations = 51 assert_no_sorry = 51 assert_pure_kernel. The three name sets are identical (diff). There are 12 definitions and 6 inline examples; 63 of 63 declarations have docstrings, and every theorem/lemma docstring names its grade in the first sentence.",
+          "headline_theorems": [
+            "stepReward_eq_crossEntropy_drop (hypothesis-free: the reward of step t+1 is t+1 times a cross-entropy drop; method of types via codeLen_eq_mul_crossEntropy)",
+            "stepReward_genuine_ml (empirical-law learner, every t >= 1 whose newest symbol was seen before: reward = (t+1) * KL(new estimate || old estimate) >= 0). Vacuity check: a concrete learner satisfies hml and hseen at t = 2 on x01, and the reward there is strictly positive (kernel, _m5_review/m5_vacuity_checks.lean V1)",
+            "stepReward_eq_sum_counts / stepReward_depends_only_on_counts (the S6 outlook item (2) answered for per-symbol codes)",
+            "total_reward_le_static_regret_of_ac / total_reward_eq_static_regret_iff_of_ac. Check: Laplace on the dark room at n = 1 satisfies hac and the bound is strict (kernel, V2)",
+            "darkCode_eq (the dark-room code is codeLen of the Laplace learner, with a closed form) and the three-convention table: dark_real_reward_ge/le, dark_real_total_bracket, dark_integer_bits_zero (t >= 3; the whole-bit reward at t = 1 is 1 bit, so the zero is not an identically-zero table; this is a new inline example), dark_two_part_net_neg, dark_two_part_total",
+            "nat_code_eventually_constant (well-foundedness of N; it equals Mathlib WellFoundedGT.monotone_chain_condition on N^od, kernel-checked V4)"
+          ],
+          "defects": [
+            {
+              "kind": "prose-off-by-one",
+              "where": "dashboard desc; NARRATIVE (ii) and WHAT IS NOT CLAIMED (2); docstrings of dark_integer_bits_eq_two, dark_integer_bits_zero and the t = 3 inline example; PLAIN text ('third night') and breaks ('day 3')",
+              "what": "The module's convention makes stepReward C t the reward of step t+1, so dark_integer_bits_zero (t >= 3) covers step 4 onward. The prose said 'from step 3', but step 3 (t = 2) pays 1 whole bit; t = 1 also pays 1 bit (kernel-checked). Restated as 'every t >= 3, i.e. from step 4 on' and 'fourth night' / 'day 4'. Added an inline example kernel-checking the 1-bit reward at t = 1, so the docstring's claim that the threshold matters is backed in the module. Updated NOT CLAIMED (4) to match, and to say that 'whole bits' rounds the whole history's code length up, not each symbol's.",
+              "fixed": true
+            },
+            {
+              "kind": "prose-overclaim",
+              "where": "dashboard relevance; NARRATIVE, MAXIMUM-LIKELIHOOD paragraph",
+              "what": "'for the one learner where they are related' and 'holds for the ML plug-in at repeat-symbol steps and nowhere else in this file' claim a uniqueness that nothing proves, and the module's own stepReward_eq_mul_kl_of_new_model_empirical contradicts it: that theorem gives reward = (t+1) KL(new || old) at any step whose new model is the empirical law and whose old model rules out none of the history's symbols. The prose now states the relation exactly where it is proved, says that for the ML plug-in this covers every repeat-symbol step, and keeps the Laplace failure.",
+              "fixed": true
+            },
+            {
+              "kind": "missing-disclosure",
+              "where": "codeLen docstring",
+              "what": "Repair 5 of the c06 skeptic asked for this. When q s gives an occurring symbol probability 0, codeLen and stepReward are log 0 = 0 junk values (the honest value is +infinity). This was said only in NOT CLAIMED (6) and in one control's docstring. Added to the codeLen docstring, together with how the module handles it (support hypotheses or learners of full support; the Part 5 controls use the junk value on purpose).",
+              "fixed": true
+            },
+            {
+              "kind": "docstring-exceeds-statement",
+              "where": "reward_negative_while_models_differ",
+              "what": "The docstring asserted that the divergence between the successive models is positive, but the statement only said the models differ. The tree's klDivD can be negative off support: the module's own first-seen control has klDivD = -(1/2) log 2. I added the conjunct 0 < klDivD (awayLearner 1) (awayLearner 0), proved by arithmetic (log 2 < 3 log(3/2)), and reworded the docstring to cite klDivD_nonneg_of_absolutelyContinuous for the nonnegativity claim.",
+              "fixed": true
+            },
+            {
+              "kind": "docstring-indexing",
+              "where": "stepReward_genuine_ml docstring",
+              "what": "The docstring said 'at a step t >= 1 whose newest symbol x t ...' while the module calls stepReward t the reward of step t + 1. Restated as 'every t >= 1 such that the newest symbol x t of the length-(t+1) history already occurs among the first t, the reward of step t + 1 is ...'.",
+              "fixed": true
+            },
+            {
+              "kind": "cosmetic-precision",
+              "where": "dark_real_reward_ge and nat_code_eventually_constant docstrings; stepReward_counts_matter disclosure",
+              "what": "'attained up to second order' is replaced by the exact ratio of the two bounds, 1 - 1/(t+2)^2. The docstring now notes that nat_code_eventually_constant is also Mathlib's WellFoundedGT.monotone_chain_condition on N^od, which I kernel-checked in the review file. The unclear wording of the degenerate-witness disclosure in stepReward_counts_matter is clarified. I also rewrapped two NARRATIVE paragraphs that the edits had lengthened.",
+              "fixed": true
+            },
+            {
+              "kind": "gate-finding-disclosed",
+              "where": "stepReward_counts_matter; darkStream_apply",
+              "what": "The degenerate-witness detector raises one high mode-b constant-lambda finding (`fun _ => 1`, a constant data stream used as a witness), and tautology-audit raises one medium definitional_rfl finding on darkStream_apply. Both are by design and disclosed in their docstrings. I did not rename or reshape the witness to dodge the detector.",
+              "fixed": false
+            }
+          ],
+          "public_api_changes": [
+            "reward_negative_while_models_differ: the statement is strengthened from `reward < 0 ∧ awayLearner 1 ≠ awayLearner 0` to `reward < 0 ∧ awayLearner 1 ≠ awayLearner 0 ∧ 0 < klDivD (awayLearner 1) (awayLearner 0)`. The name is unchanged.",
+            "New inline `example` (not a public declaration and not guarded): stepReward (fun s u => (⌈darkCode s u / Real.log 2⌉₊ : ℤ)) 1 = 1.",
+            "No renames and no other statement changes. symCount, empirical and codeLen are unchanged; only codeLen's docstring changed."
+          ],
+          "remaining_concerns": "None blocks landing. Items for the owner:\n(1) Two gate findings are disclosed by design rather than fixed: a degenerate-witness constant-lambda finding on stepReward_counts_matter, and a definitional_rfl finding on darkStream_apply.\n(2) Landing adds 51 theorems to the counts; it also needs the import line in PhysProof.lean and sorry-scan/scan-references, as for the other staged modules.\n(3) The JointDistribution import is redundant because BayesMixture already imports it. It is harmless and I left it.\n(4) The remaining lines over 85 characters are pre-existing code and YAML lines. The longLine linter is disabled in the file, as in the landed modules.\n(5) I verified the quotations against the paper text and the FETCHED lit entries only. Dawid, Cover-Thomas and the universal-coding literature are named in prose without identifiers, as required.\n\nEvidence is in staging/:\n- staging/m5_prequential_progress_as_implemented.lean (the file as received)\n- staging/m5_review_changes.diff\n- staging/m5_review_compile_{received,work,work_lakeopts,final,final_lakeopts}.out\n- staging/m5_review_axioms_{received,final}.out\n- staging/_m5_review/m5_vacuity_checks.lean and .out (V1-V5)\n- staging/_m5_review/gate/*.json (gate outputs; the production reports' mtimes are unchanged)\n- staging/m5_prequential_progress_review.md (checkpoint, ends DONE)",
+          "one_line": "The staged PrequentialProgress module compiles with 0 errors and 0 warnings, every theorem uses only the three standard axioms, and 51 theorems carry identical no-sorry and pure-kernel guards. Review found four honesty defects, all fixed. (1) An off-by-one: the prose said the whole-bit dark-room reward is zero from step 3, when it is zero from step 4. (2) A uniqueness overclaim about where the cross-entropy and KL rewards are related. (3) A missing junk-value note on codeLen. (4) A docstring that claimed more than its theorem; that theorem gained one conjunct. Verdict: ready-to-land."
+        }
+      },
+      {
+        "key": "m6_bayes_learner_progress",
+        "path": "PhysProof/Foundations/InformationTheory/BayesLearnerProgress.lean",
+        "implement": {
+          "key": "m6_bayes_learner_progress",
+          "staged_file": "/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/PhysProof/Foundations/InformationTheory/BayesLearnerProgress.lean",
+          "compiles": true,
+          "warnings": 0,
+          "theorems": [
+            {
+              "name": "lik_nonneg",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c05.lean"
+            },
+            {
+              "name": "lik_pos",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c05.lean"
+            },
+            {
+              "name": "lik_succ",
+              "grade": "definitional",
+              "source_probe": "new (Finset.prod_range_succ; used inline in c05.lean)"
+            },
+            {
+              "name": "lik_factor_pos",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c05.lean (prober addition)"
+            },
+            {
+              "name": "seqEvidence_ge",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c05.lean"
+            },
+            {
+              "name": "seqEvidence_pos_of_full_support",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c05.lean (seqEvidence_pos, now for all n)"
+            },
+            {
+              "name": "seqEvidence_zero",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c05.lean"
+            },
+            {
+              "name": "seqPosterior_zero",
+              "grade": "bookkeeping",
+              "source_probe": "new (BayesMixture bridge)"
+            },
+            {
+              "name": "bayesPred_prob_eq_evidence",
+              "grade": "bookkeeping",
+              "source_probe": "new (BayesMixture bridge)"
+            },
+            {
+              "name": "evidence_seqPosterior",
+              "grade": "bookkeeping",
+              "source_probe": "new (BayesMixture bridge)"
+            },
+            {
+              "name": "evidence_seqPosterior_pos",
+              "grade": "bookkeeping",
+              "source_probe": "new (non-vacuity of the bridge hypothesis)"
+            },
+            {
+              "name": "seqPosterior_succ_eq_bayesUpdate",
+              "grade": "bookkeeping",
+              "source_probe": "new (BayesMixture bridge)"
+            },
+            {
+              "name": "infoGain_seqPosterior_eq_klDivD_succ",
+              "grade": "definitional",
+              "source_probe": "new (BayesMixture bridge)"
+            },
+            {
+              "name": "infoContent_bayesLearner",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c05.lean"
+            },
+            {
+              "name": "online_codeLen_bayesLearner",
+              "grade": "thin",
+              "source_probe": "probes/c05.lean (online_loss_bayesLearner, renamed)"
+            },
+            {
+              "name": "online_codeLen_bayesLearner_le",
+              "grade": "content (textbook)",
+              "source_probe": "probes/c05.lean (online_loss_bayesLearner_le, renamed)"
+            },
+            {
+              "name": "bayes_total_reward_eq",
+              "grade": "thin (HEADLINE; two rewrites)",
+              "source_probe": "probes/c05_skeptic_checks.lean sk_ledger_theta_free"
+            },
+            {
+              "name": "bayes_rule_log_form",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c05_skeptic_checks.lean sk_ledger_theta_part"
+            },
+            {
+              "name": "bayes_total_reward_theta_split",
+              "grade": "bookkeeping (Bayes' rule added and subtracted; theta cancels)",
+              "source_probe": "probes/c05.lean bayes_total_reward_ledger / c05_skeptic_checks.lean S3' example"
+            },
+            {
+              "name": "weighted_log_le_log_sum",
+              "grade": "thin",
+              "source_probe": "probes/c05.lean (prober addition)"
+            },
+            {
+              "name": "netInfoGain_le_total_reward",
+              "grade": "content",
+              "source_probe": "probes/c05.lean netInfoGain_le_total_reward_of_weighted"
+            },
+            {
+              "name": "bayes_total_reward_nonneg",
+              "grade": "content (corollary)",
+              "source_probe": "probes/c05.lean (prober addition)"
+            },
+            {
+              "name": "bayesLearner_full_support",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c05_skeptic_checks.lean sk_final_full"
+            },
+            {
+              "name": "bayes_total_reward_le_prior_surprisal_add_kl_gap",
+              "grade": "content",
+              "source_probe": "probes/c05_skeptic_checks.lean sk_lifetime_le_sharp"
+            },
+            {
+              "name": "bayes_total_reward_le_prior_surprisal_of_empirical_eq",
+              "grade": "thin",
+              "source_probe": "probes/c05.lean bayes_lifetime_curiosity_le_of_type (renamed; now derived from the sharp bound)"
+            },
+            {
+              "name": "bayes_total_reward_zero_of_hypotheses_equal",
+              "grade": "thin (control)",
+              "source_probe": "probes/c05_skeptic_checks.lean sk_total_zero_of_degenerate_class"
+            },
+            {
+              "name": "altData_even",
+              "grade": "definitional",
+              "source_probe": "probes/c05.lean"
+            },
+            {
+              "name": "altData_odd",
+              "grade": "definitional",
+              "source_probe": "probes/c05.lean"
+            },
+            {
+              "name": "lik_alt",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c05.lean"
+            },
+            {
+              "name": "halfPrior_pos",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c05.lean"
+            },
+            {
+              "name": "twoCoins_zero_full_support",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c05.lean twoCoins_zero_full"
+            },
+            {
+              "name": "alt_seqEvidence_pos",
+              "grade": "bookkeeping",
+              "source_probe": "new (hev for the witness)"
+            },
+            {
+              "name": "alt_seqEvidence_even",
+              "grade": "bookkeeping",
+              "source_probe": "probes/c05.lean (inline hev in alt_total_reward)"
+            },
+            {
+              "name": "alt_seqPosterior_even_eq_prior",
+              "grade": "thin",
+              "source_probe": "new (verdicts/c05_fidelity.md prose claim, now kernel-checked)"
+            },
+            {
+              "name": "alt_netInfoGain_even_eq_zero",
+              "grade": "bookkeeping",
+              "source_probe": "new"
+            },
+            {
+              "name": "alt_total_reward",
+              "grade": "content (one instance)",
+              "source_probe": "probes/c05.lean"
+            },
+            {
+              "name": "alt_total_reward_pos",
+              "grade": "thin (non-vacuity)",
+              "source_probe": "probes/c05.lean"
+            },
+            {
+              "name": "alt_total_reward_exceeds_prior_surprisal",
+              "grade": "content (one instance)",
+              "source_probe": "probes/c05.lean"
+            },
+            {
+              "name": "alt_total_reward_unbounded",
+              "grade": "content (one instance; the stated limit of the claim)",
+              "source_probe": "probes/c05.lean"
+            },
+            {
+              "name": "empirical_eq_hypothesis_satisfiable",
+              "grade": "thin (witness)",
+              "source_probe": "probes/c05_skeptic_checks.lean sk_type_witness"
+            }
+          ],
+          "new_definitions": [
+            "lik (likelihood of a prefix under an i.i.d. hypothesis)",
+            "seqEvidence (mixture evidence of a prefix)",
+            "bayesPred (posterior predictive; shown equal to Bayes.evidence under the running posterior)",
+            "bayesLearner (indexed by hev : ∀ t, 0 < seqEvidence w k x t, not by a hypothesis θ)",
+            "postWeight",
+            "seqPosterior (shown to be iterated Bayes.bayesUpdate)",
+            "twoCoins (witness class P(0)=1/4, 3/4)",
+            "halfPrior (uniform prior, via PrequentialProgress.biasCoin)",
+            "altData (0,1,0,1,...)",
+            "fairOrBiasedCoins (witness class containing the fair coin)"
+          ],
+          "left_out": [
+            "bayes_total_reward_ledger as a headline: kept only as the corollary bayes_total_reward_theta_split, labelled 'Bayes' rule added and subtracted; theta cancels' (skeptic F4, critic B2)",
+            "netInfoGain_le_total_reward with the redundant hypothesis hall (skeptic F7); only the hall-free form is landed",
+            "bayes_lifetime_curiosity_le (the looser upper bound): subsumed by the sharp bound since KL(emp || q_n) >= 0; graded thin / not strongest by the skeptic",
+            "klDivD_mixture_le and mixture_pointwise_regret: standalone textbook one-step dominance, not used by any c05 result and not in the critic Step 6 list; mixture / mixture_dominates would duplicate BayesMixture's evidence / mixJoint.fst",
+            "c06 material restated in c05.lean (symCount, empirical, codeLen, stepReward, total_reward_eq, staticLoss_eq, stepReward_* forms, total_reward_le_static_regret, total_reward_le_cost_add_misfit): imported from PrequentialProgress / CompressionProgress instead; total_reward_le_cost_add_misfit is conditional-form on its own and the sharp bound does not need it",
+            "total_reward_of_constant: duplicate of CompressionProgress.constant_predictor_earns_zero (used instead)",
+            "sk_bayesLearner_indep: moot, since bayesLearner is no longer indexed by theta",
+            "The in-class EXPECTED lifetime budget (critic M-E): not proved; stated as the open target in WHAT IS NOT CLAIMED, no sorry",
+            "Hand check 'the linear misfit slope is attained on the alternating family' (not kernel-checked; critic V7): not claimed",
+            "Claims that single Bayes step rewards can be negative or that the Bayes total is non-monotone in n: not kernel-checked for this learner (my own hand computation of the first alternating steps found them positive), so the prose says 'not studied here' / 'no monotonicity is proved'",
+            "Novelty wording for the theta-free identity and the alternating witness (critic V5): no novelty or priority claimed"
+          ],
+          "citations_used": [
+            "Schmidhuber 2009 J. SICE 48(1):21-32, doi:10.11499/sicejl.48.21: lit/citation_hygiene.md lines 9-13 (FETCHED J-STAGE record)",
+            "Schmidhuber, Driven by Compression Progress, arXiv:0812.4360 v2, Appendix A.5 eq. (5) and eq. (3): lit/prior_art.md lines 33-39 (FETCHED) and lit/formal_framework.md lines 9-13 (FETCHED)",
+            "Hutter, On Universal Prediction and Bayesian Confirmation, arXiv:0709.1516, eqs. (2) and (5); journal reference not checked: lit/prior_art.md lines 46-53 (FETCHED)",
+            "Bellemare, Srinivasan, Ostrovski, Schaul, Saxton, Munos, Unifying Count-Based Exploration and Intrinsic Motivation, arXiv:1606.01868v2, Theorem 1 and Lemma 1: lit/prior_art.md lines 125-130 (FETCHED)",
+            "Paper sections S3.13, S4.3, S6 quoted verbatim from the paper text (checked against the pdftotext file, cited by section only)",
+            "Named without identifiers, '(not consulted at source)': Solomonoff original work; Cover and Thomas, Elements of Information Theory"
+          ],
+          "axioms_check": "I made a temporary copy in the scratchpad with #print axioms for all 40 theorems and 10 defs, compiled it against the overlay, then deleted it. Result: 50 of 50 entries use only the standard axioms. 47 use [propext, Classical.choice, Quot.sound], 2 use [propext] (altData, altData_even) and 1 uses [propext, Quot.sound] (altData_odd). There is no sorryAx. Output is in staging/m6_bayes_learner_progress_axioms.out. The guard sets match: 40 theorem declarations, 40 assert_no_sorry and 40 assert_pure_kernel, with identical names (checked with diff). A whole-word grep for sorry, axiom, native_decide, unsafe, implemented_by, opaque, admit and sorryAx returns 0 hits.",
+          "gate_checks": "I compiled against a private overlay (staging/overlay_m6, holding the staged PrequentialProgress olean, md5 c410de696536c0e484a0ac3acee2a624 unchanged). With the prescribed flags: exit 0, 0 errors, 0 warnings (staging/m6_bayes_learner_progress_compile.out). With all lakefile.toml leanOptions added (maxSynthPendingDepth=3, pp.unicode.fun): same result (…_compile_lakeopts.out).\n\nGates ran on a scratch copy in staging/_m6_gate using only --root/--file modes. The production report mtimes did not change.\n- detect-construction-tautology: 0 findings (44 decls; 1 interface lemma excluded)\n- detect-degenerate-witness: 0 mode-b, 0 mode-a (40 theorems)\n- lint-name-claim: 0\n- tautology-audit --file: 0\n- detect-conditional-form: 0 of 40\n- detect-exfalso-vacuous: 0\n- check-module-header: CONFORMING\n- dashboard-yaml-lint.sh (cwd staging): 7 of 7 files valid, 0 errors, 0 warnings\n- PLAIN block: plg_lib.parse_lean_plg + validate_plg returns (True, [])\n\nOutputs are in staging/m6_bayes_learner_progress_gates.out. The checkpoint file staging/m6_bayes_learner_progress_implement.md ends with DONE.",
+          "deviations": "1. Overlay directory: I used staging/overlay_m6, not staging/overlay, so my `rm -rf` could not break another agent's overlay. The build recipe is otherwise identical.\n\n2. bayesLearner takes `hev : ∀ t, 0 < seqEvidence w k x t` instead of (θ, hw, hk). The probe's θ index did nothing: the skeptic showed by `rfl` that the learner does not depend on it, so the name implied a dependence that isn't there. As a result:\n   - bayes_total_reward_eq has no hypothesis at all, and netInfoGain_le_total_reward and bayes_total_reward_nonneg only need positive evidence. Both are strictly more general than the probe versions.\n   - seqEvidence_pos_of_full_support builds `hev` from any θ.\n\n3. Renames:\n   - The lower bound is netInfoGain_le_total_reward (the probe's netInfoGain_le_total_reward_of_weighted). The `_of_weighted` suffix only told it apart from the `hall` version, which is not landed.\n   - sk_lifetime_le_sharp is now bayes_total_reward_le_prior_surprisal_add_kl_gap (\"lifetime\" dropped, as the skeptic and fidelity reports asked).\n   - bayes_lifetime_curiosity_le_of_type is now bayes_total_reward_le_prior_surprisal_of_empirical_eq. It is derived from the sharp bound and its docstring says it holds at one n only.\n   - online_loss_* is now online_codeLen_*. sk_ledger_theta_part is now bayes_rule_log_form, and the ledger is now bayes_total_reward_theta_split.\n\n4. Additions not in the spec, all proved and small:\n   - Bridges to BayesMixture that state where the objects coincide rather than re-defining them: bayesPred_prob_eq_evidence, evidence_seqPosterior(_pos), seqPosterior_zero, seqPosterior_succ_eq_bayesUpdate, infoGain_seqPosterior_eq_klDivD_succ.\n   - alt_seqPosterior_even_eq_prior and alt_netInfoGain_even_eq_zero. These kernel-check the fidelity report's prose claim that the posterior returns to the prior at every even time, which backs the \"theta cancels\" label.\n\n5. Statements are written with CompressionProgress.totalProgress and PrequentialProgress.codeLen rather than the probe's local sums. bayesPred keeps its explicit formula, and a theorem identifies it with Bayes.evidence.\n\n6. blockedBy lists prequential_progress, bayes_mixture, compression_progress, info_joint_distribution and cross_entropy_kl. These are the two direct imports plus three in-tree modules whose lemmas are used directly.\n\n7. The dashboard relevance and the NARRATIVE quote the S6 sentence verbatim, as a question for experiments.",
+          "open_issues": "- The in-class expected lifetime budget (critic M-E) is the open target. It is stated only in WHAT IS NOT CLAIMED (2); there is no sorry.\n- The full-support hypothesis hk in the upper bounds could be weakened to positive evidence along the data. That was not attempted, and the docstrings say so.\n- At landing, PhysProof.lean needs an import line for this module. It depends on PrequentialProgress, which is not yet in the tree, so PrequentialProgress must land first or together with it.\n- staging/overlay_m6 and staging/_m6_gate are scratch directories and can be deleted.\n- The as-implemented copy is at staging/m6_bayes_learner_progress_as_implemented.lean."
+        },
+        "review": {
+          "key": "m6_bayes_learner_progress_review",
+          "verdict": "ready-with-notes",
+          "compiles": true,
+          "theorem_count": 40,
+          "warnings": 0,
+          "axioms_check": "I replayed `#print axioms` on a temporary copy of the final file for all 40 theorems and all 9 definitions (49 entries). Every entry uses only propext, Classical.choice and Quot.sound, and sorryAx does not appear. The copy was deleted; the output is in staging/m6_review_axioms_final.out. I ran the same replay on the file as received: 50 of 50 entries were clean (staging/m6_review_axioms_received.out). A whole-word grep for sorry, axiom, native_decide, unsafe, implemented_by, opaque, admit and sorryAx finds nothing. The guard sets match: 40 theorem declarations, 40 assert_no_sorry and 40 assert_pure_kernel, with identical names (checked with diff).",
+          "guard_counts": "40 theorem declarations = 40 assert_no_sorry = 40 assert_pure_kernel, with identical name sets. There are 9 definitions (halfPrior was removed) and 5 examples. Every declaration and every example has a docstring (checked by script).",
+          "headline_theorems": [
+            "bayes_total_reward_eq: the summed eq.-(5) reward equals -log(seqEvidence n) minus the code length of the history under the final predictive. The only premise is the evidence positivity hev that the learner needs (graded thin: two rewrites).",
+            "netInfoGain_le_total_reward: KL(posterior_n || prior) <= total reward, with no support hypothesis. A new example shows the left side is strictly positive at n = 1 on the witness.",
+            "bayes_total_reward_le_prior_surprisal_add_kl_gap: total <= -log w θ + n·(KL(emp||kθ) - KL(emp||q_n)), for θ of positive weight and full support. A kernel-checked control shows the full-support premise cannot be swapped for positive evidence.",
+            "alt_total_reward_unbounded: for the class {1/4, 3/4} with the uniform prior, the summed reward is unbounded along the string 0,1,0,1,... (the total after 2m symbols is m·log(4/3), from alt_total_reward). This is the stated limit of the claim."
+          ],
+          "defects": [
+            {
+              "kind": "duplicate-definition",
+              "where": "def halfPrior (Part 7)",
+              "what": "halfPrior = biasCoin (1/2) re-defined the uniform distribution on Fin 2, which ShannonEntropy.lean already provides as uniformDist (Fin 2); the landed CuriosityRewards already uses uniformDist (Fin 2). The def is deleted and uniformDist (Fin 2) is used in every witness statement and example. halfPrior_pos is replaced by uniformDist_fin_two_prob_pos (i : Fin 2), which covers every i.",
+              "fixed": true
+            },
+            {
+              "kind": "grade-label",
+              "where": "online_codeLen_bayesLearner_le docstring",
+              "what": "The docstring said 'content, textbook', but the skeptic grades this lemma (as online_loss_bayesLearner_le) thin: it is dominance in log form, one line after the chain rule. Relabelled thin.",
+              "fixed": true
+            },
+            {
+              "kind": "overclaim-prose",
+              "where": "NARRATIVE known-joke paragraph; module doc one-line answer and 'Why this matters'",
+              "what": "'such a budget holds pointwise, in class, only at a time ...' asserted a negative that is not proved (the reading for all n is neither proved nor refuted). 'Off class it fails' and 'off class it is unbounded' generalised from one instance. Reworded to 'is proved ... only at', 'can fail', and 'in one off-class two-coin instance'.",
+              "fixed": true
+            },
+            {
+              "kind": "overclaim-prose",
+              "where": "WHAT IS NOT CLAIMED (4); bayes_total_reward_le_prior_surprisal_add_kl_gap docstring",
+              "what": "'Off class the upper bound grows linearly in n' is not proved as a general statement. Changed to 'can grow linearly'.",
+              "fixed": true
+            },
+            {
+              "kind": "attribution",
+              "where": "NARRATIVE lower-bound paragraph; WHAT IS NOT CLAIMED (1); REFERENCES Bellemare entry",
+              "what": "The text said the proof uses 'the same mechanism' and 'the same Jensen step' as Bellemare et al., which attributes a proof method to them. The fetched lit entry records their Lemma 1 decomposition, not a Jensen step. The text now says the inequality comes from their decomposition there and from one Jensen step here.",
+              "fixed": true
+            },
+            {
+              "kind": "attribution",
+              "where": "WHAT IS NOT CLAIMED (1)",
+              "what": "'Hutter 2007 records it' (the pointwise log(1/w) bound) is not supported: the fetched entry records dominance as eq. (2) and the in-expectation form as eq. (5). The text now says Hutter records the dominance that the bound follows from in one line, plus the in-expectation form.",
+              "fixed": true
+            },
+            {
+              "kind": "overclaim-prose",
+              "where": "@dashboard relevance",
+              "what": "'off-class no data-independent bound on the summed reward exists' generalised from one two-coin instance. Restricted to that class and prior.",
+              "fixed": true
+            },
+            {
+              "kind": "misleading-figure",
+              "where": "PLAIN SVG and PLAIN text and breaks",
+              "what": "The off-class total was drawn as a sawtooth that falls after every rise. That is not kernel-checked, and numerically (python, not kernel) the first 8 step rewards on the alternating string are positive, with the first negative one at step 9. The curve is now a straight rising line: the kernel-checked even-time totals m·log(4/3) are linear. The text now says the 'season's total pay grows without limit'. Breaks now say the cap 'is proved only' at the type time and that the sign of a single step is not pinned down. The PLAIN block still validates.",
+              "fixed": true
+            },
+            {
+              "kind": "overclaim-prose",
+              "where": "infoGain_seqPosterior_eq_klDivD_succ docstring title; NARRATIVE",
+              "what": "'The stepwise S4.3 quantity' over-reads the paper; c05_fidelity prescribes 'a Bayesian-surprise reading of S4.3'. Retitled and reworded.",
+              "fixed": true
+            },
+            {
+              "kind": "wording",
+              "where": "NARRATIVE headline paragraph; bayes_total_reward_eq docstring",
+              "what": "'IDENTITY WITH NO HYPOTHESIS IN IT' and 'No hypothesis appears' are wrong as written, because the theorem has the premise hev. Now reads 'no θ' / 'No class member θ appears; the only premise is the positivity hev'.",
+              "fixed": true
+            },
+            {
+              "kind": "false-prose-claim",
+              "where": "WHAT IS NOT CLAIMED (7) (and the implementer report's open_issues)",
+              "what": "The text said the full-support premise hk 'is stronger than needed (positive evidence along the data would do)'. In this module's vocabulary that is false. Kernel-checked counterexample (staging/m6_review_hk_control.lean.txt, axioms clean): class {P(0)=0, P(0)=1/2}, uniform prior, all-zeros data, θ = the P(0)=0 coin, n = 1. Here hw and hev hold and the total is log 2, but the right side of the bound is 0, because the in-tree klDivD prices log(1/0) at 0. Item (7) now says only that hk is not shown to be necessary, that no weaker form is stated, and that hev alone is not offered as a replacement.",
+              "fixed": true
+            }
+          ],
+          "public_api_changes": [
+            "REMOVED def PhysProof.InformationTheory.BayesLearnerProgress.halfPrior. Use the in-tree uniformDist (Fin 2) instead.",
+            "REMOVED theorem halfPrior_pos : 0 < halfPrior.prob 0. ADDED theorem uniformDist_fin_two_prob_pos (i : Fin 2) : 0 < (uniformDist (Fin 2)).prob i (guarded by assert_no_sorry and assert_pure_kernel).",
+            "STATEMENT TEXT CHANGED (halfPrior replaced by uniformDist (Fin 2); same mathematics) in: alt_seqEvidence_pos, alt_seqEvidence_even, alt_seqPosterior_even_eq_prior (right side now uniformDist (Fin 2)), alt_netInfoGain_even_eq_zero, alt_total_reward, alt_total_reward_pos, alt_total_reward_exceeds_prior_surprisal, alt_total_reward_unbounded, empirical_eq_hypothesis_satisfiable (third conjunct).",
+            "ADDED one example (not a public declaration, no guard change): 0 < klDivD (seqPosterior (uniformDist (Fin 2)) twoCoins altData 1 _) (uniformDist (Fin 2)).",
+            "Docstring and prose only (no statement change): online_codeLen_bayesLearner_le, bayes_total_reward_eq, infoGain_seqPosterior_eq_klDivD_succ, bayes_total_reward_le_prior_surprisal_add_kl_gap, and the @dashboard, NARRATIVE, PLAIN, REFERENCES and module-doc blocks."
+          ],
+          "remaining_concerns": "Owner-level items and notes:\n(a) bayesPred keeps its explicit formula. It is linked to Bayes.evidence prob by prob (bayesPred_prob_eq_evidence) rather than being defined as (Bayes.mixJoint (seqPosterior ..) k).fst. The spec's \"as the probe has them\" allows this, and the implementer disclosed it. An object-level equality theorem would be a 3-line addition if wanted.\n(b) bayesLearner requires positive evidence at every t, including t > n. That is a scope restriction, and it is strictly more general than the probe's θ index.\n(c) The in-class expected budget (critic M-E) stays the open target and is stated only in WHAT IS NOT CLAIMED (2), with no sorry. Whether it should enter as a typed sorry is the owner's decision (critic O2).\n(d) PrequentialProgress and CuriosityRewards landed in the tree during this review (commit b2f27ced6; PrequentialProgress md5 a66b6711…, different from the version the implementer compiled against). The final file compiles cleanly against the tree directly, with no overlay needed. At landing, PhysProof.lean needs an import line for this module.\n(e) The implementer's scratch directories staging/overlay_m6 and staging/_m6_gate can be deleted. I removed my own (overlay_m6r, _m6r_gate).\n\nFinal file: /home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/PhysProof/Foundations/InformationTheory/BayesLearnerProgress.lean (md5 78f0dbec254ffd950f858e963cdc967b, 1078 lines).\nCopy as received: staging/m6_bayes_learner_progress_as_implemented.lean.\nDiff: staging/m6_review_changes.diff.\nCheckpoint: staging/m6_bayes_learner_progress_review.md (ends DONE).\nEvidence in staging: m6_review_compile_final.out, m6_review_compile_final_lakeopts.out, m6_review_axioms_final.out, m6_review_gates.out, and m6_review_hk_control.lean.txt plus .out (the kernel-checked counterexample).",
+          "one_line": "BayesLearnerProgress.lean is ready with notes: it compiles with 0 warnings, uses only the 3 standard axioms, and has 40/40/40 matching guards. All 11 defects found are fixed: the halfPrior duplicate of uniformDist, a grade label, overreaching prose and attributions, a misleading SVG, and a false weakening claim about hk refuted by a kernel-checked counterexample."
+        }
+      }
+    ]
+  },
+  "workflowProgress": [
+    {
+      "type": "workflow_phase",
+      "index": 1,
+      "title": "Implement"
+    },
+    {
+      "type": "workflow_phase",
+      "index": 2,
+      "title": "Review"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 1,
+      "label": "implement:m4_curiosity_rewards",
+      "phaseIndex": 1,
+      "phaseTitle": "Implement",
+      "agentId": "a6f2d7709582404af",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1791219073810,
+      "queuedAt": 1791219073799,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "m4_curiosity_rewards",
+      "promptPreview": "CONTEXT. The owner asked how to incorporate Juergen Schmidhuber's 2009 paper \"Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes\" (J. SICE 48(1):21-32, doi:10.11499/sicejl.48.21; text at /tmp/claude-1000/-home-mischa-projects-PhysProof/fc455fe6-e528-4db0-b6e9-27a6ce421c10/scratchpad/paper/sicejl_48_21.txt…",
+      "promptFramed": true,
+      "lastProgressAt": 1791220074476,
+      "tokens": 338844,
+      "toolCalls": 80,
+      "durationMs": 1000665,
+      "resultPreview": "{\"key\":\"m4_curiosity_rewards\",\"staged_file\":\"/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/PhysProof/Foundations/InformationTheory/CuriosityRewards.lean\",\"compiles\":true,\"warnings\":0,\"theorems\":[{\"name\":\"mul_eq_zero_of_not_evidence_pos\",\"grade\":\"bookkeeping\",\"source_probe\":\"probes/c08.lean (evidence_zero_terms)\"},{\"name\":\"condInfoGain_nonneg\",\"grade\":\"thin\",\"source_prob…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 2,
+      "label": "implement:m5_prequential_progress",
+      "phaseIndex": 1,
+      "phaseTitle": "Implement",
+      "agentId": "ae490334b6359d5ce",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1791219073811,
+      "queuedAt": 1791219073799,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "m5_prequential_progress",
+      "promptPreview": "CONTEXT. The owner asked how to incorporate Juergen Schmidhuber's 2009 paper \"Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes\" (J. SICE 48(1):21-32, doi:10.11499/sicejl.48.21; text at /tmp/claude-1000/-home-mischa-projects-PhysProof/fc455fe6-e528-4db0-b6e9-27a6ce421c10/scratchpad/paper/sicejl_48_21.txt…",
+      "promptFramed": true,
+      "lastProgressAt": 1791220058099,
+      "tokens": 336329,
+      "toolCalls": 56,
+      "durationMs": 983369,
+      "resultPreview": "{\"key\":\"m5_prequential_progress\",\"staged_file\":\"/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/PhysProof/Foundations/InformationTheory/PrequentialProgress.lean\",\"compiles\":true,\"warnings\":0,\"theorems\":[{\"name\":\"sum_symCount\",\"grade\":\"bookkeeping\",\"source_probe\":\"probes/c06.lean (sum_symCount)\"},{\"name\":\"sum_range_eq_sum_symCount\",\"grade\":\"bookkeeping\",\"source_probe\":\"pro…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 3,
+      "label": "review:m5_prequential_progress",
+      "phaseIndex": 2,
+      "phaseTitle": "Review",
+      "agentId": "ad6ae2c9548f37755",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1791220061604,
+      "queuedAt": 1791220061590,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "m5_prequential_progress_review",
+      "promptPreview": "CONTEXT. The owner asked how to incorporate Juergen Schmidhuber's 2009 paper \"Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes\" (J. SICE 48(1):21-32, doi:10.11499/sicejl.48.21; text at /tmp/claude-1000/-home-mischa-projects-PhysProof/fc455fe6-e528-4db0-b6e9-27a6ce421c10/scratchpad/paper/sicejl_48_21.txt…",
+      "promptFramed": true,
+      "lastProgressAt": 1791220960425,
+      "tokens": 325832,
+      "toolCalls": 90,
+      "durationMs": 898820,
+      "resultPreview": "{\"key\":\"m5_prequential_progress_review\",\"verdict\":\"ready-to-land\",\"compiles\":true,\"theorem_count\":51,\"warnings\":0,\"axioms_check\":\"I copied the final file to a temporary location, added #print axioms for all 51 theorems/lemmas and all 12 definitions, and compiled it with the prescribed command. Exit 0; 63 entries, every one within {propext, Classical.choice, Quot.sound}; darkStream, darkStream_appl…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 4,
+      "label": "review:m4_curiosity_rewards",
+      "phaseIndex": 2,
+      "phaseTitle": "Review",
+      "agentId": "ac543a852192a38ed",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1791220077753,
+      "queuedAt": 1791220077751,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "m4_curiosity_rewards",
+      "promptPreview": "CONTEXT. The owner asked how to incorporate Juergen Schmidhuber's 2009 paper \"Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes\" (J. SICE 48(1):21-32, doi:10.11499/sicejl.48.21; text at /tmp/claude-1000/-home-mischa-projects-PhysProof/fc455fe6-e528-4db0-b6e9-27a6ce421c10/scratchpad/paper/sicejl_48_21.txt…",
+      "promptFramed": true,
+      "lastProgressAt": 1791220962361,
+      "tokens": 344683,
+      "toolCalls": 92,
+      "durationMs": 884608,
+      "resultPreview": "{\"key\":\"m4_curiosity_rewards\",\"verdict\":\"ready-with-notes\",\"compiles\":true,\"theorem_count\":62,\"warnings\":0,\"axioms_check\":\"Final file: I appended #print axioms for all 74 declarations (62 theorems + 12 defs) to a temporary copy and compiled it with the prescribed lock-free command. All 74 depend on exactly [propext, Classical.choice, Quot.sound]; none is missing and none is nonstandard. Output is …"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 5,
+      "label": "implement:m6_bayes_learner_progress",
+      "phaseIndex": 1,
+      "phaseTitle": "Implement",
+      "agentId": "a04ab6498b8eaa60b",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1791220963056,
+      "queuedAt": 1791220963053,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "m6_bayes_learner_progress",
+      "promptPreview": "CONTEXT. The owner asked how to incorporate Juergen Schmidhuber's 2009 paper \"Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes\" (J. SICE 48(1):21-32, doi:10.11499/sicejl.48.21; text at /tmp/claude-1000/-home-mischa-projects-PhysProof/fc455fe6-e528-4db0-b6e9-27a6ce421c10/scratchpad/paper/sicejl_48_21.txt…",
+      "promptFramed": true,
+      "lastProgressAt": 1791221659492,
+      "tokens": 274647,
+      "toolCalls": 52,
+      "durationMs": 696436,
+      "resultPreview": "{\"key\":\"m6_bayes_learner_progress\",\"staged_file\":\"/home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/PhysProof/Foundations/InformationTheory/BayesLearnerProgress.lean\",\"compiles\":true,\"warnings\":0,\"theorems\":[{\"name\":\"lik_nonneg\",\"grade\":\"bookkeeping\",\"source_probe\":\"probes/c05.lean\"},{\"name\":\"lik_pos\",\"grade\":\"bookkeeping\",\"source_probe\":\"probes/c05.lean\"},{\"name\":\"lik_succ…"
+    },
+    {
+      "type": "workflow_agent",
+      "index": 6,
+      "label": "review:m6_bayes_learner_progress",
+      "phaseIndex": 2,
+      "phaseTitle": "Review",
+      "agentId": "a9bcc5bc81e4e969d",
+      "model": "claude-opus-5-5",
+      "state": "done",
+      "startedAt": 1791221662351,
+      "queuedAt": 1791221662345,
+      "attempt": 1,
+      "lastToolName": "StructuredOutput",
+      "lastToolSummary": "m6_bayes_learner_progress_review",
+      "promptPreview": "CONTEXT. The owner asked how to incorporate Juergen Schmidhuber's 2009 paper \"Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes\" (J. SICE 48(1):21-32, doi:10.11499/sicejl.48.21; text at /tmp/claude-1000/-home-mischa-projects-PhysProof/fc455fe6-e528-4db0-b6e9-27a6ce421c10/scratchpad/paper/sicejl_48_21.txt…",
+      "promptFramed": true,
+      "lastProgressAt": 1791222621585,
+      "tokens": 307206,
+      "toolCalls": 87,
+      "durationMs": 959232,
+      "resultPreview": "{\"key\":\"m6_bayes_learner_progress_review\",\"verdict\":\"ready-with-notes\",\"compiles\":true,\"theorem_count\":40,\"warnings\":0,\"axioms_check\":\"I replayed `#print axioms` on a temporary copy of the final file for all 40 theorems and all 9 definitions (49 entries). Every entry uses only propext, Classical.choice and Quot.sound, and sorryAx does not appear. The copy was deleted; the output is in staging/m6_r…"
+    }
+  ],
+  "totalTokens": 1927541,
+  "totalToolCalls": 457
+}

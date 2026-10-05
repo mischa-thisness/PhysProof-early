@@ -1,0 +1,33 @@
+expected_infoGain_sub_predictiveInfo : ∀ (w : FinDist ?m.3) (K₁ : ?m.3 → FinDist ?m.1) (K₂ : ?m.3 → FinDist ?m.2),
+  mutualInfo (mixJoint w K₁) - mutualInfo (predJoint w K₁ K₂) = ∑ x', evidence w K₂ x' * condInfoGain w K₁ K₂ x'
+predictiveInfo_le_expected_infoGain : ∀ (w : FinDist ?m.3) (K₁ : ?m.3 → FinDist ?m.1) (K₂ : ?m.3 → FinDist ?m.2),
+  mutualInfo (predJoint w K₁ K₂) ≤ mutualInfo (mixJoint w K₁)
+expected_logLoss_saving_bounds : ∀ (w : FinDist ?m.3) (K₁ : ?m.3 → FinDist ?m.1) (K₂ : ?m.3 → FinDist ?m.2),
+  0 ≤ ∑ p, (predJoint w K₁ K₂).prob p * (-log (evidence w K₂ p.2) - -log (predAfter w K₁ K₂ p.1 p.2)) ∧
+    ∑ p, (predJoint w K₁ K₂).prob p * (-log (evidence w K₂ p.2) - -log (predAfter w K₁ K₂ p.1 p.2)) ≤
+      mutualInfo (mixJoint w K₁)
+saving_negative_under_truth : ∑ p,
+    (fairOrConstK 0).prob p.1 * (fairOrConstK 0).prob p.2 *
+      (-log (evidence (uniformDist (Fin 3)) fairOrConstK p.2) -
+        -log (predAfter (uniformDist (Fin 3)) fairOrConstK fairOrConstK p.1 p.2)) <
+  0
+expected_klPostTo_split : ∀ (w v : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1),
+  (∀ (θ : ?m.2), v.prob θ = 0 → w.prob θ = 0) →
+    ∑ x, evidence w K x * klPostTo w v K x = ∑ x, evidence w K x * klPostTo w w K x + klDivD w v
+split_fails_without_ac : ∑ x,
+    evidence (uniformDist (Fin 2)) (fun θ ↦ dirac θ) x * klPostTo (uniformDist (Fin 2)) (dirac 0) (fun θ ↦ dirac θ) x ≠
+  ∑ x,
+      evidence (uniformDist (Fin 2)) (fun θ ↦ dirac θ) x *
+        klPostTo (uniformDist (Fin 2)) (uniformDist (Fin 2)) (fun θ ↦ dirac θ) x +
+    klDivD (uniformDist (Fin 2)) (dirac 0)
+totalGain_le_prior_entropy : ∀ (K : List ?m.1 → ?m.2 → FinDist ?m.1) (n : ℕ) (hist : List ?m.1) (w : FinDist ?m.2),
+  0 ≤ totalGain K n hist w ∧ totalGain K n hist w = netGain K w n hist w ∧ totalGain K n hist w ≤ H w
+predictionGain_eq_infoGain_add_kl : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1) (x : ?m.1) (h : 0 < evidence w K x),
+  predictionGain w K x h = infoGain w K x h + klDivD (bayesUpdate w K x h) (bayesUpdate (bayesUpdate w K x h) K x ⋯)
+reward_ladder : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1) (x : ?m.1) (h : 0 < evidence w K x),
+  0 ≤ infoGain w K x h ∧
+    infoGain w K x h ≤ predictionGain w K x h ∧ predictionGain w K x h ≤ infoContent (mixJoint w K).fst x
+known_joke_not_funny : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1) (x : ?m.1) (h : 0 < evidence w K x),
+  (∀ (θ : ?m.2), (K θ).prob x = 0 ∨ (K θ).prob x = 1) →
+    evidence w K x < 1 →
+      0 < infoGain w K x h ∧ infoGain w K x h = -log (evidence w K x) ∧ infoGain (bayesUpdate w K x h) K x ⋯ = 0

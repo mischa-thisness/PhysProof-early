@@ -1,0 +1,176 @@
+total_reward_eq : ∀ (q : ℕ → FinDist ?m.1) (x : ℕ → ?m.1) (n : ℕ),
+  totalProgress (codeLen q x) n = ∑ t ∈ range n, infoContent (q t) (x t) - codeLen q x n n
+stepReward_eq_crossEntropy_drop : ∀ (q : ℕ → FinDist ?m.1) (x : ℕ → ?m.1) (t : ℕ),
+  stepReward (codeLen q x) t =
+    (↑t + 1) * (crossEntropy (empirical x (t + 1) ⋯) (q t) - crossEntropy (empirical x (t + 1) ⋯) (q (t + 1)))
+stepReward_genuine_ml : ∀ (q : ℕ → FinDist ?m.1) (x : ℕ → ?m.1) (t : ℕ) (ht : 0 < t),
+  (∀ (s : ℕ) (hs : 0 < s), q s = empirical x s hs) →
+    (∃ j < t, x j = x t) →
+      stepReward (codeLen q x) t = (↑t + 1) * klDivD (empirical x (t + 1) ⋯) (empirical x t ht) ∧
+        0 ≤ stepReward (codeLen q x) t
+stepReward_eq_sum_counts : ∀ (q : ℕ → FinDist ?m.1) (x : ℕ → ?m.1) (t : ℕ),
+  stepReward (codeLen q x) t = ∑ a, ↑(symCount x (t + 1) a) * (infoContent (q t) a - infoContent (q (t + 1)) a)
+dark_real_total_bracket : ∀ (n : ℕ),
+  log (↑n + 1) - 1 ≤ totalProgress darkCode n ∧ totalProgress darkCode n ≤ log (↑n + 1)
+dark_integer_bits_zero : ∀ (t : ℕ), 3 ≤ t → stepReward (fun s u => ↑⌈darkCode s u / log 2⌉₊) t = 0
+'PhysProof.InformationTheory.PrequentialProgress.sum_symCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.sum_range_eq_sum_symCount' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.codeLen_zero_length' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.marginalCost_codeLen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.total_reward_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.stepReward_const_data' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.codeLen_eq_mul_crossEntropy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.stepReward_eq_crossEntropy_drop' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.crossEntropy_eq_H_add_kl_of_ac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.stepReward_eq_kl_drop_of_ac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.stepReward_eq_mul_kl_of_new_model_empirical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.stepReward_genuine_ml' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.stepReward_eq_sum_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.stepReward_depends_only_on_counts' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.total_reward_le_static_regret_of_ac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.total_reward_eq_static_regret_iff_of_ac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.darkStream_apply' depends on axioms: [propext]
+'PhysProof.InformationTheory.PrequentialProgress.stepReward_counts_matter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.empirical_x01_one_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.empirical_x01_one_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.empirical_x01_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.genuine_ml_identity_fails_at_first_seen_symbol' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.static_regret_bound_fails_without_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.static_regret_iff_fails_without_ac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.per_symbol_gain_and_history_saving_disagree' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.reward_negative_while_models_differ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.laplaceLearner_dark_prob_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.laplaceLearner_dark_prob_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.infoContent_laplace_dark' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.darkCode_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.lapLoss_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.lapLoss_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.lapLoss_strictAnti' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.dark_stepReward_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.dark_real_reward_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.dark_real_reward_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.dark_real_reward_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.dark_real_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.dark_hindsight_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.dark_real_total_bracket' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.dark_integer_bits_eq_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.dark_integer_bits_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.dark_two_part_net_neg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.dark_two_part_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.laplace_joke_real_progress_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.laplace_joke_real_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.laplace_joke_whole_bit_reward_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.card_strict_descents_add_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.nat_code_eventually_constant' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.card_strict_descents_needs_antitone' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.laplace_reward_ne_history_times_kl_new_old' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.symCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.empirical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.codeLen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.biasCoin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.darkStream' depends on axioms: [propext]
+'PhysProof.InformationTheory.PrequentialProgress.x01' depends on axioms: [propext]
+'PhysProof.InformationTheory.PrequentialProgress.lateLearner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.awayLearner' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.laplaceLearner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.lapLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.darkCode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.PrequentialProgress.darkTwoPartCode' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

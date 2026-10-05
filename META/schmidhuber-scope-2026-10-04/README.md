@@ -49,8 +49,34 @@ FKI report OCR, Storck et al. 1995). They are reproducible from the URLs in
 - `PhysProof/Foundations/InformationTheory/CompressionProgress.lean`
 - `PhysProof/Foundations/ItFromBit/ShortGapDetector.lean`
 
-All sorry-free, pure-kernel (guarded per declaration), 0 build warnings. None of
-them was ever a `sorry`, so no `.sorry-db` record and no public count changes.
+## What landed (layer 2)
+
+- `PhysProof/Foundations/InformationTheory/CuriosityRewards.lean`
+- `PhysProof/Foundations/InformationTheory/PrequentialProgress.lean`
+- `PhysProof/Foundations/InformationTheory/BayesLearnerProgress.lean`
+
+All seven modules are sorry-free, pure-kernel (guarded per declaration), with 0
+build warnings. None of their declarations was ever a `sorry`, so no `.sorry-db`
+record and no public count changes. Each was implemented from the verified
+probes and adversarially reviewed (layer 1 twice); `staging/` holds the
+as-implemented copies, review logs and diffs. `staging/overlay_m6/` (a symlink
+mirror of the build used to compile one staged module against another) and
+`staging/PhysProof/` (copies identical to the landed files) are not committed.
+
+Separately, commit 59f70646a repaired grafted citation records in four older
+modules' REFERENCES blocks (AlgorithmicProbability, KolmogorovComplexity,
+MartinLofRandomness, BornRuleFromBits), each identifier checked against Crossref.
+
+## Not done
+
+- The paper's third thesis, curiosity as a reinforcement learner maximising
+  expected future compression progress, is formalised nowhere.
+- No claim register (Metatheory/SchmidhuberCompiled.lean), no Validation module
+  and no companion paper: `design/merged.md` section 3 holds a draft register and
+  `verdicts/critic.md` its corrected verdicts.
+- Candidates c02/c10 (curiosity budget, observer relativity), c13 (S3.2
+  self-symbol vs A1), c14 (Mercury bits), c16 (self-measurement) were verified
+  but not landed: graded sound-but-trivial, mixed or refuted as stated.
 
 ## Found on the way, not acted on (owner's call)
 

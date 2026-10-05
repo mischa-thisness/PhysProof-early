@@ -1,0 +1,216 @@
+--- META/schmidhuber-scope-2026-10-04/staging/m4_curiosity_rewards_as_implemented.lean	2026-10-05 11:08:02.289676234 -0600
++++ META/schmidhuber-scope-2026-10-04/staging/PhysProof/Foundations/InformationTheory/CuriosityRewards.lean	2026-10-05 11:20:52.548496064 -0600
+@@ -7,8 +7,8 @@
+ blockedBy: bayes_mixture
+ witness_level: intended
+ domain: information_theory
+-desc: Textbook Bayesian information theory for the curiosity rewards of Schmidhuber 2009, over the BayesMixture definition set. Past and future: for a past X and a future X' that are conditionally independent given the hypothesis, I(X;Θ) − I(X;X') is the expected conditional information gain (expected_infoGain_sub_predictiveInfo), so 0 ≤ I(X;X') ≤ I(X;Θ) ≤ H(X) (predictiveInfo_chain), strict on one instance (predictiveInfo_chain_strict_witness). I(X;X') is the expected out-of-sample log-loss saving from updating on the past, expectation under the learner's own mixture (predictiveInfo_eq_expected_logLoss_saving), so in the learner's own prior expectation updating cannot hurt prediction (expected_logLoss_saving_bounds); under a fixed true hypothesis inside the prior's support the expected saving is strictly negative (saving_negative_under_truth). Additivity: E[KL(post‖v)] = E[KL(post‖w)] + KL(w‖v) under absolute continuity (expected_klPostTo_split), which is necessary (split_fails_without_ac); iterated, the expected total step-wise information gain over any horizon with history-dependent experiments equals the expected net divergence and lies in [0, H w] for a finite hypothesis class (totalGain_le_prior_entropy); pointwise along a path the gains do not add (infoGain_path_not_additive). One observation: prediction gain = information gain + KL(posterior ‖ twice-updated posterior) (predictionGain_eq_infoGain_add_kl, Bellemare et al. 2016, Lemma 1), the chain 0 ≤ infoGain ≤ predictionGain ≤ surprisal (reward_ladder, strict on one instance), the pointwise decomposition of surprisal, local noise separation, opposite rankings of two channels by expected surprisal and expected information gain, and S3.13's "once a joke is known, it is not funny any more" exactly for a deterministic punchline in the S4.3 measure (known_joke_not_funny) with a noisy-retelling control.
+-relevance: Schmidhuber's 2009 paper names three curiosity signals in S4 (prediction error, predictor improvement, prior-to-posterior relative entropy) and, in S2.1, the assumption that "a better explanation of the past can only help to better predict the future". On one finite Bayes mixture this module states what is true of those objects and where: the S2.1 sentence holds in the learner's own prior expectation and fails under a fixed true hypothesis, both kernel-checked; the expected S4.3 reward over a lifetime is bounded by the entropy of the starting belief for a finite hypothesis class; the S3.13 joke sentence holds exactly for a deterministic punchline and fails for a noisy one. Every statement is textbook (Lindley 1956; the data-processing inequality; Bellemare et al. 2016; Sun, Gomez and Schmidhuber 2011; Orseau, Lattimore and Hutter 2013); the module adds kernel-checked finite statements and the controls that show which hypotheses are load-bearing. Reuses mixJoint, evidence, bayesUpdate, infoGain, H_mixJoint, H_fst_mixJoint_eq_mutualInfo_add_condEntropy, mutualInfo_eq_zero_iff_indep, interesting_iff_live_hypotheses_disagree, bayesUpdate_eq_prior_of_const_on_support, mutualInfo_mixJoint_const, mutualInfo_reveal and fst_reveal from BayesMixture, and infoContent, H, klDivD, crossEntropy, mutualInfo, uniformDist, dirac, skewCoin and their lemmas from the in-tree Shannon subtree; no in-tree definition is re-declared.
++desc: Textbook Bayesian information theory for the curiosity rewards of Schmidhuber 2009, over the BayesMixture definition set. Past and future: for a past X and a future X' that are conditionally independent given the hypothesis, I(X;Θ) − I(X;X') is the expected conditional information gain (expected_infoGain_sub_predictiveInfo), so 0 ≤ I(X;X') ≤ I(X;Θ) ≤ H(X) (predictiveInfo_chain), strict on one instance (predictiveInfo_chain_strict_witness). I(X;X') is the expected out-of-sample log-loss saving from updating on the past, expectation under the learner's own mixture (predictiveInfo_eq_expected_logLoss_saving), so in the learner's own prior expectation updating cannot hurt prediction (expected_logLoss_saving_bounds); under a fixed true hypothesis inside the prior's support the expected saving is strictly negative (saving_negative_under_truth). Additivity: E[KL(post‖v)] = E[KL(post‖w)] + KL(w‖v) under absolute continuity (expected_klPostTo_split), which is necessary (split_fails_without_ac); iterated, the expected total step-wise information gain over any horizon with history-dependent experiments equals the expected net divergence and lies in [0, H w] for a finite hypothesis class (totalGain_le_prior_entropy); pointwise along a path the gains do not add (infoGain_path_not_additive). One observation: prediction gain = information gain + KL(posterior ‖ twice-updated posterior) (predictionGain_eq_infoGain_add_kl, Bellemare et al. 2016, Lemma 1), the chain 0 ≤ infoGain ≤ predictionGain ≤ surprisal (reward_ladder, strict on one instance), the pointwise decomposition of surprisal, local noise separation, opposite rankings of two channels by expected surprisal and expected information gain, and S3.13's "Once a joke is known, however, it is not funny any more" exactly for a deterministic punchline in the S4.3 measure (known_joke_not_funny) with a noisy-retelling control.
++relevance: Schmidhuber's 2009 paper names three curiosity signals in S4 (prediction error, predictor improvement, prior-to-posterior relative entropy) and, in S2.1, the assumption that "a better explanation of the past can only help to better predict the future". On one finite Bayes mixture this module states what is true of those objects and where: the first half of the S2.1 sentence, read for an exact Bayes learner, holds in the learner's own prior expectation and fails under a fixed true hypothesis inside the prior's support, both kernel-checked; the expected S4.3 reward summed over any finite horizon is bounded by the entropy of the starting belief for a finite hypothesis class; the S3.13 joke sentence holds exactly for a deterministic punchline and fails on a noisy retelling (one kernel-checked control). Every general statement is textbook or published (Lindley 1956; the data-processing inequality; Bellemare et al. 2016; Sun, Gomez and Schmidhuber 2011; Orseau, Lattimore and Hutter 2013); the module adds kernel-checked finite statements, small witness computations, and the controls that show which hypotheses are load-bearing. Reuses mixJoint, evidence, bayesUpdate, infoGain, H_mixJoint, H_fst_mixJoint_eq_mutualInfo_add_condEntropy, mutualInfo_eq_zero_iff_indep, interesting_iff_live_hypotheses_disagree, bayesUpdate_eq_prior_of_const_on_support, mutualInfo_mixJoint_const, mutualInfo_reveal and fst_reveal from BayesMixture, and infoContent, H, klDivD, crossEntropy, mutualInfo, uniformDist, dirac, skewCoin and their lemmas from the in-tree Shannon subtree; no in-tree definition is re-declared.
+ diffRationale: Easy. The data-processing gap is the chain rule H_mixJoint applied twice through the Bayes factorisation of the (past, future) joint; the additivity identity is one log_div expansion per term; the n-step forms are inductions on the horizon; the gap identity is the probe-verified per-term log algebra over the posterior's support. The witnesses are small rational computations on Fin 2 and Fin 3 plus monotonicity of log. Several statements are thin, definitional or bookkeeping and their docstrings say so in the first sentence. Zero sorrys, zero axioms, every theorem assert_pure_kernel-guarded.
+ ref: Schmidhuber, "Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes", Journal of the Society of Instrument and Control Engineers 48(1):21-32 (2009), S2.1, S3.13, S4.1-S4.3; Lindley, "On a Measure of the Information Provided by an Experiment", The Annals of Mathematical Statistics 27(4), 986-1005 (1956), Theorem 2; Bellemare, Srinivasan, Ostrovski, Schaul, Saxton, Munos, "Unifying Count-Based Exploration and Intrinsic Motivation", arXiv:1606.01868v2 (2016), Theorem 1 and Lemma 1; Sun, Gomez, Schmidhuber, "Planning to Be Surprised: Optimal Bayesian Exploration in Dynamic Environments", arXiv:1103.5708 (2011), eq. (2)
+ url: https://doi.org/10.11499/sicejl.48.21
+@@ -89,19 +89,23 @@
+ on the prior's support matters), and
+ `zero_gains_with_hypothesis_dependent_likelihood` shows that "the likelihood
+ ignores the hypothesis" is sufficient, not necessary.
+-`expected_surprisal_and_expected_infoGain_rank_oppositely` is the finite
+-one-shot form of the S4.2 remark that error-driven curiosity "will concentrate
+-its search on those parts of the environment where it can always get high
+-prediction errors due to noise or randomness": a pure-noise channel beats an
+-informative one on expected surprisal and loses on expected information gain
+-(the agent-level result is Orseau, Lattimore and Hutter 2013).
++`expected_surprisal_and_expected_infoGain_rank_oppositely` is a finite
++one-shot illustration of the S4.2 remark that error-driven curiosity "will
++concentrate its search on those parts of the environment where it can always
++get high prediction errors due to noise or randomness": a pure-noise channel
++beats an informative one on expected surprisal and loses on expected
++information gain. The remark is about where a controller searches; here no
++agent chooses anything (the agent-level result is Orseau, Lattimore and Hutter
++2013).
+ 
+ S3.13. "Once a joke is known, however, it is not funny any more, because
+ additional compression progress is impossible." In the S4.3 measure
+ (`known_joke_not_funny`), for a punchline that every hypothesis treats
+ deterministically and that was not already certain, the first telling pays
+-exactly its surprisal, which is strictly positive, and every retelling pays
+-exactly zero, in real numbers with no rounding or model-cost convention. The
++exactly its surprisal, which is strictly positive, and the second telling pays
++exactly zero, in real numbers with no rounding or model-cost convention; the
++posterior is a fixed point of a further update on the same punchline
++(`retold_posterior_fixed`). The
+ statement is thin: it is the deterministic collapse of the pointwise
+ decomposition plus local noise separation on the posterior. Determinism is
+ load-bearing: a noisy retelling still pays (`retold_noisy_still_informative`).
+@@ -113,7 +117,9 @@
+ data-processing inequality, e.g. Cover and Thomas, Elements of Information
+ Theory, not consulted at source; Bellemare et al. 2016; Sun, Gomez and
+ Schmidhuber 2011; Orseau, Lattimore and Hutter 2013); Mathlib's measure-level
+-`klDiv_compProd_eq_add` is the same chain rule in kernel form. (2) Every
++`klDiv_compProd_eq_add` is the Kullback-Leibler chain rule in kernel form, of
++which `expected_klPostTo_split` is a finite real-valued relative (no transport
++between the two is attempted here). (2) Every
+ expectation is under the agent's own mixture; the only true-world statement is
+ the counter-model `saving_negative_under_truth`, and nothing is claimed about
+ misspecified learners in general. (3) Finite hypothesis and outcome spaces,
+@@ -137,7 +143,8 @@
+ reader would now guess that same page, and how far the suspect list moved. The
+ three scores always come in that order, from largest to smallest. A smudged page
+ of random ink is very unexpected but moves no suspect, which is why a reader
+-paid for being surprised gets hooked on smudges. If the twist depends only on
++paid for being surprised rates a smudged page above a real clue, while a reader
++paid for moving the suspect list rates them the other way. If the twist depends only on
+ who did it, the first reading pays in full and a second reading pays exactly
+ nothing: a known twist is not exciting any more. And the reader's belief that
+ "understanding the earlier chapters can only help me guess the next one" is
+@@ -146,7 +153,7 @@
+ entertained "always heads" and "always tails", then reading one page makes the
+ next page harder to guess, on average over the actual book.
+ confidence: 70
+-breaks: the reader is an exact Bayes updater over a fixed finite list of suspects, every "on average" is over the reader's own beliefs rather than the actual book except in the one coin-flip counter-model, a page is a single observation, and "unexpected", "better guess" and "suspect list moved" are three specific numbers (surprisal, prediction gain, Kullback-Leibler divergence of the new list from the old), not the paper's compression progress or any felt surprise.
++breaks: the reader is an exact Bayes updater over a fixed finite list of suspects, every "on average" is over the reader's own beliefs rather than the actual book except in the one coin-flip counter-model, a page is a single observation, no reader chooses which page to read (the two rankings compare two page sources once; that a surprise-paid reader ends up seeking smudges is the agent-level result of Orseau, Lattimore and Hutter, not proved here), and "unexpected", "better guess" and "suspect list moved" are three specific numbers (surprisal, prediction gain, Kullback-Leibler divergence of the new list from the old), not the paper's compression progress or any felt surprise.
+ <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+   <line x1="8" y1="12" x2="44" y2="12" stroke="var(--text2)" stroke-width="3"/>
+   <line x1="8" y1="22" x2="32" y2="22" stroke="var(--amber)" stroke-width="3"/>
+@@ -199,10 +206,10 @@
+ 
+ /-! # PhysProof.Foundations.InformationTheory.CuriosityRewards
+ One-line answer: for an exact Bayes learner over a finite hypothesis class,
+-updating on the past helps predict the future in the learner's own expectation
+-and can hurt under a fixed true hypothesis; the expected lifetime information
+-gain is at most the entropy of the starting belief; and a retold deterministic
+-punchline pays exactly zero.
++updating on the past cannot hurt prediction of the future in the learner's own
++expectation and can hurt it under a fixed true hypothesis; the expected
++information gain summed over any finite horizon is at most the entropy of the
++starting belief; and a retold deterministic punchline pays exactly zero.
+ ## Main definitions  `predJoint`, `condPast`, `condInfoGain`, `predAfter`,
+ `klPostTo`, `totalGain`, `netGain`, `predictionGain`
+ ## Main results      `expected_infoGain_sub_predictiveInfo`, `predictiveInfo_chain`;
+@@ -518,8 +525,10 @@
+       Real.log_div hpos.ne' h1.ne']
+     ring
+ 
+-/-- **In the learner's own prior expectation, updating on the past cannot hurt
+-    prediction of the future, and helps by at most the expected information gain.**
++/-- Thin (a corollary of `predictiveInfo_eq_expected_logLoss_saving` and
++    `predictiveInfo_chain`): **in the learner's own prior expectation, updating on the
++    past cannot hurt prediction of the future, and helps by at most the expected
++    information gain.**
+     The expected out-of-sample log-loss saving, with (past, future) drawn from the
+     learner's own mixture, lies in `[0, I(X;Θ)]`. This is the textbook nonnegativity
+     of the expected value of information; it is NOT a statement about a true world:
+@@ -785,9 +794,9 @@
+       ring
+   rw [Finset.sum_congr rfl hterm, ← Finset.sum_mul, post.sum_one, one_mul]
+ 
+-/-- **Information gain ≤ prediction gain** (Bellemare et al. 2016, Theorem 1, left
+-    inequality): the gap of `predictionGain_eq_infoGain_add_kl` is a divergence of an
+-    absolutely continuous pair, hence nonnegative. -/
++/-- Thin corollary of `predictionGain_eq_infoGain_add_kl`: **information gain ≤
++    prediction gain** (Bellemare et al. 2016, Theorem 1, left inequality). The gap
++    there is a divergence of an absolutely continuous pair, hence nonnegative. -/
+ theorem infoGain_le_predictionGain (w : FinDist Θ) (K : Θ → FinDist X) (x : X)
+     (h : 0 < evidence w K x) : infoGain w K x h ≤ predictionGain w K x h := by
+   rw [predictionGain_eq_infoGain_add_kl]
+@@ -896,7 +905,7 @@
+     have hev : evidence (bayesUpdate w K x h) K x = evidence w K x := by rw [hb]
+     rw [hev, sub_self]
+ 
+-/-! ## Part 7 — S3.13, "once a joke is known, it is not funny any more" -/
++/-! ## Part 7 — S3.13, "Once a joke is known, however, it is not funny any more" -/
+ 
+ /-- Thin: after an outcome that every hypothesis treats deterministically, the
+     posterior is a fixed point of updating on that outcome again. -/
+@@ -947,15 +956,25 @@
+   refine ⟨?_, by rw [hIG, hs], (retold_deterministic_zero w K x h hdet).1⟩
+   rw [hIG, hs]; linarith
+ 
+-/-- Thin: an outcome that was already certain pays nothing even on its first telling
+-    (the case `hnew` of `known_joke_not_funny` excludes). -/
++/-- Thin: an outcome that was already certain (evidence `1`) pays nothing even on its
++    first telling, deterministic or not; this is the case that the hypothesis `hnew` of
++    `known_joke_not_funny` excludes. Evidence `1` forces every hypothesis of positive
++    prior weight to give `x` probability `1`, and
++    `infoGain_predictionGain_zero_of_const_on_support` at `c = 1` applies. -/
+ theorem certain_observation_zero (w : FinDist Θ) (K : Θ → FinDist X) (x : X)
+-    (h : 0 < evidence w K x) (hdet : ∀ θ, (K θ).prob x = 0 ∨ (K θ).prob x = 1)
+-    (hold : evidence w K x = 1) : infoGain w K x h = 0 := by
+-  obtain ⟨hIG, -⟩ := infoGain_eq_infoContent_of_deterministic w K x h hdet
+-  rw [hIG]
+-  change - Real.log (evidence w K x) = 0
+-  rw [hold, Real.log_one, neg_zero]
++    (h : 0 < evidence w K x) (hold : evidence w K x = 1) : infoGain w K x h = 0 := by
++  refine (infoGain_predictionGain_zero_of_const_on_support w K x h 1 fun θ hθ => ?_).1
++  have hsum : ∑ θ', w.prob θ' * (1 - (K θ').prob x) = 0 := by
++    have e : ∑ θ', w.prob θ' * (1 - (K θ').prob x) = ∑ θ', w.prob θ' - evidence w K x := by
++      unfold evidence; rw [← Finset.sum_sub_distrib]
++      exact Finset.sum_congr rfl fun θ' _ => by ring
++    rw [e, w.sum_one, hold, sub_self]
++  have hnn : ∀ θ' ∈ (Finset.univ : Finset Θ), 0 ≤ w.prob θ' * (1 - (K θ').prob x) :=
++    fun θ' _ => mul_nonneg (w.nonneg _) (sub_nonneg.mpr ((K θ').prob_le_one x))
++  have h0 := (Finset.sum_eq_zero_iff_of_nonneg hnn).mp hsum θ (Finset.mem_univ θ)
++  rcases mul_eq_zero.mp h0 with h1 | h1
++  · exact absurd h1 hθ.ne'
++  · linarith
+ 
+ /-! ## Part 8 — concrete witnesses and controls -/
+ 
+@@ -1336,7 +1355,7 @@
+   change ∑ θ, w.prob θ * k.prob x = k.prob x
+   rw [← Finset.sum_mul, w.sum_one, one_mul]
+ 
+-/-- **Same prior, two channels, opposite rankings** (the finite one-shot form of the
++/-- **Same prior, two channels, opposite rankings** (a finite one-shot instance of the
+     noise attraction of the surprisal reward; Orseau, Lattimore and Hutter 2013 prove
+     the agent-level version). Prior: the in-tree `skewCoin` over two hypotheses.
+     Channel `KA` is a fair coin whatever the hypothesis; channel `KB` reads the
+@@ -1361,8 +1380,8 @@
+ 
+ /-! ### Witness and control for the known joke -/
+ 
+-/-- **Non-vacuity of `known_joke_not_funny`**: two point-mass hypotheses under the
+-    uniform prior. The first telling of outcome `0` pays `log 2`, the second pays
++/-- Thin, a non-vacuity witness for `known_joke_not_funny`: two point-mass hypotheses
++    under the uniform prior. The first telling of outcome `0` pays `log 2`, the second pays
+     `0`. -/
+ theorem known_joke_witness :
+     ∃ h : 0 < evidence (uniformDist (Fin 2)) (fun θ : Fin 2 => dirac θ) 0,
+@@ -1417,7 +1436,7 @@
+     ⟨![1/2, 0, 1/2], fun i => by fin_cases i <;> simp,
+       by rw [Fin.sum_univ_three]; change (1 / 2 : ℝ) + 0 + 1 / 2 = 1; norm_num⟩]
+ 
+-/-- **Control: a likelihood that depends on the hypothesis can pay zero at one
++/-- Thin control: **a likelihood that depends on the hypothesis can pay zero at one
+     outcome.** The two hypotheses of `forkK` have different laws, yet at outcome `0`
+     the information gain and the prediction gain are both `0`
+     (`infoGain_predictionGain_zero_of_const_on_support` at `c = 1/2`). So
+@@ -1483,6 +1502,27 @@
+   have h := (totalGain_le_prior_entropy (fun _ => fairOrConstK) n [] (uniformDist (Fin 3))).2.2
+   rwa [H_uniform_eq_log_card, Fintype.card_fin, Nat.cast_ofNat] at h
+ 
++/-- Concrete instance, non-degeneracy of `totalGain_le_prior_entropy`: the bound is
++    attained. For the observer with one point-mass hypothesis per outcome (BayesMixture's
++    `reveal`), the budget at horizon `1` is exactly the entropy of the starting belief. -/
++example (w : FinDist (Fin 2)) :
++    totalGain (fun _ θ => (dirac θ : FinDist (Fin 2))) 1 [] w = H w := by
++  rw [← mutualInfo_reveal w]
++  change _ = mutualInfo (mixJoint w fun θ => (dirac θ : FinDist (Fin 2)))
++  rw [← expected_infoGain_eq_mutualInfo]
++  change ∑ x, evidence w (fun θ => (dirac θ : FinDist (Fin 2))) x *
++      (klPostTo w w (fun θ => (dirac θ : FinDist (Fin 2))) x +
++        (if h : 0 < evidence w (fun θ => (dirac θ : FinDist (Fin 2))) x then
++          totalGain (fun _ θ => (dirac θ : FinDist (Fin 2))) 0 [x]
++            (bayesUpdate w (fun θ => (dirac θ : FinDist (Fin 2))) x h) else 0)) = _
++  refine Finset.sum_congr rfl fun x _ => ?_
++  by_cases h : 0 < evidence w (fun θ => (dirac θ : FinDist (Fin 2))) x
++  · rw [dif_pos h, dif_pos h, klPostTo_self_eq _ _ x h]
++    change _ * (_ + 0) = _
++    rw [add_zero]
++  · rw [dif_neg h, dif_neg h, mul_add, mul_zero, add_zero]
++    unfold klPostTo; rw [dif_neg h, mul_zero]
++
+ /-- Concrete instance: a future that ignores the hypothesis (a fair coin) carries no
+     predictive information, whatever the past was. -/
+ example : mutualInfo (predJoint (uniformDist (Fin 2)) swingK (fun _ => uniformDist (Fin 2))) = 0 :=

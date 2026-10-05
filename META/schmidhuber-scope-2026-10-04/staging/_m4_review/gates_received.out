@@ -1,0 +1,37 @@
+== construction-tautology
+Construction tautologies: 1 (0 undisclosed [0 high] / 1 disclosed; 100% disclosed) — 0 suppressed, 0 unfolding-lemma names excluded
+== degenerate-witness
+Degenerate-witness: mode-b (done, GATE) 0 [0 critical] / mode-a (open, advisory) 0 / registry violations 0 (registry entries: 0)
+== name-claim
+Name-claim findings: 0 (0 high / 0 medium / 0 info) over 1 files
+== tautology-audit
+No tautological proofs found.
+== conditional-form
+SUMMARY: 0 conditional-form, 0 tautological / 62 total theorems
+== exfalso
+Exfalso-vacuous findings: 0 (high severity: 0)
+== module-header
+        TRUE BUT MISLEADING as stated ('only 1 file OPENS with a /-!'): absolute line 40 is unreachable because @dashboard/NARRATIVE/PLAIN blocks sit above the imports in 1 files. Measured relative to the imports, 0 files carry the /-! within 5 lines of the last import.
+    [CONFIRMED] median line of the first /-!: audit 143, measured 200
+        the median OFFSET after the last import is 6 lines — the absolute median is dominated by the pre-import comment bulk
+    [REFUTED] files with no /-! at all: audit 42, measured 0
+        A5's author-fresh population
+    [REFUTED] files carrying exposition in the @dashboard --- body: audit 270, measured 0
+        A5's lift-not-author population
+    [IMPOSSIBLE-AS-WRITTEN] files matching the template's LITERAL position (after imports AND before @dashboard): audit None, measured 0
+        a /-! is a Lean COMMAND, so the grammar forbids it above an import (measured: 0 files have one there); @dashboard sits above the imports in 1 files, so the literal ordering needs @dashboard moved too — which A5 does not propose
+
+
+  report: META/schmidhuber-scope-2026-10-04/staging/_m4_review/module_header.json
+== dashboard-yaml-lint (cwd = gateroot, this file only)
+=== Dashboard YAML Lint (1 files) ===
+
+SUMMARY: 1/1 files fully valid
+  Errors:   0
+  Warnings: 0
+== dashboard-yaml-lint (cwd = staging, all staged files)
+=== Dashboard YAML Lint (6 files) ===
+
+SUMMARY: 6/6 files fully valid
+  Errors:   0
+  Warnings: 0

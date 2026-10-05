@@ -1,0 +1,19 @@
+total_reward_eq : ∀ (q : ℕ → FinDist ?m.1) (x : ℕ → ?m.1) (n : ℕ),
+  totalProgress (codeLen q x) n = ∑ t ∈ range n, infoContent (q t) (x t) - codeLen q x n n
+stepReward_eq_crossEntropy_drop : ∀ (q : ℕ → FinDist ?m.1) (x : ℕ → ?m.1) (t : ℕ),
+  stepReward (codeLen q x) t =
+    (↑t + 1) * (crossEntropy (empirical x (t + 1) ⋯) (q t) - crossEntropy (empirical x (t + 1) ⋯) (q (t + 1)))
+stepReward_genuine_ml : ∀ (q : ℕ → FinDist ?m.1) (x : ℕ → ?m.1) (t : ℕ) (ht : 0 < t),
+  (∀ (s : ℕ) (hs : 0 < s), q s = empirical x s hs) →
+    (∃ j < t, x j = x t) →
+      stepReward (codeLen q x) t = (↑t + 1) * klDivD (empirical x (t + 1) ⋯) (empirical x t ht) ∧
+        0 ≤ stepReward (codeLen q x) t
+stepReward_eq_sum_counts : ∀ (q : ℕ → FinDist ?m.1) (x : ℕ → ?m.1) (t : ℕ),
+  stepReward (codeLen q x) t = ∑ a, ↑(symCount x (t + 1) a) * (infoContent (q t) a - infoContent (q (t + 1)) a)
+dark_real_total_bracket : ∀ (n : ℕ),
+  log (↑n + 1) - 1 ≤ totalProgress darkCode n ∧ totalProgress darkCode n ≤ log (↑n + 1)
+dark_integer_bits_zero : ∀ (t : ℕ), 3 ≤ t → stepReward (fun s u => ↑⌈darkCode s u / log 2⌉₊) t = 0
+-- Found 0 errors in 63 declarations (plus 42 automatically generated ones) in PhysProof.InformationTheory.PrequentialProgress with 19 linters
+
+
+-- All linting checks passed!

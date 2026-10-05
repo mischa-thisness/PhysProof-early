@@ -1,0 +1,293 @@
+--- /home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/m5_prequential_progress_as_implemented.lean	2026-10-05 11:07:47.617355693 -0600
++++ /home/mischa/projects/PhysProof/META/schmidhuber-scope-2026-10-04/staging/PhysProof/Foundations/InformationTheory/PrequentialProgress.lean	2026-10-05 11:21:27.790538130 -0600
+@@ -7,8 +7,8 @@
+ blockedBy: compression_progress, bayes_mixture, info_joint_distribution, cross_entropy_kl, shannon_entropy
+ witness_level: intended
+ domain: information_theory
+-desc: Compression-progress reward for a learner that codes its own growing history symbol by symbol. ONE definition set — symCount, empirical (the type of a history), codeLen (code length of the first t symbols under the model held at step s) — with the reward and the total taken from CompressionProgress (stepReward (codeLen q x), totalProgress); total_reward_eq (online code length minus final-model code length) is derived from its two-index identity. (1) METHOD OF TYPES: codeLen_eq_mul_crossEntropy and stepReward_eq_crossEntropy_drop (the reward is t + 1 times a cross-entropy drop, no hypothesis); the KL form only under absolute continuity. (2) MAXIMUM LIKELIHOOD: stepReward_genuine_ml — at a step whose newest symbol was seen before, the reward of the empirical-law learner is (t + 1) · KL(new estimate ‖ old estimate); controls show it fails at a first-seen symbol and for the Laplace learner, and that the reward is signed. (3) REGRET: under absolute continuity the total is at most the regret against the best static code, with equality iff the final model is the empirical law. (4) COUNTS: the reward is a |α|-term sum over symbol counts. (5) THE DARK ROOM AS A TABLE OF CONVENTIONS for the Laplace learner on the all-zeros stream, its code derived from codeLen: real-valued uncharged lengths pay between (t+1)/(t+2)^2 and 1/(t+3) per step, total in [log(n+1) - 1, log(n+1)]; whole bits pay exactly 0 from step 3; charging the learner's counter makes the net negative at every step, total in [-1, 0]. The joke count law is well-foundedness of ℕ. Textbook throughout; no correction of the paper.
+-relevance: Schmidhuber's 2009 paper pays a curious agent the "number of saved bits" (S2) and leaves open how to compute progress "without frequent expensive compressor performance evaluations on the entire history" (S6). For per-symbol codes this module gives the exact answer (counts suffice), relates the long version's eq. (5) reward to the 1995 Kullback-Leibler reward for the one learner where they are related, and replaces the scoping pass's "the dark room pays at every step" with a statement about conventions under which the paper's sentence that the dark room is boring holds. A later module imports symCount, empirical and codeLen.
++desc: Compression-progress reward for a learner that codes its own growing history symbol by symbol. ONE definition set — symCount, empirical (the type of a history), codeLen (code length of the first t symbols under the model held at step s) — with the reward and the total taken from CompressionProgress (stepReward (codeLen q x), totalProgress); total_reward_eq (online code length minus final-model code length) is derived from its two-index identity. (1) METHOD OF TYPES: codeLen_eq_mul_crossEntropy and stepReward_eq_crossEntropy_drop (the reward is t + 1 times a cross-entropy drop, no hypothesis); the KL form only under absolute continuity. (2) MAXIMUM LIKELIHOOD: stepReward_genuine_ml — at a step whose newest symbol was seen before, the reward of the empirical-law learner is (t + 1) · KL(new estimate ‖ old estimate); controls show it fails at a first-seen symbol and for the Laplace learner, and that the reward is signed. (3) REGRET: under absolute continuity the total is at most the regret against the best static code, with equality iff the final model is the empirical law. (4) COUNTS: the reward is a |α|-term sum over symbol counts. (5) THE DARK ROOM AS A TABLE OF CONVENTIONS for the Laplace learner on the all-zeros stream, its code derived from codeLen: real-valued uncharged lengths pay between (t+1)/(t+2)^2 and 1/(t+3) per step, total in [log(n+1) - 1, log(n+1)]; whole bits pay exactly 0 at every t ≥ 3 (the rewards of step 4 on); charging the learner's counter makes the net negative at every step, total in [-1, 0]. The joke count law is well-foundedness of ℕ. Textbook throughout; no correction of the paper.
++relevance: Schmidhuber's 2009 paper pays a curious agent the "number of saved bits" (S2) and leaves open how to compute progress "without frequent expensive compressor performance evaluations on the entire history" (S6). For per-symbol codes this module gives the exact answer (counts suffice), relates the long version's eq. (5) reward to the 1995 Kullback-Leibler reward at steps whose new model is the empirical law (for the maximum-likelihood plug-in, every repeat-symbol step) and shows the relation fails for the Laplace learner, and replaces the scoping pass's "the dark room pays at every step" with a statement about conventions under which the paper's sentence that the dark room is boring holds. A later module imports symCount, empirical and codeLen.
+ diffRationale: Easy. The method of types is a fiberwise regrouping (Finset.card_eq_sum_card_fiberwise, Finset.sum_fiberwise_of_maps_to); the total is the CompressionProgress identity; the KL and regret forms are the in-tree Gibbs lemmas extended to absolute continuity (klDivD_nonneg_of_absolutelyContinuous, Bayes.klDivD_eq_zero_iff_of_ac); the dark-room bounds are log x ≤ x - 1 and 1 - 1/x ≤ log x; the whole-bit statement uses the nine-digit bounds on log 2. Zero sorrys, zero axioms, every theorem assert_pure_kernel-guarded.
+ ref: Schmidhuber, "Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes", Journal of the Society of Instrument and Control Engineers 48(1):21-32 (2009), S2, S3.5, S3.13, S4.3, S5, S6; Schmidhuber, "Driven by Compression Progress", arXiv:0812.4360 v2, Appendix A.5 eq. (5); Storck, Hochreiter, Schmidhuber, "Reinforcement Driven Information Acquisition in Nondeterministic Environments", Proc. ICANN'95, vol. 2, pages 159-164. EC2 & CIE, Paris, 1995
+ url: https://doi.org/10.11499/sicejl.48.21
+@@ -69,12 +69,15 @@
+ infinite and the tree's arithmetic gives a junk value. For the Laplace learner
+ it fails (`laplace_reward_ne_history_times_kl_new_old`). And the saved-bits
+ reward is signed while a divergence is not
+-(`reward_negative_while_models_differ`). So "the two measures differ by the
+-history length" holds for the maximum-likelihood plug-in at repeat-symbol steps
+-and nowhere else in this file. `per_symbol_gain_and_history_saving_disagree`
+-is a hand-built witness that per-symbol log-probability gain and whole-history
+-saving can rank two steps in opposite orders; in the paper's own currency (bits
+-saved on the history) the later step really does save more.
++(`reward_negative_while_models_differ`). So in this file "the two measures
++differ by the history length" is proved only at a step whose new model is the
++empirical law of the history and whose old model rules out none of its symbols
++(`stepReward_eq_mul_kl_of_new_model_empirical`); for the maximum-likelihood
++plug-in that covers every repeat-symbol step (`stepReward_genuine_ml`).
++`per_symbol_gain_and_history_saving_disagree` is a hand-built witness that
++per-symbol log-probability gain and whole-history saving can rank two steps in
++opposite orders; in the paper's own currency (bits saved on the history) the
++later step really does save more.
+ 
+ REGRET. `total_reward_le_static_regret_of_ac` and
+ `total_reward_eq_static_regret_iff_of_ac`: if the final model rules out no
+@@ -108,10 +111,11 @@
+       and the total is `log(n+1) - n log((n+2)/(n+1))`, in
+       `[log(n+1) - 1, log(n+1)]` (`dark_real_total`,
+       `dark_real_total_bracket`): a harmonic rate;
+-  (ii) whole bits: both code lengths are 2 bits from step 3 on, so the reward
+-      is exactly 0 for every `t ≥ 3` (`dark_integer_bits_eq_two`,
++  (ii) whole bits: for every `t ≥ 3` the length-`(t+1)` history costs 2 bits
++      under both the old and the new model, so the reward is exactly 0 for
++      every `t ≥ 3`, i.e. from step 4 on (`dark_integer_bits_eq_two`,
+       `dark_integer_bits_zero`); in the paper's unit the sentence holds for
+-      this learner;
++      this learner from step 4 on;
+   (iii) two-part code, the learner's counter charged `log(s+1)` nats: the net
+       reward is negative at every step and the lifetime net lies in `[-1, 0]`
+       (`dark_two_part_net_neg`, `dark_two_part_total`); the upper bound
+@@ -137,17 +141,19 @@
+ universal-coding literature, not consulted at source); the dark-room table is
+ arithmetic on one learner. (2) No correction of the paper: the paper never says
+ its two measures are interchangeable, and its dark-room sentence holds in whole
+-bits for the learner used here. (3) One model class: memoryless per-symbol
+-codes, where only symbol counts matter; nothing about sequence prediction,
+-programs, Kolmogorov complexity, actions, control or expectations. (4) One
+-learner on one stream for the dark room; `log(s+1)` in column (iii) is not
+-itself a prefix-code length for the natural numbers, and the whole-bit rewards
+-for `t < 3` are not stated. (5) `lateLearner` and `awayLearner` are hand-built
+-tables, not learning rules. (6) Natural logarithms throughout except where a
+-statement divides by `log 2`; the tree's `klDivD` and `infoContent` use
+-`log 0 = 0`, and every identity that would be false under that junk value
+-carries an absolute-continuity or repeat-symbol hypothesis, with a control
+-showing the hypothesis is needed.
++bits for the learner used here from step 4 on. (3) One model class: memoryless
++per-symbol codes, where only symbol counts matter; nothing about sequence
++prediction, programs, Kolmogorov complexity, actions, control or expectations.
++(4) One learner on one stream for the dark room; `log(s+1)` in column (iii) is
++not itself a prefix-code length for the natural numbers; "whole bits" rounds
++the whole history's code length up, not each symbol's; and of the whole-bit
++rewards for `t < 3` only the one at `t = 1` (one bit, an inline example) is
++stated. (5) `lateLearner` and `awayLearner` are hand-built tables, not learning
++rules. (6) Natural logarithms throughout except where a statement divides by
++`log 2`; the tree's `klDivD` and `infoContent` use `log 0 = 0`, and every
++identity that would be false under that junk value carries an
++absolute-continuity or repeat-symbol hypothesis, with a control showing the
++hypothesis is needed.
+ -/
+ 
+ /- PLAIN
+@@ -159,13 +165,13 @@
+ "dark". Her rule "dark again, with odds (days+1) in (days+2)" keeps getting
+ surer and never certain. Count the diary in fractions of a page and she earns
+ a sliver every night, slivers that shrink like one over the number of days.
+-Count it in whole pages and from the third night the diary is two pages under
++Count it in whole pages and from the fourth night the diary is two pages under
+ the old rule and two under the new, so she earns nothing. Make her pay for the
+ chalk tally on the wall that her rule depends on and every night is a small
+ loss. The cellar is "boring" or "faintly rewarding" depending on the
+ accountant's rules, not on the cellar.
+ confidence: 70
+-breaks: real code lengths here are in nats and the "pages" are bits rounded up, so the 2-page figure is specific to this rule from day 3 on; the tally-on-the-wall charge log(days+1) is not a genuine prefix code; the forecaster codes every day independently, so the order of the days never matters, which is not true of real forecasting.
++breaks: real code lengths here are in nats and the "pages" are bits rounded up, so the 2-page figure is specific to this rule from day 4 on; the tally-on-the-wall charge log(days+1) is not a genuine prefix code; the forecaster codes every day independently, so the order of the days never matters, which is not true of real forecasting.
+ <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+   <line x1="8" y1="8" x2="8" y2="72" stroke="var(--text3)"/>
+   <line x1="8" y1="40" x2="76" y2="40" stroke="var(--text3)"/>
+@@ -294,7 +300,12 @@
+     `C := codeLen q x`, `C s t` is the table that `CompressionProgress` calls
+     "the code length of the length-`t` history under the compressor held at
+     step `s`", so `stepReward (codeLen q x) t` is the long version's eq. (5)
+-    for this code. -/
++    for this code. If `q s` gives a symbol of the history probability zero,
++    the tree's `infoContent` prices it at `-log 0 = 0` nats, so the value is
++    then a junk value (the honest code length is infinite); every identity
++    below that the junk value would falsify carries a support hypothesis or
++    concerns a learner of full support, and the controls of Part 5 use the
++    junk value on purpose. -/
+ noncomputable def codeLen (q : ℕ → FinDist α) (x : ℕ → α) (s t : ℕ) : ℝ :=
+   ∑ i ∈ range t, infoContent (q s) (x i)
+ 
+@@ -431,11 +442,12 @@
+ 
+ /-- **The maximum-likelihood plug-in at a repeat-symbol step (content).** For
+     the learner whose model at every step `s ≥ 1` is the empirical law of the
+-    first `s` symbols, at a step `t ≥ 1` whose newest symbol `x t` already
+-    occurred before, the eq.-(5) reward is `(t + 1) · KL(new model ‖ old
+-    model)`, the Kullback-Leibler divergence between successive
+-    maximum-likelihood estimates, scaled by the history length. At a step
+-    whose newest symbol is seen for the first time the identity fails
++    first `s` symbols, and every `t ≥ 1` such that the newest symbol `x t` of
++    the length-`(t+1)` history already occurs among the first `t`, the
++    eq.-(5) reward of step `t + 1` is `(t + 1) · KL(new model ‖ old model)`,
++    the Kullback-Leibler divergence between successive maximum-likelihood
++    estimates, scaled by the history length. At a step whose newest symbol
++    is seen for the first time the identity fails
+     (`genuine_ml_identity_fails_at_first_seen_symbol`); there the true
+     divergence is infinite and the tree's `log 0 = 0` arithmetic gives a finite
+     junk value. -/
+@@ -568,8 +580,9 @@
+     `stepReward_depends_only_on_counts` is not trivially sufficient. The two
+     histories are the constant streams `0, 0, …` and `1, 1, …` by design; the
+     degenerate-witness detector's constant-lambda check flags `fun _ => 1`
+-    here, but a constant stream is ordinary data and the conclusion (two
+-    rewards differ) is not satisfied by any degenerate choice. -/
++    here, but a constant stream is ordinary data, and a degenerate choice
++    cannot meet the conclusion (a learner that never changes earns `0` on
++    every history). -/
+ theorem stepReward_counts_matter :
+     ∃ (q : ℕ → FinDist (Fin 2)) (x x' : ℕ → Fin 2),
+       stepReward (codeLen q x) 0 ≠ stepReward (codeLen q x') 0 := by
+@@ -752,16 +765,18 @@
+   else biasCoin (1 / 4) (by norm_num) (by norm_num)
+ 
+ /-- **The eq.-(5) reward is signed (hand-built witness, thin).** A learner
+-    whose model changes, so that any divergence between its successive models
+-    is positive, can earn a strictly negative reward when it moves away from
+-    the data. A Kullback-Leibler reward between successive models is never
+-    negative, so the two rewards are not proportional in general. -/
++    whose model changes, with a strictly positive Kullback-Leibler divergence
++    `KL(new model ‖ old model)` (both models have full support, so the tree's
++    `klDivD` is the honest divergence here), earns a strictly negative reward
++    when it moves away from the data. A divergence between successive models
++    of full support is never negative (`klDivD_nonneg_of_absolutelyContinuous`),
++    so the two rewards are not related by a positive factor in general. -/
+ theorem reward_negative_while_models_differ :
+     stepReward (codeLen awayLearner (fun _ => (0 : Fin 2))) 0 < 0 ∧
+-      awayLearner 1 ≠ awayLearner 0 := by
++      awayLearner 1 ≠ awayLearner 0 ∧ 0 < klDivD (awayLearner 1) (awayLearner 0) := by
+   have e0 : (awayLearner 0).prob 0 = 1 / 2 := by simp [awayLearner, biasCoin]
+   have e1 : (awayLearner (0 + 1)).prob 0 = 1 / 4 := by simp [awayLearner, biasCoin]
+-  refine ⟨?_, ?_⟩
++  refine ⟨?_, ?_, ?_⟩
+   · rw [stepReward_const_data, e1, e0]
+     have : Real.log ((1 : ℝ) / 4) < Real.log (1 / 2) :=
+       Real.log_lt_log (by norm_num) (by norm_num)
+@@ -772,6 +787,19 @@
+     rw [e0] at this
+     have e1' : (awayLearner 1).prob 0 = 1 / 4 := by simpa using e1
+     rw [e1'] at this; norm_num at this
++  · have f0 : (awayLearner 0).prob 1 = 1 / 2 := by simp [awayLearner, biasCoin]; norm_num
++    have e1' : (awayLearner 1).prob 0 = 1 / 4 := by simp [awayLearner, biasCoin]
++    have f1 : (awayLearner 1).prob 1 = 3 / 4 := by simp [awayLearner, biasCoin]; norm_num
++    unfold klDivD
++    rw [Fin.sum_univ_two, e0, f0, e1', f1]
++    have h1 : Real.log ((1 / 4 : ℝ) / (1 / 2)) = - Real.log 2 := by
++      rw [← Real.log_inv]; norm_num
++    have h2 : Real.log ((3 / 4 : ℝ) / (1 / 2)) = Real.log (3 / 2) := by norm_num
++    have h3 : Real.log 2 < 3 * Real.log (3 / 2) := by
++      have : (3 : ℝ) * Real.log (3 / 2) = Real.log ((3 / 2) ^ 3) := by
++        rw [Real.log_pow]; norm_num
++      rw [this]; exact Real.log_lt_log (by norm_num) (by norm_num)
++    rw [h1, h2]; linarith
+ 
+ /-! ## Part 6 — the Laplace learner and the dark room: three conventions -/
+ 
+@@ -912,9 +940,9 @@
+   linarith
+ 
+ /-- **Real-valued, uncharged: lower rate (content, modest).** The real-valued
+-    reward of step `t + 1` is at least `(t + 1) / (t + 2)²` nats, so the
+-    `1 / (t + 3)` rate of `dark_real_reward_le` is attained up to second
+-    order. -/
++    reward of step `t + 1` is at least `(t + 1) / (t + 2)²` nats, which is
++    `1 - 1 / (t + 2)²` times the upper bound `1 / (t + 3)` of
++    `dark_real_reward_le`. -/
+ theorem dark_real_reward_ge (t : ℕ) : ((t : ℝ) + 1) / ((t : ℝ) + 2) ^ 2 ≤ stepReward darkCode t := by
+   rw [dark_stepReward_eq]
+   have ht : (0 : ℝ) ≤ t := Nat.cast_nonneg t
+@@ -989,10 +1017,10 @@
+ 
+ /-! ### Convention (ii): whole bits -/
+ 
+-/-- **Whole bits: both code lengths are two bits from step 3 on (thin).** For
+-    `t ≥ 3` the dark history of length `t + 1` costs, rounded up to whole
+-    bits, exactly 2 bits under the old Laplace model and 2 bits under the new
+-    one. -/
++/-- **Whole bits: both code lengths are two bits for every `t ≥ 3` (thin).**
++    For `t ≥ 3` the dark history of length `t + 1` costs, with its whole code
++    length rounded up to whole bits, exactly 2 bits under the old Laplace model
++    (of step `t`) and 2 bits under the new one (of step `t + 1`). -/
+ theorem dark_integer_bits_eq_two (t : ℕ) (ht : 3 ≤ t) :
+     ⌈darkCode t (t + 1) / Real.log 2⌉₊ = 2 ∧ ⌈darkCode (t + 1) (t + 1) / Real.log 2⌉₊ = 2 := by
+   have hl2 : (0 : ℝ) < Real.log 2 := Real.log_pos (by norm_num)
+@@ -1046,11 +1074,13 @@
+     · rw [div_le_iff₀ hl2]; push_cast; linarith
+   exact ⟨key _ (lt_of_lt_of_le hlo hnew_le) (by linarith), key _ hlo (by linarith)⟩
+ 
+-/-- **Whole bits: the dark-room reward is exactly zero from step 3 on
++/-- **Whole bits: the dark-room reward is exactly zero for every `t ≥ 3`
+     (thin).** With code lengths rounded up to whole bits, the eq.-(5) reward
+-    of the same Laplace learner on the same stream is `0` at every `t ≥ 3`. In
+-    this convention the paper's sentence that the dark room "does not allow for
+-    further compression progress" holds for this learner from step 3 on. -/
++    of step `t + 1` of the same Laplace learner on the same stream is `0` at
++    every `t ≥ 3`, i.e. from step 4 on (the threshold is not idle: the
++    whole-bit reward at `t = 1` is one bit). In this convention the paper's
++    sentence that the dark room "does not allow for further compression
++    progress" holds for this learner from step 4 on. -/
+ theorem dark_integer_bits_zero (t : ℕ) (ht : 3 ≤ t) :
+     stepReward (fun s u => (⌈darkCode s u / Real.log 2⌉₊ : ℤ)) t = 0 := by
+   obtain ⟨h1, h2⟩ := dark_integer_bits_eq_two t ht
+@@ -1182,7 +1212,8 @@
+ /-- **A whole-bit joke stops being funny (thin: well-foundedness of `ℕ`).** A
+     natural-number code length that never increases is eventually constant.
+     Here "the joke is known" means "past the last strict descent"; the content
+-    is that a non-increasing sequence of natural numbers stabilises. -/
++    is that a non-increasing sequence of natural numbers stabilises, which is
++    also Mathlib's `WellFoundedGT.monotone_chain_condition` read on `ℕᵒᵈ`. -/
+ theorem nat_code_eventually_constant (L : ℕ → ℕ) (hL : Antitone L) :
+     ∃ T, ∀ t, T ≤ t → L (t + 1) = L t := by
+   obtain ⟨T, hT⟩ := Nat.sInf_mem (Set.range_nonempty L)
+@@ -1266,10 +1297,49 @@
+ example : 1 / 4 ≤ stepReward darkCode 0 ∧ stepReward darkCode 0 ≤ 1 / 3 :=
+   ⟨le_trans (by norm_num) (dark_real_reward_ge 0), le_trans (dark_real_reward_le 0) (by norm_num)⟩
+ 
+-/-- Whole-bit convention at step 3: the dark-room reward is zero. -/
++/-- Whole-bit convention at `t = 3` (the reward of step 4): the dark-room
++    reward is zero. -/
+ example : stepReward (fun s u => (⌈darkCode s u / Real.log 2⌉₊ : ℤ)) 3 = 0 :=
+   dark_integer_bits_zero 3 le_rfl
+ 
++/-- Whole-bit convention at `t = 1` (the reward of step 2): the reward is one
++    bit, so the whole-bit table is not identically zero and the threshold
++    `t ≥ 3` of `dark_integer_bits_zero` is not idle. The old model codes the
++    two zeros in `2 log (3/2) / log 2 ≈ 1.17` bits (2 whole bits), the new one
++    in `2 log (4/3) / log 2 ≈ 0.83` bits (1 whole bit). -/
++example : stepReward (fun s u => (⌈darkCode s u / Real.log 2⌉₊ : ℤ)) 1 = 1 := by
++  have hl2 : 0 < Real.log 2 := Real.log_pos (by norm_num)
++  have l1 : lapLoss 1 = Real.log (3 / 2) := by unfold lapLoss; norm_num
++  have l2 : lapLoss (1 + 1) = Real.log (4 / 3) := by unfold lapLoss; norm_num
++  have two : Real.log ((2 : ℝ) ^ 2) = 2 * Real.log 2 := by rw [Real.log_pow]; norm_num
++  have a : ⌈darkCode 1 (1 + 1) / Real.log 2⌉₊ = 2 := by
++    rw [darkCode_eq, l1, Nat.ceil_eq_iff (by norm_num)]
++    have e : ((1 + 1 : ℕ) : ℝ) * Real.log (3 / 2) = Real.log ((3 / 2) ^ 2) := by
++      rw [Real.log_pow]
++    have hx1 : Real.log 2 < Real.log ((3 / 2 : ℝ) ^ 2) :=
++      Real.log_lt_log (by norm_num) (by norm_num)
++    have hx2 : Real.log ((3 / 2 : ℝ) ^ 2) ≤ 2 * Real.log 2 := by
++      rw [← two]; exact Real.log_le_log (by norm_num) (by norm_num)
++    rw [e]
++    constructor
++    · rw [lt_div_iff₀ hl2]; push_cast; linarith
++    · rw [div_le_iff₀ hl2]; push_cast; linarith
++  have b : ⌈darkCode (1 + 1) (1 + 1) / Real.log 2⌉₊ = 1 := by
++    rw [darkCode_eq, l2, Nat.ceil_eq_iff (by norm_num)]
++    have e : ((1 + 1 : ℕ) : ℝ) * Real.log (4 / 3) = Real.log ((4 / 3) ^ 2) := by
++      rw [Real.log_pow]
++    have hx1 : 0 < Real.log ((4 / 3 : ℝ) ^ 2) := Real.log_pos (by norm_num)
++    have hx2 : Real.log ((4 / 3 : ℝ) ^ 2) ≤ Real.log 2 :=
++      Real.log_le_log (by norm_num) (by norm_num)
++    rw [e]
++    constructor
++    · rw [lt_div_iff₀ hl2]; push_cast; linarith
++    · rw [div_le_iff₀ hl2]; push_cast; linarith
++  unfold stepReward
++  beta_reduce
++  rw [a, b]
++  norm_num
++
+ /-- Two-part convention over three steps: the net lifetime reward lies in
+     `[-1, 0]`. -/
+ example : -1 ≤ totalProgress darkTwoPartCode 3 ∧ totalProgress darkTwoPartCode 3 ≤ 0 :=

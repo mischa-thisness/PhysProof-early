@@ -1,0 +1,206 @@
+expected_infoGain_sub_predictiveInfo : ∀ (w : FinDist ?m.3) (K₁ : ?m.3 → FinDist ?m.1) (K₂ : ?m.3 → FinDist ?m.2),
+  mutualInfo (mixJoint w K₁) - mutualInfo (predJoint w K₁ K₂) = ∑ x', evidence w K₂ x' * condInfoGain w K₁ K₂ x'
+predictiveInfo_le_expected_infoGain : ∀ (w : FinDist ?m.3) (K₁ : ?m.3 → FinDist ?m.1) (K₂ : ?m.3 → FinDist ?m.2),
+  mutualInfo (predJoint w K₁ K₂) ≤ mutualInfo (mixJoint w K₁)
+expected_logLoss_saving_bounds : ∀ (w : FinDist ?m.3) (K₁ : ?m.3 → FinDist ?m.1) (K₂ : ?m.3 → FinDist ?m.2),
+  0 ≤ ∑ p, (predJoint w K₁ K₂).prob p * (-log (evidence w K₂ p.2) - -log (predAfter w K₁ K₂ p.1 p.2)) ∧
+    ∑ p, (predJoint w K₁ K₂).prob p * (-log (evidence w K₂ p.2) - -log (predAfter w K₁ K₂ p.1 p.2)) ≤
+      mutualInfo (mixJoint w K₁)
+saving_negative_under_truth : ∑ p,
+    (fairOrConstK 0).prob p.1 * (fairOrConstK 0).prob p.2 *
+      (-log (evidence (uniformDist (Fin 3)) fairOrConstK p.2) -
+        -log (predAfter (uniformDist (Fin 3)) fairOrConstK fairOrConstK p.1 p.2)) <
+  0
+expected_klPostTo_split : ∀ (w v : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1),
+  (∀ (θ : ?m.2), v.prob θ = 0 → w.prob θ = 0) →
+    ∑ x, evidence w K x * klPostTo w v K x = ∑ x, evidence w K x * klPostTo w w K x + klDivD w v
+split_fails_without_ac : ∑ x,
+    evidence (uniformDist (Fin 2)) (fun θ => dirac θ) x *
+      klPostTo (uniformDist (Fin 2)) (dirac 0) (fun θ => dirac θ) x ≠
+  ∑ x,
+      evidence (uniformDist (Fin 2)) (fun θ => dirac θ) x *
+        klPostTo (uniformDist (Fin 2)) (uniformDist (Fin 2)) (fun θ => dirac θ) x +
+    klDivD (uniformDist (Fin 2)) (dirac 0)
+totalGain_le_prior_entropy : ∀ (K : List ?m.1 → ?m.2 → FinDist ?m.1) (n : ℕ) (hist : List ?m.1) (w : FinDist ?m.2),
+  0 ≤ totalGain K n hist w ∧ totalGain K n hist w = netGain K w n hist w ∧ totalGain K n hist w ≤ H w
+predictionGain_eq_infoGain_add_kl : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1) (x : ?m.1) (h : 0 < evidence w K x),
+  predictionGain w K x h = infoGain w K x h + klDivD (bayesUpdate w K x h) (bayesUpdate (bayesUpdate w K x h) K x ⋯)
+reward_ladder : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1) (x : ?m.1) (h : 0 < evidence w K x),
+  0 ≤ infoGain w K x h ∧
+    infoGain w K x h ≤ predictionGain w K x h ∧ predictionGain w K x h ≤ infoContent (mixJoint w K).fst x
+known_joke_not_funny : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1) (x : ?m.1) (h : 0 < evidence w K x),
+  (∀ (θ : ?m.2), (K θ).prob x = 0 ∨ (K θ).prob x = 1) →
+    evidence w K x < 1 →
+      0 < infoGain w K x h ∧ infoGain w K x h = -log (evidence w K x) ∧ infoGain (bayesUpdate w K x h) K x ⋯ = 0
+'PhysProof.InformationTheory.CuriosityRewards.bayesUpdate_ac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.certain_observation_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.condInfoGain_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.dirac_ev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.expected_infoGain_sub_predictiveInfo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.expected_klPostTo_split' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.expected_logLoss_saving_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.expected_surprisal_and_expected_infoGain_rank_oppositely' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.fairOrConst_ev' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.fairOrConst_ev_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.fairOrConst_predAfter' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.fst_mixJoint_const' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.fst_predJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.fst_predJoint_prob' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.H_skewCoin_lt_log_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.H_skewCoin_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.infoContent_eq_infoGain_add_posterior_infoContent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.infoContent_sub_predictionGain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.infoGain_eq_infoContent_of_deterministic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.infoGain_le_predictionGain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.infoGain_path_not_additive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.infoGain_predictionGain_zero_of_const_on_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.klDivD_le_crossEntropy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.klPostTo_self_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.klPostTo_self_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.known_joke_not_funny' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.known_joke_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.leanZero_ne_uniform' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.mul_eq_zero_of_not_evidence_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.negMulLog_pos_of_pos_of_lt_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.netGain_eq_totalGain_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.netGain_le_crossEntropy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.predictionGain_eq_infoGain_add_kl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.predictiveInfo_chain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.predictiveInfo_chain_strict_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.predictiveInfo_const_future' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.predictiveInfo_eq_expected_logLoss_saving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.predictiveInfo_le_expected_infoGain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.predJoint_eq_mixJoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.retold_deterministic_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.retold_noisy_still_informative' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.retold_posterior_fixed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.reward_ladder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.reward_ladder_strict_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.saving_negative_under_truth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.snd_predJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.snd_predJoint_prob' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.split_fails_without_ac' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.swing_ev0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.swing_ev0_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.swing_ev0_retold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.swing_ev1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.swing_infoGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.swingK_zero_ne_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.swing_post0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.swing_post1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.swing_predictionGain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.totalGain_le_prior_entropy' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.totalGain_nonneg' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.uniformDist_fin_three_prob' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.uniformDist_fin_two_prob' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.zero_gains_with_hypothesis_dependent_likelihood' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.condInfoGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.condPast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.fairOrConstK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.forkK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.klPostTo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.leanZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.netGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.predAfter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.predictionGain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.predJoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.swingK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.InformationTheory.CuriosityRewards.totalGain' depends on axioms: [propext, Classical.choice, Quot.sound]

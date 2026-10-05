@@ -1,0 +1,32 @@
+{
+  "generated": "2026-10-05T17:19:34.290794+00:00",
+  "root": "META/schmidhuber-scope-2026-10-04/staging/_m5_review/gate/PhysProof",
+  "registry": null,
+  "mode_a_findings": [],
+  "mode_b_findings": [
+    {
+      "name": "stepReward_counts_matter",
+      "file": "META/schmidhuber-scope-2026-10-04/staging/_m5_review/gate/PhysProof/Foundations/InformationTheory/PrequentialProgress.lean",
+      "line": 583,
+      "check": "constant-lambda-witness",
+      "severity": "high",
+      "detail": "constant-lambda constructor component `fun _ => 1` closing an \u2203/Nonempty conclusion",
+      "proof_preview": "by   let q : \u2115 \u2192 FinDist (Fin 2) := fun s => if s = 0 then biasCoin (1 / 2) (by norm_num) (by norm_num)       else biasCoin (3 / 4) (by norm"
+    }
+  ],
+  "registry_violations": [],
+  "stats": {
+    "files_scanned": 1,
+    "done_theorems_scanned": 51,
+    "open_sorries_checked": 0,
+    "registry_entries": 0,
+    "registry_missing": true,
+    "sorry_db_loaded": false,
+    "stub_structures": [],
+    "stub_types_resolved": {},
+    "mode_a_count": 0,
+    "mode_b_count": 1,
+    "registry_violation_count": 0,
+    "mode_b_critical": 0
+  }
+}

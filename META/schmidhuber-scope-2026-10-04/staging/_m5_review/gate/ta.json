@@ -1,0 +1,22 @@
+{
+  "total": 1,
+  "by_severity": {
+    "medium": 1
+  },
+  "by_pattern": {
+    "definitional_rfl": 1
+  },
+  "false_done": [],
+  "tracked_vacuous": [],
+  "files_skipped": [],
+  "findings": [
+    {
+      "file": "META/schmidhuber-scope-2026-10-04/staging/_m5_review/gate/PhysProof/Foundations/InformationTheory/PrequentialProgress.lean",
+      "line": 571,
+      "decl_name": "darkStream_apply",
+      "pattern": "definitional_rfl",
+      "detail": "proved by rfl (unfolds definition to itself)",
+      "severity": "medium"
+    }
+  ]
+}
