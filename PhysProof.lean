@@ -584,6 +584,8 @@ import PhysProof.Foundations.InformationTheory.CompressionProgress
 import PhysProof.Foundations.AlgorithmicInfo.KolmogorovUncomputable
 import PhysProof.Foundations.InformationTheory.BayesMixture
 import PhysProof.Foundations.ItFromBit.ShortGapDetector
+import PhysProof.Foundations.InformationTheory.CuriosityRewards
+import PhysProof.Foundations.InformationTheory.PrequentialProgress
 import PhysProof.Interactive.Explore
 
 -- ============================================================
