@@ -763,7 +763,8 @@ the measurable-grade `Represents` (`SpectralTheorem.lean`, deleted s905), whose 
 names `integralUnbounded` and would therefore bake both kernel-refuted PVM
 axioms into every construction site. The clamp route is axiom-free; the
 diagonal witness discharges it via `diagPVM_representsC_diagOpMax`
-(`DiagonalRepresents.lean`), closure = kernel set + Nelson only.
+(`DiagonalRepresents.lean`), closure = kernel set only (kernel set + Nelson at s732,
+through a vestigial `hsa` argument dropped in s771; Nelson itself is a theorem since s918).
 
 **s797 (2026-08-06 audit P0): LEGACY GRADE — no longer the flagship.**
 The `pvm` field is an ALL-SETS `ProjectionValuedMeasure`; by the s733

@@ -287,7 +287,10 @@ lemma natMul_domWitness_not_memℓp :
 `nelson_analytic_vector_ess_self_adjoint_axiom`. That dependency is avoidable:
 the maximal multiplication operator is self-adjoint by the direct Riesz
 computation below, which is why the s807 three-axiom inconsistency drops to
-two once these lemmas are in place.
+two once these lemmas are in place. (s918: `nelson_analytic_vector_ess_self_adjoint_axiom`
+is now a theorem of the same name, AnalyticVector.lean section `NelsonRoute`, so the
+closure route is pure kernel as well; the direct Riesz route below remains the shorter
+proof.)
 
 The whole content is `D(D_max*) ⊆ D(D_max)`, and it is visible one coordinate
 at a time: an adjoint witness `z` for `y` must satisfy `zₖ = λₖ yₖ` — test the

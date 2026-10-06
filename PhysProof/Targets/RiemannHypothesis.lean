@@ -1037,7 +1037,8 @@ theorem connesTraceFormula : ConnesTraceFormulaHolds :=
 -- re-founding on the constructive diagPVM + Represents bridge) on
 -- spectral_theorem_axiom — nor on the two kernel-refuted PVM-integration
 -- axioms (statement-level dependencies of Represents itself; deleted s905
--- and s906 respectively) nor on the Nelson axiom — since s808 the closure is
+-- and s906 respectively) nor on Nelson (an axiom from s422 to s918, a theorem
+-- since) — since s808 the closure is
 -- the kernel set alone. This is
 -- the machine-checked content of the
 -- statement-verification catch: bare BerryKeatingOperator existence
