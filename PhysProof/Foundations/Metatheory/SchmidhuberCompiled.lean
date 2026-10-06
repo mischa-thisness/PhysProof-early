@@ -7,9 +7,9 @@ blocks:
 blockedBy: kolmogorov_uncomputable, compression_progress, bayes_mixture, curiosity_rewards, prequential_progress, bayes_learner_progress, short_gap_detector, source_coding, info_joint_distribution, honest_gaps
 witness_level: intended
 domain: metamathematics
-desc: J. Schmidhuber's 2009 essay "Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes" (J. SICE 48(1):21-32) compiled into a machine-checkable register-sort of fifty checkable claims across ten verdicts — 4 provenInHouse · 1 correctedInHouse · 6 definitionalReading · 16 scopeBoundary · 1 citedTheorem · 0 empiricallyAnchored · 0 selfMeasured · 1 permanentGap · 4 notFormalized · 17 outOfScope (schmidhuber_claims_audit, closed by decide). Every verdict that cites a theorem cites one that LANDED (the seven Schmidhuber modules of session 917, or an older in-tree theorem), and twenty-seven bridge theorems restate those anchors by reuse so the build checks that they exist and say what the row says. The four proved claims each hold for one stated model: no computable procedure finds a program within any fixed number of bits of the least index for Mathlib's Code numbering; a fuel-charged cost in the shape of the long version's eq. (4) is computable while the uncharged limit is not; a full-support predictor yields a prefix code within one bit of its cross entropy; and, on one finite Bayes mixture, error-type and improvement-type rewards rank a noise channel and an informative channel oppositely. The one correction is the sign of beauty, which the author repaired in 2010. Sixteen claims hold inside one model and fail or are unproved outside it. The essay's third thesis — curiosity as a reinforcement learner maximising expected future compression progress — is formalised nowhere (notFormalized). No new sorry: the essay's own admission that curiosity may "kill the cat" points at HonestGaps.is_implies_ought_gap. Nothing here is new mathematics.
+desc: J. Schmidhuber's 2009 essay "Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes" (J. SICE 48(1):21-32) compiled into a machine-checkable register-sort of fifty checkable claims across ten verdicts — 4 provenInHouse · 1 correctedInHouse · 6 definitionalReading · 17 scopeBoundary · 1 citedTheorem · 0 empiricallyAnchored · 0 selfMeasured · 1 permanentGap · 3 notFormalized · 17 outOfScope (schmidhuber_claims_audit, closed by decide; at the s917 publication: 16 scopeBoundary and 4 notFormalized, before C39's reading was proved in s918). Every verdict that cites a theorem cites one that LANDED (the seven Schmidhuber modules of session 917, or an older in-tree theorem), and twenty-eight bridge theorems (twenty-seven at s917) restate those anchors by reuse so the build checks that they exist and say what the row says. The four proved claims each hold for one stated model: no computable procedure finds a program within any fixed number of bits of the least index for Mathlib's Code numbering; a fuel-charged cost in the shape of the long version's eq. (4) is computable while the uncharged limit is not; a full-support predictor yields a prefix code within one bit of its cross entropy; and, on one finite Bayes mixture, error-type and improvement-type rewards rank a noise channel and an informative channel oppositely. The one correction is the sign of beauty, which the author repaired in 2010. Sixteen claims hold inside one model and fail or are unproved outside it. The essay's third thesis — curiosity as a reinforcement learner maximising expected future compression progress — is formalised nowhere (notFormalized). No new sorry: the essay's own admission that curiosity may "kill the cat" points at HonestGaps.is_implies_ought_gap. Nothing here is new mathematics.
 relevance: The owner asked how Schmidhuber's 2009 essay enters this library and which new proofs it yields. The scoping pass (META/schmidhuber-scope-2026-10-04/) verified sixteen candidates, landed seven modules, and found that most headline readings did not survive their skeptics. This register is the honest bookkeeping of that outcome: every checkable sentence of the essay gets a verdict, every verdict that leans on a theorem names one that is in the tree today, and rows whose only support was a scoping probe that did not land (curiosity budget, observer ranking, the self-symbol, the Mercury bit ledger, self-measurement, designer files) are re-graded to what the tree supports.
-diffRationale: inductive SchmidhuberClaim (50) + SchmidhuberVerdict (10) + total classifier + 50 rfl-exhibits + 27 proved-by-reuse bridge theorems (KolmogorovUncomputable, CompressionProgress, BayesMixture, CuriosityRewards, PrequentialProgress, BayesLearnerProgress, SourceCoding, JointDistribution) + the audit by decide + a lockstep check that every claim graded provenInHouse, correctedInHouse, definitionalReading or scopeBoundary is in the hand-kept list of bridged claims. The classifier is a tautology of construction (disclosed); the weight is in the exhibit docstrings and the bridges. Zero sorrys, zero axioms, no native_decide; every theorem and the classifier are assert_no_sorry and assert_pure_kernel guarded.
+diffRationale: inductive SchmidhuberClaim (50) + SchmidhuberVerdict (10) + total classifier + 50 rfl-exhibits + 28 proved-by-reuse bridge theorems (27 at s917) (KolmogorovUncomputable, CompressionProgress, BayesMixture, CuriosityRewards, PrequentialProgress, BayesLearnerProgress, SourceCoding, JointDistribution) + the audit by decide + a lockstep check that every claim graded provenInHouse, correctedInHouse, definitionalReading or scopeBoundary is in the hand-kept list of bridged claims. The classifier is a tautology of construction (disclosed); the weight is in the exhibit docstrings and the bridges. Zero sorrys, zero axioms, no native_decide; every theorem and the classifier are assert_no_sorry and assert_pure_kernel guarded.
 ref: Schmidhuber, "Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes", Journal of the Society of Instrument and Control Engineers 48(1):21-32 (2009), doi:10.11499/sicejl.48.21; Schmidhuber, "Driven by Compression Progress", arXiv:0812.4360 v2 (2009), Appendix A; Schmidhuber, "Formal Theory of Creativity, Fun, and Intrinsic Motivation (1990-2010)", author's preprint; Lindley, Ann. Math. Statist. 27(4), 986-1005 (1956); Bellemare et al., arXiv:1606.01868v2 (2016); Orseau, Lattimore & Hutter (2013), author copy; Storck, Hochreiter & Schmidhuber, Proc. ICANN'95 vol. 2, 159-164 (1995), author copy; Mittal & Gupta, arXiv:2606.11417v1 (2026); Park et al., AJ 153:121 (2017), doi:10.3847/1538-3881/aa5be2 (row 5, as a negative)
 url: https://physproof.thisness.us/learning-curve
 links:
@@ -41,7 +41,7 @@ fifty claims, ten verdicts, one classifier. As in those modules, THE CLASSIFIER
 IS A TAUTOLOGY OF CONSTRUCTION: `classifySchmidhuberClaim` is *defined* to
 return these verdicts, so the fifty `rfl`-exhibits carry no surprise whatever.
 The load-bearing content is (a) the per-claim docstrings, each quoting the
-essay's sentence by section, (b) the twenty-seven bridge theorems whose bodies
+essay's sentence by section, (b) the twenty-eight bridge theorems whose bodies
 are genuine proofs imported by reuse, and (c) the rule that produced the
 verdicts, stated next.
 
@@ -75,8 +75,9 @@ beauty is "proportional to the number of bits", a strict compression gain gives
 positive interestingness only for a negative constant, as the author's 2010
 paper says (`sign_of_beauty`). Six claims hold by the definitions the formal
 reading adopts (the reward IS bits saved; eq. (1) IS a forward difference; the
-S4.3 reward IS a Kullback-Leibler divergence) and are labelled so. Sixteen hold
-inside one model and fail, or are unproved, outside it; for eleven of them
+S4.3 reward IS a Kullback-Leibler divergence) and are labelled so. Seventeen hold
+inside one model and fail, or are unproved, outside it (sixteen at the s917
+publication; row 39 joined in s918); for twelve of them
 both sides are kernel-checked, and for five (rows 10, 18, 32, 35 and 37) the
 outside is prose. The dark room, for example, pays a harmonic rate, nothing, or a loss,
 depending on whether code lengths are real-valued, whole bits, or charged for
@@ -92,10 +93,11 @@ module in this tree has an action, a policy or an expectation over observations
 that actions generate, so the claim that a curious controller selects actions
 "expected to create observations yielding maximal expected future compression
 progress" (S3.6) is `notFormalized` (row 12). So are the reward signal stored inside
-its own history (row 11), the self-symbol of S3.2 (row 19), and the reading of
-S4.2's noise remark as a bounded expected lifetime reward for a learner inside
-its model class (row 39, the open target that `BayesLearnerProgress` names and
-does not state). The essay's own admission that curiosity may "kill the cat"
+its own history (row 11) and the self-symbol of S3.2 (row 19). At the s917
+publication the reading of S4.2's noise remark as a bounded expected lifetime
+reward for a learner inside its model class (row 39) was a fourth; s918 proved
+that reading (`BayesLearnerProgress.expected_total_reward_le_card`), and row 39
+is now `scopeBoundary` (`noise_budget_boundary`). The essay's own admission that curiosity may "kill the cat"
 is the is-to-ought gap and points at the existing permanent sorry
 `HonestGaps.is_implies_ought_gap`; no sorry is filed here.
 
@@ -124,9 +126,9 @@ calculation must already be in the school's filing cabinet. Four sentences get
 a tick, each stapled to a calculation and each tick saying "for this one case".
 One sentence gets a red correction, the one the author himself corrected a year
 later: if beauty rises as the bit count falls, beauty is minus the bit count.
-Six get "true by the way the words were defined". Sixteen get "true in this
+Six get "true by the way the words were defined". Seventeen get "true in this
 case, false or unchecked in that one", with both cases stapled where the
-cabinet has them. Four get "could be checked, has not been", among them the
+cabinet has them. Three get "could be checked, has not been", among them the
 essay's central idea that a curious agent chooses what to look at so as to
 learn as fast as possible. One sentence, the essay's own warning that
 curiosity can kill the cat, is filed with an older admission already in the
@@ -231,15 +233,15 @@ register-sort. Scoping evidence: `META/schmidhuber-scope-2026-10-04/`.
 
 One-line answer: of fifty checkable claims of the essay, four are proved, each
 for one stated model; one printed wording is corrected; six hold by the
-definitions the formal reading adopts; sixteen hold inside one model and fail or
-are unproved outside it; four are not formalised, among them the essay's third
-thesis; one admission points at an existing permanent sorry; seventeen are not
+definitions the formal reading adopts; seventeen hold inside one model and fail or
+are unproved outside it; three are not formalised, among them the essay's third
+thesis (counts as of s918; at the s917 publication sixteen and four); one admission points at an existing permanent sorry; seventeen are not
 adjudicated.
 ## Main definitions  `SchmidhuberClaim`, `SchmidhuberVerdict`,
 `classifySchmidhuberClaim`, `allSchmidhuberClaims`, `bridgedClaims`,
 `schmidhuberPermanentGapPointers`
 ## Main results      `schmidhuber_claims_audit` (the distribution, by `decide`)
-and twenty-seven bridge theorems by reuse, among them
+and twenty-eight bridge theorems by reuse, among them
 `shortest_program_unfindable`, `resource_charged_cost_computable`,
 `predictors_are_codes`, `error_vs_improvement`, `sign_of_beauty`,
 `dark_room_three_conventions`, `known_joke_boundary`,
@@ -301,7 +303,7 @@ pass (claim register of `design/merged.md` section 3 as corrected by
 | 36 | a known joke is not funny | S3.13 | `scopeBoundary` | `known_joke_boundary` | 31 |
 | 37 | unsupervised learning is compression | S3.14 | `scopeBoundary` | `cluster_code_chain_rule`, `whole_vs_parts`, `predictors_are_codes` (outside: prose) | 32 |
 | 38 | reward improvements, not errors | S4.1-S4.2 | `provenInHouse` | `error_vs_improvement` | 33 |
-| 39 | noise did not change the parameters much | S4.2 | `notFormalized` | none (open target named) | U9 |
+| 39 | noise did not change the parameters much | S4.2 | `scopeBoundary` (s918; `notFormalized` at s917) | `noise_budget_boundary` | U9 |
 | 40 | the S4.3 reward is prior-to-posterior relative entropy | S4.3 | `definitionalReading` | `kl_reward_expectation` | 34 |
 | 41 | Baldi and Itti 2005 explains attention | S4.3 | `outOfScope` | none | 35 |
 | 42 | the S4.3 citation records | S4.3, refs 21, 72 | `outOfScope` | none | U10 |
@@ -315,8 +317,9 @@ pass (claim register of `design/merged.md` section 3 as corrected by
 | 50 | interpretive, historical and empirical remarks | various | `outOfScope` | none | U11-U12 |
 
 Distribution: **4 provenInHouse · 1 correctedInHouse · 6 definitionalReading ·
-16 scopeBoundary · 1 citedTheorem · 0 empiricallyAnchored · 0 selfMeasured ·
-1 permanentGap · 4 notFormalized · 17 outOfScope** (`schmidhuber_claims_audit`).
+17 scopeBoundary · 1 citedTheorem · 0 empiricallyAnchored · 0 selfMeasured ·
+1 permanentGap · 3 notFormalized · 17 outOfScope** (`schmidhuber_claims_audit`; at
+the s917 publication 16 scopeBoundary and 4 notFormalized).
 
 ## Reading guide — what "theorem" means here
 
@@ -325,7 +328,7 @@ Distribution: **4 provenInHouse · 1 correctedInHouse · 6 definitionalReading �
 exhibits reduce to `rfl` because each unfolds one step. See **heartbeat 85**
 for the extended reflection on this risk.
 
-The exceptions are the twenty-seven bridge theorems, whose bodies are genuine
+The exceptions are the twenty-eight bridge theorems, whose bodies are genuine
 proofs imported by reuse from the seven Schmidhuber modules and from
 `SourceCoding` and `JointDistribution`: they compile only if the anchor a
 docstring names exists and has the stated shape. Read those, the per-claim
@@ -336,7 +339,7 @@ docstrings, and the one pointer — then decide how much this module is worth.
 The essay's admission that curiosity "may actually be harmful" (row 17) is the
 is-to-ought gap already open in `Metatheory/HonestGaps.lean`; it is recorded by
 pointer (`schmidhuberPermanentGapPointers`), in the `CommonModelCompiled` idiom.
-The four `notFormalized` rows file no sorry either: each names what a statement
+The three `notFormalized` rows file no sorry either: each names what a statement
 would have to say and why none is in the tree.
 -/
 
@@ -522,7 +525,7 @@ inductive SchmidhuberVerdict
 
 /-- The register-sort. TAUTOLOGY OF CONSTRUCTION: this `def` is the audit's
     content-free skeleton; the weight is in the exhibit docstrings and the
-    twenty-seven bridge theorems. -/
+    twenty-eight bridge theorems. -/
 def classifySchmidhuberClaim : SchmidhuberClaim → SchmidhuberVerdict
   | .universeHistoryComputable            => .outOfScope
   | .shortestProgramNotFindable           => .provenInHouse
@@ -562,7 +565,7 @@ def classifySchmidhuberClaim : SchmidhuberClaim → SchmidhuberVerdict
   | .knownJokeNotFunny                    => .scopeBoundary
   | .unsupervisedLearningIsCompression    => .scopeBoundary
   | .improvementNotError                  => .provenInHouse
-  | .noiseLeavesParametersUnchanged       => .notFormalized
+  | .noiseLeavesParametersUnchanged       => .scopeBoundary
   | .klRewardIsInformationGain            => .definitionalReading
   | .ittiBaldiExplainsAttention           => .outOfScope
   | .s4CitationRecords                    => .outOfScope
@@ -1000,6 +1003,24 @@ theorem in_class_budget_at_matching_type {α Θ : Type*} [Fintype α] [Decidable
     (htype : empirical x n hn = k θ) :
     totalProgress (codeLen (bayesLearner w k x hev) x) n ≤ - Real.log (w.prob θ) :=
   bayes_total_reward_le_prior_surprisal_of_empirical_eq w k x hev θ hw hk n hn htype
+
+/-- **Bridge C39 — the expected lifetime budget, inside and outside (s918).**
+    Inside: for the Bayes plug-in learner over a finite class of i.i.d. models, with
+    data drawn i.i.d. from a class member `k θ` of positive prior weight and full
+    support, the EXPECTED summed reward at every horizon `n` is at most
+    `log (1 / w θ) + (A - 1)`. Outside: off class, on the alternating string, the
+    summed reward is unbounded. Thin by reuse, of
+    `BayesLearnerProgress.expected_total_reward_le_card` (s918; textbook, loose, a
+    bound on `E[total_n]` at each fixed `n`) and
+    `BayesLearnerProgress.alt_total_reward_unbounded`. -/
+theorem noise_budget_boundary {α Θ : Type*} [Fintype α] [Fintype Θ]
+    (w : FinDist Θ) (k : Θ → FinDist α) (θ : Θ) (hw : 0 < w.prob θ)
+    (hk : ∀ a, 0 < (k θ).prob a) (a0 : α) (n : ℕ) :
+    iidExp (k θ) n (fun y => totalOn w k θ hw hk a0 y)
+        ≤ - Real.log (w.prob θ) + ((Fintype.card α : ℝ) - 1) ∧
+    (∀ B : ℝ, ∃ m, B < totalProgress (codeLen (bayesLearner (uniformDist (Fin 2)) twoCoins
+      altData alt_seqEvidence_pos) altData) m) :=
+  ⟨expected_total_reward_le_card w k θ hw hk a0 n, alt_total_reward_unbounded⟩
 
 /-! ## The exhibits — one per claim, each a `rfl`, each quoting the essay
 
@@ -1518,20 +1539,26 @@ theorem unsupervisedLearningIsCompression_verdict :
 theorem improvementNotError_verdict :
     classifySchmidhuberClaim .improvementNotError = .provenInHouse := rfl
 
-/-- **C39 — noise did not change the parameters much → not formalised.**
+/-- **C39 — noise did not change the parameters much → scope boundary (s918).**
     S4.2: "For example, although noise was unpredictable and led to wildly varying
     target signals for the predictor, in the long run these signals did not change the
     adaptive predictor parameters much, and the predictor of predictor changes was able
-    to learn this." An empirical report on a 1991 system. Its closest mathematical
-    reading — the expected summed eq.-(5) reward of a learner on an i.i.d. source
-    inside its model class stays below `log (1 / w θ)` plus a term bounded in `n` — is
-    NOT proved; `BayesLearnerProgress` names it as the open target and states nothing.
-    Proved neighbours, not anchors: the expected total S4.3 information gain over any
-    horizon is at most the entropy of the starting belief, in the learner's own
-    expectation (`CuriosityRewards.totalGain_le_prior_entropy`), and the pointwise
-    in-class bound holds at one matching time (`in_class_budget_at_matching_type`). -/
+    to learn this." An empirical report on a 1991 system, which is not adjudicated.
+    Its closest mathematical reading is that the expected summed eq.-(5) reward of a
+    learner on an i.i.d. source inside its model class stays below `log (1 / w θ)`
+    plus a term bounded in `n`. At the s917 publication that reading was the open
+    target `BayesLearnerProgress` named, and this row was `notFormalized`. s918
+    proved it (`BayesLearnerProgress.expected_total_reward_le_card`), so the row is
+    now a scope boundary (bridge `noise_budget_boundary`). Inside the class, in
+    expectation, the summed reward is at most `log (1 / w θ) + (A - 1)` at every
+    horizon. Outside the class it is unbounded along one string. The inside bound is
+    textbook and loose and holds for one stated model: real-valued nats, plug-in
+    learner uncharged, `E[total_n]` at each fixed `n`. Neighbours, not anchors: the
+    S4.3 information gain in the learner's own expectation
+    (`CuriosityRewards.totalGain_le_prior_entropy`) and the pointwise bound at one
+    matching time (`in_class_budget_at_matching_type`). -/
 theorem noiseLeavesParametersUnchanged_verdict :
-    classifySchmidhuberClaim .noiseLeavesParametersUnchanged = .notFormalized := rfl
+    classifySchmidhuberClaim .noiseLeavesParametersUnchanged = .scopeBoundary := rfl
 
 /-- **C40 — the S4.3 reward is prior-to-posterior relative entropy → definitional
     reading.**
@@ -1646,7 +1673,8 @@ theorem rewardStrongestAtFastestImprovement_verdict :
     `in_class_budget_at_matching_type`. Inside: no update, no reward; and the Bayes
     plug-in learner's summed reward is at most `-log w θ` at a time whose empirical law
     is a class member. Outside: off class the summed reward is unbounded along one
-    string. The in-class EXPECTED lifetime budget is not proved (C39). -/
+    string. The in-class EXPECTED lifetime budget, unproved at the s917
+    publication, is proved since s918 (C39, `noise_budget_boundary`). -/
 theorem rewardVanishesAtPerfection_verdict :
     classifySchmidhuberClaim .rewardVanishesAtPerfection = .scopeBoundary := rfl
 
@@ -1734,19 +1762,21 @@ def allSchmidhuberClaims : List SchmidhuberClaim :=
   , .interpretiveAndHistoricalRemarks ]
 
 /-- **The register-sort audit.** 4 provenInHouse · 1 correctedInHouse ·
-    6 definitionalReading · 16 scopeBoundary · 1 citedTheorem ·
-    0 empiricallyAnchored · 0 selfMeasured · 1 permanentGap · 4 notFormalized ·
-    17 outOfScope, closed by `decide` (kernel, no `native_decide`). -/
+    6 definitionalReading · 17 scopeBoundary · 1 citedTheorem ·
+    0 empiricallyAnchored · 0 selfMeasured · 1 permanentGap · 3 notFormalized ·
+    17 outOfScope, closed by `decide` (kernel, no `native_decide`). At the s917
+    publication the counts were 16 scopeBoundary and 4 notFormalized; s918 moved
+    C39 after proving its reading. -/
 theorem schmidhuber_claims_audit :
     (allSchmidhuberClaims.filter (fun c => classifySchmidhuberClaim c == .provenInHouse)).length = 4 ∧
     (allSchmidhuberClaims.filter (fun c => classifySchmidhuberClaim c == .correctedInHouse)).length = 1 ∧
     (allSchmidhuberClaims.filter (fun c => classifySchmidhuberClaim c == .definitionalReading)).length = 6 ∧
-    (allSchmidhuberClaims.filter (fun c => classifySchmidhuberClaim c == .scopeBoundary)).length = 16 ∧
+    (allSchmidhuberClaims.filter (fun c => classifySchmidhuberClaim c == .scopeBoundary)).length = 17 ∧
     (allSchmidhuberClaims.filter (fun c => classifySchmidhuberClaim c == .citedTheorem)).length = 1 ∧
     (allSchmidhuberClaims.filter (fun c => classifySchmidhuberClaim c == .empiricallyAnchored)).length = 0 ∧
     (allSchmidhuberClaims.filter (fun c => classifySchmidhuberClaim c == .selfMeasured)).length = 0 ∧
     (allSchmidhuberClaims.filter (fun c => classifySchmidhuberClaim c == .permanentGap)).length = 1 ∧
-    (allSchmidhuberClaims.filter (fun c => classifySchmidhuberClaim c == .notFormalized)).length = 4 ∧
+    (allSchmidhuberClaims.filter (fun c => classifySchmidhuberClaim c == .notFormalized)).length = 3 ∧
     (allSchmidhuberClaims.filter (fun c => classifySchmidhuberClaim c == .outOfScope)).length = 17 := by
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩ <;> decide
 
@@ -1777,6 +1807,7 @@ def bridgedClaims : List SchmidhuberClaim :=
   , .knownJokeNotFunny                   -- known_joke_boundary
   , .unsupervisedLearningIsCompression   -- cluster_code_chain_rule, whole_vs_parts, predictors_are_codes
   , .improvementNotError                 -- error_vs_improvement
+  , .noiseLeavesParametersUnchanged      -- noise_budget_boundary (s918)
   , .klRewardIsInformationGain           -- kl_reward_expectation
   , .progressMeasureExamples             -- ml_kl_boundary
   , .computableProgressMeasure           -- progress_measure_boundary
@@ -1815,7 +1846,8 @@ def schmidhuberPermanentGapPointers : List String :=
 -- Illustration for C3 only (not a verdict anchor): the short gap detector.
 #check PhysProof.ItFromBit.ShortGapDetector.it_from_bit_tiny
 #check PhysProof.ItFromBit.ShortGapDetector.tinyGapDetector_differs_off_image
--- Proved neighbours named by C39 (not anchors of a verdict).
+-- C39's anchor since s918, and its neighbours (not anchors of the verdict).
+#check (noise_budget_boundary)
 #check PhysProof.InformationTheory.CuriosityRewards.totalGain_le_prior_entropy
 -- The reward ladder that C38 deliberately does not use as its anchor.
 #check PhysProof.InformationTheory.CuriosityRewards.reward_ladder
@@ -1913,6 +1945,7 @@ assert_no_sorry progress_measure_boundary
 assert_no_sorry reward_is_the_improvement
 assert_no_sorry reward_vanishing_boundary
 assert_no_sorry in_class_budget_at_matching_type
+assert_no_sorry noise_budget_boundary
 assert_no_sorry universeHistoryComputable_verdict
 assert_no_sorry shortestProgramNotFindable_verdict
 assert_no_sorry incrementalCompressionSearch_verdict
@@ -1995,6 +2028,7 @@ assert_pure_kernel progress_measure_boundary
 assert_pure_kernel reward_is_the_improvement
 assert_pure_kernel reward_vanishing_boundary
 assert_pure_kernel in_class_budget_at_matching_type
+assert_pure_kernel noise_budget_boundary
 assert_pure_kernel universeHistoryComputable_verdict
 assert_pure_kernel shortestProgramNotFindable_verdict
 assert_pure_kernel incrementalCompressionSearch_verdict

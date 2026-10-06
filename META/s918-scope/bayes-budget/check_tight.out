@@ -1,0 +1,13 @@
+== n=1 necessity witness (truth P(1)=eta, w=1-eps; other = point mass on 1)
+   eta=0.01  eps=0.01  E[total_1]=0.042337  E - log(1/w)=+0.032287  closed form=+0.032287  R=25.2469
+   eta=0.1   eps=0.1   E[total_1]=0.205330  E - log(1/w)=+0.099969  closed form=+0.099969  R=2.7175
+   eta=0.05  eps=0.02  E[total_1]=0.096734  E - log(1/w)=+0.076532  closed form=+0.076532  R=4.6211
+   eta=0.25  eps=0.25  E[total_1]=0.325490  E - log(1/w)=+0.037808  closed form=+0.037808  R=1.1633
+   eta=0.5   eps=0.5   E[total_1]=0.399254  E - log(1/w)=-0.293893  closed form=-0.293893  R=0.5556
+   exact R at eta=eps=1/10: 981/361 = 2.717452 (>1 => E[total_1] > log(1/w theta))
+
+== adversarial scan, A = 2: theta = coin P(0)=p, plus m alternatives; max (E - log1/w)/(A-1)
+   max E - log(1/w theta) = 0.1175  (A-1 = 1)  at p0, w, alts, n, E, log1/w, mid = (0.5, 0.7, 'pm01', 3, 0.47420390539998036, 0.35667494393873245, 1.219721161294075)
+
+== adversarial scan, A = 3: theta + the 3 point masses / random alternatives
+   max E - log(1/w theta) = 0.1794  (A-1 = 2)  at ([0.414, 0.097, 0.488], 0.6, 5, 3, 0.6901792670679421, 2.043302495063963)

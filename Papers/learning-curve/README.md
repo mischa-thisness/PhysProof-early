@@ -30,9 +30,11 @@ ratio as a finding. Four further candidates, added by the critic after the skept
 had reported, met no skeptic and were reviewed adversarially only at landing.
 
 **What the register says.** It sorts fifty checkable claims into ten verdicts:
-**4 provenInHouse · 1 correctedInHouse · 6 definitionalReading · 16 scopeBoundary ·
+**4 provenInHouse · 1 correctedInHouse · 6 definitionalReading · 17 scopeBoundary ·
 1 citedTheorem · 0 empiricallyAnchored · 0 selfMeasured · 1 permanentGap ·
-4 notFormalized · 17 outOfScope**. The counts are checked by `schmidhuber_claims_audit`
+3 notFormalized · 17 outOfScope** as of session 918 (the V1.0 paper prints the
+session-917 counts, 16 scopeBoundary and 4 notFormalized; s918 proved row 39's reading
+and moved it, and the paper carries a post-publication note). The counts are checked by `schmidhuber_claims_audit`
 (`decide`), in the register module, which lands with this paper. The classifier is a tautology of construction, and the paper discloses
 this in §3. Nothing in it is new mathematics.
 
@@ -76,8 +78,9 @@ this in §3. Nothing in it is new mathematics.
     from step 4, and a loss once the counter is charged.
   - The Bayes learner's summed reward can be unbounded off its class: one instance,
     two coins and the alternating string (`alt_total_reward_unbounded`). The in-class
-    *expected* budget is open (open decision `s917-inclass-expected-bayes-budget`,
-    filed with this paper).
+    *expected* budget, open at publication (decision `s917-inclass-expected-bayes-budget`),
+    was proved in s918 (`expected_total_reward_le_card`: at most log(1/w θ) + (A − 1)
+    at every horizon; textbook and loose).
 - **Self-applied** (`ShortGapDetector.lean`). The gap verdict is a two-byte predicate
   of the unary encoding. A 19-instruction program decides it on encodings from fuel 19
   on (`it_from_bit_tiny_fuel_sharp`). The encoding does the work, and no minimality

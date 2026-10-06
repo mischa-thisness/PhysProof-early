@@ -4,7 +4,7 @@ Forward-looking view. For session-by-session state, see [`CLAUDE.md`](CLAUDE.md)
 
 ---
 
-## Current state (session <!-- AUTO-STATE:session -->917<!-- /AUTO-STATE:session -->)
+## Current state (session <!-- AUTO-STATE:session -->918<!-- /AUTO-STATE:session -->)
 
 Counts below are AUTO-STATE markers refilled by `scripts/update-doc-state.py`;
 they track the live source-of-truth files rather than a snapshot. This block
@@ -152,7 +152,10 @@ commit").
    Prove E[Σ reward] ≤ log(1/w θ) + (A − 1) for the Bayes plug-in learner over a
    finite, full-support i.i.d. class, or kernel-check a counterexample. The sketch
    is in `META/schmidhuber-scope-2026-10-04/verdicts/critic.md`. MEDIUM–HARD,
-   about 300–500 lines (uncalibrated).
+   about 300–500 lines (uncalibrated). **Done in s918**: proved, pure kernel
+   (`BayesLearnerProgress.expected_total_reward_le_card`, Part 9, about 330 lines),
+   with a kernel-checked witness that the budget term is necessary; register row
+   C39 moved to `scopeBoundary`. Only the truth needs full support.
 5. **Curiosity as an acting agent** (`s917-curiosity-agent-thesis`). Decide
    whether to build a minimal acting-agent layer, a finite MDP or bandit with a
    compression-progress reward, so that Schmidhuber's third thesis can be
