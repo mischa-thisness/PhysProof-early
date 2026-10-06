@@ -1,0 +1,47 @@
+@spectralMeasure_supportsSpectrum : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T : UnboundedOperator H} {hsa : T.IsSelfAdjoint} (E : SpectralMeasure T hsa),
+  SpectralMeasureSupportsSpectrum E
+'PhysProof.spectralMeasure_supportsSpectrum' depends on axioms: [propext, Classical.choice, Quot.sound]
+@mathlib_debt_spectralMeasure_vanishes_off_spectrum : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint)
+  (E : SpectralMeasure T hsa) (a b : ℝ),
+  a < b → (∀ r ∈ Set.Ioo a b, ↑r ∉ T.spectrum) → ∀ S ⊆ Set.Ioo a b, E.pvm.proj S = OrthogonalProjection.zero
+'PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@bit_implies_it_unconditional : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa),
+  (∃ Δ₀,
+      0 < Δ₀ ∧
+        ∀ (spec : RationalSpectrum),
+          0 ∈ spec → (∃ e ∈ spec, e ≠ 0) → RationalSpectrumEmbedsInSpectrum spec T → RationalSpectrumHasGap spec Δ₀) →
+    ↑0 ∈ T.spectrum →
+      (∃ q, 0 < q ∧ ↑↑q ∈ T.spectrum) →
+        SpectralMeasureSupportsSpectrum E →
+          (∀ (r : ℝ), 0 < r → ↑r ∈ T.spectrum → ∃ q, 0 < q ∧ ↑↑q ∈ T.spectrum ∧ ↑q ≤ r) →
+            ∃ Δ, 0 < Δ ∧ HasMassGap T hsa E Δ
+@bit_implies_it_of_uniform_gap : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa),
+  (∃ Δ₀,
+      0 < Δ₀ ∧
+        ∀ (spec : RationalSpectrum),
+          0 ∈ spec → (∃ e ∈ spec, e ≠ 0) → RationalSpectrumEmbedsInSpectrum spec T → RationalSpectrumHasGap spec Δ₀) →
+    ↑0 ∈ T.spectrum →
+      (∃ q, 0 < q ∧ ↑↑q ∈ T.spectrum) →
+        (∀ (r : ℝ), 0 < r → ↑r ∈ T.spectrum → ∃ q, 0 < q ∧ ↑↑q ∈ T.spectrum ∧ ↑q ≤ r) →
+          ∃ Δ, 0 < Δ ∧ HasMassGap T hsa E Δ
+'PhysProof.bit_implies_it_of_uniform_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@it_from_bit_bridge : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa)
+  (spec : FiniteSpectrum),
+  FiniteSpectrumEmbedsInSpectrum spec T →
+    ∀ (Δ : ℝ),
+      HasMassGap T hsa E Δ →
+        0 ∈ spec →
+          (∃ e ∈ spec, 2 ≤ e) → 1 < Δ → SpectralMeasureSupportsSpectrum E → ∃ Δ_fin, FiniteSpectrumHasGap spec Δ_fin
+@it_from_bit_bridge_unconditional : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa)
+  (spec : FiniteSpectrum),
+  FiniteSpectrumEmbedsInSpectrum spec T →
+    ∀ (Δ : ℝ), HasMassGap T hsa E Δ → 0 ∈ spec → (∃ e ∈ spec, 2 ≤ e) → 1 < Δ → ∃ Δ_fin, FiniteSpectrumHasGap spec Δ_fin
+'PhysProof.it_from_bit_bridge_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]

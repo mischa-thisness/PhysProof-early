@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-05T16:01:46.911435+00:00",
+  "generated": "2026-10-06T01:39:44.486329+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -246,7 +246,7 @@
     {
       "name": "gw170817_chirp_mass_envelope_derived",
       "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
-      "line": 480,
+      "line": 592,
       "unused": [
         "h1lo",
         "h1hi",
@@ -529,7 +529,7 @@
     {
       "name": "gw170817_total_mass_floor_derived",
       "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
-      "line": 547,
+      "line": 659,
       "unused": [
         "hm1",
         "hm2"
@@ -1101,7 +1101,7 @@
     {
       "name": "compressibleAtLength_eq",
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 434,
+      "line": 433,
       "unused": [
         "hmn"
       ],
@@ -1255,6 +1255,18 @@
       "proof_preview": "by   unfold cybenkoSegment cybenkoSlopeDelta cybenkoSlope   push_cast   field_simp   ring"
     },
     {
+      "name": "deferral_stops_paying",
+      "file": "PhysProof/Foundations/InformationTheory/CompressionProgress.lean",
+      "line": 517,
+      "unused": [
+        "h1"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8J, hJ\u27e9 := exists_nat_ge ((2 * \u03b3 - 1) / (1 - \u03b3))   refine \u27e8J, fun j hj h => ?_\u27e9   have h1' : 0 < 1 - \u03b3 := by linarith   have h2 : 2 * \u03b3 - 1 \u2264 J * (1"
+    },
+    {
       "name": "det_surjective_onto_U1",
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
       "line": 1399,
@@ -1265,6 +1277,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   intro z hz   have hz_conj : z * starRingEnd \u2102 z = 1 := by     have h := RCLike.mul_conj (K := \u2102) z     simp only [hz, one_pow, RCLike.ofReal_one] at h; exa"
+    },
+    {
+      "name": "discount_reverses_for_every_gamma",
+      "file": "PhysProof/Foundations/InformationTheory/CompressionProgress.lean",
+      "line": 566,
+      "unused": [
+        "h1"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   set \u03b5 : \u211d := (1 - \u03b3) / 2 with h\u03b5   have h\u03b50 : 0 < \u03b5 := by rw [h\u03b5]; linarith   refine \u27e82, fun s t => if s = 0 then 1 + \u03b5 * t else 0, ?_, ?_, ?_, ?_\u27e9   \u00b7 int"
     },
     {
       "name": "dualRail_geometry_not_binding",
@@ -1373,6 +1397,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [condensate_singlevalued_iff] at h   obtain \u27e8n, hn\u27e9 := h   refine \u27e8n, ?_\u27e9   field_simp   linear_combination hn"
+    },
+    {
+      "name": "fuelCostMin_le",
+      "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean",
+      "line": 1165,
+      "unused": [
+        "ht"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   induction n with   | zero =>     have : t = 0 := by omega     subst this     exact le_rfl   | succ n ih =>     change min (fuelCostMin n x) (fuelCost (n + "
     },
     {
       "name": "gapDetectorBitmap_correct",
@@ -2059,6 +2095,18 @@
       "proof_preview": "by   ext t   simp only [Set.mem_preimage, Set.mem_Ico, Set.mem_empty_iff_false, iff_false,     not_and, not_lt]   intro hlow   have hb := psi_abs_lt_one t   rw "
     },
     {
+      "name": "printed_sign_interest_nonneg_iff",
+      "file": "PhysProof/Foundations/InformationTheory/CompressionProgress.lean",
+      "line": 658,
+      "unused": [
+        "hc"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   constructor   \u00b7 intro h     refine monotone_nat_of_le_succ (fun t => ?_)     have := h t     nlinarith   \u00b7 intro h t     have := h (Nat.le_succ t)     nlin"
+    },
+    {
       "name": "quantumMutualInfo_nonneg",
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
       "line": 813,
@@ -2131,6 +2179,18 @@
       "proof_preview": "by               let W\u2081 : Matrix (Fin 2) (Fin 1) \u211d := Matrix.of fun j _ =>     match j with     | \u27e80, _\u27e9 => (1 : \u211d)     | \u27e81, _\u27e9 => -1   let b\u2081 : Fin 2 \u2192 \u211d := 0"
     },
     {
+      "name": "repaired_sign_interest_nonneg_iff",
+      "file": "PhysProof/Foundations/InformationTheory/CompressionProgress.lean",
+      "line": 673,
+      "unused": [
+        "hc"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   constructor   \u00b7 intro h     refine antitone_nat_of_succ_le (fun t => ?_)     have := h t     nlinarith   \u00b7 intro h t     have := h (Nat.le_succ t)     nlin"
+    },
+    {
       "name": "resolventSet_mem_of_dist_lt",
       "file": "PhysProof/Analysis/UnboundedOperator/HilleYosida.lean",
       "line": 2538,
@@ -2165,6 +2225,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   obtain \u27e8hlo, hhi\u27e9 := h   intro t ht   by_cases hcase : t < \u03b5   \u00b7 exact hlo t ht.1 hcase   \u00b7 exact hhi t (by linarith [not_lt.mp hcase]) ht.2"
+    },
+    {
+      "name": "sandbagging_fixed_endpoints",
+      "file": "PhysProof/Foundations/InformationTheory/CompressionProgress.lean",
+      "line": 401,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   obtain \u27e8m, rfl\u27e9 : \u2203 m, n = m + 2 := \u27e8n - 2, by omega\u27e9   set S : \u211d := \u2211 t \u2208 range (m + 1), \u2113final (t + 1) with hS   set d : \u211d := \u2113init 0 - \u2113final 0 with hd "
     },
     {
       "name": "satProb_le",
@@ -2504,10 +2576,10 @@
     }
   ],
   "stats": {
-    "total_findings": 202,
+    "total_findings": 208,
     "findings_with_3plus": 15,
     "high_confidence": 14,
-    "low_confidence": 188,
+    "low_confidence": 194,
     "high_confidence_3plus": 3
   }
 }

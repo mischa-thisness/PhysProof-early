@@ -1,0 +1,9 @@
+'PhysProof.stones_theorem_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stones_theorem_bijection_nontrivial_axiom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stonesEquivB' depends on axioms: [propext, Classical.choice, Quot.sound]
+stones_theorem_bijection_nontrivial_axiom : thmInfo (a theorem)
+@stones_theorem_unconditional : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H],
+  ∃ Φ,
+    (∀ (G : StronglyContUnitaryGroup H), (↑(Φ.symm G)).IsSelfAdjoint) ∧
+      ∀ (A : { A // A.IsSelfAdjoint }), (Φ A).generator = ↑A

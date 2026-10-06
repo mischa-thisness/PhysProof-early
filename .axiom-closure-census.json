@@ -1,10 +1,10 @@
 {
  "query_scope": "declaring-module-v1",
- "generated": "2026-10-04T18:45:48.783662+00:00",
- "lean_max_mtime": 1791138501.078253,
- "scanned": 20738,
- "pure": 20003,
- "impure_count": 735,
+ "generated": "2026-10-06T01:17:34.483058+00:00",
+ "lean_max_mtime": 1791249099.9251711,
+ "scanned": 21693,
+ "pure": 20957,
+ "impure_count": 736,
  "impure": {
   "PhysProof.Awareness.sun_alphabetization_closure_open": {
    "module": "PhysProof.Foundations.Awareness.Sun",
@@ -4283,6 +4283,12 @@
     "PhysProof.compact_simple_classification"
    ]
   },
+  "PhysProof.yang_mills_it_from_bit_of_hasMassGap": {
+   "module": "PhysProof.Targets.YangMillsMassGap",
+   "axioms": [
+    "PhysProof.compact_simple_classification"
+   ]
+  },
   "PhysProof.ym_wightman_from_os": {
    "module": "PhysProof.Targets.MassGapFromOS",
    "axioms": [
@@ -5849,6 +5855,7 @@
    "PhysProof.yang_mills_existence_and_mass_gap",
    "PhysProof.yang_mills_existence_and_mass_gap_unconditional",
    "PhysProof.yang_mills_it_from_bit",
+   "PhysProof.yang_mills_it_from_bit_of_hasMassGap",
    "PhysProof.ym_wightman_from_os"
   ],
   "PhysProof.LieAlgValued1FormIsSmooth.placeholder": [
@@ -7274,11 +7281,11 @@
    "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus": {
-   "pure": 103,
+   "pure": 106,
    "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded": {
-   "pure": 62,
+   "pure": 160,
    "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.BorelPVM": {
@@ -7358,7 +7365,7 @@
    "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.DiagonalRepresents": {
-   "pure": 18,
+   "pure": 16,
    "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis": {
@@ -7414,15 +7421,15 @@
    "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.SpectralTheorem": {
-   "pure": 74,
+   "pure": 76,
    "impure": 2
   },
   "PhysProof.Analysis.UnboundedOperator.Spectrum": {
-   "pure": 30,
+   "pure": 31,
    "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.StonesTheorem": {
-   "pure": 150,
+   "pure": 219,
    "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationOnL2": {
@@ -7467,6 +7474,10 @@
   },
   "PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity": {
    "pure": 26,
+   "impure": 0
+  },
+  "PhysProof.Foundations.AlgorithmicInfo.KolmogorovUncomputable": {
+   "pure": 104,
    "impure": 0
   },
   "PhysProof.Foundations.Awareness.A4Invariance": {
@@ -7645,8 +7656,24 @@
    "pure": 52,
    "impure": 0
   },
+  "PhysProof.Foundations.InformationTheory.BayesLearnerProgress": {
+   "pure": 56,
+   "impure": 0
+  },
+  "PhysProof.Foundations.InformationTheory.BayesMixture": {
+   "pure": 49,
+   "impure": 0
+  },
+  "PhysProof.Foundations.InformationTheory.CompressionProgress": {
+   "pure": 43,
+   "impure": 0
+  },
   "PhysProof.Foundations.InformationTheory.CrossEntropyKL": {
    "pure": 28,
+   "impure": 0
+  },
+  "PhysProof.Foundations.InformationTheory.CuriosityRewards": {
+   "pure": 92,
    "impure": 0
   },
   "PhysProof.Foundations.InformationTheory.JointDistribution": {
@@ -7655,6 +7682,10 @@
   },
   "PhysProof.Foundations.InformationTheory.LossUniqueness": {
    "pure": 7,
+   "impure": 0
+  },
+  "PhysProof.Foundations.InformationTheory.PrequentialProgress": {
+   "pure": 72,
    "impure": 0
   },
   "PhysProof.Foundations.InformationTheory.ShannonEntropy": {
@@ -7769,6 +7800,10 @@
    "pure": 77,
    "impure": 0
   },
+  "PhysProof.Foundations.ItFromBit.ShortGapDetector": {
+   "pure": 53,
+   "impure": 0
+  },
   "PhysProof.Foundations.ItFromBit.TuringComplete": {
    "pure": 96,
    "impure": 0
@@ -7815,6 +7850,10 @@
   },
   "PhysProof.Foundations.Metatheory.RevElephantTaxonomy": {
    "pure": 52,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Metatheory.SchmidhuberCompiled": {
+   "pure": 302,
    "impure": 0
   },
   "PhysProof.Foundations.Metatheory.SheafOfSorries": {
@@ -8478,7 +8517,7 @@
    "impure": 0
   },
   "PhysProof.Targets.ItFromBitBridge": {
-   "pure": 15,
+   "pure": 27,
    "impure": 0
   },
   "PhysProof.Targets.ItFromBitUAT": {
@@ -8515,7 +8554,7 @@
   },
   "PhysProof.Targets.YangMillsMassGap": {
    "pure": 1,
-   "impure": 11
+   "impure": 12
   },
   "PhysProof.Util.AssertNotAxiom": {
    "pure": 4,

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-27T19:14:39.984208+00:00",
+  "generated": "2026-10-06T01:10:22.819938+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -1589,6 +1589,7 @@
     "PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.BorelPVM": "kernel-pure",
+    "PhysProof.Analysis.UnboundedOperator.BorelSpectralSupport": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.BoundedMultiplication": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.CalculusIdentification": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.ClampedIntegral": "kernel-pure",
@@ -1635,6 +1636,7 @@
     "PhysProof.Computable.HydrogenSpectrum": "kernel-pure",
     "PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability": "compiler-trusted-transitive",
     "PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity": "compiler-trusted-transitive",
+    "PhysProof.Foundations.AlgorithmicInfo.KolmogorovUncomputable": "compiler-trusted-transitive",
     "PhysProof.Foundations.Awareness.A4Invariance": "kernel-pure",
     "PhysProof.Foundations.Awareness.AlphabetRelativity": "compiler-trusted-transitive",
     "PhysProof.Foundations.Awareness.Core": "kernel-pure",
@@ -1680,9 +1682,14 @@
     "PhysProof.Foundations.Holography.AreaTheorem": "compiler-trusted-transitive",
     "PhysProof.Foundations.Holography.AreaTheoremGW250114": "kernel-pure",
     "PhysProof.Foundations.Holography.BekensteinBousso": "compiler-trusted-transitive",
+    "PhysProof.Foundations.InformationTheory.BayesLearnerProgress": "kernel-pure",
+    "PhysProof.Foundations.InformationTheory.BayesMixture": "kernel-pure",
+    "PhysProof.Foundations.InformationTheory.CompressionProgress": "kernel-pure",
     "PhysProof.Foundations.InformationTheory.CrossEntropyKL": "kernel-pure",
+    "PhysProof.Foundations.InformationTheory.CuriosityRewards": "kernel-pure",
     "PhysProof.Foundations.InformationTheory.JointDistribution": "kernel-pure",
     "PhysProof.Foundations.InformationTheory.LossUniqueness": "kernel-pure",
+    "PhysProof.Foundations.InformationTheory.PrequentialProgress": "kernel-pure",
     "PhysProof.Foundations.InformationTheory.ShannonEntropy": "kernel-pure",
     "PhysProof.Foundations.InformationTheory.SourceCoding": "kernel-pure",
     "PhysProof.Foundations.InformationTheory.SparseSubframe": "kernel-pure",
@@ -1711,6 +1718,7 @@
     "PhysProof.Foundations.ItFromBit.Interpreter": "kernel-pure",
     "PhysProof.Foundations.ItFromBit.ItFromBit": "compiler-trusted-transitive",
     "PhysProof.Foundations.ItFromBit.RegisterMachine": "kernel-pure",
+    "PhysProof.Foundations.ItFromBit.ShortGapDetector": "compiler-trusted-transitive",
     "PhysProof.Foundations.ItFromBit.TuringComplete": "kernel-pure",
     "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge": "kernel-pure",
     "PhysProof.Foundations.Metatheory.ChiangTest": "kernel-pure",
@@ -1723,6 +1731,7 @@
     "PhysProof.Foundations.Metatheory.LiveImportHollow": "kernel-pure",
     "PhysProof.Foundations.Metatheory.PvsNPCompiled": "kernel-pure",
     "PhysProof.Foundations.Metatheory.RevElephantTaxonomy": "kernel-pure",
+    "PhysProof.Foundations.Metatheory.SchmidhuberCompiled": "compiler-trusted-transitive",
     "PhysProof.Foundations.Metatheory.SheafOfSorries": "kernel-pure",
     "PhysProof.Foundations.Metatheory.Soundness": "kernel-pure",
     "PhysProof.Foundations.Metatheory.TaoICM": "kernel-pure",
@@ -2002,9 +2011,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 448,
-    "modules": 448,
-    "import_edges": 1071,
+    "files_scanned": 457,
+    "modules": 457,
+    "import_edges": 1104,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2023,14 +2032,14 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 382,
+      "kernel-pure": 388,
       "compiler-trusted-direct": 6,
-      "compiler-trusted-transitive": 60
+      "compiler-trusted-transitive": 63
     },
     "module_tier_pct": {
-      "kernel-pure": 85.3,
+      "kernel-pure": 84.9,
       "compiler-trusted-direct": 1.3,
-      "compiler-trusted-transitive": 13.4
+      "compiler-trusted-transitive": 13.8
     },
     "headline_anchors": 19,
     "headline_direct": 0,

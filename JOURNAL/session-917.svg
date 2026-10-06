@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+<!-- LAYOUT viewport=desktop canvas=900x300
+(28,30,420,16,"Both directions, and both halves")
+(28,47,600,11,"Stone's theorem and σ(T) = supp E, pure kernel at Borel grade.")
+(749,27,105,10,"KERNEL CHECKED")
+(52,100,130,11,"self-adjoint A")
+(52,117,130,10,"A = ∫ λ dE_A")
+(284,100,140,11,"unitary group U")
+(284,117,140,10,"U(t) = ∫ e^(itλ) dE")
+(40,150,390,10,"Φ(A) = the group of E_A;  Φ⁻¹(G) = the generator of G")
+(40,174,390,11,"generator (∫ e^(itλ) dE) = ∫ λ dE")
+(40,190,390,10,"⊇ dominated convergence (4λ²) · ⊆ Fatou along t = 1/(n+1)")
+(40,212,390,11,"same generator ⇒ same group")
+(40,228,390,10,"w = U₁x − U₂x:  ⟪w,w⟫′ = i⟪w,Aw⟫ − i⟪Aw,w⟫ = 0")
+(40,246,390,10,"s336 had called this Stone's theorem in disguise")
+(470,78,400,12,"σ(∫ λ dE) ∩ ℝ = supp E")
+(470,96,400,10,"both halves, on the number operator on ℓ² (σ = ℕ)")
+(560,128,200,10,"every band around 1 carries mass")
+(512,177,320,10,"0 1 2 3 tick labels")
+(520,193,200,10,"a band around ½ ∉ σ: E = 0")
+(470,210,400,10,"§10  r ∈ ρ(T) ⇒ E(r − δ, r + δ) = 0,  δ = 1/(2(C+1))")
+(470,226,400,10,"§12  E(l − ε, l + ε) = 0 ⇒ l ∈ ρ(T),  R = ∫ g dE, g = (t − l)⁻¹ off the band")
+(470,244,400,10,"product rules T_g T_f = T_gf without dominated convergence")
+(28,276,840,10,"Not claimed: a Yang-Mills Hamiltonian or gap, Nelson's theorem, or an all-sets spectral measure for every self-adjoint operator.")
+(28,294,840,9,"Session 913 · StonesTheorem.lean §StonePortB · BorelGradeUnbounded.lean §10, §11b, §12 · supp E ⊆ σ was first proved on the Mac line (2026-09-27)")
+-->
+<title id="title">Both directions, and both halves</title>
+<desc id="desc">Left: the Stone bijection between self-adjoint operators and strongly continuous unitary groups, with the two maps between them, the generator identity proved by dominated convergence and Fatou, and the elementary uniqueness argument in which the derivative of the squared distance between two orbits vanishes by symmetry. Right: a real line with the spectrum of the number operator at 0, 1, 2 and 3; a shaded band around the eigenvalue 1 carries spectral mass, a dashed band around one half, outside the spectrum, carries none; the two section references state both directions of the support equation. A footer states what is not claimed and that the Mac-seat line proved the first half two days earlier.</desc>
+<rect width="900" height="300" rx="16" fill="#101c2d"/>
+<g font-family="system-ui, sans-serif" fill="#eaf1fa">
+<text x="28" y="30" font-size="16" font-style="italic">Both directions, and both halves</text>
+<text x="28" y="47" font-size="11" fill="#b9cbe2">Stone's theorem and σ(T) = supp E, pure kernel at Borel grade.</text>
+<rect x="732" y="11" width="140" height="24" rx="12" fill="#184936" stroke="#79dca7"/>
+<text x="749" y="27" font-size="10" fill="#d5ffe8">KERNEL CHECKED</text>
+
+<rect x="40" y="80" width="150" height="48" rx="10" fill="#16263b" stroke="#6f86a6"/>
+<text x="52" y="100" font-size="11">self-adjoint A</text>
+<text x="52" y="117" font-size="10" font-family="ui-monospace, Menlo, monospace" fill="#b9cbe2">A = ∫ λ dE_A</text>
+<rect x="272" y="80" width="158" height="48" rx="10" fill="#16263b" stroke="#6f86a6"/>
+<text x="284" y="100" font-size="11">unitary group U</text>
+<text x="284" y="117" font-size="10" font-family="ui-monospace, Menlo, monospace" fill="#b9cbe2">U(t) = ∫ e^(itλ) dE</text>
+<path d="M192 94 L266 94" stroke="#79dca7" stroke-width="1.6" fill="none"/>
+<path d="M266 94 L259 90 L259 98 Z" fill="#79dca7"/>
+<path d="M270 114 L196 114" stroke="#8fb8ff" stroke-width="1.6" fill="none"/>
+<path d="M196 114 L203 110 L203 118 Z" fill="#8fb8ff"/>
+<text x="220" y="89" font-size="10" fill="#79dca7">Φ</text>
+<text x="214" y="127" font-size="10" fill="#8fb8ff">Φ⁻¹</text>
+<text x="40" y="150" font-size="10" fill="#b9cbe2">Φ(A) = the group of E_A;  Φ⁻¹(G) = the generator of G</text>
+<text x="40" y="174" font-size="11" font-family="ui-monospace, Menlo, monospace">generator (∫ e^(itλ) dE) = ∫ λ dE</text>
+<text x="40" y="190" font-size="10" fill="#b9cbe2">⊇ dominated convergence (4λ²) · ⊆ Fatou along t = 1/(n+1)</text>
+<text x="40" y="212" font-size="11">same generator ⇒ same group</text>
+<text x="40" y="228" font-size="10" font-family="ui-monospace, Menlo, monospace" fill="#b9cbe2">w = U₁x − U₂x:  ⟪w,w⟫′ = i⟪w,Aw⟫ − i⟪Aw,w⟫ = 0</text>
+<text x="40" y="246" font-size="10" font-style="italic" fill="#f4c27a">s336 had called this Stone's theorem in disguise</text>
+
+<line x1="450" y1="70" x2="450" y2="252" stroke="#2c3e57" stroke-width="1"/>
+
+<text x="470" y="78" font-size="12" font-family="ui-monospace, Menlo, monospace">σ(∫ λ dE) ∩ ℝ = supp E</text>
+<text x="470" y="96" font-size="10" fill="#b9cbe2">both halves, on the number operator on ℓ² (σ = ℕ)</text>
+<rect x="595" y="138" width="50" height="24" rx="4" fill="#79dca7" fill-opacity="0.28" stroke="#79dca7"/>
+<rect x="550" y="138" width="40" height="24" rx="4" fill="none" stroke="#ff8f8f" stroke-dasharray="4 3"/>
+<line x1="480" y1="150" x2="870" y2="150" stroke="#8ea3bf" stroke-width="1.4"/>
+<circle cx="520" cy="150" r="4.5" fill="#eaf1fa"/>
+<circle cx="620" cy="150" r="4.5" fill="#eaf1fa"/>
+<circle cx="720" cy="150" r="4.5" fill="#eaf1fa"/>
+<circle cx="820" cy="150" r="4.5" fill="#eaf1fa"/>
+<text x="560" y="128" font-size="10" fill="#79dca7">every band around 1 carries mass</text>
+<text x="516" y="177" font-size="10" fill="#8ea3bf">0</text>
+<text x="616" y="177" font-size="10" fill="#8ea3bf">1</text>
+<text x="716" y="177" font-size="10" fill="#8ea3bf">2</text>
+<text x="816" y="177" font-size="10" fill="#8ea3bf">3</text>
+<text x="520" y="193" font-size="10" fill="#ff8f8f">a band around ½ ∉ σ: E = 0</text>
+<text x="470" y="210" font-size="10" fill="#b9cbe2">§10  r ∈ ρ(T) ⇒ E(r − δ, r + δ) = 0,  δ = 1/(2(C+1))</text>
+<text x="470" y="226" font-size="10" fill="#b9cbe2">§12  E(l − ε, l + ε) = 0 ⇒ l ∈ ρ(T),  R = ∫ g dE, g = (t − l)⁻¹ off the band</text>
+<text x="470" y="244" font-size="10" fill="#b9cbe2">product rules T_g T_f = T_gf without dominated convergence</text>
+
+<text x="28" y="276" font-size="10" fill="#b9cbe2">Not claimed: a Yang-Mills Hamiltonian or gap, Nelson's theorem, or an all-sets spectral measure for every self-adjoint operator.</text>
+<text x="28" y="294" font-size="9" fill="#8ea3bf">Session 913 · StonesTheorem.lean §StonePortB · BorelGradeUnbounded.lean §10, §11b, §12 · supp E ⊆ σ was first proved on the Mac line (2026-09-27)</text>
+</g>
+</svg>

@@ -1,0 +1,27 @@
+import PhysProof.Analysis.UnboundedOperator.StonesTheorem
+import PhysProof.Targets.ItFromBitBridge
+/-! Axiom sweep of the seven landed headlines and their neighbours, as they sit in the tree. -/
+namespace PhysProof
+#print axioms stones_theorem_bijection_nontrivial_axiom
+#print axioms stones_theorem_unconditional
+#print axioms stonesEquivB
+#print axioms BorelPVM.generator_stoneGroupB
+#print axioms StronglyContUnitaryGroup.eq_of_generator_eq
+#print axioms StronglyContUnitaryGroup.generator_injective
+#print axioms StronglyContUnitaryGroup.exists_distinct_pair
+#print axioms BorelPVM.mem_resolventSet_of_proj_Ioo_eq_zero
+#print axioms BorelPVM.mem_spectrum_unbOperatorB_idℂ_iff
+#print axioms spectralMeasure_supportsSpectrum
+#print axioms spectralMeasureB_supportsSpectrumB
+#print axioms BoundedTransformLift.boundedTransformClm_eq_offDiagOpB
+#print axioms BoundedTransformLift.boundedTransform_toClm_eq_offDiagOpB
+#print axioms spectralUnitaryOp_eq_offDiagOpB
+#print axioms spectralUnitaryGroup_eq_stoneUnitaryB
+#print axioms spectrum_avoids_gap_unconditional
+#print axioms it_from_bit_bridge_unconditional
+#print axioms spectrum_avoids_gapB_unconditional
+#print axioms it_from_bit_bridgeB_unconditional
+#print axioms bit_implies_it_of_uniform_gap
+#print axioms spectralMeasureB_vanishes_off_spectrum
+#print axioms numberOperatorMax_spectralMeasure_vanishes_Ioo_zero_one
+end PhysProof

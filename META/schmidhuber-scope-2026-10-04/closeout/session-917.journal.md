@@ -1,13 +1,5 @@
 # Session 917 — 2026-09-25 to 2026-10-05 (two spectral axioms became theorems; Schmidhuber's essay entered mostly as textbook infrastructure)
 
-<!-- DRAFT by Claude Opus (session-917 journal drafter), 2026-10-05, from
-     META/schmidhuber-scope-2026-10-04/closeout/. The main session fills the
-     {{PLACEHOLDER: ...}} slots, re-reads every claim against the tree as it then
-     stands, removes this comment, and copies the file to JOURNAL/session-917.md.
-     Each placeholder deliberately opens with the template-instruction phrase the
-     content gate detects, so `journal-quality.py --content-gate` fails until every
-     slot is filled. -->
-
 ## Goal
 
 Session 917 is one session number covering three bodies of work on the Linux seat.
@@ -45,11 +37,18 @@ survives, and it is a sign wording the author repaired himself in 2010. The essa
 third thesis, curiosity as an agent maximising expected future progress, is
 formalised nowhere.
 
-Three items are still to be landed by the main session:
-- the claim register: {{PLACEHOLDER: (Edit with the claim-register commit hash and one sentence on its final verdict counts)}};
-- the companion paper *The Steepness of the Learning Curve, Compiled* at
-  `/learning-curve`: {{PLACEHOLDER: (Edit with the paper commit hash, version and whether it is deployed and read back)}};
-- the Mercury Measurement re-check: {{PLACEHOLDER: (Edit with the Mercury commit hash and what Park et al. 2017 shows the 42.9799 figure to be)}}.
+Three items landed at the end of the session, in `efe996b27`:
+- the claim register `SchmidhuberCompiled.lean`: fifty checkable claims of the essay,
+  4 provenInHouse, 1 correctedInHouse, 6 definitionalReading, 16 scopeBoundary,
+  1 citedTheorem, 1 permanentGap (a pointer to the existing is-ought gap, no new
+  `sorry`), 4 notFormalized and 17 outOfScope, with 0 empiricallyAnchored and
+  0 selfMeasured; `schmidhuber_claims_audit` closes by `decide`;
+- the fifteenth companion paper, *The Steepness of the Learning Curve, Compiled*, V1.0,
+  deployed and read back at `/learning-curve` (status flipped to LIVE in `40b26516c`);
+- the Mercury Measurement re-check: Park et al. 2017's 42.9799 ± 0.0009″/century is
+  the "Gravitoelectric (Schwarzschild-like)" row of their Table 3, a term computed
+  inside JPL's MESSENGER-fitted PPN ephemeris, not a measured anomalous residual. The
+  in-tree descriptions were wrong and are repaired; every statement and name stands.
 
 ## What we proved / What we advanced
 
@@ -163,17 +162,37 @@ nobody had chosen on purpose: real-valued versus whole-bit code lengths, a charg
 versus uncharged model, and discounted versus undiscounted reward. That count is the
 heartbeat's and was not re-derived from the verdict files.
 
-Still to be landed by the main session:
-- claim register `PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean`, with the
-  critic's CP12 verdicts: {{PLACEHOLDER: (Edit with commit hash, the final verdict
-  integers, and whether the register states that the third thesis is formalised nowhere)}}.
-- paper *The Steepness of the Learning Curve, Compiled* (`/learning-curve`, the
-  fifteenth companion paper) and its dashboard wiring: {{PLACEHOLDER: (Edit with commit
-  hash, paper version, deploy receipt and the public read-back, or "not deployed")}}.
-- Mercury perihelion Measurement (`mercury_perihelion_residual`,
-  `PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean`): {{PLACEHOLDER: (Edit
-  with what Park et al. 2017, AJ 153:121, prints for 42.9799 ± 0.0009, the commit hash,
-  and whether `mercuryGRPrecession_matches_measured` changed)}}.
+Landed at the end of the session (`efe996b27`, then `40b26516c`):
+- **Claim register** `PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean`
+  (82 declarations, pure kernel, guarded). The critic's corrections were applied and
+  every row was then re-anchored on what actually landed: a row is provenInHouse,
+  correctedInHouse or definitionalReading only if a landed theorem carries it.
+  Integers: 4 / 1 / 6 / 16 / 1 / 0 / 0 / 1 / 4 / 17 (provenInHouse, correctedInHouse,
+  definitionalReading, scopeBoundary, citedTheorem, empiricallyAnchored, selfMeasured,
+  permanentGap, notFormalized, outOfScope). The third thesis, curiosity as an acting
+  agent, is a notFormalized row. Implemented, then adversarially reviewed (14 of 15
+  defects fixed there; the companion-paper URL set at landing).
+- **Paper** *The Steepness of the Learning Curve, Compiled* (V1.0,
+  `Papers/learning-curve/`) and its dashboard wiring, after the p-vs-np and
+  extractable-fraction landings. Written, then reviewed twice (claims against the kernel;
+  sources, prose and rendering); every finding applied. Deployed with `make deploy`
+  (exit 0) and read back: `/learning-curve` returns 200, its 19 headings and 5 SVG
+  figures match the committed source, and the homepage, glossary, sibling-paper links
+  and `/paper-manifests` carry it.
+- **Mercury** (`mercury_perihelion_residual` and the three theorems that use it, in
+  `PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean`). Two independent
+  readers of the publisher's PDF of Park et al., AJ 153:121 (2017), agree: 42.9799 ±
+  0.0009″/century is Table 3's "Gravitoelectric (Schwarzschild-like)" row, computed by
+  comparing the fitted ephemeris with a near-infinite speed of light; its ± comes from
+  β (MESSENGER) and γ (Cassini) only; Park contrasts the method with Clemence's
+  subtraction. The in-tree comparison with the 1PN formula therefore checks
+  (2 − β + 2γ)/3 ≈ 1 plus conventions, not the existence of the anomaly.
+  `mercuryGRPrecession_matches_measured` and every other statement stays true and keeps
+  its name (the misnomers are disclosed in the docstrings); the descriptions, the
+  `experimentName` string, the `@dashboard` relevance line, the published module page,
+  its `.papers-db` record and a misattributed GM⊙ ("DE430") are corrected. At Park's
+  fitted parameters the in-tree formula sits about 1.3σ to 2σ from Table 3's row, for a
+  reason not identified.
 
 ## What worked / what didn't
 
@@ -215,6 +234,13 @@ Still to be landed by the main session:
     SpectralMeasure, BorelGradeCalculus and BorelGradeUnbounded.
 
   Decision `s917-stone-verify-findings` carries these items.
+
+- **A timestamp heuristic read the merge as stale.** The first `make deploy` stopped at
+  the Proof Atlas preflight: seven merge-era `.ilean` files were older than their
+  sources, because the merge checked the sources out after the oleans were built.
+  `lake build --no-build` confirmed all seven up to date by hash, so only their
+  timestamps were refreshed, and the second deploy passed. A preflight that compares
+  modification times will raise this after every two-seat merge.
 
 ## Difficulty calibration
 
@@ -288,8 +314,7 @@ deflation concerns what they say, not whether they hold.
 
 ## What should happen next
 
-The decisions are recorded as drafts with stable ids in
-`META/schmidhuber-scope-2026-10-04/closeout/decision-*.json`:
+The open decisions are filed under `JOURNAL/continuity/` with stable ids:
 
 - `s917-inclass-expected-bayes-budget`. Can the in-class expected lifetime curiosity
   budget, E[Σ reward] ≤ log(1/w θ) + (A − 1), be kernel-checked for a finite full-support
@@ -305,15 +330,19 @@ The decisions are recorded as drafts with stable ids in
   still prints Levin 1974 with doi:10.1016/S0019-9958(74)80023-9, which is the grafted
   identifier that `59f70646a` removed from the Lean source.
   `KolmogorovComplexity.lean:98` still carries Kolmogorov 1965 at
-  doi 10.1016/S0019-9958(65)90225-8. That is an Information and Control prefix for a paper
-  the record places in Problems of Information Transmission; it was outside the repair
-  and is unchecked.
+  doi 10.1016/S0019-9958(65)90225-8, outside the repair. Checked 2026-10-05: doi.org and
+  Crossref both return 404 for it, so the identifier does not exist.
 - `s917-stone-verify-findings`. The untracked 2026-09-29 verify fleet listed under
   "What didn't" should be read, committed or discarded, and its live findings acted on.
 - `session-917-allocation`, the merge's open decision. The Mac seat must not run
   `make session` until this close-out is pushed and pulled there. A follow-up is drafted
   for submission after `make end` pushes.
-- {{PLACEHOLDER: (Edit with a decision for the Mercury Measurement if Park et al. 2017 did not settle it, or delete this line)}}
+- `s917-mercury-gr-term-offset`. Park et al. 2017 settled what the figure is, so the
+  description needed no decision. Two leftovers are recorded in
+  `META/schmidhuber-scope-2026-10-04/closeout/mercury_stage.md`: the unexplained 1.3σ to
+  2σ offset at the fitted parameters, and an optional β Measurement
+  (`staging/mercury/optional/R12_park2017_ppn_beta.lean`, compiled, not landed), which
+  would test what the source actually measures.
 
 ### Previous predictions
 
@@ -348,8 +377,13 @@ What each level of check establishes, and who ran it:
   fingerprints build artifacts, not a commit. 454 matches 453 `PhysProof/*.lean` files at
   `59f70646a` plus the root. The three layer-2 modules (`b2f27ced6` at 11:38 and
   `847b3168f` at 11:52 MDT) postdate it and are **not** covered by any replay.
-  {{PLACEHOLDER: (Edit with a later replay receipt covering 457+ modules, or state that none was run)}}
-- **Static gates, per the commit messages and `staging/gates/`.** Green or at baseline:
+  A second full replay, run by the main session with `scripts/envcheck.sh --force` at
+  HEAD `40b26516c` (whose Lean content is that of `efe996b27`), reads "CLEAN — all
+  declarations accepted by fresh kernel. 458 modules", receipt
+  2026-10-06T01:36:16Z (19:36 MDT on 2026-10-05). It covers the three layer-2 modules, the
+  claim register and the repaired Mercury module.
+- **Static gates, per the commit messages and `staging/gates/`, re-run by the main session
+  after each landing including the register (`efe996b27`).** Green or at baseline:
   - architecture-layers, orphan-check, dashboard-yaml-lint, kernel-trust,
     conclusion-defeq, phantom-params: green;
   - degenerate-witness 25, name-claim 16, construction-tautology 85 undisclosed: equal
@@ -359,7 +393,14 @@ What each level of check establishes, and who ran it:
   The only integrity runs it records are the session-start pipeline's 21-check step,
   "all checks complete (0 failures)", on 2026-09-25 at 19:43 and on 2026-09-29 at 10:19.
   Both ran before the support and Stone landings.
-- **Verified publication.** {{PLACEHOLDER: (Edit with the deploy receipt and the read-back of /learning-curve, heartbeat 686 and this journal, or "not verified")}}
+- **Verified publication.** `make deploy` exited 0 on its second run ("Dashboard verified
+  and live"). Read back from the public site on 2026-10-05: `/learning-curve` and
+  `/learning-curve/` return 200 (181,663 bytes); the title, mast, og:title, the
+  `/p-vs-np` sibling link in both directions, the homepage link, the two glossary
+  entries and `/paper-manifests` are present, and the page's 19 headings and 5 SVG
+  figures equal those of `Papers/learning-curve/index.html`. Heartbeat 686 was read back
+  from `/api/heartbeats` (label 686, session 917, its title). This journal is published by
+  `make end`; its read-back is not part of its own text.
 - Some details in this journal are quoted from records rather than re-measured. δ =
   1/(2(C+1)) is quoted from the `460a785f1` message and the 42-axiom count from
   `2d51f2aca`. The 880 declarations, the 147 axioms and the 18 headline closures are
@@ -377,4 +418,4 @@ Verification). For the first retirement, the landing-verify count lens measured 
 proof-kind bucket change, with headline done at 649 → 649 (F-C2b). The committed
 `.proof-kind-summary.json` also reads 649, but it is the Mac line's file of
 2026-10-04T23:29Z, which the merge kept; it has not been regenerated on the merged tree.
-{{PLACEHOLDER: (Edit if the claim register, paper or Mercury repair added or closed any sorry; otherwise delete this line)}}
+The claim register, the paper and the Mercury repair added and closed no `sorry`.

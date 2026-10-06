@@ -1,0 +1,172 @@
+{
+  "findings": [
+    {
+      "axiom": "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+      "decorative_haves": [],
+      "file": "PhysProof/Targets/MassGapFromLattice.lean",
+      "line": 1552,
+      "mode": "obtain_rebuild",
+      "rebuilt_from": [
+        "H",
+        "hcs",
+        "hgap_w",
+        "hips",
+        "hnag",
+        "hnt",
+        "qft"
+      ],
+      "severity": "high",
+      "theorem": "lattice_to_wightman_unconditional"
+    },
+    {
+      "axiom": "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+      "decorative_haves": [],
+      "file": "PhysProof/Targets/MassGapFromOS.lean",
+      "line": 613,
+      "mode": "obtain_rebuild",
+      "rebuilt_from": [
+        "H",
+        "hcs",
+        "hgap'",
+        "hips",
+        "hnag",
+        "hnt",
+        "qft"
+      ],
+      "severity": "high",
+      "theorem": "os_reconstruction_with_mass_gap_unconditional"
+    },
+    {
+      "axiom": "constructive_yang_mills_existence_axiom",
+      "decorative_haves": [],
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 536,
+      "mode": "obtain_rebuild",
+      "rebuilt_from": [
+        "H",
+        "hcl",
+        "hcs",
+        "hips",
+        "hmass",
+        "hnag",
+        "hnt",
+        "qft"
+      ],
+      "severity": "high",
+      "theorem": "yang_mills_existence_and_mass_gap_unconditional"
+    },
+    {
+      "axiom": "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+      "decorative_haves": [],
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 766,
+      "mode": "obtain_rebuild",
+      "rebuilt_from": [
+        "H",
+        "hcs",
+        "hgap_w",
+        "hips",
+        "hnag",
+        "hnt",
+        "qft"
+      ],
+      "severity": "high",
+      "theorem": "yang_mills_3d_mass_gap_unconditional"
+    },
+    {
+      "axiom": "wightman_forward_tube_analyticity_axiom+wightman_reconstruction_antiunitary_axiom",
+      "decorative_haves": [],
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1525,
+      "mode": "axiom_chain",
+      "rebuilt_from": [
+        "hA",
+        "hB",
+        "hC",
+        "hD"
+      ],
+      "severity": "high",
+      "theorem": "jost_cpt_theorem"
+    },
+    {
+      "axiom": "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
+      "decorative_haves": [],
+      "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
+      "line": 2005,
+      "mode": "obtain_rebuild",
+      "rebuilt_from": [
+        "H",
+        "hcs",
+        "hgap",
+        "hips",
+        "hnag",
+        "qft"
+      ],
+      "severity": "high",
+      "theorem": "OS_massGap_implies_Wightman_massGap_unconditional"
+    },
+    {
+      "axiom": "stones_theorem_bijection_nontrivial_axiom",
+      "decorative_haves": [],
+      "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+      "line": 3393,
+      "mode": "axiom_branch",
+      "rebuilt_from": [],
+      "severity": "medium",
+      "theorem": "stones_theorem_unconditional"
+    },
+    {
+      "axiom": "berryKeatingOperatorExistenceProperty",
+      "decorative_haves": [],
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 538,
+      "mode": "obtain_rebuild_transitive",
+      "rebuilt_from": [
+        "H",
+        "bk",
+        "hcs",
+        "hips",
+        "hnag"
+      ],
+      "severity": "high",
+      "theorem": "berryKeatingConjecture_unconditional"
+    },
+    {
+      "axiom": "jost_cpt_theorem",
+      "decorative_haves": [
+        "hnorm"
+      ],
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1615,
+      "mode": "obtain_rebuild_transitive",
+      "rebuilt_from": [
+        "hdom",
+        "hint",
+        "hvac",
+        "\u0398"
+      ],
+      "severity": "high",
+      "theorem": "cpt_theorem_unconditional"
+    },
+    {
+      "axiom": "jost_cpt_theorem",
+      "decorative_haves": [],
+      "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
+      "line": 1734,
+      "mode": "obtain_rebuild_transitive",
+      "rebuilt_from": [
+        "hint",
+        "\u0398"
+      ],
+      "severity": "high",
+      "theorem": "cpt_implies_equal_masses_unconditional"
+    }
+  ],
+  "generated": "2026-09-29T17:40:26.166735+00:00",
+  "stats": {
+    "axioms_known": 148,
+    "high": 9,
+    "medium": 1,
+    "scanned_theorems": 7909
+  }
+}

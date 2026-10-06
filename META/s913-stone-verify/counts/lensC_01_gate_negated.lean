@@ -1,0 +1,5 @@
+import PhysProof.Util.AxiomCarriers
+namespace PhysProof
+axiom stones_theorem_bijection_nontrivial_axiom : True
+end PhysProof
+assert_axiom_retired "PhysProof.stones_theorem_bijection_nontrivial_axiom"

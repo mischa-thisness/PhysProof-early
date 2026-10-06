@@ -1,0 +1,10 @@
+'PhysProof.stones_theorem_bijection_nontrivial_axiom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stones_theorem_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stones_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+META/s913-stone-verify/refute-counts-C-07/lensR07_01_stone_kernel.lean:6:14: error(lean.unknownIdentifier): Unknown constant `PhysProof.stones_theorem_unconditional_of_subsingleton`
+theorem PhysProof.stones_theorem_bijection_nontrivial_axiom.{u_2} : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (_hH : ¬Subsingleton H),
+  PhysProof.StonesBijectionNontrivialProperty H _hH :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] _hH =>
+  Exists.intro PhysProof.stonesEquivB
+    ⟨fun G => (PhysProof.stonesEquivB.symm G).property, fun A => PhysProof.stonesEquivB_generator A⟩

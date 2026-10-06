@@ -294,7 +294,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-04T17:15:26-06:00 -->
+<!-- Last updated: 2026-10-05T19:40:02-06:00 -->
 
 ## Current Project State
 
@@ -327,12 +327,15 @@ Build completed successfully.
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       916 sessions
+       917 sessions
 
 ### Next Priority
-Use one coordinator to reserve a session number and publish shared state.
-Claude Fable, Codex, and delegated contributors should use that explicit
-session identity and their own author identity, emit meaningful observations,
-and append evidence-backed outcomes to existing decisions. A future session's
-closeout checks its authored capsule rather than inventing one from statistics.
-Length, bullet count, and prediction count do not establish journal quality.
+The open decisions are filed under `JOURNAL/continuity/` with stable ids:
+
+- `s917-inclass-expected-bayes-budget`. Can the in-class expected lifetime curiosity
+  budget, E[Σ reward] ≤ log(1/w θ) + (A − 1), be kernel-checked for a finite full-support
+  i.i.d. class? The critic sketched it and checked it numerically only, with an
+  estimated 300–500 lines (uncalibrated). A proof settles it, and so does a
+  kernel-checked counterexample.
+- `s917-curiosity-agent-thesis`. Should the library model an acting agent (a policy, an
+- …(truncated — see latest journal)

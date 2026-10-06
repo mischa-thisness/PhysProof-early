@@ -1,0 +1,27 @@
+{
+  "pillar": "yang-mills",
+  "name": "Pillar 1 \u2014 Yang-Mills Mass Gap",
+  "verdict": "BLOCKED",
+  "exit_criterion": "every scope axiom is L2-L4 with named referent; every YM-scope unconditional companion is status=done OR carries mathlib-blocker tag with named referent",
+  "blockers": [
+    {
+      "kind": "axiom",
+      "name": "fermionDualMapExt",
+      "reason": "L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/FockSpace.lean:1734"
+    },
+    {
+      "kind": "axiom",
+      "name": "fermionDualMapExt_\u03b9Multi",
+      "reason": "L4 but reason='Unclassified axiom (default level 4)' is default at PhysProof/Physics/QFT/FreeField/FockSpace.lean:1740"
+    },
+    {
+      "kind": "mathlib_pr",
+      "name": "spectral_theorem_bounded_self_adjoint",
+      "reason": "drafted in ledger but not yet filed (need status in {filed,in-review,merged})",
+      "action": "monitor upstream Mathlib; contribute if no PR after 2 months",
+      "estimated_sessions": 10
+    }
+  ],
+  "blocker_count": 3,
+  "estimated_sessions": "25-40"
+}

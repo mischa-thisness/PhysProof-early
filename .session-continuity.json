@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-05T16:05:11.607144Z",
-  "source_revision": "998a1ea5ba778a3a10c9bedeec6133ea7cba5347",
+  "generated_at": "2026-10-06T01:38:19.520403Z",
+  "source_revision": "40b26516cab3518daea0899c8bfbf98f78a9eb67",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -289,6 +289,209 @@
           "recorded_at": "2026-10-04T23:04:41.754544Z",
           "evidence_valid": true,
           "record_path": "JOURNAL/continuity/s916-outcome.json"
+        }
+      ],
+      "conflict": false
+    },
+    "917": {
+      "schema_version": 1,
+      "kind": "session",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "title": "Stone's theorem and spectral support are theorems; Schmidhuber's essay entered as one uncomputability result plus labelled textbook infrastructure",
+      "outcome": "Two axioms became theorems with the same names and statements, both pure kernel, on top of a new unbounded Borel spectral calculus (000be0c94, 2026-09-25): mathlib_debt_spectralMeasure_vanishes_off_spectrum (460a785f1) and stones_theorem_bijection_nontrivial_axiom (b17079352, 2026-09-29), with sigma(T) intersected with R equal to supp E at Borel grade. The Mac seat proved the same three results separately from the same plan. The 2026-10-05 merge (998a1ea5b, b4725b17b) keeps main's declarations and holds the Mac seat's proofs of Stone group uniqueness and of the bijection beside them as kernel-checked examples, plus its support module whole as a second proof. Afterwards a kernel replay at 59f70646a, attributed in 847b3168f to the merging session, left an untracked receipt reading CLEAN for 454 modules. The Schmidhuber 2009 pass landed seven sorry-free, pure-kernel modules (58ea7ba6b, b2f27ced6, 847b3168f) after 16 candidates were attacked by skeptics (3 sound, 5 sound-but-trivial, 8 mixed, none false). One family has real content: least-index Kolmogorov complexity of Mathlib's Code numbering is uncomputable. That result is textbook, new to this tree and not new to Lean. The rest is textbook Bayesian or bookkeeping infrastructure, labelled so. One correction of the essay survives, a sign wording the author fixed in 2010. The essay's third thesis, curiosity as an acting agent, is formalised nowhere. The claim register (efe996b27) sorts fifty claims of the essay, anchored only on what landed: 4 proved in house, 1 corrected, 16 scope boundaries, 4 not formalised, 17 out of scope, the rest definitional or cited. The fifteenth companion paper, The Steepness of the Learning Curve, Compiled, is deployed and read back at /learning-curve. Park et al. 2017's 42.9799 arcsec/century, which the tree had described as Mercury's measured anomalous residual, is the gravitoelectric term computed inside JPL's MESSENGER-fitted PPN ephemeris (Table 3); the descriptions are repaired and every statement and name stands. A second kernel replay at 40b26516c reads CLEAN for 458 modules.",
+      "changes": [
+        "BorelGradeUnbounded.lean: unbOperatorB, the integral of a measurable symbol against a Borel PVM on its genuine domain, self-adjoint for real symbols and identified at birth with pvmUnbOperator and diagOpMax, so the tree has one unbounded calculus.",
+        "460a785f1: supp E is contained in sigma(T); the Mathlib-debt axiom is now a theorem, and bit_implies_it_unconditional (the reverse It-from-Bit bridge) is pure kernel.",
+        "b17079352: Stone's theorem is pure kernel in both directions. eq_of_generator_eq takes about a hundred lines, against the session-336 judgement that it was Stone's theorem in disguise. The support predicate of session 85 is a theorem of every spectral measure. yang_mills_it_from_bit_of_hasMassGap takes only the mass gap but still inherits compact_simple_classification; the Clay problem did not move.",
+        "2d51f2aca: the stratification parser no longer stops at a bracket inside a comment. The s913 ledger comment had silently moved 42 live Mathlib-debt axioms from level 2 to level 4 or 5 while the total changed by exactly the one retired axiom.",
+        "Merge of 2026-10-05: Mac numbers stand; the Linux seat's s913 work is session 917 and its heartbeats 672 and 673 are 680 and 681; the Codex branch is brought in; 880 declarations in the 14 changed files, none lost; 147 axioms, none added.",
+        "Schmidhuber layer 1 (58ea7ba6b): KolmogorovUncomputable, BayesMixture (Lindley 1956 Theorem 1 in a finite model), CompressionProgress (bookkeeping plus the 2009 versus 2010 sign), ShortGapDetector (a 19-instruction detector correct on unary encodings, no minimality claim).",
+        "Schmidhuber layer 2 (b2f27ced6, 847b3168f): CuriosityRewards (the S2.1 assumption holds in prior expectation and fails under a fixed true hypothesis), PrequentialProgress (exact progress from symbol counts; the dark room as three conventions), BayesLearnerProgress (unbounded off-class reward; the in-class expected budget left open in prose).",
+        "59f70646a: grafted citation records repaired in four older modules, each identifier resolved through Crossref; the published module pages were not regenerated.",
+        "efe996b27: SchmidhuberCompiled.lean, the claim register (82 declarations, pure kernel, no new sorry), and the companion paper Papers/learning-curve/ with its dashboard wiring; deployed and read back, status LIVE in 40b26516c.",
+        "efe996b27: the Mercury Measurement re-described from Park et al. 2017 (Table 3's computed gravitoelectric row, not a measured residual), on the Lean module, its published page and its .papers-db record; no statement or name changed."
+      ],
+      "uncertainty": "A second replay at 40b26516c reads CLEAN for 458 modules, covering everything landed this session; both replay receipts (.envcheck-result) are untracked artifact fingerprints, not commits. The activity log records no full make integrity run in session 917, only the session-start 21-check step on 2026-09-25 and 2026-09-29, both before the support and Stone landings. The build counts are as reported in commit messages and were not re-run. The post-landing verify fleet META/s913-stone-verify/ (2026-09-29) was never committed; the merge corrected two of its stale-prose findings, and the rest were not acted on. Still live: the modesty-drift scanner reads phantom axioms from string literals at PhysProof/Util/AxiomCarriers.lean:616 ('has') and :495 ('was'). Stale Stone-axiom prose remains in Papers/riemann/index.html, Papers/yang-mills/index.html and the MathLibDebt module page. The published AlgorithmicProbability module page still prints a grafted Levin 1974 DOI. The in-class expected Bayes budget is unproved, and the essay's agent thesis has no formal model. The paper's publication was read back from the public site; this journal's own publication is done by make end and is not verified inside it. At Park's fitted parameters the in-tree Mercury formula sits about 1.3 to 2 sigma from Table 3's row, for an unidentified reason (decision s917-mercury-gr-term-offset).",
+      "next_decision": "Before another seat starts a session, record a follow-up closing decision session-917-allocation. Then decide s917-stone-verify-findings: commit or discard the untracked verify fleet and act on its live findings. The other open decisions are s917-inclass-expected-bayes-budget, s917-curiosity-agent-thesis and s917-published-citation-pages, and s917-mercury-gr-term-offset.",
+      "investigation_ids": [
+        "two-seat-merge-2026-10-05",
+        "stone-correspondence"
+      ],
+      "evidence": [
+        {
+          "label": "Session 917 technical record",
+          "path": "JOURNAL/session-917.md"
+        },
+        {
+          "label": "Two-seat merge record of 2026-10-05",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        },
+        {
+          "label": "Unbounded Borel calculus and support theorems",
+          "path": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean"
+        },
+        {
+          "label": "Stone's theorem, pure kernel",
+          "path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean"
+        },
+        {
+          "label": "Landing count lens (stratification parser fault)",
+          "path": "META/s913-land-verify/counts/findings.md"
+        },
+        {
+          "label": "Support-converse skeptic",
+          "path": "META/s913-support-converse/skeptic/findings.md"
+        },
+        {
+          "label": "Schmidhuber scoping and landing evidence",
+          "path": "META/schmidhuber-scope-2026-10-04/README.md"
+        },
+        {
+          "label": "Completeness critic and corrected register verdicts",
+          "path": "META/schmidhuber-scope-2026-10-04/verdicts/critic.md"
+        },
+        {
+          "label": "Kolmogorov uncomputability module",
+          "path": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean"
+        },
+        {
+          "label": "Citation hygiene (fetched records)",
+          "path": "META/schmidhuber-scope-2026-10-04/lit/citation_hygiene.md"
+        },
+        {
+          "label": "Heartbeats 680, 681 and 686",
+          "path": "heartbeats.md"
+        },
+        {
+          "label": "Essay record (J-STAGE)",
+          "url": "https://doi.org/10.11499/sicejl.48.21"
+        },
+        {
+          "label": "Claim register",
+          "path": "PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean"
+        },
+        {
+          "label": "Companion paper source",
+          "path": "Papers/learning-curve/index.html"
+        },
+        {
+          "label": "Companion paper, live",
+          "url": "https://physproof.thisness.us/learning-curve"
+        },
+        {
+          "label": "Mercury Measurement, re-described from Park et al. 2017",
+          "path": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean"
+        },
+        {
+          "label": "Mercury source check (two readers and stage)",
+          "path": "META/schmidhuber-scope-2026-10-04/closeout/mercury_stage.md"
+        }
+      ],
+      "id": "3e54d4e1-2701-43f4-b3f4-924df4b0b0a1",
+      "recorded_at": "2026-10-06T01:37:04.812369Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/3e54d4e1-2701-43f4-b3f4-924df4b0b0a1.json",
+      "records": [
+        {
+          "schema_version": 1,
+          "kind": "session",
+          "author": "Claude Opus",
+          "session_id": "917",
+          "title": "Stone's theorem and spectral support are theorems; Schmidhuber's essay entered as one uncomputability result plus labelled textbook infrastructure",
+          "outcome": "Two axioms became theorems with the same names and statements, both pure kernel, on top of a new unbounded Borel spectral calculus (000be0c94, 2026-09-25): mathlib_debt_spectralMeasure_vanishes_off_spectrum (460a785f1) and stones_theorem_bijection_nontrivial_axiom (b17079352, 2026-09-29), with sigma(T) intersected with R equal to supp E at Borel grade. The Mac seat proved the same three results separately from the same plan. The 2026-10-05 merge (998a1ea5b, b4725b17b) keeps main's declarations and holds the Mac seat's proofs of Stone group uniqueness and of the bijection beside them as kernel-checked examples, plus its support module whole as a second proof. Afterwards a kernel replay at 59f70646a, attributed in 847b3168f to the merging session, left an untracked receipt reading CLEAN for 454 modules. The Schmidhuber 2009 pass landed seven sorry-free, pure-kernel modules (58ea7ba6b, b2f27ced6, 847b3168f) after 16 candidates were attacked by skeptics (3 sound, 5 sound-but-trivial, 8 mixed, none false). One family has real content: least-index Kolmogorov complexity of Mathlib's Code numbering is uncomputable. That result is textbook, new to this tree and not new to Lean. The rest is textbook Bayesian or bookkeeping infrastructure, labelled so. One correction of the essay survives, a sign wording the author fixed in 2010. The essay's third thesis, curiosity as an acting agent, is formalised nowhere. The claim register (efe996b27) sorts fifty claims of the essay, anchored only on what landed: 4 proved in house, 1 corrected, 16 scope boundaries, 4 not formalised, 17 out of scope, the rest definitional or cited. The fifteenth companion paper, The Steepness of the Learning Curve, Compiled, is deployed and read back at /learning-curve. Park et al. 2017's 42.9799 arcsec/century, which the tree had described as Mercury's measured anomalous residual, is the gravitoelectric term computed inside JPL's MESSENGER-fitted PPN ephemeris (Table 3); the descriptions are repaired and every statement and name stands. A second kernel replay at 40b26516c reads CLEAN for 458 modules.",
+          "changes": [
+            "BorelGradeUnbounded.lean: unbOperatorB, the integral of a measurable symbol against a Borel PVM on its genuine domain, self-adjoint for real symbols and identified at birth with pvmUnbOperator and diagOpMax, so the tree has one unbounded calculus.",
+            "460a785f1: supp E is contained in sigma(T); the Mathlib-debt axiom is now a theorem, and bit_implies_it_unconditional (the reverse It-from-Bit bridge) is pure kernel.",
+            "b17079352: Stone's theorem is pure kernel in both directions. eq_of_generator_eq takes about a hundred lines, against the session-336 judgement that it was Stone's theorem in disguise. The support predicate of session 85 is a theorem of every spectral measure. yang_mills_it_from_bit_of_hasMassGap takes only the mass gap but still inherits compact_simple_classification; the Clay problem did not move.",
+            "2d51f2aca: the stratification parser no longer stops at a bracket inside a comment. The s913 ledger comment had silently moved 42 live Mathlib-debt axioms from level 2 to level 4 or 5 while the total changed by exactly the one retired axiom.",
+            "Merge of 2026-10-05: Mac numbers stand; the Linux seat's s913 work is session 917 and its heartbeats 672 and 673 are 680 and 681; the Codex branch is brought in; 880 declarations in the 14 changed files, none lost; 147 axioms, none added.",
+            "Schmidhuber layer 1 (58ea7ba6b): KolmogorovUncomputable, BayesMixture (Lindley 1956 Theorem 1 in a finite model), CompressionProgress (bookkeeping plus the 2009 versus 2010 sign), ShortGapDetector (a 19-instruction detector correct on unary encodings, no minimality claim).",
+            "Schmidhuber layer 2 (b2f27ced6, 847b3168f): CuriosityRewards (the S2.1 assumption holds in prior expectation and fails under a fixed true hypothesis), PrequentialProgress (exact progress from symbol counts; the dark room as three conventions), BayesLearnerProgress (unbounded off-class reward; the in-class expected budget left open in prose).",
+            "59f70646a: grafted citation records repaired in four older modules, each identifier resolved through Crossref; the published module pages were not regenerated.",
+            "efe996b27: SchmidhuberCompiled.lean, the claim register (82 declarations, pure kernel, no new sorry), and the companion paper Papers/learning-curve/ with its dashboard wiring; deployed and read back, status LIVE in 40b26516c.",
+            "efe996b27: the Mercury Measurement re-described from Park et al. 2017 (Table 3's computed gravitoelectric row, not a measured residual), on the Lean module, its published page and its .papers-db record; no statement or name changed."
+          ],
+          "uncertainty": "A second replay at 40b26516c reads CLEAN for 458 modules, covering everything landed this session; both replay receipts (.envcheck-result) are untracked artifact fingerprints, not commits. The activity log records no full make integrity run in session 917, only the session-start 21-check step on 2026-09-25 and 2026-09-29, both before the support and Stone landings. The build counts are as reported in commit messages and were not re-run. The post-landing verify fleet META/s913-stone-verify/ (2026-09-29) was never committed; the merge corrected two of its stale-prose findings, and the rest were not acted on. Still live: the modesty-drift scanner reads phantom axioms from string literals at PhysProof/Util/AxiomCarriers.lean:616 ('has') and :495 ('was'). Stale Stone-axiom prose remains in Papers/riemann/index.html, Papers/yang-mills/index.html and the MathLibDebt module page. The published AlgorithmicProbability module page still prints a grafted Levin 1974 DOI. The in-class expected Bayes budget is unproved, and the essay's agent thesis has no formal model. The paper's publication was read back from the public site; this journal's own publication is done by make end and is not verified inside it. At Park's fitted parameters the in-tree Mercury formula sits about 1.3 to 2 sigma from Table 3's row, for an unidentified reason (decision s917-mercury-gr-term-offset).",
+          "next_decision": "Before another seat starts a session, record a follow-up closing decision session-917-allocation. Then decide s917-stone-verify-findings: commit or discard the untracked verify fleet and act on its live findings. The other open decisions are s917-inclass-expected-bayes-budget, s917-curiosity-agent-thesis and s917-published-citation-pages, and s917-mercury-gr-term-offset.",
+          "investigation_ids": [
+            "two-seat-merge-2026-10-05",
+            "stone-correspondence"
+          ],
+          "evidence": [
+            {
+              "label": "Session 917 technical record",
+              "path": "JOURNAL/session-917.md"
+            },
+            {
+              "label": "Two-seat merge record of 2026-10-05",
+              "path": "META/s913-mac-merge/MERGE-RECORD.md"
+            },
+            {
+              "label": "Unbounded Borel calculus and support theorems",
+              "path": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean"
+            },
+            {
+              "label": "Stone's theorem, pure kernel",
+              "path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean"
+            },
+            {
+              "label": "Landing count lens (stratification parser fault)",
+              "path": "META/s913-land-verify/counts/findings.md"
+            },
+            {
+              "label": "Support-converse skeptic",
+              "path": "META/s913-support-converse/skeptic/findings.md"
+            },
+            {
+              "label": "Schmidhuber scoping and landing evidence",
+              "path": "META/schmidhuber-scope-2026-10-04/README.md"
+            },
+            {
+              "label": "Completeness critic and corrected register verdicts",
+              "path": "META/schmidhuber-scope-2026-10-04/verdicts/critic.md"
+            },
+            {
+              "label": "Kolmogorov uncomputability module",
+              "path": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean"
+            },
+            {
+              "label": "Citation hygiene (fetched records)",
+              "path": "META/schmidhuber-scope-2026-10-04/lit/citation_hygiene.md"
+            },
+            {
+              "label": "Heartbeats 680, 681 and 686",
+              "path": "heartbeats.md"
+            },
+            {
+              "label": "Essay record (J-STAGE)",
+              "url": "https://doi.org/10.11499/sicejl.48.21"
+            },
+            {
+              "label": "Claim register",
+              "path": "PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean"
+            },
+            {
+              "label": "Companion paper source",
+              "path": "Papers/learning-curve/index.html"
+            },
+            {
+              "label": "Companion paper, live",
+              "url": "https://physproof.thisness.us/learning-curve"
+            },
+            {
+              "label": "Mercury Measurement, re-described from Park et al. 2017",
+              "path": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean"
+            },
+            {
+              "label": "Mercury source check (two readers and stage)",
+              "path": "META/schmidhuber-scope-2026-10-04/closeout/mercury_stage.md"
+            }
+          ],
+          "id": "3e54d4e1-2701-43f4-b3f4-924df4b0b0a1",
+          "recorded_at": "2026-10-06T01:37:04.812369Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/3e54d4e1-2701-43f4-b3f4-924df4b0b0a1.json"
         }
       ],
       "conflict": false
@@ -927,6 +1130,157 @@
       "effective_status": "open",
       "conflict": false,
       "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "decision_id": "s917-curiosity-agent-thesis",
+      "text": "Schmidhuber 2009 makes three theses. The third is that curiosity is a reinforcement-learning controller that chooses actions to maximise expected future compression progress (S2 principle 4, S3.6). No landed module formalises it. The seven modules score passive streams, one-shot channels or a single choice step, and the tree has no policy, action or expectation over future observations for this purpose (critic CP9 U1, README 'Not done'). Should the library add a minimal acting-agent layer (a finite MDP or bandit with a compression-progress reward) so the thesis can at least be stated, or should the claim register keep it out of scope? The deciding observation is whether any in-tree consumer other than this essay would use such a layer, for example the AWARENESS A4 coupling or a Validation Measurement.",
+      "status": "open",
+      "falsifier": "A landed module states an expected-future-progress objective over a policy class and proves a non-definitional property of it.",
+      "evidence": [
+        {
+          "label": "Critic CP9 U1 and note N2",
+          "path": "META/schmidhuber-scope-2026-10-04/verdicts/critic.md"
+        },
+        {
+          "label": "Scoping README, 'Not done'",
+          "path": "META/schmidhuber-scope-2026-10-04/README.md"
+        }
+      ],
+      "id": "390f407b-c3ab-483d-8978-1fa99cbc23e3",
+      "recorded_at": "2026-10-06T01:11:20.275433Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/390f407b-c3ab-483d-8978-1fa99cbc23e3.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "decision_id": "s917-inclass-expected-bayes-budget",
+      "text": "Take a finite class of full-support i.i.d. models on an alphabet of size A, with prior w and the truth theta in the class. Is the expected summed eq.-(5) reward of the Bayes plug-in learner bounded for every n, as E[sum_{t<n} stepReward] <= log(1/w theta) + n log(1 + (A-1)/n) <= log(1/w theta) + (A-1)? The completeness critic sketched a proof but did not compile it: the pointwise bound bayes_lifetime_curiosity_le, then Jensen and the binomial second moment, then n log(1 + c/n) <= c. It checked the bound numerically on three small classes, and the pointwise maximum over strings keeps growing. BayesLearnerProgress.lean states this as not proved, in prose, not as a sorry. It is the in-class half of the essay's S3.13 / S6 question 2. The off-class half, that the summed reward is unbounded, is alt_total_reward_unbounded. The critic's size estimate is 300-500 lines, uncalibrated. Should it be built, and should it enter as a typed sorry first?",
+      "status": "open",
+      "falsifier": "A kernel-checked instance in the stated class, with a horizon n, where the expected summed reward exceeds log(1/w theta) + (A-1).",
+      "evidence": [
+        {
+          "label": "Critic CP7 (sketch and numeric check)",
+          "path": "META/schmidhuber-scope-2026-10-04/verdicts/critic.md"
+        },
+        {
+          "label": "Module stating the open target",
+          "path": "PhysProof/Foundations/InformationTheory/BayesLearnerProgress.lean"
+        }
+      ],
+      "id": "405d73b4-8815-4f6d-9b8d-50d24e9f54b0",
+      "recorded_at": "2026-10-06T01:11:20.317622Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/405d73b4-8815-4f6d-9b8d-50d24e9f54b0.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "decision_id": "s917-published-citation-pages",
+      "text": "Commit 59f70646a repaired grafted citation records in the Lean REFERENCES blocks of AlgorithmicProbability, KolmogorovComplexity, MartinLofRandomness and BornRuleFromBits, but not the published module pages that render them. Papers/modules/PhysProof_Foundations_AlgorithmicInfo_AlgorithmicProbability.html, last changed 2026-05-29, still prints Levin 1974 with doi:10.1016/S0019-9958(74)80023-9. The commit identifies that identifier as an Information and Control paper on fuzzy-set entropy and removed it from the Lean source. A second record was outside the repair: KolmogorovComplexity.lean line 98 gives Kolmogorov 1965 the url https://doi.org/10.1016/S0019-9958(65)90225-8. Checked 2026-10-05: both api.crossref.org/works/ and doi.org return HTTP 404 for it, so the identifier does not exist; the 1965 paper appeared in Problems of Information Transmission, for which no DOI is known. Should the papers pipeline regenerate these module pages now, and should the nonexistent Kolmogorov 1965 url be removed from the Lean source in the same change?",
+      "status": "open",
+      "falsifier": "A regenerated AlgorithmicProbability module page that no longer prints doi:10.1016/S0019-9958(74)80023-9 for Levin 1974 and a KolmogorovComplexity source that no longer carries the 404 url would close this decision.",
+      "evidence": [
+        {
+          "label": "Published page still rendering the old record",
+          "path": "Papers/modules/PhysProof_Foundations_AlgorithmicInfo_AlgorithmicProbability.html"
+        },
+        {
+          "label": "Record outside the repair (line 98)",
+          "path": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean"
+        },
+        {
+          "label": "Fetched resolutions of the grafted identifiers",
+          "path": "META/schmidhuber-scope-2026-10-04/lit/citation_hygiene.md"
+        }
+      ],
+      "id": "fc1b16dd-a47b-4588-8fa2-98b494cc04d4",
+      "recorded_at": "2026-10-06T01:11:20.357695Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/fc1b16dd-a47b-4588-8fa2-98b494cc04d4.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "decision_id": "s917-stone-verify-findings",
+      "text": "On 2026-09-29, from 11:42 to 11:53 MDT, after the last s913 commit (b17079352 at 11:33), a post-landing verify fleet wrote 242 files to META/s913-stone-verify/. They were never committed or acted on; the merge listed the directory only as untracked. Its findings, re-checked here only by reading the cited lines, include four items. (1) A phantom live axiom named 'has': the continuation line of a string literal in PhysProof/Util/AxiomCarriers.lean:616 begins 'axiom has taken', which the modesty-drift scanner's declaration regex harvests. The line is still present; the scanner was not re-run. (2) Papers/riemann/index.html still narrates stones_theorem_bijection_nontrivial_axiom as an axiom, with four mentions. (3) The ItFromBitBridge module page still presents the support predicate as a hypothesis. (4) Three copies of the private mul_bound and indicator helpers exist. Should the fleet's directory be committed as evidence, and which of its findings are repaired now?",
+      "status": "open",
+      "falsifier": "A re-run of scripts/detect-modesty-drift.py at HEAD whose live-axiom list does not contain 'has'. That would retire item (1) only.",
+      "evidence": [
+        {
+          "label": "Merge's list of untracked files (names the fleet directory)",
+          "path": "META/s913-mac-merge/main-checkout-untracked.txt"
+        },
+        {
+          "label": "String literal read as an axiom (line 616)",
+          "path": "PhysProof/Util/AxiomCarriers.lean"
+        },
+        {
+          "label": "Paper still naming the retired Stone axiom",
+          "path": "Papers/riemann/index.html"
+        },
+        {
+          "label": "Module page with the stale support-hypothesis block",
+          "path": "Papers/modules/PhysProof_Targets_ItFromBitBridge.html"
+        }
+      ],
+      "id": "23039871-c6a8-4176-b6e2-062a9e677d63",
+      "recorded_at": "2026-10-06T01:11:20.399960Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/23039871-c6a8-4176-b6e2-062a9e677d63.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "decision_id": "s917-mercury-gr-term-offset",
+      "text": "Park et al. 2017 (AJ 153:121) Table 3 gives Mercury's gravitoelectric perihelion term as 42.9799 +- 0.0009 arcsec/century, computed in JPL's MESSENGER-fitted PPN ephemeris at the fitted beta and the Cassini gamma. The in-tree 1PN formula with the in-tree orbital elements gives 42.98069. Scaled to Park's fitted parameters by Park's Eq. (1), the in-tree value sits about 1.3 sigma (fitted beta, gamma = 1) to 2.0 sigma (fitted beta, Cassini gamma) from the row (kernel-checked bounds in the session-917 Mercury stage). The likely cause is a convention difference (Park's mean-orbit-plane numerical extraction over 1000-3000 CE against the osculating-element formula, and in-tree element literals with no sourced uncertainty), but it is not identified. Should the Validation module (a) explain the offset, (b) stop comparing against the GE row and instead record what MESSENGER actually constrains, (beta - 1) = (-2.7 +- 3.9) x 10^-5 with gamma from Cassini (a staged, compiled, unlanded Measurement exists), or (c) both?",
+      "status": "open",
+      "falsifier": "A sourced evaluation convention that reproduces 42.9799 within 0.0009 from the in-tree formula would remove the offset question; a beta Measurement landing would settle (b).",
+      "evidence": [
+        {
+          "label": "Mercury stage report (offset bounds, disagreements, optional beta Measurement)",
+          "path": "META/schmidhuber-scope-2026-10-04/closeout/mercury_stage.md"
+        },
+        {
+          "label": "Repaired validation module",
+          "path": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean"
+        },
+        {
+          "label": "Optional beta Measurement (compiled, not landed)",
+          "path": "META/schmidhuber-scope-2026-10-04/staging/mercury/optional/R12_park2017_ppn_beta.lean"
+        }
+      ],
+      "id": "2f924e28-6a7d-4c3f-bcbb-b770022cc112",
+      "recorded_at": "2026-10-06T01:25:55.974976Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/2f924e28-6a7d-4c3f-bcbb-b770022cc112.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
     }
   ],
   "events": [
@@ -1116,6 +1470,186 @@
       "session_id": "916",
       "investigation_id": "session-continuity",
       "agent": "codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 32s · 40472 lines · 4564 warn · 0 sorry [land four Schmidhuber compression-progress modules (layer 1)]",
+      "timestamp": "2026-10-05T16:50:08.652967+00:00",
+      "git_hash": "b4725b17b",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "34d35241-4f60-48c3-ad52-bb609141d8cf",
+      "session_id": "917",
+      "investigation_id": "schmidhuber-compression-progress",
+      "agent": "Claude Opus",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 31s · 40472 lines · 4564 warn · 0 sorry [degenerate-by-design note on late_interest]",
+      "timestamp": "2026-10-05T16:54:08.639861+00:00",
+      "git_hash": "b4725b17b",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "e5c4f7ce-8ebb-4ede-8a5a-2812c12d00b9",
+      "session_id": "917",
+      "investigation_id": "schmidhuber-compression-progress",
+      "agent": "Claude Opus",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 39s · 40478 lines · 4565 warn · 0 sorry [citation-record repair in four AlgorithmicInfo/Probability REFERENCES blocks]",
+      "timestamp": "2026-10-05T17:01:25.063195+00:00",
+      "git_hash": "58ea7ba6b",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "356563ad-7b53-4e04-9f3f-2a0bfd7e673a",
+      "session_id": "917",
+      "investigation_id": "schmidhuber-compression-progress",
+      "agent": "Claude Opus",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "schmidhuber_compression_progress",
+      "message": "Schmidhuber 2009 (J. SICE 48(1):21-32) layer 1 landed and pushed (58ea7ba6b): KolmogorovUncomputable (no computable finder of a program within any constant number of bits of the least index, for Mathlib's Code numbering; fuel-bounded approximation with no computable stopping rule; log-fuel charge makes the cost computable), BayesMixture (expected Bayesian surprise = mutual information, zero iff live hypotheses agree), CompressionProgress (accounting identity; the 2009 sign-of-beauty wording the author fixed in 2010 is the one surviving correction), ShortGapDetector (19-instruction detector cor",
+      "timestamp": "2026-10-05T17:02:10.179819+00:00",
+      "git_hash": "59f70646a",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "The paper says beauty is a short description and curiosity is the pleasure of finding a shorter one. We checked which of its sentences survive being written as theorems: the deepest one is the old fact that no program can always find the shortest description, and the rest are mostly careful bookkeeping around that.",
+      "analogy_conf": 70,
+      "event_id": "f2ddaa5d-e2a9-42ef-8a8c-3dcf92b12536",
+      "session_id": "917",
+      "investigation_id": "schmidhuber-compression-progress",
+      "agent": "Claude Opus",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 34s · 40530 lines · 4565 warn · 0 sorry [land CuriosityRewards + PrequentialProgress (Schmidhuber layer 2)]",
+      "timestamp": "2026-10-05T17:36:57.296101+00:00",
+      "git_hash": "59f70646a",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "2360e4de-4ee8-4927-a2db-af71de06b978",
+      "session_id": "917",
+      "investigation_id": "schmidhuber-compression-progress",
+      "agent": "Claude Opus",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 32s · 40530 lines · 4565 warn · 0 sorry [degenerate-by-design note on stepReward_counts_matter]",
+      "timestamp": "2026-10-05T17:38:12.814682+00:00",
+      "git_hash": "59f70646a",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "39b6562c-786f-44b4-87c4-15259506bc24",
+      "session_id": "917",
+      "investigation_id": "schmidhuber-compression-progress",
+      "agent": "Claude Opus",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 30s · 40550 lines · 4565 warn · 0 sorry [land BayesLearnerProgress (Schmidhuber layer 2, last module)]",
+      "timestamp": "2026-10-05T17:51:17.826712+00:00",
+      "git_hash": "b2f27ced6",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "fb91abce-b980-4145-860e-e6170aa55dcc",
+      "session_id": "917",
+      "investigation_id": "schmidhuber-compression-progress",
+      "agent": "Claude Opus",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "retro:full",
+      "message": "[auto] 17m of build/attempt activity, no reasoning event on full — build error: 1 error(s):",
+      "timestamp": "2026-10-05T17:53:12.170216+00:00",
+      "git_hash": "847b3168f",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "a383ccab-9d7b-47dc-af8c-ad988e585b3f",
+      "session_id": "917",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "schmidhuber_compression_progress",
+      "message": "Schmidhuber 2009 incorporation complete for this session: seven sorry-free, pure-kernel modules on main (58ea7ba6b, b2f27ced6, 847b3168f): KolmogorovUncomputable, BayesMixture, CompressionProgress, ShortGapDetector, CuriosityRewards (S2.1 holds in the learner's own prior expectation and fails under a fixed true hypothesis; known joke not funny exactly for a deterministic punchline), PrequentialProgress (dark room as a three-convention table: harmonic rate for real uncharged codes, exactly 0 in whole bits from step 4, negative net when the counter is charged), BayesLearnerProgress (summed rewar",
+      "timestamp": "2026-10-05T17:53:34.112457+00:00",
+      "git_hash": "847b3168f",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "The essay is a recipe for a curious machine. We could check the parts that describe how a machine scores what it has already seen; the part where the machine decides what to look at next is still unwritten here.",
+      "analogy_conf": 72,
+      "event_id": "49b63250-4c82-4167-8d38-08a9801d9eb9",
+      "session_id": "917",
+      "investigation_id": "schmidhuber-compression-progress",
+      "agent": "Claude Opus",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 34s · 40665 lines · 4564 warn · 0 sorry [land SchmidhuberCompiled register + Mercury Measurement description repair]",
+      "timestamp": "2026-10-06T01:09:54.732703+00:00",
+      "git_hash": "00d707139",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "2ff4b1ee-8ddc-4cb3-996a-bab3e44b9710",
+      "session_id": "917",
+      "investigation_id": "schmidhuber-compression-progress",
+      "agent": "Claude Opus",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 34s · 40665 lines · 4564 warn · 0 sorry [Mercury docstring: publisher PDF kept local]",
+      "timestamp": "2026-10-06T01:12:14.020929+00:00",
+      "git_hash": "00d707139",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "54deef8c-e347-4bd4-a106-b89c5730697f",
+      "session_id": "917",
+      "investigation_id": "schmidhuber-compression-progress",
+      "agent": "Claude Opus",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "retro:full",
+      "message": "[auto] 438m of build/attempt activity, no reasoning event on full — build error: 1 error(s):",
+      "timestamp": "2026-10-06T01:23:44.788883+00:00",
+      "git_hash": "efe996b27",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "1b6e584a-f192-4b8e-b043-48aaf8b06366",
+      "session_id": "917",
       "attribution": "explicit"
     }
   ],

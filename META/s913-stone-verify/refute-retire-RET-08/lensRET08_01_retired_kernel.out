@@ -1,0 +1,8 @@
+'PhysProof.stones_theorem_bijection_nontrivial_axiom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stones_theorem_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+theorem PhysProof.stones_theorem_bijection_nontrivial_axiom.{u_2} : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (_hH : ¬Subsingleton H),
+  StonesBijectionNontrivialProperty H _hH :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] _hH =>
+  Exists.intro stonesEquivB ⟨fun G => (stonesEquivB.symm G).property, fun A => stonesEquivB_generator A⟩
+timeout 300 lake env lean -DmaxHeartbeats=500000   1.03s user 0.57s system 103% cpu 1.544 total

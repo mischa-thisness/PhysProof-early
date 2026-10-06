@@ -1,0 +1,17 @@
+{
+  "pillar": "riemann",
+  "name": "Pillar 4 \u2014 Riemann Hypothesis",
+  "verdict": "BLOCKED",
+  "exit_criterion": "zeta + functional equation + Berry-Keating either present or named-blocked; mathlib-contribution-tracker.py shows residue-theorem campaign progress",
+  "blockers": [
+    {
+      "kind": "mathlib_pr_series",
+      "name": "residue_theorem",
+      "reason": "drafted in ledger but not yet filed (need status in {filed,in-review,merged})",
+      "action": "multi-PR upstream campaign: Cauchy integral formula, singularities classification, residue formula, argument principle, Rouche's theorem",
+      "estimated_sessions": 15
+    }
+  ],
+  "blocker_count": 1,
+  "estimated_sessions": "40-70 (gated on Mathlib residue theorem)"
+}

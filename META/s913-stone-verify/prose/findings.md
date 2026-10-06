@@ -1,0 +1,96 @@
+# prose lens — findings (append-per-finding)
+
+## F-CONFIRM-01 (info) P1 refs verified
+- docs/AXIOM-DISCHARGE-PROTOCOL.md:79 is the "replace `axiom X : T` with `theorem X : T := by …`" line (cited by MathLibDebt.lean, StonesTheorem.lean docstring, ItFromBitBridge.lean). OK.
+- mathlibDebtItems count = 54 (commit message "ledger now 54 entries"). OK. No "stone" string among entries.
+- JOURNAL/session-648.md exists; df4022966 = "s648: execute the full source audit". OK.
+- Import closure of BorelGradeUnbounded (31 modules) does not contain StonesTheorem; StonesTheorem imports BorelGradeUnbounded. "no cycle" claim OK (REASONED via import-line BFS; the build is green so the kernel agrees).
+- BorelGradeUnbounded section numbering: §7 grade bridge (pvmBorelOp_eq_offDiagOpB), §10 support lemma, §11 CFC, §11b resolvent/bounded transform, §12 converse. Header NARRATIVE items 11/12 match. OK.
+- PVMBridge names resolventAtI/gramResolvent/gramSqrt/T_comp_gramResolvent_clm exist; diagResolvent exists in DiagonalOperatorSpectrum.lean (header says "and `diagResolvent`" without a file — OK, minor).
+- nelson_analytic_vector_ess_self_adjoint_axiom is a live axiom (AnalyticVector.lean:239); spectralPVM_exists_axiom is a live PRIVATE axiom (PVMBridge.lean:565). OK.
+- compact_simple_classification is a live axiom (CompactSimple.lean:850). OK.
+- s339 retirement of mathlib_debt_spectralMeasure_Ici_nonzero_of_excited is in ItFromBitBridge.lean (line 543/570). OK.
+- exists_ne: no PhysProof-namespace declaration of that name remains; all remaining uses are Mathlib's root exists_ne. Rename claim OK.
+
+## F-01 (high) StonesTheorem.lean module header still calls the Stone theorem a Mathlib-debt axiom
+- StonesTheorem.lean:11 (diffRationale): "stones_theorem_unconditional closed s250 via case-split + the Mathlib-debt axiom stones_theorem_bijection_nontrivial_axiom"
+- StonesTheorem.lean:162-167: "closed (session 250) via a case-split against the Mathlib-debt axiom stones_theorem_bijection_nontrivial_axiom, an axiom-discharged result, not a sorry."
+- The commit touched the docstrings below line 173 only; the header (which the .papers-db module page and dashboard node-inspect harvest from) is untouched. STALE.
+
+## F-K01 (info, KERNEL-CHECKED) P4: Stone is pure kernel; the retired name is a theorem of the axiom's type
+- Probe META/s913-stone-verify/prose/lensP_01_stone_kernel.lean, `timeout 300 lake env lean -DmaxHeartbeats=500000 …` rc=0, no "declaration uses 'sorry'".
+- `#print axioms`: stones_theorem_unconditional, stones_theorem_bijection_nontrivial_axiom, stonesEquivB, BorelPVM.generator_stoneGroupB, StronglyContUnitaryGroup.eq_of_generator_eq, spectralUnitaryGroup_eq_stoneUnitaryB, BorelPVM.mem_spectrum_unbOperatorB_idℂ_iff, BoundedTransformLift.boundedTransformClm_eq_offDiagOpB, BoundedTransformLift.resolvent_eq_offDiagOpB_of_representsBW — each `[propext, Classical.choice, Quot.sound]`.
+- `run_cmd` env lookup: `stones_theorem_bijection_nontrivial_axiom : thmInfo`. `#check` type: `∀ {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (_hH : ¬Subsingleton H), StonesBijectionNontrivialProperty H _hH`; an `example` with the pre-s913 axiom's binder text (from git show 4ca183f9f) is inhabited by the theorem.
+
+## F-K02 (info, KERNEL-CHECKED) P4: support companions pure kernel; YM companion inherits only compact_simple_classification
+- Probe META/s913-stone-verify/prose/lensP_02_support_kernel.lean (imports Targets/YangMillsMassGap), rc=0.
+- `#print axioms` = kernel three for spectralMeasure_supportsSpectrum, spectralMeasureB_supportsSpectrumB, bit_implies_it_of_uniform_gap, it_from_bit_bridge(B)_unconditional, spectralMeasureB_vanishes_off_spectrum, mathlib_debt_spectralMeasure_vanishes_off_spectrum, numberOperatorMax_spectralMeasure_vanishes_Ioo_zero_one, numberOperatorMax_spectralMeasure_univ_ne_zero.
+- yang_mills_it_from_bit_of_hasMassGap and yang_mills_it_from_bit: `[propext, Classical.choice, compact_simple_classification, Quot.sound]` — exactly as the new docstring says.
+- env scan: 0 live `PhysProof.*` axioms whose name contains "stone" or "spectralMeasure" in that closure.
+- Statement text: `git show 4ca183f9f` axiom signature vs live theorem signature identical after the keyword (python string compare, True).
+
+## F-02 (high) Published YM paper still describes the Stone axiom as live, and its §7 table lists it as a named-open axiom
+- Papers/yang-mills/index.html:895 "In the nontrivial branch, the principled mathlib-debt axiom `stones_theorem_bijection_nontrivial_axiom` (charter Layer 1) encapsulates…"; :899 "In-house construction dependencies. The mathlib-debt axiom … Its retirement plan targets SpectralTheorem.lean with an estimated ~2k LOC extension"; :903 "The retirement of `stones_theorem_bijection_nontrivial_axiom` would turn PhysProof's Stone's theorem into a fully sorry-free … equivalence — the first such result in any formal-methods system."; :1187 table row `stones_theorem_bijection_nontrivial_axiom | 2 | … | 1` under a caption "every named-open axiom in scope_paths is enumerated".
+- Dateline (index.html:126) is "Version 0.2 · 2026-07-26"; no Version-history entry for s913. drafts/06-capstones.tex:840-903 and drafts/07-axioms.tex:266 carry the same text. dashboard/src/assets/yang-mills-paper.js is AUTO-GENERATED from index.html (bundle mtime 2026-09-18) and repeats it.
+- STALE. Per the papers convention: bump to V0.3, add a Version-history entry, and bracket each site: e.g. after :895 "[V0.3 annotation: retired in session 913 — `stones_theorem_bijection_nontrivial_axiom` is a theorem of the same name and statement (StonesTheorem.lean section StonePortB); stones_theorem_unconditional is pure kernel]"; at :903 "[V0.3 annotation: the retirement happened in session 913; the 'first such result' claim was not re-verified against other formal-methods systems and is not re-asserted]"; at the :1187 row "[V0.3: retired s913 — a theorem]". Then re-run scripts/bundle-yang-mills-paper.js.
+
+## F-03 (high) Published Riemann paper describes stones_theorem_unconditional as axiom-discharged against the Stone axiom
+- Papers/riemann/index.html:461 "honest `stones_theorem_unconditional` companion at line 2587 axiom-discharged against `stones_theorem_bijection_nontrivial_axiom`. Classifier verdict: specified / axiom-discharged"; :599 "explicitly cites the Stone bijection axiom …"; :675 "On the non-trivial branch the proof discharges via the principled Layer 1 axiom …"; :872 "names `stones_theorem_bijection_nontrivial_axiom` as a self-adjointness construction dependency". Dateline (:125) "Version 0.1 · 2026-05-11", no version history. drafts/03-dag.tex:200-210, 06-stack.tex:336-345 & 376-384, 08-bk-axiom.tex:158-164 & 194-200, 07-gaps.tex:316-322 same. dashboard/src/assets/riemann-paper.js bundles it.
+- STALE. V0.2 bump + Version-history entry + bracketed "[V0.2 annotation: a theorem since session 913 (same name and statement); stones_theorem_unconditional is pure kernel]" at each of the four sites; the MathLibDebt.lean:424 line reference should also be re-pointed (the Berry-Keating entry now reads "a theorem since s913, so this dependency is met").
+
+## F-04 (high) Module page + .papers-db record for MathLibDebt still present the Stone axiom as an open problem
+- Papers/modules/PhysProof_Axioms_MathLibDebt.html:156 `<div class="thm-open-problem">` "Stone's theorem, non-trivial direction. The axiom `stones_theorem_bijection_nontrivial_axiom` encodes…"; the .papers-db record `files["PhysProof/Axioms/MathLibDebt.lean"].paper` holds the identical text (record body found verbatim in the twin; "session 913" absent from the record). Also :184 "berry_keating_operator_existence_axiom … depending on the Stone discharge".
+- STALE. Edit the record and the HTML twin identically (as 3edb8ba2b did for ItFromBitBridge): re-badge the block as retired, e.g. "[Retired session 913: a theorem of the same name and statement in StonesTheorem.lean (section StonePortB, Borel-grade group ∫e^{itλ}dE, generator = ∫λdE, group-from-generator uniqueness); stones_theorem_unconditional is pure kernel.]"
+
+## F-05 (high) Dashboard glossary entry says stones_theorem_unconditional is closed against the Mathlib-debt axiom (P3)
+- dashboard/src/html/glossary.js:1147 (entry "Stone's theorem (one-parameter unitary group)"): "the forward direction and full bijection appear in conditional form, and `stones_theorem_unconditional` is closed via a case split plus the Mathlib-debt `stones_theorem_bijection_nontrivial_axiom` (axiom-discharged, not a sorry) — status: see file."
+- STALE. Replace with: "the forward direction and full bijection were conditional-form / axiom-discharged until session 913; since s913 `stones_theorem_bijection_nontrivial_axiom` is a theorem (same name and statement, section StonePortB) and `stones_theorem_unconditional` is pure kernel (propext, Classical.choice, Quot.sound)."
+- P3 counts: the glossary carries no numeric Mathlib-debt count; dashboard counts are data-driven. The tracked `.axiom-stratification.json` committed at b17079352 still mentions the Stone axiom 44 times (worktree copy identical), so the dashboard axiom ledger/level counts show it as live until `make end` re-measures. (info)
+
+## F-06 (medium) ItFromBitBridge module page (+ .papers-db twin) still says the support predicate is "supplied as a hypothesis rather than proved"
+- Papers/modules/PhysProof_Targets_ItFromBitBridge.html:115 (definition block "(Support hypothesis.)" preceded by "we encapsulate the relevant half … as a named predicate, supplied as a hypothesis rather than proved"); :190 "its dual is carried as the hypothesis SpectralMeasureSupportsSpectrum". .papers-db record identical (commit 3edb8ba2b updated only the vanishing-theorem passages).
+- STALE since b17079352 (spectralMeasure_supportsSpectrum, kernel-checked above). Add at :115 "[Since session 913 this predicate is a theorem of every spectral measure, `spectralMeasure_supportsSpectrum`; the bridge theorems keep the binder and `_unconditional` companions drop it.]" and at :190 "its dual, SpectralMeasureSupportsSpectrum, is likewise a theorem since session 913 (`spectralMeasure_supportsSpectrum`); `bit_implies_it_of_uniform_gap` rests on the kernel's three axioms only." Edit record + HTML identically.
+
+## F-07 (medium) Bootstrap paper V0.2 entry (same session, earlier commit) now misstates the support hypothesis
+- Papers/bootstrap/index.html:976 (Version 0.2 history, 2026-09-29): "The bridge still takes the converse support fact (σ(T) ⊆ supp(E), SpectralMeasureSupportsSpectrum) as its hypothesis hE_support." Written at 75135d1ac, before b17079352 made that fact a theorem and added `bit_implies_it_of_uniform_gap`. dashboard/src/assets/bootstrap-paper.js bundles it.
+- STALE. Convention: annotate, don't rewrite: append "[V0.3 annotation: later in session 913 the converse support fact became a theorem too (`spectralMeasure_supportsSpectrum`); the reverse bridge without `hE_support` is `bit_implies_it_of_uniform_gap`, pure kernel]" and a V0.3 line.
+
+## F-08 (medium) docs/AXIOM-LEDGER.md leverage table lists the Stone axiom as live
+- docs/AXIOM-LEDGER.md:103 "| `stones_theorem_bijection_nontrivial_axiom` | 43 | Layer 1 |" in the s887 table; the doc's own convention (rows :101, :106) is to annotate retired rows in place. STALE → "| `stones_theorem_bijection_nontrivial_axiom` — **retired s913 by proof: a theorem of the same name and statement (StonesTheorem.lean section StonePortB)** | 43 (at s887) | Layer 1 |". Also :88 "Killing–Cartan classification, Stone's theorem bijection, OS reconstruction …" (list of what cannot be retired quickly) needs the Stone item struck.
+
+## F-09 (medium) ItFromBitBridge.lean PLAIN gloss says the forward support fact is still a hypothesis
+- PhysProof/Targets/ItFromBitBridge.lean:96 (`breaks:` field): "the reverse (fine-ruler) direction still takes the forward support fact (every point of the spectrum carries spectral mass nearby) as a hypothesis; only its converse … is proved here (an axiom until s913)."
+- STALE (the header block was not touched by b17079352; this text feeds node-inspect/live-feed). Replace with: "…both support facts are theorems since s913 (`spectralMeasure_supportsSpectrum`, `mathlib_debt_spectralMeasure_vanishes_off_spectrum`); the originals keep the `hE_support` binder for their callers, the `_unconditional` companions drop it."
+
+## F-10 (medium) ItFromBitBridge.lean predicate docstring mis-describes "the converse"
+- PhysProof/Targets/ItFromBitBridge.lean:180-181: "The converse (zero measure near l forces l out of sigma(T)) is the theorem `mathlib_debt_spectralMeasure_vanishes_off_spectrum` below."
+- The parenthetical "zero measure near l forces l out of σ(T)" is the CONTRAPOSITIVE of the predicate itself (l ∈ σ(T) → every band nonzero), i.e. exactly `BorelPVM.mem_resolventSet_of_proj_Ioo_eq_zero`, not the vanishing theorem. The vanishing theorem is "no spectrum in (a,b) forces E = 0 on (a,b)" (l ∉ σ(T) → some band has zero measure). REASONED from the two statements.
+- Fix: "The converse (no spectrum in a band forces zero measure on it, supp E ⊆ σ(T)) is the theorem `mathlib_debt_spectralMeasure_vanishes_off_spectrum` below; this direction's contrapositive, a zero band puts l in the resolvent set, is `BorelPVM.mem_resolventSet_of_proj_Ioo_eq_zero`."
+
+## F-11 (medium) Number-operator section prose claims more than its theorems
+- PhysProof/Targets/ItFromBitBridge.lean:932-936: "Both halves of the support equation, applied to … `1` is an eigenvalue, so every band around `1` carries spectral mass. The discharges have content on a real operator."
+- The section proves only numberOperatorMax_spectrum_empty_Ioo_zero_one, …_vanishes_Ioo_zero_one (the vanishing half) and …_univ_ne_zero. No theorem states 1 ∈ σ(N_max) or applies spectralMeasure_supportsSpectrum at 1. Overstated. Fix: either add `numberOperatorMax_band_one_ne_zero := spectralMeasure_supportsSpectrum _ 1 h1 …` given a lemma `(1:ℂ) ∈ numberOperatorMax.spectrum` from DiagonalOperatorSpectrum, or reword to "the vanishing half applied to …; the measure is not zero (E(ℝ) = 1)".
+
+## F-12 (medium) Margolus–Levitin surfaces still name "the unbuilt Stone's-theorem path" as the blocker
+- PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean:26 (PLAIN breaks: "asserted via a principled axiom (the unbuilt Stone's-theorem path)"), :200; dashboard/src/html/glossary.js:1002 and :1087 ("discharged against a named Mathlib-debt axiom (Stone + functional calculus for unbounded Hamiltonians)"); Papers/modules/PhysProof_Foundations_InformationThermodynamics_MargolusLevitin.html:210 ("whose retirement awaits Mathlib's unbounded spectral…"); Wheeler-UniverseAsComputer.html:440 ("whose retirement awaits Stone's theorem and spectral calculus for unbounded Hamiltonians in the underlying library").
+- MathLibDebt.lean now says of this entry "a theorem since s913 (the unbounded calculus itself is BorelGradeUnbounded.lean), so this dependency is met". The ML axiom itself is still live, so these are overstated-blocker prose, not false status. Replace "unbuilt"/"awaits" with "Stone's theorem and the unbounded Borel calculus are in-house since s913; the ML derivation over them is the open build item".
+
+## F-13 (low) StonePortB header quotes the s336 postmortem inexactly
+- StonesTheorem.lean:2909 quotes "uniqueness is Stone's theorem in disguise"; the postmortem text (:3776) reads "is essentially Stone's theorem in disguise". Paraphrase presented as a quotation. Cosmetic.
+
+## F-14 (low) Script registries and template pointers that name the retired axiom
+- scripts/detect-allsets-quantification.py:163 KNOWN_LEGACY entry for the Stone axiom ("quantifies SpectralMeasure-family data (stretch target only)") and :240 for vanishes_off_spectrum ("this axiom is currently carrying by assumption…"). KNOWN_LEGACY only annotates names the scan finds, so no gate effect; prose stale. Mark both "(retired s913: a theorem)".
+- scripts/_ledger_lists.py:8-10 docstring narrates the s913 "[Nontrivial H]" comment at MathLibDebt.lean:279 and "55 entries"; that comment is gone and the list has 54 entries. Historical rationale; add "(entry removed later in s913; 54 entries since)".
+- PhysProof/Physics/QFT/Axioms/HaagKastler.lean:676 and PhysProof/Targets/SpectralGapUndecidability.lean:693 cite "the session-250 template at … `stones_theorem_bijection_nontrivial_axiom` (StonesTheorem.lean)" as the exemplar Mathlib-debt axiom; the exemplar is now a theorem. Add "(retired to a theorem s913)".
+- .mathlib-contributions.json: "spectral_theorem_bounded_self_adjoint" (status drafted, 2026-04-28) has linked_axioms ["stones_theorem_bijection_nontrivial_axiom"]. Dated record; info.
+- Papers/riemann/CHAPTER-PLAN.md:492 cites the Stone's-theorem axiom (plan doc; annotate when the paper is bumped).
+
+## F-15 (low) Glossary/module-page BandGap entries: binder still described as hypothesis only
+- dashboard/src/html/glossary.js:1235 and Papers/modules/PhysProof_Physics_CondensedMatter_BandGap.html:172 (+ .papers-db twin): "SpectralMeasureSupportsSpectrum condition taken as an explicit hypothesis". Still literally true (binder kept); add "a theorem since s913 (`spectralMeasure_supportsSpectrum`), so the binder is always dischargeable" — BandGap.lean:11 already says this.
+
+## HISTORICAL (listed, not flagged)
+- docs/milestones/LUCID-700-DONE.md:111,205,299 and PATIENT-600-DONE.md:218 (dated milestone records); Papers/awareness/figures/fig5-axiom-stratification.svg:43 (+ awareness-paper.js) captioned "123 project axioms (V2.1 pin, session 469)"; heartbeats.md:22477,22598,22640,23947 (dated heartbeats); .proposals.json prop-2026-06-15-002 and prop-2026-08-08-001 (both status "expired"); .references-db:3380 (copy of the StonesTheorem.lean header — fixes with F-01); JOURNAL/, META/, reports/, predrafting/, .file-confidence-shards/*; the report JSONs (.axiom-*.json, .trust-factors.json, .genuine-closure-report.json) regenerate at `make end`.
+
+## OK (verified, no change needed)
+- CLAUDE.md/AGENTS.md:12, README.md:21,195,229,307,396,532, docs/ARCHITECTURE.md, docs/STRATEGY.md:165, docs/PILLAR-COMPLETION-CRITERIA.md:73, docs/DASHBOARD-GLOSSARY.md:406-410, docs/FRONTIER-RESEARCH.md (dated s156 counts, explicitly labelled), .claude/skills/papers-index/SKILL.md (no hits), Papers/modules/PhysProof_Analysis_UnboundedOperator_StonesTheorem.html (never named the axiom; its bijection proof sketch describes a spectral-uniqueness route rather than the landed generator-uniqueness route — low, pre-existing), Papers/yang-mills/index.html:775 & drafts/06-capstones.tex:276 and Papers/riemann "support hypothesis" hits (unrelated `_hsupp` / Fourier-support senses), CrossEntropyKL/JointDistribution/Cybenko "support hypothesis" hits (measure-support sense).
+- All changed-prose references checked in P1 resolve (see F-CONFIRM-01, F-K01, F-K02); the three StonePortB mutation controls and the §12 band-moved control are recorded as kernel refutations in META/s913-stone-port/{uniq/progress.md, generator/mutant_f.log, bijection/mutant_g.log} and META/s913-support-converse/build/findings.md (log-read, REASONED; not recompiled by this lens).
