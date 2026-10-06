@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-06T02:10:13.053028Z",
-  "source_revision": "8bbb4b67399768c42cbbd2dc25c9d70498a007be",
+  "generated_at": "2026-10-06T02:26:33.889095Z",
+  "source_revision": "1b4d3e334230d95980a16ea6eca69a4240f43c4b",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -1121,6 +1121,40 @@
         "23039871-c6a8-4176-b6e2-062a9e677d63"
       ],
       "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "subject": {
+        "kind": "decision",
+        "id": "s917-regioncapacity-import-edge"
+      },
+      "status": "revised",
+      "summary": "Correction to the question's wording: the Mac seat's entry for the RegionCapacity -> DirichletBox edge in the architecture-layer baseline file (.architecture-layers-baseline.json) does not ask for a human decision. It gives a written reason and keeps the edge as accepted debt; the file's own _comment requires a written reason for any addition. The phrase 'explicit human decision' belongs to scripts/check-architecture-layers.py (its --init mode). The decision itself stands: accept the registered edge or heal it.",
+      "evidence": [
+        {
+          "label": "Layer gate",
+          "path": "scripts/check-architecture-layers.py"
+        },
+        {
+          "label": "Roadmap item 9",
+          "path": "ROADMAP.md"
+        }
+      ],
+      "id": "6d97c8a0-a653-4551-8576-3e5cca1cc688",
+      "recorded_at": "2026-10-06T02:26:33.831080Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/6d97c8a0-a653-4551-8576-3e5cca1cc688.json",
+      "subject_key": "{\"id\":\"s917-regioncapacity-import-edge\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "ae266b8a-2865-4b2f-961d-b10a6cd7068a"
+      ],
+      "conflict": false
     }
   ],
   "decisions": [
@@ -1452,9 +1486,11 @@
       "recorded_at": "2026-10-06T02:10:09.180879Z",
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/ae266b8a-2865-4b2f-961d-b10a6cd7068a.json",
-      "effective_status": "open",
+      "effective_status": "revised",
       "conflict": false,
-      "followup_ids": []
+      "followup_ids": [
+        "6d97c8a0-a653-4551-8576-3e5cca1cc688"
+      ]
     },
     {
       "schema_version": 1,

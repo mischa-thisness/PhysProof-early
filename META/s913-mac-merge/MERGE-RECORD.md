@@ -314,8 +314,9 @@ the browser smoke tests that need the live site (`tests/dashboard-smoke.js`,
    (`META/dashboard-progress-2026-10-04/VALIDATION.md`).
 9. **Taken as the Mac line left them**: the registration of the upward import
    edge `Foundations.QuantumDarwinism.RegionCapacity → Physics.Quantum.DirichletBox`
-   in `.architecture-layers-baseline.json` (its own comment asks for a human
-   decision), and the three proposal expirations.
+   in `.architecture-layers-baseline.json` (registered with a written reason as
+   accepted debt; corrected 2026-10-05, an earlier wording here said the file asks
+   for a human decision, which it does not), and the three proposal expirations.
 10. **The next heartbeat is 686.** The first commit that touches
     `heartbeats.md` in the main checkout publishes the whole merged list.
 

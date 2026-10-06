@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Claude Opus",
+  "session_id": "917",
+  "investigation_id": "two-seat-merge-2026-10-05",
+  "subject": {
+    "kind": "decision",
+    "id": "s917-regioncapacity-import-edge"
+  },
+  "status": "revised",
+  "summary": "Correction to the question's wording: the Mac seat's entry for the RegionCapacity -> DirichletBox edge in the architecture-layer baseline file (.architecture-layers-baseline.json) does not ask for a human decision. It gives a written reason and keeps the edge as accepted debt; the file's own _comment requires a written reason for any addition. The phrase 'explicit human decision' belongs to scripts/check-architecture-layers.py (its --init mode). The decision itself stands: accept the registered edge or heal it.",
+  "evidence": [
+    {
+      "label": "Layer gate",
+      "path": "scripts/check-architecture-layers.py"
+    },
+    {
+      "label": "Roadmap item 9",
+      "path": "ROADMAP.md"
+    }
+  ],
+  "id": "6d97c8a0-a653-4551-8576-3e5cca1cc688",
+  "recorded_at": "2026-10-06T02:26:33.831080Z"
+}
