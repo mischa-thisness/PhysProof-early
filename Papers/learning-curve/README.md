@@ -1,6 +1,6 @@
 # The Steepness of the Learning Curve, Compiled
 
-**Status:** V1.0 · 2026-10-05 · session 917 · STAGED, not yet deployed (set LIVE only after deploy and a read-back of /learning-curve)
+**Status:** V1.0 · 2026-10-05 · session 917 · LIVE (deployed and read back 2026-10-05)
 **Slug / URL:** `/learning-curve` → physproof.thisness.us/learning-curve
 **Source essay:** J. Schmidhuber, *Simple Algorithmic Theory of Subjective Beauty,
 Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science,
