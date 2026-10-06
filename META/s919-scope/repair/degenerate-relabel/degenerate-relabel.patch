@@ -1,0 +1,334 @@
+--- a/PhysProof/Algebra/LieGroup/CompactSimple.lean
++++ b/PhysProof/Algebra/LieGroup/CompactSimple.lean
+@@ -816,7 +816,19 @@
+   -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Ch. VI
+   -- DEPENDENCIES: RootSystem (proved), DynkinType (proved)
+ 
+-/-- The classification theorem: every compact simple Lie group corresponds to a
++/-- **DEGENERATE STATEMENT (s919).** `HasDynkinType G τ` never mentions `G`, so this
++    axiom asserts no more than that some irreducible root system with τ's (rank, root
++    count) exists, and that is provable outright: the A₁ root system in `ℝ¹` inhabits the
++    exact type with no project axiom (kernel-checked witness
++    `compact_simple_classification_as_stated` in
++    `META/s919-scope/axiom-sweep/lie-gut/ClassificationRecheck.lean`; adversarial recheck
++    `META/s919-scope/axiom-sweep/lie-gut-verify/ClassificationAdversarial.lean`; first
++    found s918, `META/s918-scope/ym-closure-audit/scope_csc.lean`). It is kept as an axiom
++    deliberately (owner decision, s919) pending a restatement in which `HasDynkinType`
++    ties the root system to `G`; until then it carries none of the Killing-Cartan
++    content named below, and `lieDim` is one number for every group.
++
++    The classification theorem: every compact simple Lie group corresponds to a
+     Dynkin diagram type.
+ 
+     **Session 210 iter5 refactor:** this was previously a theorem with a
+--- a/PhysProof/Physics/GUT/Spin10Model.lean
++++ b/PhysProof/Physics/GUT/Spin10Model.lean
+@@ -201,7 +201,17 @@
+ ### GUT embeddings into Spin(10)
+ -/
+ 
+-/-- The embedding SU(5) ↪ Spin(10).
++/-- **DEGENERATE STATEMENT (s919).** The type is the bare `SU5 →* Spin10`: no
++    injectivity or kernel condition is stated anywhere, so the trivial homomorphism `1`
++    inhabits it (from the `Spin10` carrier and group axioms alone) and the embedding
++    described below is not asserted. Kernel-checked witness: `inclSU5_trivial` in
++    `META/s919-scope/axiom-sweep/lie-gut/Spin10Model.lean`; the non-injective inhabitant
++    is exhibited in
++    `META/s919-scope/axiom-sweep/lie-gut-verify/InclSU5IndependentCheck.lean`. Kept as
++    an axiom deliberately (owner decision, s919) pending a restatement that adds
++    `Function.Injective` against a genuine Spin(10).
++
++    The embedding SU(5) ↪ Spin(10).
+ 
+     SU(5) sits inside Spin(10) via the natural embedding:
+     SU(5) ↪ SO(10) ↪ Spin(10) (lift through the double cover).
+@@ -213,7 +223,18 @@
+     Reference: Baez & Huerta, §5.1 -/
+ axiom inclSU5_Spin10 : SU5 →* Spin10
+ 
+-/-- The embedding PS → Spin(10).
++/-- **DEGENERATE STATEMENT (s919).** The type is the bare `PatiSalamGroup →* Spin10`,
++    with no kernel condition, so the trivial homomorphism `1` inhabits it and the
++    embedding described below is not asserted. Kernel-checked witness: `inclPS_trivial`
++    in `META/s919-scope/axiom-sweep/lie-gut/Spin10Model.lean` (recheck, with a
++    non-injective inhabitant, in
++    `META/s919-scope/axiom-sweep/lie-gut-verify/Spin10InclPSVerify.lean`). The Lean
++    domain is the unquotiented SU(4) × SU(2) × SU(2), so the honest strengthening is a
++    kernel condition `ker = {1, (-I₄, -I₂, -I₂)}` (or a PS/Z₂ domain with injectivity),
++    not bare injectivity. Kept as an axiom deliberately (owner decision, s919) pending
++    that restatement.
++
++    The embedding PS → Spin(10).
+ 
+     The Pati-Salam group PS ≅ (Spin(6) × Spin(4)) / Z₂ embeds into Spin(10)
+     via the block embedding of Clifford algebras:
+@@ -237,11 +258,23 @@
+ This means it doesn't matter which path you take from the Standard Model
+ to Spin(10) — you get the same embedding. Mathematically:
+   inclSU5_Spin10 ∘ inclSM = inclPS_Spin10 ∘ inclSM_PS
++
++**Scope note (s919).** As stated here the diagram carries no embedding content:
++`inclSU5_Spin10` and `inclPS_Spin10` are bare homomorphisms (see their DEGENERATE
++STATEMENT banners), and the trivial pair `1, 1` satisfies the equation, which is how the
++joint model `so3_model` in `META/s919-scope/axiom-sweep/lie-gut/Spin10Model.lean` fills
++it. It becomes the Baez-Huerta theorem once the two inclusions are restated as embeddings.
+ -/
+ 
+ /-- **Mathlib debt axiom (session 239):** Baez-Huerta commutative
+     diagram for GUT embeddings.
+ 
++    **Scope note (s919).** Because the two inclusions are bare homomorphisms (their
++    DEGENERATE STATEMENT banners above), this equation holds for the trivial pair
++    `1, 1` and carries none of the Baez-Huerta content described next; the joint model
++    `so3_model` in `META/s919-scope/axiom-sweep/lie-gut/Spin10Model.lean` satisfies it.
++    It acquires that content when the inclusions are restated as embeddings.
++
+     **Mathematical content.** Following the two paths
+     SM → SU(5) → Spin(10) and SM → PatiSalam → Spin(10) produces the
+     same group homomorphism. This expresses that Georgi-Glashow,
+@@ -278,6 +311,11 @@
+     models (Georgi-Glashow, Pati-Salam, Spin(10)) are aspects of a
+     single unified structure."
+ 
++    **Scope note (s919).** That reading needs the inclusions to be embeddings, and as
++    stated they are bare homomorphisms (DEGENERATE STATEMENT banners on
++    `inclSU5_Spin10` and `inclPS_Spin10`), so the trivial pair satisfies this equation
++    too; it carries no embedding content until those inclusions are restated.
++
+     Discharged in session 239 via `baez_huerta_commutative_axiom`
+     (Mathlib-debt — same trust level as the already-axiomatized
+     embedding maps; see that axiom for citations). -/
+--- a/PhysProof/Targets/GrandUnification.lean
++++ b/PhysProof/Targets/GrandUnification.lean
+@@ -381,7 +381,11 @@
+     For the Spin(10) grand unified theory:
+ 
+     1. **Embedding chain:** SM ↪ SU(5) ↪ Spin(10) and SM ↪ PS ↪ Spin(10),
+-       forming the Baez-Huerta commutative diagram.
++       forming the Baez-Huerta commutative diagram. **Scope note (s919):** as
++       stated, conjunct 1 is only the commutation equation, and the inclusions
++       `inclSU5_Spin10` and `inclPS_Spin10` are bare homomorphisms (DEGENERATE
++       STATEMENT, s919), so the trivial pair satisfies it; it asserts no embedding
++       until those inclusions are restated with injectivity or kernel conditions.
+ 
+     2. **Spinor:** One generation of fermions fits into a single
+        16-dimensional irreducible spinor representation.
+--- a/PhysProof/Foundations/Metatheory/Soundness.lean
++++ b/PhysProof/Foundations/Metatheory/Soundness.lean
+@@ -301,7 +301,19 @@
+   -- DISCHARGE PATH: Lean4LeanAdapter.uniq_through_adapter (restated s647 to
+   --   the matching existential-common-sort form)
+ 
+-/-- **Soundness of the verified typechecker.**
++/-- **DEGENERATE STATEMENT (s919).** The local `typeCheck` is the constant `.outOfFuel`
++stub, so the hypothesis `typeCheck env decl fuel = .accepted` never holds and the
++statement is provable without this axiom; it says nothing about a real checker.
++Kernel-checked witness: `typeCheck_sound_free` in
++`META/s919-scope/axiom-sweep/targets-meta/MetatheoryModels.lean` (pure-term recheck
++`typeCheck_sound_verbatim` in
++`META/s919-scope/axiom-sweep/targets-meta-verify/TypeCheckSoundIndependent.lean`).
++The adapter discharge path named below does not reach this statement either: no axiom
++links the adapter's `AgreesWithLean4Lean` to `IsDefEq`. Kept as an axiom deliberately
++(owner decision, s919) pending a restatement against a real fuel-bounded checker that
++carries the environment and context well-formedness hypotheses Lean4Lean's theorem has.
++
++**Soundness of the verified typechecker.**
+ 
+ If Lean4Lean's fuel-bounded typechecker accepts a declaration, then the
+ declaration's type is well-formed in the environment. This is the central
+--- a/PhysProof/Physics/QFT/Constructive/TransferMatrix.lean
++++ b/PhysProof/Physics/QFT/Constructive/TransferMatrix.lean
+@@ -394,6 +394,24 @@
+     spectral square root of the transfer matrix on a nontrivial
+     spatial lattice.
+ 
++    **Scope note (s919): degenerate statement.** The axiom
++    `transferMatrix_spectral_square_root_exists` below concludes
++    `TransferMatrixSquareRootProperty`, which asks for nothing more than a bare
++    function `A` on raw functions with `T ψ = A (A ψ)`: no linearity, positivity,
++    self-adjointness or L² structure. `T` is ℂ-homogeneous for every measure
++    (`integral_const_mul` needs no integrability), and every ℂ-homogeneous self-map
++    has a functional square root, so the statement is provable with choice and no
++    spectral theory, and the hypotheses `0 < β`, `1 ≤ L`, `2 ≤ d` do no work.
++    Kernel-checked witness: `homogeneous_has_sqrt` and
++    `transferMatrix_spectral_square_root_exists_proved` in
++    `META/s919-scope/axiom-sweep/lattice-transfer/TransferSqrtProvable.lean` (recheck
++    `META/s919-scope/axiom-sweep/lattice-transfer-verify/TransferSqrtRecheck.lean`).
++    The Mercer / spectral-theorem account below describes the intended operator-level
++    statement, not this one; the Stage-3 odd-chain obstruction recorded below does not
++    survive homogeneity. The axiom is kept deliberately (owner decision, s919) pending
++    a restatement that requires a linear, positive, self-adjoint `A` on the L²
++    completion.
++
+     For `d ≥ 2` and `L ≥ 1`, the spatial-link count
+     `(d-1) · L^(d-1) ≥ 1`, so `L²(G^{links}, Haar)` is a genuine
+     infinite-dimensional (when G is nondiscrete) Hilbert space, and the
+@@ -509,6 +527,13 @@
+ /-- **Spectral square root property of the transfer matrix** (Path α
+     structural typing, session 346 iter 9, Stream D pivot).
+ 
++    **Scope note (s919).** The body is a bare-function existential and holds for every
++    `d`, `L`, `β`, `μ` and `temporalAction` (`transferMatrixSquareRootProperty_always` in
++    `META/s919-scope/axiom-sweep/lattice-transfer/TransferSqrtProvable.lean`, kernel
++    three axioms only). The positive square root `T^{1/2}` described next is the
++    intended content, not what the body states, and the existential IS available with
++    choice and no spectral theory, contrary to the paragraph "The honest content" below.
++
+     The mathematical claim of `transferMatrix_spectral_square_root_exists`
+     is the existence of a positive square root `A = T^{1/2}` for the
+     transfer matrix `T` on `L²(G^N, Haar)`, where `N = (d-1)·L^(d-1)`.
+@@ -546,6 +571,14 @@
+     ∀ (ψ : SpatialLatticeHilbert d L G),
+       transferMatrix G d L β μ temporalAction ψ = A (A ψ)
+ 
++/-- **DEGENERATE STATEMENT (s919).** Provable as stated, with no spectral theory: the
++    conclusion is a bare-function square root of the ℂ-homogeneous map `T`, and no
++    linearity, positivity or self-adjointness of `A` is asked for (kernel-checked
++    witness `transferMatrix_spectral_square_root_exists_proved` in
++    `META/s919-scope/axiom-sweep/lattice-transfer/TransferSqrtProvable.lean`). Kept as an
++    axiom deliberately (owner decision, s919) pending a restatement with a linear,
++    positive, self-adjoint `A` on the L² completion. The mathematical narrative is the
++    section docstring above `TransferMatrixSquareRootProperty`. -/
+ axiom transferMatrix_spectral_square_root_exists
+     (L : ℕ) (β : ℝ) (_hβ : 0 < β) (_hL : 1 ≤ L) (_hd : 2 ≤ d)
+     (μ : MeasureTheory.Measure G)
+@@ -728,6 +761,16 @@
+ 
+ /-- **UNCONDITIONAL transfer-matrix positivity factorization.**
+ 
++    **Scope note (s919): the degenerate statement is inherited.** The conclusion is
++    the same bare-function existential as `TransferMatrixSquareRootProperty`, with no
++    linearity, positivity or self-adjointness of `A`, so "positivity factorization"
++    names the intended content, not this statement. It holds for every input without
++    the axiom (`transferMatrixSquareRootProperty_always` in
++    `META/s919-scope/axiom-sweep/lattice-transfer/TransferSqrtProvable.lean`), so
++    neither branch below carries OS-positivity content, and the ledger's count of this
++    theorem measures its proof, not its strength. The restatement queued for
++    `transferMatrix_spectral_square_root_exists` restates this theorem with it.
++
+     For any lattice size, coupling, and Haar measure, the transfer matrix
+     admits a factorization `T = A ∘ A` on the spatial lattice Hilbert
+     space. The proof case-splits on whether the spatial-link count
+--- a/PhysProof/Physics/QFT/Axioms/CPTTheorem.lean
++++ b/PhysProof/Physics/QFT/Axioms/CPTTheorem.lean
+@@ -456,6 +456,14 @@
+     phantom inductive; **session 346 Stream D iter 8 upgrade** to a content-bearing
+     `def` mirroring the iter-6 treatment of `WightmanReconstructionAntiunitaryProperty`).
+ 
++    **Scope note (s919): degenerate statement.** The body reads `qft` through the
++    number `‖qft.vacuum‖²` and nothing else: `F` is never tied to
++    `qft.smearedWightmanFunction`, and the origin `fun _ => 0` lies outside the open
++    forward tube, so `F 0 = ‖Ω‖²` constrains nothing on the tube. The constant
++    `F = fun _ => (‖Ω‖ : ℂ) ^ 2` with `ζ₀ = (i, 0, 0, 0)` proves it for every `qft`
++    (`META/s919-scope/axiom-sweep/qft-axioms/ForwardTubeDegenerate.lean`). The
++    holomorphic-extension reading below is the intended content, not what the body states.
++
+     A Wightman theory `qft` carries the *forward-tube analyticity property*
+     if its smeared 2-point function (and higher n-point functions) extend
+     holomorphically from real Minkowski space into the forward tube
+@@ -727,7 +735,20 @@
+ 
+ /-! ### Sub-axiom A — forward-tube analyticity -/
+ 
+-/-- **Mathlib-debt sub-axiom A (session 344; iter-8 restated 2026-04-28):**
++/-- **DEGENERATE STATEMENT (s919).** `WightmanForwardTubeProperty qft` never ties `F`
++    to `qft.smearedWightmanFunction` and pins `F` only at the origin, which is outside
++    the open forward tube, so the constant `F = fun _ => (‖Ω‖ : ℂ) ^ 2` (with
++    `ζ₀ = (i, 0, 0, 0)`) proves it for every `qft` with no project axiom. Kernel-checked
++    witness: `wightman_forward_tube_analyticity_provable` in
++    `META/s919-scope/axiom-sweep/qft-axioms/ForwardTubeDegenerate.lean` (recheck, incl.
++    an `F` vanishing on the whole tube, in
++    `META/s919-scope/axiom-sweep/qft-axioms-verify/ForwardTubeVerify.lean`). The
++    refusal below to retire it "via the trivial witness" is a refusal to relabel, not a
++    sign that the statement has content. Kept as an axiom deliberately (owner decision,
++    s919) pending a restatement whose `F` has the smeared Wightman function as its
++    boundary value.
++
++    **Mathlib-debt sub-axiom A (session 344; iter-8 restated 2026-04-28):**
+     every Wightman theory has the forward-tube analyticity property.
+     (Forward-tube ingredient.)
+ 
+--- a/PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean
++++ b/PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean
+@@ -508,7 +508,17 @@
+     EuclideanSpace ℝ (Fin 4) → ℝ :=
+   fun x => f (euclideanTimeTranslation (-t) x)
+ 
+-/-- **Axiomatic MARKER for the OS Hamiltonian** (generator of Euclidean
++/-- **DEGENERATE STATEMENT (s919).** The type is the bare endofunction
++    `OSHilbertSpace rp → OSHilbertSpace rp`, inhabited by `fun _ => id`: it carries no
++    linearity, positivity, self-adjointness or generator property, and no other axiom
++    constrains it. Kernel-checked witness: `osHamiltonian_model` in
++    `META/s919-scope/axiom-sweep/qft-axioms/OSHamiltonianDegenerate.lean` (recheck
++    `META/s919-scope/axiom-sweep/qft-axioms-verify/OSHamiltonianDegenerateRecopy.lean`).
++    Kept as an axiom deliberately (owner decision, s919) as the `#print axioms` marker
++    described below, pending a restatement as the Hille-Yosida generator with those
++    properties. Its stratification level 3 reflects the intended theorem, not this type.
++
++    **Axiomatic MARKER for the OS Hamiltonian** (generator of Euclidean
+     time translations) — see the honesty note below for what the type
+     does and does not carry.
+ 
+--- a/PhysProof/Physics/QFT/Axioms/Reconstruction.lean
++++ b/PhysProof/Physics/QFT/Axioms/Reconstruction.lean
+@@ -1467,7 +1467,15 @@
+   intro _t
+   exact ContinuousLinearMap.norm_id_le
+ 
+-/-- The Hamiltonian H ≥ 0 on the OS Hilbert space, defined as the
++/-- **Scope note (s919).** As defined, this is not the operator described below: it is
++    `ReflPos.OSHamiltonian`, the bare-endofunction marker routed through
++    `ReflPos.OSHamiltonian_axiom` (DEGENERATE STATEMENT, s919), whose type is inhabited
++    by `id` and carries no linearity, non-negativity, self-adjointness or generator
++    property (`META/s919-scope/axiom-sweep/qft-axioms/OSHamiltonianDegenerate.lean`).
++    The text below describes the intended Hille-Yosida generator, a build-queue item;
++    nothing here proves or states those properties.
++
++    The Hamiltonian H ≥ 0 on the OS Hilbert space, defined as the
+     infinitesimal generator of the time-translation semigroup via Hille-Yosida.
+ 
+     H is a densely-defined, non-negative, self-adjoint operator satisfying
+--- a/PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean
++++ b/PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean
+@@ -1277,7 +1277,20 @@
+           |Kinf (combinePoints x y)| ≤ Cinf' * Real.exp (-Δ₀ * |x 0 - y 0|) :=
+   ⟨hΔ₀, Cinf, h.kernel, h.representation, h.decay_bound⟩
+ 
+-/-- **Mathlib-debt axiom (session 257):** Cluster decomposition at the
++/-- **DEGENERATE STATEMENT (s919).** `hdec`'s bound `C * exp (-m * L)` sits outside
++    `∀ f`, with no norm of `f`, and `_hrep` makes each `S_L` (`L ≥ 1`) homogeneous in
++    `f`; scaling `f` then forces `S_L = S_(L+1)`, so the family is constant from
++    `L = 1`, `schwinger_limit` is `os_1.schwingerFn`, and the conclusion is `os_1`'s own
++    cluster property. The statement is provable from its own (jointly instantiable)
++    hypotheses with no project axiom. Kernel-checked witness:
++    `cluster_decomposition_provable` in
++    `META/s919-scope/axiom-sweep/qft-axioms/ThermoLimitCollapse.lean` (recheck
++    `META/s919-scope/axiom-sweep/qft-axioms-verify/ThermoClusterRecheck.lean`; first
++    compiled in the s903 audit, S6). Kept as an axiom deliberately (owner decision,
++    s919) pending the restatement of `hdec` with its constant inside `∀ f`
++    (prop-2026-08-10-001), after which the statement is to be re-tested.
++
++    **Mathlib-debt axiom (session 257):** Cluster decomposition at the
+     thermodynamic limit.
+ 
+     Given a family of finite-volume OS theories each satisfying cluster
+@@ -1322,7 +1335,18 @@
+               - schwinger_limit d family m C hm hC hdec k f *
+                 schwinger_limit d family m C hm hC hdec (n - k) g| < ε
+ 
+-/-- **Mathlib-debt axiom (session 257):** Temperedness at the
++/-- **DEGENERATE STATEMENT (s919).** The same collapse as
++    `mathlib_debt_limit_cluster_decomposition`: `hdec`'s constant sits outside `∀ f`
++    and `_hrep` makes each `S_L` homogeneous, so the family is constant from `L = 1`
++    and the conclusion is `os_1`'s own temperedness bound. Provable from its own
++    (jointly instantiable) hypotheses with no project axiom. Kernel-checked witness:
++    `temperedness_provable` in
++    `META/s919-scope/axiom-sweep/qft-axioms/ThermoLimitCollapse.lean` (recheck
++    `META/s919-scope/axiom-sweep/qft-axioms-verify/ThermoTemperednessVerify.lean`).
++    Kept as an axiom deliberately (owner decision, s919) pending the same `hdec`
++    restatement (prop-2026-08-10-001), after which the statement is to be re-tested.
++
++    **Mathlib-debt axiom (session 257):** Temperedness at the
+     thermodynamic limit.
+ 
+     Given a family of finite-volume OS theories each satisfying OS0'

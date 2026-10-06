@@ -1,0 +1,13 @@
+
+-- [scratch trailer]
+#check @PhysProof.CybenkoLemma1.relu_discriminatory_axiom
+#print axioms PhysProof.CybenkoLemma1.relu_discriminatory_axiom
+#print axioms PhysProof.CybenkoLemma1.jordan_parts_eq_on_halfspace
+#print axioms PhysProof.CybenkoLemma1.integrable_reluRamp_of_compact_support
+#print axioms PhysProof.CybenkoLemma1.tendsto_relu_ramp_diff_indicator
+#print axioms PhysProof.CybenkoLemma1.reluRamp_continuous
+#eval show Lean.CoreM Unit from do
+  let some ci := (← Lean.getEnv).find? `PhysProof.CybenkoLemma1.relu_discriminatory_axiom
+    | throwError "missing"
+  Lean.logInfo m!"kind: {match ci with
+    | .axiomInfo _ => "axiom" | .thmInfo _ => "theorem" | _ => "other"}"

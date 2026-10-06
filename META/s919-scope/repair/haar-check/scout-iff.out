@@ -1,0 +1,27 @@
+META/s919-scope/repair/haar-check/ScoutIffRecheck.lean:38:0: warning: automatically included section variable(s) unused in theorem `S919ContractionNorm.one_ae`:
+  [CompactSimpleLieGroup G]
+  [SecondCountableTopology G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompactSimpleLieGroup G] [SecondCountableTopology G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/haar-check/ScoutIffRecheck.lean:295:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+'S919ContractionNorm.contraction_of_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.transferMatrix_contraction_statement_iff_probability_haar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'S919ContractionNorm.haar_univ_le_one_of_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.transferMatrix_contraction_statement_forces_probability_haar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.contraction_copy_is_axiom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ transferMatrix_contraction_axiom]
+'PhysProof.transferMatrix_contraction_axiom_forces_probability_haar' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ transferMatrix_contraction_axiom]
+rc=0

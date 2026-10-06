@@ -1,0 +1,12 @@
+
+-- ============================================================
+-- s919 proposed ROOT pins, exercised in a module copy (not part of the patch)
+-- ============================================================
+assert_axiom_retired "PhysProof.RiemannHypothesis.berry_keating_operator_existence_axiom"
+assert_pure_kernel PhysProof.RiemannHypothesis.berryKeatingConjecture_unconditional
+assert_pure_kernel PhysProof.RiemannHypothesis.berryKeatingOperatorExistenceProperty_iff_riemannHypothesis
+assert_axiom_carriers_confined
+  PhysProof.RiemannHypothesis.riemann_hypothesis_axiom to
+  PhysProof.RiemannHypothesis.riemann_hypothesis_axiom
+  PhysProof.RiemannHypothesis.berryKeatingOperatorExistenceProperty
+  PhysProof.RiemannHypothesis.berry_keating_operator_existence_axiom

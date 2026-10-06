@@ -1,0 +1,45 @@
+META/s919-scope/landing/relu/CybenkoLemma1Mutant.lean:404:8: warning: declaration uses `sorry`
+META/s919-scope/landing/relu/CybenkoLemma1Mutant.lean:423:0: error: PhysProof.CybenkoLemma1.relu_discriminatory_axiom contains sorry
+META/s919-scope/landing/relu/CybenkoLemma1Mutant.lean:426:0: error: assert_pure_kernel failed: 'PhysProof.CybenkoLemma1.relu_discriminatory_axiom' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+@PhysProof.CybenkoLemma1.relu_discriminatory_axiom : ∀ {n : ℕ} (K : Set (Fin n → ℝ)),
+  IsCompact K →
+    ∀ (μ : MeasureTheory.SignedMeasure (Fin n → ℝ)),
+      μ.toJordanDecomposition.posPart Kᶜ = 0 →
+        μ.toJordanDecomposition.negPart Kᶜ = 0 →
+          (∀ (w : Fin n → ℝ) (b : ℝ),
+              ∫ (x : Fin n → ℝ), PhysProof.CybenkoLemma1.reluRamp w b x ∂μ.toJordanDecomposition.posPart -
+                  ∫ (x : Fin n → ℝ), PhysProof.CybenkoLemma1.reluRamp w b x ∂μ.toJordanDecomposition.negPart =
+                0) →
+            μ = 0
+'PhysProof.CybenkoLemma1.relu_discriminatory_axiom' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.CybenkoLemma1.jordan_parts_eq_on_halfspace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.CybenkoLemma1.integrable_reluRamp_of_compact_support' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.CybenkoLemma1.tendsto_relu_ramp_diff_indicator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.CybenkoLemma1.reluRamp_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+kind: theorem
+META/s919-scope/landing/relu/CybenkoLemma1Mutant.lean:14:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/relu/CybenkoLemma1Mutant.lean:15:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/relu/CybenkoLemma1Mutant.lean:16:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/relu/CybenkoLemma1Mutant.lean:36:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/relu/CybenkoLemma1Mutant.lean:38:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/relu/CybenkoLemma1Mutant.lean:39:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/relu/CybenkoLemma1Mutant.lean:46:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`

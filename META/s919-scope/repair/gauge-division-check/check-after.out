@@ -1,0 +1,162 @@
+scan 'gaugeElement_inv_continuous': 1 hit(s): [PhysProof.gaugeElement_inv_continuous_hypothesis_yields_false]
+HasContinuousDivision : (G : Type u_1) →
+  [inst : Group G] →
+    [TopologicalSpace G] → {P : Type u_2} → [TopologicalSpace P] → [MulAction G P] → {M : Type u_3} → (P → M) → Prop
+@PrincipalBundle.division_continuous : ∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G]
+  [inst_2 : IsTopologicalGroup G] {P : Type u_2} [inst_3 : TopologicalSpace P] [inst_4 : MulAction G P] {M : Type u_3}
+  [inst_5 : TopologicalSpace M] (self : PrincipalBundle G P M), HasContinuousDivision G self.proj
+@hasContinuousDivision_of_local_coords : ∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G]
+  [IsTopologicalGroup G] {P : Type u_2} [inst_3 : TopologicalSpace P] [inst_4 : MulAction G P] {M : Type u_3}
+  [inst_5 : TopologicalSpace M] {ι : Type u_4} (proj : P → M),
+  Continuous proj →
+    ∀ (U : ι → Set M),
+      (∀ (i : ι), IsOpen (U i)) →
+        (∀ (x : M), ∃ i, x ∈ U i) →
+          ∀ (c : ι → P → G),
+            (∀ (i : ι), ContinuousOn (c i) (proj ⁻¹' U i)) →
+              (∀ (i : ι) (g : G) (p : P), proj p ∈ U i → c i (g • p) = g * c i p) →
+                (∀ (p q : P), proj p = proj q → ∃ g, g • p = q) → HasContinuousDivision G proj
+division_hypothesis_is_necessary : ∃ B f,
+  ¬HasContinuousDivision GaugeInvRefutation.CexG B.proj ∧ ¬Continuous fun p => (f.gaugeElement p)⁻¹ • p
+GaugeInvRefutation.cexBundle_not_hasContinuousDivision : ¬HasContinuousDivision GaugeInvRefutation.CexG
+    GaugeInvRefutation.cexBundle.proj
+@GaugeInvRefutation.principalBundleEquiv : {G : Type u_1} →
+  [inst : Group G] →
+    [inst_1 : TopologicalSpace G] →
+      [inst_2 : IsTopologicalGroup G] →
+        {P : Type u_2} →
+          {M : Type u_3} →
+            [inst_3 : TopologicalSpace P] →
+              [inst_4 : MulAction G P] →
+                [inst_5 : TopologicalSpace M] → PrincipalBundle G P M ≃ { B // HasContinuousDivision G B.proj }
+@GaugeInvRefutation.GaugeTransformationWithoutDivision.continuous_gaugeElement_inv_smul_of_division : ∀ {G : Type u_1}
+  [inst : Group G] [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalGroup G] {P : Type u_2} {M : Type u_3}
+  [inst_3 : TopologicalSpace P] [inst_4 : MulAction G P] [inst_5 : TopologicalSpace M]
+  {B : GaugeInvRefutation.PrincipalBundleWithoutDivision G P M},
+  HasContinuousDivision G B.proj →
+    ∀ (f : GaugeInvRefutation.GaugeTransformationWithoutDivision B), Continuous fun p => (f.gaugeElement p)⁻¹ • p
+/home/mischa/projects/PhysProof/META/s919-scope/repair/gauge-division-check/CheckAfter.lean:66:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+structure PhysProof.PrincipalBundle.{u_4, u_5, u_6} (G : Type u_4) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+  (P : Type u_5) [TopologicalSpace P] [MulAction G P] (M : Type u_6) [TopologicalSpace M] : Type (max u_5 u_6)
+number of parameters: 9
+fields:
+  PhysProof.PrincipalBundle.proj : P → M
+  PhysProof.PrincipalBundle.proj_continuous : Continuous self.proj
+  PhysProof.PrincipalBundle.proj_surjective : Function.Surjective self.proj
+  PhysProof.PrincipalBundle.action_continuous : Continuous fun gp => gp.1 • gp.2
+  PhysProof.PrincipalBundle.action_preserves_fiber : ∀ (p : P) (g : G), self.proj (g • p) = self.proj p
+  PhysProof.PrincipalBundle.action_free : ∀ (p : P) (g : G), g • p = p → g = 1
+  PhysProof.PrincipalBundle.action_transitive : ∀ (p q : P), self.proj p = self.proj q → ∃ g, g • p = q
+  PhysProof.PrincipalBundle.division_continuous : HasContinuousDivision G self.proj
+constructor:
+  PhysProof.PrincipalBundle.mk.{u_4, u_5, u_6} {G : Type u_4} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P : Type u_5} [TopologicalSpace P] [MulAction G P] {M : Type u_6} [TopologicalSpace M] (proj : P → M)
+    (proj_continuous : Continuous proj) (proj_surjective : Function.Surjective proj)
+    (action_continuous : Continuous fun gp => gp.1 • gp.2)
+    (action_preserves_fiber : ∀ (p : P) (g : G), proj (g • p) = proj p)
+    (action_free : ∀ (p : P) (g : G), g • p = p → g = 1)
+    (action_transitive : ∀ (p q : P), proj p = proj q → ∃ g, g • p = q)
+    (division_continuous : HasContinuousDivision G proj) : PrincipalBundle G P M
+structure PhysProof.GaugeInvRefutation.PrincipalBundleWithoutDivision.{u_4, u_5, u_6} (G : Type u_4) [Group G]
+  [TopologicalSpace G] [IsTopologicalGroup G] (P : Type u_5) [TopologicalSpace P] [MulAction G P] (M : Type u_6)
+  [TopologicalSpace M] : Type (max u_5 u_6)
+number of parameters: 9
+fields:
+  PhysProof.GaugeInvRefutation.PrincipalBundleWithoutDivision.proj : P → M
+  PhysProof.GaugeInvRefutation.PrincipalBundleWithoutDivision.proj_continuous : Continuous self.proj
+  PhysProof.GaugeInvRefutation.PrincipalBundleWithoutDivision.proj_surjective : Function.Surjective self.proj
+  PhysProof.GaugeInvRefutation.PrincipalBundleWithoutDivision.action_continuous : Continuous fun gp => gp.1 • gp.2
+  PhysProof.GaugeInvRefutation.PrincipalBundleWithoutDivision.action_preserves_fiber : ∀ (p : P) (g : G),
+      self.proj (g • p) = self.proj p
+  PhysProof.GaugeInvRefutation.PrincipalBundleWithoutDivision.action_free : ∀ (p : P) (g : G), g • p = p → g = 1
+  PhysProof.GaugeInvRefutation.PrincipalBundleWithoutDivision.action_transitive : ∀ (p q : P),
+      self.proj p = self.proj q → ∃ g, g • p = q
+constructor:
+  PhysProof.GaugeInvRefutation.PrincipalBundleWithoutDivision.mk.{u_4, u_5, u_6} {G : Type u_4} [Group G]
+    [TopologicalSpace G] [IsTopologicalGroup G] {P : Type u_5} [TopologicalSpace P] [MulAction G P] {M : Type u_6}
+    [TopologicalSpace M] (proj : P → M) (proj_continuous : Continuous proj) (proj_surjective : Function.Surjective proj)
+    (action_continuous : Continuous fun gp => gp.1 • gp.2)
+    (action_preserves_fiber : ∀ (p : P) (g : G), proj (g • p) = proj p)
+    (action_free : ∀ (p : P) (g : G), g • p = p → g = 1)
+    (action_transitive : ∀ (p q : P), proj p = proj q → ∃ g, g • p = q) :
+    GaugeInvRefutation.PrincipalBundleWithoutDivision G P M
+structure PhysProof.GaugeTransformation.{u_4, u_5, u_6} {G : Type u_4} [Group G] [TopologicalSpace G]
+  [IsTopologicalGroup G] {P : Type u_5} [TopologicalSpace P] [MulAction G P] {M : Type u_6} [TopologicalSpace M]
+  (PB : PrincipalBundle G P M) : Type u_5
+number of parameters: 10
+fields:
+  PhysProof.GaugeTransformation.toFun : P → P
+  PhysProof.GaugeTransformation.continuous_toFun : Continuous self.toFun
+  PhysProof.GaugeTransformation.covers_id : ∀ (p : P), PB.proj (self.toFun p) = PB.proj p
+  PhysProof.GaugeTransformation.equivariant : ∀ (p : P) (g : G), self.toFun (g • p) = g • self.toFun p
+constructor:
+  PhysProof.GaugeTransformation.mk.{u_4, u_5, u_6} {G : Type u_4} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P : Type u_5} [TopologicalSpace P] [MulAction G P] {M : Type u_6} [TopologicalSpace M] {PB : PrincipalBundle G P M}
+    (toFun : P → P) (continuous_toFun : Continuous toFun) (covers_id : ∀ (p : P), PB.proj (toFun p) = PB.proj p)
+    (equivariant : ∀ (p : P) (g : G), toFun (g • p) = g • toFun p) : GaugeTransformation PB
+structure PhysProof.GaugeInvRefutation.GaugeTransformationWithoutDivision.{u_1, u_2, u_3} {G : Type u_1} [Group G]
+  [TopologicalSpace G] [IsTopologicalGroup G] {P : Type u_2} {M : Type u_3} [TopologicalSpace P] [MulAction G P]
+  [TopologicalSpace M] (PB : GaugeInvRefutation.PrincipalBundleWithoutDivision G P M) : Type u_2
+number of parameters: 10
+fields:
+  PhysProof.GaugeInvRefutation.GaugeTransformationWithoutDivision.toFun : P → P
+  PhysProof.GaugeInvRefutation.GaugeTransformationWithoutDivision.continuous_toFun : Continuous self.toFun
+  PhysProof.GaugeInvRefutation.GaugeTransformationWithoutDivision.covers_id : ∀ (p : P),
+      PB.proj (self.toFun p) = PB.proj p
+  PhysProof.GaugeInvRefutation.GaugeTransformationWithoutDivision.equivariant : ∀ (p : P) (g : G),
+      self.toFun (g • p) = g • self.toFun p
+constructor:
+  PhysProof.GaugeInvRefutation.GaugeTransformationWithoutDivision.mk.{u_1, u_2, u_3} {G : Type u_1} [Group G]
+    [TopologicalSpace G] [IsTopologicalGroup G] {P : Type u_2} {M : Type u_3} [TopologicalSpace P] [MulAction G P]
+    [TopologicalSpace M] {PB : GaugeInvRefutation.PrincipalBundleWithoutDivision G P M} (toFun : P → P)
+    (continuous_toFun : Continuous toFun) (covers_id : ∀ (p : P), PB.proj (toFun p) = PB.proj p)
+    (equivariant : ∀ (p : P) (g : G), toFun (g • p) = g • toFun p) :
+    GaugeInvRefutation.GaugeTransformationWithoutDivision PB
+'GDCheck.gd_mul_inv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GDCheck.gd_inv_is_inv'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.GaugeTransformation.continuous_gaugeElement_inv_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.GaugeTransformation.inv'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.instGroupGaugeTransformation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.gaugeEquivalent_equiv' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LieAlgValued1FormIsSmooth.placeholder]
+'PhysProof.gaugeOrbit_eq_of_gaugeEquivalent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LieAlgValued1FormIsSmooth.placeholder]
+'PhysProof.gribov_hypothesis_is_necessary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LieAlgValued1FormIsSmooth.placeholder]
+'PhysProof.gaugeSetoid' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LieAlgValued1FormIsSmooth.placeholder]
+'PhysProof.GaugeQuotientSpace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LieAlgValued1FormIsSmooth.placeholder]
+'PhysProof.gaugeElement_inv_continuous_hypothesis_yields_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.division_hypothesis_is_necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.GaugeInvRefutation.cexBundle_not_hasContinuousDivision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.GaugeInvRefutation.principalBundleEquiv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.GaugeInvRefutation.cexGauge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.GaugeInvRefutation.rmul_doubling_not_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.hasContinuousDivision_of_local_coords' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.probeUnitBundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.CrossChartWitness.trivBundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.CrossChartWitness.twoPatch' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.HorizontalLiftGap.lift_uniqueness_underdetermined' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LieAlgValued1FormIsSmooth.placeholder]
+rc=0 secs=4

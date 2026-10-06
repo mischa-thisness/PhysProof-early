@@ -1,0 +1,228 @@
+META/s919-scope/repair/freescalar-sign-check/PatchedAxiomsRecheck.lean:1096:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+freeScalarField_fieldMap_map_smul_axiom : ∀ (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) (c : ℂ) (x : ↥⊤),
+  ⟨segalFieldFn m hm f ↑(c • x), ⋯⟩ = (RingHom.id ℂ) c • ⟨segalFieldFn m hm f ↑x, ⋯⟩
+'_private.META.«s919-scope».repair.«freescalar-sign-check».PatchedAxiomsRecheck.0.PhysProof.freeScalarField_fieldMap_map_smul_axiom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+META/s919-scope/repair/freescalar-sign-check/PatchedAxiomsRecheck.lean:1420:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+META/s919-scope/repair/freescalar-sign-check/PatchedAxiomsRecheck.lean:1402:11: warning: 'simp [SchwartzMap.postcompCLM_apply, Complex.ofRealCLM_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp only [SchwartzMap.add_apply, SchwartzMap.postcompCLM_apply, Complex.ofRealCLM_apply,
+    SchwartzMap.smul_apply, smul_eq_mul]
+'rw [mul_comm]' uses '⊢'!
+META/s919-scope/repair/freescalar-sign-check/PatchedAxiomsRecheck.lean:1402:11: warning: 'simp [SchwartzMap.postcompCLM_apply, Complex.ofRealCLM_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp only [SchwartzMap.add_apply, SchwartzMap.postcompCLM_apply, Complex.ofRealCLM_apply,
+    SchwartzMap.smul_apply, smul_eq_mul]
+'exact (Complex.re_add_im (g x)).symm' uses '⊢'!
+META/s919-scope/repair/freescalar-sign-check/PatchedAxiomsRecheck.lean:1739:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+'PhysProof.freeScalarField_isWightman' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ freeScalarField_covariance_axiom,
+ freeScalarField_energyMomentumOp_axiom,
+ freeScalarField_jointSpectralMeasure_axiom,
+ freeScalarField_locality_axiom,
+ freeScalarField_momentum_selfAdjoint_axiom,
+ freeScalarField_poincareRep_axiom,
+ freeScalarField_poincareRep_domain_axiom,
+ freeScalarField_poincareRep_mul_axiom,
+ freeScalarField_poincareRep_one_axiom,
+ freeScalarField_poincareRep_unitary_axiom,
+ freeScalarField_separable_axiom,
+ freeScalarField_spectralCondition_axiom,
+ freeScalarField_translations_generated_axiom,
+ freeScalarField_vacuum_invariant_axiom,
+ freeScalarField_vacuum_unique_axiom,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+META/s919-scope/repair/freescalar-sign-check/PatchedAxiomsRecheck.lean:1741:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+'PhysProof.freeScalarField_massGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ freeScalarField_covariance_axiom,
+ freeScalarField_energyMomentumOp_axiom,
+ freeScalarField_jointSpectralMeasure_axiom,
+ freeScalarField_locality_axiom,
+ freeScalarField_momentum_selfAdjoint_axiom,
+ freeScalarField_poincareRep_axiom,
+ freeScalarField_poincareRep_domain_axiom,
+ freeScalarField_poincareRep_mul_axiom,
+ freeScalarField_poincareRep_one_axiom,
+ freeScalarField_poincareRep_unitary_axiom,
+ freeScalarField_separable_axiom,
+ freeScalarField_spectralCondition_axiom,
+ freeScalarField_translations_generated_axiom,
+ freeScalarField_vacuum_invariant_axiom,
+ freeScalarField_vacuum_unique_axiom,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+META/s919-scope/repair/freescalar-sign-check/PatchedAxiomsRecheck.lean:1743:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+'PhysProof.freeScalarField_twoPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ freeScalarField_covariance_axiom,
+ freeScalarField_energyMomentumOp_axiom,
+ freeScalarField_jointSpectralMeasure_axiom,
+ freeScalarField_locality_axiom,
+ freeScalarField_momentum_selfAdjoint_axiom,
+ freeScalarField_poincareRep_axiom,
+ freeScalarField_poincareRep_domain_axiom,
+ freeScalarField_poincareRep_mul_axiom,
+ freeScalarField_poincareRep_one_axiom,
+ freeScalarField_poincareRep_unitary_axiom,
+ freeScalarField_separable_axiom,
+ freeScalarField_spectralCondition_axiom,
+ freeScalarField_translations_generated_axiom,
+ freeScalarField_vacuum_invariant_axiom,
+ freeScalarField_vacuum_unique_axiom,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.freeScalarField_fieldMap_map_add_yields_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.massShellRestrictionFn_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.massShellRestrictionSchwartz_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.massShellRestrictionFn_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.massShellRestriction_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.segalFieldFn_vacuum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.segalFieldFn_map_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.freeScalarField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ freeScalarField_covariance_axiom,
+ freeScalarField_energyMomentumOp_axiom,
+ freeScalarField_jointSpectralMeasure_axiom,
+ freeScalarField_locality_axiom,
+ freeScalarField_momentum_selfAdjoint_axiom,
+ freeScalarField_poincareRep_axiom,
+ freeScalarField_poincareRep_domain_axiom,
+ freeScalarField_poincareRep_mul_axiom,
+ freeScalarField_poincareRep_one_axiom,
+ freeScalarField_poincareRep_unitary_axiom,
+ freeScalarField_separable_axiom,
+ freeScalarField_spectralCondition_axiom,
+ freeScalarField_translations_generated_axiom,
+ freeScalarField_vacuum_invariant_axiom,
+ freeScalarField_vacuum_unique_axiom,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.freeScalarField_isWightman' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ freeScalarField_covariance_axiom,
+ freeScalarField_energyMomentumOp_axiom,
+ freeScalarField_jointSpectralMeasure_axiom,
+ freeScalarField_locality_axiom,
+ freeScalarField_momentum_selfAdjoint_axiom,
+ freeScalarField_poincareRep_axiom,
+ freeScalarField_poincareRep_domain_axiom,
+ freeScalarField_poincareRep_mul_axiom,
+ freeScalarField_poincareRep_one_axiom,
+ freeScalarField_poincareRep_unitary_axiom,
+ freeScalarField_separable_axiom,
+ freeScalarField_spectralCondition_axiom,
+ freeScalarField_translations_generated_axiom,
+ freeScalarField_vacuum_invariant_axiom,
+ freeScalarField_vacuum_unique_axiom,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.freeScalarField_massGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ freeScalarField_covariance_axiom,
+ freeScalarField_energyMomentumOp_axiom,
+ freeScalarField_jointSpectralMeasure_axiom,
+ freeScalarField_locality_axiom,
+ freeScalarField_momentum_selfAdjoint_axiom,
+ freeScalarField_poincareRep_axiom,
+ freeScalarField_poincareRep_domain_axiom,
+ freeScalarField_poincareRep_mul_axiom,
+ freeScalarField_poincareRep_one_axiom,
+ freeScalarField_poincareRep_unitary_axiom,
+ freeScalarField_separable_axiom,
+ freeScalarField_spectralCondition_axiom,
+ freeScalarField_translations_generated_axiom,
+ freeScalarField_vacuum_invariant_axiom,
+ freeScalarField_vacuum_unique_axiom,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.freeScalarField_twoPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ freeScalarField_covariance_axiom,
+ freeScalarField_energyMomentumOp_axiom,
+ freeScalarField_jointSpectralMeasure_axiom,
+ freeScalarField_locality_axiom,
+ freeScalarField_momentum_selfAdjoint_axiom,
+ freeScalarField_poincareRep_axiom,
+ freeScalarField_poincareRep_domain_axiom,
+ freeScalarField_poincareRep_mul_axiom,
+ freeScalarField_poincareRep_one_axiom,
+ freeScalarField_poincareRep_unitary_axiom,
+ freeScalarField_separable_axiom,
+ freeScalarField_spectralCondition_axiom,
+ freeScalarField_translations_generated_axiom,
+ freeScalarField_vacuum_invariant_axiom,
+ freeScalarField_vacuum_unique_axiom,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.freeScalarField_fieldMap_map_add_yields_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+freeScalarField_covariance_axiom : ∀ (m : ℝ) (hm : 0 < m) (g : PoincareCover) (_α : Unit) (f : SchwartzSpace4),
+  ∀ x ∈ scalarFPDomain m hm,
+    (freeScalarField_poincareRep_axiom m hm g) (segalFieldFn m hm f x) =
+      ∑ _β, 1 • segalFieldFn m hm (poincareActTestFn g f) ((freeScalarField_poincareRep_axiom m hm g) x)
+'PhysProof.poincareActTestFn_timeTranslation_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.inner_timeTranslation_massShellEmbed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.massShellRestrictionFn_timeTranslation' depends on axioms: [propext, Classical.choice, Quot.sound]
+META/s919-scope/repair/freescalar-sign-check/PatchedAxiomsRecheck.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/freescalar-sign-check/PatchedAxiomsRecheck.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/freescalar-sign-check/PatchedAxiomsRecheck.lean:150:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/freescalar-sign-check/PatchedAxiomsRecheck.lean:152:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/freescalar-sign-check/PatchedAxiomsRecheck.lean:153:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/freescalar-sign-check/PatchedAxiomsRecheck.lean:173:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/freescalar-sign-check/PatchedAxiomsRecheck.lean:179:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/freescalar-sign-check/PatchedAxiomsRecheck.lean:189:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+EXIT 0 ELAPSED 7s

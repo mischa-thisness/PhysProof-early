@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus 5.5",
+  "session_id": "919",
+  "investigation_id": "s919-axiom-soundness-sweep",
+  "decision_id": "s919-ssa-subadditivity-misnomer",
+  "status": "open",
+  "text": "DensityOperator.lean's subadditivity_from_strongSubadditivity is named and was documented as subadditivity S(AB) <= S(A)+S(B), but its statement is strong subadditivity rearranged from a hypothesis hSSA (conditional form; flagged by the 2026-09-03 audit, U34__audit-003). s919 fixed its docstring and added the genuine corollaries vonNeumannEntropy_subadditivity and vonNeumannEntropy_triangle_ineq_one_way (pure kernel, via the new toMState bridge). The public rename (e.g. to ssa_rearranged or strongSubadditivity_conditional_form) is an owner decision; it has no Lean consumers.",
+  "falsifier": "A consumer of the old name exists, or the rename breaks a published citation.",
+  "evidence": [
+    {
+      "label": "SSA landing follow-ups, section 6",
+      "path": "META/s919-scope/landing/ssa/FOLLOWUPS.md"
+    }
+  ],
+  "id": "4784ee72-945b-46f5-8af0-188e618ade89",
+  "recorded_at": "2026-10-06T23:50:47.827437Z"
+}

@@ -1467,7 +1467,15 @@ theorem OS_timeSemigroup_c0 (_os : OSTheory) :
   intro _t
   exact ContinuousLinearMap.norm_id_le
 
-/-- The Hamiltonian H ≥ 0 on the OS Hilbert space, defined as the
+/-- **Scope note (s919).** As defined, this is not the operator described below: it is
+    `ReflPos.OSHamiltonian`, the bare-endofunction marker routed through
+    `ReflPos.OSHamiltonian_axiom` (DEGENERATE STATEMENT, s919), whose type is inhabited
+    by `id` and carries no linearity, non-negativity, self-adjointness or generator
+    property (`META/s919-scope/axiom-sweep/qft-axioms/OSHamiltonianDegenerate.lean`).
+    The text below describes the intended Hille-Yosida generator, a build-queue item;
+    nothing here proves or states those properties.
+
+    The Hamiltonian H ≥ 0 on the OS Hilbert space, defined as the
     infinitesimal generator of the time-translation semigroup via Hille-Yosida.
 
     H is a densely-defined, non-negative, self-adjoint operator satisfying

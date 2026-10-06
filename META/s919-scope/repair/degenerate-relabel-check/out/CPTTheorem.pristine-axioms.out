@@ -1,0 +1,306 @@
+PhysProof.CPTOperator.{u_1} (H : Type u_1) [NormedAddCommGroup H] [InnerProductSpace ℂ H] : Type u_1
+META/s919-scope/repair/degenerate-relabel-check/pristine-axioms/CPTTheorem.lean:1781:5: warning: unused variable `hv`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s919-scope/repair/degenerate-relabel-check/pristine-axioms/CPTTheorem.lean:2121:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+@cpt_theorem : ∀ {FieldIndex : Type u_1} [inst : Fintype FieldIndex] [inst_1 : DecidableEq FieldIndex] {H : Type u_2}
+  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H] [inst_4 : CompleteSpace H]
+  (qft : WightmanTheory FieldIndex H) (Θ : CPTOperator H),
+  Θ.toFun qft.vacuum = qft.vacuum →
+    (∀ v ∈ qft.commonDomain, Θ.toFun v ∈ qft.commonDomain) →
+      (∀ (a : MinkowskiSpace),
+          ∀ v ∈ qft.commonDomain, Θ.toFun ((qft.poincareRep (a, 1)) v) = (qft.poincareRep (-a, 1)) (Θ.toFun v)) →
+        ∃ Θ,
+          Θ.toFun qft.vacuum = qft.vacuum ∧
+            (∀ v ∈ qft.commonDomain, Θ.toFun v ∈ qft.commonDomain) ∧
+              ∀ (a : MinkowskiSpace),
+                ∀ v ∈ qft.commonDomain, Θ.toFun ((qft.poincareRep (a, 1)) v) = (qft.poincareRep (-a, 1)) (Θ.toFun v)
+@cpt_implies_equal_masses : ∀ {FieldIndex : Type u_1} [inst : Fintype FieldIndex] [inst_1 : DecidableEq FieldIndex]
+  {H : Type u_2} [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H] [inst_4 : CompleteSpace H]
+  (qft : WightmanTheory FieldIndex H) (Θ : CPTOperator H),
+  (∀ (a : MinkowskiSpace),
+      ∀ v ∈ qft.commonDomain, Θ.toFun ((qft.poincareRep (a, 1)) v) = (qft.poincareRep (-a, 1)) (Θ.toFun v)) →
+    ∃ Θ,
+      ∀ (a : MinkowskiSpace),
+        ∀ v ∈ qft.commonDomain, Θ.toFun ((qft.poincareRep (a, 1)) v) = (qft.poincareRep (-a, 1)) (Θ.toFun v)
+@cpt_preserves_mass_gap : ∀ {FieldIndex : Type u_1} [inst : Fintype FieldIndex] [inst_1 : DecidableEq FieldIndex]
+  {H : Type u_2} [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H] [inst_4 : CompleteSpace H]
+  (qft : WightmanTheory FieldIndex H) (Δ : ℝ),
+  qft.hasMassGap Δ →
+    ∀ (Θ : CPTOperator H),
+      (∀ (a : MinkowskiSpace),
+          ∀ v ∈ qft.commonDomain, Θ.toFun ((qft.poincareRep (a, 1)) v) = (qft.poincareRep (-a, 1)) (Θ.toFun v)) →
+        (∀ w ∈ qft.commonDomain, Θ.toFun w ∈ qft.commonDomain) →
+          ∀ (ε : ℝ),
+            0 < ε →
+              ∀ v ∈ qft.commonDomain,
+                (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε)) ⋯).toClm v = v →
+                  Θ.toFun v ∈ qft.commonDomain ∧
+                    ‖Θ.toFun v‖ = ‖v‖ ∧
+                      (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε)) ⋯).toClm (Θ.toFun v) = Θ.toFun v
+@cpt_preserves_mass_gap_of_pvm_commutes : ∀ {FieldIndex : Type u_1} [inst : Fintype FieldIndex]
+  [inst_1 : DecidableEq FieldIndex] {H : Type u_2} [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H]
+  [inst_4 : CompleteSpace H] (qft : WightmanTheory FieldIndex H) (Δ : ℝ),
+  qft.hasMassGap Δ →
+    ∀ (Θ : CPTOperator H),
+      (∀ (S : Set ℝ) (hS : MeasurableSet S),
+          ∀ v ∈ qft.commonDomain,
+            Θ.toFun ((qft.spectralMeasureH.pvm.proj S hS).toClm v) =
+              (qft.spectralMeasureH.pvm.proj S hS).toClm (Θ.toFun v)) →
+        (∀ w ∈ qft.commonDomain, Θ.toFun w ∈ qft.commonDomain) →
+          ∀ (ε : ℝ),
+            0 < ε →
+              ∀ v ∈ qft.commonDomain,
+                (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε)) ⋯).toClm v = v →
+                  Θ.toFun v ∈ qft.commonDomain ∧
+                    ‖Θ.toFun v‖ = ‖v‖ ∧
+                      (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε)) ⋯).toClm (Θ.toFun v) = Θ.toFun v
+@cpt_preserves_mass_gap_of_conjPVM_fixed : ∀ {FieldIndex : Type u_1} [inst : Fintype FieldIndex]
+  [inst_1 : DecidableEq FieldIndex] {H : Type u_2} [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H]
+  [inst_4 : CompleteSpace H] (qft : WightmanTheory FieldIndex H) (Δ : ℝ),
+  qft.hasMassGap Δ →
+    ∀ (Θ : CPTOperator H),
+      (∀ (S : Set ℝ) (hS : MeasurableSet S),
+          Θ.toAntiunitaryInvolution.conjProj (qft.spectralMeasureH.pvm.proj S hS) =
+            qft.spectralMeasureH.pvm.proj S hS) →
+        (∀ w ∈ qft.commonDomain, Θ.toFun w ∈ qft.commonDomain) →
+          ∀ (ε : ℝ),
+            0 < ε →
+              ∀ v ∈ qft.commonDomain,
+                (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε)) ⋯).toClm v = v →
+                  Θ.toFun v ∈ qft.commonDomain ∧
+                    ‖Θ.toFun v‖ = ‖v‖ ∧
+                      (qft.spectralMeasureH.pvm.proj (Set.Icc Δ (Δ + ε)) ⋯).toClm (Θ.toFun v) = Θ.toFun v
+'PhysProof.cpt_preserves_mass_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+@CPTOperator.toAntiunitaryInvolution : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] → [inst_1 : InnerProductSpace ℂ H] → CPTOperator H → AntiunitaryInvolution H
+@cpt_translation_inner_product : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  {FieldIndex : Type u_2} [inst_2 : Fintype FieldIndex] [inst_3 : DecidableEq FieldIndex] [inst_4 : CompleteSpace H]
+  (qft : WightmanTheory FieldIndex H) (Θ : CPTOperator H),
+  (∀ (a : MinkowskiSpace),
+      ∀ v ∈ qft.commonDomain, Θ.toFun ((qft.poincareRep (a, 1)) v) = (qft.poincareRep (-a, 1)) (Θ.toFun v)) →
+    ∀ (a : MinkowskiSpace) (v w : H),
+      v ∈ qft.commonDomain →
+        w ∈ qft.commonDomain →
+          inner ℂ (Θ.toFun v) ((qft.poincareRep (-a, 1)) (Θ.toFun w)) = inner ℂ ((qft.poincareRep (a, 1)) w) v
+@cpt_mass_expectation_invariant : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  {FieldIndex : Type u_2} [inst_2 : Fintype FieldIndex] [inst_3 : DecidableEq FieldIndex] [inst_4 : CompleteSpace H]
+  (qft : WightmanTheory FieldIndex H) (Θ : CPTOperator H),
+  (∀ (a : MinkowskiSpace),
+      ∀ v ∈ qft.commonDomain, Θ.toFun ((qft.poincareRep (a, 1)) v) = (qft.poincareRep (-a, 1)) (Θ.toFun v)) →
+    ∀ (a : MinkowskiSpace),
+      ∀ v ∈ qft.commonDomain,
+        inner ℂ (Θ.toFun v) ((qft.poincareRep (-a, 1)) (Θ.toFun v)) =
+          (starRingEnd ℂ) (inner ℂ v ((qft.poincareRep (a, 1)) v))
+@CPTOperator.preserves_norm : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  (Θ : CPTOperator H) (x : H), ‖Θ.toFun x‖ = ‖x‖
+@CPTOperator.involutive_toFun : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  (Θ : CPTOperator H), Function.Involutive Θ.toFun
+@CPTOperator.bijective : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  (Θ : CPTOperator H), Function.Bijective Θ.toFun
+@CPTOperator.injective : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  (Θ : CPTOperator H), Function.Injective Θ.toFun
+@CPTOperator.surjective : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  (Θ : CPTOperator H), Function.Surjective Θ.toFun
+cplear_mass_test_bound : ℝ
+cplear_mass_test_bound_pos : 0 < cplear_mass_test_bound
+@jost_point_total_reflection_axiom : ∀ {FieldIndex : Type u_1} [inst : Fintype FieldIndex]
+  [inst_1 : DecidableEq FieldIndex] {H : Type u_2} [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H]
+  [inst_4 : CompleteSpace H] (qft : WightmanTheory FieldIndex H),
+  BargmannHallWightmanProperty qft → JostPointReflectionProperty qft
+@JostPointReflectionProperty : {FieldIndex : Type u_1} →
+  [inst : Fintype FieldIndex] →
+    [inst_1 : DecidableEq FieldIndex] →
+      {H : Type u_2} →
+        [inst_2 : NormedAddCommGroup H] →
+          [inst_3 : InnerProductSpace ℂ H] → [inst_4 : CompleteSpace H] → WightmanTheory FieldIndex H → Prop
+'PhysProof.jost_point_total_reflection_axiom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.jost_cpt_theorem' depends on axioms: [propext,
+ Classical.choice,
+ wightman_forward_tube_analyticity_axiom,
+ wightman_reconstruction_antiunitary_axiom,
+ Quot.sound]
+@WightmanReconstructionAntiunitaryProperty : {FieldIndex : Type u_1} →
+  [inst : Fintype FieldIndex] →
+    [inst_1 : DecidableEq FieldIndex] →
+      {H : Type u_2} →
+        [inst_2 : NormedAddCommGroup H] →
+          [inst_3 : InnerProductSpace ℂ H] → [inst_4 : CompleteSpace H] → WightmanTheory FieldIndex H → Prop
+@WightmanReconstructionAntiunitaryProperty.cptOperator : {FieldIndex : Type u_1} →
+  [inst : Fintype FieldIndex] →
+    [inst_1 : DecidableEq FieldIndex] →
+      {H : Type u_2} →
+        [inst_2 : NormedAddCommGroup H] →
+          [inst_3 : InnerProductSpace ℂ H] →
+            [inst_4 : CompleteSpace H] →
+              {qft : WightmanTheory FieldIndex H} → WightmanReconstructionAntiunitaryProperty qft → CPTOperator H
+@WightmanReconstructionAntiunitaryProperty.cptOperator_vacuum : ∀ {FieldIndex : Type u_1} [inst : Fintype FieldIndex]
+  [inst_1 : DecidableEq FieldIndex] {H : Type u_2} [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H]
+  [inst_4 : CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanReconstructionAntiunitaryProperty qft),
+  h.cptOperator.toFun qft.vacuum = qft.vacuum
+@WightmanReconstructionAntiunitaryProperty.cptOperator_inner_swap : ∀ {FieldIndex : Type u_1}
+  [inst : Fintype FieldIndex] [inst_1 : DecidableEq FieldIndex] {H : Type u_2} [inst_2 : NormedAddCommGroup H]
+  [inst_3 : InnerProductSpace ℂ H] [inst_4 : CompleteSpace H] {qft : WightmanTheory FieldIndex H}
+  (h : WightmanReconstructionAntiunitaryProperty qft) (x y : H),
+  inner ℂ (h.cptOperator.toFun x) y = inner ℂ (h.cptOperator.toFun y) x
+'PhysProof.WightmanReconstructionAntiunitaryProperty.cptOperator_vacuum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WightmanReconstructionAntiunitaryProperty.cptOperator_preserves_norm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WightmanReconstructionAntiunitaryProperty.cptOperator_inner_swap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WightmanReconstructionAntiunitaryProperty.cptOperator_self_inverse' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@BargmannHallWightmanProperty : {FieldIndex : Type u_1} →
+  [inst : Fintype FieldIndex] →
+    [inst_1 : DecidableEq FieldIndex] →
+      {H : Type u_2} →
+        [inst_2 : NormedAddCommGroup H] →
+          [inst_3 : InnerProductSpace ℂ H] → [inst_4 : CompleteSpace H] → WightmanTheory FieldIndex H → Prop
+@bargmann_hall_wightman_extension_axiom : ∀ {FieldIndex : Type u_1} [inst : Fintype FieldIndex]
+  [inst_1 : DecidableEq FieldIndex] {H : Type u_2} [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H]
+  [inst_4 : CompleteSpace H] (qft : WightmanTheory FieldIndex H),
+  WightmanForwardTubeProperty qft → BargmannHallWightmanProperty qft
+@BargmannHallWightmanProperty.forwardTube : ∀ {FieldIndex : Type u_1} [inst : Fintype FieldIndex]
+  [inst_1 : DecidableEq FieldIndex] {H : Type u_2} [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H]
+  [inst_4 : CompleteSpace H] {qft : WightmanTheory FieldIndex H},
+  BargmannHallWightmanProperty qft → WightmanForwardTubeProperty qft
+@BargmannHallWightmanProperty.extensionElement : {FieldIndex : Type u_1} →
+  [inst : Fintype FieldIndex] →
+    [inst_1 : DecidableEq FieldIndex] →
+      {H : Type u_2} →
+        [inst_2 : NormedAddCommGroup H] →
+          [inst_3 : InnerProductSpace ℂ H] →
+            [inst_4 : CompleteSpace H] →
+              {qft : WightmanTheory FieldIndex H} → BargmannHallWightmanProperty qft → LorentzGroupC
+@BargmannHallWightmanProperty.extensionElement_eq_negOne : ∀ {FieldIndex : Type u_1} [inst : Fintype FieldIndex]
+  [inst_1 : DecidableEq FieldIndex] {H : Type u_2} [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H]
+  [inst_4 : CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : BargmannHallWightmanProperty qft),
+  h.extensionElement = LorentzGroupC.negOne
+@BargmannHallWightmanProperty.extensionElement_val : ∀ {FieldIndex : Type u_1} [inst : Fintype FieldIndex]
+  [inst_1 : DecidableEq FieldIndex] {H : Type u_2} [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H]
+  [inst_4 : CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : BargmannHallWightmanProperty qft),
+  ↑h.extensionElement = -1
+@BargmannHallWightmanProperty.extensionElement_ne_one : ∀ {FieldIndex : Type u_1} [inst : Fintype FieldIndex]
+  [inst_1 : DecidableEq FieldIndex] {H : Type u_2} [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H]
+  [inst_4 : CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : BargmannHallWightmanProperty qft),
+  ↑h.extensionElement ≠ 1
+@BargmannHallWightmanProperty.feeds_jost_point : ∀ {FieldIndex : Type u_1} [inst : Fintype FieldIndex]
+  [inst_1 : DecidableEq FieldIndex] {H : Type u_2} [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H]
+  [inst_4 : CompleteSpace H] (qft : WightmanTheory FieldIndex H),
+  WightmanForwardTubeProperty qft → JostPointReflectionProperty qft
+@BargmannHallWightmanProperty.feeds_wightman_reconstruction : ∀ {FieldIndex : Type u_1} [inst : Fintype FieldIndex]
+  [inst_1 : DecidableEq FieldIndex] {H : Type u_2} [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H]
+  [inst_4 : CompleteSpace H] (qft : WightmanTheory FieldIndex H),
+  WightmanForwardTubeProperty qft → WightmanReconstructionAntiunitaryProperty qft
+'PhysProof.bargmann_hall_wightman_extension_axiom' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BargmannHallWightmanProperty.forwardTube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BargmannHallWightmanProperty.extensionElement_eq_negOne' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.BargmannHallWightmanProperty.extensionElement_val' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BargmannHallWightmanProperty.extensionElement_ne_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+@WightmanForwardTubeProperty : {FieldIndex : Type u_1} →
+  [inst : Fintype FieldIndex] →
+    [inst_1 : DecidableEq FieldIndex] →
+      {H : Type u_2} →
+        [inst_2 : NormedAddCommGroup H] →
+          [inst_3 : InnerProductSpace ℂ H] → [inst_4 : CompleteSpace H] → WightmanTheory FieldIndex H → Prop
+@WightmanForwardTubeProperty.tubeBasePoint : {FieldIndex : Type u_1} →
+  [inst : Fintype FieldIndex] →
+    [inst_1 : DecidableEq FieldIndex] →
+      {H : Type u_2} →
+        [inst_2 : NormedAddCommGroup H] →
+          [inst_3 : InnerProductSpace ℂ H] →
+            [inst_4 : CompleteSpace H] →
+              {qft : WightmanTheory FieldIndex H} → WightmanForwardTubeProperty qft → Fin 4 → ℂ
+@WightmanForwardTubeProperty.tubeBasePoint_im_time_pos : ∀ {FieldIndex : Type u_1} [inst : Fintype FieldIndex]
+  [inst_1 : DecidableEq FieldIndex] {H : Type u_2} [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H]
+  [inst_4 : CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft),
+  0 < (h.tubeBasePoint 0).im
+@WightmanForwardTubeProperty.tubeBasePoint_im_in_V_plus : ∀ {FieldIndex : Type u_1} [inst : Fintype FieldIndex]
+  [inst_1 : DecidableEq FieldIndex] {H : Type u_2} [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H]
+  [inst_4 : CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft),
+  (lorentzInner (fun μ => (h.tubeBasePoint μ).im) fun μ => (h.tubeBasePoint μ).im) < 0
+@WightmanForwardTubeProperty.extension : {FieldIndex : Type u_1} →
+  [inst : Fintype FieldIndex] →
+    [inst_1 : DecidableEq FieldIndex] →
+      {H : Type u_2} →
+        [inst_2 : NormedAddCommGroup H] →
+          [inst_3 : InnerProductSpace ℂ H] →
+            [inst_4 : CompleteSpace H] →
+              {qft : WightmanTheory FieldIndex H} → WightmanForwardTubeProperty qft → (Fin 4 → ℂ) → ℂ
+@WightmanForwardTubeProperty.extension_analytic_on_tube : ∀ {FieldIndex : Type u_1} [inst : Fintype FieldIndex]
+  [inst_1 : DecidableEq FieldIndex] {H : Type u_2} [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H]
+  [inst_4 : CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft),
+  AnalyticOn ℂ h.extension {ζ | 0 < (ζ 0).im ∧ (lorentzInner (fun μ => (ζ μ).im) fun μ => (ζ μ).im) < 0}
+@WightmanForwardTubeProperty.extension_origin_value : ∀ {FieldIndex : Type u_1} [inst : Fintype FieldIndex]
+  [inst_1 : DecidableEq FieldIndex] {H : Type u_2} [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H]
+  [inst_4 : CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft),
+  (h.extension fun x => 0) = ↑‖qft.vacuum‖ ^ 2
+@WightmanForwardTubeProperty.extension_origin_eq_one : ∀ {FieldIndex : Type u_1} [inst : Fintype FieldIndex]
+  [inst_1 : DecidableEq FieldIndex] {H : Type u_2} [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H]
+  [inst_4 : CompleteSpace H] {qft : WightmanTheory FieldIndex H} (h : WightmanForwardTubeProperty qft),
+  (h.extension fun x => 0) = 1
+'PhysProof.WightmanForwardTubeProperty.tubeBasePoint_im_time_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WightmanForwardTubeProperty.tubeBasePoint_im_in_V_plus' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WightmanForwardTubeProperty.extension_analytic_on_tube' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WightmanForwardTubeProperty.extension_origin_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.WightmanForwardTubeProperty.extension_origin_eq_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.wightman_forward_tube_analyticity_axiom' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.wightman_forward_tube_analyticity_axiom,
+ Quot.sound]
+DOC PhysProof.wightman_forward_tube_analyticity_axiom :: **Mathlib-debt sub-axiom A (session 344; iter-8 restated 2026-04-28):*
+'PhysProof.WightmanForwardTubeProperty' depends on axioms: [propext, Classical.choice, Quot.sound]
+DOC PhysProof.WightmanForwardTubeProperty :: **Witness Prop for ingredient A — forward-tube analyticity** (session 
+'PhysProof.jost_cpt_theorem' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.wightman_forward_tube_analyticity_axiom,
+ PhysProof.wightman_reconstruction_antiunitary_axiom,
+ Quot.sound]
+DOC PhysProof.jost_cpt_theorem :: **The Jost / Streater-Wightman CPT theorem** (session 344, decomposed 
+'PhysProof.cpt_theorem_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.wightman_forward_tube_analyticity_axiom,
+ PhysProof.wightman_reconstruction_antiunitary_axiom,
+ Quot.sound]
+DOC PhysProof.cpt_theorem_unconditional :: **UNCONDITIONAL CPT Theorem — OPEN formalization.**  For any Wightman 
+'PhysProof.cpt_implies_equal_masses_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.wightman_forward_tube_analyticity_axiom,
+ PhysProof.wightman_reconstruction_antiunitary_axiom,
+ Quot.sound]
+DOC PhysProof.cpt_implies_equal_masses_unconditional :: **UNCONDITIONAL CPT implies equal masses.**  For any Wightman QFT, the
+META/s919-scope/repair/degenerate-relabel-check/pristine-axioms/CPTTheorem.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel-check/pristine-axioms/CPTTheorem.lean:23:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel-check/pristine-axioms/CPTTheorem.lean:25:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel-check/pristine-axioms/CPTTheorem.lean:26:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`

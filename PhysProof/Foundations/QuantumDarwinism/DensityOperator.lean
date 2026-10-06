@@ -76,9 +76,9 @@ computations while maintaining PhysProof's basis-free DensityOperator for physic
 -/
 
 /- PLAIN
-A **density operator** is a summary sheet recording everything you could ever predict about a quantum object — including when it is secretly entangled with its surroundings and you can only peek at your own (green) half. **Tracing out** the surroundings is dropping a cover over the hidden half and rewriting the odds for the part you can still see. The **von Neumann entropy** boils the whole summary down to one needle reading of how much you don't know: zero when the state is perfectly sharp, largest when every outcome is equally likely. The file also states **strong subadditivity**, a fairness rule saying the uncertainties of overlapping pieces of a three-part system can't conspire freely.
+A **density operator** is a summary sheet recording everything you could ever predict about a quantum object — including when it is secretly entangled with its surroundings and you can only peek at your own (green) half. **Tracing out** the surroundings is dropping a cover over the hidden half and rewriting the odds for the part you can still see. The **von Neumann entropy** boils the whole summary down to one needle reading of how much you don't know: zero when the state is perfectly sharp, largest when every outcome is equally likely. The file also proves **strong subadditivity**, a fairness rule saying the uncertainties of overlapping pieces of a three-part system can't conspire freely.
 confidence: 68
-breaks: The odds-summary-sheet picture is classical probability — it loses quantum interference and coherence and the negative conditional entropy of entangled states, and it hides that strong subadditivity is transferred via a named bridging axiom rather than reproved here.
+breaks: The odds-summary-sheet picture is classical probability — it loses quantum interference and coherence and the negative conditional entropy of entangled states, and it hides that strong subadditivity is transferred from Lean-QuantumInfo's matrix proof through an orthonormal-basis bridge rather than reproved from Lieb's concavity theorem here.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="20" cy="20" r="6" fill="var(--green)" stroke="var(--green)"/>
   <line x1="26" y1="20" x2="38" y2="20" stroke="var(--green)" stroke-width="2.4"/>
@@ -809,7 +809,11 @@ Reference: Nielsen & Chuang (2000), §11.3.3. -/
 def quantumMutualInfo (S_A S_B S_AB : ℝ) : ℝ :=
   S_A + S_B - S_AB
 
-/-- Quantum mutual information is non-negative (from subadditivity). -/
+/-- Quantum mutual information is non-negative (from subadditivity).
+
+The premise `h_subadditive` is taken as a hypothesis on plain reals. For the
+entropies of a bipartite density operator it is `vonNeumannEntropy_subadditivity`
+(session 919, Part V). -/
 theorem quantumMutualInfo_nonneg
     (S_A S_B S_AB : ℝ)
     (h_subadditive : S_AB ≤ S_A + S_B) :
@@ -929,9 +933,9 @@ structure TripartiteEntropy (H_A H_B H_C : Type*)
 
   **2026-08-06 audit repair.** This field was previously MISSING (only a
   comment noted the gap), so `ρ_BC` was a free field: any density operator
-  on `H_B ⊗ H_C` was admissible, and `strongSubadditivity_axiom` — which
-  quantifies over this structure — was false as stated (see its docstring
-  for the countermodel).
+  on `H_B ⊗ H_C` was admissible, and `strongSubadditivity_axiom` — then an
+  axiom (a theorem since session 919), which quantifies over this
+  structure — was false as stated (see its docstring for the countermodel).
 
   The equation `ρ_BC = Tr_A(ρ_ABC)` cannot be written with
   `DensityOperator.traceLeft` directly because the repo has no tensor
@@ -980,7 +984,7 @@ density operators are rank-one projectors and every entropy in the
 strong-subadditivity inequality is `0` (`0 + 0 ≤ 0 + 0`) — that entropic
 fact is *not* proved here; the Lean fields only pin the marginals. What the
 witness does establish is that the three consistency fields of the
-2026-08-06 repair are jointly satisfiable, so the four theorems quantifying
+2026-08-06 repair are jointly satisfiable, so the theorems quantifying
 over `TripartiteEntropy` (`strongSubadditivity` among them) are not vacuous.
 The `Nontrivial` hypotheses on `tripartiteEntropy_nonempty` are necessary,
 not cosmetic: if any factor is the zero space there is no trace-one operator
@@ -1064,15 +1068,26 @@ theorem strongSubadditivity_iff_conditionalEntropy_mono
   unfold conditionalEntropy
   constructor <;> intro h <;> linarith
 
-/-- Strong subadditivity implies subadditivity as a corollary:
-S(AB) ≤ S(A) + S(B).
+/-- **Strong subadditivity, rearranged (conditional form).**
 
-Proof: Apply SSA with C = trivial (1-dimensional), so S(ABC) = S(AB),
-S(BC) = S(B), S(B) = S(B). Then SSA gives S(AB) + S(B) ≤ S(A) + S(B),
-hence S(AB) ≤ S(A) + S(B). This shows SSA is strictly stronger.
+Given the strong-subadditivity inequality `S(ABC) + S(B) ≤ S(AB) + S(BC)` as the
+hypothesis `hSSA`, this concludes the same inequality rearranged as
+`S(ABC) ≤ S(AB) + S(BC) - S(B)`, by `linarith`. It restates its premise (the
+conditional-form shape); it proves nothing beyond `hSSA`. Since session 919 the
+premise can be supplied by `strongSubadditivity t`, which is pure kernel.
 
-This is stated separately because downstream files (Redundancy, Einselection)
-need subadditivity but not the full SSA. -/
+**The name is a historical misnomer**, kept to avoid a public rename (renaming is
+an owner decision). Until session 919 this docstring claimed the corollary
+`S(AB) ≤ S(A) + S(B)` (subadditivity, via SSA with `C` trivial) and said that
+Redundancy and Einselection needed it. The statement never said that: it never
+mentions `S(A)` and never makes `C` trivial, and no Lean declaration uses it
+(only its `#check` and `assert_no_sorry`). The 2026-09-03 audit (U34__audit-003)
+recorded the mislabel.
+
+Genuine subadditivity of a bipartite `DensityOperator`,
+`S(ρ) ≤ S(ρ.traceRight) + S(ρ.traceLeft)`, is `vonNeumannEntropy_subadditivity`
+(session 919). It is stated further down, after the orthonormal-basis bridge
+that its proof goes through. -/
 theorem subadditivity_from_strongSubadditivity
     (t : TripartiteEntropy H_A H_B H_C)
     (hSSA : vonNeumannEntropy t.ρ_ABC + vonNeumannEntropy t.ρ_B ≤
@@ -1087,13 +1102,20 @@ theorem subadditivity_from_strongSubadditivity
 To prove strong subadditivity, we transfer to Lean-QuantumInfo's matrix
 representation where SSA is already fully proved (`Sᵥₙ_strong_subadditivity`).
 
-The bridge has two components:
-1. **`vonNeumannEntropy_eq_Sᵥₙ`**: For any finite-dimensional density operator,
-   its von Neumann entropy equals `Sᵥₙ` of the corresponding `MState`.
-2. **Reduced-state compatibility**: Partial traces in PhysProof correspond to
-   partial traces in Lean-QuantumInfo under the bridge.
+The bridge (session 919) has two components, both proved below:
+1. **`vonNeumannEntropy_eq_Sᵥₙ`**: for any orthonormal basis `b`, the von Neumann
+   entropy of a density operator equals `Sᵥₙ` of its matrix `toMState b ρ`. Both
+   sides are `Σ negMulLog` over the roots of a characteristic polynomial, and
+   `LinearMap.charpoly_toMatrix` identifies the two polynomials, so no
+   unitary-invariance infrastructure is needed.
+2. **Reduced-state compatibility** (`toMState_traceRight`, `toMState_traceLeft`,
+   `toMState_BC`): in a tensor-product orthonormal basis the matrix entries are
+   inner products, and `inner_partialTraceRight_general`,
+   `inner_partialTraceLeft_general` and the `ρ_BC_eq` field turn PhysProof's
+   partial traces into Lean-QuantumInfo's `MState.traceRight`/`MState.traceLeft`.
 
-Once these hold, SSA follows immediately from the proved matrix SSA. -/
+With these, `strongSubadditivity_axiom` (an axiom from session 204 to session 919,
+now a theorem under the same name) follows from the proved matrix SSA. -/
 
 /-- **Strong subadditivity holds in the MState representation** (re-export).
 
@@ -1111,74 +1133,196 @@ theorem strongSubadditivity_MState
       Sᵥₙ ρ.assoc'.traceRight + Sᵥₙ ρ.traceLeft :=
   Sᵥₙ_strong_subadditivity ρ
 
-/-- **Axiom (principled): Strong subadditivity transfers from matrix to abstract form.**
+/-! #### The orthonormal-basis bridge (session 919)
 
-This axiom asserts that Lean-QuantumInfo's fully-proved
-`Sᵥₙ_strong_subadditivity` (zero sorry) — which holds for `MState` in the
-matrix representation — transfers to PhysProof's basis-free
-`DensityOperator` via the isomorphism `densityOperator_equiv_MState`.
+The declarations from here to `strongSubadditivity_axiom` are the transfer that the
+session-204 axiom stood in for. Each is proved from the three kernel axioms. -/
 
-## Why this is an axiom (not a sorry)
+section SSABridge
 
-Parallel to `OSHamiltonian_axiom` (session 197), this is a **principled
-axiomatization**: the mathematical statement is fully proved elsewhere
-(in Lean-QuantumInfo), but the Lean-level "plumbing" to transfer it
-requires ~500 lines of representation-theory infrastructure that
-PhysProof does not yet have:
+open scoped ComplexOrder
 
-- Unitary invariance of `vonNeumannEntropy` (eigenvalue preservation
-  under `LinearIsometryEquiv`),
-- Functoriality of `DensityOperator.traceLeft`/`traceRight` under
-  tensor-factored `LinearIsometryEquiv`,
-- `vonNeumannEntropy_eq_Sᵥₙ` through `densityOperator_equiv_MState`.
+/-- Matrix entries of a linear map in an orthonormal basis are inner products:
+`toMatrix b b f i j = ⟪b i, f (b j)⟫`. -/
+theorem toMatrix_onb_apply {ι H : Type*} [Fintype ι] [DecidableEq ι]
+    [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    (b : OrthonormalBasis ι ℂ H) (f : H →ₗ[ℂ] H) (i j : ι) :
+    LinearMap.toMatrix b.toBasis b.toBasis f i j = @inner ℂ H _ (b i) (f (b j)) := by
+  simp [LinearMap.toMatrix_apply, b.repr_apply_apply]
 
-Promoting to an axiom makes the dependency honest: downstream
-QuantumDarwinism, HolographicEntropy, and Redundancy code trusts SSA
-(mathematically proved by Lieb & Ruskai 1973, and re-proved formally in
-Lean-QuantumInfo) without requiring the full bridge infrastructure in
-PhysProof. The bridge plumbing can be filled in later without changing
-any client code.
+/-- The matrix of a density operator in an orthonormal basis `b`, as a
+Lean-QuantumInfo `MState`. Positivity comes from `LinearMap.posSemidef_toMatrix_iff`
+and unit trace from `LinearMap.trace_eq_matrix_trace`. This generalises
+`densityOperator_equiv_MState` (QuantumInfoBridge.lean, `EuclideanSpace` only) to
+every finite-dimensional `H` and every orthonormal basis. -/
+noncomputable def toMState {H ι : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [FiniteDimensional ℂ H] [Fintype ι] [DecidableEq ι]
+    (b : OrthonormalBasis ι ℂ H) (ρ : DensityOperator H) : MState ι where
+  M := ⟨LinearMap.toMatrix b.toBasis b.toBasis ρ.op,
+    ((LinearMap.posSemidef_toMatrix_iff b).mpr ρ.isPositive).isHermitian⟩
+  nonneg :=
+    HermitianMat.zero_le_iff.mpr ((LinearMap.posSemidef_toMatrix_iff b).mpr ρ.isPositive)
+  tr := by
+    simp only [HermitianMat.trace_eq_re_trace, HermitianMat.mat_mk]
+    have h : Matrix.trace (LinearMap.toMatrix b.toBasis b.toBasis ρ.op) =
+        LinearMap.trace ℂ _ ρ.op :=
+      (LinearMap.trace_eq_matrix_trace ℂ b.toBasis ρ.op).symm
+    rw [h, ρ.trace_one]
+    simp
 
-## Justification
+/-- Entries of `toMState b ρ`: `(toMState b ρ).m i j = ⟪b i, ρ (b j)⟫`. -/
+theorem toMState_m_apply {H ι : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+    [FiniteDimensional ℂ H] [Fintype ι] [DecidableEq ι]
+    (b : OrthonormalBasis ι ℂ H) (ρ : DensityOperator H) (i j : ι) :
+    (toMState b ρ).m i j = @inner ℂ H _ (b i) (ρ.op (b j)) :=
+  toMatrix_onb_apply b ρ.op i j
 
-1. **Matrix version is fully proved** (zero sorry) in Lean-QuantumInfo:
-   `Sᵥₙ_strong_subadditivity` from `QuantumInfo.Finite.Entropy.SSA`.
-2. **The bridge map exists** with a sorry-free construction:
-   `densityOperator_equiv_MState` in
-   `PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean`.
-3. **The remaining gap is purely functorial** (representation-theoretic
-   transfer, no deep operator inequalities).
+/-- `vonNeumannEntropy ρ` is `Σ negMulLog` over the roots of `ρ.op.charpoly`. -/
+theorem vonNeumannEntropy_eq_roots {H : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] (ρ : DensityOperator H) :
+    vonNeumannEntropy ρ =
+      (ρ.op.charpoly.roots.map (fun z : ℂ => Real.negMulLog (RCLike.re z))).sum := by
+  change ∑ i, Real.negMulLog (ρ.isSymmetric.eigenvalues rfl i) = _
+  rw [ρ.isSymmetric.roots_charpoly_eq_eigenvalues rfl, Multiset.map_map,
+    Finset.sum_eq_multiset_sum]
+  congr 1
 
-## Alternative that was rejected
+/-- Lean-QuantumInfo's `Sᵥₙ ρ` is `Σ negMulLog` over the roots of the characteristic
+polynomial of the matrix of `ρ`. -/
+theorem Sᵥₙ_eq_roots {ι : Type*} [Fintype ι] [DecidableEq ι] (ρ : MState ι) :
+    Sᵥₙ ρ =
+      (ρ.M.mat.charpoly.roots.map (fun z : ℂ => Real.negMulLog (RCLike.re z))).sum := by
+  have h1 : Sᵥₙ ρ = ∑ x, Real.negMulLog (ρ.M.H.eigenvalues x) := rfl
+  rw [h1, ρ.M.H.roots_charpoly_eq_eigenvalues, Multiset.map_map,
+    Finset.sum_eq_multiset_sum]
+  congr 1
 
-Axiomatizing Lieb's concavity theorem would re-do work that is already
-complete in Lean-QuantumInfo — a wasted axiom. Axiomatizing the
-abstract conclusion directly is strictly weaker (more honest), since
-it commits only to the single fact we actually need.
+/-- **Entropy bridge.** For every orthonormal basis `b`, the von Neumann entropy of
+`ρ` equals Lean-QuantumInfo's `Sᵥₙ` of its matrix `toMState b ρ`: both are
+`Σ negMulLog` over the same charpoly roots (`LinearMap.charpoly_toMatrix`). -/
+theorem vonNeumannEntropy_eq_Sᵥₙ {H ι : Type*} [NormedAddCommGroup H]
+    [InnerProductSpace ℂ H] [FiniteDimensional ℂ H] [Fintype ι] [DecidableEq ι]
+    (b : OrthonormalBasis ι ℂ H) (ρ : DensityOperator H) :
+    vonNeumannEntropy ρ = Sᵥₙ (toMState b ρ) := by
+  rw [vonNeumannEntropy_eq_roots, Sᵥₙ_eq_roots]
+  change _ = ((LinearMap.toMatrix b.toBasis b.toBasis ρ.op).charpoly.roots.map _).sum
+  rw [LinearMap.charpoly_toMatrix]
+
+/-- Tracing out the right factor commutes with taking matrices (left basis
+arbitrary, right basis the standard one that `partialTraceRight` uses). -/
+theorem toMState_traceRight {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (bA : OrthonormalBasis ι ℂ H_A) (σ : DensityOperator (H_A ⊗[ℂ] H_B)) :
+    (toMState (bA.tensorProduct (stdOrthonormalBasis ℂ H_B)) σ).traceRight =
+      toMState bA σ.traceRight := by
+  apply MState.ext_m
+  ext i j
+  rw [toMState_m_apply]
+  change ∑ k, (toMState (bA.tensorProduct (stdOrthonormalBasis ℂ H_B)) σ).m (i, k) (j, k) = _
+  simp_rw [toMState_m_apply, OrthonormalBasis.tensorProduct_apply]
+  change _ = @inner ℂ H_A _ (bA i) (partialTraceRight σ.op (bA j))
+  rw [inner_partialTraceRight_general]
+
+/-- Tracing out the left factor commutes with taking matrices (left basis the
+standard one that `partialTraceLeft` uses, right basis arbitrary). -/
+theorem toMState_traceLeft {ι : Type*} [Fintype ι] [DecidableEq ι]
+    (bB : OrthonormalBasis ι ℂ H_B) (σ : DensityOperator (H_A ⊗[ℂ] H_B)) :
+    (toMState ((stdOrthonormalBasis ℂ H_A).tensorProduct bB) σ).traceLeft =
+      toMState bB σ.traceLeft := by
+  apply MState.ext_m
+  ext i j
+  rw [toMState_m_apply]
+  change ∑ k, (toMState ((stdOrthonormalBasis ℂ H_A).tensorProduct bB) σ).m (k, i) (k, j) = _
+  simp_rw [toMState_m_apply, OrthonormalBasis.tensorProduct_apply]
+  change _ = @inner ℂ H_B _ (bB i) (partialTraceLeft σ.op (bB j))
+  rw [inner_partialTraceLeft_general]
+
+/-- The BC marginal: by the `ρ_BC_eq` field, the matrix of `ρ_BC` is
+Lean-QuantumInfo's `traceLeft` of the re-associated matrix of `ρ_ABC`. -/
+theorem toMState_BC (t : TripartiteEntropy H_A H_B H_C) :
+    (toMState (((stdOrthonormalBasis ℂ H_A).tensorProduct
+        (stdOrthonormalBasis ℂ H_B)).tensorProduct (stdOrthonormalBasis ℂ H_C))
+        t.ρ_ABC).assoc.traceLeft =
+      toMState ((stdOrthonormalBasis ℂ H_B).tensorProduct (stdOrthonormalBasis ℂ H_C))
+        t.ρ_BC := by
+  apply MState.ext_m
+  ext ⟨b, c⟩ ⟨b', c'⟩
+  rw [toMState_m_apply, OrthonormalBasis.tensorProduct_apply,
+    OrthonormalBasis.tensorProduct_apply, t.ρ_BC_eq]
+  change ∑ a, (toMState (((stdOrthonormalBasis ℂ H_A).tensorProduct
+      (stdOrthonormalBasis ℂ H_B)).tensorProduct (stdOrthonormalBasis ℂ H_C)) t.ρ_ABC).m
+      ((Equiv.prodAssoc _ _ _).symm (a, (b, c)))
+      ((Equiv.prodAssoc _ _ _).symm (a, (b', c'))) = _
+  simp_rw [toMState_m_apply]
+  simp [OrthonormalBasis.tensorProduct_apply]
+
+end SSABridge
+
+/-- **Strong subadditivity transfers from matrix to abstract form (Lieb–Ruskai 1973).**
+
+`S(ρ_ABC) + S(ρ_B) ≤ S(ρ_AB) + S(ρ_BC)` for every consistent tripartite state.
+
+This was a named axiom from session 204 to session 919 (false as stated until the
+s797 repair recorded below); it is now a theorem with the same name and statement.
+The proof writes `ρ_ABC` as a matrix in
+the tensor-product basis `(bA ⊗ bB) ⊗ bC` of standard orthonormal bases, applies
+Lean-QuantumInfo's `Sᵥₙ_strong_subadditivity` (itself resting on the three kernel
+axioms only) to its re-association, and reads the four entropies back through
+`vonNeumannEntropy_eq_Sᵥₙ` and the marginal bridges `toMState_traceRight`,
+`toMState_traceLeft` and `toMState_BC` above. Its closure is the three kernel
+axioms, pinned by `assert_pure_kernel` at the end of this file. The name keeps its
+`_axiom` suffix so that every citing docstring and gate still resolves, as with
+`nelson_analytic_vector_ess_self_adjoint_axiom` (retired s918).
+
+The session-204 docstring priced the transfer at "~500 lines of
+representation-theory infrastructure" (unitary invariance of `vonNeumannEntropy`,
+functoriality of the partial traces under `LinearIsometryEquiv`). The
+characteristic-polynomial route needs neither: the bridge above is about 110 lines
+over Mathlib and this file's `inner_partialTrace*_general` lemmas.
 
 ## Statement repair (2026-08-06 full-tree audit)
 
 Before 2026-08-06, `TripartiteEntropy` constrained `ρ_AB` and `ρ_B` but
-left `ρ_BC` a FREE field, so this axiom asserted SSA for arbitrary
-`ρ_BC` — false: take `ρ_ABC` maximally mixed on `(ℂ² ⊗ ℂ²) ⊗ ℂ²` with
+left `ρ_BC` a FREE field, so this statement (then an axiom) asserted SSA for
+arbitrary `ρ_BC` — false: take `ρ_ABC` maximally mixed on `(ℂ² ⊗ ℂ²) ⊗ ℂ²` with
 its true AB/B marginals (entropies `ln 8`, `ln 4`, `ln 2`) and `ρ_BC`
 any pure state (entropy `0`); the asserted inequality becomes
 `ln 8 + ln 2 ≤ ln 4 + 0`, which is false. The repair added the missing
 marginal-consistency field `ρ_BC_eq` to `TripartiteEntropy`, making
-this the true Lieb–Ruskai statement. The axiom's own statement text is
-unchanged; only the structure it quantifies over gained the constraint.
+this the true Lieb–Ruskai statement. The statement text is unchanged;
+only the structure it quantifies over gained the constraint. The session-919
+proof uses `ρ_BC_eq`, through `toMState_BC`.
 
 Reference: Lieb & Ruskai (1973), JMP 14: 1938-1941.
 Bridge: Lean-QuantumInfo `Sᵥₙ_strong_subadditivity` (zero sorry).
-Session: 204. -/
-axiom strongSubadditivity_axiom
+Sessions: 204 (stated as an axiom), 919 (proved). -/
+theorem strongSubadditivity_axiom
     {H_A H_B H_C : Type*}
     [NormedAddCommGroup H_A] [InnerProductSpace ℂ H_A] [FiniteDimensional ℂ H_A]
     [NormedAddCommGroup H_B] [InnerProductSpace ℂ H_B] [FiniteDimensional ℂ H_B]
     [NormedAddCommGroup H_C] [InnerProductSpace ℂ H_C] [FiniteDimensional ℂ H_C]
     (t : TripartiteEntropy H_A H_B H_C) :
     vonNeumannEntropy t.ρ_ABC + vonNeumannEntropy t.ρ_B ≤
-      vonNeumannEntropy t.ρ_AB + vonNeumannEntropy t.ρ_BC
+      vonNeumannEntropy t.ρ_AB + vonNeumannEntropy t.ρ_BC := by
+  set bA := stdOrthonormalBasis ℂ H_A
+  set bB := stdOrthonormalBasis ℂ H_B
+  set bC := stdOrthonormalBasis ℂ H_C
+  set X := toMState ((bA.tensorProduct bB).tensorProduct bC) t.ρ_ABC with hX
+  have h := Sᵥₙ_strong_subadditivity X.assoc
+  dsimp only at h
+  rw [Sᵥₙ_of_assoc_eq, MState.traceLeft_right_assoc, MState.assoc'_assoc] at h
+  have hAB : X.traceRight = toMState (bA.tensorProduct bB) t.ρ_AB := by
+    rw [t.ρ_AB_eq, hX]
+    exact toMState_traceRight (bA.tensorProduct bB) t.ρ_ABC
+  have hB : X.traceRight.traceLeft = toMState bB t.ρ_B := by
+    rw [hAB, t.ρ_B_from_AB_eq]
+    exact toMState_traceLeft bB t.ρ_AB
+  have hBC : X.assoc.traceLeft = toMState (bB.tensorProduct bC) t.ρ_BC := toMState_BC t
+  rw [hB, hAB, hBC] at h
+  rw [vonNeumannEntropy_eq_Sᵥₙ ((bA.tensorProduct bB).tensorProduct bC) t.ρ_ABC,
+    vonNeumannEntropy_eq_Sᵥₙ bB t.ρ_B,
+    vonNeumannEntropy_eq_Sᵥₙ (bA.tensorProduct bB) t.ρ_AB,
+    vonNeumannEntropy_eq_Sᵥₙ (bB.tensorProduct bC) t.ρ_BC]
+  exact h
 
 /-- **Strong subadditivity (Lieb-Ruskai 1973):**
 S(ρ_ABC) + S(ρ_B) ≤ S(ρ_AB) + S(ρ_BC).
@@ -1190,15 +1334,16 @@ inequality. This is the deepest inequality in quantum information theory.
 It implies: monotonicity of relative entropy, data processing inequality,
 concavity of conditional entropy, and all known quantum entropy inequalities.
 
-## Proof (via principled axiom, session 204)
+## Proof (session 919)
 
 The matrix version is fully proved in Lean-QuantumInfo
 (`Sᵥₙ_strong_subadditivity`, zero sorry). The abstract statement here
-follows via `strongSubadditivity_axiom`, a principled axiom that
-captures the purely functorial bridge from the matrix representation
-to PhysProof's basis-free `DensityOperator`. See
-`strongSubadditivity_axiom` for the justification and parallel to
-`OSHamiltonian_axiom`.
+is `strongSubadditivity_axiom`, which despite its historical name has
+been a theorem since session 919 (it was a named axiom from session
+204, false as stated until the s797 `ρ_BC_eq` repair): it transfers
+the matrix inequality to PhysProof's basis-free `DensityOperator`
+through the orthonormal-basis bridge above. This theorem is kept as
+the stable client-facing name; its closure is the three kernel axioms.
 
 Reference: Lieb & Ruskai (1973), JMP 14: 1938-1941.
 Bridge: Lean-QuantumInfo `Sᵥₙ_strong_subadditivity` (zero sorry). -/
@@ -1207,6 +1352,41 @@ theorem strongSubadditivity
     vonNeumannEntropy t.ρ_ABC + vonNeumannEntropy t.ρ_B ≤
       vonNeumannEntropy t.ρ_AB + vonNeumannEntropy t.ρ_BC :=
   strongSubadditivity_axiom t
+
+/-- **Subadditivity of von Neumann entropy:** `S(ρ_AB) ≤ S(ρ_A) + S(ρ_B)` for every
+density operator `ρ` on `H_A ⊗ H_B`, with `ρ_A = ρ.traceRight` and `ρ_B = ρ.traceLeft`.
+
+Proved in session 919 as a corollary of the orthonormal-basis bridge: write `ρ` as a
+matrix in the tensor product of standard orthonormal bases, apply Lean-QuantumInfo's
+`Sᵥₙ_subadditivity` (derived there from `Sᵥₙ_strong_subadditivity`), and read the
+three entropies back through `toMState_traceRight`, `toMState_traceLeft` and
+`vonNeumannEntropy_eq_Sᵥₙ`. This is the statement that the name
+`subadditivity_from_strongSubadditivity` (above) promised but never stated.
+
+Reference: Araki & Lieb (1970), CMP 18: 160-170; Nielsen & Chuang (2000), §11.3.4. -/
+theorem vonNeumannEntropy_subadditivity (ρ : DensityOperator (H_A ⊗[ℂ] H_B)) :
+    vonNeumannEntropy ρ ≤ vonNeumannEntropy ρ.traceRight + vonNeumannEntropy ρ.traceLeft := by
+  have h := Sᵥₙ_subadditivity
+    (toMState ((stdOrthonormalBasis ℂ H_A).tensorProduct (stdOrthonormalBasis ℂ H_B)) ρ)
+  rw [toMState_traceRight, toMState_traceLeft, ← vonNeumannEntropy_eq_Sᵥₙ,
+    ← vonNeumannEntropy_eq_Sᵥₙ, ← vonNeumannEntropy_eq_Sᵥₙ] at h
+  exact h
+
+/-- **Araki–Lieb triangle inequality, one direction:** `S(ρ_A) ≤ S(ρ_B) + S(ρ_AB)` for
+every density operator `ρ` on `H_A ⊗ H_B`, with `ρ_A = ρ.traceRight` and
+`ρ_B = ρ.traceLeft`.
+
+Proved in session 919 through the same bridge as `vonNeumannEntropy_subadditivity`,
+from Lean-QuantumInfo's `Sᵥₙ_triangle_ineq_one_way`.
+
+Reference: Araki & Lieb (1970), CMP 18: 160-170; Nielsen & Chuang (2000), §11.3.4. -/
+theorem vonNeumannEntropy_triangle_ineq_one_way (ρ : DensityOperator (H_A ⊗[ℂ] H_B)) :
+    vonNeumannEntropy ρ.traceRight ≤ vonNeumannEntropy ρ.traceLeft + vonNeumannEntropy ρ := by
+  have h := Sᵥₙ_triangle_ineq_one_way
+    (toMState ((stdOrthonormalBasis ℂ H_A).tensorProduct (stdOrthonormalBasis ℂ H_B)) ρ)
+  rw [toMState_traceRight, toMState_traceLeft, ← vonNeumannEntropy_eq_Sᵥₙ,
+    ← vonNeumannEntropy_eq_Sᵥₙ, ← vonNeumannEntropy_eq_Sᵥₙ] at h
+  exact h
 
 -- Type-check verification
 #check @DensityOperator
@@ -1233,7 +1413,15 @@ theorem strongSubadditivity
 #check @trivialTripartiteEntropy
 #check @tripartiteEntropy_nonempty
 #check @strongSubadditivity_MState
+#check @toMState
+#check @vonNeumannEntropy_eq_Sᵥₙ
+#check @toMState_traceRight
+#check @toMState_traceLeft
+#check @toMState_BC
+#check @strongSubadditivity_axiom
 #check @strongSubadditivity
+#check @vonNeumannEntropy_subadditivity
+#check @vonNeumannEntropy_triangle_ineq_one_way
 
 end QuantumDarwinism
 
@@ -1246,10 +1434,26 @@ assert_no_sorry QuantumDarwinism.pureStateDensity_isPure
 assert_no_sorry QuantumDarwinism.vonNeumannEntropy_nonneg
 assert_no_sorry QuantumDarwinism.vonNeumannEntropy_zero_iff_pure
 assert_no_sorry QuantumDarwinism.vonNeumannEntropy_le_log_finrank
--- Session 204: strongSubadditivity proved via principled axiom
--- (strongSubadditivity_axiom). Downstream guards now enabled.
+-- Session 204: strongSubadditivity rested on the named axiom
+-- strongSubadditivity_axiom (false as stated until the s797 `ρ_BC_eq` repair).
+-- Session 919: that axiom is a theorem (same name,
+-- same statement), proved through the DensityOperator → MState bridge, so it,
+-- its consumer and the bridge are pinned to the three kernel axioms.
 assert_no_sorry QuantumDarwinism.strongSubadditivity_iff_conditionalEntropy_mono
 assert_no_sorry QuantumDarwinism.subadditivity_from_strongSubadditivity
 assert_no_sorry QuantumDarwinism.strongSubadditivity
+assert_no_sorry QuantumDarwinism.strongSubadditivity_axiom
+assert_pure_kernel QuantumDarwinism.strongSubadditivity_axiom
+assert_pure_kernel QuantumDarwinism.strongSubadditivity
+assert_pure_kernel QuantumDarwinism.vonNeumannEntropy_eq_Sᵥₙ
+assert_pure_kernel QuantumDarwinism.toMState_traceRight
+assert_pure_kernel QuantumDarwinism.toMState_traceLeft
+assert_pure_kernel QuantumDarwinism.toMState_BC
+-- Session 919: genuine subadditivity and the one-way Araki-Lieb triangle, both
+-- corollaries of the same bridge (see `subadditivity_from_strongSubadditivity`).
+assert_no_sorry QuantumDarwinism.vonNeumannEntropy_subadditivity
+assert_pure_kernel QuantumDarwinism.vonNeumannEntropy_subadditivity
+assert_no_sorry QuantumDarwinism.vonNeumannEntropy_triangle_ineq_one_way
+assert_pure_kernel QuantumDarwinism.vonNeumannEntropy_triangle_ineq_one_way
 end PhysProof
 -- ============================================================

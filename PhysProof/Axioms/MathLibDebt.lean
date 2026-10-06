@@ -217,52 +217,70 @@ def mathlibDebtItems : List String :=
     -- `.planning/multivariate_uat_retirement_plan.md`).
     -- Session 346 iter 10 (Stream C, Phase F): the iter-1
     -- `coordPolynomialFunction_uniform_relu_approximable` residual axiom
-    -- has been RETIRED to a theorem. It now composes Hahn-Banach
-    -- (in Mathlib) with the new principled sub-axiom below.
-    "multivariate_continuous_to_shallow_relu_uat_axiom",
-      -- Cybenko 1989 / Hornik 1991 / Leshno-Lin-Pinkus 1993. Single-output
-      -- continuous target → single-hidden-layer ReLU MLP universal
-      -- approximation theorem. Strictly weaker than the retired residual
-      -- (single-output, no `CertifiedNeuralApprox` wrapping).
-      -- Charter (s397, in-house) retirement plan:
-      --   * PhysProof/Analysis/Measure/SignedRiesz.lean (NEW, ~400 LOC,
-      --     charter Layer 3): Hahn-Jordan-based signed RMK extension
-      --     over Mathlib's positive-functional rieszMeasure
-      --     (RieszMarkovKakutani.Real). Decomposes a bounded linear
-      --     functional φ : C(K, ℝ) → ℝ as φ⁺ - φ⁻ via Hahn decomposition,
-      --     then applies positive-Riesz to each piece. Builds on
-      --     Mathlib's SignedMeasure (VectorMeasure/Basic.lean) and
-      --     Hahn decomposition (VectorMeasure/Decomposition/Hahn.lean).
-      --   * PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean
-      --     (NEW, ~150 LOC, charter Layer 4-bridge): the ReLU
-      --     discriminatory property — ∫ relu(w·x + b) dμ = 0 ∀ w, b ⇒
-      --     μ = 0 (Cybenko 1989 Lemma 1, direct because ReLU is
-      --     non-zero on a half-space).
-      -- Discharge: Hahn-Banach (Mathlib's exists_extension_norm_eq) +
-      -- signed-RMK + ReLU-discriminatory contradicts a non-zero φ
-      -- vanishing on the closure of span{σ(w·x+b)}, so the closure is
-      -- all of C(K, ℝ). Phases A-E (sessions 345-348, ~1100 LOC)
-      -- supplied the polynomial-decomposition content; this axiom
-      -- closes the depth → shallow lift.
-    "hermitian_eigenvalues₀_continuous",
-      -- Weyl 1912 / Bhatia VI.2.1. Continuity of Hermitian eigenvalues in
-      -- matrix entries. Closes neural_extends_bf_gap_detection_unconditional
-      -- via the symmetrization bridge. Sessions 344+345 proved the slices
-      -- k = ⟨n-1, _⟩ (smallest, s344) and k = ⟨0, _⟩ (largest, s345 Stream A)
-      -- redundantly via Rayleigh-iInf/iSup.
-      -- Charter (s397, in-house) retirement plan:
-      --   * PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean
-      --     (NEW, ~200 LOC, charter Layer 1): Courant-Fischer min-max
-      --     formula λₖ(A) = min_{V dim k+1} max_{x ∈ V, ‖x‖=1} ⟨x, Ax⟩
-      --     for Hermitian A, with the subspace-restriction parametric
-      --     form. Builds on Mathlib's Rayleigh quotient infrastructure
-      --     (InnerProductSpace/Rayleigh.lean) which already covers
-      --     smallest and largest cases. The intermediate-k case
-      --     (related: the former courant_fischer_intermediate_k_axiom,
-      --     discharged s396 and deleted by ST-A8) follows by
-      --     induction on k via eigenvectorBasis + orthogonal-complement
-      --     restriction. Closes via continuity of finite-dim min-max
-      --     of continuous family of bounded operators.
+    -- has been RETIRED to a theorem. It stacks the scalar statement below
+    -- with mlpConcat* (no Hahn-Banach).
+    -- RETIRED s919: `multivariate_continuous_to_shallow_relu_uat_axiom` (session 346) —
+    -- Cybenko 1989 / Hornik 1991 / Leshno-Lin-Pinkus 1993, single-output shallow ReLU
+    -- universal approximation on a compact K ⊂ ℝⁿ — is a THEOREM since s919, same name
+    -- and same statement, in Foundations/ComputableAnalysis/NeuralApproximation.lean
+    -- (namespace ShallowRelu; no new imports). Route: Stone-Weierstrass in the
+    -- ridge-cosine subalgebra of C(K, ℝ) (closed under products by product-to-sum,
+    -- separates points), each ridge cosine approximated by the s249 scalar UAT composed
+    -- with x ↦ w·x, shallow nets closed under +, scalar ·, constants and uniform limits.
+    -- The s397 plan below (SignedRiesz.lean + CybenkoLemma1.lean) was not needed. Pure
+    -- kernel, as are coordPolynomialFunction_uniform_relu_approximable,
+    -- multivariate_UAT_relu_mlp_certified and universal_approximation_certified_unconditional;
+    -- pinned in PhysProof.lean. The s346 entry, kept verbatim as the record:
+    -- | "multivariate_continuous_to_shallow_relu_uat_axiom",
+    -- | -- Cybenko 1989 / Hornik 1991 / Leshno-Lin-Pinkus 1993. Single-output
+    -- | -- continuous target → single-hidden-layer ReLU MLP universal
+    -- | -- approximation theorem. Strictly weaker than the retired residual
+    -- | -- (single-output, no `CertifiedNeuralApprox` wrapping).
+    -- | -- Charter (s397, in-house) retirement plan:
+    -- | --   * PhysProof/Analysis/Measure/SignedRiesz.lean (NEW, ~400 LOC,
+    -- | --     charter Layer 3): Hahn-Jordan-based signed RMK extension
+    -- | --     over Mathlib's positive-functional rieszMeasure
+    -- | --     (RieszMarkovKakutani.Real). Decomposes a bounded linear
+    -- | --     functional φ : C(K, ℝ) → ℝ as φ⁺ - φ⁻ via Hahn decomposition,
+    -- | --     then applies positive-Riesz to each piece. Builds on
+    -- | --     Mathlib's SignedMeasure (VectorMeasure/Basic.lean) and
+    -- | --     Hahn decomposition (VectorMeasure/Decomposition/Hahn.lean).
+    -- | --   * PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean
+    -- | --     (NEW, ~150 LOC, charter Layer 4-bridge): the ReLU
+    -- | --     discriminatory property — ∫ relu(w·x + b) dμ = 0 ∀ w, b ⇒
+    -- | --     μ = 0 (Cybenko 1989 Lemma 1, direct because ReLU is
+    -- | --     non-zero on a half-space).
+    -- | -- Discharge: Hahn-Banach (Mathlib's exists_extension_norm_eq) +
+    -- | -- signed-RMK + ReLU-discriminatory contradicts a non-zero φ
+    -- | -- vanishing on the closure of span{σ(w·x+b)}, so the closure is
+    -- | -- all of C(K, ℝ). Phases A-E (sessions 345-348, ~1100 LOC)
+    -- | -- supplied the polynomial-decomposition content; this axiom
+    -- | -- closes the depth → shallow lift.
+    -- RETIRED s919: `hermitian_eigenvalues₀_continuous` (session 250; Weyl 1912 /
+    -- Bhatia VI.2.1) is a THEOREM since s919, same name and same statement, in
+    -- PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean. Route: Weyl's
+    -- perturbation inequality `WeylPerturbation.weyl` by the inertia (dimension-count)
+    -- argument over ℝ, not the Courant–Fischer plan below; no new import. Pinned in
+    -- PhysProof.lean. The s250 entry, kept verbatim as the record:
+    -- | "hermitian_eigenvalues₀_continuous",
+    -- | -- Weyl 1912 / Bhatia VI.2.1. Continuity of Hermitian eigenvalues in
+    -- | -- matrix entries. Closes neural_extends_bf_gap_detection_unconditional
+    -- | -- via the symmetrization bridge. Sessions 344+345 proved the slices
+    -- | -- k = ⟨n-1, _⟩ (smallest, s344) and k = ⟨0, _⟩ (largest, s345 Stream A)
+    -- | -- redundantly via Rayleigh-iInf/iSup.
+    -- | -- Charter (s397, in-house) retirement plan:
+    -- | --   * PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean
+    -- | --     (NEW, ~200 LOC, charter Layer 1): Courant-Fischer min-max
+    -- | --     formula λₖ(A) = min_{V dim k+1} max_{x ∈ V, ‖x‖=1} ⟨x, Ax⟩
+    -- | --     for Hermitian A, with the subspace-restriction parametric
+    -- | --     form. Builds on Mathlib's Rayleigh quotient infrastructure
+    -- | --     (InnerProductSpace/Rayleigh.lean) which already covers
+    -- | --     smallest and largest cases. The intermediate-k case
+    -- | --     (related: the former courant_fischer_intermediate_k_axiom,
+    -- | --     discharged s396 and deleted by ST-A8) follows by
+    -- | --     induction on k via eigenvectorBasis + orthogonal-complement
+    -- | --     restriction. Closes via continuity of finite-dim min-max
+    -- | --     of continuous family of bounded operators.
     -- RETIRED s913: `stones_theorem_bijection_nontrivial_axiom` (session 250; iter-12
     -- restated 2026-04-28) — Stone 1932, Reed-Simon Vol. I Thm VIII.8, the nontrivial
     -- branch of stones_theorem_unconditional — is a THEOREM since s913, same name and
@@ -291,6 +309,9 @@ def mathlibDebtItems : List String :=
     -- is now a derived theorem chaining the four sub-axioms. Plan in
     -- `.planning/jost_cpt_retirement_plan.md`.
     "wightman_forward_tube_analyticity_axiom",
+      -- s919 DEGENERATE STATEMENT: provable as typed (F is never tied to the smeared
+      -- Wightman function; see degenerateStatementItems). The plan below targets the
+      -- RESTATED property (boundary value = smeared 2-point function), not this one.
       -- Streater-Wightman §3-3 / Bogolubov-Logunov-Oksak-Todorov §10.4.
       -- W3 spectral condition implies Wightman functions extend analytically
       -- to the forward tube T_n.
@@ -372,6 +393,9 @@ def mathlibDebtItems : List String :=
       --     (spectral theory) + transferMatrix_spectral_square_root
       --     (above). This is the headline Layer 11 build piece.
     "transferMatrix_spectral_square_root_exists",
+      -- s919 DEGENERATE STATEMENT: provable as typed (a bare-function square root of a
+      -- C-homogeneous map; see degenerateStatementItems). The Layer-1 plan below targets
+      -- the RESTATED linear, positive, self-adjoint square root on L2, not this one.
       -- Mercer's theorem + spectral theorem for compact self-adjoint
       -- integral operators on L²(G^N, Haar). Reed-Simon VI.14+VI.22.
       -- Closes the d≥2 ∧ L≥1 branch of transferMatrix_positive_unconditional.
@@ -387,8 +411,9 @@ def mathlibDebtItems : List String :=
       --     summable rank-one projections.
       --   * PhysProof/Physics/QFT/Lattice/TransferMatrix.lean (USE):
       --     consumer site for the d≥2 ∧ L≥1 branch.
-      --   This blocker also gates CPT, OS reconstruction, and
-      --   Berry-Keating axioms (per s336 transferMatrix_postmortem).
+      --   This blocker also gates CPT and OS reconstruction axioms (per s336
+      --   transferMatrix_postmortem; the Berry-Keating entry it also named was
+      --   shown in s919 to be the Riemann Hypothesis, which it does not gate).
     "cubitt_perez_wolf_encoding",
     "cubitt_perez_wolf_encoding_computable",
     "cubitt_perez_wolf_encoding_halting",
@@ -436,27 +461,31 @@ def mathlibDebtItems : List String :=
       --   across Layers 1-15 (charter §2). Realistic horizon: years
       --   of community work; PhysProof commits to building it
       --   in-house regardless of Mathlib status (charter §0).
-    "berry_keating_operator_existence_axiom",
-      -- Berry-Keating 1999 / Hilbert-Polya conjecture. Existence of a
-      -- self-adjoint operator whose eigenvalues are the imaginary parts
-      -- of the nontrivial zeta zeros. Closes berryKeatingConjecture_unconditional.
-      -- Charter (s397, in-house) retirement plan (Riemann pillar headline):
-      --   This axiom is the operator existence half of the Hilbert-Polya
-      --   spectral approach to the Riemann Hypothesis. Retiring it would
-      --   not prove RH but would give a Lean witness for the Hilbert-
-      --   Polya program in concrete form.
-      --   * PhysProof/Targets/RiemannHypothesis.lean (EXTEND, +~400 LOC,
-      --     charter Layer 1 + Layer 15): builds the candidate Berry-
-      --     Keating xp operator on a regularised L²(ℝ⁺) domain and
-      --     proves self-adjointness via Stone (using the in-house
-      --     stones_theorem_bijection_nontrivial discharge from L1).
-      --     The eigenvalue↔zero correspondence remains conjectural;
-      --     the axiom asserts only operator EXISTENCE, not the
-      --     spectral identification. The conjectural identification
-      --     stays as a separate frontier-research item.
-      --   Depends on: stones_theorem_bijection_nontrivial_axiom (above)
-      --   for self-adjointness construction; a theorem since s913, so this
-      --   dependency is met.
+    -- MOVED s919: "berry_keating_operator_existence_axiom" left this list. s919 proved
+    -- (pure kernel) that its statement was equivalent to the Riemann Hypothesis, so it
+    -- was never infrastructure debt; it is restated and renamed `riemann_hypothesis_axiom`
+    -- and listed under frontierResearchItems below. The s397 entry, kept verbatim:
+    -- | "berry_keating_operator_existence_axiom",
+    -- | -- Berry-Keating 1999 / Hilbert-Polya conjecture. Existence of a
+    -- | -- self-adjoint operator whose eigenvalues are the imaginary parts
+    -- | -- of the nontrivial zeta zeros. Closes berryKeatingConjecture_unconditional.
+    -- | -- Charter (s397, in-house) retirement plan (Riemann pillar headline):
+    -- | --   This axiom is the operator existence half of the Hilbert-Polya
+    -- | --   spectral approach to the Riemann Hypothesis. Retiring it would
+    -- | --   not prove RH but would give a Lean witness for the Hilbert-
+    -- | --   Polya program in concrete form.
+    -- | --   * PhysProof/Targets/RiemannHypothesis.lean (EXTEND, +~400 LOC,
+    -- | --     charter Layer 1 + Layer 15): builds the candidate Berry-
+    -- | --     Keating xp operator on a regularised L²(ℝ⁺) domain and
+    -- | --     proves self-adjointness via Stone (using the in-house
+    -- | --     stones_theorem_bijection_nontrivial discharge from L1).
+    -- | --     The eigenvalue↔zero correspondence remains conjectural;
+    -- | --     the axiom asserts only operator EXISTENCE, not the
+    -- | --     spectral identification. The conjectural identification
+    -- | --     stays as a separate frontier-research item.
+    -- | --   Depends on: stones_theorem_bijection_nontrivial_axiom (above)
+    -- | --   for self-adjointness construction; a theorem since s913, so this
+    -- | --   dependency is met.
     -- stepFun_tendsto_ae_of_finite_borel_measure retired session 402:
     --   FALSE statement (s342 audit): for f = indicator of dyadic rationals,
     --   f(⌊t·2ⁿ⌋/2ⁿ) = 1 always but f(t) = 0 for Lebesgue-a.e. t. The averaged
@@ -680,6 +709,10 @@ def mathlibDebtItems : List String :=
       --   Consumed by `Foundations.InformationThermodynamics.MargolusLevitin`
       --   to discharge the structural ML inequality powering the Lloyd
       --   ultimate-laptop ceiling.
+      -- s919: the threshold `piHbarHalfJouleSeconds` was rounded UP (1.6566e-34 >
+      --   h/4 = 1.6565175375e-34 J·s), so under the predicate's documented reading the
+      --   axiom failed at the saturating two-level gate (ML 1998 §2.1). It is now exactly
+      --   h/4; guards `InformationThermodynamics.piHbarHalfJouleSeconds_{eq,le}_planck_div_four`.
     -- RETIRED s476: `courant_fischer_intermediate_k_axiom` was the L2
     -- Mathlib-debt axiom for the intermediate-k Courant-Fischer min-max.
     -- Closed sorry-free in `PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean`
@@ -753,22 +786,38 @@ def mathlibDebtItems : List String :=
     -- axioms whose own docstrings
     -- declare them Mathlib debt but which were missing from this ledger
     -- (s646 source audit, consistency finding).
-    "transferMatrix_contraction_axiom",
-      -- Session 239 (docstring-declared Mathlib debt; ledgered s647).
-      -- L² contraction of the Wilson transfer matrix: the integral
-      -- operator with kernel exp(−β·S_temporal) on L²(G^{3N³}, μ_Haar)
-      -- satisfies ‖Tψ‖ ≤ ‖ψ‖. Reed-Simon Vol. I Prop. VI.1;
-      -- Osterwalder-Seiler 1978 §3. `private axiom` in
-      -- PhysProof/Targets/MassGapFromLattice.lean (~line 1046).
-      -- Charter (in-house) retirement plan:
-      --   * PhysProof/Analysis/Measure/IntegralOperatorContraction.lean
-      --     (NEW, ~150 LOC, charter Layer 3): Schur-test / L²
-      --     integral-operator norm bound for kernels bounded by 1
-      --     against a probability measure, plus the compact-group
-      --     Haar-probability instance. The ~120-line consumer-side
-      --     proof in MassGapFromLattice.lean then closes via
-      --     Cauchy-Schwarz on the product measure (consumer: charter
-      --     Layer 10 lattice gauge theory).
+    -- RETIRED s919: `transferMatrix_contraction_axiom` (session 239, ledgered s647) — the
+    -- L² contraction ‖Tψ‖ ≤ ‖ψ‖ of the Wilson transfer matrix — is a THEOREM since s919,
+    -- same name and same statement text (name-preserving retirement,
+    -- docs/AXIOM-DISCHARGE-PROTOCOL.md), in PhysProof/Targets/MassGapFromLattice.lean.
+    -- The s919 axiom sweep proved the statement EQUIVALENT to `Measure.haar univ = 1`
+    -- over the measures the file then used (Mathlib's `Measure.haar` is
+    -- `haarMeasure (Classical.arbitrary _)`): a claim about Classical.choice, neither
+    -- provable nor refutable (META/s919-scope/axiom-sweep/lattice-transfer/). Owner-approved
+    -- repair: the timeslice measures are products of `normalizedHaar G` = `haarMeasure ⊤`
+    -- (total mass 1, kernel-checked), so `transferMatrix` / `TimesliceHilbert` now refer to
+    -- the normalized measure. The proof (~45 lines) needed neither the planned
+    -- IntegralOperatorContraction.lean Schur-test brick nor Cauchy-Schwarz: kernel ≤ 1
+    -- (S ≥ 0 under trace ≤ n, including n = 0), pointwise ‖Tψ(U)‖ ≤ ‖ψ‖₁ ≤ ‖ψ‖₂ on the
+    -- probability space, then the L∞ → L² bound. Pinned from the root by
+    -- assert_axiom_retired + assert_pure_kernel (PhysProof.lean). The s647 entry, kept
+    -- verbatim as the record:
+    -- | "transferMatrix_contraction_axiom",
+    -- | -- Session 239 (docstring-declared Mathlib debt; ledgered s647).
+    -- | -- L² contraction of the Wilson transfer matrix: the integral
+    -- | -- operator with kernel exp(−β·S_temporal) on L²(G^{3N³}, μ_Haar)
+    -- | -- satisfies ‖Tψ‖ ≤ ‖ψ‖. Reed-Simon Vol. I Prop. VI.1;
+    -- | -- Osterwalder-Seiler 1978 §3. `private axiom` in
+    -- | -- PhysProof/Targets/MassGapFromLattice.lean (~line 1046).
+    -- | -- Charter (in-house) retirement plan:
+    -- | --   * PhysProof/Analysis/Measure/IntegralOperatorContraction.lean
+    -- | --     (NEW, ~150 LOC, charter Layer 3): Schur-test / L²
+    -- | --     integral-operator norm bound for kernels bounded by 1
+    -- | --     against a probability measure, plus the compact-group
+    -- | --     Haar-probability instance. The ~120-line consumer-side
+    -- | --     proof in MassGapFromLattice.lean then closes via
+    -- | --     Cauchy-Schwarz on the product measure (consumer: charter
+    -- | --     Layer 10 lattice gauge theory).
     "finite_lattice_gap_decidable_axiom",
       -- Session 239 (docstring-declared Mathlib debt; ledgered s647).
       -- Decidability of the FINITE-volume spectral gap: for fixed
@@ -870,7 +919,8 @@ def mathlibDebtItems : List String :=
       -- Energy-momentum operators P_μ (second-quantized translation
       -- generators), their self-adjointness (Stone on the translation
       -- subgroup), the spectral measure of the free Hamiltonian P_0
-      -- with spectrum {0} ∪ [m, ∞) (Reed-Simon Vol. II Prop X.45),
+      -- with spectrum {0} ∪ [m, ∞) (Reed-Simon Vol. II Prop X.45; {0} ∪ [2πm, ∞)
+      -- in this library's 2π-normalised Fourier convention, s919),
       -- the joint spectral measure of the commuting family (Reed-Simon
       -- Vol. I Thm VIII.6), and the W3 spectral condition (joint
       -- support ⊆ forward light cone V₊, Streater-Wightman Axiom W3).
@@ -896,7 +946,8 @@ def mathlibDebtItems : List String :=
       --     charter Layer 8): dΓ generators of the translation
       --     subgroup; P_0 spectrum from the one-particle dispersion
       --     ω(p) = √(p² + m²) ≥ m — this is where the mass gap m of
-      --     the free theory is actually located.
+      --     the free theory is actually located (generator 2πω(p) ≥ 2πm
+      --     under Mathlib's 2π-normalised kernel, s919).
       -- Session 904 (prop-2026-09-09-002, option (a)): the two Session-239
       -- fieldMap linearity entries are GONE from this ledger.
       --   * `freeScalarField_fieldMap_map_add_axiom` — additivity of the
@@ -942,13 +993,23 @@ def mathlibDebtItems : List String :=
       -- WightmanTheory.covariance field (pre-s799 the axiom's ∃ x' was
       -- never related to x). Debt grew by exactly the pin the W6
       -- citation always claimed.
+      -- s919 (sign repair): under the pre-s919 forward-transform convention of
+      -- `massShellRestrictionFn` (𝓕 on the forward shell) this axiom, with
+      -- vacuum_invariant + translations_generated + jointSpectralMeasure +
+      -- spectralCondition, derived False: kernel record
+      -- `FreeScalarSignDefect.pre_s919_free_scalar_axioms_inconsistent`
+      -- (ScalarFieldSignDefect.lean, frozen hypothesis form). The def now uses
+      -- 𝓕⁻. This axiom's TEXT is unchanged; its elaborated statement (through
+      -- `segalFieldFn`) changed. A paper-level model of the repaired family exists
+      -- (below), so the entry stays build-queue work, not a refuted member.
       -- Charter (in-house) retirement plan:
       --   * PhysProof/Physics/QFT/FreeField/SecondQuantization.lean
       --     (same NEW file, +~200 LOC, charter Layer 9): Γ(U) a(f) Γ(U)⁻¹
       --     = a(Uf) intertwining for creation/annihilation, then Segal
       --     field covariance by (anti)linearity; needs the one-particle
-      --     rep acting on smeared solutions f̃ = restriction of f̂ to H_m
-      --     (WignerRep.lean above supplies the one-particle action).
+      --     rep acting on smeared solutions f̃ = 𝓕⁻f restricted to H_m
+      --     (WignerRep.lean above supplies the one-particle action
+      --     (u(a,A)h)(p) = e^{+2πi⟨a,ι(p)⟩} h(φ_Λ(p)), ι(φ_Λ p) = Λᵀι(p); s919).
     "freeScalarField_translations_generated_axiom",
       -- s799 (2026-08-06 audit P0 §3). Stone tie for the free scalar
       -- field: the translation subgroup t ↦ U(t·e_μ, 1) of the Fock
@@ -991,55 +1052,10 @@ def mathlibDebtItems : List String :=
       --   * Consumer-side closure in ScalarField.lean (+~150 LOC,
       --     charter Layer 9): CCR for Segal fields reduces the
       --     commutator to Im⟨f̃, g̃⟩ = Δ_m(f, g).
-    "bosonGramPerm_cons_laplace",
-      -- Session 235 (docstring-declared Mathlib debt; ledgered s711).
-      -- Laplace expansion of the matrix PERMANENT (unsigned det
-      -- analog) along the first row, stated for the bosonic Gram
-      -- permanent: bosonGramPerm h (Fin.cons f g) k
-      -- = ∑_j ⟨f, k j⟩ · bosonGramPerm h g (k ∘ j.succAbove).
-      -- Partitions Perm (Fin (n+1)) by the image of 0. Supplies ONLY
-      -- the combinatorial identity — sesquilinearity, the Sym-quotient
-      -- reduction, and the operator-level adjointness a/a† all come
-      -- from proved lemmas. Marcus-Minc *Permanents* §II.2;
-      -- Bapat-Raghavan Ch. 7. `private axiom` in
-      -- PhysProof/Physics/QFT/FreeField/FockSpace.lean (~line 764).
-      -- Charter (in-house) retirement plan:
-      --   * PhysProof/Mathlib/Permanent.lean (NEW, ~300 LOC, charter
-      --     Layer 8 support): in-house `Matrix.permanent` over a
-      --     commutative ring with the `succAbove`-row Laplace
-      --     expansion, proved by re-indexing Perm (Fin (n+1)) ≃
-      --     Fin (n+1) × Perm (Fin n) (`Equiv.Perm.decomposeFin`,
-      --     already in Mathlib) — the same bijection Mathlib's
-      --     `Matrix.det_succ_row_zero` uses, minus the sign.
-      --     Discharge specializes to the Gram-matrix entries.
-    "fermionDualMapExt_add",
-    "fermionDualMapExt_smul",
-      -- Session 235 arc (docstring-declared axiomatization; ledgered
-      -- s711). Additivity and conjugate-scalar homogeneity of the
-      -- conjugate-linear exterior-power dual lift fermionDualMapExt :
-      -- from the n-th exterior power ⋀^n h to ⋀^n (Dual ℂ h) over ℂ —
-      -- two of the three characterizing
-      -- properties (with the generator action fermionDualMapExt_ιMulti)
-      -- of the Riesz duality realizing the Slater-determinant inner
-      -- product on the fermionic n-particle sector. Axiomatized because
-      -- no semilinear universal property for AlternatingMap /
-      -- exteriorPower exists in-tree; downstream proofs
-      -- (conj_inner_symm, re_inner_nonneg, definite of
-      -- fermionSectorCore) consume only the three properties.
-      -- Reed-Simon Vol. II §X.7 Prop X.26. `private axiom`s in
-      -- PhysProof/Physics/QFT/FreeField/FockSpace.lean (~lines
-      -- 1692-1698).
-      -- Charter (in-house) retirement plan:
-      --   * PhysProof/Mathlib/AntiExteriorDual.lean (NEW, ~700 LOC,
-      --     charter Layer 8): explicit construction of the dual lift
-      --     through symmetric-group averaging (alternation) on
-      --     PiTensorProduct, mirroring the bosonic
-      --     conjGramOnPiTensor_left machinery already proved in
-      --     FockSpace.lean (~260 LOC for the symmetric case); the
-      --     alternating case adds the sign character. Replaces all
-      --     three fermionDualMapExt* axioms (data + ιMulti + add +
-      --     smul) with a def and three lemmas.
     "baez_huerta_commutative_axiom",
+      -- s919: satisfied by the trivial pair of inclusions (both := 1), because
+      -- inclSU5_Spin10 and inclPS_Spin10 are bare homs (degenerateStatementItems); it
+      -- carries Baez-Huerta content once those two are restated as embeddings.
       -- Session 239 (docstring-declared Mathlib debt; ledgered s711).
       -- The Baez-Huerta commutative diagram for GUT embeddings: the
       -- two paths SM → SU(5) → Spin(10) and SM → PatiSalam → Spin(10)
@@ -1117,9 +1133,25 @@ def mathlibDebtItems : List String :=
     "cameron_martin_withDensity_axiom",
       -- Charter Layer 3 (measure theory on infinite-dimensional spaces).
       -- Cameron-Martin quasi-invariance for Gaussian measures. ~800 LOC.
-    "gaugeElement_inv_continuous_axiom",
-      -- Charter Layer 7 (principal bundles). Continuity of inversion in the
-      -- gauge group. ~200-350 LOC.
+      -- RESTATED s919: `[SecondCountableTopology H]` added (axiom and both
+      -- theorems). The unrestricted statement implies that no type carries a
+      -- diffuse probability measure on all of its subsets (no real-valued-
+      -- measurable cardinal; pure-kernel hypothesis form `cm_statement_forbids_rvm`,
+      -- META/s919-scope/repair/cameron-martin/CameronMartinNonseparable.lean),
+      -- so ZFC does not prove it if measurable cardinals are consistent. The
+      -- separable statement is the textbook one; retirement price unchanged
+      -- (route: bivariate law of (<k,.>, <xi,.>) from the charFunction field,
+      -- tilted char function, `Measure.ext_of_charFun`).
+    -- "gaugeElement_inv_continuous_axiom" — entry REMOVED s919: the private
+    -- axiom (GaugeTransformation.lean, session 239; kernel-REFUTED s919 by
+    -- `gaugeElement_inv_continuous_hypothesis_yields_false`) was DELETED once
+    -- `PrincipalBundle` gained the field `division_continuous` (Husemoller's
+    -- continuous translation function, Fibre Bundles Ch. 4 §2). Its conclusion
+    -- is now the pure-kernel theorem
+    -- `GaugeTransformation.continuous_gaugeElement_inv_smul`. The estimate
+    -- (~200-350 LOC) was close: the repair is ~330 net added lines across four
+    -- files, most of it the frozen-record refutation.
+    -- `.refuted-axioms.json` carries it under `retired`.
     "son_simple_axiom",
     "psu_simple_axiom",
       -- Charter Layer 6 (compact simple Lie groups). Simplicity of so(n) and
@@ -1155,9 +1187,12 @@ def mathlibDebtItems : List String :=
       -- unreduced tridiagonal matrices (~600-900 LOC) plus the bisection
       -- invariant (~150-250 LOC), tracked as open sorrys in
       -- FiniteDimSpectral.lean rather than as axioms.
-    "relu_discriminatory_axiom",
-      -- Foundations/ComputableAnalysis/CybenkoLemma1.lean. ReLU is
-      -- discriminatory in Cybenko's sense. ~150 LOC.
+    -- REMOVED 2026-10-06 (s919): "relu_discriminatory_axiom". The build is
+    -- DONE: the axiom is now a theorem of the same name and statement in
+    -- Foundations/ComputableAnalysis/CybenkoLemma1.lean, pure kernel. The
+    -- route is half-space indicators by dominated convergence, then
+    -- Measure.ext_of_charFunDual, then mutual singularity. Priced ~150 LOC
+    -- here; the landed proof is about 220 lines with docstrings.
     "uniq_through_adapter",
       -- Foundations/Metatheory/Lean4LeanAdapter.lean. Rides with the
       -- Lean4Lean port that also retires the five IsDefEq axioms
@@ -1209,7 +1244,12 @@ Extended) with reason "Listed in PhysProof.Axioms.frontierResearchItems
 Retirement criterion: only when the underlying physics result is
 formalized at the level of a published proof in the research literature
 AND a Lean encoding becomes feasible. For most items in this list, this
-is years out. -/
+is years out.
+
+One entry is mathematics rather than physics: `riemann_hypothesis_axiom`
+(s919), an open conjecture stated verbatim as Mathlib's `RiemannHypothesis`.
+It sits here, not in `mathlibDebtItems`, because no Mathlib lemma or in-house
+construction retires it; only a proof of RH does. -/
 def frontierResearchItems : List String :=
   [ -- Pregeometry / Spinfoam vertex amplitudes
     "BarrettCraneAmplitudeHolds.placeholder",
@@ -1444,11 +1484,27 @@ def frontierResearchItems : List String :=
       -- bits in the observable universe ~ 10^120 from holographic +
       -- Bekenstein bounds. arXiv:quant-ph/0110141.
     -- Constructor theory (Deutsch-Marletto)
-    "ConstructorRetainsAbility.placeholder"
+    "ConstructorRetainsAbility.placeholder",
       -- Deutsch-Marletto constructor theory: a constructor retains
       -- its ability to perform a task after performing it. Deutsch
       -- 2013 "Constructor theory." arXiv:1210.7439. Treated as a
       -- research-direction principle.
+    -- Number theory (an open mathematical conjecture, not physics)
+    "riemann_hypothesis_axiom",
+      -- RENAMED + RESTATED s919 (was "berry_keating_operator_existence_axiom", s250-s918).
+      -- Statement: Mathlib's `RiemannHypothesis`, verbatim (Targets/RiemannHypothesis.lean).
+      -- s919 proved, pure kernel, that the old statement `BerryKeatingOperatorExistenceProperty`
+      -- is equivalent to RH (`berryKeatingOperatorExistenceProperty_iff_riemannHypothesis`):
+      -- its operator half is the axiom-free diagonal witness
+      -- `berryKeatingOperator_exists_diagonal`, and its critical-line half never mentions the
+      -- operator. So the old entry never tracked operator existence; it tracked RH. The old
+      -- name survives as a deprecated theorem (same statement) proved from this axiom.
+      -- Carriers: berryKeatingOperatorExistenceProperty and the deprecated alias.
+      -- berryKeatingConjecture_unconditional is pure kernel since s919.
+      -- Retirement plan: a proof of the Riemann Hypothesis. The s397 plan (build the
+      -- Berry-Keating xp operator on L²(ℝ⁺), self-adjoint via Stone) would supply only the
+      -- operator half, which was already free, and so retires nothing.
+      -- Open mathematical conjecture (Clay Millennium Prize), not infrastructure debt.
   ]
 
 /-- Number of outstanding frontier-research items. -/
@@ -1760,10 +1816,22 @@ theorem stepFun_tendsto_continuous_of_finite_borel_measure
     not yet formalizable (`DIRECTIVES.md`: replace a `True` placeholder with an
     opaque Prop plus a named axiom, so `#print axioms` surfaces the debt).
 
-    **It is conservative.** An uninterpreted `ℝ → ℝ → Prop` adds no strength:
-    any model can read it as `fun _ _ => True` or `fun _ _ => False`. It cannot
-    introduce an inconsistency, which is precisely what the field it guards
-    did. -/
+    **What it adds, alone and jointly (corrected s919).** On its own an
+    uninterpreted `ℝ → ℝ → Prop` adds no strength: every predicate is a model of
+    it. It does not stand alone, though. Jointly with
+    `margolus_levitin_action_lower_bound_axiom`, a reading is a model exactly
+    when it accepts no pair of positive reals with `E · τ < piHbarHalfJouleSeconds`.
+    So `fun _ _ => True` is NOT a joint model: it reinstates the pre-s801
+    bare-positivity statement, which `margolus_levitin_bare_positivity_yields_false`
+    refutes. (Until s919 this docstring said any model could read the predicate
+    as `True`; that holds for the predicate alone, not for the pair.) Joint
+    models exist — the threshold reading
+    `fun E τ => piHbarHalfJouleSeconds ≤ E * τ` and the `fun _ _ => False`
+    reading — so the pair introduces no inconsistency, which is precisely what
+    the unguarded field did. The intended reading (pairs that come from actual
+    orthogonalizing evolutions) can be a joint model only if the constant does
+    not exceed `π ℏ / 2`, because the bound is attained; that is why
+    `piHbarHalfJouleSeconds` is exactly `h / 4` since s919. -/
 axiom ArisesFromOrthogonalizingEvolution : ℝ → ℝ → Prop
 
 /-- **Orthogonalizing-evolution witness.** A pair `(E, τ)` capturing
@@ -1782,7 +1850,8 @@ axiom ArisesFromOrthogonalizingEvolution : ℝ → ℝ → Prop
     pair of positive reals inhabited the structure, and
     `margolus_levitin_action_lower_bound_axiom` — which quantifies over
     inhabitants — asserted `E·τ ≥ π·ℏ/2` for all of them. Taking
-    `E = τ = 10⁻²⁰` gives `10⁻⁴⁰ ≥ 1.6566 × 10⁻³⁴`, refuted by `norm_num`:
+    `E = τ = 10⁻²⁰` gives `10⁻⁴⁰ ≥ 1.6566 × 10⁻³⁴` (the constant's value until s919),
+    refuted by `norm_num`:
     the axiom was FALSE, and `False` was derivable in the live environment.
     Kernel-checked at the time of repair; the record is
     `margolus_levitin_bare_positivity_yields_false` below, which is stated in
@@ -1828,13 +1897,32 @@ structure OrthogonalizingEvolution where
       the ML axiom is false; see the structure docstring. -/
   arises : ArisesFromOrthogonalizingEvolution meanEnergyJoules durationSeconds
 
-/-- **π·ℏ/2 in joule-seconds (rational truncation).** The
-    Margolus-Levitin minimum-action constant: `π · ℏ / 2 ≈
-    1.6566 × 10⁻³⁴ J·s`, with `ℏ = 1.0545 × 10⁻³⁴ J·s` and
-    `π/2 ≈ 1.5708`. Stored as a rational coefficient `16566/10000`
-    times `10⁻³⁴` to permit `norm_num` reasoning. The constant is the
-    threshold that no orthogonalizing evolution can cross from below. -/
-noncomputable def piHbarHalfJouleSeconds : ℝ := (16566 / 10000) * (10 : ℝ) ^ (-34 : ℤ)
+/-- **π·ℏ/2 in joule-seconds — exactly `h / 4` (repaired s919).** The
+    Margolus-Levitin minimum-action constant. Since `ℏ = h / (2π)`,
+    `π · ℏ / 2 = h / 4` identically, and the 2019 SI redefinition fixes
+    `h = 6.62607015 × 10⁻³⁴ J·s` exactly, so
+    `π · ℏ / 2 = 1.6565175375 × 10⁻³⁴ J·s` with no rounding at all. Stored as
+    the rational coefficient `16565175375 / 10¹⁰` times `10⁻³⁴` to permit
+    `norm_num` reasoning. `piHbarHalfJouleSeconds_eq_planck_div_four` in
+    `Foundations/InformationThermodynamics/MargolusLevitin.lean` checks the
+    coefficient against `h / 4`. The constant is the threshold that no
+    orthogonalizing evolution can cross from below.
+
+    **⚠ REPAIRED s919: the constant used to be rounded UP.** Until session 919
+    this was `16566 / 10000 × 10⁻³⁴ = 1.6566 × 10⁻³⁴` J·s, documented as a
+    truncation from `ℏ = 1.0545 × 10⁻³⁴ J·s` and `π/2 ≈ 1.5708` (those inputs
+    give `1.6564…`, not `1.6566`). It exceeded the true floor `h / 4` by
+    `8.24625 × 10⁻³⁹` J·s. The bound is attained (the two-level gate of
+    Margolus–Levitin 1998 §2.1 has `⟨E⟩ · τ = π ℏ / 2` exactly), so under the
+    documented reading of `ArisesFromOrthogonalizingEvolution` the axiom below
+    was false at every saturating evolution; the s919 axiom sweep
+    kernel-checked that against the old value. It was not a Lean
+    inconsistency, since the predicate is opaque, but it was an axiom that
+    could never be retired once the predicate got its real definition.
+    `piHbarHalfJouleSeconds_le_planck_div_four` (same module) guards against
+    rounding it up again. -/
+noncomputable def piHbarHalfJouleSeconds : ℝ :=
+  (16565175375 / 10000000000) * (10 : ℝ) ^ (-34 : ℤ)
 
 /-- **Margolus-Levitin orthogonalization-time bound (axiom form).**
     For any unitary quantum evolution between a normalized state and
@@ -1856,7 +1944,15 @@ noncomputable def piHbarHalfJouleSeconds : ℝ := (16566 / 10000) * (10 : ℝ) ^
     operators on infinite-dimensional spaces); (ii) Cauchy-Schwarz
     applied to `d/dt ⟨ψ(0)|ψ(t)⟩`; (iii) the trigonometric estimate
     `|⟨ψ(0)|ψ(t)⟩| ≥ cos(πEt/(2ℏ))` valid up to `t = πℏ/(2E)`.
-    Estimated 50–80 lines once the Mathlib infrastructure lands. -/
+    Estimated 50–80 lines once the Mathlib infrastructure lands.
+
+    **Tight, not over-rounded (s919).** `piHbarHalfJouleSeconds` is exactly
+    `h / 4 = π ℏ / 2`
+    (`InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four`), so
+    the saturating two-level gate of Margolus–Levitin 1998 §2.1 meets this bound
+    with equality. While the constant was rounded up to `1.6566 × 10⁻³⁴` that
+    gate violated it. The statement text is unchanged; its threshold is now
+    lower by `8.24625 × 10⁻³⁹` J·s (relative `≈ 5 × 10⁻⁵`). -/
 axiom margolus_levitin_action_lower_bound_axiom (e : OrthogonalizingEvolution) :
     e.meanEnergyJoules * e.durationSeconds ≥ piHbarHalfJouleSeconds
 
@@ -1866,7 +1962,7 @@ Until session 801, `OrthogonalizingEvolution` carried only two reals and their
 positivity, so `margolus_levitin_action_lower_bound_axiom` said exactly what
 this theorem's hypothesis says — and this theorem shows that sentence entails
 `False`. The witness is not delicate: `E = τ = 10⁻²⁰` J·s gives
-`10⁻⁴⁰ ≥ 1.6566 × 10⁻³⁴`, which `norm_num` refutes. Any pair whose product
+`10⁻⁴⁰ ≥ 1.6565175375 × 10⁻³⁴`, which `norm_num` refutes. Any pair whose product
 falls below the constant does the same, which is every pair small enough — a
 nanojoule for a nanosecond is already 15 orders of magnitude under.
 

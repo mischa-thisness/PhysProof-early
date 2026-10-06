@@ -1,0 +1,90 @@
+--- a/PhysProof/Physics/QFT/FreeField/FockSpace.lean
++++ b/PhysProof/Physics/QFT/FreeField/FockSpace.lean
+@@ -1726,32 +1726,69 @@
+     s802 all failed at exactly this kind of clause, and finding them made
+     "audit the heaviest, expect falsity" tempting. This one is fine. -/
+ 
+-/-- The conjugate-linear exterior-power dual lift. Axiomatized because Mathlib v4.30
+-    has no semilinear universal property for `AlternatingMap` / `exteriorPower`.
+-    Characterized by three axioms: action on generators
+-    (`fermionDualMapExt_ιMulti`), additivity (`fermionDualMapExt_add`), and
+-    conjugate-scalar homogeneity (`fermionDualMapExt_smul`). -/
+-private axiom fermionDualMapExt (h : Type u) [NormedAddCommGroup h]
++/-- `W` with complex scalars acting through complex conjugation (the conjugate
++    module `W̄`, via `Module.compHom W (starRingEnd ℂ)`). A conjugate-linear map into
++    `W` is exactly a ℂ-linear map into `FermionConjTarget W`. -/
++private def FermionConjTarget (W : Type*) : Type _ := W
++
++private instance (W : Type*) [AddCommGroup W] : AddCommGroup (FermionConjTarget W) :=
++  inferInstanceAs (AddCommGroup W)
++
++private noncomputable instance (W : Type*) [AddCommGroup W] [Module ℂ W] :
++    Module ℂ (FermionConjTarget W) :=
++  (Module.compHom W (starRingEnd ℂ) : Module ℂ W)
++
++/-- The alternating map `g ↦ ιMulti (innerₛₗ ℂ ∘ g)`, which is ℂ-multilinear INTO the
++    conjugate module: `innerₛₗ` pulls `c` out as `conj c`, which is the twisted action. -/
++private noncomputable def fermionDualAlt (h : Type u) [NormedAddCommGroup h]
++    [InnerProductSpace ℂ h] (n : ℕ) :
++    h [⋀^Fin n]→ₗ[ℂ] FermionConjTarget (⋀[ℂ]^n (Module.Dual ℂ h)) where
++  toFun g := (exteriorPower.ιMulti ℂ n (fun i => innerₛₗ ℂ (g i)) : ⋀[ℂ]^n (Module.Dual ℂ h))
++  map_update_add' g i x y := by
++    have e : ∀ v : h, (fun k => innerₛₗ ℂ (Function.update g i v k)) =
++        Function.update (fun k => innerₛₗ ℂ (g k)) i (innerₛₗ ℂ v) :=
++      fun v => funext fun k => Function.apply_update (fun _ => innerₛₗ ℂ) g i v k
++    simp only [e, map_add]
++    exact (exteriorPower.ιMulti ℂ n).map_update_add _ i _ _
++  map_update_smul' g i c x := by
++    have e : ∀ v : h, (fun k => innerₛₗ ℂ (Function.update g i v k)) =
++        Function.update (fun k => innerₛₗ ℂ (g k)) i (innerₛₗ ℂ v) :=
++      fun v => funext fun k => Function.apply_update (fun _ => innerₛₗ ℂ) g i v k
++    simp only [e, LinearMap.map_smulₛₗ]
++    exact (exteriorPower.ιMulti ℂ n).map_update_smul _ i _ _
++  map_eq_zero_of_eq' g i j hij hne :=
++    (exteriorPower.ιMulti ℂ n).map_eq_zero_of_eq _ (by simp only [hij]) hne
++
++/-- The conjugate-linear exterior-power dual lift, CONSTRUCTED (s919 sweep): the
++    ordinary linear universal property `exteriorPower.alternatingMapLinearEquiv`
++    applied to `fermionDualAlt`, read back through the conjugate module. -/
++private noncomputable def fermionDualMapExt (h : Type u) [NormedAddCommGroup h]
+     [InnerProductSpace ℂ h] {n : ℕ} :
+-    ⋀[ℂ]^n h → ⋀[ℂ]^n (Module.Dual ℂ h)
++    ⋀[ℂ]^n h → ⋀[ℂ]^n (Module.Dual ℂ h) :=
++  fun x => (exteriorPower.alternatingMapLinearEquiv (fermionDualAlt h n) x :
++    FermionConjTarget (⋀[ℂ]^n (Module.Dual ℂ h)))
+ 
+-/-- Characterizing axiom: on generators `ιMulti g`, the map
+-    `fermionDualMapExt` sends `g` pointwise through `innerₛₗ ℂ`. -/
+-private axiom fermionDualMapExt_ιMulti (h : Type u) [NormedAddCommGroup h]
++/-- On generators `ιMulti g`, `fermionDualMapExt` sends `g` pointwise through `innerₛₗ ℂ`. -/
++private theorem fermionDualMapExt_ιMulti (h : Type u) [NormedAddCommGroup h]
+     [InnerProductSpace ℂ h] {n : ℕ} (g : Fin n → h) :
+     fermionDualMapExt h (exteriorPower.ιMulti ℂ n g) =
+-    exteriorPower.ιMulti ℂ n (fun i => innerₛₗ ℂ (g i))
++    exteriorPower.ιMulti ℂ n (fun i => innerₛₗ ℂ (g i)) := by
++  simp only [fermionDualMapExt, exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
++  rfl
+ 
+-/-- Characterizing axiom: `fermionDualMapExt` is additive. -/
+-private axiom fermionDualMapExt_add (h : Type u) [NormedAddCommGroup h]
++/-- `fermionDualMapExt` is additive. -/
++private theorem fermionDualMapExt_add (h : Type u) [NormedAddCommGroup h]
+     [InnerProductSpace ℂ h] {n : ℕ} (x y : ⋀[ℂ]^n h) :
+-    fermionDualMapExt h (x + y) = fermionDualMapExt h x + fermionDualMapExt h y
++    fermionDualMapExt h (x + y) = fermionDualMapExt h x + fermionDualMapExt h y := by
++  simp only [fermionDualMapExt, map_add]
++  rfl
+ 
+-/-- Characterizing axiom: `fermionDualMapExt` is conjugate-linear
+-    (scalar pulls out with complex conjugation). -/
+-private axiom fermionDualMapExt_smul (h : Type u) [NormedAddCommGroup h]
++/-- `fermionDualMapExt` is conjugate-linear (scalar pulls out with complex conjugation). -/
++private theorem fermionDualMapExt_smul (h : Type u) [NormedAddCommGroup h]
+     [InnerProductSpace ℂ h] {n : ℕ} (c : ℂ) (x : ⋀[ℂ]^n h) :
+-    fermionDualMapExt h (c • x) = (starRingEnd ℂ c) • fermionDualMapExt h x
++    fermionDualMapExt h (c • x) = (starRingEnd ℂ c) • fermionDualMapExt h x := by
++  simp only [fermionDualMapExt, map_smul]
++  rfl
+ 
+ /-- The inner product on `⋀[ℂ]^n h`, defined as:
+     `fermionExteriorInner x y = conj(pairingDual ℂ h n (fermionDualMapExt y) x)`.

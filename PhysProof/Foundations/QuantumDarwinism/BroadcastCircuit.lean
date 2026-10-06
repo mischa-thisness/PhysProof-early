@@ -70,8 +70,8 @@ the computed state, and the stretch theorem ghz_reduced_environment computes
 the complementary marginal: the environment side decoheres to the classical
 record mixture (|00⟩⟨00| + |11⟩⟨11|)/2, built honestly as a DensityOperator
 with its own hermiticity, positivity, and unit-trace proofs. Every theorem
-in the file is kernel-pure: the chain routes entirely around the
-axiom-discharged strong subadditivity.
+in the file is kernel-pure: the chain routes entirely around strong
+subadditivity (axiom-discharged until session 919; now pure kernel).
 -/
 
 /- PLAIN
@@ -458,11 +458,12 @@ end PhysProof
 
 -- ============================================================
 -- Pure-kernel guards.
--- The broadcast-circuit chain never touches the axiom-discharged
--- `strongSubadditivity`: the marginals are computed directly from the
--- partial-trace definitions, so every theorem here rests on nothing but
--- propext, Classical.choice and Quot.sound. These guards make that a
--- build invariant (cf. the ObjectivityBound guards, session 841).
+-- The broadcast-circuit chain never touches `strongSubadditivity`
+-- (axiom-discharged until session 919; now pure kernel): the marginals
+-- are computed directly from the partial-trace definitions, so every
+-- theorem here rests on nothing but propext, Classical.choice and
+-- Quot.sound. These guards make that a build invariant (cf. the
+-- ObjectivityBound guards, session 841).
 namespace PhysProof.QuantumDarwinism
 assert_pure_kernel ghz_reduced_system
 assert_pure_kernel ghz_system_entropy_from_circuit

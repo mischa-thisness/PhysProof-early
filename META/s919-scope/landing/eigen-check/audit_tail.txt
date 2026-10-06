@@ -1,0 +1,44 @@
+
+-- ===== eigen-check independent audit (appended; VARIANT) =====
+open Lean Meta Elab Command in
+#eval show CommandElabM Unit from do
+  let env ← getEnv
+  let nm := `PhysProof.hermitian_eigenvalues₀_continuous
+  let some ci := env.find? nm | throwError "missing"
+  let kind := match ci with
+    | .axiomInfo _ => "axiom" | .thmInfo _ => "theorem" | .defnInfo _ => "def"
+    | .opaqueInfo _ => "opaque" | _ => "other"
+  IO.FS.writeFile "META/s919-scope/landing/eigen-check/type-VARIANT.repr" (reprStr ci.type)
+  let valSorry := match ci.value? with | some v => toString v.hasSorry | none => "noValue"
+  logInfo m!"TARGET KIND={kind} LPARAMS={ci.levelParams} TYPEHASH={ci.type.hash} \
+    TYPESORRY={ci.type.hasSorry} VALUESORRY={valSorry} \
+    ISUNSAFE={ci.isUnsafe}"
+  -- table of every local declaration: name, kind, type hash
+  let mut rows : Array String := #[]
+  for (n, c) in env.constants.map₂.toList do
+    let k := match c with
+      | .axiomInfo _ => "axiom" | .thmInfo _ => "theorem" | .defnInfo _ => "def"
+      | .opaqueInfo _ => "opaque" | .inductInfo _ => "induct" | .ctorInfo _ => "ctor"
+      | .recInfo _ => "rec" | .quotInfo _ => "quot"
+    rows := rows.push s!"{n}\t{k}\t{c.type.hash}"
+  let sorted := rows.qsort (· < ·)
+  IO.FS.writeFile "META/s919-scope/landing/eigen-check/decls-VARIANT.tsv"
+    (String.intercalate "\n" sorted.toList ++ "\n")
+  -- closures of every local declaration
+  let mut crow : Array String := #[]
+  for (n, _) in env.constants.map₂.toList do
+    let axs ← collectAxioms n
+    crow := crow.push s!"{n}\t{(axs.toList.map toString).toArray.qsort (· < ·) |>.toList}"
+  IO.FS.writeFile "META/s919-scope/landing/eigen-check/closures-VARIANT.tsv"
+    (String.intercalate "\n" (crow.qsort (· < ·)).toList ++ "\n")
+
+set_option pp.all true in
+#check @PhysProof.hermitian_eigenvalues₀_continuous
+#print axioms PhysProof.hermitian_eigenvalues₀_continuous
+#print axioms PhysProof.continuous_gapExtendedScalar
+#print axioms PhysProof.continuous_gapExtended
+#print axioms PhysProof.spectralGapMatrix_continuous_unconditional
+#print axioms PhysProof.continuous_gapExtendedScalar_unconditional
+#print axioms PhysProof.continuous_gapExtended_unconditional
+#print axioms PhysProof.neural_extends_bf_gap_detection_unconditional
+#print axioms PhysProof.universal_approximation_certified_unconditional

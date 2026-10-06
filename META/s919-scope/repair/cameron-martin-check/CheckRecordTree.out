@@ -1,0 +1,89 @@
+META/s919-scope/repair/cameron-martin-check/CheckRecordTree.lean:138:0: warning: automatically included section variable(s) unused in theorem `S919CM.measurable_inner_left`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin-check/CheckRecordTree.lean:138:0: warning: `measurable_inner_left` does not use the following hypothesis in its type:
+  • [DecidableEq κ] (#2)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+META/s919-scope/repair/cameron-martin-check/CheckRecordTree.lean:163:0: warning: automatically included section variable(s) unused in theorem `S919CM.ae_coeff_zero`:
+  [DecidableEq κ]
+  [DiscreteMeasurableSpace κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] [DiscreteMeasurableSpace κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin-check/CheckRecordTree.lean:162:0: warning: `ae_coeff_zero` does not use the following hypothesis in its type:
+  • [DecidableEq κ] (#2)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+META/s919-scope/repair/cameron-martin-check/CheckRecordTree.lean:203:0: warning: automatically included section variable(s) unused in theorem `S919CM.CC_apply`:
+  [MeasurableSpace κ]
+  [DiscreteMeasurableSpace κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace κ] [DiscreteMeasurableSpace κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin-check/CheckRecordTree.lean:241:4: warning: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp only [Complex.ofReal_zero, zero_mul, one_pow, mul_one, zero_sub, inner_zero_right, Complex.ofReal_pow]
+'rw [← Complex.ofReal_pow]' uses '⊢'!
+META/s919-scope/repair/cameron-martin-check/CheckRecordTree.lean:247:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckRecordTree.lean:268:0: warning: automatically included section variable(s) unused in theorem `S919CM.measurableSet_TT`:
+  [MeasurableSpace κ]
+  [DiscreteMeasurableSpace κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace κ] [DiscreteMeasurableSpace κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin-check/CheckRecordTree.lean:272:0: warning: automatically included section variable(s) unused in theorem `S919CM.smul_vv_mem_TT`:
+  [MeasurableSpace κ]
+  [DiscreteMeasurableSpace κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace κ] [DiscreteMeasurableSpace κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin-check/CheckRecordTree.lean:277:0: warning: automatically included section variable(s) unused in theorem `S919CM.translate_mem_TT_iff`:
+  [MeasurableSpace κ]
+  [DiscreteMeasurableSpace κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace κ] [DiscreteMeasurableSpace κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin-check/CheckRecordTree.lean:333:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/repair/cameron-martin-check/CheckRecordTree.lean:363:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+'S919CM.cmStatement_imp_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.cm_statement_forbids_diffuse_discrete_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.cm_statement_forbids_rvm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.cm_ac_statement_forbids_diffuse_discrete_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.cm_ac_statement_forbids_rvm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.countermodel_space_not_secondCountable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'s919check_live_forbids_rvm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.cameron_martin_withDensity_axiom✝]
+'S919CM.gaussK' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.muK_TT_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.map_translate_TT_compl' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PhysProof.cameron_martin_withDensity : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : CompleteSpace H] [inst_3 : MeasurableSpace H] [BorelSpace H] [MeasurableAdd H]
+  (μ : PhysProof.GaussianMeasure H) (k : H),
+  MeasureTheory.Measure.map (fun x => x + μ.covariance k) μ.measure =
+    μ.measure.withDensity (PhysProof.cameronMartinDensity μ k)
+rc=0 secs=5

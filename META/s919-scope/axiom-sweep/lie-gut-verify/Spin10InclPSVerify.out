@@ -1,0 +1,44 @@
+@MonoidHom PatiSalamGroup Spin10
+  (@MulOneClass.toMulOne PatiSalamGroup
+    (@Monoid.toMulOneClass PatiSalamGroup
+      (@DivInvMonoid.toMonoid PatiSalamGroup (@Group.toDivInvMonoid PatiSalamGroup instGroupPatiSalamGroup))))
+  (@MulOneClass.toMulOne Spin10
+    (@Monoid.toMulOneClass Spin10
+      (@DivInvMonoid.toMonoid Spin10 (@Group.toDivInvMonoid Spin10 instGroupSpin10)))) : Type
+'PhysProof.S919LieGutVerify.inclSU5_trivial' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.Spin10,
+ Quot.sound,
+ PhysProof.Spin10.instGroup]
+'PhysProof.S919LieGutVerify.inclPS_trivial' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.Spin10,
+ Quot.sound,
+ PhysProof.Spin10.instGroup]
+'PhysProof.S919LieGutVerify.original_bundle' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.Spin10,
+ PhysProof.inclPS_Spin10,
+ PhysProof.inclSU5_Spin10,
+ Quot.sound,
+ PhysProof.baez_huerta_commutative_axiom✝,
+ PhysProof.Spin10.instCompactSimpleLieGroup,
+ PhysProof.Spin10.instGroup,
+ PhysProof.Spin10.instTopologicalSpace]
+'PhysProof.S919LieGutVerify.so3_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S919LieGutVerify.inclPS_type_inhabited' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.Spin10,
+ Quot.sound,
+ PhysProof.Spin10.instGroup]
+'PhysProof.S919LieGutVerify.inclPS_trivial_apply' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.Spin10,
+ Quot.sound,
+ PhysProof.Spin10.instGroup]
+'PhysProof.S919LieGutVerify.psNontrivialElt_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S919LieGutVerify.inclPS_trivial_not_injective' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.Spin10,
+ Quot.sound,
+ PhysProof.Spin10.instGroup]

@@ -1,0 +1,22 @@
+
+-- ===== eigen-check: NeuralGapAxiomAudit pins + proposed root pins + linters =====
+open PhysProof in
+assert_not_axiom spectralGapMatrix_continuous_for_n_le_4 uses hermitian_eigenvalues₀_continuous
+open PhysProof in
+assert_not_axiom continuous_gapExtendedScalar_for_n_le_4 uses hermitian_eigenvalues₀_continuous
+open PhysProof in
+assert_not_axiom continuous_gapExtended_for_n_le_4 uses hermitian_eigenvalues₀_continuous
+assert_axiom_retired "PhysProof.hermitian_eigenvalues₀_continuous"
+assert_no_sorry PhysProof.hermitian_eigenvalues₀_continuous
+assert_pure_kernel PhysProof.hermitian_eigenvalues₀_continuous
+assert_pure_kernel PhysProof.WeylPerturbation.weyl
+assert_pure_kernel PhysProof.continuous_gapExtendedScalar
+assert_pure_kernel PhysProof.continuous_gapExtended
+assert_pure_kernel PhysProof.spectralGapMatrix_continuous_unconditional
+assert_pure_kernel PhysProof.continuous_gapExtendedScalar_unconditional
+assert_pure_kernel PhysProof.continuous_gapExtended_unconditional
+-- control: must still fail on BOTH (UAT axiom still present)
+assert_pure_kernel PhysProof.neural_extends_bf_gap_detection_unconditional
+
+#lint only vacuousDecl sorryInDef barePropField impossibleInstance synTaut checkUnivs
+#lint

@@ -1,6 +1,10 @@
 import PhysProof.Util.AxiomCarriers
 import PhysProof.Foundations.ComputableAnalysis.NeuralGapDetection
 
+-- DECAYED s919: `hermitian_eigenvalues₀_continuous` was proved in session 919, so
+-- this control now compiles clean (vacuously). Kept as the record; the live
+-- replacement is probe_retired_negcontrol4.lean (pinned to `minlos_extension_axiom`).
+--
 -- NEGATED CONTROL for `assert_axiom_retired`, REFRESHED s906.
 --
 -- The original control (probe_retired_negcontrol2.lean) used

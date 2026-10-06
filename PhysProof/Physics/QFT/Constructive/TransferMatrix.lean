@@ -394,6 +394,24 @@ nontrivial `d ≥ 2, L ≥ 1` case invokes the Mathlib-debt axiom.
     spectral square root of the transfer matrix on a nontrivial
     spatial lattice.
 
+    **Scope note (s919): degenerate statement.** The axiom
+    `transferMatrix_spectral_square_root_exists` below concludes
+    `TransferMatrixSquareRootProperty`, which asks for nothing more than a bare
+    function `A` on raw functions with `T ψ = A (A ψ)`: no linearity, positivity,
+    self-adjointness or L² structure. `T` is ℂ-homogeneous for every measure
+    (`integral_const_mul` needs no integrability), and every ℂ-homogeneous self-map
+    has a functional square root, so the statement is provable with choice and no
+    spectral theory, and the hypotheses `0 < β`, `1 ≤ L`, `2 ≤ d` do no work.
+    Kernel-checked witness: `homogeneous_has_sqrt` and
+    `transferMatrix_spectral_square_root_exists_proved` in
+    `META/s919-scope/axiom-sweep/lattice-transfer/TransferSqrtProvable.lean` (recheck
+    `META/s919-scope/axiom-sweep/lattice-transfer-verify/TransferSqrtRecheck.lean`).
+    The Mercer / spectral-theorem account below describes the intended operator-level
+    statement, not this one; the Stage-3 odd-chain obstruction recorded below does not
+    survive homogeneity. The axiom is kept deliberately (owner decision, s919) pending
+    a restatement that requires a linear, positive, self-adjoint `A` on the L²
+    completion.
+
     For `d ≥ 2` and `L ≥ 1`, the spatial-link count
     `(d-1) · L^(d-1) ≥ 1`, so `L²(G^{links}, Haar)` is a genuine
     infinite-dimensional (when G is nondiscrete) Hilbert space, and the
@@ -509,6 +527,13 @@ nontrivial `d ≥ 2, L ≥ 1` case invokes the Mathlib-debt axiom.
 /-- **Spectral square root property of the transfer matrix** (Path α
     structural typing, session 346 iter 9, Stream D pivot).
 
+    **Scope note (s919).** The body is a bare-function existential and holds for every
+    `d`, `L`, `β`, `μ` and `temporalAction` (`transferMatrixSquareRootProperty_always` in
+    `META/s919-scope/axiom-sweep/lattice-transfer/TransferSqrtProvable.lean`, kernel
+    three axioms only). The positive square root `T^{1/2}` described next is the
+    intended content, not what the body states, and the existential IS available with
+    choice and no spectral theory, contrary to the paragraph "The honest content" below.
+
     The mathematical claim of `transferMatrix_spectral_square_root_exists`
     is the existence of a positive square root `A = T^{1/2}` for the
     transfer matrix `T` on `L²(G^N, Haar)`, where `N = (d-1)·L^(d-1)`.
@@ -546,6 +571,14 @@ def TransferMatrixSquareRootProperty (L : ℕ) (β : ℝ)
     ∀ (ψ : SpatialLatticeHilbert d L G),
       transferMatrix G d L β μ temporalAction ψ = A (A ψ)
 
+/-- **DEGENERATE STATEMENT (s919).** Provable as stated, with no spectral theory: the
+    conclusion is a bare-function square root of the ℂ-homogeneous map `T`, and no
+    linearity, positivity or self-adjointness of `A` is asked for (kernel-checked
+    witness `transferMatrix_spectral_square_root_exists_proved` in
+    `META/s919-scope/axiom-sweep/lattice-transfer/TransferSqrtProvable.lean`). Kept as an
+    axiom deliberately (owner decision, s919) pending a restatement with a linear,
+    positive, self-adjoint `A` on the L² completion. The mathematical narrative is the
+    section docstring above `TransferMatrixSquareRootProperty`. -/
 axiom transferMatrix_spectral_square_root_exists
     (L : ℕ) (β : ℝ) (_hβ : 0 < β) (_hL : 1 ≤ L) (_hd : 2 ≤ d)
     (μ : MeasureTheory.Measure G)
@@ -727,6 +760,16 @@ theorem transferMatrix_squareRoot_extract_comp_eq
   simpa using (transferMatrix_squareRoot_extract_spec d G L β μ temporalAction h ψ).symm
 
 /-- **UNCONDITIONAL transfer-matrix positivity factorization.**
+
+    **Scope note (s919): the degenerate statement is inherited.** The conclusion is
+    the same bare-function existential as `TransferMatrixSquareRootProperty`, with no
+    linearity, positivity or self-adjointness of `A`, so "positivity factorization"
+    names the intended content, not this statement. It holds for every input without
+    the axiom (`transferMatrixSquareRootProperty_always` in
+    `META/s919-scope/axiom-sweep/lattice-transfer/TransferSqrtProvable.lean`), so
+    neither branch below carries OS-positivity content, and the ledger's count of this
+    theorem measures its proof, not its strength. The restatement queued for
+    `transferMatrix_spectral_square_root_exists` restates this theorem with it.
 
     For any lattice size, coupling, and Haar measure, the transfer matrix
     admits a factorization `T = A ∘ A` on the spatial lattice Hilbert

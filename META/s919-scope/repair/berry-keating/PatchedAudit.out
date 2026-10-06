@@ -1,0 +1,166 @@
+BerryKeatingOperator : (H : Type u_2) →
+  [inst : NormedAddCommGroup H] → [InnerProductSpace ℂ H] → [CompleteSpace H] → Type u_2
+NontrivialZetaZero : Type
+berryKeatingConjecture : ∀ (H : Type) [hnag : NormedAddCommGroup H] [hips : InnerProductSpace ℂ H]
+  [hcs : CompleteSpace H] (bk : BerryKeatingOperator H),
+  ∃ H x x_1, ∃ (x_2 : CompleteSpace H), Nonempty (BerryKeatingOperator H)
+@spectralBridge : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (_bk : BerryKeatingOperator H) (z : NontrivialZetaZero),
+  z.val = 1 / 2 + ↑z.val.im * I → z.val.re = 1 / 2
+@riemannHypothesis_conditional : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (bk : BerryKeatingOperator H),
+  (∀ (z : NontrivialZetaZero), z.val = 1 / 2 + ↑z.val.im * I) → ∀ (z : NontrivialZetaZero), z.val.re = 1 / 2
+UnboundedOperator : (H : Type u_2) →
+  [inst : NormedAddCommGroup H] → [InnerProductSpace ℂ H] → [CompleteSpace H] → Type u_2
+@UnboundedOperator.IsSelfAdjoint : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → Prop
+@UnboundedOperator.pointSpectrum : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → Set ℂ
+@UnboundedOperator.spectrum : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → Set ℂ
+@SpectralMeasure : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] → (T : UnboundedOperator H) → T.IsSelfAdjoint → Type u_2
+@SpectralMeasure.RepresentsBorel : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] → (T : UnboundedOperator H) → (hsa : T.IsSelfAdjoint) → SpectralMeasure T hsa → Prop
+@UnboundedOperator.spectrum_real : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T : UnboundedOperator H}, T.IsSelfAdjoint → T.spectrum ⊆ {z | z.im = 0}
+BerryKeatingOperatorExistenceProperty : Prop
+berryKeatingOperatorExistenceProperty : BerryKeatingOperatorExistenceProperty
+BerryKeatingOperatorExistenceProperty.criticalLineDecomposition : BerryKeatingOperatorExistenceProperty →
+  ∀ (z : NontrivialZetaZero), z.val = 1 / 2 + ↑z.val.im * I
+BerryKeatingOperatorExistenceProperty.zero_decomposition_at : BerryKeatingOperatorExistenceProperty →
+  ∀ (z : NontrivialZetaZero), z.val = 1 / 2 + ↑z.val.im * I
+BerryKeatingOperatorExistenceProperty.zero_re_eq_half : BerryKeatingOperatorExistenceProperty →
+  ∀ (z : NontrivialZetaZero), z.val.re = 1 / 2
+BerryKeatingOperatorExistenceProperty.all_zeros_on_critical_line : BerryKeatingOperatorExistenceProperty →
+  ∀ (z : NontrivialZetaZero), z.val.re = 1 / 2
+BerryKeatingOperatorExistenceProperty.nonempty_operator : BerryKeatingOperatorExistenceProperty →
+  ∃ H x x_1, ∃ (x_2 : CompleteSpace H), Nonempty (BerryKeatingOperator H)
+BerryKeatingOperatorExistenceProperty.spectralBridge_apply : BerryKeatingOperatorExistenceProperty →
+  ∀ (z : NontrivialZetaZero), z.val.re = 1 / 2
+BerryKeatingOperatorExistenceProperty.toExistential : BerryKeatingOperatorExistenceProperty →
+  ∃ H x x_1, ∃ (x_2 : CompleteSpace H), ∃ _bk, ∀ (z : NontrivialZetaZero), z.val = 1 / 2 + ↑z.val.im * I
+BerryKeatingOperatorExistenceProperty.toNonemptyExistential : BerryKeatingOperatorExistenceProperty →
+  ∃ H x x_1, ∃ (x_2 : CompleteSpace H), Nonempty (BerryKeatingOperator H)
+'PhysProof.RiemannHypothesis.berryKeatingConjecture_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.BerryKeatingOperatorExistenceProperty.zero_re_eq_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.BerryKeatingOperatorExistenceProperty.spectralBridge_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.BerryKeatingOperatorExistenceProperty.toNonemptyExistential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+riemann_hypothesis_axiom : RiemannHypothesis
+re_pos_and_re_lt_one_of_riemannZeta_eq_zero : ∀ (s : ℂ),
+  riemannZeta s = 0 → (¬∃ n, s = -2 * (↑n + 1)) → 0 < s.re ∧ s.re < 1
+forall_nontrivialZetaZero_re_eq_half_iff_riemannHypothesis : (∀ (z : NontrivialZetaZero), z.val.re = 1 / 2) ↔
+  RiemannHypothesis
+berryKeatingOperatorExistenceProperty_iff_forall_re_eq_half : BerryKeatingOperatorExistenceProperty ↔
+  ∀ (z : NontrivialZetaZero), z.val.re = 1 / 2
+berryKeatingOperatorExistenceProperty_iff_riemannHypothesis : BerryKeatingOperatorExistenceProperty ↔ RiemannHypothesis
+'PhysProof.RiemannHypothesis.berryKeatingOperatorExistenceProperty_iff_riemannHypothesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.berryKeatingOperatorExistenceProperty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ riemann_hypothesis_axiom]
+diagonalBKSpectralMeasure : SpectralMeasure UnboundedOperator.zetaDiagonalOperator
+  UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint
+diagonalBerryKeatingOperator : BerryKeatingOperator UnboundedOperator.DiagH
+berryKeatingOperator_exists_diagonal : ∃ H x x_1, ∃ (x_2 : CompleteSpace H), Nonempty (BerryKeatingOperator H)
+diagonalBKSpectralMeasure_representsC : SpectralMeasure.RepresentsC UnboundedOperator.zetaDiagonalOperator
+  UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint diagonalBKSpectralMeasure
+'PhysProof.RiemannHypothesis.diagonalBKSpectralMeasure_representsC' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.diagonalBerryKeatingOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.RiemannHypothesis.berryKeatingOperator_exists_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+axioms declared under PhysProof.RiemannHypothesis: [PhysProof.RiemannHypothesis.riemann_hypothesis_axiom,
+ PhysProof.RiemannHypothesis.ConnesTraceFormulaHolds.placeholder,
+ PhysProof.RiemannHypothesis.MontgomeryPairCorrelationHolds.placeholder]
+PhysProof.RiemannHypothesis.berry_keating_operator_existence_axiom is a THEOREM
+PhysProof.RiemannHypothesis.riemann_hypothesis_axiom is an AXIOM
+PhysProof.RiemannHypothesis.riemann_hypothesis_axiom : RiemannHypothesis
+PhysProof.RiemannHypothesis.berryKeatingOperatorExistenceProperty_iff_riemannHypothesis : PhysProof.RiemannHypothesis.BerryKeatingOperatorExistenceProperty ↔
+  RiemannHypothesis
+'PhysProof.RiemannHypothesis.riemann_hypothesis_axiom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.RiemannHypothesis.riemann_hypothesis_axiom]
+'PhysProof.RiemannHypothesis.berry_keating_operator_existence_axiom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.RiemannHypothesis.riemann_hypothesis_axiom]
+'PhysProof.RiemannHypothesis.berryKeatingOperatorExistenceProperty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.RiemannHypothesis.riemann_hypothesis_axiom]
+'PhysProof.RiemannHypothesis.berryKeatingConjecture_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.re_pos_and_re_lt_one_of_riemannZeta_eq_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.forall_nontrivialZetaZero_re_eq_half_iff_riemannHypothesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.berryKeatingOperatorExistenceProperty_iff_forall_re_eq_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.berryKeatingOperatorExistenceProperty_iff_riemannHypothesis' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.berryKeatingConjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.RiemannHypothesis.berryKeatingOperator_exists_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.diagonalBerryKeatingOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.RiemannHypothesis.diagonalBKSpectralMeasure_representsC' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.BerryKeatingOperatorExistenceProperty' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.BerryKeatingOperatorExistenceProperty.criticalLineDecomposition' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.BerryKeatingOperatorExistenceProperty.zero_decomposition_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.BerryKeatingOperatorExistenceProperty.zero_re_eq_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.BerryKeatingOperatorExistenceProperty.all_zeros_on_critical_line' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.BerryKeatingOperatorExistenceProperty.nonempty_operator' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.BerryKeatingOperatorExistenceProperty.spectralBridge_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.BerryKeatingOperatorExistenceProperty.toExistential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.BerryKeatingOperatorExistenceProperty.toNonemptyExistential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.spectralBridge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.RiemannHypothesis.riemannHypothesis_conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.RiemannHypothesis.montgomeryPairCorrelation' depends on axioms: [PhysProof.RiemannHypothesis.MontgomeryPairCorrelationHolds.placeholder]
+'PhysProof.RiemannHypothesis.connesTraceFormula' depends on axioms: [PhysProof.RiemannHypothesis.ConnesTraceFormulaHolds.placeholder]
+rc=0 secs=6

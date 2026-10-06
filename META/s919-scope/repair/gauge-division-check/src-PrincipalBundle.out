@@ -1,0 +1,47 @@
+PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:263:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:264:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+PrincipalBundle.fiber_nonempty PB : ∀ (x : M), (PB.proj ⁻¹' {x}).Nonempty
+PrincipalBundle.fiber_is_torsor PB : ∀ (p q : P), PB.proj p = PB.proj q → ∃! g, g • p = q
+PrincipalBundle.stabilizer_trivial PB : ∀ (p : P) (g : G), g • p = p → g = 1
+PB.transitionFunction : (U V : Set M) → PB.LocalSection U → PB.LocalSection V → (x : M) → x ∈ U ∩ V → G
+PB.IsTrivializable : Prop
+global_section_iff_trivial
+  PB : (∀ (p : P), IsOpenMap fun g => g • p) → ((∃ sigma, ∀ (x : M), PB.proj (sigma x) = x) ↔ PB.IsTrivializable)
+GaugeTransformation.determined_by_function : ∀ (f : GaugeTransformation PB),
+  ∃ phi, (∀ (p : P), f.toFun p = phi p • p) ∧ ∀ (g : G) (p : P), phi (g • p) = g * phi p * g⁻¹
+PB.division_continuous : HasContinuousDivision G PB.proj
+PrincipalBundle.continuousOn_division PB : ContinuousOn PB.division {pq | PB.proj pq.1 = PB.proj pq.2}
+fun {p q} {g} => PrincipalBundle.eq_division PB : ∀ {p q : P} {g : G}, g • p = q → g = PB.division (p, q)
+PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:11:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:72:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:74:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:75:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:101:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:107:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:113:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+rc=0 secs=6

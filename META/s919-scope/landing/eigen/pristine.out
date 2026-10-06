@@ -1,0 +1,42 @@
+META/s919-scope/landing/eigen/NeuralGapDetectionPristine.lean:375:12: warning: This simp argument is unused:
+  inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  simp [i̵n̵n̵e̵r̵_̵s̵e̵l̵f̵_̵e̵q̵_̵n̵o̵r̵m̵_̵s̵q̵,̵ ̵he_norm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/eigen/NeuralGapDetectionPristine.lean:659:12: warning: This simp argument is unused:
+  inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  simp [i̵n̵n̵e̵r̵_̵s̵e̵l̵f̵_̵e̵q̵_̵n̵o̵r̵m̵_̵s̵q̵,̵ ̵he_norm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/eigen/NeuralGapDetectionPristine.lean:989:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+'PhysProof.trace_eq_sum_eigenvalues₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.hermitian_eigenvalues₀_continuous_n3_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.hermitian_middle_eigenvalues_sum_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralGapMatrix_n3_continuous_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.trace_sq_eq_sum_sq_eigenvalues₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.hermitian_n4_middle_pair_product_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.hermitian_eigenvalues₀_continuous_n4_k1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.hermitian_eigenvalues₀_continuous_n4_k2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralGapMatrix_n4_continuous_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralGapMatrix_n2_continuous_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralGapMatrix_continuous_for_n_le_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.continuous_gapExtendedScalar_for_n_le_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.continuous_gapExtended_for_n_le_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralGapMatrix_continuous_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.hermitian_eigenvalues₀_continuous,
+ Quot.sound]
+'PhysProof.continuous_gapExtendedScalar_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.hermitian_eigenvalues₀_continuous,
+ Quot.sound]
+'PhysProof.continuous_gapExtended_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.hermitian_eigenvalues₀_continuous,
+ Quot.sound]

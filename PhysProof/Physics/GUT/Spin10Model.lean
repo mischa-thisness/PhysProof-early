@@ -201,7 +201,17 @@ theorem spinor_ps_decomposition : 4 * 2 + 4 * 2 = 16 := by norm_num
 ### GUT embeddings into Spin(10)
 -/
 
-/-- The embedding SU(5) ↪ Spin(10).
+/-- **DEGENERATE STATEMENT (s919).** The type is the bare `SU5 →* Spin10`: no
+    injectivity or kernel condition is stated anywhere, so the trivial homomorphism `1`
+    inhabits it (from the `Spin10` carrier and group axioms alone) and the embedding
+    described below is not asserted. Kernel-checked witness: `inclSU5_trivial` in
+    `META/s919-scope/axiom-sweep/lie-gut/Spin10Model.lean`; the non-injective inhabitant
+    is exhibited in
+    `META/s919-scope/axiom-sweep/lie-gut-verify/InclSU5IndependentCheck.lean`. Kept as
+    an axiom deliberately (owner decision, s919) pending a restatement that adds
+    `Function.Injective` against a genuine Spin(10).
+
+    The embedding SU(5) ↪ Spin(10).
 
     SU(5) sits inside Spin(10) via the natural embedding:
     SU(5) ↪ SO(10) ↪ Spin(10) (lift through the double cover).
@@ -213,7 +223,18 @@ theorem spinor_ps_decomposition : 4 * 2 + 4 * 2 = 16 := by norm_num
     Reference: Baez & Huerta, §5.1 -/
 axiom inclSU5_Spin10 : SU5 →* Spin10
 
-/-- The embedding PS → Spin(10).
+/-- **DEGENERATE STATEMENT (s919).** The type is the bare `PatiSalamGroup →* Spin10`,
+    with no kernel condition, so the trivial homomorphism `1` inhabits it and the
+    embedding described below is not asserted. Kernel-checked witness: `inclPS_trivial`
+    in `META/s919-scope/axiom-sweep/lie-gut/Spin10Model.lean` (recheck, with a
+    non-injective inhabitant, in
+    `META/s919-scope/axiom-sweep/lie-gut-verify/Spin10InclPSVerify.lean`). The Lean
+    domain is the unquotiented SU(4) × SU(2) × SU(2), so the honest strengthening is a
+    kernel condition `ker = {1, (-I₄, -I₂, -I₂)}` (or a PS/Z₂ domain with injectivity),
+    not bare injectivity. Kept as an axiom deliberately (owner decision, s919) pending
+    that restatement.
+
+    The embedding PS → Spin(10).
 
     The Pati-Salam group PS ≅ (Spin(6) × Spin(4)) / Z₂ embeds into Spin(10)
     via the block embedding of Clifford algebras:
@@ -237,10 +258,22 @@ The crown jewel of the algebraic GUT structure: all embeddings commute.
 This means it doesn't matter which path you take from the Standard Model
 to Spin(10) — you get the same embedding. Mathematically:
   inclSU5_Spin10 ∘ inclSM = inclPS_Spin10 ∘ inclSM_PS
+
+**Scope note (s919).** As stated here the diagram carries no embedding content:
+`inclSU5_Spin10` and `inclPS_Spin10` are bare homomorphisms (see their DEGENERATE
+STATEMENT banners), and the trivial pair `1, 1` satisfies the equation, which is how the
+joint model `so3_model` in `META/s919-scope/axiom-sweep/lie-gut/Spin10Model.lean` fills
+it. It becomes the Baez-Huerta theorem once the two inclusions are restated as embeddings.
 -/
 
 /-- **Mathlib debt axiom (session 239):** Baez-Huerta commutative
     diagram for GUT embeddings.
+
+    **Scope note (s919).** Because the two inclusions are bare homomorphisms (their
+    DEGENERATE STATEMENT banners above), this equation holds for the trivial pair
+    `1, 1` and carries none of the Baez-Huerta content described next; the joint model
+    `so3_model` in `META/s919-scope/axiom-sweep/lie-gut/Spin10Model.lean` satisfies it.
+    It acquires that content when the inclusions are restated as embeddings.
 
     **Mathematical content.** Following the two paths
     SM → SU(5) → Spin(10) and SM → PatiSalam → Spin(10) produces the
@@ -277,6 +310,11 @@ private axiom baez_huerta_commutative_axiom :
     This is the algebraic content of the statement that "the three GUT
     models (Georgi-Glashow, Pati-Salam, Spin(10)) are aspects of a
     single unified structure."
+
+    **Scope note (s919).** That reading needs the inclusions to be embeddings, and as
+    stated they are bare homomorphisms (DEGENERATE STATEMENT banners on
+    `inclSU5_Spin10` and `inclPS_Spin10`), so the trivial pair satisfies this equation
+    too; it carries no embedding content until those inclusions are restated.
 
     Discharged in session 239 via `baez_huerta_commutative_axiom`
     (Mathlib-debt — same trust level as the already-axiomatized

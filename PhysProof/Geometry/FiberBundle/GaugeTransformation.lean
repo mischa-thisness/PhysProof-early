@@ -55,7 +55,7 @@ nontrivial topology for non-Abelian G.
 /- PLAIN
 A gauge transformation is like re-choosing which way counts as "up" at every spot of a field (the little arrows on the globe) without moving any real object, and this file shows those relabelings stack and undo like ordinary rotations (a **group**), with every set of descriptions that secretly mean the same situation gathered into one "orbit." The catch it states — the Gribov problem — is like trying to wrap one seamless map around an entire globe: locally fine everywhere, but for a twisty (non-abelian) field the seam always tears, so no single continuous choice works across the whole thing at once.
 confidence: 70
-breaks: The rotation picture hides that the gauge group is an infinite-dimensional space of field-valued relabelings, and the torn-seam image omits that the file only states the Gribov obstruction (and the inverse's continuity) as documented axioms rather than proving them.
+breaks: The rotation picture hides that the gauge group is an infinite-dimensional space of field-valued relabelings, and the torn-seam image omits that the file only states the Gribov obstruction as a documented axiom rather than proving it (the inverse's continuity, once also an axiom, is now proved from the bundle's continuous-division field).
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <circle cx="36" cy="42" r="24" stroke="var(--text2)"/>
   <path d="M 40.5 14 A 4.5 4.5 0 1 0 36 9.5" stroke="var(--green)" stroke-width="2"/>
@@ -126,14 +126,18 @@ quotient space A/G on which the physical path integral must be defined. The file
 culminates in a precise statement of Singer's 1978 theorem: for non-abelian structure
 groups, no continuous global gauge slice exists, formalizing the topological content of
 the Gribov ambiguity that necessitates Faddeev-Popov ghosts and BRST quantization in the
-physics literature. The file contains zero open sorrys: of the six declarations once
-tracked as sorry-carrying, four are fully proved, and the two remaining analytic gaps --
-continuity of the inverse gauge transformation (requiring smooth rather than merely
-topological structure) and Singer's theorem itself (a research-level formalization
-challenge requiring Sobolev analysis on infinite-dimensional connection spaces) -- are
-carried by two session-239 Mathlib-debt axioms (gaugeElement_inv_continuous_axiom and
-gribov_no_global_gauge_axiom), not by sorrys. All group-theoretic and orbit-theoretic
-results are completed; the two axioms are honest, documented debt rather than proofs.
+physics literature. The file contains zero open sorrys. Continuity of the inverse gauge
+transformation was carried from session 239 by an axiom that session 919 showed false for
+the bundle structure of the time, which did not require the division map (sending (p, q)
+to the g with g . p = q) to be continuous; a bundle over a point with a coset topology has
+a continuous gauge transformation with a discontinuous inverse. The repair added that requirement to
+PrincipalBundle (Husemoller's translation function, Fibre Bundles Ch. 4), proved the
+inverse continuous from it, deleted the axiom, and kept the refutation as a frozen record
+over a verbatim copy of the old field set. Singer's theorem itself (a research-level
+formalization challenge requiring Sobolev analysis on infinite-dimensional connection
+spaces) is still carried by the session-239 axiom gribov_no_global_gauge_axiom, not by a
+sorry. The group structure and the orbit results rest on no project axiom beyond the
+connection-form smoothness placeholder; the Gribov axiom is documented debt, not a proof.
 -/
 
 namespace PhysProof
@@ -186,63 +190,59 @@ theorem GaugeTransformation.gaugeElement_unique
 -- gaugeElement f (g • p) = g * gaugeElement f p * g⁻¹
 -- This follows from equivariance of f.
 
-/-- **REFUTED (session 919): this axiom is false as stated and derives `False`.**
-    `gaugeElement_inv_continuous_hypothesis_yields_false` (end of this file, pure
-    kernel) refutes its statement on a bundle over a point whose total space has a
-    coset topology: `PrincipalBundle` does not require the division map to be
-    continuous, so a continuous gauge transformation can have a discontinuous
-    inverse. The paragraphs below are the session-239 text, kept as written; its
-    claim that "the gauge element map is continuous whenever `f` is" holds for
-    locally trivial bundles, not for the structure as defined. Whether to delete
-    the axiom or to add the missing hypothesis to `PrincipalBundle` is an owner
-    decision (session 919 journal).
+/-- **The gauge element is the bundle's division map at `(p, f p)`** (session 919). -/
+theorem GaugeTransformation.gaugeElement_eq_division
+    (f : GaugeTransformation PB) (p : P) :
+    f.gaugeElement p = PB.division (p, f.toFun p) :=
+  PB.eq_division (f.gaugeElement_spec p)
 
-    **Mathlib debt axiom (session 239):** Continuity of the fiberwise
-    inverse map `p ↦ (f.gaugeElement p)⁻¹ • p` for a gauge transformation `f`.
+/-- **The gauge element of a gauge transformation is continuous** (session 919).
 
-    **Mathematical content.** Let `f : GaugeTransformation PB` be a
-    (topologically) continuous gauge automorphism of the principal bundle
-    `PB`. Its pointwise inverse `inv_f : p ↦ (f.gaugeElement p)⁻¹ • p` is
-    continuous. This is a well-known fact in gauge theory (Donaldson &
-    Kronheimer, Ch. 4; Atiyah-Bott §2.1): the gauge element map
-    `f.gaugeElement : P → G` is continuous whenever `f` is, inversion in
-    a topological group is continuous, and the group action on `P` is
-    continuous; composing gives continuity of `inv_f`.
+    `f.gaugeElement p` is the division of `f p` by `p`, and `p ↦ (p, f p)` is a
+    continuous map into the fibre product (because `f` covers the identity), on which
+    the division map is continuous by the `division_continuous` field of
+    `PrincipalBundle`. That field is exactly what this needs: without it the statement
+    is false (`division_hypothesis_is_necessary`, end of this file). -/
+theorem GaugeTransformation.continuous_gaugeElement (f : GaugeTransformation PB) :
+    Continuous f.gaugeElement := by
+  have hpair : Continuous (fun p : P => (p, f.toFun p)) :=
+    continuous_id.prodMk f.continuous_toFun
+  have hmaps : ∀ p : P, (p, f.toFun p) ∈ {pq : P × P | PB.proj pq.1 = PB.proj pq.2} :=
+    fun p => (f.covers_id p).symm
+  exact (PB.continuousOn_division.comp_continuous hpair hmaps).congr
+    (fun p => (f.gaugeElement_eq_division p).symm)
 
-    **Mathlib gap.** PhysProof's `GaugeTransformation` structure bundles
-    `toFun` + `covers_id` + `equivariant` but does *not* currently ship a
-    continuity proof for the induced `gaugeElement : P → G`. Proving that
-    requires either (a) a local-section lift of `f` to deduce continuity
-    of the inverse fiberwise, or (b) promoting the principal-bundle
-    topology to a smooth (Lie-group) structure where the gauge element
-    map is literally `p ↦ f(p) / p` (a smooth function on the bundle).
-    Both paths require Sobolev / smooth-bundle infrastructure that
-    Mathlib v4.30 does not provide. Taking the conclusion as
-    Mathlib-debt keeps `inv'` concrete without a `sorry` in the `def`
-    body.
+/-- **The inverse of a gauge transformation is continuous** (session 919).
 
-    **References.** Donaldson & Kronheimer, *Geometry of 4-Manifolds*,
-    Ch. 4 §4.2; Atiyah & Bott, *YM Equations over Riemann Surfaces*
-    (1983), §2.1; Nakahara, *Geometry, Topology and Physics*, §10.5. -/
-private axiom gaugeElement_inv_continuous_axiom
-    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
-    {PB : PrincipalBundle G P M} (f : GaugeTransformation PB) :
-    Continuous (fun p : P => (f.gaugeElement p)⁻¹ • p)
+    The conclusion is, verbatim, that of the session-239 axiom
+    `gaugeElement_inv_continuous_axiom`. That axiom quantified over the
+    `PrincipalBundle` of its day, which did not require the division map to be
+    continuous, and over that structure the statement is false (kernel-checked:
+    `gaugeElement_inv_continuous_hypothesis_yields_false`, end of this file). The
+    owner-approved repair (session 919) added the missing condition to the structure
+    (`PrincipalBundle.division_continuous`, Husemoller's translation function), proved
+    this theorem from it, and deleted the axiom.
+
+    Proof: `p ↦ ((f.gaugeElement p)⁻¹, p)` is continuous (continuity of the gauge
+    element and of inversion in a topological group), and the action is continuous. -/
+theorem GaugeTransformation.continuous_gaugeElement_inv_smul (f : GaugeTransformation PB) :
+    Continuous (fun p : P => (f.gaugeElement p)⁻¹ • p) :=
+  PB.action_continuous.comp (f.continuous_gaugeElement.inv.prodMk continuous_id)
 
 /-- Inverse gauge transformation.
     For each p, f(p) = gaugeElement(p) • p, so f⁻¹(p) = gaugeElement(p)⁻¹ • p.
     This is well-defined because the gauge element is constant on fibers (up to conjugation),
     but for the inverse we define it fiberwise using the gauge element of p itself.
 
-    Session 239: `continuous_toFun` is now discharged via
-    `gaugeElement_inv_continuous_axiom` (Mathlib-debt, see that axiom's
-    docstring). The def body no longer contains a `sorry` token, removing
-    the contagion red flag (see CLAUDE.md §Contagion Awareness). -/
+    Continuity history. Session 239 discharged `continuous_toFun` with the axiom
+    `gaugeElement_inv_continuous_axiom`, removing a `sorry` from the `def` body. Session
+    919 refuted that axiom and replaced it with the theorem
+    `GaugeTransformation.continuous_gaugeElement_inv_smul`, which rests on the
+    `division_continuous` field of `PrincipalBundle`; the axiom is deleted. -/
 noncomputable def GaugeTransformation.inv'
     (f : GaugeTransformation PB) : GaugeTransformation PB where
   toFun := fun p => (f.gaugeElement p)⁻¹ • p
-  continuous_toFun := gaugeElement_inv_continuous_axiom f
+  continuous_toFun := f.continuous_gaugeElement_inv_smul
   covers_id := by
     intro p
     rw [PB.action_preserves_fiber]
@@ -775,14 +775,30 @@ theorem gribov_no_global_gauge
 
 
 /-!
-### `gaugeElement_inv_continuous_axiom` is false as stated (session 919)
+### Frozen record: the retired `gaugeElement_inv_continuous_axiom` was false (session 919)
 
-`PrincipalBundle` asks for a continuous projection, a continuous action, freeness
-and transitivity on fibres. It does not ask for the division map — the `g` with
-`g • p = q` for `p, q` in one fibre — to depend continuously on `(p, q)`, and it has
-no local triviality. Without that, a continuous gauge transformation can have a
-discontinuous gauge element and a discontinuous inverse, and the axiom above,
-which quantifies over every such bundle, derives `False`.
+Through session 918, `PrincipalBundle` asked for a continuous projection, a continuous
+action, freeness and transitivity on fibres. It did not ask for the division map (the
+`g` with `g • p = q` for `p, q` in one fibre) to depend continuously on `(p, q)`, and it
+had no local triviality. The session-239 axiom `gaugeElement_inv_continuous_axiom`
+asserted that every gauge transformation of every such bundle has a continuous inverse
+`p ↦ (gaugeElement p)⁻¹ • p`. Without continuous division a continuous gauge
+transformation can have a discontinuous gauge element and a discontinuous inverse, so
+that axiom derived `False`; session 919 checked this in the kernel.
+
+The owner-approved repair (session 919) added the missing condition to the structure as
+the field `PrincipalBundle.division_continuous` (Husemoller, *Fibre Bundles*, Ch. 4 §2:
+a principal `G`-space has a continuous translation function), proved the inverse
+continuous from it (`GaugeTransformation.continuous_gaugeElement_inv_smul`), and deleted
+the axiom. Textbook statements of the axiom's content assume a locally trivial bundle
+(Kobayashi–Nomizu I §I.5) or Husemoller's principal `G`-space, and both have continuous
+division.
+
+The counter-model below is no longer a `PrincipalBundle`. To keep the refutation
+checkable against exactly what the axiom quantified over, this section freezes the
+session-918 field sets: `PrincipalBundleWithoutDivision` and
+`GaugeTransformationWithoutDivision` copy them verbatim, and `principalBundleEquiv`
+shows that the current `PrincipalBundle` is that field set plus `HasContinuousDivision`.
 
 The counter-model is a bundle over a point.
 * Structure group `CexG = Perm ℚ` with the discrete topology.
@@ -793,17 +809,123 @@ The counter-model is a bundle over a point.
   translation (`x + n ↦ x + 2n`); conjugating by `σ⁻¹` does not (`x + 1 ↦ x + 1/2`).
 * `cexGauge p = p σ⁻¹` is a gauge transformation (continuous by the first
   conjugation fact). Its gauge element at `p` is `p σ⁻¹ p⁻¹`, so the map the
-  axiom calls continuous is `p ↦ p σ`, and that map is not continuous: the open set
-  of integer translations pulls back to a set containing `σ⁻¹` but not `σ⁻¹ τ`.
+  axiom called continuous is `p ↦ p σ`, and that map is not continuous: the open set
+  of integer translations pulls back to a set containing `σ⁻¹` but not `σ⁻¹ τ`
+  (`τ` the unit shift).
 
-`gaugeElement_inv_continuous_hypothesis_yields_false` takes the axiom's statement
-as a hypothesis (at `Type`), so it stays checkable if the axiom is deleted;
-`gaugeElement_inv_continuous_axiom_yields_false` is the live form. Textbook
-statements of the axiom's content assume a locally trivial bundle (Kobayashi–Nomizu
-I §I.5; Husemoller, *Fibre Bundles*, Ch. 4 §2), where the division map is continuous.
+`gaugeElement_inv_continuous_hypothesis_yields_false` takes the old axiom's statement,
+over the frozen field set, as a hypothesis and derives `False`.
+`division_hypothesis_is_necessary` says why the new field is the right repair: the
+counter-model satisfies every old field, fails `HasContinuousDivision`, and has a
+discontinuous gauge inverse. `continuous_gaugeElement_inv_smul_of_division` says the
+field is also enough: the old field set plus that one hypothesis gives the conclusion.
 -/
 
 namespace GaugeInvRefutation
+
+/-- **Frozen record (session 919): `PrincipalBundle` without the division field.**
+
+    The field set of `PrincipalBundle` as it stood through session 918, before
+    `division_continuous` was added, copied verbatim (names, types, order and field
+    docstrings) from PrincipalBundle.lean. It exists so that the refutation of the
+    retired axiom `gaugeElement_inv_continuous_axiom` stays kernel-checkable against
+    exactly what that axiom quantified over. It is not a second notion of principal
+    bundle for the library: nothing outside this section uses it. -/
+structure PrincipalBundleWithoutDivision (G : Type*) [Group G] [TopologicalSpace G]
+    [IsTopologicalGroup G] (P : Type*) [TopologicalSpace P] [MulAction G P]
+    (M : Type*) [TopologicalSpace M] where
+  /-- The bundle projection pi : P -> M -/
+  proj : P -> M
+  /-- The projection is continuous -/
+  proj_continuous : Continuous proj
+  /-- The projection is surjective -/
+  proj_surjective : Function.Surjective proj
+  /-- The G-action on P is continuous -/
+  action_continuous : Continuous (fun gp : G × P => gp.1 • gp.2)
+  /-- The action is fiber-preserving: pi(g . p) = pi(p) -/
+  action_preserves_fiber : ∀ (p : P) (g : G),
+    proj (g • p) = proj p
+  /-- The action is free: g . p = p implies g = 1 -/
+  action_free : ∀ (p : P) (g : G),
+    g • p = p -> g = 1
+  /-- The action is transitive on fibers: any two points in the same fiber are related by G -/
+  action_transitive : ∀ (p q : P),
+    proj p = proj q -> ∃ g : G, g • p = q
+
+/-- `PrincipalBundle.fiber_is_torsor`, with the same proof, for the frozen field set. -/
+theorem PrincipalBundleWithoutDivision.fiber_is_torsor
+    (B : PrincipalBundleWithoutDivision G P M) (p q : P) (hpq : B.proj p = B.proj q) :
+    ∃! g : G, g • p = q := by
+  obtain ⟨g, hg⟩ := B.action_transitive p q hpq
+  exact ⟨g, hg, fun g' hg' => by
+    have h1 : (g⁻¹ * g') • p = p := by
+      rw [mul_smul, hg']
+      rw [← hg, ← mul_smul, inv_mul_cancel, one_smul]
+    have h2 := B.action_free p _ h1
+    calc g' = g * (g⁻¹ * g') := by group
+    _ = g * 1 := by rw [h2]
+    _ = g := by group⟩
+
+/-- **The current `PrincipalBundle` is the frozen field set plus the division field.**
+    Both directions copy field for field and both round trips are `rfl`, so the
+    session-919 repair added exactly one hypothesis and changed nothing else. -/
+def principalBundleEquiv : PrincipalBundle G P M ≃
+    {B : PrincipalBundleWithoutDivision G P M // HasContinuousDivision G B.proj} where
+  toFun PB := ⟨⟨PB.proj, PB.proj_continuous, PB.proj_surjective, PB.action_continuous,
+    PB.action_preserves_fiber, PB.action_free, PB.action_transitive⟩, PB.division_continuous⟩
+  invFun B := ⟨B.1.proj, B.1.proj_continuous, B.1.proj_surjective, B.1.action_continuous,
+    B.1.action_preserves_fiber, B.1.action_free, B.1.action_transitive, B.2⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+/-- **Frozen record (session 919): `GaugeTransformation` over the frozen field set**,
+    fields copied verbatim from PrincipalBundle.lean. -/
+structure GaugeTransformationWithoutDivision (PB : PrincipalBundleWithoutDivision G P M) where
+  /-- The automorphism of the total space -/
+  toFun : P -> P
+  /-- Continuity -/
+  continuous_toFun : Continuous toFun
+  /-- Covers the identity: pi . f = pi -/
+  covers_id : ∀ p : P, PB.proj (toFun p) = PB.proj p
+  /-- Equivariance: f(g . p) = g . f(p) -/
+  equivariant : ∀ (p : P) (g : G),
+    toFun (g • p) = g • (toFun p)
+
+namespace GaugeTransformationWithoutDivision
+
+variable {B : PrincipalBundleWithoutDivision G P M}
+
+/-- `GaugeTransformation.gaugeElement`, same definition, over the frozen field set: the
+    unique `g` with `f p = g • p`. -/
+noncomputable def gaugeElement (f : GaugeTransformationWithoutDivision B) (p : P) : G :=
+  (B.fiber_is_torsor p (f.toFun p) (f.covers_id p).symm).choose
+
+/-- The frozen gauge element connects `p` to `f p`. -/
+theorem gaugeElement_spec (f : GaugeTransformationWithoutDivision B) (p : P) :
+    (f.gaugeElement p) • p = f.toFun p :=
+  (B.fiber_is_torsor p (f.toFun p) (f.covers_id p).symm).choose_spec.1
+
+/-- The frozen gauge element is the only element connecting `p` to `f p`. -/
+theorem gaugeElement_unique (f : GaugeTransformationWithoutDivision B) (p : P) (g : G)
+    (hg : g • p = f.toFun p) : g = f.gaugeElement p :=
+  (B.fiber_is_torsor p (f.toFun p) (f.covers_id p).symm).choose_spec.2 g hg
+
+/-- **The division field is sufficient, at the frozen grade.** The session-918 field set
+    plus `HasContinuousDivision` already gives the retired axiom's conclusion. -/
+theorem continuous_gaugeElement_inv_smul_of_division
+    (hδ : HasContinuousDivision G B.proj) (f : GaugeTransformationWithoutDivision B) :
+    Continuous (fun p : P => (f.gaugeElement p)⁻¹ • p) := by
+  obtain ⟨δ, hcont, hspec⟩ := hδ
+  have hpair : Continuous (fun p : P => (p, f.toFun p)) :=
+    continuous_id.prodMk f.continuous_toFun
+  have hmaps : ∀ p : P, (p, f.toFun p) ∈ {pq : P × P | B.proj pq.1 = B.proj pq.2} :=
+    fun p => (f.covers_id p).symm
+  have hge : Continuous f.gaugeElement :=
+    (hcont.comp_continuous hpair hmaps).congr
+      (fun p => f.gaugeElement_unique p _ (hspec p (f.toFun p) (f.covers_id p).symm))
+  exact B.action_continuous.comp (hge.inv.prodMk continuous_id)
+
+end GaugeTransformationWithoutDivision
 
 /-- Counter-model structure group: permutations of `ℚ`, discrete topology. -/
 def CexG : Type := Equiv.Perm ℚ
@@ -873,8 +995,10 @@ theorem doubling_inv_conj_not_mem : doubling⁻¹ * unitShift * doubling ∉ int
   have : 2 * n = 1 := by exact_mod_cast h2
   omega
 
-/-- The counter-model bundle, over a point. -/
-noncomputable def cexBundle : PrincipalBundle CexG CexP Unit where
+/-- The counter-model bundle, over a point. It satisfies every session-918 field, so it
+    is a `PrincipalBundleWithoutDivision`; it is not a `PrincipalBundle`
+    (`cexBundle_not_hasContinuousDivision`). -/
+noncomputable def cexBundle : PrincipalBundleWithoutDivision CexG CexP Unit where
   proj := fun _ => ()
   proj_continuous := continuous_const
   proj_surjective := fun _ => ⟨(1 : Equiv.Perm ℚ), rfl⟩
@@ -899,7 +1023,7 @@ noncomputable def cexBundle : PrincipalBundle CexG CexP Unit where
       group⟩
 
 /-- `p ↦ p σ⁻¹`: a continuous, fibre-preserving, equivariant automorphism. -/
-noncomputable def cexGauge : GaugeTransformation cexBundle where
+noncomputable def cexGauge : GaugeTransformationWithoutDivision cexBundle where
   toFun p := rmul p doubling⁻¹
   continuous_toFun := by
     refine continuous_def.mpr fun U hU => ?_
@@ -922,12 +1046,12 @@ theorem cexGauge_gaugeElement (p : CexP) :
     cexGauge.gaugeElement p =
       (show Equiv.Perm ℚ from p) * doubling⁻¹ * (show Equiv.Perm ℚ from p)⁻¹ := by
   symm
-  apply GaugeTransformation.gaugeElement_unique
+  apply GaugeTransformationWithoutDivision.gaugeElement_unique
   change (show Equiv.Perm ℚ from p) * doubling⁻¹ * (show Equiv.Perm ℚ from p)⁻¹ *
     (show Equiv.Perm ℚ from p) = (show Equiv.Perm ℚ from p) * doubling⁻¹
   group
 
-/-- The map the axiom calls continuous is `p ↦ p σ` on the counter-model. -/
+/-- The map the retired axiom called continuous is `p ↦ p σ` on the counter-model. -/
 theorem cexGauge_inv_map :
     (fun p : CexP => (cexGauge.gaugeElement p)⁻¹ • p) = fun p => rmul p doubling := by
   funext p
@@ -956,27 +1080,61 @@ theorem rmul_doubling_not_continuous : ¬ Continuous (fun p : CexP => rmul p dou
   simp only [Set.mem_preimage] at this
   exact doubling_inv_conj_not_mem this
 
+/-- **The counter-model fails the division field**, so it is not a `PrincipalBundle`.
+    Were its division map continuous, `continuous_gaugeElement_inv_smul_of_division` would
+    make `p ↦ p σ` continuous, which `rmul_doubling_not_continuous` refutes. -/
+theorem cexBundle_not_hasContinuousDivision :
+    ¬ HasContinuousDivision CexG cexBundle.proj := by
+  intro hδ
+  have hc :=
+    GaugeTransformationWithoutDivision.continuous_gaugeElement_inv_smul_of_division hδ cexGauge
+  rw [cexGauge_inv_map] at hc
+  exact rmul_doubling_not_continuous hc
+
 end GaugeInvRefutation
 
-/-- **The statement of `gaugeElement_inv_continuous_axiom` is false** (session 919).
-    Taken as a hypothesis at `Type`, it derives `False` on the counter-model of
-    `GaugeInvRefutation`. Pure kernel, and independent of the axiom, so it remains
-    valid if the axiom is deleted. -/
+/-- **The statement of the retired axiom `gaugeElement_inv_continuous_axiom` is false**
+    (session 919). The hypothesis is that statement, word for word, over the frozen
+    session-918 field sets it quantified over (`PrincipalBundleWithoutDivision`,
+    `GaugeTransformationWithoutDivision`), at `Type`; the counter-model of
+    `GaugeInvRefutation` turns it into `False`. Pure kernel.
+
+    Over the current `PrincipalBundle`, which has the `division_continuous` field, the
+    same conclusion is the theorem `GaugeTransformation.continuous_gaugeElement_inv_smul`;
+    this refutation does not touch it. -/
 theorem gaugeElement_inv_continuous_hypothesis_yields_false
     (h : ∀ (G : Type) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
       (P M : Type) [TopologicalSpace P] [MulAction G P] [TopologicalSpace M]
-      (PB : PrincipalBundle G P M) (f : GaugeTransformation PB),
+      (PB : GaugeInvRefutation.PrincipalBundleWithoutDivision G P M)
+      (f : GaugeInvRefutation.GaugeTransformationWithoutDivision PB),
       Continuous (fun p : P => (f.gaugeElement p)⁻¹ • p)) : False := by
   have hc := h GaugeInvRefutation.CexG GaugeInvRefutation.CexP Unit
     GaugeInvRefutation.cexBundle GaugeInvRefutation.cexGauge
   rw [GaugeInvRefutation.cexGauge_inv_map] at hc
   exact GaugeInvRefutation.rmul_doubling_not_continuous hc
 
-/-- **`gaugeElement_inv_continuous_axiom` derives `False`** (session 919): the
-    live form. Its closure is the kernel three plus that axiom. -/
-theorem gaugeElement_inv_continuous_axiom_yields_false : False :=
-  gaugeElement_inv_continuous_hypothesis_yields_false
-    (fun _ _ _ _ _ _ _ _ _ _ f => gaugeElement_inv_continuous_axiom f)
+open GaugeInvRefutation in
+/-- **The `division_continuous` field is necessary, not decorative** (session 919;
+    modelled on `gribov_hypothesis_is_necessary`).
+
+    The counter-model satisfies every field `PrincipalBundle` had through session 918
+    (it is a `PrincipalBundleWithoutDivision`), fails `HasContinuousDivision`, and its
+    continuous gauge transformation `p ↦ p σ⁻¹` has a discontinuous inverse. So the
+    continuity of gauge inverses cannot be proved from the old field set, and the new
+    field cannot be dropped from `PrincipalBundle` without
+    `GaugeTransformation.continuous_gaugeElement_inv_smul` becoming false.
+
+    Together with `continuous_gaugeElement_inv_smul_of_division` (the old field set plus
+    this one hypothesis suffices), this is why the repair adds exactly this field rather
+    than full local triviality, which is stronger than the gauge group needs. -/
+theorem division_hypothesis_is_necessary :
+    ∃ (B : PrincipalBundleWithoutDivision CexG CexP Unit)
+      (f : GaugeTransformationWithoutDivision B),
+      ¬ HasContinuousDivision CexG B.proj ∧
+        ¬ Continuous (fun p : CexP => (f.gaugeElement p)⁻¹ • p) := by
+  refine ⟨cexBundle, cexGauge, cexBundle_not_hasContinuousDivision, ?_⟩
+  rw [cexGauge_inv_map]
+  exact rmul_doubling_not_continuous
 
 end PhysProof
 

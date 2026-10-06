@@ -1,0 +1,43 @@
+@PhysProof.CybenkoLemma1.relu_discriminatory_axiom : ∀ {n : ℕ} (K : Set (Fin n → ℝ)),
+  IsCompact K →
+    ∀ (μ : MeasureTheory.SignedMeasure (Fin n → ℝ)),
+      μ.toJordanDecomposition.posPart Kᶜ = 0 →
+        μ.toJordanDecomposition.negPart Kᶜ = 0 →
+          (∀ (w : Fin n → ℝ) (b : ℝ),
+              ∫ (x : Fin n → ℝ), PhysProof.CybenkoLemma1.reluRamp w b x ∂μ.toJordanDecomposition.posPart -
+                  ∫ (x : Fin n → ℝ), PhysProof.CybenkoLemma1.reluRamp w b x ∂μ.toJordanDecomposition.negPart =
+                0) →
+            μ = 0
+'PhysProof.CybenkoLemma1.relu_discriminatory_axiom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.CybenkoLemma1.relu_discriminatory_axiom]
+'PhysProof.CybenkoLemma1.reluRamp_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+KIND: axiom
+META/s919-scope/landing/relu-check/CybenkoLemma1RetiredPinPristine.lean:263:0: error: assert_axiom_retired failed: an axiom matching 'PhysProof.CybenkoLemma1.relu_discriminatory_axiom' IS declared in this environment.
+This name was retired, either deleted (refuted axioms are recorded in .refuted-axioms.json retired[]) or replaced by a theorem of the same name and statement (retirement by proof, recorded where this assertion sits in PhysProof.lean). Either the retirement was reverted or a new axiom has taken the retired name. Neither may pass silently.
+  - PhysProof.CybenkoLemma1.relu_discriminatory_axiom
+META/s919-scope/landing/relu-check/CybenkoLemma1RetiredPinPristine.lean:14:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/relu-check/CybenkoLemma1RetiredPinPristine.lean:15:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/relu-check/CybenkoLemma1RetiredPinPristine.lean:16:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/relu-check/CybenkoLemma1RetiredPinPristine.lean:34:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/relu-check/CybenkoLemma1RetiredPinPristine.lean:36:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/relu-check/CybenkoLemma1RetiredPinPristine.lean:37:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/relu-check/CybenkoLemma1RetiredPinPristine.lean:44:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+rc=1

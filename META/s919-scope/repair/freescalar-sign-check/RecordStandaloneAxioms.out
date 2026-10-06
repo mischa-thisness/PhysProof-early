@@ -1,0 +1,142 @@
+pre_s919_free_scalar_axioms_inconsistent : ∀ (m : ℝ) (hm : 0 < m)
+  (U : PoincareCover → ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm)
+  (P : Fin 4 → UnboundedOperator (ScalarFockSpace m hm)) (hsa : ∀ (μ : Fin 4), (P μ).IsSelfAdjoint)
+  (JS : JointSpectralMeasureB P hsa),
+  (∀ (g : PoincareCover),
+      (U g) (BoseFockSpace.vacuum (OneParticleSpace m hm)) = BoseFockSpace.vacuum (OneParticleSpace m hm)) →
+    (∀ (g : PoincareCover) (_α : Unit) (f : SchwartzSpace4),
+        ∀ x ∈ scalarFPDomain m hm,
+          (U g) (fwdSegalFieldFn m hm f x) = ∑ _β, 1 • fwdSegalFieldFn m hm (poincareActTestFn g f) ((U g) x)) →
+      (∀ (μ : Fin 4),
+          ∃ G,
+            (∀ (t : ℝ), (G.U t).toClm = U (Pi.single μ t, 1)) ∧
+              G.generator.IsExtensionOf (P μ) ∧ (P μ).IsExtensionOf G.generator) →
+        (∀ (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S),
+            S ⊆ forwardLightConeᶜ → JS.pvm.proj S hS = OrthogonalProjection.zero) →
+          False
+repaired_oneParticle_energy_ge : ∀ (m : ℝ) (hm : 0 < m)
+  (U : PoincareCover → ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm)
+  (P : Fin 4 → UnboundedOperator (ScalarFockSpace m hm)),
+  (∀ (g : PoincareCover),
+      (U g) (BoseFockSpace.vacuum (OneParticleSpace m hm)) = BoseFockSpace.vacuum (OneParticleSpace m hm)) →
+    (∀ (g : PoincareCover) (_α : Unit) (f : SchwartzSpace4),
+        ∀ x ∈ scalarFPDomain m hm,
+          (U g) (segalFieldFn m hm f x) = ∑ _β, 1 • segalFieldFn m hm (poincareActTestFn g f) ((U g) x)) →
+      (∃ G,
+          (∀ (t : ℝ), (G.U t).toClm = U (Pi.single 0 t, 1)) ∧
+            G.generator.IsExtensionOf (P 0) ∧ (P 0).IsExtensionOf G.generator) →
+        ∀ (f : SchwartzSpace4),
+          ∃ (hψ : oneP (massShellRestriction m hm f) ∈ (P 0).domain),
+            2 * Real.pi * m * ‖massShellRestriction m hm f‖ ^ 2 ≤
+              (inner ℂ ((P 0).toFun ⟨oneP (massShellRestriction m hm f), hψ⟩) (oneP (massShellRestriction m hm f))).re
+'PhysProof.FreeScalarSignDefect.pre_s919_free_scalar_axioms_inconsistent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.massShellRestrictionFn_not_forwardPhase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarSignDefect.repaired_oneParticle_energy_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.repaired_oneParticle_energy_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.stone_oneParticle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.L2_quot_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.fwdShellFn_timeShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.timeShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.L2_norm_sq_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.memLp_two_integrable_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.schwartzLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.schwartzL2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.rMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.rMul_tg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.memLp_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.Qm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.Qm_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.Qm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.Qm_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.Qm_sq_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.Qm_sq_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.integral_Qm_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.L2_quot_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.inner_K_ae' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.integrable_rMul_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.re_inner_K_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.two_pi_m_norm_sq_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.integral_rMul_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.re_inner_K_le_of_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.re_inner_K_ge_of_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.oneP' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.vacuum_succ_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.oneP_succ_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.inner_oneP' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.norm_oneP_quot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.stone_oneParticle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.re_offDiag_id_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.fwdShellFn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.fwdShellSchwartz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.fwdShellSchwartz_apply' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.fwdShellFn_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.fwdShellL2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.fwdSegalFieldFn' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.fwdShellL2_eq_schwartzL2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.fwdSegalFieldFn_vacuum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.fwdShellFn_timeShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.fwdShellSchwartz_timeShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.exists_complexSchwartz_ne_zero_at' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarSignDefect.fwdShellL2_ne_zero_of_fn_ne_zero' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarSignDefect.fwdShellL2_nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.pre_s919_free_scalar_axioms_inconsistent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.massShellRestriction_eq_schwartzL2' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarSignDefect.massShellRestrictionSchwartz_timeShift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarSignDefect.massShellRestrictionFn_not_forwardPhase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarSignDefect.fwdShellFn_eq_conj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.repaired_oneParticle_energy_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.repaired_oneParticle_energy_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]

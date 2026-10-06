@@ -1,0 +1,354 @@
+/-! ### Multivariate scalar UAT for shallow ReLU networks — an axiom from
+    session 348, a theorem since session 919.
+
+The architecture-lift content of the Phase F gap is *exactly* the
+multivariate Cybenko 1989 / Hornik 1991 UAT: every continuous function
+on a compact subset of ℝⁿ is uniformly approximable by a single-hidden-
+layer ReLU MLP. Session 348 stated it as the named-referent axiom
+`multivariate_continuous_to_shallow_relu_uat_axiom`, on the reading that
+the only route was the textbook one (Hahn-Banach + signed
+Riesz-Markov-Kakutani + the discriminatory property of ReLU), which was
+then out of reach.
+
+**Session 919: proved, with no measure theory and no Hahn-Banach.** The
+declaration keeps its name and its statement and is now a theorem. The
+proof (namespace `ShallowRelu` below):
+
+1. On a compact `K ⊂ ℝⁿ`, the linear span of the ridge cosines
+   `x ↦ cos (w·x + c)` is a subalgebra of `C(K, ℝ)` (product-to-sum,
+   `cos a · cos b = ½ cos (a+b) + ½ cos (a-b)`, and `cos (0·x + 0) = 1`)
+   that separates points, so it is uniformly dense (Mathlib's
+   Stone-Weierstrass theorem).
+2. Each ridge cosine is a continuous profile of the scalar `w·x`, which
+   ranges over a compact interval on `K`. The scalar UAT proved in
+   session 249 (`universal_approximation_scalar_unconditional`)
+   approximates the profile by a one-input ReLU net; composing its first
+   layer with `x ↦ w·x` gives an `n`-input ReLU net.
+3. Shallow ReLU nets on `K` are closed under sums (concatenate the hidden
+   layers), scalar multiples, constants and uniform limits.
+
+The theorem rests on `propext`, `Classical.choice` and `Quot.sound` only,
+and so, since session 919, do its consumers
+`coordPolynomialFunction_uniform_relu_approximable`,
+`multivariate_UAT_relu_mlp_certified` and
+`universal_approximation_certified_unconditional`.
+
+**Why a single-output (scalar) statement and not a k-output one?**
+The k-output statement is derivable from k applications of the scalar
+statement plus `mlpConcat*` stacking — exactly the inductive pattern
+used by `multi_output_scalar_uat`. So the principled minimum-content
+statement is the scalar form. The k-output theorem follows by stacking.
+
+**Why the s348 axiom was "smaller" than the previous residual.** The
+residual `coordPolynomialFunction_uniform_relu_approximable` packaged
+two distinct mathematical contents:
+  (i)  polynomial → value-level approximation (recoverable from
+       Phases A-E),
+  (ii) value-level continuous → shallow ReLU MLP (Cybenko).
+The s348 axiom contained *only* (ii). The hypothesis of (i) — that the
+target function is a polynomial in coordinate projections — is
+discarded; only continuity is required. Session 919 proves (ii)
+directly, so neither half rests on an axiom.
+
+**The textbook route (not the one taken).** Cybenko's proof argues by
+contradiction: a nonzero continuous linear functional on `C(K, ℝ)`
+vanishing on `span{σ(w·x + b)}` (Hahn-Banach) is a signed Borel measure
+(signed Riesz-Markov-Kakutani), which the discriminatory property of
+ReLU forces to be zero. Its prerequisites are tracked in-house in
+`PhysProof/Analysis/Measure/SignedRiesz.lean` and
+`PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean`; the proof
+below uses neither.
+
+References:
+* Cybenko, *Math. Control Signals Systems* 2 (1989) 303-314, Theorem 1.
+* Hornik, *Neural Networks* 4 (1991) 251-257, Theorem 2.
+* Leshno-Lin-Pinkus-Schocken, *Neural Networks* 6 (1993) 861-867.
+* Pinkus, *Acta Numerica* 8 (1999) 143-195 — survey covering ReLU.
+-/
+
+namespace ShallowRelu
+
+variable {n : ℕ}
+
+/-- The shallow ReLU network `x ↦ Σⱼ w₂ⱼ · relu(Σₗ W₁ⱼₗ · xₗ + b₁ⱼ) + b₂`
+    of `multivariate_continuous_to_shallow_relu_uat_axiom`'s statement. -/
+noncomputable def netEval {m : ℕ} (W₁ : Matrix (Fin m) (Fin n) ℝ) (b₁ : Fin m → ℝ)
+    (w₂ : Fin m → ℝ) (b₂ : ℝ) (x : Fin n → ℝ) : ℝ :=
+  (∑ j : Fin m, w₂ j * relu (∑ l : Fin n, W₁ j l * x l + b₁ j)) + b₂
+
+/-- `g` is uniformly approximable on `K` by shallow ReLU networks: for every
+    `ε > 0` some `netEval` is within `ε` of `g` at every point of `K`. -/
+def Approx (K : Set (Fin n → ℝ)) (g : (Fin n → ℝ) → ℝ) : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ (m : ℕ) (W₁ : Matrix (Fin m) (Fin n) ℝ) (b₁ : Fin m → ℝ)
+    (w₂ : Fin m → ℝ) (b₂ : ℝ), ∀ x ∈ K, |netEval W₁ b₁ w₂ b₂ x - g x| ≤ ε
+
+/-- Constants are shallow ReLU networks (no hidden units, output bias `c`). -/
+theorem approx_const (K : Set (Fin n → ℝ)) (c : ℝ) : Approx K (fun _ => c) := by
+  intro ε hε
+  refine ⟨0, 0, 0, 0, c, fun x _ => ?_⟩
+  simp [netEval, hε.le]
+
+/-- Approximability is closed under sums: concatenate the two hidden layers
+    and add the output biases. -/
+theorem approx_add {K : Set (Fin n → ℝ)} {g h : (Fin n → ℝ) → ℝ} (hg : Approx K g)
+    (hh : Approx K h) : Approx K (fun x => g x + h x) := by
+  intro ε hε
+  obtain ⟨m₁, W₁, b₁, w₁, c₁, h₁⟩ := hg (ε / 2) (by linarith)
+  obtain ⟨m₂, W₂, b₂, w₂, c₂, h₂⟩ := hh (ε / 2) (by linarith)
+  refine ⟨m₁ + m₂, fun j l => Fin.addCases (fun j => W₁ j l) (fun j => W₂ j l) j,
+    fun j => Fin.addCases b₁ b₂ j, fun j => Fin.addCases w₁ w₂ j, c₁ + c₂, ?_⟩
+  intro x hx
+  have e : netEval (fun j l => Fin.addCases (fun j => W₁ j l) (fun j => W₂ j l) j)
+      (fun j => Fin.addCases b₁ b₂ j) (fun j => Fin.addCases w₁ w₂ j) (c₁ + c₂) x
+      = netEval W₁ b₁ w₁ c₁ x + netEval W₂ b₂ w₂ c₂ x := by
+    simp only [netEval, Fin.sum_univ_add, Fin.addCases_left, Fin.addCases_right]
+    ring
+  rw [e]
+  have := h₁ x hx
+  have := h₂ x hx
+  calc |netEval W₁ b₁ w₁ c₁ x + netEval W₂ b₂ w₂ c₂ x - (g x + h x)|
+      = |(netEval W₁ b₁ w₁ c₁ x - g x) + (netEval W₂ b₂ w₂ c₂ x - h x)| := by ring_nf
+    _ ≤ |netEval W₁ b₁ w₁ c₁ x - g x| + |netEval W₂ b₂ w₂ c₂ x - h x| := abs_add_le _ _
+    _ ≤ ε := by linarith
+
+/-- Approximability is closed under scalar multiples: scale the output layer. -/
+theorem approx_smul {K : Set (Fin n → ℝ)} {g : (Fin n → ℝ) → ℝ} (c : ℝ) (hg : Approx K g) :
+    Approx K (fun x => c * g x) := by
+  intro ε hε
+  have hpos : 0 < |c| + 1 := by positivity
+  obtain ⟨m, W₁, b₁, w₂, b₂, h⟩ := hg (ε / (|c| + 1)) (div_pos hε hpos)
+  refine ⟨m, W₁, b₁, fun j => c * w₂ j, c * b₂, fun x hx => ?_⟩
+  have e : netEval W₁ b₁ (fun j => c * w₂ j) (c * b₂) x = c * netEval W₁ b₁ w₂ b₂ x := by
+    simp only [netEval, mul_add, Finset.mul_sum, mul_assoc]
+  rw [e, ← mul_sub, abs_mul]
+  have h1 := h x hx
+  have h2 : |c| * |netEval W₁ b₁ w₂ b₂ x - g x| ≤ |c| * (ε / (|c| + 1)) :=
+    mul_le_mul_of_nonneg_left h1 (abs_nonneg c)
+  have h3 : |c| * (ε / (|c| + 1)) ≤ ε := by
+    rw [mul_div_assoc', div_le_iff₀ hpos]
+    nlinarith [abs_nonneg c]
+  linarith
+
+/-- Approximability passes to uniform limits on `K`. -/
+theorem approx_of_near {K : Set (Fin n → ℝ)} {g : (Fin n → ℝ) → ℝ}
+    (h : ∀ δ : ℝ, 0 < δ → ∃ g', Approx K g' ∧ ∀ x ∈ K, |g' x - g x| ≤ δ) : Approx K g := by
+  intro ε hε
+  obtain ⟨g', hg', hclose⟩ := h (ε / 2) (by linarith)
+  obtain ⟨m, W₁, b₁, w₂, b₂, hn⟩ := hg' (ε / 2) (by linarith)
+  refine ⟨m, W₁, b₁, w₂, b₂, fun x hx => ?_⟩
+  have := hn x hx
+  have := hclose x hx
+  calc |netEval W₁ b₁ w₂ b₂ x - g x|
+      = |(netEval W₁ b₁ w₂ b₂ x - g' x) + (g' x - g x)| := by ring_nf
+    _ ≤ |netEval W₁ b₁ w₂ b₂ x - g' x| + |g' x - g x| := abs_add_le _ _
+    _ ≤ ε := by linarith
+
+/-- Ridge functions `x ↦ φ (w·x)` of a continuous scalar profile `φ` are
+    approximable on a compact `K`: the scalar UAT
+    (`universal_approximation_scalar_unconditional`) on an interval containing
+    `w·K`, with its first layer composed with `x ↦ w·x`. -/
+theorem approx_ridge {K : Set (Fin n → ℝ)} (hK : IsCompact K) (φ : ℝ → ℝ) (hφ : Continuous φ)
+    (w : Fin n → ℝ) : Approx K (fun x => φ (∑ l, w l * x l)) := by
+  intro ε hε
+  have hcont : Continuous (fun x : Fin n → ℝ => ∑ l, w l * x l) := by fun_prop
+  obtain ⟨R, hR⟩ : ∃ R : ℝ, ∀ x ∈ K, |∑ l, w l * x l| ≤ R := by
+    obtain ⟨R, hR⟩ := (hK.image hcont).isBounded.subset_closedBall 0
+    exact ⟨R, fun x hx => by
+      have := hR ⟨x, hx, rfl⟩
+      simpa [Metric.mem_closedBall, Real.dist_eq] using this⟩
+  have hab : -(|R| + 1) < |R| + 1 := by
+    have := abs_nonneg R; linarith
+  obtain ⟨m, W₁, b₁, W₂, b₂, happ⟩ :=
+    universal_approximation_scalar_unconditional hab φ hφ.continuousOn ε hε
+  refine ⟨m, fun j l => W₁ j 0 * w l, b₁, fun j => W₂ 0 j, b₂ 0, fun x hx => ?_⟩
+  set t := ∑ l, w l * x l with ht
+  have htmem : t ∈ Set.Icc (-(|R| + 1)) (|R| + 1) := by
+    have h1 := hR x hx
+    have h2 := le_abs_self R
+    constructor
+    · have := neg_abs_le t; rw [← ht] at h1; linarith
+    · have := le_abs_self t; rw [← ht] at h1; linarith
+  have h := happ t htmem
+  have e : netEval (fun j l => W₁ j 0 * w l) b₁ (fun j => W₂ 0 j) (b₂ 0) x
+      = reluMLP W₁ b₁ W₂ b₂ (fun _ => t) 0 := by
+    simp only [netEval, reluMLP, Fin.sum_univ_one]
+    congr 1
+    refine Finset.sum_congr rfl fun j _ => ?_
+    congr 2
+    rw [ht, Finset.mul_sum]
+    refine congrArg (· + b₁ j) (Finset.sum_congr rfl fun l _ => ?_)
+    ring
+  rw [e]
+  exact h
+
+/-! #### Stone-Weierstrass on `K` with ridge cosines -/
+
+section RidgeCosine
+
+variable (K : Set (Fin n → ℝ))
+
+/-- The ridge cosine `x ↦ cos (w·x + c)` on `K`, for `p = (w, c)`. -/
+noncomputable def cosRidge (p : (Fin n → ℝ) × ℝ) : C(K, ℝ) :=
+  ⟨fun x => Real.cos (∑ l, p.1 l * (x : Fin n → ℝ) l + p.2),
+    Real.continuous_cos.comp ((continuous_finset_sum _ fun l _ =>
+      continuous_const.mul ((continuous_apply l).comp continuous_subtype_val)).add
+        continuous_const)⟩
+
+theorem cosRidge_apply (p : (Fin n → ℝ) × ℝ) (x : K) :
+    cosRidge K p x = Real.cos (∑ l, p.1 l * (x : Fin n → ℝ) l + p.2) := rfl
+
+/-- Product-to-sum for ridge cosines. -/
+theorem cosRidge_mul (p q : (Fin n → ℝ) × ℝ) :
+    cosRidge K p * cosRidge K q
+      = (1 / 2 : ℝ) • cosRidge K (p.1 + q.1, p.2 + q.2)
+        + (1 / 2 : ℝ) • cosRidge K (p.1 - q.1, p.2 - q.2) := by
+  ext x
+  have key : ∀ a b : ℝ, Real.cos a * Real.cos b
+      = 1 / 2 * Real.cos (a + b) + 1 / 2 * Real.cos (a - b) := by
+    intro a b; rw [Real.cos_add, Real.cos_sub]; ring
+  have hs : ∑ l, (p.1 + q.1) l * (x : Fin n → ℝ) l + (p.2 + q.2)
+      = (∑ l, p.1 l * (x : Fin n → ℝ) l + p.2) + (∑ l, q.1 l * (x : Fin n → ℝ) l + q.2) := by
+    simp only [Pi.add_apply, add_mul, Finset.sum_add_distrib]; ring
+  have hd : ∑ l, (p.1 - q.1) l * (x : Fin n → ℝ) l + (p.2 - q.2)
+      = (∑ l, p.1 l * (x : Fin n → ℝ) l + p.2) - (∑ l, q.1 l * (x : Fin n → ℝ) l + q.2) := by
+    simp only [Pi.sub_apply, sub_mul, Finset.sum_sub_distrib]; ring
+  change Real.cos (∑ l, p.1 l * (x : Fin n → ℝ) l + p.2)
+      * Real.cos (∑ l, q.1 l * (x : Fin n → ℝ) l + q.2)
+    = (1 / 2 : ℝ) * Real.cos (∑ l, (p.1 + q.1) l * (x : Fin n → ℝ) l + (p.2 + q.2))
+      + (1 / 2 : ℝ) * Real.cos (∑ l, (p.1 - q.1) l * (x : Fin n → ℝ) l + (p.2 - q.2))
+  rw [hs, hd, key]
+
+/-- The linear span of the ridge cosines on `K`. -/
+noncomputable def ridgeSpan : Submodule ℝ C(K, ℝ) :=
+  Submodule.span ℝ (Set.range (cosRidge K))
+
+theorem one_mem_ridgeSpan : (1 : C(K, ℝ)) ∈ ridgeSpan K := by
+  have : cosRidge K (0, 0) = 1 := by
+    ext x; simp [cosRidge_apply]
+  rw [← this]
+  exact Submodule.subset_span ⟨_, rfl⟩
+
+theorem mul_mem_ridgeSpan (f g : C(K, ℝ)) (hf : f ∈ ridgeSpan K) (hg : g ∈ ridgeSpan K) :
+    f * g ∈ ridgeSpan K := by
+  have hmul : f * g ∈ ridgeSpan K * ridgeSpan K := Submodule.mul_mem_mul hf hg
+  rw [ridgeSpan, Submodule.span_mul_span] at hmul
+  refine (Submodule.span_le.mpr ?_) hmul
+  rintro z ⟨u, ⟨p, rfl⟩, v, ⟨q, rfl⟩, rfl⟩
+  change cosRidge K p * cosRidge K q ∈ ridgeSpan K
+  rw [cosRidge_mul]
+  exact Submodule.add_mem _
+    (Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, rfl⟩))
+    (Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, rfl⟩))
+
+/-- The ridge-cosine subalgebra of `C(K, ℝ)` (the span is closed under
+    products by `cosRidge_mul` and contains `1`). -/
+noncomputable def ridgeAlg : Subalgebra ℝ C(K, ℝ) :=
+  (ridgeSpan K).toSubalgebra (one_mem_ridgeSpan K) (mul_mem_ridgeSpan K)
+
+/-- The ridge cosines separate points: if `x i ≠ y i`, take `w = eᵢ / d` and
+    `c = π/2 - yᵢ / d` with `d = xᵢ - yᵢ`, so the values are
+    `cos (1 + π/2) = -sin 1 ≠ 0 = cos (π/2)`. -/
+theorem ridgeAlg_separatesPoints : (ridgeAlg K).SeparatesPoints := by
+  intro x y hxy
+  have hne : (x : Fin n → ℝ) ≠ y := fun h => hxy (Subtype.ext h)
+  obtain ⟨i, hi⟩ := Function.ne_iff.mp hne
+  set d := (x : Fin n → ℝ) i - (y : Fin n → ℝ) i with hd
+  have hd0 : d ≠ 0 := sub_ne_zero.mpr hi
+  set p : (Fin n → ℝ) × ℝ := (Pi.single i (1 / d), Real.pi / 2 - (y : Fin n → ℝ) i / d)
+  refine ⟨cosRidge K p, ⟨cosRidge K p, Submodule.subset_span ⟨p, rfl⟩, rfl⟩, ?_⟩
+  have hsum : ∀ z : K, ∑ l, p.1 l * (z : Fin n → ℝ) l = (1 / d) * (z : Fin n → ℝ) i := by
+    intro z
+    simp only [p, Pi.single_apply]
+    rw [Finset.sum_eq_single i]
+    · simp
+    · intro b _ hb; simp [hb]
+    · simp
+  change cosRidge K p x ≠ cosRidge K p y
+  rw [cosRidge_apply, cosRidge_apply, hsum, hsum]
+  have hx : 1 / d * (x : Fin n → ℝ) i + p.2 = 1 + Real.pi / 2 := by
+    simp only [p]
+    field_simp
+    rw [hd]
+    ring
+  have hy : 1 / d * (y : Fin n → ℝ) i + p.2 = Real.pi / 2 := by
+    simp only [p]
+    field_simp
+    ring
+  rw [hx, hy, Real.cos_pi_div_two, Real.cos_add_pi_div_two]
+  have : 0 < Real.sin 1 := Real.sin_pos_of_pos_of_lt_pi one_pos
+    (lt_trans (by norm_num) Real.pi_gt_three)
+  linarith
+
+/-- Every element of the ridge span is (the restriction to `K` of) an
+    approximable function. -/
+theorem approx_of_mem_ridgeSpan (hK : IsCompact K) (g : C(K, ℝ)) (hg : g ∈ ridgeSpan K) :
+    ∃ G : (Fin n → ℝ) → ℝ, Approx K G ∧ ∀ x : K, G x = g x := by
+  induction hg using Submodule.span_induction with
+  | mem g hg =>
+    obtain ⟨p, rfl⟩ := hg
+    refine ⟨fun x => Real.cos (∑ l, p.1 l * x l + p.2), ?_, fun x => rfl⟩
+    exact approx_ridge hK (fun t => Real.cos (t + p.2)) (by fun_prop) p.1
+  | zero =>
+    exact ⟨fun _ => 0, approx_const K 0, fun x => rfl⟩
+  | add f g _ _ hf hg =>
+    obtain ⟨F, hF, hFe⟩ := hf
+    obtain ⟨G, hG, hGe⟩ := hg
+    exact ⟨fun x => F x + G x, approx_add hF hG, fun x => by simp [hFe, hGe]⟩
+  | smul c g _ hg =>
+    obtain ⟨G, hG, hGe⟩ := hg
+    exact ⟨fun x => c * G x, approx_smul c hG, fun x => by simp [hGe]⟩
+
+end RidgeCosine
+
+/-- Every continuous `f` is approximable by shallow ReLU networks on a
+    compact `K`: Stone-Weierstrass in the ridge-cosine subalgebra, then
+    `approx_of_mem_ridgeSpan`, then `approx_of_near`. -/
+theorem approx_of_continuous (f : (Fin n → ℝ) → ℝ) (hf : Continuous f)
+    (K : Set (Fin n → ℝ)) (hK : IsCompact K) : Approx K f := by
+  haveI : CompactSpace K := isCompact_iff_compactSpace.mp hK
+  apply approx_of_near
+  intro δ hδ
+  obtain ⟨g, hg⟩ := ContinuousMap.exists_mem_subalgebra_near_continuous_of_separatesPoints
+    (ridgeAlg K) (ridgeAlg_separatesPoints K) (fun x : K => f x) (by fun_prop) δ hδ
+  obtain ⟨G, hG, hGe⟩ := approx_of_mem_ridgeSpan K hK g g.2
+  refine ⟨G, hG, fun x hx => ?_⟩
+  have := hg ⟨x, hx⟩
+  rw [Real.norm_eq_abs] at this
+  rw [hGe ⟨x, hx⟩]
+  exact this.le
+
+end ShallowRelu
+
+/-- **Multivariate scalar UAT for shallow ReLU networks — a THEOREM since
+    session 919** (an axiom, under this same name and statement, from
+    session 348 to session 918). For any continuous scalar function
+    `f : ℝⁿ → ℝ`, any compact `K ⊂ ℝⁿ`, and any `ε > 0`, there exists a
+    single-hidden-layer ReLU MLP whose uniform error on `K` is at most `ε`.
+
+    The MLP is given as `m` hidden units with first-layer weights
+    `W₁ : Matrix (Fin m) (Fin n) ℝ`, biases `b₁ : Fin m → ℝ`, output
+    weights `w₂ : Fin m → ℝ`, and output bias `b₂ : ℝ`. The function
+    `x ↦ b₂ + Σⱼ w₂ⱼ · relu(Σₗ W₁ⱼₗ · xₗ + b₁ⱼ)` is within `ε` of `f` on
+    `K`.
+
+    **Proof (s919).** `ShallowRelu.approx_of_continuous`: Stone-Weierstrass
+    in the ridge-cosine subalgebra of `C(K, ℝ)`, each ridge cosine
+    approximated through the session-249 scalar UAT, and approximability
+    closed under sums, scalar multiples and uniform limits. No
+    Hahn-Banach, no signed Riesz, no measure theory; the closure is
+    `[propext, Classical.choice, Quot.sound]`.
+
+    **Named referent.** Cybenko 1989, Theorem 1; Hornik 1991, Theorem 2 —
+    for the statement; the proof route is the one above. The `_axiom`
+    suffix is kept so that the name-preserving retirement is visible to
+    `#print axioms` readers and the ledgers that recorded it. -/
+theorem multivariate_continuous_to_shallow_relu_uat_axiom
+    (n : ℕ) (f : (Fin n → ℝ) → ℝ) (_hf : Continuous f)
+    (K : Set (Fin n → ℝ)) (_hK : IsCompact K)
+    (ε : ℝ) (_hε : 0 < ε) :
+    ∃ (m : ℕ) (W₁ : Matrix (Fin m) (Fin n) ℝ) (b₁ : Fin m → ℝ)
+      (w₂ : Fin m → ℝ) (b₂ : ℝ),
+      ∀ x ∈ K,
+        |(∑ j : Fin m, w₂ j * relu (∑ l : Fin n, W₁ j l * x l + b₁ j))
+          + b₂ - f x| ≤ ε :=
+  ShallowRelu.approx_of_continuous f _hf K _hK ε _hε

@@ -241,6 +241,7 @@ import PhysProof.Physics.CondensedMatter.JosephsonRelation
 -- Physics: QFT Free Fields & Fock Space
 import PhysProof.Physics.QFT.FreeField.FockSpace
 import PhysProof.Physics.QFT.FreeField.ScalarField
+import PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect
 
 -- Physics: QFT Axiomatic Frameworks
 import PhysProof.Physics.QFT.Axioms.PoincareGroup
@@ -476,6 +477,7 @@ import PhysProof.Mathlib.HilbertTensorProduct
 
 -- Axiom Layer (Mathlib debt tracking)
 import PhysProof.Axioms.MathLibDebt
+import PhysProof.Axioms.DegenerateStatements
 
 -- Cross-Project Bridge
 import PhysProof.Bridge.QuantumInfoBridge
@@ -1029,22 +1031,171 @@ assert_pure_kernel PhysProof.BorelPVM.expOp_eq_stoneOpB
 assert_pure_kernel PhysProof.BorelPVM.unitaryGroup_eq_stoneGroupB
 
 -- ============================================================
--- `gaugeElement_inv_continuous_axiom` is kernel-refuted (session 919)
+-- `gaugeElement_inv_continuous_axiom`: kernel-refuted, then RETIRED (session 919)
 -- ============================================================
--- The s239 axiom asserts that every gauge transformation of every
--- `PrincipalBundle` has a continuous inverse. `PrincipalBundle` does not require
--- the division map to be continuous (no local triviality), and on a bundle over a
--- point with a coset topology on `Perm ℚ` the inverse `p ↦ p σ` of the continuous
--- gauge transformation `p ↦ p σ⁻¹` (`σ x = 2x`) is discontinuous. The hypothesis
--- form refutes the statement with no project axiom and survives a deletion of the
--- axiom; the live form derives `False` in this environment, and its closure is the
--- kernel three plus the axiom (so it is pinned `assert_no_sorry`, not pure kernel).
--- Deleting the axiom, or adding the missing hypothesis to `PrincipalBundle`, is an
--- owner decision recorded in the session 919 journal.
+-- The s239 axiom asserted that every gauge transformation of every
+-- `PrincipalBundle` has a continuous inverse. Through s918 `PrincipalBundle` did
+-- not require the division map to be continuous, and on a bundle over a point with
+-- a coset topology on `Perm ℚ` the inverse `p ↦ p σ` of the continuous gauge
+-- transformation `p ↦ p σ⁻¹` (`σ x = 2x`) is discontinuous. Owner-approved repair
+-- (s919): `PrincipalBundle` gained the field `division_continuous` (Husemoller,
+-- Fibre Bundles, Ch. 4 §2: the translation function is continuous), the inverse's
+-- continuity is the theorem `GaugeTransformation.continuous_gaugeElement_inv_smul`,
+-- and the axiom is DELETED. The refutation stays kernel-checkable as a frozen record
+-- over a verbatim copy of the s918 field set
+-- (`GaugeInvRefutation.PrincipalBundleWithoutDivision`, related to the current
+-- structure by `GaugeInvRefutation.principalBundleEquiv`), and
+-- `division_hypothesis_is_necessary` shows the new field cannot be dropped.
+-- The retirement gate below must sit HERE (the root), per its docstring.
+assert_axiom_retired "PhysProof.gaugeElement_inv_continuous_axiom"
+assert_pure_kernel PhysProof.GaugeTransformation.continuous_gaugeElement_inv_smul
+assert_pure_kernel PhysProof.GaugeTransformation.inv'
+assert_pure_kernel PhysProof.instGroupGaugeTransformation
+assert_pure_kernel PhysProof.hasContinuousDivision_of_local_coords
 assert_pure_kernel PhysProof.gaugeElement_inv_continuous_hypothesis_yields_false
+assert_pure_kernel PhysProof.division_hypothesis_is_necessary
+assert_pure_kernel PhysProof.GaugeInvRefutation.principalBundleEquiv
 assert_pure_kernel PhysProof.GaugeInvRefutation.cexGauge
 assert_pure_kernel PhysProof.GaugeInvRefutation.rmul_doubling_not_continuous
-assert_no_sorry PhysProof.gaugeElement_inv_continuous_axiom_yields_false
+assert_pure_kernel PhysProof.GaugeInvRefutation.cexBundle_not_hasContinuousDivision
+
+-- ============================================================
+-- The free-scalar sign repair (session 919)
+-- ============================================================
+-- With Mathlib's kernel e^{-2πi⟨x,ξ⟩} evaluated on the FORWARD mass shell, the
+-- pre-s919 `massShellRestrictionFn` made time translations act on one-particle
+-- states as exp(-2πitω_p), and {vacuum_invariant, covariance,
+-- translations_generated, jointSpectralMeasure, spectralCondition} derived False
+-- jointly. Owner-approved repair: the def evaluates the INVERSE transform 𝓕⁻ on
+-- the forward shell (positive energy); no axiom text changed. The pre-s919 family
+-- is kept as a frozen, hypothesis-form kernel record in ScalarFieldSignDefect.lean.
+-- Under Mathlib's 2π normalisation the sharp one-particle gap is 2πm; `hasMassGap m`
+-- stays true, not sharp (a sharp statement is an open owner decision).
+assert_pure_kernel PhysProof.massShellRestrictionFn_timeTranslation
+assert_pure_kernel PhysProof.massShellRestriction_nonzero
+assert_pure_kernel PhysProof.FreeScalarSignDefect.fwdShellFn_timeShift
+assert_pure_kernel PhysProof.FreeScalarSignDefect.L2_quot_tendsto
+assert_pure_kernel PhysProof.FreeScalarSignDefect.massShellRestrictionFn_not_forwardPhase
+assert_pure_kernel PhysProof.FreeScalarSignDefect.fwdShellFn_eq_conj
+assert_no_sorry PhysProof.FreeScalarSignDefect.pre_s919_free_scalar_axioms_inconsistent
+assert_no_sorry PhysProof.FreeScalarSignDefect.repaired_oneParticle_energy_ge
+-- Pure kernel once FockSpace's bosonGramPerm_cons_laplace was proved (same session).
+assert_pure_kernel PhysProof.FreeScalarSignDefect.pre_s919_free_scalar_axioms_inconsistent
+assert_pure_kernel PhysProof.FreeScalarSignDefect.repaired_oneParticle_energy_ge
+
+-- ============================================================
+-- Three more s919 statement repairs (owner-approved)
+-- ============================================================
+-- Wilson transfer-matrix L² contraction (MassGapFromLattice.lean, private axiom
+-- s239–s918): the s919 sweep proved its statement EQUIVALENT to
+-- `Measure.haar univ = 1`, a claim about the `Classical.choice`-selected compact
+-- that normalises Mathlib's `haar`. The timeslice measures are now products of
+-- `normalizedHaar G = haarMeasure ⊤` (total mass 1, kernel-checked) and the axiom is
+-- a theorem with the same name and statement text. The string form matches the
+-- mangled private name.
+assert_axiom_retired "PhysProof.transferMatrix_contraction_axiom"
+assert_no_sorry PhysProof.transferMatrix_contraction
+assert_pure_kernel PhysProof.transferMatrix_contraction
+assert_pure_kernel PhysProof.transferMatrix_bounded
+assert_pure_kernel PhysProof.transferMatrix_eigenvalue_le_one
+assert_pure_kernel PhysProof.normalizedHaar_univ
+-- Margolus–Levitin: the threshold constant 1.6566e-34 J·s exceeded h/4, so the axiom
+-- failed at the saturating two-level gate (ML 1998 §2.1). It is now exactly h/4.
+assert_no_sorry PhysProof.InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four
+assert_pure_kernel PhysProof.InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four
+assert_no_sorry PhysProof.InformationThermodynamics.piHbarHalfJouleSeconds_le_planck_div_four
+assert_pure_kernel PhysProof.InformationThermodynamics.piHbarHalfJouleSeconds_le_planck_div_four
+-- Berry–Keating: `berry_keating_operator_existence_axiom` (s250–s918) asserted
+-- `BerryKeatingOperatorExistenceProperty`, which is pure-kernel equivalent to
+-- Mathlib's `RiemannHypothesis`. It was RESTATED and RENAMED, not retired by proof:
+-- the assumption lives on as `riemann_hypothesis_axiom : RiemannHypothesis`, and the
+-- old name is a deprecated THEOREM with the old statement, proved from it. The first
+-- line asserts only that no AXIOM carries the old name.
+assert_axiom_retired "PhysProof.RiemannHypothesis.berry_keating_operator_existence_axiom"
+assert_pure_kernel PhysProof.RiemannHypothesis.berryKeatingConjecture_unconditional
+assert_pure_kernel PhysProof.RiemannHypothesis.berryKeatingOperatorExistenceProperty_iff_riemannHypothesis
+-- Cameron–Martin: restated with `[SecondCountableTopology H]` (the unrestricted form
+-- rules out real-valued-measurable cardinals). No sorry anywhere in its closure.
+assert_no_sorry PhysProof.cameron_martin
+
+-- ============================================================
+-- Retirement by proof: nine axioms from the s919 soundness sweep,
+-- plus two redundant ones
+-- ============================================================
+-- The s919 sweep classed each project axiom; these nine were PROVABLE as stated,
+-- and each is now a theorem (or, for `fermionDualMapExt`, a def) with the same
+-- name and the same statement. `assert_axiom_retired` is only non-vacuous here at
+-- the root (s906), so the names are pinned here; the five FockSpace names are
+-- private, so their no-sorry / pure-kernel guards live in FockSpace.lean.
+--
+-- FockSpace: `bosonGramPerm_cons_laplace` (s235, first-row Laplace expansion of
+-- the Gram permanent) via the generic `permSum_cons_laplace`; the
+-- `fermionDualMapExt` quartet (data + ιMulti + add + smul) through the conjugate
+-- module and the linear universal property of `exteriorPower`.
+assert_axiom_retired "PhysProof.bosonGramPerm_cons_laplace"
+assert_axiom_retired "PhysProof.fermionDualMapExt"
+assert_axiom_retired "PhysProof.fermionDualMapExt_ιMulti"
+assert_axiom_retired "PhysProof.fermionDualMapExt_add"
+assert_axiom_retired "PhysProof.fermionDualMapExt_smul"
+assert_no_sorry PhysProof.permSum_cons_laplace
+assert_pure_kernel PhysProof.permSum_cons_laplace
+assert_pure_kernel PhysProof.BoseFockSpace.ccr
+assert_pure_kernel PhysProof.BoseFockSpace.creation_adjoint
+assert_pure_kernel PhysProof.FermiFockSpace.car
+assert_pure_kernel PhysProof.FermiFockSpace.pauli_exclusion
+-- Strong subadditivity (DensityOperator.lean, axiom s204–s918): the matrix of
+-- ρ_ABC in a tensor-product orthonormal basis, Lean-QuantumInfo's kernel-pure
+-- `Sᵥₙ_strong_subadditivity`, and the bridge `vonNeumannEntropy_eq_Sᵥₙ` plus the
+-- three marginal lemmas.
+assert_axiom_retired "PhysProof.QuantumDarwinism.strongSubadditivity_axiom"
+assert_no_sorry PhysProof.QuantumDarwinism.strongSubadditivity_axiom
+assert_pure_kernel PhysProof.QuantumDarwinism.strongSubadditivity_axiom
+assert_pure_kernel PhysProof.QuantumDarwinism.strongSubadditivity
+assert_pure_kernel PhysProof.QuantumDarwinism.toMState
+assert_pure_kernel PhysProof.QuantumDarwinism.vonNeumannEntropy_eq_Sᵥₙ
+assert_pure_kernel PhysProof.QuantumDarwinism.toMState_traceRight
+assert_pure_kernel PhysProof.QuantumDarwinism.toMState_traceLeft
+assert_pure_kernel PhysProof.QuantumDarwinism.toMState_BC
+-- Weyl eigenvalue continuity (NeuralGapDetection.lean, axiom s250–s918), for
+-- every n and k, by Weyl's perturbation inequality `WeylPerturbation.weyl`
+-- (the inertia / dimension-count argument over ℝ).
+assert_axiom_retired "PhysProof.hermitian_eigenvalues₀_continuous"
+assert_no_sorry PhysProof.hermitian_eigenvalues₀_continuous
+assert_pure_kernel PhysProof.hermitian_eigenvalues₀_continuous
+assert_pure_kernel PhysProof.WeylPerturbation.weyl
+assert_pure_kernel PhysProof.continuous_gapExtendedScalar
+assert_pure_kernel PhysProof.continuous_gapExtended
+assert_pure_kernel PhysProof.spectralGapMatrix_continuous_unconditional
+assert_pure_kernel PhysProof.continuous_gapExtendedScalar_unconditional
+assert_pure_kernel PhysProof.continuous_gapExtended_unconditional
+-- Shallow-ReLU universal approximation (NeuralApproximation.lean, axiom
+-- s346–s918): Stone–Weierstrass in the ridge-cosine subalgebra of C(K, ℝ), each
+-- ridge cosine approximated by the s249 scalar UAT, and shallow nets closed under
+-- sums, scalar multiples and uniform limits (namespace `ShallowRelu`). With the
+-- Weyl retirement above, the neural gap detector's capstone is pure kernel too.
+assert_axiom_retired "PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom"
+assert_no_sorry PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom
+assert_pure_kernel PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom
+assert_pure_kernel PhysProof.ShallowRelu.approx_of_continuous
+assert_pure_kernel PhysProof.coordPolynomialFunction_uniform_relu_approximable
+assert_pure_kernel PhysProof.multivariate_UAT_relu_mlp_certified
+assert_pure_kernel PhysProof.universal_approximation_certified_unconditional
+assert_pure_kernel PhysProof.neural_extends_bf_gap_detection_unconditional
+-- The ReLU discriminatory property (CybenkoLemma1.lean, axiom s421–s918): steep
+-- ramp differences converge to half-space indicators (dominated convergence), so
+-- the two Jordan parts agree on every half-space; `Measure.ext_of_charFunDual`
+-- makes them equal and mutual singularity makes both zero.
+assert_axiom_retired "PhysProof.CybenkoLemma1.relu_discriminatory_axiom"
+assert_no_sorry PhysProof.CybenkoLemma1.relu_discriminatory_axiom
+assert_pure_kernel PhysProof.CybenkoLemma1.relu_discriminatory_axiom
+assert_pure_kernel PhysProof.CybenkoLemma1.jordan_parts_eq_on_halfspace
+-- Two REDUNDANT axioms (SOConnectivity.lean): `instT2SpaceG₂` / `instT2SpaceE₈`
+-- asserted what the sibling axioms `instCompactSimpleLieGroupG₂` / `…E₈` already
+-- carry in their `t2` field. They are now instances projecting that field, same
+-- names and types. This is not a proof from the kernel: the Hausdorff property
+-- still rests on the (opaque) exceptional-group axioms, just no longer twice.
+assert_axiom_retired "PhysProof.instT2SpaceG₂"
+assert_axiom_retired "PhysProof.instT2SpaceE₈"
 
 -- Run PhysProof linters across all imported modules.
 -- Three linters active (session 144):

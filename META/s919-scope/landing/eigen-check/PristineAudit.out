@@ -1,0 +1,277 @@
+META/s919-scope/landing/eigen-check/PristineAudit.lean:103:0: warning: Unscoped option maxHeartbeats is not allowed:
+Please scope this to individual declarations, as in
+```
+set_option maxHeartbeats in
+-- comment explaining why this is necessary
+example : ... := ...
+```
+
+Note: This linter can be disabled with `set_option linter.style.setOption false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:104:0: warning: Setting options starting with 'debug', 'pp', 'profiler', 'trace' is only intended for development and not for final code. If you intend to submit this contribution to the Mathlib project, please remove 'set_option pp.unicode.fun'.
+
+Note: This linter can be disabled with `set_option linter.style.setOption false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:381:12: warning: This simp argument is unused:
+  inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  simp [i̵n̵n̵e̵r̵_̵s̵e̵l̵f̵_̵e̵q̵_̵n̵o̵r̵m̵_̵s̵q̵,̵ ̵he_norm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:510:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:665:12: warning: This simp argument is unused:
+  inner_self_eq_norm_sq
+
+Hint: Omit it from the simp argument list.
+  simp [i̵n̵n̵e̵r̵_̵s̵e̵l̵f̵_̵e̵q̵_̵n̵o̵r̵m̵_̵s̵q̵,̵ ̵he_norm]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:720:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:809:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:883:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:995:6: warning: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:1022:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:1024:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:1035:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:1157:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:1237:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:1251:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:1304:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:1310:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:1416:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:1418:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+'PhysProof.trace_eq_sum_eigenvalues₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.hermitian_eigenvalues₀_continuous_n3_middle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.hermitian_middle_eigenvalues_sum_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralGapMatrix_n3_continuous_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.trace_sq_eq_sum_sq_eigenvalues₀' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.hermitian_n4_middle_pair_product_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.hermitian_eigenvalues₀_continuous_n4_k1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.hermitian_eigenvalues₀_continuous_n4_k2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralGapMatrix_n4_continuous_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralGapMatrix_n2_continuous_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralGapMatrix_continuous_for_n_le_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.continuous_gapExtendedScalar_for_n_le_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.continuous_gapExtended_for_n_le_4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spectralGapMatrix_continuous_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.hermitian_eigenvalues₀_continuous,
+ Quot.sound]
+'PhysProof.continuous_gapExtendedScalar_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.hermitian_eigenvalues₀_continuous,
+ Quot.sound]
+'PhysProof.continuous_gapExtended_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.hermitian_eigenvalues₀_continuous,
+ Quot.sound]
+TARGET KIND=axiom LPARAMS=[] TYPEHASH=1144104814 TYPESORRY=false VALUESORRY=noValue ISUNSAFE=false
+PhysProof.hermitian_eigenvalues₀_continuous : ∀ (n : Nat) (k : Fin (@Fintype.card.{0} (Fin n) (Fin.fintype n))),
+  @Continuous.{0, 0}
+    (@Subtype.{1} (Matrix.{0, 0, 0} (Fin n) (Fin n) Real) fun (H : Matrix.{0, 0, 0} (Fin n) (Fin n) Real) ↦
+      @Matrix.IsHermitian.{0, 0} Real (Fin n)
+        (@InvolutiveStar.toStar.{0} Real
+          (@StarAddMonoid.toInvolutiveStar.{0} Real
+            (@AddCommMonoid.toAddMonoid.{0} Real
+              (@NonUnitalNonAssocSemiring.toAddCommMonoid.{0} Real
+                (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Real
+                  (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Real
+                    (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Real
+                      (@NonUnitalNormedCommRing.toNonUnitalCommRing.{0} Real
+                        (@NormedCommRing.toNonUnitalNormedCommRing.{0} Real Real.normedCommRing)))))))
+            (@StarRing.toStarAddMonoid.{0} Real
+              (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Real
+                (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Real
+                  (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Real
+                    (@NonUnitalNormedCommRing.toNonUnitalCommRing.{0} Real
+                      (@NormedCommRing.toNonUnitalNormedCommRing.{0} Real Real.normedCommRing)))))
+              instStarRingReal)))
+        H)
+    Real
+    (@instTopologicalSpaceSubtype.{0} (Matrix.{0, 0, 0} (Fin n) (Fin n) Real)
+      (fun (H : Matrix.{0, 0, 0} (Fin n) (Fin n) Real) ↦
+        @Matrix.IsHermitian.{0, 0} Real (Fin n)
+          (@InvolutiveStar.toStar.{0} Real
+            (@StarAddMonoid.toInvolutiveStar.{0} Real
+              (@AddCommMonoid.toAddMonoid.{0} Real
+                (@NonUnitalNonAssocSemiring.toAddCommMonoid.{0} Real
+                  (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Real
+                    (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Real
+                      (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Real
+                        (@NonUnitalNormedCommRing.toNonUnitalCommRing.{0} Real
+                          (@NormedCommRing.toNonUnitalNormedCommRing.{0} Real Real.normedCommRing)))))))
+              (@StarRing.toStarAddMonoid.{0} Real
+                (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Real
+                  (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Real
+                    (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Real
+                      (@NonUnitalNormedCommRing.toNonUnitalCommRing.{0} Real
+                        (@NormedCommRing.toNonUnitalNormedCommRing.{0} Real Real.normedCommRing)))))
+                instStarRingReal)))
+          H)
+      (@instTopologicalSpaceMatrix.{0, 0, 0} (Fin n) (Fin n) Real
+        (@UniformSpace.toTopologicalSpace.{0} Real
+          (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))))
+    (@UniformSpace.toTopologicalSpace.{0} Real (@PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))
+    fun
+      (p :
+        @Subtype.{1} (Matrix.{0, 0, 0} (Fin n) (Fin n) Real) fun (H : Matrix.{0, 0, 0} (Fin n) (Fin n) Real) ↦
+          @Matrix.IsHermitian.{0, 0} Real (Fin n)
+            (@InvolutiveStar.toStar.{0} Real
+              (@StarAddMonoid.toInvolutiveStar.{0} Real
+                (@AddCommMonoid.toAddMonoid.{0} Real
+                  (@NonUnitalNonAssocSemiring.toAddCommMonoid.{0} Real
+                    (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Real
+                      (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Real
+                        (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Real
+                          (@NonUnitalNormedCommRing.toNonUnitalCommRing.{0} Real
+                            (@NormedCommRing.toNonUnitalNormedCommRing.{0} Real Real.normedCommRing)))))))
+                (@StarRing.toStarAddMonoid.{0} Real
+                  (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Real
+                    (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Real
+                      (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Real
+                        (@NonUnitalNormedCommRing.toNonUnitalCommRing.{0} Real
+                          (@NormedCommRing.toNonUnitalNormedCommRing.{0} Real Real.normedCommRing)))))
+                  instStarRingReal)))
+            H) ↦
+    @Matrix.IsHermitian.eigenvalues₀.{0, 0} Real Real.instRCLike (Fin n) (Fin.fintype n)
+      (@Subtype.val.{1} (Matrix.{0, 0, 0} (Fin n) (Fin n) Real)
+        (fun (H : Matrix.{0, 0, 0} (Fin n) (Fin n) Real) ↦
+          @Matrix.IsHermitian.{0, 0} Real (Fin n)
+            (@InvolutiveStar.toStar.{0} Real
+              (@StarAddMonoid.toInvolutiveStar.{0} Real
+                (@AddCommMonoid.toAddMonoid.{0} Real
+                  (@NonUnitalNonAssocSemiring.toAddCommMonoid.{0} Real
+                    (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Real
+                      (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Real
+                        (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Real
+                          (@NonUnitalNormedCommRing.toNonUnitalCommRing.{0} Real
+                            (@NormedCommRing.toNonUnitalNormedCommRing.{0} Real Real.normedCommRing)))))))
+                (@StarRing.toStarAddMonoid.{0} Real
+                  (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Real
+                    (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Real
+                      (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Real
+                        (@NonUnitalNormedCommRing.toNonUnitalCommRing.{0} Real
+                          (@NormedCommRing.toNonUnitalNormedCommRing.{0} Real Real.normedCommRing)))))
+                  instStarRingReal)))
+            H)
+        p)
+      (instDecidableEqFin n)
+      (@Subtype.property.{1} (Matrix.{0, 0, 0} (Fin n) (Fin n) Real)
+        (fun (H : Matrix.{0, 0, 0} (Fin n) (Fin n) Real) ↦
+          @Matrix.IsHermitian.{0, 0} Real (Fin n)
+            (@InvolutiveStar.toStar.{0} Real
+              (@StarAddMonoid.toInvolutiveStar.{0} Real
+                (@AddCommMonoid.toAddMonoid.{0} Real
+                  (@NonUnitalNonAssocSemiring.toAddCommMonoid.{0} Real
+                    (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Real
+                      (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Real
+                        (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Real
+                          (@NonUnitalNormedCommRing.toNonUnitalCommRing.{0} Real
+                            (@NormedCommRing.toNonUnitalNormedCommRing.{0} Real Real.normedCommRing)))))))
+                (@StarRing.toStarAddMonoid.{0} Real
+                  (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring.{0} Real
+                    (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing.{0} Real
+                      (@NonUnitalCommRing.toNonUnitalNonAssocCommRing.{0} Real
+                        (@NonUnitalNormedCommRing.toNonUnitalCommRing.{0} Real
+                          (@NormedCommRing.toNonUnitalNormedCommRing.{0} Real Real.normedCommRing)))))
+                  instStarRingReal)))
+            H)
+        p)
+      k
+'PhysProof.hermitian_eigenvalues₀_continuous' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.hermitian_eigenvalues₀_continuous,
+ Quot.sound]
+'PhysProof.continuous_gapExtendedScalar' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.hermitian_eigenvalues₀_continuous,
+ Quot.sound]
+'PhysProof.continuous_gapExtended' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.hermitian_eigenvalues₀_continuous,
+ Quot.sound]
+'PhysProof.spectralGapMatrix_continuous_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.hermitian_eigenvalues₀_continuous,
+ Quot.sound]
+'PhysProof.continuous_gapExtendedScalar_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.hermitian_eigenvalues₀_continuous,
+ Quot.sound]
+'PhysProof.continuous_gapExtended_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.hermitian_eigenvalues₀_continuous,
+ Quot.sound]
+'PhysProof.neural_extends_bf_gap_detection_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.hermitian_eigenvalues₀_continuous,
+ PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom,
+ Quot.sound]
+'PhysProof.universal_approximation_certified_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom,
+ Quot.sound]
+META/s919-scope/landing/eigen-check/PristineAudit.lean:8:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:56:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:60:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:62:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/eigen-check/PristineAudit.lean:63:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+rc=0 secs=14

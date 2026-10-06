@@ -62,14 +62,15 @@ caps the information capacity of any bounded spatial region. Composing them,
 the module shows redundancy is capacity-limited — R_δ·(1-δ)·S ≤ 2NL against
 an abstract per-subsystem capacity ceiling L, and R_δ ≤ 4πRE/((1-δ)·S) when
 the environment is confined to a region of radius R and energy E. Every step
-is kernel-pure: the chain deliberately avoids the axiom-discharged strong
-subadditivity, taking the Araki–Lieb direction as an explicit hypothesis
-instead. The module also ships broadcastQubitSetup, the first concrete
-QDarwinismSetup instance in the tree — a GHZ-profile three-qubit witness
-whose oracle assignment reproduces the textbook mutual-information plateau
-I(S:{i}) = S(ρ_S) exactly and satisfies the Schmidt complementarity of
-PureGlobalState, closing a latent joint-satisfiability gap: before this file
-no instance witnessed that the Redundancy module's hypotheses can hold at all.
+is kernel-pure: the chain deliberately avoids strong subadditivity (then
+axiom-discharged; pure kernel since session 919), taking the Araki–Lieb
+direction as an explicit hypothesis instead. The module also ships
+broadcastQubitSetup, the first concrete QDarwinismSetup instance in the tree —
+a GHZ-profile three-qubit witness whose oracle assignment reproduces the
+textbook mutual-information plateau I(S:{i}) = S(ρ_S) exactly and satisfies
+the Schmidt complementarity of PureGlobalState, closing a latent
+joint-satisfiability gap: before this file no instance witnessed that the
+Redundancy module's hypotheses can hold at all.
 -/
 
 /- PLAIN
@@ -221,8 +222,12 @@ The two physical hypotheses, in the explicit-premise convention of
 * `hAL` — the Araki–Lieb triangle direction S(ρ_S) - S(ρ_F) ≤ S(ρ_SF),
   a true theorem of quantum theory (Araki & Lieb 1970; Nielsen & Chuang
   §11.3.4) taken at the oracle level. Taking it as a premise keeps this
-  chain OFF the axiom-discharged `strongSubadditivity` and hence
-  kernel-pure.
+  chain OFF `strongSubadditivity`; while that theorem was axiom-discharged
+  (until session 919; now pure kernel), this is what kept the chain
+  kernel-pure. The same direction is now proved for actual
+  `DensityOperator` marginals (`vonNeumannEntropy_triangle_ineq_one_way`,
+  s919); whether this oracle-level premise can be discharged from it is
+  unchecked.
 * `hcap` — the capacity coupling S(ρ_F) ≤ |F|·L: fragment entropy is
   bounded by the fragment's share of an abstract per-subsystem capacity
   ceiling L. For Hilbert fragments, L = max_k log(dim H_Eₖ) realizes
@@ -759,10 +764,11 @@ end PhysProof
 
 -- ============================================================
 -- Pure-kernel guards (session 841).
--- The objectivity-bound chain deliberately routes AROUND the
--- axiom-discharged `strongSubadditivity` (the Araki–Lieb direction is
--- the explicit `hAL` premise instead), so every theorem here rests on
--- nothing but propext, Classical.choice and Quot.sound. These guards
+-- The objectivity-bound chain deliberately routes AROUND
+-- `strongSubadditivity`, axiom-discharged until session 919 and now pure
+-- kernel (the Araki–Lieb direction is the explicit `hAL` premise
+-- instead), so every theorem here rests on nothing but propext,
+-- Classical.choice and Quot.sound. These guards
 -- turn that design decision into a build invariant: if a future edit
 -- routes any of these through a project axiom, a `sorry`, or a
 -- `native_decide`, the BUILD fails rather than the docstring quietly

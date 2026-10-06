@@ -301,7 +301,19 @@ axiom IsDefEq.uniq (env : VEnv) (n : Nat) (ctx : VCtx)
   -- DISCHARGE PATH: Lean4LeanAdapter.uniq_through_adapter (restated s647 to
   --   the matching existential-common-sort form)
 
-/-- **Soundness of the verified typechecker.**
+/-- **DEGENERATE STATEMENT (s919).** The local `typeCheck` is the constant `.outOfFuel`
+stub, so the hypothesis `typeCheck env decl fuel = .accepted` never holds and the
+statement is provable without this axiom; it says nothing about a real checker.
+Kernel-checked witness: `typeCheck_sound_free` in
+`META/s919-scope/axiom-sweep/targets-meta/MetatheoryModels.lean` (pure-term recheck
+`typeCheck_sound_verbatim` in
+`META/s919-scope/axiom-sweep/targets-meta-verify/TypeCheckSoundIndependent.lean`).
+The adapter discharge path named below does not reach this statement either: no axiom
+links the adapter's `AgreesWithLean4Lean` to `IsDefEq`. Kept as an axiom deliberately
+(owner decision, s919) pending a restatement against a real fuel-bounded checker that
+carries the environment and context well-formedness hypotheses Lean4Lean's theorem has.
+
+**Soundness of the verified typechecker.**
 
 If Lean4Lean's fuel-bounded typechecker accepts a declaration, then the
 declaration's type is well-formed in the environment. This is the central

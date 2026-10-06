@@ -1,0 +1,302 @@
+diff --git a/PhysProof/Physics/QFT/FreeField/ScalarField.lean b/PhysProof/Physics/QFT/FreeField/ScalarField.lean
+--- a/PhysProof/Physics/QFT/FreeField/ScalarField.lean
++++ b/PhysProof/Physics/QFT/FreeField/ScalarField.lean
+@@ -50,11 +50,26 @@
+ 3. **Fock space:** F_+(h) = bosonic Fock space over h.
+ 
+ 4. **Field operator:** phi(f) = a(f_tilde) + a^dagger(f_tilde) where
+-   f_tilde is the Fourier transform of f restricted to the mass shell.
+-   This is the Segal quantization of the classical field.
++   f_tilde is the inverse Fourier transform of f (Mathlib kernel
++   e^{+2 pi i <x, xi>}) evaluated on the forward mass shell xi = (omega_p, p).
++   This is the Segal quantization of the classical field. The sign is the
++   s919 repair: with it a time shift by t multiplies f_tilde by
++   exp(+2 pi i t omega_p), so time translations have POSITIVE energy
++   (`massShellRestrictionFn_timeTranslation`). Until s919 the forward
++   transform was used, which gave exp(-2 pi i t omega_p) and made the
++   free-scalar axiom family jointly inconsistent (kernel-checked record:
++   `FreeScalarSignDefect.pre_s919_free_scalar_axioms_inconsistent`).
+ 
+ 5. **Hamiltonian:** H = integral omega_p a^dagger(p) a(p) d^3p / (2 pi)^3.
+    Spectrum: sigma(H) = {0} union [m, infinity). Mass gap = m.
++   In this file's formal convention (Mathlib's 2 pi-normalised Fourier
++   kernel) the time-translation generator acts on one-particle states as
++   2 pi omega_p. In the intended model its spectrum is therefore
++   {0} union [2 pi m, infinity) and the sharp gap is 2 pi m, so
++   `hasMassGap m` stays satisfiable but is not sharp. Kernel-checked: the
++   one-particle lower bound Re<P0 psi, psi> >= 2 pi m |f_tilde|^2
++   (`FreeScalarSignDefect.repaired_oneParticle_energy_ge`). The rest is the
++   standard computation.
+ 
+ ## Main theorems
+ 
+@@ -120,8 +135,11 @@
+ - `massShellEmbed_norm_ge` — lower bound: ‖p‖ ≤ ‖embed(p)‖
+ - `massShellEmbed_polynomialBound` — ‖p‖ ≤ (1+‖embed(p)‖)^1
+ - `massShellEmbed_hasTemperateGrowth` — temperate growth
+-- `massShellRestrictionFn` — the concrete function (Fourier transform on mass shell)
++- `massShellRestrictionFn` — the concrete function (inverse Fourier transform on the
++  forward mass shell; s919 sign repair)
+ - `massShellRestrictionFn_continuous` — continuity
++- `massShellRestrictionFn_timeTranslation` — a time shift by t multiplies the
++  restriction by exp(+2πi t ω_p): positive energy
+ - `massShellRestrictionSchwartz` — the restriction as a Schwartz map on R^3 (via compCLM)
+ - `massShellRestrictionSchwartz_eq` — agrees with massShellRestrictionFn
+ - `massShellRestrictionFn_memLp` — L² membership
+@@ -473,20 +491,35 @@
+ 
+ /-- The mass shell restriction as an explicit function ℝ³ → ℂ.
+ 
+-    For f ∈ S(ℝ⁴), this is the Fourier transform of (Complex.ofReal ∘ f)
+-    evaluated on the mass shell:
+-      f̃(p⃗) = (𝓕(f_ℂ))(ω_p, p₁, p₂, p₃)
+-    where 𝓕 is the Fourier transform on Schwartz space and f_ℂ is the
+-    complex embedding of f. -/
++    For f ∈ S(ℝ⁴), this is the INVERSE Fourier transform of (Complex.ofReal ∘ f)
++    evaluated on the forward mass shell:
++      f̃(p⃗) = (𝓕⁻(f_ℂ))(ω_p, p₁, p₂, p₃) = ∫ e^{+2πi⟨x, (ω_p, p⃗)⟩} f(x) dx
++    where 𝓕⁻ is Mathlib's inverse Fourier transform on Schwartz space (Euclidean
++    pairing, 2π in the exponent) and f_ℂ is the complex embedding of f.
++
++    **Sign convention (s919 repair).** The `+` in the exponent is load-bearing. A time
++    shift `f ↦ f(· - t e₀)` multiplies f̃ by `exp(+2πi t ω_p)`
++    (`massShellRestrictionFn_timeTranslation`). Covariance, vacuum invariance and the
++    Stone tie of `freeScalarField` then make the time-translation generator act on
++    a†(f̃)Ω as `a†(2π ω f̃)Ω`, with `Re⟨P₀ψ, ψ⟩ ≥ 2π m ‖f̃‖²`
++    (`FreeScalarSignDefect.repaired_oneParticle_energy_ge`). This is compatible with the
++    spectral condition. Until s919 this definition used the forward transform 𝓕, which
++    gives `exp(-2πi t ω_p)`, i.e. negative energy. With that sign the free-scalar axiom
++    family was jointly inconsistent
++    (`FreeScalarSignDefect.pre_s919_free_scalar_axioms_inconsistent`). For real f, the old
++    value was the complex conjugate of the current one
++    (`FreeScalarSignDefect.fwdShellFn_eq_conj`). With Mathlib's 2π normalisation the
++    one-particle energy is `2π ω_p`, so the sharp mass gap of the intended model is `2π m`. -/
+ noncomputable def massShellRestrictionFn (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
+     EuclideanSpace ℝ (Fin 3) → ℂ :=
+-  fun p => FourierTransform.fourier (toComplexSchwartz f) (massShellEmbed m hm p)
++  fun p => FourierTransform.fourierInv (toComplexSchwartz f) (massShellEmbed m hm p)
+ 
+ /-- The mass shell restriction function is continuous, being the composition of
+     a Schwartz function (which is continuous) with the continuous mass shell embedding. -/
+ theorem massShellRestrictionFn_continuous (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) :
+     Continuous (massShellRestrictionFn m hm f) :=
+-  (FourierTransform.fourier (toComplexSchwartz f)).continuous.comp (massShellEmbed_continuous m hm)
++  (FourierTransform.fourierInv (toComplexSchwartz f)).continuous.comp
++    (massShellEmbed_continuous m hm)
+ 
+ set_option maxHeartbeats 800000 in
+ -- PiLp norm unfolding + nlinarith on sum-of-squares exceeds default heartbeats
+@@ -614,8 +647,8 @@
+ 
+ /-- The mass shell restriction as a Schwartz function on ℝ³.
+ 
+-    This is the composition of the Fourier transform (a Schwartz map on ℝ⁴) with
+-    the mass shell embedding (a smooth function with temperate growth). By
++    This is the composition of the inverse Fourier transform (a Schwartz map on ℝ⁴)
++    with the mass shell embedding (a smooth function with temperate growth). By
+     `SchwartzMap.compCLM`, the result is a Schwartz function on ℝ³.
+ 
+     This is the key technical result connecting the mass shell restriction to the
+@@ -626,7 +659,7 @@
+   SchwartzMap.compCLM ℂ
+     (massShellEmbed_hasTemperateGrowth m hm)
+     (massShellEmbed_polynomialBound m hm)
+-    (FourierTransform.fourier (toComplexSchwartz f))
++    (FourierTransform.fourierInv (toComplexSchwartz f))
+ 
+ /-- The mass shell restriction Schwartz function agrees with `massShellRestrictionFn`. -/
+ theorem massShellRestrictionSchwartz_eq (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4)
+@@ -634,6 +667,75 @@
+     massShellRestrictionSchwartz m hm f p = massShellRestrictionFn m hm f p := by
+   simp [massShellRestrictionSchwartz, massShellRestrictionFn, SchwartzMap.compCLM_apply]
+ 
++/-! ### Time translations act with positive energy (s919 sign repair) -/
++
++/-- The Poincaré action of the pure time translation `(t e₀, 1)` on a test function is
++    the shift `f ↦ f(· - t e₀)`. -/
++theorem poincareActTestFn_timeTranslation_apply (t : ℝ) (f : SchwartzSpace4)
++    (x : EuclideanSpace ℝ (Fin 4)) :
++    poincareActTestFn ((Pi.single 0 t : MinkowskiSpace), (1 : SL2C)) f x =
++      f (x + -((WithLp.equiv 2 (Fin 4 → ℝ)).symm (Pi.single 0 t))) := by
++  have h1 : ((sl2c_to_lorentz (1 : SL2C))⁻¹ : RestrictedLorentzGroup).val = 1 := by
++    rw [map_one, inv_one, RestrictedLorentzGroup.one_val]
++  change f.toFun _ = f _
++  simp only [h1, Matrix.one_mulVec]
++  congr 1
++
++/-- The Euclidean pairing of the time shift `-t e₀` with the mass-shell point
++    `(ω_p, p⃗)` is `-t ω_p`. -/
++theorem inner_timeTranslation_massShellEmbed (m : ℝ) (hm : 0 < m) (t : ℝ)
++    (p : EuclideanSpace ℝ (Fin 3)) :
++    @inner ℝ _ _ (-((WithLp.equiv 2 (Fin 4 → ℝ)).symm (Pi.single 0 t)))
++        (massShellEmbed m hm p) = -(t * onShellEnergy m hm p) := by
++  rw [inner_neg_left]
++  congr 1
++  simp only [Fin.isValue, WithLp.equiv_symm_apply, PiLp.toLp_single, massShellEmbed,
++    WithLp.equiv_apply, PiLp.inner_apply, PiLp.single_apply, Fin.sum_univ_four, ↓reduceIte,
++    one_ne_zero, Fin.zero_eta, inner_zero_left, add_zero, Fin.reduceEq, Fin.mk_one,
++    Fin.reduceFinMk]
++  exact (RCLike.inner_apply' (𝕜 := ℝ) t _).trans (by simp)
++
++/-- **Time translations act with positive energy (s919 sign repair).** Time-translating
++    the test function by `t`, i.e. `f ↦ f(· - t e₀)`, multiplies its mass-shell
++    restriction by `exp(+2πi t ω_p)`. The Fourier shift theorem for Mathlib's inverse
++    kernel `e^{+2πi⟨x, ξ⟩}`, evaluated on the forward shell `ξ = (ω_p, p⃗)`, gives this.
++
++    With the in-house Stone convention `U(t) = e^{itA}`, this phase makes the
++    time-translation generator act on one-particle wave functions as multiplication by
++    `+2π ω_p ≥ 2π m > 0`: positive energy, with gap `2π m` under Mathlib's 2π
++    normalisation. Before s919 the forward transform gave `exp(-2πi t ω_p)` here, a
++    negative-energy generator. That made the free-scalar axioms jointly inconsistent:
++    `FreeScalarSignDefect.pre_s919_free_scalar_axioms_inconsistent`. -/
++theorem massShellRestrictionFn_timeTranslation (m : ℝ) (hm : 0 < m) (t : ℝ)
++    (f : SchwartzSpace4) (p : EuclideanSpace ℝ (Fin 3)) :
++    massShellRestrictionFn m hm
++        (poincareActTestFn ((Pi.single 0 t : MinkowskiSpace), (1 : SL2C)) f) p =
++      Complex.exp (Complex.I * ((2 * Real.pi * t * onShellEnergy m hm p : ℝ) : ℂ)) *
++        massShellRestrictionFn m hm f p := by
++  set a' : EuclideanSpace ℝ (Fin 4) := -((WithLp.equiv 2 (Fin 4 → ℝ)).symm (Pi.single 0 t))
++  have hfun : (⇑(toComplexSchwartz
++      (poincareActTestFn ((Pi.single 0 t : MinkowskiSpace), (1 : SL2C)) f)) :
++      EuclideanSpace ℝ (Fin 4) → ℂ) = (⇑(toComplexSchwartz f)) ∘ fun v => v + a' := by
++    funext x
++    change (Complex.ofRealCLM ∘
++        ⇑(poincareActTestFn ((Pi.single 0 t : MinkowskiSpace), (1 : SL2C)) f)) x =
++      (Complex.ofRealCLM ∘ ⇑f) (x + a')
++    simp only [Function.comp_apply, poincareActTestFn_timeTranslation_apply]
++    rfl
++  unfold massShellRestrictionFn
++  rw [SchwartzMap.fourierInv_coe, SchwartzMap.fourierInv_coe, hfun]
++  have hshift := VectorFourier.fourierIntegral_comp_add_right Real.fourierChar
++    (MeasureTheory.volume : MeasureTheory.Measure (EuclideanSpace ℝ (Fin 4)))
++    (-innerₗ (EuclideanSpace ℝ (Fin 4))) (⇑(toComplexSchwartz f)) a'
++  change VectorFourier.fourierIntegral _ _ _ _ _ = _
++  rw [hshift]
++  simp only [LinearMap.neg_apply, innerₗ_apply_apply]
++  rw [inner_timeTranslation_massShellEmbed, Circle.smul_def, Real.fourierChar_apply,
++    smul_eq_mul]
++  congr 2
++  push_cast
++  ring
++
+ /-! ### One-particle Hilbert space -/
+ 
+ /-- The one-particle Hilbert space: L²(ℝ³, dΩ_m).
+@@ -711,11 +813,12 @@
+   rw [← heq]
+   exact g.memLp 2 (massShellMeasure m hm)
+ 
+-/-- The Fourier transform of f ∈ S(ℝ⁴) restricted to the mass shell.
++/-- The (inverse) Fourier transform of f ∈ S(ℝ⁴) restricted to the forward mass shell.
+ 
+-    f̃(p⃗) = (𝓕(f_ℂ))(ω_p, p₁, p₂, p₃)
++    f̃(p⃗) = (𝓕⁻(f_ℂ))(ω_p, p₁, p₂, p₃)
+ 
+-    where 𝓕 is the Fourier transform on Schwartz space and f_ℂ = Complex.ofReal ∘ f
++    where 𝓕⁻ is the inverse Fourier transform on Schwartz space (the s919 sign repair;
++    see `massShellRestrictionFn`) and f_ℂ = Complex.ofReal ∘ f
+     is the complex embedding of f. The underlying function is `massShellRestrictionFn`,
+     which is proved to be continuous (hence measurable). The Lp element is constructed
+     via `MemLp.toLp` from the `massShellRestrictionFn_memLp` proof. -/
+@@ -1108,7 +1211,19 @@
+     vector PINNED to `U(g) x`, matching the repaired `WightmanTheory`
+     `covariance` field — the pre-s799 form existentially quantified an
+     `x'` never related to `x`. The axiom's debt grew by exactly the pin
+-    its Streater-Wightman citation always claimed. -/
++    its Streater-Wightman citation always claimed.
++
++    **s919 (sign repair):** this statement reads the one-particle restriction
++    through `segalFieldFn`. Its TEXT is unchanged, but its elaborated meaning
++    changed when `massShellRestrictionFn` moved from 𝓕 to 𝓕⁻. Under the
++    pre-s919 forward-transform convention, this statement together with
++    vacuum invariance, the Stone tie, the joint spectral measure and the
++    spectral condition derived `False`
++    (`FreeScalarSignDefect.pre_s919_free_scalar_axioms_inconsistent`). After the
++    repair the same derivation gives positive one-particle energy
++    (`FreeScalarSignDefect.repaired_oneParticle_energy_ge`). Paper-level model
++    of the repaired family, not kernel-checked: the second quantisation of
++    `(u(a,A)h)(p) = e^{+2πi⟨a, ι(p)⟩} h(φ_Λ(p))`, where `ι(φ_Λ p) = Λᵀ ι(p)`. -/
+ private axiom freeScalarField_covariance_axiom (m : ℝ) (hm : 0 < m) :
+     ∀ (g : PoincareCover) (_α : Unit) (f : SchwartzSpace4)
+       (x : ScalarFockSpace m hm), x ∈ scalarFPDomain m hm →
+@@ -1260,20 +1375,22 @@
+ 
+ /-- There exists a Schwartz test function whose mass shell restriction is nonzero.
+ 
+-    **Proof strategy:** The Fourier transform is a bijection on Schwartz space (CLE).
++    **Proof strategy:** The inverse Fourier transform is a bijection on Schwartz space.
+     Pick any nonzero complex Schwartz function h at the mass shell point (m,0,0,0).
+-    Take g = 𝓕⁻¹ h, decompose g into real + i·imaginary parts (both real Schwartz
+-    functions). By Fourier linearity, 𝓕(toComplexSchwartz(Re g)) + i·𝓕(toComplexSchwartz(Im g))
++    Take g = 𝓕 h (so 𝓕⁻ g = h), decompose g into real + i·imaginary parts (both real
++    Schwartz functions). By linearity of 𝓕⁻,
++    𝓕⁻(toComplexSchwartz(Re g)) + i·𝓕⁻(toComplexSchwartz(Im g))
+     evaluates to h at the mass shell point, which is nonzero. So at least one of the
+-    two real Schwartz functions has a nonzero mass shell restriction.
++    two real Schwartz functions has a nonzero mass shell restriction. (s919: the
++    roles of 𝓕 and 𝓕⁻ swapped with the sign repair of `massShellRestrictionFn`.)
+ 
+     **Reference:** Reed & Simon Vol. II, §X.7 -/
+ theorem massShellRestriction_nonzero (m : ℝ) (hm : 0 < m) :
+     ∃ f : SchwartzSpace4, massShellRestriction m hm f ≠ 0 := by
+   -- Step 1: Pick h nonzero at mass shell point x₀ = (m, 0, 0, 0)
+   obtain ⟨h, hh⟩ := exists_schwartz_ne_zero_at (massShellEmbed m hm 0)
+-  -- Step 2: g = 𝓕⁻¹ h, so 𝓕 g = h
+-  set g := FourierTransform.fourierInv h
++  -- Step 2: g = 𝓕 h, so 𝓕⁻ g = h
++  set g := FourierTransform.fourier h
+   -- Step 3: Decompose into real/imaginary Schwartz parts
+   set g_re : SchwartzSpace4 := SchwartzMap.postcompCLM Complex.reCLM g
+   set g_im : SchwartzSpace4 := SchwartzMap.postcompCLM Complex.imCLM g
+@@ -1284,24 +1401,24 @@
+     change g = g_re.postcompCLM Complex.ofRealCLM + Complex.I • g_im.postcompCLM Complex.ofRealCLM
+     ext x; simp [SchwartzMap.postcompCLM_apply, Complex.ofRealCLM_apply]
+     rw [mul_comm]; exact (Complex.re_add_im (g x)).symm
+-  -- Step 4: By Fourier linearity, 𝓕 a + I • 𝓕 b = h
+-  have hFg : FourierTransform.fourier a + Complex.I • FourierTransform.fourier b = h := by
+-    have h1 : FourierTransform.fourier g = h := FourierTransform.fourier_fourierInv_eq h
+-    have h2 : FourierTransform.fourier g =
+-        FourierTransform.fourier a + Complex.I • FourierTransform.fourier b := by
++  -- Step 4: By linearity of 𝓕⁻, 𝓕⁻ a + I • 𝓕⁻ b = h
++  have hFg : FourierTransform.fourierInv a + Complex.I • FourierTransform.fourierInv b = h := by
++    have h1 : FourierTransform.fourierInv g = h := FourierTransform.fourierInv_fourier_eq h
++    have h2 : FourierTransform.fourierInv g =
++        FourierTransform.fourierInv a + Complex.I • FourierTransform.fourierInv b := by
+       conv_lhs => rw [hdecomp]
+-      rw [FourierTransform.fourier_add, FourierTransform.fourier_smul]
++      rw [FourierTransform.fourierInv_add, FourierTransform.fourierInv_smul]
+     rw [← h1, h2]
+   -- Step 5: Evaluate at mass shell point — at least one summand is nonzero
+-  have heval : (FourierTransform.fourier a) (massShellEmbed m hm 0) +
+-      Complex.I * (FourierTransform.fourier b) (massShellEmbed m hm 0) =
++  have heval : (FourierTransform.fourierInv a) (massShellEmbed m hm 0) +
++      Complex.I * (FourierTransform.fourierInv b) (massShellEmbed m hm 0) =
+       h (massShellEmbed m hm 0) := by
+     have := congr_fun (congr_arg SchwartzMap.toFun hFg) (massShellEmbed m hm 0)
+     simpa [smul_eq_mul] using this
+-  by_cases hre : (FourierTransform.fourier a) (massShellEmbed m hm 0) ≠ 0
++  by_cases hre : (FourierTransform.fourierInv a) (massShellEmbed m hm 0) ≠ 0
+   · exact ⟨g_re, massShellRestriction_ne_zero_of_fn_ne_zero m hm g_re 0 hre⟩
+   · push_neg at hre
+-    have him : (FourierTransform.fourier b) (massShellEmbed m hm 0) ≠ 0 := fun h0 =>
++    have him : (FourierTransform.fourierInv b) (massShellEmbed m hm 0) ≠ 0 := fun h0 =>
+       hh (by rw [← heval, hre, h0, mul_zero, zero_add])
+     exact ⟨g_im, massShellRestriction_ne_zero_of_fn_ne_zero m hm g_im 0 him⟩
+ 
+@@ -1443,7 +1560,15 @@
+ 
+ /-- **The free scalar field has mass gap m.**
+ 
+-    The spectrum of H is σ(H) = {0} ∪ [m, ∞). -/
++    The spectrum of H is σ(H) = {0} ∪ [m, ∞) in the physicist's units.
++
++    **Normalisation note (s919).** `massShellRestrictionFn` uses Mathlib's 2π-normalised
++    Fourier kernel. After the s919 sign repair, the time-translation generator `P 0` acts
++    on one-particle states as `2π ω_p`. In the intended model, in this file's formal
++    convention, its spectrum is `{0} ∪ [2π m, ∞)` and the sharp gap is `2π m`. The
++    conclusion `hasMassGap m` stays satisfiable there, since `(0, m) ⊆ (0, 2π m)` and
++    `[2π m, ∞) ⊆ [m, ∞)`, but it is not sharp. This statement is unchanged by the repair;
++    it is conditional on its two spectral hypotheses. -/
+ theorem freeScalarField_massGap (m : ℝ) (hm : 0 < m)
+     (h_vanish_below_gap : ∀ (S : Set ℝ) (hS : MeasurableSet S), S ⊆ Set.Ioo 0 m →
+       (freeScalarField m hm).spectralMeasureH.pvm.proj S hS = OrthogonalProjection.zero)

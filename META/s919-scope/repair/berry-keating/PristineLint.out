@@ -1,0 +1,122 @@
+META/s919-scope/repair/berry-keating/RiemannHypothesisPristineLint.lean:168:0: warning: Unscoped option maxHeartbeats is not allowed:
+Please scope this to individual declarations, as in
+```
+set_option maxHeartbeats in
+-- comment explaining why this is necessary
+example : ... := ...
+```
+
+Note: This linter can be disabled with `set_option linter.style.setOption false`
+BerryKeatingOperator : (H : Type u_2) →
+  [inst : NormedAddCommGroup H] → [InnerProductSpace ℂ H] → [CompleteSpace H] → Type u_2
+NontrivialZetaZero : Type
+berryKeatingConjecture : ∀ (H : Type) [hnag : NormedAddCommGroup H] [hips : InnerProductSpace ℂ H]
+  [hcs : CompleteSpace H] (bk : BerryKeatingOperator H),
+  ∃ H x x_1, ∃ (x_2 : CompleteSpace H), Nonempty (BerryKeatingOperator H)
+@spectralBridge : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (_bk : BerryKeatingOperator H) (z : NontrivialZetaZero),
+  z.val = 1 / 2 + ↑z.val.im * I → z.val.re = 1 / 2
+@riemannHypothesis_conditional : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (bk : BerryKeatingOperator H),
+  (∀ (z : NontrivialZetaZero), z.val = 1 / 2 + ↑z.val.im * I) → ∀ (z : NontrivialZetaZero), z.val.re = 1 / 2
+UnboundedOperator : (H : Type u_2) →
+  [inst : NormedAddCommGroup H] → [InnerProductSpace ℂ H] → [CompleteSpace H] → Type u_2
+@UnboundedOperator.IsSelfAdjoint : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → Prop
+@UnboundedOperator.pointSpectrum : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → Set ℂ
+@UnboundedOperator.spectrum : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → Set ℂ
+@SpectralMeasure : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] → (T : UnboundedOperator H) → T.IsSelfAdjoint → Type u_2
+@SpectralMeasure.RepresentsBorel : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] → (T : UnboundedOperator H) → (hsa : T.IsSelfAdjoint) → SpectralMeasure T hsa → Prop
+@UnboundedOperator.spectrum_real : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T : UnboundedOperator H}, T.IsSelfAdjoint → T.spectrum ⊆ {z | z.im = 0}
+BerryKeatingOperatorExistenceProperty : Prop
+berry_keating_operator_existence_axiom : BerryKeatingOperatorExistenceProperty
+berryKeatingOperatorExistenceProperty : BerryKeatingOperatorExistenceProperty
+BerryKeatingOperatorExistenceProperty.criticalLineDecomposition : BerryKeatingOperatorExistenceProperty →
+  ∀ (z : NontrivialZetaZero), z.val = 1 / 2 + ↑z.val.im * I
+BerryKeatingOperatorExistenceProperty.zero_decomposition_at : BerryKeatingOperatorExistenceProperty →
+  ∀ (z : NontrivialZetaZero), z.val = 1 / 2 + ↑z.val.im * I
+BerryKeatingOperatorExistenceProperty.zero_re_eq_half : BerryKeatingOperatorExistenceProperty →
+  ∀ (z : NontrivialZetaZero), z.val.re = 1 / 2
+BerryKeatingOperatorExistenceProperty.all_zeros_on_critical_line : BerryKeatingOperatorExistenceProperty →
+  ∀ (z : NontrivialZetaZero), z.val.re = 1 / 2
+BerryKeatingOperatorExistenceProperty.nonempty_operator : BerryKeatingOperatorExistenceProperty →
+  ∃ H x x_1, ∃ (x_2 : CompleteSpace H), Nonempty (BerryKeatingOperator H)
+BerryKeatingOperatorExistenceProperty.spectralBridge_apply : BerryKeatingOperatorExistenceProperty →
+  ∀ (z : NontrivialZetaZero), z.val.re = 1 / 2
+BerryKeatingOperatorExistenceProperty.toExistential : BerryKeatingOperatorExistenceProperty →
+  ∃ H x x_1, ∃ (x_2 : CompleteSpace H), ∃ _bk, ∀ (z : NontrivialZetaZero), z.val = 1 / 2 + ↑z.val.im * I
+BerryKeatingOperatorExistenceProperty.toNonemptyExistential : BerryKeatingOperatorExistenceProperty →
+  ∃ H x x_1, ∃ (x_2 : CompleteSpace H), Nonempty (BerryKeatingOperator H)
+'PhysProof.RiemannHypothesis.berryKeatingConjecture_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ berry_keating_operator_existence_axiom]
+'PhysProof.RiemannHypothesis.BerryKeatingOperatorExistenceProperty.zero_re_eq_half' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.BerryKeatingOperatorExistenceProperty.spectralBridge_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.BerryKeatingOperatorExistenceProperty.toNonemptyExistential' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+diagonalBKSpectralMeasure : SpectralMeasure UnboundedOperator.zetaDiagonalOperator
+  UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint
+diagonalBerryKeatingOperator : BerryKeatingOperator UnboundedOperator.DiagH
+berryKeatingOperator_exists_diagonal : ∃ H x x_1, ∃ (x_2 : CompleteSpace H), Nonempty (BerryKeatingOperator H)
+diagonalBKSpectralMeasure_representsC : SpectralMeasure.RepresentsC UnboundedOperator.zetaDiagonalOperator
+  UnboundedOperator.zetaDiagonalOperator_isSelfAdjoint diagonalBKSpectralMeasure
+'PhysProof.RiemannHypothesis.diagonalBKSpectralMeasure_representsC' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.RiemannHypothesis.diagonalBerryKeatingOperator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.RiemannHypothesis.berryKeatingOperator_exists_diagonal' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+META/s919-scope/repair/berry-keating/RiemannHypothesisPristineLint.lean:1058:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/berry-keating/RiemannHypothesisPristineLint.lean:8:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/berry-keating/RiemannHypothesisPristineLint.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/berry-keating/RiemannHypothesisPristineLint.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/berry-keating/RiemannHypothesisPristineLint.lean:109:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/berry-keating/RiemannHypothesisPristineLint.lean:111:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/berry-keating/RiemannHypothesisPristineLint.lean:112:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/berry-keating/RiemannHypothesisPristineLint.lean:129:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/berry-keating/RiemannHypothesisPristineLint.lean:135:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/berry-keating/RiemannHypothesisPristineLint.lean:147:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+rc=0 secs=5

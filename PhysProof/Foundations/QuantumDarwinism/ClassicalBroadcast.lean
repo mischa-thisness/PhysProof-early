@@ -416,11 +416,11 @@ end PhysProof
 -- ============================================================
 -- Pure-kernel guards.
 -- The classical-broadcast chain inherits the ObjectivityBound design:
--- it routes AROUND the axiom-discharged `strongSubadditivity` (the
--- entropy profile is oracle data on the structure; the Araki–Lieb
--- direction is proved as a lemma, not assumed as an axiom), so every
--- theorem here rests on nothing but propext, Classical.choice and
--- Quot.sound. See docs/AXIOM-LEDGER.md.
+-- it routes AROUND `strongSubadditivity`, axiom-discharged until
+-- session 919 and now pure kernel (the entropy profile is oracle data
+-- on the structure; the Araki–Lieb direction is proved as a lemma, not
+-- assumed as an axiom), so every theorem here rests on nothing but
+-- propext, Classical.choice and Quot.sound. See docs/AXIOM-LEDGER.md.
 namespace PhysProof.QuantumDarwinism
 assert_pure_kernel casBroadcast_plateau
 assert_pure_kernel casBroadcast_ceiling_eq_S

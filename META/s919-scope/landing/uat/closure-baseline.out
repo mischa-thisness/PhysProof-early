@@ -1,0 +1,9 @@
+'PhysProof.neural_extends_bf_gap_detection_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.hermitian_eigenvalues₀_continuous,
+ PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom,
+ Quot.sound]
+'PhysProof.universal_approximation_certified_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom,
+ Quot.sound]

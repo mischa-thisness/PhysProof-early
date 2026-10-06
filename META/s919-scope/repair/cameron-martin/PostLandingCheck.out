@@ -1,0 +1,152 @@
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:456:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:484:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:1035:0: warning: automatically included section variable(s) unused in theorem `S919CM.measurable_inner_left`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:1035:0: warning: `measurable_inner_left` does not use the following hypothesis in its type:
+  • [DecidableEq κ] (#2)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:1060:0: warning: automatically included section variable(s) unused in theorem `S919CM.ae_coeff_zero`:
+  [DecidableEq κ]
+  [DiscreteMeasurableSpace κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] [DiscreteMeasurableSpace κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:1059:0: warning: `ae_coeff_zero` does not use the following hypothesis in its type:
+  • [DecidableEq κ] (#2)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:1100:0: warning: automatically included section variable(s) unused in theorem `S919CM.CC_apply`:
+  [MeasurableSpace κ]
+  [DiscreteMeasurableSpace κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace κ] [DiscreteMeasurableSpace κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:1138:4: warning: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp only [Complex.ofReal_zero, zero_mul, one_pow, mul_one, zero_sub, inner_zero_right, Complex.ofReal_pow]
+'rw [← Complex.ofReal_pow]' uses '⊢'!
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:1144:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:1165:0: warning: automatically included section variable(s) unused in theorem `S919CM.measurableSet_TT`:
+  [MeasurableSpace κ]
+  [DiscreteMeasurableSpace κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace κ] [DiscreteMeasurableSpace κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:1169:0: warning: automatically included section variable(s) unused in theorem `S919CM.smul_vv_mem_TT`:
+  [MeasurableSpace κ]
+  [DiscreteMeasurableSpace κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace κ] [DiscreteMeasurableSpace κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:1174:0: warning: automatically included section variable(s) unused in theorem `S919CM.translate_mem_TT_iff`:
+  [MeasurableSpace κ]
+  [DiscreteMeasurableSpace κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace κ] [DiscreteMeasurableSpace κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:1230:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:1260:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+'S919CM.cmStatement_imp_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.cm_statement_forbids_diffuse_discrete_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.cm_statement_forbids_rvm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.cm_ac_statement_forbids_diffuse_discrete_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.cm_ac_statement_forbids_rvm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.countermodel_space_not_secondCountable' depends on axioms: [propext, Classical.choice, Quot.sound]
+failed to synthesize instance of type class
+  SecondCountableTopology H✝
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H] [BorelSpace H]
+    [MeasurableAdd H] μ k =>
+  sorry : ∀ {H : Type} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H]
+  [inst_3 : MeasurableSpace H] [BorelSpace H] [MeasurableAdd H] (μ : PhysProof.GaussianMeasure H) (k : H),
+  MeasureTheory.Measure.map (fun x => x + μ.covariance k) μ.measure =
+    μ.measure.withDensity (PhysProof.cameronMartinDensity μ k)
+failed to synthesize instance of type class
+  SecondCountableTopology H✝
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H] [BorelSpace H]
+    [MeasurableAdd H] μ k =>
+  sorry : ∀ {H : Type} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H]
+  [inst_3 : MeasurableSpace H] [BorelSpace H] [MeasurableAdd H] (μ : PhysProof.GaussianMeasure H) (k : H),
+  MeasureTheory.Measure.map (fun x => x + μ.covariance k) μ.measure =
+    μ.measure.withDensity (PhysProof.cameronMartinDensity μ k)
+failed to synthesize instance of type class
+  SecondCountableTopology H✝
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H] [BorelSpace H]
+    [MeasurableAdd H] μ h hh =>
+  sorry : ∀ {H : Type} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H] [inst_2 : CompleteSpace H]
+  [inst_3 : MeasurableSpace H] [BorelSpace H] [MeasurableAdd H] (μ : PhysProof.GaussianMeasure H),
+  ∀ h ∈ PhysProof.CameronMartinSpace μ,
+    (MeasureTheory.Measure.map (fun x => x + h) μ.measure).AbsolutelyContinuous μ.measure
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:61:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:63:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:64:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:101:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:103:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:131:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:135:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:141:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:149:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin/PostLandingCheck.lean:155:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`

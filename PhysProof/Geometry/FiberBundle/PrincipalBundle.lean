@@ -46,7 +46,10 @@ SU(2) x U(1) for electroweak) determines the physics.
 ## Main definitions
 
 * `PrincipalBundle` -- structure capturing a principal G-bundle with projection,
-  G-action via Mathlib's `MulAction`, and the freeness/transitivity axioms
+  G-action via Mathlib's `MulAction`, the freeness/transitivity axioms, and (since
+  session 919) continuity of the division map
+* `HasContinuousDivision` -- Husemoller's translation-function condition, stated on a
+  bare projection; `hasContinuousDivision_of_local_coords` derives it from local charts
 * `LocalSection` -- local sections (gauge choices)
 
 ## Implementation notes
@@ -55,8 +58,10 @@ Mathlib's `FiberBundle` class is built around type families `E : B -> Type*` and
 `TotalSpace F E`, which does not directly model principal bundles (where the total
 space P is a single type with a projection to M). We therefore define `PrincipalBundle`
 as a standalone structure with its own projection map and Mathlib's `MulAction G P`
-for the G-action, plus local triviality axiom. A future refactor could connect this
-to Mathlib's `FiberBundle` via the fiber family `fun x => proj ⁻¹' {x}`.
+for the G-action. Local triviality is not a field (see `LocallyTrivialPrincipalBundle`
+in LocalTriviality.lean); continuity of the division map is, since session 919. A
+future refactor could connect this to Mathlib's `FiberBundle` via the fiber family
+`fun x => proj ⁻¹' {x}`.
 
 The G-action uses Mathlib's `MulAction G P` (left action notation `g • p`) rather
 than a custom right action structure. This integrates better with Mathlib's existing
@@ -126,8 +131,12 @@ every force in the Standard Model -- electromagnetism, the weak force, the stron
 symmetry of that interaction, making their formalization an essential prerequisite for
 any rigorous statement of the Yang-Mills equations. This file defines PrincipalBundle as
 a structure carrying a continuous surjective projection, a free transitive MulAction of a
-topological group G on fibers, and local triviality, following the classical treatment in
-Kobayashi and Nomizu (1963, Ch. I) and Nakahara (2003, Ch. 9). Since Mathlib provides
+topological group G on fibers, and (since session 919) a continuous division map -- the
+translation-function condition of Husemoller (1994, Ch. 4), added after session 919
+showed that without it a continuous gauge transformation can have a discontinuous
+inverse -- following the classical treatment in Kobayashi and Nomizu (1963, Ch. I) and
+Nakahara (2003, Ch. 9). Local triviality proper lives in LocalTriviality.lean.
+Since Mathlib provides
 FiberBundle and VectorBundle but not principal bundles, the formalization builds a
 standalone structure with an explicit projection map and leverages Mathlib's MulAction
 and IsTopologicalGroup infrastructure for the group action. The central results are the
@@ -148,6 +157,82 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 variable {P : Type*} [TopologicalSpace P]
 variable {M : Type*} [TopologicalSpace M]
 
+/-- **Continuity of the division map** (Husemoller's *translation function*).
+
+    For points `p, q` in one fibre of `proj`, the *division* of `q` by `p` is the group
+    element `g` with `g • p = q`. `HasContinuousDivision G proj` says these elements can
+    be chosen continuously along the fibre product `{(p, q) | proj p = proj q}`: there is
+    a map `δ : P × P → G`, continuous on the fibre product, with `δ (p, q) • p = q`
+    whenever `proj p = proj q`. Off the fibre product `δ` is unconstrained (junk), in
+    Mathlib's total-function idiom.
+
+    This is the condition in Husemoller, *Fibre Bundles* (3rd ed.), Ch. 4 §2, where a
+    principal `G`-space is a free `G`-space whose translation function `τ : X* → G`
+    (`x · τ(x, x') = x'` on `X* = {(x, x s)}`) is continuous. Husemoller acts on the
+    right; this file acts on the left, so the law reads `τ (p, q) • p = q`.
+
+    Local triviality implies it (`hasContinuousDivision_of_local_coords`: on a chart,
+    `δ (p, q) = c q * (c p)⁻¹`). Freeness, transitivity and continuity of the action do
+    not: session 919 kernel-checked a bundle over a point with all of those and a
+    discontinuous division map (`GaugeInvRefutation`, GaugeTransformation.lean).
+
+    It is stated on a bare projection rather than on a `PrincipalBundle` so that the
+    structure can carry it as a field, and so that the session-919 frozen record can
+    state that its counter-model fails it. -/
+def HasContinuousDivision (G : Type*) [Group G] [TopologicalSpace G]
+    {P : Type*} [TopologicalSpace P] [MulAction G P] {M : Type*} (proj : P → M) : Prop :=
+  ∃ δ : P × P → G, ContinuousOn δ {pq : P × P | proj pq.1 = proj pq.2} ∧
+    ∀ p q : P, proj p = proj q → δ (p, q) • p = q
+
+/-- **Local coordinates give continuous division.** If the base has an open cover
+    `U i` and over each patch a fibre coordinate `c i : P → G` that is continuous on
+    `proj ⁻¹' U i` and equivariant (`c i (g • p) = g * c i p`), and the action is
+    transitive on fibres, then the division map is continuous: on the patch it is
+    `c i q * (c i p)⁻¹`.
+
+    Stated over a raw projection, with no `PrincipalBundle` in sight, so that a bundle
+    built from charts can discharge its `division_continuous` field with it. Freeness is
+    not needed: equivariance of a coordinate already pins `g` from `g • p = q`. -/
+theorem hasContinuousDivision_of_local_coords
+    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P : Type*} [TopologicalSpace P] [MulAction G P] {M : Type*} [TopologicalSpace M]
+    {ι : Type*} (proj : P → M) (hproj : Continuous proj)
+    (U : ι → Set M) (hU : ∀ i, IsOpen (U i)) (hcover : ∀ x, ∃ i, x ∈ U i)
+    (c : ι → P → G) (hc : ∀ i, ContinuousOn (c i) (proj ⁻¹' U i))
+    (hc_smul : ∀ i (g : G) (p : P), proj p ∈ U i → c i (g • p) = g * c i p)
+    (htrans : ∀ p q : P, proj p = proj q → ∃ g : G, g • p = q) :
+    HasContinuousDivision G proj := by
+  classical
+  let F : Set (P × P) := {pq | proj pq.1 = proj pq.2}
+  let δ : P × P → G := fun pq =>
+    if h : proj pq.1 = proj pq.2 then (htrans pq.1 pq.2 h).choose else 1
+  have hδ : ∀ p q : P, proj p = proj q → δ (p, q) • p = q := by
+    intro p q h
+    simp only [δ, dif_pos h]
+    exact (htrans p q h).choose_spec
+  refine ⟨δ, ?_, hδ⟩
+  intro pq hpq
+  obtain ⟨i, hi⟩ := hcover (proj pq.1)
+  let W : Set (P × P) := (proj ⁻¹' U i) ×ˢ (proj ⁻¹' U i)
+  have hWopen : IsOpen W := ((hU i).preimage hproj).prod ((hU i).preimage hproj)
+  have hpq' : proj pq.1 = proj pq.2 := hpq
+  have hpqW : pq ∈ W := ⟨hi, show proj pq.2 ∈ U i by rw [← hpq']; exact hi⟩
+  -- On `W ∩ F`, δ agrees with the chart formula `c q * (c p)⁻¹`.
+  have heq : Set.EqOn δ (fun pq : P × P => c i pq.2 * (c i pq.1)⁻¹) (W ∩ F) := by
+    rintro ⟨p, q⟩ ⟨⟨hp, -⟩, hF⟩
+    have h1 := hc_smul i (δ (p, q)) p hp
+    rw [hδ p q hF] at h1
+    change δ (p, q) = c i q * (c i p)⁻¹
+    rw [h1, mul_inv_cancel_right]
+  have hform : ContinuousOn (fun pq : P × P => c i pq.2 * (c i pq.1)⁻¹) W :=
+    ((hc i).comp continuous_snd.continuousOn (fun x hx => hx.2)).mul
+      ((hc i).comp continuous_fst.continuousOn (fun x hx => hx.1)).inv
+  have hon : ContinuousOn δ (W ∩ F) := (hform.mono Set.inter_subset_left).congr heq
+  -- `W ∩ F` is a neighbourhood of `pq` within `F`.
+  have hnhds : W ∩ F ∈ nhdsWithin pq F :=
+    Filter.inter_mem (mem_nhdsWithin_of_mem_nhds (hWopen.mem_nhds hpqW)) self_mem_nhdsWithin
+  exact (hon pq ⟨hpqW, hpq⟩).mono_of_mem_nhdsWithin hnhds
+
 /-- A principal G-bundle pi : P -> M is a fiber bundle with a free transitive G-action
     on fibers. The G-action uses Mathlib's `MulAction G P` (left action, `g • p`).
 
@@ -162,11 +247,19 @@ variable {M : Type*} [TopologicalSpace M]
     1. G acts freely: g . p = p implies g = 1
     2. G acts transitively on fibers: for any p, q in the same fiber, there exists g, g . p = q
     3. These two together mean each fiber is a G-torsor (principal homogeneous space)
+    4. The division map (p, q) ↦ g, g . p = q, is continuous along the fibre product
+       (`division_continuous`, session 919; Husemoller's translation function)
 
     ## Implementation
     We define this as a structure with an explicit projection map and Mathlib's
     `MulAction` for the G-action, rather than extending Mathlib's `FiberBundle`
-    (which uses type families). -/
+    (which uses type families). Local triviality is NOT a field; it lives in
+    `LocallyTrivialPrincipalBundle` (LocalTriviality.lean). Property 4 is the part of
+    it that gauge theory needs before any chart is chosen: with it, every gauge
+    transformation has a continuous gauge element and a continuous inverse
+    (`GaugeTransformation.continuous_gaugeElement_inv_smul`). Until session 919 the
+    structure had only properties 1-3, and the inverse's continuity was an axiom that
+    session 919 refuted (`gaugeElement_inv_continuous_hypothesis_yields_false`). -/
 -- gemini-suggest: Propose better formalization of principal bundles by leveraging `Mathlib.Geometry.Manifold.FiberBundle.Basic`, treating the bundle as a `FiberBundle` where the fiber is the group `G` itself and the action is equivariant.
 -- STATUS: ACCEPTED — Mathlib.Topology.FiberBundle.Basic confirmed. Future refactor should connect PrincipalBundle to Mathlib's FiberBundle via fiber family `fun x => proj ⁻¹' {x}` with G as fiber type.
 structure PrincipalBundle (G : Type*) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
@@ -189,6 +282,21 @@ structure PrincipalBundle (G : Type*) [Group G] [TopologicalSpace G] [IsTopologi
   /-- The action is transitive on fibers: any two points in the same fiber are related by G -/
   action_transitive : ∀ (p q : P),
     proj p = proj q -> ∃ g : G, g • p = q
+  /-- **The division map is continuous** (session 919): the element `g` with `g • p = q`
+      depends continuously on `(p, q)` along the fibre product. This is the continuity
+      of the translation function in Husemoller, *Fibre Bundles* (3rd ed.), Ch. 4 §2;
+      see `HasContinuousDivision`.
+
+      **Why it is a field.** Freeness and transitivity make that `g` unique, and a
+      continuous action makes `p ↦ g • p` continuous, but neither makes `g` continuous
+      in `(p, q)`. Without this field a continuous gauge transformation can have a
+      discontinuous gauge element and a discontinuous inverse: session 919
+      kernel-checked such a bundle over a point
+      (`division_hypothesis_is_necessary`, GaugeTransformation.lean),
+      which refuted the axiom the inverse's continuity used to rest on. With the field,
+      that continuity is a theorem. Every locally trivial bundle and every bundle with a
+      global trivialization satisfies it (`hasContinuousDivision_of_local_coords`). -/
+  division_continuous : HasContinuousDivision G proj
 
 /-!
 ### Local sections and gauge choices
@@ -239,6 +347,25 @@ theorem stabilizer_trivial {G : Type*} [Group G] [TopologicalSpace G] [IsTopolog
     {M : Type*} [TopologicalSpace M]
     (PB : PrincipalBundle G P M) (p : P) (g : G) (hg : g • p = p) : g = 1 :=
   PB.action_free p g hg
+
+/-- **The division map of the bundle**: the `δ` of `division_continuous`, so
+    `PB.division (p, q) • p = q` whenever `p` and `q` share a fibre (junk otherwise). -/
+noncomputable def division : P × P → G := PB.division_continuous.choose
+
+/-- The division map connects the two points it is given. -/
+theorem division_smul {p q : P} (h : PB.proj p = PB.proj q) : PB.division (p, q) • p = q :=
+  PB.division_continuous.choose_spec.2 p q h
+
+/-- The division map is continuous along the fibre product. -/
+theorem continuousOn_division :
+    ContinuousOn PB.division {pq : P × P | PB.proj pq.1 = PB.proj pq.2} :=
+  PB.division_continuous.choose_spec.1
+
+/-- **The division map is the connecting element**: any `g` with `g • p = q` equals
+    `PB.division (p, q)` (torsor uniqueness). -/
+theorem eq_division {p q : P} {g : G} (hg : g • p = q) : g = PB.division (p, q) := by
+  have h : PB.proj p = PB.proj q := by rw [← hg, PB.action_preserves_fiber]
+  exact (PB.fiber_is_torsor p q h).unique hg (PB.division_smul h)
 
 /-- The canonical equivariant map: given a trivialization, the transition function is G-valued.
     For local sections sigma_U and sigma_V, the transition function g_{UV}(x) is the unique
@@ -516,6 +643,20 @@ variable (PB : PrincipalBundle G P M)
   ∀ f : GaugeTransformation PB,
     ∃ phi : P → G, (∀ p : P, f.toFun p = (phi p) • p) ∧
       (∀ (g : G) (p : P), phi (g • p) = g * phi p * g⁻¹))
+-- Session 919 division field and its API.
+#check (PB.division_continuous : HasContinuousDivision G PB.proj)
+#check (PrincipalBundle.continuousOn_division PB :
+  ContinuousOn PB.division {pq : P × P | PB.proj pq.1 = PB.proj pq.2})
+#check (PrincipalBundle.eq_division PB :
+  ∀ {p q : P} {g : G}, g • p = q → g = PB.division (p, q))
 end SmokeTests
+
+-- The division condition is satisfiable (the group acting on itself over a point:
+-- `δ (p, q) = q * p⁻¹`) and is not implied by `True` -- the session 919 counter-model
+-- in GaugeTransformation.lean fails it (`GaugeInvRefutation.cexBundle_not_hasContinuousDivision`).
+example {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] :
+    HasContinuousDivision G (fun _ : G => ()) :=
+  ⟨fun pq => pq.2 * pq.1⁻¹, (continuous_snd.mul continuous_fst.inv).continuousOn,
+    fun p q _ => by simp [smul_eq_mul]⟩
 end PhysProof
 -- ============================================================

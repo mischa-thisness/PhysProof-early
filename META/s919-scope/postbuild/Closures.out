@@ -1,0 +1,113 @@
+'PhysProof.FreeScalarSignDefect.pre_s919_free_scalar_axioms_inconsistent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarSignDefect.repaired_oneParticle_energy_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarSignDefect.stone_oneParticle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.segalFieldFn_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.segalFieldFn_map_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.segalFieldFn_mem_fp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.segalFieldFn_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.creation_smul_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.annihilation_smul_full' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.freeScalarField_fieldMap_map_add_yields_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_fieldMap_map_smul_axiom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.freeScalarField' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.freeScalarField_covariance_axiom✝,
+ PhysProof.freeScalarField_energyMomentumOp_axiom✝,
+ PhysProof.freeScalarField_jointSpectralMeasure_axiom✝,
+ PhysProof.freeScalarField_locality_axiom✝,
+ PhysProof.freeScalarField_momentum_selfAdjoint_axiom✝,
+ PhysProof.freeScalarField_poincareRep_axiom✝,
+ PhysProof.freeScalarField_poincareRep_domain_axiom✝,
+ PhysProof.freeScalarField_poincareRep_mul_axiom✝,
+ PhysProof.freeScalarField_poincareRep_one_axiom✝,
+ PhysProof.freeScalarField_poincareRep_unitary_axiom✝,
+ PhysProof.freeScalarField_separable_axiom✝,
+ PhysProof.freeScalarField_spectralCondition_axiom✝,
+ PhysProof.freeScalarField_translations_generated_axiom✝,
+ PhysProof.freeScalarField_vacuum_invariant_axiom✝,
+ PhysProof.freeScalarField_vacuum_unique_axiom✝]
+'PhysProof.freeScalarField_massGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.freeScalarField_covariance_axiom✝,
+ PhysProof.freeScalarField_energyMomentumOp_axiom✝,
+ PhysProof.freeScalarField_jointSpectralMeasure_axiom✝,
+ PhysProof.freeScalarField_locality_axiom✝,
+ PhysProof.freeScalarField_momentum_selfAdjoint_axiom✝,
+ PhysProof.freeScalarField_poincareRep_axiom✝,
+ PhysProof.freeScalarField_poincareRep_domain_axiom✝,
+ PhysProof.freeScalarField_poincareRep_mul_axiom✝,
+ PhysProof.freeScalarField_poincareRep_one_axiom✝,
+ PhysProof.freeScalarField_poincareRep_unitary_axiom✝,
+ PhysProof.freeScalarField_separable_axiom✝,
+ PhysProof.freeScalarField_spectralCondition_axiom✝,
+ PhysProof.freeScalarField_translations_generated_axiom✝,
+ PhysProof.freeScalarField_vacuum_invariant_axiom✝,
+ PhysProof.freeScalarField_vacuum_unique_axiom✝]
+'PhysProof.OS_reconstruction_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.freeScalarField_covariance_axiom✝,
+ PhysProof.freeScalarField_energyMomentumOp_axiom✝,
+ PhysProof.freeScalarField_jointSpectralMeasure_axiom✝,
+ PhysProof.freeScalarField_locality_axiom✝,
+ PhysProof.freeScalarField_momentum_selfAdjoint_axiom✝,
+ PhysProof.freeScalarField_poincareRep_axiom✝,
+ PhysProof.freeScalarField_poincareRep_domain_axiom✝,
+ PhysProof.freeScalarField_poincareRep_mul_axiom✝,
+ PhysProof.freeScalarField_poincareRep_one_axiom✝,
+ PhysProof.freeScalarField_poincareRep_unitary_axiom✝,
+ PhysProof.freeScalarField_separable_axiom✝,
+ PhysProof.freeScalarField_spectralCondition_axiom✝,
+ PhysProof.freeScalarField_translations_generated_axiom✝,
+ PhysProof.freeScalarField_vacuum_invariant_axiom✝,
+ PhysProof.freeScalarField_vacuum_unique_axiom✝]
+'PhysProof.free_scalar_has_mass_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.freeScalarField_covariance_axiom✝,
+ PhysProof.freeScalarField_energyMomentumOp_axiom✝,
+ PhysProof.freeScalarField_jointSpectralMeasure_axiom✝,
+ PhysProof.freeScalarField_locality_axiom✝,
+ PhysProof.freeScalarField_momentum_selfAdjoint_axiom✝,
+ PhysProof.freeScalarField_poincareRep_axiom✝,
+ PhysProof.freeScalarField_poincareRep_domain_axiom✝,
+ PhysProof.freeScalarField_poincareRep_mul_axiom✝,
+ PhysProof.freeScalarField_poincareRep_one_axiom✝,
+ PhysProof.freeScalarField_poincareRep_unitary_axiom✝,
+ PhysProof.freeScalarField_separable_axiom✝,
+ PhysProof.freeScalarField_spectralCondition_axiom✝,
+ PhysProof.freeScalarField_translations_generated_axiom✝,
+ PhysProof.freeScalarField_vacuum_invariant_axiom✝,
+ PhysProof.freeScalarField_vacuum_unique_axiom✝]
+'PhysProof.neural_extends_bf_gap_detection_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FermiFockSpace.car' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BoseFockSpace.ccr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.QuantumDarwinism.vonNeumannEntropy_subadditivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.RiemannHypothesis.berryKeatingConjecture_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.cameron_martin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.cameron_martin_withDensity_axiom✝]
+'PhysProof.instGroupGaugeTransformation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ml_axiom_predicts_action_datum_in_Ici' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,
+ PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom]
+rc 0

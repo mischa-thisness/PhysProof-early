@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus 5.5",
+  "session_id": "919",
+  "investigation_id": "s919-axiom-soundness-sweep",
+  "decision_id": "s919-published-paper-revisions",
+  "status": "open",
+  "text": "Several PUBLISHED companion papers now state things s919 showed false or out of date; each needs a dated revision or erratum, which is an owner decision. (1) The Riemann paper (Papers/riemann: 08-bk-axiom.tex whole chapter, 06-stack.tex, 07-gaps.tex, 02/03/04, index.html, Figure 1) presents berry_keating_operator_existence_axiom as operator existence; it was RH (now riemann_hypothesis_axiom; berryKeatingConjecture_unconditional is pure kernel). (2) The Yang-Mills paper's axiom-use tables (Papers/yang-mills index.html, drafts/07-axioms.tex, predrafting/03-axiom-use-counts.md) list retired axioms (shallow-ReLU UAT, relu_discriminatory, transferMatrix_contraction, gaugeElement_inv_continuous) and present the degenerate forward-tube and transfer-matrix square-root axioms with textbook referents as their content. (3) The signed-Riesz theorem short says the ReLU discriminatory property is open and that signed Riesz is the UAT retirement's prerequisite; both are now false. (4) The objectivity-geometry paper's routing sentence (avoiding the axiom-discharged strong subadditivity keeps the chain kernel-pure) lost its reason: strongSubadditivity is pure kernel. (5) The GUP paper's capstone conjunct 1 (two embedding routes into Spin(10)) is satisfied by trivial homs (degenerate inclusions).",
+  "falsifier": "A re-read of each cited passage against the s919 kernel evidence finds it still accurate.",
+  "evidence": [
+    {
+      "label": "Berry-Keating follow-ups (paper line list)",
+      "path": "META/s919-scope/repair/berry-keating/FOLLOWUPS.md"
+    },
+    {
+      "label": "Degenerate relabel follow-ups, section 6",
+      "path": "META/s919-scope/repair/degenerate-relabel/FOLLOWUPS.md"
+    },
+    {
+      "label": "UAT landing follow-ups, section 3",
+      "path": "META/s919-scope/landing/uat/FOLLOWUPS.md"
+    },
+    {
+      "label": "SSA landing follow-ups, section 3",
+      "path": "META/s919-scope/landing/ssa/FOLLOWUPS.md"
+    }
+  ],
+  "id": "8efb3579-c761-4dda-a1af-140d3bf991de",
+  "recorded_at": "2026-10-06T23:50:47.688445Z"
+}

@@ -1,0 +1,10 @@
+'S919FockBosonLaplace.permSum_laplace_row_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.bosonGramPerm_cons_laplace_s919' depends on axioms: [propext, Classical.choice, Quot.sound]
+bosonGramPerm_cons_laplace : ∀ (h : Type u_1) [inst : NormedAddCommGroup h] [inst_1 : InnerProductSpace ℂ h] {n : ℕ}
+  (f : h) (g : Fin n → h) (k : Fin (n + 1) → h),
+  bosonGramPerm h (Fin.cons f g) k = ∑ j, inner ℂ f (k j) * bosonGramPerm h g fun i => k (j.succAbove i)
+bosonGramPerm_cons_laplace_s919 : ∀ (h : Type u_1) [inst : NormedAddCommGroup h] [inst_1 : InnerProductSpace ℂ h]
+  {n : ℕ} (f : h) (g : Fin n → h) (k : Fin (n + 1) → h),
+  bosonGramPerm h (Fin.cons f g) k = ∑ j, inner ℂ f (k j) * bosonGramPerm h g fun i => k (j.succAbove i)
+bash META/s919-scope/axiom-sweep/probe.sh   2.40s user 0.99s system 101% cpu 3.336 total
+EXIT 0

@@ -12,8 +12,9 @@ relevance: Lean-QuantumInfo (Timeroot) provides a rich quantum information libra
   with proved CPTP hierarchy, strong subadditivity, and entropy theorems. This \
   bridge makes those results available to PhysProof's Hilbert-space-based \
   formalization while preserving our basis-free approach for physics.
-diffRationale: Medium. The bridge definitions are straightforward; the key sorry \
-  is the isomorphism between finite-dim DensityOperator and MState.
+diffRationale: Medium. The bridge definitions are straightforward. This file has \
+  no sorry; `densityOperator_equiv_MState` is a one-way map, and the transfer of \
+  strong subadditivity (s919) goes through `toMState` in DensityOperator.lean.
 ref: Timeroot, Lean-QuantumInfo (2024-2026)
 url: https://github.com/Timeroot/Lean-QuantumInfo
 links:
@@ -63,7 +64,10 @@ the correspondence and re-exports key results from Lean-QuantumInfo.
 We do NOT replace PhysProof's `DensityOperator` with `MState`. Instead:
 - PhysProof's basis-free types remain the primary definitions
 - Lean-QuantumInfo results are re-exported here for reference
-- Bridge theorems (sorry'd) connect the two when needed
+- Bridge maps connect the two when needed (none is sorry'd; in s919
+  `DensityOperator.lean` built the orthonormal-basis bridge `toMState` and
+  proved its entropy and marginal lemmas, which carry strong subadditivity
+  across)
 - New quantum channel work imports `CPTPMap` directly
 -/
 
@@ -80,18 +84,20 @@ subadditivity (qcmi_nonneg, zero sorrys), von Neumann entropy with continuity an
 invariance, quantum relative entropy with joint convexity, sandwiched Renyi entropy, the
 Loewner order, and operator-monotone matrix logarithm. Rather than replacing PhysProof's
 types, the bridge maintains both representations -- basis-free for physics reasoning,
-matrix-based for computation -- with sorry'd isomorphism theorems connecting them when needed.
+matrix-based for computation -- with bridge maps connecting them when needed. None is sorry'd;
+since session 919 the orthonormal-basis bridge toMState in DensityOperator.lean carries strong
+subadditivity across to the basis-free DensityOperator as a proved theorem.
 -/
 
 /- PLAIN
-Imagine the same city drawn two ways: one map (left) marks places by landmarks with no fixed grid; the other (right) lays a numbered street grid over everything. They describe the same city, and this file is the **translation guide** between them -- so a hard-won fact proved on the grid map (here, that lumping parts of a system together never conjures information out of nowhere) can be trusted on the landmark map too. For now the guide is built in one direction only (the green arrow); the dashed return, the landmark-side version of that fact, is still being finished in a neighboring file.
+Imagine the same city drawn two ways: one map (left) marks places by landmarks with no fixed grid; the other (right) lays a numbered street grid over everything. They describe the same city, and this file is the **translation guide** between them -- so a hard-won fact proved on the grid map (here, that lumping parts of a system together never conjures information out of nowhere) can be trusted on the landmark map too. The guide here runs in one direction only (the thick green arrow). The thin return arrow, the landmark-side version of that fact, was finished in session 919 in a neighboring file, which built its own, more general one-way guide and carried the grid-map proof back across it.
 confidence: 70
-breaks: The two-maps image drops the actual quantum content -- density operators, von Neumann entropy, completely-positive channels -- and flattens strong subadditivity (non-negative conditional mutual information) into a slogan about not conjuring information.
+breaks: The two-maps image drops the actual quantum content -- density operators, von Neumann entropy, completely-positive channels -- and flattens strong subadditivity (non-negative conditional mutual information) into a slogan about not conjuring information. The solid return arrow is not an inverse of the guide: it carries one proved fact back through a second one-way map that lives in another file.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <rect x="6" y="20" width="26" height="40" rx="3" stroke="var(--text2)"/>
   <circle cx="13" cy="30" r="1.8" stroke="var(--text2)"/>
   <circle cx="24" cy="38" r="1.8" stroke="var(--text2)"/>
-  <circle cx="16" cy="50" r="2.6" stroke="var(--amber)"/>
+  <circle cx="16" cy="50" r="2.6" fill="var(--green)" stroke="var(--green)"/>
   <rect x="48" y="20" width="26" height="40" rx="3" stroke="var(--text2)"/>
   <line x1="57" y1="20" x2="57" y2="60" stroke="var(--text2)" stroke-width="1"/>
   <line x1="66" y1="20" x2="66" y2="60" stroke="var(--text2)" stroke-width="1"/>
@@ -100,8 +106,8 @@ breaks: The two-maps image drops the actual quantum content -- density operators
   <circle cx="57" cy="33" r="2.8" fill="var(--green)" stroke="var(--green)"/>
   <line x1="34" y1="28" x2="45" y2="28" stroke="var(--green)" stroke-width="2.2"/>
   <polyline points="41,25 45,28 41,31" stroke="var(--green)" stroke-width="2.2"/>
-  <line x1="46" y1="52" x2="35" y2="52" stroke="var(--amber)" stroke-dasharray="3 2.5"/>
-  <polyline points="39,49 35,52 39,55" stroke="var(--amber)"/>
+  <line x1="46" y1="52" x2="35" y2="52" stroke="var(--green)"/>
+  <polyline points="39,49 35,52 39,55" stroke="var(--green)"/>
 </svg>
 -/
 
@@ -173,7 +179,13 @@ This is equivalent to PhysProof's `strongSubadditivity`:
   `S(ABC) + S(B) ≤ S(AB) + S(BC)`
 
 The proof depends only on standard Lean axioms (propext, choice, Quot.sound)
-— NO sorryAx. -/
+— NO sorryAx.
+
+Since session 919 the transfer to PhysProof's types is proved, not assumed:
+`strongSubadditivity_axiom` in `DensityOperator.lean` (a theorem despite its
+historical name) applies `Sᵥₙ_strong_subadditivity`, the inequality that
+`qcmi_nonneg` repackages, through the bridge `toMState` /
+`vonNeumannEntropy_eq_Sᵥₙ` there. -/
 
 /-- **Strong subadditivity holds in the matrix representation.**
 
@@ -214,7 +226,10 @@ to extract the matrix representation, then:
 3. `LinearMap.trace_eq_matrix_trace` + `ρ.trace_one` closes the trace condition
 
 This bridge allows transferring ALL of Lean-QuantumInfo's results
-(SSA, CPTP, relative entropy) to PhysProof's basis-free types. -/
+(SSA, CPTP, relative entropy) to PhysProof's basis-free types.
+Since s919, SSA is transferred instead through the more general `toMState`
+in `DensityOperator.lean`; `densityOperator_equiv_MState` itself is one-way
+and covers `EuclideanSpace ℂ d` only. -/
 noncomputable def densityOperator_equiv_MState
     {d : Type*} [Fintype d] [DecidableEq d]
     (b : OrthonormalBasis d ℂ (EuclideanSpace ℂ d)) :
@@ -284,16 +299,29 @@ With Lean-QuantumInfo integrated, these PhysProof modules gain new tools:
   redundancy by `bekensteinBound`, discharging what this bullet wished for
   in prose since the file was written.
 
-### Strong Subadditivity Status *(prose refreshed s841 — was stale since s204)*
+### Strong Subadditivity Status *(prose refreshed s841 — was stale since s204; again s919)*
 - **Matrix version**: PROVED (via Lean-QuantumInfo's `qcmi_nonneg`)
-- **Abstract version**: AXIOM-DISCHARGED in `DensityOperator.lean`
-  (`strongSubadditivity := strongSubadditivity_axiom`, s204) — no sorry;
-  the missing plumbing (functorial transfer through
-  `densityOperator_equiv_MState`) is documented at the axiom site.
-- **Transfer strategy**: unchanged — prove the transfer, retire the axiom.
-  Note the s841 objectivity-bound chain deliberately routes AROUND this
-  axiom (Araki–Lieb direction as explicit hypothesis) so the headline
-  stays kernel-pure regardless.
+- **Abstract version**: PROVED in session 919 in `DensityOperator.lean`.
+  `strongSubadditivity_axiom` keeps its historical name but is now a
+  theorem, and `strongSubadditivity` (its one-line consumer) rests on the
+  three kernel axioms only. From session 204 to session 919 it was a
+  named axiom (false as stated until the s797 repair that added `ρ_BC_eq`;
+  see its docstring), and `strongSubadditivity` was AXIOM-DISCHARGED
+  through it (no sorry).
+- **Transfer (done s919)**: the transfer did not go through
+  `densityOperator_equiv_MState` (a one-way map, `EuclideanSpace` only).
+  It goes through the orthonormal-basis bridge `toMState` /
+  `vonNeumannEntropy_eq_Sᵥₙ` (charpoly roots) plus the marginal lemmas
+  `toMState_traceRight` / `toMState_traceLeft` / `toMState_BC`, all in
+  `DensityOperator.lean`. The same bridge gives genuine subadditivity
+  (`vonNeumannEntropy_subadditivity`) and the one-way Araki–Lieb triangle
+  (`vonNeumannEntropy_triangle_ineq_one_way`) for `DensityOperator`.
+- The s841 objectivity-bound chain routes AROUND `strongSubadditivity`
+  (Araki–Lieb direction as explicit hypothesis). That routing kept the
+  headline kernel-pure while the axiom stood; since s919
+  `strongSubadditivity` is itself pure kernel, so the routing no longer
+  carries that reason. Whether the oracle-level Araki–Lieb premise can
+  now be discharged from actual density operators is unchecked.
 -/
 
 end PhysProof.QuantumInfoBridge

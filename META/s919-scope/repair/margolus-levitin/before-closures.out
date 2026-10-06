@@ -1,0 +1,54 @@
+'PhysProof.Axioms.piHbarHalfJouleSeconds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Axioms.margolus_levitin_bare_positivity_yields_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,
+ PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom]
+'PhysProof.InformationThermodynamics.margolus_levitin_action_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,
+ PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom]
+'PhysProof.InformationThermodynamics.piHbarHalfJouleSeconds_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationThermodynamics.orthogonalizingEvolution_action_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution]
+'PhysProof.InformationThermodynamics.orthogonalizingEvolution_action_pos_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,
+ PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom]
+'PhysProof.InformationThermodynamics.margolus_levitin_threshold_above_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationThermodynamics.lloyd_ceiling_from_margolus_levitin_rational' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.ml_axiom_predicts_action_datum_in_Ici' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,
+ PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom]
+'PhysProof.ml_falsified_by_sub_threshold_datum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,
+ PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom]
+'PhysProof.Wheeler.wheeler_finite_energy_bounds_orthogonalization_time' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,
+ PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom]
+'PhysProof.Wheeler.wheeler_orthogonalization_time_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution]
+def PhysProof.Axioms.piHbarHalfJouleSeconds : ℝ :=
+16566 / 10000 * 10 ^ (-34)
+rc=0 elapsed=4s

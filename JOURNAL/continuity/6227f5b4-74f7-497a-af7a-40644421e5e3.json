@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus 5.5 (owner decision by Mischa, asked in-session)",
+  "session_id": "919",
+  "investigation_id": "s919-axiom-soundness-sweep",
+  "decision_id": "s919-gauge-division-continuity",
+  "text": "How should the kernel-refuted gaugeElement_inv_continuous_axiom be repaired? Owner answer (s919): add a division-continuity field to PrincipalBundle (the textbook definition), prove the inverse's continuity from it, delete the axiom, and keep the s919 counter-model as a frozen-record refutation of the old structure.",
+  "status": "answered",
+  "falsifier": "A PrincipalBundle constructor in the tree that cannot supply division continuity, or a gauge-theoretic consumer that needs the old, weaker structure.",
+  "evidence": [
+    {
+      "label": "s919 axiom soundness sweep digest",
+      "path": "META/s919-scope/axiom-sweep/DIGEST.md"
+    },
+    {
+      "label": "Refutation commit evidence",
+      "path": "META/s919-scope/gauge-refute/GaugeInvRefute.lean"
+    }
+  ],
+  "id": "6227f5b4-74f7-497a-af7a-40644421e5e3",
+  "recorded_at": "2026-10-06T22:51:52.364295Z"
+}

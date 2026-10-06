@@ -1,0 +1,68 @@
+PhysProof/Geometry/FiberBundle/LocalTriviality.lean:706:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+PhysProof/Geometry/FiberBundle/LocalTriviality.lean:711:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+@PrincipalBundle.LocalTrivialization : {G : Type u_1} →
+  [inst : Group G] →
+    [inst_1 : TopologicalSpace G] →
+      [inst_2 : IsTopologicalGroup G] →
+        {P : Type u_2} →
+          [inst_3 : TopologicalSpace P] →
+            [inst_4 : MulAction G P] →
+              {M : Type u_3} →
+                [inst_5 : TopologicalSpace M] → PrincipalBundle G P M → Set M → Type (max (max u_1 u_2) u_3)
+LocallyTrivialPrincipalBundle : (G : Type u_1) →
+  [inst : Group G] →
+    [inst_1 : TopologicalSpace G] →
+      [IsTopologicalGroup G] →
+        (P : Type u_2) →
+          [TopologicalSpace P] →
+            [MulAction G P] → (M : Type u_3) → [TopologicalSpace M] → Type u_4 → Type (max (max (max u_1 u_2) u_3) u_4)
+@LocallyTrivialPrincipalBundle.exists_subdivision_along_path : ∀ {G : Type u_1} [inst : Group G]
+  [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalGroup G] {P : Type u_2} [inst_3 : TopologicalSpace P]
+  [inst_4 : MulAction G P] {M : Type u_3} [inst_5 : TopologicalSpace M] {ι : Type u_4}
+  (LTB : LocallyTrivialPrincipalBundle G P M ι) (γ : ℝ → M),
+  Continuous γ →
+    ∃ t idx,
+      t 0 = 0 ∧
+        Monotone t ∧
+          (∃ N, ∀ m ≥ N, t m = 1) ∧
+            (∀ (n : ℕ), t n ∈ Set.Icc 0 1) ∧ ∀ (n : ℕ), ∀ s ∈ Set.Icc (t n) (t (n + 1)), γ s ∈ LTB.baseSet (idx n)
+PhysProof/Geometry/FiberBundle/LocalTriviality.lean:8:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+PhysProof/Geometry/FiberBundle/LocalTriviality.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+PhysProof/Geometry/FiberBundle/LocalTriviality.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+PhysProof/Geometry/FiberBundle/LocalTriviality.lean:177:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+PhysProof/Geometry/FiberBundle/LocalTriviality.lean:203:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+PhysProof/Geometry/FiberBundle/LocalTriviality.lean:209:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+PhysProof/Geometry/FiberBundle/LocalTriviality.lean:215:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+PhysProof/Geometry/FiberBundle/LocalTriviality.lean:219:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+PhysProof/Geometry/FiberBundle/LocalTriviality.lean:223:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+rc=0 secs=6

@@ -1,0 +1,90 @@
+META/s919-scope/axiom-sweep/lattice-transfer-verify/MutantSqrtBroken.lean:326:10: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ?a⁻¹ * ?a
+in the target expression
+  f v = ↑(u (σ C) * (u (σ C))⁻¹) • f v
+
+case neg
+V : Type u_1
+inst✝¹ : AddCommGroup V
+inst✝ : Module ℂ V
+f : V → V
+hf : ∀ (c : ℂ) (v : V), f (c • v) = c • f v
+σ : Comp f → Comp f
+side : Comp f → Bool
+hσ : ∀ (a : Comp f), σ (σ a) = a ∧ (orbSetoid hf) (σ a) a ∧ side (σ a) = !side a
+u : Comp f → ℂˣ
+hu : ∀ (C : Comp f), cact hf (u C) C = σ C
+h0 : f 0 = 0
+g0 : sqrtFun f σ side u 0 = 0
+v : V
+hv : ¬v = 0
+hsF : ∀ (w : V) (hw : w ≠ 0), side ⟦⟨w, hw⟩⟧ = false → sqrtFun f σ side u w = ↑(u ⟦⟨w, hw⟩⟧) • w
+hsT : ∀ (w : V) (hw : w ≠ 0), side ⟦⟨w, hw⟩⟧ = true → sqrtFun f σ side u w = f (↑(u (σ ⟦⟨w, hw⟩⟧))⁻¹ • w)
+C : Quotient (compSetoid f) := ⟦⟨v, hv⟩⟧
+hs : side C = true
+hC : C = ⟦⟨v, hv⟩⟧
+hC0 : σ (σ C) = C
+hside0 : side (σ C) = false
+hfv : ¬f v = 0
+hw : ↑(u (σ C))⁻¹ • f v ≠ 0
+hfvC : ⟦⟨f v, hfv⟩⟧ = C
+hwC : ⟦⟨↑(u (σ C))⁻¹ • f v, hw⟩⟧ = σ C
+⊢ f v = ↑(u (σ C) * (u (σ C))⁻¹) • f v
+'S919LatticeTransfer.homogeneous_has_sqrt' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'S919LatticeTransfer.transferMatrixSquareRootProperty_always' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'S919LatticeTransfer.transferMatrix_spectral_square_root_exists_proved' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+PhysProof.Constructive.transferMatrix_spectral_square_root_exists : ∀ (d : ℕ) (G : Type u_1) [inst : Group G]
+  [inst_1 : TopologicalSpace G] [inst_2 : CompactSpace G] [inst_3 : MeasurableSpace G] (L : ℕ) (β : ℝ),
+  0 < β →
+    1 ≤ L →
+      2 ≤ d →
+        ∀ (μ : MeasureTheory.Measure G)
+          (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ),
+          PhysProof.Constructive.TransferMatrixSquareRootProperty d G L β μ temporalAction
+axiom PhysProof.Constructive.transferMatrix_spectral_square_root_exists.{u_1} : ∀ (d : ℕ) (G : Type u_1)
+  [inst : Group G] [inst_1 : TopologicalSpace G] [inst_2 : CompactSpace G] [inst_3 : MeasurableSpace G] (L : ℕ) (β : ℝ),
+  0 < β →
+    1 ≤ L →
+      2 ≤ d →
+        ∀ (μ : MeasureTheory.Measure G)
+          (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ),
+          PhysProof.Constructive.TransferMatrixSquareRootProperty d G L β μ temporalAction
+PhysProof.Constructive.TransferMatrixSquareRootProperty : (d : ℕ) →
+  (G : Type u_1) →
+    [Group G] →
+      [inst : TopologicalSpace G] →
+        [CompactSpace G] →
+          [inst : MeasurableSpace G] →
+            (L : ℕ) →
+              ℝ →
+                MeasureTheory.Measure G →
+                  ((Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ) → Prop
+PhysProof.Constructive.transferMatrix : (G : Type u_1) →
+  [inst : Group G] →
+    [inst_1 : TopologicalSpace G] →
+      [inst_2 : CompactSpace G] →
+        [inst_3 : MeasurableSpace G] →
+          (d L : ℕ) →
+            ℝ →
+              MeasureTheory.Measure G →
+                ((Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ) →
+                  PhysProof.Constructive.SpatialLatticeHilbert d L G →
+                    PhysProof.Constructive.SpatialLatticeHilbert d L G
+def PhysProof.Constructive.SpatialLatticeHilbert.{u_2} : ℕ →
+  ℕ → (G : Type u_2) → [Group G] → [inst : TopologicalSpace G] → [CompactSpace G] → [MeasurableSpace G] → Type u_2 :=
+fun d L G [Group G] [TopologicalSpace G] [CompactSpace G] [MeasurableSpace G] => (Fin ((d - 1) * L ^ (d - 1)) → G) → ℂ
+S919LatticeTransfer.transferMatrix_spectral_square_root_exists_proved : ∀ (d : ℕ) (G : Type u_1) [inst : Group G]
+  [inst_1 : TopologicalSpace G] [inst_2 : CompactSpace G] [inst_3 : MeasurableSpace G] (L : ℕ) (β : ℝ),
+  0 < β →
+    1 ≤ L →
+      2 ≤ d →
+        ∀ (μ : MeasureTheory.Measure G)
+          (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ),
+          PhysProof.Constructive.TransferMatrixSquareRootProperty d G L β μ temporalAction
+'verbatim_unfolded_proved' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]

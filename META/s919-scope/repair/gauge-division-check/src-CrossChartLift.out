@@ -1,0 +1,115 @@
+PhysProof/Geometry/FiberBundle/CrossChartLift.lean:416:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+PhysProof/Geometry/FiberBundle/CrossChartLift.lean:570:11: warning: unused variable `lo`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PhysProof/Geometry/FiberBundle/CrossChartLift.lean:641:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+PhysProof/Geometry/FiberBundle/CrossChartLift.lean:638:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+PhysProof/Geometry/FiberBundle/CrossChartLift.lean:650:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+PhysProof/Geometry/FiberBundle/CrossChartLift.lean:659:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+PhysProof/Geometry/FiberBundle/CrossChartLift.lean:684:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+PhysProof/Geometry/FiberBundle/CrossChartLift.lean:719:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+PhysProof/Geometry/FiberBundle/CrossChartLift.lean:728:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+PhysProof/Geometry/FiberBundle/CrossChartLift.lean:729:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+PhysProof/Geometry/FiberBundle/CrossChartLift.lean:734:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+PhysProof/Geometry/FiberBundle/CrossChartLift.lean:735:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+PhysProof/Geometry/FiberBundle/CrossChartLift.lean:736:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+PhysProof/Geometry/FiberBundle/CrossChartLift.lean:775:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+@PrincipalBundle.smul_left_cancel : ∀ {G : Type u_4} [inst : Group G] [inst_1 : TopologicalSpace G]
+  [inst_2 : IsTopologicalGroup G] {P : Type u_5} [inst_3 : TopologicalSpace P] [inst_4 : MulAction G P] {M : Type u_6}
+  [inst_5 : TopologicalSpace M] (PB : PrincipalBundle G P M) {a b : G} {q : P}, a • q = b • q → a = b
+@PrincipalBundle.LocalTrivialization.chartPoint_eq_iff : ∀ {G : Type u_4} [inst : Group G] [inst_1 : TopologicalSpace G]
+  [inst_2 : IsTopologicalGroup G] {P : Type u_5} [inst_3 : TopologicalSpace P] [inst_4 : MulAction G P] {M : Type u_6}
+  [inst_5 : TopologicalSpace M] {PB : PrincipalBundle G P M} {U₁ U₂ : Set M} (e₁ : PB.LocalTrivialization U₁)
+  (e₂ : PB.LocalTrivialization U₂) {x : M},
+  x ∈ U₁ → x ∈ U₂ → ∀ (c₁ c₂ : G), e₁.chartPoint c₁ x = e₂.chartPoint c₂ x ↔ c₂ = c₁ * e₁.transition e₂ x
+@PrincipalBundle.LocalTrivialization.transport_trans : ∀ {G : Type u_4} [inst : Group G] [inst_1 : TopologicalSpace G]
+  [inst_2 : IsTopologicalGroup G] {P : Type u_5} [inst_3 : TopologicalSpace P] [inst_4 : MulAction G P] {M : Type u_6}
+  [inst_5 : TopologicalSpace M] {PB : PrincipalBundle G P M} {U₁ U₂ U₃ : Set M} (e₁ : PB.LocalTrivialization U₁)
+  (e₂ : PB.LocalTrivialization U₂) (e₃ : PB.LocalTrivialization U₃) {x : M},
+  x ∈ U₁ → x ∈ U₂ → x ∈ U₃ → ∀ (c : G), c * e₁.transition e₂ x * e₂.transition e₃ x = c * e₁.transition e₃ x
+@LocallyTrivialPrincipalBundle.exists_transported_family : ∀ {G : Type u_4} [inst : Group G]
+  [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalGroup G] {P : Type u_5} [inst_3 : TopologicalSpace P]
+  [inst_4 : MulAction G P] {M : Type u_6} [inst_5 : TopologicalSpace M] {ι : Type u_7}
+  (LTB : LocallyTrivialPrincipalBundle G P M ι) {γ : ℝ → M} {t : ℕ → ℝ} {idx : ℕ → ι} (Sol : ι → ℝ → ℝ → (ℝ → G) → Prop)
+  (c₀ : G),
+  (∀ (i : ι) (lo hi : ℝ) (a : G), ∃ c, c lo = a ∧ Sol i lo hi c) →
+    ∃ c,
+      c 0 (t 0) = c₀ ∧
+        (∀ (n : ℕ), Sol (idx n) (t n) (t (n + 1)) (c n)) ∧
+          ∀ (n : ℕ), c (n + 1) (t (n + 1)) = c n (t (n + 1)) * LTB.transition (idx n) (idx (n + 1)) (γ (t (n + 1)))
+@LocallyTrivialPrincipalBundle.chartPoint_seam_agree : ∀ {G : Type u_4} [inst : Group G] [inst_1 : TopologicalSpace G]
+  [inst_2 : IsTopologicalGroup G] {P : Type u_5} [inst_3 : TopologicalSpace P] [inst_4 : MulAction G P] {M : Type u_6}
+  [inst_5 : TopologicalSpace M] {ι : Type u_7} (LTB : LocallyTrivialPrincipalBundle G P M ι) {γ : ℝ → M} {t : ℕ → ℝ}
+  {idx : ℕ → ι} {c : ℕ → ℝ → G},
+  Monotone t →
+    (∀ (n : ℕ), ∀ s ∈ Set.Icc (t n) (t (n + 1)), γ s ∈ LTB.baseSet (idx n)) →
+      (∀ (n : ℕ), c (n + 1) (t (n + 1)) = c n (t (n + 1)) * LTB.transition (idx n) (idx (n + 1)) (γ (t (n + 1)))) →
+        ∀ (n : ℕ),
+          (LTB.triv (idx n)).chartPoint (c n (t (n + 1))) (γ (t (n + 1))) =
+            (LTB.triv (idx (n + 1))).chartPoint (c (n + 1) (t (n + 1))) (γ (t (n + 1)))
+@LocallyTrivialPrincipalBundle.exists_crossChart_lift_family : ∀ {G : Type u_4} [inst : Group G]
+  [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalGroup G] {P : Type u_5} [inst_3 : TopologicalSpace P]
+  [inst_4 : MulAction G P] {M : Type u_6} [inst_5 : TopologicalSpace M] {ι : Type u_7}
+  (LTB : LocallyTrivialPrincipalBundle G P M ι) {γ : ℝ → M},
+  Continuous γ →
+    ∀ (Sol : ι → ℝ → ℝ → (ℝ → G) → Prop) (c₀ : G),
+      (∀ (i : ι) (lo hi : ℝ) (a : G), ∃ c, c lo = a ∧ Sol i lo hi c) →
+        ∃ t idx c,
+          t 0 = 0 ∧
+            Monotone t ∧
+              (∃ N, ∀ m ≥ N, t m = 1) ∧
+                (∀ (n : ℕ), ∀ s ∈ Set.Icc (t n) (t (n + 1)), γ s ∈ LTB.baseSet (idx n)) ∧
+                  c 0 (t 0) = c₀ ∧
+                    (∀ (n : ℕ), Sol (idx n) (t n) (t (n + 1)) (c n)) ∧
+                      ∀ (n : ℕ),
+                        (LTB.triv (idx n)).chartPoint (c n (t (n + 1))) (γ (t (n + 1))) =
+                          (LTB.triv (idx (n + 1))).chartPoint (c (n + 1) (t (n + 1))) (γ (t (n + 1)))
+PhysProof/Geometry/FiberBundle/CrossChartLift.lean:74:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+PhysProof/Geometry/FiberBundle/CrossChartLift.lean:75:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+PhysProof/Geometry/FiberBundle/CrossChartLift.lean:76:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+rc=0 secs=6

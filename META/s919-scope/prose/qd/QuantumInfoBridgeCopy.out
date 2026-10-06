@@ -1,0 +1,43 @@
+MState.{u_1} (d : Type u_1) [Fintype d] [DecidableEq d] : Type u_1
+MState.pure.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d] (ψ : Ket d) : MState d
+MState.uniform.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d] [Nonempty d] : MState d
+MState.spectrum.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d] (ρ : MState d) : ProbDistribution d
+CPTPMap.{u_1, u_2} (dIn : Type u_1) (dOut : Type u_2) (𝕜 : Type := ℂ) [RCLike 𝕜] [Fintype dIn] [Fintype dOut]
+  [DecidableEq dIn] : Type (max u_1 u_2)
+CPTPMap.id.{u_1} {dIn : Type u_1} [Fintype dIn] [DecidableEq dIn] : CPTPMap dIn dIn ℂ
+CPTPMap.compose.{u_1, u_2, u_4} {dIn : Type u_1} {dOut : Type u_2} [Fintype dIn] [Fintype dOut] [DecidableEq dIn]
+  {dM : Type u_4} [Fintype dM] [DecidableEq dM] (Λ₂ : CPTPMap dM dOut ℂ) (Λ₁ : CPTPMap dIn dM ℂ) : CPTPMap dIn dOut ℂ
+CPTPMap.prod.{u_6, u_7, u_8, u_9} {dI₁ : Type u_6} {dI₂ : Type u_7} {dO₁ : Type u_8} {dO₂ : Type u_9} [Fintype dI₁]
+  [Fintype dI₂] [Fintype dO₁] [Fintype dO₂] [DecidableEq dI₁] [DecidableEq dI₂] (Λ₁ : CPTPMap dI₁ dO₁ ℂ)
+  (Λ₂ : CPTPMap dI₂ dO₂ ℂ) : CPTPMap (dI₁ × dI₂) (dO₁ × dO₂) ℂ
+CPTPMap.traceLeft.{u_6, u_7} {d₁ : Type u_6} {d₂ : Type u_7} [Fintype d₁] [Fintype d₂] [DecidableEq d₁]
+  [DecidableEq d₂] : CPTPMap (d₁ × d₂) d₂ ℂ
+CPTPMap.traceRight.{u_6, u_7} {d₁ : Type u_6} {d₂ : Type u_7} [Fintype d₁] [Fintype d₂] [DecidableEq d₁]
+  [DecidableEq d₂] : CPTPMap (d₁ × d₂) d₁ ℂ
+CPTPMap.replacement.{u_1, u_2} {dIn : Type u_1} {dOut : Type u_2} [Fintype dIn] [Fintype dOut] [DecidableEq dIn]
+  [Nonempty dIn] [DecidableEq dOut] (ρ : MState dOut) : CPTPMap dIn dOut ℂ
+CPTPMap.SWAP.{u_6, u_7} {d₁ : Type u_6} {d₂ : Type u_7} [Fintype d₁] [Fintype d₂] [DecidableEq d₁] [DecidableEq d₂] :
+  CPTPMap (d₁ × d₂) (d₂ × d₁) ℂ
+Sᵥₙ.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d] (ρ : MState d) : ℝ
+Sᵥₙ_nonneg.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d] (ρ : MState d) : 0 ≤ Sᵥₙ ρ
+Sᵥₙ_le_log_d.{u_1} {d : Type u_1} [Fintype d] [DecidableEq d] (ρ : MState d) : Sᵥₙ ρ ≤ Real.log ↑Finset.univ.card
+qConditionalEnt.{u_5, u_6} {dA : Type u_5} {dB : Type u_6} [Fintype dA] [Fintype dB] [DecidableEq dA] [DecidableEq dB]
+  (ρ : MState (dA × dB)) : ℝ
+qMutualInfo.{u_5, u_6} {dA : Type u_5} {dB : Type u_6} [Fintype dA] [Fintype dB] [DecidableEq dA] [DecidableEq dB]
+  (ρ : MState (dA × dB)) : ℝ
+qcmi.{u_5, u_6, u_7} {dA : Type u_5} {dB : Type u_6} {dC : Type u_7} [Fintype dA] [Fintype dB] [Fintype dC]
+  [DecidableEq dA] [DecidableEq dB] [DecidableEq dC] (ρ : MState (dA × dB × dC)) : ℝ
+qcmi_nonneg.{u_13, u_14, u_15} {dA : Type u_13} {dB : Type u_14} {dC : Type u_15} [Fintype dA] [Fintype dB] [Fintype dC]
+  [DecidableEq dA] [DecidableEq dB] [DecidableEq dC] (ρ : MState (dA × dB × dC)) : 0 ≤ qcmi ρ
+'PhysProof.QuantumInfoBridge.strongSubadditivity_matrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+META/s919-scope/prose/qd/QuantumInfoBridgeCopy.lean:92:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/prose/qd/QuantumInfoBridgeCopy.lean:94:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/prose/qd/QuantumInfoBridgeCopy.lean:95:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+rc=0

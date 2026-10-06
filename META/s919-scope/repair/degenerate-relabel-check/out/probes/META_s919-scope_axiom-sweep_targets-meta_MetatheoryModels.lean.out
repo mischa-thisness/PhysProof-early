@@ -1,0 +1,11 @@
+'S919.TargetsMeta.typeCheck_sound_free' depends on axioms: [propext, PhysProof.Metatheory.IsDefEq]
+'S919.TargetsMeta.isDefEqTheory_empty' depends on axioms: [propext]
+'S919.TargetsMeta.isDefEqTheory_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919.TargetsMeta.closedN'_fails_total' depends on axioms: [propext]
+'S919.TargetsMeta.closedN'_schema_refutes_TConst' depends on axioms: [propext]
+'S919.TargetsMeta.isDefEq_TConst_yields_false' depends on axioms: [propext,
+ PhysProof.Metatheory.IsDefEq,
+ PhysProof.Metatheory.IsDefEq.closedN']
+'S919.TargetsMeta.adapterTheory_empty' does not depend on any axioms
+'S919.TargetsMeta.adapterTheory_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919.TargetsMeta.joint_model' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -385,9 +385,10 @@ end PhysProof
 -- ============================================================
 -- Pure-kernel guards.
 -- The synergy chain inherits the ClassicalBroadcast design: the entropy
--- profile is oracle data on the structure, the chain routes AROUND the
--- axiom-discharged `strongSubadditivity`, so every theorem here rests on
--- nothing but propext, Classical.choice and Quot.sound.
+-- profile is oracle data on the structure, the chain routes AROUND
+-- `strongSubadditivity` (axiom-discharged until session 919; now pure
+-- kernel), so every theorem here rests on nothing but propext,
+-- Classical.choice and Quot.sound.
 namespace PhysProof.QuantumDarwinism
 assert_pure_kernel synergy_I_proper
 assert_pure_kernel synergy_I_univ

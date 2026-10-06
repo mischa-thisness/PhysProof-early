@@ -1,0 +1,129 @@
+freeScalarField_separable_axiom : ∀ (m : ℝ) (hm : 0 < m), TopologicalSpace.SeparableSpace (ScalarFockSpace m hm)
+freeScalarField_poincareRep_axiom : (m : ℝ) →
+  (hm : 0 < m) → PoincareCover → ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm
+freeScalarField_poincareRep_mul_axiom : ∀ (m : ℝ) (hm : 0 < m) (g₁ g₂ : PoincareCover),
+  freeScalarField_poincareRep_axiom m hm (g₁ * g₂) =
+    freeScalarField_poincareRep_axiom m hm g₁ * freeScalarField_poincareRep_axiom m hm g₂
+freeScalarField_poincareRep_one_axiom : ∀ (m : ℝ) (hm : 0 < m), freeScalarField_poincareRep_axiom m hm 1 = 1
+freeScalarField_poincareRep_unitary_axiom : ∀ (m : ℝ) (hm : 0 < m) (g : PoincareCover) (x y : ScalarFockSpace m hm),
+  inner ℂ ((freeScalarField_poincareRep_axiom m hm g) x) ((freeScalarField_poincareRep_axiom m hm g) y) = inner ℂ x y
+freeScalarField_vacuum_unique_axiom : ∀ (m : ℝ) (hm : 0 < m) (ψ : ScalarFockSpace m hm),
+  (∀ (g : PoincareCover), (freeScalarField_poincareRep_axiom m hm g) ψ = ψ) →
+    ∃ c, ψ = c • BoseFockSpace.vacuum (OneParticleSpace m hm)
+freeScalarField_energyMomentumOp_axiom : (m : ℝ) → (hm : 0 < m) → Fin 4 → UnboundedOperator (ScalarFockSpace m hm)
+freeScalarField_momentum_selfAdjoint_axiom : ∀ (m : ℝ) (hm : 0 < m) (μ : Fin 4),
+  (freeScalarField_energyMomentumOp_axiom m hm μ).IsSelfAdjoint
+freeScalarField_poincareRep_domain_axiom : ∀ (m : ℝ) (hm : 0 < m) (g : PoincareCover),
+  ∀ x ∈ scalarFPDomain m hm, (freeScalarField_poincareRep_axiom m hm g) x ∈ scalarFPDomain m hm
+freeScalarField_locality_axiom : ∀ (m : ℝ) (hm : 0 < m) (_α _β : Unit) (f g : SchwartzSpace4),
+  (∀ (x y : EuclideanSpace ℝ (Fin 4)),
+      f.toFun x ≠ 0 →
+        g.toFun y ≠ 0 →
+          lorentzInner ((WithLp.equiv 2 (Fin 4 → ℝ)) x - (WithLp.equiv 2 (Fin 4 → ℝ)) y)
+              ((WithLp.equiv 2 (Fin 4 → ℝ)) x - (WithLp.equiv 2 (Fin 4 → ℝ)) y) >
+            0) →
+    ∀ x ∈ scalarFPDomain m hm, segalFieldFn m hm f (segalFieldFn m hm g x) = segalFieldFn m hm g (segalFieldFn m hm f x)
+freeScalarField_spectralCondition_axiom : ∀ (m : ℝ) (hm : 0 < m) (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S),
+  S ⊆ forwardLightConeᶜ → (freeScalarField_jointSpectralMeasure_axiom m hm).pvm.proj S hS = OrthogonalProjection.zero
+freeScalarField_covariance_axiom : ∀ (m : ℝ) (hm : 0 < m) (g : PoincareCover) (_α : Unit) (f : SchwartzSpace4),
+  ∀ x ∈ scalarFPDomain m hm,
+    (freeScalarField_poincareRep_axiom m hm g) (segalFieldFn m hm f x) =
+      ∑ _β, 1 • segalFieldFn m hm (poincareActTestFn g f) ((freeScalarField_poincareRep_axiom m hm g) x)
+freeScalarField_translations_generated_axiom : ∀ (m : ℝ) (hm : 0 < m) (μ : Fin 4),
+  ∃ G,
+    (∀ (t : ℝ), (G.U t).toClm = freeScalarField_poincareRep_axiom m hm (Pi.single μ t, 1)) ∧
+      G.generator.IsExtensionOf (freeScalarField_energyMomentumOp_axiom m hm μ) ∧
+        (freeScalarField_energyMomentumOp_axiom m hm μ).IsExtensionOf G.generator
+freeScalarField_vacuum_invariant_axiom : ∀ (m : ℝ) (hm : 0 < m) (g : PoincareCover),
+  (freeScalarField_poincareRep_axiom m hm g) (BoseFockSpace.vacuum (OneParticleSpace m hm)) =
+    BoseFockSpace.vacuum (OneParticleSpace m hm)
+freeScalarField_jointSpectralMeasure_axiom : (m : ℝ) →
+  (hm : 0 < m) → JointSpectralMeasureB (freeScalarField_energyMomentumOp_axiom m hm) ⋯
+@UnboundedOperator.IsExtensionOf : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → UnboundedOperator H → Prop
+structure PhysProof.UnboundedOperator.{u_2} (H : Type u_2) [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] : Type u_2
+number of parameters: 4
+fields:
+  PhysProof.UnboundedOperator.domain : Submodule ℂ H
+  PhysProof.UnboundedOperator.domain_dense : Dense ↑self.domain
+  PhysProof.UnboundedOperator.toFun : ↥self.domain →ₗ[ℂ] H
+constructor:
+  PhysProof.UnboundedOperator.mk.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (domain : Submodule ℂ H) (domain_dense : Dense ↑domain) (toFun : ↥domain →ₗ[ℂ] H) : UnboundedOperator H
+def PhysProof.UnboundedOperator.IsExtensionOf.{u_1} : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → UnboundedOperator H → Prop :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] T S => ↑S.graph ⊆ ↑T.graph
+@BoundedTransformLift.RepresentsB : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] → (T : UnboundedOperator H) → T.IsSelfAdjoint → BorelPVM H → Prop
+def PhysProof.BoundedTransformLift.RepresentsB.{u_1} : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] → (T : UnboundedOperator H) → T.IsSelfAdjoint → BorelPVM H → Prop :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] T hsa E =>
+  (∀ (x : H), x ∈ ↑T.domain ↔ MeasureTheory.Integrable (fun lam => lam ^ 2) (E.scalarPVMMeasureB x)) ∧
+    ∀ (x : ↥T.domain), ∫ (lam : ℝ), lam ^ 2 ∂E.scalarPVMMeasureB ↑x = ‖T.toFun x‖ ^ 2
+@BorelPVM.offDiagIntegralB : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → BorelPVM H → (ℝ → ℂ) → H → H → ℂ
+def PhysProof.BorelPVM.offDiagIntegralB.{u_1} : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → BorelPVM H → (ℝ → ℂ) → H → H → ℂ :=
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] E f x y =>
+  (∫ (t : ℝ), f t ∂E.scalarPVMMeasureB (x + y) - ∫ (t : ℝ), f t ∂E.scalarPVMMeasureB (x - y) +
+      (∫ (t : ℝ), f t ∂E.scalarPVMMeasureB (x - Complex.I • y) -
+          ∫ (t : ℝ), f t ∂E.scalarPVMMeasureB (x + Complex.I • y)) *
+        Complex.I) /
+    4
+structure PhysProof.BorelPVM.{u_2} (H : Type u_2) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] :
+  Type u_2
+number of parameters: 4
+fields:
+  PhysProof.BorelPVM.proj : (S : Set ℝ) → MeasurableSet S → OrthogonalProjection H
+  PhysProof.BorelPVM.proj_empty : self.proj ∅ ⋯ = OrthogonalProjection.zero
+  PhysProof.BorelPVM.proj_univ : self.proj Set.univ ⋯ = OrthogonalProjection.id
+  PhysProof.BorelPVM.proj_inter : ∀ (S T : Set ℝ) (hS : MeasurableSet S) (hT : MeasurableSet T),
+      (self.proj (S ∩ T) ⋯).toClm = (self.proj S hS).toClm.comp (self.proj T hT).toClm
+  PhysProof.BorelPVM.proj_iUnion_disjoint : ∀ (f : ℕ → Set ℝ) (hf : ∀ (i : ℕ), MeasurableSet (f i)),
+      Pairwise (Function.onFun Disjoint f) →
+        ∀ (x : H),
+          Filter.Tendsto (fun n => ∑ i ∈ Finset.range n, (self.proj (f i) ⋯).toClm x) Filter.atTop
+            (nhds ((self.proj (⋃ i, f i) ⋯).toClm x))
+constructor:
+  PhysProof.BorelPVM.mk.{u_2} {H : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
+    (proj : (S : Set ℝ) → MeasurableSet S → OrthogonalProjection H) (proj_empty : proj ∅ ⋯ = OrthogonalProjection.zero)
+    (proj_univ : proj Set.univ ⋯ = OrthogonalProjection.id)
+    (proj_inter :
+      ∀ (S T : Set ℝ) (hS : MeasurableSet S) (hT : MeasurableSet T),
+        (proj (S ∩ T) ⋯).toClm = (proj S hS).toClm.comp (proj T hT).toClm)
+    (proj_iUnion_disjoint :
+      ∀ (f : ℕ → Set ℝ) (hf : ∀ (i : ℕ), MeasurableSet (f i)),
+        Pairwise (Function.onFun Disjoint f) →
+          ∀ (x : H),
+            Filter.Tendsto (fun n => ∑ i ∈ Finset.range n, (proj (f i) ⋯).toClm x) Filter.atTop
+              (nhds ((proj (⋃ i, f i) ⋯).toClm x))) :
+    BorelPVM H
+META/s919-scope/axiom-sweep/free-scalar/TypesCheck.lean:37:8: warning: `Real.fourierIntegral` has been deprecated: Use `FourierTransform.fourier` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.fourierIntegral` to `FourierTransform.fourier x`).
+@Real.fourierIntegral : {E : Type u_1} → {F : outParam (Type u_2)} → [self : FourierTransform E F] → E → F
+@VectorFourier.fourierIntegral_comp_add_right : ∀ {𝕜 : Type u_1} [inst : CommRing 𝕜] {V : Type u_2}
+  [inst_1 : AddCommGroup V] [inst_2 : Module 𝕜 V] [inst_3 : MeasurableSpace V] {W : Type u_3} [inst_4 : AddCommGroup W]
+  [inst_5 : Module 𝕜 W] {E : Type u_4} [inst_6 : NormedAddCommGroup E] [inst_7 : NormedSpace ℂ E] [MeasurableAdd V]
+  (e : AddChar 𝕜 Circle) (μ : MeasureTheory.Measure V) [μ.IsAddRightInvariant] (L : V →ₗ[𝕜] W →ₗ[𝕜] 𝕜) (f : V → E)
+  (v₀ : V),
+  VectorFourier.fourierIntegral e μ L (f ∘ fun v => v + v₀) = fun w =>
+    e ((L v₀) w) • VectorFourier.fourierIntegral e μ L f w
+@SchwartzMap.fourier_coe : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℂ E] {V : Type u_2}
+  [inst_2 : NormedAddCommGroup V] [inst_3 : InnerProductSpace ℝ V] [inst_4 : FiniteDimensional ℝ V]
+  [inst_5 : MeasurableSpace V] [inst_6 : BorelSpace V] (f : SchwartzMap V E),
+  ⇑(FourierTransform.fourier f) = FourierTransform.fourier ⇑f
+@MeasureTheory.L2.inner_def : ∀ {α : Type u_1} {E : Type u_2} {𝕜 : Type u_3} [inst : RCLike 𝕜]
+  [inst_1 : MeasurableSpace α] {μ : MeasureTheory.Measure α} [inst_2 : NormedAddCommGroup E]
+  [inst_3 : InnerProductSpace 𝕜 E] (f g : ↥(MeasureTheory.Lp E 2 μ)),
+  inner 𝕜 f g = ∫ (a : α), inner 𝕜 (↑↑f a) (↑↑g a) ∂μ
+sl2c_to_lorentz : SL2C →* RestrictedLorentzGroup

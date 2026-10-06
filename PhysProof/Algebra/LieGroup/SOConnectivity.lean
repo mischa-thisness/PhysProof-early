@@ -3260,11 +3260,6 @@ axiom instGroupG₂ : Group G₂
 
 attribute [instance] instGroupG₂
 
-/-- G2 is Hausdorff (axiomatized). As a smooth manifold, G₂ is T2. -/
-axiom instT2SpaceG₂ : T2Space G₂
-
-attribute [instance] instT2SpaceG₂
-
 /-- G2 is a compact simple Lie group. This follows from the Killing-Cartan
     classification: G₂ is the automorphism group of the octonions, a connected
     14-dimensional compact Lie group with no proper non-trivial closed normal
@@ -3272,6 +3267,12 @@ attribute [instance] instT2SpaceG₂
 axiom instCompactSimpleLieGroupG₂ : CompactSimpleLieGroup G₂
 
 attribute [instance] instCompactSimpleLieGroupG₂
+
+/-- G₂ is Hausdorff. Until session 919 this was its own axiom, declared before
+    `instCompactSimpleLieGroupG₂`; the s919 axiom sweep found it redundant, since
+    `CompactSimpleLieGroup` carries a `t2 : T2Space` field. It is now that field of
+    the sibling axiom, under the same name and type, so it adds no axiom of its own. -/
+instance instT2SpaceG₂ : T2Space G₂ := instCompactSimpleLieGroupG₂.t2
 
 /-- The exceptional Lie group E8: the largest exceptional simple group.
     Axiomatized as an opaque type with postulated structure. The 248-dimensional
@@ -3292,11 +3293,6 @@ axiom instGroupE₈ : Group E₈
 
 attribute [instance] instGroupE₈
 
-/-- E8 is Hausdorff (axiomatized). As a smooth manifold, E₈ is T2. -/
-axiom instT2SpaceE₈ : T2Space E₈
-
-attribute [instance] instT2SpaceE₈
-
 /-- E8 is a compact simple Lie group. This follows from the Killing-Cartan
     classification: E₈ is the largest exceptional simple Lie group, a connected
     248-dimensional compact Lie group of rank 8 with no proper non-trivial
@@ -3304,6 +3300,12 @@ attribute [instance] instT2SpaceE₈
 axiom instCompactSimpleLieGroupE₈ : CompactSimpleLieGroup E₈
 
 attribute [instance] instCompactSimpleLieGroupE₈
+
+/-- E₈ is Hausdorff. Until session 919 this was its own axiom, declared before
+    `instCompactSimpleLieGroupE₈`; the s919 axiom sweep found it redundant, since
+    `CompactSimpleLieGroup` carries a `t2 : T2Space` field. It is now that field of
+    the sibling axiom, under the same name and type, so it adds no axiom of its own. -/
+instance instT2SpaceE₈ : T2Space E₈ := instCompactSimpleLieGroupE₈.t2
 
 /-- For the Yang-Mills mass gap problem: SU(2) and SU(3) are compact simple.
     These are direct instances of the general SU(n) result. -/

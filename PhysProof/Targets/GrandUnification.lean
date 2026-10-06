@@ -381,7 +381,11 @@ The most elegant formulation: one spinor = one generation.
     For the Spin(10) grand unified theory:
 
     1. **Embedding chain:** SM ↪ SU(5) ↪ Spin(10) and SM ↪ PS ↪ Spin(10),
-       forming the Baez-Huerta commutative diagram.
+       forming the Baez-Huerta commutative diagram. **Scope note (s919):** as
+       stated, conjunct 1 is only the commutation equation, and the inclusions
+       `inclSU5_Spin10` and `inclPS_Spin10` are bare homomorphisms (DEGENERATE
+       STATEMENT, s919), so the trivial pair satisfies it; it asserts no embedding
+       until those inclusions are restated with injectivity or kernel conditions.
 
     2. **Spinor:** One generation of fermions fits into a single
        16-dimensional irreducible spinor representation.

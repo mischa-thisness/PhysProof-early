@@ -1277,7 +1277,20 @@ theorem LimitKernelWeakStarProperty.exists_kernel_with_gap
           |Kinf (combinePoints x y)| ≤ Cinf' * Real.exp (-Δ₀ * |x 0 - y 0|) :=
   ⟨hΔ₀, Cinf, h.kernel, h.representation, h.decay_bound⟩
 
-/-- **Mathlib-debt axiom (session 257):** Cluster decomposition at the
+/-- **DEGENERATE STATEMENT (s919).** `hdec`'s bound `C * exp (-m * L)` sits outside
+    `∀ f`, with no norm of `f`, and `_hrep` makes each `S_L` (`L ≥ 1`) homogeneous in
+    `f`; scaling `f` then forces `S_L = S_(L+1)`, so the family is constant from
+    `L = 1`, `schwinger_limit` is `os_1.schwingerFn`, and the conclusion is `os_1`'s own
+    cluster property. The statement is provable from its own (jointly instantiable)
+    hypotheses with no project axiom. Kernel-checked witness:
+    `cluster_decomposition_provable` in
+    `META/s919-scope/axiom-sweep/qft-axioms/ThermoLimitCollapse.lean` (recheck
+    `META/s919-scope/axiom-sweep/qft-axioms-verify/ThermoClusterRecheck.lean`; first
+    compiled in the s903 audit, S6). Kept as an axiom deliberately (owner decision,
+    s919) pending the restatement of `hdec` with its constant inside `∀ f`
+    (prop-2026-08-10-001), after which the statement is to be re-tested.
+
+    **Mathlib-debt axiom (session 257):** Cluster decomposition at the
     thermodynamic limit.
 
     Given a family of finite-volume OS theories each satisfying cluster
@@ -1322,7 +1335,18 @@ axiom mathlib_debt_limit_cluster_decomposition
               - schwinger_limit d family m C hm hC hdec k f *
                 schwinger_limit d family m C hm hC hdec (n - k) g| < ε
 
-/-- **Mathlib-debt axiom (session 257):** Temperedness at the
+/-- **DEGENERATE STATEMENT (s919).** The same collapse as
+    `mathlib_debt_limit_cluster_decomposition`: `hdec`'s constant sits outside `∀ f`
+    and `_hrep` makes each `S_L` homogeneous, so the family is constant from `L = 1`
+    and the conclusion is `os_1`'s own temperedness bound. Provable from its own
+    (jointly instantiable) hypotheses with no project axiom. Kernel-checked witness:
+    `temperedness_provable` in
+    `META/s919-scope/axiom-sweep/qft-axioms/ThermoLimitCollapse.lean` (recheck
+    `META/s919-scope/axiom-sweep/qft-axioms-verify/ThermoTemperednessVerify.lean`).
+    Kept as an axiom deliberately (owner decision, s919) pending the same `hdec`
+    restatement (prop-2026-08-10-001), after which the statement is to be re-tested.
+
+    **Mathlib-debt axiom (session 257):** Temperedness at the
     thermodynamic limit.
 
     Given a family of finite-volume OS theories each satisfying OS0'

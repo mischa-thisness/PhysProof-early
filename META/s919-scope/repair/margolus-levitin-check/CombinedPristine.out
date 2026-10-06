@@ -1,0 +1,83 @@
+PhysProof.Axioms.OrthogonalizingEvolution : Type
+PhysProof.Axioms.piHbarHalfJouleSeconds : ℝ
+PhysProof.InformationThermodynamics.margolus_levitin_action_lower_bound (e : OrthogonalizingEvolution) :
+  e.meanEnergyJoules * e.durationSeconds ≥ piHbarHalfJouleSeconds
+PhysProof.InformationThermodynamics.piHbarHalfJouleSeconds_pos : 0 < piHbarHalfJouleSeconds
+PhysProof.InformationThermodynamics.orthogonalizingEvolution_action_pos (e : OrthogonalizingEvolution) :
+  0 < e.meanEnergyJoules * e.durationSeconds
+PhysProof.InformationThermodynamics.orthogonalizingEvolution_action_pos_threshold (e : OrthogonalizingEvolution) :
+  0 < e.meanEnergyJoules * e.durationSeconds ∧ e.meanEnergyJoules * e.durationSeconds ≥ piHbarHalfJouleSeconds
+PhysProof.InformationThermodynamics.margolus_levitin_threshold_above_one : piHbarHalfJouleSeconds > 1 * 10 ^ (-34)
+PhysProof.InformationThermodynamics.lloyd_ceiling_from_margolus_levitin_rational :
+  15708 / 10000 * (6366 / 10000) ∈ Set.Icc (998 / 1000) (1002 / 1000)
+PhysProof.ml_axiom_predicts_action_datum_in_Ici (m : Measurement)
+  (hT : ∀ x ∈ m.interval, ∃ e, e.meanEnergyJoules * e.durationSeconds = x) :
+  m.consistentWith (Set.Ici piHbarHalfJouleSeconds)
+PhysProof.ml_falsified_by_sub_threshold_datum (m : Measurement)
+  (hViolation : ¬m.consistentWith (Set.Ici piHbarHalfJouleSeconds)) :
+  ¬∀ x ∈ m.interval, ∃ e, e.meanEnergyJoules * e.durationSeconds = x
+wheeler_finite_energy_bounds_orthogonalization_time : ∀ (e : OrthogonalizingEvolution),
+  piHbarHalfJouleSeconds / e.meanEnergyJoules ≤ e.durationSeconds
+wheeler_orthogonalization_time_pos : ∀ (e : OrthogonalizingEvolution), 0 < piHbarHalfJouleSeconds / e.meanEnergyJoules
+'PhysProof.Axioms.OrthogonalizingEvolution' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution]
+'PhysProof.Axioms.OrthogonalizingEvolution.mk' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution]
+'PhysProof.Axioms.piHbarHalfJouleSeconds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Axioms.margolus_levitin_bare_positivity_yields_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,
+ PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom]
+'PhysProof.InformationThermodynamics.margolus_levitin_action_lower_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,
+ PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom]
+'PhysProof.InformationThermodynamics.piHbarHalfJouleSeconds_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationThermodynamics.orthogonalizingEvolution_action_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution]
+'PhysProof.InformationThermodynamics.orthogonalizingEvolution_action_pos_threshold' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,
+ PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom]
+'PhysProof.InformationThermodynamics.margolus_levitin_threshold_above_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.InformationThermodynamics.lloyd_ceiling_from_margolus_levitin_rational' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.ml_axiom_predicts_action_datum_in_Ici' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,
+ PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom]
+'PhysProof.ml_falsified_by_sub_threshold_datum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,
+ PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom]
+'PhysProof.Wheeler.wheeler_finite_energy_bounds_orthogonalization_time' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,
+ PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom]
+'PhysProof.Wheeler.wheeler_orthogonalization_time_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution]
+def PhysProof.Axioms.piHbarHalfJouleSeconds : ℝ :=
+16566 / 10000 * 10 ^ (-34)
+rc=0 elapsed=5s

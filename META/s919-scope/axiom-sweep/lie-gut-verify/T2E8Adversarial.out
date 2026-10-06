@@ -1,0 +1,23 @@
+instCompactSimpleLieGroupE₈ : @CompactSimpleLieGroup E₈ instTopologicalSpaceE₈ instGroupE₈
+instT2SpaceE₈ : @T2Space E₈ instTopologicalSpaceE₈
+theorem PhysProof.S919VerifyT2E8.t2E8_of_cslg_explicit : @T2Space E₈ instTopologicalSpaceE₈ :=
+@CompactSimpleLieGroup.t2 E₈ instTopologicalSpaceE₈ instGroupE₈ instCompactSimpleLieGroupE₈
+CSLG-E8 axiom type uses: [PhysProof.CompactSimpleLieGroup,
+ PhysProof.E₈,
+ PhysProof.instTopologicalSpaceE₈,
+ PhysProof.instGroupE₈]
+derived proof uses: [PhysProof.CompactSimpleLieGroup.t2,
+ PhysProof.E₈,
+ PhysProof.instTopologicalSpaceE₈,
+ PhysProof.instGroupE₈,
+ PhysProof.instCompactSimpleLieGroupE₈]
+'PhysProof.S919VerifyT2E8.t2E8_of_cslg_explicit' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.E₈,
+ PhysProof.instCompactSimpleLieGroupE₈,
+ PhysProof.instGroupE₈,
+ PhysProof.instTopologicalSpaceE₈,
+ Quot.sound]
+'PhysProof.S919VerifyT2E8.not_t2_indiscrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S919VerifyT2E8.general_t2_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0

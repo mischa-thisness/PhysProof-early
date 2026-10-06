@@ -1,0 +1,87 @@
+META/s919-scope/repair/haar-check/HaarCheckAfter.lean:752:17: warning: This simp argument is unused:
+  neg_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [̵n̵e̵g̵_̵m̵u̵l̵,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵n̵e̵g̵_̵r̵e̵,̵[̲C̲o̲m̲p̲l̲e̲x̲.̲n̲e̲g̲_̲r̲e̲,̲ Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, mul_zero,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲sub_zero]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PhysProof.lattice_to_wightman' depends on axioms: [propext,
+ Classical.choice,
+ compact_simple_classification,
+ Quot.sound]
+META/s919-scope/repair/haar-check/HaarCheckAfter.lean:1830:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+'PhysProof.normalizedHaar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.normalizedHaar_univ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.normalizedHaar_isProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.normalizedHaar_isHaarMeasure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.spatialHaarMeasure_isProbability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.temporalPlaquetteAction_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.transferKernel_norm_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.META.«s919-scope».repair.«haar-check».HaarCheckAfter.0.PhysProof.transferMatrix_contraction_axiom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.transferMatrix_contraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.transferMatrix_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.transferMatrix_eigenvalue_le_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.transferMatrix_eigenvalues_bddAbove' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.transferMatrix_largestEigenvalue_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.transferMatrix_secondEigenvalue_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.lattice_massGap_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.transferMatrix_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.transferMatrix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.latticeMassGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.lattice_massGap_uniform_hbound_unsatisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.lattice_to_wightman_unconditional_strong' depends on axioms: [propext,
+ Classical.choice,
+ compact_simple_classification,
+ os_reconstruction_with_mass_gap_and_nontriviality_axiom,
+ Quot.sound]
+KIND _private.META.«s919-scope».repair.«haar-check».HaarCheckAfter.0.PhysProof.transferMatrix_contraction_axiom : theorem
+axioms declared in this file: 0
+@transferMatrix_contraction_axiom : ∀ {G : Type u_1} [inst : TopologicalSpace G] [inst_1 : Group G]
+  [inst_2 : IsTopologicalGroup G] [inst_3 : CompactSpace G] [inst_4 : MeasurableSpace G] [inst_5 : BorelSpace G]
+  [inst_6 : CompactSimpleLieGroup G] [inst_7 : SecondCountableTopology G] {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
+  (htrace : Continuous trace),
+  (∀ (g : G), trace g ≤ ↑n) → 0 < β → ∀ (ψ : TimesliceHilbert G N), ‖transferMatrix β trace n htrace ψ‖ ≤ ‖ψ‖
+@transferMatrix_contraction : ∀ {G : Type u_1} [inst : TopologicalSpace G] [inst_1 : Group G]
+  [inst_2 : IsTopologicalGroup G] [inst_3 : CompactSpace G] [inst_4 : MeasurableSpace G] [inst_5 : BorelSpace G]
+  [inst_6 : CompactSimpleLieGroup G] [inst_7 : SecondCountableTopology G] {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
+  (htrace : Continuous trace),
+  (∀ (g : G), trace g ≤ ↑n) → 0 < β → ∀ (ψ : TimesliceHilbert G N), ‖transferMatrix β trace n htrace ψ‖ ≤ ‖ψ‖
+META/s919-scope/repair/haar-check/HaarCheckAfter.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/haar-check/HaarCheckAfter.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/haar-check/HaarCheckAfter.lean:49:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/haar-check/HaarCheckAfter.lean:50:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/haar-check/HaarCheckAfter.lean:56:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/haar-check/HaarCheckAfter.lean:77:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/haar-check/HaarCheckAfter.lean:79:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/haar-check/HaarCheckAfter.lean:80:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/haar-check/HaarCheckAfter.lean:156:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/haar-check/HaarCheckAfter.lean:159:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+after rc=0

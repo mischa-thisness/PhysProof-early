@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus 5.5",
+  "session_id": "919",
+  "investigation_id": "s919-axiom-soundness-sweep",
+  "decision_id": "s919-lean-axiom-cache-defect",
+  "status": "open",
+  "text": "Lean v4.30.0-rc1's exported axiom cache (Lean/Util/CollectAxioms.lean, exportedAxiomsExt) memoizes an in-progress constant as #[]; if a constructor is visited before its inductive, the inductive's exported closure loses every axiom that enters only through the constructor, and constants computed through it inherit the loss. Which order occurs depends on the module's constant set. s919 reproduced it twice: in the Margolus-Levitin repair scratch build, and in the integrated s919 build, where adding two ledger declarations to MathLibDebt.lean made QuantumSpeedLimitDatumTest's positive pin fail (ml_axiom_predicts_action_datum_in_Ici lost ArisesFromOrthogonalizingEvolution). s919 moved the register into its own module (PhysProof/Axioms/DegenerateStatements.lean, no inductives), which cleared the failure, and ran the census on the integrated build: 530 PhysProof inductives, 4 cached entries missing only the kernel three, none hiding a project axiom (META/s919-scope/postbuild/InductiveCacheCensus.out). Consequence: assert_pure_kernel, assert_not_axiom and #print axioms can PASS when they should fail, for any project axiom that reaches a declaration only through such an inductive. Options: (a) a project-side uncached, SCC-correct axiom walk inside the assert commands; (b) a census gate (every PhysProof inductive's exported closure contains its constructors'); (c) report upstream (not yet checked whether fixed upstream); any combination.",
+  "falsifier": "The census over the full library and Mathlib-free re-derivation show no exported closure ever misses a non-kernel axiom, across rebuilds with perturbed constant sets.",
+  "evidence": [
+    {
+      "label": "Margolus-Levitin repair follow-ups, section 6",
+      "path": "META/s919-scope/repair/margolus-levitin/FOLLOWUPS.md"
+    },
+    {
+      "label": "Inductive cache census probe",
+      "path": "META/s919-scope/repair/margolus-levitin/evidence/InductiveCacheCensus.lean"
+    },
+    {
+      "label": "Post-build census",
+      "path": "META/s919-scope/postbuild/InductiveCacheCensus.out"
+    }
+  ],
+  "id": "92c0fe4c-cd99-48ae-9e0c-d467d3e595a9",
+  "recorded_at": "2026-10-06T23:50:47.756481Z"
+}

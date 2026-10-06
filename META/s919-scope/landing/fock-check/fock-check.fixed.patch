@@ -1,0 +1,415 @@
+--- a/PhysProof/Physics/QFT/FreeField/FockSpace.lean
++++ b/PhysProof/Physics/QFT/FreeField/FockSpace.lean
+@@ -58,10 +58,13 @@
+ sorry'd): the algebraic sectors carry fully proved `InnerProductSpace.Core`s
+ (Gram permanent for bosons, Gram determinant for fermions), completeness lives
+ on the completion-typed public sectors, and the Fock space TYPE is a concrete
+-`lp` space. The file contains zero `sorry` tokens; the remaining non-kernel
+-trust is the named private axioms (`bosonGramPerm_cons_laplace`, the
+-`fermionDualMapExt` extension family) plus imported build-queue axioms, all
+-visible via `#print axioms`.
++`lp` space. The file contains zero `sorry` tokens and, since session 919, zero
++`axiom` declarations: its last two private axiom families
++(`bosonGramPerm_cons_laplace` and the `fermionDualMapExt` extension family) were
++retired by proof under their own names and statements. Every declaration in the
++file now rests on `propext`, `Classical.choice` and `Quot.sound` alone (measured
++s919 over every constant the module adds; before the retirement 236 of them
++carried at least one of the five axioms).
+ 
+ ## Mathlib status (v4.29.0-rc6 — historical)
+ 
+@@ -122,9 +125,11 @@
+ `BoseFockSpace.ccr` is a genuine theorem since s653 (finite-particle domain —
+ the unrestricted form is refutable, see its docstring), and
+ `FermiFockSpace.car` is a genuine theorem since s654 (all of `lp²`, no domain
+-restriction). Remaining non-kernel trust: the named private axioms
+-(`bosonGramPerm_cons_laplace`, the `fermionDualMapExt` extension family) and
+-imported build-queue axioms, visible via `#print axioms`.
++restriction). There is no remaining non-kernel trust: the named private axioms
++(`bosonGramPerm_cons_laplace`, the `fermionDualMapExt` extension family) were
++retired by proof in session 919, and `#print axioms` on `BoseFockSpace.ccr`,
++`FermiFockSpace.car` and `FermiFockSpace.pauli_exclusion` shows only `propext`,
++`Classical.choice` and `Quot.sound`.
+ -/
+ 
+ /- NARRATIVE
+@@ -196,6 +201,7 @@
+ import PhysProof.Mathlib.HilbertTensorProduct
+ import PhysProof.Mathlib.SymMapDescent
+ import PhysProof.Axioms.MathLibDebt
++import PhysProof.Util.AssertPureKernel
+ 
+ open TensorProduct
+ 
+@@ -749,8 +755,38 @@
+   apply Finset.prod_eq_zero (Finset.mem_univ i)
+   simp [Function.update_apply, inner_zero_left]
+ 
+-/-- **Mathlib debt axiom (session 235):** Permanent Laplace expansion along
+-    the first row for the bosonic Gram permanent.
++/-- **First-row Laplace expansion of the unsigned permutation sum** (session 919):
++    `∑ σ, ∏ i, A i (σ i) = ∑ j, A 0 j * ∑ τ, ∏ i, A i.succ (j.succAbove (τ i))`,
++    over any commutative semiring. This is the permanent analogue of Mathlib's
++    `Matrix.det_succ_column_zero`, without the sign; the pinned Mathlib has
++    `Matrix.permanent` but no Laplace expansion for it.
++
++    Proof: split `Perm (Fin (n+1))` as `Fin (n+1) × Perm (Fin n)` by
++    `Equiv.Perm.decomposeFin` (`Finset.univ_perm_fin_succ`), peel row `0` off the
++    product (`Fin.prod_univ_succ`), then case on the column `j`: for `j = 0` the
++    swap is trivial, and for `j = j'.succ`, `Fin.succAbove_cycleRange` rewrites the
++    column and `Equiv.mulLeft (Fin.cycleRange j')` reindexes the inner sum. -/
++theorem permSum_cons_laplace {R : Type*} [CommSemiring R] {n : ℕ}
++    (A : Fin (n + 1) → Fin (n + 1) → R) :
++    ∑ σ : Equiv.Perm (Fin (n + 1)), ∏ i, A i (σ i) =
++      ∑ j : Fin (n + 1), A 0 j *
++        ∑ τ : Equiv.Perm (Fin n), ∏ i : Fin n, A i.succ (j.succAbove (τ i)) := by
++  rw [Finset.univ_perm_fin_succ, Finset.sum_map, ← Finset.univ_product_univ,
++    Finset.sum_product]
++  refine Finset.sum_congr rfl fun j _ => ?_
++  simp only [Equiv.toEmbedding_apply, Fin.prod_univ_succ,
++    Equiv.Perm.decomposeFin_symm_apply_zero, Equiv.Perm.decomposeFin_symm_apply_succ,
++    Finset.mul_sum]
++  rcases Fin.eq_zero_or_eq_succ j with rfl | ⟨j', rfl⟩
++  · simp
++  · simp only [← Fin.succAbove_cycleRange]
++    exact Equiv.sum_comp (Equiv.mulLeft (Fin.cycleRange j'))
++      (fun τ : Equiv.Perm (Fin n) =>
++        A 0 j'.succ * ∏ i : Fin n, A i.succ (j'.succ.succAbove (τ i)))
++
++/-- **Permanent Laplace expansion along the first row for the bosonic Gram
++    permanent** (a theorem since session 919; from session 235 until then it was
++    a private Mathlib-debt axiom with this exact name and statement).
+ 
+     `perm(G)[f₀,...,fₙ][k] = ∑_j ⟨f₀, k_j⟩ * perm(G without row 0, col j)`
+ 
+@@ -768,24 +804,33 @@
+     (Marcus-Minc, Permanents, §II.2; Bapat-Raghavan, Nonnegative Matrices and
+     Applications, Ch. 7).
+ 
+-    **Why this is principled.** The Laplace expansion is NOT trivially equivalent
++    **What it supplies.** The Laplace expansion is NOT trivially equivalent
+     to the adjointness theorem we use it for. The adjointness additionally uses
+     (a) conjugate-linearity of the inner product, (b) linearity of creation and
+     annihilation, (c) the reduction of the Sym-level inner product to the
+-    pure-tensor permanent. The axiom supplies ONLY the combinatorial permanent
++    pure-tensor permanent. This lemma supplies ONLY the combinatorial permanent
+     identity; the Sym-quotient, sesquilinearity, and operator-level structure all
+-    come from proved lemmas. When Mathlib gains `Matrix.permanent` with a
+-    `Matrix.permanent_succAbove_row` expansion, this axiom becomes a one-line
+-    consequence.
++    come from proved lemmas.
++
++    **Proof (s919).** Unfold `bosonGramPerm` and apply the generic
++    `permSum_cons_laplace` to the Gram matrix `A i j = ⟨(Fin.cons f g) i, k j⟩`;
++    `Fin.cons_zero` / `Fin.cons_succ` then read row `0` as `f` and row `i.succ` as
++    `g i`. The generic lemma is the permanent Laplace expansion whose absence from
++    Mathlib was the reason for the axiom; built in-house, it makes this a
++    three-line consequence.
+ 
+     Reference: Marcus & Minc, *A Survey of Matrix Theory and Matrix Inequalities*,
+     §II.2 (Permanents); Bapat & Raghavan, *Nonnegative Matrices and Applications*,
+     Ch. 7 (Permanents). -/
+-private axiom bosonGramPerm_cons_laplace (h : Type u) [NormedAddCommGroup h]
++private theorem bosonGramPerm_cons_laplace (h : Type u) [NormedAddCommGroup h]
+     [InnerProductSpace ℂ h] {n : ℕ} (f : h) (g : Fin n → h) (k : Fin (n + 1) → h) :
+     bosonGramPerm h (Fin.cons f g) k =
+       ∑ j : Fin (n + 1), @inner ℂ h _ f (k j) *
+-        bosonGramPerm h g (fun i => k (j.succAbove i))
++        bosonGramPerm h g (fun i => k (j.succAbove i)) := by
++  unfold bosonGramPerm
++  rw [permSum_cons_laplace
++    (fun i j => @inner ℂ h _ ((Fin.cons f g : Fin (n + 1) → h) i) (k j))]
++  simp only [Fin.cons_zero, Fin.cons_succ]
+ 
+ /-- For fixed `y : Sym[ℂ]^n h`, lift the first-argument evaluation of the Gram permanent
+     from tuples `f : Fin n → h` to `PiTensorProduct` elements, using
+@@ -1606,12 +1651,16 @@
+    power, defined by sending tuples `g` to `ιMulti(innerₛₗ ℂ ∘ g)` in `⋀[ℂ]^n (Dual ℂ h)`
+ 5. `fermionExteriorInner x y = conj(pairingDual ℂ h n (fermionDualMapExt y) x)`
+    where `fermionDualMapExt` maps `⋀[ℂ]^n h → ⋀[ℂ]^n (Dual ℂ h)` conjugate-linearly.
+-   This is sorry'd because Mathlib lacks semilinear exterior power maps.
++   It was briefly a sorry'd def, then axiomatized the same day (2026-04-16), and it
++   stayed an axiom until session 919 for want of semilinear exterior-power maps; it
++   is now constructed from step 4 through the conjugate module (see the section
++   below).
+ 
+ Properties:
+ - `add_left` and `smul_left` follow from linearity of `pairingDual ... (•) x` + conj algebra
+ - `conj_inner_symm` follows from `det_conjTranspose` + `linearMap_ext`
+-- `re_inner_nonneg` and `definite` are sorry'd (require Gram matrix PSD theory)
++- `re_inner_nonneg` (s232) and `definite` (s233) are proved via Gram-matrix PSD
++  theory (prose corrected s919; this line had said they were sorry'd)
+ -/
+ 
+ /-- The Gram determinant: `det(⟨f_i, g_j⟩)` for `f g : Fin n → h`.
+@@ -1675,27 +1724,36 @@
+   ext i j
+   simp [Matrix.conjTranspose_apply, Matrix.of_apply, inner_conj_symm]
+ 
+-/-! ### The conjugate-linear exterior-power dual lift (axiomatized).
++/-! ### The conjugate-linear exterior-power dual lift (constructed, session 919).
+ 
+-    **Mathlib gap.** The map `fermionDualMapExt : ⋀[ℂ]^n h → ⋀[ℂ]^n (Module.Dual ℂ h)`
+-    is the unique conjugate-linear lift of the map `v ↦ innerₛₗ ℂ v` through the
+-    `n`-fold exterior power. Its existence is equivalent to having a semilinear
+-    universal property for `AlternatingMap` / `exteriorPower`, which Mathlib v4.30
+-    does **not** have: all exterior-power universal properties (`alternatingMapLinearEquiv`,
+-    `linearMap_ext`) are stated for `ℂ`-linear maps, not semilinear ones.
+-
+-    A direct construction (bypassing the universal property) would require either
+-    (a) building a semilinear `AlternatingMap` universal property (several hundred
+-    lines of Mathlib-level infrastructure), or (b) an explicit construction through
+-    the symmetric-group-averaging on `PiTensorProduct` (600–800 lines; compare the
+-    `conjGramOnPiTensor_left` machinery for the *bosonic* sector above, which handles
+-    the analogous symmetric-power case in ~260 lines).
+-
+-    **Tier-1 decision.** Rather than commit to either extension, we axiomatize the
+-    map together with its three characterizing properties (generator action,
+-    additivity, conjugate-scalar homogeneity). Downstream proofs (`conj_inner_symm`,
+-    `re_inner_nonneg`, `definite` fields of `fermionSectorCore`) use only these
+-    three axioms, not the underlying construction.
++    The map `fermionDualMapExt : ⋀[ℂ]^n h → ⋀[ℂ]^n (Module.Dual ℂ h)` is the unique
++    conjugate-linear lift of the map `v ↦ innerₛₗ ℂ v` through the `n`-fold exterior
++    power.
++
++    **History: private axioms until session 919.** The map and its three
++    characterizing properties (generator action `fermionDualMapExt_ιMulti`,
++    additivity `fermionDualMapExt_add`, conjugate-scalar homogeneity
++    `fermionDualMapExt_smul`) were private axioms. The stated reason was a Mathlib
++    gap: every exterior-power universal property (`alternatingMapLinearEquiv`,
++    `linearMap_ext`) is stated for `ℂ`-linear maps, not semilinear ones, and a
++    direct construction was priced at several hundred lines (a semilinear
++    `AlternatingMap` universal property) or 600–800 lines (symmetric-group
++    averaging on `PiTensorProduct`).
++
++    **Construction (s919, about forty lines, no new infrastructure).** No semilinear
++    universal property is needed. A conjugate-linear map into `W` is the same thing
++    as a `ℂ`-linear map into the conjugate module `FermionConjTarget W` (`W` with
++    `Module.compHom W (starRingEnd ℂ)`). Into that module, `g ↦ ιMulti (innerₛₗ ℂ ∘ g)`
++    is an ordinary `ℂ`-alternating map (`fermionDualMapAlt`: `innerₛₗ` pulls a scalar
++    out as `conj c`, which is exactly the twisted action), so the ordinary linear
++    universal property `exteriorPower.alternatingMapLinearEquiv` lifts it. The three
++    characterizing statements are now theorems with unchanged names and statements,
++    and no consumer changed. The s919 sweep also proved that the three properties
++    determine the map uniquely (`eq_fermionDualMapExt'_of_spec` in
++    `META/s919-scope/axiom-sweep/fock-fermion-dual/FermionDualConstruct.lean`), so
++    replacing the opaque constant by the construction is invisible downstream.
++    Downstream proofs (`conj_inner_symm`, `re_inner_nonneg`, `definite` fields of
++    `fermionSectorCore`) still use only the three characterizing theorems.
+ 
+     **Physical content.** This map realizes the Riesz duality between
+     `⋀^n h` and `(⋀^n h)^*` at the n-particle level, matching the
+@@ -1705,6 +1763,8 @@
+     §X.7 (Fock spaces), Prop. X.26 (inner product on antisymmetric tensor power).
+ 
+     **Audited s803 — clean, and recorded because a clean result is a result.**
++    (Historical record from when the family was axiomatized; the s919 construction
++    below is the witness this audit argued must exist.)
+     `#axiom_carriers_matching` (session 803, **corrected to 74 later the same
+     session**) measures this family at **74**
+     reportable carriers: essentially all of `FermiFockSpace` — the space and its
+@@ -1720,38 +1780,83 @@
+     plain-linear `_smul` would have contradicted `_ιMulti` at once. Generators
+     plus additivity plus conjugate-homogeneity determine the map, and the
+     exterior-power relations are respected, so a witness exists. Honest Mathlib
+-    debt with an accurate citation, weighing 74 declarations.
++    debt with an accurate citation, weighing 74 declarations. (s919: the witness
++    is now the definition below, and those carriers no longer rest on any of the
++    four.)
+ 
+     Worth stating explicitly: the two false axioms found in s801 and the one in
+     s802 all failed at exactly this kind of clause, and finding them made
+     "audit the heaviest, expect falsity" tempting. This one is fine. -/
+ 
+-/-- The conjugate-linear exterior-power dual lift. Axiomatized because Mathlib v4.30
+-    has no semilinear universal property for `AlternatingMap` / `exteriorPower`.
+-    Characterized by three axioms: action on generators
+-    (`fermionDualMapExt_ιMulti`), additivity (`fermionDualMapExt_add`), and
+-    conjugate-scalar homogeneity (`fermionDualMapExt_smul`). -/
+-private axiom fermionDualMapExt (h : Type u) [NormedAddCommGroup h]
++/-- `W` with complex scalars acting through complex conjugation (the conjugate
++    module `W̄`, via `Module.compHom W (starRingEnd ℂ)`). A conjugate-linear map into
++    `W` is exactly a ℂ-linear map into `FermionConjTarget W`. -/
++private def FermionConjTarget (W : Type*) : Type _ := W
++
++private instance (W : Type*) [AddCommGroup W] : AddCommGroup (FermionConjTarget W) :=
++  inferInstanceAs (AddCommGroup W)
++
++private noncomputable instance (W : Type*) [AddCommGroup W] [Module ℂ W] :
++    Module ℂ (FermionConjTarget W) :=
++  (Module.compHom W (starRingEnd ℂ) : Module ℂ W)
++
++/-- The alternating map `g ↦ ιMulti (innerₛₗ ℂ ∘ g)`, which is ℂ-multilinear INTO the
++    conjugate module: `innerₛₗ` pulls `c` out as `conj c`, which is the twisted action. -/
++private noncomputable def fermionDualMapAlt (h : Type u) [NormedAddCommGroup h]
++    [InnerProductSpace ℂ h] (n : ℕ) :
++    h [⋀^Fin n]→ₗ[ℂ] FermionConjTarget (⋀[ℂ]^n (Module.Dual ℂ h)) where
++  toFun g := (exteriorPower.ιMulti ℂ n (fun i => innerₛₗ ℂ (g i)) : ⋀[ℂ]^n (Module.Dual ℂ h))
++  map_update_add' g i x y := by
++    have e : ∀ v : h, (fun k => innerₛₗ ℂ (Function.update g i v k)) =
++        Function.update (fun k => innerₛₗ ℂ (g k)) i (innerₛₗ ℂ v) :=
++      fun v => funext fun k => Function.apply_update (fun _ => innerₛₗ ℂ) g i v k
++    simp only [e, map_add]
++    exact (exteriorPower.ιMulti ℂ n).map_update_add _ i _ _
++  map_update_smul' g i c x := by
++    have e : ∀ v : h, (fun k => innerₛₗ ℂ (Function.update g i v k)) =
++        Function.update (fun k => innerₛₗ ℂ (g k)) i (innerₛₗ ℂ v) :=
++      fun v => funext fun k => Function.apply_update (fun _ => innerₛₗ ℂ) g i v k
++    simp only [e, LinearMap.map_smulₛₗ]
++    exact (exteriorPower.ιMulti ℂ n).map_update_smul _ i _ _
++  map_eq_zero_of_eq' g i j hij hne :=
++    (exteriorPower.ιMulti ℂ n).map_eq_zero_of_eq _ (by simp only [hij]) hne
++
++/-- The conjugate-linear exterior-power dual lift. A private axiom until session 919;
++    now CONSTRUCTED: the ordinary linear universal property
++    `exteriorPower.alternatingMapLinearEquiv` applied to `fermionDualMapAlt`, read back
++    through the conjugate module. -/
++private noncomputable def fermionDualMapExt (h : Type u) [NormedAddCommGroup h]
+     [InnerProductSpace ℂ h] {n : ℕ} :
+-    ⋀[ℂ]^n h → ⋀[ℂ]^n (Module.Dual ℂ h)
+-
+-/-- Characterizing axiom: on generators `ιMulti g`, the map
+-    `fermionDualMapExt` sends `g` pointwise through `innerₛₗ ℂ`. -/
+-private axiom fermionDualMapExt_ιMulti (h : Type u) [NormedAddCommGroup h]
++    ⋀[ℂ]^n h → ⋀[ℂ]^n (Module.Dual ℂ h) :=
++  fun x => (exteriorPower.alternatingMapLinearEquiv (fermionDualMapAlt h n) x :
++    FermionConjTarget (⋀[ℂ]^n (Module.Dual ℂ h)))
++
++/-- On generators `ιMulti g`, `fermionDualMapExt` sends `g` pointwise through `innerₛₗ ℂ`.
++    An axiom until session 919; now `alternatingMapLinearEquiv_apply_ιMulti` for the
++    lifted map. -/
++private theorem fermionDualMapExt_ιMulti (h : Type u) [NormedAddCommGroup h]
+     [InnerProductSpace ℂ h] {n : ℕ} (g : Fin n → h) :
+     fermionDualMapExt h (exteriorPower.ιMulti ℂ n g) =
+-    exteriorPower.ιMulti ℂ n (fun i => innerₛₗ ℂ (g i))
++    exteriorPower.ιMulti ℂ n (fun i => innerₛₗ ℂ (g i)) := by
++  simp only [fermionDualMapExt, exteriorPower.alternatingMapLinearEquiv_apply_ιMulti]
++  rfl
+ 
+-/-- Characterizing axiom: `fermionDualMapExt` is additive. -/
+-private axiom fermionDualMapExt_add (h : Type u) [NormedAddCommGroup h]
++/-- `fermionDualMapExt` is additive. An axiom until session 919; now `map_add` of the
++    lifted `ℂ`-linear map (addition on the conjugate module is that of `W`). -/
++private theorem fermionDualMapExt_add (h : Type u) [NormedAddCommGroup h]
+     [InnerProductSpace ℂ h] {n : ℕ} (x y : ⋀[ℂ]^n h) :
+-    fermionDualMapExt h (x + y) = fermionDualMapExt h x + fermionDualMapExt h y
++    fermionDualMapExt h (x + y) = fermionDualMapExt h x + fermionDualMapExt h y := by
++  simp only [fermionDualMapExt, map_add]
++  rfl
+ 
+-/-- Characterizing axiom: `fermionDualMapExt` is conjugate-linear
+-    (scalar pulls out with complex conjugation). -/
+-private axiom fermionDualMapExt_smul (h : Type u) [NormedAddCommGroup h]
++/-- `fermionDualMapExt` is conjugate-linear (scalar pulls out with complex conjugation).
++    An axiom until session 919; now `map_smul` of the lifted map, read through the
++    conjugate module's twisted action `c • w = conj c • w`. -/
++private theorem fermionDualMapExt_smul (h : Type u) [NormedAddCommGroup h]
+     [InnerProductSpace ℂ h] {n : ℕ} (c : ℂ) (x : ⋀[ℂ]^n h) :
+-    fermionDualMapExt h (c • x) = (starRingEnd ℂ c) • fermionDualMapExt h x
++    fermionDualMapExt h (c • x) = (starRingEnd ℂ c) • fermionDualMapExt h x := by
++  simp only [fermionDualMapExt, map_smul]
++  rfl
+ 
+ /-- The inner product on `⋀[ℂ]^n h`, defined as:
+     `fermionExteriorInner x y = conj(pairingDual ℂ h n (fermionDualMapExt y) x)`.
+@@ -1774,15 +1879,16 @@
+ 
+ /-- Generator-generator evaluation of the fermion inner product:
+     `⟨ιMulti f, ιMulti g⟩ = det(⟨f_i, g_j⟩) = fermionGramDet h f g`.
+-    This follows from the axiomatic action of `fermionDualMapExt` on generators and
+-    `pairingDual_ιMulti_ιMulti` together with `fermionGramDet_conj`. -/
++    This follows from the action of `fermionDualMapExt` on generators
++    (`fermionDualMapExt_ιMulti`) and `pairingDual_ιMulti_ιMulti` together with
++    `fermionGramDet_conj`. -/
+ private lemma fermionExteriorInner_ιMulti (h : Type u) [NormedAddCommGroup h]
+     [InnerProductSpace ℂ h] {n : ℕ} (f g : Fin n → h) :
+     fermionExteriorInner h (exteriorPower.ιMulti ℂ n f) (exteriorPower.ιMulti ℂ n g) =
+     fermionGramDet h f g := by
+   -- Unfold: fermionExteriorInner (ιMulti f) (ιMulti g)
+   --       = star(pairingDual ℂ h n (fermionDualMapExt (ιMulti g)) (ιMulti f))
+-  --       = star(pairingDual ℂ h n (ιMulti (innerₛₗ ℂ ∘ g)) (ιMulti f))  [by axiom]
++  --       = star(pairingDual ℂ h n (ιMulti (innerₛₗ ℂ ∘ g)) (ιMulti f))  [_ιMulti]
+   --       = star(det(⟨g_j, f_i⟩)) = star(fermionGramDet h g f) = fermionGramDet h f g
+   simp only [fermionExteriorInner, fermionDualMapExt_ιMulti,
+              exteriorPower.pairingDual_ιMulti_ιMulti, innerₛₗ_apply_apply]
+@@ -1814,7 +1920,7 @@
+   -- hdet : (0 : ℂ) ≤ det, which in ComplexOrder means Re ≥ 0 and Im = 0.
+   exact (Complex.le_def.mp hdet).1
+ 
+-/-- Derived: `fermionDualMapExt h 0 = 0`, from the additivity axiom. -/
++/-- Derived: `fermionDualMapExt h 0 = 0`, from additivity (`fermionDualMapExt_add`). -/
+ private lemma fermionDualMapExt_zero (h : Type u) [NormedAddCommGroup h]
+     [InnerProductSpace ℂ h] {n : ℕ} :
+     fermionDualMapExt h (0 : ⋀[ℂ]^n h) = 0 := by
+@@ -2242,7 +2348,8 @@
+ 
+ /-- The `InnerProductSpace.Core` for the n-particle fermionic sector `Λ^n h`.
+     Inner product: `⟨f₁∧...∧fₙ, g₁∧...∧gₙ⟩ = det(⟨fᵢ,gⱼ⟩)` (Gram determinant).
+-    `inner`, `add_left`, `smul_left` are sorry-free modulo `fermionDualMapExt`.
++    `inner`, `add_left`, `smul_left` are sorry-free and, since session 919, axiom-free
++    (`fermionDualMapExt` is constructed, no longer axiomatized).
+     `conj_inner_symm` uses `det_conjTranspose`.
+     `re_inner_nonneg` follows from `fermionExteriorInner_self_re_nonneg` (session 232).
+     `definite` PROVED (session 233) via `fermion_definite` +
+@@ -3028,8 +3135,8 @@
+     * RHS reduces to `∑_j ⟨f, k j⟩ * bosonGramPerm h g (fun i => k (j.succAbove i))`
+       via `annihilationFun_tprod`, sesquilinearity (`inner_add_right`,
+       `inner_smul_right`), and `bosonSectorInner_tprod_tprod`.
+-    * The two are equated by the Laplace-expansion axiom
+-      `bosonGramPerm_cons_laplace`.
++    * The two are equated by the Laplace-expansion theorem
++      `bosonGramPerm_cons_laplace` (an axiom until session 919).
+ 
+     Reference: Reed & Simon Vol. II, Ch. X.7 (Prop. X.26). -/
+ theorem annihilationComponent_adjoint (f : h) (n : ℕ)
+@@ -3355,7 +3462,7 @@
+     `bosonGramPerm h g (Fin.cons f h')
+       = ∑ k, star⟨f, g k⟩ * bosonGramPerm h (g ∘ k.succAbove) h'`.
+ 
+-    Combines `bosonGramPerm_cons_laplace` (first-argument expansion, axiom)
++    Combines `bosonGramPerm_cons_laplace` (first-argument expansion, a theorem since s919)
+     with `bosonGramPerm_conj` (conjugation symmetry) to get the
+     second-argument expansion. -/
+ private lemma bosonGramPerm_g_cons {n : ℕ}
+@@ -5401,9 +5508,10 @@
+ were found false; `freeScalarField_fieldMap_map_add_axiom` was the third member
+ of that class and the last survivor (`prop-2026-09-09-002`).
+ 
+-Every declaration here is `sorryAx`-free; the closure carries only
+-`bosonGramPerm_cons_laplace` (the inner-product instance's permanent debt,
+-unavoidable in any statement about this Fock space). Kernel-checked in the
++Every declaration here is `sorryAx`-free. Until session 919 the closure also
++carried `bosonGramPerm_cons_laplace` (the inner-product instance's permanent
++debt); that axiom is now a theorem, so these declarations rest on the kernel
++axioms alone. Kernel-checked in the
+ s903 audit (`META/batch1-soundness-2026-09-08/findings/S8-fieldmap-REFUTATION-VERIFIED.lean.txt`). -/
+ 
+ namespace DomainEscaper
+@@ -7907,5 +8015,27 @@
+ -- BoseFockSpace.ccr: genuine theorem since s653 (finite-particle domain), replacing
+ -- the FALSE s239 `ccr_axiom` that s651 removed.
+ assert_no_sorry BoseFockSpace.ccr
++-- s919: the file's last two private axiom families were retired by proof under their
++-- own names and statements: `bosonGramPerm_cons_laplace` (via the generic
++-- `permSum_cons_laplace`) and the `fermionDualMapExt` quartet (constructed through
++-- the conjugate module). Each is sorry-free and rests on the kernel axioms alone.
++assert_no_sorry permSum_cons_laplace
++assert_pure_kernel permSum_cons_laplace
++assert_no_sorry bosonGramPerm_cons_laplace
++assert_pure_kernel bosonGramPerm_cons_laplace
++assert_no_sorry fermionDualMapExt
++assert_pure_kernel fermionDualMapExt
++assert_no_sorry fermionDualMapExt_ιMulti
++assert_pure_kernel fermionDualMapExt_ιMulti
++assert_no_sorry fermionDualMapExt_add
++assert_pure_kernel fermionDualMapExt_add
++assert_no_sorry fermionDualMapExt_smul
++assert_pure_kernel fermionDualMapExt_smul
++-- Their headline consumers, pure kernel since the same retirement (the module
++-- header states this; these lines make it a build invariant).
++assert_pure_kernel BoseFockSpace.creation_adjoint
++assert_pure_kernel BoseFockSpace.ccr
++assert_pure_kernel FermiFockSpace.car
++assert_pure_kernel FermiFockSpace.pauli_exclusion
+ end PhysProof
+ -- ============================================================

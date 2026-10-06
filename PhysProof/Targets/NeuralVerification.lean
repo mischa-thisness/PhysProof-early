@@ -104,7 +104,7 @@ gaps → Lean verifies NNs → Lean's kernel is BF-simulable → BF detects gaps
 /- PLAIN
 Imagine tracing a smooth curve (the thin neutral line) by connecting a row of dots with straight segments (the bold green path): place the dots close enough and the jagged tracer never strays more than a hair from the true curve. This file proves exactly that, and shows the connect-the-dots tracer is itself a small **neural network** (a ReLU MLP), so such a network can copy any continuous rule to any precision you ask for. The amber box adds the second half: a way to wrap the output in guaranteed worst-case bounds, the start of certifying that an energy gap stays above zero.
 confidence: 75
-breaks: the connect-the-dots picture captures the genuinely-proved approximation and bounding theorems, but omits that the spectral-gap and Yang-Mills gap-detector capstones in this file are conditional-form (they assume their hard content as hypotheses) and close unconditionally only downstream over Mathlib-debt axioms.
+breaks: the connect-the-dots picture captures the genuinely-proved approximation and bounding theorems, but omits that the spectral-gap and Yang-Mills gap-detector capstones in this file are conditional-form (they assume their hard content as hypotheses); the spectral-gap one closes unconditionally only downstream (NeuralGapDetection.lean, over two Mathlib-debt axioms until session 919 proved both), and the Yang-Mills one has no unconditional companion.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <path d="M 14 56 Q 20 36 30 30 Q 40 24 46 40 Q 52 52 62 22" stroke="var(--text2)"/>
   <polyline points="14,56 30,30 46,40 62,22" stroke="var(--green)" stroke-width="2.4"/>
@@ -159,7 +159,7 @@ TEXTBOOK: Kato, Perturbation Theory for Linear Operators, Springer Grundlehren 1
 -/
 
 /- NARRATIVE
-This module bridges PhysProof's discrete It-from-Bit gap detector to the continuum, formalizing the idea that verified neural networks can serve as certified detectors of spectral gaps in finite-dimensional quantum Hamiltonians, with the lattice Yang-Mills mass gap as the motivating target. It follows George et al.'s TorchLean framework (arXiv:2602.22631, 2026) for SSA/DAG computation-graph semantics (OpKind, GraphNode, ComputationGraph) and Interval Bound Propagation, combined with the classical Universal Approximation Theorem of Cybenko (1989) and Hornik (1991). Its centerpiece, universal_approximation_scalar_unconditional, is a genuine, fully honest proof: it constructs an explicit ReLU MLP (via cybenkoMLP and the explicit weight matrices cybenkoW₁/cybenkoB₁/cybenkoW₂/cybenkoB₂) realizing a piecewise-linear interpolant and proves uniform ε-approximation on any compact interval from uniform continuity, with no axiom dependency. Supporting results include reluMLP_continuous, ibp_relu_sound, ibp_affine_relu_sound, spectralGapMatrix_nonneg, and flattenMatrix_continuous, all proved outright (ibp_affine_relu_sound since s647 — the audit found its previous conclusion was a vacuous existential satisfied by the output value itself, with the input intervals unused; it now proves the concrete propagated IBP endpoints). Contrary to the now-stale narrative claiming four sorry-carrying declarations with three open, the file currently contains zero sorry proof-terms and zero local axiom declarations; the four key results are guarded by assert_no_sorry. Honestly, several capstones remain conditional-form: spectralGapMatrix_continuous(_split) take eigenvalue continuity as hypotheses (pending a Mathlib Weyl-perturbation API), and neural_extends_bf_gap_detection, neural_simulation_thesis, and neural_yangmills_gap_bound repackage supplied witnesses or premises. The unconditional gap-detection extension lives downstream in NeuralGapDetection.lean, where it depends on Mathlib-debt axioms.
+This module bridges PhysProof's discrete It-from-Bit gap detector to the continuum, formalizing the idea that verified neural networks can serve as certified detectors of spectral gaps in finite-dimensional quantum Hamiltonians, with the lattice Yang-Mills mass gap as the motivating target. It follows George et al.'s TorchLean framework (arXiv:2602.22631, 2026) for SSA/DAG computation-graph semantics (OpKind, GraphNode, ComputationGraph) and Interval Bound Propagation, combined with the classical Universal Approximation Theorem of Cybenko (1989) and Hornik (1991). Its centerpiece, universal_approximation_scalar_unconditional, is a genuine, fully honest proof: it constructs an explicit ReLU MLP (via cybenkoMLP and the explicit weight matrices cybenkoW₁/cybenkoB₁/cybenkoW₂/cybenkoB₂) realizing a piecewise-linear interpolant and proves uniform ε-approximation on any compact interval from uniform continuity, with no axiom dependency. Supporting results include reluMLP_continuous, ibp_relu_sound, ibp_affine_relu_sound, spectralGapMatrix_nonneg, and flattenMatrix_continuous, all proved outright (ibp_affine_relu_sound since s647 — the audit found its previous conclusion was a vacuous existential satisfied by the output value itself, with the input intervals unused; it now proves the concrete propagated IBP endpoints). Contrary to the now-stale narrative claiming four sorry-carrying declarations with three open, the file currently contains zero sorry proof-terms and zero local axiom declarations; the four key results are guarded by assert_no_sorry. Honestly, several capstones remain conditional-form: spectralGapMatrix_continuous(_split) take eigenvalue continuity as hypotheses (discharged downstream in NeuralGapDetection.lean by hermitian_eigenvalues₀_continuous, a Mathlib-debt axiom from session 250 until session 919 proved it in-house by Weyl's perturbation inequality), and neural_extends_bf_gap_detection, neural_simulation_thesis, and neural_yangmills_gap_bound repackage supplied witnesses or premises. The unconditional gap-detection extension lives downstream in NeuralGapDetection.lean; it depended on two Mathlib-debt axioms (Weyl eigenvalue continuity and the shallow-ReLU UAT multivariate_continuous_to_shallow_relu_uat_axiom) until session 919 proved both. Each landing measured it with only the other axiom left, so with both retired its closure is derived to be the kernel three; the assert_pure_kernel pin in PhysProof.lean checks that when the root module builds.
 -/
 
 set_option autoImplicit false
@@ -983,11 +983,14 @@ Conditional form (session 210 iter6): this is Weyl's perturbation theorem
 specialised to the second and first-from-bottom eigenvalues. Mathlib v4.30
 has eigenvalues₀ defined via `subordinateOrthonormalBasis` + `Tuple.sort`
 with no continuity API, so the statement "eigenvalues of a Hermitian
-matrix depend continuously on the matrix entries" is not yet available.
+matrix depend continuously on the matrix entries" is not available there.
 We lift eigenvalue continuity at each Fin-index as an explicit hypothesis
-and derive gap continuity by subtraction. Once Mathlib ships a Weyl-style
-perturbation bound or a sorted-roots-of-a-real-polynomial lemma, the
-hypothesis discharges.
+and derive gap continuity by subtraction. The plan was to discharge the
+hypothesis once Mathlib shipped a Weyl-style perturbation bound or a
+sorted-roots-of-a-real-polynomial lemma. Session 919 instead proved the
+bound in-house (`WeylPerturbation.weyl` and `hermitian_eigenvalues₀_continuous`
+in `NeuralGapDetection.lean`), which discharges the hypothesis for every `n`
+(`spectralGapMatrix_continuous_unconditional`).
 
 Reference: Weyl (1912); Kato, Perturbation Theory, Ch. II;
 Bhatia, Matrix Analysis, Ch. VI. -/
@@ -1022,28 +1025,31 @@ theorem spectralGapMatrix_continuous (n : ℕ)
     Refactor of `spectralGapMatrix_continuous` exposing the two eigenvalue
     slices the gap actually consumes (`k = n-2` and `k = n-1`) as
     *separate* hypotheses, instead of bundling them under a universally
-    quantified `∀ k`. This reduces the live hypothesis surface: only the
-    `n-2` slice (second-smallest eigenvalue) genuinely requires the
-    Mathlib-debt axiom `hermitian_eigenvalues₀_continuous`, while the
+    quantified `∀ k`. This reduced the live hypothesis surface: only the
+    `n-2` slice (second-smallest eigenvalue) needed the general
+    `hermitian_eigenvalues₀_continuous` (a Mathlib-debt axiom from
+    session 250 until session 919, now a theorem proved in
+    `NeuralGapDetection.lean` by Weyl's perturbation inequality), while the
     `n-1` slice (smallest eigenvalue) was discharged sorry-free in
     session 344 by `hermitian_smallest_eigenvalue_continuous`
     (`PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean`).
 
-    **Caller pattern.** Downstream consumers should pass:
+    **Caller pattern.** Downstream consumers pass:
     * `h_eig_n_minus_2 := hermitian_eigenvalues₀_continuous n ⟨n-2, _⟩`
-      (Mathlib-debt axiom, still required for the second-smallest slice),
+      (an axiom until session 919, a theorem since; for `n ≤ 4` the
+      slice also has elementary proofs in `NeuralGapDetection.lean`),
     * `h_eig_n_minus_1 := hermitian_smallest_eigenvalue_continuous (by omega)`
       (proved sorry-free in session 344 via Courant–Fischer min-max +
        Berge max theorem).
 
-    The original `spectralGapMatrix_continuous` is preserved for
-    backward-compatibility with the existing call sites in
-    `NeuralGapDetection.lean` (`continuous_gapExtendedScalar`,
-    `continuous_gapExtended`); migration is mechanical and out of
-    scope for this refactor.
+    The original `spectralGapMatrix_continuous` is preserved.
+    `continuous_gapExtendedScalar` and `continuous_gapExtended` in
+    `NeuralGapDetection.lean` migrated to this split form in session 347;
+    the original's remaining call site is the `n ≥ 5` branch of
+    `spectralGapMatrix_continuous_unconditional`.
 
     Cross-reference: session 344 journal; CLAUDE.md §"Honest-Count
-    Framework" — splitting hypotheses to expose the genuinely Mathlib-
+    Framework" — splitting hypotheses to expose the then Mathlib-
     blocked slice is a structural improvement, not a hidden axiom move. -/
 theorem spectralGapMatrix_continuous_split (n : ℕ) (hn : 2 ≤ n)
     (h_eig_n_minus_2 :
@@ -1096,8 +1102,10 @@ the spectral gap function to within ε on the compact set of Hermitian
 matrices with bounded entries. Combined with IBP, if the certified
 lower bound on the network output exceeds ε, the gap is provably > 0.
 
-This theorem states the existence of such a network; the `sorry`
-encodes the construction (which combines UAT + IBP).
+This conditional-form theorem takes the network and its error bound as
+hypotheses and repackages them (no `sorry`). The construction (UAT on a
+symmetrized extension of the gap) is the unconditional
+`neural_extends_bf_gap_detection_unconditional` in `NeuralGapDetection.lean`.
 
 Reference: George et al. (2026), Appendix E (UAT) + Section 2.4 (IBP) -/
 theorem neural_extends_bf_gap_detection
@@ -1129,10 +1137,16 @@ theorem neural_extends_bf_gap_detection
 -- **UNCONDITIONAL neural gap detection extension — CLOSED in session 250.**
 --
 -- Proved in `PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean`
--- by composing the multivariate Universal Approximation Theorem (session 250
--- Mathlib-debt axiom `multivariate_UAT_relu_mlp_certified`) with a new
--- Mathlib-debt axiom `hermitian_eigenvalues₀_continuous` for Weyl's
--- eigenvalue perturbation theorem. The construction uses entry-wise
+-- by composing the multivariate Universal Approximation Theorem with Weyl's
+-- eigenvalue perturbation theorem `hermitian_eigenvalues₀_continuous`. Both
+-- entered in session 250 as Mathlib-debt axioms. The UAT
+-- (`multivariate_UAT_relu_mlp_certified`) became a theorem in session 345, resting
+-- on the residual axiom `coordPolynomialFunction_uniform_relu_approximable` and,
+-- from session 346, on `multivariate_continuous_to_shallow_relu_uat_axiom`.
+-- Session 919 proved that axiom and `hermitian_eigenvalues₀_continuous`; each
+-- landing measured the unconditional theorem with only the other axiom left, so its
+-- closure is derived to be the kernel three, which the `assert_pure_kernel` pin in
+-- `PhysProof.lean` checks at build time. The construction uses entry-wise
 -- symmetrization `M_ij ↦ (M_ij + M_ji)/2` as a continuous extension of
 -- the spectral gap from the Hermitian submanifold to the full ambient
 -- space of `n×n` real matrices.
@@ -1294,10 +1308,16 @@ theorem neural_yangmills_gap_bound
 --   - sorryAx (from gapDetectorUnary_correct)
 --
 -- The scalar UAT was closed honestly in session 249 (`universal_approximation_scalar_unconditional`,
--- line ~676) with no axiom dependency. The multivariate UAT is closed via Mathlib-debt
--- axiom `multivariate_UAT_relu_mlp_certified`; the extension to spectral gap detection
--- (`neural_extends_bf_gap_detection_unconditional` in `NeuralGapDetection.lean`) composes
--- that with `hermitian_eigenvalues₀_continuous` (Weyl perturbation, Mathlib-debt).
+-- line ~629) with no axiom dependency. The multivariate UAT
+-- `multivariate_UAT_relu_mlp_certified` (NeuralApproximation.lean; a Mathlib-debt axiom
+-- in session 250, a theorem since session 345) rested on the axiom
+-- `multivariate_continuous_to_shallow_relu_uat_axiom` until session 919 proved it. The
+-- extension to spectral gap detection (`neural_extends_bf_gap_detection_unconditional` in
+-- `NeuralGapDetection.lean`) composes that with `hermitian_eigenvalues₀_continuous` (Weyl
+-- perturbation; a Mathlib-debt axiom until session 919, now proved). Since session 919
+-- the multivariate UAT is measured pure kernel; the extension's kernel-three closure is
+-- derived from the two landings and checked by its `assert_pure_kernel` pin in
+-- `PhysProof.lean`.
 
 #check @neural_simulation_thesis
 #check @neural_extends_bf_gap_detection

@@ -1,0 +1,135 @@
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:354:0: warning: automatically included section variable(s) unused in theorem `PhysProof.Constructive.transferMatrix_positive`:
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:604:0: warning: automatically included section variable(s) unused in theorem `PhysProof.Constructive.transferMatrix_squareRoot_double_application`:
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:621:0: warning: automatically included section variable(s) unused in theorem `PhysProof.Constructive.transferMatrix_squareRoot_comp_eq`:
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:641:0: warning: automatically included section variable(s) unused in theorem `PhysProof.Constructive.transferMatrix_squareRoot_zero_case`:
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:660:0: warning: automatically included section variable(s) unused in theorem `PhysProof.Constructive.transferMatrix_squareRoot_idempotent_iff`:
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:680:0: warning: automatically included section variable(s) unused in theorem `PhysProof.Constructive.transferMatrix_squareRoot_via_T_squared`:
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:713:0: warning: automatically included section variable(s) unused in theorem `PhysProof.Constructive.transferMatrix_squareRoot_extract_spec`:
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:732:0: warning: automatically included section variable(s) unused in theorem `PhysProof.Constructive.transferMatrix_squareRoot_pointwise_factor`:
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:857:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:862:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:792:0: warning: automatically included section variable(s) unused in theorem `PhysProof.Constructive.transferMatrix_positive_unconditional`:
+  [IsTopologicalGroup G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [IsTopologicalGroup G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:1049:0: warning: automatically included section variable(s) unused in theorem `PhysProof.Constructive.transferMatrix_kernel_os_factorization`:
+  [Group G]
+  [TopologicalSpace G]
+  [CompactSpace G]
+  [IsTopologicalGroup G]
+  [MeasurableSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [TopologicalSpace G] [CompactSpace G] [IsTopologicalGroup G] [MeasurableSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:1067:0: warning: automatically included section variable(s) unused in theorem `PhysProof.Constructive.os_spatial_factor_pos`:
+  [Group G]
+  [TopologicalSpace G]
+  [CompactSpace G]
+  [IsTopologicalGroup G]
+  [MeasurableSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [TopologicalSpace G] [CompactSpace G] [IsTopologicalGroup G] [MeasurableSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:1078:0: warning: automatically included section variable(s) unused in theorem `PhysProof.Constructive.os_kinetic_kernel_symm`:
+  [Group G]
+  [TopologicalSpace G]
+  [CompactSpace G]
+  [IsTopologicalGroup G]
+  [MeasurableSpace G]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Group G] [TopologicalSpace G] [CompactSpace G] [IsTopologicalGroup G] [MeasurableSpace G] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:1157:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:1159:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:1183:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:1199:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:1220:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+transferEv0 : ℝ → ℝ → ℝ
+transferEv1 : ℝ → ℕ → ℝ → ℝ
+latticeGapSurvives_2D_SUN_export : ∀ (g : ℝ) (N : ℕ),
+  0 < g →
+    0 < N →
+      ∃ gapBound, 0 < gapBound ∧ ∀ (a : ℝ), 0 < a → gapBound ≤ LatticeMassGap (transferEv0 g a) (transferEv1 g N a) a
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:67:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:69:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel/patched/TransferMatrix.lean:70:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`

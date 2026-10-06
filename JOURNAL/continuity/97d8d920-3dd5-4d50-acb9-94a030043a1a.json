@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus 5.5",
+  "session_id": "919",
+  "investigation_id": "s919-axiom-soundness-sweep",
+  "decision_id": "s919-degenerate-restatement-queue",
+  "status": "open",
+  "text": "Per the owner's s919 answer (keep the nine degenerate axioms, relabel honestly, file restatements as build-queue items), seven restatement items are filed: RQ-1 compact_simple_classification (G-dependent HasDynkinType by Cartan matrix; needs a Lie-algebra datum on CompactSimpleLieGroup; 2-4k LOC), RQ-2 GUT inclusions (injective SU5 map; Pati-Salam with kernel {1,(-1,-1,-1)}; joint-model probe first), RQ-3 typeCheck_sound (real checker; IsDefEq.* must gain WF hypotheses first, since closedN' with T-CONST derives False over unrestricted VEnv), RQ-4 transfer-matrix square root (bounded positive self-adjoint T on L2 of normalised Haar; positivity needs reflection positivity), RQ-5 forward tube (tie F's boundary values to the smeared 2-point function), RQ-6 OS Hamiltonian (self-adjoint non-negative generator of the OS semigroup), RQ-7 thermodynamic-limit hdec (move the constant inside, weight by a norm of f). Owner to approve and prioritise; also whether to land the nine META witnesses as in-tree pinned theorems (count-moving).",
+  "falsifier": "A restated axiom is again provable as typed (re-run the scout probe) or false.",
+  "evidence": [
+    {
+      "label": "Degenerate relabel follow-ups, section 5",
+      "path": "META/s919-scope/repair/degenerate-relabel/FOLLOWUPS.md"
+    },
+    {
+      "label": "Sweep digest",
+      "path": "META/s919-scope/axiom-sweep/DIGEST.md"
+    }
+  ],
+  "id": "97d8d920-3dd5-4d50-acb9-94a030043a1a",
+  "recorded_at": "2026-10-06T23:50:47.901095Z"
+}

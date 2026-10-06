@@ -1,0 +1,67 @@
+poincareActTestFn_timeShift_apply : ∀ (t : ℝ) (f : SchwartzSpace4) (x : EuclideanSpace ℝ (Fin 4)),
+  (poincareActTestFn (timeShift t) f) x = f (x + -(WithLp.equiv 2 (Fin 4 → ℝ)).symm (Pi.single 0 t))
+massShellRestrictionFn_timeShift : ∀ (m : ℝ) (hm : 0 < m) (t : ℝ) (f : SchwartzSpace4) (p : EuclideanSpace ℝ (Fin 3)),
+  massShellRestrictionFn m hm (poincareActTestFn (timeShift t) f) p =
+    Complex.exp (Complex.I * ↑(-(2 * Real.pi * t * onShellEnergy m hm p))) * massShellRestrictionFn m hm f p
+'PhysProof.massShellRestrictionFn_timeShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.inner_oneP' depends on axioms: [propext, Classical.choice, Quot.sound, PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.norm_oneP_quot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+META/s919-scope/axiom-sweep/free-scalar-verify/SpectralSignRecheck.lean:395:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+META/s919-scope/axiom-sweep/free-scalar-verify/SpectralSignRecheck.lean:396:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+META/s919-scope/axiom-sweep/free-scalar-verify/SpectralSignRecheck.lean:395:6: warning: 'simp only [integral_complex_ofReal]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+META/s919-scope/axiom-sweep/free-scalar-verify/SpectralSignRecheck.lean:396:6: warning: 'simp only [integral_ofReal]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+'PhysProof.re_offDiag_id_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.re_inner_K_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.free_scalar_spectral_sign_inconsistent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.free_scalar_axioms_derive_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝,
+ freeScalarField_covariance_axiom,
+ freeScalarField_energyMomentumOp_axiom,
+ freeScalarField_jointSpectralMeasure_axiom,
+ freeScalarField_momentum_selfAdjoint_axiom,
+ freeScalarField_poincareRep_axiom,
+ freeScalarField_spectralCondition_axiom,
+ freeScalarField_translations_generated_axiom,
+ freeScalarField_vacuum_invariant_axiom]
+'PhysProof.freeScalarField_wightman_derives_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝,
+ freeScalarField_covariance_axiom,
+ freeScalarField_energyMomentumOp_axiom,
+ freeScalarField_jointSpectralMeasure_axiom,
+ PhysProof.freeScalarField_locality_axiom✝,
+ freeScalarField_momentum_selfAdjoint_axiom,
+ freeScalarField_poincareRep_axiom,
+ PhysProof.freeScalarField_poincareRep_domain_axiom✝,
+ PhysProof.freeScalarField_poincareRep_mul_axiom✝,
+ PhysProof.freeScalarField_poincareRep_one_axiom✝,
+ PhysProof.freeScalarField_poincareRep_unitary_axiom✝,
+ PhysProof.freeScalarField_separable_axiom✝,
+ freeScalarField_spectralCondition_axiom,
+ freeScalarField_translations_generated_axiom,
+ freeScalarField_vacuum_invariant_axiom,
+ PhysProof.freeScalarField_vacuum_unique_axiom✝]
+'PhysProof.L2_quot_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Qm_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Qm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.memLp_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.L2_norm_sq_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+bash META/s919-scope/axiom-sweep/probe.sh   6.27s user 0.93s system 159% cpu 4.516 total
+EXIT 0

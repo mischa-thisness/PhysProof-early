@@ -1,0 +1,120 @@
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:634:40: warning: This simp argument is unused:
+  Submodule.coe_mk
+
+Hint: Omit it from the simp argument list.
+  simp only [timeTranslateOnPositiveTime, LinearMap.coe_comp, LinearMap.coe_mk, AddHom.coe_mk,
+  ̲  ̲ ̲ ̲F̵u̵n̵c̵t̵i̵o̵n̵.̵c̵o̵m̵p̵_̵a̵p̵p̵l̵y̵,̵ ̵S̵u̵b̵m̵o̵d̵u̵l̵e̵.̵c̵o̵e̵_̵m̵k̵]̵F̲u̲n̲c̲t̲i̲o̲n̲.̲c̲o̲m̲p̲_̲a̲p̲p̲l̲y̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:638:13: warning: This simp argument is unused:
+  neg_add_rev
+
+Hint: Omit it from the simp argument list.
+  simp only [̵n̵e̵g̵_̵a̵d̵d̵_̵r̵e̵v̵]̵ ̵at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:650:29: warning: This simp argument is unused:
+  Submodule.coe_mk
+
+Hint: Omit it from the simp argument list.
+  simp only [timeTranslateOnPositiveTime, LinearMap.coe_mk, AddHom.coe_mk, LinearMap.id_coe, i̵d̵_̵e̵q̵,̵ ̵S̵u̵b̵m̵o̵d̵u̵l̵e̵.̵c̵o̵e̵_̵m̵k̵]̵i̲d̲_̲e̲q̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:756:19: warning: This simp argument is unused:
+  Fin.ext_iff.mp hk0
+
+Hint: Omit it from the simp argument list.
+  simp [hk0,̵ ̵F̵i̵n̵.̵e̵x̵t̵_̵i̵f̵f̵.̵m̵p̵ ̵h̵k̵0̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:757:36: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [hk0, ↓reduceIte,̵ ̵s̵u̵b̵_̵z̵e̵r̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:767:19: warning: This simp argument is unused:
+  Fin.ext_iff.mp hk0
+
+Hint: Omit it from the simp argument list.
+  simp [hk0,̵ ̵F̵i̵n̵.̵e̵x̵t̵_̵i̵f̵f̵.̵m̵p̵ ̵h̵k̵0̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:768:36: warning: This simp argument is unused:
+  sub_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [hk0, ↓reduceIte,̵ ̵s̵u̵b̵_̵z̵e̵r̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:963:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:1195:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:1276:51: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:1277:51: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:1276:51: warning: 'positivity' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:1277:51: warning: 'positivity' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:1349:6: warning: 'congr 1' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:1311:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:1464:12: warning: `ext` did not consume the patterns `x`
+
+Note: This linter can be disabled with `set_option linter.unusedRCasesPattern false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:2062:8: warning: declaration uses `sorry`
+'PhysProof.OS_Hamiltonian' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.ReflPos.OSHamiltonian_axiom]
+DOC PhysProof.OS_Hamiltonian :: **Scope note (s919).** As defined, this is not the operator described 
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:11:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:88:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:90:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:91:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:99:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:105:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Reconstruction.lean:111:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`

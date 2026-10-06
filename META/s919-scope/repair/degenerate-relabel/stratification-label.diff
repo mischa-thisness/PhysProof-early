@@ -1,0 +1,64 @@
+--- a/scripts/axiom-stratification.py
++++ b/scripts/axiom-stratification.py
+@@ -181,6 +181,22 @@
+     return _load_ledger_list(content, "frontierResearchItems")
+ 
+ 
++def load_degenerate_statement_items():
++    """`degenerateStatementItems` in `PhysProof/Axioms/MathLibDebt.lean` (s919):
++    axioms whose statement is provable as typed (kernel-checked witness under
++    META/s919-scope/axiom-sweep/), kept as axioms by owner decision pending a
++    restatement. A LABEL, never a level: `classify_axiom` does not read this set,
++    so membership moves no level count and no trust weight."""
++    if not os.path.exists(MATHLIB_DEBT_LEAN):
++        return set()
++    try:
++        with open(MATHLIB_DEBT_LEAN, encoding='utf-8', errors='replace') as f:
++            content = f.read()
++    except Exception:
++        return set()
++    return _load_ledger_list(content, "degenerateStatementItems")
++
++
+ def load_refuted_axioms():
+     """`.refuted-axioms.json` `axioms[]` as {short name -> entry}.
+ 
+@@ -253,6 +269,9 @@
+ # from `.refuted-axioms.json` (the s887 reform-R2 registry).
+ REFUTED_AXIOMS = load_refuted_axioms()
+ 
++# s919 degenerate-statement LABEL set (not a level; see loader docstring).
++DEGENERATE_STATEMENT_NAMES = load_degenerate_statement_items()
++
+ 
+ def find_all_axioms():
+     """Find all `axiom` declarations in PhysProof/**/*.lean files."""
+@@ -683,6 +702,7 @@
+             'level': level,
+             'level_name': LEVEL_NAMES.get(level, f"Level {level}"),
+             'reason': reason,
++            'degenerate_statement': ax['name'] in DEGENERATE_STATEMENT_NAMES,
+         })
+ 
+     # Step 2: Compute trust scores from .sorry-db dependency graph
+@@ -712,6 +732,7 @@
+                 "level": ax['level'],
+                 "level_name": ax['level_name'],
+                 "reason": ax['reason'],
++                "degenerate_statement": ax['degenerate_statement'],
+             }
+             for ax in sorted(classified_axioms, key=lambda a: (a['level'], a['name']))
+         ],
+@@ -732,6 +753,12 @@
+             "nodes_total": len(trust_scores),
+             "nodes_at_level_0_1": n01,
+             "nodes_at_level_3_plus": n3p,
++            # s919: a label count, independent of by_level. `unmatched` is the
++            # tripwire for a listed name with no live axiom declaration.
++            "degenerate_statement_count": sum(
++                1 for a in classified_axioms if a['degenerate_statement']),
++            "degenerate_statement_unmatched": sorted(
++                DEGENERATE_STATEMENT_NAMES - {a['name'] for a in classified_axioms}),
+         },
+     }
+ 

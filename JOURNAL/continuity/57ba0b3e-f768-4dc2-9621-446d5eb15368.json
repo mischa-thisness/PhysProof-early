@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus 5.5",
+  "session_id": "919",
+  "investigation_id": "s919-axiom-soundness-sweep",
+  "decision_id": "s919-free-scalar-gap-normalisation",
+  "status": "open",
+  "text": "After the s919 sign repair of massShellRestrictionFn, the free scalar field's one-particle energy satisfies Re<P0 psi, psi> >= 2 pi m ||f||^2 (kernel-checked, FreeScalarSignDefect.repaired_oneParticle_energy_ge). Under Mathlib's 2 pi-normalised Fourier kernel the intended spectrum is {0} union [2 pi m, inf) (paper-level), so freeScalarField_massGap's conclusion hasMassGap m is true but not sharp. Options, each a statement change needing owner approval: (a) add a sharp companion hasMassGap (2*pi*m); (b) add a sharpness clause (E((0, Delta)) != 0 for Delta > 2 pi m); (c) rescale the mass shell to omega/(2 pi) so the gap reads m; (d) leave as is with the prose notes the patch added.",
+  "falsifier": "A kernel-checked spectral computation shows the one-particle threshold of the repaired family is not 2 pi m.",
+  "evidence": [
+    {
+      "label": "Free-scalar repair follow-ups, section 1",
+      "path": "META/s919-scope/repair/freescalar-sign/FOLLOWUPS.md"
+    },
+    {
+      "label": "Frozen record module",
+      "path": "PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean"
+    }
+  ],
+  "id": "57ba0b3e-f768-4dc2-9621-446d5eb15368",
+  "recorded_at": "2026-10-06T23:50:47.608077Z"
+}

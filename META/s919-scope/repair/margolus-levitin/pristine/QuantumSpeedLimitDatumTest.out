@@ -1,0 +1,7 @@
+PhysProof.ml_axiom_predicts_action_datum_in_Ici (m : Measurement)
+  (hT : ∀ x ∈ m.interval, ∃ e, e.meanEnergyJoules * e.durationSeconds = x) :
+  m.consistentWith (Set.Ici piHbarHalfJouleSeconds)
+PhysProof.ml_falsified_by_sub_threshold_datum (m : Measurement)
+  (hViolation : ¬m.consistentWith (Set.Ici piHbarHalfJouleSeconds)) :
+  ¬∀ x ∈ m.interval, ∃ e, e.meanEnergyJoules * e.durationSeconds = x
+rc=0 elapsed=8s

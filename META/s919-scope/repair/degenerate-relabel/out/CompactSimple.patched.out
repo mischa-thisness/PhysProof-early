@@ -1,0 +1,642 @@
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:264:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:415:8: warning: This simp argument is unused:
+  Subgroup.coe_mk
+
+Hint: Omit it from the simp argument list.
+  simp only [N, C₀, Subgroup.coe_map, Subgroup.connectedComponentOfOne,
+          Su̵b̵g̵r̵o̵u̵p̵.̵c̵o̵e_̵m̵k̵,̵ ̵S̵e̵t.image_preimage_eq_of_subset]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:415:25: warning: This simp argument is unused:
+  Set.image_preimage_eq_of_subset
+
+Hint: Omit it from the simp argument list.
+  simp only [N, C₀, Subgroup.coe_map, Subgroup.connectedComponentOfOne, S̵u̵b̵g̵r̵o̵u̵p̵.̵c̵o̵e̵_̵m̵k̵,̵ ̵S̵e̵t̵.̵i̵m̵a̵g̵e̵_̵p̵r̵e̵i̵m̵a̵g̵e̵_̵e̵q̵_̵o̵f̵_̵s̵u̵b̵s̵e̵t̵]̵S̲u̲b̲g̲r̲o̲u̲p̲.̲c̲o̲e̲_̲m̲k̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:429:8: warning: This simp argument is unused:
+  Subgroup.coe_mk
+
+Hint: Omit it from the simp argument list.
+  simp only [N, C₀, Subgroup.coe_map, Subgroup.connectedComponentOfOne,
+          Su̵b̵g̵r̵o̵u̵p̵.̵c̵o̵e_̵m̵k̵,̵ ̵S̵e̵t.image_preimage_eq_of_subset]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:429:25: warning: This simp argument is unused:
+  Set.image_preimage_eq_of_subset
+
+Hint: Omit it from the simp argument list.
+  simp only [N, C₀, Subgroup.coe_map, Subgroup.connectedComponentOfOne, S̵u̵b̵g̵r̵o̵u̵p̵.̵c̵o̵e̵_̵m̵k̵,̵ ̵S̵e̵t̵.̵i̵m̵a̵g̵e̵_̵p̵r̵e̵i̵m̵a̵g̵e̵_̵e̵q̵_̵o̵f̵_̵s̵u̵b̵s̵e̵t̵]̵S̲u̲b̲g̲r̲o̲u̲p̲.̲c̲o̲e̲_̲m̲k̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:464:14: warning: This simp argument is unused:
+  Subgroup.coe_mk
+
+Hint: Omit it from the simp argument list.
+  simp only [N, C₀, Subgroup.coe_map, Subgroup.connectedComponentOfOne,
+                Su̵b̵g̵r̵o̵u̵p̵.̵c̵o̵e_̵m̵k̵,̵ ̵S̵e̵t.image_preimage_eq_of_subset]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:464:31: warning: This simp argument is unused:
+  Set.image_preimage_eq_of_subset
+
+Hint: Omit it from the simp argument list.
+  simp only [N, C₀, Subgroup.coe_map, Subgroup.connectedComponentOfOne, S̵u̵b̵g̵r̵o̵u̵p̵.̵c̵o̵e̵_̵m̵k̵,̵ ̵S̵e̵t̵.̵i̵m̵a̵g̵e̵_̵p̵r̵e̵i̵m̵a̵g̵e̵_̵e̵q̵_̵o̵f̵_̵s̵u̵b̵s̵e̵t̵]̵S̲u̲b̲g̲r̲o̲u̲p̲.̲c̲o̲e̲_̲m̲k̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:545:12: warning: This simp argument is unused:
+  Subgroup.mem_bot
+
+Hint: Omit it from the simp argument list.
+  simp [̵S̵u̵b̵g̵r̵o̵u̵p̵.̵m̵e̵m̵_̵b̵o̵t̵]̵ ̵at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:545:6: warning: 'simp [Subgroup.mem_bot] at this' is a flexible tactic modifying 'this'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp only [Subgroup.mk_eq_one] at this
+'exact Subtype.ext this' uses 'this'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:654:13: warning: 'simp [DynkinType.dim]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+'positivity' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:655:13: warning: 'simp [DynkinType.dim]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+'positivity' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:656:13: warning: 'simp [DynkinType.dim]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+'positivity' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:728:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:729:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:730:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:731:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:732:8: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:722:4: warning: 'simp_all [DynkinType.rank, DynkinType.dim, DynkinType.dimCollision]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [reduceCtorEq, false_or]
+'first
+| rfl
+| omega
+| nlinarith
+| (subst_vars; omega)
+| (subst_vars; norm_num)
+| (subst_vars; rfl)
+| (right; omega)
+| (left; rfl)
+| tauto' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:728:8: warning: '(subst_vars; norm_num)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:729:8: warning: '(subst_vars; rfl)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:730:8: warning: '(right; omega)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:731:8: warning: '(left; rfl)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:732:8: warning: 'tauto' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:909:13: warning: 'simp [DynkinType.dim]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+'positivity' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:910:13: warning: 'simp [DynkinType.dim]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+'positivity' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:911:13: warning: 'simp [DynkinType.dim]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+'positivity' uses '⊢'!
+lieDim : (G : Type u_1) → [inst : TopologicalSpace G] → [inst_1 : Group G] → [CompactSimpleLieGroup G] → ℕ
+lieDim_pos : ∀ (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G] [inst_2 : CompactSimpleLieGroup G],
+  0 < lieDim G
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:962:2: warning: 'simp [Matrix.mul_apply, Fin.sum_univ_two, A, B] at heq
+  -- heq : Complex.I = -Complex.I, take imaginary parts for contradiction' is a flexible tactic modifying 'heq'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+'exact absurd (congr_arg Complex.im heq) (by simp; norm_num)' uses 'heq'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:1021:2: warning: 'simp [Matrix.submatrix, Matrix.fromBlocks] at key' is a flexible tactic modifying 'key'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+'exact key' uses 'key'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:1115:2: warning: 'simp [Matrix.submatrix, Matrix.fromBlocks] at key' is a flexible tactic modifying 'key'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+'exact key' uses 'key'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:1159:16: warning: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [zero_ne_one]
+'(first
+  | rfl
+  | omega)' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:1159:16: warning: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [zero_ne_one]
+'(first
+  | rfl
+  | omega)' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:1182:0: warning: Unscoped option maxHeartbeats is not allowed:
+Please scope this to individual declarations, as in
+```
+set_option maxHeartbeats in
+-- comment explaining why this is necessary
+example : ... := ...
+```
+
+Note: This linter can be disabled with `set_option linter.style.setOption false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:1208:6: warning: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [and_true, mul_ite, ite_mul, neg_mul, one_mul, zero_mul, mul_neg, mul_one, mul_zero]
+'first
+| nlinarith [Real.sin_sq_add_cos_sq θ]
+| (intro h; simp_all)' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:1208:6: warning: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [and_true, mul_ite, ite_mul, neg_mul, one_mul, zero_mul, mul_neg, mul_one, mul_zero]
+'first
+| nlinarith [Real.sin_sq_add_cos_sq θ]
+| (intro h; simp_all)' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:1208:6: warning: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [and_true, mul_ite, ite_mul, neg_mul, one_mul, zero_mul, mul_neg, mul_one, mul_zero]
+'first
+| nlinarith [Real.sin_sq_add_cos_sq θ]
+| (intro h; simp_all)' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:1219:8: warning: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [and_true, mul_ite, ite_mul, neg_mul, one_mul, zero_mul, mul_neg, mul_one, mul_zero]
+'first
+| nlinarith [Real.sin_sq_add_cos_sq θ]
+| (intro h; simp_all)' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:1219:8: warning: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [and_true, mul_ite, ite_mul, neg_mul, one_mul, zero_mul, mul_neg, mul_one, mul_zero]
+'first
+| nlinarith [Real.sin_sq_add_cos_sq θ]
+| (intro h; simp_all)' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:1219:8: warning: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp_all only [and_true, mul_ite, ite_mul, neg_mul, one_mul, zero_mul, mul_neg, mul_one, mul_zero]
+'first
+| nlinarith [Real.sin_sq_add_cos_sq θ]
+| (intro h; simp_all)' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:70:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:72:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel/patched/CompactSimple.lean:73:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`

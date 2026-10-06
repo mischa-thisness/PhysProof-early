@@ -66,7 +66,8 @@ REFUTED_REGISTRY = os.path.join(PROJECT_DIR, ".refuted-axioms.json")
 # bare-quoted-string regex harvested 10 phantom "axioms" from comments in
 # MathLibDebt.lean; its own comment claimed comments cannot contain double
 # quotes, which is false for Lean line comments). ASCII-only was wrong on
-# first run: it discarded the real debt axiom hermitian_eigenvalues₀_continuous.
+# first run: it discarded the real debt axiom hermitian_eigenvalues₀_continuous
+# (a debt axiom then; proved as a theorem, same name and statement, in s919).
 _IDENT_SHAPE_RE = re.compile(r"^[\w.']+$")
 
 
@@ -136,9 +137,13 @@ def load_mathlib_debt_items():
     These names are the project's authoritative declaration that an axiom is
     Mathlib-debt (level 2), regardless of where the axiom is *declared*. The
     convention (session 250+) declares each Mathlib-debt axiom adjacent to its
-    consumer (e.g. `hermitian_eigenvalues₀_continuous` lives in
-    `NeuralGapDetection.lean`, not in `MathLibDebt.lean`), but the central list
-    in `mathlibDebtItems` is the single source of truth for classification.
+    consumer (e.g. the private `son_simple_axiom` lives in
+    `Algebra/LieGroup/SOConnectivity.lean`, just above the lemma `son_simple`
+    that discharges against it, not in `MathLibDebt.lean`), but the central
+    list in `mathlibDebtItems` is the single source of truth for
+    classification. (The example here until s919 was
+    `hermitian_eigenvalues₀_continuous` in `NeuralGapDetection.lean`, which
+    s919 proved as a theorem.)
 
     Session 333: this loader was added to fix 12 systematically misclassified
     Mathlib-debt axioms that the prior file-path-based rule missed.
@@ -179,6 +184,27 @@ def load_frontier_research_items():
     except Exception:
         return set()
     return _load_ledger_list(content, "frontierResearchItems")
+
+
+DEGENERATE_STATEMENTS_LEAN = os.path.join(LEAN_DIR, "Axioms", "DegenerateStatements.lean")
+
+
+def load_degenerate_statement_items():
+    """`degenerateStatementItems` in `PhysProof/Axioms/DegenerateStatements.lean` (s919):
+    axioms whose statement is provable as typed (kernel-checked witness under
+    META/s919-scope/axiom-sweep/), kept as axioms by owner decision pending a
+    restatement. A LABEL, never a level: `classify_axiom` does not read this set,
+    so membership moves no level count and no trust weight. (The register sits in
+    its own module, not in MathLibDebt.lean: adding it there reordered that module's
+    constants and tripped a Lean axiom-cache defect; see the module's NARRATIVE.)"""
+    if not os.path.exists(DEGENERATE_STATEMENTS_LEAN):
+        return set()
+    try:
+        with open(DEGENERATE_STATEMENTS_LEAN, encoding='utf-8', errors='replace') as f:
+            content = f.read()
+    except Exception:
+        return set()
+    return _load_ledger_list(content, "degenerateStatementItems")
 
 
 def load_refuted_axioms():
@@ -252,6 +278,9 @@ FRONTIER_RESEARCH_NAMES = load_frontier_research_items()
 # Authoritative kernel-refuted axiom set, loaded once at module import time
 # from `.refuted-axioms.json` (the s887 reform-R2 registry).
 REFUTED_AXIOMS = load_refuted_axioms()
+
+# s919 degenerate-statement LABEL set (not a level; see loader docstring).
+DEGENERATE_STATEMENT_NAMES = load_degenerate_statement_items()
 
 
 def find_all_axioms():
@@ -391,13 +420,26 @@ def classify_axiom(ax):
     if 'MathLibDebt' in filepath or 'mathlibDebt' in name.lower():
         return 2, f"Axiom in MathLibDebt infrastructure"
     # Authoritative Mathlib-debt list — names declared in `mathlibDebtItems`
-    # within `PhysProof/Axioms/MathLibDebt.lean`. This catches the (current)
-    # 12 axioms that follow the "declare adjacent to consumer" convention
-    # (e.g. `hermitian_eigenvalues₀_continuous` in `NeuralGapDetection.lean`,
-    # `transferMatrix_spectral_square_root_exists` in `TransferMatrix.lean`,
-    # the Cubitt-Perez-Wolf trio in `SpectralGapHaltingReduction.lean`, etc.).
+    # within `PhysProof/Axioms/MathLibDebt.lean`. It was written for the debt
+    # axioms that follow the "declare adjacent to consumer" convention (12 of
+    # them when session 333 added the rule), e.g. the private
+    # `son_simple_axiom` and `psu_simple_axiom` in
+    # `Algebra/LieGroup/SOConnectivity.lean`, each discharged by a lemma a few
+    # lines below it.
+    # Two older examples are still listed (so still L2) but carry findings:
+    # `transferMatrix_spectral_square_root_exists` in `TransferMatrix.lean`
+    # (s919: labelled degenerate, provable as typed; the label moves no
+    # level), and the Cubitt-Perez-Wolf trio in
+    # `Targets/SpectralGapUndecidability.lean`, whose `_halting` member
+    # asserts the mirror image of CPW Theorem 1 (in-file note, s803;
+    # prop-2026-08-09-001 expired unapplied; s919 sweep: UNDETERMINED).
     # Session 333 added this rule after a stratification audit showed the
     # narrow file-path rule was missing 12 of 18 declared debt items.
+    # (Until s919 the first example here was `hermitian_eigenvalues₀_continuous`
+    # in `NeuralGapDetection.lean`; s919 proved it as a theorem.)
+    # Since s342 the identical check above the L5 placeholder rule fires
+    # first, so this line is a backstop that no listed name reaches; the
+    # classification described here now happens there.
     if name in MATHLIB_DEBT_NAMES:
         return 2, "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
     # Metatheory/Soundness axioms are about Lean's own kernel -- known math
@@ -458,6 +500,9 @@ def classify_axiom(ax):
 
     well_known_patterns = [
         ('compact_simple_classification', "Killing-Cartan classification theorem"),
+        # retired s919 (theorem): `strongSubadditivity_axiom` is now a theorem,
+        # so this pattern matches no live axiom. Kept so a future axiom that
+        # reuses the name is classified as before.
         ('strongSubadditivity', "Lieb-Ruskai strong subadditivity (1973)"),
         ('computation_is_physical', "Landauer's principle (empirically verified)"),
         ('physics_is_computable', "Church-Turing-Deutsch thesis"),
@@ -683,6 +728,7 @@ def main():
             'level': level,
             'level_name': LEVEL_NAMES.get(level, f"Level {level}"),
             'reason': reason,
+            'degenerate_statement': ax['name'] in DEGENERATE_STATEMENT_NAMES,
         })
 
     # Step 2: Compute trust scores from .sorry-db dependency graph
@@ -712,6 +758,7 @@ def main():
                 "level": ax['level'],
                 "level_name": ax['level_name'],
                 "reason": ax['reason'],
+                "degenerate_statement": ax['degenerate_statement'],
             }
             for ax in sorted(classified_axioms, key=lambda a: (a['level'], a['name']))
         ],
@@ -732,6 +779,12 @@ def main():
             "nodes_total": len(trust_scores),
             "nodes_at_level_0_1": n01,
             "nodes_at_level_3_plus": n3p,
+            # s919: a label count, independent of by_level. `unmatched` is the
+            # tripwire for a listed name with no live axiom declaration.
+            "degenerate_statement_count": sum(
+                1 for a in classified_axioms if a['degenerate_statement']),
+            "degenerate_statement_unmatched": sorted(
+                DEGENERATE_STATEMENT_NAMES - {a['name'] for a in classified_axioms}),
         },
     }
 

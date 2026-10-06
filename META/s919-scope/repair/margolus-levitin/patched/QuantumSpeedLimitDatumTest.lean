@@ -1,0 +1,156 @@
+/- @dashboard
+id: quantum_speed_limit_datum_test
+label: Margolus-Levitin Falsifier Chain — the axiom made refutable in form
+domain: information_theory
+phase: 10
+difficulty: easy
+blocks:
+blockedBy: measurement, consistency, falsifiability, margolus_levitin_foundations
+desc: The empirical falsifier chain for the Margolus-Levitin action bound. Given any measurement whose interval is realized by actual orthogonalizing evolutions, the ML axiom predicts every value in it lies at or above pi*hbar/2; contrapositively, a measurement violating that floor refutes the realization premise. The datum stays universally quantified — no concrete action measurement in joule-seconds has been located, so the chain is stated in the one form that is falsifiable without being vacuous.
+relevance: The s888 atlas seat found zero axioms in the kernel closure of any datum-bearing validation theorem, and docs/AXIOM-LEDGER.md section 4 asked whether that is structural. This file answers the question for the one zero-coverage axiom that is a real inequality. It is load-bearing in exactly one place — the physical-premise predicate, the hypothesis that measured values arise from genuine orthogonalizing evolutions — because every statement about rational literals is provable by arithmetic alone. The chain therefore shows both what empirical grounding of an axiom would look like and why it is so rare. Domain information_theory gains a falsifier chain but no experiment row.
+diffRationale: Two theorems over an abstract Measurement plus positive axiom pins. The first discharges the ML wrapper under a realization hypothesis; the second is its modus tollens via Measurement.falsifies. No @experiment rows, no TestablePrediction instance, no concrete literals — deliberately, since no published quantum-speed-limit action datum quotes a scalar with an uncertainty in joule-seconds. Expected axiom closure is the kernel three plus two project axioms, asserted positively rather than with assert_pure_kernel.
+ref: Margolus-Levitin Physica D 120 (1998); Ness et al., Sci. Adv. 7, eabj9119 (2021)
+url: https://doi.org/10.1016/S0167-2789(98)00054-2
+links:
+  - Margolus & Levitin 1998: The maximum speed of dynamical evolution | https://doi.org/10.1016/S0167-2789(98)00054-2 | paper
+  - Ness et al. 2021: Observing crossover between quantum speed limits | https://doi.org/10.1126/sciadv.abj9119 | paper
+integrity: 100
+findings: 0
+contagion: 0
+-/
+
+/- PLAIN
+The Margolus-Levitin bound says a quantum system needs a minimum amount of "energy times time" to change into something completely different — you cannot flip a state faster than its energy budget allows. In this library that bound is an assumption, not a proof, so the honest question is what measurement could ever knock it down. This file writes that trap: if someone hands us a measured energy-times-time value that dips below the floor, and if those measured values really do come from genuine state-flips, then the assumption is refuted. It is a spring-loaded trap built and left armed, with no bait in it yet — no published experiment quotes the number in the units the trap needs.
+confidence: 84
+breaks: The trap image undersells that the escape hatch is the realization premise, not the floor: a sub-floor reading would first be read as "those values did not come from real state-flips", and only a physicist, not the kernel, can decide which horn to take.
+<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+  <line x1="10" y1="56" x2="70" y2="56" stroke="var(--text2)"/>
+  <line x1="10" y1="40" x2="70" y2="40" stroke="var(--green)" stroke-width="2.4" stroke-dasharray="5 3"/>
+  <text x="12" y="36" font-size="7" fill="var(--green)" stroke="none">πℏ/2</text>
+  <rect x="24" y="26" width="12" height="14" stroke="var(--text2)"/>
+  <rect x="46" y="18" width="12" height="22" stroke="var(--text2)"/>
+  <path d="M30 62 L30 50" stroke="var(--amber)" stroke-width="2.2"/>
+  <polyline points="26,54 30,50 34,54" stroke="var(--amber)" stroke-width="2.2"/>
+  <circle cx="52" cy="66" r="3" stroke="var(--text2)" stroke-dasharray="2 2"/>
+</svg>
+-/
+import PhysProof.Validation.TestablePrediction
+import PhysProof.Validation.Falsifiability
+import PhysProof.Foundations.InformationThermodynamics.MargolusLevitin
+import PhysProof.Util.AssertNotAxiom
+import Mathlib.Util.AssertNoSorry
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+-- The @dashboard / PLAIN blocks above carry long prose lines (session 269).
+set_option linter.style.longLine false
+namespace PhysProof
+
+open PhysProof.Axioms
+
+/-! # Making the Margolus-Levitin axiom refutable in form
+
+`margolus_levitin_action_lower_bound_axiom` (`Axioms/MathLibDebt.lean`) asserts that any
+orthogonalizing evolution satisfies `⟨E⟩ · τ ≥ π ℏ / 2`. It is one of the project's
+principled Mathlib-debt axioms, and — per `docs/AXIOM-LEDGER.md` §4 — the only
+zero-coverage axiom that is a genuine inequality rather than an opaque placeholder.
+
+**What empirical grounding of an axiom looks like.** A measured action value cannot refute
+the axiom by itself, because nothing in the theory says a given number *came from* an
+orthogonalizing evolution. `OrthogonalizingEvolution` carries an uninterpreted field
+`arises : ArisesFromOrthogonalizingEvolution E τ`, and nothing inhabits it. So the honest
+chain quantifies over the datum and takes the realization as an explicit premise:
+
+    (∀ x in the datum's interval, some orthogonalizing evolution realizes x)
+      → the datum lies at or above π ℏ / 2
+
+and contrapositively, a datum dipping below the floor refutes that premise. This is the one
+place the axiom is empirically load-bearing: every statement about rational literals in this
+library is provable by arithmetic alone, so the *physical premise predicate* — not the
+inequality — is where the world gets a vote.
+
+**Why the datum stays abstract.** Fixing a concrete measurement would make the second
+theorem's antecedent refutable in-file, which is the s725 vacuous-antecedent class (repaired
+at `Validation/ParticlePhysics/SpectralTest.lean:419-431`, where a
+`¬consistentWith → ¬T` shape was provable from the in-file consistency fact alone, leaving
+the hypothesis as dead weight). Here the polarity is the reverse: because `m` is
+universally quantified and no concrete measurement is fixed, the antecedent is genuinely
+open, and the pair is falsifiable in form without being vacuous.
+
+**What would close it (F1b).** An action datum in joule-seconds with a scalar and an
+uncertainty, taken in the ML-limited regime — a saturating point would satisfy the positive
+lock trivially. Ness et al. 2021 (Sci. Adv. 7, eabj9119) observe the MT/ML crossover but
+publish no such scalar; Bason et al. 2012 was not obtained. Note also that
+`piHbarHalfJouleSeconds` is exactly `π ℏ / 2 = h / 4` with the SI-exact `h`
+(`piHbarHalfJouleSeconds_eq_planck_div_four`, s919), so the chain's floor carries no
+rounding: a datum is adjudicated against the Margolus-Levitin floor itself, and a
+saturating datum sits exactly on it. Until s919 this note called the constant a 5-digit
+truncation; it was in fact `1.6566 × 10⁻³⁴` J·s, rounded UP about `5 × 10⁻⁵` relative
+above `h / 4`, so a narrow datum at true saturation would have satisfied the hypothesis of
+`ml_falsified_by_sub_threshold_datum` and wrongly refuted the realization premise.
+
+## Theorems
+- `ml_axiom_predicts_action_datum_in_Ici` : the positive direction, under the realization
+  premise. Consumes the ML axiom through the Foundations wrapper.
+- `ml_falsified_by_sub_threshold_datum` : the modus tollens, via `Measurement.falsifies`.
+
+## Axiom closure
+Deliberately NOT `assert_pure_kernel`. The pins below assert positively that both project
+axioms appear: `margolus_levitin_action_lower_bound_axiom` enters through the wrapper, and
+`ArisesFromOrthogonalizingEvolution` rides in through the `arises` field of the structure
+named in the binder. A chain that did not carry them would not be testing the axiom.
+-/
+
+/-- **The ML axiom predicts that a realized action datum clears the floor.**
+
+    If every value in the measurement's interval is the action product `⟨E⟩ · τ` of some
+    genuine orthogonalizing evolution, then the whole interval lies in
+    `[π ℏ / 2, ∞)` — the measurement is consistent with the Margolus-Levitin bound.
+
+    The realization hypothesis `hT` is the physical content; the inequality itself comes
+    from the axiom, through `InformationThermodynamics.margolus_levitin_action_lower_bound`. -/
+theorem ml_axiom_predicts_action_datum_in_Ici (m : Measurement)
+    (hT : ∀ x ∈ m.interval, ∃ e : OrthogonalizingEvolution,
+      e.meanEnergyJoules * e.durationSeconds = x) :
+    m.consistentWith (Set.Ici piHbarHalfJouleSeconds) := by
+  intro x hx
+  obtain ⟨e, he⟩ := hT x hx
+  rw [Set.mem_Ici, ← he]
+  exact InformationThermodynamics.margolus_levitin_action_lower_bound e
+
+/-- **A sub-threshold action datum refutes the realization premise.**
+
+    The modus tollens of the above, via `Measurement.falsifies`. If a measurement's interval
+    is *not* contained in `[π ℏ / 2, ∞)` — some value dips below the Margolus-Levitin floor
+    — then it is false that every value in that interval arises from an orthogonalizing
+    evolution.
+
+    **Reading the refutation honestly.** The conclusion negates the *premise*, not the
+    axiom. A physicist facing a real sub-floor datum has two horns: the measured values did
+    not come from genuine orthogonalizing evolutions (mis-measurement, wrong regime, an
+    evolution that never reaches orthogonality), or the Margolus-Levitin bound itself fails.
+    The kernel cannot choose between them; it can only certify that the conjunction is
+    untenable. That is the most an axiom-grounding chain can honestly deliver. -/
+theorem ml_falsified_by_sub_threshold_datum (m : Measurement)
+    (hViolation : ¬ m.consistentWith (Set.Ici piHbarHalfJouleSeconds)) :
+    ¬ (∀ x ∈ m.interval, ∃ e : OrthogonalizingEvolution,
+      e.meanEnergyJoules * e.durationSeconds = x) :=
+  Measurement.falsifies (fun hT => ml_axiom_predicts_action_datum_in_Ici m hT) hViolation
+
+#check ml_axiom_predicts_action_datum_in_Ici
+#check ml_falsified_by_sub_threshold_datum
+
+end PhysProof
+
+-- Positive axiom pins: this chain MUST carry both project axioms, or it is not
+-- testing the Margolus-Levitin assumption at all.
+namespace PhysProof
+assert_no_sorry ml_axiom_predicts_action_datum_in_Ici
+assert_no_sorry ml_falsified_by_sub_threshold_datum
+assert_uses_axiom_matching ml_axiom_predicts_action_datum_in_Ici uses
+  "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom"
+assert_uses_axiom_matching ml_axiom_predicts_action_datum_in_Ici uses
+  "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution"
+assert_uses_axiom_matching ml_falsified_by_sub_threshold_datum uses
+  "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom"
+end PhysProof

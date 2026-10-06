@@ -1,0 +1,13 @@
+PhysProof.Axioms.OrthogonalizingEvolution : Type
+PhysProof.Axioms.piHbarHalfJouleSeconds : ℝ
+PhysProof.InformationThermodynamics.margolus_levitin_action_lower_bound (e : OrthogonalizingEvolution) :
+  e.meanEnergyJoules * e.durationSeconds ≥ piHbarHalfJouleSeconds
+PhysProof.InformationThermodynamics.piHbarHalfJouleSeconds_pos : 0 < piHbarHalfJouleSeconds
+PhysProof.InformationThermodynamics.orthogonalizingEvolution_action_pos (e : OrthogonalizingEvolution) :
+  0 < e.meanEnergyJoules * e.durationSeconds
+PhysProof.InformationThermodynamics.orthogonalizingEvolution_action_pos_threshold (e : OrthogonalizingEvolution) :
+  0 < e.meanEnergyJoules * e.durationSeconds ∧ e.meanEnergyJoules * e.durationSeconds ≥ piHbarHalfJouleSeconds
+PhysProof.InformationThermodynamics.margolus_levitin_threshold_above_one : piHbarHalfJouleSeconds > 1 * 10 ^ (-34)
+PhysProof.InformationThermodynamics.lloyd_ceiling_from_margolus_levitin_rational :
+  15708 / 10000 * (6366 / 10000) ∈ Set.Icc (998 / 1000) (1002 / 1000)
+rc=0 elapsed=3s

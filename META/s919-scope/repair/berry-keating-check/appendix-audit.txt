@@ -1,0 +1,22 @@
+
+-- ============================================================
+-- berry-keating-check: independent audit appendix (scratch only)
+-- ============================================================
+open Lean Elab Command in
+elab "#bkcheck_dump" : command => do
+  let env ← getEnv
+  let mut rows : Array String := #[]
+  for (n, ci) in env.constants.map₂.toList do
+    if (`PhysProof.RiemannHypothesis).isPrefixOf n && !n.isInternal then
+      let kind := match ci with
+        | .axiomInfo _ => "axiom" | .thmInfo _ => "theorem" | .defnInfo _ => "def"
+        | .opaqueInfo _ => "opaque" | .inductInfo _ => "induct" | .ctorInfo _ => "ctor"
+        | .recInfo _ => "rec" | .quotInfo _ => "quot"
+      let axs ← liftCoreM (Lean.collectAxioms n)
+      let axs := (axs.map toString).qsort (· < ·)
+      let dep := Lean.Linter.isDeprecated env n
+      rows := rows.push s!"ROW {n} | {kind} | typeHash={ci.type.hash} | deprecated={dep} | axioms={axs}"
+  for r in rows.qsort (· < ·) do
+    logInfo r
+
+#bkcheck_dump

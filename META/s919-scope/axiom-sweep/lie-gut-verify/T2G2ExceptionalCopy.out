@@ -1,0 +1,43 @@
+'PhysProof.S919LieGutV.so3_compactSimple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S919LieGutV.so3_bundle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S919LieGutV.g2_axioms_have_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S919LieGutV.g2_bundle' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.G₂,
+ PhysProof.instCompactSimpleLieGroupG₂,
+ PhysProof.instGroupG₂,
+ PhysProof.instT2SpaceG₂,
+ PhysProof.instTopologicalSpaceG₂,
+ Quot.sound]
+'PhysProof.S919LieGutV.e8_bundle' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.E₈,
+ PhysProof.instCompactSimpleLieGroupE₈,
+ PhysProof.instGroupE₈,
+ PhysProof.instT2SpaceE₈,
+ PhysProof.instTopologicalSpaceE₈,
+ Quot.sound]
+'PhysProof.S919LieGutV.instT2SpaceG₂_from_cslg' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.G₂,
+ PhysProof.instCompactSimpleLieGroupG₂,
+ PhysProof.instGroupG₂,
+ PhysProof.instTopologicalSpaceG₂,
+ Quot.sound]
+'PhysProof.S919LieGutV.instT2SpaceE₈_from_cslg' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.E₈,
+ PhysProof.instCompactSimpleLieGroupE₈,
+ PhysProof.instGroupE₈,
+ PhysProof.instTopologicalSpaceE₈,
+ Quot.sound]
+'PhysProof.S919LieGutV.lieDim_g2_eq_so3' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.G₂,
+ PhysProof.compact_simple_classification,
+ PhysProof.instCompactSimpleLieGroupG₂,
+ PhysProof.instGroupG₂,
+ PhysProof.instTopologicalSpaceG₂,
+ Quot.sound]
+'PhysProof.S919LieGutV.not_cslg_of_discrete' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0

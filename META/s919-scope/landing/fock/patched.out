@@ -1,0 +1,813 @@
+META/s919-scope/landing/fock/FockSpacePatched.lean:211:0: warning: Unscoped option maxHeartbeats is not allowed:
+Please scope this to individual declarations, as in
+```
+set_option maxHeartbeats in
+-- comment explaining why this is necessary
+example : ... := ...
+```
+
+Note: This linter can be disabled with `set_option linter.style.setOption false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:379:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:380:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:384:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:415:25: warning: extra space in the source
+
+This part of the code
+  'Sym[ℂ]^0 h) :'
+should be written as
+  'Sym[ℂ]^0h) :'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:451:43: warning: extra space in the source
+
+This part of the code
+  'Sym[ℂ]^0 h) :'
+should be written as
+  'Sym[ℂ]^0h) :'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:598:14: warning: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  s̵i̵m̵p̵ ̵[̵F̵u̵n̵c̵t̵i̵o̵n̵.̵u̵p̵d̵a̵t̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵t̵h̵i̵s̵]̵s̲i̲m̲p̲ ̲[̲t̲h̲i̲s̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:618:14: warning: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  s̵i̵m̵p̵ ̵[̵F̵u̵n̵c̵t̵i̵o̵n̵.̵u̵p̵d̵a̵t̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵t̵h̵i̵s̵]̵s̲i̲m̲p̲ ̲[̲t̲h̲i̲s̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:637:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:699:10: warning: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵F̵u̵n̵c̵t̵i̵o̵n̵.̵u̵p̵d̵a̵t̵e̵_̵a̵p̵p̵l̵y̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:702:10: warning: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  simp [F̵u̵n̵c̵t̵i̵o̵n̵.̵u̵p̵d̵a̵t̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵hji]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:764:8: warning: This simp argument is unused:
+  Function.update_apply
+
+Hint: Omit it from the simp argument list.
+  simp [̵F̵u̵n̵c̵t̵i̵o̵n̵.̵u̵p̵d̵a̵t̵e̵_̵a̵p̵p̵l̵y̵,̵ ̵i̵n̵n̵e̵r̵_̵z̵e̵r̵o̵_̵l̵e̵f̵t̵]̵[̲i̲n̲n̲e̲r̲_̲z̲e̲r̲o̲_̲l̲e̲f̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:888:30: warning: This simp argument is unused:
+  LinearMap.smul_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [bosonGramOnPiTensor_right, PiTensorProduct.lift.tprod,
+            bosonGramMultilinear_right, MultilinearMap.coe_mk, map_smul, L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵smul_eq_mul, ← mul_add]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:905:28: warning: This simp argument is unused:
+  LinearMap.add_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [map_add,̵ ̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵] at ih₁ ih₂ ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:922:30: warning: This simp argument is unused:
+  LinearMap.smul_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [bosonGramOnPiTensor_right, PiTensorProduct.lift.tprod,
+          bosonGramMultilinear_right, MultilinearMap.coe_mk, map_smul, L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵smul_eq_mul]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:940:28: warning: This simp argument is unused:
+  LinearMap.smul_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [map_add, L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵smul_eq_mul, LinearMap.add_apply] at ih₁ ih₂ ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:940:50: warning: This simp argument is unused:
+  smul_eq_mul
+
+Hint: Omit it from the simp argument list.
+  simp only [map_add, LinearMap.smul_apply, s̵m̵u̵l̵_̵e̵q̵_̵m̵u̵l̵,̵ ̵LinearMap.add_apply] at ih₁ ih₂ ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:940:63: warning: This simp argument is unused:
+  LinearMap.add_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [map_add, LinearMap.smul_apply, smul_eq_mul,̵ ̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵a̵d̵d̵_̵a̵p̵p̵l̵y̵] at ih₁ ih₂ ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:941:34: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:941:34: warning: 'assumption' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:976:44: warning: This simp argument is unused:
+  AddCon.lift_mk'
+
+Hint: Omit it from the simp argument list.
+  simp only [bosonGramSym_right_of_tprod, A̵d̵d̵C̵o̵n̵.̵l̵i̵f̵t̵_̵m̵k̵'̵,̵ ̵LinearMap.toAddMonoidHom_coe, Function.comp_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:976:61: warning: This simp argument is unused:
+  LinearMap.toAddMonoidHom_coe
+
+Hint: Omit it from the simp argument list.
+  simp only [bosonGramSym_right_of_tprod, AddCon.lift_mk', L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵t̵o̵A̵d̵d̵M̵o̵n̵o̵i̵d̵H̵o̵m̵_̵c̵o̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵Function.comp_def]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:977:15: warning: This simp argument is unused:
+  Function.comp_def
+
+Hint: Omit it from the simp argument list.
+  simp only [bosonGramSym_right_of_tprod, AddCon.lift_mk', LinearMap.toAddMonoidHom_coe,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵F̵u̵n̵c̵t̵i̵o̵n̵.̵c̵o̵m̵p̵_̵d̵e̵f̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:970:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:1008:53: warning: This simp argument is unused:
+  LinearMap.smul_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [LinearMap.toAddMonoidHom_coe, map_smul, L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵s̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵smul_eq_mul, bosonGramOnPiTensor_right,
+  ̲  ̲ ̲ ̲PiTensorProduct.lift.tprod, bosonGramMultilinear_right, MultilinearMap.coe_mk]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:1105:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:1146:9: warning: unused variable `k`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:1149:0: warning: Definition `_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.bosonZeroCore` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`
+META/s919-scope/landing/fock/FockSpacePatched.lean:1171:6: warning: 'change 0 ≤ RCLike.re (bosonZeroInner h x x)' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:1322:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:1394:10: warning: This simp argument is unused:
+  Complex.mul_re
+
+Hint: Omit it from the simp argument list.
+  simp [C̵o̵m̵p̵l̵e̵x̵.̵m̵u̵l̵_̵r̵e̵,̵ ̵hinvN_re, hinvN_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:1394:26: warning: This simp argument is unused:
+  hinvN_re
+
+Hint: Omit it from the simp argument list.
+  simp [Complex.mul_re, h̵i̵n̵v̵N̵_̵r̵e̵,̵ ̵hinvN_im]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:1394:36: warning: This simp argument is unused:
+  hinvN_im
+
+Hint: Omit it from the simp argument list.
+  simp [Complex.mul_re, hinvN_re,̵ ̵h̵i̵n̵v̵N̵_̵i̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:1368:23: warning: extra space in the source
+
+This part of the code
+  '1) h) :'
+should be written as
+  '1)h) :'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:1407:23: warning: extra space in the source
+
+This part of the code
+  '1) h) :'
+should be written as
+  '1)h) :'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:1434:0: warning: Definition `_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.bosonSectorCore` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`
+META/s919-scope/landing/fock/FockSpacePatched.lean:1697:13: warning: This simp argument is unused:
+  innerₛₗ_apply_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [fermionGramAlt, fermionGramDet, AlternatingMap.compLinearMap_apply,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵i̵n̵n̵e̵r̵ₛ̵ₗ̵_̵a̵p̵p̵l̵y̵_̵a̵p̵p̵l̵y̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:1732:53: warning: This simp argument is unused:
+  inner_conj_symm
+
+Hint: Omit it from the simp argument list.
+  simp [Matrix.conjTranspose_apply, Matrix.of_apply,̵ ̵i̵n̵n̵e̵r̵_̵c̵o̵n̵j̵_̵s̵y̵m̵m̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:2034:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:2104:37: warning: This simp argument is unused:
+  fermionDualMapExt_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [fermionExteriorInner, f̵e̵r̵m̵i̵o̵n̵D̵u̵a̵l̵M̵a̵p̵E̵x̵t̵_̵z̵e̵r̵o̵,̵ ̵map_zero, LinearMap.zero_apply]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:2105:15: warning: This simp argument is unused:
+  LinearMap.zero_apply
+
+Hint: Omit it from the simp argument list.
+  simp only [fermionExteriorInner, fermionDualMapExt_zero, map_zero,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵L̵i̵n̵e̵a̵r̵M̵a̵p̵.̵z̵e̵r̵o̵_̵a̵p̵p̵l̵y̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:2094:0: warning: `fermionExteriorInner_sum_left` does not use the following hypothesis in its type:
+  • [DecidableEq ι] (#6)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:2103:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:2109:0: warning: `fermionExteriorInner_sum_right` does not use the following hypothesis in its type:
+  • [DecidableEq ι] (#6)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:2118:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:2291:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:2356:0: warning: Definition `_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.fermionSectorCore` of class type must be marked with `@[reducible]` or `@[implicit_reducible]`
+META/s919-scope/landing/fock/FockSpacePatched.lean:2382:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:2587:8: warning: automatically included section variable(s) unused in theorem `_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.BoseFockSpace.vacuumAlg_norm`:
+  [CompleteSpace h]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace h] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:2597:17: warning: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  simp [map_one, o̵n̵e̵_̵m̵u̵l̵,̵ ̵RCLike.one_re, Real.sqrt_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:2659:8: warning: automatically included section variable(s) unused in theorem `_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.BoseFockSpace.creationOnPiTensor_respects`:
+  [CompleteSpace h]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace h] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:2668:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:2742:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:2838:8: warning: automatically included section variable(s) unused in theorem `_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.BoseFockSpace.annihilationOnPiTensor_respects`:
+  [CompleteSpace h]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace h] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:2845:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:2925:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:2995:8: warning: automatically included section variable(s) unused in theorem `_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.BoseFockSpace.bosonSectorInner_tprod_tprod_zero`:
+  [CompleteSpace h]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace h] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:3027:8: warning: automatically included section variable(s) unused in theorem `_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.BoseFockSpace.bosonSectorInner_tprod_tprod_succ`:
+  [CompleteSpace h]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace h] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:3054:8: warning: automatically included section variable(s) unused in theorem `_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.BoseFockSpace.bosonSectorInner_add_left`:
+  [CompleteSpace h]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace h] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:3073:8: warning: automatically included section variable(s) unused in theorem `_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.BoseFockSpace.bosonSectorInner_smul_left`:
+  [CompleteSpace h]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace h] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:3089:8: warning: automatically included section variable(s) unused in theorem `_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.BoseFockSpace.bosonSectorInner_conj_symm`:
+  [CompleteSpace h]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace h] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:3181:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:3273:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:3422:10: warning: This simp argument is unused:
+  Fin.succ_succAbove_zero
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵F̵i̵n̵.̵s̵u̵c̵c̵_̵s̵u̵c̵c̵A̵b̵o̵v̵e̵_̵z̵e̵r̵o̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:3475:8: warning: automatically included section variable(s) unused in theorem `_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.BoseFockSpace.bosonGramPerm_g_cons`:
+  [CompleteSpace h]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace h] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:3776:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:3794:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:3795:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:3879:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:3895:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:4208:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:4226:0: warning: automatically included section variable(s) unused in theorem `PhysProof.BoseFockSpace.sym_zero_pure_form`:
+  [CompleteSpace h]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace h] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:4236:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:4285:17: warning: This simp argument is unused:
+  one_mul
+
+Hint: Omit it from the simp argument list.
+  simp [map_one, o̵n̵e̵_̵m̵u̵l̵,̵ ̵RCLike.one_re, Real.sqrt_one]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:4676:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:4692:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:4950:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5053:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5139:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5161:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5266:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5367:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5372:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5377:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5401:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5405:23: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5457:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5465:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5477:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5484:9: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5486:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5496:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5502:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5522:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5591:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5598:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5675:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5716:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5725:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5729:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5739:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5750:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5762:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5767:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5777:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5782:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5813:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5835:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5838:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5845:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5865:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:5907:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6000:8: warning: automatically included section variable(s) unused in theorem `_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.FermiFockSpace.ι_mul_mem_exteriorPower`:
+  [CompleteSpace h]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace h] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6046:8: warning: automatically included section variable(s) unused in theorem `_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.FermiFockSpace.contractLeft_mem_exteriorPower`:
+  [CompleteSpace h]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace h] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6068:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6074:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6082:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6092:8: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6128:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6189:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6286:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6293:8: warning: automatically included section variable(s) unused in theorem `_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.FermiFockSpace.contractLeft_ιMulti_eq_alt_sum`:
+  [CompleteSpace h]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace h] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6311:15: warning: This simp argument is unused:
+  Fin.sum_univ_zero
+
+Hint: Omit it from the simp argument list.
+  simp only [Fin.val_zero, pow_zero, one_smul, Finset.sum_empty, Finset.univ_eq_empty, add_zero,̵
+  ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵ ̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵z̵e̵r̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6376:29: warning: This simp argument is unused:
+  Fin.succ_succAbove_zero
+
+Hint: Omit it from the simp argument list.
+  simp [Fin.cons_zero,̵ ̵F̵i̵n̵.̵s̵u̵c̵c̵_̵s̵u̵c̵c̵A̵b̵o̵v̵e̵_̵z̵e̵r̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6308:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6324:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6340:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6341:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6359:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6393:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6399:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6412:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6445:8: warning: automatically included section variable(s) unused in theorem `_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.FermiFockSpace.fermionGramDet_cons_laplace`:
+  [CompleteSpace h]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace h] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6458:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6459:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6513:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6495:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6503:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6544:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6547:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6569:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6575:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6584:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6615:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6622:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6641:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:6813:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:7012:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:7195:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:7208:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:7387:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:7398:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:7423:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:7396:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:7463:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:7554:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:7557:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:7621:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:7766:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:7771:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:7777:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:7837:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:7846:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+'PhysProof.FermiFockSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FermiFockSpace.car' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FermiFockSpace.pauli_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FermiFockSpace.creation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FermiFockSpace.annihilation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FermiFockSpace.vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FermionNParticleSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BoseFockSpace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BoseFockSpace.ccr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BoseFockSpace.creation_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BoseFockSpace.annihilationComponent_adjoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BoseFockSpace.vacuum_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BoseFockSpace.DomainEscaper.exists_creation_domain_escaper' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.BoseFockSpace.DomainEscaper.segalFn_not_additive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.permSum_cons_laplace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.bosonGramPerm_cons_laplace' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.fermionDualMapExt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.fermionDualMapExt_ιMulti' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.fermionDualMapExt_add' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.fermionDualMapExt_smul' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.fermionExteriorInner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'_private.META.«s919-scope».landing.fock.FockSpacePatched.0.PhysProof.fermionSectorCore' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+SCAN local constants: 601; carrying a non-kernel axiom: 0; carriers per axiom: []
+META/s919-scope/landing/fock/FockSpacePatched.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:102:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:103:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:152:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:154:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/fock/FockSpacePatched.lean:155:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+EXIT 0

@@ -508,7 +508,17 @@ def timeTranslateTestFn (t : ℝ) (f : EuclideanSpace ℝ (Fin 4) → ℝ) :
     EuclideanSpace ℝ (Fin 4) → ℝ :=
   fun x => f (euclideanTimeTranslation (-t) x)
 
-/-- **Axiomatic MARKER for the OS Hamiltonian** (generator of Euclidean
+/-- **DEGENERATE STATEMENT (s919).** The type is the bare endofunction
+    `OSHilbertSpace rp → OSHilbertSpace rp`, inhabited by `fun _ => id`: it carries no
+    linearity, positivity, self-adjointness or generator property, and no other axiom
+    constrains it. Kernel-checked witness: `osHamiltonian_model` in
+    `META/s919-scope/axiom-sweep/qft-axioms/OSHamiltonianDegenerate.lean` (recheck
+    `META/s919-scope/axiom-sweep/qft-axioms-verify/OSHamiltonianDegenerateRecopy.lean`).
+    Kept as an axiom deliberately (owner decision, s919) as the `#print axioms` marker
+    described below, pending a restatement as the Hille-Yosida generator with those
+    properties. Its stratification level 3 reflects the intended theorem, not this type.
+
+    **Axiomatic MARKER for the OS Hamiltonian** (generator of Euclidean
     time translations) — see the honesty note below for what the type
     does and does not carry.
 

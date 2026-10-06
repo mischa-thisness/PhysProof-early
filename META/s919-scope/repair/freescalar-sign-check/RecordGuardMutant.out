@@ -1,0 +1,54 @@
+pre_s919_free_scalar_axioms_inconsistent : ∀ (m : ℝ) (hm : 0 < m)
+  (U : PoincareCover → ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm)
+  (P : Fin 4 → UnboundedOperator (ScalarFockSpace m hm)) (hsa : ∀ (μ : Fin 4), (P μ).IsSelfAdjoint)
+  (JS : JointSpectralMeasureB P hsa),
+  (∀ (g : PoincareCover),
+      (U g) (BoseFockSpace.vacuum (OneParticleSpace m hm)) = BoseFockSpace.vacuum (OneParticleSpace m hm)) →
+    (∀ (g : PoincareCover) (_α : Unit) (f : SchwartzSpace4),
+        ∀ x ∈ scalarFPDomain m hm,
+          (U g) (fwdSegalFieldFn m hm f x) = ∑ _β, 1 • fwdSegalFieldFn m hm (poincareActTestFn g f) ((U g) x)) →
+      (∀ (μ : Fin 4),
+          ∃ G,
+            (∀ (t : ℝ), (G.U t).toClm = U (Pi.single μ t, 1)) ∧
+              G.generator.IsExtensionOf (P μ) ∧ (P μ).IsExtensionOf G.generator) →
+        (∀ (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S),
+            S ⊆ forwardLightConeᶜ → JS.pvm.proj S hS = OrthogonalProjection.zero) →
+          False
+repaired_oneParticle_energy_ge : ∀ (m : ℝ) (hm : 0 < m)
+  (U : PoincareCover → ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm)
+  (P : Fin 4 → UnboundedOperator (ScalarFockSpace m hm)),
+  (∀ (g : PoincareCover),
+      (U g) (BoseFockSpace.vacuum (OneParticleSpace m hm)) = BoseFockSpace.vacuum (OneParticleSpace m hm)) →
+    (∀ (g : PoincareCover) (_α : Unit) (f : SchwartzSpace4),
+        ∀ x ∈ scalarFPDomain m hm,
+          (U g) (segalFieldFn m hm f x) = ∑ _β, 1 • segalFieldFn m hm (poincareActTestFn g f) ((U g) x)) →
+      (∃ G,
+          (∀ (t : ℝ), (G.U t).toClm = U (Pi.single 0 t, 1)) ∧
+            G.generator.IsExtensionOf (P 0) ∧ (P 0).IsExtensionOf G.generator) →
+        ∀ (f : SchwartzSpace4),
+          ∃ (hψ : oneP (massShellRestriction m hm f) ∈ (P 0).domain),
+            2 * Real.pi * m * ‖massShellRestriction m hm f‖ ^ 2 ≤
+              (inner ℂ ((P 0).toFun ⟨oneP (massShellRestriction m hm f), hψ⟩) (oneP (massShellRestriction m hm f))).re
+'PhysProof.FreeScalarSignDefect.pre_s919_free_scalar_axioms_inconsistent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.massShellRestrictionFn_not_forwardPhase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarSignDefect.repaired_oneParticle_energy_ge' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.repaired_oneParticle_energy_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.stone_oneParticle' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.L2_quot_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.fwdShellFn_timeShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+/home/mischa/projects/PhysProof/META/s919-scope/repair/freescalar-sign-check/RecordGuardMutant.lean:1043:0: error: assert_pure_kernel failed: 'PhysProof.FreeScalarSignDefect.stone_oneParticle' depends on non-standard axiom(s) [_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace] (only propext, Classical.choice, Quot.sound are allowed).
+EXIT 1

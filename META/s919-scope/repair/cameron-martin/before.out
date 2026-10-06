@@ -1,0 +1,24 @@
+@cameron_martin_withDensity_axiom : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : CompleteSpace H] [inst_3 : MeasurableSpace H] [BorelSpace H] [MeasurableAdd H]
+  (μ : PhysProof.GaussianMeasure H) (k : H),
+  MeasureTheory.Measure.map (fun x => x + μ.covariance k) μ.measure =
+    μ.measure.withDensity (PhysProof.cameronMartinDensity μ k)
+@PhysProof.cameron_martin_withDensity : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : CompleteSpace H] [inst_3 : MeasurableSpace H] [BorelSpace H] [MeasurableAdd H]
+  (μ : PhysProof.GaussianMeasure H) (k : H),
+  MeasureTheory.Measure.map (fun x => x + μ.covariance k) μ.measure =
+    μ.measure.withDensity (PhysProof.cameronMartinDensity μ k)
+@PhysProof.cameron_martin : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : CompleteSpace H] [inst_3 : MeasurableSpace H] [BorelSpace H] [MeasurableAdd H]
+  (μ : PhysProof.GaussianMeasure H),
+  ∀ h ∈ PhysProof.CameronMartinSpace μ,
+    (MeasureTheory.Measure.map (fun x => x + h) μ.measure).AbsolutelyContinuous μ.measure
+'_private.PhysProof.Analysis.FunctionalIntegral.GaussianMeasure.0.PhysProof.cameron_martin_withDensity_axiom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ cameron_martin_withDensity_axiom]
+'PhysProof.cameron_martin_withDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ cameron_martin_withDensity_axiom]
+'PhysProof.cameron_martin' depends on axioms: [propext, Classical.choice, Quot.sound, cameron_martin_withDensity_axiom]

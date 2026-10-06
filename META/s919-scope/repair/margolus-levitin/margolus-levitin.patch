@@ -1,0 +1,210 @@
+--- a/PhysProof/Axioms/MathLibDebt.lean
++++ b/PhysProof/Axioms/MathLibDebt.lean
+@@ -1760,10 +1760,22 @@
+     not yet formalizable (`DIRECTIVES.md`: replace a `True` placeholder with an
+     opaque Prop plus a named axiom, so `#print axioms` surfaces the debt).
+ 
+-    **It is conservative.** An uninterpreted `ℝ → ℝ → Prop` adds no strength:
+-    any model can read it as `fun _ _ => True` or `fun _ _ => False`. It cannot
+-    introduce an inconsistency, which is precisely what the field it guards
+-    did. -/
++    **What it adds, alone and jointly (corrected s919).** On its own an
++    uninterpreted `ℝ → ℝ → Prop` adds no strength: every predicate is a model of
++    it. It does not stand alone, though. Jointly with
++    `margolus_levitin_action_lower_bound_axiom`, a reading is a model exactly
++    when it accepts no pair of positive reals with `E · τ < piHbarHalfJouleSeconds`.
++    So `fun _ _ => True` is NOT a joint model: it reinstates the pre-s801
++    bare-positivity statement, which `margolus_levitin_bare_positivity_yields_false`
++    refutes. (Until s919 this docstring said any model could read the predicate
++    as `True`; that holds for the predicate alone, not for the pair.) Joint
++    models exist — the threshold reading
++    `fun E τ => piHbarHalfJouleSeconds ≤ E * τ` and the `fun _ _ => False`
++    reading — so the pair introduces no inconsistency, which is precisely what
++    the unguarded field did. The intended reading (pairs that come from actual
++    orthogonalizing evolutions) can be a joint model only if the constant does
++    not exceed `π ℏ / 2`, because the bound is attained; that is why
++    `piHbarHalfJouleSeconds` is exactly `h / 4` since s919. -/
+ axiom ArisesFromOrthogonalizingEvolution : ℝ → ℝ → Prop
+ 
+ /-- **Orthogonalizing-evolution witness.** A pair `(E, τ)` capturing
+@@ -1828,13 +1840,32 @@
+       the ML axiom is false; see the structure docstring. -/
+   arises : ArisesFromOrthogonalizingEvolution meanEnergyJoules durationSeconds
+ 
+-/-- **π·ℏ/2 in joule-seconds (rational truncation).** The
+-    Margolus-Levitin minimum-action constant: `π · ℏ / 2 ≈
+-    1.6566 × 10⁻³⁴ J·s`, with `ℏ = 1.0545 × 10⁻³⁴ J·s` and
+-    `π/2 ≈ 1.5708`. Stored as a rational coefficient `16566/10000`
+-    times `10⁻³⁴` to permit `norm_num` reasoning. The constant is the
+-    threshold that no orthogonalizing evolution can cross from below. -/
+-noncomputable def piHbarHalfJouleSeconds : ℝ := (16566 / 10000) * (10 : ℝ) ^ (-34 : ℤ)
++/-- **π·ℏ/2 in joule-seconds — exactly `h / 4` (repaired s919).** The
++    Margolus-Levitin minimum-action constant. Since `ℏ = h / (2π)`,
++    `π · ℏ / 2 = h / 4` identically, and the 2019 SI redefinition fixes
++    `h = 6.62607015 × 10⁻³⁴ J·s` exactly, so
++    `π · ℏ / 2 = 1.6565175375 × 10⁻³⁴ J·s` with no rounding at all. Stored as
++    the rational coefficient `16565175375 / 10¹⁰` times `10⁻³⁴` to permit
++    `norm_num` reasoning. `piHbarHalfJouleSeconds_eq_planck_div_four` in
++    `Foundations/InformationThermodynamics/MargolusLevitin.lean` checks the
++    coefficient against `h / 4`. The constant is the threshold that no
++    orthogonalizing evolution can cross from below.
++
++    **⚠ REPAIRED s919: the constant used to be rounded UP.** Until session 919
++    this was `16566 / 10000 × 10⁻³⁴ = 1.6566 × 10⁻³⁴` J·s, documented as a
++    truncation from `ℏ = 1.0545 × 10⁻³⁴ J·s` and `π/2 ≈ 1.5708` (those inputs
++    give `1.6564…`, not `1.6566`). It exceeded the true floor `h / 4` by
++    `8.24625 × 10⁻³⁹` J·s. The bound is attained (the two-level gate of
++    Margolus–Levitin 1998 §3 has `⟨E⟩ · τ = π ℏ / 2` exactly), so under the
++    documented reading of `ArisesFromOrthogonalizingEvolution` the axiom below
++    was false at every saturating evolution; the s919 axiom sweep
++    kernel-checked that against the old value. It was not a Lean
++    inconsistency, since the predicate is opaque, but it was an axiom that
++    could never be retired once the predicate got its real definition.
++    `piHbarHalfJouleSeconds_le_planck_div_four` (same module) guards against
++    rounding it up again. -/
++noncomputable def piHbarHalfJouleSeconds : ℝ :=
++  (16565175375 / 10000000000) * (10 : ℝ) ^ (-34 : ℤ)
+ 
+ /-- **Margolus-Levitin orthogonalization-time bound (axiom form).**
+     For any unitary quantum evolution between a normalized state and
+@@ -1856,7 +1887,15 @@
+     operators on infinite-dimensional spaces); (ii) Cauchy-Schwarz
+     applied to `d/dt ⟨ψ(0)|ψ(t)⟩`; (iii) the trigonometric estimate
+     `|⟨ψ(0)|ψ(t)⟩| ≥ cos(πEt/(2ℏ))` valid up to `t = πℏ/(2E)`.
+-    Estimated 50–80 lines once the Mathlib infrastructure lands. -/
++    Estimated 50–80 lines once the Mathlib infrastructure lands.
++
++    **Tight, not over-rounded (s919).** `piHbarHalfJouleSeconds` is exactly
++    `h / 4 = π ℏ / 2`
++    (`InformationThermodynamics.piHbarHalfJouleSeconds_eq_planck_div_four`), so
++    the saturating two-level gate of Margolus–Levitin 1998 §3 meets this bound
++    with equality. While the constant was rounded up to `1.6566 × 10⁻³⁴` that
++    gate violated it. The statement text is unchanged; its threshold is now
++    lower by `8.24625 × 10⁻³⁹` J·s (relative `≈ 5 × 10⁻⁵`). -/
+ axiom margolus_levitin_action_lower_bound_axiom (e : OrthogonalizingEvolution) :
+     e.meanEnergyJoules * e.durationSeconds ≥ piHbarHalfJouleSeconds
+ 
+--- a/PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean
++++ b/PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean
+@@ -6,9 +6,9 @@
+ difficulty: easy
+ blocks: ultimate_laptop
+ blockedBy: mathlib_debt
+-desc: Foundations-level promotion of the Margolus-Levitin 1998 quantum-speed-limit theorem, previously anchored only as a dimensionless saturation coefficient (15708/10000 ≈ π/2) in `QuantumSpeedLimitTest.lean`. Defines an abstract `OrthogonalizingEvolution` carrier with mean-energy and orthogonalization-time fields, then discharges the structural inequality `E·τ ≥ π·ℏ/2` via the principled `margolus_levitin_action_lower_bound_axiom` declared in `MathLibDebt.lean`. Also proves two positivity sanities, a threshold-magnitude fact placing `π·ℏ/2` above 1e-34 J·s, and a rational-arithmetic check that the project's truncated π/2 and 2/π coefficients are reciprocal to 4 decimals. The axiom names a precise Mathlib gap (Stone's theorem + spectral functional calculus for unbounded self-adjoint Hamiltonians) with a 50-80 line estimated retirement once that infrastructure lands. Its one empirically load-bearing use is the abstract falsifier chain in `Validation/QuantumSpeedLimitDatumTest.lean`.
++desc: Foundations-level promotion of the Margolus-Levitin 1998 quantum-speed-limit theorem, previously anchored only as a dimensionless saturation coefficient (15708/10000 ≈ π/2) in `QuantumSpeedLimitTest.lean`. Defines an abstract `OrthogonalizingEvolution` carrier with mean-energy and orthogonalization-time fields, then discharges the structural inequality `E·τ ≥ π·ℏ/2` via the principled `margolus_levitin_action_lower_bound_axiom` declared in `MathLibDebt.lean`. Also proves two positivity sanities, a threshold-magnitude fact placing `π·ℏ/2` above 1e-34 J·s, a rational-arithmetic check that the project's truncated π/2 and 2/π coefficients are reciprocal to 4 decimals, and (since s919) that the constant is exactly h/4 = 1.6565175375e-34 J·s with a ≤ h/4 rounding guard — it had been rounded up to 1.6566e-34, above the attained ML floor. The axiom names a precise Mathlib gap (Stone's theorem + spectral functional calculus for unbounded self-adjoint Hamiltonians) with a 50-80 line estimated retirement once that infrastructure lands. Its one empirically load-bearing use is the abstract falsifier chain in `Validation/QuantumSpeedLimitDatumTest.lean`.
+ relevance: Lloyd's 2000 ultimate-laptop synthesis rides on the Margolus-Levitin theorem as one of three premises. The Validation file `QuantumSpeedLimitTest.lean` (s271) anchors the ML *coefficient* (`15708/10000` for the dimensionless `(E·τ)/ℏ` ratio) but does not state the *inequality* — that step requires a Hilbert-space-level statement bridging the abstract speed limit to the concrete numeric coefficient. This module is the bridge: it introduces an `OrthogonalizingEvolution` structure abstracting the necessary physical premise (some unitary evolution between orthogonal states) and proves the structural inequality `E·τ ≥ π·ℏ/2` by discharging against the named principled axiom in `MathLibDebt.lean`. The dimensionless rearrangement `(E·τ)/ℏ ≥ π/2` is stated in prose only — it is NOT a theorem in this module, and the Validation coefficient is related to it here only through the rational reciprocal check. Fills the previously-implicit Foundations gap that prevented `UltimateLaptop.lean` from quoting ML at the structural level. Strengthens the `_unconditional` companion convention (s247) by providing a clean axiom-discharge path with an explicit Mathlib referent.
+-diffRationale: One Foundations module importing `Axioms.MathLibDebt` and re-exporting the structural ML inequality + four derived theorems (threshold positivity, action-product positivity, action-product threshold, rational reciprocal check). All consume the named axiom; no new axioms introduced beyond the one declared in MathLibDebt.lean. Pairs with the s391 `UltimateLaptop.lean` synthesis module to close the structural-numeric-empirical loop on Lloyd 2000. Domain `information_theory`.
++diffRationale: One Foundations module importing `Axioms.MathLibDebt` and re-exporting the structural ML inequality + six derived theorems (threshold positivity, action-product positivity, action-product threshold, rational reciprocal check, and the s919 exact-h/4 equality with its ≤ h/4 rounding guard). All consume the named axiom; no new axioms introduced beyond the one declared in MathLibDebt.lean. Pairs with the s391 `UltimateLaptop.lean` synthesis module to close the structural-numeric-empirical loop on Lloyd 2000. Domain `information_theory`.
+ ref: Margolus-Levitin Physica D 120 (1998); Lloyd Nature 406 (2000); Reed-Simon VIII.8
+ url: https://arxiv.org/abs/quant-ph/9710043
+ links:
+@@ -204,15 +204,53 @@
+     quantum gate (Margolus-Levitin §3): a two-state Hamiltonian
+     `H = E_0 |E_0⟩⟨E_0| + E_1 |E_1⟩⟨E_1|` evolving the equal
+     superposition `|+⟩ → |−⟩` in time `τ = πℏ/(E_1 - E_0)` with
+-    mean energy `⟨E⟩ = (E_1 - E_0)/2`. -/
++    mean energy `⟨E⟩ = (E_1 - E_0)/2`. Since s919 the constant is
++    exactly `π·ℏ/2 = h/4` (`piHbarHalfJouleSeconds_eq_planck_div_four`),
++    so this gate meets the bound with equality; while the constant was
++    rounded up to `1.6566 × 10⁻³⁴` J·s the gate would have violated
++    it. -/
+ theorem margolus_levitin_action_lower_bound (e : OrthogonalizingEvolution) :
+     e.meanEnergyJoules * e.durationSeconds ≥ piHbarHalfJouleSeconds :=
+   margolus_levitin_action_lower_bound_axiom e
+ 
++/-! ## The constant is exactly `h / 4` (s919) -/
++
++/-- **The Margolus-Levitin constant is exactly `h / 4`** with the SI-exact Planck constant
++    `h = 662607015 / 10⁸ × 10⁻³⁴ J·s`. Since `ℏ = h / (2π)`, `π · ℏ / 2 = h / 4`
++    identically, so this pins `piHbarHalfJouleSeconds` to the Margolus-Levitin floor
++    itself, with no rounding in either direction.
++
++    **Why it lives here and not beside the constant.** Adding declarations to
++    `Axioms/MathLibDebt.lean` changes the order in which Lean v4.30.0-rc1 precomputes
++    exported axiom closures, and at the order produced by placing these two theorems
++    there, the exported entry of `OrthogonalizingEvolution` drops
++    `ArisesFromOrthogonalizingEvolution` (s919, measured). Downstream `#print axioms`
++    then under-reports, and the positive pin in
++    `Validation/QuantumSpeedLimitDatumTest.lean` fails. This module already carries the
++    other facts about the constant, so the guards sit here. -/
++theorem piHbarHalfJouleSeconds_eq_planck_div_four :
++    piHbarHalfJouleSeconds = (662607015 / 100000000) * (10 : ℝ) ^ (-34 : ℤ) / 4 := by
++  unfold piHbarHalfJouleSeconds
++  norm_num
++
++/-- **Rounding guard (s919): the constant does not exceed `π ℏ / 2 = h / 4`.**
++    This is the load-bearing direction. The Margolus-Levitin bound is attained (the
++    two-level gate above), so a constant above `h / 4` makes
++    `margolus_levitin_action_lower_bound_axiom` false at every saturating evolution,
++    while a constant at or below it keeps the axiom a faithful (or weaker)
++    transcription. Until s919 the constant was `1.6566 × 10⁻³⁴` J·s, above `h / 4`,
++    and this theorem would have been false. It is proved directly by `norm_num`,
++    independently of the equality above, so rounding the coefficient up again breaks
++    it even if the equality is edited too. -/
++theorem piHbarHalfJouleSeconds_le_planck_div_four :
++    piHbarHalfJouleSeconds ≤ (662607015 / 100000000) * (10 : ℝ) ^ (-34 : ℤ) / 4 := by
++  unfold piHbarHalfJouleSeconds
++  norm_num
++
+ /-! ## Positivity -/
+ 
+ /-- **The Margolus-Levitin lower bound is strictly positive.** Since
+-    `π · ℏ / 2 ≈ 1.6566 × 10⁻³⁴ J·s > 0`, the action-product threshold
++    `π · ℏ / 2 = h / 4 = 1.6565175375 × 10⁻³⁴ J·s > 0`, the action-product threshold
+     is non-degenerate. -/
+ theorem piHbarHalfJouleSeconds_pos :
+     (0 : ℝ) < piHbarHalfJouleSeconds := by
+@@ -243,14 +281,14 @@
+ 
+     A magnitude sanity check on the constant, and nothing more: it
+     proves `piHbarHalfJouleSeconds > 1 × 10⁻³⁴`, which holds because
+-    the coefficient `16566/10000` exceeds `1`.
++    the coefficient `16565175375/10¹⁰` exceeds `1`.
+ 
+     **What this theorem is not.** It does *not* state the dimensionless
+     form `(E·τ)/ℏ ≥ π/2`; dividing the structural inequality by `ℏ`
+     would need an `ℏ` constant this module does not carry, and no
+     theorem here performs that division. The arithmetic behind the
+-    prose relation is real — `piHbarHalfJouleSeconds ≈ 1.6566 × 10⁻³⁴`
+-    J·s over `ℏ ≈ 1.0545 × 10⁻³⁴` J·s is `≈ 1.5708 ≈ π/2`, matching
++    prose relation is real — `piHbarHalfJouleSeconds = 1.6565175375 × 10⁻³⁴`
++    J·s over `ℏ ≈ 1.054571817 × 10⁻³⁴` J·s is `≈ 1.5707963 ≈ π/2`, matching
+     the `15708/10000` coefficient in
+     `Validation.QuantumSpeedLimitTest` — but it is stated, not proved.
+     (Session 889 corrected three prose sites in this file that had
+@@ -261,7 +299,7 @@
+   unfold piHbarHalfJouleSeconds
+   have h10 : (0 : ℝ) < (10 : ℝ) ^ (-34 : ℤ) :=
+     zpow_pos (by norm_num) _
+-  have hcoeff : (1 : ℝ) < 16566 / 10000 := by norm_num
++  have hcoeff : (1 : ℝ) < 16565175375 / 10000000000 := by norm_num
+   have := mul_lt_mul_of_pos_right hcoeff h10
+   simpa [one_mul] using this
+ 
+@@ -289,6 +327,8 @@
+ #check OrthogonalizingEvolution
+ #check piHbarHalfJouleSeconds
+ #check margolus_levitin_action_lower_bound
++#check piHbarHalfJouleSeconds_eq_planck_div_four
++#check piHbarHalfJouleSeconds_le_planck_div_four
+ #check piHbarHalfJouleSeconds_pos
+ #check orthogonalizingEvolution_action_pos
+ #check orthogonalizingEvolution_action_pos_threshold
+--- a/PhysProof/Validation/QuantumSpeedLimitDatumTest.lean
++++ b/PhysProof/Validation/QuantumSpeedLimitDatumTest.lean
+@@ -81,8 +81,13 @@
+ uncertainty, taken in the ML-limited regime — a saturating point would satisfy the positive
+ lock trivially. Ness et al. 2021 (Sci. Adv. 7, eabj9119) observe the MT/ML crossover but
+ publish no such scalar; Bason et al. 2012 was not obtained. Note also that
+-`piHbarHalfJouleSeconds` is a 5-digit truncation of `π ℏ / 2`, so a datum within
+-`10⁻⁵` relative of the floor could not be adjudicated by this chain as written.
++`piHbarHalfJouleSeconds` is exactly `π ℏ / 2 = h / 4` with the SI-exact `h`
++(`piHbarHalfJouleSeconds_eq_planck_div_four`, s919), so the chain's floor carries no
++rounding: a datum is adjudicated against the Margolus-Levitin floor itself, and a
++saturating datum sits exactly on it. Until s919 this note called the constant a 5-digit
++truncation; it was in fact `1.6566 × 10⁻³⁴` J·s, rounded UP about `5 × 10⁻⁵` relative
++above `h / 4`, so a narrow datum at true saturation would have satisfied the hypothesis of
++`ml_falsified_by_sub_threshold_datum` and wrongly refuted the realization premise.
+ 
+ ## Theorems
+ - `ml_axiom_predicts_action_datum_in_Ici` : the positive direction, under the realization

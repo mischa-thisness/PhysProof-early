@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus 5.5 (owner decision by Mischa, asked in-session)",
+  "session_id": "919",
+  "investigation_id": "s919-axiom-soundness-sweep",
+  "decision_id": "s919-small-statement-repairs",
+  "text": "Owner answer (s919), all four approved: (1) build the lattice transfer-matrix measures from haarMeasure top and prove transferMatrix_contraction_axiom; (2) add [SecondCountableTopology H] to cameron_martin_withDensity_axiom and its two theorems; (3) truncate piHbarHalfJouleSeconds down to at most h/4; (4) restate berry_keating_operator_existence_axiom as Mathlib's RiemannHypothesis and re-prove berryKeatingConjecture_unconditional from the diagonal witness.",
+  "status": "answered",
+  "falsifier": "A Validation bound widened by the constant change, or an importer broken by the added instance.",
+  "evidence": [
+    {
+      "label": "s919 axiom soundness sweep digest",
+      "path": "META/s919-scope/axiom-sweep/DIGEST.md"
+    }
+  ],
+  "id": "6ef78a72-ce6a-4728-9b75-5d33db8c5907",
+  "recorded_at": "2026-10-06T22:51:52.414427Z"
+}

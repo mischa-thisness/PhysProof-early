@@ -5,8 +5,8 @@ phase: 7
 difficulty: hard
 blocks:
 blockedBy: neural_approx, neural_verification
-desc: Unconditional construction of a ReLU MLP approximating the spectral gap on bounded Hermitian matrices — composes the multivariate UAT with Weyl's eigenvalue perturbation theorem (Mathlib-debt axiom)
-relevance: Closes `neural_extends_bf_gap_detection_unconditional` by composing (a) the session-250 multivariate UAT for ReLU MLPs on compact domains of ℝⁿ with (b) a new principled Mathlib-debt axiom `hermitian_eigenvalues₀_continuous` (Weyl 1912 / Bhatia Thm VI.2.1). The target function is the symmetrization `v ↦ spectralGapMatrix ((unflatten v + unflatten v ᵀ) / 2)`, continuous on the compact cube `[-R, R]^(n*n)` and equal to `spectralGapMatrix H` on the Hermitian submanifold.
+desc: Unconditional construction of a ReLU MLP approximating the spectral gap on bounded Hermitian matrices — composes the multivariate UAT with Weyl's eigenvalue perturbation theorem (an axiom until s919, now proved in this file)
+relevance: Closes `neural_extends_bf_gap_detection_unconditional` by composing (a) the session-250 multivariate UAT for ReLU MLPs on compact domains of ℝⁿ with (b) `hermitian_eigenvalues₀_continuous` (Weyl 1912 / Bhatia Thm VI.2.1), a Mathlib-debt axiom from s250 to s918 and since s919 a theorem proved in this file by Weyl's perturbation inequality (inertia argument). The target function is the symmetrization `v ↦ spectralGapMatrix ((unflatten v + unflatten v ᵀ) / 2)`, continuous on the compact cube `[-R, R]^(n*n)` and equal to `spectralGapMatrix H` on the Hermitian submanifold.
 ref: Weyl (1912); Bhatia, Matrix Analysis, Thm VI.2.1; Cybenko (1989)
 url: https://en.wikipedia.org/wiki/Weyl%27s_inequality
 links:
@@ -33,8 +33,8 @@ with entries bounded by `R`.
 
 2. **Target function**: `f : (Fin (n*n) → ℝ) → Fin 1 → ℝ`,
    `f v 0 := spectralGapMatrix (symmetrizeEntries (unflatten v)) <proof it's Hermitian>`.
-   By Weyl's perturbation theorem (Mathlib-debt axiom
-   `hermitian_eigenvalues₀_continuous`), `spectralGapMatrix` is
+   By Weyl's perturbation theorem (`hermitian_eigenvalues₀_continuous`,
+   proved in this file; an axiom until session 919), `spectralGapMatrix` is
    continuous on the Hermitian subtype; pulled back through continuous
    symmetrization, it is continuous in `v`.
 
@@ -53,7 +53,7 @@ with entries bounded by `R`.
 -/
 
 /- NARRATIVE
-This module proves, unconditionally, that a ReLU neural network can approximate the spectral gap of any bounded Hermitian matrix to within ε — the capstone neural_extends_bf_gap_detection_unconditional — turning a hand-built Brainfuck gap detector into a learned, certified one and bridging "It from Bit" computation to spectral physics. The strategy extends the spectral gap from the Hermitian submanifold to all of ℝ^(n×n) by entry-wise symmetrization (symmetrizeMatrix, shown Hermitian, identity-on-Hermitian, and continuous), applies the multivariate Universal Approximation Theorem (Cybenko 1989) on the compact cube boundedCube via universal_approximation_certified_unconditional, then transfers the error bound back through gapExtended_of_isHermitian. Continuity of the gap rests on eigenvalue continuity (Weyl 1912 / Bhatia Thm VI.2.1). Crucially, sessions 344–347 retired SLICES of the supporting axiom by genuine proof: hermitian_smallest_eigenvalue_continuous and hermitian_largest_eigenvalue_continuous via Courant–Fischer Rayleigh iInf/iSup, hermitian_eigenvalues₀_continuous_n3_middle via trace decomposition, and hermitian_eigenvalues₀_continuous_n4_k1/k2 via Newton–Girard/Vieta plus the quadratic formula, yielding spectralGapMatrix_continuous_for_n_le_4. Formalization status: the file is sorry-free — zero real sorry proof-terms (every "sorry" token sits in a docstring or an assert_no_sorry regression guard). It carries exactly one local axiom, hermitian_eigenvalues₀_continuous, which is now structurally redundant for n ≤ 4 (those branches are pure-kernel) and live only in the n ≥ 5 fallback inside spectralGapMatrix_continuous_unconditional.
+This module proves, unconditionally, that a ReLU neural network can approximate the spectral gap of any bounded Hermitian matrix to within ε — the capstone neural_extends_bf_gap_detection_unconditional — turning a hand-built Brainfuck gap detector into a learned, certified one and bridging "It from Bit" computation to spectral physics. The strategy extends the spectral gap from the Hermitian submanifold to all of ℝ^(n×n) by entry-wise symmetrization (symmetrizeMatrix, shown Hermitian, identity-on-Hermitian, and continuous), applies the multivariate Universal Approximation Theorem (Cybenko 1989) on the compact cube boundedCube via universal_approximation_certified_unconditional, then transfers the error bound back through gapExtended_of_isHermitian. Continuity of the gap rests on eigenvalue continuity (Weyl 1912 / Bhatia Thm VI.2.1). Crucially, sessions 344–347 retired SLICES of the supporting axiom by genuine proof: hermitian_smallest_eigenvalue_continuous and hermitian_largest_eigenvalue_continuous via Courant–Fischer Rayleigh iInf/iSup, hermitian_eigenvalues₀_continuous_n3_middle via trace decomposition, and hermitian_eigenvalues₀_continuous_n4_k1/k2 via Newton–Girard/Vieta plus the quadratic formula, yielding spectralGapMatrix_continuous_for_n_le_4. Formalization status: the file is sorry-free — zero real sorry proof-terms (every "sorry" token sits in a docstring or an assert_no_sorry regression guard). It carries no local axiom: hermitian_eigenvalues₀_continuous, the file's Mathlib-debt axiom from session 250, was proved in session 919 for every n by Weyl's perturbation inequality (an inertia, dimension-count argument over ℝ), so the n ≥ 5 branch of spectralGapMatrix_continuous_unconditional is pure-kernel too; the n ≤ 4 slice proofs remain as the elementary route. The multivariate UAT it composes with rested on multivariate_continuous_to_shallow_relu_uat_axiom (NeuralApproximation.lean) until session 919 proved that too. Each of the two landings measured the capstone neural_extends_bf_gap_detection_unconditional with only the other axiom left, so with both retired its closure is derived to be the kernel three; the assert_pure_kernel pin in PhysProof.lean checks that when the root module builds.
 -/
 
 /- PLAIN
@@ -96,12 +96,13 @@ PAPER: Cybenko 1989
 
 import PhysProof.Foundations.ComputableAnalysis.NeuralApproximation
 import Mathlib.Util.AssertNoSorry
+import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
 
 namespace PhysProof
 
-/-! ## Mathlib-debt axiom: Weyl's eigenvalue continuity
+/-! ## Weyl's eigenvalue continuity (an axiom until session 919)
 
 The eigenvalues of a Hermitian matrix depend continuously on the matrix
 entries. Formally: for each `k`, the map
@@ -109,85 +110,381 @@ entries. Formally: for each `k`, the map
   p ↦ p.2.eigenvalues₀ k`
 is continuous.
 
-This is a specialization of Weyl's perturbation theorem: for Hermitian
-matrices `A`, `B`, `|λᵢ(A) - λᵢ(B)| ≤ ‖A - B‖` in the ordered
-eigenvalue indexing. A full formal proof would require:
+From session 250 to session 918 `hermitian_eigenvalues₀_continuous` was a
+Mathlib-debt axiom. Sessions 344–346 proved slices of it below (the endpoints
+`k = ⟨0⟩` and `k = ⟨n - 1⟩` through Rayleigh `iSup`/`iInf`, the middle indices
+for `n = 3, 4` through trace and Newton–Girard identities), but no route for
+general `n` was in hand. Session 919 proves it for every `n` and `k`, under the
+same name and with the same statement, through **Weyl's perturbation
+inequality** (Weyl 1912; Bhatia Thm VI.2.1)
 
-* Mathlib's spectral theorem for Hermitian matrices (present),
-* Weyl's min-max / Courant-Fischer characterization (partial),
-* Stability of `Tuple.sort` under small perturbations.
+  `|λₖ(B) − λₖ(A)| ≤ ‖toEuclideanCLM (B − A)‖`   (`WeylPerturbation.weyl`),
 
-Mathlib v4.30 has `IsHermitian.eigenvalues₀` but no continuity lemma.
-This axiom fills the gap.
+proved by the inertia (dimension-count) argument over `ℝ`:
 
-**Mathematical content.** For real symmetric (Hermitian) matrices
-`A`, `B` of size `n`:
-  `|eigenvalues₀_k(A) - eigenvalues₀_k(B)| ≤ ‖A - B‖_op`.
-Hence `eigenvalues₀_k` is Lipschitz-continuous as a function of the
-matrix entries (via equivalence of norms on finite-dimensional spaces),
-which implies continuity.
+* the span of the eigenvectors of `A` with eigenvalue `< t` has dimension
+  `#{i | λᵢ(A) < t}`, and on it `⟪x, A x⟫ < t ‖x‖²`
+  (`exists_isNeg_finrank_eq_count`);
+* every such `t`-negative subspace has dimension at most `#{i | λᵢ(A) < t}`,
+  because it meets the span of the eigenvectors with eigenvalue `≥ t` only in
+  `0` (`finrank_le_count_of_isNeg`);
+* if `⟪x, B x⟫ ≤ ⟪x, A x⟫ + δ ‖x‖²` for all `x`, a `t`-negative subspace for `A`
+  is `(t + δ)`-negative for `B`, so `#{λᵢ(A) < t} ≤ #{λᵢ(B) < t + δ}`
+  (`count_le_count`); transported to the antitone indexing of `eigenvalues₀`
+  (`count_eq_count₀`, `antitone_lt_iff`) this is `eigenvalues₀_le`, and the two
+  directions together are `weyl`.
 
-**Why this is principled.** Weyl's inequality is a fundamental
-theorem of perturbation theory, universally cited (Bhatia Thm VI.2.1;
-Kato Ch. II §5; Horn-Johnson Thm 4.3.1). Its Lean formalization is
-~500-1000 lines, not yet in Mathlib.
+The right side of `weyl` is continuous in `B` and vanishes at `B = A`, which
+gives continuity on the Hermitian subtype with its subspace topology. The count
+form never compares two eigenvalues, so the route needs neither continuity of
+sorted polynomial roots nor stability of `Tuple.sort` nor an intermediate-`k`
+Courant–Fischer formula.
 
-**Retirement path (named referent).** Add to Mathlib one of:
-  * `Matrix.IsHermitian.eigenvalues₀_continuous` — direct continuity
-    of `eigenvalues₀` as a map from the Hermitian-matrix subspace
-    (i.e. `{H // H.IsHermitian}` with the subspace topology induced
-    from `Matrix n n ℝ`) into `Fin (Fintype.card n) → ℝ`. The standard
-    proof goes via Weyl's perturbation inequality
-    `|λₖ(A) - λₖ(B)| ≤ ‖A - B‖_op` (Bhatia Thm VI.2.1), which itself
-    follows from the Courant-Fischer min-max characterization
-    `λₖ(A) = max_{V ⊆ ℝⁿ, dim V = k} min_{x ∈ V, ‖x‖=1} ⟨x, Ax⟩`
-    plus continuity of the inner product.
-  * `Polynomial.real_roots_continuous_of_sorted` — the k-th sorted
-    real root of a real polynomial of degree n with continuously
-    varying coefficients is itself continuous in the coefficients.
-    Combined with `Matrix.IsHermitian.sort_roots_charpoly_eq_eigenvalues₀`
-    (already in Mathlib, `Mathlib/Analysis/Matrix/Spectrum.lean:174`),
-    this yields the eigenvalue continuity directly.
+The inertia lemmas are the real-scalar counterparts of those in
+`PhysProof/Analysis/Hermitian/CauchyInterlacing.lean`. That file states them
+over `ℂ`, for `Matrix (Fin m) (Fin m) ℂ`. Applying it to a real symmetric
+matrix would need a multiplicity-aware complexification bridge: equality of
+the eigenvalue multisets of `A.map ofReal` and of `A`. Mathlib has the
+ingredients (`Matrix.charpoly_map`, `Matrix.IsHermitian.charpoly_eq`), and
+`FiniteDimSpectral.lean` has a spectrum-set-level real/complex bridge for
+`RatHermitian` (`mem_spectrum_toComplexMatrix_iff`), but session 919 found no
+statement of the multiset bridge in either, so the real-scalar versions are
+proved here.
 
-**Why session-333 investigation could not retire this axiom.** Stream E
-(session 331) flagged `Mathlib.Analysis.Matrix.HermitianFunctionalCalculus.lean`
-(Bannon/Loreaux 2024) as a "stepping stone." Session 333 confirmed:
-* The CFC infrastructure (`continuous_cfcHomSuperset_left`,
-  `continuousOn_cfc`) supplies continuity of `A ↦ cfc f A` for *fixed
-  continuous* `f` — NOT continuity of `A ↦ k-th eigenvalue of A`.
-* Eigenvalue extraction from a Hermitian matrix as a function of the
-  matrix entries cannot be expressed as `cfc f` for any single
-  continuous `f` (because a `f` returning the k-th eigenvalue would
-  need to know the spectral ordering of `A`, which is the very thing
-  we're trying to compute).
-* `Mathlib.Topology.Instances.Matrix` provides `Continuous.matrix_det`
-  (continuity of `det` in matrix entries), so `det(A - λI)` is
-  continuous in `(A, λ)`. Combining with
-  `Mathlib.Analysis.Matrix.Spectrum.lean:roots_charpoly_eq_eigenvalues₀`
-  (eigenvalues are charpoly roots) reduces the problem to
-  *continuity of sorted real polynomial roots in the coefficients*,
-  which is a textbook fact (Horn-Johnson App. D) but absent from
-  Mathlib.
-* The consumer `spectralGapMatrix_continuous` only uses indices
-  `k = ⟨n-2, _⟩` and `k = ⟨n-1, _⟩` (the smallest two eigenvalues
-  in antitone-sorted order), but no weakening to "continuity of the
-  smallest two eigenvalues only" is achievable in Mathlib v4.30.0-rc1
-  short of the full perturbation theorem — `iInf` of Rayleigh
-  quotients gives the smallest eigenvalue continuously, but the
-  second-smallest requires min-max with subspace constraints,
-  not yet wired in Mathlib.
+Session 333's observation about Mathlib's Hermitian CFC still stands
+(`continuous_cfcHomSuperset_left` and `continuousOn_cfc` give continuity of
+`A ↦ cfc f A` for a fixed continuous `f`, not of `A ↦ λₖ(A)`). The route above
+does not use the CFC.
 
-**Consumer flow.** This axiom feeds `spectralGapMatrix_continuous`
-(in `Targets/NeuralVerification.lean`), which discharges the
-hypothesis `h_eig_cont` parameterizing that conditional theorem. The
-gap continuity then powers `gapExtended : Fin (n*n) → ℝ`'s continuity
-on the compact cube `[-R, R]^(n*n)`, which the multivariate UAT
-(`multivariate_UAT_relu_mlp_certified`, also Mathlib-debt) consumes
-to produce a uniform ε-approximating ReLU MLP. -/
-axiom hermitian_eigenvalues₀_continuous (n : ℕ)
+**Consumers.** `spectralGapMatrix_continuous` (in
+`Targets/NeuralVerification.lean`) takes eigenvalue continuity as a hypothesis.
+`continuous_gapExtendedScalar`, `continuous_gapExtended` and the `n ≥ 5` branch
+of `spectralGapMatrix_continuous_unconditional` discharge it with this theorem.
+The gap continuity then feeds the multivariate UAT on the compact cube
+`[-R, R]^(n*n)` in `neural_extends_bf_gap_detection_unconditional`. -/
+
+namespace WeylPerturbation
+
+open Matrix Finset
+
+variable {n : ℕ}
+
+/-- The quadratic form `⟪x, A x⟫` of a real square matrix on Euclidean space. -/
+noncomputable def qf (A : Matrix (Fin n) (Fin n) ℝ) (x : EuclideanSpace ℝ (Fin n)) : ℝ :=
+  inner ℝ x (Matrix.toEuclideanLin A x)
+
+/-- `toEuclideanLin A` maps each eigenvector to its eigenvalue multiple. -/
+theorem toEuclideanLin_eigenvectorBasis {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian)
+    (i : Fin n) :
+    Matrix.toEuclideanLin A (hA.eigenvectorBasis i)
+      = hA.eigenvalues i • hA.eigenvectorBasis i := by
+  rw [Matrix.toLpLin_apply, hA.mulVec_eigenvectorBasis i]
+  apply WithLp.ofLp_injective
+  ext j
+  simp
+
+/-- The `i`-th eigen-coordinate of `A x` is `λᵢ` times the `i`-th eigen-coordinate
+    of `x`. -/
+theorem inner_eigenvectorBasis_toEuclideanLin {A : Matrix (Fin n) (Fin n) ℝ}
+    (hA : A.IsHermitian) (x : EuclideanSpace ℝ (Fin n)) (i : Fin n) :
+    inner ℝ (hA.eigenvectorBasis i) (Matrix.toEuclideanLin A x)
+      = hA.eigenvalues i * inner ℝ (hA.eigenvectorBasis i) x := by
+  have hsym : (Matrix.toEuclideanLin A).IsSymmetric :=
+    Matrix.isSymmetric_toEuclideanLin_iff.mpr hA
+  rw [← hsym (hA.eigenvectorBasis i) x, toEuclideanLin_eigenvectorBasis hA i,
+    real_inner_smul_left]
+
+/-- The quadratic form in eigen-coordinates: `⟪x, A x⟫ = ∑ᵢ λᵢ ⟪eᵢ, x⟫²`. -/
+theorem qf_eq_sum {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian)
+    (x : EuclideanSpace ℝ (Fin n)) :
+    qf A x = ∑ i, hA.eigenvalues i * (inner ℝ (hA.eigenvectorBasis i) x) ^ 2 := by
+  unfold qf
+  have h := hA.eigenvectorBasis.sum_inner_mul_inner x (Matrix.toEuclideanLin A x)
+  have h' : ∀ i, inner ℝ x (hA.eigenvectorBasis i)
+      * inner ℝ (hA.eigenvectorBasis i) (Matrix.toEuclideanLin A x)
+      = hA.eigenvalues i * (inner ℝ (hA.eigenvectorBasis i) x) ^ 2 := by
+    intro i
+    rw [inner_eigenvectorBasis_toEuclideanLin hA x i,
+      real_inner_comm (hA.eigenvectorBasis i) x]
+    ring
+  rw [← Finset.sum_congr rfl (fun i _ => h' i)]
+  exact h.symm
+
+/-- Parseval in eigen-coordinates: `‖x‖² = ∑ᵢ ⟪eᵢ, x⟫²`. -/
+theorem norm_sq_eq_sum {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian)
+    (x : EuclideanSpace ℝ (Fin n)) :
+    ‖x‖ ^ 2 = ∑ i, (inner ℝ (hA.eigenvectorBasis i) x) ^ 2 := by
+  have h := hA.eigenvectorBasis.sum_sq_norm_inner_right x
+  simp only [Real.norm_eq_abs, sq_abs] at h
+  exact h.symm
+
+/-- The span of the eigenvectors indexed by `s`. -/
+noncomputable def espan {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian)
+    (s : Finset (Fin n)) : Submodule ℝ (EuclideanSpace ℝ (Fin n)) :=
+  Submodule.span ℝ
+    ((fun i => (hA.eigenvectorBasis i : EuclideanSpace ℝ (Fin n))) '' (s : Set (Fin n)))
+
+/-- The span of `#s` orthonormal eigenvectors has dimension `#s`. -/
+theorem finrank_espan {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian)
+    (s : Finset (Fin n)) :
+    Module.finrank ℝ (espan hA s) = s.card := by
+  have hli : LinearIndependent ℝ
+      (fun i : ((s : Set (Fin n))) =>
+        (hA.eigenvectorBasis (i : Fin n) : EuclideanSpace ℝ (Fin n))) :=
+    (hA.eigenvectorBasis.orthonormal.comp (Subtype.val) Subtype.val_injective).linearIndependent
+  have hr : ((fun i => (hA.eigenvectorBasis i : EuclideanSpace ℝ (Fin n))) '' (s : Set (Fin n)))
+      = Set.range (fun i : ((s : Set (Fin n))) =>
+        (hA.eigenvectorBasis (i : Fin n) : EuclideanSpace ℝ (Fin n))) :=
+    Set.image_eq_range _ _
+  unfold espan
+  rw [hr, finrank_span_eq_card hli]
+  simp
+
+/-- A vector in the span of the eigenvectors indexed by `s` has zero coordinate
+    along every eigenvector outside `s`. -/
+theorem inner_eq_zero_of_mem_espan {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian)
+    {s : Finset (Fin n)} {j : Fin n} (hj : j ∉ s) {x : EuclideanSpace ℝ (Fin n)}
+    (hx : x ∈ espan hA s) :
+    inner ℝ (hA.eigenvectorBasis j) x = 0 := by
+  have hle : espan hA s
+      ≤ LinearMap.ker ((innerSL ℝ (hA.eigenvectorBasis j)) : _ →L[ℝ] ℝ).toLinearMap := by
+    unfold espan
+    rw [Submodule.span_le]
+    rintro y ⟨i, hi, rfl⟩
+    have hne : j ≠ i := by rintro rfl; exact hj (by simpa using hi)
+    simpa using hA.eigenvectorBasis.inner_eq_zero hne
+  simpa using hle hx
+
+/-- `qf_eq_sum`, restricted to the eigen-span of `s`. -/
+theorem qf_eq_sum_on {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian)
+    {s : Finset (Fin n)} {x : EuclideanSpace ℝ (Fin n)} (hx : x ∈ espan hA s) :
+    qf A x = ∑ i ∈ s, hA.eigenvalues i * (inner ℝ (hA.eigenvectorBasis i) x) ^ 2 := by
+  rw [qf_eq_sum hA x]
+  refine (Finset.sum_subset (Finset.subset_univ s) ?_).symm
+  intro j _ hj
+  rw [inner_eq_zero_of_mem_espan hA hj hx]
+  simp
+
+/-- `norm_sq_eq_sum`, restricted to the eigen-span of `s`. -/
+theorem norm_sq_eq_sum_on {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian)
+    {s : Finset (Fin n)} {x : EuclideanSpace ℝ (Fin n)} (hx : x ∈ espan hA s) :
+    ‖x‖ ^ 2 = ∑ i ∈ s, (inner ℝ (hA.eigenvectorBasis i) x) ^ 2 := by
+  rw [norm_sq_eq_sum hA x]
+  refine (Finset.sum_subset (Finset.subset_univ s) ?_).symm
+  intro j _ hj
+  rw [inner_eq_zero_of_mem_espan hA hj hx]
+  simp
+
+/-- `W` is `t`-negative for `A`: `⟪x, A x⟫ < t ‖x‖²` on `W \ {0}`. -/
+def IsNeg (A : Matrix (Fin n) (Fin n) ℝ) (t : ℝ)
+    (W : Submodule ℝ (EuclideanSpace ℝ (Fin n))) : Prop :=
+  ∀ x ∈ W, x ≠ 0 → qf A x < t * ‖x‖ ^ 2
+
+/-- Inertia, upper bound: a `t`-negative subspace has dimension at most the
+    number of eigenvalues below `t`. -/
+theorem finrank_le_count_of_isNeg {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian)
+    (t : ℝ) (W : Submodule ℝ (EuclideanSpace ℝ (Fin n))) (hW : IsNeg A t W) :
+    Module.finrank ℝ W ≤ (Finset.univ.filter (fun i => hA.eigenvalues i < t)).card := by
+  set sc : Finset (Fin n) := Finset.univ.filter (fun i => ¬ hA.eigenvalues i < t) with hsc
+  set P := espan hA sc with hP
+  have hinf : W ⊓ P = ⊥ := by
+    rw [Submodule.eq_bot_iff]
+    intro x hx
+    obtain ⟨hxW, hxP⟩ := Submodule.mem_inf.mp hx
+    by_contra hx0
+    have h1 : qf A x < t * ‖x‖ ^ 2 := hW x hxW hx0
+    have h2 := qf_eq_sum_on hA hxP
+    have h3 := norm_sq_eq_sum_on hA hxP
+    have h4 : t * ‖x‖ ^ 2 ≤ qf A x := by
+      rw [h2, h3, Finset.mul_sum]
+      refine Finset.sum_le_sum fun i hi => ?_
+      exact mul_le_mul_of_nonneg_right (not_lt.mp (Finset.mem_filter.mp hi).2) (by positivity)
+    exact absurd h1 (not_lt.mpr h4)
+  have hdim := Submodule.finrank_sup_add_finrank_inf_eq W P
+  have hPcard : Module.finrank ℝ P = sc.card := finrank_espan hA sc
+  rw [hinf, finrank_bot, hPcard, Nat.add_zero] at hdim
+  have hle : Module.finrank ℝ (W ⊔ P : Submodule ℝ (EuclideanSpace ℝ (Fin n))) ≤ n := by
+    have h := Submodule.finrank_le (W ⊔ P)
+    simpa using h
+  have hcard : (Finset.univ.filter (fun i => hA.eigenvalues i < t)).card + sc.card = n := by
+    have h := Finset.card_filter_add_card_filter_not
+      (s := (Finset.univ : Finset (Fin n))) (fun i => hA.eigenvalues i < t)
+    simpa [hsc] using h
+  omega
+
+/-- Inertia, attainment: the eigen-span of the eigenvalues below `t` is
+    `t`-negative and has exactly that dimension. -/
+theorem exists_isNeg_finrank_eq_count {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian)
+    (t : ℝ) :
+    ∃ W : Submodule ℝ (EuclideanSpace ℝ (Fin n)),
+      Module.finrank ℝ W = (Finset.univ.filter (fun i => hA.eigenvalues i < t)).card
+        ∧ IsNeg A t W := by
+  set s : Finset (Fin n) := Finset.univ.filter (fun i => hA.eigenvalues i < t) with hs
+  refine ⟨espan hA s, finrank_espan hA s, ?_⟩
+  intro x hx hx0
+  have h2 := qf_eq_sum_on hA hx
+  have h3 := norm_sq_eq_sum_on hA hx
+  have hxpos : (0 : ℝ) < ‖x‖ ^ 2 := pow_pos (norm_pos_iff.mpr hx0) 2
+  have hsumpos : (0 : ℝ) < ∑ i ∈ s, (inner ℝ (hA.eigenvectorBasis i) x) ^ 2 := h3 ▸ hxpos
+  obtain ⟨i₀, hi₀, hc₀⟩ :
+      ∃ i ∈ s, (0 : ℝ) < (inner ℝ (hA.eigenvectorBasis i) x) ^ 2 := by
+    by_contra hcon
+    have hz : ∑ i ∈ s, (inner ℝ (hA.eigenvectorBasis i) x) ^ 2 = 0 :=
+      Finset.sum_eq_zero fun i hi => by
+        by_contra hne
+        exact hcon ⟨i, hi, lt_of_le_of_ne (by positivity) (Ne.symm hne)⟩
+    exact absurd hz (ne_of_gt hsumpos)
+  rw [h2, h3, Finset.mul_sum]
+  refine Finset.sum_lt_sum (fun i hi => ?_) ⟨i₀, hi₀, ?_⟩
+  · exact mul_le_mul_of_nonneg_right (le_of_lt (Finset.mem_filter.mp hi).2) (by positivity)
+  · exact mul_lt_mul_of_pos_right (Finset.mem_filter.mp hi₀).2 hc₀
+
+/-- Weyl, count form: if `⟪x, B x⟫ ≤ ⟪x, A x⟫ + δ ‖x‖²` for all `x`, then
+    `#{λᵢ(A) < t} ≤ #{λᵢ(B) < t + δ}`. -/
+theorem count_le_count {A B : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian)
+    (hB : B.IsHermitian) (δ t : ℝ) (h : ∀ x, qf B x ≤ qf A x + δ * ‖x‖ ^ 2) :
+    (Finset.univ.filter (fun i => hA.eigenvalues i < t)).card
+      ≤ (Finset.univ.filter (fun i => hB.eigenvalues i < t + δ)).card := by
+  obtain ⟨W, hWdim, hWneg⟩ := exists_isNeg_finrank_eq_count hA t
+  rw [← hWdim]
+  apply finrank_le_count_of_isNeg hB (t + δ) W
+  intro x hx hx0
+  have h1 := hWneg x hx hx0
+  have h2 := h x
+  rw [add_mul]
+  linarith
+
+/-- Transport the count from `eigenvalues` (indexed by `Fin n`) to `eigenvalues₀`. -/
+theorem count_eq_count₀ {A : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian) (t : ℝ) :
+    (Finset.univ.filter (fun i : Fin n => hA.eigenvalues i < t)).card
+      = (Finset.univ.filter
+          (fun j : Fin (Fintype.card (Fin n)) => hA.eigenvalues₀ j < t)).card := by
+  refine Finset.card_equiv (Fintype.equivOfCardEq (Fintype.card_fin _)).symm ?_
+  intro i
+  simp [Matrix.IsHermitian.eigenvalues]
+
+/-- For an antitone sequence, `α k < t` iff at least `m - k` terms are below `t`. -/
+theorem antitone_lt_iff {m : ℕ} (α : Fin m → ℝ) (hα : Antitone α) (k : Fin m) (t : ℝ) :
+    α k < t ↔ m - k ≤ (Finset.univ.filter (fun i => α i < t)).card := by
+  constructor
+  · intro hk
+    have hsub : Finset.Ici k ⊆ Finset.univ.filter (fun i => α i < t) := by
+      intro i hi
+      simp only [Finset.mem_Ici] at hi
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+      exact lt_of_le_of_lt (hα hi) hk
+    have := Finset.card_le_card hsub
+    simpa using this
+  · intro hc
+    by_contra hk
+    push Not at hk
+    have hsub : Finset.univ.filter (fun i => α i < t) ⊆ Finset.Ioi k := by
+      intro i hi
+      simp only [Finset.mem_filter, Finset.mem_univ, true_and] at hi
+      simp only [Finset.mem_Ioi]
+      by_contra hik
+      push Not at hik
+      have := hα hik
+      linarith
+    have h1 := Finset.card_le_card hsub
+    simp only [Fin.card_Ioi] at h1
+    have hkm : (k : ℕ) < m := k.2
+    omega
+
+/-- One-sided Weyl for the sorted eigenvalues: under
+    `⟪x, B x⟫ ≤ ⟪x, A x⟫ + δ ‖x‖²`, `λₖ(B) ≤ λₖ(A) + δ`. -/
+theorem eigenvalues₀_le {A B : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian)
+    (hB : B.IsHermitian) (δ : ℝ) (h : ∀ x, qf B x ≤ qf A x + δ * ‖x‖ ^ 2)
+    (k : Fin (Fintype.card (Fin n))) :
+    hB.eigenvalues₀ k ≤ hA.eigenvalues₀ k + δ := by
+  by_contra hlt
+  push Not at hlt
+  set t := hB.eigenvalues₀ k - δ with ht
+  have hAk : hA.eigenvalues₀ k < t := by rw [ht]; linarith
+  have h1 := (antitone_lt_iff _ hA.eigenvalues₀_antitone k t).mp hAk
+  have h2 := count_le_count hA hB δ t h
+  rw [count_eq_count₀ hA, count_eq_count₀ hB] at h2
+  have h3 : Fintype.card (Fin n) - (k : ℕ) ≤ (Finset.univ.filter
+      (fun j : Fin (Fintype.card (Fin n)) => hB.eigenvalues₀ j < t + δ)).card := le_trans h1 h2
+  have h4 := (antitone_lt_iff _ hB.eigenvalues₀_antitone k (t + δ)).mpr h3
+  rw [ht] at h4
+  linarith
+
+/-- The perturbation size bounds the change of the quadratic form:
+    `⟪x, B x⟫ ≤ ⟪x, A x⟫ + ‖toEuclideanCLM (B - A)‖ ‖x‖²`. -/
+theorem qf_sub_le (A B : Matrix (Fin n) (Fin n) ℝ) (x : EuclideanSpace ℝ (Fin n)) :
+    qf B x ≤ qf A x + ‖Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (B - A)‖ * ‖x‖ ^ 2 := by
+  have hdiff : qf B x - qf A x
+      = inner ℝ x (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (B - A) x) := by
+    unfold qf
+    rw [map_sub, ContinuousLinearMap.sub_apply, inner_sub_right]
+    rfl
+  have h1 : inner ℝ x (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (B - A) x)
+      ≤ ‖x‖ * ‖Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (B - A) x‖ :=
+    real_inner_le_norm _ _
+  have h2 := (Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (B - A)).le_opNorm x
+  have h3 : ‖x‖ * ‖Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (B - A) x‖
+      ≤ ‖x‖ * (‖Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (B - A)‖ * ‖x‖) :=
+    mul_le_mul_of_nonneg_left h2 (norm_nonneg x)
+  nlinarith [hdiff, h1, h3]
+
+/-- **Weyl's perturbation inequality** for the sorted eigenvalues of real
+    symmetric matrices: `|λₖ(B) - λₖ(A)| ≤ ‖toEuclideanCLM (B - A)‖`
+    (Weyl 1912; Bhatia Thm VI.2.1). -/
+theorem weyl {A B : Matrix (Fin n) (Fin n) ℝ} (hA : A.IsHermitian) (hB : B.IsHermitian)
+    (k : Fin (Fintype.card (Fin n))) :
+    |hB.eigenvalues₀ k - hA.eigenvalues₀ k|
+      ≤ ‖Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (B - A)‖ := by
+  have hBA := eigenvalues₀_le hA hB _ (qf_sub_le A B) k
+  have hAB := eigenvalues₀_le hB hA _ (qf_sub_le B A) k
+  have hsym : ‖Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (A - B)‖
+      = ‖Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (B - A)‖ := by
+    rw [← neg_sub B A, map_neg, norm_neg]
+  rw [hsym] at hAB
+  rw [abs_le]
+  constructor <;> linarith
+
+/-- The matrix-to-operator map is continuous (it is linear on a
+    finite-dimensional space). -/
+theorem continuous_toEuclideanCLM :
+    Continuous (fun M : Matrix (Fin n) (Fin n) ℝ =>
+      Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) M) := by
+  let L : Matrix (Fin n) (Fin n) ℝ →ₗ[ℝ]
+      (EuclideanSpace ℝ (Fin n) →L[ℝ] EuclideanSpace ℝ (Fin n)) :=
+    { toFun := fun M => Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) M
+      map_add' := fun M N => map_add _ M N
+      map_smul' := fun c M => map_smul _ c M }
+  exact L.continuous_of_finiteDimensional
+
+end WeylPerturbation
+
+/-- **Weyl's eigenvalue continuity**: each sorted eigenvalue
+    `p ↦ p.2.eigenvalues₀ k` is continuous on the Hermitian subtype.
+
+    An axiom (Mathlib debt) from session 250 until session 919, now a theorem
+    with the same name and statement. Proof: `WeylPerturbation.weyl` bounds
+    `|λₖ(q) - λₖ(p)|` by `‖toEuclideanCLM (q - p)‖`, which is continuous in `q`
+    (`WeylPerturbation.continuous_toEuclideanCLM`) and vanishes at `q = p`. -/
+theorem hermitian_eigenvalues₀_continuous (n : ℕ)
     (k : Fin (Fintype.card (Fin n))) :
     Continuous (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian }) =>
-      p.2.eigenvalues₀ k)
+      p.2.eigenvalues₀ k) := by
+  rw [Metric.continuous_iff']
+  intro p ε hε
+  have hg : Continuous (fun q : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian } =>
+      ‖Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (q.1 - p.1)‖) :=
+    (WeylPerturbation.continuous_toEuclideanCLM.comp
+      (continuous_subtype_val.sub continuous_const)).norm
+  have hev : ∀ᶠ q in nhds p,
+      ‖Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (q.1 - p.1)‖ < ε := by
+    have ht := hg.tendsto p
+    have h0 : ‖Matrix.toEuclideanCLM (n := Fin n) (𝕜 := ℝ) (p.1 - p.1)‖ = 0 := by
+      rw [sub_self, map_zero, norm_zero]
+    rw [h0] at ht
+    exact ht.eventually (gt_mem_nhds hε)
+  filter_upwards [hev] with q hq
+  rw [Real.dist_eq]
+  exact lt_of_le_of_lt (WeylPerturbation.weyl p.2 q.2 k) hq
 
 /-! ## Bridge lemma: Rayleigh-quotient infimum on sphere = on nonzero vectors
 
@@ -388,8 +685,9 @@ smallest eigenvalue; Lemma B: Berge-style continuity of a parametric
 infimum on the unit sphere; Lemma C: bridge between the sphere and
 nonzero parameterizations of the Rayleigh-quotient infimum) yields
 unconditional continuity of the smallest eigenvalue of a Hermitian
-matrix in the matrix entries — a SLICE of the Mathlib-debt axiom
-`hermitian_eigenvalues₀_continuous` (specifically `k = ⟨n - 1, _⟩`).
+matrix in the matrix entries — a SLICE of
+`hermitian_eigenvalues₀_continuous` (specifically `k = ⟨n - 1, _⟩`), proved
+in session 344 while the general statement was still a Mathlib-debt axiom.
 
 The joint-continuity step (in `(p, x)`) avoids the `‖x‖²` denominator
 by working with the unnormalized form `re ⟪T_p x, x⟫`, which agrees
@@ -452,8 +750,9 @@ private lemma continuous_uncurry_unnormalized_rayleigh (n : ℕ) :
   exact (RCLike.continuous_re).comp h_inner
 
 /-- The smallest eigenvalue of a Hermitian matrix depends continuously
-    on the matrix entries. This proves a SLICE of the existing axiom
-    `hermitian_eigenvalues₀_continuous` — specifically the case
+    on the matrix entries. This proves a SLICE of
+    `hermitian_eigenvalues₀_continuous` (an axiom when this slice was proved
+    in session 344, a theorem since session 919) — specifically the case
     `k = ⟨n - 1, _⟩` (smallest in antitone-sorted order).
 
     Proof sketch (composition of the three sub-lemmas above):
@@ -674,8 +973,9 @@ lemma hermitian_eigenvalues₀_first_eq_iSup_rayleigh
     exact Nat.zero_le _
 
 /-- The largest eigenvalue of a Hermitian matrix depends continuously
-    on the matrix entries. This proves a SLICE of the existing axiom
-    `hermitian_eigenvalues₀_continuous` — specifically the case
+    on the matrix entries. This proves a SLICE of
+    `hermitian_eigenvalues₀_continuous` (an axiom when this slice was proved
+    in session 345, a theorem since session 919) — specifically the case
     `k = ⟨0, _⟩` (largest in antitone-sorted order).
 
     Mirror of `hermitian_smallest_eigenvalue_continuous`. Composes the
@@ -753,8 +1053,9 @@ with three continuous summands on the right-hand side: trace via
 sub-lemmas. Hence `eigenvalues₀ ⟨1⟩` is continuous as a function of
 the matrix entries on the Hermitian subtype, with `n = 3`.
 
-This is a SLICE of `hermitian_eigenvalues₀_continuous` retired by
-genuine proof: the **mid-index slice for `n = 3, k = 1`**. Combined
+This is a SLICE of `hermitian_eigenvalues₀_continuous` (then a
+Mathlib-debt axiom, a theorem since session 919) proved directly: the
+**mid-index slice for `n = 3, k = 1`**. Combined
 with the s344 (`k = ⟨n − 1⟩`, smallest) and s345
 (`k = ⟨0⟩`, largest) slices, this proves *full*
 eigenvalue continuity for `n = 3` Hermitian matrices, hence full
@@ -762,8 +1063,10 @@ spectral-gap continuity for `n = 3`.
 
 For `n ≥ 4` the trace decomposition only yields continuity of the
 SUM `eigenvalues₀ ⟨1⟩ + … + eigenvalues₀ ⟨n − 2⟩` (the middle band),
-not of the individual eigenvalues. Genuine continuity for individual
-mid-indices `1 ≤ k ≤ n − 2` with `n ≥ 4` remains Mathlib-blocked.
+not of the individual eigenvalues. Individual mid-indices
+`1 ≤ k ≤ n − 2` with `n ≥ 4` were open when this was written: `n = 4`
+followed by Newton–Girard below (s346 iter 12), and every `n` by Weyl's
+perturbation inequality (`hermitian_eigenvalues₀_continuous`, session 919).
 
 Mathlib referent: `Matrix.IsHermitian.trace_eq_sum_eigenvalues`
 (`Mathlib/Analysis/Matrix/Spectrum.lean:240`) — uses the
@@ -819,8 +1122,9 @@ private lemma continuous_trace_hermitian_subtype (n : ℕ) :
     is provable via trace decomposition: the middle eigenvalue equals
     `trace − largest − smallest`, and all three terms are continuous.
 
-    This is a SLICE of the existing axiom `hermitian_eigenvalues₀_continuous`
-    retired by genuine proof — specifically the mid-index `n = 3, k = 1`
+    This is a SLICE of `hermitian_eigenvalues₀_continuous` (an axiom when
+    this slice was proved in session 346, a theorem since session 919),
+    proved directly — specifically the mid-index `n = 3, k = 1`
     case. For `n = 3`, this is also the consumer-relevant slice:
     `spectralGapMatrix` consumes `k = n − 2 = 1` for the second-smallest
     eigenvalue.
@@ -1319,7 +1623,8 @@ decomposition) and session 344's `hermitian_smallest_eigenvalue_continuous`
 (the ⟨n − 1⟩ slice via Courant-Fischer min-max for the smallest), both
 hypotheses are discharged sorry-free. The result is the first
 `n`-specific full-band closure of `spectralGapMatrix_continuous` without
-the Mathlib-debt axiom `hermitian_eigenvalues₀_continuous`.
+`hermitian_eigenvalues₀_continuous` (then a Mathlib-debt axiom, a theorem
+since session 919).
 -/
 
 /-- The spectral-gap continuity for `n = 3` Hermitian matrices, unconditionally.
@@ -1327,8 +1632,9 @@ the Mathlib-debt axiom `hermitian_eigenvalues₀_continuous`.
     Composes `spectralGapMatrix_continuous_split 3 (by omega)` with the
     s346 mid-index slice (`hermitian_eigenvalues₀_continuous_n3_middle`)
     and the s344 smallest-eigenvalue slice
-    (`hermitian_smallest_eigenvalue_continuous`). Pure-kernel deps —
-    no use of the Mathlib-debt axiom `hermitian_eigenvalues₀_continuous`. -/
+    (`hermitian_smallest_eigenvalue_continuous`). Pure-kernel deps, and
+    independent of `hermitian_eigenvalues₀_continuous` (an axiom until
+    session 919). -/
 theorem spectralGapMatrix_n3_continuous_unconditional :
     Continuous (fun (p : { H : Matrix (Fin 3) (Fin 3) ℝ // H.IsHermitian }) =>
       spectralGapMatrix p.1 p.2) := by
@@ -1348,8 +1654,9 @@ theorem spectralGapMatrix_n3_continuous_unconditional :
     Composes `spectralGapMatrix_continuous_split 4 (by omega)` with the
     s346 iter-12 mid-index slice (`hermitian_eigenvalues₀_continuous_n4_k2`,
     via Newton-Girard + quadratic formula) and the s344 smallest-eigenvalue
-    slice (`hermitian_smallest_eigenvalue_continuous`). Pure-kernel deps —
-    no use of the Mathlib-debt axiom `hermitian_eigenvalues₀_continuous`. -/
+    slice (`hermitian_smallest_eigenvalue_continuous`). Pure-kernel deps, and
+    independent of `hermitian_eigenvalues₀_continuous` (an axiom until
+    session 919). -/
 theorem spectralGapMatrix_n4_continuous_unconditional :
     Continuous (fun (p : { H : Matrix (Fin 4) (Fin 4) ℝ // H.IsHermitian }) =>
       spectralGapMatrix p.1 p.2) := by
@@ -1372,8 +1679,8 @@ theorem spectralGapMatrix_n4_continuous_unconditional :
     * `⟨n-2, _⟩ = ⟨0, _⟩` via session 345's `hermitian_largest_eigenvalue_continuous`
     * `⟨n-1, _⟩ = ⟨1, _⟩` via session 344's `hermitian_smallest_eigenvalue_continuous`
 
-    Pure-kernel deps — no use of the Mathlib-debt axiom
-    `hermitian_eigenvalues₀_continuous`. -/
+    Pure-kernel deps, and independent of
+    `hermitian_eigenvalues₀_continuous` (an axiom until session 919). -/
 theorem spectralGapMatrix_n2_continuous_unconditional :
     Continuous (fun (p : { H : Matrix (Fin 2) (Fin 2) ℝ // H.IsHermitian }) =>
       spectralGapMatrix p.1 p.2) := by
@@ -1487,10 +1794,10 @@ noncomputable def gapExtendedScalar (n : ℕ) (v : Fin (n * n) → ℝ) : ℝ :=
 lemma continuous_gapExtendedScalar (n : ℕ) : Continuous (gapExtendedScalar n) := by
   -- Migrated session 347: use `spectralGapMatrix_continuous_split` instead of
   -- the full `∀ k` form. Discharges the `n-1` (smallest) slice via the proven
-  -- `hermitian_smallest_eigenvalue_continuous` (s344). The live axiom
-  -- dependency on `hermitian_eigenvalues₀_continuous` is now restricted to
-  -- the `n-2` (mid-index) slice only, matching the active-surface shrinkage
-  -- programme started in s345. For `n ≤ 1` the gap is constantly 0.
+  -- `hermitian_smallest_eigenvalue_continuous` (s344). The `n-2` (mid-index)
+  -- slice comes from `hermitian_eigenvalues₀_continuous`, a Mathlib-debt
+  -- axiom from s250 and a theorem since s919, so this lemma is pure-kernel.
+  -- For `n ≤ 1` the gap is constantly 0.
   by_cases hn : 2 ≤ n
   · have h_eig_n_minus_2 := hermitian_eigenvalues₀_continuous n
       ⟨n - 2, by rw [Fintype.card_fin]; omega⟩
@@ -1539,16 +1846,17 @@ lemma continuous_gapExtended (n : ℕ) : Continuous (gapExtended n) := by
 
 The original `continuous_gapExtended` and `continuous_gapExtendedScalar`
 above are universally quantified over `n` and discharge the
-`spectralGapMatrix_continuous` `∀ k` hypothesis with the Mathlib-debt
-axiom `hermitian_eigenvalues₀_continuous`. For `n ∈ {0, 1, 2, 3, 4}`
-the axiom is now structurally redundant — the relevant continuity is
+`spectralGapMatrix_continuous` `∀ k` hypothesis with
+`hermitian_eigenvalues₀_continuous`, which was a Mathlib-debt axiom when
+this section was written. For `n ∈ {0, 1, 2, 3, 4}`
+the axiom was structurally redundant — the relevant continuity is
 provable via the iter-11/12 trace-decomposition + Newton-Girard +
 quadratic-formula proofs combined with the s344/s345 endpoint
 eigenvalue lemmas.
 
 Below we add **case-split companions** that dispatch through the
 proven small-n unconditional theorems for `n ≤ 4`, and either fall
-back to the original axiom-using consumers for `n ≥ 5` or restrict
+back to the original consumers (then axiom-using) for `n ≥ 5` or restrict
 the statement entirely to `n ≤ 4`. The `_for_n_le_4` versions are
 **axiom-free for the practical use cases** of 1×1 to 4×4 matrices —
 this is the active-surface shrinkage payload (axiom count
@@ -1558,6 +1866,12 @@ positive).
 Path A approach (non-breaking): keep `continuous_gapExtended` and
 `continuous_gapExtendedScalar` intact, add new theorems alongside.
 Existing API preserved.
+
+**Session 919.** `hermitian_eigenvalues₀_continuous` is now a theorem
+(Weyl's perturbation inequality, at the top of this file), so the original
+consumers and the `n ≥ 5` branch below are pure-kernel as well. The
+`_for_n_le_4` companions remain as the elementary route (trace,
+Newton–Girard and the quadratic formula, no inertia argument).
 -/
 
 /-- Spectral-gap continuity, dispatched through proven small-n unconditional
@@ -1571,11 +1885,11 @@ Existing API preserved.
     (s346 iter 11). For `n = 4` uses
     `spectralGapMatrix_n4_continuous_unconditional` (s346 iter 12).
 
-    Companion to `spectralGapMatrix_continuous` (which still consumes
-    the axiom `hermitian_eigenvalues₀_continuous` for general `n`).
-    The `_le_4` restriction reflects the current Mathlib boundary —
-    once polynomial-root continuity is upstreamed, this can extend to
-    all `n`. -/
+    Companion to `spectralGapMatrix_continuous`, which takes eigenvalue
+    continuity for general `n` as a hypothesis (discharged by
+    `hermitian_eigenvalues₀_continuous`, a theorem since session 919).
+    The `_le_4` restriction is the reach of the elementary slice proofs;
+    the general case is `spectralGapMatrix_continuous_unconditional`. -/
 theorem spectralGapMatrix_continuous_for_n_le_4 (n : ℕ) (hn : n ≤ 4) :
     Continuous (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian }) =>
       spectralGapMatrix p.1 p.2) := by
@@ -1607,8 +1921,8 @@ theorem spectralGapMatrix_continuous_for_n_le_4 (n : ℕ) (hn : n ≤ 4) :
 /-- The scalar version of `gapExtended` is continuous, restricted to `n ≤ 4`,
     **axiom-free**.
 
-    Companion to `continuous_gapExtendedScalar` (which consumes the
-    Mathlib-debt axiom `hermitian_eigenvalues₀_continuous`). For `n ≤ 4`,
+    Companion to `continuous_gapExtendedScalar` (which consumes
+    `hermitian_eigenvalues₀_continuous`, an axiom until session 919). For `n ≤ 4`,
     dispatches through `spectralGapMatrix_continuous_for_n_le_4`. -/
 theorem continuous_gapExtendedScalar_for_n_le_4 (n : ℕ) (hn : n ≤ 4) :
     Continuous (gapExtendedScalar n) := by
@@ -1618,8 +1932,8 @@ theorem continuous_gapExtendedScalar_for_n_le_4 (n : ℕ) (hn : n ≤ 4) :
 /-- The vector version of `gapExtended` is continuous, restricted to `n ≤ 4`,
     **axiom-free**.
 
-    Companion to `continuous_gapExtended` (which consumes the
-    Mathlib-debt axiom `hermitian_eigenvalues₀_continuous`). For `n ≤ 4`,
+    Companion to `continuous_gapExtended` (which consumes
+    `hermitian_eigenvalues₀_continuous`, an axiom until session 919). For `n ≤ 4`,
     dispatches through `spectralGapMatrix_continuous_for_n_le_4`. -/
 theorem continuous_gapExtended_for_n_le_4 (n : ℕ) (hn : n ≤ 4) :
     Continuous (gapExtended n) := by
@@ -1639,26 +1953,25 @@ theorem continuous_gapExtended_for_n_le_4 (n : ℕ) (hn : n ≤ 4) :
 
 /-- Spectral-gap continuity, with `n` arbitrary. Case-splits on `n`:
     for `n ≤ 4` uses the proven unconditional theorems (pure-kernel
-    deps); for `n ≥ 5` falls back to `spectralGapMatrix_continuous` +
-    the Mathlib-debt axiom `hermitian_eigenvalues₀_continuous`.
+    deps); for `n ≥ 5` uses `spectralGapMatrix_continuous` with
+    `hermitian_eigenvalues₀_continuous` (Weyl's perturbation inequality).
 
-    **Net axiom impact**: unchanged for `n ≥ 5`, eliminated for `n ≤ 4`.
-    The downstream consumer benefits whenever `n` is fixed at a
-    concrete `≤ 4` value — the kernel resolution dispatches into the
-    axiom-free branch and `#print axioms` on the specialised consumer
-    sees only `[propext, Classical.choice, Quot.sound]`. -/
+    Pure-kernel for every `n` since session 919, when that theorem replaced
+    the Mathlib-debt axiom of the same name. Before then the `n ≥ 5` branch
+    carried the axiom, and so did `#print axioms` of this theorem for every
+    `n` (the closure counts both branches). -/
 theorem spectralGapMatrix_continuous_unconditional (n : ℕ) :
     Continuous (fun (p : { H : Matrix (Fin n) (Fin n) ℝ // H.IsHermitian }) =>
       spectralGapMatrix p.1 p.2) := by
   by_cases hn : n ≤ 4
   · exact spectralGapMatrix_continuous_for_n_le_4 n hn
-  · -- n ≥ 5: fall back to the axiom-using consumer.
+  · -- n ≥ 5: the general Weyl continuity theorem (an axiom until s919).
     exact spectralGapMatrix_continuous n
       (fun k => hermitian_eigenvalues₀_continuous n k)
 
 /-- The scalar `gapExtendedScalar` is continuous, with `n` arbitrary,
-    via case-split on `n ≤ 4`. **Pure-kernel** for `n ≤ 4`,
-    axiom-using for `n ≥ 5`. Companion to `continuous_gapExtendedScalar`
+    via case-split on `n ≤ 4`. **Pure-kernel** (since session 919 also
+    through the `n ≥ 5` branch). Companion to `continuous_gapExtendedScalar`
     above; same statement, refactored body. -/
 theorem continuous_gapExtendedScalar_unconditional (n : ℕ) :
     Continuous (gapExtendedScalar n) := by
@@ -1666,8 +1979,8 @@ theorem continuous_gapExtendedScalar_unconditional (n : ℕ) :
     (continuous_symmUnflatSubtype n)
 
 /-- The vector `gapExtended` is continuous, with `n` arbitrary,
-    via case-split on `n ≤ 4`. **Pure-kernel** for `n ≤ 4`,
-    axiom-using for `n ≥ 5`. Companion to `continuous_gapExtended`
+    via case-split on `n ≤ 4`. **Pure-kernel** (since session 919 also
+    through the `n ≥ 5` branch). Companion to `continuous_gapExtended`
     above; same statement, refactored body. -/
 theorem continuous_gapExtended_unconditional (n : ℕ) :
     Continuous (gapExtended n) := by
@@ -1745,12 +2058,28 @@ lemma flatten_mem_boundedCube {n : ℕ} (R : ℝ) (H : Matrix (Fin n) (Fin n) �
     approximating the spectral gap function to within `ε` on the compact
     set of Hermitian matrices with entries bounded by `R`.
 
-    Proof composes two Mathlib-debt axioms:
-    * `multivariate_UAT_relu_mlp_certified` (Cybenko 1989 / Leshno-Lin-Pinkus 1993)
-    * `hermitian_eigenvalues₀_continuous` (Weyl 1912 / Bhatia Thm VI.2.1)
+    Proof composes:
+    * the multivariate UAT `universal_approximation_certified_unconditional`
+      (Cybenko 1989 / Leshno-Lin-Pinkus 1993; `NeuralApproximation.lean`),
+      whose closure carried the Mathlib-debt axiom
+      `multivariate_continuous_to_shallow_relu_uat_axiom` until session 919,
+      when that axiom was proved under the same name (Stone-Weierstrass on
+      ridge cosines, namespace `ShallowRelu`)
+    * `hermitian_eigenvalues₀_continuous` (Weyl 1912 / Bhatia Thm VI.2.1;
+      an axiom until session 919, now proved in this file)
     with entry-wise symmetrization providing a continuous extension of the
     spectral gap function from the Hermitian submanifold to the full
     ambient space.
+
+    Measured at the start of session 919, this theorem's closure was the
+    kernel three plus both axioms. Both were retired by proof in session 919,
+    in two separate landings, and each landing measured this closure with
+    only the other axiom left (kernel three + the UAT axiom after the Weyl
+    proof; kernel three + `hermitian_eigenvalues₀_continuous` after the UAT
+    proof). With both landed, its closure is therefore derived to be the
+    kernel three (`propext`, `Classical.choice`, `Quot.sound`); the
+    `assert_pure_kernel` pin at the root (`PhysProof.lean`) checks that
+    derivation when the root module builds.
 
     Companion to the conditional-form `neural_extends_bf_gap_detection`
     in `NeuralVerification.lean`. -/
@@ -1815,11 +2144,30 @@ assert_no_sorry continuous_gapExtended_for_n_le_4
 assert_no_sorry spectralGapMatrix_continuous_unconditional
 assert_no_sorry continuous_gapExtendedScalar_unconditional
 assert_no_sorry continuous_gapExtended_unconditional
+-- session 919: `hermitian_eigenvalues₀_continuous` is a theorem (Weyl's
+-- perturbation inequality by the inertia argument). It, the inequality, and
+-- five of the six consumers that carried the axiom are pinned to the kernel
+-- axioms here; the Weyl landing measured all five pure kernel. The sixth,
+-- `neural_extends_bf_gap_detection_unconditional`, also carried the UAT axiom
+-- of NeuralApproximation.lean (retired the same session), so its kernel-three
+-- closure is derived from the two landings' measurements rather than measured
+-- here; its `assert_pure_kernel` pin sits at the root (`PhysProof.lean`).
+assert_no_sorry hermitian_eigenvalues₀_continuous
+assert_no_sorry WeylPerturbation.weyl
+assert_pure_kernel hermitian_eigenvalues₀_continuous
+assert_pure_kernel WeylPerturbation.weyl
+assert_pure_kernel continuous_gapExtendedScalar
+assert_pure_kernel continuous_gapExtended
+assert_pure_kernel spectralGapMatrix_continuous_unconditional
+assert_pure_kernel continuous_gapExtendedScalar_unconditional
+assert_pure_kernel continuous_gapExtended_unconditional
 end PhysProof
 -- ============================================================
 
--- Axiom audit: session 346 trace-decomposition theorems should be
--- pure-kernel (no use of `hermitian_eigenvalues₀_continuous` axiom).
+-- Axiom audit (session 919): the general theorem is pure-kernel.
+#print axioms PhysProof.hermitian_eigenvalues₀_continuous
+-- Session 346 trace-decomposition theorems are pure-kernel and independent
+-- of `hermitian_eigenvalues₀_continuous` (an axiom until session 919).
 #print axioms PhysProof.trace_eq_sum_eigenvalues₀
 #print axioms PhysProof.hermitian_eigenvalues₀_continuous_n3_middle
 #print axioms PhysProof.hermitian_middle_eigenvalues_sum_continuous
@@ -1831,9 +2179,10 @@ end PhysProof
 #print axioms PhysProof.hermitian_eigenvalues₀_continuous_n4_k2
 #print axioms PhysProof.spectralGapMatrix_n4_continuous_unconditional
 -- session 346 iter 13 (small-n consumer case-split): the `_for_n_le_4`
--- variants should be pure-kernel (no `hermitian_eigenvalues₀_continuous`).
--- The `_unconditional` variants still see the axiom (for the n ≥ 5 branch),
--- but specialised callers with n ≤ 4 resolve to the pure-kernel branch.
+-- variants are pure-kernel without `hermitian_eigenvalues₀_continuous`.
+-- Until session 919 the `_unconditional` variants carried the axiom through
+-- the n ≥ 5 branch; since then that branch is the theorem and all are
+-- pure-kernel (pinned above by `assert_pure_kernel`).
 #print axioms PhysProof.spectralGapMatrix_n2_continuous_unconditional
 #print axioms PhysProof.spectralGapMatrix_continuous_for_n_le_4
 #print axioms PhysProof.continuous_gapExtendedScalar_for_n_le_4

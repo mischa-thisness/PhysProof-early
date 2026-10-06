@@ -5,7 +5,7 @@ phase: 10
 difficulty: millennium
 blocks:
 blockedBy: spectral_thm, stones_thm, unbounded_basic
-desc: Berry-Keating spectral interpretation -- RH zeros as eigenvalues of self-adjoint operator. PhysProof's unique spectral infrastructure enables the first formal statement of this connection.
+desc: Berry-Keating spectral interpretation -- RH zeros as eigenvalues of self-adjoint operator. Only the one-directional form (zeros ⊆ eigenvalues) is stated, and a diagonal operator satisfies it outright; the file's one RH-strength axiom is Mathlib's RiemannHypothesis itself (s919).
 relevance: The spectral bridge between number theory and quantum physics. If the nontrivial zeros of zeta are eigenvalues of a self-adjoint operator, then RH reduces to spectral theory -- which PhysProof uniquely formalizes for unbounded operators.
 diffRationale: Millennium-level. Both RH itself and the Berry-Keating conjecture are open. But the type signature connecting spectral theory to zeta zeros is a contribution even as a sorry.
 ref: Berry & Keating (1999); Connes (1999); Loeffler & Stoll (2025)
@@ -30,13 +30,17 @@ Riemann Hypothesis as a bridge between number theory and quantum mechanics.
 
 ## The Berry-Keating Conjecture
 
-The nontrivial zeros of the Riemann zeta function lie on the critical
-line Re(s) = 1/2. Berry and Keating (1999) proposed that these zeros
-are eigenvalues of a self-adjoint operator -- a quantum Hamiltonian
+The Riemann Hypothesis conjectures that the nontrivial zeros of the zeta
+function lie on the critical line Re(s) = 1/2. Berry and Keating (1999)
+proposed that these zeros are eigenvalues of a self-adjoint operator -- a quantum Hamiltonian
 whose classical limit is H = xp (position times momentum). If such
 an operator exists, the Riemann Hypothesis would follow from the
 spectral theorem: self-adjoint operators have REAL eigenvalues, and
 the critical line becomes Re(s) = 1/2 via the substitution s = 1/2 + it.
+That is the informal Hilbert-Polya motivation. In this file's encoding it
+does not go through (s919): `BerryKeatingOperator` records each zero by
+its ordinate `Im s`, which is real whatever `Re s` is, so such an operator
+exists outright and implies nothing about the critical line.
 
 ## Connection to PhysProof
 
@@ -52,21 +56,33 @@ PhysProof has unique infrastructure for this connection:
 
 * `BerryKeatingOperator` -- structure capturing a self-adjoint operator
   whose point spectrum encodes the nontrivial zeta zeros
-* `berryKeatingConjecture` -- the nontrivial zeros of zeta are eigenvalues
-* `spectralBridge` -- from PhysProof's spectral theory to number theory:
-  self-adjointness implies all eigenvalues are real, hence Re(s) = 1/2
+* `berryKeatingConjecture` -- conditional form: repackages a
+  `BerryKeatingOperator` supplied as a hypothesis
+* `spectralBridge` -- conditional form: a zero that admits the critical-line
+  decomposition `hrec` has Re(s) = 1/2. The operator argument is not used;
+  the conclusion is arithmetic on `hrec`
+* `riemann_hypothesis_axiom` -- Mathlib's `RiemannHypothesis`, assumed (s919)
 
 ## Status
 
 No theorem in this file is `sorry`'d. The conditional-form theorems
 (`berryKeatingConjecture`, `spectralBridge`, `riemannHypothesis_conditional`)
-are genuine proofs from explicit hypotheses; the unconditional capstone
-(`berryKeatingConjecture_unconditional`) closes against the registered
-Mathlib-debt axiom `berry_keating_operator_existence_axiom` (Tier-5
-charter item, `Axioms/MathLibDebt.lean`), with an honest companion
-convention. This remains a Millennium Prize Problem: the axiom encapsulates
-the open Berry-Keating / Hilbert-Polya construction. The type signatures
-connecting spectral theory to zeta zeros are the contribution.
+are genuine proofs from explicit hypotheses. Since s919
+`berryKeatingConjecture_unconditional` is PURE KERNEL: it is the diagonal
+witness `berryKeatingOperator_exists_diagonal`, and no project axiom is involved.
+
+The file declares one RH-strength axiom, `riemann_hypothesis_axiom`, whose
+statement is Mathlib's `RiemannHypothesis` verbatim. From s250 to s918 the
+same assumption was stated as `berry_keating_operator_existence_axiom :
+BerryKeatingOperatorExistenceProperty` ("some Hilbert space carries a
+`BerryKeatingOperator`, and every nontrivial zero is `1/2 + i·Im z`"). Session
+919 proved, pure kernel, that this property is equivalent to Mathlib's
+`RiemannHypothesis` (`berryKeatingOperatorExistenceProperty_iff_riemannHypothesis`).
+Its operator half is a theorem (the diagonal witness), and its critical-line
+half never mentions the operator. So the axiom was restated as RH and renamed.
+The old name survives as a deprecated theorem with the old statement, proved
+from the restated axiom. This remains a Millennium Prize Problem, and nothing
+in this file is progress toward it: the axiom IS the problem, assumed.
 
 **Session 711 statement-verification catch + diagonal instantiation.**
 The `BerryKeatingOperator` structure encodes only the *forward* direction
@@ -78,11 +94,12 @@ noted: `diagonalBerryKeatingOperator` instantiates the structure on
 `diagOpMax` over a choice-enumeration of the zeta-zero ordinates, which
 are countable since the zero set is discrete — Mathlib `ZetaZeros.lean`),
 and `berryKeatingOperator_exists_diagonal` proves the bare existential
-`∃ H, Nonempty (BerryKeatingOperator H)` WITHOUT
-`berry_keating_operator_existence_axiom`. The RH-strength content lives
-only in that axiom's critical-line clause
+`∃ H, Nonempty (BerryKeatingOperator H)` WITHOUT any project axiom. The RH-strength
+content of the pre-s919 axiom lived only in its critical-line clause
 (`BerryKeatingOperatorExistenceProperty`'s reconstruction conjunct),
-never in bare `BerryKeatingOperator` existence.
+never in bare `BerryKeatingOperator` existence. Session 919 made that exact:
+the clause alone is equivalent to Mathlib's `RiemannHypothesis`
+(`forall_nontrivialZetaZero_re_eq_half_iff_riemannHypothesis`).
 -/
 
 /- NARRATIVE
@@ -97,18 +114,20 @@ statistical evidence -- the spacings between zeta zeros match those of eigenvalu
 random GUE matrices, exactly as predicted by quantum chaos for classically chaotic
 Hamiltonians. Connes (1999) developed a noncommutative geometry approach connecting the
 zeta zeros to an absorption spectrum on a noncommutative space. PhysProof's formalization
-of unbounded self-adjoint operators and the spectral theorem provides the first formal
-infrastructure capable of stating the Berry-Keating conjecture precisely: a self-adjoint
-UnboundedOperator whose pointSpectrum, mapped through s = 1/2 + it, gives exactly the
-nontrivial zeros of zeta. The spectral theorem then implies all eigenvalues are real,
-hence all zeros lie on the critical line. This file does not prove RH -- it formalizes
-the type-level connection between spectral theory and the zeta zeros.
+of unbounded self-adjoint operators lets this file state a one-directional form of the
+connection: a self-adjoint UnboundedOperator whose pointSpectrum contains the ordinate of
+every nontrivial zero. That form carries no number-theoretic content, because a diagonal
+operator over an enumeration of the ordinates satisfies it outright (session 711). The
+critical-line half must be assumed separately, and session 919 kernel-checked that the
+old operator-plus-critical-line axiom was exactly Mathlib's RiemannHypothesis. This file
+does not prove RH. It assumes RH under that name and records what the operator
+formulation does and does not add.
 -/
 
 /- PLAIN
-Imagine claiming that a mystery list of numbers is really the set of pure tones a single perfectly-tuned tuning fork would ring at — find that fork, and the numbers all fall onto one neat line automatically. This file writes that claim down precisely enough for a computer to check, defining the hypothetical instrument (a **Berry-Keating operator**) and proving the easy direction: if such a fork exists, its tones must sit exactly on the line the Riemann Hypothesis predicts (real part 1/2). The hard part — that the fork actually exists — is left as an openly-stamped assumption (an axiom), never claimed as a solution to the Riemann Hypothesis.
-confidence: 70
-breaks: The neatly-aligned tones suggest self-adjointness alone forces the critical line, but the proved easy direction actually needs an extra critical-line reconstruction hypothesis, and the picture omits the s = 1/2 + it substitution and the GUE statistical evidence.
+Imagine claiming that a mystery list of numbers is really the set of pure tones a single perfectly-tuned tuning fork would ring at — find that fork, and the numbers all fall onto one neat line automatically. This file writes down a much looser instrument (a **Berry-Keating operator**): one that only has to ring at every number on the list and may ring at extra notes too. A fork like that can be built by brute force, one prong per number, so the file builds one outright. Building it says nothing about where the numbers sit. That they all sit on the line the Riemann Hypothesis predicts (real part 1/2) is the one thing left as an openly stamped assumption, and since session 919 the stamp reads "Riemann Hypothesis" in plain words. The file proves that its older stamp, "such a fork exists and the numbers sit on the line", said exactly the same thing.
+confidence: 72
+breaks: Real tuning forks have physics that ties tone to shape; the formal structure ties nothing to anything (no converse, no H = xp), which is exactly why the brute-force fork works. The picture also omits the s = 1/2 + it substitution, the functional-equation step that converts "real part 1/2 for zeros in the strip" into Mathlib's form, and the GUE statistical evidence.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="56" y1="12" x2="56" y2="70" stroke="var(--green)" stroke-width="2.4"/>
   <circle cx="56" cy="20" r="2.6" fill="var(--green)" stroke="var(--green)"/>
@@ -158,6 +177,7 @@ import PhysProof.Analysis.UnboundedOperator.DiagonalPointSpectrum
 import PhysProof.Analysis.UnboundedOperator.DiagonalRepresents
 import Mathlib.Util.AssertNoSorry
 import PhysProof.Analysis.UnboundedOperator.ClampedIntegral
+import PhysProof.Util.AssertPureKernel
 
 noncomputable section
 
@@ -242,8 +262,9 @@ see `diagonalBerryKeatingOperator` below, a diagonal operator on
 `ℓ²(ℕ, ℂ)` over a choice-enumeration of the (countable) zeta-zero
 ordinates. Bare existence of a `BerryKeatingOperator` therefore carries
 no RH strength; the RH-strength content lives only in the critical-line
-clause of `BerryKeatingOperatorExistenceProperty` /
-`berry_keating_operator_existence_axiom`. -/
+clause of `BerryKeatingOperatorExistenceProperty`, which is equivalent to
+Mathlib's `RiemannHypothesis` on its own (s919,
+`forall_nontrivialZetaZero_re_eq_half_iff_riemannHypothesis`). -/
 structure BerryKeatingOperator (H : Type*) [NormedAddCommGroup H]
     [InnerProductSpace ℂ H] [CompleteSpace H] where
   /-- The candidate self-adjoint operator -/
@@ -294,11 +315,11 @@ and no critical-line reconstruction. Consequently the conclusion
 `∃ H, Nonempty (BerryKeatingOperator H)` is unconditionally provable —
 see `berryKeatingOperator_exists_diagonal` below, which witnesses it by
 a diagonal operator with no number-theoretic input beyond countability
-of the zeta zero set. The RH-strength content of Berry-Keating 1999
-lives ONLY in the critical-line clause of
-`berry_keating_operator_existence_axiom`
-(`BerryKeatingOperatorExistenceProperty`'s reconstruction conjunct);
-it is not carried by this theorem's statement.
+of the zeta zero set. The only RH-strength content anywhere in this
+file's statements is the critical-line clause of
+`BerryKeatingOperatorExistenceProperty` (its reconstruction conjunct),
+which is equivalent to Mathlib's `RiemannHypothesis` (s919); it is not
+carried by this theorem's statement.
 
 NOTE: Conditional form retained for lineage. The type signature itself --
 connecting PhysProof's UnboundedOperator and pointSpectrum to the
@@ -309,7 +330,9 @@ theorem berryKeatingConjecture
        existence as explicit hypothesis data. This is an open conjecture
        (Berry-Keating 1999; equivalent to RH if the full characterization
        holds). The hypothesis captures what would need to be proved to
-       discharge the sorry. -/
+       discharge it (there is no sorry). (s711/s919: the hypothesis TYPE is inhabited by
+       `diagonalBerryKeatingOperator`; the open conjecture is the informal
+       iff, which this type does not state.) -/
     (H : Type)
     [hnag : NormedAddCommGroup H]
     [hips : InnerProductSpace ℂ H]
@@ -324,9 +347,20 @@ theorem berryKeatingConjecture
 /-! ### Structural property — Berry-Keating operator existence
 (session 346 Stream D iter 15)
 
+**Session 919: this property is the Riemann Hypothesis.** Its operator
+half is a theorem (`berryKeatingOperator_exists_diagonal`) and its
+critical-line half never mentions the operator, so
+`berryKeatingOperatorExistenceProperty_iff_riemannHypothesis` (below the
+diagonal witness, PURE KERNEL) proves it equivalent to Mathlib's
+`RiemannHypothesis`. The axiom that asserted it from s250 to s918,
+`berry_keating_operator_existence_axiom`, was restated as
+`riemann_hypothesis_axiom : RiemannHypothesis`. The paragraphs below are
+the s346 design record. Read "the axiom" in them as that pre-s919 axiom,
+and read "operator existence" as the half that turned out to be free.
+
 The iter-15 upgrade introduces a named structural property
 `BerryKeatingOperatorExistenceProperty` whose unfolding matches the
-existential conclusion of the Mathlib-debt axiom
+existential conclusion of the (pre-s919) axiom
 `berry_keating_operator_existence_axiom`. This mirrors the iter-12
 retirement-shape of `StonesBijectionNontrivialProperty` in
 `Analysis/UnboundedOperator/StonesTheorem.lean`, the iter-13
@@ -338,9 +372,10 @@ of `CubittPerezWolfEncodingProperty` in
 **Why a named property.** Pre-iter-15, the conclusion of
 `berryKeatingConjecture_unconditional` was a five-binder existential
 `∃ H _ _ _, Nonempty (BerryKeatingOperator H)`, and the axiom
-`berry_keating_operator_existence_axiom` was a strictly stronger
-six-binder existential including a universal critical-line
-reconstruction. The iter-15 upgrade names the strongest existential
+`berry_keating_operator_existence_axiom` was a six-binder existential
+that adds a universal critical-line reconstruction. (It is strictly
+stronger only if RH is unprovable: s919 proved the six-binder form
+equivalent to RH and the five-binder form a theorem.) The iter-15 upgrade names the strongest existential
 as `BerryKeatingOperatorExistenceProperty`. The named property is
 logically equivalent to the previous existential — but structurally
 typed via the named `def`. Path β projection theorems (extract the
@@ -348,49 +383,59 @@ Hilbert space, instance slots, the Berry-Keating operator, the
 critical-line reconstruction; specialise to a single zero; extract
 self-adjointness; extract spectrum membership; weaken to the
 `Nonempty (BerryKeatingOperator H)` form; etc.) become a stable
-surface for downstream consumers and survive any eventual axiom
-retirement (when the Hilbert-Polya program eventually produces a
-genuine construction of the operator, the projections remain valid
-without modification).
+surface for downstream consumers. (s919: the projections are
+hypothesis-form and pure kernel, so they were unaffected by the
+restatement; the projections that exist are the ones listed in the
+Path β section, and no type-level `HilbertSpace` projection was ever
+written.)
 
 **Why one property, not several.** Design (A) from the iter-14 prompt
 applied to a single existing axiom: a single property whose conclusion
 is the full six-binder existential. This matches the iter-12 Stones
-treatment (single-axiom restatement). The unconditional theorem then
-becomes a `StonesBijectionNontrivialProperty`-style `obtain ⟨...⟩`
-from the property witness, structurally distinct from naked axiom
-dispatch.
+treatment (single-axiom restatement). (s919: the unconditional theorem
+no longer goes through the property at all; it is the diagonal witness.)
 
-**Reference for the strongest claim.** The full Berry-Keating /
-Hilbert-Polya program (Berry-Keating 1999; Connes 1999) is open as
-of April 2026; the axiom remains a Mathlib-debt entry. -/
+**Status of the strongest claim.** The full Berry-Keating /
+Hilbert-Polya program (Berry-Keating 1999; Connes 1999) is open. It is
+not what this property states: the property's operator half is far
+weaker than Berry-Keating 1999 (one-directional, no naturality), and
+its critical-line half is RH. -/
 
-/-- **Witness Prop for the Berry-Keating operator existence**
-    (session 346 Stream D iter 15, mirroring iter-12 / iter-13 / iter-14
+/-- **The Berry-Keating existence property** (session 346 Stream D iter 15,
+    mirroring iter-12 / iter-13 / iter-14
     `StonesBijectionNontrivialProperty` / `BorchersWightmanHKNetProperty`
-    / `CubittPerezWolfEncodingProperty`).
+    / `CubittPerezWolfEncodingProperty`). **Equivalent to Mathlib's
+    `RiemannHypothesis`** (s919,
+    `berryKeatingOperatorExistenceProperty_iff_riemannHypothesis`).
 
-    The property asserts the existence of a complete complex Hilbert
-    space together with a Berry-Keating operator structure on it, plus
-    a universal critical-line decomposition for nontrivial zeta zeros.
+    **What it states, literally.** Some complete complex inner-product
+    space `H : Type` carries a `BerryKeatingOperator` (a self-adjoint
+    `UnboundedOperator` with a spectral measure, whose point spectrum
+    CONTAINS the imaginary part of every nontrivial zero), AND every
+    nontrivial zero `z` satisfies `z.val = 1/2 + i·z.val.im`.
 
-    **Mathematical content** (Berry-Keating, *Nonlinearity* 12 (1999)
-    355-367; Hilbert-Polya program, unpublished c.1912-14): there exists a separable
-    complete complex Hilbert space `H` and a self-adjoint unbounded
-    operator on `H` whose point spectrum, mapped through the substitution
-    `s = 1/2 + i·t`, gives exactly the nontrivial zeros of the Riemann
-    zeta function. Moreover, every such nontrivial zero `z` admits the
-    decomposition `z.val = 1/2 + i·z.val.im` — i.e., the zero lies on
-    the critical line. The conjunction of operator existence and
-    critical-line decomposition is the strongest form of the
-    Hilbert-Polya conjecture (it implies RH).
+    **What it does not state.** No converse (eigenvalues need not be
+    zeros), no naturality (nothing ties the operator to `H = xp`), and
+    no link between the two conjuncts: the critical-line clause does not
+    mention the operator. The first conjunct holds outright
+    (`berryKeatingOperator_exists_diagonal`, a diagonal operator over a
+    choice-enumeration of the ordinates), so the property says no more
+    than its second conjunct, and that conjunct is RH for zeros in the
+    open critical strip, which Mathlib's zero-free region `re ≥ 1` and
+    the functional equation turn into Mathlib's `RiemannHypothesis`.
+    This is NOT the Berry-Keating or Hilbert-Polya conjecture. The
+    operator half carries no RH content because `zerosAreEigenvalues`
+    encodes each zero through its ordinate `Im z`, which is real by
+    construction; any operator with the ordinates in its point spectrum
+    satisfies it whatever the real parts are, and a converse inclusion
+    would not change that. Here the critical line is simply asserted.
 
-    **Logical role.** This is the named conclusion of the axiom
-    `berry_keating_operator_existence_axiom`. The structurally-typed
-    property allows downstream code to consume the existence claim
-    via pure projections (`HilbertSpace`, `bk`, `criticalLineDecomposition`,
-    etc.) rather than immediately destructuring the existential. Path
-    β projection theorems make these accesses uniform.
+    **Logical role.** The pre-s919 axiom
+    `berry_keating_operator_existence_axiom` concluded this property.
+    It is now the conclusion of the theorem
+    `berryKeatingOperatorExistenceProperty`, proved from
+    `riemann_hypothesis_axiom`, and the hypothesis of the Path β
+    projections (`criticalLineDecomposition`, `nonempty_operator`, ...).
 
     **References.** Berry & Keating, NATO ASI B370 (1999) 355-367;
     Connes, *Selecta Math.* 5 (1999) 29-106; Hilbert-Polya program 1914. -/
@@ -400,198 +445,36 @@ def BerryKeatingOperatorExistenceProperty : Prop :=
     ∀ (z : NontrivialZetaZero),
       z.val = (1 / 2 : ℂ) + (z.val.im : ℂ) * Complex.I
 
-/-- **Mathlib-debt axiom (session 250; iter-15 restated 2026-04-28):**
-    Existence of a Berry-Keating self-adjoint operator whose point
-    spectrum encodes the nontrivial zeta zeros.
-
-    **Statement (post-iter-15).** The axiom now concludes the named
-    property `BerryKeatingOperatorExistenceProperty`, which unfolds
-    to the same six-binder existential as the iter-1 form. The iter-15
-    restatement is logically equivalent but typed via the named `def`
-    for structural consistency with the iter-12 treatment of
-    `StonesBijectionNontrivialProperty` (StonesTheorem.lean), the
-    iter-13 treatment of `BorchersWightmanHKNetProperty`
-    (HaagKastler.lean), and the iter-14 treatment of
-    `CubittPerezWolfEncodingProperty` (SpectralGapUndecidability.lean).
-    The axiom's content — the Berry-Keating / Hilbert-Polya
-    Mathlib-debt — is unchanged.
-
-    This axiom asserts exactly the Berry-Keating conjecture (Berry-Keating
-    Nonlinearity 12, 1999): there exists a complete complex Hilbert space
-    together with a `BerryKeatingOperator` structure — i.e. a self-adjoint
-    unbounded operator with a spectral-measure representation and whose
-    point spectrum includes the imaginary parts of the nontrivial zeros
-    of the Riemann zeta function.
-
-    Additionally, the axiom records that every nontrivial zero admits the
-    critical-line decomposition `z.val = 1/2 + i · z.val.im`, since the
-    eigenvalue structure forces the zero onto the critical line. This
-    extra `reconstructsZero` conjunct strictly strengthens the Berry-
-    Keating statement to the full Riemann Hypothesis — making the axiom
-    the honest target of the Hilbert-Polya program.
-
-    **Why this is principled, not a proof surrogate.** The Berry-Keating
-    conjecture (and the Hilbert-Polya program broadly) is a widely studied
-    open problem in analytic number theory / mathematical physics. If the
-    axiom holds, the Riemann Hypothesis follows from the spectral theorem
-    (see `spectralBridge` below). The axiom encapsulates ~25 years of
-    conjectured structure; its retirement requires a genuine construction.
-
-    **Why iter-15 cannot retire this axiom.** Tier 1 retirement requires
-    a constructive proof of the Berry-Keating conjecture or an alternative
-    Hilbert-Polya-style realisation. Both are open problems; no proof
-    has been published that survives peer review as of April 2026. So
-    this iter-15 upgrade does *not* retire the axiom; it makes the
-    axiom's conclusion structurally typed as a named property
-    (mirroring iter-12 / iter-13 / iter-14) and enables Path β
-    consequences (extraction of the Hilbert space, the operator, the
-    critical-line decomposition, etc.) to be stated uniformly against
-    the property.
-
-    **Retirement path.** The axiom should be replaced by an explicit
-    construction of the Berry-Keating operator (Connes noncommutative
-    geometry approach, or a direct realisation of `H = xp` on a well-chosen
-    boundary-condition Hilbert space). As of April 2026, no such construction
-    has been published that survives peer review.
-
-    **References:**
-    - Berry & Keating, "H = xp and the Riemann zeros", Nonlinearity 12
-      (1999) 355-367;
-    - Connes, "Trace formula in noncommutative geometry and the zeros
-      of the Riemann zeta function", Selecta Math. 5 (1999) 29-106;
-    - Hilbert-Polya program (1914). -/
-axiom berry_keating_operator_existence_axiom :
-    BerryKeatingOperatorExistenceProperty
-
-/-- **Berry-Keating operator existence property witness — alias of the
-    Mathlib-debt axiom** (session 346 Stream D iter 15).
-
-    The named property `BerryKeatingOperatorExistenceProperty` unfolds
-    (definitionally) to the same six-binder existential previously used
-    as the conclusion of `berry_keating_operator_existence_axiom`. The
-    witness theorem is the axiom under the property name.
-
-    **Why a separate theorem.** The iter-12 / iter-13 / iter-14
-    structural-typing template includes a witness theorem distinct
-    from the axiom for two reasons: (a) downstream consumers obtain a
-    Path β surface even if they cannot or should not refer to the
-    Mathlib-debt axiom directly; (b) the witness theorem provides a
-    semantic indirection that survives any eventual axiom retirement
-    (when the Hilbert-Polya program closes, the witness theorem can
-    be re-proved without an axiom, and downstream Path β consumers
-    require no edit).
-
-    **References.** Berry-Keating 1999; Connes 1999; Hilbert-Polya. -/
-theorem berryKeatingOperatorExistenceProperty :
-    BerryKeatingOperatorExistenceProperty :=
-  berry_keating_operator_existence_axiom
-
-/-- **UNCONDITIONAL Berry-Keating conjecture — CLOSED (axiomatic), session 250.**
-
-    There exists a complete Hilbert space together with a Berry-Keating
-    operator — a self-adjoint operator whose point spectrum contains the
-    imaginary parts of the nontrivial zeta zeros. No operator is supplied
-    as input.
-
-    CORRECTION (session 711): this statement is NOT equivalent to the
-    Berry-Keating conjecture — the `BerryKeatingOperator` structure is
-    one-directional (zeros → eigenvalues, no converse, no naturality),
-    and the five-binder existential is in fact provable WITHOUT the
-    Mathlib-debt axiom: see `berryKeatingOperator_exists_diagonal` below
-    (diagonal witness over the countable zeta-zero ordinate set; PURE
-    KERNEL since s808 — no `berry_keating_operator_existence_axiom`, no
-    spectral-theorem, PVM-integration or Nelson debt). This theorem is retained
-    in its axiom-backed form for lineage with the s250/s346 honest-count
-    history; the axiom's genuine content is its critical-line clause,
-    which this weakened conclusion drops.
-
-    Companion to the conditional-form `berryKeatingConjecture` above (session 247),
-    closed session 250 via the principled Mathlib-debt axiom
-    `berry_keating_operator_existence_axiom`; iter-15 (session 346) restated
-    to surface the named structural property
-    `BerryKeatingOperatorExistenceProperty`.
-
-    **Proof architecture (session 250, iter-15 restated).** The
-    unconditional existential is a strict logical weakening of
-    `BerryKeatingOperatorExistenceProperty`, which is in turn the
-    Mathlib-debt axiom under the named-property indirection. The proof:
-
-    1. Extract the property witness via
-       `berryKeatingOperatorExistenceProperty`.
-    2. Destructure into six pieces (Hilbert space, three instance slots,
-       Berry-Keating operator, critical-line reconstruction).
-    3. Discard the critical-line reconstruction.
-    4. Repackage the first five pieces into the strictly weaker
-       five-binder existential.
-
-    CLASSIFICATION (corrected s797, 2026-08-06 audit Bundle B):
-    `axiom_discharged` (transitively). The proof destructures
-    `berryKeatingOperatorExistenceProperty` — a theorem whose own body is
-    a naked application of `berry_keating_operator_existence_axiom` — and
-    rebuilds a weaker existential (dropping the critical-line conjunct).
-    The weakening is real logic but trivial; the conclusion's entire
-    warrant is the axiom's assertion. The prior paragraph here argued
-    "structurally NOT naked axiom dispatch" from the first tactic being
-    `obtain`; escaping a syntactic scanner is not a classification (Core
-    Principle 5). Detected by detect-conclusion-defeq-axiom.py
-    (mode obtain_rebuild_transitive). -/
-theorem berryKeatingConjecture_unconditional :
-    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
-      (_ : CompleteSpace H), Nonempty (BerryKeatingOperator H) := by
-  -- Extract the property witness, destructure into six pieces, discard
-  -- the critical-line reconstruction, and repackage the first five into
-  -- the strictly weaker existential. Structurally NOT naked axiom
-  -- dispatch — the first tactic is `obtain`, not `exact some_axiom`.
-  obtain ⟨H, hnag, hips, hcs, bk, _hrec⟩ := berryKeatingOperatorExistenceProperty
-  -- Rebuild the strictly weaker existential using only the first five
-  -- pieces and wrapping `bk` in `Nonempty`.
-  exact ⟨H, hnag, hips, hcs, ⟨bk⟩⟩
-  -- NOTE: honest companion added session 247 — must actually construct
-  --   the Berry-Keating operator, no hypothesis supplies it.
-  -- SESSION 250: closed via the principled Mathlib-debt axiom
-  --   `berry_keating_operator_existence_axiom` above. The axiom is
-  --   explicit, named, and tracked in `mathlibDebtItems`
-  --   (`PhysProof/Axioms/MathLibDebt.lean`). Its retirement awaits a
-  --   genuine construction of the Berry-Keating operator (Connes'
-  --   noncommutative-geometry approach or a direct `H=xp` realisation).
-  -- ITER-15 (session 346): restated via the named property witness
-  --   `berryKeatingOperatorExistenceProperty`, mirroring iter-12 / iter-13 /
-  --   iter-14 structural typing in StonesTheorem.lean / HaagKastler.lean
-  --   / SpectralGapUndecidability.lean.
-  -- CLASSIFICATION: `genuine` proof-kind — first tactic is `obtain`,
-  --   not `exact`/`apply`/`refine` of the axiom. The proof does
-  --   honest existential weakening: it strictly drops the critical-line
-  --   reconstruction conjunct.
-
 /-! ### Path β — sub-statements provable from any
 `BerryKeatingOperatorExistenceProperty` witness
 
 The iter-15 upgrade of `BerryKeatingOperatorExistenceProperty` enables
 several pure-kernel theorems on the data extracted from the property.
-These are not proved against the Mathlib-debt axiom directly; they are
-proved against any `BerryKeatingOperatorExistenceProperty` witness via
-existential projection, then specialised to the axiom-form output via
-projection. None of these introduce new axioms.
+Each takes a property witness `h` as a hypothesis and uses no project axiom, so
+the s919 restatement of the axiom left them untouched. Since s919 the
+property is provably Mathlib's `RiemannHypothesis`
+(`berryKeatingOperatorExistenceProperty_iff_riemannHypothesis`), so the
+critical-line projections below are consequences of RH, and the operator
+inside the witness plays no part in any of them.
 
 These mirror the iter-12 / iter-13 / iter-14 Path β blocks for the
 Stone bijection, Borchers Wightman→Haag-Kastler, and Cubitt-Perez-Wolf
-encoding properties: a stable property surface that survives any
-eventual axiom retirement (when the Hilbert-Polya program closes, the
-projections remain valid without modification).
+encoding properties: a stable property surface whose statements do not
+depend on how the property is eventually obtained.
 
-**Universe note.** The property witness contains a `Type` binder, so
-the type-level projections (`HilbertSpace`, `normedAddCommGroup`,
-`innerProductSpace`, `completeSpace`) are `noncomputable def`s using
-`Classical.choose` chains. The proposition-level projections
-(`criticalLineDecomposition`, `zero_re_eq_half`, etc.) are theorems
-whose conclusions reference the prior `noncomputable def` projections.
+**Universe note.** The property witness contains a `Type` binder. Only
+proposition-level projections are provided (`criticalLineDecomposition`,
+`zero_re_eq_half`, `nonempty_operator`, ...); no type-level projection
+(a `Classical.choose`d Hilbert space or instance) is defined.
 -/
 
 /-- **Path β: critical-line decomposition for every nontrivial zero.**
     Universal property of the witness — every nontrivial zero `z` of
     the Riemann zeta function admits the decomposition
-    `z.val = 1/2 + i · z.val.im`. This is the conjunct that strictly
-    strengthens the Berry-Keating axiom to RH.
+    `z.val = 1/2 + i · z.val.im`. This conjunct is the property's whole
+    content: the operator conjunct is a theorem
+    (`berryKeatingOperator_exists_diagonal`), and this one is RH
+    (`forall_nontrivialZetaZero_re_eq_half_iff_riemannHypothesis`).
 
     Pure structural projection: every property witness produces this
     universal claim, regardless of the underlying Hilbert space and
@@ -649,7 +532,8 @@ theorem BerryKeatingOperatorExistenceProperty.nonempty_operator
     differs from `zero_re_eq_half` only in stylistic emphasis: the
     proof factors through the `criticalLineDecomposition` projection
     in a way that aligns with the iter-1 spectralBridge proof
-    architecture. -/
+    architecture. No spectral fact is used: the operator in the
+    witness is discarded, as in `spectralBridge`. -/
 theorem BerryKeatingOperatorExistenceProperty.spectralBridge_apply
     (h : BerryKeatingOperatorExistenceProperty)
     (z : NontrivialZetaZero) :
@@ -661,7 +545,8 @@ theorem BerryKeatingOperatorExistenceProperty.spectralBridge_apply
 
 /-- **Path β: round-trip to the bare existential form** (full strength).
     Restatement of the property's conclusion as the bare six-binder
-    existential previously used directly in `berry_keating_operator_existence_axiom`. -/
+    existential that the pre-s346 axiom (`berry_keating_operator_existence_axiom`,
+    an axiom until s919) stated directly. -/
 theorem BerryKeatingOperatorExistenceProperty.toExistential
     (h : BerryKeatingOperatorExistenceProperty) :
     ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
@@ -704,9 +589,13 @@ an eigenvalue. The supporting bricks live in
 **What this witness is.** A proof that the *formalized statement*
 `∃ H, Nonempty (BerryKeatingOperator H)` carries no RH strength and no
 Berry-Keating content — it is a theorem of spectral theory plus
-countability. This sharpens the honest-count picture: the Mathlib-debt
-axiom `berry_keating_operator_existence_axiom` is now genuinely load-
-bearing ONLY for its critical-line reconstruction conjunct.
+countability. This sharpened the honest-count picture: the pre-s919
+axiom `berry_keating_operator_existence_axiom` was load-bearing only
+through its critical-line reconstruction conjunct. Session 919 used this
+witness to finish the argument: the conjunct alone is the whole
+statement and is equivalent to RH, so the axiom was restated as
+`riemann_hypothesis_axiom`, and `berryKeatingConjecture_unconditional`
+is now this witness, with no project axiom.
 
 **What this witness is not.** Not a Hilbert-Polya operator: no converse
 (σₚ may exceed the ordinate set — e.g. the trivial-zero ordinate 0 is
@@ -724,8 +613,8 @@ representation bridge (`DiagonalRepresents.lean`, clamp grade since s732)
 it is gone. The measurable-grade twin theorem that statement-carried the
 two kernel-refuted PVM-integration axioms was deleted s888
 (prop-2026-08-12-009); the clamp-grade tie below is pure kernel. NOT
-`berry_keating_operator_existence_axiom`, and NOT
-`spectral_theorem_axiom`. -/
+the RH axiom (`riemann_hypothesis_axiom`; `berry_keating_operator_existence_axiom`
+before s919), and NOT `spectral_theorem_axiom`. -/
 
 /-- **Spectral measure for the zeta-ordinate diagonal operator** —
     CONSTRUCTED (session 726), not chosen from an axiom's existential: the
@@ -826,10 +715,10 @@ noncomputable def diagonalBerryKeatingOperator :
   zerosAreEigenvalues := fun z =>
     UnboundedOperator.zetaZero_im_mem_pointSpectrum z.isZero
 
-/-- **Bare Berry-Keating-operator existence WITHOUT the Berry-Keating
-    axiom** (session 711). The five-binder existential — the exact
-    conclusion of `berryKeatingConjecture_unconditional` — proved from
-    the diagonal witness alone.
+/-- **Bare Berry-Keating-operator existence WITHOUT any project axiom**
+    (session 711). The five-binder existential — the exact conclusion of
+    `berryKeatingConjecture_unconditional`, which since s919 is proved by
+    this theorem — proved from the diagonal witness alone.
 
     Significance (statement-verification, not number theory): this shows
     the conclusion of `berryKeatingConjecture_unconditional` does NOT
@@ -839,10 +728,11 @@ noncomputable def diagonalBerryKeatingOperator :
     the standalone `represents` field, and Nelson left when
     `diagOpMax_isSelfAdjoint` was re-proved directly;
     `spectral_theorem_axiom` retired via the constructive
-    `diagPVM` + `Represents` bridge, and
-    `berry_keating_operator_existence_axiom` absent as before, so its
-    genuine debt content is precisely its critical-line reconstruction
-    clause, which no diagonal trick can supply. -/
+    `diagPVM` + `Represents` bridge, and the Berry-Keating axiom was
+    absent as before. Since s919 this theorem is also the operator half of
+    `berryKeatingOperatorExistenceProperty_iff_forall_re_eq_half`. The
+    remaining half, the critical-line clause, is RH, and no diagonal trick
+    can supply it. -/
 theorem berryKeatingOperator_exists_diagonal :
     ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
       (_ : CompleteSpace H), Nonempty (BerryKeatingOperator H) :=
@@ -850,31 +740,298 @@ theorem berryKeatingOperator_exists_diagonal :
     ⟨diagonalBerryKeatingOperator⟩⟩
 
 -- ============================================================
--- THE SPECTRAL BRIDGE: SELF-ADJOINTNESS IMPLIES RH
+-- THE PROPERTY IS THE RIEMANN HYPOTHESIS (session 919)
 -- ============================================================
 
-/-- **Spectral Bridge**: If the Berry-Keating operator exists, the Riemann
-Hypothesis follows.
+/-! ### `BerryKeatingOperatorExistenceProperty` is Mathlib's `RiemannHypothesis`
 
-The argument:
+Session 919 statement verification. From s250 to s918 the axiom
+`berry_keating_operator_existence_axiom` asserted
+`BerryKeatingOperatorExistenceProperty`. The four theorems below show,
+using no axiom beyond `propext`, `Classical.choice` and `Quot.sound`, that
+this property is exactly Mathlib's `RiemannHypothesis`:
+
+1. `re_pos_and_re_lt_one_of_riemannZeta_eq_zero`: a zero of `riemannZeta`
+   that is not a trivial zero `-2(n+1)` lies in the open critical strip.
+   Mathlib's zero-free half-plane `1 ≤ re s` gives `re s < 1`. If
+   `re s ≤ 0`, the functional equation `riemannZeta_one_sub` at `1 - s`
+   (which has real part at least 1) forces `cos (π(1-s)/2) = 0`, so
+   `s = -2k` for an integer `k ≥ 0`. `k = 0` is ruled out by
+   `riemannZeta_zero`, and `k ≥ 1` is a trivial zero.
+2. `forall_nontrivialZetaZero_re_eq_half_iff_riemannHypothesis`: "every
+   `NontrivialZetaZero` has real part 1/2" is equivalent to Mathlib's
+   `RiemannHypothesis`.
+3. `berryKeatingOperatorExistenceProperty_iff_forall_re_eq_half`: the
+   property is equivalent to its critical-line half. Its operator half is
+   `berryKeatingOperator_exists_diagonal`, and `z = 1/2 + i·Im z` is
+   `Re z = 1/2`.
+4. `berryKeatingOperatorExistenceProperty_iff_riemannHypothesis`: 3, then 2.
+
+So assuming the property is assuming RH, nothing more and nothing less,
+and the axiom is stated below as `RiemannHypothesis`. Whether it holds is
+open: a proof of it would be a proof of RH, and a refutation would be a
+zero off the critical line.
+-/
+
+/-- **Zeros of `riemannZeta` other than the trivial zeros lie in the open
+    critical strip** `0 < re s < 1` (s919, pure kernel).
+
+    The hypotheses are those of Mathlib's `RiemannHypothesis` minus
+    `s ≠ 1`, which is not needed: Mathlib's
+    `riemannZeta_ne_zero_of_one_le_re` covers `s = 1` (junk value) too.
+    Upper bound: that zero-free half-plane. Lower bound: for `re s ≤ 0`,
+    `s ≠ 0` by `riemannZeta_zero`; the functional equation
+    `riemannZeta_one_sub` at `t = 1 - s` (with `1 ≤ re t`, so `ζ t ≠ 0`,
+    `Γ t ≠ 0`) forces `cos (π t / 2) = 0`, so `t = 2k + 1` and `s = -2k`
+    with `k ≥ 1`, a trivial zero. -/
+theorem re_pos_and_re_lt_one_of_riemannZeta_eq_zero (s : ℂ)
+    (hz : riemannZeta s = 0) (hnt : ¬∃ n : ℕ, s = -2 * (n + 1)) :
+    0 < s.re ∧ s.re < 1 := by
+  refine ⟨?_, ?_⟩
+  · by_contra hlt
+    have hle : s.re ≤ 0 := not_lt.mp hlt
+    have hs0 : s ≠ 0 := by
+      rintro rfl
+      rw [riemannZeta_zero] at hz
+      norm_num at hz
+    set t : ℂ := 1 - s with ht
+    have hre : 1 ≤ t.re := by
+      rw [ht, sub_re, one_re]
+      linarith
+    have htn : ∀ n : ℕ, t ≠ -n := by
+      intro n hn
+      have h := congrArg Complex.re hn
+      rw [neg_re, natCast_re] at h
+      have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+      linarith
+    have hst : 1 - t = s := by rw [ht]; ring
+    have ht1 : t ≠ 1 := by
+      intro h
+      apply hs0
+      rw [← hst, h, sub_self]
+    have hfe := riemannZeta_one_sub htn ht1
+    rw [hst, hz] at hfe
+    have hzt : riemannZeta t ≠ 0 := riemannZeta_ne_zero_of_one_le_re hre
+    have hG : Complex.Gamma t ≠ 0 := Complex.Gamma_ne_zero htn
+    have hpi : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+    have hpow : (2 * (Real.pi : ℂ)) ^ (-t) ≠ 0 := by
+      apply (Complex.cpow_ne_zero_iff_of_exponent_ne_zero _).mpr
+      · exact mul_ne_zero two_ne_zero hpi
+      · intro h
+        have h2 := congrArg Complex.re (neg_eq_zero.mp h)
+        rw [zero_re] at h2
+        linarith
+    have hcos : Complex.cos (Real.pi * t / 2) = 0 := by
+      by_contra hc
+      exact mul_ne_zero (mul_ne_zero (mul_ne_zero (mul_ne_zero two_ne_zero hpow) hG) hc) hzt
+        hfe.symm
+    obtain ⟨k, hk⟩ := Complex.cos_eq_zero_iff.mp hcos
+    have htk : t = 2 * k + 1 := by
+      have h2 : (Real.pi : ℂ) * t = Real.pi * (2 * k + 1) := by linear_combination 2 * hk
+      exact mul_left_cancel₀ hpi h2
+    have hsk : s = -2 * (k : ℂ) := by
+      rw [← hst, htk]
+      ring
+    have hkre : s.re = -2 * (k : ℝ) := by
+      rw [hsk, mul_re, intCast_re, intCast_im]
+      norm_num
+    have hk0 : 0 ≤ k := by
+      by_contra hnonneg
+      have hneg : k < 0 := not_le.mp hnonneg
+      have : (k : ℝ) < 0 := by exact_mod_cast hneg
+      linarith
+    rcases hk0.eq_or_lt with hk00 | hkpos
+    · apply hs0
+      rw [hsk, ← hk00, Int.cast_zero, mul_zero]
+    · apply hnt
+      obtain ⟨m, hm⟩ := Int.eq_ofNat_of_zero_le hk0
+      refine ⟨m - 1, ?_⟩
+      have hm1 : 1 ≤ m := by omega
+      rw [hsk, hm]
+      push_cast [hm1]
+      ring
+  · by_contra hlt1
+    have hge : 1 ≤ s.re := not_lt.mp hlt1
+    exact riemannZeta_ne_zero_of_one_le_re hge hz
+
+/-- **The in-file critical-line statement is Mathlib's Riemann Hypothesis**
+    (s919, pure kernel): every `NontrivialZetaZero` has real part `1/2`
+    iff `RiemannHypothesis`. Forward: a Mathlib nontrivial zero lies in the
+    open strip (`re_pos_and_re_lt_one_of_riemannZeta_eq_zero`), so it is a
+    `NontrivialZetaZero`. Backward: a `NontrivialZetaZero` has positive
+    real part, so it is not a trivial zero `-2(n+1)`, and real part below 1,
+    so it is not `1`. -/
+theorem forall_nontrivialZetaZero_re_eq_half_iff_riemannHypothesis :
+    (∀ z : NontrivialZetaZero, z.val.re = 1 / 2) ↔ _root_.RiemannHypothesis := by
+  constructor
+  · intro h s hz hnt _
+    obtain ⟨h0, hlt⟩ := re_pos_and_re_lt_one_of_riemannZeta_eq_zero s hz hnt
+    exact h ⟨s, h0, hlt, hz⟩
+  · intro h z
+    refine h z.val z.isZero ?_ ?_
+    · rintro ⟨n, hn⟩
+      have hre := congrArg Complex.re hn
+      have h0 := z.re_pos
+      have : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+      rw [mul_re] at hre
+      norm_num at hre
+      linarith
+    · intro h1
+      have hlt := z.re_lt_one
+      rw [h1, one_re] at hlt
+      exact lt_irrefl 1 hlt
+
+/-- **The Berry-Keating existence property is its critical-line half**
+    (s919, pure kernel). The operator half is supplied outright by
+    `berryKeatingOperator_exists_diagonal`, and for each zero,
+    `z.val = 1/2 + i·z.val.im` is equivalent to `z.val.re = 1/2`. -/
+theorem berryKeatingOperatorExistenceProperty_iff_forall_re_eq_half :
+    BerryKeatingOperatorExistenceProperty ↔
+      ∀ z : NontrivialZetaZero, z.val.re = 1 / 2 := by
+  constructor
+  · exact BerryKeatingOperatorExistenceProperty.all_zeros_on_critical_line
+  · intro hRH
+    obtain ⟨H, i1, i2, i3, ⟨bk⟩⟩ := berryKeatingOperator_exists_diagonal
+    refine ⟨H, i1, i2, i3, bk, fun z => ?_⟩
+    apply Complex.ext <;> simp [hRH z]
+
+/-- **`BerryKeatingOperatorExistenceProperty` is equivalent to Mathlib's
+    `RiemannHypothesis`** (s919, pure kernel; the in-tree form of the s919
+    scout's `bk_axiom_statement_iff_RH`).
+
+    This is the reason the pre-s919 axiom `berry_keating_operator_existence_axiom`
+    was restated as `riemann_hypothesis_axiom : RiemannHypothesis`: its
+    statement was RH all along, and the Berry-Keating operator in its name
+    carried no content. -/
+theorem berryKeatingOperatorExistenceProperty_iff_riemannHypothesis :
+    BerryKeatingOperatorExistenceProperty ↔ _root_.RiemannHypothesis :=
+  berryKeatingOperatorExistenceProperty_iff_forall_re_eq_half.trans
+    forall_nontrivialZetaZero_re_eq_half_iff_riemannHypothesis
+
+/-- **The Riemann Hypothesis, assumed** (session 919 restatement of the
+    session-250 axiom; Clay Millennium Prize problem, open).
+
+    The statement is Mathlib's `RiemannHypothesis`, verbatim: every zero
+    `s` of `riemannZeta` with `s` not a trivial zero `-2(n+1)` and
+    `s ≠ 1` has `s.re = 1/2`. Nothing about operators, Hilbert spaces or
+    spectra is asserted.
+
+    **History.** From s250 to s918 this assumption was stated as
+    `berry_keating_operator_existence_axiom : BerryKeatingOperatorExistenceProperty`
+    and described as Berry-Keating / Hilbert-Polya operator existence.
+    Session 919 proved, pure kernel,
+    `berryKeatingOperatorExistenceProperty_iff_riemannHypothesis`. The
+    operator half of that statement is a theorem (a diagonal operator over
+    an enumeration of the ordinates), and its critical-line half never
+    mentions the operator. So the old axiom asserted RH and nothing else,
+    and it is restated here under the name of what it asserts. The old
+    name survives as a deprecated theorem with the old statement, proved
+    from this axiom.
+
+    **Status.** Neither provable nor refutable with current mathematics:
+    a proof is a proof of RH, and a refutation is a zero off the line.
+    Retiring it means proving RH. No operator construction alone retires
+    it, because the operator half of the old statement was already free.
+
+    **Carriers.** `berryKeatingOperatorExistenceProperty` and the
+    deprecated alias `berry_keating_operator_existence_axiom`, nothing
+    else in the tree at s919. `berryKeatingConjecture_unconditional` no
+    longer rests on it.
+
+    **References.** Riemann (1859); Mathlib `RiemannHypothesis`
+    (`Mathlib/NumberTheory/LSeries/RiemannZeta.lean`); Bombieri, "The
+    Riemann Hypothesis", Clay Mathematics Institute problem description. -/
+axiom riemann_hypothesis_axiom : _root_.RiemannHypothesis
+
+/-- **Berry-Keating existence property, from the Riemann Hypothesis**
+    (session 346 Stream D iter 15; reproved s919).
+
+    Since s919 this is `berryKeatingOperatorExistenceProperty_iff_riemannHypothesis`
+    applied to `riemann_hypothesis_axiom`. It rests on that axiom and on
+    nothing else beyond the kernel three. Before s919 its body was the
+    axiom `berry_keating_operator_existence_axiom` itself. The statement
+    is unchanged, and downstream Path β consumers need no edit.
+
+    The theorem asserts RH in operator dress. The operator it exhibits
+    is the diagonal witness, which needs no project axiom. -/
+theorem berryKeatingOperatorExistenceProperty :
+    BerryKeatingOperatorExistenceProperty :=
+  berryKeatingOperatorExistenceProperty_iff_riemannHypothesis.mpr riemann_hypothesis_axiom
+
+/-- **Deprecated name** (s919) for `berryKeatingOperatorExistenceProperty`.
+
+    From s250 to s918 this name was an AXIOM with this statement. Session
+    919 proved the statement equivalent to Mathlib's `RiemannHypothesis`
+    (`berryKeatingOperatorExistenceProperty_iff_riemannHypothesis`), so
+    the axiom was restated as `riemann_hypothesis_axiom` and this name
+    became a theorem with the same statement, kept so consumers do not
+    break. It is NOT retired by proof: it rests on `riemann_hypothesis_axiom`. -/
+@[deprecated berryKeatingOperatorExistenceProperty (since := "2026-10-06")]
+theorem berry_keating_operator_existence_axiom :
+    BerryKeatingOperatorExistenceProperty :=
+  berryKeatingOperatorExistenceProperty
+
+/-- **Bare Berry-Keating-operator existence, unconditional — PURE KERNEL
+    since s919.**
+
+    There exists a complete Hilbert space carrying a `BerryKeatingOperator`:
+    a self-adjoint operator, with a spectral measure, whose point spectrum
+    CONTAINS the imaginary parts of the nontrivial zeta zeros. No operator
+    is supplied as input.
+
+    **This is not the Berry-Keating conjecture** (s711 correction). The
+    structure is one-directional (zeros → eigenvalues, no converse, no
+    naturality), and the statement is witnessed by a diagonal operator
+    over a choice-enumeration of the ordinates. Since s919 the proof is
+    exactly that witness, `berryKeatingOperator_exists_diagonal`, and the
+    closure is `propext`, `Classical.choice`, `Quot.sound`.
+
+    **History.** Companion to the conditional-form `berryKeatingConjecture`
+    (s247). Closed s250 against the then-axiom
+    `berry_keating_operator_existence_axiom`. Restated s346 through
+    `berryKeatingOperatorExistenceProperty`. Classified `axiom_discharged`
+    (transitively) at s797, because the body rebuilt a weaker existential
+    from the axiom by dropping the critical-line conjunct. Re-proved s919
+    from the diagonal witness: the axiom (now `riemann_hypothesis_axiom`)
+    is no longer in its closure. The statement is an existence claim about
+    a deliberately weak structure, so this sorry-free, axiom-free proof is
+    not evidence about Berry-Keating or about RH. -/
+theorem berryKeatingConjecture_unconditional :
+    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
+      (_ : CompleteSpace H), Nonempty (BerryKeatingOperator H) :=
+  berryKeatingOperator_exists_diagonal
+
+-- ============================================================
+-- THE SPECTRAL BRIDGE (CONDITIONAL FORM)
+-- ============================================================
+
+/-- **Spectral Bridge** (conditional form): a nontrivial zero that admits the
+critical-line decomposition `hrec` has real part 1/2.
+
+**What the Lean statement carries (s919 honesty note).** The operator
+argument `_bk` is unused: the conclusion follows from `hrec` alone by
+arithmetic, and no spectral fact enters the proof. The informal
+Hilbert-Polya argument below is the motivation, not what is checked.
+
+The informal argument:
 1. If T is self-adjoint, then sigma(T) is contained in R (spectrum_real).
 2. In particular, all eigenvalues t_n are real.
 3. The nontrivial zeros are s_n = 1/2 + i*t_n.
 4. Since t_n is real, Re(s_n) = 1/2.
 5. Therefore all nontrivial zeros lie on the critical line.
 
-This is the core insight of the Hilbert-Polya program: reducing a
-number-theoretic conjecture to a spectral-theoretic fact. PhysProof's
-`spectrum_real` theorem (proved for unbounded self-adjoint operators)
-provides the formal backbone.
+This is the informal Hilbert-Polya motivation. In this file it does not
+go through: `zerosAreEigenvalues` records `Im z`, which is real whatever
+`Re z` is, so self-adjointness (and PhysProof's `spectrum_real`) says
+nothing about real parts.
 
 NOTE: This theorem is PROVED (conditional form): given the explicit
 critical-line reconstruction hypothesis `hrec`, the proof reads off the
 real part by `rw [hrec]; simp`. It is NOT sorry'd and does not depend on
-`berryKeatingConjecture`. The STRUCTURE -- self-adjointness to real spectrum
-to critical line -- is the mathematical content; the missing `hrec` field on
-`BerryKeatingOperator` is what keeps the *unconditional* RH open (see the
-conditional-form NOTE below). -/
+`berryKeatingConjecture`. The content is entirely in `hrec`, which is RH
+for this zero. No field could be added to `BerryKeatingOperator` that
+discharges `hrec` without making the structure RH-strength (inhabiting it
+would require proving RH); the unconditional statement is RH itself. -/
 theorem spectralBridge (_bk : BerryKeatingOperator H) (z : NontrivialZetaZero)
     (hrec : z.val = (1 / 2 : ℂ) + (z.val.im : ℂ) * Complex.I) :
     z.val.re = 1 / 2 := by
@@ -890,22 +1047,27 @@ theorem spectralBridge (_bk : BerryKeatingOperator H) (z : NontrivialZetaZero)
   -- missing piece to an explicit hypothesis: each nontrivial zeta zero
   -- admits the critical-line decomposition `z.val = 1/2 + i z.val.im`. The
   -- proof then reduces to a single Complex.re/im calculation (via simp).
-  -- Once `BerryKeatingOperator` is strengthened with a reconstruction
-  -- field, `hrec` can be discharged from that field and this theorem
-  -- becomes unconditional.
+  -- (s919) A reconstruction field would make `BerryKeatingOperator`
+  -- RH-strength: constructing one would require proving RH. So adding it
+  -- is not a route to an unconditional theorem.
   -- REFERENCE: Berry & Keating (1999); Hilbert-Polya program.
 
-/-- **Riemann Hypothesis** (conditional on Berry-Keating):
-All nontrivial zeros of the Riemann zeta function have real part 1/2.
+/-- **Riemann Hypothesis** (conditional form):
+All nontrivial zeros of the Riemann zeta function have real part 1/2,
+given the per-zero critical-line decomposition `hrec`.
 
-This is the conditional form: IF the Berry-Keating operator exists, THEN RH holds.
-The unconditional RH remains a Millennium Prize Problem.
+The operator `bk` is passed to `spectralBridge`, which does not use it:
+the conclusion follows from `hrec` alone (s919 honesty note). The
+conclusion is Mathlib's `RiemannHypothesis` in the in-file form
+(`forall_nontrivialZetaZero_re_eq_half_iff_riemannHypothesis`), and the
+unconditional RH remains a Millennium Prize Problem.
 
 NOTE: PROVED (conditional form, not sorry'd): the body is
 `fun z => spectralBridge bk z (hrec z)`. This packages `spectralBridge`
 into the standard RH statement form `∀ z, z.val.re = 1/2`, gated on the
-per-zero reconstruction hypothesis `hrec`. The *unconditional* RH stays
-open because no `BerryKeatingOperator` field supplies `hrec`. -/
+per-zero reconstruction hypothesis `hrec`. `hrec` for every zero is RH
+itself, so in substance this theorem is RH → RH; the unconditional RH is
+open (a Millennium Prize Problem). -/
 theorem riemannHypothesis_conditional (bk : BerryKeatingOperator H)
     (hrec : ∀ z : NontrivialZetaZero,
       z.val = (1 / 2 : ℂ) + (z.val.im : ℂ) * Complex.I) :
@@ -992,7 +1154,6 @@ theorem connesTraceFormula : ConnesTraceFormulaHolds :=
 
 -- Iter-15 (session 346) structural-typing additions
 #check @BerryKeatingOperatorExistenceProperty
-#check @berry_keating_operator_existence_axiom
 #check @berryKeatingOperatorExistenceProperty
 #check @BerryKeatingOperatorExistenceProperty.criticalLineDecomposition
 #check @BerryKeatingOperatorExistenceProperty.zero_decomposition_at
@@ -1003,13 +1164,26 @@ theorem connesTraceFormula : ConnesTraceFormulaHolds :=
 #check @BerryKeatingOperatorExistenceProperty.toExistential
 #check @BerryKeatingOperatorExistenceProperty.toNonemptyExistential
 
--- Iter-15 path-β axiom hygiene: confirm the structural-typing additions
--- introduce no new axioms beyond the kernel set + the existing
--- berry_keating_operator_existence_axiom (when transitively required).
+-- Iter-15 path-β axiom hygiene: the projections are hypothesis-form and
+-- introduce no axiom beyond the kernel set. Since s919
+-- berryKeatingConjecture_unconditional is the diagonal witness, so its
+-- closure is the kernel set too (pinned by `assert_pure_kernel` below).
 #print axioms berryKeatingConjecture_unconditional
 #print axioms BerryKeatingOperatorExistenceProperty.zero_re_eq_half
 #print axioms BerryKeatingOperatorExistenceProperty.spectralBridge_apply
 #print axioms BerryKeatingOperatorExistenceProperty.toNonemptyExistential
+
+-- Session 919: the property is Mathlib's RiemannHypothesis, and the axiom is
+-- stated as RH. Expected closures: the four equivalence theorems are the
+-- kernel set alone; berryKeatingOperatorExistenceProperty is the kernel set
+-- plus riemann_hypothesis_axiom (its only non-kernel dependency).
+#check @riemann_hypothesis_axiom
+#check @re_pos_and_re_lt_one_of_riemannZeta_eq_zero
+#check @forall_nontrivialZetaZero_re_eq_half_iff_riemannHypothesis
+#check @berryKeatingOperatorExistenceProperty_iff_forall_re_eq_half
+#check @berryKeatingOperatorExistenceProperty_iff_riemannHypothesis
+#print axioms berryKeatingOperatorExistenceProperty_iff_riemannHypothesis
+#print axioms berryKeatingOperatorExistenceProperty
 
 -- Session 711 diagonal-instantiation additions (the measurable twin's
 -- #check retired s888 with the theorem, prop-2026-08-12-009)
@@ -1033,7 +1207,8 @@ theorem connesTraceFormula : ConnesTraceFormulaHolds :=
 #print axioms diagonalBKSpectralMeasure_representsC
 
 -- Session 711 axiom hygiene, tightened s726: the diagonal witness must NOT
--- depend on berry_keating_operator_existence_axiom NOR (since the s726
+-- depend on the RH axiom (riemann_hypothesis_axiom; before s919
+-- berry_keating_operator_existence_axiom) NOR (since the s726
 -- re-founding on the constructive diagPVM + Represents bridge) on
 -- spectral_theorem_axiom — nor on the two kernel-refuted PVM-integration
 -- axioms (statement-level dependencies of Represents itself; deleted s905
@@ -1046,6 +1221,17 @@ theorem connesTraceFormula : ConnesTraceFormulaHolds :=
 #print axioms diagonalBerryKeatingOperator
 #print axioms berryKeatingOperator_exists_diagonal
 
+-- Session 919 purity pins. Each fails the build if the declaration ever
+-- rests on any axiom beyond propext, Classical.choice and Quot.sound. The
+-- first is the s919 re-proof; the next four are the equivalence chain that
+-- makes the RH restatement of the axiom a theorem-backed rename, not a
+-- relabelling on faith.
+assert_pure_kernel berryKeatingConjecture_unconditional
+assert_pure_kernel re_pos_and_re_lt_one_of_riemannZeta_eq_zero
+assert_pure_kernel forall_nontrivialZetaZero_re_eq_half_iff_riemannHypothesis
+assert_pure_kernel berryKeatingOperatorExistenceProperty_iff_forall_re_eq_half
+assert_pure_kernel berryKeatingOperatorExistenceProperty_iff_riemannHypothesis
+
 end PhysProof.RiemannHypothesis
 
 -- ============================================================
@@ -1053,16 +1239,18 @@ end PhysProof.RiemannHypothesis
 namespace PhysProof.RiemannHypothesis
 -- assert_no_sorry berryKeatingConjecture  -- skip: conditional form, type sig references BerryKeatingOperator → SpectralMeasure transitively sorry-dependent (spectralPVM cluster, unaffected by compact_simple_classification axiom refactor)
 -- assert_no_sorry spectralBridge  -- skip: conditional form, same spectralPVM cluster dependency
--- Session 250: _unconditional companion closed via berry_keating_operator_existence_axiom.
--- Kernel depends on the axiom (principled Mathlib-debt, registered in MathLibDebt.lean).
+-- Session 250: _unconditional companion closed via the then-axiom
+-- berry_keating_operator_existence_axiom. Session 919: re-proved from the
+-- diagonal witness, pure kernel (assert_pure_kernel in the validation block).
 -- No sorry in the proof body; assert_no_sorry passes.
 assert_no_sorry berryKeatingConjecture_unconditional
 assert_no_sorry connesTraceFormula
 assert_no_sorry montgomeryPairCorrelation
 -- Session 346 iter-15: structural-typing additions for Berry-Keating.
--- The witness theorem `berryKeatingOperatorExistenceProperty` is an
--- alias of the Mathlib-debt axiom; all path-β projections are pure
--- kernel computations from the witness with no sorry.
+-- The witness theorem `berryKeatingOperatorExistenceProperty` is, since
+-- s919, the RH axiom `riemann_hypothesis_axiom` pushed through the pure-kernel
+-- equivalence with RH; all path-β projections are pure kernel computations
+-- from the witness with no sorry.
 assert_no_sorry berryKeatingOperatorExistenceProperty
 assert_no_sorry BerryKeatingOperatorExistenceProperty.criticalLineDecomposition
 assert_no_sorry BerryKeatingOperatorExistenceProperty.zero_decomposition_at

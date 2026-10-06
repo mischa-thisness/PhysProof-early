@@ -303,11 +303,17 @@ Returns `(scanned, reportable, generated, matchedAxioms)`.
 
 **Why a string form exists.** `#axiom_carriers` resolves its argument as a
 global constant, which means it cannot address a `private` axiom from outside
-its module — and in this project that is most of the interesting ones: both
-bisection axioms in `FiniteDimSpectral.lean`, the whole `fermionDualMapExt`
-cluster in `FockSpace.lean`, every `freeScalarField_*` axiom, and
-`integralBounded_indicatorBdd_tendsto_axiom`. Half the corrected census was
-unmeasurable without this.
+its module — and when this form was added (session 803) that was most of the
+interesting ones: both bisection axioms in `FiniteDimSpectral.lean`
+(kernel-refuted and deleted s903), the whole `fermionDualMapExt` cluster in
+`FockSpace.lean` (retired s919: constructed as a def, the other three proved),
+every `freeScalarField_*` axiom, and `integralBounded_indicatorBdd_tendsto_axiom`
+(deleted s905). Half the corrected census was unmeasurable without this. Of
+that list only `freeScalarField_*` axioms are still declared (`ScalarField.lean`),
+but as of session 919 they are not the only live private axioms: about ten
+others remain, among them `spectralPVM_exists_axiom` (`PVMBridge.lean`) and
+`su_n_simply_connected_axiom` (`MatrixLieGroup.lean`), and only this form can
+address any of them from outside its module.
 
 **Why `matchedAxioms` is returned rather than discarded.** `AssertNotAxiom.lean`
 documents the hazard this form carries: "a rename of the target axiom makes
@@ -465,12 +471,15 @@ open PhysProof.Util in
 of `#axiom_carriers`, for `private` axioms.
 
 `#axiom_carriers` resolves a global constant, so it cannot name a `private`
-axiom from outside its module. That excludes most of this project's interesting
-debt: both bisection axioms in `FiniteDimSpectral.lean`, the `fermionDualMapExt`
-cluster, every `freeScalarField_*` axiom, and
-`integralBounded_indicatorBdd_tendsto_axiom`. This form matches by fully
-qualified name or by private-mangled dot-suffix, exactly as
-`assert_not_axiom_matching` does.
+axiom from outside its module. When this form was added (session 803) that
+excluded most of this project's interesting debt: both bisection axioms in
+`FiniteDimSpectral.lean` (deleted s903), the `fermionDualMapExt` cluster
+(retired s919), every `freeScalarField_*` axiom, and
+`integralBounded_indicatorBdd_tendsto_axiom` (deleted s905). It still excludes
+every private axiom that remains; as of session 919 those include the surviving
+`freeScalarField_*` axioms, `spectralPVM_exists_axiom` and
+`su_n_simply_connected_axiom`, among others. This form matches by fully qualified
+name or by private-mangled dot-suffix, exactly as `assert_not_axiom_matching` does.
 
 **Fails on a pattern that matches nothing.** `AssertNotAxiom.lean` records that
 the string form's hazard is silent vacuity after a rename, and asks callers to
@@ -589,10 +598,12 @@ and deleted it a few hours later, so
 it passes vacuously, for exactly the reason this note warns about, because its
 subject no longer exists. It is deliberately left in place as the record of a
 control that stopped controlling when the tree moved under it.
-`probe_retired_negcontrol3.lean` is the live replacement, pinned to
-`hermitian_eigenvalues₀_continuous`, which is still declared; if THAT file ever
-compiles clean, either its subject was retired — re-point it at another live
-axiom — or the gate has gone blind.
+`probe_retired_negcontrol3.lean` replaced it, pinned to
+`hermitian_eigenvalues₀_continuous` — and decayed the same way in session 919,
+when that axiom was proved. `probe_retired_negcontrol4.lean` is the live
+replacement, pinned to `minlos_extension_axiom`, which is still declared; if THAT
+file ever compiles clean, either its subject was retired — re-point it at another
+live axiom — or the gate has gone blind.
 
 So: **put these assertions in `PhysProof.lean`**, the root module that imports
 the whole library. That is the only position from which absence means absence

@@ -81,8 +81,13 @@ open, and the pair is falsifiable in form without being vacuous.
 uncertainty, taken in the ML-limited regime — a saturating point would satisfy the positive
 lock trivially. Ness et al. 2021 (Sci. Adv. 7, eabj9119) observe the MT/ML crossover but
 publish no such scalar; Bason et al. 2012 was not obtained. Note also that
-`piHbarHalfJouleSeconds` is a 5-digit truncation of `π ℏ / 2`, so a datum within
-`10⁻⁵` relative of the floor could not be adjudicated by this chain as written.
+`piHbarHalfJouleSeconds` is exactly `π ℏ / 2 = h / 4` with the SI-exact `h`
+(`piHbarHalfJouleSeconds_eq_planck_div_four`, s919), so the chain's floor carries no
+rounding: a datum is adjudicated against the Margolus-Levitin floor itself, and a
+saturating datum sits exactly on it. Until s919 this note called the constant a 5-digit
+truncation; it was in fact `1.6566 × 10⁻³⁴` J·s, rounded UP about `5 × 10⁻⁵` relative
+above `h / 4`, so a narrow datum at true saturation would have satisfied the hypothesis of
+`ml_falsified_by_sub_threshold_datum` and wrongly refuted the realization premise.
 
 ## Theorems
 - `ml_axiom_predicts_action_datum_in_Ici` : the positive direction, under the realization

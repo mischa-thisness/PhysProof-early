@@ -1,0 +1,100 @@
+--- a/PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean
++++ b/PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean
+@@ -150,7 +150,7 @@
+ -/
+ 
+ /- NARRATIVE
+-This file formalizes Gaussian measures on real Hilbert spaces and the Cameron-Martin theorem, the mathematical bedrock for making sense of the path integrals of quantum field theory, where the free-field Euclidean measure is a Gaussian with covariance C = (-Delta + m^2)^{-1}. Following Bogachev's Gaussian Measures (AMS 1998) and the original Cameron-Martin paper (1944), the structure GaussianMeasure bundles a mean, a positive self-adjoint covariance operator, an underlying probability measure, a concrete characteristic-function field charFunction (the predicate GaussianCharFunctionHolds, asserting Mathlib's charFun equals exp(i⟪ξ,m⟫ - ⟪ξ,Cξ⟫/2)), and an mgf identity. That predicate is genuinely discharged in two regimes: dirac_zero_covariance for the degenerate Dirac case and, notably, GaussianCharFunctionHolds.placeholder_unconditional, which on finite-dimensional H constructs an honest witness by pulling Mathlib's multivariateGaussian back along an orthonormal basis (covarianceMatrix, its isHermitian/posSemidef lemmas, gaussianMeasureOnH, charFun_multivariateGaussian). The Cameron-Martin space (Set.range covariance) is proved a subspace; cameronMartinDensity is proved measurable and proved to integrate to 1 via the MGF. Physically this density governs how external source insertions translate the field measure. Formalization status: the file has zero sorry proof-terms; every theorem carries a real proof. The single open ingredient — the measure-level identity μ(·+Ck) = μ.withDensity(ρ_k) — is isolated as one named private axiom, cameron_martin_withDensity_axiom, which cameron_martin_withDensity and the corollary cameron_martin invoke; its docstring documents the Mathlib gap and citations.
++This file formalizes Gaussian measures on real Hilbert spaces and the Cameron-Martin theorem, the mathematical bedrock for making sense of the path integrals of quantum field theory, where the free-field Euclidean measure is a Gaussian with covariance C = (-Delta + m^2)^{-1}. Following Bogachev's Gaussian Measures (AMS 1998) and the original Cameron-Martin paper (1944), the structure GaussianMeasure bundles a mean, a positive self-adjoint covariance operator, an underlying probability measure, a concrete characteristic-function field charFunction (the predicate GaussianCharFunctionHolds, asserting Mathlib's charFun equals exp(i⟪ξ,m⟫ - ⟪ξ,Cξ⟫/2)), and an mgf identity. That predicate is genuinely discharged in two regimes: dirac_zero_covariance for the degenerate Dirac case and, notably, GaussianCharFunctionHolds.placeholder_unconditional, which on finite-dimensional H constructs an honest witness by pulling Mathlib's multivariateGaussian back along an orthonormal basis (covarianceMatrix, its isHermitian/posSemidef lemmas, gaussianMeasureOnH, charFun_multivariateGaussian). The Cameron-Martin space (Set.range covariance) is proved a subspace; cameronMartinDensity is proved measurable and proved to integrate to 1 via the MGF. Physically this density governs how external source insertions translate the field measure. Formalization status: the file has zero sorry proof-terms; every theorem carries a real proof. The single open ingredient — the measure-level identity μ(·+Ck) = μ.withDensity(ρ_k) — is isolated as one named private axiom, cameron_martin_withDensity_axiom, which cameron_martin_withDensity and the corollary cameron_martin invoke; its docstring documents the Mathlib gap and citations. Since session 919 all three are stated for separable H only (SecondCountableTopology H): a non-separable countermodel showed that the unrestricted statement forbids real-valued-measurable cardinals, so ZFC does not prove it if measurable cardinals are consistent, and it could never have been retired by a proof.
+ -/
+ 
+ noncomputable section
+@@ -810,11 +810,36 @@
+     open ingredient is the Hilbert-space-valued Gaussian constructor.
+ 
+     **Why axiom not proof.** The identity is a fundamental theorem of
+-    probability; Bogachev proves it in full generality in *Gaussian
+-    Measures* (AMS 1998). Using it conditionally (and tracking the
+-    upstream debt explicitly) lets downstream QFT consequences proceed
++    probability; Bogachev proves it for Radon Gaussian measures in
++    *Gaussian Measures* (AMS 1998). Using it conditionally (and tracking
++    the upstream debt explicitly) lets downstream QFT consequences proceed
+     without a `sorry` token at the identity's site.
+ 
++    **Separability hypothesis (session 919).** `[SecondCountableTopology H]`
++    was added in s919. Before it, the axiom quantified over every complete
++    real inner product space, separable or not, and in that generality ZFC
++    does not prove it (if measurable cardinals are consistent). Uniqueness
++    of a Borel measure from its characteristic functional is a separable
++    theorem (Mathlib's `Measure.ext_of_charFun` assumes
++    `SecondCountableTopology`) and can fail without it. The s919
++    countermodel takes `H = ℓ²(Option κ)` and any diffuse probability `ν`
++    on the full power set of `κ`, and mixes over `a ∼ ν` the law of
++    `g • (e_none + e_some a)` with `g` standard normal. The result is a
++    genuine `GaussianMeasure` (mean `0`, rank-one covariance onto
++    `e_none`, every field proved), yet its translate by `C e_none` gives
++    mass `1` to a closed set the Cameron-Martin reweighting gives mass `0`.
++    Kernel-checked in hypothesis form, with closure = the three kernel
++    axioms: `cm_statement_forbids_rvm` (the pre-s919 statement implies
++    that no type carries a diffuse probability measure on all of its
++    subsets, i.e. that no real-valued-measurable cardinal exists) and
++    `cm_ac_statement_forbids_rvm` (the same for the pre-s919
++    `cameron_martin`). ZFC does not prove that conclusion if measurable
++    cardinals are consistent (Solovay 1971), so the unrestricted axiom
++    could never be retired by a proof. On a separable `H` every Borel
++    probability measure is Radon, which is the textbook setting (Da Prato
++    and Zabczyk work on separable Hilbert spaces throughout). Record:
++    `META/s919-scope/repair/cameron-martin/CameronMartinNonseparable.lean`.
++
+     **References.**
+     * Cameron & Martin (1944), *Ann. of Math.*, Vol 45 no 2, pp. 386-396.
+     * Bogachev, *Gaussian Measures* (AMS Monographs 62, 1998), Thm 2.6.1.
+@@ -822,7 +847,7 @@
+       (2nd ed., Cambridge 2014), §1.2. -/
+ private axiom cameron_martin_withDensity_axiom {H : Type*}
+     [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
+-    [MeasurableSpace H] [BorelSpace H] [MeasurableAdd H]
++    [MeasurableSpace H] [BorelSpace H] [SecondCountableTopology H] [MeasurableAdd H]
+     (μ : GaussianMeasure H) (k : H) :
+     μ.measure.map (· + μ.covariance k) = μ.measure.withDensity (cameronMartinDensity μ k)
+ 
+@@ -837,10 +862,17 @@
+ 
+     Discharged in session 239 via `cameron_martin_withDensity_axiom`
+     (Mathlib-debt; see that axiom's docstring for the upstream-gap
+-    analysis and citations). -/
++    analysis and citations).
++
++    `H` is separable (`[SecondCountableTopology H]`, session 919). On a
++    non-separable `H` the identity fails in any model of ZFC with a
++    real-valued-measurable cardinal: the s919 countermodel shows the
++    unrestricted statement rules such cardinals out, which ZFC does not
++    prove if measurable cardinals are consistent (see the axiom's
++    docstring). -/
+ theorem cameron_martin_withDensity {H : Type*} [NormedAddCommGroup H]
+     [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
+-    [BorelSpace H] [MeasurableAdd H]
++    [BorelSpace H] [SecondCountableTopology H] [MeasurableAdd H]
+     (μ : GaussianMeasure H) (k : H) :
+     μ.measure.map (· + μ.covariance k) = μ.measure.withDensity (cameronMartinDensity μ k) :=
+   cameron_martin_withDensity_axiom μ k
+@@ -864,10 +896,17 @@
+     In QFT, this theorem underlies the analysis of symmetries of the path
+     integral: a translation of the field φ → φ + h preserves the Gaussian
+     measure (up to a density factor) exactly when h lies in the
+-    Cameron-Martin space of the free-field covariance. -/
++    Cameron-Martin space of the free-field covariance.
++
++    `H` is separable (`[SecondCountableTopology H]`, session 919). The
++    absolute-continuity form fails on non-separable `H` in the same
++    countermodel: there the original measure gives a closed set mass `0`
++    and its translate gives it mass `1`, so the unrestricted statement
++    also implies that no real-valued-measurable cardinal exists
++    (`cm_ac_statement_forbids_rvm`, see the axiom's docstring). -/
+ theorem cameron_martin {H : Type*} [NormedAddCommGroup H]
+     [InnerProductSpace ℝ H] [CompleteSpace H] [MeasurableSpace H]
+-    [BorelSpace H] [MeasurableAdd H]
++    [BorelSpace H] [SecondCountableTopology H] [MeasurableAdd H]
+     (μ : GaussianMeasure H) (h : H) (hh : h ∈ CameronMartinSpace μ) :
+     μ.measure.map (· + h) ≪ μ.measure := by
+   -- Unfold h ∈ CameronMartinSpace to get the witness k with h = C k

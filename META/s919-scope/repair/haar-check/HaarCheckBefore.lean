@@ -1,0 +1,19 @@
+import PhysProof.Targets.MassGapFromLattice
+set_option autoImplicit false
+open private transferMatrix_contraction_axiom from PhysProof.Targets.MassGapFromLattice
+namespace PhysProof
+#print axioms transferMatrix_contraction_axiom
+#print axioms transferMatrix_contraction
+#print axioms transferMatrix_bounded
+#print axioms transferMatrix_eigenvalue_le_one
+#print axioms transferMatrix_eigenvalues_bddAbove
+#print axioms transferMatrix_largestEigenvalue_pos
+#print axioms transferMatrix_secondEigenvalue_pos
+#print axioms lattice_massGap_pos
+#print axioms transferMatrix_memLp
+#print axioms lattice_massGap_uniform_hbound_unsatisfiable
+#print axioms lattice_to_wightman_unconditional_strong
+set_option pp.funBinderTypes true in
+#check @transferMatrix_contraction_axiom
+#check @transferMatrix_contraction
+end PhysProof

@@ -1,0 +1,76 @@
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:215:44: warning: unused variable `hd`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:216:5: warning: unused variable `family`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:217:5: warning: unused variable `hdecay`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:218:14: warning: unused variable `hΔ₀`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:243:50: warning: unused variable `hd`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:244:5: warning: unused variable `family`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:245:14: warning: unused variable `hΔ₀`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:265:51: warning: unused variable `hd`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:266:14: warning: unused variable `hΔ₀`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:267:5: warning: unused variable `family`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:347:15: warning: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp only [sub_self, abs_zero, neg_mul]
+'apply mul_nonneg' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:347:15: warning: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp only [sub_self, abs_zero, neg_mul]
+'apply div_nonneg hC.le' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:347:15: warning: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp only [sub_self, abs_zero, neg_mul]
+'exact (Real.exp_pos _).le' uses '⊢'!
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:485:15: warning: unused variable `hm`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:485:28: warning: unused variable `hC`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:486:5: warning: unused variable `hdecay`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:8:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:73:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:75:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel/patched/ThermodynamicLimit.lean:76:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`

@@ -1,0 +1,74 @@
+META/s919-scope/repair/cameron-martin-check/CheckPatched.lean:454:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/repair/cameron-martin-check/CheckPatched.lean:482:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+@cameron_martin_withDensity_axiom : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : CompleteSpace H] [inst_3 : MeasurableSpace H] [BorelSpace H] [SecondCountableTopology H] [MeasurableAdd H]
+  (μ : GaussianMeasure H) (k : H),
+  MeasureTheory.Measure.map (fun x => x + μ.covariance k) μ.measure = μ.measure.withDensity (cameronMartinDensity μ k)
+@cameron_martin_withDensity : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : CompleteSpace H] [inst_3 : MeasurableSpace H] [BorelSpace H] [SecondCountableTopology H] [MeasurableAdd H]
+  (μ : GaussianMeasure H) (k : H),
+  MeasureTheory.Measure.map (fun x => x + μ.covariance k) μ.measure = μ.measure.withDensity (cameronMartinDensity μ k)
+@cameron_martin : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℝ H]
+  [inst_2 : CompleteSpace H] [inst_3 : MeasurableSpace H] [BorelSpace H] [SecondCountableTopology H] [MeasurableAdd H]
+  (μ : GaussianMeasure H),
+  ∀ h ∈ CameronMartinSpace μ, (MeasureTheory.Measure.map (fun x => x + h) μ.measure).AbsolutelyContinuous μ.measure
+'_private.META.«s919-scope».repair.«cameron-martin-check».CheckPatched.0.PhysProof.cameron_martin_withDensity_axiom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ cameron_martin_withDensity_axiom]
+'PhysProof.cameron_martin_withDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ cameron_martin_withDensity_axiom]
+'PhysProof.cameron_martin' depends on axioms: [propext, Classical.choice, Quot.sound, cameron_martin_withDensity_axiom]
+'PhysProof.cameronMartinDensity_integral_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.cameronMartinDensity_measurable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.gaussianMeasure_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.GaussianCharFunctionHolds.placeholder_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+META/s919-scope/repair/cameron-martin-check/CheckPatched.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckPatched.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckPatched.lean:61:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckPatched.lean:63:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckPatched.lean:64:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckPatched.lean:99:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckPatched.lean:101:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckPatched.lean:129:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckPatched.lean:133:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckPatched.lean:139:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckPatched.lean:147:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckPatched.lean:153:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+rc=0 secs=3

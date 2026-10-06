@@ -1,0 +1,23 @@
+axiom PhysProof.Constructive.mathlib_debt_limit_temperedness : ∀ (d : ℕ) (family : FiniteVolumeSchwingerFamily d)
+  (m C : ℝ) (hm : 0 < m) (hC : 0 < C)
+  (hdec :
+    ∀ (L n : ℕ) (f : EuclideanSpace ℝ (Fin (4 * n)) → ℝ),
+      0 < L → |family.schwingerAtVolume L n f - family.schwingerAtVolume (L + 1) n f| ≤ C * Real.exp (-m * ↑L)),
+  familyReproducedByOSTheory d family →
+    ∀ (g f : EuclideanSpace ℝ (Fin 4) → ℝ),
+      (∀ (x : EuclideanSpace ℝ (Fin 4)), f x ≠ 0 → x ∈ positiveHalfSpace) →
+        ∃ M,
+          ∀ (s : ℝ),
+            0 ≤ s →
+              |schwinger_limit d family m C hm hC hdec 2 fun p =>
+                    let e := (WithLp.equiv 2 (Fin (4 * 2) → ℝ)) p;
+                    let x := (WithLp.equiv 2 (Fin 4 → ℝ)).symm fun k => e ⟨↑k, ⋯⟩;
+                    let y := (WithLp.equiv 2 (Fin 4 → ℝ)).symm fun k => e ⟨4 + ↑k, ⋯⟩;
+                    let y' :=
+                      (WithLp.equiv 2 (Fin 4 → ℝ)).symm fun k =>
+                        if k = 0 then (WithLp.equiv 2 (Fin 4 → ℝ)) y k - s else (WithLp.equiv 2 (Fin 4 → ℝ)) y k;
+                    g x * f y'| ≤
+                M
+'S919QFTVerify.limit_close_to_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919QFTVerify.temperedness_route2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919QFTVerify.temperedness_verbatim' depends on axioms: [propext, Classical.choice, Quot.sound]

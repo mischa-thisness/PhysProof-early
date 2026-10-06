@@ -1,0 +1,66 @@
+@yang_mills_existence_and_mass_gap
+  Spin10 : ∀ [inst : TopologicalSpace Spin10] [inst_1 : Group Spin10] [inst_2 : CompactSimpleLieGroup Spin10]
+  (H_space : Type) [hnag : NormedAddCommGroup H_space] [hips : InnerProductSpace ℂ H_space]
+  [hcs : CompleteSpace H_space] (qft : WightmanTheory (yangMillsFieldContent Spin10) H_space)
+  (classicalAction : (MinkowskiSpace → ℝ) → ℝ) (eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ),
+  qft.isNontrivial →
+    ∀ (Δ : ℝ),
+      0 < Δ →
+        qft.hasMassGap Δ →
+          qft.hasClassicalLimit classicalAction eulerLagrangeOp →
+            ∃ H_space x x_1,
+              ∃ (x_2 : CompleteSpace H_space),
+                ∃ qft,
+                  qft.isNontrivial ∧
+                    (∃ Δ, 0 < Δ ∧ qft.hasMassGap Δ) ∧ qft.hasClassicalLimit classicalAction eulerLagrangeOp
+PhysProof.baez_huerta_commutative : inclSU5_Spin10.comp inclSM = inclPS_Spin10.comp inclSM_PS
+PhysProof.inclSU5_Spin10 : SU5 →* Spin10
+PhysProof.inclPS_Spin10 : PatiSalamGroup →* Spin10
+'PhysProof.inclSU5_Spin10' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.Spin10,
+ PhysProof.inclSU5_Spin10,
+ Quot.sound,
+ PhysProof.Spin10.instGroup]
+DOC PhysProof.inclSU5_Spin10 :: **DEGENERATE STATEMENT (s919).** The type is the bare `SU5 →* Spin10`:
+'PhysProof.inclPS_Spin10' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.Spin10,
+ PhysProof.inclPS_Spin10,
+ Quot.sound,
+ PhysProof.Spin10.instGroup]
+DOC PhysProof.inclPS_Spin10 :: **DEGENERATE STATEMENT (s919).** The type is the bare `PatiSalamGroup 
+'_private.META.«s919-scope».repair.«degenerate-relabel-check».«patched-axioms».Spin10Model.0.PhysProof.baez_huerta_commutative_axiom' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.Spin10,
+ PhysProof.inclPS_Spin10,
+ PhysProof.inclSU5_Spin10,
+ Quot.sound,
+ PhysProof.baez_huerta_commutative_axiom,
+ PhysProof.Spin10.instGroup]
+DOC _private.META.«s919-scope».repair.«degenerate-relabel-check».«patched-axioms».Spin10Model.0.PhysProof.baez_huerta_commutative_axiom :: **Mathlib debt axiom (session 239):** Baez-Huerta commutative diagram 
+'PhysProof.baez_huerta_commutative' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.Spin10,
+ PhysProof.inclPS_Spin10,
+ PhysProof.inclSU5_Spin10,
+ Quot.sound,
+ PhysProof.baez_huerta_commutative_axiom,
+ PhysProof.Spin10.instGroup]
+DOC PhysProof.baez_huerta_commutative :: **The Baez-Huerta commutative diagram.**  The two paths from the Stand
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Spin10Model.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Spin10Model.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Spin10Model.lean:86:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Spin10Model.lean:88:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/degenerate-relabel-check/patched-axioms/Spin10Model.lean:89:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`

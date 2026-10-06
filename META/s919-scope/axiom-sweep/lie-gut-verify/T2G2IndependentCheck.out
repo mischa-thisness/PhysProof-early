@@ -1,0 +1,25 @@
+instT2SpaceG₂ : @T2Space G₂ instTopologicalSpaceG₂
+instCompactSimpleLieGroupG₂ : @CompactSimpleLieGroup G₂ instTopologicalSpaceG₂ instGroupG₂
+@CompactSimpleLieGroup.t2 : ∀ {G : Type u_1} {inst : TopologicalSpace G} {inst_1 : Group G}
+  [self : @CompactSimpleLieGroup G inst inst_1], @T2Space G inst
+axiom PhysProof.instT2SpaceG₂ : T2Space G₂
+instT2SpaceG₂ is an axiom: true; levelParams []
+t2_g2_explicit levelParams []
+syntactic Expr equality of types: true
+axiom type: T2Space G₂
+'PhysProof.S919T2G2Verify.t2_g2_explicit' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.G₂,
+ PhysProof.instCompactSimpleLieGroupG₂,
+ PhysProof.instGroupG₂,
+ PhysProof.instTopologicalSpaceG₂,
+ Quot.sound]
+'PhysProof.S919T2G2Verify.t2_g2_via_class' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.G₂,
+ PhysProof.instCompactSimpleLieGroupG₂,
+ PhysProof.instGroupG₂,
+ PhysProof.instTopologicalSpaceG₂,
+ Quot.sound]
+'PhysProof.S919T2G2Verify.t2_not_free' depends on axioms: [propext, Classical.choice, Quot.sound]
+rc=0

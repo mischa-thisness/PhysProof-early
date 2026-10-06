@@ -1,0 +1,11 @@
+
+-- ============================================================
+-- s919 deprecation control + old-consumer compatibility (not part of the patch)
+-- ============================================================
+-- A pre-s919 consumer that used the old axiom name at its old type still
+-- compiles, and Lean flags the use as deprecated (exactly one warning expected).
+open PhysProof.RiemannHypothesis in
+theorem old_consumer_still_compiles :
+    ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
+      (_ : CompleteSpace H), Nonempty (BerryKeatingOperator H) :=
+  berry_keating_operator_existence_axiom.nonempty_operator

@@ -1,0 +1,51 @@
+META/s919-scope/repair/cameron-martin/PreLandingTie.lean:138:0: warning: automatically included section variable(s) unused in theorem `S919CM.measurable_inner_left`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin/PreLandingTie.lean:163:0: warning: automatically included section variable(s) unused in theorem `S919CM.ae_coeff_zero`:
+  [DecidableEq κ]
+  [DiscreteMeasurableSpace κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] [DiscreteMeasurableSpace κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin/PreLandingTie.lean:203:0: warning: automatically included section variable(s) unused in theorem `S919CM.CC_apply`:
+  [MeasurableSpace κ]
+  [DiscreteMeasurableSpace κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace κ] [DiscreteMeasurableSpace κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin/PreLandingTie.lean:268:0: warning: automatically included section variable(s) unused in theorem `S919CM.measurableSet_TT`:
+  [MeasurableSpace κ]
+  [DiscreteMeasurableSpace κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace κ] [DiscreteMeasurableSpace κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin/PreLandingTie.lean:272:0: warning: automatically included section variable(s) unused in theorem `S919CM.smul_vv_mem_TT`:
+  [MeasurableSpace κ]
+  [DiscreteMeasurableSpace κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace κ] [DiscreteMeasurableSpace κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin/PreLandingTie.lean:277:0: warning: automatically included section variable(s) unused in theorem `S919CM.translate_mem_TT_iff`:
+  [MeasurableSpace κ]
+  [DiscreteMeasurableSpace κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace κ] [DiscreteMeasurableSpace κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'S919CM.cmStatement_imp_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.cm_statement_forbids_diffuse_discrete_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.cm_statement_forbids_rvm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.cm_ac_statement_forbids_diffuse_discrete_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.cm_ac_statement_forbids_rvm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.countermodel_space_not_secondCountable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.live_axiom_forbids_rvm' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.cameron_martin_withDensity_axiom✝]

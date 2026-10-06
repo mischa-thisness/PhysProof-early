@@ -12,7 +12,7 @@ difficulty: hard
 blocks:
 blockedBy:
 desc: In-house signed Riesz–Markov–Kakutani representation theorem: every bounded linear functional on C(K, ℝ), K compact Hausdorff Borel, is the integral against a signed Borel measure — unique under a pseudo-metrizability hypothesis. Built by Hahn–Jordan decomposition of the functional (φ = φ⁺ − φ⁻ via a supremum construction) on top of Mathlib's positive RealRMK.rieszMeasure.
-relevance: Charter Layer 3 build target — the first of two named prerequisites for retiring the Cybenko universal-approximation axiom (multivariate_continuous_to_shallow_relu_uat_axiom in MathLibDebt.lean). Key theorems: signed_riesz_representation (existence and uniqueness), signed_riesz_representation_exists, and the Cybenko-facing corollary signed_riesz_nonzero_measure (a nonzero functional yields a nonzero signed measure). CybenkoLemma1.lean consumes the corollary.
+relevance: Charter Layer 3 build target — planned (s402 charter audit) as the first of two named prerequisites for retiring the Cybenko universal-approximation axiom multivariate_continuous_to_shallow_relu_uat_axiom. Session 919 proved that axiom by a different route (Stone–Weierstrass on ridge cosines, NeuralApproximation.lean) that does not use this file, which stands as a correct result on its own terms. Key theorems: signed_riesz_representation (existence and uniqueness), signed_riesz_representation_exists, and the Cybenko-facing corollary signed_riesz_nonzero_measure (a nonzero functional yields a nonzero signed measure). No Lean file outside this one uses the corollary; CybenkoLemma1.lean (the ReLU discriminatory property, the other prerequisite, proved s919) does not import this module.
 ref: PhysProof/Axioms/MathLibDebt.lean, PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean, docs/YANG-MILLS-CONSTRUCTION.md
 integrity: 100
 findings: 0
@@ -29,8 +29,9 @@ linear functional on C(K, ℝ) splits as φ⁺ − φ⁻ (Folland §7.3 supremum
 here from scratch), each part gets a Riesz measure, and their difference represents φ —
 with uniqueness via Jordan decomposition and regularity. Sorry-free and axiom-free
 (the header's "scaffolding only" status note is stale; the proofs landed by session 419).
-This is the measure-theoretic half of the in-house retirement path for the Cybenko
-universal-approximation axiom.
+It was planned as the measure-theoretic half of the in-house retirement path for the Cybenko
+universal-approximation axiom; session 919 retired that axiom by a route that does not use
+it (Stone–Weierstrass on ridge cosines, in NeuralApproximation.lean).
 -/
 /- PLAIN
 Think of a critic who assigns every continuous curve a single score, fairly in the sense that scaling a curve scales its score and combining curves adds them. This file proves the critic's entire taste is one map of likes and dislikes drawn over the space: positive weight where height is rewarded, negative weight where it is penalized, and every score is just the curve **weighed** against that map - with only one such map doing the job on tame spaces.
@@ -71,7 +72,10 @@ import Mathlib.Util.AssertNoSorry
 This file is the in-house build named in
 `PhysProof/Axioms/MathLibDebt.lean` (s402 iter-2 charter audit) as
 the retirement path for `multivariate_continuous_to_shallow_relu_uat_axiom`
-(Cybenko 1989 universal approximation theorem).
+(Cybenko 1989 universal approximation theorem). Session 919 retired that
+axiom by proof along a different route (Stone–Weierstrass on ridge cosines,
+namespace `ShallowRelu` in `NeuralApproximation.lean`) that does not use
+this file; the representation theorem stands as a result on its own terms.
 
 ## What we prove
 
@@ -1303,15 +1307,19 @@ theorem signed_riesz_representation
   --      coincide via Riesz uniqueness applied to positive parts).
 
 /-- **Cybenko-friendly corollary: a non-zero bounded functional on
-    `C(K, ℝ)` produces a non-zero signed Borel measure (statement only).**
+    `C(K, ℝ)` produces a non-zero signed Borel measure (proved).**
 
     This is the form of signed Riesz used in the Cybenko 1989 universal
     approximation proof: if a bounded functional `φ ≠ 0` vanishes on
     the closure of the span of `{σ(w·x + b) : w ∈ ℝⁿ, b ∈ ℝ}` for
     `σ = ReLU`, then by signed Riesz it corresponds to a non-zero
     signed measure `μ`; combined with the ReLU discriminatory property
-    (`CybenkoLemma1` to be built), this contradicts the existence of
-    such a `φ`, so the closure is all of `C(K, ℝ)`.
+    (`CybenkoLemma1.relu_discriminatory_axiom`, a theorem since session
+    919), this contradicts the existence of such a `φ`, so the closure is
+    all of `C(K, ℝ)`. No Lean file assembles that argument: the project's
+    universal approximation theorem is proved by another route (session
+    919, `NeuralApproximation.lean`), and nothing outside this file uses
+    this corollary.
 
     Proof: take `μ = signedRieszMeasure φ`. The integral identity holds
     by `signed_riesz_representation_exists`. If `μ = 0` then both Jordan

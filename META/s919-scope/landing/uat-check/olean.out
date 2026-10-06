@@ -1,0 +1,31 @@
+'PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom,
+ Quot.sound]
+'PhysProof.coordPolynomialFunction_uniform_relu_approximable' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom,
+ Quot.sound]
+'PhysProof.multivariate_UAT_relu_mlp_certified' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom,
+ Quot.sound]
+'PhysProof.universal_approximation_certified_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom,
+ Quot.sound]
+'PhysProof.universal_approximation_certified_unconditional.universal_approximation_certified_unconditional_general' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom,
+ Quot.sound]
+'PhysProof.universal_approximation_scalar_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+UATCHECK KIND: axiom
+UATCHECK LEVELS: []
+UATCHECK HASH: 2326294037
+UATCHECK TYPE_RAW: forall (n : Nat) (f : ((Fin n) -> Real) -> Real), (Continuous.{0, 0} ((Fin n) -> Real) Real (Pi.topologicalSpace.{0, 0} (Fin n) (fun (a._@._internal._hyg.0 : Fin n) => Real) (fun (i : Fin n) => UniformSpace.toTopologicalSpace.{0} Real (PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))) (UniformSpace.toTopologicalSpace.{0} Real (PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) f) -> (forall (K : Set.{0} ((Fin n) -> Real)), (IsCompact.{0} ((Fin n) -> Real) (Pi.topologicalSpace.{0, 0} (Fin n) (fun (a._@._internal._hyg.0 : Fin n) => Real) (fun (i : Fin n) => UniformSpace.toTopologicalSpace.{0} Real (PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))) K) -> (forall (ε : Real), (LT.lt.{0} Real Real.instLT (OfNat.ofNat.{0} Real 0 (Zero.toOfNat0.{0} Real Real.instZero)) ε) -> (Exists.{1} Nat (fun (m : Nat) => Exists.{1} (Matrix.{0, 0, 0} (Fin m) (Fin n) Real) (fun (W₁ : Matrix.{0, 0, 0} (Fin m) (Fin n) Real) => Exists.{1} ((Fin m) -> Real) (fun (b₁ : (Fin m) -> Real) => Exists.{1} ((Fin m) -> Real) (fun (w₂ : (Fin m) -> Real) => Exists.{1} Real (fun (b₂ : Real) => forall (x : (Fin n) -> Real), (Membership.mem.{0, 0} ((Fin n) -> Real) (Set.{0} ((Fin n) -> Real)) (Set.instMembership.{0} ((Fin n) -> Real)) K x) -> (LE.le.{0} Real Real.instLE (abs.{0} Real Real.lattice Real.instAddGroup (HSub.hSub.{0, 0, 0} Real Real Real (instHSub.{0} Real Real.instSub) (HAdd.hAdd.{0, 0, 0} Real Real Real (instHAdd.{0} Real Real.instAdd) (Finset.sum.{0, 0} (Fin m) Real Real.instAddCommMonoid (Finset.univ.{0} (Fin m) (Fin.fintype m)) (fun (j : Fin m) => HMul.hMul.{0, 0, 0} Real Real Real (instHMul.{0} Real Real.instMul) (w₂ j) (PhysProof.relu (HAdd.hAdd.{0, 0, 0} Real Real Real (instHAdd.{0} Real Real.instAdd) (Finset.sum.{0, 0} (Fin n) Real Real.instAddCommMonoid (Finset.univ.{0} (Fin n) (Fin.fintype n)) (fun (l : Fin n) => HMul.hMul.{0, 0, 0} Real Real Real (instHMul.{0} Real Real.instMul) (W₁ j l) (x l))) (b₁ j))))) b₂) (f x))) ε)))))))))
+'PhysProof.neural_extends_bf_gap_detection_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.hermitian_eigenvalues₀_continuous,
+ PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom,
+ Quot.sound]
+rc=0

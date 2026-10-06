@@ -1,0 +1,482 @@
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:103:0: warning: Unscoped option maxHeartbeats is not allowed:
+Please scope this to individual declarations, as in
+```
+set_option maxHeartbeats in
+-- comment explaining why this is necessary
+example : ... := ...
+```
+
+Note: This linter can be disabled with `set_option linter.style.setOption false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:1155:54: warning: missing space in the source
+
+This part of the code
+  '1/2) :'
+should be written as
+  '1 / 2)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:1166:37: warning: missing space in the source
+
+This part of the code
+  '1/2 ≤ x)'
+should be written as
+  '1 / 2'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:1262:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:1335:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:1338:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:1443:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:1474:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:1513:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:1495:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:1818:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:1864:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:1888:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:1983:6: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:1994:8: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:1997:8: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:2393:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:3100:20: warning: 'simp at hp' is a flexible tactic modifying 'hp'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+'rw [hp]' uses 'hp'!
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+Try this:
+  [apply] ring_nf
+  
+  The `ring` tactic failed to close the goal. Use `ring_nf` to obtain a normal form.
+    
+  Note that `ring` works primarily in *commutative* rings. If you have a noncommutative ring, abelian group or module, consider using `noncomm_ring`, `abel` or `module` instead.
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:3136:6: warning: 'simp at hp' is a flexible tactic modifying 'hp'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+'rcases hp with hp1 | hp2 | hp3' uses 'hp'!
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:3136:6: warning: 'simp at hp' is a flexible tactic modifying 'hp'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+'rw [hp1]' uses 'hp'!
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:3136:6: warning: 'simp at hp' is a flexible tactic modifying 'hp'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+'rw [hp2]' uses 'hp'!
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:3136:6: warning: 'simp at hp' is a flexible tactic modifying 'hp'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+'rw [hp3]' uses 'hp'!
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:3217:10: warning: This simp argument is unused:
+  List.length_take
+
+Hint: Omit it from the simp argument list.
+  simp [List.length_t̵a̵k̵e̵,̵ ̵L̵i̵s̵t̵.̵l̵e̵n̵g̵t̵h̵_̵range]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:3219:10: warning: This simp argument is unused:
+  List.getElem_take
+
+Hint: Omit it from the simp argument list.
+  simp [List.getElem_t̵a̵k̵e̵,̵ ̵L̵i̵s̵t̵.̵g̵e̵t̵E̵l̵e̵m̵_̵range]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:3381:15: warning: unused variable `hj`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:3389:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:3873:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:3937:58: warning: unused variable `hK`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:4246:32: warning: This simp argument is unused:
+  ite_eq_right_iff
+
+Hint: Omit it from the simp argument list.
+  simp only [yarotskyMLP_W₁_at, yarotskyMLP_b₁_at, yarotskyMLP_W₂_at,
+      show (0 : Fin 2).val = 0 from rfl, show (1 : Fin 2).val = 1 from rfl,
+      show ((1 : ℕ) = 0) = False from by decide, if_true, i̵f̵_̵f̵a̵l̵s̵e̵,̵ ̵i̵t̵e̵_̵e̵q̵_̵r̵i̵g̵h̵t̵_̵i̵f̵f̵]̵i̲f̲_̲f̲a̲l̲s̲e̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:4442:46: warning: unused variable `hM`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:4470:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:4572:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:4728:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:5149:43: warning: unused variable `hC`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:5207:47: warning: unused variable `hM`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:5607:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:5609:6: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:5952:13: warning: unused variable `hn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+PhysProof.CertifiedNeuralApprox (n k : ℕ) (f : (Fin n → ℝ) → Fin k → ℝ) (domain : Set (Fin n → ℝ)) : Type
+PhysProof.universal_approximation_certified (n k : ℕ) (f : (Fin n → ℝ) → Fin k → ℝ) (_hf : Continuous f)
+  (K : Set (Fin n → ℝ)) (_hK : IsCompact K) (ε : ℝ) (_hε : 0 < ε) (approx : CertifiedNeuralApprox n k f K)
+  (hε_bound : approx.ε ≤ ε) : ∃ approx, approx.ε ≤ ε
+PhysProof.neural_certified_gap_detection (n : ℕ) (hn : 2 ≤ n) (ε : ℝ) (hε : 0 < ε)
+  (gap_fn : (Fin (n * n) → ℝ) → Fin 1 → ℝ) (_cert : CertifiedNeuralApprox (n * n) 1 gap_fn Set.univ)
+  (_hcert : _cert.ε ≤ ε) (x : Fin (n * n) → ℝ)
+  (_hx : ∀ (i : Fin 1), reluMLP _cert.W₁ _cert.b₁ _cert.W₂ _cert.b₂ x i > 2 * ε) : gap_fn x 0 > 0
+PhysProof.neural_extends_bf_gap_detector (max_dim : ℕ) (ε : ℝ) (hε : 0 < ε) : ∃ net, net.ε ≤ ε
+PhysProof.neural_output_computable_on_rationals (n k hidden : ℕ) (W₁ : Matrix (Fin hidden) (Fin n) ℚ)
+  (b₁ : Fin hidden → ℚ) (W₂ : Matrix (Fin k) (Fin hidden) ℚ) (b₂ : Fin k → ℚ) (x : Fin n → ℚ) :
+  ∃ y, y = fun i => (W₂ i ⬝ᵥ fun j => max 0 (W₁ j ⬝ᵥ x + b₁ j)) + b₂ i
+relu_sub_relu_neg : ∀ (t : ℝ), relu t - relu (-t) = t
+reluMLP_affine_exact : ∀ (n k : ℕ) (W : Matrix (Fin k) (Fin n) ℝ) (b : Fin k → ℝ) (x : Fin n → ℝ) (i : Fin k),
+  reluMLP (affineW₁ n) 0 (affineW₂ W) b x i = W i ⬝ᵥ x + b i
+coordPolynomialFunction_uniform_relu_approximable_affine : ∀ (n k : ℕ) (W : Matrix (Fin k) (Fin n) ℝ) (b : Fin k → ℝ)
+  (K : Set (Fin n → ℝ)),
+  IsCompact K →
+    ∀ (ε : ℝ), 0 < ε → ∃ m W₁ b₁ W₂ b₂, ∀ x ∈ K, ∀ (i : Fin k), |reluMLP W₁ b₁ W₂ b₂ x i - (W i ⬝ᵥ x + b i)| ≤ ε
+coordPolynomialFunction_uniform_relu_approximable_affine_subcase : ∀ (n k : ℕ) (g : Fin k → C(Fin n → ℝ, ℝ)),
+  (∀ (i : Fin k), g i ∈ coordSubalgebra n) →
+    ∀ (W : Matrix (Fin k) (Fin n) ℝ) (b : Fin k → ℝ),
+      (∀ (i : Fin k) (x : Fin n → ℝ), (g i) x = W i ⬝ᵥ x + b i) →
+        ∀ (K : Set (Fin n → ℝ)),
+          IsCompact K →
+            ∀ (ε : ℝ), 0 < ε → ∃ m W₁ b₁ W₂ b₂, ∀ x ∈ K, ∀ (i : Fin k), |reluMLP W₁ b₁ W₂ b₂ x i - (g i) x| ≤ ε
+coordSubalgebra_eq_aeval_range : ∀ (n : ℕ), coordSubalgebra n = (MvPolynomial.aeval (coordProj n)).range
+mem_coordSubalgebra_iff : ∀ (n : ℕ) (g : C(Fin n → ℝ, ℝ)),
+  g ∈ coordSubalgebra n ↔ ∃ p, (MvPolynomial.aeval (coordProj n)) p = g
+exists_polynomial_repr_of_mem_coordSubalgebra : ∀ (n : ℕ),
+  ∀ g ∈ coordSubalgebra n, ∃ p, (MvPolynomial.aeval (coordProj n)) p = g
+coordSubalgebra_apply_eq_polynomial_eval : ∀ (n : ℕ),
+  ∀ g ∈ coordSubalgebra n, ∃ p, ∀ (x : Fin n → ℝ), g x = (MvPolynomial.eval x) p
+'PhysProof.relu_sub_relu_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.reluMLP_affine_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.coordPolynomialFunction_uniform_relu_approximable_affine' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.coordPolynomialFunction_uniform_relu_approximable_affine_subcase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.coordSubalgebra_eq_aeval_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.mem_coordSubalgebra_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.exists_polynomial_repr_of_mem_coordSubalgebra' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.coordSubalgebra_apply_eq_polynomial_eval' depends on axioms: [propext, Classical.choice, Quot.sound]
+Yarotsky.tooth : ℝ → ℝ
+@Yarotsky.tooth_eq_left : ∀ {x : ℝ}, 0 ≤ x → x ≤ 1 / 2 → Yarotsky.tooth x = 2 * x
+@Yarotsky.tooth_eq_right : ∀ {x : ℝ}, 1 / 2 ≤ x → x ≤ 1 → Yarotsky.tooth x = 2 - 2 * x
+Yarotsky.tooth_zero : Yarotsky.tooth 0 = 0
+Yarotsky.tooth_one : Yarotsky.tooth 1 = 0
+Yarotsky.tooth_half : Yarotsky.tooth (1 / 2) = 1
+@Yarotsky.tooth_mapsTo_unit_interval : ∀ {x : ℝ}, 0 ≤ x → x ≤ 1 → 0 ≤ Yarotsky.tooth x ∧ Yarotsky.tooth x ≤ 1
+Yarotsky.tooth_continuous : Continuous Yarotsky.tooth
+Yarotsky.toothIter : ℕ → ℝ → ℝ
+Yarotsky.toothIter_mapsTo_unit_interval : ∀ (s : ℕ) {x : ℝ},
+  0 ≤ x → x ≤ 1 → 0 ≤ Yarotsky.toothIter s x ∧ Yarotsky.toothIter s x ≤ 1
+Yarotsky.toothIter_continuous : ∀ (s : ℕ), Continuous (Yarotsky.toothIter s)
+Yarotsky.yarotskyApprox : ℕ → ℝ → ℝ
+Yarotsky.yarotskyApprox_succ : ∀ (m : ℕ) (x : ℝ),
+  Yarotsky.yarotskyApprox (m + 1) x = Yarotsky.yarotskyApprox m x - Yarotsky.toothIter (m + 1) x / 4 ^ (m + 1)
+Yarotsky.yarotskyApprox_continuous : ∀ (m : ℕ), Continuous (Yarotsky.yarotskyApprox m)
+Yarotsky.yarotskyApprox_error_bound_zero_simple : ∀ (x : ℝ), 0 ≤ x → x ≤ 1 → |Yarotsky.yarotskyApprox 0 x - x ^ 2| ≤ 1
+Yarotsky.yarotskyApprox_error_bound_zero_zpow : ∀ (x : ℝ),
+  0 ≤ x → x ≤ 1 → |Yarotsky.yarotskyApprox 0 x - x ^ 2| ≤ 4 ^ (-0)
+relu_squaring_of_yarotsky_k0 : ∀ (M : ℝ),
+  0 < M → ∃ m W₁ b₁ W₂ b₂, ∀ (x : ℝ), |x| ≤ M → |reluMLP W₁ b₁ W₂ b₂ (fun x_1 => x) 0 - x ^ 2| ≤ 2 ^ (-(2 * ↑0)) * M ^ 2
+'PhysProof.Yarotsky.tooth_eq_left' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.tooth_eq_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.tooth_mapsTo_unit_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.tooth_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.toothIter_mapsTo_unit_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.toothIter_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.yarotskyApprox_succ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.yarotskyApprox_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.yarotskyApprox_error_bound_zero_simple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.yarotskyApprox_error_bound_zero_zpow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.relu_squaring_of_yarotsky_k0' depends on axioms: [propext, Classical.choice, Quot.sound]
+Yarotsky.tooth_mul_two_sub_tooth : ∀ (x : ℝ),
+  0 ≤ x → x ≤ 1 → Yarotsky.tooth x * (2 - Yarotsky.tooth x) = 4 * x * (1 - x)
+Yarotsky.tooth_quadratic_identity : ∀ (x : ℝ),
+  0 ≤ x → x ≤ 1 → x - x ^ 2 = Yarotsky.tooth x / 2 - Yarotsky.tooth x ^ 2 / 4
+Yarotsky.toothIter_succ_eq : ∀ (s : ℕ) (x : ℝ), Yarotsky.toothIter (s + 1) x = Yarotsky.toothIter s (Yarotsky.tooth x)
+Yarotsky.yarotskyApprox_succ_recursion : ∀ (m : ℕ) (x : ℝ),
+  Yarotsky.yarotskyApprox (m + 1) x = x - Yarotsky.tooth x / 2 + Yarotsky.yarotskyApprox m (Yarotsky.tooth x) / 4
+Yarotsky.yarotskyApprox_succ_sub_sq : ∀ (m : ℕ) (x : ℝ),
+  0 ≤ x →
+    x ≤ 1 →
+      Yarotsky.yarotskyApprox (m + 1) x - x ^ 2 =
+        (Yarotsky.yarotskyApprox m (Yarotsky.tooth x) - Yarotsky.tooth x ^ 2) / 4
+Yarotsky.yarotskyApprox_error_bound : ∀ (m : ℕ) (x : ℝ),
+  0 ≤ x → x ≤ 1 → |Yarotsky.yarotskyApprox m x - x ^ 2| ≤ 4 ^ (-↑m)
+Yarotsky.sq_eq_M_sq_mul_abs_div_sq : ∀ (M x : ℝ), 0 < M → x ^ 2 = M ^ 2 * (|x| / M) ^ 2
+Yarotsky.yarotskyApprox_error_bound_scaled : ∀ (M : ℝ) (m : ℕ) (x : ℝ),
+  0 < M → |x| ≤ M → |M ^ 2 * Yarotsky.yarotskyApprox m (|x| / M) - x ^ 2| ≤ M ^ 2 * 4 ^ (-↑m)
+Yarotsky.toothIter_zero_eq_zero : ∀ (s : ℕ), Yarotsky.toothIter s 0 = 0
+Yarotsky.toothIter_one_eq_zero : ∀ (s : ℕ), 1 ≤ s → Yarotsky.toothIter s 1 = 0
+Yarotsky.yarotskyApprox_at_zero : ∀ (m : ℕ), Yarotsky.yarotskyApprox m 0 = 0
+Yarotsky.yarotskyApprox_at_one : ∀ (m : ℕ), Yarotsky.yarotskyApprox m 1 = 1
+Yarotsky.yarotskyApprox_at_half : ∀ (m : ℕ), 1 ≤ m → Yarotsky.yarotskyApprox m (1 / 2) = 1 / 4
+Yarotsky.yarotskyApprox_at_inv_pow_two : ∀ (m : ℕ), Yarotsky.yarotskyApprox m (1 / 2 ^ m) = 1 / 4 ^ m
+'PhysProof.Yarotsky.tooth_mul_two_sub_tooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.tooth_quadratic_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.toothIter_succ_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.yarotskyApprox_succ_recursion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.yarotskyApprox_succ_sub_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.yarotskyApprox_error_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.sq_eq_M_sq_mul_abs_div_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.yarotskyApprox_error_bound_scaled' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.toothIter_zero_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.toothIter_one_eq_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.yarotskyApprox_at_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.yarotskyApprox_at_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.yarotskyApprox_at_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.yarotskyApprox_at_inv_pow_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+Yarotsky.toothW₁ : Matrix (Fin 3) (Fin 1) ℝ
+Yarotsky.toothB₁ : Fin 3 → ℝ
+Yarotsky.toothW₂ : Matrix (Fin 1) (Fin 3) ℝ
+Yarotsky.toothB₂ : Fin 1 → ℝ
+Yarotsky.tooth_eq_reluMLP : ∀ (x : ℝ),
+  Yarotsky.tooth x = reluMLP Yarotsky.toothW₁ Yarotsky.toothB₁ Yarotsky.toothW₂ Yarotsky.toothB₂ (fun x_1 => x) 0
+Yarotsky.toothLayerStep : ℝ → ℝ
+Yarotsky.toothLayerStep_eq_tooth : ∀ (x : ℝ), Yarotsky.toothLayerStep x = Yarotsky.tooth x
+Yarotsky.iteratedToothLayer : ℕ → ℝ → ℝ
+Yarotsky.iteratedToothLayer_eq_toothIter : ∀ (s : ℕ) (x : ℝ), Yarotsky.iteratedToothLayer s x = Yarotsky.toothIter s x
+Yarotsky.yarotskyDeepMLP : ℕ → ℝ → ℝ
+Yarotsky.yarotskyDeepMLP_eq_yarotskyApprox : ∀ (m : ℕ) (x : ℝ),
+  Yarotsky.yarotskyDeepMLP m x = Yarotsky.yarotskyApprox m x
+Yarotsky.plReluSum : ℝ → List (ℝ × ℝ) → ℝ → ℝ
+Yarotsky.uniformPLApprox : ℕ → ℝ → ℝ
+Yarotsky.plReluSum_nil : ∀ (slope0 y : ℝ), Yarotsky.plReluSum slope0 [] y = slope0 * y
+Yarotsky.uniformPLApprox_zero_eq : ∀ (y : ℝ), Yarotsky.uniformPLApprox 0 y = y
+Yarotsky.uniformPLApprox_one_eq : ∀ (y : ℝ), Yarotsky.uniformPLApprox 1 y = y / 2 + relu (y - 1 / 2)
+relu_add_relu_neg : ∀ (t : ℝ), relu t + relu (-t) = |t|
+relu_pos_neg_offset : ∀ (x c : ℝ), 0 ≤ c → relu (x - c) + relu (-x - c) = relu (|x| - c)
+@reluMLP_apply_1d_1d : ∀ {m : ℕ} (W₁ : Matrix (Fin m) (Fin 1) ℝ) (b₁ : Fin m → ℝ) (W₂ : Matrix (Fin 1) (Fin m) ℝ)
+  (b₂ : Fin 1 → ℝ) (x : ℝ), reluMLP W₁ b₁ W₂ b₂ (fun x_1 => x) 0 = ∑ i, W₂ 0 i * relu (W₁ i 0 * x + b₁ i) + b₂ 0
+relu_squaring_of_yarotsky_k1 : ∀ (M : ℝ),
+  0 < M → ∃ m W₁ b₁ W₂ b₂, ∀ (x : ℝ), |x| ≤ M → |reluMLP W₁ b₁ W₂ b₂ (fun x_1 => x) 0 - x ^ 2| ≤ 2 ^ (-(2 * ↑1)) * M ^ 2
+relu_squaring_of_yarotsky_k2 : ∀ (M : ℝ),
+  0 < M → ∃ m W₁ b₁ W₂ b₂, ∀ (x : ℝ), |x| ≤ M → |reluMLP W₁ b₁ W₂ b₂ (fun x_1 => x) 0 - x ^ 2| ≤ 2 ^ (-(2 * ↑2)) * M ^ 2
+relu_squaring_of_yarotsky_k3 : ∀ (M : ℝ),
+  0 < M → ∃ m W₁ b₁ W₂ b₂, ∀ (x : ℝ), |x| ≤ M → |reluMLP W₁ b₁ W₂ b₂ (fun x_1 => x) 0 - x ^ 2| ≤ 2 ^ (-(2 * ↑3)) * M ^ 2
+relu_squaring_of_yarotsky_deep : ∀ (M : ℝ) (k : ℕ),
+  0 < M → ∀ (x : ℝ), |x| ≤ M → |M ^ 2 * Yarotsky.yarotskyDeepMLP k (|x| / M) - x ^ 2| ≤ 2 ^ (-(2 * ↑k)) * M ^ 2
+'PhysProof.Yarotsky.tooth_eq_reluMLP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.toothLayerStep_eq_tooth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.iteratedToothLayer_eq_toothIter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Yarotsky.yarotskyDeepMLP_eq_yarotskyApprox' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.relu_add_relu_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.relu_pos_neg_offset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.reluMLP_apply_1d_1d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.relu_squaring_of_yarotsky_k1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.relu_squaring_of_yarotsky_k2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.relu_squaring_of_yarotsky_k3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.relu_squaring_of_yarotsky_deep' depends on axioms: [propext, Classical.choice, Quot.sound]
+multiply_via_squaring : ∀ (x y : ℝ), x * y = ((x + y) ^ 2 - (x - y) ^ 2) / 4
+abs_add_le_two_mul_M : ∀ (M x y : ℝ), |x| ≤ M → |y| ≤ M → |x + y| ≤ 2 * M
+abs_sub_le_two_mul_M : ∀ (M x y : ℝ), |x| ≤ M → |y| ≤ M → |x - y| ≤ 2 * M
+multiplyViaYarotskyDeep : ℝ → ℕ → ℝ → ℝ → ℝ
+multiplyViaYarotskyDeep_eq_polarisation : ∀ (M : ℝ) (k : ℕ) (x y : ℝ),
+  multiplyViaYarotskyDeep M k x y =
+    ((2 * M) ^ 2 * Yarotsky.yarotskyDeepMLP k (|x + y| / (2 * M)) -
+        (2 * M) ^ 2 * Yarotsky.yarotskyDeepMLP k (|x - y| / (2 * M))) /
+      4
+relu_multiplication_of_yarotsky : ∀ (M : ℝ) (k : ℕ),
+  0 < M → ∀ (x y : ℝ), |x| ≤ M → |y| ≤ M → |multiplyViaYarotskyDeep M k x y - x * y| ≤ 2 * 2 ^ (-(2 * ↑k)) * M ^ 2
+'PhysProof.multiply_via_squaring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.abs_add_le_two_mul_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.abs_sub_le_two_mul_M' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.multiplyViaYarotskyDeep_eq_polarisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.relu_multiplication_of_yarotsky' depends on axioms: [propext, Classical.choice, Quot.sound]
+exists_yarotsky_precision : ∀ (C ε : ℝ), 0 ≤ C → 0 < ε → ∃ k, C * 2 ^ (-(2 * ↑k)) ≤ ε
+polyEvalBound : (n : ℕ) → ℝ → MvPolynomial (Fin n) ℝ → ℝ
+polyEvalBound_nonneg : ∀ (n : ℕ) (M : ℝ), 0 ≤ M → ∀ (p : MvPolynomial (Fin n) ℝ), 0 ≤ polyEvalBound n M p
+polyEvalBound_pointwise : ∀ (n : ℕ) (M : ℝ),
+  0 ≤ M →
+    ∀ (p : MvPolynomial (Fin n) ℝ) (x : Fin n → ℝ),
+      (∀ (i : Fin n), |x i| ≤ M) → |(MvPolynomial.eval x) p| ≤ polyEvalBound n M p
+polynomial_uniform_relu_approximable_via_yarotsky : ∀ (n : ℕ) (p : MvPolynomial (Fin n) ℝ) (M : ℝ),
+  0 < M → ∀ (ε : ℝ), 0 < ε → ∃ f, ∀ (x : Fin n → ℝ), (∀ (i : Fin n), |x i| ≤ M) → |f x - (MvPolynomial.eval x) p| ≤ ε
+'PhysProof.exists_yarotsky_precision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.polyEvalBound_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.polyEvalBound_pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.polynomial_uniform_relu_approximable_via_yarotsky' depends on axioms: [propext, Classical.choice, Quot.sound]
+coordPolynomialFunction_value_level_approximable : ∀ (n k : ℕ) (g : Fin k → C(Fin n → ℝ, ℝ)),
+  (∀ (i : Fin k), g i ∈ coordSubalgebra n) →
+    ∀ (M : ℝ),
+      0 < M →
+        ∀ (ε : ℝ), 0 < ε → ∃ f, ∀ (x : Fin n → ℝ), (∀ (i : Fin n), |x i| ≤ M) → ∀ (i : Fin k), |f x i - (g i) x| ≤ ε
+coordPolynomialFunction_uniform_relu_approximable_n1 : ∀ (k : ℕ) (g : Fin k → C(Fin 1 → ℝ, ℝ)),
+  (∀ (i : Fin k), g i ∈ coordSubalgebra 1) →
+    ∀ (K : Set (Fin 1 → ℝ)),
+      IsCompact K → ∀ (ε : ℝ), 0 < ε → ∃ m W₁ b₁ W₂ b₂, ∀ x ∈ K, ∀ (i : Fin k), |reluMLP W₁ b₁ W₂ b₂ x i - (g i) x| ≤ ε
+'PhysProof.coordPolynomialFunction_value_level_approximable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.coordPolynomialFunction_uniform_relu_approximable_n1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+multivariate_continuous_to_shallow_relu_uat_axiom : ∀ (n : ℕ) (f : (Fin n → ℝ) → ℝ),
+  Continuous f →
+    ∀ (K : Set (Fin n → ℝ)),
+      IsCompact K →
+        ∀ (ε : ℝ), 0 < ε → ∃ m W₁ b₁ w₂ b₂, ∀ x ∈ K, |∑ j, w₂ j * relu (∑ l, W₁ j l * x l + b₁ j) + b₂ - f x| ≤ ε
+'PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom' depends on axioms: [propext,
+ Classical.choice,
+ multivariate_continuous_to_shallow_relu_uat_axiom,
+ Quot.sound]
+'PhysProof.coordPolynomialFunction_uniform_relu_approximable' depends on axioms: [propext,
+ Classical.choice,
+ multivariate_continuous_to_shallow_relu_uat_axiom,
+ Quot.sound]
+'PhysProof.multivariate_UAT_relu_mlp_certified' depends on axioms: [propext,
+ Classical.choice,
+ multivariate_continuous_to_shallow_relu_uat_axiom,
+ Quot.sound]
+'PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom,
+ Quot.sound]
+'PhysProof.coordPolynomialFunction_uniform_relu_approximable' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom,
+ Quot.sound]
+'PhysProof.multivariate_UAT_relu_mlp_certified' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom,
+ Quot.sound]
+'PhysProof.universal_approximation_certified_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom,
+ Quot.sound]
+'PhysProof.universal_approximation_certified_unconditional.universal_approximation_certified_unconditional_general' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom,
+ Quot.sound]
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:6299:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+'PhysProof.universal_approximation_scalar_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+UATCHECK KIND: axiom
+UATCHECK LEVELS: []
+UATCHECK HASH: 2326294037
+UATCHECK TYPE_RAW: forall (n : Nat) (f : ((Fin n) -> Real) -> Real), (Continuous.{0, 0} ((Fin n) -> Real) Real (Pi.topologicalSpace.{0, 0} (Fin n) (fun (a._@._internal._hyg.0 : Fin n) => Real) (fun (i : Fin n) => UniformSpace.toTopologicalSpace.{0} Real (PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))) (UniformSpace.toTopologicalSpace.{0} Real (PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace)) f) -> (forall (K : Set.{0} ((Fin n) -> Real)), (IsCompact.{0} ((Fin n) -> Real) (Pi.topologicalSpace.{0, 0} (Fin n) (fun (a._@._internal._hyg.0 : Fin n) => Real) (fun (i : Fin n) => UniformSpace.toTopologicalSpace.{0} Real (PseudoMetricSpace.toUniformSpace.{0} Real Real.pseudoMetricSpace))) K) -> (forall (ε : Real), (LT.lt.{0} Real Real.instLT (OfNat.ofNat.{0} Real 0 (Zero.toOfNat0.{0} Real Real.instZero)) ε) -> (Exists.{1} Nat (fun (m : Nat) => Exists.{1} (Matrix.{0, 0, 0} (Fin m) (Fin n) Real) (fun (W₁ : Matrix.{0, 0, 0} (Fin m) (Fin n) Real) => Exists.{1} ((Fin m) -> Real) (fun (b₁ : (Fin m) -> Real) => Exists.{1} ((Fin m) -> Real) (fun (w₂ : (Fin m) -> Real) => Exists.{1} Real (fun (b₂ : Real) => forall (x : (Fin n) -> Real), (Membership.mem.{0, 0} ((Fin n) -> Real) (Set.{0} ((Fin n) -> Real)) (Set.instMembership.{0} ((Fin n) -> Real)) K x) -> (LE.le.{0} Real Real.instLE (abs.{0} Real Real.lattice Real.instAddGroup (HSub.hSub.{0, 0, 0} Real Real Real (instHSub.{0} Real Real.instSub) (HAdd.hAdd.{0, 0, 0} Real Real Real (instHAdd.{0} Real Real.instAdd) (Finset.sum.{0, 0} (Fin m) Real Real.instAddCommMonoid (Finset.univ.{0} (Fin m) (Fin.fintype m)) (fun (j : Fin m) => HMul.hMul.{0, 0, 0} Real Real Real (instHMul.{0} Real Real.instMul) (w₂ j) (PhysProof.relu (HAdd.hAdd.{0, 0, 0} Real Real Real (instHAdd.{0} Real Real.instAdd) (Finset.sum.{0, 0} (Fin n) Real Real.instAddCommMonoid (Finset.univ.{0} (Fin n) (Fin.fintype n)) (fun (l : Fin n) => HMul.hMul.{0, 0, 0} Real Real Real (instHMul.{0} Real Real.instMul) (W₁ j l) (x l))) (b₁ j))))) b₂) (f x))) ε)))))))))
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:8:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:61:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:63:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:64:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/uat-check/NeuralApproximationPristine.lean:67:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+rc=0

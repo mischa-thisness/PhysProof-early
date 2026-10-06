@@ -1,0 +1,19 @@
+End-to-end: HEAD axiom-stratification.py vs the same script + stratification-label.diff,
+the latter reading a scratch MathLibDebt.lean with LedgerSnippet's list inserted after HEAD:1455.
+Both wrote to scratch only. HEAD tree (unpatched Lean files) was scanned.
+by_level orig: {'2': 54, '3': 22, '4': 69, '5': 1}
+by_level mod:  {'2': 54, '3': 22, '4': 69, '5': 1}
+total_axioms: 146 146
+per-axiom (level, reason) identical: True
+per-node trust identical: True | avg_trust_level 1.95 1.95
+degenerate_statement_count: 9
+degenerate_statement_unmatched: []
+  flagged OSHamiltonian_axiom L3 (Physics standard: OS reconstruction (Glimm-Jaffe, Hille-Yosida))
+  flagged compact_simple_classification L3 (Physics standard: Killing-Cartan classification theorem)
+  flagged inclPS_Spin10 L3 (GUT embedding (Baez-Huerta, standard representation theory))
+  flagged inclSU5_Spin10 L3 (GUT embedding (Baez-Huerta, standard representation theory))
+  flagged mathlib_debt_limit_cluster_decomposition L3 (Physics standard (references: glimm, jaffe))
+  flagged mathlib_debt_limit_temperedness L3 (Physics standard (references: glimm, jaffe, reed))
+  flagged transferMatrix_spectral_square_root_exists L2 (Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked))
+  flagged typeCheck_sound L2 (Lean kernel metatheory (proved in Lean4Lean, axiomatized here))
+  flagged wightman_forward_tube_analyticity_axiom L2 (Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked))

@@ -1,0 +1,19 @@
+== gate (clone HEAD aef777dde vs index with patch)
+ PhysProof/Axioms/MathLibDebt.lean                  | 63 +++++++++++++++++-----
+ .../InformationThermodynamics/MargolusLevitin.lean | 56 ++++++++++++++++---
+ .../Validation/QuantumSpeedLimitDatumTest.lean     |  9 +++-
+ 3 files changed, 106 insertions(+), 22 deletions(-)
+Bound-widening check  (HEAD → index)
+  examined 1 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+gate rc=0
+{
+  "base": "HEAD",
+  "target": "index",
+  "files_examined": 1,
+  "bounds_compared": 0,
+  "widenings": [],
+  "parse_errors": [],
+  "status": "clean"
+}
+gate(json) rc=0

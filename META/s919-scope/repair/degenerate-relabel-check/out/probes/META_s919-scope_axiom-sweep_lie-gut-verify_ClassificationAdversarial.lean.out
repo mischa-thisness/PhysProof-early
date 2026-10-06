@@ -1,0 +1,23 @@
+'PhysProof.S919LieGutVerifyCSC.compact_simple_classification_as_stated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+PhysProof.compact_simple_classification : ∀ (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G]
+  [inst_2 : PhysProof.CompactSimpleLieGroup G], ∃ τ, PhysProof.HasDynkinType G τ
+axiom PhysProof.compact_simple_classification.{u_1} : ∀ (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G]
+  [inst_2 : PhysProof.CompactSimpleLieGroup G], ∃ τ, PhysProof.HasDynkinType G τ
+def PhysProof.HasDynkinType.{u_1} : (G : Type u_1) →
+  [inst : TopologicalSpace G] →
+    [inst_1 : Group G] → [PhysProof.CompactSimpleLieGroup G] → PhysProof.DynkinType → Prop :=
+fun G [TopologicalSpace G] [Group G] [PhysProof.CompactSimpleLieGroup G] τ =>
+  ∃ Φ, Φ.IsIrreducible ∧ Φ.roots.card = τ.dim - τ.rank
+'PhysProof.S919LieGutVerifyCSC.csc_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S919LieGutVerifyCSC.csc_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S919LieGutVerifyCSC.csc_from_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S919LieGutVerifyCSC.hasDynkinType_G_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S919LieGutVerifyCSC.lieDim_G_independent' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.compact_simple_classification,
+ Quot.sound]
+'PhysProof.S919LieGutVerifyCSC.hasDynkinType_ignores_instance' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

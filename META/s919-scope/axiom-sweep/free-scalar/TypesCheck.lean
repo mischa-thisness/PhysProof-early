@@ -1,0 +1,42 @@
+import PhysProof.Physics.QFT.FreeField.ScalarField
+set_option autoImplicit false
+
+namespace PhysProof
+open private freeScalarField_separable_axiom freeScalarField_poincareRep_axiom
+  freeScalarField_poincareRep_mul_axiom freeScalarField_poincareRep_one_axiom
+  freeScalarField_poincareRep_unitary_axiom freeScalarField_vacuum_invariant_axiom
+  freeScalarField_vacuum_unique_axiom freeScalarField_energyMomentumOp_axiom
+  freeScalarField_momentum_selfAdjoint_axiom freeScalarField_jointSpectralMeasure_axiom
+  freeScalarField_spectralCondition_axiom freeScalarField_poincareRep_domain_axiom
+  freeScalarField_covariance_axiom freeScalarField_translations_generated_axiom
+  freeScalarField_locality_axiom from PhysProof.Physics.QFT.FreeField.ScalarField
+
+#check @freeScalarField_separable_axiom
+#check @freeScalarField_poincareRep_axiom
+#check @freeScalarField_poincareRep_mul_axiom
+#check @freeScalarField_poincareRep_one_axiom
+#check @freeScalarField_poincareRep_unitary_axiom
+#check @freeScalarField_vacuum_unique_axiom
+#check @freeScalarField_energyMomentumOp_axiom
+#check @freeScalarField_momentum_selfAdjoint_axiom
+#check @freeScalarField_poincareRep_domain_axiom
+#check @freeScalarField_locality_axiom
+#check @freeScalarField_spectralCondition_axiom
+#check @freeScalarField_covariance_axiom
+#check @freeScalarField_translations_generated_axiom
+#check @freeScalarField_vacuum_invariant_axiom
+#check @freeScalarField_jointSpectralMeasure_axiom
+#check @UnboundedOperator.IsExtensionOf
+#print UnboundedOperator
+#print UnboundedOperator.IsExtensionOf
+#check @BoundedTransformLift.RepresentsB
+#print BoundedTransformLift.RepresentsB
+#check @BorelPVM.offDiagIntegralB
+#print BorelPVM.offDiagIntegralB
+#print BorelPVM
+#check @Real.fourierIntegral
+#check @VectorFourier.fourierIntegral_comp_add_right
+#check @SchwartzMap.fourier_coe
+#check @MeasureTheory.L2.inner_def
+#check @sl2c_to_lorentz
+end PhysProof

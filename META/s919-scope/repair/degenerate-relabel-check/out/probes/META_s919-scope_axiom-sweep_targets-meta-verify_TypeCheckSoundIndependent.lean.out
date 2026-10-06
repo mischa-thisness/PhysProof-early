@@ -1,0 +1,17 @@
+PhysProof.Metatheory.typeCheck_sound : ∀ (env : PhysProof.Metatheory.VEnv) (decl : PhysProof.Metatheory.VConstant)
+  (fuel : Nat),
+  Eq.{1} (PhysProof.Metatheory.typeCheck env decl fuel) PhysProof.Metatheory.TypeCheckResult.accepted →
+    ∃ u,
+      PhysProof.Metatheory.HasType env (PhysProof.Metatheory.VConstant.uvars decl) List.nil.{0}
+        (PhysProof.Metatheory.VConstant.type decl) (PhysProof.Metatheory.VExpr.sort u)
+axiom PhysProof.Metatheory.typeCheck_sound : ∀ (env : PhysProof.Metatheory.VEnv) (decl : PhysProof.Metatheory.VConstant)
+  (fuel : ℕ),
+  PhysProof.Metatheory.typeCheck env decl fuel = PhysProof.Metatheory.TypeCheckResult.accepted →
+    ∃ u, PhysProof.Metatheory.HasType env decl.uvars [] decl.type (PhysProof.Metatheory.VExpr.sort u)
+def PhysProof.Metatheory.typeCheck : PhysProof.Metatheory.VEnv →
+  PhysProof.Metatheory.VConstant → ℕ → PhysProof.Metatheory.TypeCheckResult :=
+fun _env _decl _fuel => PhysProof.Metatheory.TypeCheckResult.outOfFuel
+'S919.TargetsMetaVerify.typeCheck_is_stub' does not depend on any axioms
+'S919.TargetsMetaVerify.typeCheck_never_accepts' does not depend on any axioms
+'S919.TargetsMetaVerify.typeCheck_sound_verbatim' depends on axioms: [PhysProof.Metatheory.IsDefEq]
+'S919.TargetsMetaVerify.conclusion_fails_in_empty_model' does not depend on any axioms

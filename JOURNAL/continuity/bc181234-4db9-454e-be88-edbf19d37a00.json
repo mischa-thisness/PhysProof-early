@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus 5.5 (owner decision by Mischa, asked in-session)",
+  "session_id": "919",
+  "investigation_id": "s919-axiom-soundness-sweep",
+  "decision_id": "s919-free-scalar-sign",
+  "text": "The free-scalar axioms vacuum_invariant, covariance, translations_generated, jointSpectralMeasure and spectralCondition are jointly inconsistent because def massShellRestrictionFn evaluates the e^{-2 pi i <x,xi>} transform on the forward mass shell. Owner answer (s919): fix the sign in the definition, re-run the refutation to confirm it no longer goes through, and land the refutation module as the record. Any gap statement that must change (Mathlib's 2 pi normalisation gives 2 pi m) comes back for approval.",
+  "status": "answered",
+  "falsifier": "The refutation still goes through after the sign fix, or the fixed covariance statement is false for the Gamma(u) model.",
+  "evidence": [
+    {
+      "label": "s919 axiom soundness sweep digest",
+      "path": "META/s919-scope/axiom-sweep/DIGEST.md"
+    }
+  ],
+  "id": "bc181234-4db9-454e-be88-edbf19d37a00",
+  "recorded_at": "2026-10-06T22:51:52.312361Z"
+}

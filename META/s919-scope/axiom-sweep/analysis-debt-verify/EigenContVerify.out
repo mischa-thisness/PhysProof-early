@@ -1,0 +1,73 @@
+'S919EigContV.hermitian_eigenvalues₀_continuous_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'s919v_hermitian_eigenvalues₀_continuous_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhysProof.hermitian_eigenvalues₀_continuous : ∀ (n : Nat) (k : Fin (@Fintype.card (Fin n) (Fin.fintype n))),
+  @Continuous
+    (@Subtype (Matrix (Fin n) (Fin n) Real) fun H =>
+      @Matrix.IsHermitian Real (Fin n)
+        (@InvolutiveStar.toStar Real
+          (@StarAddMonoid.toInvolutiveStar Real
+            (@AddCommMonoid.toAddMonoid Real
+              (@NonUnitalNonAssocSemiring.toAddCommMonoid Real
+                (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                  (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Real
+                    (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Real
+                      (@NonUnitalNormedCommRing.toNonUnitalCommRing Real
+                        (@NormedCommRing.toNonUnitalNormedCommRing Real Real.normedCommRing)))))))
+            (@StarRing.toStarAddMonoid Real
+              (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Real
+                  (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Real
+                    (@NonUnitalNormedCommRing.toNonUnitalCommRing Real
+                      (@NormedCommRing.toNonUnitalNormedCommRing Real Real.normedCommRing)))))
+              instStarRingReal)))
+        H)
+    Real
+    (@instTopologicalSpaceSubtype (Matrix (Fin n) (Fin n) Real)
+      (fun H =>
+        @Matrix.IsHermitian Real (Fin n)
+          (@InvolutiveStar.toStar Real
+            (@StarAddMonoid.toInvolutiveStar Real
+              (@AddCommMonoid.toAddMonoid Real
+                (@NonUnitalNonAssocSemiring.toAddCommMonoid Real
+                  (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                    (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Real
+                      (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Real
+                        (@NonUnitalNormedCommRing.toNonUnitalCommRing Real
+                          (@NormedCommRing.toNonUnitalNormedCommRing Real Real.normedCommRing)))))))
+              (@StarRing.toStarAddMonoid Real
+                (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                  (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Real
+                    (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Real
+                      (@NonUnitalNormedCommRing.toNonUnitalCommRing Real
+                        (@NormedCommRing.toNonUnitalNormedCommRing Real Real.normedCommRing)))))
+                instStarRingReal)))
+          H)
+      (@instTopologicalSpaceMatrix (Fin n) (Fin n) Real
+        (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace))))
+    (@UniformSpace.toTopologicalSpace Real (@PseudoMetricSpace.toUniformSpace Real Real.pseudoMetricSpace)) fun p =>
+    @Matrix.IsHermitian.eigenvalues₀ Real Real.instRCLike (Fin n) (Fin.fintype n)
+      (@Subtype.val (Matrix (Fin n) (Fin n) Real)
+        (fun H =>
+          @Matrix.IsHermitian Real (Fin n)
+            (@InvolutiveStar.toStar Real
+              (@StarAddMonoid.toInvolutiveStar Real
+                (@AddCommMonoid.toAddMonoid Real
+                  (@NonUnitalNonAssocSemiring.toAddCommMonoid Real
+                    (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                      (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Real
+                        (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Real
+                          (@NonUnitalNormedCommRing.toNonUnitalCommRing Real
+                            (@NormedCommRing.toNonUnitalNormedCommRing Real Real.normedCommRing)))))))
+                (@StarRing.toStarAddMonoid Real
+                  (@NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring Real
+                    (@NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing Real
+                      (@NonUnitalCommRing.toNonUnitalNonAssocCommRing Real
+                        (@NonUnitalNormedCommRing.toNonUnitalCommRing Real
+                          (@NormedCommRing.toNonUnitalNormedCommRing Real Real.normedCommRing)))))
+                  instStarRingReal)))
+            H)
+        p)
+      (instDecidableEqFin n) ⋯ k
+'s919v_verbatim_copy_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919EigContV.weyl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'s919v_eig_nonconstant' depends on axioms: [propext, Classical.choice, Quot.sound]

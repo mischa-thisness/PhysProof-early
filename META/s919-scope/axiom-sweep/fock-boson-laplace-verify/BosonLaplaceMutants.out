@@ -1,0 +1,20 @@
+META/s919-scope/axiom-sweep/fock-boson-laplace-verify/BosonLaplaceMutants.lean:39:25: error: Type mismatch
+  bosonGramPerm_cons_laplace
+has type
+  ∀ (h : Type u) [inst : NormedAddCommGroup h] [inst_1 : InnerProductSpace ℂ h] {n : ℕ} (f : h) (g : Fin n → h)
+    (k : Fin (n + 1) → h),
+    bosonGramPerm h (Fin.cons f g) k = ∑ j, inner ℂ f (k j) * bosonGramPerm h g fun i => k (j.succAbove i)
+but is expected to have type
+  Mutant1
+META/s919-scope/axiom-sweep/fock-boson-laplace-verify/BosonLaplaceMutants.lean:40:25: error: Type mismatch
+  bosonGramPerm_cons_laplace
+has type
+  ∀ (h : Type u) [inst : NormedAddCommGroup h] [inst_1 : InnerProductSpace ℂ h] {n : ℕ} (f : h) (g : Fin n → h)
+    (k : Fin (n + 1) → h),
+    bosonGramPerm h (Fin.cons f g) k = ∑ j, inner ℂ f (k j) * bosonGramPerm h g fun i => k (j.succAbove i)
+but is expected to have type
+  Mutant2
+PhysProof.FaithfulStmt: structurally equal to axiom type = true
+PhysProof.Mutant1: structurally equal to axiom type = false
+PhysProof.Mutant2: structurally equal to axiom type = false
+EXIT 1

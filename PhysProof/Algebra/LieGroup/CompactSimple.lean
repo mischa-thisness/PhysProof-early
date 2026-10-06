@@ -816,7 +816,19 @@ def HasDynkinType (G : Type*) [TopologicalSpace G] [Group G]
   -- REFERENCE: Knapp, Lie Groups Beyond an Introduction, Ch. VI
   -- DEPENDENCIES: RootSystem (proved), DynkinType (proved)
 
-/-- The classification theorem: every compact simple Lie group corresponds to a
+/-- **DEGENERATE STATEMENT (s919).** `HasDynkinType G τ` never mentions `G`, so this
+    axiom asserts no more than that some irreducible root system with τ's (rank, root
+    count) exists, and that is provable outright: the A₁ root system in `ℝ¹` inhabits the
+    exact type with no project axiom (kernel-checked witness
+    `compact_simple_classification_as_stated` in
+    `META/s919-scope/axiom-sweep/lie-gut/ClassificationRecheck.lean`; adversarial recheck
+    `META/s919-scope/axiom-sweep/lie-gut-verify/ClassificationAdversarial.lean`; first
+    found s918, `META/s918-scope/ym-closure-audit/scope_csc.lean`). It is kept as an axiom
+    deliberately (owner decision, s919) pending a restatement in which `HasDynkinType`
+    ties the root system to `G`; until then it carries none of the Killing-Cartan
+    content named below, and `lieDim` is one number for every group.
+
+    The classification theorem: every compact simple Lie group corresponds to a
     Dynkin diagram type.
 
     **Session 210 iter5 refactor:** this was previously a theorem with a

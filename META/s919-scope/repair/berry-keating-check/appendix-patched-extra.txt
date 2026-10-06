@@ -1,0 +1,28 @@
+
+-- Patched-only checks
+open Lean Elab Command in
+elab "#bkcheck_rh_exact" : command => do
+  let env ← getEnv
+  let some ci := env.find? `PhysProof.RiemannHypothesis.riemann_hypothesis_axiom
+    | throwError "riemann_hypothesis_axiom missing"
+  unless ci matches .axiomInfo _ do throwError "riemann_hypothesis_axiom is not an axiom"
+  unless ci.type == mkConst ``RiemannHypothesis do
+    throwError "type is not syntactically `RiemannHypothesis`: {ci.type}"
+  let some ci2 := env.find? `PhysProof.RiemannHypothesis.berry_keating_operator_existence_axiom
+    | throwError "old name missing"
+  unless ci2 matches .thmInfo _ do throwError "old name is not a theorem"
+  unless ci2.type == mkConst `PhysProof.RiemannHypothesis.BerryKeatingOperatorExistenceProperty do
+    throwError "old name type changed: {ci2.type}"
+  logInfo "RH_EXACT_OK: axiom type is syntactically Mathlib RiemannHypothesis; old name is a theorem of the old type"
+
+#bkcheck_rh_exact
+#print RiemannHypothesis
+#print axioms PhysProof.RiemannHypothesis.riemann_hypothesis_axiom
+#check @riemannZeta_ne_zero_of_one_le_re
+-- Independent restatement checks (not relying on in-file names for the statement)
+example : PhysProof.RiemannHypothesis.BerryKeatingOperatorExistenceProperty ↔
+    (∀ (s : ℂ), riemannZeta s = 0 → (¬∃ n : ℕ, s = -2 * (n + 1)) → s ≠ 1 → s.re = 1 / 2) :=
+  PhysProof.RiemannHypothesis.berryKeatingOperatorExistenceProperty_iff_riemannHypothesis
+example : ∃ (H : Type) (_ : NormedAddCommGroup H) (_ : InnerProductSpace ℂ H)
+    (_ : CompleteSpace H), Nonempty (PhysProof.RiemannHypothesis.BerryKeatingOperator H) :=
+  PhysProof.RiemannHypothesis.berryKeatingConjecture_unconditional

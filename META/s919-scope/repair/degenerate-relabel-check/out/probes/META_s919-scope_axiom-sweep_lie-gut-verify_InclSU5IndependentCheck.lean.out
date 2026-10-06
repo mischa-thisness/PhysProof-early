@@ -1,0 +1,44 @@
+inclSU5_Spin10 : @MonoidHom SU5 Spin10
+  (@MulOneClass.toMulOne SU5
+    (@Submonoid.toMulOneClass
+      (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5))))
+        (Fin (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))) Complex)
+      (@MulZeroOneClass.toMulOneClass
+        (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5))))
+          (Fin (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))) Complex)
+        (@NonAssocSemiring.toMulZeroOneClass
+          (Matrix (Fin (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5))))
+            (Fin (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))) Complex)
+          (@Matrix.nonAssocSemiring (Fin (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))) Complex
+            (@Semiring.toNonAssocSemiring Complex
+              (@CommSemiring.toSemiring Complex (@CommRing.toCommSemiring Complex Complex.commRing)))
+            (Fin.fintype (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5))))
+            (instDecidableEqFin (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))))))
+      (@Matrix.specialUnitaryGroup (Fin (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5))))
+        (instDecidableEqFin (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5))))
+        (Fin.fintype (@OfNat.ofNat Nat (nat_lit 5) (instOfNatNat (nat_lit 5)))) Complex Complex.commRing
+        Complex.instStarRing)))
+  (@MulOneClass.toMulOne Spin10
+    (@Monoid.toMulOneClass Spin10 (@DivInvMonoid.toMonoid Spin10 (@Group.toDivInvMonoid Spin10 instGroupSpin10))))
+'PhysProof.S919LieGutVerify.trivialInclSU5' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.Spin10,
+ Quot.sound,
+ PhysProof.Spin10.instGroup]
+'PhysProof.S919LieGutVerify.negPairSU5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S919LieGutVerify.negPairSU5_ne_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S919LieGutVerify.trivialInclSU5_not_injective' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.Spin10,
+ Quot.sound,
+ PhysProof.Spin10.instGroup]
+'PhysProof.S919LieGutVerify.inclSU5_type_admits_non_embedding' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.Spin10,
+ Quot.sound,
+ PhysProof.Spin10.instGroup]
+'PhysProof.S919LieGutVerify.inclSU5_type_nonempty' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.Spin10,
+ Quot.sound,
+ PhysProof.Spin10.instGroup]

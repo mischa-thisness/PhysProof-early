@@ -1,0 +1,163 @@
+free_scalar_spectral_sign_inconsistent : ∀ (m : ℝ) (hm : 0 < m)
+  (U : PoincareCover → ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm)
+  (P : Fin 4 → UnboundedOperator (ScalarFockSpace m hm)) (hsa : ∀ (μ : Fin 4), (P μ).IsSelfAdjoint)
+  (JS : JointSpectralMeasureB P hsa),
+  (∀ (g : PoincareCover),
+      (U g) (BoseFockSpace.vacuum (OneParticleSpace m hm)) = BoseFockSpace.vacuum (OneParticleSpace m hm)) →
+    (∀ (g : PoincareCover) (_α : Unit) (f : SchwartzSpace4),
+        ∀ x ∈ scalarFPDomain m hm,
+          (U g) (segalFieldFn m hm f x) = ∑ _β, 1 • segalFieldFn m hm (poincareActTestFn g f) ((U g) x)) →
+      (∀ (μ : Fin 4),
+          ∃ G,
+            (∀ (t : ℝ), (G.U t).toClm = U (Pi.single μ t, 1)) ∧
+              G.generator.IsExtensionOf (P μ) ∧ (P μ).IsExtensionOf G.generator) →
+        (∀ (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S),
+            S ⊆ forwardLightConeᶜ → JS.pvm.proj S hS = OrthogonalProjection.zero) →
+          False
+'PhysProof.FreeScalarSignDefect.free_scalar_spectral_sign_inconsistent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.free_scalar_axioms_derive_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝,
+ freeScalarField_covariance_axiom,
+ freeScalarField_energyMomentumOp_axiom,
+ freeScalarField_jointSpectralMeasure_axiom,
+ freeScalarField_momentum_selfAdjoint_axiom,
+ freeScalarField_poincareRep_axiom,
+ freeScalarField_spectralCondition_axiom,
+ freeScalarField_translations_generated_axiom,
+ freeScalarField_vacuum_invariant_axiom]
+'PhysProof.FreeScalarSignDefect.freeScalarField_wightman_derives_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝,
+ freeScalarField_covariance_axiom,
+ freeScalarField_energyMomentumOp_axiom,
+ freeScalarField_jointSpectralMeasure_axiom,
+ PhysProof.freeScalarField_locality_axiom✝,
+ freeScalarField_momentum_selfAdjoint_axiom,
+ freeScalarField_poincareRep_axiom,
+ PhysProof.freeScalarField_poincareRep_domain_axiom✝,
+ PhysProof.freeScalarField_poincareRep_mul_axiom✝,
+ PhysProof.freeScalarField_poincareRep_one_axiom✝,
+ PhysProof.freeScalarField_poincareRep_unitary_axiom✝,
+ PhysProof.freeScalarField_separable_axiom✝,
+ freeScalarField_spectralCondition_axiom,
+ freeScalarField_translations_generated_axiom,
+ freeScalarField_vacuum_invariant_axiom,
+ PhysProof.freeScalarField_vacuum_unique_axiom✝]
+'PhysProof.FreeScalarSignDefect.timeShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.poincareActTestFn_timeShift_apply' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarSignDefect.inner_timeShift_embed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.massShellRestrictionFn_timeShift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.FreeScalarSignDefect.oneP' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.vacuum_succ_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.oneP_succ_succ' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.inner_oneP' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.norm_oneP_quot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.L2_norm_sq_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.memLp_two_integrable_sq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.rMul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.rMul_tg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.memLp_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.Qm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.Qm_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.Qm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.Qm_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.Qm_sq_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.Qm_sq_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.sq_aesm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.bound_integrable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.integral_Qm_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.msrL' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.L2_quot_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.re_offDiag_id_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.re_inner_K_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.FreeScalarSignDefect.free_scalar_spectral_sign_inconsistent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.free_scalar_axioms_derive_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝,
+ PhysProof.freeScalarField_covariance_axiom✝,
+ PhysProof.freeScalarField_energyMomentumOp_axiom✝,
+ PhysProof.freeScalarField_jointSpectralMeasure_axiom✝,
+ PhysProof.freeScalarField_momentum_selfAdjoint_axiom✝,
+ PhysProof.freeScalarField_poincareRep_axiom✝,
+ PhysProof.freeScalarField_spectralCondition_axiom✝,
+ PhysProof.freeScalarField_translations_generated_axiom✝,
+ PhysProof.freeScalarField_vacuum_invariant_axiom✝]
+'PhysProof.FreeScalarSignDefect.freeScalarField_wightman_derives_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝,
+ PhysProof.freeScalarField_covariance_axiom✝,
+ PhysProof.freeScalarField_energyMomentumOp_axiom✝,
+ PhysProof.freeScalarField_jointSpectralMeasure_axiom✝,
+ PhysProof.freeScalarField_locality_axiom✝,
+ PhysProof.freeScalarField_momentum_selfAdjoint_axiom✝,
+ PhysProof.freeScalarField_poincareRep_axiom✝,
+ PhysProof.freeScalarField_poincareRep_domain_axiom✝,
+ PhysProof.freeScalarField_poincareRep_mul_axiom✝,
+ PhysProof.freeScalarField_poincareRep_one_axiom✝,
+ PhysProof.freeScalarField_poincareRep_unitary_axiom✝,
+ PhysProof.freeScalarField_separable_axiom✝,
+ PhysProof.freeScalarField_spectralCondition_axiom✝,
+ PhysProof.freeScalarField_translations_generated_axiom✝,
+ PhysProof.freeScalarField_vacuum_invariant_axiom✝,
+ PhysProof.freeScalarField_vacuum_unique_axiom✝]
+'PhysProof.FreeScalarSignDefect.spectralCondition_stmt_refuted_by_rest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝,
+ PhysProof.freeScalarField_covariance_axiom✝,
+ PhysProof.freeScalarField_energyMomentumOp_axiom✝,
+ PhysProof.freeScalarField_jointSpectralMeasure_axiom✝,
+ PhysProof.freeScalarField_momentum_selfAdjoint_axiom✝,
+ PhysProof.freeScalarField_poincareRep_axiom✝,
+ PhysProof.freeScalarField_translations_generated_axiom✝,
+ PhysProof.freeScalarField_vacuum_invariant_axiom✝]
+'PhysProof.FreeScalarSignDefect.covariance_stmt_refuted_by_rest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝,
+ PhysProof.freeScalarField_energyMomentumOp_axiom✝,
+ PhysProof.freeScalarField_jointSpectralMeasure_axiom✝,
+ PhysProof.freeScalarField_momentum_selfAdjoint_axiom✝,
+ PhysProof.freeScalarField_poincareRep_axiom✝,
+ PhysProof.freeScalarField_spectralCondition_axiom✝,
+ PhysProof.freeScalarField_translations_generated_axiom✝,
+ PhysProof.freeScalarField_vacuum_invariant_axiom✝]
+'PhysProof.FreeScalarSignDefect.translations_generated_stmt_refuted_by_rest' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝,
+ PhysProof.freeScalarField_covariance_axiom✝,
+ PhysProof.freeScalarField_energyMomentumOp_axiom✝,
+ PhysProof.freeScalarField_jointSpectralMeasure_axiom✝,
+ PhysProof.freeScalarField_momentum_selfAdjoint_axiom✝,
+ PhysProof.freeScalarField_poincareRep_axiom✝,
+ PhysProof.freeScalarField_spectralCondition_axiom✝,
+ PhysProof.freeScalarField_vacuum_invariant_axiom✝]
+EXIT 0

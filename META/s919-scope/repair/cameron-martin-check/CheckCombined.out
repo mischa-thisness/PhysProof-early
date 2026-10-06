@@ -1,0 +1,147 @@
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:456:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:484:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:1083:0: warning: automatically included section variable(s) unused in theorem `S919CM.measurable_inner_left`:
+  [DecidableEq κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:1083:0: warning: `measurable_inner_left` does not use the following hypothesis in its type:
+  • [DecidableEq κ] (#2)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:1108:0: warning: automatically included section variable(s) unused in theorem `S919CM.ae_coeff_zero`:
+  [DecidableEq κ]
+  [DiscreteMeasurableSpace κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq κ] [DiscreteMeasurableSpace κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:1107:0: warning: `ae_coeff_zero` does not use the following hypothesis in its type:
+  • [DecidableEq κ] (#2)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:1148:0: warning: automatically included section variable(s) unused in theorem `S919CM.CC_apply`:
+  [MeasurableSpace κ]
+  [DiscreteMeasurableSpace κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace κ] [DiscreteMeasurableSpace κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:1186:4: warning: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp only [Complex.ofReal_zero, zero_mul, one_pow, mul_one, zero_sub, inner_zero_right, Complex.ofReal_pow]
+'rw [← Complex.ofReal_pow]' uses '⊢'!
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:1192:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:1213:0: warning: automatically included section variable(s) unused in theorem `S919CM.measurableSet_TT`:
+  [MeasurableSpace κ]
+  [DiscreteMeasurableSpace κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace κ] [DiscreteMeasurableSpace κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:1217:0: warning: automatically included section variable(s) unused in theorem `S919CM.smul_vv_mem_TT`:
+  [MeasurableSpace κ]
+  [DiscreteMeasurableSpace κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace κ] [DiscreteMeasurableSpace κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:1222:0: warning: automatically included section variable(s) unused in theorem `S919CM.translate_mem_TT_iff`:
+  [MeasurableSpace κ]
+  [DiscreteMeasurableSpace κ]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [MeasurableSpace κ] [DiscreteMeasurableSpace κ] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:1278:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:1308:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+'S919CM.cmStatement_imp_sep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.cm_statement_forbids_diffuse_discrete_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.cm_statement_forbids_rvm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.cm_ac_statement_forbids_diffuse_discrete_measure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.cm_ac_statement_forbids_rvm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919CM.countermodel_space_not_secondCountable' depends on axioms: [propext, Classical.choice, Quot.sound]
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:1385:43: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SecondCountableTopology H✝
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:1388:48: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SecondCountableTopology H✝
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:1397:2: error(lean.synthInstanceFailed): failed to synthesize instance of type class
+  SecondCountableTopology (S919CM.HH κ)
+
+Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
+'_private.META.«s919-scope».repair.«cameron-martin-check».CheckCombined.0.PhysProof.cameron_martin_withDensity_axiom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.cameron_martin_withDensity_axiom]
+'PhysProof.cameron_martin_withDensity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.cameron_martin_withDensity_axiom]
+'PhysProof.cameron_martin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.cameron_martin_withDensity_axiom]
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:61:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:63:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:64:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:101:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:103:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:131:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:135:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:141:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:149:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/cameron-martin-check/CheckCombined.lean:155:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+rc=1 secs=5

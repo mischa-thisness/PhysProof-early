@@ -178,7 +178,8 @@ on them.
 
 From s422 to s918 the theorem was stated as a principled named axiom with
 this retirement path, following the s421 `relu_discriminatory_axiom`
-pattern in `Foundations/ComputableAnalysis/CybenkoLemma1.lean`.
+pattern in `Foundations/ComputableAnalysis/CybenkoLemma1.lean` (itself
+proved in s919).
 -/
 
 noncomputable section

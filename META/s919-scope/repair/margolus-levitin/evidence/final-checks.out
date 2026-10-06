@@ -1,0 +1,39 @@
+== git apply --check (repo root)
+Checking patch PhysProof/Axioms/MathLibDebt.lean...
+Checking patch PhysProof/Foundations/InformationThermodynamics/MargolusLevitin.lean...
+Checking patch PhysProof/Validation/QuantumSpeedLimitDatumTest.lean...
+rc=0
+ PhysProof/Axioms/MathLibDebt.lean                  |   63 ++++++++++++++++----
+ .../InformationThermodynamics/MargolusLevitin.lean |   56 +++++++++++++++---
+ .../Validation/QuantumSpeedLimitDatumTest.lean     |    9 ++-
+ 3 files changed, 106 insertions(+), 22 deletions(-)
+== closures before vs after
+53,54c53,54
+< 16566 / 10000 * 10 ^ (-34)
+< rc=0 elapsed=4s
+---
+> 16565175375 / 10000000000 * 10 ^ (-34)
+> rc=0 elapsed=2s
+== warnings pristine vs patched
+MathLibDebt: identical warning set (8)
+MargolusLevitin: identical warning set (0)
+QuantumSpeedLimitDatumTest: identical warning set (0)
+== gate (clone HEAD aef777dde vs index with patch)
+ PhysProof/Axioms/MathLibDebt.lean                  | 63 +++++++++++++++++-----
+ .../InformationThermodynamics/MargolusLevitin.lean | 56 ++++++++++++++++---
+ .../Validation/QuantumSpeedLimitDatumTest.lean     |  9 +++-
+ 3 files changed, 106 insertions(+), 22 deletions(-)
+Bound-widening check  (HEAD → index)
+  examined 1 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+gate rc=0
+{
+  "base": "HEAD",
+  "target": "index",
+  "files_examined": 1,
+  "bounds_compared": 0,
+  "widenings": [],
+  "parse_errors": [],
+  "status": "clean"
+}
+gate(json) rc=0

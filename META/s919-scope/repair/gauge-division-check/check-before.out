@@ -1,0 +1,43 @@
+/home/mischa/projects/PhysProof/META/s919-scope/repair/gauge-division-check/CheckBefore.lean:13:0: error: assert_axiom_retired failed: an axiom matching 'PhysProof.gaugeElement_inv_continuous_axiom' IS declared in this environment.
+This name was retired, either deleted (refuted axioms are recorded in .refuted-axioms.json retired[]) or replaced by a theorem of the same name and statement (retirement by proof, recorded where this assertion sits in PhysProof.lean). Either the retirement was reverted or a new axiom has taken the retired name. Neither may pass silently.
+  - _private.PhysProof.Geometry.FiberBundle.GaugeTransformation.0.PhysProof.gaugeElement_inv_continuous_axiom
+structure PhysProof.PrincipalBundle.{u_4, u_5, u_6} (G : Type u_4) [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+  (P : Type u_5) [TopologicalSpace P] [MulAction G P] (M : Type u_6) [TopologicalSpace M] : Type (max u_5 u_6)
+number of parameters: 9
+fields:
+  PhysProof.PrincipalBundle.proj : P → M
+  PhysProof.PrincipalBundle.proj_continuous : Continuous self.proj
+  PhysProof.PrincipalBundle.proj_surjective : Function.Surjective self.proj
+  PhysProof.PrincipalBundle.action_continuous : Continuous fun gp => gp.1 • gp.2
+  PhysProof.PrincipalBundle.action_preserves_fiber : ∀ (p : P) (g : G), self.proj (g • p) = self.proj p
+  PhysProof.PrincipalBundle.action_free : ∀ (p : P) (g : G), g • p = p → g = 1
+  PhysProof.PrincipalBundle.action_transitive : ∀ (p q : P), self.proj p = self.proj q → ∃ g, g • p = q
+constructor:
+  PhysProof.PrincipalBundle.mk.{u_4, u_5, u_6} {G : Type u_4} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P : Type u_5} [TopologicalSpace P] [MulAction G P] {M : Type u_6} [TopologicalSpace M] (proj : P → M)
+    (proj_continuous : Continuous proj) (proj_surjective : Function.Surjective proj)
+    (action_continuous : Continuous fun gp => gp.1 • gp.2)
+    (action_preserves_fiber : ∀ (p : P) (g : G), proj (g • p) = proj p)
+    (action_free : ∀ (p : P) (g : G), g • p = p → g = 1)
+    (action_transitive : ∀ (p q : P), proj p = proj q → ∃ g, g • p = q) : PhysProof.PrincipalBundle G P M
+structure PhysProof.GaugeTransformation.{u_4, u_5, u_6} {G : Type u_4} [Group G] [TopologicalSpace G]
+  [IsTopologicalGroup G] {P : Type u_5} [TopologicalSpace P] [MulAction G P] {M : Type u_6} [TopologicalSpace M]
+  (PB : PhysProof.PrincipalBundle G P M) : Type u_5
+number of parameters: 10
+fields:
+  PhysProof.GaugeTransformation.toFun : P → P
+  PhysProof.GaugeTransformation.continuous_toFun : Continuous self.toFun
+  PhysProof.GaugeTransformation.covers_id : ∀ (p : P), PB.proj (self.toFun p) = PB.proj p
+  PhysProof.GaugeTransformation.equivariant : ∀ (p : P) (g : G), self.toFun (g • p) = g • self.toFun p
+constructor:
+  PhysProof.GaugeTransformation.mk.{u_4, u_5, u_6} {G : Type u_4} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
+    {P : Type u_5} [TopologicalSpace P] [MulAction G P] {M : Type u_6} [TopologicalSpace M]
+    {PB : PhysProof.PrincipalBundle G P M} (toFun : P → P) (continuous_toFun : Continuous toFun)
+    (covers_id : ∀ (p : P), PB.proj (toFun p) = PB.proj p)
+    (equivariant : ∀ (p : P) (g : G), toFun (g • p) = g • toFun p) : PhysProof.GaugeTransformation PB
+PhysProof.gaugeElement_inv_continuous_hypothesis_yields_false : (∀ (G : Type) [inst : Group G]
+    [inst_1 : TopologicalSpace G] [inst_2 : IsTopologicalGroup G] (P M : Type) [inst_3 : TopologicalSpace P]
+    [inst_4 : MulAction G P] [inst_5 : TopologicalSpace M] (PB : PhysProof.PrincipalBundle G P M)
+    (f : PhysProof.GaugeTransformation PB), Continuous fun p => (f.gaugeElement p)⁻¹ • p) →
+  False
+rc=1 secs=3

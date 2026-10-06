@@ -1,0 +1,4 @@
+wheeler_finite_energy_bounds_orthogonalization_time : ∀ (e : OrthogonalizingEvolution),
+  piHbarHalfJouleSeconds / e.meanEnergyJoules ≤ e.durationSeconds
+wheeler_orthogonalization_time_pos : ∀ (e : OrthogonalizingEvolution), 0 < piHbarHalfJouleSeconds / e.meanEnergyJoules
+rc=0 elapsed=5s

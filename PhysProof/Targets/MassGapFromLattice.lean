@@ -76,7 +76,7 @@ non-perturbatively. [Balaban's 14 papers](https://en.wikipedia.org/wiki/Lattice_
 /- PLAIN
 Imagine chopping space and time into a fine grid of dots, then describing one 'tick' of time as a stamping rule — a **transfer matrix** — that re-prints the pattern of fields slightly fainter each tick. This file builds that grid, checks the stamping rule is well-behaved (it never amplifies, only fades), and proves the arithmetic that if the second-faintest pattern fades strictly faster than the brightest, there is a smallest non-zero 'energy' — the mass gap, drawn here as the green rung-gap between two fade-rates. What it does not do is prove that this fading-gap survives once the grid is made infinitely fine; that millennium-prize step is written in as an assumption (the dashed arrow), not earned.
 confidence: 72
-breaks: The fading-stamp picture drops the L²/Haar-integral operator structure of the real transfer matrix and visually treats the never-amplify and continuum-survival steps as settled when they are carried by an axiom and conditional-form hypotheses.
+breaks: The fading-stamp picture drops the L²/Haar-integral operator structure of the real transfer matrix, hides that never-amplify (a theorem since s919) holds only because the Haar measure is normalized to total mass 1, and visually treats the continuum-survival step as settled when it is carried by conditional-form hypotheses.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="8" y1="8" x2="24" y2="8" stroke="var(--text2)"/>
   <line x1="8" y1="16" x2="24" y2="16" stroke="var(--text2)"/>
@@ -343,21 +343,74 @@ noncomputable instance spatialGaugeConfig_measurableSpace
 
 /-! ### Transfer matrix -/
 
-/-- The product Haar measure on spatial gauge configurations G^{spatial links}.
-    For compact G with finite N, this is a probability measure on a compact space.
+/-- **The normalized Haar measure on a compact group** — `haarMeasure` at the
+    whole group (`⊤ : PositiveCompacts G`), so total mass `1` holds by
+    construction (`normalizedHaar_univ`), as for `WilsonConfiguration.suHaar`.
 
-    **Reference:** Mathlib.MeasureTheory.Constructions.Pi for product measures;
-    the Haar measure on compact groups is finite (probability measure). -/
+    **Why not `MeasureTheory.Measure.haar` (s919).** Mathlib's `Measure.haar` is
+    `haarMeasure (Classical.arbitrary (PositiveCompacts G))`: it gives mass `1`
+    to an arbitrary choice-selected positive compact, not to `G`, and only
+    `1 ≤ haar univ` is provable about it. Until s919 the timeslice measures below
+    were built from it, which made the L² contraction (then an axiom) equivalent
+    to `Measure.haar univ = 1` — a claim about what `Classical.choice` picks
+    (META/s919-scope/axiom-sweep/lattice-transfer/). -/
+noncomputable def normalizedHaar (G : Type*)
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] [MeasurableSpace G] [BorelSpace G] :
+    MeasureTheory.Measure G :=
+  MeasureTheory.Measure.haarMeasure (⊤ : TopologicalSpace.PositiveCompacts G)
+
+/-- **The normalized Haar measure gives the whole group mass `1`** —
+    `haarMeasure_self` at `K₀ = ⊤`, kernel-checked. -/
+theorem normalizedHaar_univ (G : Type*)
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] [MeasurableSpace G] [BorelSpace G] :
+    normalizedHaar G Set.univ = 1 := by
+  have h := MeasureTheory.Measure.haarMeasure_self
+    (K₀ := (⊤ : TopologicalSpace.PositiveCompacts G))
+  simpa [normalizedHaar] using h
+
+/-- `normalizedHaar G` is a probability measure. -/
+instance normalizedHaar_isProbability {G : Type*}
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] [MeasurableSpace G] [BorelSpace G] :
+    MeasureTheory.IsProbabilityMeasure (normalizedHaar G) :=
+  ⟨normalizedHaar_univ G⟩
+
+/-- `normalizedHaar G` is a Haar measure (left-invariant, finite on compacts,
+    positive on opens) — `haarMeasure`'s own instance, re-exported because
+    `normalizedHaar` is a `def` and instance search does not unfold it. -/
+instance normalizedHaar_isHaarMeasure {G : Type*}
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] [MeasurableSpace G] [BorelSpace G] :
+    MeasureTheory.Measure.IsHaarMeasure (normalizedHaar G) :=
+  MeasureTheory.Measure.isHaarMeasure_haarMeasure _
+
+/-- The product of normalized Haar measures on spatial gauge configurations
+    G^{spatial links}. For compact G and finite N it is a probability measure
+    (`spatialHaarMeasure_isProbability`): each factor is `normalizedHaar G`,
+    of total mass `1` by construction (s919; before s919 the factor was
+    Mathlib's `Measure.haar`, whose total mass is not determined).
+
+    **Reference:** Mathlib.MeasureTheory.Constructions.Pi for product measures. -/
 noncomputable def spatialHaarMeasure (G : Type*)
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [MeasurableSpace G] [BorelSpace G]
     (N : ℕ) : MeasureTheory.Measure (SpatialGaugeConfig G N) :=
-  MeasureTheory.Measure.pi (fun (_ : SpatialLink N) =>
-    (MeasureTheory.Measure.haar : MeasureTheory.Measure G))
+  MeasureTheory.Measure.pi (fun (_ : SpatialLink N) => normalizedHaar G)
+
+/-- The timeslice measure is a probability measure — derived from the factor
+    instances through `Measure.pi`, not asserted. -/
+instance spatialHaarMeasure_isProbability {G : Type*}
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
+    [CompactSpace G] [MeasurableSpace G] [BorelSpace G] {N : ℕ} :
+    MeasureTheory.IsProbabilityMeasure (spatialHaarMeasure G N) := by
+  unfold spatialHaarMeasure
+  exact MeasureTheory.Measure.pi.instIsProbabilityMeasure _
 
 /-- The Hilbert space of a single time slice.
 
-    Defined as L²(G^{spatial links}, Haar measure), the space of
+    Defined as L²(G^{spatial links}, normalized Haar measure), the space of
     square-integrable functions on the configuration space of spatial
     gauge fields. For a compact group G on a finite lattice, the
     configuration space G^{3N³} is compact, so L² is well-defined.
@@ -543,16 +596,18 @@ theorem temporalPlaquetteAction_abs_le {G : Type*}
     an integral kernel K(U,U') = ∫_V exp(-S_temporal(U,V,U')) dμ_Haar(V).
     Reference: Osterwalder & Seiler (1978); Creutz, *Quarks, Gluons and Lattices*, Ch. 8.
     (Tψ)(U) = ∫_{U'} K(U, U') ψ(U') dμ(U') where
-    K(U, U') = ∫_V exp(-S_temporal(U, V, U')) dμ_temporal(V) -/
+    K(U, U') = ∫_V exp(-S_temporal(U, V, U')) dμ_temporal(V).
+    Both `μ_spatial` and `μ_temporal` are products of `normalizedHaar G`
+    (total mass 1; s919 — previously Mathlib's `Measure.haar`). -/
 noncomputable def transferMatrixFun {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G]
     [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
     {N : ℕ} (_β : ℝ) (trace : G → ℝ) (n : ℕ)
     (ψ : SpatialGaugeConfig G N → ℂ) (U : SpatialGaugeConfig G N) : ℂ :=
   let μ_spatial := MeasureTheory.Measure.pi (fun (_ : SpatialLink N) =>
-    (MeasureTheory.Measure.haar : MeasureTheory.Measure G))
+    normalizedHaar G)
   let μ_temporal := MeasureTheory.Measure.pi (fun (_ : SpatialSite N) =>
-    (MeasureTheory.Measure.haar : MeasureTheory.Measure G))
+    normalizedHaar G)
   ∫ (U' : SpatialGaugeConfig G N),
     (∫ (V : SpatialSite N → G),
       Complex.exp (-((_β : ℂ) * ↑(temporalPlaquetteAction _β trace n U U' V)))
@@ -606,9 +661,9 @@ theorem transferMatrix_memLp {G : Type*}
     unfold transferMatrixFun
     -- Abbreviations for the measures
     set μ_sp := MeasureTheory.Measure.pi (fun (_ : SpatialLink N) =>
-      (MeasureTheory.Measure.haar : MeasureTheory.Measure G)) with hμ_sp_def
+      normalizedHaar G) with hμ_sp_def
     set μ_temp := MeasureTheory.Measure.pi (fun (_ : SpatialSite N) =>
-      (MeasureTheory.Measure.haar : MeasureTheory.Measure G)) with hμ_temp_def
+      normalizedHaar G) with hμ_temp_def
     haveI hfin_temp : MeasureTheory.IsFiniteMeasure μ_temp :=
       MeasureTheory.Measure.pi.instIsFiniteMeasure _
     -- Step 1: Continuity of the exponential kernel.
@@ -705,7 +760,7 @@ theorem transferMatrix_memLp {G : Type*}
     -- Step 5: Temporal measure is finite (compact group)
     haveI hfin_temp : MeasureTheory.IsFiniteMeasure
         (MeasureTheory.Measure.pi (fun (_ : SpatialSite N) =>
-          (MeasureTheory.Measure.haar : MeasureTheory.Measure G))) :=
+          normalizedHaar G)) :=
       MeasureTheory.Measure.pi.instIsFiniteMeasure _
     -- Step 6: ψ ∈ L² on finite measure → ψ ∈ L¹ (integrable)
     have hψ_int : MeasureTheory.Integrable ψ.toFun (spatialHaarMeasure G N) :=
@@ -713,21 +768,21 @@ theorem transferMatrix_memLp {G : Type*}
         (show MeasureTheory.Lp ℂ 2 (spatialHaarMeasure G N) from ψ)).integrable one_le_two
     -- Step 7: Inner integral norm bound: ‖∫V K(U,U',V)‖ ≤ Kbound * μ_temp(univ)
     set Ckernel := Kbound * (MeasureTheory.Measure.pi (fun (_ : SpatialSite N) =>
-      (MeasureTheory.Measure.haar : MeasureTheory.Measure G))).real Set.univ with hCkernel_def
+      normalizedHaar G)).real Set.univ with hCkernel_def
     have hinner_le : ∀ (U U' : SpatialGaugeConfig G N),
         ‖∫ (V : SpatialSite N → G),
           Complex.exp (-((_β : ℂ) * ↑(temporalPlaquetteAction _β trace n U U' V)))
         ∂(MeasureTheory.Measure.pi (fun (_ : SpatialSite N) =>
-          (MeasureTheory.Measure.haar : MeasureTheory.Measure G)))‖
+          normalizedHaar G))‖
         ≤ Ckernel := by
       intro U U'
       calc _ ≤ ∫ V, ‖Complex.exp (-((_β : ℂ) *
               ↑(temporalPlaquetteAction _β trace n U U' V)))‖
               ∂(MeasureTheory.Measure.pi (fun (_ : SpatialSite N) =>
-                MeasureTheory.Measure.haar)) :=
+                normalizedHaar G)) :=
               MeasureTheory.norm_integral_le_integral_norm _
         _ ≤ ∫ _, Kbound ∂(MeasureTheory.Measure.pi (fun (_ : SpatialSite N) =>
-              (MeasureTheory.Measure.haar : MeasureTheory.Measure G))) := by
+              normalizedHaar G)) := by
             apply MeasureTheory.integral_mono_of_nonneg
             · exact Filter.Eventually.of_forall fun _ => norm_nonneg _
             · exact MeasureTheory.integrable_const _
@@ -997,28 +1052,67 @@ theorem sSup_sdiff_singleton_lt_of_bound {S : Set ℝ}
 
 /-! ### Transfer matrix spectral properties -/
 
-/-- **Mathlib debt axiom (session 239):** Wilson transfer-matrix L²
-    contraction.
+/-- The temporal plaquette action is nonnegative when `β > 0` and the trace is
+    bounded above by the representation dimension (`trace g ≤ n`): every
+    plaquette term `1 - (1/n) trace(hol)` is `≥ 0`. At `n = 0`, Lean's
+    `1 / (0 : ℝ) = 0` makes each term `1`, so the bound also holds there. -/
+theorem temporalPlaquetteAction_nonneg {G : Type*}
+    [TopologicalSpace G] [Group G] [IsTopologicalGroup G] [CompactSpace G]
+    [CompactSimpleLieGroup G] {N : ℕ} {β : ℝ} (hβ : 0 < β)
+    (trace : G → ℝ) (n : ℕ) (htrace_bound : ∀ g, trace g ≤ (n : ℝ))
+    (U U' : SpatialGaugeConfig G N) (V : SpatialSite N → G) :
+    0 ≤ temporalPlaquetteAction β trace n U U' V := by
+  unfold temporalPlaquetteAction
+  refine mul_nonneg hβ.le (Finset.sum_nonneg fun x _ => Finset.sum_nonneg fun i _ => ?_)
+  rcases Nat.eq_zero_or_pos n with hn | hn
+  · subst hn
+    simp
+  · have hnR : (0 : ℝ) < n := by exact_mod_cast hn
+    rw [sub_nonneg, one_div, inv_mul_le_iff₀ hnR, mul_one]
+    exact htrace_bound (temporalPlaquetteHolonomy U U' V x i)
 
-    **Mathematical content.** For the Wilson transfer-matrix kernel
-    `K(U, U') = ∫_V exp(−β S_{temporal}(U, V, U')) dμ_{Haar}(V)`, the
-    induced operator `T : L²(G^{3N³}, μ_Haar) → L²(G^{3N³}, μ_Haar)`
-    is a contraction: `‖T ψ‖_{L²} ≤ ‖ψ‖_{L²}`. The proof is a standard
-    Cauchy-Schwarz argument on a probability measure: the Wilson action
-    `S` is nonnegative (under `htrace_bound`), so the kernel is bounded
-    by 1; the Haar measure on a compact group is a probability measure;
-    Cauchy-Schwarz gives `|T ψ(U)|² ≤ ∫ |K|² dμ · ∫ |ψ|² dμ ≤ ‖ψ‖²`.
+/-- The transfer-matrix Boltzmann weight has norm at most `1` for `β > 0` and a
+    nonnegative action: `‖exp(-(β S))‖ = exp(-β S) ≤ 1`. -/
+theorem transferKernel_norm_le_one {β : ℝ} (hβ : 0 < β) {S : ℝ} (hS : 0 ≤ S) :
+    ‖Complex.exp (-((β : ℂ) * (S : ℂ)))‖ ≤ 1 := by
+  rw [Complex.norm_exp]
+  have hre : (-((β : ℂ) * (S : ℂ))).re = -(β * S) := by simp
+  rw [hre, Real.exp_le_one_iff]
+  nlinarith [mul_nonneg hβ.le hS]
 
-    **Mathlib gap.** The proof requires: (a) `Measure.haar` on a
-    `CompactSpace` to be a probability measure (Mathlib has
-    `MeasureTheory.Measure.haar` for locally compact groups but does
-    not expose the probability-measure instance on compact spaces
-    cleanly); (b) `SchurTest` / `IntegralOperator.op_norm_le` for the
-    L² operator norm bound (not in Mathlib); (c) a
-    `MeasureTheory.MemLp.prod_integral_le` flavor for the
-    Cauchy-Schwarz step on the product measure. The ~120-line
-    in-tree proof is tractable once these pieces land; for now we
-    axiomatize the conclusion.
+/-- **Wilson transfer-matrix L² contraction — a THEOREM since s919.** It was a
+    `private axiom` from session 239 to session 919. The name and the statement
+    text are unchanged (name-preserving retirement,
+    docs/AXIOM-DISCHARGE-PROTOCOL.md).
+
+    **Mathematical content.** For the kernel
+    `K(U, U') = ∫_V exp(−β S_{temporal}(U, V, U')) dμ(V)`, the induced operator
+    `T : L²(G^{3N³}, μ) → L²(G^{3N³}, μ)` is a contraction:
+    `‖T ψ‖_{L²} ≤ ‖ψ‖_{L²}`. Here `μ` is a product of `normalizedHaar G`, the Haar
+    measure normalized so that the whole group has mass 1.
+
+    **What changed at s919, and why the measure had to change.** The s919 axiom
+    sweep proved, using only the three kernel axioms, that over the measures the
+    file used at the time (products of Mathlib's
+    `Measure.haar = haarMeasure (Classical.arbitrary _)`) this statement is
+    EQUIVALENT to `Measure.haar (univ : Set G) = 1` for every `G` in the
+    instance stack (witness `N = 1`, `β = 1`, `trace ≡ 1`, `n = 1`, `ψ ≡ 1`).
+    That says which positive compact `Classical.choice` selects, and it is
+    neither provable nor refutable. The old docstring's "standard Cauchy-Schwarz
+    argument on a probability measure" is correct only once the measure IS a
+    probability measure. The owner-approved repair builds `spatialHaarMeasure`
+    and both `Measure.pi` in `transferMatrixFun` from `normalizedHaar G`
+    (`haarMeasure ⊤`). The statement text is unchanged, but `transferMatrix` and
+    `TimesliceHilbert` now refer to the normalized measure, and the old
+    "Mathlib gap" list is moot: the proof needs no Schur test.
+
+    **Proof.**
+    1. `S ≥ 0` (`temporalPlaquetteAction_nonneg`, from `trace ≤ n`), so
+       `‖exp(−β S)‖ ≤ 1` (`transferKernel_norm_le_one`).
+    2. The temporal measure has mass 1, so `‖K(U, U')‖ ≤ 1`.
+    3. Pointwise, `‖(T ψ)(U)‖ ≤ ∫ ‖ψ‖ dμ = ‖ψ‖₁ ≤ ‖ψ‖₂`, by Lp monotonicity on a
+       probability space.
+    4. A constant pointwise bound `C` gives `‖T ψ‖₂ ≤ C · μ(univ)^{1/2} = C`.
 
     **References.**
     * Reed & Simon, Vol. I, Prop. VI.1 (L² contraction of integral
@@ -1027,7 +1121,7 @@ theorem sSup_sdiff_singleton_lt_of_bound {S : Set ℝ}
       (Wilson transfer matrix construction).
     * Osterwalder & Seiler, *Ann. Phys.* 110 (1978), §3
       (constructive QFT on the lattice). -/
-private axiom transferMatrix_contraction_axiom {G : Type*}
+private theorem transferMatrix_contraction_axiom {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
     [SecondCountableTopology G]
@@ -1036,8 +1130,55 @@ private axiom transferMatrix_contraction_axiom {G : Type*}
     (_htrace_bound : ∀ g, trace g ≤ (n : ℝ))
     (_hβ : 0 < β)
     (ψ : TimesliceHilbert G N) :
-    ‖transferMatrix (N := N) β trace n htrace ψ‖ ≤ ‖ψ‖
+    ‖transferMatrix (N := N) β trace n htrace ψ‖ ≤ ‖ψ‖ := by
+  set μs := spatialHaarMeasure G N
+  set μt := MeasureTheory.Measure.pi (fun (_ : SpatialSite N) => normalizedHaar G)
+  -- Step 2: the inner (temporal) kernel integral has norm at most 1.
+  have hK : ∀ U U' : SpatialGaugeConfig G N,
+      ‖∫ V : SpatialSite N → G,
+        Complex.exp (-((β : ℂ) * ↑(temporalPlaquetteAction β trace n U U' V))) ∂μt‖
+        ≤ 1 := by
+    intro U U'
+    have h := MeasureTheory.norm_integral_le_of_norm_le_const (μ := μt) (C := 1)
+      (Filter.Eventually.of_forall fun V => transferKernel_norm_le_one _hβ
+        (temporalPlaquetteAction_nonneg _hβ trace n _htrace_bound U U' V))
+    rwa [MeasureTheory.probReal_univ, mul_one] at h
+  have hψmeas : MeasureTheory.AEStronglyMeasurable ψ.toFun μs :=
+    (MeasureTheory.Lp.memLp (show MeasureTheory.Lp ℂ 2 μs from ψ)).aestronglyMeasurable
+  have hψint : MeasureTheory.Integrable ψ.toFun μs :=
+    (MeasureTheory.Lp.memLp (show MeasureTheory.Lp ℂ 2 μs from ψ)).integrable one_le_two
+  -- Step 3a: pointwise, `‖(T ψ)(U)‖ ≤ ∫ ‖ψ‖`.
+  have hpt : ∀ U, ‖transferMatrixFun β trace n ψ.toFun U‖ ≤ ∫ U', ‖ψ.toFun U'‖ ∂μs := by
+    intro U
+    unfold transferMatrixFun
+    refine MeasureTheory.norm_integral_le_of_norm_le hψint.norm
+      (Filter.Eventually.of_forall fun U' => (norm_mul_le _ _).trans ?_)
+    calc _ ≤ 1 * ‖ψ.toFun U'‖ := mul_le_mul_of_nonneg_right (hK U U') (norm_nonneg _)
+      _ = ‖ψ.toFun U'‖ := one_mul _
+  -- Step 3b: `‖ψ‖₁ ≤ ‖ψ‖₂` on the probability space.
+  have hL1L2 : ∫ U', ‖ψ.toFun U'‖ ∂μs ≤ ‖ψ‖ := by
+    rw [MeasureTheory.integral_norm_eq_lintegral_enorm hψmeas,
+      ← MeasureTheory.eLpNorm_one_eq_lintegral_enorm]
+    have h12 := MeasureTheory.eLpNorm_le_eLpNorm_of_exponent_le (μ := μs)
+      (p := 1) (q := 2) (by norm_num) hψmeas
+    have hψnorm : ‖ψ‖ = (MeasureTheory.eLpNorm ψ.toFun 2 μs).toReal :=
+      MeasureTheory.Lp.norm_def _
+    rw [hψnorm]
+    exact ENNReal.toReal_mono (MeasureTheory.Lp.eLpNorm_ne_top _) h12
+  -- Step 4: a constant pointwise bound on a probability space bounds the L² norm.
+  have hT : ‖transferMatrix (N := N) β trace n htrace ψ‖ =
+      (MeasureTheory.eLpNorm (transferMatrixFun β trace n ψ.toFun) 2 μs).toReal :=
+    MeasureTheory.Lp.norm_toLp _ _
+  rw [hT]
+  have hb2 := MeasureTheory.eLpNorm_le_of_ae_bound (p := 2) (μ := μs)
+    (Filter.Eventually.of_forall fun U => (hpt U).trans hL1L2)
+  rw [MeasureTheory.measure_univ, ENNReal.one_rpow, one_mul] at hb2
+  calc _ ≤ (ENNReal.ofReal ‖ψ‖).toReal := ENNReal.toReal_mono ENNReal.ofReal_ne_top hb2
+    _ = ‖ψ‖ := ENNReal.toReal_ofReal (norm_nonneg _)
 
+/-- **The transfer matrix is an L² contraction** (public form of
+    `transferMatrix_contraction_axiom`, a theorem since s919; see its docstring
+    for the normalization this depends on). -/
 theorem transferMatrix_contraction {G : Type*}
     [TopologicalSpace G] [Group G] [IsTopologicalGroup G]
     [CompactSpace G] [MeasurableSpace G] [BorelSpace G] [CompactSimpleLieGroup G]
@@ -1059,10 +1200,10 @@ theorem transferMatrix_contraction {G : Type*}
     in-proof TODO admitted the signature should be the norm bound. The
     statement now binds `C` to the operator: the witness is `C = 1` and
     the per-state bound delegates to `transferMatrix_contraction` above,
-    which rests on the explicit Mathlib-debt axiom
-    `transferMatrix_contraction_axiom` (the Cauchy-Schwarz /
-    probability-Haar argument: `exp(-S) ≤ 1` since `S ≥ 0`, and Haar
-    measure on a compact group has total mass 1). Positivity and
+    which rests on `transferMatrix_contraction_axiom` — an axiom from s239,
+    a theorem since s919 (`exp(-S) ≤ 1` since `S ≥ 0`, and the timeslice
+    measures are products of `normalizedHaar G`, which has total mass 1 by
+    construction; Mathlib's `Measure.haar`, used before s919, need not). Positivity and
     self-adjointness of T, claimed by the old docstring, are NOT
     asserted by this statement. -/
 theorem transferMatrix_bounded {G : Type*}
@@ -1084,8 +1225,8 @@ theorem transferMatrix_bounded {G : Type*}
 
     The Wilson transfer matrix T is a contraction on L²(G^{3N³}, Haar):
     its operator norm satisfies ‖T‖ ≤ 1, because the kernel exp(-β·S)
-    is bounded by 1 (since S ≥ 0 for β > 0) and the Haar measure on
-    the compact group has total mass 1.
+    is bounded by 1 (since S ≥ 0 for β > 0) and the timeslice measures are
+    built from `normalizedHaar G`, of total mass 1 by construction (s919).
 
     For any eigenvalue r with eigenvector ψ ≠ 0:
       |r| · ‖ψ‖ = ‖r·ψ‖ = ‖T ψ‖ ≤ ‖T‖ · ‖ψ‖ ≤ ‖ψ‖
@@ -1126,7 +1267,7 @@ theorem transferMatrix_eigenvalue_le_one {G : Type*}
     For any bounded operator T on a Hilbert space, eigenvalues are bounded
     by the operator norm: if T ψ = λ ψ with ψ ≠ 0, then |λ| ≤ ‖T‖.
     For the Wilson transfer matrix, ‖T‖ ≤ 1 (contraction property from
-    exp(-S) ≤ 1 and normalization of Haar measure).
+    exp(-S) ≤ 1 and the normalization `normalizedHaar_univ`).
 
     **Reference:** Reed & Simon, Vol. I, Prop. VI.1 -/
 theorem transferMatrix_eigenvalues_bddAbove {G : Type*}
@@ -1778,5 +1919,17 @@ assert_no_sorry transferMatrix_secondEigenvalue
 -- stay so — if it ever acquires a PhysProof axiom or a sorry, the build fails here.
 assert_no_sorry lattice_massGap_uniform_hbound_unsatisfiable
 assert_pure_kernel lattice_massGap_uniform_hbound_unsatisfiable
+-- s919: the L² contraction is a theorem — the s239 axiom of the same name, retired
+-- once the timeslice measures were built from `normalizedHaar` (`haarMeasure ⊤`).
+-- The contraction chain must stay pure kernel; a reintroduced axiom or sorry fails here.
+assert_no_sorry normalizedHaar_univ
+assert_pure_kernel normalizedHaar_univ
+assert_pure_kernel temporalPlaquetteAction_nonneg
+assert_pure_kernel transferKernel_norm_le_one
+assert_pure_kernel transferMatrix_contraction_axiom
+assert_pure_kernel transferMatrix_contraction
+assert_pure_kernel transferMatrix_bounded
+assert_pure_kernel transferMatrix_eigenvalue_le_one
+assert_pure_kernel transferMatrix_eigenvalues_bddAbove
 end PhysProof
 -- ============================================================

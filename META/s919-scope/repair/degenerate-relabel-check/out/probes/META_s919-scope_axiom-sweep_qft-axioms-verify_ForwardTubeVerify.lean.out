@@ -1,0 +1,13 @@
+axiom levelParams = [u_1, u_2], proof levelParams = [u, v]
+syntactically equal (==): true
+defeq: true
+isAxiom: true
+'S919QFTVerify.fwd_tube_provable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919QFTVerify.fwd_tube_unfolded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919QFTVerify.fwd_tube_with_zero_on_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919QFTVerify.origin_not_in_tube' depends on axioms: [propext, Classical.choice, Quot.sound]
+@wightman_forward_tube_analyticity_axiom.{u_1,
+    u_2} : ∀ {FieldIndex : Type u_1} [inst : Fintype.{u_1} FieldIndex] [inst_1 : DecidableEq.{u_1 + 1} FieldIndex]
+  {H : Type u_2} [inst_2 : NormedAddCommGroup.{u_2} H] [inst_3 : InnerProductSpace.{0, u_2} Complex H]
+  [inst_4 : CompleteSpace.{u_2} H] (qft : WightmanTheory.{u_1, u_2} FieldIndex H),
+  WightmanForwardTubeProperty.{u_1, u_2} qft

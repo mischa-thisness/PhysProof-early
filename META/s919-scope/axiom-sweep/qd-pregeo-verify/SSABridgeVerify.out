@@ -1,0 +1,25 @@
+axiom kind: axiomInfo; theorem kind: thmInfo
+axiom levelParams: [u_4, u_5, u_6]; theorem levelParams: [u_1, u_2, u_3]
+SYNTACTIC TYPE MATCH: theorem type == axiom type (Expr ==, after level renaming)
+direct-constant scan of the proof term done
+'S919SSA.toMState' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919SSA.vonNeumannEntropy_eq_Sᵥₙ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919SSA.toMState_traceRight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919SSA.toMState_traceLeft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919SSA.toMState_BC' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919SSA.strongSubadditivity_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919SSA.strongSubadditivity_axiom_provable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919SSA.strongSubadditivity_axiom_type_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919SSA_verify_type' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S919SSA_verify_verbatim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sᵥₙ_strong_subadditivity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.QuantumDarwinism.strongSubadditivity' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ strongSubadditivity_axiom]
+@strongSubadditivity_axiom : ∀ {H_A : Type u_1} {H_B : Type u_2} {H_C : Type u_3} [inst : NormedAddCommGroup H_A]
+  [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : FiniteDimensional ℂ H_A] [inst_3 : NormedAddCommGroup H_B]
+  [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : FiniteDimensional ℂ H_B] [inst_6 : NormedAddCommGroup H_C]
+  [inst_7 : InnerProductSpace ℂ H_C] [inst_8 : FiniteDimensional ℂ H_C] (t : TripartiteEntropy H_A H_B H_C),
+  vonNeumannEntropy t.ρ_ABC + vonNeumannEntropy t.ρ_B ≤ vonNeumannEntropy t.ρ_AB + vonNeumannEntropy t.ρ_BC
+rc=0

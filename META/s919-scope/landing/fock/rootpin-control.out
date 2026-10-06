@@ -1,0 +1,26 @@
+META/s919-scope/landing/fock/FockRootPinControl.lean:15:0: error: assert_axiom_retired failed: an axiom matching 'PhysProof.bosonGramPerm_cons_laplace' IS declared in this environment.
+This name was retired, either deleted (refuted axioms are recorded in .refuted-axioms.json retired[]) or replaced by a theorem of the same name and statement (retirement by proof, recorded where this assertion sits in PhysProof.lean). Either the retirement was reverted or a new axiom has taken the retired name. Neither may pass silently.
+  - _private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace
+META/s919-scope/landing/fock/FockRootPinControl.lean:16:0: error: assert_axiom_retired failed: an axiom matching 'PhysProof.fermionDualMapExt' IS declared in this environment.
+This name was retired, either deleted (refuted axioms are recorded in .refuted-axioms.json retired[]) or replaced by a theorem of the same name and statement (retirement by proof, recorded where this assertion sits in PhysProof.lean). Either the retirement was reverted or a new axiom has taken the retired name. Neither may pass silently.
+  - _private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt
+META/s919-scope/landing/fock/FockRootPinControl.lean:17:0: error: assert_axiom_retired failed: an axiom matching 'PhysProof.fermionDualMapExt_ιMulti' IS declared in this environment.
+This name was retired, either deleted (refuted axioms are recorded in .refuted-axioms.json retired[]) or replaced by a theorem of the same name and statement (retirement by proof, recorded where this assertion sits in PhysProof.lean). Either the retirement was reverted or a new axiom has taken the retired name. Neither may pass silently.
+  - _private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_ιMulti
+META/s919-scope/landing/fock/FockRootPinControl.lean:18:0: error: assert_axiom_retired failed: an axiom matching 'PhysProof.fermionDualMapExt_add' IS declared in this environment.
+This name was retired, either deleted (refuted axioms are recorded in .refuted-axioms.json retired[]) or replaced by a theorem of the same name and statement (retirement by proof, recorded where this assertion sits in PhysProof.lean). Either the retirement was reverted or a new axiom has taken the retired name. Neither may pass silently.
+  - _private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add
+META/s919-scope/landing/fock/FockRootPinControl.lean:19:0: error: assert_axiom_retired failed: an axiom matching 'PhysProof.fermionDualMapExt_smul' IS declared in this environment.
+This name was retired, either deleted (refuted axioms are recorded in .refuted-axioms.json retired[]) or replaced by a theorem of the same name and statement (retirement by proof, recorded where this assertion sits in PhysProof.lean). Either the retirement was reverted or a new axiom has taken the retired name. Neither may pass silently.
+  - _private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul
+META/s919-scope/landing/fock/FockRootPinControl.lean:20:0: error: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.creation_adjoint' depends on non-standard axiom(s) [_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace] (only propext, Classical.choice, Quot.sound are allowed).
+META/s919-scope/landing/fock/FockRootPinControl.lean:21:0: error: assert_pure_kernel failed: 'PhysProof.BoseFockSpace.ccr' depends on non-standard axiom(s) [_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace] (only propext, Classical.choice, Quot.sound are allowed).
+META/s919-scope/landing/fock/FockRootPinControl.lean:22:0: error: assert_pure_kernel failed: 'PhysProof.FermiFockSpace.car' depends on non-standard axiom(s) [_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt,
+ _private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add,
+ _private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul,
+ _private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_ιMulti] (only propext, Classical.choice, Quot.sound are allowed).
+META/s919-scope/landing/fock/FockRootPinControl.lean:23:0: error: assert_pure_kernel failed: 'PhysProof.FermiFockSpace.pauli_exclusion' depends on non-standard axiom(s) [_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt,
+ _private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add,
+ _private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul,
+ _private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_ιMulti] (only propext, Classical.choice, Quot.sound are allowed).
+EXIT 1

@@ -1,0 +1,19 @@
+V0 name: _private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace
+isAxiom: true
+levelParams: [u]
+module: some (some (PhysProof.Physics.QFT.FreeField.FockSpace))
+line: some (752)
+type: ∀ (h : Type u) [inst : NormedAddCommGroup h] [inst_1 : InnerProductSpace ℂ h] {n : ℕ} (f : h) (g : Fin n → h)
+  (k : Fin (n + 1) → h),
+  bosonGramPerm h (Fin.cons f g) k = ∑ j, inner ℂ f (k j) * bosonGramPerm h g fun i => k (j.succAbove i)
+'PhysProof.permSum_laplace_v919' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.bosonGramPerm_cons_laplace_v919' depends on axioms: [propext, Classical.choice, Quot.sound]
+V4 levelParams axiom=[u] theorem=[u] stmt=[u]
+V4 structurally equal (alpha) after unfolding Stmt: true
+V4 axiom closure of theorem: [propext, Classical.choice, Quot.sound]
+V4 contains sorryAx: false; contains target axiom: false
+V4 control: closure of the axiom itself: [propext,
+ Classical.choice,
+ Quot.sound,
+ _private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace]
+EXIT 0

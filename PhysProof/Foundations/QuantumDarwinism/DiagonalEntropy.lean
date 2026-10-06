@@ -501,8 +501,9 @@ end PhysProof
 -- Pure-kernel guards.
 -- The bridge routes around every project axiom: diagonalDensityOperator is
 -- built from Mathlib alone, and the eigenvalue identification uses Mathlib's
--- spectral/charpoly API — nothing here touches the axiom-discharged
--- strongSubadditivity or any other PhysProof axiom.
+-- spectral/charpoly API — nothing here touches strongSubadditivity
+-- (axiom-discharged until session 919; now pure kernel) or any
+-- PhysProof axiom.
 namespace PhysProof.QuantumDarwinism
 assert_pure_kernel vonNeumannEntropy_diagonal
 assert_pure_kernel casBroadcastH_plateau

@@ -1,0 +1,75 @@
+META/s919-scope/repair/margolus-levitin-check/OleanAxiomCacheAudit.lean:70:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+[lake-built HEAD] ext=[_private.Lean.Util.CollectAxioms.0.Lean.exportedAxiomsExt] constants=44 entries=44 mismatches=0
+  [lake-built HEAD] cached PhysProof.Axioms.OrthogonalizingEvolution = [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution]
+  [lake-built HEAD] cached PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom = [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,
+ PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom]
+META/s919-scope/repair/margolus-levitin-check/OleanAxiomCacheAudit.lean:84:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+[probe HEAD] ext=[_private.Lean.Util.CollectAxioms.0.Lean.exportedAxiomsExt] constants=44 entries=44 mismatches=0
+  [probe HEAD] cached PhysProof.Axioms.OrthogonalizingEvolution = [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution]
+  [probe HEAD] cached PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom = [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,
+ PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom]
+META/s919-scope/repair/margolus-levitin-check/OleanAxiomCacheAudit.lean:85:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+[patched] ext=[_private.Lean.Util.CollectAxioms.0.Lean.exportedAxiomsExt] constants=44 entries=44 mismatches=0
+  [patched] cached PhysProof.Axioms.OrthogonalizingEvolution = [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution]
+  [patched] cached PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom = [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,
+ PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom]
+META/s919-scope/repair/margolus-levitin-check/OleanAxiomCacheAudit.lean:86:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+[variant guards-inside] ext=[_private.Lean.Util.CollectAxioms.0.Lean.exportedAxiomsExt] constants=46 entries=46 mismatches=7
+  PhysProof.Axioms.OrthogonalizingEvolution: cached entry misses [Quot.sound,
+ Classical.choice,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,
+ propext], extra []
+  PhysProof.Axioms.OrthogonalizingEvolution.durationSeconds_pos: cached entry misses [PhysProof.Axioms.ArisesFromOrthogonalizingEvolution], extra []
+  PhysProof.Axioms.OrthogonalizingEvolution.meanEnergyJoules_pos: cached entry misses [PhysProof.Axioms.ArisesFromOrthogonalizingEvolution], extra []
+  PhysProof.Axioms.OrthogonalizingEvolution.meanEnergyJoules: cached entry misses [PhysProof.Axioms.ArisesFromOrthogonalizingEvolution], extra []
+  PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom: cached entry misses [PhysProof.Axioms.ArisesFromOrthogonalizingEvolution], extra []
+  PhysProof.Axioms.OrthogonalizingEvolution.ctorIdx: cached entry misses [Quot.sound,
+ Classical.choice,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,
+ propext], extra []
+  PhysProof.Axioms.OrthogonalizingEvolution.durationSeconds: cached entry misses [PhysProof.Axioms.ArisesFromOrthogonalizingEvolution], extra []
+  [variant guards-inside] cached PhysProof.Axioms.OrthogonalizingEvolution = []
+  [variant guards-inside] cached PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom = [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom]
+META/s919-scope/repair/margolus-levitin-check/OleanAxiomCacheAudit.lean:87:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+[control] cached entries identical (/home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof/Axioms/MathLibDebt.olean vs /home/mischa/projects/PhysProof/META/s919-scope/repair/margolus-levitin-check/oleans/head/MathLibDebt.olean): true (44 vs 44)
+META/s919-scope/repair/margolus-levitin-check/OleanAxiomCacheAudit.lean:88:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+rc=0 elapsed=2s

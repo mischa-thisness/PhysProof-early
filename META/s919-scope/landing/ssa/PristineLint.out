@@ -1,0 +1,142 @@
+META/s919-scope/landing/ssa/DensityOperatorPristineLint.lean:108:0: warning: Unscoped option maxHeartbeats is not allowed:
+Please scope this to individual declarations, as in
+```
+set_option maxHeartbeats in
+-- comment explaining why this is necessary
+example : ... := ...
+```
+
+Note: This linter can be disabled with `set_option linter.style.setOption false`
+META/s919-scope/landing/ssa/DensityOperatorPristineLint.lean:115:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/ssa/DensityOperatorPristineLint.lean:243:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+META/s919-scope/landing/ssa/DensityOperatorPristineLint.lean:859:8: warning: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp only [one_div, Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
+'exact div_self (ne_of_gt hn_pos)' uses '⊢'!
+META/s919-scope/landing/ssa/DensityOperatorPristineLint.lean:868:4: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+DensityOperator : (H : Type u_4) →
+  [inst : NormedAddCommGroup H] → [inst_1 : InnerProductSpace ℂ H] → [FiniteDimensional ℂ H] → Type u_4
+@DensityOperator.op_injective : ∀ {H : Type u_4} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : FiniteDimensional ℂ H] {ρ σ : DensityOperator H}, ρ.op = σ.op → ρ = σ
+@DensityOperator.IsPure : {H : Type u_4} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : FiniteDimensional ℂ H] → DensityOperator H → Prop
+@DensityOperator.isSymmetric : ∀ {H : Type u_4} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : FiniteDimensional ℂ H] (ρ : DensityOperator H), ρ.op.IsSymmetric
+@DensityOperator.isPositive : ∀ {H : Type u_4} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : FiniteDimensional ℂ H] (ρ : DensityOperator H), ρ.op.IsPositive
+@pureStateDensity : {H : Type u_4} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : FiniteDimensional ℂ H] → (ψ : H) → ‖ψ‖ = 1 → DensityOperator H
+@pureStateDensity_isPure : ∀ {H : Type u_4} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : FiniteDimensional ℂ H] (ψ : H) (hψ : ‖ψ‖ = 1), (pureStateDensity ψ hψ).IsPure
+@vonNeumannEntropy : {H : Type u_4} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : FiniteDimensional ℂ H] → DensityOperator H → ℝ
+@vonNeumannEntropy_nonneg : ∀ {H : Type u_4} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : FiniteDimensional ℂ H] (ρ : DensityOperator H), 0 ≤ vonNeumannEntropy ρ
+@vonNeumannEntropy_zero_iff_pure : ∀ {H : Type u_4} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : FiniteDimensional ℂ H] (ρ : DensityOperator H), vonNeumannEntropy ρ = 0 ↔ ρ.IsPure
+@partialTraceRight : {H_A : Type u_4} →
+  {H_B : Type u_5} →
+    [inst : NormedAddCommGroup H_A] →
+      [inst_1 : InnerProductSpace ℂ H_A] →
+        [FiniteDimensional ℂ H_A] →
+          [inst_3 : NormedAddCommGroup H_B] →
+            [inst_4 : InnerProductSpace ℂ H_B] →
+              [FiniteDimensional ℂ H_B] → (H_A ⊗[ℂ] H_B →ₗ[ℂ] H_A ⊗[ℂ] H_B) → H_A →ₗ[ℂ] H_A
+@partialTraceLeft : {H_A : Type u_4} →
+  {H_B : Type u_5} →
+    [inst : NormedAddCommGroup H_A] →
+      [inst_1 : InnerProductSpace ℂ H_A] →
+        [FiniteDimensional ℂ H_A] →
+          [inst_3 : NormedAddCommGroup H_B] →
+            [inst_4 : InnerProductSpace ℂ H_B] →
+              [FiniteDimensional ℂ H_B] → (H_A ⊗[ℂ] H_B →ₗ[ℂ] H_A ⊗[ℂ] H_B) → H_B →ₗ[ℂ] H_B
+@DensityOperator.traceRight : {H_A : Type u_4} →
+  {H_B : Type u_5} →
+    [inst : NormedAddCommGroup H_A] →
+      [inst_1 : InnerProductSpace ℂ H_A] →
+        [inst_2 : FiniteDimensional ℂ H_A] →
+          [inst_3 : NormedAddCommGroup H_B] →
+            [inst_4 : InnerProductSpace ℂ H_B] →
+              [inst_5 : FiniteDimensional ℂ H_B] → DensityOperator (H_A ⊗[ℂ] H_B) → DensityOperator H_A
+@DensityOperator.traceLeft : {H_A : Type u_4} →
+  {H_B : Type u_5} →
+    [inst : NormedAddCommGroup H_A] →
+      [inst_1 : InnerProductSpace ℂ H_A] →
+        [inst_2 : FiniteDimensional ℂ H_A] →
+          [inst_3 : NormedAddCommGroup H_B] →
+            [inst_4 : InnerProductSpace ℂ H_B] →
+              [inst_5 : FiniteDimensional ℂ H_B] → DensityOperator (H_A ⊗[ℂ] H_B) → DensityOperator H_B
+@vonNeumannEntropy_le_log_finrank : ∀ {H : Type u_4} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : FiniteDimensional ℂ H] (ρ : DensityOperator H),
+  0 < Module.finrank ℂ H → vonNeumannEntropy ρ ≤ Real.log ↑(Module.finrank ℂ H)
+quantumMutualInfo : ℝ → ℝ → ℝ → ℝ
+quantumMutualInfo_nonneg : ∀ (S_A S_B S_AB : ℝ), S_AB ≤ S_A + S_B → 0 ≤ quantumMutualInfo S_A S_B S_AB
+conditionalEntropy : ℝ → ℝ → ℝ
+@strongSubadditivity_iff_conditionalEntropy_mono : ∀ {H_A : Type u_4} {H_B : Type u_5} [inst : NormedAddCommGroup H_A]
+  [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : FiniteDimensional ℂ H_A] [inst_3 : NormedAddCommGroup H_B]
+  [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : FiniteDimensional ℂ H_B] {H_C : Type u_6}
+  [inst_6 : NormedAddCommGroup H_C] [inst_7 : InnerProductSpace ℂ H_C] [inst_8 : FiniteDimensional ℂ H_C]
+  (t : TripartiteEntropy H_A H_B H_C),
+  vonNeumannEntropy t.ρ_ABC + vonNeumannEntropy t.ρ_B ≤ vonNeumannEntropy t.ρ_AB + vonNeumannEntropy t.ρ_BC ↔
+    conditionalEntropy (vonNeumannEntropy t.ρ_ABC) (vonNeumannEntropy t.ρ_BC) ≤
+      conditionalEntropy (vonNeumannEntropy t.ρ_AB) (vonNeumannEntropy t.ρ_B)
+@subadditivity_from_strongSubadditivity : ∀ {H_A : Type u_4} {H_B : Type u_5} [inst : NormedAddCommGroup H_A]
+  [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : FiniteDimensional ℂ H_A] [inst_3 : NormedAddCommGroup H_B]
+  [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : FiniteDimensional ℂ H_B] {H_C : Type u_6}
+  [inst_6 : NormedAddCommGroup H_C] [inst_7 : InnerProductSpace ℂ H_C] [inst_8 : FiniteDimensional ℂ H_C]
+  (t : TripartiteEntropy H_A H_B H_C),
+  vonNeumannEntropy t.ρ_ABC + vonNeumannEntropy t.ρ_B ≤ vonNeumannEntropy t.ρ_AB + vonNeumannEntropy t.ρ_BC →
+    vonNeumannEntropy t.ρ_ABC ≤ vonNeumannEntropy t.ρ_AB + vonNeumannEntropy t.ρ_BC - vonNeumannEntropy t.ρ_B
+TripartiteEntropy : (H_A : Type u_4) →
+  (H_B : Type u_5) →
+    (H_C : Type u_6) →
+      [inst : NormedAddCommGroup H_A] →
+        [inst_1 : InnerProductSpace ℂ H_A] →
+          [FiniteDimensional ℂ H_A] →
+            [inst : NormedAddCommGroup H_B] →
+              [inst_2 : InnerProductSpace ℂ H_B] →
+                [FiniteDimensional ℂ H_B] →
+                  [inst : NormedAddCommGroup H_C] →
+                    [inst_3 : InnerProductSpace ℂ H_C] → [FiniteDimensional ℂ H_C] → Type (max (max u_4 u_5) u_6)
+@trivialTripartiteEntropy : {H_A : Type u_4} →
+  {H_B : Type u_5} →
+    [inst : NormedAddCommGroup H_A] →
+      [inst_1 : InnerProductSpace ℂ H_A] →
+        [inst_2 : FiniteDimensional ℂ H_A] →
+          [inst_3 : NormedAddCommGroup H_B] →
+            [inst_4 : InnerProductSpace ℂ H_B] →
+              [inst_5 : FiniteDimensional ℂ H_B] →
+                {H_C : Type u_6} →
+                  [inst_6 : NormedAddCommGroup H_C] →
+                    [inst_7 : InnerProductSpace ℂ H_C] →
+                      [inst_8 : FiniteDimensional ℂ H_C] →
+                        (a : H_A) → (b : H_B) → (c : H_C) → ‖a‖ = 1 → ‖b‖ = 1 → ‖c‖ = 1 → TripartiteEntropy H_A H_B H_C
+@tripartiteEntropy_nonempty : ∀ {H_A : Type u_4} {H_B : Type u_5} [inst : NormedAddCommGroup H_A]
+  [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : FiniteDimensional ℂ H_A] [inst_3 : NormedAddCommGroup H_B]
+  [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : FiniteDimensional ℂ H_B] {H_C : Type u_6}
+  [inst_6 : NormedAddCommGroup H_C] [inst_7 : InnerProductSpace ℂ H_C] [inst_8 : FiniteDimensional ℂ H_C]
+  [Nontrivial H_A] [Nontrivial H_B] [Nontrivial H_C], Nonempty (TripartiteEntropy H_A H_B H_C)
+@strongSubadditivity_MState : ∀ {d₁ : Type u_4} {d₂ : Type u_5} {d₃ : Type u_6} [inst : Fintype d₁]
+  [inst_1 : Fintype d₂] [inst_2 : Fintype d₃] [inst_3 : DecidableEq d₁] [inst_4 : DecidableEq d₂]
+  [inst_5 : DecidableEq d₃] (ρ : MState (d₁ × d₂ × d₃)),
+  Sᵥₙ ρ + Sᵥₙ ρ.traceLeft.traceRight ≤ Sᵥₙ ρ.assoc'.traceRight + Sᵥₙ ρ.traceLeft
+@strongSubadditivity : ∀ {H_A : Type u_4} {H_B : Type u_5} [inst : NormedAddCommGroup H_A]
+  [inst_1 : InnerProductSpace ℂ H_A] [inst_2 : FiniteDimensional ℂ H_A] [inst_3 : NormedAddCommGroup H_B]
+  [inst_4 : InnerProductSpace ℂ H_B] [inst_5 : FiniteDimensional ℂ H_B] {H_C : Type u_6}
+  [inst_6 : NormedAddCommGroup H_C] [inst_7 : InnerProductSpace ℂ H_C] [inst_8 : FiniteDimensional ℂ H_C]
+  (t : TripartiteEntropy H_A H_B H_C),
+  vonNeumannEntropy t.ρ_ABC + vonNeumannEntropy t.ρ_B ≤ vonNeumannEntropy t.ρ_AB + vonNeumannEntropy t.ρ_BC
+rc=0

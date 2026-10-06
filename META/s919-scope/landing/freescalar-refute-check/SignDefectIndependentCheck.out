@@ -1,0 +1,127 @@
+free_scalar_spectral_sign_inconsistent : ∀ (m : ℝ) (hm : 0 < m)
+  (U : PoincareCover → ScalarFockSpace m hm →L[ℂ] ScalarFockSpace m hm)
+  (P : Fin 4 → UnboundedOperator (ScalarFockSpace m hm)) (hsa : ∀ (μ : Fin 4), (P μ).IsSelfAdjoint)
+  (JS : JointSpectralMeasureB P hsa),
+  (∀ (g : PoincareCover),
+      (U g) (BoseFockSpace.vacuum (OneParticleSpace m hm)) = BoseFockSpace.vacuum (OneParticleSpace m hm)) →
+    (∀ (g : PoincareCover) (_α : Unit) (f : SchwartzSpace4),
+        ∀ x ∈ scalarFPDomain m hm,
+          (U g) (segalFieldFn m hm f x) = ∑ _β, 1 • segalFieldFn m hm (poincareActTestFn g f) ((U g) x)) →
+      (∀ (μ : Fin 4),
+          ∃ G,
+            (∀ (t : ℝ), (G.U t).toClm = U (Pi.single μ t, 1)) ∧
+              G.generator.IsExtensionOf (P μ) ∧ (P μ).IsExtensionOf G.generator) →
+        (∀ (S : Set (Fin 4 → ℝ)) (hS : MeasurableSet S),
+            S ⊆ forwardLightConeᶜ → JS.pvm.proj S hS = OrthogonalProjection.zero) →
+          False
+'PhysProof.FreeScalarSignDefect.free_scalar_spectral_sign_inconsistent' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.FreeScalarSignDefect.free_scalar_axioms_derive_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝,
+ freeScalarField_covariance_axiom,
+ freeScalarField_energyMomentumOp_axiom,
+ freeScalarField_jointSpectralMeasure_axiom,
+ freeScalarField_momentum_selfAdjoint_axiom,
+ freeScalarField_poincareRep_axiom,
+ freeScalarField_spectralCondition_axiom,
+ freeScalarField_translations_generated_axiom,
+ freeScalarField_vacuum_invariant_axiom]
+'PhysProof.FreeScalarSignDefect.freeScalarField_wightman_derives_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝,
+ freeScalarField_covariance_axiom,
+ freeScalarField_energyMomentumOp_axiom,
+ freeScalarField_jointSpectralMeasure_axiom,
+ PhysProof.freeScalarField_locality_axiom✝,
+ freeScalarField_momentum_selfAdjoint_axiom,
+ freeScalarField_poincareRep_axiom,
+ PhysProof.freeScalarField_poincareRep_domain_axiom✝,
+ PhysProof.freeScalarField_poincareRep_mul_axiom✝,
+ PhysProof.freeScalarField_poincareRep_one_axiom✝,
+ PhysProof.freeScalarField_poincareRep_unitary_axiom✝,
+ PhysProof.freeScalarField_separable_axiom✝,
+ freeScalarField_spectralCondition_axiom,
+ freeScalarField_translations_generated_axiom,
+ freeScalarField_vacuum_invariant_axiom,
+ PhysProof.freeScalarField_vacuum_unique_axiom✝]
+[SYNTACTIC-EQ] hypothesis-form binder = freeScalarField_vacuum_invariant_axiom
+[SYNTACTIC-EQ] hypothesis-form binder = freeScalarField_covariance_axiom
+[SYNTACTIC-EQ] hypothesis-form binder = freeScalarField_translations_generated_axiom
+[SYNTACTIC-EQ] hypothesis-form binder = freeScalarField_spectralCondition_axiom
+[OK] hypothesis-form conclusion is False
+[SYNTACTIC-EQ] data binder 2 type = type of freeScalarField_poincareRep_axiom
+[SYNTACTIC-EQ] data binder 3 type = type of freeScalarField_energyMomentumOp_axiom
+[SYNTACTIC-EQ] hsa binder = momentum_selfAdjoint
+[SYNTACTIC-EQ] JS binder = jointSpectralMeasure
+META/s919-scope/landing/freescalar-refute-check/SignDefectIndependentCheck.lean:860:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/freescalar-refute-check/SignDefectIndependentCheck.lean:878:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/landing/freescalar-refute-check/SignDefectIndependentCheck.lean:881:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+[SYNTACTIC-EQ] PhysProof.FreeScalarSignDefect.spectralCondition_stmt_refuted_by_rest negates exactly freeScalarField_spectralCondition_axiom
+[SYNTACTIC-EQ] PhysProof.FreeScalarSignDefect.covariance_stmt_refuted_by_rest negates exactly freeScalarField_covariance_axiom
+[SYNTACTIC-EQ] PhysProof.FreeScalarSignDefect.translations_generated_stmt_refuted_by_rest negates exactly freeScalarField_translations_generated_axiom
+PhysProof.FreeScalarSignDefect.free_scalar_spectral_sign_inconsistent: 4 axioms: [propext, choice, sound, bosonGramPerm_cons_laplace]
+PhysProof.FreeScalarSignDefect.free_scalar_axioms_derive_false: 12 axioms: [propext, choice, sound, bosonGramPerm_cons_laplace, freeScalarField_covariance_axiom, freeScalarField_energyMomentumOp_axiom, freeScalarField_jointSpectralMeasure_axiom, freeScalarField_momentum_selfAdjoint_axiom, freeScalarField_poincareRep_axiom, freeScalarField_spectralCondition_axiom, freeScalarField_translations_generated_axiom, freeScalarField_vacuum_invariant_axiom]
+PhysProof.FreeScalarSignDefect.freeScalarField_wightman_derives_false: 19 axioms: [propext, choice, sound, bosonGramPerm_cons_laplace, freeScalarField_covariance_axiom, freeScalarField_energyMomentumOp_axiom, freeScalarField_jointSpectralMeasure_axiom, freeScalarField_locality_axiom, freeScalarField_momentum_selfAdjoint_axiom, freeScalarField_poincareRep_axiom, freeScalarField_poincareRep_domain_axiom, freeScalarField_poincareRep_mul_axiom, freeScalarField_poincareRep_one_axiom, freeScalarField_poincareRep_unitary_axiom, freeScalarField_separable_axiom, freeScalarField_spectralCondition_axiom, freeScalarField_translations_generated_axiom, freeScalarField_vacuum_invariant_axiom, freeScalarField_vacuum_unique_axiom]
+PhysProof.FreeScalarSignDefect.spectralCondition_stmt_refuted_by_rest: 11 axioms: [propext, choice, sound, bosonGramPerm_cons_laplace, freeScalarField_covariance_axiom, freeScalarField_energyMomentumOp_axiom, freeScalarField_jointSpectralMeasure_axiom, freeScalarField_momentum_selfAdjoint_axiom, freeScalarField_poincareRep_axiom, freeScalarField_translations_generated_axiom, freeScalarField_vacuum_invariant_axiom]
+PhysProof.FreeScalarSignDefect.covariance_stmt_refuted_by_rest: 11 axioms: [propext, choice, sound, bosonGramPerm_cons_laplace, freeScalarField_energyMomentumOp_axiom, freeScalarField_jointSpectralMeasure_axiom, freeScalarField_momentum_selfAdjoint_axiom, freeScalarField_poincareRep_axiom, freeScalarField_spectralCondition_axiom, freeScalarField_translations_generated_axiom, freeScalarField_vacuum_invariant_axiom]
+PhysProof.FreeScalarSignDefect.translations_generated_stmt_refuted_by_rest: 11 axioms: [propext, choice, sound, bosonGramPerm_cons_laplace, freeScalarField_covariance_axiom, freeScalarField_energyMomentumOp_axiom, freeScalarField_jointSpectralMeasure_axiom, freeScalarField_momentum_selfAdjoint_axiom, freeScalarField_poincareRep_axiom, freeScalarField_spectralCondition_axiom, freeScalarField_vacuum_invariant_axiom]
+PhysProof.FreeScalarSignDefect.inner_oneP: 4 axioms: [propext, choice, sound, bosonGramPerm_cons_laplace]
+PhysProof.FreeScalarSignDefect.massShellRestrictionFn_timeShift: 3 axioms: [propext, choice, sound]
+PhysProof.FreeScalarSignDefect.L2_quot_tendsto: 3 axioms: [propext, choice, sound]
+PhysProof.FreeScalarSignDefect.re_offDiag_id_nonneg: 3 axioms: [propext, choice, sound]
+PhysProof.FreeScalarSignDefect.re_inner_K_neg: 3 axioms: [propext, choice, sound]
+PhysProof.massShellRestriction_nonzero: 3 axioms: [propext, choice, sound]
+PhysProof.segalFieldFn_vacuum: 4 axioms: [propext, choice, sound, bosonGramPerm_cons_laplace]
+PhysProof.freeScalarField: 19 axioms: [propext, choice, sound, bosonGramPerm_cons_laplace, freeScalarField_covariance_axiom, freeScalarField_energyMomentumOp_axiom, freeScalarField_jointSpectralMeasure_axiom, freeScalarField_locality_axiom, freeScalarField_momentum_selfAdjoint_axiom, freeScalarField_poincareRep_axiom, freeScalarField_poincareRep_domain_axiom, freeScalarField_poincareRep_mul_axiom, freeScalarField_poincareRep_one_axiom, freeScalarField_poincareRep_unitary_axiom, freeScalarField_separable_axiom, freeScalarField_spectralCondition_axiom, freeScalarField_translations_generated_axiom, freeScalarField_vacuum_invariant_axiom, freeScalarField_vacuum_unique_axiom]
+PhysProof.freeScalarField_isWightman: 19 axioms: [propext, choice, sound, bosonGramPerm_cons_laplace, freeScalarField_covariance_axiom, freeScalarField_energyMomentumOp_axiom, freeScalarField_jointSpectralMeasure_axiom, freeScalarField_locality_axiom, freeScalarField_momentum_selfAdjoint_axiom, freeScalarField_poincareRep_axiom, freeScalarField_poincareRep_domain_axiom, freeScalarField_poincareRep_mul_axiom, freeScalarField_poincareRep_one_axiom, freeScalarField_poincareRep_unitary_axiom, freeScalarField_separable_axiom, freeScalarField_spectralCondition_axiom, freeScalarField_translations_generated_axiom, freeScalarField_vacuum_invariant_axiom, freeScalarField_vacuum_unique_axiom]
+L2_norm_sq_eq_integral | 0 | []
+L2_quot_tendsto | 0 | []
+Qm | 0 | []
+Qm_bound | 0 | []
+Qm_continuous | 0 | []
+Qm_sq_bound | 0 | []
+Qm_sq_tendsto | 0 | []
+Qm_tendsto | 0 | []
+bound_integrable | 0 | []
+congr_simp | 0 | []
+congr_simp | 0 | []
+covariance_stmt_refuted_by_rest | 8 | [bosonGramPerm_cons_laplace, freeScalarField_energyMomentumOp_axiom, freeScalarField_jointSpectralMeasure_axiom, freeScalarField_momentum_selfAdjoint_axiom, freeScalarField_poincareRep_axiom, freeScalarField_spectralCondition_axiom, freeScalarField_translations_generated_axiom, freeScalarField_vacuum_invariant_axiom]
+eq_1 | 0 | []
+eq_1 | 0 | []
+freeScalarField_wightman_derives_false | 16 | [bosonGramPerm_cons_laplace, freeScalarField_covariance_axiom, freeScalarField_energyMomentumOp_axiom, freeScalarField_jointSpectralMeasure_axiom, freeScalarField_locality_axiom, freeScalarField_momentum_selfAdjoint_axiom, freeScalarField_poincareRep_axiom, freeScalarField_poincareRep_domain_axiom, freeScalarField_poincareRep_mul_axiom, freeScalarField_poincareRep_one_axiom, freeScalarField_poincareRep_unitary_axiom, freeScalarField_separable_axiom, freeScalarField_spectralCondition_axiom, freeScalarField_translations_generated_axiom, freeScalarField_vacuum_invariant_axiom, freeScalarField_vacuum_unique_axiom]
+free_scalar_axioms_derive_false | 9 | [bosonGramPerm_cons_laplace, freeScalarField_covariance_axiom, freeScalarField_energyMomentumOp_axiom, freeScalarField_jointSpectralMeasure_axiom, freeScalarField_momentum_selfAdjoint_axiom, freeScalarField_poincareRep_axiom, freeScalarField_spectralCondition_axiom, freeScalarField_translations_generated_axiom, freeScalarField_vacuum_invariant_axiom]
+free_scalar_spectral_sign_inconsistent | 1 | [bosonGramPerm_cons_laplace]
+inner_oneP | 1 | [bosonGramPerm_cons_laplace]
+inner_timeShift_embed | 0 | []
+integral_Qm_tendsto | 0 | []
+massShellRestrictionFn_timeShift | 0 | []
+match_1_1 | 0 | []
+memLp_K | 0 | []
+memLp_two_integrable_sq | 0 | []
+msrL | 0 | []
+norm_oneP_quot | 1 | [bosonGramPerm_cons_laplace]
+oneP | 1 | [bosonGramPerm_cons_laplace]
+oneP_succ_succ | 1 | [bosonGramPerm_cons_laplace]
+poincareActTestFn_timeShift_apply | 0 | []
+rMul | 0 | []
+rMul_tg | 0 | []
+re_inner_K_neg | 0 | []
+re_offDiag_id_nonneg | 0 | []
+spectralCondition_stmt_refuted_by_rest | 8 | [bosonGramPerm_cons_laplace, freeScalarField_covariance_axiom, freeScalarField_energyMomentumOp_axiom, freeScalarField_jointSpectralMeasure_axiom, freeScalarField_momentum_selfAdjoint_axiom, freeScalarField_poincareRep_axiom, freeScalarField_translations_generated_axiom, freeScalarField_vacuum_invariant_axiom]
+sq_aesm | 0 | []
+timeShift | 0 | []
+translations_generated_stmt_refuted_by_rest | 8 | [bosonGramPerm_cons_laplace, freeScalarField_covariance_axiom, freeScalarField_energyMomentumOp_axiom, freeScalarField_jointSpectralMeasure_axiom, freeScalarField_momentum_selfAdjoint_axiom, freeScalarField_poincareRep_axiom, freeScalarField_spectralCondition_axiom, freeScalarField_vacuum_invariant_axiom]
+vacuum_succ_zero | 0 | []
+total: 38

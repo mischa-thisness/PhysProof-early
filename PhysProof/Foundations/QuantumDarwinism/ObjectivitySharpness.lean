@@ -646,11 +646,11 @@ end PhysProof
 -- ============================================================
 -- Pure-kernel guards (session 845).
 -- The sharp-constant chain inherits the ObjectivityBound design: it
--- routes AROUND the axiom-discharged `strongSubadditivity` (the
--- classical regime takes Holevo as an explicit premise; the witness
--- side needs no entropy inequality at all beyond the structure
--- fields), so every theorem rests on nothing but propext,
--- Classical.choice and Quot.sound. See docs/AXIOM-LEDGER.md.
+-- routes AROUND `strongSubadditivity`, axiom-discharged until session
+-- 919 and now pure kernel (the classical regime takes Holevo as an
+-- explicit premise; the witness side needs no entropy inequality at all
+-- beyond the structure fields), so every theorem rests on nothing but
+-- propext, Classical.choice and Quot.sound. See docs/AXIOM-LEDGER.md.
 namespace PhysProof.QuantumDarwinism
 assert_pure_kernel redundancy_le_of_capacity_classical
 assert_pure_kernel objectivity_geometrically_bounded_classical

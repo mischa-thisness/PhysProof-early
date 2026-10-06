@@ -1,0 +1,251 @@
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:1096:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+freeScalarField_fieldMap_map_smul_axiom : ∀ (m : ℝ) (hm : 0 < m) (f : SchwartzSpace4) (c : ℂ) (x : ↥⊤),
+  ⟨segalFieldFn m hm f ↑(c • x), ⋯⟩ = (RingHom.id ℂ) c • ⟨segalFieldFn m hm f ↑x, ⋯⟩
+'_private.META.«s919-scope».repair.«freescalar-sign-check».ReplayRecheck.0.PhysProof.freeScalarField_fieldMap_map_smul_axiom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:1420:4: warning: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:1402:11: warning: 'simp [SchwartzMap.postcompCLM_apply, Complex.ofRealCLM_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp only [SchwartzMap.add_apply, SchwartzMap.postcompCLM_apply, Complex.ofRealCLM_apply,
+    SchwartzMap.smul_apply, smul_eq_mul]
+'rw [mul_comm]' uses '⊢'!
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:1402:11: warning: 'simp [SchwartzMap.postcompCLM_apply, Complex.ofRealCLM_apply]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp only [SchwartzMap.add_apply, SchwartzMap.postcompCLM_apply, Complex.ofRealCLM_apply,
+    SchwartzMap.smul_apply, smul_eq_mul]
+'exact (Complex.re_add_im (g x)).symm' uses '⊢'!
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:1739:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+'PhysProof.freeScalarField_isWightman' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ freeScalarField_covariance_axiom,
+ freeScalarField_energyMomentumOp_axiom,
+ freeScalarField_jointSpectralMeasure_axiom,
+ freeScalarField_locality_axiom,
+ freeScalarField_momentum_selfAdjoint_axiom,
+ freeScalarField_poincareRep_axiom,
+ freeScalarField_poincareRep_domain_axiom,
+ freeScalarField_poincareRep_mul_axiom,
+ freeScalarField_poincareRep_one_axiom,
+ freeScalarField_poincareRep_unitary_axiom,
+ freeScalarField_separable_axiom,
+ freeScalarField_spectralCondition_axiom,
+ freeScalarField_translations_generated_axiom,
+ freeScalarField_vacuum_invariant_axiom,
+ freeScalarField_vacuum_unique_axiom,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:1741:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+'PhysProof.freeScalarField_massGap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ freeScalarField_covariance_axiom,
+ freeScalarField_energyMomentumOp_axiom,
+ freeScalarField_jointSpectralMeasure_axiom,
+ freeScalarField_locality_axiom,
+ freeScalarField_momentum_selfAdjoint_axiom,
+ freeScalarField_poincareRep_axiom,
+ freeScalarField_poincareRep_domain_axiom,
+ freeScalarField_poincareRep_mul_axiom,
+ freeScalarField_poincareRep_one_axiom,
+ freeScalarField_poincareRep_unitary_axiom,
+ freeScalarField_separable_axiom,
+ freeScalarField_spectralCondition_axiom,
+ freeScalarField_translations_generated_axiom,
+ freeScalarField_vacuum_invariant_axiom,
+ freeScalarField_vacuum_unique_axiom,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:1743:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+'PhysProof.freeScalarField_twoPoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ freeScalarField_covariance_axiom,
+ freeScalarField_energyMomentumOp_axiom,
+ freeScalarField_jointSpectralMeasure_axiom,
+ freeScalarField_locality_axiom,
+ freeScalarField_momentum_selfAdjoint_axiom,
+ freeScalarField_poincareRep_axiom,
+ freeScalarField_poincareRep_domain_axiom,
+ freeScalarField_poincareRep_mul_axiom,
+ freeScalarField_poincareRep_one_axiom,
+ freeScalarField_poincareRep_unitary_axiom,
+ freeScalarField_separable_axiom,
+ freeScalarField_spectralCondition_axiom,
+ freeScalarField_translations_generated_axiom,
+ freeScalarField_vacuum_invariant_axiom,
+ freeScalarField_vacuum_unique_axiom,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.freeScalarField_fieldMap_map_add_yields_false' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:1816:2: warning: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+poincareActTestFn_timeShift_apply : ∀ (t : ℝ) (f : SchwartzSpace4) (x : EuclideanSpace ℝ (Fin 4)),
+  (poincareActTestFn (timeShift t) f) x = f (x + -(WithLp.equiv 2 (Fin 4 → ℝ)).symm (Pi.single 0 t))
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:1827:2: warning: 'simp [PiLp.inner_apply, Fin.sum_univ_four, massShellEmbed]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+Try this:
+  [apply] simp only [Fin.isValue, WithLp.equiv_symm_apply, PiLp.toLp_single]
+'exact (RCLike.inner_apply' (𝕜 := ℝ) t _).trans (by simp)' uses '⊢'!
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:1846:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+  ⇑(FourierTransform.fourier ?f)
+in the target expression
+  (FourierTransformInv.fourierInv (toComplexSchwartz (poincareActTestFn (timeShift t) f))) (massShellEmbed m hm p) =
+    Complex.exp (Complex.I * ↑(-(2 * Real.pi * t * onShellEnergy m hm p))) *
+      (FourierTransformInv.fourierInv (toComplexSchwartz f)) (massShellEmbed m hm p)
+
+m : ℝ
+hm : 0 < m
+t : ℝ
+f : SchwartzSpace4
+p : EuclideanSpace ℝ (Fin 3)
+a' : EuclideanSpace ℝ (Fin 4) := -(WithLp.equiv 2 (Fin 4 → ℝ)).symm (Pi.single 0 t)
+hfun : ⇑(toComplexSchwartz (poincareActTestFn (timeShift t) f)) = ⇑(toComplexSchwartz f) ∘ fun v => v + a'
+⊢ (FourierTransformInv.fourierInv (toComplexSchwartz (poincareActTestFn (timeShift t) f))) (massShellEmbed m hm p) =
+    Complex.exp (Complex.I * ↑(-(2 * Real.pi * t * onShellEnergy m hm p))) *
+      (FourierTransformInv.fourierInv (toComplexSchwartz f)) (massShellEmbed m hm p)
+massShellRestrictionFn_timeShift : ∀ (m : ℝ) (hm : 0 < m) (t : ℝ) (f : SchwartzSpace4) (p : EuclideanSpace ℝ (Fin 3)),
+  massShellRestrictionFn m hm (poincareActTestFn (timeShift t) f) p =
+    Complex.exp (Complex.I * ↑(-(2 * Real.pi * t * onShellEnergy m hm p))) * massShellRestrictionFn m hm f p
+'PhysProof.SpectralSignReplay.massShellRestrictionFn_timeShift' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.SpectralSignReplay.inner_oneP' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.SpectralSignReplay.norm_oneP_quot' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:1989:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:2068:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:2105:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:2194:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:2195:6: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:2194:6: warning: 'simp only [integral_complex_ofReal]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:2195:6: warning: 'simp only [integral_ofReal]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:2172:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+'PhysProof.SpectralSignReplay.re_offDiag_id_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SpectralSignReplay.re_inner_K_neg' depends on axioms: [propext, Classical.choice, Quot.sound]
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:2227:0: warning: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 1000000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:2243:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+'PhysProof.SpectralSignReplay.free_scalar_spectral_sign_inconsistent' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.SpectralSignReplay.free_scalar_axioms_derive_false' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ freeScalarField_covariance_axiom,
+ freeScalarField_energyMomentumOp_axiom,
+ freeScalarField_jointSpectralMeasure_axiom,
+ freeScalarField_momentum_selfAdjoint_axiom,
+ freeScalarField_poincareRep_axiom,
+ freeScalarField_spectralCondition_axiom,
+ freeScalarField_translations_generated_axiom,
+ freeScalarField_vacuum_invariant_axiom,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.SpectralSignReplay.freeScalarField_wightman_derives_false' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ freeScalarField_covariance_axiom,
+ freeScalarField_energyMomentumOp_axiom,
+ freeScalarField_jointSpectralMeasure_axiom,
+ freeScalarField_locality_axiom,
+ freeScalarField_momentum_selfAdjoint_axiom,
+ freeScalarField_poincareRep_axiom,
+ freeScalarField_poincareRep_domain_axiom,
+ freeScalarField_poincareRep_mul_axiom,
+ freeScalarField_poincareRep_one_axiom,
+ freeScalarField_poincareRep_unitary_axiom,
+ freeScalarField_separable_axiom,
+ freeScalarField_spectralCondition_axiom,
+ freeScalarField_translations_generated_axiom,
+ freeScalarField_vacuum_invariant_axiom,
+ freeScalarField_vacuum_unique_axiom,
+ PhysProof.bosonGramPerm_cons_laplace✝]
+'PhysProof.SpectralSignReplay.L2_quot_tendsto' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.SpectralSignReplay.Qm_tendsto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SpectralSignReplay.Qm_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SpectralSignReplay.memLp_K' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.SpectralSignReplay.L2_norm_sq_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:9:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:10:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:150:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:152:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:153:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:173:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:179:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s919-scope/repair/freescalar-sign-check/ReplayRecheck.lean:189:100: warning: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+EXIT 1 ELAPSED 8s

@@ -1,0 +1,57 @@
+--- a/PhysProof/Axioms/MathLibDebt.lean
++++ b/PhysProof/Axioms/MathLibDebt.lean
+@@ -991,54 +991,6 @@
+       --   * Consumer-side closure in ScalarField.lean (+~150 LOC,
+       --     charter Layer 9): CCR for Segal fields reduces the
+       --     commutator to Im⟨f̃, g̃⟩ = Δ_m(f, g).
+-    "bosonGramPerm_cons_laplace",
+-      -- Session 235 (docstring-declared Mathlib debt; ledgered s711).
+-      -- Laplace expansion of the matrix PERMANENT (unsigned det
+-      -- analog) along the first row, stated for the bosonic Gram
+-      -- permanent: bosonGramPerm h (Fin.cons f g) k
+-      -- = ∑_j ⟨f, k j⟩ · bosonGramPerm h g (k ∘ j.succAbove).
+-      -- Partitions Perm (Fin (n+1)) by the image of 0. Supplies ONLY
+-      -- the combinatorial identity — sesquilinearity, the Sym-quotient
+-      -- reduction, and the operator-level adjointness a/a† all come
+-      -- from proved lemmas. Marcus-Minc *Permanents* §II.2;
+-      -- Bapat-Raghavan Ch. 7. `private axiom` in
+-      -- PhysProof/Physics/QFT/FreeField/FockSpace.lean (~line 764).
+-      -- Charter (in-house) retirement plan:
+-      --   * PhysProof/Mathlib/Permanent.lean (NEW, ~300 LOC, charter
+-      --     Layer 8 support): in-house `Matrix.permanent` over a
+-      --     commutative ring with the `succAbove`-row Laplace
+-      --     expansion, proved by re-indexing Perm (Fin (n+1)) ≃
+-      --     Fin (n+1) × Perm (Fin n) (`Equiv.Perm.decomposeFin`,
+-      --     already in Mathlib) — the same bijection Mathlib's
+-      --     `Matrix.det_succ_row_zero` uses, minus the sign.
+-      --     Discharge specializes to the Gram-matrix entries.
+-    "fermionDualMapExt_add",
+-    "fermionDualMapExt_smul",
+-      -- Session 235 arc (docstring-declared axiomatization; ledgered
+-      -- s711). Additivity and conjugate-scalar homogeneity of the
+-      -- conjugate-linear exterior-power dual lift fermionDualMapExt :
+-      -- from the n-th exterior power ⋀^n h to ⋀^n (Dual ℂ h) over ℂ —
+-      -- two of the three characterizing
+-      -- properties (with the generator action fermionDualMapExt_ιMulti)
+-      -- of the Riesz duality realizing the Slater-determinant inner
+-      -- product on the fermionic n-particle sector. Axiomatized because
+-      -- no semilinear universal property for AlternatingMap /
+-      -- exteriorPower exists in-tree; downstream proofs
+-      -- (conj_inner_symm, re_inner_nonneg, definite of
+-      -- fermionSectorCore) consume only the three properties.
+-      -- Reed-Simon Vol. II §X.7 Prop X.26. `private axiom`s in
+-      -- PhysProof/Physics/QFT/FreeField/FockSpace.lean (~lines
+-      -- 1692-1698).
+-      -- Charter (in-house) retirement plan:
+-      --   * PhysProof/Mathlib/AntiExteriorDual.lean (NEW, ~700 LOC,
+-      --     charter Layer 8): explicit construction of the dual lift
+-      --     through symmetric-group averaging (alternation) on
+-      --     PiTensorProduct, mirroring the bosonic
+-      --     conjGramOnPiTensor_left machinery already proved in
+-      --     FockSpace.lean (~260 LOC for the symmetric case); the
+-      --     alternating case adds the sign character. Replaces all
+-      --     three fermionDualMapExt* axioms (data + ιMulti + add +
+-      --     smul) with a def and three lemmas.
+     "baez_huerta_commutative_axiom",
+       -- Session 239 (docstring-declared Mathlib debt; ledgered s711).
+       -- The Baez-Huerta commutative diagram for GUT embeddings: the

@@ -1,0 +1,3 @@
+import PhysProof.Analysis.Measure.SignedRiesz
+set_option autoImplicit false
+#print axioms PhysProof.SignedRiesz.signed_riesz_nonzero_measure

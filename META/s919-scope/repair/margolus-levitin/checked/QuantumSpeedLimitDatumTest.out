@@ -1,0 +1,17 @@
+PhysProof.ml_axiom_predicts_action_datum_in_Ici (m : Measurement)
+  (hT : ∀ x ∈ m.interval, ∃ e, e.meanEnergyJoules * e.durationSeconds = x) :
+  m.consistentWith (Set.Ici piHbarHalfJouleSeconds)
+PhysProof.ml_falsified_by_sub_threshold_datum (m : Measurement)
+  (hViolation : ¬m.consistentWith (Set.Ici piHbarHalfJouleSeconds)) :
+  ¬∀ x ∈ m.interval, ∃ e, e.meanEnergyJoules * e.durationSeconds = x
+'PhysProof.ml_axiom_predicts_action_datum_in_Ici' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,
+ PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom]
+'PhysProof.ml_falsified_by_sub_threshold_datum' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,
+ PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom]
+rc=0 elapsed=3s

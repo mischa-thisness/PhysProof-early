@@ -456,6 +456,14 @@ derivation work rather than a single-axiom dispatch.
     phantom inductive; **session 346 Stream D iter 8 upgrade** to a content-bearing
     `def` mirroring the iter-6 treatment of `WightmanReconstructionAntiunitaryProperty`).
 
+    **Scope note (s919): degenerate statement.** The body reads `qft` through the
+    number `‖qft.vacuum‖²` and nothing else: `F` is never tied to
+    `qft.smearedWightmanFunction`, and the origin `fun _ => 0` lies outside the open
+    forward tube, so `F 0 = ‖Ω‖²` constrains nothing on the tube. The constant
+    `F = fun _ => (‖Ω‖ : ℂ) ^ 2` with `ζ₀ = (i, 0, 0, 0)` proves it for every `qft`
+    (`META/s919-scope/axiom-sweep/qft-axioms/ForwardTubeDegenerate.lean`). The
+    holomorphic-extension reading below is the intended content, not what the body states.
+
     A Wightman theory `qft` carries the *forward-tube analyticity property*
     if its smeared 2-point function (and higher n-point functions) extend
     holomorphically from real Minkowski space into the forward tube
@@ -727,7 +735,20 @@ def JostPointReflectionProperty
 
 /-! ### Sub-axiom A — forward-tube analyticity -/
 
-/-- **Mathlib-debt sub-axiom A (session 344; iter-8 restated 2026-04-28):**
+/-- **DEGENERATE STATEMENT (s919).** `WightmanForwardTubeProperty qft` never ties `F`
+    to `qft.smearedWightmanFunction` and pins `F` only at the origin, which is outside
+    the open forward tube, so the constant `F = fun _ => (‖Ω‖ : ℂ) ^ 2` (with
+    `ζ₀ = (i, 0, 0, 0)`) proves it for every `qft` with no project axiom. Kernel-checked
+    witness: `wightman_forward_tube_analyticity_provable` in
+    `META/s919-scope/axiom-sweep/qft-axioms/ForwardTubeDegenerate.lean` (recheck, incl.
+    an `F` vanishing on the whole tube, in
+    `META/s919-scope/axiom-sweep/qft-axioms-verify/ForwardTubeVerify.lean`). The
+    refusal below to retire it "via the trivial witness" is a refusal to relabel, not a
+    sign that the statement has content. Kept as an axiom deliberately (owner decision,
+    s919) pending a restatement whose `F` has the smeared Wightman function as its
+    boundary value.
+
+    **Mathlib-debt sub-axiom A (session 344; iter-8 restated 2026-04-28):**
     every Wightman theory has the forward-tube analyticity property.
     (Forward-tube ingredient.)
 

@@ -7,7 +7,7 @@ blocks: prediction_equiv
 blockedBy: certified_approx, neural_verification
 desc: Neural networks as certified function approximators — extending the BF gap detector from discrete to continuous spectra
 relevance: The BF gap detector works on finite spectra. Neural networks extend this to continuous spectra with certified error bounds. This bridges Layer 1 (discrete computation) to Layer 3 (continuous spectral theory) via learnable function approximation.
-diffRationale: Structures are easy. The UAT and IBP connection theorems are hard — they depend on NeuralVerification.lean's sorry'd universal_approximation_scalar and end-to-end IBP propagation.
+diffRationale: Structures are easy. The UAT and IBP connection theorems are hard — they depend on NeuralVerification.lean's scalar UAT universal_approximation_scalar_unconditional (proved s249) and end-to-end IBP propagation; the multivariate shallow-ReLU lift was a Mathlib-debt axiom from s346 until s919 proved it here (Stone-Weierstrass on ridge cosines).
 ref: Cybenko, Approximation by Superpositions of a Sigmoidal Function (1989)
 url: https://en.wikipedia.org/wiki/Universal_approximation_theorem
 links:
@@ -58,17 +58,16 @@ certificate type and FiniteDimSpectral.lean for the computable eigenvalue infras
 -/
 
 /- PLAIN
-Imagine sketching any smooth hill out of enough short straight rulers (bent-line ReLU pieces, the way a child traces a curve) — this file writes that promise down precisely, then adds a way to **certify**, with guaranteed error bars, that the sketch really stays above a chosen line rather than merely looking like it does. The catch it openly flags (the dashed amber piece): it trusts that a good-enough sketch *exists* without yet showing how to draw every piece from scratch.
-confidence: 74
-breaks: The rulers capture ReLU piecewise-linear nets but the drawing hides the compact-domain and continuity hypotheses plus the interval-bound-propagation machinery, and reads the open existence claim as one missing piece rather than the whole construction being deferred.
+Imagine sketching any smooth hill out of enough short straight rulers (bent-line ReLU pieces, the way a child traces a curve) — this file writes that promise down precisely, then adds a way to **certify**, with guaranteed error bars, that the sketch really stays above a chosen line rather than merely looking like it does. Until session 919 one piece was taken on trust — that a good-enough sketch *exists* for a hill over a whole landscape, not just along one road. It is now drawn from scratch as well: the landscape is built out of ripples that each run along a single road, and each ripple is sketched with rulers.
+confidence: 72
+breaks: The rulers capture ReLU piecewise-linear nets but the drawing hides the compact-domain and continuity hypotheses plus the interval-bound-propagation machinery; the "ripples along a road" are ridge cosines combined by the Stone-Weierstrass theorem, which the picture does not show.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <path d="M 10 54 Q 40 16 70 49" stroke="var(--text2)"/>
-  <polyline points="10,54 22,42 34,33 46,34" stroke="var(--green)" stroke-width="2.4"/>
-  <line x1="46" y1="34" x2="58" y2="44" stroke="var(--amber)" stroke-dasharray="3 2.5" stroke-width="2.2"/>
-  <polyline points="58,44 70,49" stroke="var(--green)" stroke-width="2.4"/>
+  <polyline points="10,54 22,42 34,33 46,34 58,44 70,49" stroke="var(--green)" stroke-width="2.4"/>
   <circle cx="22" cy="42" r="2" fill="var(--green)" stroke="var(--green)"/>
   <circle cx="34" cy="33" r="2" fill="var(--green)" stroke="var(--green)"/>
-  <circle cx="58" cy="44" r="2" fill="var(--amber)" stroke="var(--amber)"/>
+  <circle cx="46" cy="34" r="2" fill="var(--green)" stroke="var(--green)"/>
+  <circle cx="58" cy="44" r="2" fill="var(--green)" stroke="var(--green)"/>
   <line x1="8" y1="62" x2="72" y2="62" stroke="var(--text2)"/>
   <line x1="40" y1="61" x2="40" y2="34" stroke="var(--green)" stroke-width="2"/>
   <line x1="36" y1="34" x2="44" y2="34" stroke="var(--green)"/>
@@ -179,10 +178,14 @@ assert_pure_kernel certifiedNeuralApprox_nonempty
     the function uniformly to within ε — and this is packaged as a
     CertifiedNeuralApprox with a machine-checked error bound.
 
-    The proof (sorry'd) would follow from Cybenko's theorem (1989)
-    or Hornik's universal approximation theorem (1991), combined
-    with the compactness of the domain (which bounds the required
-    network width). -/
+    This is the conditional form (no `sorry`): the certificate is taken as
+    a hypothesis and repackaged. The unconditional statement is
+    `universal_approximation_certified_unconditional` below, which builds
+    the network from Cybenko's theorem (1989) / Hornik's universal
+    approximation theorem (1991) on the compact domain. Its last axiom,
+    `multivariate_continuous_to_shallow_relu_uat_axiom`, was proved in
+    session 919, so it rests on `propext`, `Classical.choice` and
+    `Quot.sound` only. -/
 theorem universal_approximation_certified
     (n k : ℕ)
     (f : (Fin n → ℝ) → (Fin k → ℝ))
@@ -396,6 +399,13 @@ The scalar Cybenko UAT for ReLU is proved unconditionally in session 249
 multivariate extension (n ≥ 2) is the classical Cybenko 1989 Thm 2 /
 Hornik 1991 / Leshno-Lin-Pinkus 1993 result. Session 250 packaged it as
 a single principled Mathlib-debt axiom `multivariate_UAT_relu_mlp_certified`.
+
+**Status (session 919).** Every obligation below is now a theorem: the
+residual `coordPolynomialFunction_uniform_relu_approximable` since s346
+(through the scalar statement `multivariate_continuous_to_shallow_relu_uat_axiom`),
+and that scalar statement itself since s919. The chain rests on `propext`,
+`Classical.choice` and `Quot.sound` only. The text below is the s345 plan,
+kept as the record.
 
 Session 345 (this iteration) refactors the single axiom into a structural
 decomposition with **two named sub-obligations**:
@@ -612,54 +622,68 @@ theorem coordSubalgebra_separatesPoints_of_pos (n : ℕ) (_hn : 1 ≤ n) :
   · -- Distinctness: x i ≠ y i.
     exact hi
 
-/-! ### Multivariate scalar Cybenko UAT — principled named-referent axiom
-    (session 348, Stream C iter 10).
+/-! ### Multivariate scalar UAT for shallow ReLU networks — an axiom from
+    session 346, a theorem since session 919.
 
 The architecture-lift content of the Phase F gap is *exactly* the
 multivariate Cybenko 1989 / Hornik 1991 UAT: every continuous function
 on a compact subset of ℝⁿ is uniformly approximable by a single-hidden-
-layer ReLU MLP. Mathlib v4.30 has neither the signed Riesz-Markov-
-Kakutani representation of `C(K, ℝ)*` nor the SignedMeasure
-infrastructure needed to reproduce the textbook proof.
+layer ReLU MLP. Session 346 stated it as the named-referent axiom
+`multivariate_continuous_to_shallow_relu_uat_axiom`, on the reading that
+the only route was the textbook one (Hahn-Banach + signed
+Riesz-Markov-Kakutani + the discriminatory property of ReLU), which was
+then out of reach.
 
-Sessions 345-348 (Phase A-E) decomposed the original session-250 axiom
-so that the **polynomial-decomposition content** is now fully proved
-(Phases A-E, ~1100 LOC, no Hahn-Banach, no measure theory). What
-remains is the **architecture-lift content** — taking a value-level
-continuous approximator (which Phase E produces) and lifting it to a
-single-hidden-layer ReLU MLP. This residual content is the textbook
-Cybenko UAT, and we package it here as a single named-referent axiom.
+**Session 919: proved, with no measure theory and no Hahn-Banach.** The
+declaration keeps its name and its statement and is now a theorem. The
+proof (namespace `ShallowRelu` below):
 
-**Why a single-output (scalar) sub-axiom and not a k-output one?**
+1. On a compact `K ⊂ ℝⁿ`, the linear span of the ridge cosines
+   `x ↦ cos (w·x + c)` is a subalgebra of `C(K, ℝ)` (product-to-sum,
+   `cos a · cos b = ½ cos (a+b) + ½ cos (a-b)`, and `cos (0·x + 0) = 1`)
+   that separates points, so it is uniformly dense (Mathlib's
+   Stone-Weierstrass theorem).
+2. Each ridge cosine is a continuous profile of the scalar `w·x`, which
+   ranges over a compact interval on `K`. The scalar UAT proved in
+   session 249 (`universal_approximation_scalar_unconditional`)
+   approximates the profile by a one-input ReLU net; composing its first
+   layer with `x ↦ w·x` gives an `n`-input ReLU net.
+3. Shallow ReLU nets on `K` are closed under sums (concatenate the hidden
+   layers), scalar multiples, constants and uniform limits.
+
+The theorem rests on `propext`, `Classical.choice` and `Quot.sound` only,
+and so, since session 919, do its consumers
+`coordPolynomialFunction_uniform_relu_approximable`,
+`multivariate_UAT_relu_mlp_certified` and
+`universal_approximation_certified_unconditional`.
+
+**Why a single-output (scalar) statement and not a k-output one?**
 The k-output statement is derivable from k applications of the scalar
-sub-axiom plus `mlpConcat*` stacking — exactly the inductive pattern
+statement plus `mlpConcat*` stacking — exactly the inductive pattern
 used by `multi_output_scalar_uat`. So the principled minimum-content
-axiom is the scalar form. The k-output theorem follows by stacking.
+statement is the scalar form. The k-output theorem follows by stacking.
 
-**Why this is a "smaller" axiom than the previous residual.** The
+**Why the s346 axiom was "smaller" than the previous residual.** The
 residual `coordPolynomialFunction_uniform_relu_approximable` packaged
 two distinct mathematical contents:
   (i)  polynomial → value-level approximation (recoverable from
        Phases A-E),
   (ii) value-level continuous → shallow ReLU MLP (Cybenko).
-This new sub-axiom contains *only* (ii). The hypothesis of (i) — that
-the target function is a polynomial in coordinate projections — is
-discarded; only continuity is required. This is the *correct* named
-gap because (i) is recoverable as Lean engineering, while (ii) is a
-mathematical-infrastructure obligation (Hahn-Banach + signed Riesz).
+The s346 axiom contained *only* (ii). The hypothesis of (i) — that the
+target function is a polynomial in coordinate projections — is
+discarded; only continuity is required. Session 919 proves (ii)
+directly, so neither half rests on an axiom.
 
-**Cybenko proof structure (the discharge path, all in Mathlib once
-SignedMeasure ships).**
-1. Suppose the closure of `span{σ(w·x + b)}` is not all of `C(K, ℝ)`.
-2. By Hahn-Banach (Mathlib has `exists_extension_norm_eq`), there
-   exists a continuous linear functional `φ ≠ 0` on `C(K, ℝ)`
-   vanishing on the span.
-3. By signed Riesz-Markov-Kakutani (Mathlib gap), `φ` corresponds to
-   a signed Borel measure `μ` on `K`.
-4. The discriminatory property of ReLU (Cybenko 1989 Lemma 1; for
-   ReLU it is direct because ReLU is non-zero on a half-space):
-   `∫ relu(w·x + b) dμ = 0 ∀ w, b ⇒ μ = 0`.
-5. Contradiction → closure is all of `C(K, ℝ)`.
+**The textbook route (not the one taken).** Cybenko's proof argues by
+contradiction: a nonzero continuous linear functional on `C(K, ℝ)`
+vanishing on `span{σ(w·x + b)}` (Hahn-Banach) is a signed Borel measure
+(signed Riesz-Markov-Kakutani), which the discriminatory property of
+ReLU forces to be zero. Its two non-Mathlib prerequisites are proved
+in-house: signed Riesz-Markov-Kakutani in
+`PhysProof/Analysis/Measure/SignedRiesz.lean`, and the ReLU
+discriminatory property `CybenkoLemma1.relu_discriminatory_axiom` in
+`PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean` (an axiom
+until session 919). The proof below uses neither.
 
 References:
 * Cybenko, *Math. Control Signals Systems* 2 (1989) 303-314, Theorem 1.
@@ -668,10 +692,264 @@ References:
 * Pinkus, *Acta Numerica* 8 (1999) 143-195 — survey covering ReLU.
 -/
 
-/-- **Multivariate scalar Cybenko UAT — Mathlib-debt axiom (session 348,
-    Stream C iter 10).** For any continuous scalar function `f : ℝⁿ → ℝ`,
-    any compact `K ⊂ ℝⁿ`, and any `ε > 0`, there exists a single-hidden-
-    layer ReLU MLP whose uniform error on `K` is at most `ε`.
+namespace ShallowRelu
+
+variable {n : ℕ}
+
+/-- The shallow ReLU network `x ↦ Σⱼ w₂ⱼ · relu(Σₗ W₁ⱼₗ · xₗ + b₁ⱼ) + b₂`
+    of `multivariate_continuous_to_shallow_relu_uat_axiom`'s statement. -/
+noncomputable def netEval {m : ℕ} (W₁ : Matrix (Fin m) (Fin n) ℝ) (b₁ : Fin m → ℝ)
+    (w₂ : Fin m → ℝ) (b₂ : ℝ) (x : Fin n → ℝ) : ℝ :=
+  (∑ j : Fin m, w₂ j * relu (∑ l : Fin n, W₁ j l * x l + b₁ j)) + b₂
+
+/-- `g` is uniformly approximable on `K` by shallow ReLU networks: for every
+    `ε > 0` some `netEval` is within `ε` of `g` at every point of `K`. -/
+def Approx (K : Set (Fin n → ℝ)) (g : (Fin n → ℝ) → ℝ) : Prop :=
+  ∀ ε : ℝ, 0 < ε → ∃ (m : ℕ) (W₁ : Matrix (Fin m) (Fin n) ℝ) (b₁ : Fin m → ℝ)
+    (w₂ : Fin m → ℝ) (b₂ : ℝ), ∀ x ∈ K, |netEval W₁ b₁ w₂ b₂ x - g x| ≤ ε
+
+/-- Constants are shallow ReLU networks (no hidden units, output bias `c`). -/
+theorem approx_const (K : Set (Fin n → ℝ)) (c : ℝ) : Approx K (fun _ => c) := by
+  intro ε hε
+  refine ⟨0, 0, 0, 0, c, fun x _ => ?_⟩
+  simp [netEval, hε.le]
+
+/-- Approximability is closed under sums: concatenate the two hidden layers
+    and add the output biases. -/
+theorem approx_add {K : Set (Fin n → ℝ)} {g h : (Fin n → ℝ) → ℝ} (hg : Approx K g)
+    (hh : Approx K h) : Approx K (fun x => g x + h x) := by
+  intro ε hε
+  obtain ⟨m₁, W₁, b₁, w₁, c₁, h₁⟩ := hg (ε / 2) (by linarith)
+  obtain ⟨m₂, W₂, b₂, w₂, c₂, h₂⟩ := hh (ε / 2) (by linarith)
+  refine ⟨m₁ + m₂, fun j l => Fin.addCases (fun j => W₁ j l) (fun j => W₂ j l) j,
+    fun j => Fin.addCases b₁ b₂ j, fun j => Fin.addCases w₁ w₂ j, c₁ + c₂, ?_⟩
+  intro x hx
+  have e : netEval (fun j l => Fin.addCases (fun j => W₁ j l) (fun j => W₂ j l) j)
+      (fun j => Fin.addCases b₁ b₂ j) (fun j => Fin.addCases w₁ w₂ j) (c₁ + c₂) x
+      = netEval W₁ b₁ w₁ c₁ x + netEval W₂ b₂ w₂ c₂ x := by
+    simp only [netEval, Fin.sum_univ_add, Fin.addCases_left, Fin.addCases_right]
+    ring
+  rw [e]
+  have := h₁ x hx
+  have := h₂ x hx
+  calc |netEval W₁ b₁ w₁ c₁ x + netEval W₂ b₂ w₂ c₂ x - (g x + h x)|
+      = |(netEval W₁ b₁ w₁ c₁ x - g x) + (netEval W₂ b₂ w₂ c₂ x - h x)| := by ring_nf
+    _ ≤ |netEval W₁ b₁ w₁ c₁ x - g x| + |netEval W₂ b₂ w₂ c₂ x - h x| := abs_add_le _ _
+    _ ≤ ε := by linarith
+
+/-- Approximability is closed under scalar multiples: scale the output layer. -/
+theorem approx_smul {K : Set (Fin n → ℝ)} {g : (Fin n → ℝ) → ℝ} (c : ℝ) (hg : Approx K g) :
+    Approx K (fun x => c * g x) := by
+  intro ε hε
+  have hpos : 0 < |c| + 1 := by positivity
+  obtain ⟨m, W₁, b₁, w₂, b₂, h⟩ := hg (ε / (|c| + 1)) (div_pos hε hpos)
+  refine ⟨m, W₁, b₁, fun j => c * w₂ j, c * b₂, fun x hx => ?_⟩
+  have e : netEval W₁ b₁ (fun j => c * w₂ j) (c * b₂) x = c * netEval W₁ b₁ w₂ b₂ x := by
+    simp only [netEval, mul_add, Finset.mul_sum, mul_assoc]
+  rw [e, ← mul_sub, abs_mul]
+  have h1 := h x hx
+  have h2 : |c| * |netEval W₁ b₁ w₂ b₂ x - g x| ≤ |c| * (ε / (|c| + 1)) :=
+    mul_le_mul_of_nonneg_left h1 (abs_nonneg c)
+  have h3 : |c| * (ε / (|c| + 1)) ≤ ε := by
+    rw [mul_div_assoc', div_le_iff₀ hpos]
+    nlinarith [abs_nonneg c]
+  linarith
+
+/-- Approximability passes to uniform limits on `K`. -/
+theorem approx_of_near {K : Set (Fin n → ℝ)} {g : (Fin n → ℝ) → ℝ}
+    (h : ∀ δ : ℝ, 0 < δ → ∃ g', Approx K g' ∧ ∀ x ∈ K, |g' x - g x| ≤ δ) : Approx K g := by
+  intro ε hε
+  obtain ⟨g', hg', hclose⟩ := h (ε / 2) (by linarith)
+  obtain ⟨m, W₁, b₁, w₂, b₂, hn⟩ := hg' (ε / 2) (by linarith)
+  refine ⟨m, W₁, b₁, w₂, b₂, fun x hx => ?_⟩
+  have := hn x hx
+  have := hclose x hx
+  calc |netEval W₁ b₁ w₂ b₂ x - g x|
+      = |(netEval W₁ b₁ w₂ b₂ x - g' x) + (g' x - g x)| := by ring_nf
+    _ ≤ |netEval W₁ b₁ w₂ b₂ x - g' x| + |g' x - g x| := abs_add_le _ _
+    _ ≤ ε := by linarith
+
+/-- Ridge functions `x ↦ φ (w·x)` of a continuous scalar profile `φ` are
+    approximable on a compact `K`: the scalar UAT
+    (`universal_approximation_scalar_unconditional`) on an interval containing
+    `w·K`, with its first layer composed with `x ↦ w·x`. -/
+theorem approx_ridge {K : Set (Fin n → ℝ)} (hK : IsCompact K) (φ : ℝ → ℝ) (hφ : Continuous φ)
+    (w : Fin n → ℝ) : Approx K (fun x => φ (∑ l, w l * x l)) := by
+  intro ε hε
+  have hcont : Continuous (fun x : Fin n → ℝ => ∑ l, w l * x l) := by fun_prop
+  obtain ⟨R, hR⟩ : ∃ R : ℝ, ∀ x ∈ K, |∑ l, w l * x l| ≤ R := by
+    obtain ⟨R, hR⟩ := (hK.image hcont).isBounded.subset_closedBall 0
+    exact ⟨R, fun x hx => by
+      have := hR ⟨x, hx, rfl⟩
+      simpa [Metric.mem_closedBall, Real.dist_eq] using this⟩
+  have hab : -(|R| + 1) < |R| + 1 := by
+    have := abs_nonneg R; linarith
+  obtain ⟨m, W₁, b₁, W₂, b₂, happ⟩ :=
+    universal_approximation_scalar_unconditional hab φ hφ.continuousOn ε hε
+  refine ⟨m, fun j l => W₁ j 0 * w l, b₁, fun j => W₂ 0 j, b₂ 0, fun x hx => ?_⟩
+  set t := ∑ l, w l * x l with ht
+  have htmem : t ∈ Set.Icc (-(|R| + 1)) (|R| + 1) := by
+    have h1 := hR x hx
+    have h2 := le_abs_self R
+    constructor
+    · have := neg_abs_le t; rw [← ht] at h1; linarith
+    · have := le_abs_self t; rw [← ht] at h1; linarith
+  have h := happ t htmem
+  have e : netEval (fun j l => W₁ j 0 * w l) b₁ (fun j => W₂ 0 j) (b₂ 0) x
+      = reluMLP W₁ b₁ W₂ b₂ (fun _ => t) 0 := by
+    simp only [netEval, reluMLP, Fin.sum_univ_one]
+    congr 1
+    refine Finset.sum_congr rfl fun j _ => ?_
+    congr 2
+    rw [ht, Finset.mul_sum]
+    refine congrArg (· + b₁ j) (Finset.sum_congr rfl fun l _ => ?_)
+    ring
+  rw [e]
+  exact h
+
+/-! #### Stone-Weierstrass on `K` with ridge cosines -/
+
+section RidgeCosine
+
+variable (K : Set (Fin n → ℝ))
+
+/-- The ridge cosine `x ↦ cos (w·x + c)` on `K`, for `p = (w, c)`. -/
+noncomputable def cosRidge (p : (Fin n → ℝ) × ℝ) : C(K, ℝ) :=
+  ⟨fun x => Real.cos (∑ l, p.1 l * (x : Fin n → ℝ) l + p.2),
+    Real.continuous_cos.comp ((continuous_finset_sum _ fun l _ =>
+      continuous_const.mul ((continuous_apply l).comp continuous_subtype_val)).add
+        continuous_const)⟩
+
+theorem cosRidge_apply (p : (Fin n → ℝ) × ℝ) (x : K) :
+    cosRidge K p x = Real.cos (∑ l, p.1 l * (x : Fin n → ℝ) l + p.2) := rfl
+
+/-- Product-to-sum for ridge cosines. -/
+theorem cosRidge_mul (p q : (Fin n → ℝ) × ℝ) :
+    cosRidge K p * cosRidge K q
+      = (1 / 2 : ℝ) • cosRidge K (p.1 + q.1, p.2 + q.2)
+        + (1 / 2 : ℝ) • cosRidge K (p.1 - q.1, p.2 - q.2) := by
+  ext x
+  have key : ∀ a b : ℝ, Real.cos a * Real.cos b
+      = 1 / 2 * Real.cos (a + b) + 1 / 2 * Real.cos (a - b) := by
+    intro a b; rw [Real.cos_add, Real.cos_sub]; ring
+  have hs : ∑ l, (p.1 + q.1) l * (x : Fin n → ℝ) l + (p.2 + q.2)
+      = (∑ l, p.1 l * (x : Fin n → ℝ) l + p.2) + (∑ l, q.1 l * (x : Fin n → ℝ) l + q.2) := by
+    simp only [Pi.add_apply, add_mul, Finset.sum_add_distrib]; ring
+  have hd : ∑ l, (p.1 - q.1) l * (x : Fin n → ℝ) l + (p.2 - q.2)
+      = (∑ l, p.1 l * (x : Fin n → ℝ) l + p.2) - (∑ l, q.1 l * (x : Fin n → ℝ) l + q.2) := by
+    simp only [Pi.sub_apply, sub_mul, Finset.sum_sub_distrib]; ring
+  change Real.cos (∑ l, p.1 l * (x : Fin n → ℝ) l + p.2)
+      * Real.cos (∑ l, q.1 l * (x : Fin n → ℝ) l + q.2)
+    = (1 / 2 : ℝ) * Real.cos (∑ l, (p.1 + q.1) l * (x : Fin n → ℝ) l + (p.2 + q.2))
+      + (1 / 2 : ℝ) * Real.cos (∑ l, (p.1 - q.1) l * (x : Fin n → ℝ) l + (p.2 - q.2))
+  rw [hs, hd, key]
+
+/-- The linear span of the ridge cosines on `K`. -/
+noncomputable def ridgeSpan : Submodule ℝ C(K, ℝ) :=
+  Submodule.span ℝ (Set.range (cosRidge K))
+
+theorem one_mem_ridgeSpan : (1 : C(K, ℝ)) ∈ ridgeSpan K := by
+  have : cosRidge K (0, 0) = 1 := by
+    ext x; simp [cosRidge_apply]
+  rw [← this]
+  exact Submodule.subset_span ⟨_, rfl⟩
+
+theorem mul_mem_ridgeSpan (f g : C(K, ℝ)) (hf : f ∈ ridgeSpan K) (hg : g ∈ ridgeSpan K) :
+    f * g ∈ ridgeSpan K := by
+  have hmul : f * g ∈ ridgeSpan K * ridgeSpan K := Submodule.mul_mem_mul hf hg
+  rw [ridgeSpan, Submodule.span_mul_span] at hmul
+  refine (Submodule.span_le.mpr ?_) hmul
+  rintro z ⟨u, ⟨p, rfl⟩, v, ⟨q, rfl⟩, rfl⟩
+  change cosRidge K p * cosRidge K q ∈ ridgeSpan K
+  rw [cosRidge_mul]
+  exact Submodule.add_mem _
+    (Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, rfl⟩))
+    (Submodule.smul_mem _ _ (Submodule.subset_span ⟨_, rfl⟩))
+
+/-- The ridge-cosine subalgebra of `C(K, ℝ)` (the span is closed under
+    products by `cosRidge_mul` and contains `1`). -/
+noncomputable def ridgeAlg : Subalgebra ℝ C(K, ℝ) :=
+  (ridgeSpan K).toSubalgebra (one_mem_ridgeSpan K) (mul_mem_ridgeSpan K)
+
+/-- The ridge cosines separate points: if `x i ≠ y i`, take `w = eᵢ / d` and
+    `c = π/2 - yᵢ / d` with `d = xᵢ - yᵢ`, so the values are
+    `cos (1 + π/2) = -sin 1 ≠ 0 = cos (π/2)`. -/
+theorem ridgeAlg_separatesPoints : (ridgeAlg K).SeparatesPoints := by
+  intro x y hxy
+  have hne : (x : Fin n → ℝ) ≠ y := fun h => hxy (Subtype.ext h)
+  obtain ⟨i, hi⟩ := Function.ne_iff.mp hne
+  set d := (x : Fin n → ℝ) i - (y : Fin n → ℝ) i with hd
+  have hd0 : d ≠ 0 := sub_ne_zero.mpr hi
+  set p : (Fin n → ℝ) × ℝ := (Pi.single i (1 / d), Real.pi / 2 - (y : Fin n → ℝ) i / d)
+  refine ⟨cosRidge K p, ⟨cosRidge K p, Submodule.subset_span ⟨p, rfl⟩, rfl⟩, ?_⟩
+  have hsum : ∀ z : K, ∑ l, p.1 l * (z : Fin n → ℝ) l = (1 / d) * (z : Fin n → ℝ) i := by
+    intro z
+    simp only [p, Pi.single_apply]
+    rw [Finset.sum_eq_single i]
+    · simp
+    · intro b _ hb; simp [hb]
+    · simp
+  change cosRidge K p x ≠ cosRidge K p y
+  rw [cosRidge_apply, cosRidge_apply, hsum, hsum]
+  have hx : 1 / d * (x : Fin n → ℝ) i + p.2 = 1 + Real.pi / 2 := by
+    simp only [p]
+    field_simp
+    rw [hd]
+    ring
+  have hy : 1 / d * (y : Fin n → ℝ) i + p.2 = Real.pi / 2 := by
+    simp only [p]
+    field_simp
+    ring
+  rw [hx, hy, Real.cos_pi_div_two, Real.cos_add_pi_div_two]
+  have : 0 < Real.sin 1 := Real.sin_pos_of_pos_of_lt_pi one_pos
+    (lt_trans (by norm_num) Real.pi_gt_three)
+  linarith
+
+/-- Every element of the ridge span is (the restriction to `K` of) an
+    approximable function. -/
+theorem approx_of_mem_ridgeSpan (hK : IsCompact K) (g : C(K, ℝ)) (hg : g ∈ ridgeSpan K) :
+    ∃ G : (Fin n → ℝ) → ℝ, Approx K G ∧ ∀ x : K, G x = g x := by
+  induction hg using Submodule.span_induction with
+  | mem g hg =>
+    obtain ⟨p, rfl⟩ := hg
+    refine ⟨fun x => Real.cos (∑ l, p.1 l * x l + p.2), ?_, fun x => rfl⟩
+    exact approx_ridge hK (fun t => Real.cos (t + p.2)) (by fun_prop) p.1
+  | zero =>
+    exact ⟨fun _ => 0, approx_const K 0, fun x => rfl⟩
+  | add f g _ _ hf hg =>
+    obtain ⟨F, hF, hFe⟩ := hf
+    obtain ⟨G, hG, hGe⟩ := hg
+    exact ⟨fun x => F x + G x, approx_add hF hG, fun x => by simp [hFe, hGe]⟩
+  | smul c g _ hg =>
+    obtain ⟨G, hG, hGe⟩ := hg
+    exact ⟨fun x => c * G x, approx_smul c hG, fun x => by simp [hGe]⟩
+
+end RidgeCosine
+
+/-- Every continuous `f` is approximable by shallow ReLU networks on a
+    compact `K`: Stone-Weierstrass in the ridge-cosine subalgebra, then
+    `approx_of_mem_ridgeSpan`, then `approx_of_near`. -/
+theorem approx_of_continuous (f : (Fin n → ℝ) → ℝ) (hf : Continuous f)
+    (K : Set (Fin n → ℝ)) (hK : IsCompact K) : Approx K f := by
+  haveI : CompactSpace K := isCompact_iff_compactSpace.mp hK
+  apply approx_of_near
+  intro δ hδ
+  obtain ⟨g, hg⟩ := ContinuousMap.exists_mem_subalgebra_near_continuous_of_separatesPoints
+    (ridgeAlg K) (ridgeAlg_separatesPoints K) (fun x : K => f x) (by fun_prop) δ hδ
+  obtain ⟨G, hG, hGe⟩ := approx_of_mem_ridgeSpan K hK g g.2
+  refine ⟨G, hG, fun x hx => ?_⟩
+  have := hg ⟨x, hx⟩
+  rw [Real.norm_eq_abs] at this
+  rw [hGe ⟨x, hx⟩]
+  exact this.le
+
+end ShallowRelu
+
+/-- **Multivariate scalar UAT for shallow ReLU networks — a THEOREM since
+    session 919** (an axiom, under this same name and statement, from
+    session 346 to session 918). For any continuous scalar function
+    `f : ℝⁿ → ℝ`, any compact `K ⊂ ℝⁿ`, and any `ε > 0`, there exists a
+    single-hidden-layer ReLU MLP whose uniform error on `K` is at most `ε`.
 
     The MLP is given as `m` hidden units with first-layer weights
     `W₁ : Matrix (Fin m) (Fin n) ℝ`, biases `b₁ : Fin m → ℝ`, output
@@ -679,19 +957,18 @@ References:
     `x ↦ b₂ + Σⱼ w₂ⱼ · relu(Σₗ W₁ⱼₗ · xₗ + b₁ⱼ)` is within `ε` of `f` on
     `K`.
 
-    **Named referent.** Cybenko 1989, Theorem 1. The proof uses
-    Hahn-Banach + signed Riesz-Markov-Kakutani + the discriminatory
-    property of ReLU. Mathlib v4.30 has Hahn-Banach but lacks signed
-    Riesz (only the positive-functional case is present). Once
-    Mathlib's `SignedMeasure` infrastructure is in place, this axiom
-    is retirable as a theorem.
+    **Proof (s919).** `ShallowRelu.approx_of_continuous`: Stone-Weierstrass
+    in the ridge-cosine subalgebra of `C(K, ℝ)`, each ridge cosine
+    approximated through the session-249 scalar UAT, and approximability
+    closed under sums, scalar multiples and uniform limits. No
+    Hahn-Banach, no signed Riesz, no measure theory; the closure is
+    `[propext, Classical.choice, Quot.sound]`.
 
-    **Why this axiom is principled.** It is the textbook statement of
-    the multivariate Cybenko UAT — neither stronger nor weaker than
-    necessary, with a citation-bearing name and a precise discharge
-    path. It cleanly separates from the polynomial-decomposition
-    content of Phases A-E (which is already proved). -/
-axiom multivariate_continuous_to_shallow_relu_uat_axiom
+    **Named referent.** Cybenko 1989, Theorem 1; Hornik 1991, Theorem 2 —
+    for the statement; the proof route is the one above. The `_axiom`
+    suffix is kept so that the name-preserving retirement is visible to
+    `#print axioms` readers and the ledgers that recorded it. -/
+theorem multivariate_continuous_to_shallow_relu_uat_axiom
     (n : ℕ) (f : (Fin n → ℝ) → ℝ) (_hf : Continuous f)
     (K : Set (Fin n → ℝ)) (_hK : IsCompact K)
     (ε : ℝ) (_hε : 0 < ε) :
@@ -699,15 +976,16 @@ axiom multivariate_continuous_to_shallow_relu_uat_axiom
       (w₂ : Fin m → ℝ) (b₂ : ℝ),
       ∀ x ∈ K,
         |(∑ j : Fin m, w₂ j * relu (∑ l : Fin n, W₁ j l * x l + b₁ j))
-          + b₂ - f x| ≤ ε
+          + b₂ - f x| ≤ ε :=
+  ShallowRelu.approx_of_continuous f _hf K _hK ε _hε
 
 /-- **Sub-obligation B (was Mathlib-debt axiom, now theorem; sessions
-    345-348).** Every element of the coordinate-projection subalgebra of
+    345-346).** Every element of the coordinate-projection subalgebra of
     `C((Fin n → ℝ), ℝ)` is uniformly approximable on any compact set by
     a ReLU MLP.
 
-    This is the residual axiom after structurally retiring
-    `multivariate_UAT_relu_mlp_certified`. The work it abstracts:
+    This was the residual axiom (stated s345, retired s346 iter 10) after structurally
+    retiring `multivariate_UAT_relu_mlp_certified`. The work it abstracts:
 
     * Each `g ∈ coordSubalgebra n` is, by construction of
       `Algebra.adjoin`, a finite ℝ-linear combination of products of
@@ -735,21 +1013,23 @@ axiom multivariate_continuous_to_shallow_relu_uat_axiom
     The construction is purely algorithmic: no measure theory, no
     Hahn-Banach, no representation of `C(K, ℝ)*`.
 
-    **Session 348 Stream C iter 10 update — DECOMPOSED INTO A NAMED
+    **Session 346 Stream C iter 10 update — DECOMPOSED INTO A NAMED
     REFERENT.** This declaration is no longer an axiom. It is now a
     *theorem* that proves from a strictly more principled smaller
-    sub-axiom: `multivariate_continuous_to_shallow_relu_uat_axiom`,
+    statement: `multivariate_continuous_to_shallow_relu_uat_axiom`,
     the textbook multivariate Cybenko 1989 / Hornik 1991 statement
-    (single output, continuous target, shallow ReLU MLP).
+    (single output, continuous target, shallow ReLU MLP). That statement
+    was an axiom from s346 to s918 and is a theorem since s919 (ridge
+    cosines + Stone-Weierstrass + the scalar UAT; see its docstring), so
+    this theorem rests on `propext`, `Classical.choice` and `Quot.sound`
+    only.
 
-    The decomposition isolates the architecture-lift content (Cybenko's
-    discriminatory-function argument; Hahn-Banach via the dual of
-    `C(K, ℝ)`; signed Riesz-Markov-Kakutani — none of these in Mathlib
-    v4.30 yet) from the polynomial-decomposition content (Phases A-E,
-    fully proved across sessions 345-347).
+    The decomposition isolated the architecture-lift content from the
+    polynomial-decomposition content (Phases A-E, fully proved across
+    sessions 345-346).
 
-    The k-output theorem-form proof composes k applications of the new
-    scalar sub-axiom plus `mlpConcat*` stacking (similar to the
+    The k-output theorem-form proof composes k applications of the
+    scalar statement plus `mlpConcat*` stacking (similar to the
     pattern in `multi_output_scalar_uat`, generalized from `Fin 1` input
     dimension to `Fin n`). -/
 theorem coordPolynomialFunction_uniform_relu_approximable
@@ -764,12 +1044,11 @@ theorem coordPolynomialFunction_uniform_relu_approximable
         |reluMLP W₁ b₁ W₂ b₂ x i - (g i : (Fin n → ℝ) → ℝ) x| ≤ ε := by
   -- Strategy: each `g i` is continuous (it's a `C(_, ℝ)` element, so its
   -- underlying function is automatically continuous). Apply the scalar
-  -- sub-axiom `multivariate_continuous_to_shallow_relu_uat_axiom` to
-  -- each output, then stack via `mlpConcat*`. The hypothesis
-  -- `_hg : ∀ i, g i ∈ coordSubalgebra n` is unused at this composition
-  -- level — Phase A-E content is implicit in the sub-axiom retirement
-  -- path (continuous functions are approximable, and polynomial
-  -- subalgebra elements are a priori continuous).
+  -- UAT `multivariate_continuous_to_shallow_relu_uat_axiom` (a theorem
+  -- since s919) to each output, then stack via `mlpConcat*`. The
+  -- hypothesis `_hg : ∀ i, g i ∈ coordSubalgebra n` is unused at this
+  -- composition level — continuous functions are approximable, and
+  -- polynomial subalgebra elements are a priori continuous.
   induction k with
   | zero =>
     refine ⟨0, 0, 0, 0, 0, ?_⟩
@@ -781,7 +1060,7 @@ theorem coordPolynomialFunction_uniform_relu_approximable
       intro i; exact _hg i.castSucc
     obtain ⟨m_prev, W₁_prev, b₁_prev, W₂_prev, b₂_prev, happ_prev⟩ :=
       ih (fun i => g i.castSucc) hg_prev
-    -- Apply scalar sub-axiom to the (k+1)-th output.
+    -- Apply the scalar UAT to the (k+1)-th output.
     -- The continuous function is the underlying coercion of `g (Fin.last k)`.
     let f_last : (Fin n → ℝ) → ℝ := fun x => (g (Fin.last k) : (Fin n → ℝ) → ℝ) x
     have hf_last : Continuous f_last := (g (Fin.last k)).continuous
@@ -798,7 +1077,7 @@ theorem coordPolynomialFunction_uniform_relu_approximable
             mlpConcatB₂ b₂_prev b₂_new_vec, ?_⟩
     intro x hx i
     refine i.lastCases ?_ ?_
-    · -- New (last) output coordinate: use scalar sub-axiom bound.
+    · -- New (last) output coordinate: use the scalar UAT bound.
       rw [reluMLP_concat_last]
       -- Now goal: |reluMLP W₁_new b₁_new W₂_new_mat b₂_new_vec x 0 - f_last x| ≤ ε
       -- Unfold reluMLP at the new output to match scalar form.
@@ -4878,7 +5157,7 @@ theorem relu_squaring_of_yarotsky_deep (M : ℝ) (k : ℕ) (hM : 0 < M) :
   rw [← h_pow_eq]
   exact h_scale
 
-/-! ### Phase D — Multiplication via squaring (Stream C iter 7, session 347)
+/-! ### Phase D — Multiplication via squaring (Stream C iter 7, session 346)
 
 Phase D of the multivariate UAT retirement plan: from the deep-MLP
 `yarotskyDeepMLP` (Phase C, iter 5) to a deep ReLU network that
@@ -4908,7 +5187,7 @@ analogue of `relu_squaring_of_yarotsky_deep`.
 -/
 
 /-- **The polarisation identity — Phase D core (Stream C iter 7,
-    session 347).**
+    session 346).**
 
     `x · y = ((x + y)² − (x − y)²) / 4`.
 
@@ -4981,7 +5260,7 @@ noncomputable def multiplyViaYarotskyDeep (M : ℝ) (k : ℕ) (x y : ℝ) : ℝ 
    (2 * M)^2 * Yarotsky.yarotskyDeepMLP k (|x - y| / (2 * M))) / 4
 
 /-- **Phase D headline — multiplication via squaring as a deep ReLU MLP
-    (Stream C iter 7, session 347).**
+    (Stream C iter 7, session 346).**
 
     For any `M > 0` and `k : ℕ`, the explicit composite
     `multiplyViaYarotskyDeep M k` (two parallel copies of
@@ -5103,7 +5382,7 @@ theorem multiplyViaYarotskyDeep_eq_polarisation (M : ℝ) (k : ℕ) (x y : ℝ) 
        (2 * M)^2 * Yarotsky.yarotskyDeepMLP k (|x - y| / (2 * M))) / 4 := by
   rfl
 
-/-! ### Phase E — Full polynomial reduction (Stream C iter 8, session 347)
+/-! ### Phase E — Full polynomial reduction (Stream C iter 8, session 346)
 
 Combine Phases A, B, C, D: any subalgebra element corresponds (Phase A) to
 an `MvPolynomial`. By induction on the polynomial structure (constant /
@@ -5415,7 +5694,7 @@ theorem polynomial_uniform_relu_approximable_via_yarotsky
         _ = ε := by ring
     exact h_total
 
-/-! ### Phase F — closing the residual axiom (Stream C iter 9, session 348)
+/-! ### Phase F — closing the residual axiom (Stream C iter 9, session 346)
 
 Phase E (iter 8) delivered the value-level polynomial approximator: for any
 `p : MvPolynomial (Fin n) ℝ`, `M > 0`, `ε > 0`, there exists a continuous
@@ -5430,11 +5709,14 @@ i.e. `f` is itself a *deep* ReLU MLP composition, not a single-hidden-layer
 *single-hidden-layer* `reluMLP` (i.e. of the architectural shape
 `f(x) = W₂ · relu(W₁·x + b₁) + b₂`). Lifting the value-level Phase E
 approximator to a single-hidden-layer architecture is the **multivariate
-Cybenko 1989 / Hornik 1991 UAT itself** — Hahn-Banach via the dual of
-`C(K, ℝ)`, which is not present in Mathlib v4.30. In 1D the lift is exact
-via the **PL representation theorem** (any continuous PL function with `n`
+Cybenko 1989 / Hornik 1991 UAT itself**. In 1D the lift is exact via the
+**PL representation theorem** (any continuous PL function with `n`
 breakpoints is a single-hidden-layer ReLU MLP with `O(n)` units); in
 n ≥ 2 dimensions there is no equivalent constructive PL→shallow lift.
+Session 346 read the n ≥ 2 lift as needing Hahn-Banach via the dual of
+`C(K, ℝ)`; session 919 proved it without (ridge cosines +
+Stone-Weierstrass + the 1D scalar UAT — see
+`multivariate_continuous_to_shallow_relu_uat_axiom`).
 
 **This iteration delivers two genuine Phase F partial retirements**
 (zero `sorryAx`, zero new axioms):
@@ -5449,16 +5731,17 @@ n ≥ 2 dimensions there is no equivalent constructive PL→shallow lift.
   *value-level* function (not necessarily a single-hidden-layer reluMLP),
   via Phase A polynomial-extraction + Phase E.
 
-**Named referent for the remaining n ≥ 2 architecture-lift gap:**
-`multivariate_continuous_to_shallow_relu_uat` (Cybenko 1989 / Hornik 1991).
-This is the same obligation that the original session-250 axiom packaged.
-The Phase A→E decomposition isolates the "polynomial → value approximation"
-part (provable, ~1100 lines, no Hahn-Banach) from the "value → shallow MLP"
-part (Hahn-Banach-required, ~2000 lines).
+**Named referent for the n ≥ 2 architecture-lift step:**
+`multivariate_continuous_to_shallow_relu_uat_axiom` (Cybenko 1989 /
+Hornik 1991) — a theorem since session 919. This is the same obligation
+that the original session-250 axiom packaged. The Phase A→E decomposition
+isolates the "polynomial → value approximation" part (~1100 lines, no
+Hahn-Banach) from the "value → shallow MLP" part (estimated in s346 at
+~2000 Hahn-Banach lines; proved in s919 in ~250 lines without it).
 -/
 
 /-- **Phase F partial retirement — the value-level reformulation
-    (Stream C iter 9, session 348, genuine theorem).**
+    (Stream C iter 9, session 346, genuine theorem).**
 
     For any subalgebra-element vector `g : Fin k → C((Fin n → ℝ), ℝ)`
     with each `g i ∈ coordSubalgebra n`, any `M > 0`, and any `ε > 0`,
@@ -5476,12 +5759,12 @@ part (Hahn-Banach-required, ~2000 lines).
     This isolates the "polynomial → value approximation" content of the
     residual axiom (provable from Phases A-E, no Hahn-Banach) from the
     "value → single-hidden-layer architecture" content (Cybenko 1989,
-    Hahn-Banach-required, named referent
-    `multivariate_continuous_to_shallow_relu_uat`).
+    named referent `multivariate_continuous_to_shallow_relu_uat_axiom`,
+    a theorem since session 919).
 
     The function `f` is *not* claimed to be a single-hidden-layer
     `reluMLP`; it is an arbitrary value-level function. Lifting `f` to
-    `reluMLP` shape requires the multivariate UAT (the deferred gap).
+    `reluMLP` shape is the multivariate UAT (proved in session 919).
 
     Compared to `polynomial_uniform_relu_approximable_via_yarotsky` (Phase
     E), this theorem operates on the *subalgebra-element vector* directly
@@ -5518,7 +5801,7 @@ theorem coordPolynomialFunction_value_level_approximable
   exact (h_each i).choose_spec x hx
 
 /-- **Phase F partial retirement — the `n = 1` case (Stream C iter 9,
-    session 348, genuine theorem).**
+    session 346, genuine theorem).**
 
     For `n = 1`, the residual axiom is discharged by session-250's
     `multi_output_scalar_uat`: subalgebra elements over a single coordinate
@@ -5533,8 +5816,8 @@ theorem coordPolynomialFunction_value_level_approximable
        `F i : ℝ → ℝ` via `F x i := (g i) (fun _ => x)`.
     3. Apply `multi_output_scalar_uat` on `[-M-1, M+1]` (extending `K`).
 
-    This closes the `n = 1` case **without** the multivariate UAT gap that
-    the n ≥ 2 case requires. -/
+    This closes the `n = 1` case **without** the multivariate UAT that
+    the n ≥ 2 case uses (an axiom until session 919). -/
 theorem coordPolynomialFunction_uniform_relu_approximable_n1 (k : ℕ)
     (g : Fin k → C((Fin 1 → ℝ), ℝ))
     (_hg : ∀ i, g i ∈ coordSubalgebra 1)
@@ -5648,7 +5931,8 @@ theorem coordSubalgebra_dense_on_compact (n : ℕ) (hn : 1 ≤ n)
        polynomial in the coordinates).
 
     2. By `coordPolynomialFunction_uniform_relu_approximable` (the
-       residual axiom), the multivariate polynomial vector
+       s345 residual axiom; a theorem since s346, axiom-free since s919),
+       the multivariate polynomial vector
        `(g₁, ..., gₖ)` is uniformly within ε/2 on `K` of some ReLU MLP.
 
     3. Triangle inequality: the ReLU MLP is within ε of `f` on `K`.
@@ -5657,11 +5941,12 @@ theorem coordSubalgebra_dense_on_compact (n : ℕ) (hn : 1 ≤ n)
     Cybenko 1989 / Hornik 1991 / Leshno-Lin-Pinkus 1993 chain as a single
     obligation. This theorem reduces it to (a) Stone-Weierstrass density
     for the *specific* coordinate-projection subalgebra (genuinely proved
-    above) plus (b) a smaller axiom about ReLU approximation of
-    *polynomial* targets. The smaller axiom is constructively retirable
-    via Yarotsky's 2017 triangular-wave squaring, an explicit
-    polynomial-time algorithm rather than the existential Hahn-Banach
-    argument. -/
+    above) plus (b) ReLU approximation of *polynomial* targets
+    (`coordPolynomialFunction_uniform_relu_approximable`, an axiom from s345,
+    a theorem since s346). Since session 919 (b) rests on no axiom either —
+    its scalar step `multivariate_continuous_to_shallow_relu_uat_axiom` is
+    proved — so this theorem's closure is `propext`, `Classical.choice`
+    and `Quot.sound`. -/
 theorem multivariate_UAT_relu_mlp_certified
     (n k : ℕ) (hn : 2 ≤ n)
     (f : (Fin n → ℝ) → (Fin k → ℝ)) (hf : Continuous f)
@@ -5676,8 +5961,8 @@ theorem multivariate_UAT_relu_mlp_certified
     exact (continuous_apply i).comp hf
   -- Step 1: Stone-Weierstrass density for each output coordinate.
   -- For each i, find gᵢ ∈ coordSubalgebra within ε/4 of f(·) i on K.
-  -- (Use ε/4 so that the polynomial-side Mathlib-debt axiom can also
-  --  use ε/4 and the triangle inequality gives total ≤ ε.)
+  -- (Use ε/4 so that the polynomial-side step can also use ε/4 and the
+  --  triangle inequality gives total ≤ ε.)
   have hε4 : 0 < ε / 4 := by linarith
   -- Build the family of polynomial approximants gᵢ.
   have h_g_exist : ∀ i : Fin k, ∃ g ∈ coordSubalgebra n,
@@ -5694,7 +5979,7 @@ theorem multivariate_UAT_relu_mlp_certified
   have hg_close : ∀ i, ∀ x ∈ K, |(g i : (Fin n → ℝ) → ℝ) x - f x i| < ε / 4 := by
     intro i x hx
     exact (h_g_exist i).choose_spec.2 x hx
-  -- Step 2: the residual Mathlib-debt axiom — ReLU approximation of polynomials.
+  -- Step 2: ReLU approximation of polynomials (a theorem; axiom-free since s919).
   obtain ⟨m, W₁, b₁, W₂, b₂, h_relu_close⟩ :=
     coordPolynomialFunction_uniform_relu_approximable n k g hg_mem K hK (ε / 4) hε4
   -- Step 3: triangle inequality. The ReLU MLP is within ε/2 of f on K
@@ -5720,7 +6005,8 @@ theorem multivariate_UAT_relu_mlp_certified
     abs_sub_le _ _ _
   linarith
 
-/-- **UNCONDITIONAL Universal Approximation Theorem (certified form) — OPEN.**
+/-- **UNCONDITIONAL Universal Approximation Theorem (certified form) — PROVED;
+    axiom-free since session 919.**
 
     For any continuous function on a compact domain and any ε > 0, there
     actually exists a single-hidden-layer ReLU network whose certified
@@ -5729,7 +6015,11 @@ theorem multivariate_UAT_relu_mlp_certified
     is provided as input.
 
     Companion to the conditional-form `universal_approximation_certified`
-    above (session 247). -/
+    above (session 247). Every case is proved; the general case `n ≥ 2`
+    goes through `multivariate_UAT_relu_mlp_certified`, whose last axiom
+    dependency (`multivariate_continuous_to_shallow_relu_uat_axiom`) became
+    a theorem in session 919, so the closure is `propext`,
+    `Classical.choice` and `Quot.sound`. -/
 theorem universal_approximation_certified_unconditional
     (n k : ℕ)
     (f : (Fin n → ℝ) → (Fin k → ℝ))
@@ -5739,7 +6029,8 @@ theorem universal_approximation_certified_unconditional
     ∃ (approx : CertifiedNeuralApprox n k f K), approx.ε ≤ ε := by
   -- Case split on degenerate structures that are handled by vacuous/constant MLPs.
   -- Three degenerate cases have honest proofs; the general case
-  -- (n ≥ 1, k ≥ 1, K nonempty) invokes the multivariate Cybenko UAT via `sorry`.
+  -- (n ≥ 1, k ≥ 1, K nonempty) goes through the scalar UAT (n = 1) or the
+  -- multivariate UAT (n ≥ 2), both theorems.
   by_cases hK_empty : K = ∅
   · -- Case 1: K = ∅. The `approx_bound` is vacuous (nothing in K to check).
     refine ⟨{
@@ -5803,7 +6094,8 @@ theorem universal_approximation_certified_unconditional
           exact UAT_certified_unconditional_n1 k f _hf K _hK ε hε hK_ne
         · -- Case 5 (general): n ≥ 2, k ≥ 1, K nonempty.
           --
-          -- POSTMORTEM (session 250):
+          -- POSTMORTEM (session 250) — kept as the record; superseded. Since
+          -- session 919 this case rests on no axiom (see the NOTE below).
           --
           -- What was tried (structurally distinct strategies):
           --
@@ -5873,13 +6165,15 @@ theorem universal_approximation_certified_unconditional
   --   Mathlib-debt axiom `multivariate_UAT_relu_mlp_certified`
   --   (Cybenko 1989 Thm 2 / Leshno-Lin-Pinkus 1993). The axiom's
   --   retirement path is documented in its docstring.
+  --   Since session 345 that is a theorem; its last axiom dependency,
+  --   `multivariate_continuous_to_shallow_relu_uat_axiom`, was proved in
+  --   session 919, so this theorem is pure kernel.
 where
   /-- The general multivariate Universal Approximation Theorem for `n ≥ 2`
       (Cybenko 1989 / Hornik 1991 / Leshno-Lin-Pinkus 1993):
-      unconditional, honest, with explicit inputs.
-      Deferred as a single named obligation to make the missing
-      Mathlib-debt visible. See POSTMORTEM in
-      `universal_approximation_certified_unconditional` above. -/
+      unconditional, honest, with explicit inputs. Split out in session 250
+      as a single named obligation; proved through
+      `multivariate_UAT_relu_mlp_certified`, axiom-free since session 919. -/
   universal_approximation_certified_unconditional_general
       (n k : ℕ) (f : (Fin n → ℝ) → (Fin k → ℝ))
       (_hf : Continuous f) (K : Set (Fin n → ℝ)) (_hK : IsCompact K)
@@ -5909,11 +6203,11 @@ where
         simp
         linarith
     · -- Subcase 5b (session 250 iter 3): K has ≥ 2 distinct points
-      --   (K is Nontrivial). Invoke the principled Mathlib-debt axiom
-      --   `multivariate_UAT_relu_mlp_certified` (declared above). The
-      --   axiom encapsulates Cybenko 1989 Thm 2 / Leshno-Lin-Pinkus 1993
-      --   (~1500-3000 lines of Lean). Every weaker case (K = ∅, k = 0,
-      --   n = 0, n = 1, K singleton) is proved honestly above/below.
+      --   (K is Nontrivial). Invoke `multivariate_UAT_relu_mlp_certified`
+      --   (proved above; Cybenko 1989 Thm 2 / Leshno-Lin-Pinkus 1993; an
+      --   axiom in s250, a theorem since s345, axiom-free since s919).
+      --   Every weaker case (K = ∅, k = 0, n = 0, n = 1, K singleton) is
+      --   proved honestly above/below.
       have hn_ge2 : 2 ≤ n := by
         -- _hn : ¬ n = 0 and _hn1 : ¬ n = 1, so n ≥ 2.
         omega
@@ -5926,9 +6220,9 @@ where
     --   5.3 n = 0: `Fin 0 → ℝ` is a singleton (Case 3, honest)
     --   5.4 n = 1: scalar UAT (session 249) stacked k times (Case 4, honest)
     --   5.5 K is a singleton `{x₀}`: constant MLP (Subcase 5a, honest)
-    --   5.6 n ≥ 2, K Nontrivial: Mathlib-debt axiom
-    --       `multivariate_UAT_relu_mlp_certified` (Subcase 5b, session 250
-    --       iter 3). Principled axiom; see docstring for retirement path.
+    --   5.6 n ≥ 2, K Nontrivial: `multivariate_UAT_relu_mlp_certified`
+    --       (Subcase 5b, session 250 iter 3; an axiom then, a theorem since
+    --       s345, axiom-free since s919).
 
 /-! ### Neural gap detection -/
 
@@ -6168,7 +6462,7 @@ theorem neural_output_computable_on_rationals
 #print axioms relu_squaring_of_yarotsky_k3
 #print axioms relu_squaring_of_yarotsky_deep
 
--- Phase D type checks — Stream C iter 7 (session 347)
+-- Phase D type checks — Stream C iter 7 (session 346)
 -- The polarisation identity + the deep-MLP composite for x · y.
 -- All sorry-free, depending only on foundational axioms.
 #check @multiply_via_squaring
@@ -6184,7 +6478,7 @@ theorem neural_output_computable_on_rationals
 #print axioms multiplyViaYarotskyDeep_eq_polarisation
 #print axioms relu_multiplication_of_yarotsky
 
--- Phase E type checks — Stream C iter 8 (session 347)
+-- Phase E type checks — Stream C iter 8 (session 346)
 -- The full polynomial-reduction theorem composing Phases A-D.
 -- All sorry-free, depending only on foundational axioms.
 #check @exists_yarotsky_precision
@@ -6198,7 +6492,7 @@ theorem neural_output_computable_on_rationals
 #print axioms polyEvalBound_pointwise
 #print axioms polynomial_uniform_relu_approximable_via_yarotsky
 
--- Phase F type checks — Stream C iter 9 (session 348)
+-- Phase F type checks — Stream C iter 9 (session 346)
 -- Two genuine partial retirements of the residual axiom:
 --   1. Value-level reformulation (any subalgebra element is approximable
 --      by a value-level function via Phase A + Phase E).
@@ -6210,7 +6504,7 @@ theorem neural_output_computable_on_rationals
 #print axioms coordPolynomialFunction_value_level_approximable
 #print axioms coordPolynomialFunction_uniform_relu_approximable_n1
 
--- Stream C iter 10 (session 348) — Phase F closing move:
+-- Stream C iter 10 (session 346) — Phase F closing move:
 -- The residual axiom `coordPolynomialFunction_uniform_relu_approximable`
 -- has been retired to a THEOREM. Both it and the upstream
 -- `multivariate_UAT_relu_mlp_certified` now depend on the SINGLE
@@ -6218,6 +6512,9 @@ theorem neural_output_computable_on_rationals
 -- `multivariate_continuous_to_shallow_relu_uat_axiom` (Cybenko 1989 /
 -- Hornik 1991 textbook statement). The polynomial-decomposition content
 -- (Phases A-E) is fully proved with no Hahn-Banach and no measure theory.
+-- Session 919: that sub-axiom is now a THEOREM under the same name (ridge
+-- cosines + Stone-Weierstrass + the scalar UAT), so all three print
+-- `[propext, Classical.choice, Quot.sound]`.
 #check @multivariate_continuous_to_shallow_relu_uat_axiom
 #print axioms multivariate_continuous_to_shallow_relu_uat_axiom
 #print axioms coordPolynomialFunction_uniform_relu_approximable
@@ -6260,27 +6557,36 @@ assert_no_sorry Yarotsky.yarotskyApprox_affine_on_subinterval
 assert_no_sorry uniformPLApprox_eq_yarotskyApprox_on_subinterval
 assert_no_sorry uniformPLApprox_eq_yarotskyApprox_on_unit_interval
 assert_no_sorry relu_squaring_of_yarotsky
--- Stream C iter 7 (session 347) — Phase D: multiplication via squaring
+-- Stream C iter 7 (session 346) — Phase D: multiplication via squaring
 assert_no_sorry multiply_via_squaring
 assert_no_sorry abs_add_le_two_mul_M
 assert_no_sorry abs_sub_le_two_mul_M
 assert_no_sorry multiplyViaYarotskyDeep_eq_polarisation
 assert_no_sorry relu_multiplication_of_yarotsky
--- Stream C iter 8 (session 347) — Phase E: full polynomial reduction
+-- Stream C iter 8 (session 346) — Phase E: full polynomial reduction
 assert_no_sorry exists_yarotsky_precision
 assert_no_sorry polyEvalBound_nonneg
 assert_no_sorry polyEvalBound_pointwise
 assert_no_sorry polynomial_uniform_relu_approximable_via_yarotsky
--- Stream C iter 9 (session 348) — Phase F: partial retirements of the
+-- Stream C iter 9 (session 346) — Phase F: partial retirements of the
 -- residual axiom (value-level reformulation + n=1 case via 1D scalar UAT).
 assert_no_sorry coordPolynomialFunction_value_level_approximable
 assert_no_sorry coordPolynomialFunction_uniform_relu_approximable_n1
--- Stream C iter 10 (session 348) — Phase F: residual axiom retired to a
+-- Stream C iter 10 (session 346) — Phase F: residual axiom retired to a
 -- THEOREM whose proof composes a new principled sub-axiom
 -- `multivariate_continuous_to_shallow_relu_uat_axiom` (Cybenko 1989 /
 -- Hornik 1991 textbook statement) with `mlpConcat*` stacking. The new
 -- sub-axiom is the architecture-lift content only; the polynomial-
 -- decomposition content of Phases A-E is fully proved.
 assert_no_sorry coordPolynomialFunction_uniform_relu_approximable
+-- Session 919 — that sub-axiom is a THEOREM (same name, same statement):
+-- ridge cosines + Stone-Weierstrass + the scalar UAT. It and the three
+-- declarations that consumed it rest on the kernel three only.
+assert_no_sorry multivariate_continuous_to_shallow_relu_uat_axiom
+assert_pure_kernel multivariate_continuous_to_shallow_relu_uat_axiom
+assert_pure_kernel ShallowRelu.approx_of_continuous
+assert_pure_kernel coordPolynomialFunction_uniform_relu_approximable
+assert_pure_kernel multivariate_UAT_relu_mlp_certified
+assert_pure_kernel universal_approximation_certified_unconditional
 end PhysProof
 -- ============================================================

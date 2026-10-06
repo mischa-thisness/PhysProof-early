@@ -1,0 +1,21 @@
+'PhysProof.S919LieGut.inclSU5_trivial' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.Spin10,
+ Quot.sound,
+ PhysProof.Spin10.instGroup]
+'PhysProof.S919LieGut.inclPS_trivial' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.Spin10,
+ Quot.sound,
+ PhysProof.Spin10.instGroup]
+'PhysProof.S919LieGut.original_bundle' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.Spin10,
+ PhysProof.inclPS_Spin10,
+ PhysProof.inclSU5_Spin10,
+ Quot.sound,
+ PhysProof.baez_huerta_commutative_axiom✝,
+ PhysProof.Spin10.instCompactSimpleLieGroup,
+ PhysProof.Spin10.instGroup,
+ PhysProof.Spin10.instTopologicalSpace]
+'PhysProof.S919LieGut.so3_model' depends on axioms: [propext, Classical.choice, Quot.sound]

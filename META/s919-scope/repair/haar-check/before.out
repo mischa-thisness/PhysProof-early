@@ -1,0 +1,50 @@
+'_private.PhysProof.Targets.MassGapFromLattice.0.PhysProof.transferMatrix_contraction_axiom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ transferMatrix_contraction_axiom]
+'PhysProof.transferMatrix_contraction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ transferMatrix_contraction_axiom]
+'PhysProof.transferMatrix_bounded' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ transferMatrix_contraction_axiom]
+'PhysProof.transferMatrix_eigenvalue_le_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ transferMatrix_contraction_axiom]
+'PhysProof.transferMatrix_eigenvalues_bddAbove' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ transferMatrix_contraction_axiom]
+'PhysProof.transferMatrix_largestEigenvalue_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ transferMatrix_contraction_axiom]
+'PhysProof.transferMatrix_secondEigenvalue_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ transferMatrix_contraction_axiom]
+'PhysProof.lattice_massGap_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ transferMatrix_contraction_axiom]
+'PhysProof.transferMatrix_memLp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.lattice_massGap_uniform_hbound_unsatisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.lattice_to_wightman_unconditional_strong' depends on axioms: [propext,
+ Classical.choice,
+ compact_simple_classification,
+ os_reconstruction_with_mass_gap_and_nontriviality_axiom,
+ Quot.sound]
+@transferMatrix_contraction_axiom : ∀ {G : Type u_1} [inst : TopologicalSpace G] [inst_1 : Group G]
+  [inst_2 : IsTopologicalGroup G] [inst_3 : CompactSpace G] [inst_4 : MeasurableSpace G] [inst_5 : BorelSpace G]
+  [inst_6 : CompactSimpleLieGroup G] [inst_7 : SecondCountableTopology G] {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
+  (htrace : Continuous trace),
+  (∀ (g : G), trace g ≤ ↑n) → 0 < β → ∀ (ψ : TimesliceHilbert G N), ‖transferMatrix β trace n htrace ψ‖ ≤ ‖ψ‖
+@transferMatrix_contraction : ∀ {G : Type u_1} [inst : TopologicalSpace G] [inst_1 : Group G]
+  [inst_2 : IsTopologicalGroup G] [inst_3 : CompactSpace G] [inst_4 : MeasurableSpace G] [inst_5 : BorelSpace G]
+  [inst_6 : CompactSimpleLieGroup G] [inst_7 : SecondCountableTopology G] {N : ℕ} (β : ℝ) (trace : G → ℝ) (n : ℕ)
+  (htrace : Continuous trace),
+  (∀ (g : G), trace g ≤ ↑n) → 0 < β → ∀ (ψ : TimesliceHilbert G N), ‖transferMatrix β trace n htrace ψ‖ ≤ ‖ψ‖
+before rc=0

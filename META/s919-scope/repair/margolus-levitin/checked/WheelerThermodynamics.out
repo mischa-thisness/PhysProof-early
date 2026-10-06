@@ -1,0 +1,13 @@
+wheeler_finite_energy_bounds_orthogonalization_time : ∀ (e : OrthogonalizingEvolution),
+  piHbarHalfJouleSeconds / e.meanEnergyJoules ≤ e.durationSeconds
+wheeler_orthogonalization_time_pos : ∀ (e : OrthogonalizingEvolution), 0 < piHbarHalfJouleSeconds / e.meanEnergyJoules
+'PhysProof.Wheeler.wheeler_finite_energy_bounds_orthogonalization_time' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,
+ PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom]
+'PhysProof.Wheeler.wheeler_orthogonalization_time_pos' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution]
+rc=0 elapsed=2s
