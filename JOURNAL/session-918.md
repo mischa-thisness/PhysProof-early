@@ -233,3 +233,21 @@ None. No sorry was added or closed. One axiom was retired
 (`nelson_analytic_vector_ess_self_adjoint_axiom`). `diagOp_isEssSelfAdjoint` and
 `numberOperator_isEssSelfAdjoint` lose their axiom dependency; the classifier
 re-derives their proof kind at close-out.
+
+## Publication receipt (appended after close-out, 2026-10-05)
+
+`make end` exited 0. Its commit `71ce327de` was pushed to origin (Forgejo) and SourceHut,
+and `git ls-remote` shows both at `71ce327de`. The first `make deploy` passed all four
+verification layers but exited 2 on one failed KV write for an unrelated page
+(`paper:…/SuperconductorTest.lean`). The retry exited 0: 235 papers synced, Layers 1–4
+green, 16 of 16 Puppeteer checks against production. Read back from production:
+- `/api/paper` serves the new text for AnalyticVector, ItFromBitBridge,
+  AlgorithmicProbability, KolmogorovComplexity and MathLibDebt, with 0 lines of the old
+  text (the Levin DOI, "is not proved").
+- `/learning-curve` carries the post-publication note (1).
+- `/riemann` carries the session-918 annotations (7).
+- `/yang-mills` carries the Post-V0.2 notes (5).
+- `/glossary` carries the corrected Nelson history (2).
+
+Heartbeat 687 was read back from `/api/heartbeats` and matches the local record on all
+12 fields. Kernel replay (`envcheck`) was not run this session.
