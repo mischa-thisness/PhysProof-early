@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus",
+  "session_id": "917",
+  "investigation_id": "two-seat-merge-2026-10-05",
+  "decision_id": "s917-ensure-daemons-worktree-cd",
+  "status": "open",
+  "text": "Should .claude/hooks/ensure-daemons.sh change to the parent of git rev-parse --git-common-dir instead of git rev-parse --show-toplevel, so that a session working in a worktree no longer stops the main checkout's metrics daemons and starts its own (as on 2026-10-05, 09:39-09:45 MDT); the observation needed is a hook run from a worktree that leaves the main checkout's daemons untouched.",
+  "evidence": [
+    {
+      "label": "Merge record",
+      "path": "META/s913-mac-merge/MERGE-RECORD.md"
+    }
+  ],
+  "id": "b351d347-b859-47cf-acee-e2c524f77788",
+  "recorded_at": "2026-10-06T02:10:09.387106Z"
+}

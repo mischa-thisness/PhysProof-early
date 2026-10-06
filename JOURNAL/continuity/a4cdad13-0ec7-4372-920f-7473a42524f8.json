@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus",
+  "session_id": "917",
+  "investigation_id": "two-seat-merge-2026-10-05",
+  "decision_id": "s917-s913-relabel-pass",
+  "status": "open",
+  "text": "Should living text be relabelled where the working label s913 means the Linux seat's work that became session 917 (git grep -o s913 counted 140 such mentions outside META/, JOURNAL/ and heartbeats.md at the merge and 199 at 8bbb4b673, six of them Mac-seat record ids with the Mac meaning), and if so with what rule; the observation needed is a reviewed relabel diff that leaves the Mac-seat ids and historical records unchanged.",
+  "evidence": [
+    {
+      "label": "Merge record",
+      "path": "META/s913-mac-merge/MERGE-RECORD.md"
+    }
+  ],
+  "id": "a4cdad13-0ec7-4372-920f-7473a42524f8",
+  "recorded_at": "2026-10-06T02:10:09.472425Z"
+}

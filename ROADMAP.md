@@ -113,6 +113,14 @@ briefing lists it under "Recorded decisions". When an item is done, add a
 followup record with `python3 scripts/session-record.py add` (status `answered` or
 `resolved`, with evidence), then delete its entry here.
 
+Each entry names its decision id in parentheses, as (`decision-id`). The
+dashboard's `/roadmap` page shows the current status of that record beside it.
+Items 6–19 come from the two-seat merge of 2026-10-05; their evidence is
+`META/s913-mac-merge/MERGE-RECORD.md` ("Open at the merge" and "After the merge
+commit").
+
+### From the session-917 close-out
+
 0. **Mac seat: pull before `make session`.** Pull `main` (at or after
    `9fa2c08f5`) first. Otherwise the allocator takes 917 again; with the pull it
    takes 918. (`session-917-allocation`, resolved.)
@@ -150,6 +158,106 @@ followup record with `python3 scripts/session-record.py add` (status `answered` 
    compression-progress reward, so that Schmidhuber's third thesis can be
    stated at all. First check whether any other in-tree consumer would use it.
    A design decision first; HARD if built.
+
+### Owner decisions from the two-seat merge
+
+6. **Six leaked test events on the live feed** (`s917-merge-test-events`). A
+   merge verification run pushed six test `note` events ("This is an actual test
+   observation"; sessions 913, 916 and 917) to `/api/events`. Six correction
+   follow-up records mark them; nothing was deleted. Delete them from the live
+   store, or keep them beside the corrections. A decision; small either way.
+7. **Emission targets** (`s917-emission-targets`). `OPERATIONS.md` and
+   `DIRECTIVES.md` state "15 manual activity + 3 thinking + 1 SVG per session",
+   and `scripts/emission-compliance.py` scores against `MIN_ACTIVITY_EVENTS = 15`.
+   `docs/SESSION-CONTINUITY.md` says "Frequency is not an event quota". Decide
+   which stands, then align the other side. A decision, then EASY.
+8. **Session numbers across two seats** (`s917-seat-session-numbering`).
+   `scripts/start-session.sh` allocates the highest `JOURNAL/session-N.md` plus
+   one, and nothing reserves a number across seats, so two seats that have not
+   pulled each other's journals take the same number. Choose a permanent way for the Linux and Mac
+   seats to coordinate. A design decision; build size depends on the choice.
+9. **Upward import edge** (`s917-regioncapacity-import-edge`). The Mac seat
+   registered the edge `Foundations.QuantumDarwinism.RegionCapacity` →
+   `Physics.Quantum.DirichletBox` in `.architecture-layers-baseline.json` as
+   explicit debt, and its note there asks for a human decision. Accept it, or
+   heal it by moving the resonator mathematics below `Foundations`. A decision;
+   the healing is not sized.
+10. **Three proposal expirations** (`s917-mac-proposal-expirations`). The Mac
+    seat expired `prop-2026-08-30-001`, `prop-2026-08-31-001` and
+    `prop-2026-09-01-001` in `.proposals.json` (2026-10-04T00:32:05Z), and the
+    merge kept them. Confirm them, or reopen any. A decision.
+
+### Lifecycle fixes found on the Linux seat
+
+11. **Close-out journal selectors** (`s917-end-session-journal-selectors`). Five
+    selectors in `scripts/end-session.sh` (lines 763, 969, 1012, 1195 and 1321,
+    re-run at 1342) take `ls -t JOURNAL/session-*.md | head -1`: the most
+    recently modified journal, not the one the content gate checked. Select by
+    session number. EASY.
+12. **Journal gate and quoted markers** (`s917-journal-gate-quoted-markers`).
+    `scripts/journal-quality.py` (line 383) rejects any journal whose text
+    contains its draft markers, including honest prose that quotes them.
+    Match the markers only where they act as markers. EASY.
+13. **Publishing a stale continuity report** (`s917-push-dashboard-continuity-rebuild`).
+    `scripts/push-dashboard.sh` sends the tracked `.session-continuity.json`
+    without rebuilding it. The live report (generated 2026-10-06T01:40Z) lacks
+    the two follow-ups recorded at 19:44–19:45 MDT, among them the
+    `session-917-allocation` resolution. Rebuild with
+    `scripts/build-session-continuity.py` before sending. EASY.
+14. **Daemon hook in a worktree** (`s917-ensure-daemons-worktree-cd`).
+    `.claude/hooks/ensure-daemons.sh` changes to `git rev-parse --show-toplevel`,
+    so a session working in a worktree stops the main checkout's metrics daemons
+    and starts its own (it happened on 2026-10-05, 09:39–09:45 MDT). Change to
+    the parent of `git rev-parse --git-common-dir` instead. EASY.
+
+### Content
+
+15. **Progress annotations** (`s917-progress-evidence-review`).
+    `data/progress-evidence.json` is the Mac seat's hand-reviewed file. Its label
+    "Session 914 · Stone correspondence" and two unpinned line numbers need a
+    reviewed edit; until then `/progress` shows those panels as stale. EASY,
+    but it needs review.
+16. **The working label `s913`** (`s917-s913-relabel-pass`). In living text
+    (everything outside `META/`, `JOURNAL/` and `heartbeats.md`), `s913` means
+    the Linux seat's work that became session 917, except in six Mac-seat record
+    ids that mean the Mac seat's own session 913. `git grep -o s913` counted 140
+    such mentions at the merge and counts 199 at `8bbb4b673`. A relabel pass is a
+    separate, reviewable change. MEDIUM.
+
+### Only on the MacBook (not reachable from Linux)
+
+17. **Mac-only work** (`s917-macbook-only-work`). The branch
+    `preserve-offdiag-299cd7a2` (at `299cd7a2a…`) and a dirty, deliberately
+    uncommitted `META/s912-unbounded-scope/PLAN.md` exist only on the MacBook.
+    Push or discard them from that machine. A decision for the Mac seat.
+
+### Housekeeping
+
+18. **Heartbeat 666 has no plain-language gloss** (`s917-heartbeat-666-gloss`).
+    The strict heartbeat lint failed on #666 at the merge and on both parents.
+    Since heartbeat 686 it falls outside the lint's default 20-entry window, so
+    `heartbeat-lint.py --strict` passes again; with `--recent 21` it still
+    fails. Add a gloss or record an exemption. EASY.
+19. **Merge leftovers** (`s917-merge-leftovers-cleanup`). Delete
+    `/home/mischa/projects/.physproof-merge-s913` (2.2 GB),
+    `/home/mischa/projects/.physproof-merge-s913-landing-backup` (27 MB) and
+    `.lake/build.pre-merge-20261005T101442` (1.6 GB) once the owner is satisfied
+    with the merge. Measured with `du -sh` on 2026-10-05. TRIVIAL, but
+    irreversible.
+
+### Carried forward from the Mac seat's session 915
+
+These two decisions were recorded in session 916 from the session-915 journal
+("What should happen next"); neither has a follow-up yet.
+
+20. **Census source fingerprints** (`census-source-fingerprints`). Record the
+    source fingerprint when an axiom census is generated, so historical
+    comparisons on `/progress` need fewer retrospective pairing reviews. Session
+    915 rated further historical comparisons MEDIUM without it.
+21. **Declaration index scopes** (`declaration-index-scopes`). The older
+    declaration index treats some `end` of a Lean section as the end of a
+    namespace, which shortens names the compiler records correctly. Repair it,
+    keeping compiler-resolved names and regression controls. Not sized.
 
 ---
 

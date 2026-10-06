@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus",
+  "session_id": "917",
+  "investigation_id": "two-seat-merge-2026-10-05",
+  "decision_id": "s917-end-session-journal-selectors",
+  "status": "open",
+  "text": "Should the five journal selectors in scripts/end-session.sh (lines 763, 969, 1012, 1195 and 1321, re-run at 1342), which take ls -t JOURNAL/session-*.md | head -1 and so pick the most recently modified journal rather than the one the content gate checked, select the journal by session number instead; the observation needed is a close-out in which a newer-modified older journal no longer changes which journal is audited.",
+  "evidence": [
+    {
+      "label": "Merge record",
+      "path": "META/s913-mac-merge/MERGE-RECORD.md"
+    },
+    {
+      "label": "The close-out script",
+      "path": "scripts/end-session.sh"
+    }
+  ],
+  "id": "7769cc45-afb9-466b-925b-5a65e01ccad4",
+  "recorded_at": "2026-10-06T02:10:09.260212Z"
+}

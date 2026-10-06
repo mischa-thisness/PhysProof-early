@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-06T01:38:19.520403Z",
-  "source_revision": "40b26516cab3518daea0899c8bfbf98f78a9eb67",
+  "generated_at": "2026-10-06T02:10:13.053028Z",
+  "source_revision": "8bbb4b67399768c42cbbd2dc25c9d70498a007be",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -1055,6 +1055,72 @@
       "matched_event_ids": [],
       "matched_record_ids": [],
       "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "subject": {
+        "kind": "decision",
+        "id": "session-917-allocation"
+      },
+      "status": "resolved",
+      "summary": "The Linux seat closed session 917. The journal and capsule are committed in 351245c01 (2026-10-05) and pushed to origin and sourcehut. After the Mac seat fetches and merges that commit, scripts/start-session.sh allocates 918 there, because JOURNAL/session-917.md now exists. A session started on the Mac seat from a tree without that commit would still be numbered 917, so pull first.",
+      "evidence": [
+        {
+          "label": "Session 917 journal (the allocator reads its existence)",
+          "path": "JOURNAL/session-917.md"
+        },
+        {
+          "label": "The allocator",
+          "path": "scripts/start-session.sh"
+        }
+      ],
+      "id": "576d5acc-638e-4059-ac21-0df9800449b1",
+      "recorded_at": "2026-10-06T01:44:56.814804Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/576d5acc-638e-4059-ac21-0df9800449b1.json",
+      "subject_key": "{\"id\":\"session-917-allocation\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "session-917-allocation-s917"
+      ],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "subject": {
+        "kind": "decision",
+        "id": "s917-stone-verify-findings"
+      },
+      "status": "revised",
+      "summary": "The first half of the question was settled by the close-out rather than by a choice: make end (351245c01) stages every untracked file under META/, so the 242 files of META/s913-stone-verify/ are now committed as evidence. Which of the fleet's live findings to repair (the phantom 'has' and 'was' axioms the modesty-drift scanner reads from string literals in AxiomCarriers.lean, the stale Stone-axiom prose in the riemann and yang-mills papers and the MathLibDebt and ItFromBitBridge module pages, the triplicated helper lemmas) is still open.",
+      "evidence": [
+        {
+          "label": "The committed verify fleet (one of its findings files)",
+          "path": "META/s913-stone-verify/counts/findings.md"
+        },
+        {
+          "label": "Session 917 journal (What didn't work)",
+          "path": "JOURNAL/session-917.md"
+        }
+      ],
+      "id": "763f6594-4c95-456d-a11e-528d12181c70",
+      "recorded_at": "2026-10-06T01:45:09.674808Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/763f6594-4c95-456d-a11e-528d12181c70.json",
+      "subject_key": "{\"id\":\"s917-stone-verify-findings\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "23039871-c6a8-4176-b6e2-062a9e677d63"
+      ],
+      "conflict": false
     }
   ],
   "decisions": [
@@ -1127,9 +1193,11 @@
       "recorded_at": "2026-10-05T15:33:15.650840Z",
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/session-917-allocation-s917.json",
-      "effective_status": "open",
+      "effective_status": "resolved",
       "conflict": false,
-      "followup_ids": []
+      "followup_ids": [
+        "576d5acc-638e-4059-ac21-0df9800449b1"
+      ]
     },
     {
       "schema_version": 1,
@@ -1247,9 +1315,11 @@
       "recorded_at": "2026-10-06T01:11:20.399960Z",
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/23039871-c6a8-4176-b6e2-062a9e677d63.json",
-      "effective_status": "open",
+      "effective_status": "revised",
       "conflict": false,
-      "followup_ids": []
+      "followup_ids": [
+        "763f6594-4c95-456d-a11e-528d12181c70"
+      ]
     },
     {
       "schema_version": 1,
@@ -1278,6 +1348,364 @@
       "recorded_at": "2026-10-06T01:25:55.974976Z",
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/2f924e28-6a7d-4c3f-bcbb-b770022cc112.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "decision_id": "s917-merge-test-events",
+      "status": "open",
+      "text": "Should the six test note events that a merge verification run wrote on 2026-10-04 at 18:03-18:04 MDT and a later emit flushed to the live feed (sessions 913, 916 and 917, each already marked by a correction follow-up record) be deleted from the live store or kept beside their corrections; the observation needed is the owner's choice, and afterwards a read of /api/events showing them gone or still present.",
+      "evidence": [
+        {
+          "label": "Merge record",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        }
+      ],
+      "id": "68a125f2-68e2-4284-bfe8-ed50383c4080",
+      "recorded_at": "2026-10-06T02:10:09.046531Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/68a125f2-68e2-4284-bfe8-ed50383c4080.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "decision_id": "s917-emission-targets",
+      "status": "open",
+      "text": "Does the per-session target of 15 manual activity + 3 thinking + 1 SVG events, stated in OPERATIONS.md and DIRECTIVES.md and scored by scripts/emission-compliance.py (MIN_ACTIVITY_EVENTS = 15), still stand against docs/SESSION-CONTINUITY.md's rule that frequency is not an event quota; the observation needed is the owner's ruling, after which one side is aligned with the other.",
+      "evidence": [
+        {
+          "label": "Merge record",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        },
+        {
+          "label": "Emission compliance scorer",
+          "path": "scripts/emission-compliance.py"
+        },
+        {
+          "label": "Connected session records contract",
+          "path": "docs/SESSION-CONTINUITY.md"
+        }
+      ],
+      "id": "17574456-4ed2-4e83-bcea-b6eb15115c9b",
+      "recorded_at": "2026-10-06T02:10:09.094940Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/17574456-4ed2-4e83-bcea-b6eb15115c9b.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "decision_id": "s917-seat-session-numbering",
+      "status": "open",
+      "text": "What permanent mechanism should let the Linux and Mac seats coordinate session numbers, given that scripts/start-session.sh allocates the highest JOURNAL/session-N.md plus one and nothing reserves a number across seats; the observation needed is the owner's choice of mechanism, then a test in which two seats starting from the same tree cannot both take the same number.",
+      "evidence": [
+        {
+          "label": "Merge record",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        },
+        {
+          "label": "The allocator",
+          "path": "scripts/start-session.sh"
+        }
+      ],
+      "id": "1cbcd1ed-ba89-401a-98d3-c8265151363d",
+      "recorded_at": "2026-10-06T02:10:09.137406Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/1cbcd1ed-ba89-401a-98d3-c8265151363d.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "decision_id": "s917-regioncapacity-import-edge",
+      "status": "open",
+      "text": "Should the upward import edge Foundations.QuantumDarwinism.RegionCapacity -> Physics.Quantum.DirichletBox, which the Mac seat registered as explicit debt in .architecture-layers-baseline.json with a note asking for a human decision, be accepted or healed by moving the resonator mathematics below Foundations; the observation needed is the owner's choice, and for healing a build in which the baseline no longer lists the edge.",
+      "evidence": [
+        {
+          "label": "Merge record",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        }
+      ],
+      "id": "ae266b8a-2865-4b2f-961d-b10a6cd7068a",
+      "recorded_at": "2026-10-06T02:10:09.180879Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/ae266b8a-2865-4b2f-961d-b10a6cd7068a.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "decision_id": "s917-mac-proposal-expirations",
+      "status": "open",
+      "text": "Does the owner confirm the Mac seat's expiration of proposals prop-2026-08-30-001, prop-2026-08-31-001 and prop-2026-09-01-001 (resolved_at 2026-10-04T00:32:05Z in .proposals.json, kept by the merge), or should any of them be reopened; the observation needed is the owner's answer per proposal.",
+      "evidence": [
+        {
+          "label": "Merge record",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        }
+      ],
+      "id": "fd993f80-8050-4051-b4e8-ae13f4c5839c",
+      "recorded_at": "2026-10-06T02:10:09.220174Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/fd993f80-8050-4051-b4e8-ae13f4c5839c.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "decision_id": "s917-end-session-journal-selectors",
+      "status": "open",
+      "text": "Should the five journal selectors in scripts/end-session.sh (lines 763, 969, 1012, 1195 and 1321, re-run at 1342), which take ls -t JOURNAL/session-*.md | head -1 and so pick the most recently modified journal rather than the one the content gate checked, select the journal by session number instead; the observation needed is a close-out in which a newer-modified older journal no longer changes which journal is audited.",
+      "evidence": [
+        {
+          "label": "Merge record",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        },
+        {
+          "label": "The close-out script",
+          "path": "scripts/end-session.sh"
+        }
+      ],
+      "id": "7769cc45-afb9-466b-925b-5a65e01ccad4",
+      "recorded_at": "2026-10-06T02:10:09.260212Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/7769cc45-afb9-466b-925b-5a65e01ccad4.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "decision_id": "s917-journal-gate-quoted-markers",
+      "status": "open",
+      "text": "Should the journal content gate in scripts/journal-quality.py (line 383), which rejects any journal containing its draft-marker strings, accept honest prose that only quotes those strings; the observation needed is a fixture journal that quotes the markers passing while a real unreviewed draft still fails.",
+      "evidence": [
+        {
+          "label": "Merge record",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        },
+        {
+          "label": "The journal content gate",
+          "path": "scripts/journal-quality.py"
+        }
+      ],
+      "id": "c98487e4-f4c0-437a-a390-9fde67746c9d",
+      "recorded_at": "2026-10-06T02:10:09.302327Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/c98487e4-f4c0-437a-a390-9fde67746c9d.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "decision_id": "s917-push-dashboard-continuity-rebuild",
+      "status": "open",
+      "text": "Should scripts/push-dashboard.sh rebuild .session-continuity.json with scripts/build-session-continuity.py before sending it, given that it now sends the tracked file as is and the live report (generated 2026-10-06T01:40Z) lacks the two follow-ups recorded at 19:44-19:45 MDT, including the session-917-allocation resolution; the observation needed is a sync after a new record whose live /api/session-continuity contains that record.",
+      "evidence": [
+        {
+          "label": "Merge record",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        },
+        {
+          "label": "The dashboard sync script",
+          "path": "scripts/push-dashboard.sh"
+        },
+        {
+          "label": "The continuity report builder",
+          "path": "scripts/build-session-continuity.py"
+        }
+      ],
+      "id": "b8ef4411-2d7d-440f-9bd9-61a688c0c5e9",
+      "recorded_at": "2026-10-06T02:10:09.342495Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/b8ef4411-2d7d-440f-9bd9-61a688c0c5e9.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "decision_id": "s917-ensure-daemons-worktree-cd",
+      "status": "open",
+      "text": "Should .claude/hooks/ensure-daemons.sh change to the parent of git rev-parse --git-common-dir instead of git rev-parse --show-toplevel, so that a session working in a worktree no longer stops the main checkout's metrics daemons and starts its own (as on 2026-10-05, 09:39-09:45 MDT); the observation needed is a hook run from a worktree that leaves the main checkout's daemons untouched.",
+      "evidence": [
+        {
+          "label": "Merge record",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        }
+      ],
+      "id": "b351d347-b859-47cf-acee-e2c524f77788",
+      "recorded_at": "2026-10-06T02:10:09.387106Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/b351d347-b859-47cf-acee-e2c524f77788.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "decision_id": "s917-progress-evidence-review",
+      "status": "open",
+      "text": "What reviewed edit should data/progress-evidence.json (the Mac seat's hand-reviewed file) get for its label Session 914 · Stone correspondence and its two unpinned line numbers, so that /progress stops showing those panels as stale; the observation needed is a reviewed diff and a regenerated .progress-observatory.json whose panels are no longer stale.",
+      "evidence": [
+        {
+          "label": "Merge record",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        },
+        {
+          "label": "Progress annotations",
+          "path": "data/progress-evidence.json"
+        }
+      ],
+      "id": "7a14831a-29f6-44a3-a867-3a51979ce6e7",
+      "recorded_at": "2026-10-06T02:10:09.431533Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/7a14831a-29f6-44a3-a867-3a51979ce6e7.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "decision_id": "s917-s913-relabel-pass",
+      "status": "open",
+      "text": "Should living text be relabelled where the working label s913 means the Linux seat's work that became session 917 (git grep -o s913 counted 140 such mentions outside META/, JOURNAL/ and heartbeats.md at the merge and 199 at 8bbb4b673, six of them Mac-seat record ids with the Mac meaning), and if so with what rule; the observation needed is a reviewed relabel diff that leaves the Mac-seat ids and historical records unchanged.",
+      "evidence": [
+        {
+          "label": "Merge record",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        }
+      ],
+      "id": "a4cdad13-0ec7-4372-920f-7473a42524f8",
+      "recorded_at": "2026-10-06T02:10:09.472425Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/a4cdad13-0ec7-4372-920f-7473a42524f8.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "decision_id": "s917-macbook-only-work",
+      "status": "open",
+      "text": "What should happen to the work that exists only on the MacBook, the branch preserve-offdiag-299cd7a2 (at 299cd7a2a) and the dirty, deliberately uncommitted META/s912-unbounded-scope/PLAN.md; the observation needed is the Mac seat pushing or discarding each, which cannot be checked from the Linux seat.",
+      "evidence": [
+        {
+          "label": "Merge record",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        }
+      ],
+      "id": "ed42adc8-0e70-455b-8dcb-97b85f096478",
+      "recorded_at": "2026-10-06T02:10:09.515022Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/ed42adc8-0e70-455b-8dcb-97b85f096478.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "decision_id": "s917-heartbeat-666-gloss",
+      "status": "open",
+      "text": "Should heartbeat 666, which lacks a plain-language gloss and made the strict heartbeat lint fail at the merge and on both parents, get a gloss or a recorded exemption, given that since heartbeat 686 it lies outside the lint's default 20-entry window (heartbeat-lint.py --strict passes, --strict --recent 21 fails); the observation needed is heartbeat-lint.py --strict --recent 21 exiting 0.",
+      "evidence": [
+        {
+          "label": "Merge record",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        },
+        {
+          "label": "The heartbeat lint",
+          "path": "scripts/heartbeat-lint.py"
+        }
+      ],
+      "id": "26a7c973-2488-4596-ba7a-2e437c8b27db",
+      "recorded_at": "2026-10-06T02:10:09.556785Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/26a7c973-2488-4596-ba7a-2e437c8b27db.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus",
+      "session_id": "917",
+      "investigation_id": "two-seat-merge-2026-10-05",
+      "decision_id": "s917-merge-leftovers-cleanup",
+      "status": "open",
+      "text": "Is the owner satisfied with the two-seat merge, so that its leftovers can be deleted: /home/mischa/projects/.physproof-merge-s913 (2.2 GB), /home/mischa/projects/.physproof-merge-s913-landing-backup (27 MB) and .lake/build.pre-merge-20261005T101442 (1.6 GB), measured with du -sh on 2026-10-05; the observation needed is the owner's go-ahead, then the three paths no longer existing.",
+      "evidence": [
+        {
+          "label": "Merge record",
+          "path": "META/s913-mac-merge/MERGE-RECORD.md"
+        }
+      ],
+      "id": "cb337363-26da-4c64-800c-516e57a498fe",
+      "recorded_at": "2026-10-06T02:10:09.597793Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/cb337363-26da-4c64-800c-516e57a498fe.json",
       "effective_status": "open",
       "conflict": false,
       "followup_ids": []
@@ -1650,6 +2078,76 @@
       "depth": 2,
       "event_id": "1b6e584a-f192-4b8e-b043-48aaf8b06366",
       "session_id": "917",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 554g / 21s / 74a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-06T01:39:56.109182+00:00",
+      "git_hash": "40b26516c",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "17fce062-247b-4414-8d6c-7e132d44dd65",
+      "session_id": "917",
+      "agent": "Claude Opus",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_a",
+      "message": "end: scan complete — 8 open, 649 done honest (+0), 663 raw, 7 ready",
+      "timestamp": "2026-10-06T01:40:00.675495+00:00",
+      "git_hash": "40b26516c",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "1aaa6cbd-61d5-48a6-9dd1-a1ddf9e91408",
+      "session_id": "917",
+      "agent": "Claude Opus",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_d",
+      "message": "end: pushed 351245c01 to Forgejo",
+      "timestamp": "2026-10-06T01:40:16.835924+00:00",
+      "git_hash": "351245c01",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "870da14b-fb03-48a5-b61e-ec27b97b09d1",
+      "session_id": "917",
+      "agent": "Claude Opus",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_end",
+      "target": "917",
+      "message": "Session 917 is one session number covering three bodies of work on the Linux seat.. 8 open, 649 done",
+      "timestamp": "2026-10-06T01:40:16.885966+00:00",
+      "git_hash": "351245c01",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "0136e506-6c16-46bb-9bd9-d927ed37c868",
+      "session_id": "917",
+      "agent": "Claude Opus",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "complete",
+      "message": "session 917 complete: +0 proofs, 649 done, 284s",
+      "timestamp": "2026-10-06T01:43:10.250455+00:00",
+      "git_hash": "351245c01",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "ac055cef-00af-4646-9e07-26aa1c57b202",
+      "session_id": "917",
+      "agent": "Claude Opus",
       "attribution": "explicit"
     }
   ],

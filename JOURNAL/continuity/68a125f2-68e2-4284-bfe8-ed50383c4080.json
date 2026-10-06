@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus",
+  "session_id": "917",
+  "investigation_id": "two-seat-merge-2026-10-05",
+  "decision_id": "s917-merge-test-events",
+  "status": "open",
+  "text": "Should the six test note events that a merge verification run wrote on 2026-10-04 at 18:03-18:04 MDT and a later emit flushed to the live feed (sessions 913, 916 and 917, each already marked by a correction follow-up record) be deleted from the live store or kept beside their corrections; the observation needed is the owner's choice, and afterwards a read of /api/events showing them gone or still present.",
+  "evidence": [
+    {
+      "label": "Merge record",
+      "path": "META/s913-mac-merge/MERGE-RECORD.md"
+    }
+  ],
+  "id": "68a125f2-68e2-4284-bfe8-ed50383c4080",
+  "recorded_at": "2026-10-06T02:10:09.046531Z"
+}

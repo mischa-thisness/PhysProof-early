@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus",
+  "session_id": "917",
+  "investigation_id": "two-seat-merge-2026-10-05",
+  "decision_id": "s917-heartbeat-666-gloss",
+  "status": "open",
+  "text": "Should heartbeat 666, which lacks a plain-language gloss and made the strict heartbeat lint fail at the merge and on both parents, get a gloss or a recorded exemption, given that since heartbeat 686 it lies outside the lint's default 20-entry window (heartbeat-lint.py --strict passes, --strict --recent 21 fails); the observation needed is heartbeat-lint.py --strict --recent 21 exiting 0.",
+  "evidence": [
+    {
+      "label": "Merge record",
+      "path": "META/s913-mac-merge/MERGE-RECORD.md"
+    },
+    {
+      "label": "The heartbeat lint",
+      "path": "scripts/heartbeat-lint.py"
+    }
+  ],
+  "id": "26a7c973-2488-4596-ba7a-2e437c8b27db",
+  "recorded_at": "2026-10-06T02:10:09.556785Z"
+}

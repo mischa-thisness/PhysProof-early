@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus",
+  "session_id": "917",
+  "investigation_id": "two-seat-merge-2026-10-05",
+  "decision_id": "s917-emission-targets",
+  "status": "open",
+  "text": "Does the per-session target of 15 manual activity + 3 thinking + 1 SVG events, stated in OPERATIONS.md and DIRECTIVES.md and scored by scripts/emission-compliance.py (MIN_ACTIVITY_EVENTS = 15), still stand against docs/SESSION-CONTINUITY.md's rule that frequency is not an event quota; the observation needed is the owner's ruling, after which one side is aligned with the other.",
+  "evidence": [
+    {
+      "label": "Merge record",
+      "path": "META/s913-mac-merge/MERGE-RECORD.md"
+    },
+    {
+      "label": "Emission compliance scorer",
+      "path": "scripts/emission-compliance.py"
+    },
+    {
+      "label": "Connected session records contract",
+      "path": "docs/SESSION-CONTINUITY.md"
+    }
+  ],
+  "id": "17574456-4ed2-4e83-bcea-b6eb15115c9b",
+  "recorded_at": "2026-10-06T02:10:09.094940Z"
+}

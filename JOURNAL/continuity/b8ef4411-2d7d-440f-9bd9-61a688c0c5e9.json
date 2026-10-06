@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus",
+  "session_id": "917",
+  "investigation_id": "two-seat-merge-2026-10-05",
+  "decision_id": "s917-push-dashboard-continuity-rebuild",
+  "status": "open",
+  "text": "Should scripts/push-dashboard.sh rebuild .session-continuity.json with scripts/build-session-continuity.py before sending it, given that it now sends the tracked file as is and the live report (generated 2026-10-06T01:40Z) lacks the two follow-ups recorded at 19:44-19:45 MDT, including the session-917-allocation resolution; the observation needed is a sync after a new record whose live /api/session-continuity contains that record.",
+  "evidence": [
+    {
+      "label": "Merge record",
+      "path": "META/s913-mac-merge/MERGE-RECORD.md"
+    },
+    {
+      "label": "The dashboard sync script",
+      "path": "scripts/push-dashboard.sh"
+    },
+    {
+      "label": "The continuity report builder",
+      "path": "scripts/build-session-continuity.py"
+    }
+  ],
+  "id": "b8ef4411-2d7d-440f-9bd9-61a688c0c5e9",
+  "recorded_at": "2026-10-06T02:10:09.342495Z"
+}

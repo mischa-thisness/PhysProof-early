@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus",
+  "session_id": "917",
+  "investigation_id": "two-seat-merge-2026-10-05",
+  "decision_id": "s917-journal-gate-quoted-markers",
+  "status": "open",
+  "text": "Should the journal content gate in scripts/journal-quality.py (line 383), which rejects any journal containing its draft-marker strings, accept honest prose that only quotes those strings; the observation needed is a fixture journal that quotes the markers passing while a real unreviewed draft still fails.",
+  "evidence": [
+    {
+      "label": "Merge record",
+      "path": "META/s913-mac-merge/MERGE-RECORD.md"
+    },
+    {
+      "label": "The journal content gate",
+      "path": "scripts/journal-quality.py"
+    }
+  ],
+  "id": "c98487e4-f4c0-437a-a390-9fde67746c9d",
+  "recorded_at": "2026-10-06T02:10:09.302327Z"
+}

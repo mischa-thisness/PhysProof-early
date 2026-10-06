@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus",
+  "session_id": "917",
+  "investigation_id": "two-seat-merge-2026-10-05",
+  "decision_id": "s917-seat-session-numbering",
+  "status": "open",
+  "text": "What permanent mechanism should let the Linux and Mac seats coordinate session numbers, given that scripts/start-session.sh allocates the highest JOURNAL/session-N.md plus one and nothing reserves a number across seats; the observation needed is the owner's choice of mechanism, then a test in which two seats starting from the same tree cannot both take the same number.",
+  "evidence": [
+    {
+      "label": "Merge record",
+      "path": "META/s913-mac-merge/MERGE-RECORD.md"
+    },
+    {
+      "label": "The allocator",
+      "path": "scripts/start-session.sh"
+    }
+  ],
+  "id": "1cbcd1ed-ba89-401a-98d3-c8265151363d",
+  "recorded_at": "2026-10-06T02:10:09.137406Z"
+}
