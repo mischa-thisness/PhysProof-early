@@ -1,0 +1,51 @@
+META/s918-scope/nelson-route/landing_rehearsal.lean:1545:29: warning: unused variable `hr_nn`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+META/s918-scope/nelson-route/landing_rehearsal.lean:4494:8: warning: This simp argument is unused:
+  Finset.sum_range_one
+
+Hint: Omit it from the simp argument list.
+  simp [̵F̵i̵n̵s̵e̵t̵.̵s̵u̵m̵_̵r̵a̵n̵g̵e̵_̵o̵n̵e̵,̵ ̵n̵o̵r̵m̵_̵s̵m̵u̵l̵,̵[̲n̲o̲r̲m̲_̲s̲m̲u̲l̲,̲ o.seq_zero, mul_pow]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s918-scope/nelson-route/landing_rehearsal.lean:5419:20: warning: This simp argument is unused:
+  Finset.sum_range_one
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵F̵i̵n̵s̵e̵t̵.̵s̵u̵m̵_̵r̵a̵n̵g̵e̵_̵o̵n̵e̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s918-scope/nelson-route/landing_rehearsal.lean:5538:0: warning: automatically included section variable(s) unused in theorem `PhysProof.UnboundedOperator.AnalyticOrbit.inner_x_tsum`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s918-scope/nelson-route/landing_rehearsal.lean:5692:0: warning: automatically included section variable(s) unused in theorem `PhysProof.UnboundedOperator.AnalyticOrbit.summable_inner_orbit_prod`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s918-scope/nelson-route/landing_rehearsal.lean:6130:0: warning: automatically included section variable(s) unused in theorem `PhysProof.UnboundedOperator.tsum_tsum_eq_tsum_sum_antidiagonal_vec`:
+  [InnerProductSpace ℂ H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [InnerProductSpace ℂ H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+META/s918-scope/nelson-route/landing_rehearsal.lean:6874:32: warning: This simp argument is unused:
+  Nat.succ_ne_zero
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵N̵a̵t̵.̵s̵u̵c̵c̵_̵n̵e̵_̵z̵e̵r̵o̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+META/s918-scope/nelson-route/landing_rehearsal.lean:7014:0: warning: automatically included section variable(s) unused in theorem `PhysProof.UnboundedOperator.norm_pow_apply_le`:
+  [CompleteSpace H]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [CompleteSpace H] in theorem ...
+
+Note: This linter can be disabled with `set_option linter.unusedSectionVars false`
+'PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

@@ -130,7 +130,15 @@ theory" claim is true and remains an asset.
   `stones_theorem_unconditional` is pure kernel.
 - Analytic vectors, Nelson's theorem (essential self-adjointness from a
   dense set of analytic vectors). This is the standard route to verify
-  Wightman's positivity-of-energy axiom. **Scaffold landed s423-426 in
+  Wightman's positivity-of-energy axiom. **Built, axiom-free (s918):**
+  `nelson_analytic_vector_ess_self_adjoint_axiom` is a theorem of the same
+  name and statement (`AnalyticVector.lean`, section `NelsonRoute`, about 430
+  lines). It uses the textbook deficiency route on the closure, not the
+  5-step plan below: each analytic vector is continued in fixed steps that
+  keep its radius, so a deficiency vector would grow geometrically while
+  staying bounded. Step (3) of that plan needed analytic vectors of radius
+  above `|t|` to be dense, which plain density does not give. **Scaffold
+  landed s423-426 in
   `PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean`** (~445 LOC,
   1 axiom `nelson_analytic_vector_ess_self_adjoint_axiom`, 1 structure
   `AnalyticOrbit`, 5 defs incl. `AnalyticVector` + `analyticVectorSet`
@@ -631,9 +639,9 @@ of the rest of the stack.
    at Borel grade (s913, `BorelGradeUnbounded.lean`) with both halves of
    the support equation, retiring `vanishes_off_spectrum`; the Borel-grade
    Stone port and group-from-generator uniqueness landed in the same
-   session, retiring `stones_theorem_bijection_nontrivial_axiom`.
-   Remaining in Layer 1: Nelson's theorem
-   (`nelson_analytic_vector_ess_self_adjoint_axiom`) and
+   session, retiring `stones_theorem_bijection_nontrivial_axiom`. Nelson's
+   theorem (`nelson_analytic_vector_ess_self_adjoint_axiom`) was proved in
+   s918 by the deficiency route on the closure. Remaining in Layer 1:
    `spectralPVM_exists_axiom`, whose all-sets existential is out of reach at
    any grade. Highest leverage; underpins everything else.
 2. **Layer 6 extensions** — Killing-Cartan factor + faithful
@@ -791,3 +799,8 @@ follow; this is the contract under which they will be written.
   support equation), the Borel-grade Stone port with group-from-generator
   uniqueness, and the retirement of `stones_theorem_bijection_nontrivial_axiom`
   are recorded in Layer 1 and build-queue item 1.
+- **v1.0.3** (2026-10-05, session 918) — factual update, no change to the
+  commitment, layers, or priority order. Layer 1's Nelson bullet and
+  build-queue item 1 record that `nelson_analytic_vector_ess_self_adjoint_axiom`
+  is a theorem (deficiency route on the closure); the bullet's s422 5-step plan
+  is kept as written, and the update says which of its steps were not needed.

@@ -1,0 +1,155 @@
+@nelson_analytic_vector_ess_self_adjoint_axiom : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (T : UnboundedOperator H),
+  T.IsSymmetric → T.HasDenseAnalyticVectors → T.IsEssSelfAdjoint
+@AnalyticOrbit : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → H → Type u_1
+@HasDenseAnalyticVectors : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → Prop
+@IsEssSelfAdjoint : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → Prop
+@IsSymmetric : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → Prop
+@AnalyticOrbit.summable_complex_smul : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T : UnboundedOperator H} {x : H} (o : T.AnalyticOrbit x) (t : ℂ),
+  ‖t‖ < o.radius → Summable fun n => (t ^ n / ↑n.factorial) • o.seq n
+@AnalyticOrbit.summable_at_smaller_radius : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {T : UnboundedOperator H} {x : H} (o : T.AnalyticOrbit x)
+  {r : ℝ}, 0 ≤ r → r ≤ o.radius → Summable fun n => ‖o.seq n‖ * r ^ n / ↑n.factorial
+@AnalyticOrbit.summable_shifted_at_half_radius : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {T : UnboundedOperator H} {x : H} (o : T.AnalyticOrbit x),
+  Summable fun n => ‖o.seq (n + 1)‖ * (o.radius / 2) ^ n / ↑n.factorial
+@AnalyticOrbit.shift : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] →
+      [inst_2 : CompleteSpace H] →
+        {T : UnboundedOperator H} → {x : H} → (o : T.AnalyticOrbit x) → T.AnalyticOrbit (o.seq 1)
+@AnalyticOrbit.hasDerivAt_expOrbit_general : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {T : UnboundedOperator H} {x : H} (o : T.AnalyticOrbit x)
+  (t : ℂ), ‖t‖ < o.radius / 2 → HasDerivAt o.expOrbit (o.shift.expOrbit t) t
+@AnalyticOrbit.hasDerivAt_kthExpOrbit : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T : UnboundedOperator H} {x : H} (o : T.AnalyticOrbit x) (k : ℕ) (t : ℂ),
+  ‖t‖ < o.radius / 2 ^ (k + 1) → HasDerivAt (o.kthExpOrbit k) (o.kthExpOrbit (k + 1) t) t
+@AnalyticOrbit.exists_kth_shift_strong : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T : UnboundedOperator H} {x : H} (o : T.AnalyticOrbit x) (k : ℕ),
+  ∃ y ok, o.kthExpOrbit k = ok.expOrbit ∧ ok.radius = o.radius / 2 ^ k ∧ ∀ (n : ℕ), ok.seq n = o.seq (n + k)
+@AnalyticOrbit.seq_eq_of_same_basepoint : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {T : UnboundedOperator H} {x : H}
+  (o₁ o₂ : T.AnalyticOrbit x), o₁.seq = o₂.seq
+@AnalyticOrbit.expOrbit_eq_of_same_basepoint : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {T : UnboundedOperator H} {x : H}
+  (o₁ o₂ : T.AnalyticOrbit x) (t : ℂ), o₁.expOrbit t = o₂.expOrbit t
+@AnalyticOrbit.norm_expOrbit_unitary : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T : UnboundedOperator H},
+  T.IsSymmetric → ∀ {x : H} (o : T.AnalyticOrbit x) (s : ℝ), |s| < o.radius → ‖o.expOrbit (Complex.I * ↑s)‖ = ‖x‖
+@AnalyticOrbit.inner_x_tsum : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [CompleteSpace H] {x : H} {g : ℕ → H}, Summable g → inner ℂ x (∑' (n : ℕ), g n) = ∑' (n : ℕ), inner ℂ x (g n)
+@AnalyticOrbit.inner_x_expOrbit_unitary : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {T : UnboundedOperator H} {x : H} (o : T.AnalyticOrbit x)
+  (s : ℝ),
+  |s| < o.radius →
+    inner ℂ x (o.expOrbit (Complex.I * ↑s)) = ∑' (n : ℕ), (Complex.I * ↑s) ^ n / ↑n.factorial * inner ℂ x (o.seq n)
+@AnalyticOrbit.continuousAt_unitary_orbit : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {T : UnboundedOperator H} {x : H} (o : T.AnalyticOrbit x)
+  (s₀ : ℝ), |s₀| < o.radius → ContinuousAt (fun s => o.expOrbit (Complex.I * ↑s)) s₀
+@closedOp_mem_graph_of_seq_tendsto : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T : UnboundedOperator H},
+  T.IsClosed →
+    ∀ {x : ℕ → ↥T.domain} {v w : H},
+      Filter.Tendsto (fun n => ↑(x n)) Filter.atTop (nhds v) →
+        Filter.Tendsto (fun n => T.toFun (x n)) Filter.atTop (nhds w) → (v, w) ∈ ↑T.graph
+@AnalyticOrbit.expOrbit_mem_graph_shift : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {T : UnboundedOperator H},
+  T.IsClosed →
+    ∀ {x : H} (o : T.AnalyticOrbit x) (t : ℂ),
+      ‖t‖ < o.radius → ‖t‖ < o.shift.radius → (o.expOrbit t, o.shift.expOrbit t) ∈ ↑T.graph
+@AnalyticOrbit.hasDerivAt_expOrbit_eq_T : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {T : UnboundedOperator H},
+  T.IsClosed →
+    ∀ {x : H} (o : T.AnalyticOrbit x) (t : ℂ),
+      ‖t‖ < o.radius / 2 → ∃ (hmem : o.expOrbit t ∈ T.domain), HasDerivAt o.expOrbit (T.toFun ⟨o.expOrbit t, hmem⟩) t
+@AnalyticOrbit.expOrbit_add_param : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T : UnboundedOperator H} {x : H} (o : T.AnalyticOrbit x) (s t : ℂ),
+  ‖s‖ + ‖t‖ < o.radius → o.expOrbit (s + t) = ∑' (k : ℕ), (s ^ k / ↑k.factorial) • o.kthExpOrbit k t
+@candidateU_global : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → ℂ → H →ₗ.[ℂ] H
+@exists_global_isometry_of_dense_uniform_analytic : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (T : UnboundedOperator H),
+  T.IsSymmetric →
+    ∀ (s : ℝ),
+      T.HasDenseUniformAnalyticVectorsAbove |s| →
+        ∃ Φ, ∀ (v : ↥(T.candidateU_global (Complex.I * ↑s)).domain), Φ ↑v = ↑(T.candidateU_global (Complex.I * ↑s)) v
+@HasDenseUniformAnalyticVectorsAbove : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → ℝ → Prop
+@hasDenseUniformAnalyticVectorsAbove_zero_of_hasDense : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {T : UnboundedOperator H},
+  T.HasDenseAnalyticVectors → T.HasDenseUniformAnalyticVectorsAbove 0
+@UnboundedOperator.closure : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → UnboundedOperator H
+@closure_graph : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T : UnboundedOperator H}, T.IsClosable → ↑T.closure.graph = _root_.closure ↑T.graph
+@closure_isClosed : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T : UnboundedOperator H}, T.IsClosable → T.closure.IsClosed
+@closure_isExtension : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T : UnboundedOperator H}, T.IsClosable → T.closure.IsExtensionOf T
+@closure_isMinimal : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T S : UnboundedOperator H}, S.IsClosed → S.IsExtensionOf T → S.IsExtensionOf T.closure
+@isEssSelfAdjoint_of_closure_isSelfAdjoint : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {T : UnboundedOperator H},
+  T.IsClosable → T.closure.IsSelfAdjoint → T.IsEssSelfAdjoint
+@isEssSelfAdjoint_iff_closure_isSelfAdjoint : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {T : UnboundedOperator H},
+  T.IsClosable → (T.IsEssSelfAdjoint ↔ T.closure.IsSelfAdjoint)
+@isSelfAdjoint_of_isSymmetric_of_adjointDomain_le : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {T : UnboundedOperator H},
+  T.IsSymmetric → ↑T.adjointDomain ⊆ ↑T.domain → T.IsSelfAdjoint
+@adjoint_isClosed : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (T : UnboundedOperator H) (hclosable : T.IsClosable), (T.adjoint hclosable).IsClosed
+@le_adjoint_adjoint : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T : UnboundedOperator H} (hT : T.IsClosable), ((T.adjoint hT).adjoint ⋯).IsExtensionOf T
+@shiftByScalar : {H : Type u_1} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → (T : UnboundedOperator H) → ℂ → ↥T.domain →ₗ[ℂ] H
+@IsSymmetric.norm_shiftByScalar_le : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T : UnboundedOperator H},
+  T.IsSymmetric → ∀ (z : ℂ) (x : ↥T.domain), |z.im| * ‖↑x‖ ≤ ‖(T.shiftByScalar z) x‖
+@IsSelfAdjoint.range_shiftByScalar_orthogonal_eq_zero : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {T : UnboundedOperator H},
+  T.IsSelfAdjoint → ∀ {z : ℂ}, z.im ≠ 0 → ∀ (y : H), (∀ (x : ↥T.domain), inner ℂ ((T.shiftByScalar z) x) y = 0) → y = 0
+@spectrum_real : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] {T : UnboundedOperator H}, T.IsSelfAdjoint → T.spectrum ⊆ {z | z.im = 0}
+@stones_theorem_reverse : ∀ {H : Type u_1} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (G : StronglyContUnitaryGroup H), G.generator.IsSelfAdjoint
+diagOp_isEssSelfAdjoint : ∀ (lam : ℕ → ℝ), (diagOp lam).IsEssSelfAdjoint
+numberOperator_isEssSelfAdjoint : numberOperator.IsEssSelfAdjoint
+'PhysProof.UnboundedOperator.AnalyticOrbit.norm_expOrbit_unitary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.UnboundedOperator.AnalyticOrbit.expOrbit_mem_graph_shift' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.UnboundedOperator.AnalyticOrbit.expOrbit_add_param' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.UnboundedOperator.exists_global_isometry_of_dense_uniform_analytic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.UnboundedOperator.isEssSelfAdjoint_of_closure_isSelfAdjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.UnboundedOperator.isSelfAdjoint_of_isSymmetric_of_adjointDomain_le' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.UnboundedOperator.spectrum_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stones_theorem_reverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.UnboundedOperator.diagOp_isEssSelfAdjoint' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ nelson_analytic_vector_ess_self_adjoint_axiom]
+exit=0

@@ -168,7 +168,11 @@ KNOWN_LEGACY = {
         "under the same name is flagged as known-legacy."),
     "nelson_analytic_vector_ess_self_adjoint_axiom": (
         "names the family via essential-self-adjointness plumbing; "
-        "orthogonal to the set-quantification defect itself"),
+        "orthogonal to the set-quantification defect itself. RETIRED "
+        "s918 (Linux seat): now a theorem of the same name "
+        "(AnalyticVector.lean, section NelsonRoute), no axiom remains; "
+        "kept dormant, as for stones_theorem_bijection_nontrivial_axiom, so "
+        "a re-introduction under the same name is flagged as known-legacy."),
 }
 
 # ── TRIAGED (session 739) ────────────────────────────────────────────────

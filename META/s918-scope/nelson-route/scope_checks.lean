@@ -1,0 +1,27 @@
+import PhysProof.Analysis.UnboundedOperator.AnalyticVector
+import PhysProof.Analysis.UnboundedOperator.Closure
+import PhysProof.Analysis.UnboundedOperator.Spectrum
+open PhysProof PhysProof.UnboundedOperator
+#check @UnboundedOperator.shiftByScalar
+#check @UnboundedOperator.closure
+#check @AnalyticOrbit.norm_expOrbit_unitary
+#check @AnalyticOrbit.expOrbit_mem_graph_shift
+#check @AnalyticOrbit.inner_x_tsum
+#check @AnalyticOrbit.summable_complex_smul
+#check @isEssSelfAdjoint_of_closure_isSelfAdjoint
+#check @IsSymmetric.norm_shiftByScalar_le
+#check @summable_choose_mul_geometric_of_norm_lt_one
+#check @NormedSpace.expSeries_div_hasSum_exp
+#check @NormedSpace.exp_eq_tsum_div
+#check @Complex.exp_eq_exp_ℂ
+#check @Nat.choose_le_two_pow
+#check @Nat.add_choose_mul_factorial_mul_factorial
+#check @pow_unbounded_of_one_lt
+#check @Dense.eq_zero_of_inner_left
+#check @Dense.eq_of_inner_left
+#check @is_const_of_deriv_eq_zero
+#check @HasDerivAt.cexp
+#check @LinearPMap.closure
+#check @Summable.le_tsum
+#check @Complex.norm_exp
+#check @Real.add_one_le_exp

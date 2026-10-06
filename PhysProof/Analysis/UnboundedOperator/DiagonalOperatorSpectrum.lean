@@ -388,8 +388,9 @@ since s808. `D̄ = D_max` (`closure_diagOp_eq_diagOpMax`) and `D_max` is
 self-adjoint without Nelson (`diagOpMax_isSelfAdjoint`). This is the
 self-adjoint operator the full spectrum `σ(D̄) = closure {λₖ}` lives on.
 
-The earlier route via `diagOp_isEssSelfAdjoint` remains available and remains
-Nelson-carrying; it is simply not what proves this. -/
+The earlier route via `diagOp_isEssSelfAdjoint` remains available; it carried
+the Nelson axiom until s918, when Nelson's theorem was proved, and is pure
+kernel now. It is simply not what proves this. -/
 theorem diagOp_closure_isSelfAdjoint (lam : ℕ → ℝ) :
     (UnboundedOperator.closure (diagOp lam)).IsSelfAdjoint := by
   rw [closure_diagOp_eq_diagOpMax]

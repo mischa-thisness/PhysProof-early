@@ -690,46 +690,63 @@ def mathlibDebtItems : List String :=
     -- in `Foundations/ComputableAnalysis/FiniteDimSpectral.lean` now
     -- references the proved theorem directly (commit ba8181d59). Charter
     -- Layer 1 entry retired in 21 commits across 7 spawn-loop iterations.
-    "nelson_analytic_vector_ess_self_adjoint_axiom",
-      -- Session 422 addition. Nelson 1959 / Reed-Simon Vol II Thm X.39.
-      -- Every symmetric unbounded operator T on a Hilbert space with a
-      -- dense set of analytic vectors is essentially self-adjoint. The
-      -- "analytic vector" data is carried by the abstract orbit-data
-      -- structure `AnalyticOrbit T x` (sequence + radius + summability),
-      -- avoiding recursive iterated-domain bookkeeping in the type.
-      -- Reference: Reed & Simon Vol II Thm X.39; Nelson, *Analytic vectors*,
-      -- Annals of Math 70 (1959), 572-615 (doi:10.2307/1970331).
-      -- Mathlib gap: no notion of analytic vector for an unbounded
-      -- operator; LinearPMap does not carry iterated-domain machinery.
-      -- Charter (s397, in-house) retirement plan:
-      --   * PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean
-      --     (EXTEND, +~360 LOC, charter Layer 1): the file already carries
-      --     the structural shape (s422 AnalyticOrbit + AnalyticVector +
-      --     HasDenseAnalyticVectors carriers + axiom statement). The
-      --     retirement is a four-step proof per Reed-Simon X.39:
-      --     (1) ~80 LOC: power-series convergence on the orbit gives
-      --     absolute convergence of `∑ (it)^n / n! · seq n` for `|t| <
-      --     radius`.
-      --     (2) ~120 LOC: the partial-sum candidate one-parameter family
-      --     `t ↦ U(t) x` is `C^∞` with derivative `i T U(t) x` on the
-      --     analytic-vector core.
-      --     (3) ~60 LOC: dense-analytic-vector hypothesis bounds `U(t)`
-      --     on a dense subspace by `e^{|t| · ‖seq‖ᵣ}`, hence extends
-      --     boundedly to `H`.
-      --     (4) ~80 LOC: the extended `U(t)` is a strongly continuous
-      --     one-parameter unitary group, and Stone's theorem (already in
-      --     PhysProof, Analysis/UnboundedOperator/StoneTheorem.lean)
-      --     identifies its self-adjoint generator as the closure of T.
-      --     (5) ~20 LOC: a finite-dim test instance verifying the
-      --     trivial regime.
-      --   Depends on: Stone's theorem (existing in PhysProof L1), basic
-      --   power-series convergence (Mathlib).
-      --   Consumed by future Layer 9 (Wightman positivity-of-energy
-      --   axiom verification) and Layer 11 (OS reconstruction Hamiltonian
-      --   self-adjointness). Mirrors the s421 `relu_discriminatory_axiom`
-      --   pattern in `Foundations/ComputableAnalysis/CybenkoLemma1.lean`
-      --   (named axiom + retirement plan + sanity checks; future-session
-      --   discharge to a theorem).
+    -- RETIRED s918: `nelson_analytic_vector_ess_self_adjoint_axiom` (session 422) —
+    -- Nelson 1959 / Reed-Simon Vol II Thm X.39, every symmetric operator with a dense
+    -- set of analytic vectors is essentially self-adjoint — is a THEOREM since s918,
+    -- same name and same statement, in
+    -- PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean (section NelsonRoute,
+    -- which adds imports of Closure.lean and Spectrum.lean; no cycle). The s422
+    -- plan below routed through a global candidate unitary group plus Stone, and its
+    -- step (3) needed density of analytic vectors of radius above |t|, which plain
+    -- density does not give (the file's s580 note). The landed route is the textbook
+    -- deficiency argument on the closure: symmetric => closable, closure symmetric;
+    -- each analytic vector is continued in fixed steps |s| < r/4 that keep the radius
+    -- (the uniform k-fold shift `nshift`, radius r/2 for every k) and the norm
+    -- (`norm_expOrbit_unitary`); a deficiency vector would grow by |e^{izs}| > 1 per
+    -- step while staying bounded, so ker(T* -+ i) = 0; closed range plus the basic
+    -- criterion make the closure self-adjoint. Pure kernel; pinned in PhysProof.lean
+    -- (assert_axiom_retired / assert_no_sorry / assert_pure_kernel). The s422 entry,
+    -- kept verbatim as the record:
+    -- | "nelson_analytic_vector_ess_self_adjoint_axiom",
+    -- | -- Session 422 addition. Nelson 1959 / Reed-Simon Vol II Thm X.39.
+    -- | -- Every symmetric unbounded operator T on a Hilbert space with a
+    -- | -- dense set of analytic vectors is essentially self-adjoint. The
+    -- | -- "analytic vector" data is carried by the abstract orbit-data
+    -- | -- structure `AnalyticOrbit T x` (sequence + radius + summability),
+    -- | -- avoiding recursive iterated-domain bookkeeping in the type.
+    -- | -- Reference: Reed & Simon Vol II Thm X.39; Nelson, *Analytic vectors*,
+    -- | -- Annals of Math 70 (1959), 572-615 (doi:10.2307/1970331).
+    -- | -- Mathlib gap: no notion of analytic vector for an unbounded
+    -- | -- operator; LinearPMap does not carry iterated-domain machinery.
+    -- | -- Charter (s397, in-house) retirement plan:
+    -- | --   * PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean
+    -- | --     (EXTEND, +~360 LOC, charter Layer 1): the file already carries
+    -- | --     the structural shape (s422 AnalyticOrbit + AnalyticVector +
+    -- | --     HasDenseAnalyticVectors carriers + axiom statement). The
+    -- | --     retirement is a four-step proof per Reed-Simon X.39:
+    -- | --     (1) ~80 LOC: power-series convergence on the orbit gives
+    -- | --     absolute convergence of `∑ (it)^n / n! · seq n` for `|t| <
+    -- | --     radius`.
+    -- | --     (2) ~120 LOC: the partial-sum candidate one-parameter family
+    -- | --     `t ↦ U(t) x` is `C^∞` with derivative `i T U(t) x` on the
+    -- | --     analytic-vector core.
+    -- | --     (3) ~60 LOC: dense-analytic-vector hypothesis bounds `U(t)`
+    -- | --     on a dense subspace by `e^{|t| · ‖seq‖ᵣ}`, hence extends
+    -- | --     boundedly to `H`.
+    -- | --     (4) ~80 LOC: the extended `U(t)` is a strongly continuous
+    -- | --     one-parameter unitary group, and Stone's theorem (already in
+    -- | --     PhysProof, Analysis/UnboundedOperator/StoneTheorem.lean)
+    -- | --     identifies its self-adjoint generator as the closure of T.
+    -- | --     (5) ~20 LOC: a finite-dim test instance verifying the
+    -- | --     trivial regime.
+    -- | --   Depends on: Stone's theorem (existing in PhysProof L1), basic
+    -- | --   power-series convergence (Mathlib).
+    -- | --   Consumed by future Layer 9 (Wightman positivity-of-energy
+    -- | --   axiom verification) and Layer 11 (OS reconstruction Hamiltonian
+    -- | --   self-adjointness). Mirrors the s421 `relu_discriminatory_axiom`
+    -- | --   pattern in `Foundations/ComputableAnalysis/CybenkoLemma1.lean`
+    -- | --   (named axiom + retirement plan + sanity checks; future-session
+    -- | --   discharge to a theorem).
     -- Session 647 audit additions (the audit-execution session labelled
     -- itself s647 mid-session and closed as JOURNAL/session-648.md, commit
     -- df4022966; the counter 647 was taken by a sibling session): three

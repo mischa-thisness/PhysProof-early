@@ -757,16 +757,23 @@ assert_axiom_carriers_confined
 -- statements about the finite-support CORE, which is where an analytic-vector
 -- theorem genuinely belongs; nothing else in the project carries it.
 --
--- This gate is two-sided: it fails if a fourth carrier appears, and it fails if
--- the pattern stops matching any axiom (so retiring Nelson breaks the build here
--- rather than leaving a vacuous line). The point is that the collapse cannot
--- silently reverse — a future proof that routes self-adjointness back through
--- essential self-adjointness will be caught here, not in a docstring.
-assert_axiom_carriers_confined_matching
-  "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom" to
-  PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom
-  PhysProof.UnboundedOperator.diagOp_isEssSelfAdjoint
-  PhysProof.UnboundedOperator.numberOperator_isEssSelfAdjoint
+-- This gate was two-sided: it failed if a fourth carrier appeared, and it failed
+-- if the pattern stopped matching any axiom (so retiring Nelson would break the
+-- build here rather than leave a vacuous line). The point was that the collapse
+-- could not silently reverse.
+--
+-- s918: Nelson's theorem is proved (AnalyticVector.lean, section `NelsonRoute`:
+-- the deficiency route on the closure, Reed–Simon II Thm X.39), so the axiom is
+-- gone and the confinement gate was removed in the same commit, as its comment
+-- above predicted. It is replaced by the s913 retirement pins: the name may not
+-- come back as an axiom, the theorem carries no sorry, and it and its two former
+-- carriers are pure kernel.
+assert_axiom_retired "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom"
+assert_no_sorry PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom
+assert_pure_kernel PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom
+assert_pure_kernel PhysProof.UnboundedOperator.NelsonRoute.nelson_from_route
+assert_pure_kernel PhysProof.UnboundedOperator.diagOp_isEssSelfAdjoint
+assert_pure_kernel PhysProof.UnboundedOperator.numberOperator_isEssSelfAdjoint
 
 -- ============================================================
 -- The Clay-road spine is clean of both REFUTED axioms (s836) — now by

@@ -1,0 +1,16 @@
+META/s918-scope/nelson-inventory/nelson_full.lean:68:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s918-scope/nelson-inventory/nelson_full.lean:285:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+META/s918-scope/nelson-inventory/nelson_full.lean:308:100: warning: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+'PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.UnboundedOperator.diagOp_isEssSelfAdjoint'' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint' : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (T : PhysProof.UnboundedOperator H),
+  T.IsSymmetric → T.HasDenseAnalyticVectors → T.IsEssSelfAdjoint

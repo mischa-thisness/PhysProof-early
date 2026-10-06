@@ -1,0 +1,7 @@
+'PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint'' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.UnboundedOperator.diagOp_isEssSelfAdjoint'' depends on axioms: [propext, Classical.choice, Quot.sound]
+@PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint' : ∀ {H : Type u_1} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] (T : PhysProof.UnboundedOperator H),
+  T.IsSymmetric → T.HasDenseAnalyticVectors → T.IsEssSelfAdjoint

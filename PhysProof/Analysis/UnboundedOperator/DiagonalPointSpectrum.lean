@@ -89,9 +89,10 @@ a self-adjoint `diagOpMax lam` via brute-force enumeration; (2) applied to the
 countable set of Riemann-zeta-zero ordinates, `zetaDiagonalOperator` has every
 ordinate as an eigenvalue. This is a *witness*, not a Hilbert–Polya operator —
 the converse direction (every eigenvalue is an ordinate, from a natural
-operator) is explicitly not claimed. Sorry-free, no new axioms; the
-self-adjointness statement inherits the registered Nelson axiom via the
-closure route.
+operator) is explicitly not claimed. Sorry-free, no new axioms. The
+self-adjointness statement is pure kernel: until s808 it inherited the Nelson
+axiom through the closure route, s808 removed that dependency (see Axiom
+dependencies above), and s918 proved Nelson's theorem itself.
 -/
 /- PLAIN
 Given any countable list of numbers, you can build a custom wind chime with one tube per entry so that every listed number rings; this file does exactly that for the heights of the Riemann zeta zeros. It is a made-to-order **witness**, and the file says so: the famous open dream (Hilbert-Polya) runs the other way — a naturally occurring instrument whose tones are precisely those heights and nothing extra — and that is explicitly not built here.
@@ -255,8 +256,9 @@ example : ∃ lam : ℕ → ℝ, (diagOpMax lam).IsSelfAdjoint ∧
 
 -- Axiom hygiene: the countability chain and the point-spectrum membership
 -- are standard-axioms-only (point-spectrum membership never invokes
--- self-adjointness); only the self-adjointness statement inherits the
--- registered Nelson Mathlib-debt axiom via the closure route.
+-- self-adjointness). The self-adjointness statement is standard-axioms-only
+-- too: before s808 it inherited the Nelson axiom through the closure route,
+-- and since s918 Nelson's theorem is itself a theorem (AnalyticVector.lean).
 #print axioms countable_im_riemannZetaZeros
 #print axioms zetaZero_im_mem_pointSpectrum
 #print axioms zetaDiagonalOperator_isSelfAdjoint

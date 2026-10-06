@@ -1,0 +1,140 @@
+/-! ### G8: closed range of `S - z` for closed symmetric `S` (extracted from
+`spectrum_real` Step 1, with `hsa.isClosed` replaced by `hSc`) -/
+
+theorem IsSymmetric.isClosed_range_shiftByScalar {S : UnboundedOperator H}
+    (hsym : S.IsSymmetric) (hSc : S.IsClosed) {z : ℂ} (hz : z.im ≠ 0) :
+    _root_.IsClosed (LinearMap.range (S.shiftByScalar z) : Set H) := by
+  have hest : ∀ x : S.domain, |z.im| * ‖(↑x : H)‖ ≤ ‖S.shiftByScalar z x‖ :=
+    hsym.norm_shiftByScalar_le z
+  have him_pos : (0 : ℝ) < |z.im| := abs_pos.mpr hz
+  refine IsSeqClosed.isClosed (fun u p hu hlim => ?_)
+  choose x hx using fun n => LinearMap.mem_range.mp (hu n)
+  have hcauchy : CauchySeq (fun n => (↑(x n) : H)) := by
+    rw [Metric.cauchySeq_iff']
+    intro ε hε
+    obtain ⟨N, hN⟩ := Metric.cauchySeq_iff'.mp hlim.cauchySeq
+      (|z.im| * ε) (mul_pos him_pos hε)
+    exact ⟨N, fun m hm => by
+      have hNm := hN m hm
+      rw [dist_eq_norm] at hNm ⊢
+      rw [norm_sub_rev] at hNm
+      have est := hest (x N - x m)
+      rw [map_sub, hx N, hx m, Submodule.coe_sub] at est
+      rw [norm_sub_rev (↑(x m) : H) (↑(x N) : H)]
+      nlinarith [lt_of_le_of_lt est hNm]⟩
+  obtain ⟨x₀, hx₀⟩ := cauchySeq_tendsto_of_complete hcauchy
+  have hTx_eq : ∀ n, S.toFun (x n) = u n + z • (↑(x n) : H) := fun n => by
+    have h := hx n
+    simp only [shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk] at h
+    exact sub_eq_iff_eq_add.mp h
+  have hTx_conv : Filter.Tendsto (fun n => S.toFun (x n))
+      Filter.atTop (nhds (p + z • x₀)) := by
+    simp_rw [hTx_eq]
+    exact hlim.add (hx₀.const_smul z)
+  have hgraph_mem : (x₀, p + z • x₀) ∈ (S.graph : Set (H × H)) := by
+    have hmem_closure : (x₀, p + z • x₀) ∈ _root_.closure (S.graph : Set (H × H)) :=
+      mem_closure_of_tendsto (hx₀.prodMk_nhds hTx_conv)
+        (by filter_upwards with n; exact ⟨x n, rfl⟩)
+    rwa [hSc.closure_eq] at hmem_closure
+  obtain ⟨w, hw⟩ := hgraph_mem
+  have hw1 : (↑w : H) = x₀ := congr_arg Prod.fst hw
+  have hw2 : S.toFun w = p + z • x₀ := congr_arg Prod.snd hw
+  exact LinearMap.mem_range.mpr ⟨w, by
+    simp only [shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk]
+    rw [hw2, hw1, add_sub_cancel_right]⟩
+
+/-- Orthogonality to `Ran(S - z)` is the eigen-relation `⟪y, S x⟫ = z ⟪y, x⟫`. -/
+lemma eigen_of_orth_range_shiftByScalar {S : UnboundedOperator H} {z : ℂ} {y : H}
+    (hy : ∀ x : S.domain, @inner ℂ H _ (S.shiftByScalar z x) y = 0) :
+    ∀ x : S.domain, @inner ℂ H _ y (S.toFun x) = z * @inner ℂ H _ y (↑x : H) := by
+  intro x
+  have h0 := hy x
+  simp only [shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk] at h0
+  rw [inner_sub_left, inner_smul_left, sub_eq_zero] at h0
+  have h1 := congr_arg (starRingEnd ℂ) h0
+  simp only [map_mul, starRingEnd_self_apply, inner_conj_symm] at h1
+  exact h1
+
+/-- Dense analytic vectors + closed symmetric => `S - z` is onto for `Im z ≠ 0`. -/
+theorem surjective_shiftByScalar_of_hasDense {S : UnboundedOperator H} (hSc : S.IsClosed)
+    (hsym : S.IsSymmetric) (hd : HasDenseAnalyticVectors S) {z : ℂ} (hz : z.im ≠ 0) :
+    Function.Surjective (S.shiftByScalar z) := by
+  set K := LinearMap.range (S.shiftByScalar z) with hK_def
+  have hK_closed : _root_.IsClosed (K : Set H) := hsym.isClosed_range_shiftByScalar hSc hz
+  have hK_orth : Kᗮ = ⊥ := by
+    rw [Submodule.eq_bot_iff]
+    intro y hy
+    refine eq_zero_of_eigen_of_hasDense hSc hsym hd hz (eigen_of_orth_range_shiftByScalar ?_)
+    intro v
+    exact (K.mem_orthogonal y).mp hy (S.shiftByScalar z v) (LinearMap.mem_range.mpr ⟨v, rfl⟩)
+  have hK_top : K = ⊤ := by
+    haveI : CompleteSpace K := hK_closed.completeSpace_coe
+    exact Submodule.orthogonal_eq_bot_iff.mp hK_orth
+  intro y
+  have hy_mem : y ∈ K := hK_top.symm ▸ Submodule.mem_top
+  exact LinearMap.mem_range.mp hy_mem
+
+/-! ### G9: symmetric + Ran(A ± i) = H => D(A*) ⊆ D(A) (extracted from
+`stones_theorem_reverse`, generalised from `G.generator` to any symmetric `A`) -/
+
+theorem adjointDomain_subset_of_surjective {A : UnboundedOperator H} (hsym : A.IsSymmetric)
+    (hplus_surj : Function.Surjective (A.shiftByScalar (-Complex.I)))
+    (hminus_surj : Function.Surjective (A.shiftByScalar Complex.I)) :
+    (A.adjointDomain : Set H) ⊆ (A.domain : Set H) := by
+  intro z hz
+  rw [SetLike.mem_coe] at hz ⊢
+  obtain ⟨z_star, hz_star⟩ := hz
+  obtain ⟨x₀, hx₀⟩ := hplus_surj (z_star + Complex.I • z)
+  set v := z - (↑x₀ : H) with hv_def
+  suffices hv_zero : v = 0 by
+    rw [hv_def, sub_eq_zero] at hv_zero
+    rw [hv_zero]
+    exact x₀.property
+  have hv_orth : ∀ w : A.domain, @inner ℂ H _ v (A.shiftByScalar Complex.I w) = 0 := by
+    intro w
+    have hshift : A.shiftByScalar Complex.I w = A.toFun w - Complex.I • (↑w : H) := rfl
+    rw [hshift, inner_sub_right]
+    have hv_inner_Aw : @inner ℂ H _ v (A.toFun w) =
+        @inner ℂ H _ z (A.toFun w) - @inner ℂ H _ (↑x₀ : H) (A.toFun w) := by
+      rw [hv_def, inner_sub_left]
+    have hz_Aw := hz_star w
+    have hx₀_Aw : @inner ℂ H _ (↑x₀ : H) (A.toFun w) =
+        @inner ℂ H _ (A.toFun x₀) (↑w : H) := (hsym x₀ w).symm
+    have hAx₀ : A.toFun x₀ = z_star + Complex.I • v := by
+      have hshift_eq : A.shiftByScalar (-Complex.I) x₀ = z_star + Complex.I • z := hx₀
+      simp only [UnboundedOperator.shiftByScalar, LinearMap.coe_mk, AddHom.coe_mk] at hshift_eq
+      have h1 : A.toFun x₀ = z_star + Complex.I • z - Complex.I • (↑x₀ : H) := by
+        have : A.toFun x₀ = (z_star + Complex.I • z) + (-Complex.I) • (↑x₀ : H) := by
+          rwa [sub_eq_iff_eq_add] at hshift_eq
+        rw [this]; simp only [neg_smul]; abel
+      rw [h1, hv_def]; simp only [smul_sub]; abel
+    rw [hv_inner_Aw, hz_Aw, hx₀_Aw, hAx₀]
+    rw [inner_add_left, inner_smul_left, inner_smul_right]
+    simp only [Complex.conj_I]
+    ring
+  have hv_orth_all : ∀ y : H, @inner ℂ H _ v y = 0 := by
+    intro y
+    obtain ⟨w, hw⟩ := hminus_surj y
+    rw [← hw, hv_orth w]
+  exact inner_self_eq_zero.mp (hv_orth_all v)
+
+/-! ### G10: assembly — the axiom's exact statement as a theorem -/
+
+theorem nelson_analytic_vector_ess_self_adjoint' (T : UnboundedOperator H)
+    (hsym : T.IsSymmetric) (hdense : HasDenseAnalyticVectors T) : T.IsEssSelfAdjoint := by
+  have hcl := hsym.isClosable
+  have hSc := closure_isClosed hcl
+  have hSsym := hsym.closure_isSymmetric
+  have hSd := hdense.of_extension (closure_isExtension hcl)
+  have hI : (Complex.I).im ≠ 0 := by simp
+  have hnI : (-Complex.I).im ≠ 0 := by simp
+  exact isEssSelfAdjoint_of_closure_isSelfAdjoint hcl
+    (isSelfAdjoint_of_isSymmetric_of_adjointDomain_le hSsym
+      (adjointDomain_subset_of_surjective hSsym
+        (surjective_shiftByScalar_of_hasDense hSc hSsym hSd hnI)
+        (surjective_shiftByScalar_of_hasDense hSc hSsym hSd hI)))
+
+/-- Consumer re-check: `diagOp` essential self-adjointness without the axiom. -/
+theorem diagOp_isEssSelfAdjoint' (lam : ℕ → ℝ) : (diagOp lam).IsEssSelfAdjoint :=
+  nelson_analytic_vector_ess_self_adjoint' (diagOp lam)
+    (diagOp_isSymmetric lam) (diagOp_hasDenseAnalyticVectors lam)

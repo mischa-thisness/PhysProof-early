@@ -298,6 +298,13 @@ assert_not_axiom_matching RiemannHypothesis.diagonalBKSpectralMeasure_represents
 --
 -- Keeping the inverted pin (rather than deleting the line) is the point: it
 -- fails again if anything re-introduces an axiom on this chain.
+--
+-- s918: Nelson's theorem is now a theorem of the same name (AnalyticVector.lean,
+-- section `NelsonRoute`), so no axiom matches this pattern anywhere and the pin
+-- below is vacuously true. It is kept because it costs nothing and fires again
+-- if an axiom under that name ever returns; `assert_axiom_retired` in
+-- PhysProof.lean states the absence directly, and `assert_pure_kernel` below
+-- carries the content.
 assert_not_axiom_matching RiemannHypothesis.diagonalBKSpectralMeasure_representsC uses
   "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom"
 assert_pure_kernel RiemannHypothesis.diagonalBKSpectralMeasure_representsC

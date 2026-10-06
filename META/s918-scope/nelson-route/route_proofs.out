@@ -1,0 +1,19 @@
+'PhysProof.UnboundedOperator.NelsonRoute.nelson_from_route' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.UnboundedOperator.NelsonRoute.isClosable_of_isSymmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.UnboundedOperator.NelsonRoute.closure_isSymmetric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.UnboundedOperator.NelsonRoute.summable_nshift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.UnboundedOperator.NelsonRoute.unitaryStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.UnboundedOperator.NelsonRoute.inner_eq_zero_of_eigen' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.UnboundedOperator.NelsonRoute.surjective_shiftByScalar_of_closed_symmetric' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.UnboundedOperator.NelsonRoute.isSelfAdjoint_of_isSymmetric_of_surjective' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+fun {H} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] =>
+  NelsonRoute.nelson_from_route : ∀ {H : Type} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [inst_2 : CompleteSpace H] (T : UnboundedOperator H), T.IsSymmetric → T.HasDenseAnalyticVectors → T.IsEssSelfAdjoint

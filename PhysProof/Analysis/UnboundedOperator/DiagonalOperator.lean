@@ -28,8 +28,8 @@ whose formal power series `∑ ‖Dⁿ x‖ Rⁿ / n!` converges at **every** ra
 
 This is the honest unbounded counterpart of the s581 bounded class: density is
 *proved* (not assumed), via `lp.hasSum_single` — **not** the spectral theorem.
-It does **not** retire `nelson_analytic_vector_ess_self_adjoint_axiom` (a general
-symmetric `T` still needs the heat-operator route `e^{-εT²}ψ`); it exhibits a
+It did **not** retire `nelson_analytic_vector_ess_self_adjoint_axiom` (s918 did,
+by a different route; see `AnalyticVector.lean`, section `NelsonRoute`); it exhibits a
 concrete unbounded operator where the Nelson density input is met by an
 elementary finite-support argument.
 
@@ -68,9 +68,9 @@ The first genuinely *unbounded* concrete `UnboundedOperator`: `(D x)ₖ = λₖ 
 on the dense finite-support core, with the number operator `N|n⟩ = n|n⟩` as
 headline instance. Every finite-support vector is an entire analytic vector, so
 the operator carries an unconditional global Stone isometry `e^{isD}` — proved
-axiom-free (s584). The file is sorry-free and declares no axiom; only the
-essential-self-adjointness theorems (s585) *use* the pre-existing Nelson
-analytic-vector axiom, a dependency the docstrings flag explicitly.
+axiom-free (s584). The file is sorry-free and declares no axiom. The
+essential-self-adjointness theorems (s585) used the Nelson analytic-vector axiom
+until s918; since Nelson's theorem was proved in s918 they are pure kernel.
 -/
 /- PLAIN
 Imagine an amplifier whose boost on channel n is the number n itself: higher channels get ever-bigger boosts, so no single volume cap describes the machine — it is **unbounded**. This file builds that amplifier rigorously by feeding it only signals that use finitely many channels (such signals can still approximate anything), shows each one passes through tamely enough to be run through an exponential power series, and from that constructs the smooth clock-like rotation — the time evolution — that the machine generates.
@@ -379,13 +379,11 @@ lemma diagOp_hasDenseAnalyticVectors (lam : ℕ → ℝ) :
     is symmetric (`diagOp_isSymmetric`) with a dense set of analytic vectors
     (`diagOp_hasDenseAnalyticVectors`), hence essentially self-adjoint.
 
-    HONESTY NOTE: this theorem **depends on**
-    `nelson_analytic_vector_ess_self_adjoint_axiom` — it *exercises* the axiom at
-    a concrete unbounded operator, it does **not** retire it (the general
-    symmetric-`T` case still needs the in-house heat-operator construction). The
-    Stone-isometry results above (`diagOp_exists_global_isometry`,
-    `numberOperator_exists_global_isometry`) remain axiom-free; only the
-    `IsEssSelfAdjoint` statements here invoke the Nelson axiom. -/
+    From s585 to s918 this theorem depended on the axiom
+    `nelson_analytic_vector_ess_self_adjoint_axiom`; it exercised the axiom on a
+    concrete unbounded operator without retiring it. Since s918 that name is a
+    theorem (`AnalyticVector.lean`, section `NelsonRoute`), so this result and
+    `numberOperator_isEssSelfAdjoint` are pure kernel, pinned in `PhysProof.lean`. -/
 theorem diagOp_isEssSelfAdjoint (lam : ℕ → ℝ) : (diagOp lam).IsEssSelfAdjoint :=
   nelson_analytic_vector_ess_self_adjoint_axiom (diagOp lam)
     (diagOp_isSymmetric lam) (diagOp_hasDenseAnalyticVectors lam)
@@ -393,7 +391,8 @@ theorem diagOp_isEssSelfAdjoint (lam : ℕ → ℝ) : (diagOp lam).IsEssSelfAdjo
 /-- **The number operator `N |n⟩ = n |n⟩` is essentially self-adjoint** — the
     textbook fact (Reed-Simon X.39) that `N` on the finite-particle domain has a
     unique self-adjoint extension, here for the abstract `ℓ²(ℕ)` number operator.
-    Depends on the Nelson axiom (see `diagOp_isEssSelfAdjoint`). -/
+    Pure kernel since s918, when Nelson's theorem was proved (see
+    `diagOp_isEssSelfAdjoint`). -/
 theorem numberOperator_isEssSelfAdjoint : numberOperator.IsEssSelfAdjoint :=
   diagOp_isEssSelfAdjoint (fun n => (n : ℝ))
 
