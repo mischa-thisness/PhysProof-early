@@ -1028,6 +1028,24 @@ assert_pure_kernel PhysProof.stones_theorem_forward_nativeBorel
 assert_pure_kernel PhysProof.BorelPVM.expOp_eq_stoneOpB
 assert_pure_kernel PhysProof.BorelPVM.unitaryGroup_eq_stoneGroupB
 
+-- ============================================================
+-- `gaugeElement_inv_continuous_axiom` is kernel-refuted (session 919)
+-- ============================================================
+-- The s239 axiom asserts that every gauge transformation of every
+-- `PrincipalBundle` has a continuous inverse. `PrincipalBundle` does not require
+-- the division map to be continuous (no local triviality), and on a bundle over a
+-- point with a coset topology on `Perm ℚ` the inverse `p ↦ p σ` of the continuous
+-- gauge transformation `p ↦ p σ⁻¹` (`σ x = 2x`) is discontinuous. The hypothesis
+-- form refutes the statement with no project axiom and survives a deletion of the
+-- axiom; the live form derives `False` in this environment, and its closure is the
+-- kernel three plus the axiom (so it is pinned `assert_no_sorry`, not pure kernel).
+-- Deleting the axiom, or adding the missing hypothesis to `PrincipalBundle`, is an
+-- owner decision recorded in the session 919 journal.
+assert_pure_kernel PhysProof.gaugeElement_inv_continuous_hypothesis_yields_false
+assert_pure_kernel PhysProof.GaugeInvRefutation.cexGauge
+assert_pure_kernel PhysProof.GaugeInvRefutation.rmul_doubling_not_continuous
+assert_no_sorry PhysProof.gaugeElement_inv_continuous_axiom_yields_false
+
 -- Run PhysProof linters across all imported modules.
 -- Three linters active (session 144):
 --   vacuousDecl: catches True conclusions, exists-True bodies, True structure fields
