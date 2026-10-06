@@ -179,9 +179,10 @@ commit").
 9. **Upward import edge** (`s917-regioncapacity-import-edge`). The Mac seat
    registered the edge `Foundations.QuantumDarwinism.RegionCapacity` →
    `Physics.Quantum.DirichletBox` in `.architecture-layers-baseline.json` as
-   explicit debt, and its note there asks for a human decision. Accept it, or
-   heal it by moving the resonator mathematics below `Foundations`. A decision;
-   the healing is not sized.
+   explicit debt, with a written reason, and the merge kept it; the layering
+   gate (`scripts/check-architecture-layers.py`) reserves baseline writes for
+   an explicit human decision. Accept it, or heal it by moving the resonator
+   mathematics below `Foundations`. A decision; the healing is not sized.
 10. **Three proposal expirations** (`s917-mac-proposal-expirations`). The Mac
     seat expired `prop-2026-08-30-001`, `prop-2026-08-31-001` and
     `prop-2026-09-01-001` in `.proposals.json` (2026-10-04T00:32:05Z), and the
