@@ -48,7 +48,7 @@ experiments across <!-- AUTO-STATE:validation-files -->78<!-- /AUTO-STATE:valida
 reference documents in `docs/` (of which
 <!-- AUTO-STATE:docs-mandated -->42<!-- /AUTO-STATE:docs-mandated --> files are
 on the mandatory session-start reading contract, counting the four root manuals) ·
-<!-- AUTO-STATE:journals -->848<!-- /AUTO-STATE:journals --> session journals ·
+<!-- AUTO-STATE:journals -->849<!-- /AUTO-STATE:journals --> session journals ·
 <!-- AUTO-STATE:papers -->15<!-- /AUTO-STATE:papers --> companion papers.
 
 ---

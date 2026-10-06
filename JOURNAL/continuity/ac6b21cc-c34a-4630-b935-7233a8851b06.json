@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus",
+  "session_id": "918",
+  "decision_id": "s918-compact-simple-classification",
+  "text": "compact_simple_classification (PhysProof/Algebra/LieGroup/CompactSimple.lean, stratified L3 'Physics standard: Killing-Cartan') is one of the two nonstandard assumptions of yang_mills_existence_and_mass_gap_unconditional, and the only one of the conditional-form yang_mills_existence_and_mass_gap. Its statement is provable as written: an s918 scope agent proved the exact proposition from the three kernel axioms with the A1 root system {e, -e} in R^1 (META/s918-scope/ym-closure-audit/scope_csc.lean, checked by rfl against the axiom), because HasDynkinType G tau never mentions G. The same file's s647 audit note already discloses this and keeps the axiom as a placeholder for the genuine classification, and lieDim G = lieDim H for any two groups is kernel-checked (scope_liedim.lean). Which should happen: (a) retire the axiom to a theorem via the A1 witness, shipping the lieDim group-independence theorem beside it so the purer closure is not misread as Killing-Cartan content; (b) keep it as the named placeholder but correct its L3 'Killing-Cartan' label, which overstates what it asserts; or (c) first make HasDynkinType depend on G (charter Layer 6, Knapp Ch. VI, thousands of lines), after which the axiom says what its name says? The deciding observation is the owner's choice; (a) changes a published count of Yang-Mills assumptions from two to one.",
+  "status": "open",
+  "falsifier": "A G-dependent HasDynkinType under which the A1 witness no longer typechecks would make option (a) inapplicable.",
+  "evidence": [
+    {
+      "label": "Scratch proof of the axiom's exact statement (A1 witness)",
+      "path": "META/s918-scope/ym-closure-audit/scope_csc.lean"
+    },
+    {
+      "label": "lieDim group-independence, kernel-checked",
+      "path": "META/s918-scope/ym-closure-audit/scope_liedim.lean"
+    },
+    {
+      "label": "The axiom and its s647 scope caveat",
+      "path": "PhysProof/Algebra/LieGroup/CompactSimple.lean"
+    },
+    {
+      "label": "Compiled Yang-Mills closures",
+      "path": "META/s918-scope/ym-closure-audit/axioms.out"
+    }
+  ],
+  "id": "ac6b21cc-c34a-4630-b935-7233a8851b06",
+  "recorded_at": "2026-10-06T03:28:07.516144Z"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus",
+  "session_id": "918",
+  "decision_id": "s918-node-trust-kernel-census",
+  "text": "The per-node trust levels in .axiom-stratification.json (trust_scores, scripts/axiom-stratification.py) walk the blockedBy metadata graph rather than the kernel census, and an s918 audit found 10 nodes shown as L1 'fully trusted' whose modules are kernel-impure: schrodinger (hydrogen_hamiltonian_selfadjoint_unconditional depends on all 16 free-scalar axioms, compiled), mass_gap_os, spectral_thm and causal_mixin through project axioms, and six GapCorrectness nodes through native_decide. The ym_mass_gap node lists 7 assumptions in no Yang-Mills kernel closure and omits the 16 free-scalar axioms of free_scalar_has_mass_gap in the same file. Should the node trust score be recomputed from the kernel closure census (.axiom-closure-census.json, per-module union), which changes trust levels shown on the public dashboard? The deciding observation is the owner's approval of a change to how a published honest-count instrument computes; afterwards, a regenerated report in which no node is L1 while its module is kernel-impure.",
+  "status": "open",
+  "evidence": [
+    {
+      "label": "Node vs kernel comparison",
+      "path": "META/s918-scope/ym-closure-audit/node_vs_kernel.out"
+    },
+    {
+      "label": "False-pure node list",
+      "path": "META/s918-scope/ym-closure-audit/false_pure_nodes.out"
+    },
+    {
+      "label": "schrodinger closure, compiled",
+      "path": "META/s918-scope/ym-closure-audit/axioms_schrodinger.out"
+    }
+  ],
+  "id": "500f4476-e401-497a-a27d-9eda14e9ecbd",
+  "recorded_at": "2026-10-06T03:28:07.567068Z"
+}

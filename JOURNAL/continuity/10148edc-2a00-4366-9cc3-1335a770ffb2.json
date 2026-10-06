@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Claude Opus",
+  "session_id": "918",
+  "subject": {
+    "kind": "decision",
+    "id": "s917-published-citation-pages"
+  },
+  "status": "resolved",
+  "summary": "Both parts were done in s918. In the source tree (68ca5410d), the AlgorithmicProbability and KolmogorovComplexity module pages and their .papers-db records were edited identically and without regenerating any other page. The Levin 1974 entry now reads Problems of Information Transmission 10(3), no DOI known, with a dated correction. The Kolmogorov 1965 DOI sentence now reads 'No DOI known'. Two Scholarpedia entries are retitled to match the Lean source. The export drift check still reports 233 of 235 pages identical, with the same two pre-existing differences. The nonexistent Kolmogorov 1965 url was also removed from KolmogorovComplexity.lean's REFERENCES block, a comment-only change; the full build is green. Crossref returned 404 for that DOI again on 2026-10-05. Publication to the live module pages (KV paper:<path>) happens only through make deploy and is verified at session close, not here.",
+  "evidence": [
+    {
+      "label": "AlgorithmicProbability module page",
+      "path": "Papers/modules/PhysProof_Foundations_AlgorithmicInfo_AlgorithmicProbability.html"
+    },
+    {
+      "label": "KolmogorovComplexity module page",
+      "path": "Papers/modules/PhysProof_Foundations_AlgorithmicInfo_KolmogorovComplexity.html"
+    },
+    {
+      "label": "KolmogorovComplexity REFERENCES",
+      "path": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean"
+    },
+    {
+      "label": "Export drift check",
+      "path": "META/s918-scope/s917-findings/export_drift.py"
+    }
+  ],
+  "id": "10148edc-2a00-4366-9cc3-1335a770ffb2",
+  "recorded_at": "2026-10-06T03:34:30.752934Z"
+}

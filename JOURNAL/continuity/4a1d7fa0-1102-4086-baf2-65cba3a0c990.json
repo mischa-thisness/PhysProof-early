@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Claude Opus",
+  "session_id": "918",
+  "subject": {
+    "kind": "decision",
+    "id": "s917-seat-session-numbering"
+  },
+  "status": "open",
+  "summary": "The Linux seat allocated session 918 on 2026-10-05 at 20:49 MDT, running make session on the owner's direct instruction. The s917 follow-up had expected the Mac seat to take 918 once it pulled. Fetched at 20:56 MDT, HEAD, origin/main and sourcehut/main were the same commit and neither remote had a session-918 journal, so no collision was visible then. A Mac session started from a tree without this session's close-out would also number itself 918. The mechanism question stays open.",
+  "evidence": [
+    {
+      "label": "The allocator",
+      "path": "scripts/start-session.sh"
+    },
+    {
+      "label": "Session 917 allocation follow-up",
+      "path": "JOURNAL/continuity/576d5acc-638e-4059-ac21-0df9800449b1.json"
+    }
+  ],
+  "id": "4a1d7fa0-1102-4086-baf2-65cba3a0c990",
+  "recorded_at": "2026-10-06T03:28:07.612125Z"
+}

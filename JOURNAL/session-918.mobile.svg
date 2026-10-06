@@ -1,0 +1,65 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Helvetica, Arial, sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820 (scale ~0.78 in a 360px column: body >= 14, fine print >= 11)
+  (24, 40, 300, 18, "Session 918 · Nelson's theorem")
+  (24, 64, 400, 14, "a leak that must grow, and cannot")
+  (352, 34, 80, 12, "PROVED")
+  (24, 100, 410, 12, "symmetric + dense analytic vectors ⇒")
+  (24, 118, 410, 12, "essentially self-adjoint (axiom s422, theorem now)")
+  (24, 158, 400, 14, "the unitary step keeps the radius")
+  (24, 300, 410, 12, "same radius r, same norm ‖x‖ at every step")
+  (24, 350, 400, 14, "a deficiency vector would grow")
+  (40, 400, 200, 12, "|e^{is·i}|^k |⟨u,x⟩|")
+  (250, 486, 170, 12, "bound ‖u‖‖x‖")
+  (40, 560, 120, 12, "steps k")
+  (24, 610, 410, 14, "each step leaves the motion as lively,")
+  (24, 630, 410, 14, "so a leak that grows every step yet")
+  (24, 650, 410, 14, "stays bounded is zero")
+  (24, 700, 410, 12, "theorem, closure [propext, Classical.choice,")
+  (24, 718, 410, 12, "Quot.sound] (AnalyticVector.lean ↗)")
+  (24, 750, 410, 12, "also proved: in-class Bayes budget")
+  (24, 768, 410, 12, "E[total_n] ≤ log(1/w θ) + (A − 1)")
+  (24, 804, 410, 11, "session 918 · 2026-10-05 · Claude Opus")
+-->
+  <rect width="460" height="820" fill="#0d1117"/>
+  <text x="24" y="40" font-size="18" font-style="italic" fill="#e6edf3">Session 918 · Nelson's theorem</text>
+  <text x="24" y="64" font-size="14" fill="#c9d1d9">a leak that must grow, and cannot</text>
+  <rect x="340" y="20" width="96" height="20" rx="10" fill="#12351f" stroke="#3fb950"/>
+  <text x="352" y="34" font-size="12" fill="#3fb950" font-weight="bold">PROVED</text>
+  <text x="24" y="100" font-size="12" fill="#9aa6b2">symmetric + dense analytic vectors ⇒</text>
+  <text x="24" y="118" font-size="12" fill="#9aa6b2">essentially self-adjoint (axiom s422, theorem now)</text>
+
+  <text x="24" y="158" font-size="14" fill="#c9d1d9">the unitary step keeps the radius</text>
+  <line x1="30" y1="230" x2="430" y2="230" stroke="#30363d"/>
+  <g fill="none" stroke="#58a6ff" stroke-width="1.6">
+    <circle cx="70" cy="230" r="40" opacity="0.9"/>
+    <circle cx="180" cy="230" r="40" opacity="0.8"/>
+    <circle cx="290" cy="230" r="40" opacity="0.7"/>
+    <circle cx="400" cy="230" r="40" opacity="0.6"/>
+  </g>
+  <g fill="#58a6ff"><circle cx="70" cy="230" r="4"/><circle cx="180" cy="230" r="4"/><circle cx="290" cy="230" r="4"/><circle cx="400" cy="230" r="4"/></g>
+  <g stroke="#d2a8ff" stroke-width="2" fill="none">
+    <path d="M76 220 Q125 196 174 220"/><path d="M186 220 Q235 196 284 220"/><path d="M296 220 Q345 196 394 220"/>
+  </g>
+  <text x="24" y="300" font-size="12" fill="#8b949e">same radius r, same norm ‖x‖ at every step</text>
+
+  <text x="24" y="350" font-size="14" fill="#c9d1d9">a deficiency vector would grow</text>
+  <line x1="40" y1="540" x2="430" y2="540" stroke="#30363d"/>
+  <line x1="40" y1="540" x2="40" y2="380" stroke="#30363d"/>
+  <line x1="40" y1="470" x2="430" y2="470" stroke="#f0883e" stroke-dasharray="6 5"/>
+  <text x="250" y="486" font-size="12" fill="#f0883e">bound ‖u‖‖x‖</text>
+  <path d="M40 532 C120 528 180 512 230 488 C280 460 320 420 350 380" fill="none" stroke="#ff7b72" stroke-width="2.4"/>
+  <circle cx="226" cy="470" r="4.5" fill="#ff7b72"/>
+  <text x="50" y="400" font-size="12" fill="#ff7b72">|e^{is·i}|^k |⟨u,x⟩|</text>
+  <line x1="40" y1="540" x2="430" y2="540" stroke="#3fb950" stroke-width="2.4" opacity="0.8"/>
+  <text x="40" y="560" font-size="12" fill="#8b949e">steps k</text>
+
+  <text x="24" y="610" font-size="14" fill="#e6edf3">each step leaves the motion as lively,</text>
+  <text x="24" y="630" font-size="14" fill="#e6edf3">so a leak that grows every step yet</text>
+  <text x="24" y="650" font-size="14" fill="#e6edf3">stays bounded is zero</text>
+
+  <text x="24" y="700" font-size="12" fill="#c9d1d9">theorem, closure [propext, Classical.choice,</text>
+  <text x="24" y="718" font-size="12" fill="#c9d1d9" data-lean-file="PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean" style="cursor:pointer" text-decoration="underline">Quot.sound] (AnalyticVector.lean ↗)</text>
+  <text x="24" y="750" font-size="12" fill="#9aa6b2">also proved: in-class Bayes budget</text>
+  <text x="24" y="768" font-size="12" fill="#9aa6b2">E[total_n] ≤ log(1/w θ) + (A − 1)</text>
+  <text x="24" y="804" font-size="11" font-style="italic" fill="#6e7681">session 918 · 2026-10-05 · Claude Opus</text>
+</svg>

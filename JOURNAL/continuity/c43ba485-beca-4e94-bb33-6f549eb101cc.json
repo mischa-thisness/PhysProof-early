@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Claude Opus",
+  "session_id": "918",
+  "subject": {
+    "kind": "decision",
+    "id": "s917-stone-verify-findings"
+  },
+  "status": "revised",
+  "summary": "Re-checked against the s918 tree; all four findings were still present, and finding (1) was wider than recorded. (1) Fixed in b75b7911c. The modesty-drift scanner's declaration regex now needs a binder, a colon or the end of the line after the name, so the string-literal phantoms 'has' (AxiomCarriers.lean:616), 'was' (:495) and '' (Linter.lean:206) are gone. A new --self-test fails exactly those rows under the pre-fix regex, and the finding buckets are unchanged. (2) Fixed in 68ca5410d. The Riemann paper's Stone-axiom passages (index.html and the drafts) carry dated session-918 annotations, the bundle was regenerated, and no printed count changed. (3) Fixed in 68ca5410d. The ItFromBitBridge module page and its .papers-db record say the support predicate is a theorem since s913. (4) Deferred. The triplicated private mul_bound/indicator helpers (SpectralMeasure, BorelGradeCalculus, BorelGradeUnbounded) are a multi-module refactor (L2), hygiene only, with a large upstream rebuild; Mathlib's norm_mul_le_of_le covers mul_bound (META/s918-scope/s917-findings/scope_helpers.lean). The decision stays open for (4) only.",
+  "evidence": [
+    {
+      "label": "Scanner fix and self-test",
+      "path": "scripts/detect-modesty-drift.py"
+    },
+    {
+      "label": "Scout notes for all findings",
+      "path": "META/s918-scope/s917-findings/NOTES.md"
+    },
+    {
+      "label": "Riemann paper",
+      "path": "Papers/riemann/index.html"
+    },
+    {
+      "label": "ItFromBitBridge module page",
+      "path": "Papers/modules/PhysProof_Targets_ItFromBitBridge.html"
+    }
+  ],
+  "id": "c43ba485-beca-4e94-bb33-6f549eb101cc",
+  "recorded_at": "2026-10-06T03:34:30.706250Z"
+}

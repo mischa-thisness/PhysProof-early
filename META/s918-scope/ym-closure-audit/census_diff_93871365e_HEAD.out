@@ -1,0 +1,23 @@
+pre 2026-09-26T01:23:51.644162+00:00 scanned=20635 pure=19896 impure=739 carriers=184
+post 2026-10-06T01:17:34.483058+00:00 scanned=21693 pure=20957 impure=736 carriers=182
+decls whose pre closure had a retired axiom: 4
+  now pure (absent from impure, may also be deleted/renamed): 4; still impure: 0
+  remaining axioms among still-impure consumers: []
+  consumer modules: [('PhysProof.Targets.ItFromBitBridge', 2), ('PhysProof.Analysis.UnboundedOperator.StonesTheorem', 2)]
+YM-module decl closures pre -> post:
+  PhysProof.constructive_yang_mills_existence_axiom: SAME  ['PhysProof.compact_simple_classification', 'PhysProof.constructive_yang_mills_existence_axiom']
+  PhysProof.constructive_yang_mills_existence_unbounded_action_yields_false: SAME  ['PhysProof.compact_simple_classification']
+  PhysProof.free_scalar_has_mass_gap: SAME  ['_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace', '_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom', '_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom', '_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom', '_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom', '_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_momentum_selfAdjoint_axiom', '_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom', '_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_domain_axiom', '_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_mul_axiom', '_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_one_axiom', '_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_unitary_axiom', '_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom', '_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom', '_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom', '_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom', '_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom']
+  PhysProof.yangMillsFieldContent: SAME  ['PhysProof.compact_simple_classification']
+  PhysProof.yangMillsFieldContent_decidableEq: SAME  ['PhysProof.compact_simple_classification']
+  PhysProof.yangMillsFieldContent_fintype: SAME  ['PhysProof.compact_simple_classification']
+  PhysProof.yang_mills_3d_mass_gap: SAME  ['PhysProof.compact_simple_classification']
+  PhysProof.yang_mills_3d_mass_gap_unconditional: SAME  ['PhysProof.compact_simple_classification', 'PhysProof.os_reconstruction_with_mass_gap_and_nontriviality_axiom']
+  PhysProof.yang_mills_existence_and_mass_gap: SAME  ['PhysProof.compact_simple_classification']
+  PhysProof.yang_mills_existence_and_mass_gap_unconditional: SAME  ['PhysProof.compact_simple_classification', 'PhysProof.constructive_yang_mills_existence_axiom']
+  PhysProof.yang_mills_it_from_bit: SAME  ['PhysProof.compact_simple_classification']
+  PhysProof.yang_mills_it_from_bit_of_hasMassGap: PURE/ABSENT -> ['PhysProof.compact_simple_classification']  
+carrier count changes (axiom: pre -> post):
+  PhysProof.compact_simple_classification: 33 -> 34
+  PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum: 2 -> 0
+  PhysProof.stones_theorem_bijection_nontrivial_axiom: 2 -> 0

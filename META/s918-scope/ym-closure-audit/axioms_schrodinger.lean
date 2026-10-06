@@ -1,0 +1,2 @@
+import PhysProof.Physics.Quantum.SchrodingerEquation
+#print axioms PhysProof.hydrogen_hamiltonian_selfadjoint_unconditional

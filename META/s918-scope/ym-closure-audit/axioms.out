@@ -1,0 +1,37 @@
+'PhysProof.yang_mills_existence_and_mass_gap' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.compact_simple_classification,
+ Quot.sound]
+'PhysProof.yang_mills_existence_and_mass_gap_unconditional' depends on axioms: [propext,
+ Classical.choice,
+ PhysProof.compact_simple_classification,
+ PhysProof.constructive_yang_mills_existence_axiom,
+ Quot.sound]
+'PhysProof.free_scalar_has_mass_gap' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.bosonGramPerm_cons_laplace✝,
+ PhysProof.freeScalarField_covariance_axiom✝,
+ PhysProof.freeScalarField_energyMomentumOp_axiom✝,
+ PhysProof.freeScalarField_jointSpectralMeasure_axiom✝,
+ PhysProof.freeScalarField_locality_axiom✝,
+ PhysProof.freeScalarField_momentum_selfAdjoint_axiom✝,
+ PhysProof.freeScalarField_poincareRep_axiom✝,
+ PhysProof.freeScalarField_poincareRep_domain_axiom✝,
+ PhysProof.freeScalarField_poincareRep_mul_axiom✝,
+ PhysProof.freeScalarField_poincareRep_one_axiom✝,
+ PhysProof.freeScalarField_poincareRep_unitary_axiom✝,
+ PhysProof.freeScalarField_separable_axiom✝,
+ PhysProof.freeScalarField_spectralCondition_axiom✝,
+ PhysProof.freeScalarField_translations_generated_axiom✝,
+ PhysProof.freeScalarField_vacuum_invariant_axiom✝,
+ PhysProof.freeScalarField_vacuum_unique_axiom✝]
+'PhysProof.stones_theorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.stones_theorem_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.BoundedTransformLift.spectral_theoremB' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhysProof.stones_theorem line 2818
+PhysProof.stones_theorem_unconditional line 4823
+PhysProof.yang_mills_existence_and_mass_gap line 240
+PhysProof.yang_mills_existence_and_mass_gap_unconditional line 495
+PhysProof.free_scalar_has_mass_gap line 832
+PhysProof.BoundedTransformLift.spectral_theoremB line 1795

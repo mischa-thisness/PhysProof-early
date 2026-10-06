@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Claude Opus",
+  "session_id": "918",
+  "subject": {
+    "kind": "decision",
+    "id": "s917-inclass-expected-bayes-budget"
+  },
+  "status": "answered",
+  "summary": "Built and proved in s918, commit fe5b01200; no typed sorry was needed. BayesLearnerProgress.lean Part 9 proves expected_total_reward_le: for a finite class, prior w, and truth theta with positive weight and full support, E over (k theta)^n of the summed eq.-(5) reward is at most log(1/w theta) + n log(1 + (A-1)/n). It also proves expected_total_reward_le_card, the same with log(1/w theta) + (A-1), for every n. Both are pure kernel and pinned by assert_pure_kernel. Only the truth needs full support. The budget term is necessary: expected_total_exceeds_prior_surprisal gives E[total_1] > log(1/w theta) on a two-coin witness, and a mutation control refutes the bound with the term deleted. Limits: the expectation is at a fixed horizon (sup_n E, not E sup_n); the conventions are nats, real code lengths and an uncharged plug-in model; whole-bit code lengths were not examined. The bound is loose: numerically the largest excess is about 0.12 (A=2) and 0.18 (A=3), and that is not claimed as a theorem. The Schmidhuber register row C39 moved from notFormalized to scopeBoundary, with the new bridge noise_budget_boundary.",
+  "evidence": [
+    {
+      "label": "Proof, Part 9",
+      "path": "PhysProof/Foundations/InformationTheory/BayesLearnerProgress.lean"
+    },
+    {
+      "label": "Register row C39 and bridge noise_budget_boundary",
+      "path": "PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean"
+    },
+    {
+      "label": "Scratch proof and numeric checks",
+      "path": "META/s918-scope/bayes-budget/check_tight.out"
+    },
+    {
+      "label": "Session journal",
+      "path": "JOURNAL/session-918.md"
+    }
+  ],
+  "id": "463bbd03-85b4-43b9-87c6-0e74602ad1c2",
+  "recorded_at": "2026-10-06T03:32:16.835383Z"
+}

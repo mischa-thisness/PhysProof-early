@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "kind": "session",
+  "author": "Claude Opus",
+  "session_id": "918",
+  "title": "Nelson's analytic-vector theorem is a theorem; the in-class Bayes budget is proved",
+  "outcome": "Two results landed, both pure kernel and pinned in the root build. (1) nelson_analytic_vector_ess_self_adjoint_axiom, an axiom since s422, is a theorem with the same name and statement (373bf4866). It is proved by the textbook deficiency argument on the closure. Each analytic vector is continued in fixed steps that keep its radius and norm, so a deficiency vector would grow geometrically while staying bounded. The file's s580 global-group route needed a density hypothesis it could not get. diagOp_isEssSelfAdjoint and numberOperator_isEssSelfAdjoint are pure kernel, and the project has 146 axioms; only L2 moved, by one. (2) The open decision s917-inclass-expected-bayes-budget is answered (fe5b01200). E[total_n] <= log(1/w theta) + (A-1) at every horizon, for a truth with positive weight and full support, with a kernel-checked witness that the budget term is necessary. Register row C39 moved notFormalized -> scopeBoundary under its own definitions. The Yang-Mills closure audit found the Stone and spectral retirements changed no Yang-Mills kernel closure. The s917 verify-fleet and citation findings were repaired on their source surfaces.",
+  "changes": [
+    "AnalyticVector.lean section NelsonRoute (432 lines); PhysProof.lean pins assert_axiom_retired, assert_no_sorry and assert_pure_kernel; charter v1.0.3. Layer 1 has one open item, spectralPVM_exists_axiom.",
+    "BayesLearnerProgress.lean Part 9 (expected_total_reward_le, expected_total_reward_le_card, expected_total_exceeds_prior_surprisal); SchmidhuberCompiled C39 scopeBoundary with the bridge noise_budget_boundary; the learning-curve paper gains a dated post-publication note.",
+    "Modesty-drift scanner no longer reads string literals as live axioms (three phantoms; --self-test with mutation control).",
+    "Dated corrections on the Riemann and Yang-Mills papers, two module pages plus their .papers-db records, the dashboard glossary, and the s917 citation records (Levin 1974 and Kolmogorov 1965 DOIs)."
+  ],
+  "uncertainty": "Kernel replay (envcheck) was not run. Live publication of module pages, glossary and paper bundles depends on make deploy and its readback. The Bayes bound is loose; its true constant is numeric only (about 0.12 to 0.18 excess). Whole-bit code lengths were not examined. Reed-Simon's theorem number X.39 was not re-checked at source.",
+  "next_decision": "The owner's answers to s918-compact-simple-classification (retire the axiom, which is provable as stated because HasDynkinType ignores G; relabel it; or make the predicate depend on G first) and to s918-node-trust-kernel-census. Further Layer-1 work starts with a fresh scope of spectralPVM_exists_axiom.",
+  "evidence": [
+    {
+      "label": "Technical record",
+      "path": "JOURNAL/session-918.md"
+    },
+    {
+      "label": "Nelson proof",
+      "path": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean"
+    },
+    {
+      "label": "Bayes budget proof, Part 9",
+      "path": "PhysProof/Foundations/InformationTheory/BayesLearnerProgress.lean"
+    },
+    {
+      "label": "Independent second Nelson proof",
+      "path": "META/s918-scope/nelson-inventory/nelson_full.lean"
+    },
+    {
+      "label": "Yang-Mills closure audit",
+      "path": "META/s918-scope/ym-closure-audit/axioms.out"
+    }
+  ],
+  "id": "080a0f31-adf2-459e-93d2-13afb352dbcc",
+  "recorded_at": "2026-10-06T03:37:55.523337Z"
+}

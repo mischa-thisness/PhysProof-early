@@ -1,0 +1,30 @@
+93871365e -> HEAD retired=['mathlib_debt_spectralMeasure_vanishes_off_spectrum', 'stones_theorem_bijection_nontrivial_axiom']: consumers=48 now-empty-closure=19 retain-other-assumptions=29 absent=0
+   trust-level transitions (pre,post):count {(2, 1): 19, (2, 2): 3, (4, 4): 7, (6, 6): 19}
+   now-empty: ['band_gap', 'bf_bridge', 'cyclic_universe_bb_bound', 'cyclic_universe_commensurability_origin', 'cyclic_universe_desitter_constraints', 'cyclic_universe_entropy', 'cyclic_universe_fine_tuning', 'cyclic_universe_periodicity', 'cyclic_universe_spectrum', 'cyclic_universe_test', 'cyclic_universe_time_symmetry', 'epstein_glaser', 'finite_dim_spectral', 'mass_gap_def', 'ovd', 'schrodinger', 'stones_thm', 'sturm_count', 'wightman']
+   node trust_level dist pre {1: 300, 2: 44, 3: 18, 4: 38, 5: 11, 6: 46} post {1: 327, 2: 28, 3: 18, 4: 37, 5: 11, 6: 46} n 457 467
+68b72f3cb -> 3af4a3c40 retired=['stones_theorem_bijection_nontrivial_axiom']: consumers=43 now-empty-closure=15 retain-other-assumptions=28 absent=0
+   trust-level transitions (pre,post):count {(2, 1): 15, (2, 2): 2, (4, 4): 7, (6, 6): 19}
+   now-empty: ['cyclic_universe_bb_bound', 'cyclic_universe_commensurability_origin', 'cyclic_universe_desitter_constraints', 'cyclic_universe_entropy', 'cyclic_universe_fine_tuning', 'cyclic_universe_periodicity', 'cyclic_universe_spectrum', 'cyclic_universe_test', 'cyclic_universe_time_symmetry', 'epstein_glaser', 'mass_gap_def', 'ovd', 'schrodinger', 'stones_thm', 'wightman']
+   node trust_level dist pre {1: 306, 2: 40, 3: 18, 4: 38, 5: 11, 6: 46} post {1: 321, 2: 25, 3: 18, 4: 38, 5: 11, 6: 46} n 459 459
+93871365e -> c7aa7663b retired=['mathlib_debt_spectralMeasure_vanishes_off_spectrum']: consumers=25 now-empty-closure=4 retain-other-assumptions=21 absent=0
+   trust-level transitions (pre,post):count {(2, 1): 4, (2, 2): 10, (6, 6): 11}
+   now-empty: ['band_gap', 'bf_bridge', 'finite_dim_spectral', 'sturm_count']
+   node trust_level dist pre {1: 300, 2: 44, 3: 18, 4: 38, 5: 11, 6: 46} post {1: 306, 2: 40, 3: 18, 4: 38, 5: 11, 6: 46} n 457 459
+== non-consumer node changes 93871365e -> HEAD
+   new nodes: ['bayes_learner_progress', 'bayes_mixture', 'borel_grade_unbounded', 'borel_spectral_support', 'compression_progress', 'curiosity_rewards', 'kolmogorov_uncomputable', 'prequential_progress', 'schmidhuber_compiled', 'short_gap_detector']
+   removed nodes: []
+   cylindrical_measure: L4->L2 -[] +[]
+   NEW bayes_learner_progress: L1 []
+   NEW bayes_mixture: L1 []
+   NEW borel_grade_unbounded: L1 []
+   NEW borel_spectral_support: L1 []
+   NEW compression_progress: L1 []
+   NEW curiosity_rewards: L1 []
+   NEW kolmogorov_uncomputable: L1 []
+   NEW prequential_progress: L1 []
+   NEW schmidhuber_compiled: L2 ['cubitt_perez_wolf_encoding', 'cubitt_perez_wolf_encoding_computable', 'cubitt_perez_wolf_encoding_halting', 'finite_lattice_gap_decidable_axiom']
+   NEW short_gap_detector: L2 ['cubitt_perez_wolf_encoding', 'cubitt_perez_wolf_encoding_computable', 'cubitt_perez_wolf_encoding_halting', 'finite_lattice_gap_decidable_axiom']
+== non-consumer node changes 39e63df19 -> 998a1ea5b
+   new nodes: []
+   removed nodes: []
+   cylindrical_measure: L4->L2 -[] +[]

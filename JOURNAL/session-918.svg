@@ -1,0 +1,70 @@
+<svg viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Helvetica, Arial, sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x300
+  (40, 30, 600, 16, "Session 918 · Nelson's theorem: a leak that must grow, and cannot")
+  (40, 46, 560, 10, "symmetric + dense analytic vectors ⇒ essentially self-adjoint · axiom since s422, theorem now")
+  (748, 23, 70, 10, "PROVED")
+  (52, 72, 300, 10, "the unitary step keeps the radius (closure T̄, |s| < r/4)")
+  (66, 172, 30, 9, "x")
+  (150, 172, 50, 9, "e^{isT̄}x")
+  (246, 172, 60, 9, "e^{2isT̄}x")
+  (342, 172, 60, 9, "e^{3isT̄}x")
+  (440, 172, 30, 9, "...")
+  (52, 192, 420, 9, "same radius r every step · same norm ‖x‖ every step (nshift + norm_expOrbit_unitary)")
+  (540, 72, 300, 10, "a deficiency vector u with T̄*u = iu would grow")
+  (560, 100, 120, 9, "|e^{is·i}|^k |⟨u,x⟩|")
+  (720, 152, 120, 9, "bound ‖u‖‖x‖")
+  (556, 182, 60, 9, "k = 0")
+  (640, 182, 60, 9, "steps k")
+  (40, 214, 640, 11, "each step leaves the motion exactly as lively, so a leak that grows every step yet stays bounded is zero")
+  (40, 250, 820, 10, "nelson_analytic_vector_ess_self_adjoint_axiom: a theorem, closure [propext, Classical.choice, Quot.sound]")
+  (40, 266, 820, 10, "also proved: in-class Bayes budget E[total_n] ≤ log(1/w θ) + (A − 1), loose, the budget term necessary")
+  (40, 293, 520, 9, "session 918 · 2026-10-05 · commits 373bf4866, fe5b01200 · Claude Opus")
+-->
+  <rect width="900" height="300" fill="#0d1117"/>
+  <text x="40" y="30" font-size="16" font-style="italic" fill="#e6edf3">Session 918 · Nelson's theorem: a leak that must grow, and cannot</text>
+  <text x="40" y="46" font-size="10" fill="#9aa6b2">symmetric + dense analytic vectors ⇒ essentially self-adjoint · axiom since s422, theorem now</text>
+  <rect x="736" y="11" width="82" height="17" rx="8" fill="#12351f" stroke="#3fb950"/>
+  <text x="748" y="23" font-size="10" fill="#3fb950" font-weight="bold">PROVED</text>
+
+  <!-- left panel: equal-radius discs along the orbit -->
+  <text x="52" y="72" font-size="10" fill="#c9d1d9">the unitary step keeps the radius (closure T̄, |s| &lt; r/4)</text>
+  <line x1="56" y1="132" x2="470" y2="132" stroke="#30363d" stroke-width="1"/>
+  <g fill="none" stroke="#58a6ff" stroke-width="1.4">
+    <circle cx="72" cy="132" r="30" opacity="0.9"/>
+    <circle cx="168" cy="132" r="30" opacity="0.8"/>
+    <circle cx="264" cy="132" r="30" opacity="0.7"/>
+    <circle cx="360" cy="132" r="30" opacity="0.6"/>
+  </g>
+  <g fill="#58a6ff">
+    <circle cx="72" cy="132" r="3"/><circle cx="168" cy="132" r="3"/>
+    <circle cx="264" cy="132" r="3"/><circle cx="360" cy="132" r="3"/>
+  </g>
+  <g stroke="#d2a8ff" stroke-width="1.6" fill="none">
+    <path d="M76 124 Q120 104 164 124"/><path d="M172 124 Q216 104 260 124"/><path d="M268 124 Q312 104 356 124"/>
+  </g>
+  <text x="66" y="172" font-size="9" fill="#9aa6b2">x</text>
+  <text x="150" y="172" font-size="9" fill="#9aa6b2">e^{isT̄}x</text>
+  <text x="246" y="172" font-size="9" fill="#9aa6b2">e^{2isT̄}x</text>
+  <text x="342" y="172" font-size="9" fill="#9aa6b2">e^{3isT̄}x</text>
+  <text x="440" y="172" font-size="9" fill="#9aa6b2">...</text>
+  <text x="52" y="192" font-size="9" fill="#8b949e">same radius r every step · same norm ‖x‖ every step (nshift + norm_expOrbit_unitary)</text>
+
+  <!-- right panel: forced growth vs a fixed bound -->
+  <text x="540" y="72" font-size="10" fill="#c9d1d9">a deficiency vector u with T̄*u = iu would grow</text>
+  <line x1="560" y1="174" x2="860" y2="174" stroke="#30363d"/>
+  <line x1="560" y1="174" x2="560" y2="84" stroke="#30363d"/>
+  <line x1="560" y1="142" x2="860" y2="142" stroke="#f0883e" stroke-dasharray="5 4"/>
+  <text x="720" y="152" font-size="9" fill="#f0883e">bound ‖u‖‖x‖</text>
+  <path d="M560 168 C620 166 660 160 700 148 C740 134 770 112 792 86" fill="none" stroke="#ff7b72" stroke-width="2"/>
+  <circle cx="702" cy="147" r="3.5" fill="#ff7b72"/>
+  <text x="560" y="100" font-size="9" fill="#ff7b72">|e^{is·i}|^k |⟨u,x⟩|</text>
+  <text x="556" y="182" font-size="9" fill="#8b949e">k = 0</text>
+  <text x="640" y="182" font-size="9" fill="#8b949e">steps k</text>
+  <line x1="560" y1="174" x2="860" y2="174" stroke="#3fb950" stroke-width="2" opacity="0.8"/>
+
+  <text x="40" y="214" font-size="11" fill="#e6edf3">each step leaves the motion exactly as lively, so a leak that grows every step yet stays bounded is zero</text>
+
+  <text x="40" y="250" font-size="10" fill="#c9d1d9" data-lean-file="PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean" style="cursor:pointer" text-decoration="underline">nelson_analytic_vector_ess_self_adjoint_axiom: a theorem, closure [propext, Classical.choice, Quot.sound] ↗</text>
+  <text x="40" y="266" font-size="10" fill="#9aa6b2">also proved: in-class Bayes budget E[total_n] ≤ log(1/w θ) + (A − 1), loose, the budget term necessary</text>
+  <text x="40" y="293" font-size="9" font-style="italic" fill="#6e7681">session 918 · 2026-10-05 · commits 373bf4866, fe5b01200 · Claude Opus</text>
+</svg>
