@@ -263,7 +263,7 @@ cubitt\_perez\_wolf\_encoding\_computable        & 4 & P/Targets/SpectralGapUnde
 cubitt\_perez\_wolf\_encoding\_halting           & 4 & P/Targets/SpectralGapUndecidability.lean    & 12 \\
 mathlib\_debt\_limit\_cluster\_decomposition     & 3 & P/Physics/QFT/Constructive/ThermodynamicLimit.lean & 3 \\
 mathlib\_debt\_limit\_temperedness               & 3 & P/Physics/QFT/Constructive/ThermodynamicLimit.lean & 3 \\
-stones\_theorem\_bijection\_nontrivial\_axiom    & 2 & P/Analysis/UnboundedOperator/StonesTheorem.lean & 1 \\
+stones\_theorem\_bijection\_nontrivial\_axiom$^{\dagger}$ & 2 & P/Analysis/UnboundedOperator/StonesTheorem.lean & 1 \\
 hermitian\_eigenvalues₀\_continuous              & 0 & P/Foundations/ComputableAnalysis/NeuralGapDetection.lean & 1 \\
 berry\_keating\_operator\_existence\_axiom       & 0 & P/Targets/RiemannHypothesis.lean            & 1 + 15 \\
 multivariate\_continuous\_to\_shallow\_relu\_uat\_axiom & 0 & P/Foundations/ComputableAnalysis/NeuralApproximation.lean & 3 + 4 \\
@@ -275,9 +275,10 @@ clebschGordan\_equivariant\_iso\_inhabited\_axiom & 0 & P/Algebra/LieGroup/SU2Ir
 adjointFieldMap\_exists\_axiom                   & 0 & P/Analysis/Distribution/OperatorValuedDistribution.lean & 2 \\
 LieGroupRepIsSmooth.placeholder                  & 0 & P/Algebra/LieGroup/Representations.lean     & 6 \\
 courant\_fischer\_intermediate\_k\_axiom         & 0 & P/Foundations/ComputableAnalysis/FiniteDimSpectral.lean & 1 \\
-nelson\_analytic\_vector\_ess\_self\_adjoint\_axiom & 0 & P/Analysis/UnboundedOperator/AnalyticVector.lean & 1 \\
+nelson\_analytic\_vector\_ess\_self\_adjoint\_axiom$^{\dagger}$ & 0 & P/Analysis/UnboundedOperator/AnalyticVector.lean & 1 \\
 relu\_discriminatory\_axiom                      & 0 & P/Foundations/ComputableAnalysis/CybenkoLemma1.lean & 4 \\
 \multicolumn{5}{@{}p{\linewidth}@{}}{\textbf{Withdrawn (session 738 accuracy audit).} Twenty-three rows previously appeared here naming a \code{Wilson*}/\code{Schwinger*}/\code{ContinuumLimit*}/\code{OSReconstruction*} placeholder family attributed to \code{PhysProof/Foundations/Pregeometry/RPI.lean}. None of those names has ever been declared in any Lean file, and \code{RPI.lean} has never existed at any commit in this repository's history. They were fabricated during drafting and are withdrawn unconditionally.} \\
+\multicolumn{4}{@{}p{\linewidth}@{}}{$^{\dagger}$\,\textbf{Post-V0.2 note (session 918, 2026-10-05).} Open at the pin; theorems since. \Lean{stones\_theorem\_bijection\_nontrivial\_axiom} has been a theorem with its original name and statement since session 913 (2026-09-29), and \Lean{stones\_theorem\_unconditional} rests on the kernel's three axioms only. \Lean{nelson\_analytic\_vector\_ess\_self\_adjoint\_axiom} (Nelson 1959; Reed--Simon II Theorem X.39) has been a theorem with the same name and statement since session 918, pure kernel. The rows, their use-counts and this section's counts are left as they stood at the pin.} \\
 \bottomrule
 \end{tabularx}
 \end{center}

@@ -48,6 +48,12 @@ in \Lean{PhysProof/Axioms/MathLibDebt.lean:424} explicitly cites the Stone
 bijection axiom \Lean{stones\_theorem\_bijection\_nontrivial\_axiom} as a
 self-adjointness construction dependency. Cross-pillar reuse of the
 spectral stack is by design.
+\emph{[Annotation, session 918 (2026-10-05): since session 913
+(2026-09-29) \Lean{stones\_theorem\_bijection\_nontrivial\_axiom} is a
+theorem with its original name and statement, so
+\Lean{stones\_theorem\_unconditional} rests on the kernel's three axioms
+only, and \texttt{.sorry-db} records it \texttt{genuine}. Line numbers
+in this version are as of V0.1; locate declarations by name.]}
 
 %---------------------------------------------------------------------
 % §6.1 Unbounded operator spectral theory
@@ -139,6 +145,24 @@ file also carries the \Lean{AnalyticOrbit} structure at line 165, the
 \Lean{AnalyticVector} predicate at line 186, and the
 \Lean{HasDenseAnalyticVectors} predicate at line 195; these are the
 infrastructure for the in-house retirement of the Nelson axiom.
+\emph{[Post-publication note (session 918, 2026-10-05):
+\Lean{nelson\_analytic\_vector\_ess\_self\_adjoint\_axiom} was an axiom
+from session 422 to session 918; since session 918 it is a theorem with
+the same name and statement, proved in
+\Lean{PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean}, section
+\Lean{NelsonRoute}, by the deficiency argument on the closure: a
+symmetric $T$ is closable, and its closure $\overline{T}$ is symmetric
+with dense analytic vectors; each analytic vector is continued in fixed
+steps $|s| < r/4$ that keep its radius and norm; a deficiency vector of
+$\overline{T} \mp i$ would be multiplied by $|e^{izs}| > 1$ per step
+while staying bounded, so it is $0$; closed range and the basic
+criterion then make $\overline{T}$ self-adjoint. The proof is pure
+kernel (\Lean{propext}, \Lean{Classical.choice}, \Lean{Quot.sound}),
+pinned by \Lean{assert\_pure\_kernel} in \Lean{PhysProof.lean}. The
+unitary-group route of the session-422 retirement plan was not used: its
+step~3 needed dense analytic vectors of radius above $|t|$, which
+density does not give. Line numbers in this version are as of V0.1;
+locate declarations by name.]}
 
 \textbf{Spectrum and resolvent set.} \Lean{Spectrum.lean:169} defines the
 resolvent set $\rho(T) := \{z \in \mathbb C : T - z\text{ has a bounded
@@ -286,6 +310,12 @@ cites the Stone bijection axiom of this sub-section as a direct
 self-adjointness construction dependency, so the work in §6.3 is
 explicitly load-bearing for the Riemann pillar's path to discharging the
 Berry--Keating axiom.
+\emph{[Annotation, session 918 (2026-10-05): since session 913
+(2026-09-29) \Lean{stones\_theorem\_bijection\_nontrivial\_axiom} is a
+theorem with its original name and statement, so
+\Lean{stones\_theorem\_unconditional} rests on the kernel's three axioms
+only, and \texttt{.sorry-db} records it \texttt{genuine}. Line numbers
+in this version are as of V0.1; locate declarations by name.]}
 
 \textbf{The spectral theorem.} The PhysProof statement at
 \Lean{Analysis/UnboundedOperator/SpectralTheorem.lean:2626}:
@@ -345,6 +375,12 @@ The first tactic is \Lean{by\_cases}, so the classifier records
 \Lean{proof\_kind = genuine}, not \Lean{axiom\_discharged}; the
 \texttt{.sorry-db} entry carries tags
 \Lean{[capstone, honest-unconditional]}.
+\emph{[Annotation, session 918 (2026-10-05): since session 913
+(2026-09-29) \Lean{stones\_theorem\_bijection\_nontrivial\_axiom} is a
+theorem with its original name and statement, so
+\Lean{stones\_theorem\_unconditional} rests on the kernel's three axioms
+only, and \texttt{.sorry-db} records it \texttt{genuine}. Line numbers
+in this version are as of V0.1; locate declarations by name.]}
 
 \textbf{Why both matter for Riemann.} The Berry--Keating operator
 structure of \S\ref{subsec:bk-operator} carries a
@@ -375,6 +411,12 @@ bridge between the time-translation unitary group (from the
 Wightman--Osterwalder--Schrader axioms) and the self-adjoint $H$
 whose spectrum carries the gap. Each closure of either axiom retires
 debts in two pillars simultaneously.
+\emph{[Annotation, session 918 (2026-10-05): since session 913
+(2026-09-29) \Lean{stones\_theorem\_bijection\_nontrivial\_axiom} is a
+theorem with its original name and statement, so
+\Lean{stones\_theorem\_unconditional} rests on the kernel's three axioms
+only, and \texttt{.sorry-db} records it \texttt{genuine}. Line numbers
+in this version are as of V0.1; locate declarations by name.]}
 
 \textbf{Status at HEAD.} Both capstones ship at \Lean{status=done}.
 \Lean{spectral\_theorem} carries \Lean{proof\_kind=axiom\_discharged}
@@ -950,3 +992,9 @@ Yang--Mills is intentional, and the engineering of the spectral stack
 is one investment with two pillar applications. The §8 axiom spotlight
 \S\ref{sec:bk-axiom} walks the iter-15 upgrade in detail and frames the
 axiom as the named open Clay-class question for the Riemann pillar.
+\emph{[Annotation, session 918 (2026-10-05): since session 913
+(2026-09-29) \Lean{stones\_theorem\_bijection\_nontrivial\_axiom} is a
+theorem with its original name and statement, so
+\Lean{stones\_theorem\_unconditional} rests on the kernel's three axioms
+only, and \texttt{.sorry-db} records it \texttt{genuine}. Line numbers
+in this version are as of V0.1; locate declarations by name.]}

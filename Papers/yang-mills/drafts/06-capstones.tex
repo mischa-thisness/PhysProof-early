@@ -851,6 +851,11 @@ operators, supplying the bijection $\Phi$ together with the
 self-adjointness and generator-agreement properties. The first tactic
 is \Lean{by\_cases}, so the classifier records the proof-kind as
 \Lean{genuine}, not axiom-discharged.
+\emph{Post-V0.2 note (session 918, 2026-10-05):} since session 913
+(2026-09-29) \Lean{stones\_theorem\_bijection\_nontrivial\_axiom} is a
+theorem with its original name and statement, so
+\Lean{stones\_theorem\_unconditional} rests on the kernel's three
+axioms only, and \Lean{.sorry-db} records it \Lean{genuine}.
 
 The forward and reverse halves of the theorem also exist separately
 in the file: \Lean{stones\_theorem\_forward} (\Lean{Stones} line 1536,
@@ -876,6 +881,11 @@ operator $T = \int \lambda\,dE_T(\lambda)$, which is partially
 scaffolded but does not yet close. The named \Lean{*\_continuous}-form
 variant \Lean{weighted\_stepFun\_L2\_convergence} is the
 named-blocker (Layer~1) for the spectral-approximation step.
+\emph{Post-V0.2 note (session 918, 2026-10-05):} this paragraph
+describes the axiom as it stood at the pin. Since session 913
+(2026-09-29) \Lean{stones\_theorem\_bijection\_nontrivial\_axiom} has
+been a theorem with its original name and statement; the retirement
+plan above is preserved as the published record.
 
 The path-$\beta$ projection theorems
 (\Lean{StonesBijectionNontrivialProperty.equiv\_symm\_isSelfAdjoint},
@@ -901,6 +911,12 @@ is its capstone. The retirement of
 PhysProof's Stone's theorem into a fully sorry-free unbounded
 self-adjoint operator $\leftrightarrow$ unitary-group equivalence
 --- the first such result in any formal-methods system.
+\emph{Post-V0.2 note (session 918, 2026-10-05):} the retirement
+named in the previous sentence took place in session 913
+(2026-09-29): \Lean{stones\_theorem\_bijection\_nontrivial\_axiom} is a
+theorem with its original name and statement, and
+\Lean{stones\_theorem\_unconditional} rests on the kernel's three
+axioms only. This note does not re-verify the priority claim.
 
 \textbf{Verification.}
 \Lean{lake build PhysProof.Analysis.UnboundedOperator.StonesTheorem};

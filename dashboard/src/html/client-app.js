@@ -18264,7 +18264,8 @@ function renderAxiomSimulatorView() {
     + '</div>';
   _surfaceShell('Axiom-Discharge Simulator', 'Pick any open axiom to see what discharging it would unlock \\u2014 or tick several and simulate the whole retirement: the what-if panel computes exactly which declarations would shed their tracked project axioms. Each axiom is an honest admission paired with a retirement plan.', html + graveHtml);
   // ---- the what-if computation (s873 P5.3) --------------------------------
-  // Exact over the 158 tracked project axioms: the shipped dependents lists
+  // Exact over every tracked project axiom in the loaded list (the panel prints
+  // axioms.length live; s918 removed a hard-coded 158): the shipped dependents lists
   // are complete (dependents_total == shipped length for every axiom), so the
   // inverse map decl -> {tracked axioms it carries} is exact. Kernel purity
   // additionally requires no sorryAx / native_decide, so the panel claims
@@ -18303,7 +18304,7 @@ function renderAxiomSimulatorView() {
       + (freed.length ? '<div style="margin-top:9px;font-size:10px;color:var(--text2);line-height:1.7">' + freed.slice(0, 24).map(function(dn) {
           return '<button type="button" class="ax-dep" data-name="' + esc(dn) + '" style="background:none;border:0;padding:0;margin-right:10px;color:var(--green);font-family:JetBrainsMono,monospace;font-size:10px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px">' + esc(dn.replace(/^PhysProof\\./, '')) + '</button>';
         }).join('') + (freed.length > 24 ? ' \\u2026 and ' + (freed.length - 24) + ' more' : '') + '</div>' : '')
-      + '<div style="margin-top:8px;font-size:9px;color:var(--text3)">Exact over the 158 tracked project axioms (complete kernel-closure census). \\u201cZero remaining tracked axioms\\u201d is not yet kernel-pure \\u2014 sorryAx and compiler trust are counted separately by the census.</div>'
+      + '<div style="margin-top:8px;font-size:9px;color:var(--text3)">Exact over the ' + axioms.length + ' tracked project axioms (complete kernel-closure census). \\u201cZero remaining tracked axioms\\u201d is not yet kernel-pure \\u2014 sorryAx and compiler trust are counted separately by the census.</div>'
       + '</div>';
     box.querySelectorAll('.ax-dep').forEach(function(b) {
       b.addEventListener('click', function() {
