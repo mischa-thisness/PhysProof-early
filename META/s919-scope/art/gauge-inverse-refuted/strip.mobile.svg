@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 150" font-family="system-ui,sans-serif">
+<!-- LAYOUT viewport=mobile canvas=360x150 scale=1.0 at 360px column, body 10, fine 9; s=sigma t=tau; rows dy 15.5 over 1.5*10
+  (9, 13, 133, 10.5, "The gauge-inverse axiom")
+  (211, 13.8, 119, 9, "REFUTED . KERNEL-CHECKED")
+  (9, 29, 264, 10, "still in the tree: False derivable until removed")
+  (287, 29, 64, 9, "Lean source ^")
+  (9, 44.5, 341, 10, "Over a point, G = Perm Q (discrete) acts on P = Perm Q by left")
+  (9, 60, 336, 10, "mult.; U open iff U.T in U, T = {x to x+n : n in Z}; sx=2x, tx=x+1")
+  (46, 75.5, 303, 10, "sts^-1 = (x to x+2) in T => gauge map f p = ps^-1 continuous")
+  (46, 91, 292, 10, "s^-1ts = (x to x+1/2) not in T => the axiom's f^-1p = ps is not:")
+  (9, 106.5, 292, 10, "f^-1 pulls open T back to a set with s^-1 but not s^-1t.")
+  (9, 122, 319, 10, "Conjugating by s keeps steps whole; by s^-1 it halves them.")
+  (9, 137.5, 336, 10, "PrincipalBundle lacks the local triviality that forbids this.")
+-->
+<rect width="360" height="150" rx="8" fill="#0d1117"/>
+<path d="M9 72h30M9 87.5h30" stroke="#6e7681"/>
+<path d="M12 69.5v5M24 69.5v5M36 69.5v5M12 85v5M24 85v5M36 85v5" stroke="#8b949e"/>
+<path d="M12 72Q18 64 24 72Q30 64 36 72M12 87.5Q18 79.5 24 87.5Q30 79.5 36 87.5" fill="none" stroke="#8b949e" stroke-dasharray="2 2"/>
+<path d="M12 72Q24 58 36 72" fill="none" stroke="#3fb950" stroke-width="2"/>
+<circle cx="36" cy="72" r="2.6" fill="#3fb950"/>
+<path d="M12 87.5Q15 76.5 18 87.5" fill="none" stroke="#ff7b72" stroke-width="2"/>
+<circle cx="18" cy="87.5" r="2" fill="none" stroke="#ff7b72" stroke-width="1.5"><animate attributeName="opacity" values="1;.25;1" dur="2.4s" repeatCount="indefinite"/></circle>
+<text x="9" y="13" font-size="10.5" font-weight="700" fill="#e6edf3">The gauge-inverse axiom</text>
+<rect x="190" y="3.5" width="160" height="14" rx="7" fill="#0f2e1c" stroke="#3fb950"/>
+<text x="270" y="13.8" font-size="9" font-weight="700" text-anchor="middle" fill="#56d364">REFUTED · KERNEL-CHECKED</text>
+<g font-size="10" fill="#c9d1d9">
+<text x="9" y="29" fill="#e3b341">still in the tree: False derivable until removed</text>
+<text x="351" y="29" font-size="9" text-anchor="end" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Geometry/FiberBundle/GaugeTransformation.lean" data-lean-line="965">Lean source ↗</text>
+<text x="9" y="44.5">Over a point, G = Perm ℚ (discrete) acts on P = Perm ℚ by left</text>
+<text x="9" y="60">mult.; U open ⇔ U·T ⊆ U, T = {x ↦ x+n : n ∈ ℤ}; σx=2x, τx=x+1</text>
+<text x="46" y="75.5"><tspan fill="#56d364">στσ⁻¹ = (x ↦ x+2) ∈ T</tspan> ⇒ gauge map f p = pσ⁻¹ continuous</text>
+<text x="46" y="91"><tspan fill="#ff7b72">σ⁻¹τσ = (x ↦ x+½) ∉ T</tspan> ⇒ the axiom's f⁻¹p = pσ is not:</text>
+<text x="9" y="106.5">f⁻¹ pulls open T back to a set with σ⁻¹ but not σ⁻¹τ.</text>
+<text x="9" y="122" font-style="italic" fill="#a5d6ff">Conjugating by σ keeps steps whole; by σ⁻¹ it halves them.</text>
+<text x="9" y="137.5" font-style="italic" fill="#a5d6ff">PrincipalBundle lacks the local triviality that forbids this.</text>
+</g>
+</svg>
