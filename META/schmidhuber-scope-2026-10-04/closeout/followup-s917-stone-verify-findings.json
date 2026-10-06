@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "kind": "followup",
+ "author": "Claude Opus",
+ "session_id": "917",
+ "subject": {
+  "kind": "decision",
+  "id": "s917-stone-verify-findings"
+ },
+ "status": "revised",
+ "summary": "The first half of the question was settled by the close-out rather than by a choice: make end (351245c01) stages every untracked file under META/, so the 242 files of META/s913-stone-verify/ are now committed as evidence. Which of the fleet's live findings to repair (the phantom 'has' and 'was' axioms the modesty-drift scanner reads from string literals in AxiomCarriers.lean, the stale Stone-axiom prose in the riemann and yang-mills papers and the MathLibDebt and ItFromBitBridge module pages, the triplicated helper lemmas) is still open.",
+ "evidence": [
+  {
+   "label": "The committed verify fleet (one of its findings files)",
+   "path": "META/s913-stone-verify/counts/findings.md"
+  },
+  {
+   "label": "Session 917 journal (What didn't work)",
+   "path": "JOURNAL/session-917.md"
+  }
+ ]
+}

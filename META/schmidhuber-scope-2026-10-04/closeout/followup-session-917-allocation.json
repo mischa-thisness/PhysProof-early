@@ -1,0 +1,22 @@
+{
+ "schema_version": 1,
+ "kind": "followup",
+ "author": "Claude Opus",
+ "session_id": "917",
+ "subject": {
+  "kind": "decision",
+  "id": "session-917-allocation"
+ },
+ "status": "resolved",
+ "summary": "The Linux seat closed session 917. The journal and capsule are committed in 351245c01 (2026-10-05) and pushed to origin and sourcehut. After the Mac seat fetches and merges that commit, scripts/start-session.sh allocates 918 there, because JOURNAL/session-917.md now exists. A session started on the Mac seat from a tree without that commit would still be numbered 917, so pull first.",
+ "evidence": [
+  {
+   "label": "Session 917 journal (the allocator reads its existence)",
+   "path": "JOURNAL/session-917.md"
+  },
+  {
+   "label": "The allocator",
+   "path": "scripts/start-session.sh"
+  }
+ ]
+}
