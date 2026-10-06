@@ -22,6 +22,8 @@ Live at **https://physproof.thisness.us/**
 | `/lessons` | (More menu) | **Lessons Learned (F10).** Insights extracted from the cognitive event stream — `discovery` / `pivot` / `calibration` / `counterexample` / `pattern` / `insight` events. Filterable, deduplicated. |
 | `/honest-history` | (More menu) | **Honest-Count Trajectory (F6).** SVG line chart of cumulative proved over sessions, annotated at known framework inflection points (s247 / s273 / s308 / s392), plus today's bucket composition as a stacked bar. |
 | `/axiom-simulator` | (More menu) | **Axiom-Discharge Simulator (F7).** Pick any axiom from a sortable list; right pane shows trust level (L0–L5), retirement plan, justification, and projected unlocks. Strategic-triage tool. |
+| `/progress` | **Progress** (header status line + More menu) | Mathematical progress observatory — see **Mathematical progress observatory** below. |
+| `/roadmap` | **Roadmap** (header status line, beside Progress + More menu) | `ROADMAP.md` as published, rendered with the journals' markdown renderer (`renderMd`). Beside every decision id written in a list item as ``(`decision-id` …)`` it shows that decision's current status (open / answered / resolved / revised / verified, conflicting records, or no record) from `/api/session-continuity`; unavailable records show as "status unknown", never as "no record". Data: `push-dashboard.sh` sends `ROADMAP.md` (with the last commit that touched it and an uncommitted flag) as `roadmap`; the Worker stores KV `roadmap` and serves `/api/roadmap`. Before the first sync after a code deploy, `/api/roadmap` serves the copy `esbuild.config.mjs` bundled at build time, labelled "Not yet synced". Client code: `dashboard/src/html/roadmap.js`; tests: `tests/roadmap-api.mjs`, `tests/roadmap-rendering.js`. |
 | `/feed.xml`, `/atom.xml`, `/heartbeats.xml` | (More menu / URL) | RSS / Atom / heartbeats feeds of recent events. |
 
 Legacy `/paradigm` and `/learn` are **gone**, not redirected: the worker has no handler for either and both answer `404`. The plain-text mode `/text` / `/text.txt` (F15) was removed in the same s581-583 commit (`b1b89df61`, which deleted 205 lines from `dashboard/src/index.js`) and also answers `404`. This table listed all three as live until the 2026-09-07 dashboard audit checked them against the running worker.
@@ -687,6 +689,8 @@ Key endpoints in `dashboard/src/api/routes.js`:
 | `/api/atlas/manifest` | GET | Proof Atlas manifest (hash of the current payload, counts, enums, continents, shard URLs, sources); `{"published":false}` (200) when no atlas has been synced yet |
 | `/api/atlas/bin/<hash>` | GET | Proof Atlas binary payload (`PATL` container, see `dashboard/src/atlas/data/format.js`); stored pre-gzipped in KV and served with `Content-Encoding: gzip`, immutable |
 | `/api/atlas/detail/<hash>/d<k>` | GET | Per-continent detail shard (statements, docstrings, closures, module PLAIN glosses), immutable |
+| `/api/progress` | GET | Progress observatory report (KV `progress-observatory`); 503 when none in a supported format |
+| `/api/roadmap` | GET | `ROADMAP.md` as synced (`source: "sync"`, KV `roadmap`) or, before any sync, as bundled at build time (`source: "bundled"`); 503 when neither exists |
 | `/api/paper` | GET | Generated mathematical paper HTML |
 | `/api/analytics` | POST | Session analytics data |
 | `/feed.xml` | GET | RSS feed of recent events |

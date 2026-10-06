@@ -63,6 +63,31 @@ function supportedProgress(report) {
       .every(key => report[key] && typeof report[key].status === "string" && Array.isArray(report[key].items));
 }
 
+// ROADMAP.md as published. push-dashboard.sh sends {schema_version, markdown,
+// revision, uncommitted} with the data sync; the Worker stores it under KV
+// "roadmap" with its own synced_at. Before the first sync after a code deploy,
+// GET /api/roadmap answers with the copy esbuild.config.mjs bundled at build
+// time (source "bundled"), so the page never shows an empty success.
+const ROADMAP_MAX_CHARS = 256 * 1024;
+const ROADMAP_INPUT_KEYS = ['schema_version', 'markdown', 'revision', 'uncommitted'];
+function roadmapFields(r) {
+  return r !== null && typeof r === 'object' && !Array.isArray(r) && r.schema_version === 1
+    && typeof r.markdown === 'string' && r.markdown.trim().length > 0 && r.markdown.length <= ROADMAP_MAX_CHARS
+    && (r.revision === undefined || r.revision === null || (typeof r.revision === 'string' && /^[0-9a-f]{7,40}$/.test(r.revision)))
+    && (r.uncommitted === undefined || r.uncommitted === null || typeof r.uncommitted === 'boolean');
+}
+function supportedRoadmapInput(r) {
+  return roadmapFields(r) && Object.keys(r).every(k => ROADMAP_INPUT_KEYS.includes(k));
+}
+function supportedRoadmap(r) {
+  return roadmapFields(r) && (r.synced_at === undefined || r.synced_at === null || (typeof r.synced_at === 'string' && r.synced_at.length <= 64));
+}
+// esbuild defines __PP_BUNDLED_ROADMAP__ (an object or null) at build time;
+// unbundled (node tests) it is whatever the global holds, usually undefined.
+function bundledRoadmap() {
+  try { return typeof __PP_BUNDLED_ROADMAP__ !== 'undefined' ? __PP_BUNDLED_ROADMAP__ : null; } catch { return null; }
+}
+
 const continuityId = value => typeof value === 'string' && /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/.test(value);
 const continuityObject = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const continuityText = value => typeof value === 'string' && value.trim().length > 0 && value.length <= 20000;
@@ -183,6 +208,21 @@ export async function handleApiRequest(request, env, path, url) {
         try { report = await env.PHYSPROOF.get("session-continuity", "json"); } catch { report = null; }
         if (!supportedContinuity(report)) return Response.json({ status: "unavailable", error: "Connected session records have not been published in a supported format." }, { status: 503, headers: apiHeaders });
         return Response.json(report, { headers: apiHeaders });
+      }
+      if (path === "/api/roadmap" && request.method === "GET") {
+        let stored;
+        try { stored = await env.PHYSPROOF.get("roadmap", "json"); } catch { stored = null; }
+        if (supportedRoadmap(stored)) {
+          return Response.json({ schema_version: 1, source: "sync", markdown: stored.markdown, revision: stored.revision || null,
+            uncommitted: typeof stored.uncommitted === "boolean" ? stored.uncommitted : null, synced_at: stored.synced_at || null }, { headers: apiHeaders });
+        }
+        const bundled = bundledRoadmap();
+        if (supportedRoadmap(bundled)) {
+          return Response.json({ schema_version: 1, source: "bundled", markdown: bundled.markdown, revision: bundled.revision || null,
+            uncommitted: typeof bundled.uncommitted === "boolean" ? bundled.uncommitted : null, synced_at: null }, { headers: apiHeaders });
+        }
+        return Response.json({ status: "unavailable", error: "The roadmap has not been synced yet, and this deployment carries no bundled copy." },
+          { status: 503, headers: apiHeaders });
       }
       if (path === "/api/progress") {
         let report;
@@ -664,6 +704,9 @@ export async function handleApiRequest(request, env, path, url) {
         if (Object.prototype.hasOwnProperty.call(body, "session_continuity") && !supportedContinuity(body.session_continuity)) {
           return Response.json({ error: "Unsupported or unsafe session continuity schema" }, { status: 400, headers: apiHeaders });
         }
+        if (Object.prototype.hasOwnProperty.call(body, "roadmap") && !supportedRoadmapInput(body.roadmap)) {
+          return Response.json({ error: "Unsupported roadmap payload (schema_version 1; markdown 1.." + ROADMAP_MAX_CHARS + " chars; revision a hex commit or null; uncommitted a boolean or null)" }, { status: 400, headers: apiHeaders });
+        }
         const state = {
           sorry_db: body.sorry_db,
           audit: body.audit || {},
@@ -701,6 +744,9 @@ export async function handleApiRequest(request, env, path, url) {
         if (body.intelligence) kvWrites.push(env.PHYSPROOF.put("intelligence", JSON.stringify(body.intelligence)));
         if (body.progress) kvWrites.push(env.PHYSPROOF.put("progress-observatory", JSON.stringify(body.progress)));
         if (body.session_continuity) kvWrites.push(env.PHYSPROOF.put("session-continuity", JSON.stringify(body.session_continuity)));
+        if (body.roadmap) kvWrites.push(env.PHYSPROOF.put("roadmap", JSON.stringify({ schema_version: 1, markdown: body.roadmap.markdown,
+          revision: body.roadmap.revision || null, uncommitted: typeof body.roadmap.uncommitted === "boolean" ? body.roadmap.uncommitted : null,
+          synced_at: new Date().toISOString() })));
         if (body.universe_metrics) kvWrites.push(env.PHYSPROOF.put("universe-metrics", JSON.stringify(body.universe_metrics)));
         // s873 (MORE-audit H): durable lessons store — journal insights from
         // .strategy-index.json, its own key so /api/intelligence stays lean.

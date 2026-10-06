@@ -20,19 +20,21 @@
 // changes only where you meant.
 //
 // The 40 backticks in here are all escaped (`\``) and stay escaped: this is
-// still a template literal, so escaping semantics are unchanged. The ten
-// `${...}` interpolations reference the nine bindings imported below, which is
+// still a template literal, so escaping semantics are unchanged. The
+// `${...}` interpolations reference the bindings imported below, which is
 // why those imports moved here from shell.js rather than being duplicated.
 
 import { LOGO_SVG, ALFFA_SVG } from '../lib/svg-assets.js';
 import { BUNDLED_DATA, MASSGAP_PIPELINE } from '../lib/bundled-data.js';
 import { ICON_MASS_GAP, ICON_NONLOCALITY, ICON_BEKENSTEIN, ICON_SPECTRAL, ICON_GUT, ICON_DIGITAL } from '../assets/claim-icons.js';
 import { PROGRESS_JS } from './progress.js';
+import { ROADMAP_JS } from './roadmap.js';
 import { SESSION_CONTINUITY_JS } from './session-continuity.js';
 
 export const CLIENT_APP_JS = `// =====================================================// Focus trap and modal management (accessibility)
 
 ${PROGRESS_JS}
+${ROADMAP_JS}
 ${SESSION_CONTINUITY_JS}
 
 function trapFocus(modalEl, triggerEl) {
@@ -6047,9 +6049,11 @@ var VIEW_TITLES = {
   'axiom-sim': 'PhysProof \\u2014 Axiom-Discharge Simulator',
   papers: 'PhysProof \\u2014 Papers',
   progress: 'PhysProof \\u2014 Mathematical Progress',
+  roadmap: 'PhysProof \\u2014 Roadmap',
 };
 var VIEW_IDS = {
   '/progress': 'progress',
+  '/roadmap': 'roadmap',
   '/papers': 'papers',
   '/': 'graph',
   '/live': 'live',
@@ -6203,6 +6207,7 @@ var PP_MORE_GROUPS = [
 ];
 var PP_MORE_ROUTES = [
   { href: '/progress', view: 'progress', label: 'Mathematical progress', group: 'honesty', desc: 'Assumptions retired, scope gained, reuse, frontier movement, and verified dead ends' },
+  { href: '/roadmap', view: 'roadmap', label: 'Roadmap', group: 'honesty', desc: 'Open items from ROADMAP.md, each with the current status of its decision record' },
   { href: '/sorrys', view: 'sorrys', label: 'Wall of Open Sorrys', group: 'honesty', desc: 'Every open sorry, plus the 26 permanent admissions' },
   { href: '/falsifiers', view: 'falsifiers', label: 'How would PhysProof be wrong?', group: 'honesty', desc: 'The claims, and exactly what would kill them' },
   { href: '/honest-history', view: 'honest-history', label: 'Honest-count history', group: 'honesty', desc: 'The graph that is allowed to go down' },
@@ -8316,13 +8321,18 @@ function renderStats() {
   extraHtml += '</div>';
   html += extraHtml;
 
-  html += '<div id="progress-summary">' + renderProgressSummary() + '</div>';
+  // Roadmap sits beside Progress on the same status line; its link is static
+  // (no fetch on every page), the /roadmap view loads its own data.
+  html += '<div class="pp-summary-links"><div id="progress-summary">' + renderProgressSummary() + '</div>'
+    + '<div id="roadmap-summary">' + renderRoadmapSummary() + '</div></div>';
 
   html += '</div>';
 
   var target = document.getElementById('stats-inline') || document.getElementById('stats-row');
   if (target) target.innerHTML = html;
   initProgressView();
+  rmInstallStyles();
+  rmBindEvents();
   // The full physics/integrity/narrative extra-metric set shows on every route
   // (the s660 desktop-audit P2 subpage-compaction was reverted by request — the
   // header stats are part of the project's self-referential identity and belong
@@ -18521,7 +18531,7 @@ function navigateTo(viewId) {
     sorrys: '/sorrys',
     'awareness-live': '/awareness/live', falsifiers: '/falsifiers',
     lessons: '/lessons', 'honest-history': '/honest-history',
-    'axiom-sim': '/axiom-simulator', papers: '/papers', progress: '/progress'
+    'axiom-sim': '/axiom-simulator', papers: '/papers', progress: '/progress', roadmap: '/roadmap'
   };
   history.pushState({ view: viewId }, '', viewId === 'live' ? scCurrentURL(mobileSubView) : pathMap[viewId]);
   document.title = VIEW_TITLES[viewId] || 'PhysProof';
@@ -21375,6 +21385,9 @@ function renderCurrentView() {
   } else if (currentView === 'progress') {
     content.innerHTML = renderProgress();
     initProgressView();
+  } else if (currentView === 'roadmap') {
+    content.innerHTML = renderRoadmap();
+    initRoadmapView();
   }
   // A11y: stamp role=button/tabindex onto this view's click-only controls
   // (journal headers, thread bars, ax-rows, lean spans) after it's in the DOM.

@@ -534,6 +534,8 @@ test: test-bound-widening honesty-self-test
 	@node tests/sync-universe-metrics.mjs
 	@node tests/progress-api.mjs
 	@node tests/progress-rendering.js
+	@node tests/roadmap-api.mjs
+	@node tests/roadmap-rendering.js
 	@python3 tests/test-progress-observatory.py
 	@python3 tests/test-session-continuity.py
 	@python3 tests/test-emission-identity.py

@@ -26,6 +26,8 @@ function harness(rows, stats = {}, db = {}) {
     // The separate progress rendering/browser suites cover its async evidence
     // lifecycle; this harness isolates the existing header metric semantics.
     renderProgressSummary: () => '', initProgressView() {},
+    // Likewise the roadmap link beside it (tests/roadmap-rendering.js).
+    renderRoadmapSummary: () => '', rmInstallStyles() {}, rmBindEvents() {},
   });
   for (const name of ['experimentFlagInfo', 'experimentVerdicts', 'experimentFlagSummary', 'renderStats', 'renderValidationModal']) {
     if (CLIENT_APP_JS.includes('\nfunction ' + name + '(')) vm.runInContext(functionSource(name), context);

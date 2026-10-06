@@ -1,6 +1,6 @@
 import { build } from 'esbuild';
 import { createHash } from 'node:crypto';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
@@ -46,7 +46,32 @@ const atlasVirtualModules = {
 };
 
 // ---------------------------------------------------------------------------
-// Stage 2 — the Worker (unchanged apart from the plugin).
+// The roadmap fallback: ROADMAP.md as of this build, so /roadmap has text to
+// show between a code deploy and the next data sync (which replaces it with
+// the synced copy). Deterministic for a given tree: no build timestamp.
+// `revision` is the last commit that touched ROADMAP.md; `uncommitted` says
+// whether the working copy differed from HEAD (null when git is unavailable).
+// ---------------------------------------------------------------------------
+function bundledRoadmap() {
+  const repoRoot = fileURLToPath(new URL('..', import.meta.url));
+  let markdown;
+  try { markdown = readFileSync(new URL('../ROADMAP.md', import.meta.url), 'utf8'); } catch { return null; }
+  if (!markdown.trim() || markdown.length > 256 * 1024) return null;
+  let revision = null, uncommitted = null;
+  try {
+    revision = execFileSync('git', ['log', '-1', '--format=%H', '--', 'ROADMAP.md'], { cwd: repoRoot, stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() || null;
+  } catch { revision = null; }
+  try {
+    execFileSync('git', ['diff', '--quiet', 'HEAD', '--', 'ROADMAP.md'], { cwd: repoRoot, stdio: 'ignore' });
+    uncommitted = false;
+  } catch (e) { uncommitted = e && e.status === 1 ? true : null; }
+  if (revision && !/^[0-9a-f]{7,40}$/.test(revision)) revision = null;
+  return { schema_version: 1, markdown, revision, uncommitted };
+}
+const BUNDLED_ROADMAP = bundledRoadmap();
+
+// ---------------------------------------------------------------------------
+// Stage 2 — the Worker (unchanged apart from the plugin and the roadmap define).
 // ---------------------------------------------------------------------------
 await build({
   entryPoints: ['src/index.js'],
@@ -57,9 +82,11 @@ await build({
   target: 'es2022',
   loader: { '.woff2': 'binary', '.html': 'text' },
   plugins: [atlasVirtualModules],
+  define: { __PP_BUNDLED_ROADMAP__: JSON.stringify(BUNDLED_ROADMAP) },
   // CRITICAL: minify MUST be true. Changing to false breaks the build output
   // format and causes blank pages in production (Session 163 incident).
   // validate-dashboard-js.js enforces this as a pre-deploy gate.
   minify: true,
 });
 console.log('atlas client: dist/atlas/atlas.js (' + ATLAS_JS.length + ' chars, hash ' + ATLAS_HASH + ')');
+console.log(BUNDLED_ROADMAP ? 'roadmap fallback: ROADMAP.md at ' + (BUNDLED_ROADMAP.revision || 'unknown revision').slice(0, 12) + (BUNDLED_ROADMAP.uncommitted ? ' + uncommitted edits' : '') : 'roadmap fallback: none (ROADMAP.md missing, empty or too large)');

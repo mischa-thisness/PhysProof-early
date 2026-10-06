@@ -837,6 +837,7 @@ const PAPER_FOLD_FN = (proseSel) => {
           const SPA_PATHS = new Set([
             '/', '/index.html', '/live', '/sorrys', '/awareness/live',
             '/falsifiers', '/lessons', '/honest-history', '/axiom-simulator', '/papers',
+            '/progress', '/roadmap',
           ]);
           await page.setRequestInterception(true);
           page.on('request', (req) => {

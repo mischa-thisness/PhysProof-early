@@ -1183,6 +1183,36 @@ def _load_session_continuity(path='.session-continuity.json'):
     return report
 
 session_continuity = _load_session_continuity()
+
+# ROADMAP.md as published at /roadmap (Worker KV "roadmap", GET /api/roadmap).
+# Sent whole, never truncated: an over-limit file is left out with a warning
+# and the Worker keeps serving its previous copy, whose synced_at says how old
+# it is. The limit matches ROADMAP_MAX_CHARS in dashboard/src/api/routes.js.
+def _load_roadmap(path='ROADMAP.md', limit=256 * 1024):
+    if not os.path.isfile(path):
+        return None
+    with open(path, encoding='utf-8') as source:
+        text = source.read()
+    if not text.strip():
+        return None
+    if len(text.encode('utf-16-le')) // 2 > limit:
+        print(f"  WARNING: ROADMAP.md exceeds {limit} characters; not sent (the dashboard keeps its previous copy)", file=sys.stderr)
+        return None
+    import subprocess as _sp
+    revision = None
+    uncommitted = None
+    try:
+        r = _sp.run(['git', 'log', '-1', '--format=%H', '--', path], capture_output=True, text=True, timeout=10)
+        candidate = r.stdout.strip()
+        if r.returncode == 0 and re.fullmatch(r'[0-9a-f]{7,40}', candidate):
+            revision = candidate
+        d = _sp.run(['git', 'diff', '--quiet', 'HEAD', '--', path], capture_output=True, timeout=10)
+        uncommitted = {0: False, 1: True}.get(d.returncode)
+    except Exception:
+        pass
+    return {'schema_version': 1, 'markdown': text, 'revision': revision, 'uncommitted': uncommitted}
+
+roadmap = _load_roadmap()
 with open('.progress-observatory.json') as progress_file:
     progress_report = json.load(progress_file)
 if progress_report.get('schema_version') != 1:
@@ -1221,6 +1251,8 @@ payload = {
     'briefing': briefing,
     'briefing_session_id': briefing_session_id,
 }
+if roadmap is not None:
+    payload['roadmap'] = roadmap
 with open(os.environ['PAYLOAD_FILE'], 'w') as f:
     json.dump(payload, f)
 
