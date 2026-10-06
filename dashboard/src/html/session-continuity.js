@@ -2,11 +2,11 @@
 // String.raw preserves regexes through CLIENT_APP_JS's template-literal boundary.
 export const SESSION_CONTINUITY_CSS = String.raw`
 .sc-live { --sc-prose:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-.sc-live .sc-controls { flex:none; padding:12px 16px; border:1px solid var(--border3); border-radius:8px; background:var(--bg1); margin-bottom:12px; color:var(--text); }
-.sc-live .sc-controls-row { display:flex; align-items:end; flex-wrap:wrap; gap:10px 16px; }
+.sc-live .sc-controls { flex:none; padding:8px 12px; border:1px solid var(--border3); border-radius:8px; background:var(--bg1); margin-bottom:12px; color:var(--text); }
+.sc-live .sc-controls-row { display:flex; align-items:center; flex-wrap:wrap; gap:8px 14px; }
 .sc-live .sc-controls,.sc-live .sc-controls label,.sc-live .sc-controls select,.sc-live .sc-current>div { min-width:0; }
-.sc-live .sc-controls select { width:100%; }
-.sc-live .sc-controls label { display:flex; flex:1 1 190px; flex-direction:column; gap:4px; font-size:12px; color:var(--text2); max-width:360px; }
+.sc-live .sc-controls label { display:flex; flex:1 1 240px; flex-direction:row; align-items:center; gap:8px; font-size:12px; color:var(--text2); max-width:420px; white-space:nowrap; }
+.sc-live .sc-controls label>select { flex:1 1 0; width:auto; }
 .sc-live select,.sc-live .sc-button { min-height:44px; max-width:100%; padding:8px 10px; border:1px solid var(--border3); border-radius:5px; color:var(--text); background:var(--bg2); font:inherit; font-size:14px; }
 .sc-live .sc-button { cursor:pointer; }
 .sc-live .sc-button[aria-pressed="true"] { border-color:var(--cyan); color:var(--cyan); }
@@ -16,7 +16,20 @@ export const SESSION_CONTINUITY_CSS = String.raw`
 .sc-live :is(a,button,select,summary):focus-visible { outline:2px solid var(--cyan); outline-offset:3px; }
 .sc-live .sc-notice { font-family:var(--sc-prose); font-size:13px; line-height:1.5; margin:8px 0 0; color:var(--text2); }
 .sc-live .sc-warning { border-left:3px solid var(--amber); padding:8px 12px; color:var(--text); background:var(--bg2); }
-.sc-live .sc-current { display:grid; grid-template-columns:1.4fr 1fr; gap:12px 22px; padding:12px 0 0; margin-top:10px; border-top:1px solid var(--border); font-family:var(--sc-prose); font-size:14px; line-height:1.55; max-height:38vh; overflow-y:auto; overscroll-behavior:contain; }
+.sc-live .sc-current { display:grid; grid-template-columns:1.4fr 1fr; gap:12px 22px; padding:12px 0 0; margin-top:10px; border-top:1px solid var(--border); font-family:var(--sc-prose); font-size:14px; line-height:1.55; }
+.sc-live .sc-reader-context-body { max-height:45vh; overflow-y:auto; overscroll-behavior:contain; }
+.sc-live .sc-context { display:flex; flex-direction:column; min-height:0; overflow:hidden; background:var(--bg1); border:1px solid var(--border); border-radius:8px; color:var(--text); }
+.sc-live .sc-context-head { flex:none; display:flex; align-items:center; gap:10px; width:100%; min-height:40px; padding:8px 14px; border:0; border-bottom:1px solid var(--border); border-radius:8px 8px 0 0; background:var(--bg1); color:var(--text2); font:inherit; text-align:left; cursor:pointer; }
+.sc-live .sc-context[data-open="false"] .sc-context-head { border-bottom-color:transparent; border-radius:8px; }
+.sc-live .sc-context-head:hover .sc-context-title { color:var(--text-bright); }
+.sc-live .sc-context-chevron { flex:none; font-size:9px; color:var(--text3); transition:transform .15s ease; }
+.sc-live .sc-context[data-open="true"] .sc-context-chevron { transform:rotate(90deg); }
+.sc-live .sc-context-title { flex:none; font-size:10px; font-weight:600; text-transform:uppercase; letter-spacing:.06em; }
+.sc-live .sc-context-preview { flex:1 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font:12px/1.4 var(--sc-prose); color:var(--text3); }
+.sc-live .sc-context[data-open="true"] .sc-context-preview { visibility:hidden; }
+.sc-live .sc-context-body { flex:1 1 auto; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:10px 14px 12px; }
+.sc-live .sc-context-body[hidden] { display:none; }
+.sc-live .sc-context .sc-current { grid-template-columns:minmax(0,1fr); margin-top:0; padding-top:0; border-top:0; }
 .sc-live .sc-current h3 { margin:0 0 4px; color:var(--text2); font-size:12px; font-weight:500; text-transform:uppercase; letter-spacing:.06em; }
 .sc-live .sc-current p { margin:0; overflow-wrap:anywhere; }
 .sc-live .sc-update { grid-column:1/-1; font-size:12px; color:var(--text2); }
@@ -54,14 +67,13 @@ export const SESSION_CONTINUITY_CSS = String.raw`
 .sc-live .sc-investigation-head h3 { font-size:15px; line-height:1.5; color:var(--text-bright); margin:0; }
 .sc-live .sc-investigation-events>summary { padding:10px 14px; }
 .sc-live .sc-panel-empty { padding:20px; color:var(--text2); font:14px/1.65 var(--sc-prose); }
-.sc-live.sc-reader-focus .main { grid-template-columns:minmax(0,1fr); }
-.sc-live.sc-reader-focus .right-col,.sc-live.sc-reader-focus .heartbeats-panel { display:none!important; }
+.sc-live.sc-reader-focus .main { grid-template-columns:minmax(0,920px); grid-template-rows:minmax(0,1fr); grid-template-areas:"journal"; justify-content:center; }
+.sc-live.sc-reader-focus .feed,.sc-live.sc-reader-focus .heartbeats-panel,.sc-live.sc-reader-focus .sc-context { display:none!important; }
 .sc-live.sc-reader-focus .journal-panel { display:flex!important; }
-.sc-live.sc-reader-focus .left-col { display:flex!important; max-width:920px; width:100%; margin:0 auto; }
 .sc-live.sc-reader-focus .journal-content { padding-left:clamp(14px,4vw,45px); padding-right:clamp(14px,4vw,45px); }
 .sc-live .sc-journal-technical[open] .journal-svg { margin-bottom:22px; }
-@media(max-width:1023px) { .sc-live .sc-controls { margin:0 0 12px; border-radius:0; } .sc-live .sc-controls-row { align-items:stretch; } .sc-live .sc-controls label { max-width:none; } .sc-live.sc-reader-focus .left-col { display:block!important; } }
-@media(max-width:599px) { .sc-live .sc-controls { padding:12px; } .sc-live .sc-controls label { flex-basis:100%; } .sc-live .sc-current { grid-template-columns:1fr; } .sc-live .sc-journal-reader { font-size:16px; } .sc-live .sc-journal-reader h2 { font-size:23px; } .sc-live .sc-notice,.sc-live .sc-byline,.sc-live .sc-event-meta,.sc-live .sc-update,.sc-live .sc-controls label,.sc-live .sc-links a,.sc-live .sc-session-link { font-size:14px; } .sc-live .sc-links a,.sc-live .sc-session-link { min-height:44px; } .sc-live .sc-investigation-group { margin:8px 0; } }
+@media(max-width:1023px) { .sc-live .sc-controls { margin:0 0 12px; border-radius:0; } .sc-live .sc-controls-row { align-items:stretch; } .sc-live .sc-controls label { max-width:none; } .sc-live .sc-context { overflow:visible; margin:0 0 12px; } .sc-live .sc-context-head { min-height:44px; } .sc-live .sc-context-title,.sc-live .sc-context-chevron { font-size:11px; } .sc-live .sc-context-body,.sc-live .sc-reader-context-body { max-height:none; overflow:visible; } }
+@media(max-width:599px) { .sc-live .sc-controls { padding:12px; } .sc-live .sc-context-title,.sc-live .sc-context-chevron { font-size:12px; } .sc-live .sc-context-preview { font-size:13px; } .sc-live .sc-controls label { flex-basis:100%; } .sc-live .sc-current { grid-template-columns:1fr; } .sc-live .sc-journal-reader { font-size:16px; } .sc-live .sc-journal-reader h2 { font-size:23px; } .sc-live .sc-notice,.sc-live .sc-byline,.sc-live .sc-event-meta,.sc-live .sc-update,.sc-live .sc-controls label,.sc-live .sc-links a,.sc-live .sc-session-link { font-size:14px; } .sc-live .sc-links a,.sc-live .sc-session-link { min-height:44px; } .sc-live .sc-investigation-group { margin:8px 0; } }
 @media(prefers-reduced-motion:reduce) { .sc-live,.sc-live * { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
 `;
 
@@ -92,7 +104,7 @@ function scCaptureReading() {
   if(!SC.renderedKey || typeof document==='undefined') return;
   var root=document.querySelector('.sc-live'); if(!root) return;
   var saved={scroll:{},details:[],journals:[],focus:null};
-  ['#content','.journal-panel','#hb-scroll','#event-list'].forEach(function(selector){var el=document.querySelector(selector);if(el)saved.scroll[selector]=el.scrollTop;});
+  ['#content','.journal-panel','#hb-scroll','#event-list','.feed','.sc-context-body','.sc-reader-context-body'].forEach(function(selector){var el=document.querySelector(selector);if(el)saved.scroll[selector]=el.scrollTop;});
   root.querySelectorAll('details[open][data-sc-detail]:not([data-sc-auto-open])').forEach(function(el){saved.details.push(el.getAttribute('data-sc-detail'));});
   root.querySelectorAll('.journal-entry.open').forEach(function(el){saved.journals.push(el.id);});
   var active=document.activeElement; if(active && root.contains(active) && active.id) saved.focus=active.id;
@@ -284,10 +296,13 @@ function scDecisionTrail() {
   var rows=scArray(SC.data&&SC.data.decisions).filter(scDecisionAllowed);if(!rows.length)return '';
   return '<details data-sc-detail="decision-history"><summary>Decision history and dated follow-ups · '+rows.length+'</summary>'+rows.map(function(r){return '<article class="sc-followup"><p class="sc-byline">Original decision · session '+scEsc(r.session_id)+' · '+scEsc(scDate(r.recorded_at))+' · '+scEsc(r.author||'author unrecorded')+'</p>'+(SC.investigation&&!r.investigation_id?'<p class="sc-byline">Session-level context; not explicitly linked to this investigation.</p>':'')+'<p>'+scEsc(r.text)+'</p><p class="sc-byline">Original status: '+scStatus(r.status)+' · Current recorded status: '+(r.conflict?'conflicting records':scStatus(r.effective_status||r.status))+'</p>'+(r.falsifier?'<p>Falsifier: '+scEsc(r.falsifier)+'</p>':'')+scEvidence(r.evidence)+scRecordFollowups('decision',r.decision_id,r.id)+'</article>';}).join('')+'</details>';
 }
-function scContextHTML(events) {
+function scLatestFinding(events) {
   var cognitive=events.filter(function(e){return ['strategy','discovery','pivot','stuck','insight','proved','milestone','counterexample','calibration','note'].indexOf(e.type)>=0&&e.message&&e.message.indexOf('<svg')<0;});
-  var latest=cognitive[cognitive.length-1],c=SC.session&&scCapsuleFor(SC.session),pending=scPendingDecisions();
-  var finding=latest?scEventMessage(latest):c&&!c.conflict?c.outcome:'No finding is recorded in the available selection.';
+  var latest=cognitive[cognitive.length-1],c=SC.session&&scCapsuleFor(SC.session);
+  return {latest:latest,capsule:c,finding:latest?scEventMessage(latest):c&&!c.conflict?c.outcome:'No finding is recorded in the available selection.'};
+}
+function scContextHTML(events) {
+  var lf=scLatestFinding(events),latest=lf.latest,c=lf.capsule,finding=lf.finding,pending=scPendingDecisions();
   var check=pending.length?pending.map(function(d){return (d.conflict?'Conflicting decision records: ':'')+(SC.investigation&&!d.investigation_id?'Session-level context: ':'')+scText(d.text);}).join(' '):c&&!c.conflict?c.next_decision:'No pending check is recorded in the available selection.';
   var updated=events.reduce(function(v,e){var t=e.timestamp||e.received_at;return Date.parse(t)>Date.parse(v||'1970-01-01')?t:v;},c&&c.recorded_at||'');
   var freshness=scFreshness(updated),investigations=scInvestigations().filter(function(r){return r.investigation_id===SC.investigation;});
@@ -312,9 +327,34 @@ function scControls(sessions,events) {
   var focus='<button type="button" class="sc-button" id="sc-reader-focus" aria-pressed="'+SC.reader+'"'+(SC.reader?' aria-label="Exit reader focus"':'')+'>'+(SC.reader?'Exit focus':'Reader focus')+'</button>';
   var refresh='<button type="button" class="sc-button" id="sc-refresh"'+(SC.phase==='loading'?' disabled':'')+'>'+(SC.phase==='loading'?'Loading…':'Refresh records')+'</button>';
   var controls=SC.reader?'<div class="sc-focus-bar"><span>'+scEsc(SC.session?'Session '+SC.session:SC.investigation?'Linked session journals':'Session journals')+'</span>'+focus+'</div><details data-sc-detail="reader-settings"><summary>Change session or investigation</summary><div class="sc-controls-row">'+selectors+refresh+'</div></details>':'<div class="sc-controls-row">'+selectors+focus+refresh+'</div>';
+  // Outside reader focus the context is its own frame in the Live grid
+  // (scContextPanel); this toolbar stays one row so it cannot squeeze the frames.
+  return '<section class="sc-controls" id="session-continuity-controls" aria-label="Connected research records">'+controls+(notice?'<p class="sc-notice'+(SC.error?' sc-warning':'')+'" id="sc-continuity-notice" role="status">'+scEsc(notice)+'</p>':'')+(warnings.length?'<details data-sc-detail="record-warnings"><summary>Record warnings · '+warnings.length+'</summary><ul>'+warnings.map(function(w){return '<li>'+scEsc(w.message||w)+'</li>';}).join('')+'</ul></details>':'')+(SC.reader?'<details data-sc-detail="reader-context"><summary>Investigation context and pending check</summary><div class="sc-reader-context-body">'+scContextBody(events)+'</div></details>':'')+'</section>';
+}
+function scContextBody(events) {
   var reportAge=SC.data?'<p class="sc-notice">Continuity snapshot: '+scEsc(scDate(SC.data.generated_at))+' · '+scFreshness(SC.data.generated_at).status+'. Authored records and activity are separate evidence.</p>':'';
-  var context=scContextHTML(events)+scDecisionTrail()+reportAge;
-  return '<section class="sc-controls" id="session-continuity-controls" aria-label="Connected research records">'+controls+(notice?'<p class="sc-notice'+(SC.error?' sc-warning':'')+'" id="sc-continuity-notice" role="status">'+scEsc(notice)+'</p>':'')+(warnings.length?'<details data-sc-detail="record-warnings"><summary>Record warnings · '+warnings.length+'</summary><ul>'+warnings.map(function(w){return '<li>'+scEsc(w.message||w)+'</li>';}).join('')+'</ul></details>':'')+(SC.reader?'<details data-sc-detail="reader-context"><summary>Investigation context and pending check</summary>'+context+'</details>':context)+'</section>';
+  return scContextHTML(events)+scDecisionTrail()+reportAge;
+}
+var scContextPref=Object.create(null);
+function scContextTier() { return typeof _isCompact==='function'&&_isCompact()?'compact':'wide'; }
+function scContextOpen() {
+  var tier=scContextTier();if(typeof scContextPref[tier]==='boolean')return scContextPref[tier];
+  try{var v=localStorage.getItem('physproof.live.context.'+tier);if(v==='open'||v==='closed')return (scContextPref[tier]=v==='open');}catch(_){}
+  return tier==='wide';
+}
+function scSetContextOpen(open) {
+  var tier=scContextTier();scContextPref[tier]=open;
+  try{localStorage.setItem('physproof.live.context.'+tier,open?'open':'closed');}catch(_){}
+  var panel=document.getElementById('sc-context'),head=document.getElementById('sc-context-toggle'),body=document.getElementById('sc-context-body');
+  if(panel)panel.setAttribute('data-open',String(open));if(head)head.setAttribute('aria-expanded',String(open));if(body)body.hidden=!open;
+}
+function scContextPanel(events) {
+  var open=scContextOpen(),inv=SC.investigation?scInvestigations().filter(function(r){return r.investigation_id===SC.investigation;})[0]:null;
+  var preview=(inv?scText(inv.title||inv.investigation_id)+' · ':'')+scLatestFinding(events).finding;
+  return '<section class="sc-context" id="sc-context" data-open="'+open+'" aria-label="Context for the selected sessions">'
+    +'<button type="button" class="sc-context-head" id="sc-context-toggle" aria-expanded="'+open+'" aria-controls="sc-context-body" title="Show or hide the latest finding, pending check and decision history">'
+    +'<span class="sc-context-chevron" aria-hidden="true">&#9654;</span><span class="sc-context-title">Context</span><span class="sc-context-preview">'+scEsc(preview)+'</span></button>'
+    +'<div class="sc-context-body" id="sc-context-body"'+(open?'':' hidden')+'>'+scContextBody(events)+'</div></section>';
 }
 function scBind() {
   if(SC.bound)return;SC.bound=true;
@@ -322,8 +362,9 @@ function scBind() {
   document.addEventListener('click',function(e){
     if(e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     var summary=e.target.closest&&e.target.closest('summary');if(summary&&summary.parentElement.hasAttribute('data-sc-auto-open'))summary.parentElement.removeAttribute('data-sc-auto-open');
-    var target=e.target.closest&&e.target.closest('[data-sc-follow],[data-sc-session-link],[data-sc-source],#sc-reader-focus,#sc-refresh');if(!target)return;
-    if(target.id==='sc-refresh'){e.preventDefault();scEnsureContinuity(true);}
+    var target=e.target.closest&&e.target.closest('[data-sc-follow],[data-sc-session-link],[data-sc-source],#sc-reader-focus,#sc-refresh,#sc-context-toggle');if(!target)return;
+    if(target.id==='sc-context-toggle'){e.preventDefault();scSetContextOpen(target.getAttribute('aria-expanded')!=='true');}
+    else if(target.id==='sc-refresh'){e.preventDefault();scEnsureContinuity(true);}
     else if(target.id==='sc-reader-focus'){e.preventDefault();scNavigate(SC.session,SC.investigation,SC.reader?window._mobileSubView:'journals',!SC.reader);}
     else if(target.hasAttribute('data-sc-follow')){e.preventDefault();scNavigate('',target.getAttribute('data-sc-follow'));}
     else if(target.hasAttribute('data-sc-session-link')){e.preventDefault();scNavigate(target.getAttribute('data-sc-session-link'),SC.investigation);}

@@ -16920,12 +16920,14 @@ function renderLiveView() {
   // one shrinking column and ended up overlapping.
   html += renderLiveSubnavHtml();
 
-  // Journal panel (left column)
+  // (2026-10-05) The four Live frames are direct children of .main and are placed by
+  // grid-area (styles/base.js): at >=1280 three columns -- Session journal |
+  // Recorded activity | Context over Heartbeats; at 1024-1279 quadrants; at
+  // <=1023 one frame at a time (styles/responsive.js). DOM order is the compact
+  // reading order, so Context comes first. Reader focus keeps its context in
+  // the toolbar instead (scControls).
   html += '<div class="main">';
-
-  // Left column wrapper (s575): Session journal stacked over the Heartbeats
-  // frame. The .main grid is now [left-col | right-col].
-  html += '<div class="left-col">';
+  if (!SC.reader) html += scContextPanel(events);
 
   html += '<div class="journal-panel">'
     + '<div class="journal-header"><span>Session journal</span>'
@@ -16996,11 +16998,6 @@ function renderLiveView() {
   }
   html += '</div>'; // close journal-panel
 
-  // Heartbeats frame — lower-left quadrant, below the journal feed.
-  html += renderHeartbeatsPanel();
-  html += '</div>'; // close left-col
-
-  html += '<div class="right-col">';
   html += '<div class="feed">'
     + '<div class="feed-header">'
     + '<div class="feed-title-block" role="button" tabindex="0" title="Click to read the current session briefing" onclick="openBriefingModal(this)" onkeydown="if(event.key===&#39;Enter&#39;||event.key===&#39; &#39;){event.preventDefault();openBriefingModal(this);}"><span class="feed-title">Recorded activity</span></div>'
@@ -17031,7 +17028,7 @@ function renderLiveView() {
     + '</div>'
     + '</div>';
 
-  html += '</div>'; // close right-col
+  html += renderHeartbeatsPanel();
 
   html += '</div>'; // close main
   html += '</div>'; // close live-container

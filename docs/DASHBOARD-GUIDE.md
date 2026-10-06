@@ -52,13 +52,15 @@ Three tiers, defined once in `dashboard/src/styles/responsive.js` (`RESPONSIVE_C
 
 | Tier | Width | Navigation | Live view | Graph |
 |------|-------|-----------|-----------|-------|
-| **phone** | ≤ 599 | bottom tab bar + More sheet | one panel at a time | List by default, Graph on request |
-| **tablet** | 600–1023 | header Graph / Live / More ▾ + search icon | one panel at a time via `.live-subnav` | Graph by default, List on request |
-| **desktop** | ≥ 1024 | header nav + More ▾ | all three panels | SVG graph + sidebar |
+| **phone** | ≤ 599 | bottom tab bar + More sheet | one panel at a time, Context strip collapsed above it | List by default, Graph on request |
+| **tablet** | 600–1023 | header Graph / Live / More ▾ + search icon | one panel at a time via `.live-subnav`, Context strip collapsed above it | Graph by default, List on request |
+| **desktop** | 1024–1279 | header nav + More ▾ | quadrants: Journal over Heartbeats beside Context over Recorded activity | SVG graph + sidebar |
+| **desktop** | ≥ 1280 | header nav + More ▾ | three columns: Journal, Recorded activity, Context over Heartbeats | SVG graph + sidebar |
 
 Load-bearing invariants:
 
 - **`#content` is the ONE scroll container at ≤1023.** Everything inside it flows; nothing else may clip. `renderCurrentView()` no longer writes inline `overflow`/`padding` on the compact tiers (it still does on desktop). The two worst bugs this pass fixed were both violations of exactly this: the phone `.live-container` clip (s584) and the tablet graph route, where an inline `overflow:hidden` clipped 17 249 px of list with no scroller anywhere.
+- **Live frames are grid cells, never banners (2026-10-05).** `/live` has a one-row toolbar (`#session-continuity-controls`: Session / Investigation / Reader focus / Refresh) and four frames that are direct children of `.main`, placed by `grid-area` in `styles/base.js`: `.journal-panel`, `.feed`, `.heartbeats-panel` and the session-continuity **Context** frame (`.sc-context`: target, latest finding, pending check, decision history). Context's row is `fit-content(50%)` at ≥ 1280 and `fit-content(35%)` in the quadrants, so it takes what it needs up to that share and scrolls inside; its header button (`#sc-context-toggle`) collapses it, remembered per tier in `localStorage['physproof.live.context.{wide,compact}']` (open on desktop, collapsed on compact by default). The previous design put this content in a banner above the grid: it grew with the records (625 of 935 px at 1994×1194) and squeezed Recorded activity and Heartbeats to 2 px at 1366×768. Reader focus keeps its context in a toolbar `<details>` capped at 45vh. `tests/session-continuity-browser.js` asserts the geometry at 1440×1000, 1280×720, 1920×1080 and 1100×800.
 - **Sub-views** are `body.mobile-view-{live,journals,heartbeats}`, set by `navigateTo` whenever `_isCompact()`. Two controls write the same state and `_syncSubviewControls()` keeps both marked.
 - **Graph mode** is `body.graph-svg-mode` + `localStorage['physproof.graph.mode']`. `renderGraph()` gates on `_svgGraphActive()`, so a phone that never opts in still builds no SVG, and switching back to List frees it.
 - **Type floors**: 11 px labels / 12 px prose at ≤1023, one step larger on phone, as two grouped blocks in `responsive.js`. Two documented exceptions stay small: micro-labels printed inside 14–16 px bars, and SVG text (artwork legibility is the portrait mobile twin — `docs/SVG-PROTOCOL.md`). The inline-size catch-all carries `:not(svg *)` for that reason: SVG text is sized by a font-size *attribute* in viewBox units, and forcing CSS px on it breaks the composed layout rather than enlarging anything.

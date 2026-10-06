@@ -585,15 +585,24 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 /* === Live View CSS === */
 .live-container { width: 100%; height: 100%; display: flex; flex-direction: column; overflow: hidden; }
 
-.main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; height: 100%; overflow: hidden; position: relative; flex: 1; min-height: 0; }
-.left-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: hidden; }
-.right-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: hidden; }
-/* Left column reflow (s575): Session journal (top) stacked over the Heartbeats
-   frame (bottom ~quarter of the dashboard). Each scrolls internally; the page
-   never grows. */
-.left-col { display: flex; flex-direction: column; gap: 12px; min-height: 0; overflow: hidden; }
-.left-col > .journal-panel { flex: 1.4 1 0; }
-.heartbeats-panel { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: fit-content(35%) minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "journal context" "journal feed" "heartbeats feed"; gap: 12px 16px; height: 100%; overflow: hidden; position: relative; flex: 1; min-height: 0; }
+/* Live frames (2026-10-05): the four frames are direct children of .main, placed
+   by grid-area. The session-continuity Context frame used to be a banner above
+   the grid; it grew with its records (625 of 935 px at 1994x1194) and squeezed
+   the other three frames to a strip. Now it is a frame whose row is
+   fit-content(N%), so it takes what it needs up to that share and scrolls
+   inside. 1024-1279 (this rule): quadrants -- Journal over Heartbeats beside
+   Context over Recorded activity. >=1280 (below): three columns. Every frame
+   scrolls internally; the page never grows. <=1023: responsive.js shows one
+   frame at a time. */
+.main > .journal-panel { grid-area: journal; }
+.main > .feed { grid-area: feed; }
+.main > .heartbeats-panel { grid-area: heartbeats; }
+.main > .sc-context { grid-area: context; }
+@media (min-width: 1280px) {
+  .main { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(300px, .8fr); grid-template-rows: fit-content(50%) minmax(0, 1fr); grid-template-areas: "journal feed context" "journal feed heartbeats"; }
+}
+.heartbeats-panel { min-height: 0; display: flex; flex-direction: column; background: var(--bg1); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
 .hb-header { padding: 10px 14px; border-bottom: 1px solid var(--border); display: flex; align-items: baseline; gap: 10px; row-gap: 6px; flex-wrap: wrap; position: sticky; top: 0; background: var(--bg1); z-index: 1; flex-shrink: 0; }
 .hb-title { font-size: 10px; font-weight: 600; color: var(--text2); text-transform: uppercase; letter-spacing: .06em; }
 .hb-lastgen { font-size: 9px; color: var(--text3); margin-left: auto; white-space: nowrap; }
@@ -710,13 +719,17 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 /* === System Metrics Widget === */
 .sysmetrics-widget { padding: 6px 16px; border-bottom: 1px solid var(--border); background: var(--bg1); font-size: 9px; }
 .sysmetrics-widget.gauge-stale { opacity: 0.5; }
-.sysmetrics-row { display: flex; align-items: center; gap: 12px; margin-bottom: 3px; }
+/* Rows wrap instead of overlapping (2026-10-05): the three-column Live layout
+   puts this widget in a ~400-700px column, where nowrap cells that could shrink
+   to 0 painted their labels and values over each other. min-content keeps each
+   cell legible; a narrow column gets a second line. */
+.sysmetrics-row { display: flex; flex-wrap: wrap; align-items: center; gap: 3px 12px; margin-bottom: 3px; }
 .sysmetrics-row:last-child { margin-bottom: 0; }
 .sysmetrics-row > .sysmetrics-cell + .sysmetrics-cell,
 .sysmetrics-row > .sysm-group + .sysmetrics-cell,
 .sysmetrics-row > .sysmetrics-cell + .sysm-group,
 .sysmetrics-row > .sysm-group + .sysm-group { border-left: 1px solid var(--border); padding-left: 12px; }
-.sysmetrics-cell { display: flex; align-items: center; gap: 4px; min-width: 0; flex: 1 1 0; }
+.sysmetrics-cell { display: flex; align-items: center; gap: 4px; min-width: min-content; flex: 1 1 0; }
 .sysmetrics-cell svg { flex: 1 1 0; min-width: 40px; }
 .sysmetrics-label { font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: #a68ee7; min-width: 30px; flex-shrink: 0; }
 .sysmetrics-val { font-size: 9px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; flex-shrink: 0; color: #a68ee7; }
@@ -1164,11 +1177,10 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
      (Live / Journals / Heartbeats) are mutually exclusive — each shows exactly
      one full-width panel and hides the other two. (audit s580 NAV) */
   .main { display: block !important; grid-template-columns: 1fr !important; gap: 0 !important; height: auto !important; overflow: visible !important; }
-  .left-col, .right-col { display: block !important; gap: 0 !important; overflow: visible !important; }
   /* Panels flow into the page scroll: drop their height caps + inner overflow so
      they grow to content height and #content scrolls the whole thing (audit s584). */
   .journal-panel, .feed, .heartbeats-panel { max-height: none; overflow: visible !important; }
-  /* The heartbeats panel is flex:1 inside .left-col on desktop; when it is the sole
+  /* The heartbeats panel fills a grid row on desktop; when it is the sole
      visible panel on phone it must not collapse on short/loading data — keep the 70vh
      floor (with !important so the s584 overflow:visible override above can't defeat it). */
   body.mobile-view-heartbeats .heartbeats-panel { display: flex !important; min-height: 70vh !important; }

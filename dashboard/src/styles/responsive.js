@@ -111,7 +111,9 @@ export const RESPONSIVE_CSS = `
 
   /* ---- Live view: exactly one panel, on both compact tiers --------- */
   .main { display: block !important; grid-template-columns: 1fr !important; gap: 0 !important; height: auto !important; overflow: visible !important; }
-  .left-col, .right-col { display: block !important; gap: 0 !important; overflow: visible !important; }
+  /* The Context frame (session continuity) is first in .main and stays above
+     every sub-view, collapsed by default: the selection it describes filters
+     all three panels. */
   body.mobile-view-live .journal-panel,
   body.mobile-view-live .heartbeats-panel { display: none !important; }
   body.mobile-view-live .feed { display: block !important; }

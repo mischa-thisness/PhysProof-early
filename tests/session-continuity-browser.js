@@ -94,6 +94,37 @@ async function main() {
     assert.ok((await page.$$eval('#event-list [data-sc-event-session]', es => es.map(e => e.dataset.scEventSession))).every(s => s === '914'));
     assert.ok((await page.$$eval('#hb-scroll .hb-card', es => es.map(e => e.dataset.scHeartbeatSession))).every(s => s === '914'));
     assert.match(await page.$eval('.sc-session-capsule', e => e.innerText), /Stone|domain|generator/i);
+    // Frame layout: the Context frame is a grid cell, never a banner that squeezes the others.
+    const frames = () => page.evaluate(() => {
+      const box = s => { const e = document.querySelector('.main > ' + s); if (!e) return null; const b = e.getBoundingClientRect(); return { top: Math.round(b.top), left: Math.round(b.left), bottom: Math.round(b.bottom), w: Math.round(b.width), h: Math.round(b.height), display: getComputedStyle(e).display }; };
+      return { mainBox: (() => { const b = document.querySelector('.main').getBoundingClientRect(); return { top: Math.round(b.top), h: Math.round(b.height) }; })(), toolbar: Math.round(document.querySelector('#session-continuity-controls').getBoundingClientRect().height), context: box('.sc-context'), journal: box('.journal-panel'), feed: box('.feed'), heartbeats: box('.heartbeats-panel') };
+    });
+    for (const [width, height] of [[1440, 1000], [1280, 720], [1920, 1080]]) {
+      await page.setViewport({ width, height });
+      const f = await frames();
+      assert.ok(f.toolbar <= 80, `toolbar is one row at ${width}x${height}: ${f.toolbar}px`);
+      assert.ok(f.journal.left < f.feed.left && f.feed.left < f.context.left, `three columns at ${width}x${height}: ${JSON.stringify(f)}`);
+      assert.equal(f.context.left, f.heartbeats.left, 'Context sits over Heartbeats in the third column');
+      assert.ok(f.heartbeats.top >= f.context.bottom, 'Heartbeats below Context');
+      assert.ok(f.journal.h >= f.mainBox.h - 2 && f.feed.h >= f.mainBox.h - 2, `journal and activity span the full height at ${width}x${height}: ${JSON.stringify(f)}`);
+      assert.ok(f.context.h <= f.mainBox.h * 0.5 + 2, `Context is capped at half the height: ${JSON.stringify(f)}`);
+      assert.ok(f.heartbeats.h >= f.mainBox.h * 0.4, `Heartbeats keeps at least 40%: ${JSON.stringify(f)}`);
+    }
+    await page.setViewport({ width: 1100, height: 800 });
+    {
+      const f = await frames();
+      assert.ok(f.journal.left === f.heartbeats.left && f.context.left === f.feed.left && f.journal.left < f.context.left, `quadrants at 1100x800: ${JSON.stringify(f)}`);
+      assert.ok(f.heartbeats.top > f.journal.bottom - 2 && f.feed.top > f.context.bottom - 2, 'Journal over Heartbeats, Context over Recorded activity');
+      assert.ok(f.feed.h >= 200 && f.journal.h >= 200 && f.heartbeats.h >= 120, `no frame squeezed at 1100x800: ${JSON.stringify(f)}`);
+    }
+    await page.setViewport({ width: 1440, height: 1000 });
+    const openHeartbeats = (await frames()).heartbeats.h;
+    await page.click('#sc-context-toggle');
+    assert.equal(await page.$eval('#sc-context-body', e => e.hidden), true, 'Context collapses');
+    assert.equal(await page.$eval('#sc-context-toggle', e => e.getAttribute('aria-expanded')), 'false');
+    assert.ok((await frames()).heartbeats.h > openHeartbeats, 'collapsing Context gives Heartbeats the room');
+    await page.focus('#sc-context-toggle'); await page.keyboard.press('Enter');
+    assert.equal(await page.$eval('#sc-context-body', e => e.hidden), false, 'keyboard reopens Context');
     assert.equal(await page.$eval('.sc-journal-technical', e => e.open), false);
     await page.click('[data-sc-source]');
     await page.waitForFunction(() => document.querySelector('#lean-file-body')?.innerText.includes('stones_theorem_unconditional'));
@@ -131,7 +162,8 @@ async function main() {
     assert.match(await page.$eval('#event-list', e => e.innerText), /Original editorial warning/);
     await page.click('#sc-reader-focus');
     assert.equal(await page.$eval('#sc-reader-focus', e => e.getAttribute('aria-pressed')), 'true');
-    assert.equal(await page.$eval('.right-col', e => getComputedStyle(e).display), 'none');
+    assert.equal(await page.$eval('.feed', e => getComputedStyle(e).display), 'none');
+    assert.equal(await page.$('.main > .sc-context'), null, 'reader focus keeps its context in the toolbar, not a frame');
     assert.equal(new URL(page.url()).searchParams.get('reader'), '1');
     await page.click('.sc-journal-technical summary');
     const typography = await page.$eval('.sc-technical-body', e => ({ prose: getComputedStyle(e.querySelector('p')).fontFamily, code: getComputedStyle(e.querySelector('code')).fontFamily }));
