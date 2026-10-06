@@ -376,6 +376,16 @@ theorem smul_sect (e : PB.LocalTrivialization U) {p : P} (hp : PB.proj p ∈ U) 
   rw [hcoord]
   exact hh
 
+/-- **On a chart, the bundle's division map is the chart formula** `c q * (c p)⁻¹`
+    (session 919). This pins the `division_continuous` field of `PrincipalBundle` to the
+    translation function every chart computes, so the field is not an extra choice on a
+    locally trivial bundle. -/
+theorem division_eq_coord (e : PB.LocalTrivialization U) {p q : P} (hp : PB.proj p ∈ U)
+    (hpq : PB.proj p = PB.proj q) : PB.division (p, q) = e.coord q * (e.coord p)⁻¹ := by
+  have h := e.coord_smul (PB.division (p, q)) hp
+  rw [PB.division_smul hpq] at h
+  rw [h, mul_inv_cancel_right]
+
 /-- The chart separates points of a fibre: same base point, same fibre coordinate,
     same point. -/
 theorem eq_of_coord_eq (e : PB.LocalTrivialization U) {p q : P} (hp : PB.proj p ∈ U)
@@ -756,6 +766,7 @@ assert_no_sorry PrincipalBundle.LocalTrivialization.proj_sect
 assert_no_sorry PrincipalBundle.LocalTrivialization.coord_sect
 assert_no_sorry PrincipalBundle.LocalTrivialization.coord_smul
 assert_no_sorry PrincipalBundle.LocalTrivialization.smul_sect
+assert_no_sorry PrincipalBundle.LocalTrivialization.division_eq_coord
 assert_no_sorry PrincipalBundle.LocalTrivialization.eq_of_coord_eq
 assert_no_sorry PrincipalBundle.LocalTrivialization.continuousOn_coord
 assert_no_sorry PrincipalBundle.LocalTrivialization.continuousOn_sect
@@ -806,6 +817,9 @@ def probeUnitBundle : PrincipalBundle G G Unit where
     have h' : g * p = 1 * p := by rw [one_mul]; simpa [smul_eq_mul] using h
     exact mul_right_cancel h'
   action_transitive := fun p q _ => ⟨q * p⁻¹, by simp [smul_eq_mul]⟩
+  -- The group acting on itself: division `(p, q) ↦ q * p⁻¹`, continuous everywhere.
+  division_continuous := ⟨fun pq => pq.2 * pq.1⁻¹,
+    (continuous_snd.mul continuous_fst.inv).continuousOn, fun p q _ => by simp [smul_eq_mul]⟩
 
 /-- **PROBE 1 (continued).** It carries a global trivialization `G ≅ Unit × G`. -/
 def probeUnitTrivialization : (probeUnitBundle (G := G)).Trivialization where
@@ -854,6 +868,18 @@ example {P : Type*} [TopologicalSpace P] [MulAction G P] {M : Type*} [Topologica
     {PB : PrincipalBundle G P M} {U V : Set M} (e : PB.LocalTrivialization U)
     (hV : IsOpen V) (hVU : V ⊆ U) (p : P) :
     (e.restrict V hV hVU).coord p = e.coord p := rfl
+
+-- **PROBE 5 (session 919: charts give the division field).** The chart coordinates of
+-- any locally trivial bundle satisfy every hypothesis of
+-- `hasContinuousDivision_of_local_coords`, so `division_continuous` is derivable from the
+-- trivializations; the lemma's hypotheses are met by real chart data, not vacuous.
+example {P : Type*} [TopologicalSpace P] [MulAction G P] {M : Type*} [TopologicalSpace M]
+    {ι : Type*} (LTB : LocallyTrivialPrincipalBundle G P M ι) :
+    HasContinuousDivision G LTB.proj :=
+  hasContinuousDivision_of_local_coords LTB.proj LTB.proj_continuous LTB.baseSet
+    LTB.open_baseSet LTB.exists_mem_baseSet (fun i => (LTB.triv i).coord)
+    (fun i => (LTB.triv i).continuousOn_coord) (fun i g _ hp => (LTB.triv i).coord_smul g hp)
+    LTB.action_transitive
 
 end Probes
 end PhysProof

@@ -658,6 +658,12 @@ def trivBundle : PrincipalBundle G (ℝ × G) ℝ where
     have h1 : p.1 = q.1 := hpq
     show ((p.1, q.2 * p.2⁻¹ * p.2) : ℝ × G) = q
     rw [inv_mul_cancel_right, h1]⟩
+  -- Division on the trivial bundle: `(p, q) ↦ q.2 * p.2⁻¹`, continuous everywhere.
+  division_continuous := ⟨fun pq => pq.2.2 * pq.1.2⁻¹,
+    (continuous_snd.snd.mul continuous_fst.snd.inv).continuousOn, fun p q hpq => by
+      have h1 : p.1 = q.1 := hpq
+      change ((p.1, q.2 * p.2⁻¹ * p.2) : ℝ × G) = q
+      rw [inv_mul_cancel_right, h1]⟩
 
 /-- The chart over `U` **twisted** by a constant group element `h`. Equivariance holds
     because the twist multiplies on the right and the action on the left. -/
