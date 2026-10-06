@@ -6,8 +6,8 @@ phase: 10
 difficulty: easy
 blocks:
 blockedBy: measurement, consistency, testable_prediction
-desc: Three independent tests of strong-field GR — Mercury perihelion precession (Le Verrier-Einstein), NANOGrav 15-year stochastic gravitational-wave background (2023 detection), and the GW170817 binary neutron star chirp mass.
-relevance: Mercury's 43"/century anomalous perihelion precession was one of GR's first three classical tests (Einstein 1915); modern radar ranging has driven the precision to milli-arcsecond level (Park et al. 2017). The NANOGrav 15-year data release (Agazie et al. 2023) reported the first evidence for a Hellings-Downs angular correlation, consistent with a stochastic gravitational-wave background at f = 1 yr⁻¹. GW170817's binary neutron star inspiral (Abbott et al. 2017) gave a precision chirp mass measurement consistent with two NS-class component masses. Domain cosmology_gravity expands from 20 to 23 benchmarks.
+desc: Three independent tests of GR in different regimes — Mercury perihelion precession (Le Verrier-Einstein; weak-field, first post-Newtonian), NANOGrav 15-year stochastic gravitational-wave background (2023 detection), and the GW170817 binary neutron star chirp mass.
+relevance: Mercury's 43"/century anomalous perihelion precession was one of GR's first three classical tests (Einstein 1915); modern ephemeris fits to radiometric ranging of the MESSENGER spacecraft give the total precession to 0.0015"/century, with the GR term computed inside the fitted PPN model rather than measured as a residual (Park et al. 2017). The NANOGrav 15-year data release (Agazie et al. 2023) reported the first evidence for a Hellings-Downs angular correlation, consistent with a stochastic gravitational-wave background at f = 1 yr⁻¹. GW170817's binary neutron star inspiral (Abbott et al. 2017) gave a precision chirp mass measurement consistent with two NS-class component masses. Domain cosmology_gravity expands from 20 to 23 benchmarks.
 diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems, each closed by norm_num after unfolding. No sorrys, no axiom dependencies beyond the kernel.
 ref: Park et al. (2017), Agazie et al. (NANOGrav 2023), Abbott et al. (LIGO-Virgo 2017)
 url: https://doi.org/10.3847/1538-3881/aa5be2
@@ -21,7 +21,7 @@ contagion: 0
 ---
 /- @experiment
 - name: mercury_perihelion_precession_arcsec_per_century
-  display_name: "Mercury perihelion residual (Park et al. 2017)"
+  display_name: "Mercury perihelion GR term, PPN-fitted (Park et al. 2017, Table 3)"
   lean_def: mercury_perihelion_residual
   value: 42.9799
   uncertainty: 0.0009
@@ -62,9 +62,9 @@ contagion: 0
 -/
 
 /- PLAIN
-Picture three measuring gauges of wildly different sizes, each a dot (a reading) with a short bar through it (its error wobble): a planet's tiny orbital drift, a faint hum picked up by timing distant cosmic clocks, and the mass of two colliding stars. Behind each gauge sits a painted band labeled "what Einstein's gravity predicts," and this file is the careful check that every needle, wobble and all, lands inside its green band, plus a fourth check showing the old pre-Einstein band sits too far to the side to ever catch the planet's needle. The real construct is a **Measurement** (a value with an uncertainty) checked for containment in a predicted interval, every check confirmed by exact arithmetic.
-confidence: 80
-breaks: Two of the three painted bands are now re-derived in-file (the Mercury band from the 1PN law with exact pi-cancellation, s709; the chirp band from the component-mass box, pass 25), but the NANOGrav band is still a published number typed in by hand — its SMBHB amplitude rests on a population-synthesis posterior no kernel arithmetic can reach — so the picture overstates how much is computed for that one gauge; it also drops the physics meaning of chirp mass or a Hellings-Downs correlation.
+Picture three measuring gauges of wildly different sizes, each a dot (a reading) with a short bar through it (its error wobble): a planet's tiny orbital drift, a faint hum picked up by timing distant cosmic clocks, and the mass of two colliding stars. Behind each gauge sits a painted band labeled "what Einstein's gravity predicts," and this file is the careful check that every needle, wobble and all, lands inside its green band, plus a fourth check showing that a band drawn at 0 to 30 sits too far to the side to ever catch the planet's needle. The real construct is a **Measurement** (a value with an uncertainty) whose whole wobble interval is checked to lie inside a predicted interval, every check confirmed by exact arithmetic.
+confidence: 70
+breaks: The planet's "needle" is not a raw reading: it is Einstein's own correction term as computed inside JPL's orbit model fitted to MESSENGER spacecraft ranging (Park et al. 2017, Table 3), so the planet gauge partly checks the theory against its own fitted model, and Newtonian gravity puts 0 on that term by construction rather than missing a measured band. Two of the three painted bands are now re-derived in-file (the Mercury band from the 1PN law with exact pi-cancellation, s709; the chirp band from the component-mass box, pass 25), but the NANOGrav band is still a published number typed in by hand — its SMBHB amplitude rests on a population-synthesis posterior no kernel arithmetic can reach — so the picture overstates how much is computed for that one gauge; it also drops the physics meaning of chirp mass or a Hellings-Downs correlation.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <rect x="22" y="13" width="30" height="6" rx="2" stroke="var(--green)"/>
   <line x1="36" y1="16" x2="44" y2="16" stroke="var(--text2)"/>
@@ -86,7 +86,7 @@ Three independent measurements at vastly different scales:
 
 ## Main definitions
 
-- `mercury_perihelion_residual` : Mercury anomalous perihelion (10⁻⁵ relative)
+- `mercury_perihelion_residual` : Mercury perihelion GR (gravitoelectric) term of the MESSENGER-fitted ephemeris (Park 2017, Table 3; computed in the fitted model, not a subtraction residual)
 - `nanograv_15yr_amplitude`     : NANOGrav 15-year stochastic GWB at 1/yr
 - `gw170817_chirp_mass`         : GW170817 BNS chirp mass (Abbott 2017)
 
@@ -95,9 +95,18 @@ Three independent measurements at vastly different scales:
 Mercury's anomalous perihelion precession of approximately 43 arcseconds per
 Julian century, after subtracting all known Newtonian planetary perturbations,
 was one of Einstein's three classical tests of GR (1915). The GR prediction
-is `42.98 arcsec/century`. Modern Mercury MESSENGER ranging has measured the
-residual at `42.9799 ± 0.0009 arcsec/century` (Park et al. 2017) — an order-
-of-magnitude improvement on Le Verrier's original 1859 value.
+is `42.98 arcsec/century`. Park et al. (2017) fit JPL's PPN ephemeris to
+radiometric ranging to the MESSENGER spacecraft. They report the total
+precession `575.3100 ± 0.0015″/century` (its uncertainty is the root-sum-square
+of the Table 3 components, Section 4), the PPN parameter
+`(β − 1) = (−2.7 ± 3.9) × 10⁻⁵` (abstract and Section 5; Table 1 prints
+`−2.6 ± 3.9`), with `γ` constrained to the Cassini value (Section 2), and a
+breakdown (Table 3) in which the gravitoelectric (GR) term is
+`42.9799 ± 0.0009″/century`. That term is computed in the fitted model at the
+fitted parameters; it is not a measured residual (Park et al. contrast their
+method with Clemence's subtraction, Section 4). Comparing it with the GR
+formula therefore checks `(2 − β + 2γ)/3 ≈ 1` (Park's Eq. (1)) together with
+evaluation conventions, not the existence of the anomaly.
 
 Pulsar timing arrays detect gravitational waves by monitoring the arrival
 times of radio pulses from millisecond pulsars over decade timescales. The
@@ -127,12 +136,13 @@ from the inspiral phase, is consistent with two NS-class component masses.
 
 /- NARRATIVE
 This file extends cosmology_gravity benchmark breadth from 20 to 23 entries
-with three independent strong-field GR tests at vastly different scales:
-Mercury's perihelion precession (10^-5 relative precision in the solar
-system), NANOGrav's pulsar timing array stochastic gravitational-wave
+with three independent GR tests at vastly different scales:
+Mercury's perihelion precession (the GR term of the MESSENGER-fitted
+ephemeris, whose 2 x 10^-5 relative uncertainty comes from the PPN beta and
+gamma alone), NANOGrav's pulsar timing array stochastic gravitational-wave
 background detection (2023 landmark), and the GW170817 binary neutron star
 chirp mass (LIGO-Virgo 2017 multi-messenger discovery). Each measurement's
-published uncertainty interval contains a GR-consistent prediction window;
+published uncertainty interval lies inside a GR-consistent prediction window;
 each TestablePrediction consistency reduces to a one-line norm_num.
 -/
 
@@ -141,7 +151,7 @@ PAPER: Park et al., "Precession of Mercury's Perihelion from Ranging to the MESS
   url: https://doi.org/10.3847/1538-3881/aa5be2
   doi: 10.3847/1538-3881/aa5be2
   cited_by: 280
-  "Mercury MESSENGER ranging gives 42.9799 ± 0.0009 arcsec/century anomalous perihelion residual."
+  "Table 3: Gravitoelectric (Schwarzschild-like) 42.9799 ± 0.0009; Total 575.3100 ± 0.0015 [″/century; contributions computed in the MESSENGER-fitted PPN ephemeris]. Abstract: (β − 1) = (−2.7 ± 3.9) × 10⁻⁵ [Table 1 prints −2.6 ± 3.9]."
 
 PAPER: Agazie et al. (NANOGrav), "The NANOGrav 15-year Data Set: Evidence for a Gravitational-wave Background", ApJ Lett 951, L8 (2023)
   url: https://doi.org/10.3847/2041-8213/acdac6
@@ -167,14 +177,57 @@ set_option relaxedAutoImplicit false
 set_option linter.style.longLine false
 namespace PhysProof
 
-/-! ## Mercury anomalous perihelion residual (Park et al. 2017) -/
+/-! ## Mercury perihelion: GR (gravitoelectric) term of the MESSENGER-fitted ephemeris (Park et al. 2017, Table 3) -/
 
-/-- Mercury's anomalous perihelion precession residual after subtracting all
-    known Newtonian planetary perturbations: `42.9799 ± 0.0009 arcsec/century`.
-    GR predicts `42.98 arcsec/century`. Reference: Park, Folkner, Konopliv,
-    Williams, Smith, Zuber, AJ 153, 121 (2017). -/
+/-- The gravitoelectric (Schwarzschild-like) contribution to the precession
+    of Mercury's perihelion along its mean orbit plane,
+    `42.9799 ± 0.0009 arcsec/Julian century`. Reference: Park, Folkner,
+    Konopliv, Williams, Smith, Zuber, AJ 153, 121 (2017).
+
+    **The source's own description (FETCHED session 917: IOP publisher PDF,
+    sha256 `24fb2153…380b`; the copy is kept locally, not committed, because
+    it is the publisher's PDF).**
+    * Table 3 caption (p. 6): "The Breakdown of Estimated Contributions and
+      Uncertainties from the Planets, Asteroids, GE effect, LT effect, and
+      Solar Quadrupole Moment to the Precession Rate of Mercury's Perihelion
+      Computed in the coordinate Frame Defined in Section 4"; row
+      "Gravitoelectric (Schwarzschild-like) 42.9799 ± 0.0009".
+    * Section 4 (p. 6): "The precession due to the GE effect was computed by
+      comparing the precession from the integration with the speed of light
+      essentially infinite, then subtracting the effect due to LT and
+      planetary GM contributions in the PPN formulation."
+    * Section 4 (p. 6): "The uncertainty in the GE contribution was
+      determined by the uncertainty in γ from the Cassini determination
+      (Bertotti et al. 2003) and β from MESSENGER ranging."
+    * Section 4 (p. 5): "the observed GE precession was estimated in Clemence
+      by subtracting the computed planetary effects from the total measured
+      precession of perihelion of Mercury, whereas we determine the GE effect
+      by isolating it in the numerically integrated ephemeris".
+
+    **What the number therefore is.** A term COMPUTED in JPL's PPN ephemeris
+    fitted to MESSENGER ranging, not a residual left after subtracting
+    Newtonian perturbations from a measured total. By Park's Eq. (1)
+    (Section 2),
+    `ϖ̇_GE = (2 − β + 2γ) GM⊙ n / (c² a (1 − e²))`, it is GR's 1PN term
+    scaled by `(2 − β + 2γ)/3`. Park's integrated ephemeris uses "Initial
+    conditions and parameters from the fit" (Section 3), so it carries the
+    fitted `β`; the paper does not print the `β`, `γ` used for this row, and
+    Section 2 says "we constrain the value of γ to the Cassini experiment
+    value" (`(γ − 1) = (2.1 ± 2.3) × 10⁻⁵`, Bertotti et al. 2003 as quoted by
+    Park; Bertotti not fetched). The `± 0.0009` propagates the `β` and `γ`
+    uncertainties only. Newtonian gravity
+    contributes 0 to this term by construction. Table 3's rows sum to its
+    total `575.3100 ± 0.0015` exactly, and that `± 0.0015` is "simply the
+    root-sum-square of the uncertainties shown in Table 3" (Section 4), so no
+    independent residual can be read off the table.
+
+    **Known misnomer.** The identifier `mercury_perihelion_residual` predates
+    the session-917 source check and misdescribes the datum: it is not a
+    residual. The name is kept deliberately (session 917): earlier journals,
+    generated registries and published pages cite it, and this docstring
+    carries the correction. -/
 def mercury_perihelion_residual : Measurement where
-  experimentName := "Mercury anomalous perihelion residual"
+  experimentName := "Mercury perihelion gravitoelectric (1PN) term, PPN-fitted (Park 2017 Table 3)"
   source := "Park, Folkner, Konopliv et al., AJ 153, 121 (2017)"
   doi := "10.3847/1538-3881/aa5be2"
   year := 2017
@@ -290,8 +343,28 @@ theorem gw170817ChirpMassTest_consistent :
   rw [Measurement.consistentWith_Icc_iff]
   refine ⟨?_, ?_⟩ <;> simp [gw170817_chirp_mass] <;> norm_num
 
-/-! ## Falsifier: any Mercury perihelion theory predicting < 30 "/century is
-    inconsistent with Park 2017's 42.9799 ± 0.0009 measurement. -/
+/-! ## Falsifier: the fitted GR term lies outside any window inside [0, 30] ″/century.
+
+    The theorem below proves, as exact arithmetic, that the interval
+    `42.9799 ± 0.0009` is not contained in `[0, 30]`. What that means
+    physically (session-917 source check, Park et al. 2017, FETCHED): the
+    datum is GR's gravitoelectric term computed in the MESSENGER-fitted
+    ephemeris (Table 3), the difference between finite- and infinite-speed-
+    of-light integrations (Section 4), so Newtonian gravity contributes 0 to
+    it by construction; Newtonian theory's prediction for the TOTAL
+    precession (about 532″/century in Table 3's non-relativistic rows) is
+    not "< 30″/century". The theorem is therefore the in-model form of
+    "Newton fails", not a comparison of Newtonian theory with data. The
+    data-side evidence is Park et al.'s fit itself, with
+    `(β − 1) = (−2.7 ± 3.9) × 10⁻⁵` (abstract and Section 5). Table 3's rows
+    sum to its total exactly, so subtracting its non-relativistic rows from
+    the total returns GE + LT `= 42.9779` (or `43.0065` if solar oblateness
+    is left in) identically; Park prints no independent residual and no
+    uncertainty for either difference.
+
+    **Known misnomer.** `newtonian_mercury_falsified` overstates what is
+    proved; the name is kept deliberately (session 917), with this paragraph
+    as the correction. -/
 
 theorem newtonian_mercury_falsified :
     ¬ (mercury_perihelion_residual.consistentWith
@@ -322,8 +395,10 @@ asserted band `[42.5, 43.5]` were bare prose/literals — nothing tied the
 42.98 to the general-relativistic formula and Mercury's orbit. Here the
 first-post-Newtonian perihelion advance is evaluated from independent
 orbital/solar literals, and the famous `≈ 42.98"/century` falls out as a
-kernel-checked rational, agreeing with the Park 2017 MESSENGER-ranging
-measurement at 1σ.
+kernel-checked rational, within 0.0009″ of the gravitoelectric term of Park
+et al.'s MESSENGER-fitted ephemeris (Table 3); see
+`mercuryGRPrecession_matches_measured` for what that comparison does and does
+not test.
 
 **The π-cancellation (why this is exact rational arithmetic).** The 1PN
 per-orbit advance is `Δϖ = 6π GM / (c² a (1 − e²))` radians. Converting
@@ -342,12 +417,19 @@ derived in Lean:** the per-orbit formula `6π GM / (c² a (1−e²))` itself,
 which is the standard 1PN result of general relativity (Einstein 1915;
 see e.g. Misner-Thorne-Wheeler §40, Park et al. 2017) — it enters as a
 literal expression, not a consequence of the Einstein field equations
-formalized in this repo. `GM_⊙ = 1.32712440018×10²⁰ m³/s²` is the JPL
-DE430 heliocentric gravitational constant (TDB-compatible); the IAU 2015
-nominal `1.3271244×10²⁰` gives the same `42.9807` to this precision. -/
+formalized in this repo. `GM_⊙ = 1.32712440018×10²⁰ m³/s²` is a
+heliocentric gravitational constant whose source was not re-checked in
+session 917; it is NOT the JPL DE430 value, which is
+`132712440041.939400 km³/s²` = `1.327124400419394×10²⁰ m³/s²` (Folkner et
+al. 2014, IPN Progress Report 42-196, Table 8 "Mass parameters of major
+bodies"; FETCHED session 917, sha256 `76df7694…196f`). The two differ by
+`≈ 1.8×10⁻¹⁰` relative, far below the precision used here; the IAU 2015
+nominal `1.3271244×10²⁰` (attribution not re-checked) likewise gives the
+same `42.9807` to this precision. -/
 
-/-- Sun's heliocentric gravitational constant `GM_⊙` (JPL DE430,
-    m³ s⁻²). -/
+/-- Sun's heliocentric gravitational constant `GM_⊙` (m³ s⁻²). Source of
+    this literal not re-checked; see the section note for the fetched
+    DE430 value, which differs by `≈ 1.8×10⁻¹⁰` relative. -/
 def sunGravParam_m3_s2 : ℚ := 132712440018 * 10 ^ 9
 
 /-- Mercury orbital semi-major axis `a` (m). -/
@@ -375,10 +457,10 @@ noncomputable def mercuryGRPrecession_arcsec_per_century : ℚ :=
         (1 - mercuryEccentricity ^ 2)) *
     (julianCentury_days / mercuryPeriod_days)
 
-/-- **The GR prediction nails 42.98.** The derived first-principles
-    perihelion advance lies in the tight window `(42.98, 42.981)`,
-    reproducing the textbook `42.98"/century` from the orbital literals
-    alone. Flip test: any material drift in `GM`, `a`, `e`, `T`, or the
+/-- **The GR prediction nails 42.98.** The cited 1PN formula (see the
+    section note: the formula is cited, not derived in Lean), evaluated on
+    the in-file orbital literals, lies in the tight window `(42.98, 42.981)`,
+    reproducing the textbook `42.98"/century`. Flip test: any material drift in `GM`, `a`, `e`, `T`, or the
     conversion constant `3888000` moves the value out of this window and
     fails `norm_num`. -/
 theorem mercuryGRPrecession_enclosure :
@@ -409,15 +491,42 @@ theorem mercuryGRPrecession_in_asserted_band :
       push_cast at this ⊢; linarith
     linarith
 
-/-- **GR agrees with the MESSENGER-ranging measurement at 1σ.** The
-    derived GR prediction (`42.98069"/century`) sits inside the Park
-    2017 residual `42.9799 ± 0.0009` — i.e.
-    `|GR_derived − measured| < σ_measured`. This is the modern form of
-    Einstein's 1915 Mercury test: the first-principles GR precession,
-    evaluated from the orbital elements, reproduces the measured
-    anomalous residual to within its experimental uncertainty. (The
-    agreement holds at the specific published elements used above; the
-    exact margin is `≈ 0.00079″ < 0.0009″`.) -/
+/-- **The 1PN value on the in-file elements lies within 0.0009″ of Park et
+    al.'s fitted GR term.** The cited 1PN formula at `β = γ = 1`, evaluated
+    on the in-file elements (`42.98069″/century`), is within `0.0009` of the
+    gravitoelectric term `42.9799` of Park et al. 2017, Table 3, i.e.
+    `|GR_formula − value| < uncertainty`; the margin is `≈ 0.00079″`.
+
+    **Scope (session-917 source check; Park et al. 2017 FETCHED, see the
+    docstring of `mercury_perihelion_residual` for the quotations).**
+    Park's term is not a measured anomalous residual. It is the same 1/c²
+    term, computed in JPL's PPN ephemeris fitted to MESSENGER ranging, and
+    its `± 0.0009` propagates only the `β`, `γ` uncertainties ("The
+    uncertainty in the GE contribution was determined by the uncertainty in
+    γ from the Cassini determination (Bertotti et al. 2003) and β from
+    MESSENGER ranging", Section 4). So this comparison checks, at most,
+    (i) that the analytic formula on these elements reproduces JPL's
+    numerically isolated term to `≈ 2 × 10⁻⁵` relative, and (ii) that
+    `(2 − β + 2γ)/3` is close to 1. It is not Einstein's 1915 test
+    (measured total minus computed Newtonian perturbations).
+
+    **The 1σ agreement does not discriminate.** Scaling the in-file value by
+    Park's Eq. (1) factor `(2 − β + 2γ)/3` at the fitted
+    `β − 1 = −2.7 × 10⁻⁵` gives `≈ 42.98107` (nominal `γ = 1`) or
+    `≈ 42.98168` (Cassini `γ − 1 = 2.1 × 10⁻⁵`), which is `≈ 1.3σ` or
+    `≈ 2.0σ` above the row (session-917 arithmetic on Eq. (1), not printed
+    by Park). The agreement holds only because GR's `β = γ = 1` value is set
+    against a row computed at the fitted parameters; the offset (extraction
+    convention along the mean orbit plane versus this osculating-element
+    formula, element set, nominal `γ`) is comparable to or larger than the
+    `0.0009` band, and its cause is not identified. The direct GR test this source supports is its
+    fitted `(β − 1) = (−2.7 ± 3.9) × 10⁻⁵` (abstract and Section 5; Table 1
+    prints `−2.6 ± 3.9`), consistent with GR's `β = 1`, within PPN and with
+    `γ` from Cassini.
+
+    **Known misnomer.** "matches_measured" overstates what is compared; the
+    name is kept deliberately (session 917), with this paragraph as the
+    correction. -/
 theorem mercuryGRPrecession_matches_measured :
     |(mercuryGRPrecession_arcsec_per_century : ℝ) -
         (mercury_perihelion_residual.value : ℝ)| <
@@ -441,9 +550,12 @@ theorem mercuryGRPrecession_matches_measured :
 
 /-! ## Long-chain reasoning: classical-era + PTA bundle -/
 
-/-- **Long-chain reasoning theorem** bundling Mercury perihelion (1859
-    classical), NANOGrav GWB (2023 PTA), GW170817 chirp mass (2017
-    LIGO), and Newtonian falsifier into one cross-era GR witness. -/
+/-- **Long-chain reasoning theorem** bundling Mercury perihelion (the
+    gravitoelectric term of Park et al. 2017's MESSENGER-fitted ephemeris,
+    inside `[42.5, 43.5]`), NANOGrav GWB (2023 PTA), GW170817 chirp mass
+    (2017 LIGO), and the `[0, 30]` exclusion for the Mercury term (see the
+    falsifier section for what it does and does not show) into one
+    cross-era GR witness. -/
 theorem classical_and_pta_long_chain_cross_era_bundle :
     TestablePrediction.isConsistent (alpha := MercuryPerihelionTest) ∧
     TestablePrediction.isConsistent (alpha := NANOGravGWBTest) ∧
@@ -569,7 +681,7 @@ theorem gw170817_total_mass_floor_derived
         _ = (m1 + m2) ^ 5 * (m1 + m2) := by ring
     exact le_of_mul_le_mul_right h6 hsum
   by_contra hle
-  push_neg at hle
+  push Not at hle
   have h5 : (m1 + m2) ^ 5 ≤ ((271 : ℝ) / 100) ^ 5 :=
     pow_le_pow_left₀ hsum.le hle 5
   have hcontra : (64 : ℝ) * (1184 / 1000) ^ 5 ≤ (271 / 100) ^ 5 :=

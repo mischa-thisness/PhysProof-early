@@ -1,0 +1,401 @@
+--- closeout/SchmidhuberCompiled.as_implemented.lean	2026-10-05 17:19:59.300690367 -0600
++++ staging/PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean	2026-10-05 17:36:28.505002265 -0600
+@@ -10,7 +10,7 @@
+ desc: J. Schmidhuber's 2009 essay "Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes" (J. SICE 48(1):21-32) compiled into a machine-checkable register-sort of fifty checkable claims across ten verdicts — 4 provenInHouse · 1 correctedInHouse · 6 definitionalReading · 16 scopeBoundary · 1 citedTheorem · 0 empiricallyAnchored · 0 selfMeasured · 1 permanentGap · 4 notFormalized · 17 outOfScope (schmidhuber_claims_audit, closed by decide). Every verdict that cites a theorem cites one that LANDED (the seven Schmidhuber modules of session 917, or an older in-tree theorem), and twenty-seven bridge theorems restate those anchors by reuse so the build checks that they exist and say what the row says. The four proved claims each hold for one stated model: no computable procedure finds a program within any fixed number of bits of the least index for Mathlib's Code numbering; a fuel-charged cost in the shape of the long version's eq. (4) is computable while the uncharged limit is not; a full-support predictor yields a prefix code within one bit of its cross entropy; and, on one finite Bayes mixture, error-type and improvement-type rewards rank a noise channel and an informative channel oppositely. The one correction is the sign of beauty, which the author repaired in 2010. Sixteen claims hold inside one model and fail or are unproved outside it. The essay's third thesis — curiosity as a reinforcement learner maximising expected future compression progress — is formalised nowhere (notFormalized). No new sorry: the essay's own admission that curiosity may "kill the cat" points at HonestGaps.is_implies_ought_gap. Nothing here is new mathematics.
+ relevance: The owner asked how Schmidhuber's 2009 essay enters this library and which new proofs it yields. The scoping pass (META/schmidhuber-scope-2026-10-04/) verified sixteen candidates, landed seven modules, and found that most headline readings did not survive their skeptics. This register is the honest bookkeeping of that outcome: every checkable sentence of the essay gets a verdict, every verdict that leans on a theorem names one that is in the tree today, and rows whose only support was a scoping probe that did not land (curiosity budget, observer ranking, the self-symbol, the Mercury bit ledger, self-measurement, designer files) are re-graded to what the tree supports.
+ diffRationale: inductive SchmidhuberClaim (50) + SchmidhuberVerdict (10) + total classifier + 50 rfl-exhibits + 27 proved-by-reuse bridge theorems (KolmogorovUncomputable, CompressionProgress, BayesMixture, CuriosityRewards, PrequentialProgress, BayesLearnerProgress, SourceCoding, JointDistribution) + the audit by decide + a lockstep check that every claim graded provenInHouse, correctedInHouse, definitionalReading or scopeBoundary is in the hand-kept list of bridged claims. The classifier is a tautology of construction (disclosed); the weight is in the exhibit docstrings and the bridges. Zero sorrys, zero axioms, no native_decide; every theorem and the classifier are assert_no_sorry and assert_pure_kernel guarded.
+-ref: Schmidhuber, "Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes", Journal of the Society of Instrument and Control Engineers 48(1):21-32 (2009), doi:10.11499/sicejl.48.21; Schmidhuber, "Driven by Compression Progress", arXiv:0812.4360 v2 (2009), Appendix A; Schmidhuber, "Formal Theory of Creativity, Fun, and Intrinsic Motivation (1990-2010)", author's preprint; Lindley, Ann. Math. Statist. 27(4), 986-1005 (1956); Bellemare et al., arXiv:1606.01868v2 (2016); Orseau, Lattimore & Hutter (2013), author copy; Storck, Hochreiter & Schmidhuber, Proc. ICANN'95 vol. 2, 159-164 (1995), author copy; Mittal & Gupta, arXiv:2606.11417v1 (2026)
++ref: Schmidhuber, "Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes", Journal of the Society of Instrument and Control Engineers 48(1):21-32 (2009), doi:10.11499/sicejl.48.21; Schmidhuber, "Driven by Compression Progress", arXiv:0812.4360 v2 (2009), Appendix A; Schmidhuber, "Formal Theory of Creativity, Fun, and Intrinsic Motivation (1990-2010)", author's preprint; Lindley, Ann. Math. Statist. 27(4), 986-1005 (1956); Bellemare et al., arXiv:1606.01868v2 (2016); Orseau, Lattimore & Hutter (2013), author copy; Storck, Hochreiter & Schmidhuber, Proc. ICANN'95 vol. 2, 159-164 (1995), author copy; Mittal & Gupta, arXiv:2606.11417v1 (2026); Park et al., AJ 153:121 (2017), doi:10.3847/1538-3881/aa5be2 (row 5, as a negative)
+ url: https://doi.org/10.11499/sicejl.48.21
+ links:
+   - Schmidhuber 2009, Simple Algorithmic Theory of Subjective Beauty ... (J. SICE 48(1):21-32) | https://doi.org/10.11499/sicejl.48.21 | paper
+@@ -26,7 +26,8 @@
+ Control Engineers (the short version of his "Driven by Compression Progress",
+ arXiv:0812.4360) makes three theses: data become temporarily interesting to a
+ computationally limited observer while it learns to compress them better
+-(beauty is the bit count, interestingness its first derivative); the reward for
++(beauty is tied to the number of bits needed to encode the data, interestingness
++is its first derivative); the reward for
+ that improvement is "the number of saved bits"; and curiosity is a
+ reinforcement learner that chooses actions to maximise expected future
+ compression progress. Around them it makes some fifty sentences that can be
+@@ -87,8 +88,9 @@
+ 
+ WHAT IS NOT FORMALISED. The essay's third thesis is formalised nowhere: no
+ module in this tree has an action, a policy or an expectation over observations
+-that actions generate, so "curiosity maximises expected future compression
+-progress" is `notFormalized` (row 12). So are the reward signal stored inside
++that actions generate, so the claim that a curious controller selects actions
++"expected to create observations yielding maximal expected future compression
++progress" (S3.6) is `notFormalized` (row 12). So are the reward signal stored inside
+ its own history (row 11), the self-symbol of S3.2 (row 19), and the reading of
+ S4.2's noise remark as a bounded expected lifetime reward for a learner inside
+ its model class (row 39, the open target that `BayesLearnerProgress` names and
+@@ -192,6 +194,11 @@
+   url: https://arxiv.org/abs/0709.1516
+   "Eq. (2), dominance of a Bayes mixture over its components, whose log form is the -log w θ term of the in-class bound of row 49; eq. (5), the in-expectation form, is not proved in this tree. Journal reference not checked."
+ 
++PAPER: Park, R. S., Folkner, W. M., Konopliv, A. S., Williams, J. G., Smith, D. E., Zuber, M. T. — "Precession of Mercury's Perihelion from Ranging to the MESSENGER Spacecraft", The Astronomical Journal 153:121 (2017)
++  url: https://doi.org/10.3847/1538-3881/aa5be2
++  doi: 10.3847/1538-3881/aa5be2
++  "Row 5, as a negative only: Table 3's 'Gravitoelectric (Schwarzschild-like)' row, 42.9799 ± 0.0009 arcsec per century (the in-tree mercury_perihelion_residual), is a computed contribution of a PPN-fitted ephemeris, not a measured anomaly, so no compression-progress figure is built on it. Publisher PDF fetched and read in session 917's close-out (closeout/mercury_research.md), its reading confirmed on page images by an independent check (closeout/mercury_skeptic.md)."
++
+ TEXTBOOK: Li, M., Vitányi, P. — "An Introduction to Kolmogorov Complexity and its Applications (2nd edition)", Springer New York (1997)
+   url: https://doi.org/10.1007/978-1-4757-2606-0
+   doi: 10.1007/978-1-4757-2606-0
+@@ -292,7 +299,7 @@
+ | 35 | the whole is shorter than the sum of the parts | S3.12, S3.13 | `scopeBoundary` | `whole_vs_parts` (outside: prose) | 30 |
+ | 36 | a known joke is not funny | S3.13 | `scopeBoundary` | `known_joke_boundary` | 31 |
+ | 37 | unsupervised learning is compression | S3.14 | `scopeBoundary` | `cluster_code_chain_rule`, `whole_vs_parts`, `predictors_are_codes` (outside: prose) | 32 |
+-| 38 | reward improvements, not errors | S4.2 | `provenInHouse` | `error_vs_improvement` | 33 |
++| 38 | reward improvements, not errors | S4.1-S4.2 | `provenInHouse` | `error_vs_improvement` | 33 |
+ | 39 | noise did not change the parameters much | S4.2 | `notFormalized` | none (open target named) | U9 |
+ | 40 | the S4.3 reward is prior-to-posterior relative entropy | S4.3 | `definitionalReading` | `kl_reward_expectation` | 34 |
+ | 41 | Baldi and Itti 2005 explains attention | S4.3 | `outOfScope` | none | 35 |
+@@ -624,8 +631,8 @@
+     totalProgress C n = ∑ t ∈ Finset.range n, marginalCost C t + C 0 0 - C n n :=
+   totalProgress_eq_marginalCost_add_endpoints C n
+ 
+-/-- **Bridge C10 — the per-symbol reading of "old compressor on the grown
+-    history".** With `C = codeLen q x` (each symbol coded at `-log q_s`), the
++/-- **Bridge C10 — the per-symbol reading of old and new compressor on the
++    grown history.** With `C = codeLen q x` (each symbol coded at `-log q_s`), the
+     summed reward is the online code length minus the final model's code length.
+     Bookkeeping. Reuse of `PrequentialProgress.total_reward_eq`. -/
+ theorem per_symbol_reward_total {α : Type*} [Fintype α] (q : ℕ → FinDist α) (x : ℕ → α)
+@@ -635,10 +642,13 @@
+   total_reward_eq q x n
+ 
+ /-- **Bridge C13 — steepness, inside and outside.** Inside (a passive observer,
+-    undiscounted): the lazy schedule out-earns any schedule with the same initial
+-    compressor by exactly the online saving forgone. Outside: for every discount
+-    `γ < 1` a nonnegative two-step table reverses that ordering. Bookkeeping plus
+-    two explicit tables. Reuse of `CompressionProgress.procrastination_gap` and
++    undiscounted): the lazy version of a schedule (keep its initial compressor
++    until the last step, then jump to its final one; same two endpoints) differs
++    from it in summed reward by exactly the online saving forgone, so it earns at
++    least as much iff that summed saving is nonnegative, i.e. when learning helps.
++    Outside: for every discount `γ < 1` a nonnegative two-step table on which
++    learning helps reverses that ordering. Bookkeeping plus two explicit tables.
++    Reuse of `CompressionProgress.procrastination_gap` and
+     `CompressionProgress.discount_reverses_for_every_gamma`. -/
+ theorem steepness_boundary :
+     (∀ (C : ℕ → ℕ → ℝ) (n : ℕ), totalProgress (lazySchedule C n) n - totalProgress C n
+@@ -753,9 +763,11 @@
+ 
+ /-- **Bridge C28 — white noise, inside and outside.** Inside: a channel whose law
+     ignores the hypothesis has zero expected Bayesian reward. Outside: an outcome
+-    law has zero expected reward for EVERY observer iff its entropy is zero, so a
+-    noisy law pays some observer (the "reveal" observer, one point-mass hypothesis
+-    per outcome); and that observer's surprise is exactly the cost of naming its
++    law has zero expected reward for every observer whose hypotheses are indexed by
++    the outcomes (every joint on `X × X` with that outcome marginal, enough to host
++    the reveal observer) iff its entropy is zero, so a noisy law pays some observer
++    (the "reveal" observer, one point-mass hypothesis per outcome); and that
++    observer's surprise is exactly the cost of naming its
+     hypothesis, so it nets zero once the model is charged — a necessity witness
+     for charging the model, not a defect of the essay. Textbook. Reuse of
+     `Bayes.mutualInfo_mixJoint_const`, `Bayes.boring_for_every_observer_iff` and
+@@ -771,22 +783,35 @@
+ /-- **Bridge C29 — surprisal versus information gain.** Pointwise, the surprisal
+     of an outcome is the information gain plus the posterior-expected
+     surprisal under each hypothesis (the noise term); in expectation the Bayesian
+-    surprise is Shannon's mutual information; and on one instance the two rank a
+-    pure-noise channel and an informative channel oppositely. Textbook plus one
+-    witness. Reuse of `CuriosityRewards.infoContent_eq_infoGain_add_posterior_infoContent`,
+-    `Bayes.expected_bayesSurprise_eq_mutualInfo` and
+-    `CuriosityRewards.expected_surprisal_and_expected_infoGain_rank_oppositely`. -/
++    surprise is Shannon's mutual information; and on one instance, with the
++    channels in the type, the two rank a pure-noise channel (a fair coin whatever
++    the hypothesis, zero expected information gain) and the channel that reads the
++    hypothesis off oppositely. Textbook plus one witness. Reuse of
++    `CuriosityRewards.infoContent_eq_infoGain_add_posterior_infoContent` and
++    `Bayes.expected_bayesSurprise_eq_mutualInfo`; the third half is the explicit
++    form of the witness of `CuriosityRewards.expected_surprisal_and_expected_infoGain_rank_oppositely`,
++    proved from the same landed lemmas as in `error_vs_improvement`. -/
+ theorem surprise_vs_information {X Θ : Type*} [Fintype X] [Fintype Θ] :
+     (∀ (w : FinDist Θ) (K : Θ → FinDist X) (x : X) (h : 0 < evidence w K x),
+       infoContent (mixJoint w K).fst x
+         = infoGain w K x h + ∑ θ, (bayesUpdate w K x h).prob θ * infoContent (K θ) x) ∧
+     (∀ d : FinDist (X × Θ), ∑ a, d.fst.prob a * bayesSurprise d a = mutualInfo d) ∧
+-    (∃ KA KB : Fin 2 → FinDist (Fin 2),
+-      H (mixJoint skewCoin KB).fst < H (mixJoint skewCoin KA).fst ∧
+-      mutualInfo (mixJoint skewCoin KA) < mutualInfo (mixJoint skewCoin KB)) :=
+-  ⟨fun w K x h => infoContent_eq_infoGain_add_posterior_infoContent w K x h,
+-   fun d => expected_bayesSurprise_eq_mutualInfo d,
+-   expected_surprisal_and_expected_infoGain_rank_oppositely⟩
++    (H (mixJoint skewCoin (fun θ : Fin 2 => dirac θ)).fst
++        < H (mixJoint skewCoin (fun _ : Fin 2 => uniformDist (Fin 2))).fst ∧
++      mutualInfo (mixJoint skewCoin (fun _ : Fin 2 => uniformDist (Fin 2))) = 0 ∧
++      mutualInfo (mixJoint skewCoin (fun _ : Fin 2 => uniformDist (Fin 2)))
++        < mutualInfo (mixJoint skewCoin (fun θ : Fin 2 => dirac θ))) := by
++  refine ⟨fun w K x h => infoContent_eq_infoGain_add_posterior_infoContent w K x h,
++    fun d => expected_bayesSurprise_eq_mutualInfo d, ?_⟩
++  have hf : (mixJoint skewCoin (fun θ : Fin 2 => dirac θ)).fst = skewCoin := fst_reveal skewCoin
++  have hm : mutualInfo (mixJoint skewCoin (fun θ : Fin 2 => dirac θ)) = H skewCoin :=
++    mutualInfo_reveal skewCoin
++  have h0 := mutualInfo_mixJoint_const skewCoin (uniformDist (Fin 2))
++  refine ⟨?_, h0, ?_⟩
++  · rw [fst_mixJoint_const, H_uniform_eq_log_card, hf, Fintype.card_fin]
++    exact_mod_cast H_skewCoin_lt_log_two
++  · rw [h0, hm]
++    exact H_skewCoin_pos
+ 
+ /-- **Bridge C30 — "apparently" incompressible.** For any observer whose computable
+     approximation converges to the least index `Kc`, no computable bound on the
+@@ -805,9 +830,10 @@
+    permanent_decidable_per_datum⟩
+ 
+ /-- **Bridge C32 — the observer is a parameter of the reward.** One outcome law
+-    has zero expected Bayesian reward for every observer iff its entropy is zero;
+-    otherwise the reward depends on the observer's hypothesis class. Textbook.
+-    Reuse of `Bayes.boring_for_every_observer_iff`. -/
++    has zero expected Bayesian reward for every observer whose hypotheses are
++    indexed by the outcomes (every joint on `X × X` with that outcome marginal)
++    iff its entropy is zero; otherwise the reward depends on the observer's
++    hypothesis class. Small, textbook. Reuse of `Bayes.boring_for_every_observer_iff`. -/
+ theorem observer_dependence {X : Type*} [Fintype X] (p : FinDist X) :
+     (∀ d : FinDist (X × X), d.fst = p → mutualInfo d = 0) ↔ H p = 0 :=
+   boring_for_every_observer_iff p
+@@ -851,21 +877,39 @@
+ /-- **Bridge C38 — errors versus improvements.** If every hypothesis on the
+     prior's support gives the observed outcome the same likelihood (noise, for
+     this learner), both the information gain and the prediction gain are zero,
+-    whatever the surprisal; and on one instance expected surprisal and expected
+-    information gain rank a noise channel and an informative channel oppositely.
+-    Textbook (Bellemare et al. 2016; agent-level: Orseau, Lattimore and Hutter
+-    2013), one-shot, finite. Reuse of
+-    `CuriosityRewards.infoGain_predictionGain_zero_of_const_on_support` and
+-    `CuriosityRewards.expected_surprisal_and_expected_infoGain_rank_oppositely`. -/
++    whatever the surprisal. And on one instance, with the two channels written
++    into the type: under the in-tree `skewCoin` prior, the channel that is a fair
++    coin whatever the hypothesis (noise: its expected information gain is exactly
++    zero) has the HIGHER expected surprisal, and the channel that reads the
++    hypothesis off has the LOWER expected surprisal and the higher expected
++    information gain. Thin, one-shot, finite (Bellemare et al. 2016; agent-level:
++    Orseau, Lattimore and Hutter 2013). Reuse of
++    `CuriosityRewards.infoGain_predictionGain_zero_of_const_on_support`; the
++    second half is the witness of the landed
++    `CuriosityRewards.expected_surprisal_and_expected_infoGain_rank_oppositely`
++    (whose type is only `∃ KA KB, …`), restated with its channels explicit and
++    proved from the same landed lemmas (`fst_mixJoint_const`, `fst_reveal`,
++    `mutualInfo_mixJoint_const`, `mutualInfo_reveal`, `H_skewCoin_lt_log_two`,
++    `H_skewCoin_pos`, in-tree `H_uniform_eq_log_card`). -/
+ theorem error_vs_improvement {X Θ : Type*} [Fintype X] [Fintype Θ] :
+     (∀ (w : FinDist Θ) (K : Θ → FinDist X) (x : X) (h : 0 < evidence w K x) (c : ℝ),
+       (∀ θ, 0 < w.prob θ → (K θ).prob x = c) →
+         infoGain w K x h = 0 ∧ predictionGain w K x h = 0) ∧
+-    (∃ KA KB : Fin 2 → FinDist (Fin 2),
+-      H (mixJoint skewCoin KB).fst < H (mixJoint skewCoin KA).fst ∧
+-      mutualInfo (mixJoint skewCoin KA) < mutualInfo (mixJoint skewCoin KB)) :=
+-  ⟨fun w K x h c hc => infoGain_predictionGain_zero_of_const_on_support w K x h c hc,
+-   expected_surprisal_and_expected_infoGain_rank_oppositely⟩
++    (H (mixJoint skewCoin (fun θ : Fin 2 => dirac θ)).fst
++        < H (mixJoint skewCoin (fun _ : Fin 2 => uniformDist (Fin 2))).fst ∧
++      mutualInfo (mixJoint skewCoin (fun _ : Fin 2 => uniformDist (Fin 2))) = 0 ∧
++      mutualInfo (mixJoint skewCoin (fun _ : Fin 2 => uniformDist (Fin 2)))
++        < mutualInfo (mixJoint skewCoin (fun θ : Fin 2 => dirac θ))) := by
++  refine ⟨fun w K x h c hc => infoGain_predictionGain_zero_of_const_on_support w K x h c hc, ?_⟩
++  have hf : (mixJoint skewCoin (fun θ : Fin 2 => dirac θ)).fst = skewCoin := fst_reveal skewCoin
++  have hm : mutualInfo (mixJoint skewCoin (fun θ : Fin 2 => dirac θ)) = H skewCoin :=
++    mutualInfo_reveal skewCoin
++  have h0 := mutualInfo_mixJoint_const skewCoin (uniformDist (Fin 2))
++  refine ⟨?_, h0, ?_⟩
++  · rw [fst_mixJoint_const, H_uniform_eq_log_card, hf, Fintype.card_fin]
++    exact_mod_cast H_skewCoin_lt_log_two
++  · rw [h0, hm]
++    exact H_skewCoin_pos
+ 
+ /-- **Bridge C40 — the S4.3 reward in expectation.** The evidence-weighted mean of
+     KL(posterior ‖ prior) is the mutual information between outcome and
+@@ -945,8 +989,9 @@
+ /-- **Bridge C49 (in class, at one time).** For the Bayes plug-in learner over a
+     finite class of i.i.d. models, at a time `n` whose empirical law equals a
+     class member `k θ` of positive prior weight and full support, the summed
+-    reward is at most `-log w θ`. Content (dominance plus the method of types),
+-    textbook; pointwise at one time only, no expectation. Reuse of
++    reward is at most `-log w θ`. Thin, as its landed module grades it (textbook
++    components: dominance plus the method of types); pointwise at one time only, no
++    monotonicity in `n`, no expectation. Reuse of
+     `BayesLearnerProgress.bayes_total_reward_le_prior_surprisal_of_empirical_eq`. -/
+ theorem in_class_budget_at_matching_type {α Θ : Type*} [Fintype α] [DecidableEq α] [Fintype Θ]
+     (w : FinDist Θ) (k : Θ → FinDist α) (x : ℕ → α) (hev : ∀ t, 0 < seqEvidence w k x t)
+@@ -1021,10 +1066,16 @@
+     S1: "Einstein's general relativity theory yields additional compression
+     progress as it compactly explains many previously unexplained deviations from
+     Newton's predictions." The scoping pass's bit ledger on Mercury's perihelion
+-    (a convention-relative integer on one datum) did not land, and what the in-tree
+-    datum `mercury_perihelion_residual` (`Validation/CosmologyGravity/ClassicalAndPTATest.lean`)
+-    denotes in its primary source was unsettled when this file was staged; no bit
+-    figure is quoted. -/
++    (a convention-relative integer on one datum) did not land. Its datum, the
++    in-tree `mercury_perihelion_residual`
++    (`Validation/CosmologyGravity/ClassicalAndPTATest.lean`, 42.9799 ± 0.0009
++    arcsec per century), was read in session 917's close-out against its primary
++    source (Park et al. 2017, Table 3, publisher PDF): it is the computed
++    gravitoelectric (Schwarzschild-like) contribution of an ephemeris fitted in
++    the PPN framework, not a residual left after subtracting Newtonian
++    perturbations from a measured total. It therefore cannot stand for a measured
++    "previously unexplained deviation", and no bit figure is quoted. The repair of
++    that Measurement's own description lies outside this register. -/
+ theorem relativityYieldsFurtherProgress_verdict :
+     classifySchmidhuberClaim .relativityYieldsFurtherProgress = .outOfScope := rfl
+ 
+@@ -1127,9 +1178,11 @@
+ /-- **C13 — maximise the steepness of the learning curve → scope boundary.**
+     S2, principle 4: "In other words, it will try to maximize the steepness of the
+     compressor's learning curve." Bridge: `steepness_boundary`. Inside (a passive
+-    observer free to choose when its compressor updates, undiscounted sum): the
+-    learner that defers all learning to the last step collects exactly the online
+-    saving it forgoes, so summed reward and good online prediction pull apart.
++    observer free to choose when its compressor updates, undiscounted sum): a
++    learner that defers all learning to the last step, with the same start and end,
++    out-earns the learner it defers from by exactly the online saving it forgoes
++    whenever that saving is nonnegative, so summed reward and good online
++    prediction pull apart.
+     Outside: for every discount `γ < 1` that ordering fails on an explicit table, and
+     the essay's controller chooses actions, not update times; its 1991 sources
+     discount (`0 ≤ γ < 1`). Not a fault of the essay. -/
+@@ -1252,9 +1305,10 @@
+ /-- **C22 — the prototype face → out of scope.**
+     S3.3: "Thus a new face that does not deviate much from the prototype will be
+     subjectively more beautiful than others." and "The approach immediately explains
+-    why many human observers prefer faces similar to their own." Claims about human
+-    observers; the evidence the essay cites (refs 10 and 29) was not consulted by
+-    anyone in the scoping pass. The coding-efficiency mechanism, read in Shannon
++    why many human observers prefer faces similar to their own." It extends the point
++    to "faces that exhibit geometric regularities such as symmetries or simple
++    proportions". Claims about human observers; the evidence the essay cites (refs 10
++    and 29) was not consulted by anyone in the scoping pass. The coding-efficiency mechanism, read in Shannon
+     terms, is the textbook fact that a code built for one law is cheapest on data from
+     that law (in-tree `crossEntropy_isLeast`, `CrossEntropyKL.lean`), which is not a
+     statement about faces. -/
+@@ -1268,7 +1322,10 @@
+     encoding and memorizing it." With beauty as minus a positive multiple of the bit
+     count (C21), beauty is ordered opposite to description length by definition; the
+     landed form of that order is `repaired_sign_interest_nonneg_iff` inside
+-    `sign_of_beauty` (read with the index enumerating the comparable patterns). What
++    `sign_of_beauty` (read with the index enumerating the comparable patterns). That
++    theorem is order reversal along a sequence: beauty never falls along the
++    enumeration iff the bit count never rises. That the most beautiful pattern is the
++    shortest one is the immediate argmax form, which is not separately stated. What
+     "comparable" means is not expressible here (pointer: in-tree
+     `HonestGaps.vagueness_ontological_gap`). -/
+ theorem mostBeautifulIsShortest_verdict :
+@@ -1340,9 +1397,10 @@
+     and rank two channels oppositely. Outside: the replacement reward is, in
+     expectation, Shannon's mutual information (Lindley 1956, Definition 2), so what is
+     rejected is surprisal as a reward, not Shannon's theory; and its zero set is
+-    exactly "the live hypotheses agree" (`Bayes.boring_iff_live_hypotheses_agree`,
+-    Lindley 1956, Theorem 1), the Bayesian form of "only data with still unknown
+-    regularities". -/
++    exactly the set where all hypotheses of positive prior weight have the same
++    outcome law (`Bayes.boring_iff_live_hypotheses_agree`, Lindley 1956, Theorem 1),
++    the Bayesian form of "only data with still unknown algorithmic regularities".
++    That form is about hypotheses still in play, not about algorithmic regularity. -/
+ theorem traditionalSurpriseRejected_verdict :
+     classifySchmidhuberClaim .traditionalSurpriseRejected = .scopeBoundary := rfl
+ 
+@@ -1371,9 +1429,9 @@
+     compressor improvement algorithms will prefer different input sequences. Hence any
+     objective theory of what is good art must take the subjective observer as a
+     parameter". Bridge: `observer_dependence`. Inside: for one outcome law the
+-    expected Bayesian reward is zero for every observer iff the law has zero entropy;
+-    otherwise it depends on the observer's hypothesis class (B(D | O, t) carries O by
+-    definition). Outside (prose and pointer only): "good" is normative (pointer
++    expected Bayesian reward is zero for every observer with hypotheses indexed by
++    the outcomes iff the law has zero entropy; otherwise it depends on the
++    observer's hypothesis class (B(D | O, t) carries O by definition). Outside (prose and pointer only): "good" is normative (pointer
+     `HonestGaps.is_implies_ought_gap`), and the scoping pass's ranking-realisability
+     theorem over machines did not land. -/
+ theorem observerIsAParameter_verdict :
+@@ -1532,9 +1590,12 @@
+     Bridge: `ml_kl_boundary`. Inside (the maximum-likelihood plug-in at a repeat-symbol
+     step): saved bits equal `t + 1` times KL(new estimate ‖ old estimate), the 1995
+     divergence scaled by the history length. Outside: at a first-seen symbol the
+-    divergence is infinite (`genuine_ml_identity_fails_at_first_seen_symbol`), for the
+-    Laplace learner the identity fails, and saved bits can be negative while a divergence
+-    cannot (`reward_negative_while_models_differ`). The essay lists the measures as
++    identity fails (`genuine_ml_identity_fails_at_first_seen_symbol`: the old estimate
++    gives that symbol probability zero, so the honest divergence and code length are
++    infinite, and the tree's `log 0 = 0` convention turns the reward negative instead);
++    for the Laplace learner the identity fails; and saved bits can be negative while the
++    divergence between successive full-support models is positive
++    (`reward_negative_while_models_differ`). The essay lists the measures as
+     examples ("for example ... or ... or something similar"); it never calls them
+     interchangeable, and nothing here corrects it. -/
+ theorem progressMeasureExamples_verdict :
+@@ -1591,15 +1652,28 @@
+ /-- **C50 — interpretive, historical and empirical remarks → out of scope.**
+     Collected so that they are listed rather than omitted, none adjudicated: S1,
+     Piaget's assimilation and accommodation "may be viewed as" compression and its
+-    improvement; S2, "The storage capacity of affordable technical systems will soon
+-    exceed this value"; S3.4, the separation of intrinsic from external reward
+-    ("we are focusing solely on rewards of the intrinsic type"); S3.9, Schönberg's
+-    lower popularity and the effect of "a prior education"; S3.10, the "compressibility
+-    of controller actions" in film and dance; S3.11, artists' external rewards and
+-    "the distinction between artists and observers is blurred"; S3.12, "scientists are
+-    very much like artists"; S3.13, learning to juggle and the grin of progress; S4.6,
+-    that Singh and Barto "coined the expressions intrinsic reward and intrinsically
+-    motivated RL"; S6, the proposed neurophysiological studies. -/
++    improvement; S1, that "every intelligent system interested in achieving future
++    goals should be motivated to compress the history of raw sensory inputs" (a
++    recommendation; its premise is C16's); S2, "The storage capacity of affordable
++    technical systems will soon exceed this value"; S3.3, that "mathematicians find
++    beauty in a simple proof with a short description"; S3.4, the separation of
++    intrinsic from external reward ("we are focusing solely on rewards of the
++    intrinsic type"); S3.8, the postulate that "the active creation and attentive
++    perception of all kinds of artwork are just by-products of our principle"; S3.9,
++    Schönberg's lower popularity and the effect of "a prior education"; S3.10, the
++    "compressibility of controller actions" in film and dance; S3.11, artists' external
++    rewards and "the distinction between artists and observers is blurred"; S3.12,
++    "scientists are very much like artists"; S3.13, learning to juggle and the grin of
++    progress; S4.1-S4.2, the account of the 1991 systems (rewards "proportional to the
++    predictor errors", then a system that "tried to maximize an approximation of the
++    first derivative of the subjective predictability of the data"); S4.6, that Singh
++    and Barto "coined the expressions intrinsic reward and intrinsically motivated RL";
++    S5, that earlier examples "support the hypothesis that the creativity of artists,
++    dancers, musicians, pure mathematicians as well as unsupervised attention in
++    general is just a by-product of our drive for compression progress"; S6, that the
++    principle "informally explains fundamental aspects of attention, novelty, surprise,
++    interestingness, curiosity, creativity, subjective beauty, jokes, and science & art
++    in general", and the proposed neurophysiological studies. -/
+ theorem interpretiveAndHistoricalRemarks_verdict :
+     classifySchmidhuberClaim .interpretiveAndHistoricalRemarks = .outOfScope := rfl
+ 
+@@ -1744,6 +1818,8 @@
+ #check PhysProof.InformationTheory.CuriosityRewards.totalGain_le_prior_entropy
+ -- The reward ladder that C38 deliberately does not use as its anchor.
+ #check PhysProof.InformationTheory.CuriosityRewards.reward_ladder
++-- The landed ranking witness whose channels C29 and C38 write into their types.
++#check PhysProof.InformationTheory.CuriosityRewards.expected_surprisal_and_expected_infoGain_rank_oppositely
+ 
+ /-- Regression: the classifier is total on all fifty claims. -/
+ example : ∀ c : SchmidhuberClaim, ∃ v : SchmidhuberVerdict, classifySchmidhuberClaim c = v :=
+@@ -1783,8 +1859,8 @@
+     10^5 bits/s. Says nothing about brains. -/
+ example : 10 ^ 10 * 10 ^ 4 * 6 / 2 = 3 * 10 ^ 9 * 10 ^ 5 := by norm_num
+ 
+-/-- C9, C24: the reward of a step is, by definition, the forward difference "old
+-    compressor minus new compressor on the same history". -/
++/-- C9, C24: the reward of a step is, by definition, the forward difference: old
++    compressor minus new compressor, both on the same history. -/
+ example (C : ℕ → ℕ → ℝ) (t : ℕ) : stepReward C t = C t (t + 1) - C (t + 1) (t + 1) := rfl
+ 
+ -- If SchmidhuberClaim gains a 51st constructor, `classifySchmidhuberClaim` will not
+@@ -1807,6 +1883,7 @@
+ assert_no_sorry classifySchmidhuberClaim
+ assert_no_sorry allSchmidhuberClaims
+ assert_no_sorry bridgedClaims
++assert_no_sorry schmidhuberPermanentGapPointers
+ assert_no_sorry schmidhuber_claims_audit
+ assert_no_sorry shortest_program_unfindable
+ assert_no_sorry in_tree_K_not_computable_of_simulates
+@@ -1888,6 +1965,7 @@
+ assert_pure_kernel classifySchmidhuberClaim
+ assert_pure_kernel allSchmidhuberClaims
+ assert_pure_kernel bridgedClaims
++assert_pure_kernel schmidhuberPermanentGapPointers
+ assert_pure_kernel schmidhuber_claims_audit
+ assert_pure_kernel shortest_program_unfindable
+ assert_pure_kernel in_tree_K_not_computable_of_simulates

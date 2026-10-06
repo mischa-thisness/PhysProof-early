@@ -207,6 +207,7 @@ const CHROME = {
   // masthead (the paper's own title block is content, per /awareness below).
   '/extractable-fraction': '#pp-sat-mast',
   '/p-vs-np': '#pp-sat-mast',
+  '/learning-curve': '#pp-sat-mast',
   // Standalone paper page. It HAS a <header class="masthead">, but MEASURED
   // (844x390, production): position static, top 30 -> -570 under scroll, i.e.
   // it scrolls away. That is a title block -- content -- not persistent
@@ -224,8 +225,9 @@ const CHROME = {
   // bar, which is position:static and scrolls away, above a title block that is
   // content. Declared so a --routes run over the papers measures them instead
   // of reporting "route not declared"; the pinnedOffenders falsifier still
-  // applies to every one of them. (/extractable-fraction and /p-vs-np above
-  // were declared earlier against '#pp-sat-mast' and keep that declaration.)
+  // applies to every one of them. (/extractable-fraction, /p-vs-np and
+  // /learning-curve above were declared earlier against '#pp-sat-mast' and keep
+  // that declaration.)
   '/in-verse': 'none',
   // /validation-as-proof: 'none' holds on phones only. At >=1024px its nav.toc is a
   // sticky side rail, which the height-only 'none' falsifier flags (as it did before
@@ -286,6 +288,7 @@ const PAPER_FOLD = {
   '/einselection-coarse-grained': 'h2#sec-abstract',
   '/extractable-fraction': '.abstract',
   '/p-vs-np': '.abstract',
+  '/learning-curve': '.abstract',
   '/yang-mills': '.abstract',
   '/bootstrap': '.abstract',
   '/gup': '.abstract',
@@ -962,7 +965,7 @@ const PAPER_FOLD_FN = (proseSel) => {
                 const items = Array.from(menu.querySelectorAll('a, button')).filter(vis);
                 out.moreItems = items.length;
                 out.routeItems = items.filter(a => (a.getAttribute('href') || '').indexOf('/') === 0 || a.hasAttribute('data-nav')).length;
-                out.paperItems = items.filter(a => /awareness|in-verse|chiang|cyclic|common-model|validation-as-proof|compression|aware-sun|proof-indigestion|language-of-thought|objectivity|einselection|extractable|p-vs-np/.test(a.getAttribute('href') || '')).length;
+                out.paperItems = items.filter(a => /awareness|in-verse|chiang|cyclic|common-model|validation-as-proof|compression|aware-sun|proof-indigestion|language-of-thought|objectivity|einselection|extractable|p-vs-np|learning-curve/.test(a.getAttribute('href') || '')).length;
                 const search = items.find(a => /search/i.test((a.textContent || '')));
                 if (search) {
                   search.click();

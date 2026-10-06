@@ -29,6 +29,7 @@ import { OBJECTIVITY_GEOMETRY_PAPER_HTML } from './assets/objectivity-geometry-p
 import { EINSELECTION_COARSE_GRAINED_PAPER_HTML } from './assets/einselection-coarse-grained-paper.js';
 import { EXTRACTABLE_FRACTION_PAPER_HTML } from './assets/extractable-fraction-paper.js';
 import { P_VS_NP_PAPER_HTML } from './assets/p-vs-np-paper.js';
+import { LEARNING_CURVE_PAPER_HTML } from './assets/learning-curve-paper.js';
 import { LANGUAGE_OF_THOUGHT_PAPER_HTML, LANGUAGE_OF_THOUGHT_FIGURES } from './assets/language-of-thought-paper.js';
 import { CYCLIC_UNIVERSE_PAPER_HTML, CYCLIC_UNIVERSE_FIGURES } from './assets/cyclic-universe-paper.js';
 import { YANG_MILLS_PAPER_HTML, YANG_MILLS_FIGURES } from './assets/yang-mills-paper.js';
@@ -580,6 +581,17 @@ export default {
       // CSP as every paper route (script-src 'unsafe-inline' + cdn.jsdelivr.net).
       if (path === "/p-vs-np" || path === "/p-vs-np/") {
         return new Response(withChrome(withLeanRefs(P_VS_NP_PAPER_HTML), "/p-vs-np"), {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+
+      // The Steepness of the Learning Curve, Compiled (Papers/learning-curve/) —
+      // inline SVG figures only, no <canvas>; same CSP as every paper route.
+      if (path === "/learning-curve" || path === "/learning-curve/") {
+        return new Response(withChrome(withLeanRefs(LEARNING_CURVE_PAPER_HTML), "/learning-curve"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"

@@ -1,0 +1,24 @@
+{
+ "schema_version": 1,
+ "kind": "decision",
+ "author": "Claude Opus",
+ "session_id": "917",
+ "decision_id": "s917-published-citation-pages",
+ "text": "Commit 59f70646a repaired grafted citation records in the Lean REFERENCES blocks of AlgorithmicProbability, KolmogorovComplexity, MartinLofRandomness and BornRuleFromBits, but not the published module pages that render them. Papers/modules/PhysProof_Foundations_AlgorithmicInfo_AlgorithmicProbability.html, last changed 2026-05-29, still prints Levin 1974 with doi:10.1016/S0019-9958(74)80023-9. The commit identifies that identifier as an Information and Control paper on fuzzy-set entropy and removed it from the Lean source. A second record was outside the repair: KolmogorovComplexity.lean line 98 gives Kolmogorov 1965 the url https://doi.org/10.1016/S0019-9958(65)90225-8. Checked 2026-10-05: both api.crossref.org/works/ and doi.org return HTTP 404 for it, so the identifier does not exist; the 1965 paper appeared in Problems of Information Transmission, for which no DOI is known. Should the papers pipeline regenerate these module pages now, and should the nonexistent Kolmogorov 1965 url be removed from the Lean source in the same change?",
+ "status": "open",
+ "falsifier": "A regenerated AlgorithmicProbability module page that no longer prints doi:10.1016/S0019-9958(74)80023-9 for Levin 1974 and a KolmogorovComplexity source that no longer carries the 404 url would close this decision.",
+ "evidence": [
+  {
+   "label": "Published page still rendering the old record",
+   "path": "Papers/modules/PhysProof_Foundations_AlgorithmicInfo_AlgorithmicProbability.html"
+  },
+  {
+   "label": "Record outside the repair (line 98)",
+   "path": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean"
+  },
+  {
+   "label": "Fetched resolutions of the grafted identifiers",
+   "path": "META/schmidhuber-scope-2026-10-04/lit/citation_hygiene.md"
+  }
+ ]
+}

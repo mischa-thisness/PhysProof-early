@@ -28,8 +28,9 @@ of arXiv version-state.
 ## Currently-pending publications
 
 Established session 469; table last refreshed session 707 (2026-07-05); the
-`extractable-fraction` row was added at session 902 and the `p-vs-np` row at
-session 904, each without re-auditing the earlier rows:
+`extractable-fraction` row was added at session 902, the `p-vs-np` row at
+session 904 and the `learning-curve` row at session 917, each without
+re-auditing the earlier rows:
 
 | Paper | Version | arXiv status | Last revision |
 |-------|---------|--------------|----------------|
@@ -44,6 +45,7 @@ session 904, each without re-auditing the earlier rows:
 | validation-as-proof | unversioned HTML methodology paper | LIVE at /validation-as-proof | 2026-06-04 (s613 figures refresh; first published 2026-05-20 — predates this doc, omitted at establishment) |
 | extractable-fraction | V1.0 | HTML-only (no LaTeX source); not yet deposited; LIVE at /extractable-fraction | 2026-09-03 (s902 first publication) |
 | p-vs-np | V1.0 | HTML-only (no LaTeX source); not yet deposited; LIVE at /p-vs-np | 2026-09-11 (s904 first publication) |
+| learning-curve | V1.0 | HTML-only (no LaTeX source); not yet deposited; STAGED for /learning-curve (LIVE after deploy read-back) | 2026-10-05 (s917 first publication) |
 
 The arXiv deposits (EW-14, EW-15) are blocked on `requires_mischa_approval=true`
 per AUTONOMY.md. This plan documents what happens *after* those

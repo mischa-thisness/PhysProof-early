@@ -113,6 +113,10 @@ export const SITE_PAGES = [
     href: '/p-vs-np', label: 'The Polynomial Haystack', section: 'paper', date: 'September 2026 · V1.0',
     thesis: 'P versus NP as the polynomial-budget form of the verification asymmetry — P ⊆ NP proved over Mathlib’s Turing machines, the haystack counted, the random-3-SAT threshold bracketed, brute force priced against the universe, and the conjecture itself left open as a permanent sorry.',
   },
+  {
+    href: '/learning-curve', label: 'The Steepness of the Learning Curve', section: 'paper', date: 'October 2026 · V1.0',
+    thesis: 'Schmidhuber’s 2009 compression-progress essay sorted into fifty checkable claims: four proved, each for one stated model (uncomputability only for Mathlib’s Nat.Partrec.Code numbering), one sign of beauty corrected as its author did in 2010, sixteen holding inside one model only, and the third thesis, curiosity as a reinforcement learner, formalised nowhere. No new mathematics.',
+  },
 
   // ---- pillar / theorem papers (near-orphans until the /papers gallery) ---
   {

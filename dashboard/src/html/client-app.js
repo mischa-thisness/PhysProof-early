@@ -6158,6 +6158,7 @@ var PP_PAPERS = [
   { href: '/einselection-coarse-grained', label: 'Einselection, Coarse-Grained', date: 'August 2026 \\u00b7 V1.0', tip: 'From pointer states to the redundancy bracket, with a kernel-graded live simulator' },
   { href: '/extractable-fraction', label: 'The Extractable Fraction', date: 'September 2026 \\u00b7 V1.0', tip: 'The Tegmark IPAM 2026 lecture as theorems about clocks, starvation, gradients and specs; the checker certifies the proof, nothing certifies the spec' },
   { href: '/p-vs-np', label: 'The Polynomial Haystack', date: 'September 2026 \\u00b7 V1.0', tip: 'P versus NP as the polynomial-budget verification asymmetry: P \\u2286 NP over Mathlib TM2, the 2^k haystack, the random-3-SAT first-moment bound, brute force leaving the universe at n \\u2265 399; the conjecture itself stays a permanent sorry' },
+  { href: '/learning-curve', label: 'The Steepness of the Learning Curve', date: 'October 2026 \\u00b7 V1.0', tip: 'Schmidhuber 2009 on compression progress as fifty checkable claims: four proved, each for one stated model (uncomputability for one numbering only, Mathlib Nat.Partrec.Code), one sign of beauty corrected as the author did in 2010; the third thesis, curiosity as a reinforcement learner, is formalised nowhere' },
 ];
 // Pillar/theorem papers + first-person essays (s873, MORE-audit P3): real
 // routes the worker has served for months that were reachable only from deep

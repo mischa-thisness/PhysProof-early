@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus",
+  "session_id": "917",
+  "decision_id": "s917-curiosity-agent-thesis",
+  "text": "Schmidhuber 2009 makes three theses. The third is that curiosity is a reinforcement-learning controller that chooses actions to maximise expected future compression progress (S2 principle 4, S3.6). No landed module formalises it. The seven modules score passive streams, one-shot channels or a single choice step, and the tree has no policy, action or expectation over future observations for this purpose (critic CP9 U1, README 'Not done'). Should the library add a minimal acting-agent layer (a finite MDP or bandit with a compression-progress reward) so the thesis can at least be stated, or should the claim register keep it out of scope? The deciding observation is whether any in-tree consumer other than this essay would use such a layer, for example the AWARENESS A4 coupling or a Validation Measurement.",
+  "status": "open",
+  "falsifier": "A landed module states an expected-future-progress objective over a policy class and proves a non-definitional property of it.",
+  "evidence": [
+    {
+      "label": "Critic CP9 U1 and note N2",
+      "path": "META/schmidhuber-scope-2026-10-04/verdicts/critic.md"
+    },
+    {
+      "label": "Scoping README, 'Not done'",
+      "path": "META/schmidhuber-scope-2026-10-04/README.md"
+    }
+  ],
+  "id": "390f407b-c3ab-483d-8978-1fa99cbc23e3",
+  "recorded_at": "2026-10-06T01:11:20.275433Z"
+}

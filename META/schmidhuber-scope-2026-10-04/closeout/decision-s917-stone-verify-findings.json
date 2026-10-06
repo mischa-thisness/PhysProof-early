@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus",
+  "session_id": "917",
+  "decision_id": "s917-stone-verify-findings",
+  "text": "On 2026-09-29, from 11:42 to 11:53 MDT, after the last s913 commit (b17079352 at 11:33), a post-landing verify fleet wrote 242 files to META/s913-stone-verify/. They were never committed or acted on; the merge listed the directory only as untracked. Its findings, re-checked here only by reading the cited lines, include four items. (1) A phantom live axiom named 'has': the continuation line of a string literal in PhysProof/Util/AxiomCarriers.lean:616 begins 'axiom has taken', which the modesty-drift scanner's declaration regex harvests. The line is still present; the scanner was not re-run. (2) Papers/riemann/index.html still narrates stones_theorem_bijection_nontrivial_axiom as an axiom, with four mentions. (3) The ItFromBitBridge module page still presents the support predicate as a hypothesis. (4) Three copies of the private mul_bound and indicator helpers exist. Should the fleet's directory be committed as evidence, and which of its findings are repaired now?",
+  "status": "open",
+  "falsifier": "A re-run of scripts/detect-modesty-drift.py at HEAD whose live-axiom list does not contain 'has'. That would retire item (1) only.",
+  "evidence": [
+    {"label": "Merge's list of untracked files (names the fleet directory)", "path": "META/s913-mac-merge/main-checkout-untracked.txt"},
+    {"label": "String literal read as an axiom (line 616)", "path": "PhysProof/Util/AxiomCarriers.lean"},
+    {"label": "Paper still naming the retired Stone axiom", "path": "Papers/riemann/index.html"},
+    {"label": "Module page with the stale support-hypothesis block", "path": "Papers/modules/PhysProof_Targets_ItFromBitBridge.html"}
+  ]
+}

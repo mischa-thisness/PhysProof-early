@@ -80,6 +80,9 @@ KNOWN_PAPER_DIRS = {
     # p-vs-np (s904): glossary terms p-vs-np + np-completeness +
     # phase-transition (landed with the Polynomial Haystack arc).
     "p-vs-np",
+    # learning-curve (s917): glossary terms compression-progress +
+    # bayesian-surprise (landed with the Schmidhuber 2009 arc).
+    "learning-curve",
     "modules",
     "language-of-thought", "objectivity-geometry", "proof-indigestion",
     "quantum-cyclic-universe",
@@ -94,7 +97,8 @@ KNOWN_PAPER_ASSETS = {
     "einselection-coarse-grained-paper",
     "extractable-fraction-paper",
     "field-essay", "gup-paper", "in-verse-paper",
-    "language-of-thought-paper", "objectivity-geometry-paper",
+    "language-of-thought-paper", "learning-curve-paper",
+    "objectivity-geometry-paper",
     "p-vs-np-paper", "proof-indigestion-paper", "riemann-paper",
     "signed-riesz-paper",
     "validation-as-proof-paper",

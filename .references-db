@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-05T11:51:54.668341",
+  "generated": "2026-10-05T19:10:31.197391",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -8555,6 +8555,183 @@
         "confidence": 80,
         "breaks": "The bijection drawing cannot show that the real weight lives in the exhibit docstrings' cross-module citations, nor the precise 'tautology of construction' subtlety.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"15\" cy=\"14\" r=\"3.5\" stroke=\"var(--green)\"/>\n  <circle cx=\"15\" cy=\"28\" r=\"3.5\" stroke=\"var(--green)\"/>\n  <circle cx=\"15\" cy=\"42\" r=\"3.5\" stroke=\"var(--green)\"/>\n  <circle cx=\"15\" cy=\"56\" r=\"3.5\" stroke=\"var(--green)\"/>\n  <circle cx=\"15\" cy=\"70\" r=\"3.5\" stroke=\"var(--amber)\"/>\n  <line x1=\"19\" y1=\"14\" x2=\"54\" y2=\"14\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <line x1=\"19\" y1=\"28\" x2=\"54\" y2=\"28\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <line x1=\"19\" y1=\"42\" x2=\"54\" y2=\"42\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <line x1=\"19\" y1=\"56\" x2=\"54\" y2=\"56\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <line x1=\"19\" y1=\"70\" x2=\"54\" y2=\"70\" stroke=\"var(--amber)\" stroke-dasharray=\"3 2.5\"/>\n  <rect x=\"54.5\" y=\"10\" width=\"13\" height=\"8\" rx=\"1\" stroke=\"var(--text2)\"/>\n  <rect x=\"54.5\" y=\"24\" width=\"13\" height=\"8\" rx=\"1\" stroke=\"var(--text2)\"/>\n  <rect x=\"54.5\" y=\"38\" width=\"13\" height=\"8\" rx=\"1\" stroke=\"var(--text2)\"/>\n  <rect x=\"54.5\" y=\"52\" width=\"13\" height=\"8\" rx=\"1\" stroke=\"var(--text2)\"/>\n  <rect x=\"54.5\" y=\"66\" width=\"13\" height=\"8\" rx=\"1\" stroke=\"var(--amber)\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Schmidhuber, J. \u2014 \"Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes\", Journal of the Society of Instrument and Control Engineers 48(1):21-32 (2009)",
+          "url": "https://doi.org/10.11499/sicejl.48.21",
+          "doi": "10.11499/sicejl.48.21",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The compiled source; every exhibit quotes it by section. Bibliographic record from the J-STAGE landing page, fetched by the scoping pass (lit/citation_hygiene.md). Read as a text conversion of the publisher PDF; the numerals of S2 principle 1 and the Fig. 1 construction were re-read on rendered page images of the same PDF, because the text conversion drops their superscripts. Quotations omit the paper's numeric reference markers.",
+          "urls": [
+            "https://doi.org/10.11499/sicejl.48.21"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Schmidhuber, J. \u2014 \"Driven by Compression Progress\", arXiv:0812.4360 v2 (2009); published in Anticipatory Behavior in Adaptive Learning Systems, LNCS (LNAI) vol. 5499, pp. 48-76, Springer (2009)",
+          "url": "https://arxiv.org/abs/0812.4360",
+          "doi": "10.1007/978-3-642-02565-5_4",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The long version; the SICE essay calls itself 'a short variant' of it (its ref. 62). Appendix A.3 eq. (3), A.4 eq. (4) (C_l\u03c4 = l(p) + log \u03c4, rows 15 and 47) and A.5 eq. (5) (the reward with f(a, b) = a - b, rows 9, 10 and 45) are read in arXiv v2 as transcribed in lit/formal_framework.md; the printed LNCS text was not consulted. Record fetched (Crossref and arXiv) by the scoping pass.",
+          "urls": [
+            "https://arxiv.org/abs/0812.4360"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Schmidhuber, J. \u2014 \"Formal Theory of Creativity, Fun, and Intrinsic Motivation (1990-2010)\", author's preprint (2010)",
+          "url": "https://people.idsia.ch/~juergen/ieeecreative.pdf",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Sec. II-F: beauty 'is the negative number of bits required to encode D' \u2014 the author's own repair of the 2009 sign wording (row 21). Read as the author's preprint; the journal version of record was not consulted, so no volume, pages or DOI are given.",
+          "urls": [
+            "https://people.idsia.ch/~juergen/ieeecreative.pdf"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Lindley, D. V. \u2014 \"On a Measure of the Information Provided by an Experiment\", The Annals of Mathematical Statistics 27(4), 986-1005 (1956)",
+          "url": "https://doi.org/10.1214/aoms/1177728069",
+          "doi": "10.1214/aoms/1177728069",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Definition 2 (expected KL of posterior against prior is the mutual information) and Theorem 1 (zero iff the outcome law does not depend on the hypothesis) \u2014 rows 28, 29 and 40 through BayesMixture. Read by the scoping pass through OCR of the scanned PDF.",
+          "urls": [
+            "https://doi.org/10.1214/aoms/1177728069"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Storck, J., Hochreiter, S., Schmidhuber, J. \u2014 \"Reinforcement Driven Information Acquisition in Nondeterministic Environments\", Proc. ICANN'95, vol. 2, pages 159-164, EC2 & CIE, Paris (1995)",
+          "url": "https://people.idsia.ch/~juergen/icann95new.pdf",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The essay's ref. 72 for S4.3. Its Kullback-Leibler variant is between successive maximum-likelihood estimates of a transition row (row 45), and its reported tables use the probability-difference and entropy-difference variants, not the KL variant (row 42). Author copy; no DOI found and none asserted.",
+          "urls": [
+            "https://people.idsia.ch/~juergen/icann95new.pdf"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Itti, L., Baldi, P. \u2014 \"Bayesian Surprise Attracts Human Attention\", Advances in Neural Information Processing Systems 18 (NIPS 2005)",
+          "url": null,
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The essay's ref. 21, which it prints as volume 19. The proceedings record and PDF (papers.nips.cc) were fetched by the scoping pass's literature agent and give volume 18; the page range 547-554 printed by the essay was confirmed by no fetched source (rows 41 and 42). No DOI.",
+          "urls": []
+        },
+        {
+          "type": "PAPER",
+          "citation": "Bellemare, M. G., Srinivasan, S., Ostrovski, G., Schaul, T., Saxton, D., Munos, R. \u2014 \"Unifying Count-Based Exploration and Intrinsic Motivation\", arXiv:1606.01868v2 (2016)",
+          "url": "https://arxiv.org/abs/1606.01868v2",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Prediction gain, 'a variant of Schmidhuber's compression progress', and information gain \u2264 prediction gain (Theorem 1, Lemma 1) \u2014 CuriosityRewards, row 38. Quoted from the arXiv v2 text; venue not checked.",
+          "urls": [
+            "https://arxiv.org/abs/1606.01868v2"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Orseau, L., Lattimore, T., Hutter, M. \u2014 \"Universal Knowledge-Seeking Agents for Stochastic Environments\" (2013)",
+          "url": "https://hutter1.net/publ/ksaprob.pdf",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The agent-level result that entropy-seeking agents prefer coin flips and the information-gain agent 'does not consider noise to be information'; row 38's one-shot ranking is a finite instance, not this theorem. Author copy; venue from a secondary citation, not checked.",
+          "urls": [
+            "https://hutter1.net/publ/ksaprob.pdf"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Mittal, A., Gupta, D. \u2014 \"Signed Compression Progress on a Sealed Audit is Goodhart-Resistant\", arXiv:2606.11417v1 (2026)",
+          "url": "https://arxiv.org/abs/2606.11417v1",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Theorem 1, mechanised in Lean 4 as cumCP_telescope: fixed-data telescoping of signed compression progress. The tree's growing-history identity (row 9) has it as the constant-data special case; recorded here because it is prior Lean work on the same reward. A preprint, read as the arXiv v1 text by the scoping pass; their Lean sources were not inspected, only the excerpt in their Appendix B.",
+          "urls": [
+            "https://arxiv.org/abs/2606.11417v1"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Hutter, M. \u2014 \"On Universal Prediction and Bayesian Confirmation\", arXiv:0709.1516",
+          "url": "https://arxiv.org/abs/0709.1516",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Eq. (2), dominance of a Bayes mixture over its components, whose log form is the -log w \u03b8 term of the in-class bound of row 49; eq. (5), the in-expectation form, is not proved in this tree. Journal reference not checked.",
+          "urls": [
+            "https://arxiv.org/abs/0709.1516"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Park, R. S., Folkner, W. M., Konopliv, A. S., Williams, J. G., Smith, D. E., Zuber, M. T. \u2014 \"Precession of Mercury's Perihelion from Ranging to the MESSENGER Spacecraft\", The Astronomical Journal 153:121 (2017)",
+          "url": "https://doi.org/10.3847/1538-3881/aa5be2",
+          "doi": "10.3847/1538-3881/aa5be2",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Row 5, as a negative only: Table 3's 'Gravitoelectric (Schwarzschild-like)' row, 42.9799 \u00b1 0.0009 arcsec per century (the in-tree mercury_perihelion_residual), is a computed contribution of a PPN-fitted ephemeris, not a measured anomaly, so no compression-progress figure is built on it. Publisher PDF fetched and read in session 917's close-out (closeout/mercury_research.md), its reading confirmed on page images by an independent check (closeout/mercury_skeptic.md).",
+          "urls": [
+            "https://doi.org/10.3847/1538-3881/aa5be2"
+          ]
+        },
+        {
+          "type": "TEXTBOOK",
+          "citation": "Li, M., Vit\u00e1nyi, P. \u2014 \"An Introduction to Kolmogorov Complexity and its Applications (2nd edition)\", Springer New York (1997)",
+          "url": "https://doi.org/10.1007/978-1-4757-2606-0",
+          "doi": "10.1007/978-1-4757-2606-0",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "The essay's ref. 25 for row 2. Bibliographic record only (Crossref, fetched by the scoping pass); the book was not consulted at source, so no theorem number is cited.",
+          "urls": [
+            "https://doi.org/10.1007/978-1-4757-2606-0"
+          ]
+        }
+      ],
+      "narrative": "J\u00fcrgen Schmidhuber's 2009 essay in the Journal of the Society of Instrument and\nControl Engineers (the short version of his \"Driven by Compression Progress\",\narXiv:0812.4360) makes three theses: data become temporarily interesting to a\ncomputationally limited observer while it learns to compress them better\n(beauty is tied to the number of bits needed to encode the data, interestingness\nis its first derivative); the reward for\nthat improvement is \"the number of saved bits\"; and curiosity is a\nreinforcement learner that chooses actions to maximise expected future\ncompression progress. Around them it makes some fifty sentences that can be\nchecked against mathematics, against the literature it cites, or not at all.\n\nThis module compiles those sentences into a register-sort, in the idiom of\n`RevElephantTaxonomy`, `ChiangTest`, `CompressionIntelligence`, `TaoICM`,\n`LanguageOfThought`, `CommonModelCompiled`, `TegmarkIPAM` and `PvsNPCompiled`:\nfifty claims, ten verdicts, one classifier. As in those modules, THE CLASSIFIER\nIS A TAUTOLOGY OF CONSTRUCTION: `classifySchmidhuberClaim` is *defined* to\nreturn these verdicts, so the fifty `rfl`-exhibits carry no surprise whatever.\nThe load-bearing content is (a) the per-claim docstrings, each quoting the\nessay's sentence by section, (b) the twenty-seven bridge theorems whose bodies\nare genuine proofs imported by reuse, and (c) the rule that produced the\nverdicts, stated next.\n\nTHE RULE. The verdicts started from the 40-row draft register of the scoping\npass (`design/merged.md`, section 3), took every correction of its completeness\ncritic (`verdicts/critic.md`, CP12, and the ten rows CP9 asked to add), and were\nthen re-anchored on what LANDED. A row is `provenInHouse`, `correctedInHouse`\nor `definitionalReading` only if a theorem in one of the seven modules landed\nin session 917 (`KolmogorovUncomputable`, `CompressionProgress`, `BayesMixture`,\n`CuriosityRewards`, `PrequentialProgress`, `BayesLearnerProgress`,\n`ShortGapDetector`) or an older in-tree theorem carries it, and a bridge below\nrestates that theorem. Rows whose only support was a scoping probe that did\nnot land \u2014 the curiosity budget, the observer ranking, the self-symbol, the\nMercury bit ledger, self-measurement of the project's own counters, and the\ndesigner files on storage and recurrence \u2014 were re-graded, and each says so.\n\nWHAT THE REGISTER FINDS. Four claims are proved, each for one stated model.\n\"There is no general way of finding the shortest program\" holds for the least\nindex of Mathlib's `Nat.Partrec.Code` numbering, with `Computable` in the type\n(`shortest_program_unfindable`); the numbering is not shown to be an\nadditively optimal universal machine, so this is the least-index complexity of\none numbering. A cost that charges the bits of `evaln` fuel, the shape of the\nlong version's eq. (4), has an exactly computable minimum, while the uncharged\nlimit does not (`resource_charged_cost_computable`). A full-support predictive\nlaw yields a Kraft-admissible code within one bit of its cross entropy\n(`predictors_are_codes`, reusing the in-tree source-coding theorem). And on one\nfinite Bayes mixture, a reward that pays for surprisal ranks a pure-noise\nchannel above an informative one while the information-gain reward ranks them\nthe other way (`error_vs_improvement`). One printed wording is corrected: if\nbeauty is \"proportional to the number of bits\", a strict compression gain gives\npositive interestingness only for a negative constant, as the author's 2010\npaper says (`sign_of_beauty`). Six claims hold by the definitions the formal\nreading adopts (the reward IS bits saved; eq. (1) IS a forward difference; the\nS4.3 reward IS a Kullback-Leibler divergence) and are labelled so. Sixteen hold\ninside one model and fail, or are unproved, outside it; for eleven of them\nboth sides are kernel-checked, and for five (rows 10, 18, 32, 35 and 37) the\noutside is prose. The dark room, for example, pays a harmonic rate, nothing, or a loss,\ndepending on whether code lengths are real-valued, whole bits, or charged for\nthe learner's counter (`dark_room_three_conventions`). The known joke is\nexactly unfunny on retelling in the S4.3 measure for a deterministic punchline,\nand not for a noisy one (`known_joke_boundary`). \"A better explanation of the\npast can only help to better predict the future\" holds in the learner's own\nprior expectation and fails under a fixed true hypothesis inside the prior's\nsupport (`past_helps_future_boundary`).\n\nWHAT IS NOT FORMALISED. The essay's third thesis is formalised nowhere: no\nmodule in this tree has an action, a policy or an expectation over observations\nthat actions generate, so the claim that a curious controller selects actions\n\"expected to create observations yielding maximal expected future compression\nprogress\" (S3.6) is `notFormalized` (row 12). So are the reward signal stored inside\nits own history (row 11), the self-symbol of S3.2 (row 19), and the reading of\nS4.2's noise remark as a bounded expected lifetime reward for a learner inside\nits model class (row 39, the open target that `BayesLearnerProgress` names and\ndoes not state). The essay's own admission that curiosity may \"kill the cat\"\nis the is-to-ought gap and points at the existing permanent sorry\n`HonestGaps.is_implies_ought_gap`; no sorry is filed here.\n\nWHAT IS NOT CLAIMED. No novelty and no priority: every bridge restates a\ntextbook fact or a short consequence of one (Kleene's recursion theorem and\nthe Berry argument; Lindley 1956; Shannon and Kraft; the data-processing\ninequality; Bellemare et al. 2016; telescoping sums), and uncomputability of\nKolmogorov complexity is reported machine-checked in HOL4 and Coq and listed by\na Lean 4 package (abstract and listing pages only, as recorded with their fetch\nstatus in `KolmogorovUncomputable`).\nThe fixed-data telescoping of compression progress was mechanised in Lean 4\nby Mittal and Gupta (arXiv:2606.11417v1) before this tree's growing-history\nform. No count here is evidence about human aesthetics, music, attention or\nscience: the 17 `outOfScope` rows are not adjudicated, and the two verdicts\nthat would record evidence, `empiricallyAnchored` and `selfMeasured`, are\nempty because no Measurement was typed from a source read in its version of\nrecord. The verdict integers restate the classifier; they are a design, not a\nfinding. Only one correction of the essay survives, and it is a sign wording\nthe author fixed himself.",
+      "plain": {
+        "text": "Picture a teacher marking an essay sentence by sentence, with a rule: a mark\nmay be given only if a worked calculation can be stapled to it, and the\ncalculation must already be in the school's filing cabinet. Four sentences get\na tick, each stapled to a calculation and each tick saying \"for this one case\".\nOne sentence gets a red correction, the one the author himself corrected a year\nlater: if beauty rises as the bit count falls, beauty is minus the bit count.\nSix get \"true by the way the words were defined\". Sixteen get \"true in this\ncase, false or unchecked in that one\", with both cases stapled where the\ncabinet has them. Four get \"could be checked, has not been\", among them the\nessay's central idea that a curious agent chooses what to look at so as to\nlearn as fast as possible. One sentence, the essay's own warning that\ncuriosity can kill the cat, is filed with an older admission already in the\ncabinet. Seventeen are left unmarked as outside this teacher's subject: art,\nmusic, faces, brains, history. The marks prove nothing by themselves; the\nstapled calculations are the content.",
+        "confidence": 72,
+        "breaks": "A teacher suggests an independent marker, but the marking key is written by the same author as the list of sentences \u2014 the tautology of construction this module discloses. \"Stapled calculations\" flatters the bridges: each restates a theorem proved elsewhere under a reading this project chose (one machine numbering, evaln fuel instead of time, per-symbol codes, one finite Bayes class, the learner's own expectation), so a tick means \"true for that reading\", not \"true as the essay meant it\". And \"unmarked\" sentences are not judged wrong, only not judged.",
+        "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"6\" y=\"8\" width=\"44\" height=\"64\" rx=\"2\" stroke=\"var(--text2)\"/>\n  <line x1=\"12\" y1=\"18\" x2=\"36\" y2=\"18\" stroke=\"var(--text3)\"/>\n  <line x1=\"12\" y1=\"28\" x2=\"36\" y2=\"28\" stroke=\"var(--text3)\"/>\n  <line x1=\"12\" y1=\"38\" x2=\"36\" y2=\"38\" stroke=\"var(--text3)\"/>\n  <line x1=\"12\" y1=\"48\" x2=\"36\" y2=\"48\" stroke=\"var(--text3)\"/>\n  <line x1=\"12\" y1=\"58\" x2=\"36\" y2=\"58\" stroke=\"var(--text3)\"/>\n  <polyline points=\"39,17 41,20 45,14\" stroke=\"var(--green)\"/>\n  <path d=\"M39 26 L45 30 M45 26 L39 30\" stroke=\"var(--red)\"/>\n  <line x1=\"39\" y1=\"38\" x2=\"45\" y2=\"38\" stroke=\"var(--amber)\" stroke-dasharray=\"2 1.5\"/>\n  <circle cx=\"42\" cy=\"48\" r=\"2.5\" stroke=\"var(--text3)\"/>\n  <polyline points=\"56,30 62,22 74,40\" stroke=\"var(--green)\"/>\n  <line x1=\"56\" y1=\"52\" x2=\"74\" y2=\"52\" stroke=\"var(--amber)\" stroke-dasharray=\"3 2\"/>\n  <text x=\"54\" y=\"64\" font-size=\"6\" fill=\"var(--text3)\" stroke=\"none\">50 \u00b7 4 \u00b7 1</text>\n</svg>"
       }
     },
     "PhysProof/Foundations/Metatheory/SheafOfSorries.lean": {
@@ -19252,7 +19429,7 @@
           "abstract": null,
           "cited_by": 280,
           "open_access": null,
-          "description": "Mercury MESSENGER ranging gives 42.9799 \u00b1 0.0009 arcsec/century anomalous perihelion residual.",
+          "description": "Table 3: Gravitoelectric (Schwarzschild-like) 42.9799 \u00b1 0.0009; Total 575.3100 \u00b1 0.0015 [\u2033/century; contributions computed in the MESSENGER-fitted PPN ephemeris]. Abstract: (\u03b2 \u2212 1) = (\u22122.7 \u00b1 3.9) \u00d7 10\u207b\u2075 [Table 1 prints \u22122.6 \u00b1 3.9].",
           "urls": [
             "https://doi.org/10.3847/1538-3881/aa5be2"
           ]
@@ -19286,11 +19463,11 @@
           ]
         }
       ],
-      "narrative": "This file extends cosmology_gravity benchmark breadth from 20 to 23 entries\nwith three independent strong-field GR tests at vastly different scales:\nMercury's perihelion precession (10^-5 relative precision in the solar\nsystem), NANOGrav's pulsar timing array stochastic gravitational-wave\nbackground detection (2023 landmark), and the GW170817 binary neutron star\nchirp mass (LIGO-Virgo 2017 multi-messenger discovery). Each measurement's\npublished uncertainty interval contains a GR-consistent prediction window;\neach TestablePrediction consistency reduces to a one-line norm_num.",
+      "narrative": "This file extends cosmology_gravity benchmark breadth from 20 to 23 entries\nwith three independent GR tests at vastly different scales:\nMercury's perihelion precession (the GR term of the MESSENGER-fitted\nephemeris, whose 2 x 10^-5 relative uncertainty comes from the PPN beta and\ngamma alone), NANOGrav's pulsar timing array stochastic gravitational-wave\nbackground detection (2023 landmark), and the GW170817 binary neutron star\nchirp mass (LIGO-Virgo 2017 multi-messenger discovery). Each measurement's\npublished uncertainty interval lies inside a GR-consistent prediction window;\neach TestablePrediction consistency reduces to a one-line norm_num.",
       "plain": {
-        "text": "Picture three measuring gauges of wildly different sizes, each a dot (a reading) with a short bar through it (its error wobble): a planet's tiny orbital drift, a faint hum picked up by timing distant cosmic clocks, and the mass of two colliding stars. Behind each gauge sits a painted band labeled \"what Einstein's gravity predicts,\" and this file is the careful check that every needle, wobble and all, lands inside its green band, plus a fourth check showing the old pre-Einstein band sits too far to the side to ever catch the planet's needle. The real construct is a **Measurement** (a value with an uncertainty) checked for containment in a predicted interval, every check confirmed by exact arithmetic.",
-        "confidence": 80,
-        "breaks": "Two of the three painted bands are now re-derived in-file (the Mercury band from the 1PN law with exact pi-cancellation, s709; the chirp band from the component-mass box, pass 25), but the NANOGrav band is still a published number typed in by hand \u2014 its SMBHB amplitude rests on a population-synthesis posterior no kernel arithmetic can reach \u2014 so the picture overstates how much is computed for that one gauge; it also drops the physics meaning of chirp mass or a Hellings-Downs correlation.",
+        "text": "Picture three measuring gauges of wildly different sizes, each a dot (a reading) with a short bar through it (its error wobble): a planet's tiny orbital drift, a faint hum picked up by timing distant cosmic clocks, and the mass of two colliding stars. Behind each gauge sits a painted band labeled \"what Einstein's gravity predicts,\" and this file is the careful check that every needle, wobble and all, lands inside its green band, plus a fourth check showing that a band drawn at 0 to 30 sits too far to the side to ever catch the planet's needle. The real construct is a **Measurement** (a value with an uncertainty) whose whole wobble interval is checked to lie inside a predicted interval, every check confirmed by exact arithmetic.",
+        "confidence": 70,
+        "breaks": "The planet's \"needle\" is not a raw reading: it is Einstein's own correction term as computed inside JPL's orbit model fitted to MESSENGER spacecraft ranging (Park et al. 2017, Table 3), so the planet gauge partly checks the theory against its own fitted model, and Newtonian gravity puts 0 on that term by construction rather than missing a measured band. Two of the three painted bands are now re-derived in-file (the Mercury band from the 1PN law with exact pi-cancellation, s709; the chirp band from the component-mass box, pass 25), but the NANOGrav band is still a published number typed in by hand \u2014 its SMBHB amplitude rests on a population-synthesis posterior no kernel arithmetic can reach \u2014 so the picture overstates how much is computed for that one gauge; it also drops the physics meaning of chirp mass or a Hellings-Downs correlation.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"22\" y=\"13\" width=\"30\" height=\"6\" rx=\"2\" stroke=\"var(--green)\"/>\n  <line x1=\"36\" y1=\"16\" x2=\"44\" y2=\"16\" stroke=\"var(--text2)\"/>\n  <circle cx=\"40\" cy=\"16\" r=\"2.6\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <rect x=\"4\" y=\"13\" width=\"12\" height=\"6\" rx=\"2\" stroke=\"var(--red)\"/>\n  <rect x=\"16\" y=\"33\" width=\"48\" height=\"6\" rx=\"2\" stroke=\"var(--green)\"/>\n  <line x1=\"27\" y1=\"36\" x2=\"41\" y2=\"36\" stroke=\"var(--amber)\"/>\n  <line x1=\"27\" y1=\"34\" x2=\"27\" y2=\"38\" stroke=\"var(--amber)\"/>\n  <line x1=\"41\" y1=\"34\" x2=\"41\" y2=\"38\" stroke=\"var(--amber)\"/>\n  <circle cx=\"34\" cy=\"36\" r=\"2.6\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <rect x=\"26\" y=\"53\" width=\"34\" height=\"6\" rx=\"2\" stroke=\"var(--green)\"/>\n  <line x1=\"40\" y1=\"56\" x2=\"48\" y2=\"56\" stroke=\"var(--text2)\"/>\n  <circle cx=\"44\" cy=\"56\" r=\"2.6\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n</svg>"
       }
     },
@@ -23067,13 +23244,13 @@
     }
   },
   "stats": {
-    "files_with_references": 283,
-    "files_with_narratives": 369,
-    "files_with_plain": 424,
-    "total_entries": 1347,
+    "files_with_references": 284,
+    "files_with_narratives": 370,
+    "files_with_plain": 425,
+    "total_entries": 1359,
     "by_type": {
-      "PAPER": 1131,
-      "TEXTBOOK": 206,
+      "PAPER": 1142,
+      "TEXTBOOK": 207,
       "EXPERIMENT": 3,
       "OPEN": 7
     }

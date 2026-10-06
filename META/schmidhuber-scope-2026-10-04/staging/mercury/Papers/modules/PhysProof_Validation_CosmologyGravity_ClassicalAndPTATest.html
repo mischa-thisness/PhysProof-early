@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classical GR + Pulsar Timing Array Tests — PhysProof Paper</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman">
+<style>
+:root {
+  --text: #e6e6e6; --text3: #888; --heading-color: #ccc;
+  --bg2: #1a1a1a; --border: #333; --border3: #6366f1;
+  --amber: #f59e0b; --red: #ef4444; --green: #22c55e;
+}
+body { background: #0a0a0f; margin: 0; padding: 40px 20px; display: flex; justify-content: center; }
+.paper-body {
+  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-size: 16px; line-height: 1.9; color: var(--text);
+  counter-reset: thm-counter; max-width: 800px; width: 100%;
+}
+.paper-body h2 { font-size: 22px; margin: 28px 0 10px; color: var(--heading-color); }
+.paper-body h3 { font-size: 17px; margin: 20px 0 8px; color: var(--heading-color); }
+.paper-body p { margin: 10px 0; }
+.paper-body code { color: #22c55e; background: #1a1a1a; padding: 1px 4px; border-radius: 2px; font-size: 14px; }
+.paper-body .katex-display { overflow-x: auto; padding: 6px 0; }
+.thm-env {
+  counter-increment: thm-counter; margin: 20px 0; padding: 14px 18px;
+  border-left: 3px solid var(--border3);
+  background: color-mix(in srgb, var(--bg2) 50%, transparent);
+}
+.thm-theorem, .thm-lemma, .thm-proposition, .thm-corollary { font-style: italic; }
+.thm-theorem::before { content: "Theorem " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-lemma::before { content: "Lemma " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-proposition::before { content: "Proposition " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-corollary::before { content: "Corollary " counter(thm-counter) ". "; font-weight: bold; font-style: normal; }
+.thm-definition::before { content: "Definition " counter(thm-counter) ". "; font-weight: bold; }
+.thm-example::before { content: "Example " counter(thm-counter) ". "; font-weight: bold; }
+.thm-remark::before { content: "Remark " counter(thm-counter) ". "; font-style: italic; }
+.thm-proof { margin: 20px 0; padding: 14px 18px; }
+.thm-proof::before { content: "Proof. "; font-style: italic; }
+.thm-proof::after { content: "\25A0"; float: right; color: var(--text3); }
+details.proof-collapsible { margin: 20px 0; }
+details.proof-collapsible summary {
+  cursor: pointer; font-style: italic; color: var(--text);
+  padding: 8px 18px; list-style: none; user-select: none;
+}
+details.proof-collapsible summary::before { content: "\25B6  Proof. "; font-style: italic; }
+details.proof-collapsible[open] summary::before { content: "\25BC  Proof. "; }
+details.proof-collapsible summary::-webkit-details-marker { display: none; }
+details.proof-collapsible .proof-content { padding: 8px 18px; }
+details.proof-collapsible .proof-content::after { content: "\25A0"; float: right; color: var(--text3); }
+.thm-open-problem {
+  margin: 20px 0; padding: 14px 18px;
+  border: 2px solid var(--amber); border-radius: 4px;
+  background: color-mix(in srgb, var(--amber) 5%, transparent);
+}
+.thm-open-problem::before {
+  content: "OPEN PROBLEM"; display: block; font-weight: 700;
+  font-size: 11px; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 6px;
+}
+.difficulty-badge {
+  float: right; font-size: 10px; padding: 2px 8px; border-radius: 3px;
+  background: color-mix(in srgb, var(--red) 15%, transparent); color: var(--red);
+}
+a.paper-xref { color: var(--amber); text-decoration: none; border-bottom: 1px dotted var(--amber); }
+a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
+.see-also { margin: 24px 0 12px; padding: 12px 18px; border-top: 1px solid #333; }
+.see-also-title { font-weight: 600; font-size: 13px; color: #888; margin-bottom: 8px; }
+.see-also a { display: inline-block; margin: 2px 8px 2px 0; font-size: 13px; }
+.paper-footer {
+  margin-top: 40px; padding-top: 16px; border-top: 1px solid #333;
+  font-size: 12px; color: #666; text-align: center;
+}
+.paper-footer a { color: var(--amber); text-decoration: none; }
+@media (max-width: 600px) {
+  body { padding: 20px 12px; }
+  .paper-body { font-size: 14px; line-height: 1.7; }
+  .thm-env, .thm-proof, .thm-open-problem { padding: 10px 12px; }
+}
+</style>
+</head>
+<body>
+<div class="paper-body">
+<h2>Three Windows on General Relativity: Mercury's Perihelion, the NANOGrav Background, and the GW170817 Chirp Mass</h2>
+
+<p>General relativity is not merely a beautiful geometric reformulation of gravity; it is a theory that commits itself to numbers. Given a physical configuration — a planet in a slightly non-Newtonian potential, two black holes in a galactic nucleus, two neutron stars spiraling toward coalescence — the field equations produce a definite prediction that an experiment can confirm or refute. This module, <code>ClassicalAndPTATest.lean</code>, takes three of the most celebrated of these predictions and renders each as a machine-checkable theorem inside the Lean 4 kernel. The agreement between theory and measurement is no longer an informal remark in a review article; it is a proved inequality, and any disagreement would be a typechecking failure.</p>
+
+<p>The three tests deliberately span an enormous range of physical regimes. Mercury's anomalous perihelion advance of roughly $43$ arcseconds per century is a <em>weak-field, quasi-static</em> effect — the slow rotation of an almost-Keplerian ellipse, measured today to milli-arcsecond precision by radar ranging to the MESSENGER spacecraft. The chirp mass of GW170817 probes the opposite extreme: the <em>strong-field, highly dynamical</em> inspiral of two neutron stars, where the orbital velocity approaches a third of the speed of light in the final seconds before merger. Between these sits the NANOGrav 15-year stochastic gravitational-wave background, a <em>low-frequency, stochastic</em> signal accumulated over billions of years from a cosmic population of supermassive black-hole binaries, recovered from the correlated timing residuals of millisecond pulsars. Three regimes, three experimental techniques, three independent confirmations of the same underlying theory.</p>
+
+<p>This is a validation module within the PhysProof program. Its purpose is calibration, not derivation: it certifies that the framework's encoding of gravitational predictions matches nature within published error bars, providing an honest anchor against which more ambitious formal developments can be checked. The file contains zero <code>sorry</code> placeholders — every consistency claim below is fully proved against the kernel.</p>
+
+<h2>The Physics of the Three Anchors</h2>
+
+<p>The anomalous precession of Mercury was the empirical thorn that Newtonian celestial mechanics could not remove. After Le Verrier's 1859 analysis subtracted the perturbations of all known planets, a residual advance of the perihelion remained — about $43''$ per century — that no additional Newtonian mass could explain without inventing a planet (the hypothetical "Vulcan") that was never found. Einstein's November 1915 calculation produced exactly this residual from the Schwarzschild geometry, with no free parameters. To leading post-Newtonian order the per-orbit advance is</p>
+
+$$\Delta\varpi = \frac{6\pi G M_\odot}{a(1-e^2)c^2},$$
+
+<p>where $a$ is the semi-major axis and $e$ the orbital eccentricity. For Mercury this evaluates to $42.98''$ per Julian century. The modern analysis (Park et al. 2017) fits JPL's planetary ephemeris, in parametrized post-Newtonian (PPN) form, to radiometric ranging to the MESSENGER orbiter. It reports a total perihelion precession of $575.3100 \pm 0.0015$ arcsec/century (the uncertainty is the root-sum-square of the component uncertainties) and a breakdown, its Table 3, in which the general-relativistic "Gravitoelectric (Schwarzschild-like)" term is $42.9799 \pm 0.0009$. That term is computed inside the fitted model at the fitted PPN parameters, and its uncertainty comes from the PPN parameters $\beta$ and $\gamma$ alone; it is not a re-measurement of the residual left after subtracting computed planetary effects from the measured total, a method (Clemence's) that Park et al. explicitly contrast with their own. Its agreement with $42.98''$ therefore checks $(2-\beta+2\gamma)/3 \approx 1$ together with evaluation conventions. The direct test of GR in the same paper is $\beta - 1 = (-2.7 \pm 3.9)\times 10^{-5}$ (Table 1 prints $-2.6 \pm 3.9$), consistent with GR's $\beta = 1$, with $\gamma$ constrained to the Cassini value.</p>
+
+<p>For a compact binary, the dominant general-relativistic observable in the inspiral phase is not the individual masses but a particular combination called the <em>chirp mass</em>,</p>
+
+$$\mathcal{M}_c = \frac{(m_1 m_2)^{3/5}}{(m_1 + m_2)^{1/5}}.$$
+
+<p>The chirp mass controls the leading-order rate at which the gravitational-wave frequency $f$ sweeps upward as the orbit decays through radiation reaction:</p>
+
+$$\dot f = \frac{96}{5}\,\pi^{8/3}\!\left(\frac{G\mathcal{M}_c}{c^3}\right)^{5/3} f^{11/3}.$$
+
+<p>Because the frequency evolution is so directly tied to $\mathcal{M}_c$, the chirp mass is the best-measured parameter of any inspiral. For GW170817, the first binary neutron star merger observed in gravitational waves and accompanied by the gamma-ray burst GRB 170817A, LIGO–Virgo reported $\mathcal{M}_c = 1.188 \pm 0.004\,M_\odot$ (Abbott et al. 2017) — squarely consistent with two component masses in the canonical neutron-star range.</p>
+
+<p>Pulsar timing arrays operate in a regime inaccessible to ground-based interferometers. A network of millisecond pulsars acts as an array of extraordinarily stable clocks; a passing gravitational wave of nanohertz frequency perturbs the pulse arrival times in a pattern that depends on the angular separation between pulsar pairs. The signature of an isotropic stochastic background is the <em>Hellings–Downs curve</em>, the quadrupolar angular correlation</p>
+
+$$\Gamma(\theta) = \frac{1}{2} - \frac{1}{4}\,x + \frac{3}{2}\,x\ln x,\qquad x = \frac{1-\cos\theta}{2}.$$
+
+<p>The NANOGrav 15-year data set (Agazie et al. 2023) reported the first significant evidence for this correlation, characterizing the background by a characteristic-strain amplitude at the reference frequency $f = 1\ \mathrm{yr}^{-1}$ of $A = 2.4^{+0.7}_{-0.7}\times 10^{-15}$. This value sits comfortably within the $(1\text{–}5)\times 10^{-15}$ envelope predicted for a cosmological population of inspiraling supermassive black-hole binaries.</p>
+
+<h2>The Validation Formalism</h2>
+
+<p>Each measurement is encoded as a <code>Measurement</code> structure carrying a central value, a non-negative uncertainty, provenance metadata (source, DOI, year), and a physical <code>Dimension</code>. Values are stored as exact rationals to keep all arithmetic decidable: Mercury's gravitoelectric term is <code>429799 / 10000</code>, the NANOGrav amplitude is <code>24 / 10000000000000000</code>, and the GW170817 chirp mass is <code>1188 / 1000</code>.</p>
+
+<div class="thm-env thm-definition">
+A <strong>measurement</strong> is a tuple $M = (v, u)$ with central value $v \in \mathbb{Q}$ and uncertainty $u \in \mathbb{Q}_{\geq 0}$. Its empirical interval is $[v-u,\,v+u]$. Given a theoretical bound $B \subseteq \mathbb{R}$ (here always a closed interval $\mathrm{Icc}(\ell, h)$), the measurement is <strong>consistent with</strong> $B$ precisely when the central value lies inside $B$.
+</div>
+
+<p>A <code>TestablePrediction</code> instance pairs a theoretical bound with a measurement, and the predicate <code>isConsistent</code> unfolds, via <code>Measurement.consistentWith_Icc_iff</code>, to the conjunction $\ell \le v \,\wedge\, v \le h$. Three empty inductive types — <code>MercuryPerihelionTest</code>, <code>NANOGravGWBTest</code>, <code>GW170817ChirpMassTest</code> — serve only as type-level tags carrying their respective instances. This is a clean piece of design: the index type is pure metadata, and the mathematical content lives entirely in the attached bound and measurement.</p>
+
+<h2>The Consistency Theorems</h2>
+
+<p>Each test reduces to verifying that a rational central value lies between two rational endpoints. Because the data are exact rationals, <code>norm_num</code> discharges every inequality.</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Mercury perihelion consistency.)</strong> The GR prediction window $[42.5, 43.5]$ arcsec/century contains the whole uncertainty interval of Park et al.'s fitted gravitoelectric term: <code>MercuryPerihelionTest</code> is consistent.
+</div>
+
+<div class="thm-proof">
+Unfold <code>isConsistent</code> to the claim that $\mathtt{mercury\_perihelion\_residual}$ is consistent with $\mathrm{Icc}(425/10,\,435/10)$. By <code>consistentWith_Icc_iff</code> this is the conjunction
+$$\frac{425}{10} \le \frac{429799}{10000} \quad\wedge\quad \frac{429799}{10000} \le \frac{435}{10}.$$
+The left inequality is $425000 \le 429799$ after clearing denominators; the right is $429799 \le 435000$. Both are true integer comparisons, closed by <code>norm_num</code> after <code>simp</code> unfolds the definition. $\square$
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(NANOGrav GWB consistency.)</strong> The SMBHB envelope $[1\times 10^{-15},\,5\times 10^{-15}]$ contains the 15-year amplitude $2.4\times 10^{-15}$: <code>NANOGravGWBTest</code> is consistent.
+</div>
+
+<div class="thm-proof">
+The reduced obligation is $1/10^{15} \le 24/10^{16} \le 5/10^{15}$. Writing all three over the common denominator $10^{16}$ gives $10 \le 24 \le 50$, both true. The same <code>simp</code>-then-<code>norm_num</code> pipeline applies. $\square$
+</div>
+
+<div class="thm-env thm-theorem">
+<strong>(GW170817 chirp-mass consistency.)</strong> The binary-neutron-star envelope $[1.0, 2.0]\,M_\odot$ contains the chirp mass $1.188\,M_\odot$: <code>GW170817ChirpMassTest</code> is consistent.
+</div>
+
+<div class="thm-proof">
+Here the bound is the integer-endpoint interval $\mathrm{Icc}(1, 2)$ in $\mathbb{Q}$, and the obligation is $1 \le 1188/1000 \le 2$, i.e. $1000 \le 1188 \le 2000$. Immediate. $\square$
+</div>
+
+<h2>A Genuine Falsifier</h2>
+
+<p>A validation framework that could only confirm would be vacuous. The module therefore includes an explicit falsification result, demonstrating that the same machinery rejects an incorrect theory. A purely Newtonian celestial mechanics predicts <em>zero</em> precession from relativistic effects; any prediction window for the relativistic term that tops out below its fitted value is excluded.</p>
+
+<div class="thm-env thm-lemma">
+<strong>(Newtonian Mercury falsified.)</strong> The fitted gravitoelectric term of Park et al. is <em>not</em> consistent with any prediction window in $[0, 30]$ arcsec/century for that term. Formally, $\neg\,(\mathtt{mercury\_perihelion\_residual}.\mathtt{consistentWith}\,\mathrm{Icc}(0, 30))$.
+</div>
+
+<div class="thm-proof">
+Suppose for contradiction that the measurement were consistent with $\mathrm{Icc}(0, 30)$. By <code>consistentWith_Icc_iff</code> this would force the central value to satisfy $429799/10000 \le 30$, i.e. $429799 \le 300000$ after clearing denominators. After <code>simp</code> extracts this inequality, <code>linarith</code> derives the contradiction from $429799 > 300000$. Hence no such consistency can hold. $\square$
+</div>
+
+<p>The term is the difference between the fitted ephemeris integrated with a finite and with an essentially infinite speed of light, so Newtonian gravity contributes zero to it by construction; Newtonian theory's prediction for the <em>total</em> precession is about $532''$ per century, not a value in $[0, 30]$. The lemma is therefore the in-model form of the historical fact that Newtonian gravity cannot account for Mercury's perihelion, and the formal proof certifies the exclusion as exact arithmetic. The data-side evidence is the PPN fit itself. Park et al.'s Table 3 rows sum exactly to its total, so subtracting the non-relativistic rows from the total returns the relativistic terms, $575.3100 - 532.3321 = 42.9779$ arcsec/century, identically; the paper prints no independent residual and no uncertainty for that difference.</p>
+
+<h2>The Cross-Era Bundle</h2>
+
+<p>The module closes by assembling all four results — three consistencies and the falsifier — into a single long-chain theorem, <code>classical_and_pta_long_chain_cross_era_bundle</code>. Its proof is simply the anonymous constructor applied to the four lemmas above:</p>
+
+<div class="thm-env thm-theorem">
+<strong>(Cross-era GR witness.)</strong> Simultaneously: the Mercury perihelion test is consistent, the NANOGrav GWB test is consistent, the GW170817 chirp-mass test is consistent, and the Newtonian-Mercury hypothesis is falsified.
+</div>
+
+<div class="thm-proof">
+Each conjunct is one of the four results already established. The bundle is their conjunction, proved by pairing
+$$\langle\ \mathtt{mercuryPerihelionTest\_consistent},\ \mathtt{nanoGravGWBTest\_consistent},\ \mathtt{gw170817ChirpMassTest\_consistent},\ \mathtt{newtonian\_mercury\_falsified}\ \rangle.$$
+No additional reasoning is required; the term typechecks against the stated conjunction. $\square$
+</div>
+
+<p>While trivial as a proof, this bundle has documentary value. It exhibits, in one kernel-checked statement, that a single physical theory passes three independent tests with data from 2017 (Mercury, GW170817) and 2023 (NANOGrav), across the weak-field, strong-field, and stochastic regimes, together with the $[0, 30]$ exclusion for the Mercury term, the in-model form of the historical rejection of Newtonian gravity. The "long chain" terminology reflects the PhysProof convention of recording such cross-cutting witnesses explicitly, so that downstream modules can cite a single named result rather than reassembling its parts.</p>
+
+<h2>Scope, Honesty, and Limitations</h2>
+
+<p>It is important to state precisely what this module does and does not establish. It does <em>not</em> derive general relativity, nor does it compute the $42.98''$ prediction from the Schwarzschild metric, the chirp-mass evolution from the quadrupole formula, or the Hellings–Downs curve from the transverse-traceless mode decomposition. Those derivations belong to other parts of the PhysProof program. What this file certifies is narrower but valuable: that the published GR-consistent prediction windows do in fact contain the published values (for Mercury, a term computed in Park et al.'s fitted ephemeris rather than a directly measured value), encoded in exact arithmetic and verified by the Lean kernel without any unproved <code>sorry</code> or extra axiom beyond the kernel itself.</p>
+
+<p>In this sense the module is a set of calibration anchors. The intervals are deliberately chosen to be physically meaningful rather than artificially tight: $[42.5, 43.5]$ for Mercury brackets the GR value while excluding both Newton and any gross modification; $[1, 5]\times 10^{-15}$ for NANOGrav reflects the SMBHB-inspiral envelope rather than the formal posterior; $[1.0, 2.0]\,M_\odot$ for the chirp mass encodes the neutron-star class rather than the sub-percent measurement. Each is a statement about which theories survive, framed so that the survival of GR is provable and the demise of obvious alternatives — exhibited by the Newtonian falsifier — is provable too. The remaining ambition lies not in these proofs but in the surrounding goal of building, from first principles, the formal structures of which these measurements are consequences.</p>
+
+<h2>References</h2>
+
+<ol>
+<li>R. S. Park, W. M. Folkner, A. S. Konopliv, J. G. Williams, D. E. Smith, M. T. Zuber, "Precession of Mercury's Perihelion from Ranging to the MESSENGER Spacecraft," <em>The Astronomical Journal</em> <strong>153</strong>, 121 (2017). doi:10.3847/1538-3881/aa5be2.</li>
+<li>G. Agazie et al. (NANOGrav Collaboration), "The NANOGrav 15-year Data Set: Evidence for a Gravitational-wave Background," <em>The Astrophysical Journal Letters</em> <strong>951</strong>, L8 (2023). doi:10.3847/2041-8213/acdac6.</li>
+<li>B. P. Abbott et al. (LIGO Scientific Collaboration and Virgo Collaboration), "GW170817: Observation of Gravitational Waves from a Binary Neutron Star Inspiral," <em>Physical Review Letters</em> <strong>119</strong>, 161101 (2017). doi:10.1103/PhysRevLett.119.161101.</li>
+</ol>
+<div class="paper-footer">
+  <a href="https://physproof.thisness.us/">PhysProof</a> — Formalizing physics from first principles in Lean 4
+</div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+  var pb = document.querySelector(".paper-body");
+  renderMathInElement(pb, {
+    delimiters: [
+      { left: "$$", right: "$$", display: true },
+      { left: "$", right: "$", display: false }
+    ],
+    throwOnError: false
+  });
+  pb.querySelectorAll(".thm-proof").forEach(function(p) {
+    if (p.innerHTML.length > 400) {
+      var d = document.createElement("details");
+      d.className = "proof-collapsible";
+      var s = document.createElement("summary");
+      s.textContent = "";
+      var c = document.createElement("div");
+      c.className = "proof-content";
+      c.innerHTML = p.innerHTML;
+      d.appendChild(s);
+      d.appendChild(c);
+      p.replaceWith(d);
+    }
+  });
+  pb.querySelectorAll("a.paper-xref").forEach(function(a) {
+    a.addEventListener("click", function(e) {
+      var f = a.getAttribute("data-file");
+      if (f) {
+        var name = f.replace(/\//g, "_").replace(".lean", "") + ".html";
+        a.href = name;
+      }
+    });
+  });
+});
+</script>
+</body>
+</html>

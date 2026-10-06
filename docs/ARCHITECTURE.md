@@ -34,12 +34,16 @@ PhysProof/
 │   │   │   ├── GapCorrectnessFrames.lean       # Scan loop frame conditions (helper)
 │   │   │   ├── GapCorrectnessStructure.lean    # Structural correctness helpers (helper)
 │   │   │   ├── ItFromBit.lean                  # Wheeler's "It from Bit" capstone
+│   │   │   ├── ShortGapDetector.lean           # 19-instruction BF gap detector; agrees with the 102-character
+│   │   │   │                                   #   one on encodeUnary images only (Phase 10, s917)
 │   │   │   └── HardwareInTheLoop.lean         # Bridge: BF computation ↔ physical hardware (Phase 6)
 │   │   ├── Metatheory/                          # Lean4Lean: verified kernel types (Phase 9)
 │   │   │   ├── VExpr.lean                       # VLevel, VExpr, VEnv — the kernel's actual types
 │   │   │   ├── Soundness.lean                   # Type uniqueness, soundness, kernel-BF bridge
-│   │   │   └── PvsNPCompiled.lean               # P vs NP register-sort: 24 claims, 7 verdicts, 3 permanent
-│   │   │                                        #   sorrys (p_ne_np_open is the conjecture itself) (Phase 10, s904m)
+│   │   │   ├── PvsNPCompiled.lean               # P vs NP register-sort: 24 claims, 7 verdicts, 3 permanent
+│   │   │   │                                    #   sorrys (p_ne_np_open is the conjecture itself) (Phase 10, s904m)
+│   │   │   └── SchmidhuberCompiled.lean         # Schmidhuber 2009 register-sort: 50 claims, 10 verdicts, no
+│   │   │                                        #   permanent sorry (Phase 10, s917; Papers/learning-curve/)
 │   │   ├── Awareness/AlphabetRelativity.lean    # A1 alphabet-relativity (Phase 10, s763):
 │   │   │                                        #   closure_iff_pushforward (relabelling is free,
 │   │   │                                        #   both directions) + isAware_not_determined_by_
@@ -65,7 +69,18 @@ PhysProof/
 │   │   │                                        #   ultimate laptop (n ≥ 228); Grover-speed search n ≥ 798
 │   │   ├── AlgorithmicInfo/
 │   │   │   ├── KolmogorovComplexity.lean       # K(x) definition, K≤95, incomputability (Phase 6A)
-│   │   │   └── AlgorithmicProbability.lean     # Solomonoff prior, dominance theorem (Phase 6A)
+│   │   │   ├── AlgorithmicProbability.lean     # Solomonoff prior, dominance theorem (Phase 6A)
+│   │   │   └── KolmogorovUncomputable.lean     # least-index K over Mathlib's Nat.Partrec.Code numbering is
+│   │   │                                       #   not Computable (one numbering); fuel-charged cost computable (s917)
+│   │   ├── InformationTheory/                   # Schmidhuber 2009 compression progress (Phase 10, s917); only the
+│   │   │   │                                    #   five s917 files are listed; the directory's older files are not
+│   │   │   ├── CompressionProgress.lean         # reward ledger (telescoping bookkeeping), schedules, discount
+│   │   │   │                                    #   reversal, the 2009→2010 sign of beauty
+│   │   │   ├── BayesMixture.lean                # mixture, posterior, information gain; Lindley 1956 (textbook)
+│   │   │   ├── CuriosityRewards.lean            # past-helps-future in two expectations, known joke, two-channel
+│   │   │   │                                    #   ranking on one finite mixture
+│   │   │   ├── PrequentialProgress.lean         # per-symbol reward, progress from counts, dark-room table
+│   │   │   └── BayesLearnerProgress.lean        # Bayes plug-in learner's summed reward; unbounded off its class
 │   │   ├── ConstructorTheory/
 │   │   │   ├── Task.lean                       # Tasks, constructors, composition (Phase 6B)
 │   │   │   ├── InformationMedium.lean          # Classical/quantum copyability (Phase 6B)

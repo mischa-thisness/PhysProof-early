@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus",
+  "session_id": "917",
+  "decision_id": "s917-inclass-expected-bayes-budget",
+  "text": "Take a finite class of full-support i.i.d. models on an alphabet of size A, with prior w and the truth theta in the class. Is the expected summed eq.-(5) reward of the Bayes plug-in learner bounded for every n, as E[sum_{t<n} stepReward] <= log(1/w theta) + n log(1 + (A-1)/n) <= log(1/w theta) + (A-1)? The completeness critic sketched a proof but did not compile it: the pointwise bound bayes_lifetime_curiosity_le, then Jensen and the binomial second moment, then n log(1 + c/n) <= c. It checked the bound numerically on three small classes, and the pointwise maximum over strings keeps growing. BayesLearnerProgress.lean states this as not proved, in prose, not as a sorry. It is the in-class half of the essay's S3.13 / S6 question 2. The off-class half, that the summed reward is unbounded, is alt_total_reward_unbounded. The critic's size estimate is 300-500 lines, uncalibrated. Should it be built, and should it enter as a typed sorry first?",
+  "status": "open",
+  "falsifier": "A kernel-checked instance in the stated class, with a horizon n, where the expected summed reward exceeds log(1/w theta) + (A-1).",
+  "evidence": [
+    {
+      "label": "Critic CP7 (sketch and numeric check)",
+      "path": "META/schmidhuber-scope-2026-10-04/verdicts/critic.md"
+    },
+    {
+      "label": "Module stating the open target",
+      "path": "PhysProof/Foundations/InformationTheory/BayesLearnerProgress.lean"
+    }
+  ],
+  "id": "405d73b4-8815-4f6d-9b8d-50d24e9f54b0",
+  "recorded_at": "2026-10-06T01:11:20.317622Z"
+}

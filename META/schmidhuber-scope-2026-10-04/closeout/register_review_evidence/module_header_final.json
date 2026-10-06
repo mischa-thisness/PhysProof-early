@@ -1,0 +1,132 @@
+{
+ "generated": "2026-10-05T23:38:17+00:00",
+ "tool": "check-module-header.py",
+ "convention": "META/lei-package-2026-08-29.md \u00a7 House style (item A5)",
+ "gate": "report-only; --gate exists and is deliberately not wired",
+ "root": "/tmp/claude-1000/-home-mischa-projects-PhysProof/fc455fe6-e528-4db0-b6e9-27a6ce421c10/scratchpad/revroot",
+ "rollup": {
+  "files": 1,
+  "by_classification": {
+   "ABSENT": 0,
+   "PRESENT_LATE": 0,
+   "PRESENT_PARTIAL": 0,
+   "CONFORMING": 1
+  },
+  "by_position": {
+   "header_preamble": 1
+  },
+  "by_first_moduledoc_kind": {
+   "module": 1
+  },
+  "moduledoc_in_header_position": 1,
+  "module_kind_in_header_position": 1,
+  "section_kind_in_header_position": 0,
+  "module_kind_displaced": 0,
+  "title_is_module_path": 1,
+  "with_module_doc": 1,
+  "without_module_doc": 0,
+  "module_doc_median_line": 223,
+  "module_doc_within_40_lines": 0,
+  "module_doc_median_offset_after_imports": 6,
+  "module_doc_within_5_lines_of_imports": 0,
+  "module_doc_before_first_import": 0,
+  "template_literal_ok": 0,
+  "dashboard_body_files": 0,
+  "dashboard_above_imports": 1,
+  "sections_present": {
+   "title": 1,
+   "one_line_answer": 1,
+   "main_definitions": 1,
+   "main_results": 1,
+   "why_matters": 1,
+   "where_breaks": 1
+  },
+  "provenance_trailers": 1
+ },
+ "baseline_crosscheck": [
+  {
+   "claim": "population of .lean files",
+   "audit_value": 399,
+   "measured": 1,
+   "verdict": "DRIFT",
+   "note": "tree grew since the audit run; every other number moves with it"
+  },
+  {
+   "claim": "files whose first /-! is within line 40",
+   "audit_value": 1,
+   "measured": 0,
+   "verdict": "CONFIRMED",
+   "note": "TRUE BUT MISLEADING as stated ('only 1 file OPENS with a /-!'): absolute line 40 is unreachable because @dashboard/NARRATIVE/PLAIN blocks sit above the imports in 1 files. Measured relative to the imports, 0 files carry the /-! within 5 lines of the last import."
+  },
+  {
+   "claim": "median line of the first /-!",
+   "audit_value": 143,
+   "measured": 223,
+   "verdict": "CONFIRMED",
+   "note": "the median OFFSET after the last import is 6 lines \u2014 the absolute median is dominated by the pre-import comment bulk"
+  },
+  {
+   "claim": "files with no /-! at all",
+   "audit_value": 42,
+   "measured": 0,
+   "verdict": "REFUTED",
+   "note": "A5's author-fresh population"
+  },
+  {
+   "claim": "files carrying exposition in the @dashboard --- body",
+   "audit_value": 270,
+   "measured": 0,
+   "verdict": "REFUTED",
+   "note": "A5's lift-not-author population"
+  },
+  {
+   "claim": "files matching the template's LITERAL position (after imports AND before @dashboard)",
+   "audit_value": null,
+   "measured": 0,
+   "verdict": "IMPOSSIBLE-AS-WRITTEN",
+   "note": "a /-! is a Lean COMMAND, so the grammar forbids it above an import (measured: 0 files have one there); @dashboard sits above the imports in 1 files, so the literal ordering needs @dashboard moved too \u2014 which A5 does not propose"
+  }
+ ],
+ "not_measured": [
+  "whether the prose under a heading is any GOOD \u2014 presence only, per the package's own rule that scored quantities stay report-only",
+  "whether `Provenance:` ids are the RIGHT ids",
+  "string literals containing `--` or `/-` are not excluded from the comment walker (proxy inherited from lei_lib.lean_prose_regions)",
+  "a file may carry several `/-!`; only the first is judged for position, and section presence is read from that one block (measured: 0 of 405 files hide a `# Title` module doc behind an earlier section-kind `/-!`, so the simplification costs nothing on this corpus \u2014 re-measure if that changes)",
+  "`title_is_module_path` is reported, never enforced: 42 headers title themselves `# PhysProof.Foo.Bar` rather than `# Title in words`, which the template asks for and a presence check cannot decide",
+  "`.lake/` and `Papers/` Lean sources are out of scope: the population is PhysProof/**/*.lean"
+ ],
+ "files": [
+  {
+   "file": "/tmp/claude-1000/-home-mischa-projects-PhysProof/fc455fe6-e528-4db0-b6e9-27a6ce421c10/scratchpad/revroot/Foundations/Metatheory/SchmidhuberCompiled.lean",
+   "lines": 2049,
+   "classification": "CONFORMING",
+   "reason": "",
+   "position": "header_preamble",
+   "module_doc_kind": "module",
+   "module_doc_heading": "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
+   "title_is_module_path": true,
+   "has_module_doc": true,
+   "module_doc_line": 223,
+   "module_doc_end_line": 340,
+   "module_doc_offset_after_imports": 6,
+   "module_doc_count": 7,
+   "module_doc_blank_lines": 11,
+   "import_first_line": 208,
+   "import_last_line": 217,
+   "first_decl_line": 525,
+   "dashboard_line": 1,
+   "dashboard_body_line": null,
+   "template_literal_ok": false,
+   "sections": {
+    "title": true,
+    "one_line_answer": true,
+    "main_definitions": true,
+    "main_results": true,
+    "why_matters": true,
+    "where_breaks": true
+   },
+   "missing_sections": [],
+   "provenance": true
+  }
+ ]
+}

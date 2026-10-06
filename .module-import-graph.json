@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-05T16:02:43.595933+00:00",
+  "generated": "2026-10-06T01:10:31.272288+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -86,6 +86,7 @@
     "PhysProof.Computable.HydrogenSpectrum",
     "PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability",
     "PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity",
+    "PhysProof.Foundations.AlgorithmicInfo.KolmogorovUncomputable",
     "PhysProof.Foundations.Awareness.A4Invariance",
     "PhysProof.Foundations.Awareness.AlphabetRelativity",
     "PhysProof.Foundations.Awareness.Core",
@@ -131,9 +132,14 @@
     "PhysProof.Foundations.Holography.AreaTheorem",
     "PhysProof.Foundations.Holography.AreaTheoremGW250114",
     "PhysProof.Foundations.Holography.BekensteinBousso",
+    "PhysProof.Foundations.InformationTheory.BayesLearnerProgress",
+    "PhysProof.Foundations.InformationTheory.BayesMixture",
+    "PhysProof.Foundations.InformationTheory.CompressionProgress",
     "PhysProof.Foundations.InformationTheory.CrossEntropyKL",
+    "PhysProof.Foundations.InformationTheory.CuriosityRewards",
     "PhysProof.Foundations.InformationTheory.JointDistribution",
     "PhysProof.Foundations.InformationTheory.LossUniqueness",
+    "PhysProof.Foundations.InformationTheory.PrequentialProgress",
     "PhysProof.Foundations.InformationTheory.ShannonEntropy",
     "PhysProof.Foundations.InformationTheory.SourceCoding",
     "PhysProof.Foundations.InformationTheory.SparseSubframe",
@@ -162,6 +168,7 @@
     "PhysProof.Foundations.ItFromBit.Interpreter",
     "PhysProof.Foundations.ItFromBit.ItFromBit",
     "PhysProof.Foundations.ItFromBit.RegisterMachine",
+    "PhysProof.Foundations.ItFromBit.ShortGapDetector",
     "PhysProof.Foundations.ItFromBit.TuringComplete",
     "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
     "PhysProof.Foundations.Metatheory.ChiangTest",
@@ -174,6 +181,7 @@
     "PhysProof.Foundations.Metatheory.LiveImportHollow",
     "PhysProof.Foundations.Metatheory.PvsNPCompiled",
     "PhysProof.Foundations.Metatheory.RevElephantTaxonomy",
+    "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
     "PhysProof.Foundations.Metatheory.SheafOfSorries",
     "PhysProof.Foundations.Metatheory.Soundness",
     "PhysProof.Foundations.Metatheory.TaoICM",
@@ -1150,6 +1158,14 @@
       "to": "PhysProof.Foundations.ItFromBit.ItFromBit"
     },
     {
+      "from": "PhysProof.Foundations.AlgorithmicInfo.KolmogorovUncomputable",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Foundations.AlgorithmicInfo.KolmogorovUncomputable",
+      "to": "PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity"
+    },
+    {
       "from": "PhysProof.Foundations.Awareness.A4Invariance",
       "to": "PhysProof.Foundations.Awareness.Core"
     },
@@ -1586,12 +1602,44 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Foundations.InformationTheory.BayesLearnerProgress",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Foundations.InformationTheory.BayesLearnerProgress",
+      "to": "PhysProof.Foundations.InformationTheory.BayesMixture"
+    },
+    {
+      "from": "PhysProof.Foundations.InformationTheory.BayesLearnerProgress",
+      "to": "PhysProof.Foundations.InformationTheory.PrequentialProgress"
+    },
+    {
+      "from": "PhysProof.Foundations.InformationTheory.BayesMixture",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Foundations.InformationTheory.BayesMixture",
+      "to": "PhysProof.Foundations.InformationTheory.JointDistribution"
+    },
+    {
+      "from": "PhysProof.Foundations.InformationTheory.CompressionProgress",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Foundations.InformationTheory.CrossEntropyKL",
       "to": "PhysProof.Foundations.InformationTheory.ShannonEntropy"
     },
     {
       "from": "PhysProof.Foundations.InformationTheory.CrossEntropyKL",
       "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Foundations.InformationTheory.CuriosityRewards",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Foundations.InformationTheory.CuriosityRewards",
+      "to": "PhysProof.Foundations.InformationTheory.BayesMixture"
     },
     {
       "from": "PhysProof.Foundations.InformationTheory.JointDistribution",
@@ -1612,6 +1660,22 @@
     {
       "from": "PhysProof.Foundations.InformationTheory.LossUniqueness",
       "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Foundations.InformationTheory.PrequentialProgress",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Foundations.InformationTheory.PrequentialProgress",
+      "to": "PhysProof.Foundations.InformationTheory.JointDistribution"
+    },
+    {
+      "from": "PhysProof.Foundations.InformationTheory.PrequentialProgress",
+      "to": "PhysProof.Foundations.InformationTheory.BayesMixture"
+    },
+    {
+      "from": "PhysProof.Foundations.InformationTheory.PrequentialProgress",
+      "to": "PhysProof.Foundations.InformationTheory.CompressionProgress"
     },
     {
       "from": "PhysProof.Foundations.InformationTheory.ShannonEntropy",
@@ -1776,6 +1840,18 @@
     {
       "from": "PhysProof.Foundations.ItFromBit.RegisterMachine",
       "to": "PhysProof.Foundations.ItFromBit.Interpreter"
+    },
+    {
+      "from": "PhysProof.Foundations.ItFromBit.ShortGapDetector",
+      "to": "PhysProof.Foundations.ItFromBit.ItFromBit"
+    },
+    {
+      "from": "PhysProof.Foundations.ItFromBit.ShortGapDetector",
+      "to": "PhysProof.Foundations.Interpretability.FuelBoundedAgreeBF"
+    },
+    {
+      "from": "PhysProof.Foundations.ItFromBit.ShortGapDetector",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Foundations.ItFromBit.TuringComplete",
@@ -1943,6 +2019,42 @@
     },
     {
       "from": "PhysProof.Foundations.Metatheory.RevElephantTaxonomy",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
+      "to": "PhysProof.Foundations.AlgorithmicInfo.KolmogorovUncomputable"
+    },
+    {
+      "from": "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
+      "to": "PhysProof.Foundations.InformationTheory.CompressionProgress"
+    },
+    {
+      "from": "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
+      "to": "PhysProof.Foundations.InformationTheory.BayesMixture"
+    },
+    {
+      "from": "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
+      "to": "PhysProof.Foundations.InformationTheory.CuriosityRewards"
+    },
+    {
+      "from": "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
+      "to": "PhysProof.Foundations.InformationTheory.PrequentialProgress"
+    },
+    {
+      "from": "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
+      "to": "PhysProof.Foundations.InformationTheory.BayesLearnerProgress"
+    },
+    {
+      "from": "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
+      "to": "PhysProof.Foundations.InformationTheory.SourceCoding"
+    },
+    {
+      "from": "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
+      "to": "PhysProof.Foundations.ItFromBit.ShortGapDetector"
+    },
+    {
+      "from": "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
@@ -4767,14 +4879,14 @@
     }
   ],
   "stats": {
-    "node_count": 449,
-    "edge_count": 1078,
-    "external_count": 316,
-    "total_bytes": 16696507,
-    "avg_bytes_per_module": 37186.0,
-    "root_count": 144,
+    "node_count": 457,
+    "edge_count": 1104,
+    "external_count": 318,
+    "total_bytes": 17348351,
+    "avg_bytes_per_module": 37961.4,
+    "root_count": 143,
     "leaf_count": 40,
-    "max_fan_in": 174,
+    "max_fan_in": 182,
     "max_fan_out": 18,
     "subareas": {
       "Algebra": 6,
@@ -4784,7 +4896,7 @@
       "CategoryTheory": 1,
       "Combinatorics": 1,
       "Computable": 1,
-      "Foundations": 134,
+      "Foundations": 142,
       "Geometry": 31,
       "Interactive": 1,
       "root": 1,
@@ -4798,7 +4910,7 @@
     "top_external_imports": [
       [
         "Mathlib.Util.AssertNoSorry",
-        280
+        288
       ],
       [
         "Mathlib",
@@ -4817,6 +4929,10 @@
         10
       ],
       [
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        10
+      ],
+      [
         "Mathlib.MeasureTheory.Integral.Bochner.Basic",
         9
       ],
@@ -4825,8 +4941,8 @@
         9
       ],
       [
-        "Mathlib.Analysis.Complex.ExponentialBounds",
-        9
+        "Mathlib.Tactic",
+        8
       ],
       [
         "Mathlib.Data.Real.Sqrt",
@@ -4869,10 +4985,6 @@
         6
       ],
       [
-        "Mathlib.Tactic",
-        6
-      ],
-      [
         "Mathlib.LinearAlgebra.Matrix.Hermitian",
         6
       ],
@@ -4890,6 +5002,10 @@
       ],
       [
         "Mathlib.Tactic.Linarith",
+        5
+      ],
+      [
+        "Mathlib.Computability.Halting",
         5
       ],
       [
@@ -4945,10 +5061,6 @@
         4
       ],
       [
-        "Mathlib.Computability.Halting",
-        4
-      ],
-      [
         "Mathlib.Data.List.Basic",
         4
       ],
@@ -4960,7 +5072,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        174
+        182
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -5015,11 +5127,11 @@
         8
       ],
       [
-        "PhysProof.Analysis.UnboundedOperator.Spectrum",
-        7
+        "PhysProof.Foundations.ItFromBit.ItFromBit",
+        8
       ],
       [
-        "PhysProof.Foundations.ItFromBit.ItFromBit",
+        "PhysProof.Analysis.UnboundedOperator.Spectrum",
         7
       ],
       [
@@ -5055,6 +5167,10 @@
       [
         "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
         10
+      ],
+      [
+        "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
+        9
       ],
       [
         "PhysProof.Foundations.Metatheory.TegmarkIPAM",
@@ -5115,10 +5231,6 @@
       [
         "PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded",
         6
-      ],
-      [
-        "PhysProof.Analysis.UnboundedOperator.SpectralTheorem",
-        6
       ]
     ]
   },
@@ -5156,8 +5268,6 @@
     "PhysProof.Foundations.Holography.AreaTheorem",
     "PhysProof.Foundations.Holography.AreaTheoremGW250114",
     "PhysProof.Foundations.Holography.BekensteinBousso",
-    "PhysProof.Foundations.InformationTheory.JointDistribution",
-    "PhysProof.Foundations.Interpretability.FuelBoundedAgreeBF",
     "PhysProof.Foundations.ItFromBit.HardwareInTheLoop",
     "PhysProof.Foundations.Metatheory.AwarenessRevElephantBridge",
     "PhysProof.Foundations.Metatheory.ChiangTest",
@@ -5167,6 +5277,7 @@
     "PhysProof.Foundations.Metatheory.LanguageOfThought",
     "PhysProof.Foundations.Metatheory.LiveImportHollow",
     "PhysProof.Foundations.Metatheory.PvsNPCompiled",
+    "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
     "PhysProof.Foundations.Metatheory.TaoICM",
     "PhysProof.Foundations.Metatheory.TegmarkIPAM",
     "PhysProof.Foundations.Pregeometry.Triangle",

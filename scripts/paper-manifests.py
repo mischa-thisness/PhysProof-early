@@ -109,6 +109,17 @@ PAPERS = {
                 ["PhysProof.Foundations.Complexity.",
                  "PhysProof.Foundations.Metatheory.PvsNPCompiled",
                  "PhysProof.Validation.SATHardnessTest"]),
+    # learning-curve (s917): exact modules only; the InformationTheory. prefix
+    # would also sweep in ShannonEntropy, SourceCoding, JointDistribution, ...
+    "learning-curve": ("The Steepness of the Learning Curve, Compiled",
+                       ["PhysProof.Foundations.AlgorithmicInfo.KolmogorovUncomputable",
+                        "PhysProof.Foundations.InformationTheory.CompressionProgress",
+                        "PhysProof.Foundations.InformationTheory.BayesMixture",
+                        "PhysProof.Foundations.InformationTheory.CuriosityRewards",
+                        "PhysProof.Foundations.InformationTheory.PrequentialProgress",
+                        "PhysProof.Foundations.InformationTheory.BayesLearnerProgress",
+                        "PhysProof.Foundations.ItFromBit.ShortGapDetector",
+                        "PhysProof.Foundations.Metatheory.SchmidhuberCompiled"]),
 }
 
 

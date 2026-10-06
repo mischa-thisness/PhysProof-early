@@ -587,6 +587,7 @@ import PhysProof.Foundations.ItFromBit.ShortGapDetector
 import PhysProof.Foundations.InformationTheory.CuriosityRewards
 import PhysProof.Foundations.InformationTheory.PrequentialProgress
 import PhysProof.Foundations.InformationTheory.BayesLearnerProgress
+import PhysProof.Foundations.Metatheory.SchmidhuberCompiled
 import PhysProof.Interactive.Explore
 
 -- ============================================================

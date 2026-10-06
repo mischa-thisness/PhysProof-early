@@ -1,0 +1,246 @@
+classifySchmidhuberClaim : SchmidhuberClaim → SchmidhuberVerdict
+schmidhuber_claims_audit : (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.provenInHouse)
+        allSchmidhuberClaims).length =
+    4 ∧
+  (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.correctedInHouse)
+          allSchmidhuberClaims).length =
+      1 ∧
+    (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.definitionalReading)
+            allSchmidhuberClaims).length =
+        6 ∧
+      (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.scopeBoundary)
+              allSchmidhuberClaims).length =
+          16 ∧
+        (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.citedTheorem)
+                allSchmidhuberClaims).length =
+            1 ∧
+          (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.empiricallyAnchored)
+                  allSchmidhuberClaims).length =
+              0 ∧
+            (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.selfMeasured)
+                    allSchmidhuberClaims).length =
+                0 ∧
+              (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.permanentGap)
+                      allSchmidhuberClaims).length =
+                  1 ∧
+                (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.notFormalized)
+                        allSchmidhuberClaims).length =
+                    4 ∧
+                  (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.outOfScope)
+                        allSchmidhuberClaims).length =
+                    17
+shortest_program_unfindable : (∀ (k : ℕ),
+    ¬∃ g,
+        Computable g ∧
+          ∀ (x : ℕ), x ∈ (Denumerable.ofNat Nat.Partrec.Code (g x)).eval 0 ∧ bitLen (g x) ≤ bitLen (Kc x) + k) ∧
+  ¬Computable Kc
+in_tree_K_not_computable_of_simulates : ∀ (U : UniversalInterpreter) (d : ℕ → List UInt8),
+  Function.Injective d →
+    ∀ (s : ℕ → ℕ),
+      Computable s →
+        (∀ (e x : ℕ), x ∈ (Denumerable.ofNat Nat.Partrec.Code e).eval 0 → U.eval (s e) = some (d x)) →
+          ¬Computable fun x => kolmogorovComplexity U (d x)
+predictors_are_codes : ∀ (p q : FinDist ?m.1),
+  (∀ (i : ?m.1), 0 < q.prob i) →
+    (∃ ℓ, kraftAdmissible ℓ ∧ crossEntropyB p q ≤ L p ℓ ∧ L p ℓ < crossEntropyB p q + 1) ∧
+      ∀ (ℓ : ?m.1 → ℕ), kraftAdmissible ℓ → Hb p ≤ L p ℓ
+reward_ledger : ∀ (C : ℕ → ℕ → ?m.1) (n : ℕ), totalProgress C n = ∑ t ∈ Finset.range n, marginalCost C t + C 0 0 - C n n
+resource_charged_cost_computable : (∀ (x : ℕ), IsLeast (Set.range fun t => fuelCost t x) (KT x)) ∧
+  (∃ K, Computable K ∧ ∀ (x : ℕ), IsLeast (Set.range fun t => fuelCost t x) (K x)) ∧
+    Computable KT ∧ ¬Computable Kc ∧ ∀ (x t : ℕ), bitLen (Kc x) ≤ fuelCost t x
+past_helps_future_boundary : ∀ (w : FinDist ?m.3) (K₁ : ?m.3 → FinDist ?m.1) (K₂ : ?m.3 → FinDist ?m.2),
+  (0 ≤ ∑ p, (predJoint w K₁ K₂).prob p * (-Real.log (evidence w K₂ p.2) - -Real.log (predAfter w K₁ K₂ p.1 p.2)) ∧
+      ∑ p, (predJoint w K₁ K₂).prob p * (-Real.log (evidence w K₂ p.2) - -Real.log (predAfter w K₁ K₂ p.1 p.2)) ≤
+        mutualInfo (mixJoint w K₁)) ∧
+    ∑ p,
+        (fairOrConstK 0).prob p.1 * (fairOrConstK 0).prob p.2 *
+          (-Real.log (evidence (uniformDist (Fin 3)) fairOrConstK p.2) -
+            -Real.log (predAfter (uniformDist (Fin 3)) fairOrConstK fairOrConstK p.1 p.2)) <
+      0
+sign_of_beauty : (∀ (c : ℝ) (bits : ℕ → ℝ) (t : ℕ),
+    bits (t + 1) < bits t → (0 < c * bits (t + 1) - c * bits t ↔ c < 0)) ∧
+  (∀ (c : ℝ), 0 < c → ∀ (bits : ℕ → ℝ), (∀ (t : ℕ), 0 ≤ c * bits (t + 1) - c * bits t) ↔ Monotone bits) ∧
+    ∀ (c : ℝ), 0 < c → ∀ (bits : ℕ → ℝ), (∀ (t : ℕ), 0 ≤ -(c * bits (t + 1)) - -(c * bits t)) ↔ Antitone bits
+dark_room_three_conventions : (∀ (t : ℕ),
+    0 < stepReward darkCode t ∧
+      (↑t + 1) / (↑t + 2) ^ 2 ≤ stepReward darkCode t ∧ stepReward darkCode t ≤ 1 / (↑t + 3)) ∧
+  (∀ (t : ℕ), 3 ≤ t → stepReward (fun s u => ↑⌈darkCode s u / Real.log 2⌉₊) t = 0) ∧
+    ∀ (t : ℕ), stepReward darkTwoPartCode t < 0
+known_joke_boundary : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1) (x : ?m.1) (h : 0 < evidence w K x),
+  (∀ (θ : ?m.2), (K θ).prob x = 0 ∨ (K θ).prob x = 1) →
+    evidence w K x < 1 →
+      (0 < infoGain w K x h ∧
+          infoGain w K x h = -Real.log (evidence w K x) ∧ infoGain (bayesUpdate w K x h) K x ⋯ = 0) ∧
+        ∃ (h' : 0 < evidence (uniformDist (Fin 2)) swingK 0),
+          0 < infoGain (bayesUpdate (uniformDist (Fin 2)) swingK 0 h') swingK 0 ⋯
+error_vs_improvement : (∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1) (x : ?m.1) (h : 0 < evidence w K x) (c : ℝ),
+    (∀ (θ : ?m.2), 0 < w.prob θ → (K θ).prob x = c) → infoGain w K x h = 0 ∧ predictionGain w K x h = 0) ∧
+  H (mixJoint skewCoin fun θ => dirac θ).fst < H (mixJoint skewCoin fun x => uniformDist (Fin 2)).fst ∧
+    mutualInfo (mixJoint skewCoin fun x => uniformDist (Fin 2)) = 0 ∧
+      mutualInfo (mixJoint skewCoin fun x => uniformDist (Fin 2)) < mutualInfo (mixJoint skewCoin fun θ => dirac θ)
+progress_measure_boundary : (∀ (q : ℕ → FinDist ?m.1) (x : ℕ → ?m.1) (t : ℕ),
+    stepReward (codeLen q x) t = ∑ a, ↑(symCount x (t + 1) a) * (infoContent (q t) a - infoContent (q (t + 1)) a)) ∧
+  (∃ q x x', stepReward (codeLen q x) 0 ≠ stepReward (codeLen q x') 0) ∧
+    ¬Computable Kc ∧ ∃ K, Computable K ∧ ∀ (x : ℕ), IsLeast (Set.range fun t => fuelCost t x) (K x)
+reward_vanishing_boundary : (∀ (C : ℕ → ℕ → ℝ), (∀ (s s' t : ℕ), C s t = C s' t) → ∀ (n : ℕ), totalProgress C n = 0) ∧
+  ∀ (B : ℝ),
+    ∃ n, B < totalProgress (codeLen (bayesLearner (uniformDist (Fin 2)) twoCoins altData alt_seqEvidence_pos) altData) n
+PhysProof.ItFromBit.ShortGapDetector.it_from_bit_tiny (spec : FiniteSpectrum) :
+  (∃ Δ, FiniteSpectrumHasGap spec Δ) ↔
+    bfRunOnInput ItFromBit.ShortGapDetector.tinyGapDetector (encodeUnary spec) 100 = some [1]
+PhysProof.ItFromBit.ShortGapDetector.tinyGapDetector_differs_off_image :
+  bfRunOnInput ItFromBit.ShortGapDetector.tinyGapDetector [2, 1] 100 = some [1] ∧
+    bfRunOnInput gapDetectorUnaryAST [2, 1] 1250 = some [0]
+PhysProof.InformationTheory.CuriosityRewards.totalGain_le_prior_entropy.{u_1, u_3} {X : Type u_1} {Θ : Type u_3}
+  [Fintype X] [Fintype Θ] (K : List X → Θ → FinDist X) (n : ℕ) (hist : List X) (w : FinDist Θ) :
+  0 ≤ totalGain K n hist w ∧ totalGain K n hist w = netGain K w n hist w ∧ totalGain K n hist w ≤ H w
+PhysProof.InformationTheory.CuriosityRewards.reward_ladder.{u_1, u_3} {X : Type u_1} {Θ : Type u_3} [Fintype X]
+  [Fintype Θ] (w : FinDist Θ) (K : Θ → FinDist X) (x : X) (h : 0 < evidence w K x) :
+  0 ≤ infoGain w K x h ∧
+    infoGain w K x h ≤ predictionGain w K x h ∧ predictionGain w K x h ≤ infoContent (mixJoint w K).fst x
+PhysProof.InformationTheory.CuriosityRewards.expected_surprisal_and_expected_infoGain_rank_oppositely :
+  ∃ KA KB,
+    H (mixJoint skewCoin KB).fst < H (mixJoint skewCoin KA).fst ∧
+      mutualInfo (mixJoint skewCoin KA) < mutualInfo (mixJoint skewCoin KB)
+'PhysProof.Metatheory.SchmidhuberCompiled.schmidhuber_claims_audit' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.shortest_program_unfindable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.resource_charged_cost_computable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.predictors_are_codes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.error_vs_improvement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.known_joke_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.algorithmicZeroSumGames_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.allSchmidhuberClaims' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.apparent_boredom_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.beautifulNotNecessarilyInteresting_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.beautyProportionalToBits_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.boredByApparentlyIncompressible_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.bridgedClaims' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.classifySchmidhuberClaim' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.cluster_code_chain_rule' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.computableProgressMeasure_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.controllerMaximisesExpectedProgress_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.curiosityMayKillTheCat_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.darkRoomIsBoring_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.dark_room_three_conventions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.discoveryIsLargeBreakthrough_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.error_vs_improvement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.figuresNeedFewBits_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.improvementNotError_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.in_class_budget_at_matching_type' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.incrementalCompressionSearch_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.integer_bit_count_derivative_vanishes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.interestingnessIsDerivative_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.interestingWhileProcessNotOver_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.interpretiveAndHistoricalRemarks_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.in_tree_K_not_computable_of_simulates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.intrinsicSpeedsExternal_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.ittiBaldiExplainsAttention_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.kl_reward_expectation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.klRewardIsInformationGain_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.known_joke_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.knownJokeNotFunny_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.lifelongStreamFitsInBrain_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.maximizeLearningCurveSteepness_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.ml_kl_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.mostBeautifulIsShortest_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.musicNeitherFamiliarNorWeird_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.newtonCompressesFallingApples_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.noiseLeavesParametersUnchanged_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.no_update_no_reward' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.observer_dependence' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.observerIsAParameter_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.oldCompressorOnGrownHistory_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.pastExplanationHelpsFuture_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.past_helps_future_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.per_symbol_reward_total' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.predictors_are_codes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.predictorsAreCompressors_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.process_over_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.progress_measure_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.progressMeasureExamples_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.prototypeFaceIsBeautiful_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.relativityYieldsFurtherProgress_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.resource_charged_cost_computable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.resourceChargedMeasure_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.rewardInsideItsOwnHistory_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.rewardIsBitsSaved_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.reward_is_the_improvement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.reward_ledger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.rewardStrongestAtFastestImprovement_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.rewardVanishesAtPerfection_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.reward_vanishing_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.s4CitationRecords_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.schmidhuber_claims_audit' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.schmidhuberPermanentGapPointers' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.selfSymbolCalledConscious_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.selfSymbolProfits_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.shortestProgramNotFindable_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.shortest_program_unfindable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.sign_of_beauty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.steepness_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.storeEverything_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.surprise_vs_information' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.symbolsAreByproducts_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.traditionalSurpriseRejected_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.twelveToneRatios_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.universalMethodsAndConstantSlowdowns_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.universeHistoryComputable_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.unsupervisedLearningIsCompression_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.white_noise_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.whiteNoiseIsBoring_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.wholeShorterThanParts_verdict' does not depend on any axioms
+'PhysProof.Metatheory.SchmidhuberCompiled.whole_vs_parts' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,40 @@
+{
+  "DRAFT_REMOVE_BEFORE_SUBMIT": "Draft by the session-917 journal drafter (Claude Opus), 2026-10-05. This key is not a record field, so `session-record.py add` refuses the file until it is deleted. Before deleting it, fill every {{PLACEHOLDER: ...}}, commit JOURNAL/session-917.md (it is listed as evidence and must exist), and re-read each sentence against the tree.",
+  "schema_version": 1,
+  "kind": "session",
+  "author": "Claude Opus",
+  "session_id": "917",
+  "title": "Stone's theorem and spectral support are theorems; Schmidhuber's essay entered as one uncomputability result plus labelled textbook infrastructure",
+  "outcome": "Two axioms became theorems with the same names and statements, both pure kernel, on top of a new unbounded Borel spectral calculus (000be0c94, 2026-09-25): mathlib_debt_spectralMeasure_vanishes_off_spectrum (460a785f1) and stones_theorem_bijection_nontrivial_axiom (b17079352, 2026-09-29), with sigma(T) intersected with R equal to supp E at Borel grade. The Mac seat proved the same three results separately from the same plan. The 2026-10-05 merge (998a1ea5b, b4725b17b) keeps main's declarations and holds the Mac seat's proofs of Stone group uniqueness and of the bijection beside them as kernel-checked examples, plus its support module whole as a second proof. Afterwards a kernel replay at 59f70646a, attributed in 847b3168f to the merging session, left an untracked receipt reading CLEAN for 454 modules. The Schmidhuber 2009 pass landed seven sorry-free, pure-kernel modules (58ea7ba6b, b2f27ced6, 847b3168f) after 16 candidates were attacked by skeptics (3 sound, 5 sound-but-trivial, 8 mixed, none false). One family has real content: least-index Kolmogorov complexity of Mathlib's Code numbering is uncomputable. That result is textbook, new to this tree and not new to Lean. The rest is textbook Bayesian or bookkeeping infrastructure, labelled so. One correction of the essay survives, a sign wording the author fixed in 2010. The essay's third thesis, curiosity as an acting agent, is formalised nowhere. {{PLACEHOLDER: (Edit with one sentence each on the claim register, the /learning-curve paper and the Mercury Measurement outcome)}}",
+  "changes": [
+    "BorelGradeUnbounded.lean: unbOperatorB, the integral of a measurable symbol against a Borel PVM on its genuine domain, self-adjoint for real symbols and identified at birth with pvmUnbOperator and diagOpMax, so the tree has one unbounded calculus.",
+    "460a785f1: supp E is contained in sigma(T); the Mathlib-debt axiom is now a theorem, and bit_implies_it_unconditional (the reverse It-from-Bit bridge) is pure kernel.",
+    "b17079352: Stone's theorem is pure kernel in both directions. eq_of_generator_eq takes about a hundred lines, against the session-336 judgement that it was Stone's theorem in disguise. The support predicate of session 85 is a theorem of every spectral measure. yang_mills_it_from_bit_of_hasMassGap takes only the mass gap but still inherits compact_simple_classification; the Clay problem did not move.",
+    "2d51f2aca: the stratification parser no longer stops at a bracket inside a comment. The s913 ledger comment had silently moved 42 live Mathlib-debt axioms from level 2 to level 4 or 5 while the total changed by exactly the one retired axiom.",
+    "Merge of 2026-10-05: Mac numbers stand; the Linux seat's s913 work is session 917 and its heartbeats 672 and 673 are 680 and 681; the Codex branch is brought in; 880 declarations in the 14 changed files, none lost; 147 axioms, none added.",
+    "Schmidhuber layer 1 (58ea7ba6b): KolmogorovUncomputable, BayesMixture (Lindley 1956 Theorem 1 in a finite model), CompressionProgress (bookkeeping plus the 2009 versus 2010 sign), ShortGapDetector (a 19-instruction detector correct on unary encodings, no minimality claim).",
+    "Schmidhuber layer 2 (b2f27ced6, 847b3168f): CuriosityRewards (the S2.1 assumption holds in prior expectation and fails under a fixed true hypothesis), PrequentialProgress (exact progress from symbol counts; the dark room as three conventions), BayesLearnerProgress (unbounded off-class reward; the in-class expected budget left open in prose).",
+    "59f70646a: grafted citation records repaired in four older modules, each identifier resolved through Crossref; the published module pages were not regenerated.",
+    "{{PLACEHOLDER: (Edit with the claim register, paper and Mercury commits, or delete this entry)}}"
+  ],
+  "uncertainty": "The 454-module replay predates the three layer-2 modules (b2f27ced6 and 847b3168f), so they have been built but never replayed. Its receipt (.envcheck-result) is an untracked artifact fingerprint, not a commit. The activity log records no full make integrity run in session 917, only the session-start 21-check step on 2026-09-25 and 2026-09-29, both before the support and Stone landings. The build counts are as reported in commit messages and were not re-run. The post-landing verify fleet META/s913-stone-verify/ (2026-09-29) was never committed; the merge corrected two of its stale-prose findings, and the rest were not acted on. Still live: the modesty-drift scanner reads phantom axioms from string literals at PhysProof/Util/AxiomCarriers.lean:616 ('has') and :495 ('was'). Stale Stone-axiom prose remains in Papers/riemann/index.html, Papers/yang-mills/index.html and the MathLibDebt module page. The published AlgorithmicProbability module page still prints a grafted Levin 1974 DOI. The in-class expected Bayes budget is unproved, and the essay's agent thesis has no formal model. {{PLACEHOLDER: (Edit with publication read-back status and any later replay)}}",
+  "next_decision": "Before another seat starts a session, record a follow-up closing decision session-917-allocation. Then decide s917-stone-verify-findings: commit or discard the untracked verify fleet and act on its live findings. The other open decisions are s917-inclass-expected-bayes-budget, s917-curiosity-agent-thesis and s917-published-citation-pages.",
+  "investigation_ids": [
+    "two-seat-merge-2026-10-05",
+    "stone-correspondence"
+  ],
+  "evidence": [
+    {"label": "Session 917 technical record", "path": "JOURNAL/session-917.md"},
+    {"label": "Two-seat merge record of 2026-10-05", "path": "META/s913-mac-merge/MERGE-RECORD.md"},
+    {"label": "Unbounded Borel calculus and support theorems", "path": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean"},
+    {"label": "Stone's theorem, pure kernel", "path": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean"},
+    {"label": "Landing count lens (stratification parser fault)", "path": "META/s913-land-verify/counts/findings.md"},
+    {"label": "Support-converse skeptic", "path": "META/s913-support-converse/skeptic/findings.md"},
+    {"label": "Schmidhuber scoping and landing evidence", "path": "META/schmidhuber-scope-2026-10-04/README.md"},
+    {"label": "Completeness critic and corrected register verdicts", "path": "META/schmidhuber-scope-2026-10-04/verdicts/critic.md"},
+    {"label": "Kolmogorov uncomputability module", "path": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean"},
+    {"label": "Citation hygiene (fetched records)", "path": "META/schmidhuber-scope-2026-10-04/lit/citation_hygiene.md"},
+    {"label": "Heartbeats 680, 681 and 686", "path": "heartbeats.md"},
+    {"label": "Essay record (J-STAGE)", "url": "https://doi.org/10.11499/sicejl.48.21"}
+  ]
+}

@@ -6,12 +6,12 @@ export const PAPER_MANIFESTS = {
   "anchor_modules": 15,
   "closure_modules": 65,
   "node_bearing": 67,
-  "axiom_count_sum": 15,
+  "axiom_count_sum": 18,
   "sorry_count_sum": 6,
   "debt_nodes": [
    {
     "id": "so_connectivity",
-    "axiom_count": 10,
+    "axiom_count": 12,
     "sorry_count": 0,
     "status": "done"
    },
@@ -26,6 +26,12 @@ export const PAPER_MANIFESTS = {
     "axiom_count": 1,
     "sorry_count": 2,
     "status": "ready"
+   },
+   {
+    "id": "matrix_lie",
+    "axiom_count": 1,
+    "sorry_count": 0,
+    "status": "done"
    },
    {
     "id": "representations",
@@ -107,8 +113,8 @@ export const PAPER_MANIFESTS = {
  "cyclic-universe": {
   "title": "The Clock That Strikes Once",
   "anchor_modules": 9,
-  "closure_modules": 16,
-  "node_bearing": 16,
+  "closure_modules": 17,
+  "node_bearing": 17,
   "axiom_count_sum": 0,
   "sorry_count_sum": 0,
   "debt_nodes": [],
@@ -322,9 +328,19 @@ export const PAPER_MANIFESTS = {
     "id": "p_vs_np_compiled",
     "axiom_count": 0,
     "sorry_count": 3,
-    "status": "ready"
+    "status": "done"
    }
   ],
+  "missing_anchors": []
+ },
+ "learning-curve": {
+  "title": "The Steepness of the Learning Curve, Compiled",
+  "anchor_modules": 8,
+  "closure_modules": 25,
+  "node_bearing": 17,
+  "axiom_count_sum": 0,
+  "sorry_count_sum": 0,
+  "debt_nodes": [],
   "missing_anchors": []
  }
 };

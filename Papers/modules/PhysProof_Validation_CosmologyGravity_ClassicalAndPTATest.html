@@ -95,7 +95,7 @@ a.paper-xref:hover { color: var(--text); border-bottom-color: var(--text); }
 
 $$\Delta\varpi = \frac{6\pi G M_\odot}{a(1-e^2)c^2},$$
 
-<p>where $a$ is the semi-major axis and $e$ the orbital eccentricity. For Mercury this evaluates to $42.98''$ per Julian century. The modern measurement, from ranging to the MESSENGER orbiter, pins the residual at $42.9799 \pm 0.0009$ arcsec/century (Park et al. 2017), an order-of-magnitude improvement on Le Verrier and a confirmation of GR at the $10^{-5}$ relative level.</p>
+<p>where $a$ is the semi-major axis and $e$ the orbital eccentricity. For Mercury this evaluates to $42.98''$ per Julian century. The modern analysis (Park et al. 2017) fits JPL's planetary ephemeris, in parametrized post-Newtonian (PPN) form, to radiometric ranging to the MESSENGER orbiter. It reports a total perihelion precession of $575.3100 \pm 0.0015$ arcsec/century (the uncertainty is the root-sum-square of the component uncertainties) and a breakdown, its Table 3, in which the general-relativistic "Gravitoelectric (Schwarzschild-like)" term is $42.9799 \pm 0.0009$. That term is computed inside the fitted model at the fitted PPN parameters, and its uncertainty comes from the PPN parameters $\beta$ and $\gamma$ alone; it is not a re-measurement of the residual left after subtracting computed planetary effects from the measured total, a method (Clemence's) that Park et al. explicitly contrast with their own. Its agreement with $42.98''$ therefore checks $(2-\beta+2\gamma)/3 \approx 1$ together with evaluation conventions. The direct test of GR in the same paper is $\beta - 1 = (-2.7 \pm 3.9)\times 10^{-5}$ (Table 1 prints $-2.6 \pm 3.9$), consistent with GR's $\beta = 1$, with $\gamma$ constrained to the Cassini value.</p>
 
 <p>For a compact binary, the dominant general-relativistic observable in the inspiral phase is not the individual masses but a particular combination called the <em>chirp mass</em>,</p>
 
@@ -115,7 +115,7 @@ $$\Gamma(\theta) = \frac{1}{2} - \frac{1}{4}\,x + \frac{3}{2}\,x\ln x,\qquad x =
 
 <h2>The Validation Formalism</h2>
 
-<p>Each measurement is encoded as a <code>Measurement</code> structure carrying a central value, a non-negative uncertainty, provenance metadata (source, DOI, year), and a physical <code>Dimension</code>. Values are stored as exact rationals to keep all arithmetic decidable: Mercury's residual is <code>429799 / 10000</code>, the NANOGrav amplitude is <code>24 / 10000000000000000</code>, and the GW170817 chirp mass is <code>1188 / 1000</code>.</p>
+<p>Each measurement is encoded as a <code>Measurement</code> structure carrying a central value, a non-negative uncertainty, provenance metadata (source, DOI, year), and a physical <code>Dimension</code>. Values are stored as exact rationals to keep all arithmetic decidable: Mercury's gravitoelectric term is <code>429799 / 10000</code>, the NANOGrav amplitude is <code>24 / 10000000000000000</code>, and the GW170817 chirp mass is <code>1188 / 1000</code>.</p>
 
 <div class="thm-env thm-definition">
 A <strong>measurement</strong> is a tuple $M = (v, u)$ with central value $v \in \mathbb{Q}$ and uncertainty $u \in \mathbb{Q}_{\geq 0}$. Its empirical interval is $[v-u,\,v+u]$. Given a theoretical bound $B \subseteq \mathbb{R}$ (here always a closed interval $\mathrm{Icc}(\ell, h)$), the measurement is <strong>consistent with</strong> $B$ precisely when the central value lies inside $B$.
@@ -128,7 +128,7 @@ A <strong>measurement</strong> is a tuple $M = (v, u)$ with central value $v \in
 <p>Each test reduces to verifying that a rational central value lies between two rational endpoints. Because the data are exact rationals, <code>norm_num</code> discharges every inequality.</p>
 
 <div class="thm-env thm-theorem">
-<strong>(Mercury perihelion consistency.)</strong> The GR prediction window $[42.5, 43.5]$ arcsec/century contains the MESSENGER residual: <code>MercuryPerihelionTest</code> is consistent.
+<strong>(Mercury perihelion consistency.)</strong> The GR prediction window $[42.5, 43.5]$ arcsec/century contains the whole uncertainty interval of Park et al.'s fitted gravitoelectric term: <code>MercuryPerihelionTest</code> is consistent.
 </div>
 
 <div class="thm-proof">
@@ -155,17 +155,17 @@ Here the bound is the integer-endpoint interval $\mathrm{Icc}(1, 2)$ in $\mathbb
 
 <h2>A Genuine Falsifier</h2>
 
-<p>A validation framework that could only confirm would be vacuous. The module therefore includes an explicit falsification result, demonstrating that the same machinery rejects an incorrect theory. A purely Newtonian celestial mechanics predicts <em>zero</em> anomalous precession from relativistic effects; any theory whose prediction window tops out below the measured value is refuted by the data.</p>
+<p>A validation framework that could only confirm would be vacuous. The module therefore includes an explicit falsification result, demonstrating that the same machinery rejects an incorrect theory. A purely Newtonian celestial mechanics predicts <em>zero</em> precession from relativistic effects; any prediction window for the relativistic term that tops out below its fitted value is excluded.</p>
 
 <div class="thm-env thm-lemma">
-<strong>(Newtonian Mercury falsified.)</strong> The MESSENGER residual is <em>not</em> consistent with any theory predicting a perihelion advance in $[0, 30]$ arcsec/century. Formally, $\neg\,(\mathtt{mercury\_perihelion\_residual}.\mathtt{consistentWith}\,\mathrm{Icc}(0, 30))$.
+<strong>(Newtonian Mercury falsified.)</strong> The fitted gravitoelectric term of Park et al. is <em>not</em> consistent with any prediction window in $[0, 30]$ arcsec/century for that term. Formally, $\neg\,(\mathtt{mercury\_perihelion\_residual}.\mathtt{consistentWith}\,\mathrm{Icc}(0, 30))$.
 </div>
 
 <div class="thm-proof">
 Suppose for contradiction that the measurement were consistent with $\mathrm{Icc}(0, 30)$. By <code>consistentWith_Icc_iff</code> this would force the central value to satisfy $429799/10000 \le 30$, i.e. $429799 \le 300000$ after clearing denominators. After <code>simp</code> extracts this inequality, <code>linarith</code> derives the contradiction from $429799 > 300000$. Hence no such consistency can hold. $\square$
 </div>
 
-<p>The window $[0, 30]$ generously brackets every Newtonian and sub-relativistic prediction — it comfortably exceeds the largest plausible classical contribution while still excluding the relativistic $43''$. The lemma is therefore a faithful encoding of the historical fact that Newtonian gravity, even with all known perturbers, cannot account for Mercury's perihelion: the measured value lies more than ten standard deviations outside any such bound, and the formal proof certifies the exclusion at the level of exact arithmetic.</p>
+<p>The term is the difference between the fitted ephemeris integrated with a finite and with an essentially infinite speed of light, so Newtonian gravity contributes zero to it by construction; Newtonian theory's prediction for the <em>total</em> precession is about $532''$ per century, not a value in $[0, 30]$. The lemma is therefore the in-model form of the historical fact that Newtonian gravity cannot account for Mercury's perihelion, and the formal proof certifies the exclusion as exact arithmetic. The data-side evidence is the PPN fit itself. Park et al.'s Table 3 rows sum exactly to its total, so subtracting the non-relativistic rows from the total returns the relativistic terms, $575.3100 - 532.3321 = 42.9779$ arcsec/century, identically; the paper prints no independent residual and no uncertainty for that difference.</p>
 
 <h2>The Cross-Era Bundle</h2>
 
@@ -181,11 +181,11 @@ $$\langle\ \mathtt{mercuryPerihelionTest\_consistent},\ \mathtt{nanoGravGWBTest\
 No additional reasoning is required; the term typechecks against the stated conjunction. $\square$
 </div>
 
-<p>While trivial as a proof, this bundle has documentary value. It exhibits, in one kernel-checked statement, that a single physical theory passes three independent tests drawn from 1859, 2017, and 2023, across the weak-field, strong-field, and stochastic regimes, while simultaneously rejecting the principal historical alternative. The "long chain" terminology reflects the PhysProof convention of recording such cross-cutting witnesses explicitly, so that downstream modules can cite a single named result rather than reassembling its parts.</p>
+<p>While trivial as a proof, this bundle has documentary value. It exhibits, in one kernel-checked statement, that a single physical theory passes three independent tests with data from 2017 (Mercury, GW170817) and 2023 (NANOGrav), across the weak-field, strong-field, and stochastic regimes, together with the $[0, 30]$ exclusion for the Mercury term, the in-model form of the historical rejection of Newtonian gravity. The "long chain" terminology reflects the PhysProof convention of recording such cross-cutting witnesses explicitly, so that downstream modules can cite a single named result rather than reassembling its parts.</p>
 
 <h2>Scope, Honesty, and Limitations</h2>
 
-<p>It is important to state precisely what this module does and does not establish. It does <em>not</em> derive general relativity, nor does it compute the $42.98''$ prediction from the Schwarzschild metric, the chirp-mass evolution from the quadrupole formula, or the Hellings–Downs curve from the transverse-traceless mode decomposition. Those derivations belong to other parts of the PhysProof program. What this file certifies is narrower but valuable: that the published GR-consistent prediction windows do in fact contain the published measured values, encoded in exact arithmetic and verified by the Lean kernel without any unproved <code>sorry</code> or extra axiom beyond the kernel itself.</p>
+<p>It is important to state precisely what this module does and does not establish. It does <em>not</em> derive general relativity, nor does it compute the $42.98''$ prediction from the Schwarzschild metric, the chirp-mass evolution from the quadrupole formula, or the Hellings–Downs curve from the transverse-traceless mode decomposition. Those derivations belong to other parts of the PhysProof program. What this file certifies is narrower but valuable: that the published GR-consistent prediction windows do in fact contain the published values (for Mercury, a term computed in Park et al.'s fitted ephemeris rather than a directly measured value), encoded in exact arithmetic and verified by the Lean kernel without any unproved <code>sorry</code> or extra axiom beyond the kernel itself.</p>
 
 <p>In this sense the module is a set of calibration anchors. The intervals are deliberately chosen to be physically meaningful rather than artificially tight: $[42.5, 43.5]$ for Mercury brackets the GR value while excluding both Newton and any gross modification; $[1, 5]\times 10^{-15}$ for NANOGrav reflects the SMBHB-inspiral envelope rather than the formal posterior; $[1.0, 2.0]\,M_\odot$ for the chirp mass encodes the neutron-star class rather than the sub-percent measurement. Each is a statement about which theories survive, framed so that the survival of GR is provable and the demise of obvious alternatives — exhibited by the Newtonian falsifier — is provable too. The remaining ambition lies not in these proofs but in the surrounding goal of building, from first principles, the formal structures of which these measurements are consequences.</p>
 

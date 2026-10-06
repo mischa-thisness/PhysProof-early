@@ -1,0 +1,151 @@
+/tmp/claude-1000/-home-mischa-projects-PhysProof/fc455fe6-e528-4db0-b6e9-27a6ce421c10/scratchpad/SchmidhuberMutant1.lean:1549:0: error: Not a definitional equality: the left-hand side
+  classifySchmidhuberClaim SchmidhuberClaim.ittiBaldiExplainsAttention
+is not definitionally equal to the right-hand side
+  SchmidhuberVerdict.outOfScope
+/tmp/claude-1000/-home-mischa-projects-PhysProof/fc455fe6-e528-4db0-b6e9-27a6ce421c10/scratchpad/SchmidhuberMutant1.lean:1557:74: error: Type mismatch
+  rfl
+has type
+  ?m.5 = ?m.5
+but is expected to have type
+  classifySchmidhuberClaim SchmidhuberClaim.ittiBaldiExplainsAttention = SchmidhuberVerdict.outOfScope
+/tmp/claude-1000/-home-mischa-projects-PhysProof/fc455fe6-e528-4db0-b6e9-27a6ce421c10/scratchpad/SchmidhuberMutant1.lean:1750:54: error: Tactic `decide` proved that the proposition
+  (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.scopeBoundary) allSchmidhuberClaims).length =
+    16
+is false
+/tmp/claude-1000/-home-mischa-projects-PhysProof/fc455fe6-e528-4db0-b6e9-27a6ce421c10/scratchpad/SchmidhuberMutant1.lean:1750:54: error: Tactic `decide` proved that the proposition
+  (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.outOfScope) allSchmidhuberClaims).length = 17
+is false
+classifySchmidhuberClaim : SchmidhuberClaim → SchmidhuberVerdict
+schmidhuber_claims_audit : (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.provenInHouse)
+        allSchmidhuberClaims).length =
+    4 ∧
+  (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.correctedInHouse)
+          allSchmidhuberClaims).length =
+      1 ∧
+    (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.definitionalReading)
+            allSchmidhuberClaims).length =
+        6 ∧
+      (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.scopeBoundary)
+              allSchmidhuberClaims).length =
+          16 ∧
+        (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.citedTheorem)
+                allSchmidhuberClaims).length =
+            1 ∧
+          (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.empiricallyAnchored)
+                  allSchmidhuberClaims).length =
+              0 ∧
+            (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.selfMeasured)
+                    allSchmidhuberClaims).length =
+                0 ∧
+              (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.permanentGap)
+                      allSchmidhuberClaims).length =
+                  1 ∧
+                (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.notFormalized)
+                        allSchmidhuberClaims).length =
+                    4 ∧
+                  (List.filter (fun c => classifySchmidhuberClaim c == SchmidhuberVerdict.outOfScope)
+                        allSchmidhuberClaims).length =
+                    17
+shortest_program_unfindable : (∀ (k : ℕ),
+    ¬∃ g,
+        Computable g ∧
+          ∀ (x : ℕ), x ∈ (Denumerable.ofNat Nat.Partrec.Code (g x)).eval 0 ∧ bitLen (g x) ≤ bitLen (Kc x) + k) ∧
+  ¬Computable Kc
+in_tree_K_not_computable_of_simulates : ∀ (U : UniversalInterpreter) (d : ℕ → List UInt8),
+  Function.Injective d →
+    ∀ (s : ℕ → ℕ),
+      Computable s →
+        (∀ (e x : ℕ), x ∈ (Denumerable.ofNat Nat.Partrec.Code e).eval 0 → U.eval (s e) = some (d x)) →
+          ¬Computable fun x => kolmogorovComplexity U (d x)
+predictors_are_codes : ∀ (p q : FinDist ?m.1),
+  (∀ (i : ?m.1), 0 < q.prob i) →
+    (∃ ℓ, kraftAdmissible ℓ ∧ crossEntropyB p q ≤ L p ℓ ∧ L p ℓ < crossEntropyB p q + 1) ∧
+      ∀ (ℓ : ?m.1 → ℕ), kraftAdmissible ℓ → Hb p ≤ L p ℓ
+reward_ledger : ∀ (C : ℕ → ℕ → ?m.1) (n : ℕ), totalProgress C n = ∑ t ∈ Finset.range n, marginalCost C t + C 0 0 - C n n
+resource_charged_cost_computable : (∀ (x : ℕ), IsLeast (Set.range fun t => fuelCost t x) (KT x)) ∧
+  (∃ K, Computable K ∧ ∀ (x : ℕ), IsLeast (Set.range fun t => fuelCost t x) (K x)) ∧
+    Computable KT ∧ ¬Computable Kc ∧ ∀ (x t : ℕ), bitLen (Kc x) ≤ fuelCost t x
+past_helps_future_boundary : ∀ (w : FinDist ?m.3) (K₁ : ?m.3 → FinDist ?m.1) (K₂ : ?m.3 → FinDist ?m.2),
+  (0 ≤ ∑ p, (predJoint w K₁ K₂).prob p * (-Real.log (evidence w K₂ p.2) - -Real.log (predAfter w K₁ K₂ p.1 p.2)) ∧
+      ∑ p, (predJoint w K₁ K₂).prob p * (-Real.log (evidence w K₂ p.2) - -Real.log (predAfter w K₁ K₂ p.1 p.2)) ≤
+        mutualInfo (mixJoint w K₁)) ∧
+    ∑ p,
+        (fairOrConstK 0).prob p.1 * (fairOrConstK 0).prob p.2 *
+          (-Real.log (evidence (uniformDist (Fin 3)) fairOrConstK p.2) -
+            -Real.log (predAfter (uniformDist (Fin 3)) fairOrConstK fairOrConstK p.1 p.2)) <
+      0
+sign_of_beauty : (∀ (c : ℝ) (bits : ℕ → ℝ) (t : ℕ),
+    bits (t + 1) < bits t → (0 < c * bits (t + 1) - c * bits t ↔ c < 0)) ∧
+  (∀ (c : ℝ), 0 < c → ∀ (bits : ℕ → ℝ), (∀ (t : ℕ), 0 ≤ c * bits (t + 1) - c * bits t) ↔ Monotone bits) ∧
+    ∀ (c : ℝ), 0 < c → ∀ (bits : ℕ → ℝ), (∀ (t : ℕ), 0 ≤ -(c * bits (t + 1)) - -(c * bits t)) ↔ Antitone bits
+dark_room_three_conventions : (∀ (t : ℕ),
+    0 < stepReward darkCode t ∧
+      (↑t + 1) / (↑t + 2) ^ 2 ≤ stepReward darkCode t ∧ stepReward darkCode t ≤ 1 / (↑t + 3)) ∧
+  (∀ (t : ℕ), 3 ≤ t → stepReward (fun s u => ↑⌈darkCode s u / Real.log 2⌉₊) t = 0) ∧
+    ∀ (t : ℕ), stepReward darkTwoPartCode t < 0
+known_joke_boundary : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1) (x : ?m.1) (h : 0 < evidence w K x),
+  (∀ (θ : ?m.2), (K θ).prob x = 0 ∨ (K θ).prob x = 1) →
+    evidence w K x < 1 →
+      (0 < infoGain w K x h ∧
+          infoGain w K x h = -Real.log (evidence w K x) ∧ infoGain (bayesUpdate w K x h) K x ⋯ = 0) ∧
+        ∃ (h' : 0 < evidence (uniformDist (Fin 2)) swingK 0),
+          0 < infoGain (bayesUpdate (uniformDist (Fin 2)) swingK 0 h') swingK 0 ⋯
+error_vs_improvement : (∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1) (x : ?m.1) (h : 0 < evidence w K x) (c : ℝ),
+    (∀ (θ : ?m.2), 0 < w.prob θ → (K θ).prob x = c) → infoGain w K x h = 0 ∧ predictionGain w K x h = 0) ∧
+  H (mixJoint skewCoin fun θ => dirac θ).fst < H (mixJoint skewCoin fun x => uniformDist (Fin 2)).fst ∧
+    mutualInfo (mixJoint skewCoin fun x => uniformDist (Fin 2)) = 0 ∧
+      mutualInfo (mixJoint skewCoin fun x => uniformDist (Fin 2)) < mutualInfo (mixJoint skewCoin fun θ => dirac θ)
+progress_measure_boundary : (∀ (q : ℕ → FinDist ?m.1) (x : ℕ → ?m.1) (t : ℕ),
+    stepReward (codeLen q x) t = ∑ a, ↑(symCount x (t + 1) a) * (infoContent (q t) a - infoContent (q (t + 1)) a)) ∧
+  (∃ q x x', stepReward (codeLen q x) 0 ≠ stepReward (codeLen q x') 0) ∧
+    ¬Computable Kc ∧ ∃ K, Computable K ∧ ∀ (x : ℕ), IsLeast (Set.range fun t => fuelCost t x) (K x)
+reward_vanishing_boundary : (∀ (C : ℕ → ℕ → ℝ), (∀ (s s' t : ℕ), C s t = C s' t) → ∀ (n : ℕ), totalProgress C n = 0) ∧
+  ∀ (B : ℝ),
+    ∃ n, B < totalProgress (codeLen (bayesLearner (uniformDist (Fin 2)) twoCoins altData alt_seqEvidence_pos) altData) n
+PhysProof.ItFromBit.ShortGapDetector.it_from_bit_tiny (spec : FiniteSpectrum) :
+  (∃ Δ, FiniteSpectrumHasGap spec Δ) ↔
+    bfRunOnInput ItFromBit.ShortGapDetector.tinyGapDetector (encodeUnary spec) 100 = some [1]
+PhysProof.ItFromBit.ShortGapDetector.tinyGapDetector_differs_off_image :
+  bfRunOnInput ItFromBit.ShortGapDetector.tinyGapDetector [2, 1] 100 = some [1] ∧
+    bfRunOnInput gapDetectorUnaryAST [2, 1] 1250 = some [0]
+PhysProof.InformationTheory.CuriosityRewards.totalGain_le_prior_entropy.{u_1, u_3} {X : Type u_1} {Θ : Type u_3}
+  [Fintype X] [Fintype Θ] (K : List X → Θ → FinDist X) (n : ℕ) (hist : List X) (w : FinDist Θ) :
+  0 ≤ totalGain K n hist w ∧ totalGain K n hist w = netGain K w n hist w ∧ totalGain K n hist w ≤ H w
+PhysProof.InformationTheory.CuriosityRewards.reward_ladder.{u_1, u_3} {X : Type u_1} {Θ : Type u_3} [Fintype X]
+  [Fintype Θ] (w : FinDist Θ) (K : Θ → FinDist X) (x : X) (h : 0 < evidence w K x) :
+  0 ≤ infoGain w K x h ∧
+    infoGain w K x h ≤ predictionGain w K x h ∧ predictionGain w K x h ≤ infoContent (mixJoint w K).fst x
+PhysProof.InformationTheory.CuriosityRewards.expected_surprisal_and_expected_infoGain_rank_oppositely :
+  ∃ KA KB,
+    H (mixJoint skewCoin KB).fst < H (mixJoint skewCoin KA).fst ∧
+      mutualInfo (mixJoint skewCoin KA) < mutualInfo (mixJoint skewCoin KB)
+/tmp/claude-1000/-home-mischa-projects-PhysProof/fc455fe6-e528-4db0-b6e9-27a6ce421c10/scratchpad/SchmidhuberMutant1.lean:1843:76: error: Tactic `decide` proved that the proposition
+  List.filter
+      (fun c =>
+        classifySchmidhuberClaim c == SchmidhuberVerdict.provenInHouse ||
+              classifySchmidhuberClaim c == SchmidhuberVerdict.correctedInHouse ||
+            classifySchmidhuberClaim c == SchmidhuberVerdict.definitionalReading ||
+          classifySchmidhuberClaim c == SchmidhuberVerdict.scopeBoundary)
+      allSchmidhuberClaims =
+    bridgedClaims
+is false
+'PhysProof.Metatheory.SchmidhuberCompiled.schmidhuber_claims_audit' depends on axioms: [sorryAx]
+'PhysProof.Metatheory.SchmidhuberCompiled.shortest_program_unfindable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.resource_charged_cost_computable' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.predictors_are_codes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.error_vs_improvement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.Metatheory.SchmidhuberCompiled.known_joke_boundary' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+/tmp/claude-1000/-home-mischa-projects-PhysProof/fc455fe6-e528-4db0-b6e9-27a6ce421c10/scratchpad/SchmidhuberMutant1.lean:1887:0: error: schmidhuber_claims_audit contains sorry
+/tmp/claude-1000/-home-mischa-projects-PhysProof/fc455fe6-e528-4db0-b6e9-27a6ce421c10/scratchpad/SchmidhuberMutant1.lean:1955:0: error: ittiBaldiExplainsAttention_verdict contains sorry
+/tmp/claude-1000/-home-mischa-projects-PhysProof/fc455fe6-e528-4db0-b6e9-27a6ce421c10/scratchpad/SchmidhuberMutant1.lean:1969:0: error: assert_pure_kernel failed: 'PhysProof.Metatheory.SchmidhuberCompiled.schmidhuber_claims_audit' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).
+/tmp/claude-1000/-home-mischa-projects-PhysProof/fc455fe6-e528-4db0-b6e9-27a6ce421c10/scratchpad/SchmidhuberMutant1.lean:2037:0: error: assert_pure_kernel failed: 'PhysProof.Metatheory.SchmidhuberCompiled.ittiBaldiExplainsAttention_verdict' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).

@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Steepness of the Learning Curve, Compiled — PhysProof</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>
+  window.MathJax = {
+    loader: { load: ["ui/lazy"] },
+    tex: { inlineMath: [["$","$"],["\\(","\\)"]], displayMath: [["$$","$$"],["\\[","\\]"]], tags: "none" }
+  };
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" integrity="sha384-AHAnt9ZhGeHIrydA1Kp1L7FN+2UosbF7RQg6C+9Is/a7kDpQ1684C2iH2VWil6r4" crossorigin="anonymous"></script>
+<style>
+  :root{
+    --paper:#FBF9F3; --ink:#1A1A1A; --ink-soft:#3A3A3A; --ink-dim:#6A6A6A;
+    --accent:#8B6914; --green:#1F6E43; --red:#B23A2B; --blue:#2A5A8B;
+    --rule:#D7D0BE; --quote-bg:#F4EFE3; --code-bg:#EFEAD8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);
+    font-family:'Crimson Pro',Georgia,serif;font-size:18px;line-height:1.55}
+  body{counter-reset:sec fig;max-width:760px;margin:0 auto;padding:52px 28px 120px}
+  h1,h2,h3,h4{font-family:'Crimson Pro',Georgia,serif;color:var(--ink)}
+  h1.title{font-size:44px;font-weight:600;letter-spacing:-0.01em;margin:0 0 4px}
+  h1.subtitle{font-size:22px;font-weight:400;font-style:italic;color:var(--ink-soft);margin:0 0 24px;line-height:1.3}
+  h2{font-size:26px;font-weight:600;margin:44px 0 14px;padding-top:8px;counter-increment:sec;counter-reset:defn prop thm}
+  h2::before{content:counter(sec) ". ";color:var(--ink-dim);font-weight:400;margin-right:4px}
+  h2.appx::before{content:""}
+  h3{font-size:19px;font-weight:500;font-style:italic;color:var(--ink-soft);margin:24px 0 10px}
+  .eyebrow{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px}
+  .byline{font-size:15px;color:var(--ink-soft);margin:4px 0 2px}
+  .affil{font-size:14px;font-style:italic;color:var(--ink-dim);margin:2px 0 4px}
+  .dateline{font-family:'Inter',sans-serif;font-size:12px;color:var(--ink-dim);letter-spacing:0.04em;margin-bottom:24px}
+  .disclaimer{background:none;border-left:2px solid var(--rule);padding:14px 20px;font-size:15px;line-height:1.5;color:var(--ink-soft);margin:12px 0 28px}
+  .abstract{background:var(--quote-bg);border-left:3px solid var(--accent);padding:20px 24px;font-size:16px;line-height:1.55;margin:28px 0 10px}
+  .abstract .hdr{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--ink-dim);margin-bottom:10px;display:block}
+  p{margin:0 0 14px;text-align:justify;hyphens:auto}
+  p.first{margin-top:0}
+  p.first::first-letter{font-size:3em;float:left;line-height:0.85;padding:4px 6px 0 0;font-weight:500;color:var(--accent)}
+  blockquote{margin:14px 20px;padding:10px 16px;border-left:3px solid var(--rule);background:var(--quote-bg);font-size:15px;color:var(--ink-soft);font-style:italic}
+  blockquote cite{display:block;font-style:normal;font-size:12px;color:var(--ink-dim);margin-top:6px;text-align:right;font-family:'Inter',sans-serif}
+  code{font-family:'JetBrains Mono',monospace;font-size:max(11px,0.88em);background:var(--code-bg);padding:1px 5px;border-radius:2px;color:var(--ink);overflow-wrap:anywhere;word-break:break-word}
+  pre{font-family:'JetBrains Mono',monospace;font-size:13px;background:var(--code-bg);border-left:2px solid var(--accent);padding:12px 16px;overflow-x:auto;margin:14px 0;line-height:1.45}
+  .thm,.defn,.prop{margin:18px 0;padding:14px 20px;border-left:3px solid var(--green);background:#f5f9f4;counter-increment:thm}
+  .defn{border-left-color:var(--accent);background:#f7f2e4;counter-increment:defn}
+  .prop{border-left-color:var(--ink-soft);background:#f4f0e4;counter-increment:prop}
+  .thm::before{content:"Theorem " counter(sec) "." counter(thm) ". ";font-weight:600;color:var(--green)}
+  .defn::before{content:"Definition " counter(sec) "." counter(defn) ". ";font-weight:600;color:var(--accent)}
+  .prop::before{content:"Proposition " counter(sec) "." counter(prop) ". ";font-weight:600;color:var(--ink-soft)}
+  .thm .name,.defn .name,.prop .name{font-style:italic;font-weight:500;color:var(--ink-soft)}
+  figure{margin:28px 0;padding:0;text-align:center;counter-increment:fig}
+  figure svg{max-width:100%;height:auto}
+  figcaption{font-size:13px;color:var(--ink-soft);margin-top:10px;font-style:italic;line-height:1.45;text-align:left;padding:0 12px}
+  figcaption::before{content:"Figure " counter(fig) ". ";font-weight:600;font-style:normal;color:var(--ink)}
+  img{max-width:100%;height:auto}
+  .toc{background:var(--quote-bg);padding:16px 24px;margin:24px 0 32px;font-size:14px;columns:2;column-gap:32px}
+  .toc ul{margin:0;padding:0;list-style:none}
+  .toc li{margin:3px 0;break-inside:avoid}
+  .toc li .n{color:var(--ink-dim);font-family:'Inter',sans-serif;font-size:11px;margin-right:4px;letter-spacing:0.05em}
+  .toc a{color:var(--ink);text-decoration:none}
+  .toc a:hover{color:var(--accent)}
+  hr.ornament{border:none;text-align:center;margin:36px 0}
+  hr.ornament::after{content:"·  ·  ·";color:var(--ink-dim);font-size:18px;letter-spacing:0.6em}
+  table{border-collapse:collapse;margin:16px 0;font-size:14px;width:100%}
+  th,td{padding:6px 10px;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}
+  th{font-family:'Inter',sans-serif;font-size:12px;letter-spacing:0.05em;text-transform:uppercase;color:var(--ink-dim);border-bottom:2px solid var(--ink)}
+  a{color:var(--accent);text-decoration:none;border-bottom:1px solid transparent}
+  a:hover{border-bottom-color:var(--accent)}
+  .small-caps{font-variant:small-caps;letter-spacing:0.04em}
+  .cite{font-variant:small-caps;font-size:0.9em;color:var(--ink-soft)}
+  .refs{font-size:14px;line-height:1.5}
+  .refs p{padding-left:2em;text-indent:-2em;margin-bottom:8px}
+  .taxonomy{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0;font-size:14px}
+  .taxonomy .col{background:var(--quote-bg);border-radius:4px;padding:12px 16px}
+  .taxonomy .col h4{margin:0 0 8px;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--ink-dim);font-weight:600}
+  .taxonomy .row{display:flex;gap:12px;padding:6px 0;border-bottom:1px dotted var(--rule);align-items:baseline}
+  .taxonomy .row:last-child{border-bottom:none}
+  .taxonomy .row .tag{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:0.1em;font-weight:600;color:var(--accent);min-width:48px;text-transform:uppercase}
+  .taxonomy .row .desc{color:var(--ink-soft);font-size:14px}
+  .taxonomy .row .count{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-dim);margin-left:auto}
+  .plain{background:#f2f5f8;border-left:3px solid var(--blue);padding:12px 18px;margin:18px 0;font-size:15px;line-height:1.5;color:var(--ink-soft)}
+  .plain .hdr{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:6px;font-weight:600}
+  .plain .conf{display:block;margin-top:8px;font-family:'Inter',sans-serif;font-size:11px;letter-spacing:0.06em;color:var(--ink-dim)}
+  .gap{background:#fbeceb;border-left:3px solid var(--red);padding:12px 18px;margin:18px 0;font-size:15px;line-height:1.5;color:var(--ink-soft)}
+  .gap .hdr{font-family:'Inter',sans-serif;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--red);display:block;margin-bottom:6px;font-weight:600}
+  .d-proven{color:var(--green)}
+  .d-model{color:var(--blue)}
+  .d-corr{color:var(--accent)}
+  .d-emp{color:var(--ink-soft)}
+  .d-gap{color:var(--red)}
+  .d-out{color:var(--ink-dim)}
+  .tier{display:inline-block;font-family:'Inter',sans-serif;font-size:10px;letter-spacing:0.12em;font-weight:600;font-style:normal;padding:1px 6px;border-radius:2px;margin-right:6px;border:1px solid currentColor}
+  .tier.kc{color:var(--green)}
+  .tier.il{color:var(--blue)}
+  table.register td:first-child{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-dim)}
+  table.register td{font-size:13px}
+@media(max-width:768px){table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}pre{max-width:100%!important}p{text-align:left}html,body{overflow-x:hidden;max-width:100%}a{overflow-wrap:anywhere}figure svg{max-width:100%;height:auto}.taxonomy{grid-template-columns:1fr}.taxonomy .row{flex-wrap:wrap}.taxonomy .row .tag{min-width:0;flex:0 0 100%}}
+</style>
+</head>
+<body>
+
+<div class="eyebrow">PhysProof · Paper · October 2026</div>
+<h1 class="title">The Steepness of the Learning Curve, Compiled</h1>
+<h1 class="subtitle">Jürgen Schmidhuber's 2009 theory of beauty, interestingness and curiosity, read sentence by sentence against a Lean library: one textbook family with content, a Bayesian layer, a ledger, one sign, and the thesis that no module states</h1>
+<div class="byline">Mischa &nbsp;·&nbsp; <span style="color:var(--ink-dim)">with co-authorship by</span> Claude Opus 5.5</div>
+<div class="affil">PhysProof: Physics, Computation, and Information — Formalised. An open-source Lean&nbsp;4 library.</div>
+<div class="dateline">Version 1.0 · 2026-10-05 · session 917 · the fifteenth companion paper · in reply to J. Schmidhuber, <em>Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes</em>, J. SICE 48(1):21–32 (2009) · Lean anchors: <code>Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean</code>, <code>Foundations/InformationTheory/</code> (five modules), <code>Foundations/ItFromBit/ShortGapDetector.lean</code>, <code>Foundations/Metatheory/SchmidhuberCompiled.lean</code> (register module, lands with this paper)</div>
+
+<div class="disclaimer"><strong>What this is.</strong> A twelve-page essay, read in full from the publisher's PDF, checked against its longer versions of 2009 and 2010, and compiled into a register of fifty claims with ten verdicts. Behind the register are seven new Lean modules (8,879 lines, 341 theorems, no <code>sorry</code>, no axiom). They were implemented from candidates that a prober, two skeptics and a critic had read, plus four candidates the critic added after the skeptics had reported; those four were reviewed adversarially only in the module reviews at landing. This is an unflattering report, and deliberately so. Most of what we proved is textbook mathematics or bookkeeping, and it is labelled as such. The one correction of the essay that survives is one the author had already made himself. The essay's third thesis, curiosity as an agent that chooses what to look at, is formalised nowhere. Every Lean name in this document exists in the tree or in Mathlib, except the names of the register module: they exist once that module lands with this paper, and they are marked "(register module)" where they appear. No human study enters as a <code>Measurement</code>: apart from one proceedings PDF whose printed figures do not meet this project's <code>Measurement</code> form, no study was read in its version of record (§11). The paper takes no position on beauty, art, music, humour or human curiosity. It claims nothing new. Sections of the essay are cited as S1–S6, as in the register (S3.3 is the essay's Section 3.3). The sign § refers to sections of this paper.</div>
+
+<div class="abstract"><span class="hdr">Abstract</span>
+Schmidhuber's 2009 essay argues three things. Data are beautiful to an observer according to how few bits its current compressor needs for them. They are interesting according to how fast that number falls. And curiosity is a reinforcement learner that chooses actions to maximise the expected future fall, which the essay calls "the steepness of the learning curve". The owner of this library asked which new proofs the essay yields. We stated sixteen candidate theorems against the tree and kernel-checked each. A mathematical skeptic, a fidelity skeptic and a completeness critic then attacked every one. No Lean statement in the sixteen candidates was found false. Three were graded sound, five sound but trivial and eight mixed. Seven modules landed, all sorry-free and pure-kernel.
+
+One family has content, and it concerns Mathlib's <code>Nat.Partrec.Code</code> numbering. The least program index there is not computable. No computable finder comes within any fixed number of bits of it. A fuel-bounded search approaches it from above with no computable stopping rule. Charging the bits of the fuel makes the minimum computable again. This is textbook mathematics, new to this tree and not new to Lean.
+
+The Bayesian layer is also textbook (Lindley 1956; Bellemare et al. 2016). The expectation of the essay's information-gain reward is a mutual information. The essay's "a better explanation of the past can only help to better predict the future" holds in the learner's own prior expectation and can fail under a fixed true hypothesis inside the prior's support (one kernel-checked counter-model). A retold deterministic joke pays exactly zero. The rest is bookkeeping and is labelled so.
+
+One correction survives. The 2009 wording makes beauty proportional to the bit count; the author's 2010 version makes it "the negative number of bits". Most headline readings deflated because they leaned on conventions that the candidates' designers had left implicit: real-valued or whole-bit code lengths, a charged or a free model, discounted or undiscounted reward. The resulting register of fifty claims, whose counts are checked by <code>decide</code>, reads:
+<ul>
+<li>4 proved, each for one stated model;</li>
+<li>1 corrected;</li>
+<li>6 true by definition;</li>
+<li>16 true inside one model only;</li>
+<li>1 cited theorem;</li>
+<li>1 admission;</li>
+<li>4 not formalised;</li>
+<li>17 not adjudicated;</li>
+<li>none anchored by a measurement, and none measured on this repository.</li>
+</ul>
+The essay's third thesis is formalised nowhere: every sentence we could formalise describes a passive observer.
+</div>
+
+<nav class="toc">
+<ul>
+<li><span class="n">1</span><a href="#sec1">An essay with three theses</a></li>
+<li><span class="n">2</span><a href="#sec2">Sixteen candidates, three readers each</a></li>
+<li><span class="n">3</span><a href="#sec3">Fifty claims, ten verdicts</a></li>
+<li><span class="n">4</span><a href="#sec4">No general way of finding the shortest program</a></li>
+<li><span class="n">5</span><a href="#sec5">The Bayesian layer is textbook</a></li>
+<li><span class="n">6</span><a href="#sec6">A ledger, labelled as one</a></li>
+<li><span class="n">7</span><a href="#sec7">A shorter gap detector, and why it says little</a></li>
+<li><span class="n">8</span><a href="#sec8">The one correction: the sign of beauty</a></li>
+<li><span class="n">9</span><a href="#sec9">Why the headlines deflated</a></li>
+<li><span class="n">10</span><a href="#sec10">The thesis that no module states</a></li>
+<li><span class="n">11</span><a href="#sec11">What the experiments say</a></li>
+<li><span class="n">12</span><a href="#sec12">Found on the way</a></li>
+<li><span class="n">13</span><a href="#sec13">What this paper does not claim</a></li>
+<li><span class="n">14</span><a href="#sec14">Conclusion</a></li>
+<li><span class="n">A</span><a href="#appA">Lean inventory</a></li>
+<li><span class="n">B</span><a href="#appB">Reproduction</a></li>
+<li><span class="n">·</span><a href="#refs">References</a></li>
+</ul>
+</nav>
+
+<h2 id="sec1">An essay with three theses</h2>
+
+<p class="first">In January 2009 the Journal of the Society of Instrument and Control Engineers (計測と制御) printed a twelve-page essay by Jürgen Schmidhuber. Its title lists eleven nouns, from beauty to jokes. The essay calls itself "a short variant" of his longer <em>Driven by Compression Progress</em> (arXiv:0812.4360), whose appendix carries the formal definitions. The idea fits in one sentence of its abstract. Data become "temporarily interesting by itself to some self-improving, but computationally limited, subjective observer once he learns to predict or compress the data in a better way, thus making it subjectively more 'beautiful.'"</p>
+
+<blockquote>This drive maximizes "interestingness," the first derivative of subjective beauty or compressibility, that is, the steepness of the learning curve.<cite>Schmidhuber 2009, Abstract</cite></blockquote>
+
+<p>Three theses carry the essay.</p>
+<ol>
+<li><strong>Beauty and interestingness.</strong> Beauty is tied to the number of bits the observer's current compressor needs for the data, and interestingness is its first derivative in time. This is eq. (1), $I(D \mid O, t) = \partial B(D \mid O, t)/\partial t$, in S3.3–S3.4.</li>
+<li><strong>The reward.</strong> The reward for an improvement of the compressor is "in proportion to the compression progress, that is, the number of saved bits" (S2, principle 3).</li>
+<li><strong>Curiosity.</strong> A reinforcement learner chooses actions so as to maximise expected future compression progress: "it will try to maximize the steepness of the compressor's learning curve" (S2, principle 4; S3.6).</li>
+</ol>
+<p>Around these theses the essay makes many further checkable sentences; the register lists fifty claims in all, the theses included. Some can be checked against mathematics, some against the literature the essay cites, and some against nothing at all. They concern the dark room and white noise, jokes, faces, music, the scientist's discovery, the first derivative of an integer, and whether reward vanishes once learning stops.</p>
+
+<p>The owner of this library sent the essay with two sentences: "how would you incorporate this paper into our project? what new proofs?" Then: "automate, don't ask for permission". This paper is the answer.</p>
+
+<p>The short version: there are few new proofs, and none of them is new mathematics. One family of theorems with content (§4) answers the essay's opening obstacle for one concrete machine. A Bayesian layer (§5) is textbook and serves as infrastructure. A ledger (§6) is bookkeeping and says so. One self-applied result (§7) shortens the project's own gap detector by letting the encoding do the work. One correction (§8) the author had already made. The most interesting outcome is the shape of the failure. The exciting readings did not fail by being false; no Lean statement in the sixteen candidates was found false. They failed because each became exciting only under a convention that the candidates' designers had left implicit (§9). And the thesis that names the essay, curiosity as an agent maximising the steepness of its own learning curve, is the one that no module states (§10).</p>
+
+<div class="plain"><span class="hdr">In plain terms</span>Think of a puzzle you have nearly solved. A blank wall is boring because there is nothing left to find. A screen of static is boring too, because there is nothing that can be found. The essay says that what we enjoy is the moment the pieces start to click: the speed at which our private shorthand for the world gets shorter. It then adds that a curious mind steers itself toward the places where the clicking will be fastest. We could turn many of the first claims into checked mathematics. The last one, the steering, we could not.<span class="conf">Analogy confidence 78/100. It leaks in two places: "shorthand" hides the difference between real-valued and whole-bit code lengths that decided several of our results, and "clicking" suggests a felt experience the essay's formal content does not need.</span></div>
+
+<h2 id="sec2">Sixteen candidates, three readers each</h2>
+
+<p class="first">The essay was read against the tree in a scoping pass. Every file it produced is under <code>META/schmidhuber-scope-2026-10-04/</code>. The pass ran in eight stages:</p>
+<ol>
+<li><strong>Maps.</strong> Ten readers each mapped one subsystem of the library against the essay: algorithmic information, Shannon theory, thermodynamics, awareness, cognition, the validation layer and others.</li>
+<li><strong>Literature.</strong> Four literature passes covered the formal framework of the long versions, the empirical tests since 2009, prior art, and the citation records. Every source in them is marked FETCHED (opened and read) or UNFETCHED (memory or a search snippet only).</li>
+<li><strong>Candidates.</strong> Five designers proposed fifty candidate theorems, each designer blind to the others. A merger reduced the fifty to a ranked list of sixteen (c01–c16).</li>
+<li><strong>Proof.</strong> A prober stated each of the sixteen against the tree and kernel-checked it with lock-free <code>lake env lean</code> probes.</li>
+<li><strong>Two skeptics.</strong> A mathematical skeptic attacked each statement for vacuity, hidden hypotheses, a strengthening mutant or a counter-model. A fidelity-and-novelty skeptic attacked each reading against the essay's own words and the literature.</li>
+<li><strong>Critic.</strong> A completeness critic read all forty-eight reports (nineteen of them as the workflow's structured returns rather than as the files on disk) and recompiled sixteen skeptic files. It added four compiled candidates of its own and sketched a fifth; no skeptic read these four, which were reviewed adversarially only at landing (item 7). It also listed twelve groups of sentences that nothing covered, and proposed corrections to the verdicts of the draft claim register.</li>
+<li><strong>Landing.</strong> The seven modules implemented from the surviving probes were reviewed adversarially again: the four of the first layer twice, the three of the second layer once. The static integrity gates were dry-run on the merged tree for the four first-layer modules; the second-layer modules went through the per-file gates during their reviews.</li>
+<li><strong>Register.</strong> The claim register was written last, and reviewed once more.</li>
+</ol>
+
+<figure>
+<svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline from the essay through maps, literature, five designer slates and a merger to sixteen candidates; each of the sixteen candidates passes a prober, two skeptics and a critic, which adds four candidates of its own, before seven modules land and a fifty-claim register is written; below, sixteen squares show three sound, five sound but trivial and eight mixed verdicts">
+<!-- LAYOUT viewport=desktop canvas=760x340
+  header y=28 (tier label right); row 1 boxes y=46..102 at x=20,205,390,575 (w 160/165); row 2 boxes y=150..206 at x=20,168,316,464,612 (w 128);
+  tally squares y=246..266 from x=30 pitch 26; labels y=284; footer y=322. All text inside 16<x<744.
+-->
+  <rect width="760" height="340" fill="#F4EFE3"/>
+  <text x="30" y="28" font-size="10" font-weight="600" letter-spacing="1.2" fill="#6A6A6A" font-family="Inter,sans-serif">FROM ESSAY TO REGISTER</text>
+  <text x="730" y="28" text-anchor="end" font-size="10" font-weight="600" letter-spacing="1.2" fill="#2A5A8B" font-family="Inter,sans-serif">ILLUSTRATION</text>
+  <defs>
+    <marker id="lc-ar" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L7,4 L0,8" fill="none" stroke="#3A3A3A" stroke-width="1.3"/></marker>
+  </defs>
+  <g font-family="Georgia,serif" text-anchor="middle">
+    <rect x="20" y="46" width="160" height="56" rx="5" fill="#FBF9F3" stroke="#8B6914" stroke-width="1.4"/>
+    <text x="100" y="70" font-size="12.5" fill="#1A1A1A">the essay</text>
+    <text x="100" y="88" font-size="10.5" fill="#6A6A6A">J. SICE 48(1):21–32</text>
+    <rect x="205" y="46" width="160" height="56" rx="5" fill="#FBF9F3" stroke="#6A6A6A" stroke-width="1.2"/>
+    <text x="285" y="70" font-size="12" fill="#1A1A1A">10 subsystem maps</text>
+    <text x="285" y="88" font-size="10.5" fill="#6A6A6A">4 literature passes</text>
+    <rect x="390" y="46" width="160" height="56" rx="5" fill="#FBF9F3" stroke="#6A6A6A" stroke-width="1.2"/>
+    <text x="470" y="70" font-size="12" fill="#1A1A1A">5 blind designers</text>
+    <text x="470" y="88" font-size="10.5" fill="#6A6A6A">50 slate candidates</text>
+    <rect x="575" y="46" width="165" height="56" rx="5" fill="#FBF9F3" stroke="#6A6A6A" stroke-width="1.2"/>
+    <text x="657" y="70" font-size="12" fill="#1A1A1A">merger</text>
+    <text x="657" y="88" font-size="10.5" fill="#6A6A6A">16 ranked candidates</text>
+  </g>
+  <g stroke="#3A3A3A" stroke-width="1.3" fill="none" marker-end="url(#lc-ar)">
+    <line x1="182" y1="74" x2="201" y2="74"/><line x1="367" y1="74" x2="386" y2="74"/><line x1="552" y1="74" x2="571" y2="74"/>
+    <path d="M657,104 C657,132 84,122 84,146"/>
+    <line x1="150" y1="178" x2="164" y2="178"/><line x1="298" y1="178" x2="312" y2="178"/><line x1="446" y1="178" x2="460" y2="178"/><line x1="594" y1="178" x2="608" y2="178"/>
+  </g>
+  <g font-family="Georgia,serif" text-anchor="middle">
+    <rect x="20" y="150" width="128" height="56" rx="5" fill="#f0f6f1" stroke="#1F6E43" stroke-width="1.4"/>
+    <text x="84" y="172" font-size="12" fill="#1F6E43">prober</text>
+    <text x="84" y="190" font-size="10" fill="#3A3A3A">kernel-checks each</text>
+    <rect x="168" y="150" width="128" height="56" rx="5" fill="#fbeceb" stroke="#B23A2B" stroke-width="1.4"/>
+    <text x="232" y="172" font-size="12" fill="#B23A2B">two skeptics</text>
+    <text x="232" y="190" font-size="10" fill="#3A3A3A">mathematics · fidelity</text>
+    <rect x="316" y="150" width="128" height="56" rx="5" fill="#fbeceb" stroke="#B23A2B" stroke-width="1.4"/>
+    <text x="380" y="172" font-size="12" fill="#B23A2B">critic</text>
+    <text x="380" y="190" font-size="10" fill="#3A3A3A">proposes corrections</text>
+    <rect x="464" y="150" width="128" height="56" rx="5" fill="#f0f6f1" stroke="#1F6E43" stroke-width="1.4"/>
+    <text x="528" y="172" font-size="12" fill="#1F6E43">7 modules land</text>
+    <text x="528" y="190" font-size="10" fill="#3A3A3A">1–2 more reviews</text>
+    <rect x="612" y="150" width="128" height="56" rx="5" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.4"/>
+    <text x="676" y="172" font-size="12" fill="#2A5A8B">the register</text>
+    <text x="676" y="190" font-size="10" fill="#3A3A3A">50 claims, 10 verdicts</text>
+  </g>
+  <text x="30" y="236" font-size="11" fill="#3A3A3A" font-family="Georgia,serif" font-style="italic">the skeptics' verdicts on the sixteen candidates</text>
+  <g>
+    <rect x="30" y="246" width="20" height="20" fill="#f0f6f1" stroke="#1F6E43" stroke-width="1.6"/><rect x="56" y="246" width="20" height="20" fill="#f0f6f1" stroke="#1F6E43" stroke-width="1.6"/><rect x="82" y="246" width="20" height="20" fill="#f0f6f1" stroke="#1F6E43" stroke-width="1.6"/>
+    <rect x="124" y="246" width="20" height="20" fill="#f7f2e4" stroke="#8B6914" stroke-width="1.4"/><rect x="150" y="246" width="20" height="20" fill="#f7f2e4" stroke="#8B6914" stroke-width="1.4"/><rect x="176" y="246" width="20" height="20" fill="#f7f2e4" stroke="#8B6914" stroke-width="1.4"/><rect x="202" y="246" width="20" height="20" fill="#f7f2e4" stroke="#8B6914" stroke-width="1.4"/><rect x="228" y="246" width="20" height="20" fill="#f7f2e4" stroke="#8B6914" stroke-width="1.4"/>
+    <rect x="270" y="246" width="20" height="20" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.4"/><rect x="296" y="246" width="20" height="20" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.4"/><rect x="322" y="246" width="20" height="20" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.4"/><rect x="348" y="246" width="20" height="20" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.4"/><rect x="374" y="246" width="20" height="20" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.4"/><rect x="400" y="246" width="20" height="20" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.4"/><rect x="426" y="246" width="20" height="20" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.4"/><rect x="452" y="246" width="20" height="20" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.4"/>
+  </g>
+  <g font-family="Georgia,serif" font-size="10.5">
+    <text x="30" y="284" fill="#1F6E43">3 sound</text>
+    <text x="124" y="284" fill="#8B6914">5 sound but trivial</text>
+    <text x="270" y="284" fill="#2A5A8B">8 mixed</text>
+    <text x="500" y="254" fill="#3A3A3A">0 Lean statements found false</text>
+    <text x="500" y="270" fill="#3A3A3A">4 headline readings refuted</text>
+    <text x="500" y="286" fill="#3A3A3A">as worded (c05, c11, c13, c16)</text>
+  </g>
+  <line x1="30" y1="304" x2="730" y2="304" stroke="#D7D0BE"/>
+  <text x="380" y="324" text-anchor="middle" font-size="10.5" fill="#6A6A6A" font-family="Georgia,serif" font-style="italic">every arrow is a set of files under META/schmidhuber-scope-2026-10-04/; the scoping pass edited no tracked file</text>
+</svg>
+<figcaption><span class="tier il">ILLUSTRATION</span><strong>The method.</strong> The upper row is the scoping and the lower row the adversarial reading and the landing. The squares are the skeptics' grades of the sixteen candidates, as tallied by the completeness critic. "Refuted" refers to a headline reading of a candidate, not to a Lean statement: every Lean statement on the list kernel-checks.</figcaption>
+</figure>
+
+<p>The outcome of the skeptics is the first finding: <strong>no Lean statement in the sixteen candidates was found false; three candidates were graded sound, five sound but trivial, eight mixed.</strong> "Mixed" means that the statement holds while the reading attached to it does not. For four candidates the headline reading was refuted as worded: c05 (a lifetime budget for the Bayes learner), c11 (the dark room), c13 (the self-symbol of S3.2) and c16 (a self-measurement of the project's own counters). The draft register, written before the skeptics reported, expected ten proved-in-house rows and nine corrections of the essay. The critic proposed reducing these to three proofs and one correction, and labelled those integers a proposal rather than a finding. Re-anchored on what actually landed, the final register has four and one.</p>
+
+<p>We report that ratio as a result rather than an embarrassment. The procedure gave each sentence the most charitable formal reading under which it could be proved. When that is done, what comes out is mostly a textbook theorem or an identity of bookkeeping. Several of the readings that would have been news turned out to depend on a choice that the candidates' designers had left implicit, and for two of the three choices (model charging and discounting) the essay's own sources had already settled it. Section 9 gives the examples.</p>
+
+<div class="plain"><span class="hdr">In plain terms</span>Sixteen proposed results went through a fixed process. A clerk checked that each was correctly worked. Then two hostile referees read it, one asking whether the mathematics is as strong as it looks, the other whether it says what the essay says. Then an editor asked what everyone had missed. Every result was correctly worked. Most were either things a textbook already says, or interesting only because of a setting the proposers had left unstated.<span class="conf">Analogy confidence 85/100. It leaks in that the "clerk" is a proof kernel, which is far more reliable than any human clerk, while the referees were language models whose reports were themselves checked only in part (the critic recompiled sixteen of their files).</span></div>
+
+<h2 id="sec3">Fifty claims, ten verdicts</h2>
+
+<p class="first">The register follows the idiom of this series, as in <em>The Extractable Fraction, Compiled</em> and <em>The Polynomial Haystack, Compiled</em>. The module is <code>PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean</code>, which lands with this paper, and it contains:</p>
+<ul>
+<li>an inductive type of fifty claims in the order of the essay;</li>
+<li>an inductive type of ten verdicts and a total classifier;</li>
+<li>fifty <code>rfl</code> exhibits, each quoting the essay by section;</li>
+<li>twenty-seven bridge theorems, each restating with an explicit type a theorem that has already landed, so that the build checks every anchor exists and has the shape the row relies on (two of them, <code>error_vs_improvement</code> and <code>surprise_vs_information</code>, both register module, write out the witness of a landed existential and re-prove it from landed lemmas);</li>
+<li>an audit theorem, <code>schmidhuber_claims_audit</code> (register module), that checks the ten counts by kernel <code>decide</code> and depends on no axioms;</li>
+<li>a lockstep check that every claim graded by a theorem appears in the hand-kept list of bridged claims.</li>
+</ul>
+<p>One rule produced the verdicts. A row may be proved, corrected or definitional only if a theorem that is in the tree today carries it. Rows whose only support was a scoping probe that did not land were re-graded, and each such row says so. Two verdicts are new to the series: <em>definitionalReading</em> and <em>notFormalized</em>.</p>
+
+<div class="taxonomy">
+<div class="col"><h4>Verdicts</h4>
+<div class="row"><span class="tag d-proven">proven</span><span class="desc">a landed theorem establishes the claim for one stated model</span><span class="count">4</span></div>
+<div class="row"><span class="tag d-corr">corrected</span><span class="desc">the printed claim is wrong; a landed theorem pins the correction</span><span class="count">1</span></div>
+<div class="row"><span class="tag d-emp">definitional</span><span class="desc">true by the definitions the formal reading adopts; bookkeeping, not evidence</span><span class="count">6</span></div>
+<div class="row"><span class="tag d-model">scope</span><span class="desc">holds inside one stated model, fails or is unproved outside it</span><span class="count">16</span></div>
+<div class="row"><span class="tag d-out">cited</span><span class="desc">a theorem of the cited literature, not re-proved</span><span class="count">1</span></div>
+</div>
+<div class="col"><h4>&nbsp;</h4>
+<div class="row"><span class="tag d-emp">measured</span><span class="desc">anchored by a Measurement: empty, no study read met the Measurement rule (§11)</span><span class="count">0</span></div>
+<div class="row"><span class="tag d-model">self</span><span class="desc">measured on this repository: empty, the self-measurement did not land</span><span class="count">0</span></div>
+<div class="row"><span class="tag d-gap">gap</span><span class="desc">an admission, by pointer to an existing permanent sorry</span><span class="count">1</span></div>
+<div class="row"><span class="tag d-gap">not formalised</span><span class="desc">a mathematical claim no landed module states, proved or unproved</span><span class="count">4</span></div>
+<div class="row"><span class="tag d-out">out of scope</span><span class="desc">empirical, interpretive, historical or bibliographic; not adjudicated</span><span class="count">17</span></div>
+</div>
+</div>
+
+<p>The table lists every row. The section column follows the essay (S1 is its introduction, S2.1 its subsection "Relation to external reward", and so on). The anchor column names the landed theorems a row rests on. These are not the register's bridge names: every name in the column exists in the tree today.</p>
+
+<table class="register">
+<thead><tr><th>#</th><th>Claim (paraphrase)</th><th>§</th><th>Verdict</th><th>Anchor in the tree</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>the history of the universe may be computable</td><td>S1</td><td class="d-out">out of scope</td><td>none</td></tr>
+<tr><td>2</td><td>there is no general way of finding the shortest program</td><td>S1</td><td class="d-proven">proven, one numbering</td><td><code>no_computable_finder_up_to_additive_bits</code>, <code>Kc_not_computable</code>, <code>K_not_computable_of_simulates</code></td></tr>
+<tr><td>3</td><td>physicists search for programs that compress better</td><td>S1</td><td class="d-out">out of scope</td><td>illustration only: <code>it_from_bit_tiny</code>, <code>tinyGapDetector_differs_off_image</code></td></tr>
+<tr><td>4</td><td>Newton's law compresses falling apples</td><td>S1, S3.7</td><td class="d-out">out of scope</td><td>none</td></tr>
+<tr><td>5</td><td>general relativity yields further compression progress</td><td>S1</td><td class="d-out">out of scope</td><td>none; the in-tree Mercury datum is a computed term (§12)</td></tr>
+<tr><td>6</td><td>a lifelong stream of about $10^5$ bits/s fits in a brain</td><td>S2</td><td class="d-out">out of scope</td><td>arithmetic example only</td></tr>
+<tr><td>7</td><td>store the entire raw history</td><td>S2</td><td class="d-out">out of scope</td><td>none</td></tr>
+<tr><td>8</td><td>predictors and compressors are closely related</td><td>S2, S4</td><td class="d-proven">proven, one symbol</td><td><code>crossEntropy_coding_theorem</code>, <code>entropy_le_expected_length</code></td></tr>
+<tr><td>9</td><td>the reward is proportional to the number of saved bits</td><td>S2</td><td class="d-emp">definitional</td><td><code>totalProgress_eq_marginalCost_add_endpoints</code></td></tr>
+<tr><td>10</td><td>old and new compressor on the grown history</td><td>S2</td><td class="d-model">scope boundary</td><td><code>total_reward_eq</code>; the outside is prose</td></tr>
+<tr><td>11</td><td>the reward signal is stored inside its own history</td><td>S2</td><td class="d-gap">not formalised</td><td>none</td></tr>
+<tr><td>12</td><td>a controller maximises expected future progress (the third thesis)</td><td>S2, S3.6, S6</td><td class="d-gap">not formalised</td><td>none: no module has actions or policies</td></tr>
+<tr><td>13</td><td>maximise the steepness of the learning curve</td><td>S2</td><td class="d-model">scope boundary</td><td><code>procrastination_gap</code>, <code>discount_reverses_for_every_gamma</code></td></tr>
+<tr><td>14</td><td>universal methods are optimal up to constant slowdowns</td><td>S2.1</td><td class="d-out">cited</td><td>cited, not consulted at source; <code>solomonoff_dominance</code> is not used as support</td></tr>
+<tr><td>15</td><td>a computationally limited observer: charge the computation</td><td>Abstract, S2.1, long eq. (4)</td><td class="d-proven">proven, fuel and one numbering</td><td><code>KT_isLeast</code>, <code>min_fuelCost_computable</code>, <code>fuel_aware_computable_limit_not</code></td></tr>
+<tr><td>16</td><td>a better explanation of the past can only help predict the future</td><td>S2.1</td><td class="d-model">scope boundary</td><td><code>expected_logLoss_saving_bounds</code>, <code>saving_negative_under_truth</code></td></tr>
+<tr><td>17</td><td>curiosity may "kill the cat"</td><td>S2.1</td><td class="d-gap">gap, by pointer</td><td><code>is_implies_ought_gap</code> (no new sorry)</td></tr>
+<tr><td>18</td><td>symbols are by-products of compression</td><td>S3.1</td><td class="d-model">scope boundary</td><td><code>crossEntropy_coding_theorem</code>, <code>appraisal_antitone</code>; the outside is prose, pointer <code>language_as_compression_tool_uncompared</code></td></tr>
+<tr><td>19</td><td>an agent profits from a symbol for itself</td><td>S3.2</td><td class="d-gap">not formalised</td><td>none</td></tr>
+<tr><td>20</td><td>such an agent could be called conscious</td><td>S3.2</td><td class="d-out">out of scope</td><td>pointers <code>consciousness_underdetermined</code>, <code>isAwareRich_underdetermines</code></td></tr>
+<tr><td>21</td><td>beauty is proportional to the number of bits</td><td>S3.3</td><td class="d-corr">corrected</td><td><code>interestingness_pos_iff_neg_constant</code>, <code>printed_sign_interest_nonneg_iff</code>, <code>repaired_sign_interest_nonneg_iff</code></td></tr>
+<tr><td>22</td><td>a face close to the prototype looks more beautiful</td><td>S3.3</td><td class="d-out">out of scope</td><td>remark: <code>crossEntropy_isLeast</code></td></tr>
+<tr><td>23</td><td>the most beautiful of comparable data is the shortest</td><td>S3.3</td><td class="d-emp">definitional</td><td><code>repaired_sign_interest_nonneg_iff</code>; "comparable": pointer <code>vagueness_ontological_gap</code></td></tr>
+<tr><td>24</td><td>interestingness is the first derivative of beauty, eq. (1)</td><td>S3.4</td><td class="d-emp">definitional</td><td><code>hasDerivAt_const_mul_intCast_eq_zero</code>; the forward difference by <code>rfl</code></td></tr>
+<tr><td>25</td><td>beautiful data need not be interesting</td><td>S3.4</td><td class="d-emp">definitional</td><td><code>constant_predictor_earns_zero</code></td></tr>
+<tr><td>26</td><td>interesting as long as the process is not over</td><td>S3.4</td><td class="d-model">scope boundary</td><td><code>nat_code_eventually_constant</code>, <code>plateau_before_progress</code>, <code>late_interest</code></td></tr>
+<tr><td>27</td><td>the dark room is boring</td><td>S3.5</td><td class="d-model">scope boundary</td><td><code>dark_real_reward_pos</code>, <code>dark_integer_bits_zero</code>, <code>dark_two_part_net_neg</code>, <code>mutualInfo_mixJoint_of_one_live</code></td></tr>
+<tr><td>28</td><td>white noise is boring</td><td>S3.5</td><td class="d-model">scope boundary</td><td><code>mutualInfo_mixJoint_const</code>, <code>boring_for_every_observer_iff</code>, <code>reveal_surprise_minus_model_cost</code></td></tr>
+<tr><td>29</td><td>reject the traditional notion of surprise</td><td>S3.5</td><td class="d-model">scope boundary</td><td><code>infoContent_eq_infoGain_add_posterior_infoContent</code>, <code>expected_bayesSurprise_eq_mutualInfo</code>, <code>expected_surprisal_and_expected_infoGain_rank_oppositely</code></td></tr>
+<tr><td>30</td><td>bored by what will apparently remain incompressible</td><td>S3.6</td><td class="d-model">scope boundary</td><td><code>no_computable_boredom_time_any_observer</code>, <code>permanent_not_re</code>, <code>permanent_decidable_per_datum</code></td></tr>
+<tr><td>31</td><td>a large breakthrough deserves the name discovery</td><td>S3.7</td><td class="d-out">out of scope</td><td>a naming convention</td></tr>
+<tr><td>32</td><td>a theory of good art takes the observer as a parameter</td><td>S3.8</td><td class="d-model">scope boundary</td><td><code>boring_for_every_observer_iff</code>; the outside is prose, pointer <code>is_implies_ought_gap</code></td></tr>
+<tr><td>33</td><td>pleasing music is neither too familiar nor too weird</td><td>S3.9</td><td class="d-out">out of scope</td><td>none</td></tr>
+<tr><td>34</td><td>the frequency ratios of the twelve-tone scale</td><td>S3.9</td><td class="d-out">out of scope</td><td>none</td></tr>
+<tr><td>35</td><td>a whole can be shorter than its parts</td><td>S3.12, S3.13</td><td class="d-model">scope boundary</td><td><code>mutualInfo_nonneg</code>; the outside is prose</td></tr>
+<tr><td>36</td><td>a known joke is not funny any more</td><td>S3.13</td><td class="d-model">scope boundary</td><td><code>known_joke_not_funny</code>, <code>retold_noisy_still_informative</code>, <code>nat_code_eventually_constant</code>, <code>laplace_joke_whole_bit_reward_zero</code>, <code>alt_total_reward_unbounded</code></td></tr>
+<tr><td>37</td><td>unsupervised learning is compression</td><td>S3.14</td><td class="d-model">scope boundary</td><td><code>H_mixJoint</code>, <code>mutualInfo_nonneg</code>, <code>crossEntropy_coding_theorem</code>; the outside is prose</td></tr>
+<tr><td>38</td><td>reward the improvements of the predictor, not its errors</td><td>S4.1–S4.2</td><td class="d-proven">proven, one-shot Bayes model</td><td><code>infoGain_predictionGain_zero_of_const_on_support</code>, <code>expected_surprisal_and_expected_infoGain_rank_oppositely</code></td></tr>
+<tr><td>39</td><td>noise left the predictor's parameters largely unchanged</td><td>S4.2</td><td class="d-gap">not formalised</td><td>neighbours only: <code>totalGain_le_prior_entropy</code>, <code>bayes_total_reward_le_prior_surprisal_of_empirical_eq</code></td></tr>
+<tr><td>40</td><td>the reward is the divergence between prior and posterior</td><td>S4.3</td><td class="d-emp">definitional</td><td><code>expected_bayesSurprise_eq_mutualInfo</code>, <code>expected_infoGain_eq_mutualInfo</code></td></tr>
+<tr><td>41</td><td>Itti and Baldi explain patterns of visual attention</td><td>S4.3</td><td class="d-out">out of scope</td><td>none</td></tr>
+<tr><td>42</td><td>two citation records of S4.3</td><td>S4.3</td><td class="d-out">out of scope</td><td>bibliographic (§11)</td></tr>
+<tr><td>43</td><td>algorithmic zero-sum games</td><td>S4.4</td><td class="d-out">out of scope</td><td>none</td></tr>
+<tr><td>44</td><td>intrinsic reward speeds up external reward</td><td>S4.5</td><td class="d-out">out of scope</td><td>none</td></tr>
+<tr><td>45</td><td>example progress measures: divergence, saved bits</td><td>S5</td><td class="d-model">scope boundary</td><td><code>stepReward_genuine_ml</code>, <code>laplace_reward_ne_history_times_kl_new_old</code></td></tr>
+<tr><td>46</td><td>the figures need very few bits</td><td>S5</td><td class="d-out">out of scope</td><td>none</td></tr>
+<tr><td>47</td><td>a computable measure of the compressor's progress</td><td>S6</td><td class="d-model">scope boundary</td><td><code>stepReward_eq_sum_counts</code>, <code>stepReward_counts_matter</code>, <code>Kc_not_computable</code>, <code>min_fuelCost_computable</code></td></tr>
+<tr><td>48</td><td>reward is strongest where prediction improves fastest</td><td>S6</td><td class="d-emp">definitional</td><td><code>per_symbol_gain_and_history_saving_disagree</code></td></tr>
+<tr><td>49</td><td>reward vanishes once predictions stop improving</td><td>S6</td><td class="d-model">scope boundary</td><td><code>constant_predictor_earns_zero</code>, <code>alt_total_reward_unbounded</code>, <code>bayes_total_reward_le_prior_surprisal_of_empirical_eq</code></td></tr>
+<tr><td>50</td><td>interpretive and historical remarks (Piaget, Schönberg, artists, juggling, priority, neuroscience)</td><td>various</td><td class="d-out">out of scope</td><td>none</td></tr>
+</tbody>
+</table>
+
+<figure>
+<svg viewBox="0 0 760 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Fifty claims sorted into ten verdicts: four proven, one corrected, six definitional, sixteen scope boundaries, one cited, none measured, none self-measured, one gap, four not formalised, seventeen out of scope">
+<!-- LAYOUT viewport=desktop canvas=760x400
+  header y=28; rows from y=66 pitch 30; label x=30; squares from x=220 pitch 21 size 16 (17 max, ends x=572); count x=604 (end-anchored); note x=616..748, 10px; footer y=388.
+-->
+  <rect width="760" height="400" fill="#FBF9F3"/>
+  <text x="30" y="28" font-size="10" font-weight="600" letter-spacing="1.2" fill="#6A6A6A" font-family="Inter,sans-serif">FIFTY CLAIMS, TEN VERDICTS</text>
+  <text x="730" y="28" text-anchor="end" font-size="10" font-weight="600" letter-spacing="1.2" fill="#1F6E43" font-family="Inter,sans-serif">KERNEL-CHECKED COUNTS</text>
+  <g font-family="JetBrains Mono,monospace" font-size="11.5">
+    <text x="30" y="66" fill="#1F6E43">provenInHouse</text>
+    <text x="30" y="96" fill="#8B6914">correctedInHouse</text>
+    <text x="30" y="126" fill="#3A3A3A">definitionalReading</text>
+    <text x="30" y="156" fill="#2A5A8B">scopeBoundary</text>
+    <text x="30" y="186" fill="#6A6A6A">citedTheorem</text>
+    <text x="30" y="216" fill="#3A3A3A">empiricallyAnchored</text>
+    <text x="30" y="246" fill="#3A3A3A">selfMeasured</text>
+    <text x="30" y="276" fill="#B23A2B">permanentGap</text>
+    <text x="30" y="306" fill="#B23A2B">notFormalized</text>
+    <text x="30" y="336" fill="#6A6A6A">outOfScope</text>
+  </g>
+  <g>
+    <rect x="220" y="53" width="16" height="16" fill="#f0f6f1" stroke="#1F6E43" stroke-width="1.6"/><rect x="241" y="53" width="16" height="16" fill="#f0f6f1" stroke="#1F6E43" stroke-width="1.6"/><rect x="262" y="53" width="16" height="16" fill="#f0f6f1" stroke="#1F6E43" stroke-width="1.6"/><rect x="283" y="53" width="16" height="16" fill="#f0f6f1" stroke="#1F6E43" stroke-width="1.6"/>
+    <rect x="220" y="83" width="16" height="16" fill="#f7f2e4" stroke="#8B6914" stroke-width="1.5"/>
+    <rect x="220" y="113" width="16" height="16" fill="#f4f0e4" stroke="#3A3A3A" stroke-width="1.2"/><rect x="241" y="113" width="16" height="16" fill="#f4f0e4" stroke="#3A3A3A" stroke-width="1.2"/><rect x="262" y="113" width="16" height="16" fill="#f4f0e4" stroke="#3A3A3A" stroke-width="1.2"/><rect x="283" y="113" width="16" height="16" fill="#f4f0e4" stroke="#3A3A3A" stroke-width="1.2"/><rect x="304" y="113" width="16" height="16" fill="#f4f0e4" stroke="#3A3A3A" stroke-width="1.2"/><rect x="325" y="113" width="16" height="16" fill="#f4f0e4" stroke="#3A3A3A" stroke-width="1.2"/>
+    <rect x="220" y="143" width="16" height="16" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.3"/><rect x="241" y="143" width="16" height="16" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.3"/><rect x="262" y="143" width="16" height="16" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.3"/><rect x="283" y="143" width="16" height="16" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.3"/><rect x="304" y="143" width="16" height="16" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.3"/><rect x="325" y="143" width="16" height="16" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.3"/><rect x="346" y="143" width="16" height="16" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.3"/><rect x="367" y="143" width="16" height="16" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.3"/><rect x="388" y="143" width="16" height="16" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.3"/><rect x="409" y="143" width="16" height="16" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.3"/><rect x="430" y="143" width="16" height="16" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.3"/>
+    <rect x="451" y="143" width="16" height="16" fill="#FBF9F3" stroke="#2A5A8B" stroke-width="1.3" stroke-dasharray="3 2"/><rect x="472" y="143" width="16" height="16" fill="#FBF9F3" stroke="#2A5A8B" stroke-width="1.3" stroke-dasharray="3 2"/><rect x="493" y="143" width="16" height="16" fill="#FBF9F3" stroke="#2A5A8B" stroke-width="1.3" stroke-dasharray="3 2"/><rect x="514" y="143" width="16" height="16" fill="#FBF9F3" stroke="#2A5A8B" stroke-width="1.3" stroke-dasharray="3 2"/><rect x="535" y="143" width="16" height="16" fill="#FBF9F3" stroke="#2A5A8B" stroke-width="1.3" stroke-dasharray="3 2"/>
+    <rect x="220" y="173" width="16" height="16" fill="#FBF9F3" stroke="#6A6A6A" stroke-width="1.2"/>
+    <line x1="220" y1="210" x2="236" y2="210" stroke="#D7D0BE" stroke-width="1.2"/>
+    <line x1="220" y1="240" x2="236" y2="240" stroke="#D7D0BE" stroke-width="1.2"/>
+    <rect x="220" y="263" width="16" height="16" fill="#fbeceb" stroke="#B23A2B" stroke-width="1.5" stroke-dasharray="3 2"/>
+    <rect x="220" y="293" width="16" height="16" fill="#FBF9F3" stroke="#B23A2B" stroke-width="1.5"/><rect x="241" y="293" width="16" height="16" fill="#FBF9F3" stroke="#B23A2B" stroke-width="1.5"/><rect x="262" y="293" width="16" height="16" fill="#FBF9F3" stroke="#B23A2B" stroke-width="1.5"/><rect x="283" y="293" width="16" height="16" fill="#FBF9F3" stroke="#B23A2B" stroke-width="1.5"/>
+    <rect x="220" y="323" width="16" height="16" fill="#FBF9F3" stroke="#6A6A6A" stroke-width="1"/><rect x="241" y="323" width="16" height="16" fill="#FBF9F3" stroke="#6A6A6A" stroke-width="1"/><rect x="262" y="323" width="16" height="16" fill="#FBF9F3" stroke="#6A6A6A" stroke-width="1"/><rect x="283" y="323" width="16" height="16" fill="#FBF9F3" stroke="#6A6A6A" stroke-width="1"/><rect x="304" y="323" width="16" height="16" fill="#FBF9F3" stroke="#6A6A6A" stroke-width="1"/><rect x="325" y="323" width="16" height="16" fill="#FBF9F3" stroke="#6A6A6A" stroke-width="1"/><rect x="346" y="323" width="16" height="16" fill="#FBF9F3" stroke="#6A6A6A" stroke-width="1"/><rect x="367" y="323" width="16" height="16" fill="#FBF9F3" stroke="#6A6A6A" stroke-width="1"/><rect x="388" y="323" width="16" height="16" fill="#FBF9F3" stroke="#6A6A6A" stroke-width="1"/><rect x="409" y="323" width="16" height="16" fill="#FBF9F3" stroke="#6A6A6A" stroke-width="1"/><rect x="430" y="323" width="16" height="16" fill="#FBF9F3" stroke="#6A6A6A" stroke-width="1"/><rect x="451" y="323" width="16" height="16" fill="#FBF9F3" stroke="#6A6A6A" stroke-width="1"/><rect x="472" y="323" width="16" height="16" fill="#FBF9F3" stroke="#6A6A6A" stroke-width="1"/><rect x="493" y="323" width="16" height="16" fill="#FBF9F3" stroke="#6A6A6A" stroke-width="1"/><rect x="514" y="323" width="16" height="16" fill="#FBF9F3" stroke="#6A6A6A" stroke-width="1"/><rect x="535" y="323" width="16" height="16" fill="#FBF9F3" stroke="#6A6A6A" stroke-width="1"/><rect x="556" y="323" width="16" height="16" fill="#FBF9F3" stroke="#6A6A6A" stroke-width="1"/>
+  </g>
+  <g font-family="JetBrains Mono,monospace" font-size="12" fill="#6A6A6A" text-anchor="end">
+    <text x="604" y="66">4</text><text x="604" y="96">1</text><text x="604" y="126">6</text><text x="604" y="156">16</text><text x="604" y="186">1</text><text x="604" y="216">0</text><text x="604" y="246">0</text><text x="604" y="276">1</text><text x="604" y="306">4</text><text x="604" y="336">17</text>
+  </g>
+  <g font-family="Georgia,serif" font-size="10" fill="#3A3A3A">
+    <text x="616" y="66">each for one model</text>
+    <text x="616" y="96">the author's own 2010 fix</text>
+    <text x="616" y="126">bookkeeping, labelled</text>
+    <text x="616" y="156">dashed: outside in prose</text>
+    <text x="616" y="186">not consulted at source</text>
+    <text x="616" y="216">no study met the rule</text>
+    <text x="616" y="246">did not land</text>
+    <text x="616" y="276">is → ought, by pointer</text>
+    <text x="616" y="306">incl. the third thesis</text>
+    <text x="616" y="336">not adjudicated</text>
+  </g>
+  <line x1="30" y1="360" x2="730" y2="360" stroke="#D7D0BE"/>
+  <text x="30" y="384" font-size="10.5" fill="#6A6A6A" font-family="Georgia,serif" font-style="italic">schmidhuber_claims_audit (register module): ten counts checked by kernel decide; the classifier is a tautology of construction</text>
+</svg>
+<figcaption><span class="tier kc">KERNEL-CHECKED</span><strong>The sort.</strong> The row labels are the constructors of <code>SchmidhuberVerdict</code> (register module). The ten counts are what the audit theorem checks by <code>decide</code>, and they sum to fifty. Among the sixteen scope boundaries, the eleven solid squares have both sides kernel-checked. The five dashed ones (rows 10, 18, 32, 35 and 37) have only the inside kernel-checked, with the outside stated in prose. That a count is kernel-checked says only that the table was counted correctly, not that the verdicts are right. The disclosure below explains why.</figcaption>
+</figure>
+
+<p><strong>A disclosure this series makes every time.</strong> The classifier is a <em>tautology of construction</em>. The function <code>classifySchmidhuberClaim</code> (register module) is defined to return these verdicts, so the fifty exhibits reduce to <code>rfl</code> and carry no surprise. A reader who stops at a green <code>theorem</code> keyword will over-read the module. Its content is elsewhere: in the exhibit docstrings, which quote the essay; in the bridge theorems, whose bodies reuse proofs from the seven modules described in §4–§8 and from two older in-tree files (<code>SourceCoding.lean</code>, <code>JointDistribution.lean</code>), two of them re-proving a written-out witness from landed lemmas; and in the rule that produced the verdicts. The verdict counts restate the classifier, so they are a design, not a finding. The findings are the theorems the anchor column names and the reasons the docstrings give.</p>
+
+<div class="plain"><span class="hdr">In plain terms</span>Imagine a teacher marking an essay sentence by sentence, under one rule: a mark is allowed only if a worked calculation already in the school's filing cabinet can be stapled to it. Four sentences get a tick, each with a note saying "for this one case". One gets the red correction the author made himself a year later. Six get "true by the way the words were defined". Sixteen get "true in this case, false or unchecked in that one". Four get "could be checked, has not been". Seventeen are left unmarked because they lie outside the subject.<span class="conf">Analogy confidence 74/100. A teacher suggests an independent marker, but here the marking key was written by the same authors who listed the sentences. That is the tautology of construction disclosed above. "Unmarked" also means not judged, not judged wrong.</span></div>
+
+<h2 id="sec4">No general way of finding the shortest program</h2>
+
+<p class="first">The essay's first technical sentence is a negative result, cited from the literature: "Unfortunately there is no general way of finding the shortest program computing any given data." Of everything in the essay, this is the sentence where the tree gained a theorem family with content. All of it is in <code>KolmogorovUncomputable.lean</code>.</p>
+
+<p>We need a machine to make the sentence precise. We use Mathlib's numbering of partial recursive codes, <code>Nat.Partrec.Code</code>, run on input $0$, and treat the <em>index</em> of a code as the program. Then <code>Kc</code>$\,x$ is the least index of a code that prints $x$. Nothing in the module shows this numbering to be an additively optimal universal machine. So <code>Kc</code> is the least-index complexity of one numbering, not Kolmogorov complexity up to an additive constant. Every statement below carries that qualification. Bits enter only through <code>bitLen</code>$\,p = \lfloor \log_2(p+1) \rfloor$.</p>
+
+<div class="thm"><span class="name">no computable unbounded lower bound</span> (<code>no_computable_unbounded_lower_bound</code>, <code>Kc_not_computable</code>, <code>bitLen_Kc_not_computable</code>). If $L : \mathbb N \to \mathbb N$ is computable and $L(x) \le \mathrm{Kc}(x)$ for every $x$, then $L$ is bounded. Hence <code>Kc</code> is not computable, and neither is $x \mapsto \mathrm{bitLen}(\mathrm{Kc}(x))$.</div>
+
+<p>The proof is the Berry argument, made rigorous by Kleene's second recursion theorem, which Mathlib provides as <code>Nat.Partrec.Code.fixed_point₂</code>. There is a code $c$ that searches for the first $x$ with $L(x) &gt; \mathrm{index}(c)$ and prints it. This gives $\mathrm{Kc}(x) \le \mathrm{index}(c) &lt; L(x) \le \mathrm{Kc}(x)$, a contradiction. Every uncomputability statement about <code>Kc</code>, <code>KcFuel</code> and the in-tree complexity is derived from this one theorem. (The module's halting-indicator counter-model, <code>halting_indicator_not_upperSemicomputable</code>, is not: it uses Mathlib's <code>ComputablePred.halting_problem_not_re</code>.)</p>
+
+<div class="thm"><span class="name">no computable finder within any fixed number of bits</span> (<code>no_computable_finder_up_to_additive_bits</code>). For every constant $k$ there is no computable $g$ such that, for every $x$, the code with index $g(x)$ prints $x$ and $\mathrm{bitLen}(g(x)) \le \mathrm{bitLen}(\mathrm{Kc}(x)) + k$.</div>
+
+<p>This is the essay's sentence with <code>Computable</code> in the type. It is not vacuous: a finder that drops the size bound is computable (<code>computable_finder_exists</code>; the index of the constant code for $x$ always works). What the theorem rules out is any finder that also comes close to the shortest program.</p>
+
+<p>The module also bridges to the tree's older definition of complexity. <code>K_not_computable_of_simulates</code> transfers the result to every in-tree <code>UniversalInterpreter</code> that computably simulates <code>Code</code> under an injective data coding. The simulation hypothesis cannot be dropped. That in-tree structure has no universality field, and <code>general_interpreter_mutant_false</code> is a kernel-checked counter-model to the unrestricted claim. The older theorem <code>K_not_computable</code> in <code>KolmogorovComplexity.lean</code> has no computability notion in its type, and its docstring still describes the full theorem as an open target. That docstring was not edited.</p>
+
+<div class="thm"><span class="name">approximation from above, with no computable stopping rule</span> (<code>KcFuel_primrec</code>, <code>KcFuel_antitone</code>, <code>KcFuel_eventually_eq</code>, <code>no_computable_boredom_time_any_observer</code>, <code>permanent_not_re</code>, <code>permanent_decidable_per_datum</code>). Let <code>KcFuel</code>$\,t\,x$ be the least index that prints $x$ within <code>evaln</code> fuel $t$, falling back to the constant code. This function is primitive recursive in $(t, x)$, non-increasing in $t$, and equal to <code>Kc</code>$\,x$ from some fuel on. Let $g$ be any observer that is computable in (stage, datum) and converges to <code>Kc</code>. Then no computable function bounds the stage of $g$'s last change. Moreover, "the search has finished" is not even recursively enumerable uniformly in (fuel, datum), although for each single datum it is decidable.</div>
+
+<p>This is the formal content of the essay's S3.6 remark that the observer gets bored by things that "will apparently remain so, given the experience so far". The word "apparently" is necessary for this observer, because no algorithm certifies permanence. Two details keep the statement honest. First, <code>plateau_before_progress</code>: zero progress over one fuel step does not exclude a later drop, so the S3.4 sentence "As long as this process is not over the data remains interesting and rewarding" fails literally when interest is read as a one-step drop. Second, <code>generic_modulus_iff_computable</code> shows that for any computable non-increasing approximation of a function, a computable modulus exists, permanence is decidable, and the function itself is computable, all exactly together. So these results are one theorem pushed through a generic limit lemma, and we count them as one.</p>
+
+<div class="thm"><span class="name">charging the fuel makes the minimum computable</span> (<code>KT_isLeast</code>, <code>min_fuelCost_computable</code>, <code>fuel_aware_computable_limit_not</code>). Let <code>fuelCost</code>$\,t\,x = \mathrm{bitLen}(\mathrm{KcFuel}\,t\,x) + \mathrm{bitLen}\,t$. Some computable function returns, for every $x$, the least value of <code>fuelCost</code>$\,t\,x$ over <em>all</em> fuels $t$. That function is <code>KT</code>, a bounded search up to the horizon $2^{\mathrm{fuelCost}\,0\,x + 1}$, and the search loses nothing. The uncharged limit <code>Kc</code> is not computable.</div>
+
+<p>This is the shape of eq. (4) of the long version, $C_{l\tau}(p, h) = l(p) + \log \tau(p, h)$, of which the long version says "compression by one bit is worth as much as runtime reduction by a factor of 1/2". It is also the formal side of the essay's abstract phrase "computationally limited". Three caveats apply:</p>
+<ul>
+<li>the resource is <code>evaln</code> fuel, not a count of running steps;</li>
+<li>the fallback code is charged zero fuel bits;</li>
+<li>non-degeneracy is kernel-checked at one datum only (<code>KT_one_lt_fuelCost_zero</code>).</li>
+</ul>
+<p>The classical fact behind it is the computability of Levin's time-charged complexity, which we did not consult at source.</p>
+
+<figure>
+<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Left: the fuel-bounded least index falls in steps from the fallback to the limit Kc, with a long plateau before a later drop; no computable bound says when the last drop happens. Right: the fuel-charged cost, index bits plus fuel bits, has a least value over all fuels found by a bounded search below a computable horizon">
+<!-- LAYOUT viewport=desktop canvas=760x320
+  left panel axes origin (60,250) to x=350, y up to 60; right panel axes origin (430,250) to x=730; header y=28; footer y=306.
+-->
+  <rect width="760" height="320" fill="#F4EFE3"/>
+  <text x="30" y="28" font-size="10" font-weight="600" letter-spacing="1.2" fill="#6A6A6A" font-family="Inter,sans-serif">THE LEAST INDEX FROM ABOVE, AND THE CHARGED COST</text>
+  <text x="730" y="28" text-anchor="end" font-size="10" font-weight="600" letter-spacing="1.2" fill="#2A5A8B" font-family="Inter,sans-serif">ILLUSTRATION</text>
+  <line x1="60" y1="250" x2="352" y2="250" stroke="#6A6A6A" stroke-width="1.4"/>
+  <line x1="60" y1="250" x2="60" y2="56" stroke="#6A6A6A" stroke-width="1.4"/>
+  <text x="206" y="270" text-anchor="middle" font-size="11" fill="#3A3A3A" font-family="Georgia,serif">fuel t</text>
+  <text x="44" y="155" text-anchor="middle" font-size="11" fill="#3A3A3A" font-family="Georgia,serif" transform="rotate(-90 44 155)">index found, KcFuel t x</text>
+  <line x1="60" y1="205" x2="350" y2="205" stroke="#B23A2B" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="345" y="222" text-anchor="end" font-size="10.5" fill="#B23A2B" font-family="Georgia,serif" font-style="italic">limit Kc x: not computable</text>
+  <path d="M60,80 H95 V150 H180 V175 H272 V205 H350" fill="none" stroke="#1F6E43" stroke-width="2.4"/>
+  <text x="66" y="72" font-size="10" fill="#3A3A3A" font-family="Georgia,serif">fallback: the constant code</text>
+  <text x="236" y="166" text-anchor="middle" font-size="10" fill="#3A3A3A" font-family="Georgia,serif">no drop for a while,</text>
+  <text x="236" y="194" text-anchor="middle" font-size="10" fill="#3A3A3A" font-family="Georgia,serif">then a drop</text>
+  <text x="206" y="290" text-anchor="middle" font-size="10.5" fill="#3A3A3A" font-family="Georgia,serif" font-style="italic">when is the last drop? no computable bound,</text>
+  <text x="206" y="304" text-anchor="middle" font-size="10.5" fill="#3A3A3A" font-family="Georgia,serif" font-style="italic">for any observer that converges to Kc</text>
+  <line x1="430" y1="250" x2="732" y2="250" stroke="#6A6A6A" stroke-width="1.4"/>
+  <line x1="430" y1="250" x2="430" y2="56" stroke="#6A6A6A" stroke-width="1.4"/>
+  <text x="580" y="270" text-anchor="middle" font-size="11" fill="#3A3A3A" font-family="Georgia,serif">fuel t</text>
+  <text x="414" y="155" text-anchor="middle" font-size="11" fill="#3A3A3A" font-family="Georgia,serif" transform="rotate(-90 414 155)">index bits + fuel bits</text>
+  <path d="M430,95 H470 V125 H520 V150 H555 V168 H600 V160 H650 V150 H722" fill="none" stroke="#2A5A8B" stroke-width="2.4"/>
+  <circle cx="577" cy="168" r="5" fill="#1F6E43"/>
+  <text x="577" y="190" text-anchor="middle" font-size="10.5" fill="#1F6E43" font-family="Georgia,serif">KT x: least over all fuels</text>
+  <line x1="700" y1="250" x2="700" y2="70" stroke="#6A6A6A" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="696" y="82" text-anchor="end" font-size="10" fill="#6A6A6A" font-family="Georgia,serif">computable horizon</text>
+  <text x="696" y="96" text-anchor="end" font-size="10" fill="#6A6A6A" font-family="Georgia,serif">2^(fuelCost 0 x + 1)</text>
+  <text x="580" y="290" text-anchor="middle" font-size="10.5" fill="#3A3A3A" font-family="Georgia,serif" font-style="italic">a bounded search finds the minimum and loses nothing:</text>
+  <text x="580" y="304" text-anchor="middle" font-size="10.5" fill="#3A3A3A" font-family="Georgia,serif" font-style="italic">charging the fuel makes the cost computable</text>
+</svg>
+<figcaption><span class="tier il">ILLUSTRATION</span><strong>The one family with content.</strong> A schematic, not data: no particular datum is plotted. On the left, the fuel-bounded least index is non-increasing and reaches <code>Kc</code> after finitely much fuel (<code>KcFuel_eventually_eq</code>), but no computable function says when (<code>no_computable_boredom_time_any_observer</code>). On the right, the cost charged for fuel has a least value over all fuels that a bounded search below a computable horizon finds exactly (<code>KT_isLeast</code>, <code>min_fuelCost_computable</code>).</figcaption>
+</figure>
+
+<p><strong>Attribution.</strong> All of this is textbook mathematics, new to this tree. Uncomputability of shortest descriptions is usually credited to Kolmogorov and Chaitin, and approximation from above without a computable modulus to Zvonkin and Levin. For its sentence the essay cites Kolmogorov, Li and Vitányi's textbook and Solomonoff. None of these works was consulted at source, so no theorem numbers are given. Machine-checked proofs of the uncomputability of Kolmogorov complexity are reported in HOL4 (Catt and Norrish) and in Coq (Forster, Kunze and Lauermann). A Lean 4 package listed on Reservoir advertises uncomputability results for natural-number complexity; we read only the listing and did not compare its statements. We therefore claim neither the first formalisation nor the first in Lean. Nor does it settle the permanent sorry <code>optimal_compressor_unrealizable</code> of <em>Compression Is Intelligence, Compiled</em>: one numbering's least index is not the optimal compressor that admission is about.</p>
+
+<div class="plain"><span class="hdr">In plain terms</span>You can always write a recipe for a given cake: list every crumb. The theorem says no mechanical method can promise you a recipe that is close to the shortest possible one, not even within a fixed number of extra lines. You can keep searching for shorter recipes, and you will reach the shortest eventually, but nothing tells you when you are done. Change the rules so that every doubling of the baking time also costs one line, and the best recipe becomes something a machine can find exactly.<span class="conf">Analogy confidence 80/100. It leaks in three places. The "recipes" are indices in one particular numbering, not a universal language optimal up to a constant. "Baking time" is fuel in Lean's evaluator, not real running time, and the charge is logarithmic in fuel (its bit length). And "you will reach the shortest eventually" is true for each cake but not uniformly for all of them.</span></div>
+
+<h2 id="sec5">The Bayesian layer is textbook</h2>
+
+<p class="first">Section 4.3 of the essay names its third reward. The curiosity reward is "proportional to the predictor's surprise / information gain, this time measured as the Kullback-Leibler distance between the learning predictor's subjective probability distributions before and after new observations — the relative entropy between its prior and posterior." Two landed modules formalise this reward for a finite set of hypotheses and one observation.</p>
+<ul>
+<li><code>BayesMixture.lean</code> gives a single definition set: a prior $w$ over hypotheses, a likelihood $K$, the evidence, the posterior, and <code>infoGain</code> $= \mathrm{KL}(\text{posterior} \,\|\, \text{prior})$.</li>
+<li><code>CuriosityRewards.lean</code> uses that set to say which of the essay's sentences hold, in which expectation, and with which hypotheses load-bearing.</li>
+</ul>
+<p>Everything in this section is textbook, and each theorem is attributed to its source.</p>
+
+<div class="thm"><span class="name">the expected reward is a mutual information, and it is zero exactly when the live hypotheses agree</span> (<code>expected_bayesSurprise_eq_mutualInfo</code>, <code>boring_iff_live_hypotheses_agree</code>). For a finite joint law, the evidence-weighted mean of $\mathrm{KL}(\text{posterior} \,\|\, \text{prior})$ equals the mutual information of outcome and hypothesis. That mutual information is zero if and only if all hypotheses of positive prior weight have the same outcome law.</div>
+
+<p>This is Lindley's 1956 Definition 2 and Theorem 1, in finite form. It is the single condition behind both of S3.5's "two extreme examples of uninteresting, unsurprising, boring data". One case is a learner with only one live hypothesis, the Bayesian reading of the dark room (<code>mutualInfo_mixJoint_of_one_live</code>). The other is a channel whose law ignores the hypothesis, the reading of white noise (<code>mutualInfo_mixJoint_const</code>). The theorem's name abbreviates "zero expected Bayesian reward". It is not the essay's compression-progress notion of boredom.</p>
+
+<div class="thm"><span class="name">the past helps the future, in the learner's own expectation only</span> (<code>expected_logLoss_saving_bounds</code>, <code>saving_negative_under_truth</code>). Draw (past, future) from the learner's own mixture. Then the expected saving in log-loss on the future, gained by updating on the past, lies in $[0, I(X;\Theta)]$. Now take three hypotheses, a fair coin, always $0$ and always $1$, with a uniform prior, and draw past and future from the fair coin, which is inside the prior's support. Then the expected saving is strictly negative.</div>
+
+<p>The theorem states only the sign. The value, $\tfrac12 \log \tfrac59$, is our hand arithmetic from the kernel-checked evidence $\tfrac12$ (<code>fairOrConst_ev</code>) and the predictive probabilities $\tfrac56, \tfrac16$ after one outcome (<code>fairOrConst_predAfter</code>); the module gives it in a docstring and does not state it as a theorem.</p>
+
+<p>The essay states, as "an inherent assumption", that "in realistic worlds a better explanation of the past can only help to better predict the future". In a Bayesian reading the sentence is a theorem in one expectation and false in another. The essay labels it an assumption, so nothing here corrects it. What the result adds is the observation that "in whose expectation?" decides the matter. The finite-horizon version has the same structure (<code>totalGain_le_prior_entropy</code>). In the learner's own expectation, the information gained over any number of steps is at most the entropy of its starting belief. The finiteness of the class is load-bearing: for a continuous parameter the sum grows without bound, which is Lindley's normal-mean example, not formalised here.</p>
+
+<div class="thm"><span class="name">a known joke is not funny, in the S4.3 measure</span> (<code>known_joke_not_funny</code>, <code>retold_noisy_still_informative</code>). Let a punchline $x$ that can occur (positive evidence) be treated deterministically by every hypothesis, and suppose it was not already certain. The first telling pays exactly its surprisal $-\log(\text{evidence}) &gt; 0$, and the retelling pays exactly $0$. These values hold in real numbers, with no rounding and no charge for the model. For one noisy punchline (a kernel-checked witness) the retelling still pays something, so determinism is load-bearing.</div>
+
+<p>Section 3.13 of the essay says: "Once a joke is known, however, it is not funny any more, because additional compression progress is impossible." In the essay's own S4.3 measure this is exactly true for a deterministic punchline. The result is thin: it is the deterministic collapse of a pointwise decomposition. Lindley already notes that a repeat of an experiment is less informative on average. We include it because §9 will show the same sentence failing under a different convention.</p>
+
+<div class="thm"><span class="name">improvements, not errors</span> (<code>infoGain_predictionGain_zero_of_const_on_support</code>, <code>expected_surprisal_and_expected_infoGain_rank_oppositely</code>, <code>error_vs_improvement</code> (register module)). Suppose every hypothesis of positive prior weight gives the observed outcome the same likelihood. Then the information gain and the prediction gain are both zero, whatever the surprisal of that outcome. Now take one prior over two hypotheses (masses $\tfrac14, \tfrac34$) and two channels. The <em>noise channel</em> is a fair coin whatever the hypothesis; the <em>reveal channel</em> reads the hypothesis off. Expected surprisal ranks the noise channel above the reveal channel, and expected information gain ranks them the other way round.</div>
+
+<p>The landed theorem states the ranking existentially, as "there are two channels such that …"; the register bridge writes both channels into its type. This is register row 38, one of the four proved rows. The essay's S4.2 says "one should not focus on the errors of the predictor, but on its improvements. Otherwise the system will concentrate its search on those parts of the environment where it can always get high prediction errors due to noise or randomness". The formal content is a one-shot, finite instance. Nobody chooses anything: two channels are compared, not decided between. The agent-level result is Orseau, Lattimore and Hutter (2013): their Proposition 9 shows that the information-gain agent "does not consider noise to be information", while the entropy-seeking Square- and Shannon-KSA, as they report and show experimentally, prefer observing coin flips. The improvement signal read here is the prediction gain of Bellemare et al. (2016). The identity prediction gain = information gain + a KL term (<code>predictionGain_eq_infoGain_add_kl</code>) is their Lemma 1. The chain $0 \le$ information gain $\le$ prediction gain $\le$ surprisal (<code>reward_ladder</code>) uses their Theorem 1 for its middle link; the outer links are Gibbs's inequality and $\log p \le 0$. The essay never orders its three signals. That ordering is ours, and it is not the anchor of the row.</p>
+
+<figure>
+<svg viewBox="0 0 760 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Under a prior of one quarter and three quarters over two hypotheses, a noise channel has expected surprisal log 2 and expected information gain zero, while a reveal channel has lower expected surprisal and positive expected information gain; error-type reward ranks noise first, improvement-type reward ranks reveal first">
+<!-- LAYOUT viewport=desktop canvas=760x320
+  left column x=30..330: prior and the two channels; right: two bar groups, baseline y=250, 250 px per nat; group 1 bars x=400,450; group 2 bars x=560,610; header y=28; footer y=306.
+-->
+  <rect width="760" height="320" fill="#F4EFE3"/>
+  <text x="30" y="28" font-size="10" font-weight="600" letter-spacing="1.2" fill="#6A6A6A" font-family="Inter,sans-serif">SAME PRIOR, TWO CHANNELS, OPPOSITE RANKINGS</text>
+  <text x="730" y="28" text-anchor="end" font-size="10" font-weight="600" letter-spacing="1.2" fill="#1F6E43" font-family="Inter,sans-serif">KERNEL-CHECKED ORDERINGS</text>
+  <g font-family="Georgia,serif">
+    <text x="30" y="62" font-size="12" fill="#1A1A1A">prior over two hypotheses θ:</text>
+    <text x="30" y="80" font-size="12" fill="#1A1A1A">θ = 0 with mass 1/4, θ = 1 with 3/4</text>
+    <rect x="30" y="100" width="280" height="52" rx="5" fill="#fbeceb" stroke="#B23A2B" stroke-width="1.4"/>
+    <text x="170" y="122" text-anchor="middle" font-size="12" fill="#B23A2B">noise channel</text>
+    <text x="170" y="140" text-anchor="middle" font-size="10.5" fill="#3A3A3A">a fair coin, whatever θ is</text>
+    <rect x="30" y="166" width="280" height="52" rx="5" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.4"/>
+    <text x="170" y="188" text-anchor="middle" font-size="12" fill="#2A5A8B">reveal channel</text>
+    <text x="170" y="206" text-anchor="middle" font-size="10.5" fill="#3A3A3A">the outcome is θ itself</text>
+    <text x="30" y="246" font-size="10.5" fill="#3A3A3A" font-style="italic">one observation; no agent chooses;</text>
+    <text x="30" y="262" font-size="10.5" fill="#3A3A3A" font-style="italic">expectations under this prior</text>
+  </g>
+  <line x1="370" y1="250" x2="700" y2="250" stroke="#6A6A6A" stroke-width="1.4"/>
+  <rect x="390" y="77" width="40" height="173" fill="#fbeceb" stroke="#B23A2B" stroke-width="1.4"/>
+  <rect x="440" y="109" width="40" height="141" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.4"/>
+  <line x1="550" y1="249" x2="590" y2="249" stroke="#B23A2B" stroke-width="3"/>
+  <rect x="600" y="109" width="40" height="141" fill="#eef3f8" stroke="#2A5A8B" stroke-width="1.4"/>
+  <g font-family="JetBrains Mono,monospace" font-size="10" text-anchor="middle">
+    <text x="410" y="70" fill="#B23A2B">log 2</text>
+    <text x="460" y="102" fill="#2A5A8B">H(¼,¾)</text>
+    <text x="570" y="240" fill="#B23A2B">0</text>
+    <text x="620" y="102" fill="#2A5A8B">H(¼,¾)</text>
+  </g>
+  <g font-family="Georgia,serif" font-size="11" text-anchor="middle" fill="#3A3A3A">
+    <text x="435" y="270">expected surprisal</text>
+    <text x="435" y="284" font-size="10" font-style="italic">error-type: noise wins</text>
+    <text x="595" y="270">expected information gain</text>
+    <text x="595" y="284" font-size="10" font-style="italic">improvement-type: reveal wins</text>
+  </g>
+  <text x="380" y="306" font-size="10" fill="#6A6A6A" font-family="Georgia,serif" font-style="italic">bar heights to scale in nats: log 2 ≈ 0.693, H(¼,¾) ≈ 0.562 (decimals ours)</text>
+</svg>
+<figcaption><span class="tier kc">KERNEL-CHECKED</span><strong>Errors versus improvements.</strong> The two orderings and the zero are kernel-checked: <code>expected_surprisal_and_expected_infoGain_rank_oppositely</code>, plus the register bridge <code>error_vs_improvement</code> (register module), which writes both channels into its type. The decimal values are our arithmetic from the exact expressions $\log 2$ and $H(\tfrac14,\tfrac34)$, and are not kernel-checked. The comparison is one-shot and finite. The agent-level version of the same phenomenon is Orseau, Lattimore and Hutter (2013).</figcaption>
+</figure>
+
+<div class="plain"><span class="hdr">In plain terms</span>A student who is rewarded for every wrong answer will sit in front of a slot machine all day, because it is always wrong in a new way. A student who is rewarded for changing their mind about how the world works will leave the slot machine at once, because nothing about it ever changes their mind. The theorem checks this for one tiny pair of machines. The published result, from 2013, addresses it for agents that actually choose where to sit.<span class="conf">Analogy confidence 83/100. It leaks in that our version has no student who sits anywhere: the two machines are compared, not chosen between. That is exactly the gap §10 is about.</span></div>
+
+<h2 id="sec6">A ledger, labelled as one</h2>
+
+<p class="first">The essay's reward is proportional to "the number of saved bits". The long version makes this precise in its eq. (5), with a general comparison function $f$ of the old and new code lengths, of which it calls $f(a, b) = a - b$ the "most obvious" choice; we use that choice. Let $C(s, t)$ be the code length of the length-$t$ history under the compressor held at step $s$. The reward of step $t+1$ is then
+$$ r(t+1) \;=\; C(t,\,t+1) - C(t+1,\,t+1), $$
+the same history coded by the old compressor minus the same history coded by the new one. In the tree this is <code>stepReward</code>, by definition. Three modules sum it, compute it and bound it. They are mostly bookkeeping, and their docstrings grade every theorem as definitional, bookkeeping, thin or content.</p>
+
+<p><strong>The ledger.</strong> <code>totalProgress_eq_marginalCost_add_endpoints</code> says that the lifetime reward equals the summed marginal coding cost plus $C(0,0) - C(n,n)$. This is Mathlib's <code>Finset.sum_range_sub</code> applied to the diagonal, and it holds for any table whatever. Its fixed-data special case (<code>totalProgress_fixed_data</code>) was mechanised in Lean 4 before this tree, by Mittal and Gupta (2026), per their paper; their Lean source was not inspected. For a learner that codes symbol by symbol, the total is the online code length minus the final model's code length (<code>total_reward_eq</code>), with no probability involved.</p>
+
+<p><strong>Steepness, inside and outside.</strong> The essay's principle 4 says the learner "will try to maximize the steepness of the compressor's learning curve". Take a passive observer that is free to choose when its compressor updates, and score it by undiscounted summed reward. The lazy version of any schedule keeps the initial compressor until the last step and then jumps to the final one, so it has the same two endpoints. The lazy schedule's summed reward minus the original's is exactly the online saving the original made along the way (<code>procrastination_gap</code>). So whenever learning helps along the way, the lazy schedule earns at least as much, and summed reward and good online prediction pull apart.</p>
+<p>That is a fact about one convention. For every discount factor $\gamma &lt; 1$ there is a non-negative table on which learning helps and the ordering reverses (<code>discount_reverses_for_every_gamma</code>). The essay's own sources discount: Schmidhuber's 1991 IJCNN paper <em>Curious model-building control systems</em> (the essay's ref. 37), in its Sec. 3.1, defines its curiosity goal with a discount factor $0 \le \gamma &lt; 1$, and the long version speaks of a "(discounted) sum". And the essay's controller chooses actions, not update times. We record this as a scope boundary of a passive reading, not a fault of the essay.</p>
+
+<p><strong>Progress from counts.</strong> The essay's outlook asks to "investigate under which conditions learning progress measures can be computed both accurately and efficiently, without frequent expensive compressor performance evaluations on the entire history so far". For codes that are memoryless per symbol the answer is exact, and thin. The reward of a step is a sum of $|\alpha|$ terms, one per symbol: its count times the drop of its surprisal (<code>stepReward_eq_sum_counts</code>). A control shows that the counts matter (<code>stepReward_counts_matter</code>). At the other end of the scale, §4 shows the ideal measure is not computable at all, while the fuel-charged one is. Together these give the essay's ingredient "a computable measure of the compressor's progress" a three-line answer, in three different models.</p>
+
+<p><strong>The two example measures of S5.</strong> The essay offers as examples "the relative entropy between prior and posterior … or the saved number of bits … or something similar". The two are related in one exact case. For the maximum-likelihood plug-in learner, at a step whose newest symbol has been seen before, the saved-bits reward is $(t+1)$ times $\mathrm{KL}(\text{new estimate} \,\|\, \text{old estimate})$ (<code>stepReward_genuine_ml</code>). That KL is the divergence between successive maximum-likelihood estimates that the 1995 paper the essay cites (Storck, Hochreiter and Schmidhuber) proposes. The identity fails for a Laplace learner (<code>laplace_reward_ne_history_times_kl_new_old</code>). The essay never says the two measures are interchangeable, so nothing is corrected.</p>
+
+<p><strong>The dark room.</strong> Section 3.5 of the essay says an agent "that always stays in the dark will experience an extremely compressible, soon totally predictable history of unchanging visual inputs", and that such data are boring "as it does not allow for further compression progress". We give one learner, a Laplace estimator on the all-zeros stream, and three conventions for code length. The results are kernel-checked, and Figure 5 draws them.</p>
+
+<figure>
+<svg viewBox="0 0 760 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three panels for the same Laplace learner on the all-zeros stream. Real-valued, uncharged lengths: the reward lies in a narrow band between (t+1)/(t+2) squared and 1/(t+3) nats, positive at every step. Whole bits: one bit at t equals 1, zero at every t from 3 on. Counter charged: the net reward is negative at every step">
+<!-- LAYOUT viewport=desktop canvas=760x340
+  panel i: axes x=50..250 baseline y=250, 485.7 px per nat, t pitch 16.67; panel ii: x=290..490, bars x=300+15t, 100 px per bit; panel iii: zero line y=95, bars x=535+15t, 333.3 px per nat downward; titles y=46; notes y=272..304; footer y=330.
+-->
+  <rect width="760" height="340" fill="#F4EFE3"/>
+  <text x="30" y="24" font-size="10" font-weight="600" letter-spacing="1.2" fill="#6A6A6A" font-family="Inter,sans-serif">THE DARK ROOM, ONE LEARNER, THREE CONVENTIONS</text>
+  <text x="730" y="24" text-anchor="end" font-size="10" font-weight="600" letter-spacing="1.2" fill="#1F6E43" font-family="Inter,sans-serif">KERNEL-CHECKED BOUNDS AND SIGNS</text>
+  <g font-family="Georgia,serif" font-size="11.5" fill="#1A1A1A">
+    <text x="40" y="50">(i) real-valued, uncharged (nats)</text>
+    <text x="285" y="50">(ii) whole bits</text>
+    <text x="525" y="50">(iii) counter charged (nats)</text>
+  </g>
+  <line x1="50" y1="250" x2="255" y2="250" stroke="#6A6A6A" stroke-width="1.3"/>
+  <line x1="50" y1="250" x2="50" y2="70" stroke="#6A6A6A" stroke-width="1.3"/>
+  <g font-family="JetBrains Mono,monospace" font-size="10" fill="#6A6A6A" text-anchor="end">
+    <text x="46" y="204">0.1</text><text x="46" y="156">0.2</text><text x="46" y="107">0.3</text>
+  </g>
+  <polygon points="50.0,88.1 66.7,128.6 83.3,152.9 100.0,169.0 116.7,180.6 133.3,189.3 150.0,196.0 166.7,201.4 183.3,205.8 200.0,209.5 216.7,212.6 233.3,215.3 250.0,217.6 250.0,217.8 233.3,215.5 216.7,212.9 200.0,209.9 183.3,206.3 166.7,202.0 150.0,196.9 133.3,190.5 116.7,182.5 100.0,172.3 83.3,158.9 66.7,142.1 50.0,128.6" fill="#cfe0ef" stroke="none"/>
+  <polyline points="50.0,88.1 66.7,128.6 83.3,152.9 100.0,169.0 116.7,180.6 133.3,189.3 150.0,196.0 166.7,201.4 183.3,205.8 200.0,209.5 216.7,212.6 233.3,215.3 250.0,217.6" fill="none" stroke="#2A5A8B" stroke-width="1.6"/>
+  <polyline points="50.0,128.6 66.7,142.1 83.3,158.9 100.0,172.3 116.7,182.5 133.3,190.5 150.0,196.9 166.7,202.0 183.3,206.3 200.0,209.9 216.7,212.9 233.3,215.5 250.0,217.8" fill="none" stroke="#2A5A8B" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="96" y="100" font-size="9.5" fill="#2A5A8B" font-family="Georgia,serif">upper 1/(t+3)</text>
+  <text x="100" y="150" font-size="9.5" fill="#2A5A8B" font-family="Georgia,serif">lower (t+1)/(t+2)²</text>
+  <line x1="290" y1="250" x2="495" y2="250" stroke="#6A6A6A" stroke-width="1.3"/>
+  <line x1="290" y1="250" x2="290" y2="70" stroke="#6A6A6A" stroke-width="1.3"/>
+  <text x="286" y="154" text-anchor="end" font-size="10" fill="#6A6A6A" font-family="JetBrains Mono,monospace">1</text>
+  <line x1="287" y1="150" x2="293" y2="150" stroke="#6A6A6A"/>
+  <defs>
+    <pattern id="lc-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="5" stroke="#8B6914" stroke-width="1.2"/></pattern>
+  </defs>
+  <rect x="310" y="150" width="10" height="100" fill="#1F6E43"/>
+  <rect x="325" y="150" width="10" height="100" fill="url(#lc-hatch)" stroke="#8B6914" stroke-width="1"/>
+  <rect x="295" y="248" width="10" height="2" fill="#8B6914"/>
+  <g fill="#1F6E43">
+    <circle cx="345" cy="250" r="2.6"/><circle cx="360" cy="250" r="2.6"/><circle cx="375" cy="250" r="2.6"/><circle cx="390" cy="250" r="2.6"/><circle cx="405" cy="250" r="2.6"/><circle cx="420" cy="250" r="2.6"/><circle cx="435" cy="250" r="2.6"/><circle cx="450" cy="250" r="2.6"/><circle cx="465" cy="250" r="2.6"/><circle cx="480" cy="250" r="2.6"/>
+  </g>
+  <text x="315" y="142" text-anchor="middle" font-size="9.5" fill="#1F6E43" font-family="Georgia,serif">t = 1</text>
+  <text x="412" y="238" text-anchor="middle" font-size="9.5" fill="#1F6E43" font-family="Georgia,serif">0 for every t ≥ 3</text>
+  <line x1="525" y1="95" x2="730" y2="95" stroke="#6A6A6A" stroke-width="1.3"/>
+  <text x="521" y="99" text-anchor="end" font-size="10" fill="#6A6A6A" font-family="JetBrains Mono,monospace">0</text>
+  <g fill="#fbeceb" stroke="#B23A2B" stroke-width="1">
+    <rect x="530" y="95" width="10" height="135.2"/><rect x="545" y="95" width="10" height="56.6"/><rect x="560" y="95" width="10" height="31.4"/><rect x="575" y="95" width="10" height="20.0"/><rect x="590" y="95" width="10" height="13.8"/><rect x="605" y="95" width="10" height="10.1"/><rect x="620" y="95" width="10" height="7.8"/><rect x="635" y="95" width="10" height="6.1"/><rect x="650" y="95" width="10" height="5.0"/><rect x="665" y="95" width="10" height="4.1"/><rect x="680" y="95" width="10" height="3.5"/><rect x="695" y="95" width="10" height="2.9"/><rect x="710" y="95" width="10" height="2.5"/>
+  </g>
+  <text x="630" y="150" font-size="10" fill="#B23A2B" font-family="Georgia,serif">&lt; 0 at every step</text>
+  <g font-family="Georgia,serif" font-size="10" fill="#3A3A3A" font-style="italic">
+    <text x="50" y="268">t = 0 … 12</text><text x="290" y="268">t = 0 … 12</text><text x="525" y="268">t = 0 … 12 (bars point down)</text>
+    <text x="50" y="286">positive at every t, in the band;</text>
+    <text x="50" y="300">lifetime total in [log(n+1) − 1, log(n+1)]</text>
+    <text x="290" y="286">solid: kernel-checked;</text>
+    <text x="290" y="300">hatched (t = 0, 2): our arithmetic</text>
+    <text x="525" y="286">lifetime total in [−1, 0];</text>
+    <text x="525" y="300">bar heights: our arithmetic</text>
+  </g>
+  <line x1="30" y1="314" x2="730" y2="314" stroke="#D7D0BE"/>
+  <text x="380" y="332" text-anchor="middle" font-size="10.5" fill="#6A6A6A" font-family="Georgia,serif" font-style="italic">the same learner on the same stream; only the length convention changes</text>
+</svg>
+<figcaption><span class="tier kc">KERNEL-CHECKED</span><strong>The dark room as a table of conventions.</strong> The following are kernel-checked:
+<ul>
+<li>panel (i), both bounding curves and the lifetime bracket (<code>dark_real_reward_ge</code>, <code>dark_real_reward_le</code>, <code>dark_real_total_bracket</code>);</li>
+<li>panel (ii), the one bit at $t = 1$ (an inline <code>example</code>) and the zeros from $t = 3$ on (<code>dark_integer_bits_zero</code>);</li>
+<li>panel (iii), the sign at every step and the lifetime bracket (<code>dark_two_part_net_neg</code>, <code>dark_two_part_total</code>).</li>
+</ul>
+Some marks are our arithmetic from the module's closed forms: the hatched bars at $t = 0, 2$ (whose values are 0 and 1 bits) and the bar heights in panel (iii). Here $t$ indexes the reward of step $t + 1$, so "$t \ge 3$" means from step 4 on, as in the text. The learner never becomes "totally predictable", so it does not meet the premise of the essay's sentence.</figcaption>
+</figure>
+
+<p>With real-valued code lengths and the model free of charge, the dark room pays at every step, at a rate between $(t+1)/(t+2)^2$ and $1/(t+3)$ nats. The lifetime total grows like $\log n$. In whole bits the reward is exactly zero from step 4 on, so the essay's sentence holds for this learner. If the learner's counter is charged $\log(s+1)$ nats, the net reward is negative at every step. None of the three columns corrects the essay. The draft register's "the dark room pays at every step; boredom is a rate, not a zero" is the first column read as if it were the only one. It did not survive its skeptic.</p>
+
+<p><strong>The Bayes learner's total.</strong> For the Bayes plug-in learner over a finite class of i.i.d. models, the summed reward is the mixture code length of the data minus their code length under the final predictive (<code>bayes_total_reward_eq</code>). The module grades this identity thin: it is two rewrites and does not involve the true hypothesis. The summed reward is at least the net information gain (<code>netInfoGain_le_total_reward</code>, a whole-history relative of Bellemare et al.'s Theorem 1). For any hypothesis $\theta$ of positive prior weight whose law has full support, and any $n \ge 1$, it is at most $-\log w(\theta) + n\,\big(\mathrm{KL}(\hat p_n \,\|\, k_\theta) - \mathrm{KL}(\hat p_n \,\|\, q_n)\big)$, where $\hat p_n$ is the empirical law of the first $n$ symbols and $q_n$ the final predictive (<code>bayes_total_reward_le_prior_surprisal_add_kl_gap</code>); off the class this bound can grow linearly in $n$. Off the class the total itself can be unbounded: over two coins with biases $\tfrac14, \tfrac34$ and a uniform prior, on the alternating string, the total after $2m$ steps is exactly $m \log\tfrac43$ (<code>alt_total_reward</code>, <code>alt_total_reward_unbounded</code>).</p>
+<p>The in-class <em>expected</em> lifetime budget is not proved. It is the honest form of "reward vanishes once learning stops" for a learner whose world is in its model. The completeness critic sketched a proof and checked it numerically on three small classes, without kernel-checking. It stays open, in prose and with no <code>sorry</code>; it is filed with this paper as open decision <code>s917-inclass-expected-bayes-budget</code>.</p>
+
+<div class="plain"><span class="hdr">In plain terms</span>Pay a clerk for every page they no longer need to keep in the filing cabinet, and add up the payments over a career: the total is just the difference between the cabinet's size at the start and at the end, plus the cost of filing each new page as it arrived. That is the ledger. Now put the clerk in a dark room where every page reads "nothing happened". Whether the clerk keeps getting paid depends on the units. Measure pages to the fraction and there is always a sliver saved. Measure whole pages and the payments stop after three days. Charge the clerk for the tally marks they keep on the wall, and they lose a little every day.<span class="conf">Analogy confidence 76/100. It leaks in that "pages" are code lengths in nats or bits, and the tally marks stand for a charge of log(s+1) nats that is not itself a prefix-code length.</span></div>
+
+<h2 id="sec7">A shorter gap detector, and why it says little</h2>
+
+<p class="first">The essay says physicists look for programs that compress their data better than the best known program. This project has a law of its own to try that on. The <em>It from Bit</em> capstone, <code>it_from_bit</code>, proves that a 102-character Brainfuck program detects a gap in a finite spectrum. Run against the essay, the scoping pass found a much shorter program; its skeptic found a shorter one still, and showed why it is short.</p>
+
+<div class="thm"><span class="name">the verdict is two bytes of the encoding, and nineteen instructions decide it</span> (<code>hasGap_eq_gapFromPrefix2</code>, <code>it_from_bit_tiny</code>, <code>it_from_bit_tiny_fuel_sharp</code>, <code>flatCount_tinyGapDetector</code>, <code>flatCount_gapDetectorUnaryAST</code>). For every finite spectrum, the gap verdict equals a predicate of the first two cells of its unary encoding. The 19-instruction program <code>,[-[,[--[+&gt;+&lt;]]]]&gt;.</code> prints 1 on the encoding if and only if the spectrum has a gap. This holds at every fuel from 19 up, and at no smaller fuel. Under the same counting convention the in-tree detector has 102 instructions; rendered as text, the two programs have 19 and 102 characters (<code>tinyGapDetector_rendered_length</code>, <code>gapDetectorUnaryAST_rendered_length</code>).</div>
+
+<p>The brevity comes from the encoding. The tree's unary encoder has already done the classification: it writes "level 0 present" and "level 1 present" into cells 0 and 1. The two-byte law is derived from the tree's own closed form (<code>gapDetectorDirect_eq_hasGap</code>). Off the image of the encoder the two programs are different functions. On the byte tape $[2, 1]$, which encodes no spectrum, the short program prints 1 and the in-tree detector prints 0 (<code>tinyGapDetector_differs_off_image</code>).</p>
+
+<p>Four things follow. Nothing here is a statement about description length. No lower bound on program size is proved, so 19 is a hand-found upper bound and not a minimum. The encoder's own cost is not counted. And the public text "102-character Brainfuck gap detector" is unchanged, because it is still true of the program it describes. In the register this row is <em>out of scope</em> (row 3), with the detector as an illustration only.</p>
+
+<h2 id="sec8">The one correction: the sign of beauty</h2>
+
+<p class="first">Section 3.3 of the essay identifies the subjective beauty $B(D \mid O, t)$ of new data "as being proportional to the number of bits required to encode D, given the observer's limited previous knowledge". Section 3.4 then says that as the observer learns, data become "subjectively more regular and beautiful, requiring fewer and fewer bits for their encoding." Beauty should rise as the bit count falls, so the constant of proportionality must be negative.</p>
+
+<div class="thm"><span class="name">the sign of beauty</span> (<code>interestingness_pos_iff_neg_constant</code>, <code>printed_sign_interest_nonneg_iff</code>, <code>repaired_sign_interest_nonneg_iff</code>). Let $B = c\cdot\mathrm{bits}$ and suppose the bit count strictly falls at a step. Then the forward difference of $B$ is positive at that step if and only if $c &lt; 0$. With $c &gt; 0$, the printed "proportional", interestingness is non-negative at every step if and only if the bit count never falls. With the repaired sign it is non-negative at every step if and only if the bit count never rises.</div>
+
+<p>The author's 2010 preprint, <em>Formal Theory of Creativity, Fun, and Intrinsic Motivation (1990–2010)</em>, says in its Sec. II-F that beauty "is the negative number of bits required to encode D". The 2010 text does not flag this as a correction. The proof is the sign of a product, a few lines long. This is the only correction of the essay that survived its skeptics. The draft register listed nine; the other eight were re-graded. Some were found to be necessity witnesses for a convention the long version already uses, such as charging the model. Some were found to be remarks about a display in the long version rather than the essay. Others, like the dark room, held in one convention only (§9).</p>
+
+<p>A neighbouring remark is not a correction. Eq. (1) differentiates beauty in time. A real multiple of an integer-valued function of time has derivative zero wherever it has a derivative at all (<code>hasDerivAt_const_mul_intCast_eq_zero</code>), so eq. (1) read literally for a bit count says nothing. But the same paragraph of the essay defers to "discrete time implementations", and the long version writes the relation with "~" rather than "=". The register therefore grades eq. (1) <em>definitional</em>: its working reading is the forward difference, which is <code>stepReward</code> by definition.</p>
+
+<h2 id="sec9">Why the headlines deflated</h2>
+
+<p class="first">The scoping pass's most exciting candidates did not fail by being false; the kernel accepted all of them. They failed because each became exciting only under a convention that the candidates' designers had left implicit. Once the convention was fixed, the excitement went with it. The pattern appeared often enough to be worth naming. Heartbeat 686 counted five of the eight mixed verdicts as cases of it; that count is the heartbeat's own and was not re-derived for this paper. The examples below are not a list of those five: among them c02, c04 and c14 were graded sound but trivial and c08 sound, so the pattern is not confined to the mixed verdicts. Three conventions did most of the work.</p>
+
+<p><strong>Real-valued or whole-bit code lengths.</strong> "The dark room pays at every step; boredom is a rate, not a zero" (candidate c11). This is true for real-valued, unrounded code lengths of a Laplace learner, which pays a harmonic rate with a lifetime total near $\log n$. The skeptic showed that in whole bits (the essay speaks of "the number of bits" and never fixes a rounding) the reward is exactly zero from step 4 on (<code>dark_integer_bits_zero</code>). The fidelity skeptic added that the chosen learner never becomes "totally predictable", so it fails the sentence's own premise. The known joke behaves the same way. With real-valued lengths, a retold one-symbol joke is "funny" at every retelling (<code>laplace_joke_real_progress_pos</code>); in whole bits it costs one bit every time and pays nothing (<code>laplace_joke_whole_bit_reward_zero</code>).</p>
+
+<p><strong>A charged or a free model.</strong> "White noise pays nothing to one observer and $\log n$ to another" (c09). The second observer treats each observation as a deterministic readout of a hidden label, one hypothesis per outcome. Its surprise is exactly the cost of naming that hypothesis, so once the model is charged its net saving is zero (<code>reveal_surprise_minus_model_cost</code>). The long version's eq. (3) charges the model: $C_l(p, h) = l(p)$ is the length of the compressor itself. A sharper case was "the curiosity budget of a history is exactly its compressibility $n - K$" (c02). There the floor $K$ was supplied by a hypothesis, and the skeptic showed that any integer no larger than the learner's final code length, plus the same constant, would serve in its place. The learner that attains the budget compresses nothing online. Neither statement landed. Each is a necessity witness for charging the model, not a defect of the essay.</p>
+
+<p><strong>Discounted or undiscounted reward.</strong> "Undiscounted reward is maximised by deferring all learning; principle 4 is well-posed only with discounting" (c04). The identity behind it holds (<code>procrastination_gap</code>). The fidelity skeptic noted that the essay's sources print a discounted sum. The mathematical skeptic showed that $\gamma = 1$ is a knife edge: for every $\gamma &lt; 1$ there is a table on which an eager learner strictly wins (<code>discount_reverses_for_every_gamma</code>, whose type is existential; the proof's witness is a two-step table). The conservation law underneath is <code>Finset.sum_range_sub</code>, which holds even when its leading term is replaced by anything at all.</p>
+
+<p><strong>And a few that were scope rather than convention.</strong></p>
+<ul>
+<li>"S2.1 is a theorem in expectation" (c08) holds only in the learner's own expectation (§5).</li>
+<li>"The essay's two interchangeable measures differ by the length of the history" (c06) holds only for the maximum-likelihood learner at repeat-symbol steps, and the essay never calls the two measures interchangeable.</li>
+<li>"General relativity's discovery on Mercury is worth 15 to 16 bits" (c14) is the base-2 logarithm of a signal-to-noise ratio of two literals, under a surrogate that is not a code. Its datum turned out to be a computed term (§12).</li>
+<li>"Every large move of the project's headline counter is a loss" (c16) held only under one filter on which sessions count and at one threshold.</li>
+</ul>
+
+<p>The lesson we take: when a statement is exciting only under a convention left implicit, state it with the convention as a visible parameter. The dark room drawn as a three-column table (Figure 5) is the honest form of the result. A headline that picks one column is not.</p>
+
+<div class="plain"><span class="hdr">In plain terms</span>Imagine three headlines: "Darkness pays forever", "Noise is fascinating to the right mind", "Laziness beats diligence". Each comes from a correct calculation, and each depends on a setting its proposer had left unstated. In the first, the payment is measured in fractions of a bit. In the second, the cost of the mind's own notebook is left out. In the third, the future is valued exactly as much as the present. Fix the setting the way the essay's own sources do, and each headline becomes ordinary.<span class="conf">Analogy confidence 86/100. It leaks only in that "the way the essay's own sources do" is clear for discounting and model charging but less clear for whole bits, which the essay implies by speaking of "the number of bits" without ever fixing rounding.</span></div>
+
+<h2 id="sec10">The thesis that no module states</h2>
+
+<p class="first">The essay's third thesis gives it its title. Section 3.6 says the curious agent "will do its best to select action sequences expected to create observations yielding maximal expected future compression progress, given the limitations of both the compressor and the compressor improvement algorithm". Principle 4 of S2 says the controller uses "a general Reinforcement Learning (RL) algorithm … to maximize expected reward, including intrinsic curiosity reward". And among the crucial ingredients of S6 is "a reward optimizer or reinforcement learner translating rewards into action sequences expected to maximize future reward."</p>
+
+<p>No landed module states this. The register grades it <em>not formalised</em> (row 12). Look back over §4–§8 and every formalisable sentence turns out to be about a passive observer:</p>
+<ul>
+<li><code>CompressionProgress</code> compares update schedules for an exogenous stream.</li>
+<li><code>PrequentialProgress</code> and <code>BayesLearnerProgress</code> score a fixed data string.</li>
+<li><code>CuriosityRewards</code> takes the experiment as a given function of the history.</li>
+<li>Even the "choice" in the errors-versus-improvements theorem is a comparison of two channels, not a decision.</li>
+</ul>
+<p>The tree has no action, no policy, and no expectation over observations that actions generate. A statement of the thesis would need four things:</p>
+<ol>
+<li>a controlled process, with actions and observation kernels;</li>
+<li>a rule by which the compressor updates;</li>
+<li>an objective such as the long version's eq. (2), $u(t) = E_\mu\big[\sum_{\tau=t+1}^{T} r(\tau) \mid h(\le t)\big]$, with a discount;</li>
+<li>the reward generated by the agent's own compressor.</li>
+</ol>
+<p>Two neighbouring sentences are not formalised either. Row 11 is the reward signal stored inside the history that the compressor compresses, a self-reference the long version does not analyse. Row 39 is S4.2's report that noise "did not change the adaptive predictor parameters much".</p>
+
+<p>The published agent-level result closest to the thesis is the knowledge-seeking agents of Orseau, Lattimore and Hutter (2013), cited in §5. Whether this library should build a minimal acting-agent layer, such as a finite decision process with a compression-progress reward, so that the thesis can at least be stated, is filed with this paper as open decision <code>s917-curiosity-agent-thesis</code>. Its falsifier is a landed module that states an expected-future-progress objective over a class of policies and proves a non-definitional property of it.</p>
+
+<p>The essay's own admission is a separate matter. Its approach ignores "the possibility that curiosity may actually be harmful and 'kill the cat.'" Whether seeking progress is good for an agent is an is-to-ought question that the typed vocabulary cannot express. The register points at the existing permanent sorry <code>is_implies_ought_gap</code> of <em>The In-Verse Elephant</em> and files no new one. The tree does contain a sufficient condition for maximising a proxy to be harmless, <code>isMaxOn_iff_of_alignedOn</code>: a proxy that is order-aligned with a goal on the whole set has the same maximisers. Nothing in the tree says whether compression progress satisfies it.</p>
+
+<div class="plain"><span class="hdr">In plain terms</span>We built a careful scale for weighing how much a student learned from each book: the student, the books and the arithmetic are all there. What we did not build is the student walking into the library and choosing which book to take off the shelf. The essay's third thesis is about that walk. Every theorem in this paper is about the scale.<span class="conf">Analogy confidence 88/100. It leaks in that some of the scale theorems already compare two books side by side (§5). A comparison is half of a choice, but only half.</span></div>
+
+<h2 id="sec11">What the experiments say</h2>
+
+<p class="first">The essay ends with predictions for psychologists. "Is the reward indeed strongest when the predictions are improving most rapidly? Does the intrinsic reward indeed vanish as the predictions become perfect or do not improve any more?" In S4.3 it reports that Itti and Baldi's Bayesian surprise "explains certain patterns of human visual attention better than certain previous approaches". The literature pass read the studies that bear on these questions. It read them from raw text: full-text XML from Europe PMC or NCBI, NIH author manuscripts, arXiv and proceedings PDFs. Apart from the NIPS 2005 proceedings PDF, whose printed figures do not meet this project's <code>Measurement</code> form (for example "over 72%" without its numerator), none of the studies was read in its version of record. Under this project's rule, a number becomes a <code>Measurement</code> only when it is read at source and printed in that form. So the register's <em>empiricallyAnchored</em> verdict is empty, and the summary below gives directions only, with no numbers.</p>
+
+<ul>
+<li><strong>Bayesian surprise and gaze: supported, as worded.</strong> Itti and Baldi's study (NIPS 2005, with a 2009 journal version read as an author manuscript) found that saccades favour locations their low-level model rates surprising. Surprise outperformed the other metrics they tested. The essay's hedge ("certain … certain") fits the evidence. The model is per-datum KL information gain over low-level features, not the compression progress of a lifelong compressor.</li>
+<li><strong>Neither too predictable nor too surprising: supported, but not specific.</strong> Infants look away from both very predictable and very surprising sequences (Kidd, Piantadosi and Aslin 2012). That is a U-shape in surprisal. It agrees with S3.5 and equally with older inverted-U accounts, and it does not measure progress.</li>
+<li><strong>Reward strongest where learning is fastest: partly supported.</strong> Infants' attention was predicted more strongly by learning progress than by surprise or predictability (Poli et al. 2020). When people choose among activities, learning progress helps explain their choices, but only together with competence and not on its own (Ten et al. 2021).</li>
+<li><strong>Reward vanishes once learning stops: contested.</strong> In a 2025 study, people kept exploring a highly stochastic, reward-free region of an environment, although an information-gain agent could in principle have learnt its structure and lost interest. Novelty-driven models explained their choices better than information-gain models (Modirshanechi et al. 2025; the task carried a monetary reward, so it tests exploration under external reward rather than pure curiosity; N = 57, one lab). In free-choice tasks people also kept sampling activities that could not be learnt (Baranes, Oudeyer and Gottlieb 2014; Ten et al. 2021). The best direct test we found goes against the strong form of the prediction.</li>
+<li><strong>Errors versus improvements in artificial agents: consistent with S4.2.</strong> In Burda et al.'s maze experiment a "noisy TV" drastically slowed agents whose curiosity is driven by prediction error, though they sometimes still converged to the extrinsic reward (Burda et al. 2018). This supports the essay's critique of error-based reward. It is not a test of progress-based reward.</li>
+</ul>
+
+<p>Two citation records of S4.3 are recorded as register row 42. The essay prints Itti and Baldi's proceedings as volume 19; the proceedings site gives volume 18. And the 1995 paper the essay cites for the KL reward proposes that variant among three, but its reported tables use the other two.</p>
+
+<h2 id="sec12">Found on the way</h2>
+
+<h3>Grafted citation records</h3>
+
+<p class="first">The essay cites "Algorithmic Theories of Everything" (arXiv:quant-ph/0011122). The tree's record for that preprint, "Schmidhuber 2000", turned out to be spliced. Its URL and description were Jürgen Schmidhuber's. Its DOI, arXiv field, abstract and open-access link belonged to two Nuclear Physics B papers by a different author, Christof Schmidhuber. The literature pass resolved every identifier through Crossref and found the sibling records in the same REFERENCES blocks grafted too:</p>
+<ul>
+<li>the DOI of "Solomonoff 1964" pointed at an obituary;</li>
+<li>a Li–Vitányi DOI pointed at a book review;</li>
+<li>"Levin 1974" pointed at a reply in a classics journal;</li>
+<li>a "Theorem 4.3.3" pointed at a Scholarpedia survey.</li>
+</ul>
+<p>The 2026-09 audit had already reported the first of these (finding U21__audit-007), and none had been repaired. Commit <code>59f70646a</code> repairs the REFERENCES blocks of four modules: AlgorithmicProbability, KolmogorovComplexity, MartinLofRandomness and BornRuleFromBits. Each replacement identifier was verified through Crossref, and the references database was regenerated. The two published module pages that render these records (AlgorithmicProbability, KolmogorovComplexity) are generated by the papers pipeline; until it is re-run they still show the old, grafted records.</p>
+
+<h3>The Mercury Measurement</h3>
+
+<p>One candidate (c14) tried to price general relativity's "additional compression progress" in bits. It used the tree's Measurement <code>mercury_perihelion_residual</code>: $42.9799 \pm 0.0009$ arcseconds per century, described in its docstring as Mercury's anomalous perihelion residual "after subtracting all known Newtonian planetary perturbations". The critic flagged that nobody had read the primary source. In the close-out of this session one reader fetched it, and an independent reader checked that reading on rendered page images of the same PDF. The source is Park et al., <em>The Astronomical Journal</em> 153:121 (2017). The two readers agree on the following.</p>
+
+<ul>
+<li><strong>What the figure is.</strong> $42.9799 \pm 0.0009$ is the "Gravitoelectric (Schwarzschild-like)" row of Park's Table 3. It is a contribution <em>computed</em> inside the JPL ephemeris fitted to MESSENGER ranging. Park obtains it by comparing the nominal integration with one in which the speed of light is essentially infinite, then removing the Lense–Thirring and planetary-mass contributions in the PPN formulation. It is not a residual left after subtracting Newtonian perturbations from a measured total. Park explicitly contrasts this procedure with Clemence's subtraction.</li>
+<li><strong>Where its uncertainty comes from.</strong> The $\pm 0.0009$ comes only from the uncertainties of the PPN parameters: $\beta$ from MESSENGER ranging and $\gamma$ from the Cassini experiment.</li>
+<li><strong>The total, and what cannot be extracted.</strong> The figure the paper treats as fixed by the data is the total precession, $575.3100 \pm 0.0015$, whose uncertainty is the root-sum-square of the Table 3 components. Table 3's rows sum to that total by construction. So subtracting the non-relativistic rows only returns the relativistic rows, and the paper yields no independent "residual".</li>
+<li><strong>What the in-tree comparison checks.</strong> The theorem <code>mercuryGRPrecession_matches_measured</code> is true: the tree's first-post-Newtonian formula, evaluated at $\beta = \gamma = 1$, gives $42.98069$, within $0.0009$ of the row. But the row is general relativity's own term in PPN form, computed inside the fitted ephemeris; Park does not print the $\beta$ and $\gamma$ used for this row. At Park's fitted $\beta$, the same formula with the tree's orbital elements overshoots the row by about 1.3 standard deviations ($\gamma = 1$) or about 2.0 ($\gamma$ at the Cassini value). These offsets were kernel-checked at the formula's scaling, in an evidence file of the scoping directory rather than in the library, and their cause is not identified. Under every reading the two readers considered, the gap between formula and row is at least about $0.0006$, comparable to the $0.0008$ margin. So the 1σ agreement does not discriminate between theories.</li>
+<li><strong>The genuine test.</strong> The test of general relativity the source supports is the fitted $\beta - 1 = (-2.7 \pm 3.9)\times 10^{-5}$, as printed in the abstract and in Park's Section 5. Table 1 prints $-2.6$.</li>
+</ul>
+
+<p>Every Lean statement in the file is true. The defects are descriptive. The repair landing with this paper rewrites the docstrings, the section headers, the experiment's display string and the published module page to say what the number is. It changes no statement and no name. The names <code>mercury_perihelion_residual</code>, <code>newtonian_mercury_falsified</code> and <code>mercuryGRPrecession_matches_measured</code> are now known misnomers, and whether to rename them with deprecated aliases is left open. One more thing turned up: an audit stamp from September, "VERIFIED (IOP abstract)", is unsupported, because the abstract does not print 42.9799. That historical record is left unedited and is annotated in the session-917 journal. For the register the consequence is simple. The datum cannot stand for one of the essay's "previously unexplained deviations from Newton's predictions", so row 5 is out of scope and no bit figure is quoted.</p>
+
+<div class="plain"><span class="hdr">In plain terms</span>A shop's till receipt lists each item and a total. Someone copied one line, "relativity: 42.98", and later read it as "what was left over after everything else was paid for". In fact it was a line the till computed from its own price list. Checking that line against the same price list will come out close by construction, up to parameter values and orbital elements the receipt does not print. The real check is the till's own setting, its parameter β, which was fitted to what the customers actually paid: general relativity says it should be exactly 1, and the fit agrees within its uncertainty.<span class="conf">Analogy confidence 72/100. It leaks because the "price list" was itself fitted to the data, so the till is not wholly self-referential. A β far from 1 would have moved the line, and that is why we call the comparison nearer circular than circular.</span></div>
+
+<h2 id="sec13">What this paper does not claim</h2>
+
+<p><strong>It claims no new mathematics and no priority.</strong> Every theorem here is textbook mathematics or a short consequence of it: the Berry and Kleene argument, Lindley 1956, Shannon and Kraft, Bellemare et al. 2016, and telescoping sums. Uncomputability of Kolmogorov complexity has been machine-checked in HOL4 and Coq, and a Lean 4 package on Reservoir advertises such results (statements not compared). The fixed-data telescoping of compression progress was mechanised in Lean 4 by Mittal and Gupta before this tree's growing-history form.</p>
+
+<p><strong>It does not claim <code>Kc</code> is Kolmogorov complexity.</strong> It is the least-index complexity of one numbering, which is not shown to be additively optimal. Fuel is not running time.</p>
+
+<p><strong>It does not claim the essay is wrong.</strong> One wording is corrected, and the author had corrected it himself. Sixteen rows hold inside one model, and the register does not read the outside of those boundaries as a fault of the essay.</p>
+
+<p><strong>It does not claim the third thesis is false or unformalisable.</strong> It claims only that no module states it (§10).</p>
+
+<p><strong>It claims nothing about human beauty, music, humour, attention, art or science.</strong> Seventeen rows are not adjudicated. No human study is a <code>Measurement</code> here, and the directions reported in §11 are the literature pass's reading of sources that, all but one, were not read in their versions of record.</p>
+
+<p><strong>It does not claim that Bayesian expectations describe the world.</strong> Every expectation in §5 is under the learner's own mixture, apart from the one counter-model under a true hypothesis.</p>
+
+<p><strong>It does not claim a minimal gap detector</strong>, nor anything about description length. The public "102-character" text is unchanged (§7).</p>
+
+<p><strong>It does not claim its classifier means anything.</strong> The verdicts are a table of contents for the theorems, the citations and the admissions. The table itself is a tautology of construction (§3).</p>
+
+<h2 id="sec14">Conclusion</h2>
+
+<p class="first">Asked which new proofs Schmidhuber's essay yields, the honest list is short. There is one family with content: for one concrete machine, no computable procedure finds the shortest program or comes within any fixed number of bits of it, the search from above arrives with no computable signal of arrival, and the fuel-charged minimum is computable. There is a Bayesian layer that is textbook from end to end, now available to the rest of the library as infrastructure. There is a ledger, an answer to the essay's request to compute progress cheaply in one model class, a shorter gap detector whose shortness belongs to the encoding, and one sign. Nothing here is new mathematics.</p>
+
+<p>The more useful finding is the shape of the result. The essay's sentences are generous and its formal apparatus is spare. When every sentence is given the strongest reading under which it can be proved, the proofs come out either textbook or conditional on a choice of units, of model charging or of discounting that the candidates' designers had left implicit, and that, for model charging and discounting, the essay's own longer versions and sources had already fixed. The register makes those choices visible row by row. The dark room drawn as three columns, the past that helps the future in one expectation and not in another, and the joke that is exactly unfunny in one measure and "always funny" in another are, we think, the right way to keep a compressed theory from being read as a stronger one.</p>
+
+<p>The title is a quotation of the essay's abstract, not a theorem of this paper. The steepness of the learning curve is what the essay's curious agent maximises, and the agent is the one thing we could not write down. Everything here weighs a learning curve. Nothing here climbs one. The next question for the library is whether to build the agent. It is filed with this paper as an open decision, with its falsifier.</p>
+
+<hr class="ornament">
+
+<h2 class="appx" id="appA">Appendix A · Lean inventory</h2>
+
+<table>
+<thead><tr><th>Declarations</th><th>Module</th><th>Status</th></tr></thead>
+<tbody>
+<tr><td><code>Kc</code>, <code>no_computable_unbounded_lower_bound</code>, <code>Kc_not_computable</code>, <code>bitLen_Kc_not_computable</code>, <code>no_computable_finder_up_to_additive_bits</code>, <code>computable_finder_exists</code>, <code>K_not_computable_of_simulates</code>, <code>general_interpreter_mutant_false</code></td><td>AlgorithmicInfo/KolmogorovUncomputable</td><td>content, textbook; one numbering</td></tr>
+<tr><td><code>KcFuel</code>, <code>KcFuel_primrec</code>, <code>KcFuel_antitone</code>, <code>KcFuel_eventually_eq</code>, <code>generic_modulus_iff_computable</code>, <code>no_computable_boredom_time_any_observer</code>, <code>permanent_not_re</code>, <code>permanent_decidable_per_datum</code>, <code>plateau_before_progress</code>, <code>no_computable_patience</code>, <code>late_interest</code></td><td>AlgorithmicInfo/KolmogorovUncomputable</td><td>one result through a generic limit lemma</td></tr>
+<tr><td><code>fuelCost</code>, <code>KT</code>, <code>KT_isLeast</code>, <code>min_fuelCost_computable</code>, <code>fuel_aware_computable_limit_not</code>, <code>KT_one_lt_fuelCost_zero</code></td><td>AlgorithmicInfo/KolmogorovUncomputable</td><td>classical (Levin), fuel for time</td></tr>
+<tr><td><code>expected_bayesSurprise_eq_mutualInfo</code>, <code>expected_infoGain_eq_mutualInfo</code>, <code>boring_iff_live_hypotheses_agree</code>, <code>mutualInfo_mixJoint_const</code>, <code>mutualInfo_mixJoint_of_one_live</code>, <code>boring_for_every_observer_iff</code>, <code>reveal_surprise_minus_model_cost</code>, <code>H_mixJoint</code></td><td>InformationTheory/BayesMixture</td><td>textbook (Lindley 1956)</td></tr>
+<tr><td><code>expected_logLoss_saving_bounds</code>, <code>saving_negative_under_truth</code>, <code>totalGain_le_prior_entropy</code>, <code>known_joke_not_funny</code>, <code>retold_noisy_still_informative</code>, <code>predictionGain_eq_infoGain_add_kl</code>, <code>reward_ladder</code>, <code>infoGain_predictionGain_zero_of_const_on_support</code>, <code>expected_surprisal_and_expected_infoGain_rank_oppositely</code></td><td>InformationTheory/CuriosityRewards</td><td>textbook (Bellemare et al. 2016); one counter-model</td></tr>
+<tr><td><code>stepReward</code>, <code>totalProgress_eq_marginalCost_add_endpoints</code>, <code>totalProgress_fixed_data</code>, <code>constant_predictor_earns_zero</code>, <code>procrastination_gap</code>, <code>discount_reverses_for_every_gamma</code>, <code>interestingness_pos_iff_neg_constant</code>, <code>printed_sign_interest_nonneg_iff</code>, <code>repaired_sign_interest_nonneg_iff</code>, <code>hasDerivAt_const_mul_intCast_eq_zero</code></td><td>InformationTheory/CompressionProgress</td><td>bookkeeping; one sign lemma</td></tr>
+<tr><td><code>total_reward_eq</code>, <code>stepReward_eq_sum_counts</code>, <code>stepReward_counts_matter</code>, <code>stepReward_genuine_ml</code>, <code>laplace_reward_ne_history_times_kl_new_old</code>, <code>dark_real_reward_pos</code>, <code>dark_real_reward_ge</code>, <code>dark_real_reward_le</code>, <code>dark_real_total_bracket</code>, <code>dark_integer_bits_zero</code>, <code>dark_two_part_net_neg</code>, <code>dark_two_part_total</code>, <code>nat_code_eventually_constant</code>, <code>laplace_joke_real_progress_pos</code>, <code>laplace_joke_whole_bit_reward_zero</code>, <code>per_symbol_gain_and_history_saving_disagree</code></td><td>InformationTheory/PrequentialProgress</td><td>bookkeeping and arithmetic on one learner</td></tr>
+<tr><td><code>bayes_total_reward_eq</code>, <code>netInfoGain_le_total_reward</code>, <code>bayes_total_reward_le_prior_surprisal_add_kl_gap</code>, <code>bayes_total_reward_le_prior_surprisal_of_empirical_eq</code>, <code>alt_total_reward</code>, <code>alt_total_reward_unbounded</code></td><td>InformationTheory/BayesLearnerProgress</td><td>thin identity; one off-class instance; the in-class expected budget open</td></tr>
+<tr><td><code>hasGap_eq_gapFromPrefix2</code>, <code>it_from_bit_tiny</code>, <code>it_from_bit_tiny_fuel_sharp</code>, <code>tinyGapDetector_differs_off_image</code>, <code>flatCount_tinyGapDetector</code>, <code>flatCount_gapDetectorUnaryAST</code>, <code>tinyGapDetector_rendered_length</code>, <code>gapDetectorUnaryAST_rendered_length</code></td><td>ItFromBit/ShortGapDetector</td><td>self-applied; the encoding does the work</td></tr>
+<tr><td><code>SchmidhuberClaim</code>, <code>SchmidhuberVerdict</code>, <code>classifySchmidhuberClaim</code>, 50 <code>*_verdict</code> exhibits, <code>schmidhuber_claims_audit</code>, 27 bridge theorems</td><td>Metatheory/SchmidhuberCompiled (lands with this paper)</td><td>tautology of construction, disclosed; audit by <code>decide</code>; bridges by reuse</td></tr>
+</tbody>
+</table>
+
+<p>The seven landed modules have 8,879 lines and 341 theorem or lemma declarations (one of them private), with 0 <code>sorry</code> and 0 axioms. Every theorem carries <code>assert_no_sorry</code> and <code>assert_pure_kernel</code>, and there is no <code>native_decide</code>. No declaration was ever a <code>sorry</code>, so the project's public sorry counts do not move. The landing commits are <code>58ea7ba6b</code> (layer 1), <code>b2f27ced6</code> and <code>847b3168f</code> (layer 2).</p>
+
+<h2 class="appx" id="appB">Appendix B · Reproduction</h2>
+
+<pre>git clone https://git.sr.ht/~thisness-us/PhysProof-alpha
+cd PhysProof-alpha &amp;&amp; lake exe cache get
+bash scripts/lake-build.sh PhysProof.Foundations.AlgorithmicInfo.KolmogorovUncomputable
+bash scripts/lake-build.sh PhysProof.Foundations.InformationTheory.BayesLearnerProgress
+bash scripts/lake-build.sh PhysProof.Foundations.ItFromBit.ShortGapDetector
+bash scripts/lake-build.sh PhysProof.Foundations.Metatheory.SchmidhuberCompiled
+# BayesLearnerProgress pulls in PrequentialProgress, CompressionProgress and BayesMixture;
+# the register imports all seven modules. Scoping evidence, every probe with its
+# compiler output, and the skeptic and critic reports:
+#   META/schmidhuber-scope-2026-10-04/</pre>
+
+<h2 class="appx" id="refs">References</h2>
+<div class="refs">
+<p id="ref-sicejl"><strong>Schmidhuber, J. (2009).</strong> Simple algorithmic theory of subjective beauty, novelty, surprise, interestingness, attention, curiosity, creativity, art, science, music, jokes. <em>Journal of the Society of Instrument and Control Engineers</em> (計測と制御) 48(1), 21–32. <a href="https://doi.org/10.11499/sicejl.48.21">doi:10.11499/sicejl.48.21</a>. Read as the publisher's PDF; the superscript numerals of S2 and Figure 1 were re-read on rendered page images.</p>
+<p id="ref-long">Schmidhuber, J. (2009). Driven by compression progress: a simple principle explains essential aspects of subjective beauty, novelty, surprise, interestingness, attention, curiosity, creativity, art, science, music, jokes. <a href="https://arxiv.org/abs/0812.4360">arXiv:0812.4360</a> v2; published in <em>Anticipatory Behavior in Adaptive Learning Systems</em>, LNCS (LNAI) 5499, 48–76, Springer, <a href="https://doi.org/10.1007/978-3-642-02565-5_4">doi:10.1007/978-3-642-02565-5_4</a>. Quoted from arXiv v2; the printed volume was not consulted.</p>
+<p id="ref-2010">Schmidhuber, J. (2010). Formal theory of creativity, fun, and intrinsic motivation (1990–2010). Author's preprint, <a href="https://people.idsia.ch/~juergen/ieeecreative.pdf">people.idsia.ch/~juergen/ieeecreative.pdf</a>. The journal version of record was not consulted, so no volume, pages or DOI are given.</p>
+<p id="ref-curious1991">Schmidhuber, J. (1991). Curious model-building control systems. <em>Proc. International Joint Conference on Neural Networks</em>, Singapore, vol. 2, 1458–1463, IEEE (venue as printed on the author copy). Author copy, <a href="https://sferics.idsia.ch/pub/juergen/curioussingapore.pdf">sferics.idsia.ch/pub/juergen/curioussingapore.pdf</a>, read as page images. The essay's ref. 37. No DOI asserted.</p>
+<p id="ref-storck">Storck, J., Hochreiter, S. &amp; Schmidhuber, J. (1995). Reinforcement driven information acquisition in non-deterministic environments. <em>Proc. ICANN'95</em>, vol. 2, 159–164, EC2 &amp; Cie, Paris. Author copy, <a href="https://people.idsia.ch/~juergen/icann95new.pdf">people.idsia.ch/~juergen/icann95new.pdf</a>.</p>
+<p id="ref-lindley">Lindley, D. V. (1956). On a measure of the information provided by an experiment. <em>The Annals of Mathematical Statistics</em> 27(4), 986–1005. <a href="https://doi.org/10.1214/aoms/1177728069">doi:10.1214/aoms/1177728069</a>.</p>
+<p id="ref-bellemare">Bellemare, M. G., Srinivasan, S., Ostrovski, G., Schaul, T., Saxton, D. &amp; Munos, R. (2016). Unifying count-based exploration and intrinsic motivation. <a href="https://arxiv.org/abs/1606.01868v2">arXiv:1606.01868v2</a>.</p>
+<p id="ref-ksa">Orseau, L., Lattimore, T. &amp; Hutter, M. (2013). Universal knowledge-seeking agents for stochastic environments. Author copy, <a href="https://hutter1.net/publ/ksaprob.pdf">hutter1.net/publ/ksaprob.pdf</a>. The PDF header gives title and authors only; the year and venue (ALT 2013) come from a secondary citation (Aslanides, Leike and Hutter 2017) and were not checked.</p>
+<p id="ref-mittal">Mittal, A. &amp; Gupta, D. (2026). Signed compression progress on a sealed audit is Goodhart-resistant. <a href="https://arxiv.org/abs/2606.11417v1">arXiv:2606.11417v1</a>.</p>
+<p id="ref-catt">Catt, E. &amp; Norrish, M. (2021). On the formalisation of Kolmogorov complexity. <em>Proceedings of the 10th ACM SIGPLAN International Conference on Certified Programs and Proofs</em> (CPP 2021), 291–299. <a href="https://doi.org/10.1145/3437992.3439921">doi:10.1145/3437992.3439921</a>. Abstract page and bibliographic record read; the proof source was not consulted.</p>
+<p id="ref-forster">Forster, Y., Kunze, F. &amp; Lauermann, N. (2022). Synthetic Kolmogorov complexity in Coq. ITP 2022, LIPIcs 237, 12:1–12:19. <a href="https://doi.org/10.4230/LIPIcs.ITP.2022.12">doi:10.4230/LIPIcs.ITP.2022.12</a>. Abstract page and bibliographic record read; the proof source was not consulted.</p>
+<p id="ref-milovanov">AlexeyMilovanov (GitHub). kolmogorov_complexity, a Lean 4 package listed on Reservoir. <a href="https://github.com/AlexeyMilovanov/kolmogorov-complexity-lean">github.com/AlexeyMilovanov/kolmogorov-complexity-lean</a>. Only the Reservoir listing was read; the source was not inspected and its statements were not compared.</p>
+<p id="ref-livitanyi">Li, M. &amp; Vitányi, P. (1997). <em>An Introduction to Kolmogorov Complexity and Its Applications</em>, 2nd ed. Springer. <a href="https://doi.org/10.1007/978-1-4757-2606-0">doi:10.1007/978-1-4757-2606-0</a>. The essay's ref. 25; bibliographic record only.</p>
+<p id="ref-itti">Itti, L. &amp; Baldi, P. (2005). Bayesian surprise attracts human attention. <em>Advances in Neural Information Processing Systems 18</em> (NIPS 2005), MIT Press. Proceedings PDF read. Journal version: Itti, L. &amp; Baldi, P. (2009), <em>Vision Research</em> 49(10), 1295–1306, <a href="https://doi.org/10.1016/j.visres.2008.09.007">doi:10.1016/j.visres.2008.09.007</a>, read as the NIH author manuscript.</p>
+<p id="ref-kidd">Kidd, C., Piantadosi, S. T. &amp; Aslin, R. N. (2012). The Goldilocks effect: human infants allocate attention to visual sequences that are neither too simple nor too complex. <em>PLoS ONE</em> 7(5), e36399. <a href="https://doi.org/10.1371/journal.pone.0036399">doi:10.1371/journal.pone.0036399</a>. Read as Europe PMC full-text XML.</p>
+<p id="ref-poli">Poli, F., Serino, G., Mars, R. B. &amp; Hunnius, S. (2020). Infants tailor their attention to maximize learning. <em>Science Advances</em> 6(39), eabb5053. <a href="https://doi.org/10.1126/sciadv.abb5053">doi:10.1126/sciadv.abb5053</a>. Read as Europe PMC full-text XML; supplement not read.</p>
+<p id="ref-ten">Ten, A., Kaushik, P., Oudeyer, P.-Y. &amp; Gottlieb, J. (2021). Humans monitor learning progress in curiosity-driven exploration. <em>Nature Communications</em> 12, 5972. <a href="https://doi.org/10.1038/s41467-021-26196-w">doi:10.1038/s41467-021-26196-w</a>. Read as Europe PMC full-text XML.</p>
+<p id="ref-baranes">Baranes, A., Oudeyer, P.-Y. &amp; Gottlieb, J. (2014). The effects of task difficulty, novelty and the size of the search space on intrinsically motivated exploration. <em>Frontiers in Neuroscience</em> 8, 317. <a href="https://doi.org/10.3389/fnins.2014.00317">doi:10.3389/fnins.2014.00317</a>. Abstract and discussion read from NCBI full text.</p>
+<p id="ref-modir">Modirshanechi, A., Lin, W.-H., Xu, H. A., Herzog, M. H. &amp; Gerstner, W. (2025). Novelty as a drive of human exploration in complex stochastic environments. <em>PNAS</em> 122(39), e2502193122. <a href="https://doi.org/10.1073/pnas.2502193122">doi:10.1073/pnas.2502193122</a>. Read as NCBI full-text XML.</p>
+<p id="ref-burda">Burda, Y., Edwards, H., Pathak, D., Storkey, A., Darrell, T. &amp; Efros, A. A. (2018). Large-scale study of curiosity-driven learning. <a href="https://arxiv.org/abs/1808.04355">arXiv:1808.04355</a>.</p>
+<p id="ref-park">Park, R. S., Folkner, W. M., Konopliv, A. S., Williams, J. G., Smith, D. E. &amp; Zuber, M. T. (2017). Precession of Mercury's perihelion from ranging to the MESSENGER spacecraft. <em>The Astronomical Journal</em> 153, 121. <a href="https://doi.org/10.3847/1538-3881/aa5be2">doi:10.3847/1538-3881/aa5be2</a>. Publisher PDF read; Tables 1 and 3 and Eq. (1) re-read on rendered page images.</p>
+<p id="ref-physproof-a">Mischa &amp; Claude (2026a). <em>The In-Verse Elephant, Compiled.</em> PhysProof. <a href="https://physproof.thisness.us/in-verse">physproof.thisness.us/in-verse</a>.</p>
+<p id="ref-physproof-b">Mischa &amp; Claude (2026b). <em>Compression Is Intelligence, Compiled.</em> PhysProof. <a href="https://physproof.thisness.us/compression-intelligence">physproof.thisness.us/compression-intelligence</a>.</p>
+<p id="ref-physproof-c">Mischa &amp; Claude (2026c). <em>The Extractable Fraction, Compiled.</em> PhysProof. <a href="https://physproof.thisness.us/extractable-fraction">physproof.thisness.us/extractable-fraction</a>.</p>
+<p id="ref-physproof-d">Mischa &amp; Claude (2026d). <em>The Polynomial Haystack, Compiled.</em> PhysProof. <a href="https://physproof.thisness.us/p-vs-np">physproof.thisness.us/p-vs-np</a>.</p>
+</div>
+
+</body>
+</html>
