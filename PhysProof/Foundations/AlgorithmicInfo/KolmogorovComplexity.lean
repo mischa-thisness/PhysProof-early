@@ -95,8 +95,7 @@ import Mathlib.Util.AssertNoSorry
 
 /- REFERENCES
 PAPER: Kolmogorov 1965
-  url: https://doi.org/10.1016/S0019-9958(65)90225-8
-  "Three Approaches to the Quantitative Definition of Information. Problems of Information Transmission 1(1): 1-7. Defines K(x) as the shortest description length."
+  "Three Approaches to the Quantitative Definition of Information. Problems of Information Transmission 1(1): 1-7 (1965); no DOI known. Defines K(x) as the shortest description length. (Record repaired 2026-10-05: the previous url, doi:10.1016/S0019-9958(65)90225-8, does not exist; Crossref and doi.org both return 404.)"
 
 PAPER: Chaitin 1966
   url: https://doi.org/10.1145/321356.321363
