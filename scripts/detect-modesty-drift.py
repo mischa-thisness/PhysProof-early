@@ -141,6 +141,8 @@ AXIOM_DECL_RE = re.compile(
 _AXIOM_DECL_CASES = [
     ('       axiom has taken the retired name. Neither may pass silently."', None),
     ('       axiom was renamed or retired."', None),
+    # Linter.lean:206 — the base name of "contagion." is the empty string.
+    ('        axiom contagion. Downstream code inheriting this value gets an \\', None),
     ("axiom foo : P", "foo"),
     ("axiom nelson_analytic_vector_ess_self_adjoint_axiom", "nelson_analytic_vector_ess_self_adjoint_axiom"),
     ("private axiom bar (x : Nat) : x = x", "bar"),
