@@ -125,9 +125,41 @@ AXIOM_TOKEN_RE = re.compile(r"\b[A-Za-z_][A-Za-z0-9_']*_axiom\b")
 AXIOM_DECL_RE = re.compile(
     r"^[ \t]*(?:@\[[^\]\n]*\][ \t]*)*"
     r"(?:(?:private|protected|noncomputable|unsafe|scoped|local)[ \t]+)*"
-    r"axiom[ \t]+([^\s({\[:]+)",
+    r"axiom[ \t]+([^\s({\[:]+)"
+    # A declaration name is followed by a binder, a colon or the end of the
+    # line. A string-literal continuation line that happens to begin with
+    # "axiom" ("axiom has taken ...", AxiomCarriers.lean:616; "axiom was
+    # renamed ...", :495) is not, and before s918 it was harvested as a live
+    # axiom named "has" / "was" (s917-stone-verify-findings item 1).
+    r"(?=[ \t]*(?:$|[:({\[⦃]))",
     re.M,
 )
+
+# (line, expected first-captured name or None). Run by --self-test. The first
+# two rows are the s917 phantoms; a regex without the lookahead above captures
+# "has" and "was" there, which is the mutation this table exists to catch.
+_AXIOM_DECL_CASES = [
+    ('       axiom has taken the retired name. Neither may pass silently."', None),
+    ('       axiom was renamed or retired."', None),
+    ("axiom foo : P", "foo"),
+    ("axiom nelson_analytic_vector_ess_self_adjoint_axiom", "nelson_analytic_vector_ess_self_adjoint_axiom"),
+    ("private axiom bar (x : Nat) : x = x", "bar"),
+    ("axiom Baz.placeholder : Baz", "Baz.placeholder"),
+    ("axiom quux {α : Type} : α → α", "quux"),
+    ("@[simp] axiom corge:True", "corge"),
+]
+
+
+def _self_test(rx=None):
+    """Check AXIOM_DECL_RE against _AXIOM_DECL_CASES; return the failures."""
+    rx = rx or AXIOM_DECL_RE
+    bad = []
+    for line, want in _AXIOM_DECL_CASES:
+        m = rx.search(line)
+        got = m.group(1) if m else None
+        if got != want:
+            bad.append((line, want, got))
+    return bad
 
 # Retired-in-place names: an axiom retired to a theorem KEEPING its legacy
 # `*_axiom` name (the s344/s346 CPT convention — `theorem
@@ -696,7 +728,19 @@ def main():
                              "honesty-detector self-test harness)")
     parser.add_argument("--strict", action="store_true",
                         help="Exit 1 if any non-allowlisted finding remains")
+    parser.add_argument("--self-test", action="store_true",
+                        help="Check the live-axiom declaration regex against "
+                             "its fixture rows (incl. the s917 string-literal "
+                             "phantoms) and exit")
     args = parser.parse_args()
+
+    if args.self_test:
+        bad = _self_test()
+        for line, want, got in bad:
+            print(f"FAIL: {line!r}: expected {want!r}, got {got!r}")
+        print(f"modesty-drift self-test: {len(_AXIOM_DECL_CASES) - len(bad)}/"
+              f"{len(_AXIOM_DECL_CASES)} pass")
+        sys.exit(1 if bad else 0)
 
     scan_root = os.path.abspath(args.root) if args.root else PROJECT_DIR
     skip_report_write = args.root is not None

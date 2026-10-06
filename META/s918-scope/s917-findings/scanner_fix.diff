@@ -1,0 +1,15 @@
+--- scripts/detect-modesty-drift.py	2026-06-16 10:58:22.220879245 -0600
++++ scripts/detect-modesty-drift.py (proposed)	2026-10-05 21:03:11.709539302 -0600
+@@ -125,7 +125,11 @@
+ AXIOM_DECL_RE = re.compile(
+     r"^[ \t]*(?:@\[[^\]\n]*\][ \t]*)*"
+     r"(?:(?:private|protected|noncomputable|unsafe|scoped|local)[ \t]+)*"
+-    r"axiom[ \t]+([^\s({\[:]+)",
++    r"axiom[ \t]+([^\s({\[:]+)"
++    # A declaration name is followed by a binder, a colon or the end of the
++    # line. A string-literal continuation line that happens to begin with
++    # "axiom" ("axiom has taken ...", AxiomCarriers.lean:616) is not.
++    r"(?=[ \t]*(?:$|[:({\[⦃]))",
+     re.M,
+ )
+ 

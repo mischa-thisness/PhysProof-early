@@ -1,0 +1,6 @@
+import PhysProof.Targets.ItFromBitBridge
+open PhysProof
+#check @spectralMeasure_supportsSpectrum
+#print axioms spectralMeasure_supportsSpectrum
+#print axioms bit_implies_it_of_uniform_gap
+#print axioms it_from_bit_bridge_unconditional
