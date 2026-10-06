@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-06T01:39:40.191172+00:00",
+  "generated": "2026-10-06T03:40:10.144063+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -320,17 +320,9 @@
       ]
     },
     {
-      "name": "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom",
-      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 239,
-      "level": 2,
-      "level_label": "physics",
-      "experiments_depending": []
-    },
-    {
       "name": "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1750,
+      "line": 1767,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -338,7 +330,7 @@
     {
       "name": "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1843,
+      "line": 1860,
       "level": 1,
       "level_label": "mathlib-debt",
       "experiments_depending": []
@@ -3568,7 +3560,6 @@
       "landauer_erasure_jun",
       "planck_length_codata"
     ],
-    "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom": [],
     "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution": [],
     "PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom": [],
     "PhysProof.CybenkoLemma1.relu_discriminatory_axiom": [],
@@ -4186,14 +4177,14 @@
     ]
   },
   "stats": {
-    "total_axioms": 147,
+    "total_axioms": 146,
     "total_experiments": 139,
     "axioms_with_experiment_coverage": 58,
-    "coverage_pct": 39.5,
-    "axioms_with_any_usage": 86,
-    "reachable_coverage_pct": 58.5,
+    "coverage_pct": 39.7,
+    "axioms_with_any_usage": 85,
+    "reachable_coverage_pct": 58.2,
     "dead_axioms": 61,
-    "reserved_axioms": 28,
+    "reserved_axioms": 27,
     "by_level": {
       "kernel": {
         "count": 0,
@@ -4204,7 +4195,7 @@
         "covered": 0
       },
       "physics": {
-        "count": 145,
+        "count": 144,
         "covered": 58
       },
       "placeholder": {

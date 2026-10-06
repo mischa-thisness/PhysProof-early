@@ -1,10 +1,10 @@
 {
  "query_scope": "declaring-module-v1",
- "generated": "2026-10-06T01:17:34.483058+00:00",
- "lean_max_mtime": 1791249099.9251711,
- "scanned": 21693,
- "pure": 20957,
- "impure_count": 736,
+ "generated": "2026-10-06T03:36:13.370246+00:00",
+ "lean_max_mtime": 1791257517.9689772,
+ "scanned": 21756,
+ "pure": 21023,
+ "impure_count": 733,
  "impure": {
   "PhysProof.Awareness.sun_alphabetization_closure_open": {
    "module": "PhysProof.Foundations.Awareness.Sun",
@@ -2799,24 +2799,6 @@
    "module": "PhysProof.Physics.GUT.AnomalyCancellation",
    "axioms": [
     "PhysProof.Spin10SpinorAnomalyFreeHolds.placeholder"
-   ]
-  },
-  "PhysProof.UnboundedOperator.diagOp_isEssSelfAdjoint": {
-   "module": "PhysProof.Analysis.UnboundedOperator.DiagonalOperator",
-   "axioms": [
-    "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom"
-   ]
-  },
-  "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom": {
-   "module": "PhysProof.Analysis.UnboundedOperator.AnalyticVector",
-   "axioms": [
-    "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom"
-   ]
-  },
-  "PhysProof.UnboundedOperator.numberOperator_isEssSelfAdjoint": {
-   "module": "PhysProof.Analysis.UnboundedOperator.DiagonalOperator",
-   "axioms": [
-    "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom"
    ]
   },
   "PhysProof.Wheeler.wheeler_finite_energy_bounds_orthogonalization_time": {
@@ -6744,11 +6726,6 @@
    "PhysProof.RiemannHypothesis.berryKeatingOperatorExistenceProperty",
    "PhysProof.RiemannHypothesis.berry_keating_operator_existence_axiom"
   ],
-  "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom": [
-   "PhysProof.UnboundedOperator.diagOp_isEssSelfAdjoint",
-   "PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom",
-   "PhysProof.UnboundedOperator.numberOperator_isEssSelfAdjoint"
-  ],
   "PhysProof.borchers_wightman_hk_gap_transfer": [
    "PhysProof.borchersWightmanHKNetProperty",
    "PhysProof.borchers_wightman_hk_gap_transfer",
@@ -7261,8 +7238,8 @@
    "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.AnalyticVector": {
-   "pure": 237,
-   "impure": 1
+   "pure": 257,
+   "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.AntiunitaryBorelConjugation": {
    "pure": 8,
@@ -7345,8 +7322,8 @@
    "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.DiagonalOperator": {
-   "pure": 23,
-   "impure": 2
+   "pure": 25,
+   "impure": 0
   },
   "PhysProof.Analysis.UnboundedOperator.DiagonalOperatorMaximal": {
    "pure": 21,
@@ -7657,7 +7634,7 @@
    "impure": 0
   },
   "PhysProof.Foundations.InformationTheory.BayesLearnerProgress": {
-   "pure": 56,
+   "pure": 99,
    "impure": 0
   },
   "PhysProof.Foundations.InformationTheory.BayesMixture": {
@@ -7853,7 +7830,7 @@
    "impure": 0
   },
   "PhysProof.Foundations.Metatheory.SchmidhuberCompiled": {
-   "pure": 302,
+   "pure": 303,
    "impure": 0
   },
   "PhysProof.Foundations.Metatheory.SheafOfSorries": {

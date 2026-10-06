@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-06T01:39:44.486329+00:00",
+  "generated": "2026-10-06T03:40:13.978764+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -789,7 +789,7 @@
     {
       "name": "AnalyticOrbit.expOrbit_term_deriv_norm_le",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1562,
+      "line": 1559,
       "unused": [
         "hr_nn"
       ],
@@ -801,7 +801,7 @@
     {
       "name": "AnalyticOrbit.hasDerivAt_expOrbit_general",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2236,
+      "line": 2233,
       "unused": [
         "ht"
       ],
@@ -813,7 +813,7 @@
     {
       "name": "AnalyticOrbit.hasDerivAt_shift_expOrbit_general",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2370,
+      "line": 2367,
       "unused": [
         "ht"
       ],
@@ -825,7 +825,7 @@
     {
       "name": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1988,
+      "line": 1985,
       "unused": [
         "hh"
       ],
@@ -837,7 +837,7 @@
     {
       "name": "AnalyticOrbit.summable_unitary_smul",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 5526,
+      "line": 5523,
       "unused": [
         "hs"
       ],
@@ -2539,6 +2539,18 @@
       "proof_preview": "by   rw [uniformPLApprox_zero_eq]         have hMne : M \u2260 0 := ne_of_gt hM   have h_simp : M ^ 2 * (|x| / M) = M * |x| := by     field_simp   rw [h_simp]       "
     },
     {
+      "name": "unitaryStep",
+      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+      "line": 7346,
+      "unused": [
+        "hs"
+      ],
+      "total_hypotheses": 5,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hr := o.radius_pos   have habs : \u2016Complex.I * (s : \u2102)\u2016 = |s| := by     rw [norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]   h"
+    },
+    {
       "name": "weinbergAngle_at_GUT",
       "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
       "line": 323,
@@ -2576,10 +2588,10 @@
     }
   ],
   "stats": {
-    "total_findings": 208,
+    "total_findings": 209,
     "findings_with_3plus": 15,
     "high_confidence": 14,
-    "low_confidence": 194,
+    "low_confidence": 195,
     "high_confidence_3plus": 3
   }
 }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-04T23:15:16.560624+00:00",
+  "generated": "2026-10-06T02:46:58.045980+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -13688,6 +13688,11 @@
           "name": "unused_hypothesis",
           "value": 0.7,
           "evidence": "unused: hr_lt (confidence=low)"
+        },
+        {
+          "name": "witness_depth_declared_grade",
+          "value": 0.9,
+          "evidence": "proved at declared witness grade (pair: spectrum_avoids_gap)"
         }
       ],
       "bonus": [
@@ -13696,7 +13701,7 @@
           "value": 5.0
         }
       ],
-      "score": 75.0,
+      "score": 68.0,
       "dominant_factor": "unused_hypothesis",
       "cross_reports": []
     },
@@ -13712,6 +13717,11 @@
           "name": "axiom_closure_min_level",
           "value": 1.0,
           "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
+        },
+        {
+          "name": "witness_depth_declared_grade",
+          "value": 0.9,
+          "evidence": "proved at declared witness grade (pair: it_from_bit_bridge)"
         }
       ],
       "bonus": [
@@ -13720,8 +13730,8 @@
           "value": 5.0
         }
       ],
-      "score": 100.0,
-      "dominant_factor": "none",
+      "score": 95.0,
+      "dominant_factor": "witness_depth_declared_grade",
       "cross_reports": []
     },
     {
@@ -15602,13 +15612,13 @@
       11,
       98,
       1,
-      29,
-      12,
+      30,
+      11,
       31,
       258
     ],
     "decile_sparkline": "\u2583\u2584\u2582 \u2583 \u2581 \u2581\u2588",
-    "mean": 54.93,
+    "mean": 54.92,
     "median": 45.0,
     "count_below_50": 375,
     "done_count_below_50": 335,
@@ -15666,13 +15676,26 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-10-04T22:35:54.865070+00:00",
+    "prev_generated": "2026-10-06T01:39:53.808238+00:00",
     "prev_mean": 54.93,
-    "mean_delta": 0.0,
-    "changed": 0,
+    "mean_delta": -0.01,
+    "changed": 2,
     "new_declarations": [],
     "removed_declarations": [],
-    "top_movers": []
+    "top_movers": [
+      {
+        "name": "spectrum_avoids_gap|PhysProof/Targets/ItFromBitBridge.lean",
+        "prev": 75.0,
+        "now": 68.0,
+        "delta": -7.0
+      },
+      {
+        "name": "it_from_bit_bridge|PhysProof/Targets/ItFromBitBridge.lean",
+        "prev": 100.0,
+        "now": 95.0,
+        "delta": -5.0
+      }
+    ]
   },
   "methodology": "Per-declaration composite trust: score = min(100, base \u00d7 \u03a0(penalty factors) + bonus). Multiplicative so a single fraud signal cannot be averaged away. Base from proof_kind (axiom_discharged scaled by the discharged axiom's stratification-level weight); penalties from the honesty detector reports; closure factor REUSES .axiom-stratification.json per-node closures (node-granular \u2014 over-penalizes, never under-penalizes; closure_source records exact/approx/none). Bonuses are additive, bounded, and capped at 100. Stale-provenance entries are excluded. Every score decomposes into the recorded {base, factors, bonus}. See the module docstring's false-positive profile before trusting any single low score."
 }

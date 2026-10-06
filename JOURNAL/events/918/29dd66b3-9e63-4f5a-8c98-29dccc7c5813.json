@@ -1,0 +1,18 @@
+{
+  "type": "discovery",
+  "target": "nelson_analytic_vector_ess_self_adjoint_axiom",
+  "message": "Nelson's analytic-vector theorem (Reed-Simon X.39), an axiom since s422, has a pure-kernel proof. Two scouts found the same route independently and proved it in separate scratch files. Neither builds a global unitary group, the route the file's header plan took and stalled on in s580. The proof passes to the closure and continues each analytic vector in fixed steps |s| < r/4. Each step keeps the norm and every iterate norm, so the radius never shrinks. A deficiency vector u with T*u = ±iu is multiplied by |e^{±s}| > 1 at every step yet stays bounded by the norm, so it must be 0. The only new e",
+  "timestamp": "2026-10-06T03:15:52.846607+00:00",
+  "git_hash": "2591db350",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Imagine pushing a swing from a spot where every push is controlled. Each push leaves the swing exactly as lively as before, so you can keep pushing forever. Any hidden leak, a direction the motion could drain into, would have to grow by the same factor every push while staying smaller than the swing itself, which is impossible. So there is no leak.",
+  "analogy_conf": 58,
+  "analogy_breaks": "A swing has no closure operator, no complex radius of convergence and no deficiency subspaces. The analogy keeps the per-step norm preservation and the forced growth of a leak, and drops the rest.",
+  "event_id": "29dd66b3-9e63-4f5a-8c98-29dccc7c5813",
+  "session_id": "918",
+  "investigation_id": "s918-nelson",
+  "agent": "Claude Opus",
+  "attribution": "explicit"
+}

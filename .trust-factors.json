@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-06T01:39:53.808238+00:00",
+  "generated": "2026-10-06T03:40:22.526502+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -2111,8 +2111,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: nelson_analytic_vector_ess_self_adjoint_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         },
         {
           "name": "unused_hypothesis",
@@ -2126,7 +2126,7 @@
           "value": 5.0
         }
       ],
-      "score": 64.5,
+      "score": 75.0,
       "dominant_factor": "unused_hypothesis",
       "cross_reports": []
     },
@@ -2140,8 +2140,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: nelson_analytic_vector_ess_self_adjoint_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         },
         {
           "name": "unused_hypothesis",
@@ -2150,7 +2150,7 @@
         }
       ],
       "bonus": [],
-      "score": 59.5,
+      "score": 70.0,
       "dominant_factor": "unused_hypothesis",
       "cross_reports": []
     },
@@ -2177,19 +2177,19 @@
       "name": "diagOp_isEssSelfAdjoint",
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
       "status": "done",
-      "proof_kind": "axiom_discharged",
-      "base": 85.0,
-      "base_reason": "axiom_discharged\u2192nelson_analytic_vector_ess_self_adjoint_axiom@L2",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: nelson_analytic_vector_ess_self_adjoint_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 72.2,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -13688,6 +13688,11 @@
           "name": "unused_hypothesis",
           "value": 0.7,
           "evidence": "unused: hr_lt (confidence=low)"
+        },
+        {
+          "name": "witness_depth_declared_grade",
+          "value": 0.9,
+          "evidence": "proved at declared witness grade (pair: spectrum_avoids_gap)"
         }
       ],
       "bonus": [
@@ -13696,7 +13701,7 @@
           "value": 5.0
         }
       ],
-      "score": 75.0,
+      "score": 68.0,
       "dominant_factor": "unused_hypothesis",
       "cross_reports": []
     },
@@ -13712,6 +13717,11 @@
           "name": "axiom_closure_min_level",
           "value": 1.0,
           "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
+        },
+        {
+          "name": "witness_depth_declared_grade",
+          "value": 0.9,
+          "evidence": "proved at declared witness grade (pair: it_from_bit_bridge)"
         }
       ],
       "bonus": [
@@ -13720,8 +13730,8 @@
           "value": 5.0
         }
       ],
-      "score": 100.0,
-      "dominant_factor": "none",
+      "score": 95.0,
+      "dominant_factor": "witness_depth_declared_grade",
       "cross_reports": []
     },
     {
@@ -15601,14 +15611,14 @@
       71,
       11,
       98,
-      1,
+      0,
       29,
       12,
       31,
-      258
+      259
     ],
     "decile_sparkline": "\u2583\u2584\u2582 \u2583 \u2581 \u2581\u2588",
-    "mean": 54.93,
+    "mean": 54.99,
     "median": 45.0,
     "count_below_50": 375,
     "done_count_below_50": 335,
@@ -15666,13 +15676,32 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-10-04T23:15:16.560624+00:00",
-    "prev_mean": 54.93,
-    "mean_delta": 0.0,
-    "changed": 0,
+    "prev_generated": "2026-10-06T02:46:58.045980+00:00",
+    "prev_mean": 54.92,
+    "mean_delta": 0.07,
+    "changed": 3,
     "new_declarations": [],
     "removed_declarations": [],
-    "top_movers": []
+    "top_movers": [
+      {
+        "name": "diagOp_isEssSelfAdjoint|PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+        "prev": 72.2,
+        "now": 100.0,
+        "delta": 27.8
+      },
+      {
+        "name": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t|PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+        "prev": 64.5,
+        "now": 75.0,
+        "delta": 10.5
+      },
+      {
+        "name": "AnalyticOrbit.hasDerivAt_expOrbit_general|PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+        "prev": 59.5,
+        "now": 70.0,
+        "delta": 10.5
+      }
+    ]
   },
   "methodology": "Per-declaration composite trust: score = min(100, base \u00d7 \u03a0(penalty factors) + bonus). Multiplicative so a single fraud signal cannot be averaged away. Base from proof_kind (axiom_discharged scaled by the discharged axiom's stratification-level weight); penalties from the honesty detector reports; closure factor REUSES .axiom-stratification.json per-node closures (node-granular \u2014 over-penalizes, never under-penalizes; closure_source records exact/approx/none). Bonuses are additive, bounded, and capped at 100. Stale-provenance entries are excluded. Every score decomposes into the recorded {base, factors, bonus}. See the module docstring's false-positive profile before trusting any single low score."
 }

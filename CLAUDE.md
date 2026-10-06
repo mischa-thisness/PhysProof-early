@@ -294,7 +294,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-05T19:40:02-06:00 -->
+<!-- Last updated: 2026-10-05T21:40:31-06:00 -->
 
 ## Current Project State
 
@@ -305,7 +305,7 @@ Build completed successfully.
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 32 — documented admissions; DO NOT DISCHARGE
 - Sorry tokens in source: 39 (= open + permanent)
-- Done: 649 — 554 genuine · 74 axiom-discharged · 21 specified (conditional-form)
+- Done: 649 — 555 genuine · 73 axiom-discharged · 21 specified (conditional-form)
 - Done (historical): 821 — 158 excluded as stale: 132 vanished, 23 missing-file, 3 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
 - Ready: 7
@@ -327,15 +327,19 @@ Build completed successfully.
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       917 sessions
+       918 sessions
 
 ### Next Priority
-The open decisions are filed under `JOURNAL/continuity/` with stable ids:
+- `s918-compact-simple-classification` (owner): retire the provable-as-stated axiom
+  with its group-independence theorem beside it, relabel it, or make
+  `HasDynkinType` depend on `G` first.
+- `s918-node-trust-kernel-census` (owner): should per-node trust be computed from the
+  kernel census? 10 nodes read L1 while their modules are kernel-impure.
+- `spectralPVM_exists_axiom` is the last Layer-1 item; it needs a fresh scope before
+  any pricing.
+- s917 finding (4), the triplicated private helpers, is deferred. It is a
+  multi-module refactor (L2) of low value.
 
-- `s917-inclass-expected-bayes-budget`. Can the in-class expected lifetime curiosity
-  budget, E[Σ reward] ≤ log(1/w θ) + (A − 1), be kernel-checked for a finite full-support
-  i.i.d. class? The critic sketched it and checked it numerically only, with an
-  estimated 300–500 lines (uncalibrated). A proof settles it, and so does a
-  kernel-checked counterexample.
-- `s917-curiosity-agent-thesis`. Should the library model an acting agent (a policy, an
+### Previous predictions
+
 - …(truncated — see latest journal)

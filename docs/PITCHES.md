@@ -121,7 +121,7 @@ about it" framings.
 > have probably seen:
 >
 > We publish honest counts. Of <!-- AUTO-STATE:counts:total -->863<!-- /AUTO-STATE:counts:total --> typechecking declarations,
-> the honest headline is <!-- AUTO-STATE:counts:headline -->649 = 554 genuine + 21 specified + 74 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->,
+> the honest headline is <!-- AUTO-STATE:counts:headline -->649 = 555 genuine + 21 specified + 73 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->,
 > with <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck (permanent-by-design admissions,
 > do-not-discharge by policy). The dashboard's "proved" pill opens a
 > modal showing this breakdown live. We refuse the headline

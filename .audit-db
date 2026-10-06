@@ -1,15 +1,15 @@
 {
-  "generated": "2026-10-05T10:01:38.122537",
+  "generated": "2026-10-05T20:46:33.748187",
   "stats": {
-    "total_findings": 36,
+    "total_findings": 37,
     "critical": 0,
     "high": 0,
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 449,
-    "files_with_findings": 13,
-    "files_clean": 436,
+    "files_audited": 457,
+    "files_with_findings": 14,
+    "files_clean": 443,
     "integrity_avg": 97
   },
   "findings": [
@@ -144,6 +144,12 @@
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
       "line": 848,
       "declaration": "pvsnpPermanentGaps"
+    },
+    {
+      "type": "axiom-trace",
+      "file": "PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean",
+      "line": 1870,
+      "declaration": "schmidhuberPermanentGapPointers"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
@@ -1044,6 +1050,14 @@
       "auditDate": "2026-03-20"
     },
     {
+      "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean",
+      "id": "kolmogorov_uncomputable",
+      "label": "Least-Index Complexity Is Uncomputable (Code numbering)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Foundations/Awareness/A4Invariance.lean",
       "id": "awareness_a4_invariance",
       "label": "AWARENESS \u00b7 A4 invariance under benchmark revision (\u00a78.1)",
@@ -1454,6 +1468,30 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Foundations/InformationTheory/BayesLearnerProgress.lean",
+      "id": "bayes_learner_progress",
+      "label": "Bayes Learner Progress (mixture code minus final plug-in code)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/BayesMixture.lean",
+      "id": "bayes_mixture",
+      "label": "Bayes Mixture (posterior, information gain, Lindley's zero set)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/CompressionProgress.lean",
+      "id": "compression_progress",
+      "label": "Compression Progress (accounting lemmas)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
       "id": "cross_entropy_kl",
       "label": "Cross-Entropy & KL Divergence",
@@ -1462,6 +1500,14 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-06-08"
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/CuriosityRewards.lean",
+      "id": "curiosity_rewards",
+      "label": "Curiosity Rewards (past and future, prediction gain, the known joke)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
@@ -1481,6 +1527,14 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-07-23"
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/PrequentialProgress.lean",
+      "id": "prequential_progress",
+      "label": "Prequential Progress (per-symbol codes, dark room)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
@@ -1737,6 +1791,14 @@
       "auditDate": "2026-03-17"
     },
     {
+      "file": "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean",
+      "id": "short_gap_detector",
+      "label": "Short Gap Detector (the encoding does the work)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
       "id": "bf_turing_complete",
       "label": "Turing Completeness",
@@ -1853,6 +1915,15 @@
       "findings": 0,
       "contagion": 0,
       "auditDate": "2026-04-23"
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean",
+      "id": "schmidhuber_compiled",
+      "label": "Schmidhuber 2009, Compiled (the compression-progress claim register)",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 1,
+      "auditDate": "2026-10-05"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",

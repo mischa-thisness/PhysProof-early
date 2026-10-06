@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-04T16:35:27.047474",
+  "generated": "2026-10-05T20:46:27.102480",
   "stats": {
     "total": 8,
     "open": 7,
@@ -5213,7 +5213,9 @@
       "blocked_by": [
         "borel_pvm"
       ],
-      "blocks": [],
+      "blocks": [
+        "borel_grade_unbounded"
+      ],
       "attempts": 2,
       "last_attempt": "2026-08-01T20:30:06.570112",
       "last_attempt_notes": "[success] direct:density-law-absorbs-the-pole: CLOSED pure-kernel in one session. The priced truncation ladder was never needed: at sqrt-S-shifted states the \u00a75 density law gives (1-t\u00b2)\u00b7phi(t) = t\u00b7sqrt(1-t\u00b2), bounded continuous, so RMK applies directly; operator side via self-adjoint cfc mover + cfcApply_mul/congr + cutoff strip; polarization free (offDiagIntegralB is defined as the four-diagonal combination; hand-rolled inner_map_polarization for T.toFun compiled first try). \u00a716 of BoundedTransformLift.lean + closure in SpectralUniqueness.lean.",
@@ -5264,7 +5266,9 @@
       "blocked_by": [
         "borel_pvm"
       ],
-      "blocks": [],
+      "blocks": [
+        "borel_grade_unbounded"
+      ],
       "attempts": 7,
       "last_attempt": "2026-08-02T02:55:56.532429",
       "last_attempt_notes": "[success] parallel:r5-full-ladder-stage4-closed: CLOSED pure-kernel, fourth worktree shift, full ladder no fallback: resolvent lower bound (norm-sq splits, cross term dies by symmetry-realness) -> dense range at every nonreal z (annihilator + A1-prime at conj z; no surjectivity needed) -> resolvent agreement (Continuous.ext_on) -> DCT sampled-sum bridge -> the in-house Poisson engine (arctan FTC + intervalIntegral_integral_swap Fubini + 5-case DCT limit + the symmetric-shrink boundary solution: moving-endpoint atoms vanish by summability) -> Measure.ext_of_Icc (the drawer held the key stone) -> diagonal-direct assembly (no polarization needed) -> BorelPVM.ext -> sorry replaced. spectral_theoremB (exists-unique, Stage-5 front theorem) added in the same motion. Probe: dirac 1 = the constructed lift for idOp BY UNIQUENESS \u2014 the s774 counterexample story closes on its positive twin.",
@@ -8033,7 +8037,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-31T00:00:00",
       "last_attempt_notes": "[session 118] [success] THE critical path blocker. PVM dyadic monotonicity via proj_subset + norm_proj_mono + Pythagorean sum identity. 10 infrastructure lemmas added.",
-      "line": 4521,
+      "line": 4527,
       "missing_typeclasses": [],
       "name": "theorem sum_norm_sq_proj_mono",
       "reference": "",
@@ -8316,7 +8320,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-07T00:00:00",
       "last_attempt_notes": "[session 157] [success] hypothesis generalization + Finset.sum_congr",
-      "line": 1092,
+      "line": 1096,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_eq_of_proj_Ico_eq",
       "reference": "",
@@ -8364,7 +8368,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 129] [success] dyadic sample points",
-      "line": 1256,
+      "line": 1269,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_product_eq_h",
       "reference": "",
@@ -8595,7 +8599,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-02T00:00:00",
       "last_attempt_notes": "[session 131] [success] (from journal)",
-      "line": 1843,
+      "line": 1856,
       "missing_typeclasses": [],
       "name": "theorem stepApprox_prodInd_eventually_eq",
       "reference": "",
@@ -9010,7 +9014,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 48] [success] via closed graph theorem",
-      "line": 230,
+      "line": 249,
       "missing_typeclasses": [],
       "name": "theorem closed_bijective_boundedInverse",
       "reference": "Reed & Simon Vol I, Theorem III.12",
@@ -9047,7 +9051,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T14:47:56.876310",
       "last_attempt_notes": "Set-theoretic case analysis, 1 narrow sorry for non-closed operators",
-      "line": 303,
+      "line": 322,
       "missing_typeclasses": [],
       "name": "theorem spectrum_eq_union",
       "reference": "[Folland, Quantum Field Theory: A Tourist Guide for Mathematicians](https://bookstore.ams.org/surv-149)",
@@ -9084,7 +9088,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T21:47:10.713168",
       "last_attempt_notes": "",
-      "line": 847,
+      "line": 866,
       "missing_typeclasses": [],
       "name": "theorem resolventSet_isOpen",
       "reference": "[Reed & Simon Vol I, Theorem VI.5](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -9121,7 +9125,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T16:55:12.772135",
       "last_attempt_notes": "",
-      "line": 281,
+      "line": 301,
       "missing_typeclasses": [],
       "name": "def generator",
       "reference": "[Reed & Simon Vol I, Theorem VIII.8](https://www.sciencedirect.com/book/9780125850506/methods-of-modern-mathematical-physics)",
@@ -9169,7 +9173,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] U(t) preserves inner products",
-      "line": 791,
+      "line": 835,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryOp_inner_preserving",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9217,7 +9221,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] U(-t) is right inverse",
-      "line": 830,
+      "line": 874,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryOp_surjective",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9265,7 +9269,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] group law U(s+t) = U(s)U(t)",
-      "line": 871,
+      "line": 915,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryGroup_map_add",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9312,7 +9316,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] U(0) = I",
-      "line": 895,
+      "line": 939,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryGroup_map_zero",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9360,7 +9364,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-01T00:00:00",
       "last_attempt_notes": "[session 121] [success] weak\u2192strong: \u2016U(h)x-x\u2016\u00b2 = 2\u2016x\u2016\u00b2 - 2Re\u27e8x,U(h)x\u27e9 \u2192 0. **PROVED.**",
-      "line": 957,
+      "line": 1001,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryGroup_strong_continuity",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9407,7 +9411,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-04-04T15:54:17.866058",
       "last_attempt_notes": "[session 75] [success] (from journal)",
-      "line": 1216,
+      "line": 1260,
       "missing_typeclasses": [],
       "name": "theorem spectralUnitaryGroup_inner_continuous",
       "reference": "Reed & Simon Vol. I, Thm VII.2 + VIII.8",
@@ -9555,7 +9559,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T23:11:26.036160",
       "last_attempt_notes": "",
-      "line": 2483,
+      "line": 2380,
       "missing_typeclasses": [],
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarI_surjective",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9603,7 +9607,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 94] [success] 65 lines. Time-reversal G'(t)=G(-t), Stone quotient t\u207b\u00b9\u2192-(\u2212t)\u207b\u00b9, domain transfer G'.gen = -G.gen.",
-      "line": 2701,
+      "line": 2598,
       "missing_typeclasses": [],
       "name": "theorem StronglyContUnitaryGroup.generator_shiftByScalarNegI_surjective",
       "reference": "Reed & Simon Vol. I, Thm VIII.8",
@@ -9619,7 +9623,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 2928,
+      "line": 2825,
       "name": "theorem stones_theorem",
       "kind": "theorem",
       "decl_name": "stones_theorem",
@@ -9656,7 +9660,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "line": 3639,
+      "line": 4854,
       "name": "theorem stones_theorem_unconditional",
       "kind": "theorem",
       "decl_name": "stones_theorem_unconditional",
@@ -9767,7 +9771,7 @@
     },
     {
       "file": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
-      "line": 248,
+      "line": 239,
       "name": "theorem KraftInequalityHolds.placeholder_unconditional",
       "kind": "theorem",
       "decl_name": "KraftInequalityHolds.placeholder_unconditional",
@@ -9848,7 +9852,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 93] [success] statement fix + proof",
-      "line": 522,
+      "line": 513,
       "missing_typeclasses": [],
       "name": "theorem solomonoff_dominance",
       "reference": "Li & Vitanyi (2019), Theorem 4.3.3",
@@ -17935,7 +17939,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 77] [success] (from journal)",
-      "line": 260,
+      "line": 259,
       "missing_typeclasses": [],
       "name": "def MLRandom",
       "reference": "",
@@ -23207,7 +23211,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T21:47:58.073446",
       "last_attempt_notes": "",
-      "line": 214,
+      "line": 215,
       "missing_typeclasses": [],
       "name": "def eigenspaceProjection",
       "reference": "Linear algebra, orthogonal projections",
@@ -23245,7 +23249,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T22:12:41.525816",
       "last_attempt_notes": "",
-      "line": 310,
+      "line": 311,
       "missing_typeclasses": [],
       "name": "def finiteDimPVM",
       "reference": "",
@@ -23283,7 +23287,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T21:47:58.073455",
       "last_attempt_notes": "",
-      "line": 743,
+      "line": 744,
       "missing_typeclasses": [],
       "name": "lemma eigenspaceProjection_ne_zero_of_mem",
       "reference": "Mathlib OrthonormalBasis, InnerProductSpace.rankOne",
@@ -23332,7 +23336,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 76] [success] FILE SORRY-FREE",
-      "line": 1078,
+      "line": 1079,
       "missing_typeclasses": [],
       "name": "theorem ssh_has_band_gap",
       "reference": "[Su, Schrieffer & Heeger, PRL 42, 1698 (1979)](https://scholar.google.com/scholar?q=Su%2C%20Schrieffer%20%26%20Heeger%2C%20PRL%2042%2C%201698%20%281979%29)",
@@ -23381,7 +23385,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 62] [success] eigenvalue trace+det characterization",
-      "line": 1146,
+      "line": 1147,
       "missing_typeclasses": [],
       "name": "theorem silicon_has_band_gap",
       "reference": "[Harrison, *Electronic Structure* (1980)](https://scholar.google.com/scholar?q=Harrison%2C%20%2AElectronic%20Structure%2A%20%281980%29)",
@@ -35535,7 +35539,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 85] [success] \u03b5-ball contradiction",
-      "line": 201,
+      "line": 222,
       "missing_typeclasses": [],
       "name": "theorem spectrum_avoids_gap",
       "reference": "Reed & Simon Vol I, Thm VII.2 (spectrum = support of spectral measure)",
@@ -35584,7 +35588,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 83] [success] structural, depends on spectrum_avoids_gap",
-      "line": 255,
+      "line": 278,
       "missing_typeclasses": [],
       "name": "theorem it_from_bit_bridge",
       "reference": "[Boolos, Burgess, Jeffrey, Computability and Logic; Project-specific AST formalization](https://doi.org/10.1017/CBO9780511804076)",
@@ -35638,7 +35642,7 @@
     },
     {
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 673,
+      "line": 764,
       "name": "theorem bit_implies_it_unconditional",
       "kind": "theorem",
       "decl_name": "bit_implies_it_unconditional",
@@ -41390,23 +41394,38 @@
         "borel_pvm"
       ],
       "desc": "Constructs the bounded operator for a measurable symbol on a Borel PVM, with the sharp norm bound, adjoint law, complex symbol linearity and multiplicativity, so the bounded Borel calculus is a unital *-homomorphism at this grade.",
-      "relevance": "The operator norm is at most any uniform symbol bound. Addition, scaling, subtraction and products of symbols (offDiagOpB_mul, s911) are all respected by the existing operator construction with independent valid bounds, at the grade where spectral_theoremB is proved. Only weak bounded convergence is proved, not strong.",
+      "relevance": "The operator norm is at most any uniform symbol bound. Addition, scaling, subtraction and products of symbols (offDiagOpB_mul, s911) are all respected by the existing operator construction with independent valid bounds, at the grade where spectral_theoremB is proved. Uniformly bounded pointwise symbol convergence gives norm convergence of the output for each fixed state (offDiagOpB_tendsto_strong).",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+      "body": "# The unbounded spectral calculus at Borel grade\n\n`\u222b f dE` for unbounded measurable `f`, on `{x | \u222b \u2016f\u2016\u00b2 d\u03bc_x < \u221e}`, identified with the\nother spellings of `\u222b f dE` enumerated in \u00a77\u2013\u00a79 and \u00a711 (the full ledger of spellings,\nwith what is and is not yet identified, is `META/s913-verify/identify/table.md`).",
       "id": "borel_grade_unbounded",
       "label": "Unbounded Borel spectral calculus",
       "phase": 1,
       "difficulty": "hard",
       "blocks": [],
       "blockedBy": [
-        "borel_grade_calculus"
+        "borel_grade_calculus",
+        "spectral_measure_uniqueness"
       ],
-      "desc": "Constructs unbounded spectral operators on their genuine square-integrability domains and proves self-adjointness for real measurable symbols, identifying the Borel, all-sets truncation and clamp constructions.",
-      "relevance": "Gives the operator-form spectral theorem and a bijection between Borel PVMs and self-adjoint operators on nontrivial Hilbert spaces. It does not prove the Stone group correspondence or retire the all-sets spectral-existence axiom.",
+      "desc": "The unbounded functional calculus f \u21a6 \u222b f dE for every Borel PVM and every measurable symbol, on the genuine domain {x | \u222b \u2016f\u2016\u00b2 d\u03bc_x < \u221e}. Proves the defining property \u27eay, T_f x\u27eb = \u222b f d\u03bc_{y,x} on the domain, self-adjointness for real symbols and every Borel PVM, the operator-form spectral theorem (T = \u222b \u03bb dE with E unique, nontrivial H), the bijection between Borel PVMs and self-adjoint operators (nontrivial H), and both halves of the support equation at Borel grade: a real point is in the spectrum of \u222b \u03bb dE iff every band around it carries spectral mass (the \u00a710 support lemma and its \u00a712 converse, whose product rules T_g T_f \u2286 T_{gf} are exports). Born identified: the all-sets truncation calculus, the clamp calculus, the diagonal models, the Mathlib CFC spelling, the resolvent and the bounded transform are proved to be this same calculus.",
+      "relevance": "Charter Layer 1's last open unit (s912 PLAN.md Units 0-4). The spectral theorem at Borel grade was an exists-unique statement about a weak tie; this file makes it an operator equation, closes the s902 open item (self-adjointness of pvmUnbOperator) by transfer, and turns the two all-sets tie predicates into one. Its support lemma retires the axiom mathlib_debt_spectralMeasure_vanishes_off_spectrum, discharged at its own statement in ItFromBitBridge.lean (s913).",
+      "ref": "META/s912-unbounded-scope/PLAN.md, BorelGradeCalculus.lean, SpectralUniqueness.lean",
+      "links": [
+        {
+          "title": "Reed & Simon, Methods of Modern Mathematical Physics Vol. I, \u00a7VIII.3",
+          "url": "https://doi.org/10.1016/B978-0-12-585001-8.X5001-6",
+          "type": "source"
+        },
+        {
+          "title": "Schm\u00fcdgen, Unbounded Self-adjoint Operators on Hilbert Space, Ch. 4-5",
+          "url": "https://doi.org/10.1007/978-94-007-4753-1",
+          "type": "source"
+        }
+      ],
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -41460,15 +41479,13 @@
       "label": "Spectral support from resolvents",
       "phase": 1,
       "difficulty": "hard",
-      "blocks": [
-        "bf_bridge"
-      ],
+      "blocks": [],
       "blockedBy": [
         "borel_grade_unbounded",
         "spectrum"
       ],
       "desc": "Proves that spectral projection vanishes on intervals outside an operator's spectrum, using the bounded resolvent and the genuine Borel integration domain.",
-      "relevance": "Removes the spectral-support assumption used by the reverse It-from-Bit bridge at its original signature. The legacy corollary assumes an existing all-sets spectral measure; it does not construct one or prove the Stone correspondence.",
+      "relevance": "An independent second proof (Mac line, 2026-09-27) of the spectral-support fact that retired the reverse It-from-Bit bridge's axiom at its original signature. In the merged tree that theorem is proved in ItFromBitBridge.lean from BorelGradeUnbounded.lean \u00a710 and does not import this module; the corollary here is the same statement without its redundant a < b. The legacy corollary assumes an existing all-sets spectral measure; it does not construct one or prove the Stone correspondence.",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
@@ -42951,7 +42968,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
-      "body": "# Stone's Theorem: Self-Adjoint Operators and Unitary Groups\n\n## Research by Gemini\n\n**What it is:** It states that there is a strict 1-to-1 correspondence between strongly continuous one-parameter unitary groups $U(t)$ and self-adjoint operators $H$, specifically $U(t) = e^{-itH}$.\n\n**Role in PhysProof:** This formally bridges continuous time evolution in quantum systems with the Hamiltonian (energy) operator. It guarantees that if you have a valid time evolution, you have an observable energy.\n\nThis file states Stone's theorem, which establishes a bijective\ncorrespondence between self-adjoint operators on a Hilbert space and\nstrongly continuous one-parameter unitary groups.\n\n## Main definitions\n\n* `PhysProof.UnitaryOp` \u2014 a unitary operator preserving inner products.\n* `PhysProof.StronglyContUnitaryGroup` \u2014 a strongly continuous\n  one-parameter unitary group U(t) with U(0) = I, U(s+t) = U(s)U(t).\n* `PhysProof.StronglyContUnitaryGroup.generator` \u2014 the infinitesimal\n  generator A where Ax = lim_{t->0} (U(t)x - x)/(it).\n\n## Main results\n\n* `PhysProof.BorelPVM.unitaryGroup` \u2014 native Borel spectral evolution U(t) = e^{itA}.\n* `PhysProof.BorelPVM.unitaryGroup_generator` \u2014 exact generator and domain identification.\n* `PhysProof.stones_theorem_forward_nativeBorel` \u2014 every self-adjoint operator\n  on a nontrivial Hilbert space generates that evolution.\n* `PhysProof.stones_theorem_reverse` \u2014 every strongly continuous unitary\n  group has a self-adjoint generator.\n* `PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq` \u2014 equal generators\n  determine equal groups, proved independently of the full Stone bijection.\n* `PhysProof.stones_theorem_unconditional` \u2014 the full bijective correspondence.\n* `PhysProof.stones_theorem` \u2014 the historical conditional-form reduction lemma.\n\n## Physics context\n\nStone's theorem is the mathematical foundation of quantum dynamics:\n- The Hamiltonian H (energy observable) is a self-adjoint operator\n- Time evolution is given by U(t) = e^{-iHt} (Schrodinger picture)\n- Stone's theorem guarantees this is a valid unitary evolution\n- Conversely, any unitary evolution comes from a Hamiltonian\n\nThe theorem also underlies:\n- Symmetries in QM (e.g., translations <-> momentum, rotations <-> angular momentum)\n- Noether's theorem in the quantum setting\n- The relationship between observables and symmetry generators\n\n-- gemini-suggest: use the uniqueness part of the `spectral_theorem` to prove that the generator of a unitary group is uniquely determined, which is essential for the bijective correspondence in Stone's theorem.\n-- STATUS: ACCEPTED \u2014 correct strategy pointer.\n\n## Connection to Yang-Mills\n\nStone's theorem connects the Yang-Mills Hamiltonian (a self-adjoint operator\nwhose spectrum encodes the mass gap) to unitary time evolution of the quantum\nfield theory. Real-time unitary evolution preserves norms, including the norm\nof an excitation orthogonal to an invariant vacuum. Exponential suppression\nbelongs to imaginary-time evolution: if H is nonnegative, the vacuum has energy\nzero, and the spectrum on its orthogonal complement lies in [\u0394, \u221e), then\ne^{-tH} contracts that subspace by at most e^{-t\u0394} for t \u2265 0. This module proves\nthe real-time Stone correspondence; it does not assert that imaginary-time bound.",
+      "body": "# Stone's Theorem: Self-Adjoint Operators and Unitary Groups\n\n## Research by Gemini\n\n**What it is:** It states that there is a strict 1-to-1 correspondence between strongly continuous one-parameter unitary groups $U(t)$ and self-adjoint operators $H$, specifically $U(t) = e^{-itH}$.\n\n**Role in PhysProof:** This formally bridges continuous time evolution in quantum systems with the Hamiltonian (energy) operator. It guarantees that if you have a valid time evolution, you have an observable energy.\n\nThis file states Stone's theorem, which establishes a bijective\ncorrespondence between self-adjoint operators on a Hilbert space and\nstrongly continuous one-parameter unitary groups.\n\n## Main definitions\n\n* `PhysProof.UnitaryOp` \u2014 a unitary operator preserving inner products.\n* `PhysProof.StronglyContUnitaryGroup` \u2014 a strongly continuous\n  one-parameter unitary group U(t) with U(0) = I, U(s+t) = U(s)U(t).\n* `PhysProof.StronglyContUnitaryGroup.generator` \u2014 the infinitesimal\n  generator A where Ax = lim_{t->0} (U(t)x - x)/(it).\n\n## Main results\n\n* `PhysProof.stones_theorem_unconditional` \u2014 the full bijective correspondence,\n  pure kernel since s913.\n* `PhysProof.stonesEquivB` \u2014 the bijection itself (s913, section `StonePortB`):\n  `A \u21a6 \u222b e^{it\u03bb} dE_A` (`PhysProof.BorelPVM.stoneGroupB`), inverse `G \u21a6 G.generator`;\n  `PhysProof.BorelPVM.generator_stoneGroupB` identifies the generator with `\u222b \u03bb dE`,\n  domain included.\n* `PhysProof.StronglyContUnitaryGroup.eq_of_generator_eq` \u2014 equal generators\n  determine equal groups, proved without any functional calculus.\n* `PhysProof.stones_theorem_bijection_nontrivial_axiom` \u2014 the nontrivial-case\n  bijection; an axiom from s250 to s913, a theorem since (the name is historical).\n* `PhysProof.stones_theorem_reverse` \u2014 every strongly continuous unitary\n  group has a self-adjoint generator.\n* `PhysProof.stones_theorem_forward_borel` \u2014 every self-adjoint A generates\n  a unitary group U(t) = e^{itA} over the legacy all-sets `SpectralMeasure`\n  (the measurable-grade `stones_theorem_forward` was deleted s905, road-001 step A).\n* `PhysProof.stones_theorem` \u2014 the historical conditional-form reduction lemma.\n* Mac-seat native-Borel route (2026-10-03/04, section `StoneNativeBorelMac`), an\n  independent second proof under its own names: `PhysProof.BorelPVM.unitaryGroup`\n  (identified with `stoneGroupB` by `PhysProof.BorelPVM.unitaryGroup_eq_stoneGroupB`),\n  `PhysProof.BorelPVM.unitaryGroup_generator`,\n  `PhysProof.stones_theorem_forward_nativeBorel`; its proofs of uniqueness and of the\n  bijection are kept there as kernel-checked `example`s.\n\n## Physics context\n\nStone's theorem is the mathematical foundation of quantum dynamics:\n- The Hamiltonian H (energy observable) is a self-adjoint operator\n- Time evolution is given by U(t) = e^{-iHt} (Schrodinger picture)\n- Stone's theorem guarantees this is a valid unitary evolution\n- Conversely, any unitary evolution comes from a Hamiltonian\n\nThe theorem also underlies:\n- Symmetries in QM (e.g., translations <-> momentum, rotations <-> angular momentum)\n- Noether's theorem in the quantum setting\n- The relationship between observables and symmetry generators\n\n-- gemini-suggest: use the uniqueness part of the `spectral_theorem` to prove that the generator of a unitary group is uniquely determined, which is essential for the bijective correspondence in Stone's theorem.\n-- STATUS: ACCEPTED \u2014 correct strategy pointer.\n\n## Connection to Yang-Mills\n\nStone's theorem connects the Yang-Mills Hamiltonian (a self-adjoint operator\nwhose spectrum encodes the mass gap) to unitary time evolution of the quantum\nfield theory. Real-time unitary evolution preserves norms, including the norm\nof an excitation orthogonal to an invariant vacuum. Exponential suppression\nbelongs to imaginary-time evolution: if H is nonnegative, the vacuum has energy\nzero, and the spectrum on its orthogonal complement lies in [\u0394, \u221e), then\ne^{-tH} contracts that subspace by at most e^{-t\u0394} for t \u2265 0. This module proves\nthe real-time Stone correspondence; it does not assert that imaginary-time bound.",
       "id": "stones_thm",
       "label": "Stone's Theorem",
       "phase": 1,
@@ -42966,7 +42983,7 @@
       "milestone": true,
       "desc": "Bijection between self-adjoint operators and strongly continuous unitary groups: U(t) = e^{-iHt}",
       "relevance": "Stone's theorem is the mathematical reason quantum mechanics works: self-adjoint Hamiltonians generate unitary time evolution. For Yang-Mills, the Hamiltonian generates the QFT dynamics, and the mass gap controls the decay rate of correlations.",
-      "diffRationale": "Full Stone correspondence is pure kernel (s914). Native BorelPVM exponential calculus gives the unitary group, scalar L\u00b2 dominated convergence gives its generator on the entire second-moment domain, and maximal self-adjointness proves exact operator equality. The independent generator uniqueness theorem packages the bijection. The former stones_theorem_bijection_nontrivial_axiom is now a theorem with its original name and statement preserved. Legacy conditional forms remain valid reduction lemmas.",
+      "diffRationale": "Full Stone correspondence is pure kernel since s913, by two independent in-house routes kept side by side. Canonical route (s913, 2026-09-29, section StonePortB): the Borel-grade group BorelPVM.stoneGroupB (U(t) = \u222b e^{it\u03bb} dE through the bounded calculus offDiagOpB), its generator identified with \u222b \u03bb dE including the domain (BorelPVM.generator_stoneGroupB: dominated convergence one way, Fatou the other), group-from-generator uniqueness (StronglyContUnitaryGroup.eq_of_generator_eq, elementary: symmetry of the generator, no functional calculus), and the bijection stonesEquivB. Mac-seat route (2026-10-03/04, section StoneNativeBorelMac): BorelPVM.unitaryGroup (the same object as stoneGroupB: unitaryGroup_eq_stoneGroupB, rfl), generator equality by maximal self-adjointness (UnboundedOperator.IsSelfAdjoint.eq_of_symmetric_extension, BorelPVM.unitaryGroup_generator), stones_theorem_forward_nativeBorel, and its own proofs of uniqueness and of the bijection kept as kernel-checked examples. The former axiom stones_theorem_bijection_nontrivial_axiom (s250) is a theorem with its original name and statement. Reverse direction (generator is self-adjoint) is sorry-free via symmetry + Ran(A\u00b1i)=H (Bochner integral). spectralGenerator_extends_borel and stones_theorem keep their s209 conditional-form hypotheses as reduction lemmas; the Stone-quotient hypothesis is discharged at the spectral group since s797 (stone_quotient_L2_convergence + stone_quotient_tendsto; corollaries spectralGenerator_extends_borel_unconditional / spectralGenerator_restriction_borel_unconditional / stones_theorem_forward_borel_unconditional). 0 sorry tokens, 0 axioms.",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",
@@ -43534,6 +43551,59 @@
           "title": "Mathlib: Nat.Partrec",
           "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Partrec.html",
           "type": "mathlib"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean",
+      "id": "kolmogorov_uncomputable",
+      "label": "Least-Index Complexity Is Uncomputable (Code numbering)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "kolmogorov_complexity"
+      ],
+      "witness_level": "intended",
+      "domain": "information_theory",
+      "desc": "One result family, for ONE concrete machine \u2014 Mathlib's numbering of Nat.Partrec.Code run on input 0, with the INDEX as the program. The numbering is not shown to be an additively optimal universal machine, so this is the least-index complexity of one numbering, not Kolmogorov complexity up to an additive constant. Headline theorems: no_computable_unbounded_lower_bound, no_computable_finder_up_to_additive_bits, K_not_computable_of_simulates. Four parts. (A) UNCOMPUTABLE \u2014 Kc x is the least index of a program printing x; no_computable_unbounded_lower_bound is the Berry / Kleene argument (Kleene's second recursion theorem, Nat.Partrec.Code.fixed_point\u2082), proved once; Kc_not_computable and bitLen_Kc_not_computable are instances with Computable in the type; no_computable_finder_up_to_computable_slack and no_computable_finder_up_to_additive_bits: no computable procedure returns, for every datum, a program within any computable slack of the least index, in particular within k bits of the minimum bit length; a finder without minimality IS computable (computable_finder_exists). (B) APPROXIMABLE FROM ABOVE, NO COMPUTABLE STOPPING RULE \u2014 KcFuel t x, the least index printing x with evaln fuel t, capped by the constant-code index (fuel, not a step count: fuel_one_prints_everything), is primitive recursive (KcFuel_primrec), non-increasing in the fuel and eventually equal to Kc (KcFuel_eventually_eq), so Kc is upper semicomputable (Kc_upperSemicomputable; the definition is not satisfied by every function: halting_indicator_not_upperSemicomputable); generic_modulus_iff_computable: for any computable non-increasing approximation of any f, a computable modulus exists iff permanence is decidable iff f is computable; its instances no_computable_boredom_time_any_observer, permanent_not_re, no_computable_patience, plateau_before_progress and late_interest are the uncomputability of Kc restated, not further results; the positive companions not_permanent_re (the negation is r.e.) and permanent_decidable_per_datum are elementary and do not use it. (C) THE FUEL-CHARGED COST IS COMPUTABLE \u2014 fuelCost t x = bitLen (KcFuel t x) + bitLen t; KT is DEFINED as a bounded search, so KT_computable holds by construction and the content is KT_le (a fuel whose own bit length exceeds the cost at fuel 0 cannot win, so the bounded search loses nothing); KT_isLeast: KT x is the least element of the set of costs over ALL fuels; min_fuelCost_computable states the result without the definition. (D) THE IN-TREE K \u2014 K_not_computable_of_simulates: every in-tree UniversalInterpreter that computably simulates Code under an injective data coding has uncomputable kolmogorovComplexity (stated on \u2115 through the coding, because the tree has no Primcodable (List UInt8) instance); general_interpreter_mutant_false: for an arbitrary in-tree UniversalInterpreter the claim is FALSE (the structure has no universality field); K_codeInterp_off_image: the in-tree K of the bridged interpreter is 0 off the unary image. Textbook mathematics, new to this tree, not first in Lean.",
+      "relevance": "Schmidhuber's 2009 paper says in its Introduction that \"there is no general way of finding the shortest program computing any given data\" and lists \"(2) a computable measure of the compressor's progress\" among the crucial ingredients of its framework. Part A compiles the first of these two sentences, with Computable in the type, for one numbering; the in-tree K_not_computable (Foundations/AlgorithmicInfo/KolmogorovComplexity.lean) has no computability notion in its statement and its docstring names the full theorem an open target. Parts B and C bracket the second sentence: the uncharged ideal is approachable from above but has no computable stopping rule, and the long version's own resource charge (eq. (4), here with evaln fuel in place of running time) makes the cost computable.",
+      "diffRationale": "Medium. One genuine argument \u2014 Kleene's second recursion theorem (Nat.Partrec.Code.fixed_point\u2082) plus pigeonhole on an injective function \u2014 is used once; every uncomputability and undecidability statement about Kc, KcFuel and the in-tree kolmogorovComplexity is derived from it (a least-search turns a slack bound into an unbounded lower bound; a generic limit lemma turns uncomputability into no computable modulus and undecidable permanence). The positive half is Primrec bookkeeping (primrec_evaln, Primrec.list_findIdx) with evaln_mono and evaln_complete; Part C is a bounded search; the two counter-models are short (idInterp; the halting indicator, which uses Mathlib's ComputablePred.halting_problem_not_re as a black box). Zero sorrys, zero axioms, every theorem assert_pure_kernel-guarded.",
+      "ref": "Schmidhuber, \"Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes\", Journal of the Society of Instrument and Control Engineers 48(1):21-32 (2009), doi:10.11499/sicejl.48.21, Sections 1 and 6; long version \"Driven by Compression Progress\", arXiv:0812.4360, Appendix A.3-A.4, eqs. (3)-(4); Li & Vit\u00e1nyi, An Introduction to Kolmogorov Complexity and its Applications (2nd edition), Springer (1997), the paper's ref. 25 (not consulted at source)",
+      "url": "https://doi.org/10.11499/sicejl.48.21",
+      "links": [
+        {
+          "title": "Schmidhuber 2009, Simple Algorithmic Theory of Subjective Beauty ... (J. SICE 48(1):21-32)",
+          "url": "https://doi.org/10.11499/sicejl.48.21",
+          "type": "paper"
+        },
+        {
+          "title": "Schmidhuber, Driven by Compression Progress (long version, arXiv:0812.4360)",
+          "url": "https://arxiv.org/abs/0812.4360",
+          "type": "paper"
+        },
+        {
+          "title": "Li & Vit\u00e1nyi, An Introduction to Kolmogorov Complexity and its Applications (2nd ed., 1997; the paper's ref. 25, bibliographic record only, not consulted at source)",
+          "url": "https://doi.org/10.1007/978-1-4757-2606-0",
+          "type": "book"
+        },
+        {
+          "title": "Mathlib: Computability.PartrecCode (Code, evaln, fixed_point\u2082)",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/PartrecCode.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Mathlib: Computability.Halting",
+          "url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Halting.html",
+          "type": "mathlib"
+        },
+        {
+          "title": "Kolmogorov complexity (Wikipedia)",
+          "url": "https://en.wikipedia.org/wiki/Kolmogorov_complexity",
+          "type": "wiki"
         }
       ],
       "axiom_count": 0,
@@ -45421,6 +45491,134 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/InformationTheory/BayesLearnerProgress.lean",
+      "id": "bayes_learner_progress",
+      "label": "Bayes Learner Progress (mixture code minus final plug-in code)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "prequential_progress",
+        "bayes_mixture",
+        "compression_progress",
+        "info_joint_distribution",
+        "cross_entropy_kl"
+      ],
+      "witness_level": "intended",
+      "domain": "information_theory",
+      "desc": "Compression-progress reward of the Bayes plug-in learner over a finite class of i.i.d. models, on every individual data string. ONE definition set \u2014 lik, seqEvidence, bayesPred, bayesLearner (indexed by evidence positivity, not by a hypothesis), postWeight, seqPosterior \u2014 tied to BayesMixture (the predictive is Bayes.evidence under the running posterior; the sequential posterior is iterated Bayes.bayesUpdate) and scored with PrequentialProgress.codeLen and CompressionProgress.totalProgress. (1) HEADLINE, thin: bayes_total_reward_eq \u2014 the summed eq.-(5) reward equals -log(seqEvidence n) minus the code length of the history under the final predictive (telescoping plus the chain rule for mixture evidence). (2) LOWER BOUND, content: netInfoGain_le_total_reward \u2014 KL(posterior_n \u2016 prior) \u2264 total, with no support hypothesis on the other hypotheses (one Jensen step restricted to the posterior's support); hence bayes_total_reward_nonneg. (3) UPPER BOUND, content: bayes_total_reward_le_prior_surprisal_add_kl_gap \u2014 total \u2264 -log w \u03b8 + n\u00b7(KL(emp \u2016 k \u03b8) - KL(emp \u2016 final predictive)); at a time n whose empirical law is k \u03b8 this reads total \u2264 -log w \u03b8. (4) LIMIT: on the alternating string 0,1,0,1,\u2026 with the coins {1/4, 3/4} and a uniform prior the total after 2m symbols is exactly m\u00b7log(4/3) while the posterior is back at the prior (alt_total_reward, alt_seqPosterior_even_eq_prior), so the total is unbounded (alt_total_reward_unbounded) and exceeds every prior surprisal after six symbols. The \u03b8-ledger is kept only as a corollary labelled \"Bayes' rule added and subtracted; \u03b8 cancels\". Textbook components throughout.",
+      "relevance": "Schmidhuber's 2009 paper says of a known joke that \"additional compression progress is impossible\" (S3.13) and asks experimenters \"Does the intrinsic reward indeed vanish as the predictions become perfect or do not improve any more?\" (S6). For one instantiation of the long version's eq. (5) \u2014 a Bayes plug-in learner over a finite i.i.d. class re-coding its whole history \u2014 this module says exactly what the summed reward is (mixture code length minus final plug-in code length), bounds it below by the net information gain and above by the prior surprisal of any class member plus a KL gap, and shows by a kernel-checked two-coin example, whose alternating data lie off class, that for that class and prior no data-independent bound on the summed reward exists. The in-class EXPECTED budget is not proved here.",
+      "diffRationale": "Easy. The headline is two rewrites (PrequentialProgress.total_reward_eq and the chain rule for mixture evidence by induction); the lower bound is ConcaveOn.le_map_sum for log on the posterior's support; the upper bound is Finset.single_le_sum dominance plus the method of types (PrequentialProgress.codeLen_eq_mul_crossEntropy) and the in-tree Gibbs decomposition; the two-coin witness is exact arithmetic with (3/16)^m. Zero sorrys, zero axioms, every theorem assert_pure_kernel-guarded.",
+      "ref": "Schmidhuber, \"Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes\", Journal of the Society of Instrument and Control Engineers 48(1):21-32 (2009), S3.13, S4.3, S6; Schmidhuber, \"Driven by Compression Progress\", arXiv:0812.4360 v2, Appendix A.5 eq. (5); Hutter, \"On Universal Prediction and Bayesian Confirmation\", arXiv:0709.1516, eqs. (2) and (5); Bellemare, Srinivasan, Ostrovski, Schaul, Saxton, Munos, \"Unifying Count-Based Exploration and Intrinsic Motivation\", arXiv:1606.01868v2, Theorem 1 and Lemma 1",
+      "url": "https://doi.org/10.11499/sicejl.48.21",
+      "links": [
+        {
+          "title": "Schmidhuber 2009, Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, ... (J. SICE 48(1))",
+          "url": "https://doi.org/10.11499/sicejl.48.21",
+          "type": "paper"
+        },
+        {
+          "title": "Schmidhuber, Driven by Compression Progress (long version, arXiv:0812.4360 v2)",
+          "url": "https://arxiv.org/pdf/0812.4360",
+          "type": "paper"
+        },
+        {
+          "title": "Hutter, On Universal Prediction and Bayesian Confirmation (arXiv:0709.1516)",
+          "url": "https://arxiv.org/abs/0709.1516",
+          "type": "paper"
+        },
+        {
+          "title": "Bellemare et al., Unifying Count-Based Exploration and Intrinsic Motivation (arXiv:1606.01868v2)",
+          "url": "https://arxiv.org/abs/1606.01868",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/BayesMixture.lean",
+      "id": "bayes_mixture",
+      "label": "Bayes Mixture (posterior, information gain, Lindley's zero set)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "shannon_entropy",
+        "cross_entropy_kl",
+        "info_joint_distribution"
+      ],
+      "witness_level": "intended",
+      "domain": "information_theory",
+      "desc": "The first Bayesian layer in this tree over the in-house finite-distribution (FinDist) subtree, as infrastructure. ONE definition set \u2014 mixJoint (joint of observation and hypothesis from a prior w and a likelihood K), evidence, bayesUpdate (posterior), infoGain (KL of posterior against prior), and the total joint form condSnd / bayesSurprise, with bayesSurprise_mixJoint identifying the two forms \u2014 and the textbook facts about it. H_mixJoint is the entropy chain rule for a channel joint; expected_bayesSurprise_eq_mutualInfo says the evidence-weighted mean of KL(posterior \u2016 prior) is the mutual information (Lindley 1956, Definition 2); klDivD_eq_zero_iff_of_ac is the equality case of Gibbs under absolute continuity; mutualInfo_eq_zero_iff_indep and boring_iff_live_hypotheses_agree give Lindley's Theorem 1 in finite form: the expected reward is zero exactly when every hypothesis the prior has not ruled out predicts the same outcome law, and interesting_iff_live_hypotheses_disagree is the positive half. boring_for_every_observer_iff: an outcome law p on X has zero mutual information under every joint on X \u00d7 X with that outcome marginal iff H p = 0 (the right-to-left half holds for any hypothesis type). The reveal lemmas (one point-mass hypothesis per outcome) carry the model-cost accounting: that observer's surprise equals the cost of naming its hypothesis, so surprise minus model cost is zero, and on a product law its predictive surprise is zero. Everything is finite, textbook, and stated under the agent's own mixture.",
+      "relevance": "Schmidhuber's 2009 paper names, in S4.3, a curiosity reward measured as the relative entropy between a learner's prior and posterior. This module compiles the hypothesis-space reading of that sentence over FinDist and proves the standard facts a later curiosity-reward module will import instead of re-declaring (three scoping probes each carried their own copy of these definitions). It also gives the paper's S3.5 \"two extreme examples\" one condition on that reading: the expected Bayesian reward vanishes exactly when the live hypotheses agree, which covers a learner with nothing left to distinguish and a channel that distinguishes nothing. Reuses H_eq_expected_surprisal, infoContent, mutualInfo, mutualInfo_eq_klDivD_prod, mutualInfo_nonneg, mutualInfo_le_H_left, H_prod, H_dirac, klDivD_self, klDivD_nonneg_of_absolutelyContinuous, sub_le_mul_log_div and sub_lt_mul_log_div from Foundations/InformationTheory (plus FinDist basics such as dirac, prod and exists_pos); no in-tree definition is re-declared. Two results overlap in-tree statements: klDivD_eq_zero_iff_of_ac generalises the in-tree klDivD_eq_zero_iff (full support of q replaced by absolute continuity), and the right-to-left half of mutualInfo_eq_zero_iff_indep has the content of the in-tree mutualInfo_prod, re-derived here through the row-wise zero set rather than by calling that lemma.",
+      "diffRationale": "Easy. The chain rule is Real.negMulLog_mul plus Fintype.sum_prod_type_right; the expected-KL identity is the in-tree mutualInfo_eq_klDivD_prod read row by row; the equality case of Gibbs is the in-tree strict per-symbol slack sub_lt_mul_log_div with the zero rows handled by absolute continuity; the live-hypotheses iff is independence plus cancellation on the prior's support. Several identities are definitional (mutualInfo is DEFINED in tree as H fst + H snd - H joint) or bookkeeping and their docstrings say so. Zero sorrys, zero axioms, every theorem assert_pure_kernel-guarded.",
+      "ref": "Schmidhuber, \"Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes\", Journal of the Society of Instrument and Control Engineers 48(1):21-32 (2009), S3.5 and S4.3; Lindley, \"On a Measure of the Information Provided by an Experiment\", The Annals of Mathematical Statistics 27(4), 986-1005 (1956), Definition 2 and Theorem 1",
+      "url": "https://doi.org/10.11499/sicejl.48.21",
+      "links": [
+        {
+          "title": "Schmidhuber 2009, Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, ... (J. SICE 48(1))",
+          "url": "https://doi.org/10.11499/sicejl.48.21",
+          "type": "paper"
+        },
+        {
+          "title": "Lindley 1956, On a Measure of the Information Provided by an Experiment",
+          "url": "https://doi.org/10.1214/aoms/1177728069",
+          "type": "paper"
+        },
+        {
+          "title": "Storck, Hochreiter & Schmidhuber 1995, Reinforcement Driven Information Acquisition in Nondeterministic Environments (author copy)",
+          "url": "https://people.idsia.ch/~juergen/icann95new.pdf",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/CompressionProgress.lean",
+      "id": "compression_progress",
+      "label": "Compression Progress (accounting lemmas)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [],
+      "witness_level": "intended",
+      "domain": "information_theory",
+      "desc": "BOOKKEEPING for compression-progress reward (Schmidhuber 2009, principle 3: reward is the number of saved bits; long version eq. (5) with f(a,b) = a - b). C s t is the code length of the length-t history under the compressor held at step s, with values in any additive commutative group (\u2124 for bits, \u211d for nats). (1) THE TWO-INDEX IDENTITY \u2014 totalProgress_eq_marginalCost_add_endpoints: the summed reward C t (t+1) - C (t+1) (t+1) equals the summed marginal coding cost C t (t+1) - C t t plus C 0 0 - C n n, derived from Mathlib's Finset.sum_range_sub; totalProgress_fixed_data is the constant-data corollary already formalised in Lean 4 by Mittal and Gupta (arXiv:2606.11417v1); constant_predictor_earns_zero. (2) SCHEDULES \u2014 compare_schedules, procrastination_gap, procrastination_iff, procrastination_strict_iff, worse_online_earns_no_less, sandbagging_fixed_endpoints: for a passive observer of an exogenous stream and the undiscounted sum, learners with the same two endpoints differ by their online coding costs, so the one whose summed online cost is larger collects exactly that much more. (3) DISCOUNTING \u2014 discounted_switch_deferral_iff, deferral_stops_paying, discount_reverses_for_every_gamma, discount_reverses_every_gamma_horizon_two: for every discount \u03b3 < 1 that ordering fails on an explicit two-step table (a broken tie, and a strict reversal on the same table perturbed); nothing is claimed for \u03b3 > 1. (4) SIGN \u2014 scaled_difference_pos_iff, interestingness_pos_iff_neg_constant, printed_sign_interest_nonneg_iff, repaired_sign_interest_nonneg_iff: if beauty is c times the bit count, strict progress gives a positive forward difference iff c < 0; plus the remark hasDerivAt_const_mul_intCast_eq_zero. Every statement is elementary; nothing here is a theorem about a compressor, a controller or a learning algorithm.",
+      "relevance": "The paper under study defines intrinsic reward as bits saved when the compressor improves. The scoping pass plans further modules on prequential and Bayesian progress (none in the tree when this file was staged) that each need the same telescoping sum; this file states it once, derives it from Mathlib, and labels it for what it is. The sign lemma records the one place where the printed 2009 wording needs correcting, a slip the author repaired in 2010.",
+      "diffRationale": "Easy by design \u2014 Finset.sum_range_sub and abel for the identity; Finset.sum_nonneg for the schedule comparison; an explicit table for sandbagging; two-step tables and nlinarith for the discount counter-models; mul_pos_iff, monotone_nat_of_le_succ and antitone_nat_of_succ_le for the sign; continuity plus discreteness of \u2124 for the remark. Zero sorrys, zero axioms, every theorem assert_pure_kernel-guarded.",
+      "ref": "Schmidhuber, \"Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes\", Journal of the Society of Instrument and Control Engineers 48(1):21-32 (2009), S2 principles 3-4, S3.3, S3.4 eq. (1); Schmidhuber, \"Driven by Compression Progress\", arXiv:0812.4360 v2, Appendix A.5 eq. (5); Mittal, Gupta, \"Signed Compression Progress on a Sealed Audit is Goodhart-Resistant\", arXiv:2606.11417v1, Theorem 1",
+      "url": "https://doi.org/10.11499/sicejl.48.21",
+      "links": [
+        {
+          "title": "Schmidhuber 2009, Simple Algorithmic Theory of Subjective Beauty ... (J. SICE 48(1):21-32)",
+          "url": "https://doi.org/10.11499/sicejl.48.21",
+          "type": "paper"
+        },
+        {
+          "title": "Schmidhuber, Driven by Compression Progress (long version, arXiv:0812.4360 v2)",
+          "url": "https://arxiv.org/pdf/0812.4360",
+          "type": "paper"
+        },
+        {
+          "title": "Schmidhuber, Formal Theory of Creativity, Fun, and Intrinsic Motivation (1990-2010), author's preprint",
+          "url": "https://people.idsia.ch/~juergen/ieeecreative.pdf",
+          "type": "paper"
+        },
+        {
+          "title": "Mittal & Gupta 2026, Signed Compression Progress on a Sealed Audit is Goodhart-Resistant (v1)",
+          "url": "https://arxiv.org/abs/2606.11417v1",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean",
       "id": "cross_entropy_kl",
       "label": "Cross-Entropy & KL Divergence",
@@ -45472,6 +45670,54 @@
         {
           "title": "Kullback & Leibler 1951: On Information and Sufficiency",
           "url": "https://doi.org/10.1214/aoms/1177729694",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/CuriosityRewards.lean",
+      "id": "curiosity_rewards",
+      "label": "Curiosity Rewards (past and future, prediction gain, the known joke)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "bayes_mixture"
+      ],
+      "witness_level": "intended",
+      "domain": "information_theory",
+      "desc": "Textbook Bayesian information theory for the curiosity rewards of Schmidhuber 2009, over the BayesMixture definition set. Past and future: for a past X and a future X' that are conditionally independent given the hypothesis, I(X;\u0398) \u2212 I(X;X') is the expected conditional information gain (expected_infoGain_sub_predictiveInfo), so 0 \u2264 I(X;X') \u2264 I(X;\u0398) \u2264 H(X) (predictiveInfo_chain), strict on one instance (predictiveInfo_chain_strict_witness). I(X;X') is the expected out-of-sample log-loss saving from updating on the past, expectation under the learner's own mixture (predictiveInfo_eq_expected_logLoss_saving), so in the learner's own prior expectation updating cannot hurt prediction (expected_logLoss_saving_bounds); under a fixed true hypothesis inside the prior's support the expected saving is strictly negative (saving_negative_under_truth). Additivity: E[KL(post\u2016v)] = E[KL(post\u2016w)] + KL(w\u2016v) under absolute continuity (expected_klPostTo_split), which is necessary (split_fails_without_ac); iterated, the expected total step-wise information gain over any horizon with history-dependent experiments equals the expected net divergence and lies in [0, H w] for a finite hypothesis class (totalGain_le_prior_entropy); pointwise along a path the gains do not add (infoGain_path_not_additive). One observation: prediction gain = information gain + KL(posterior \u2016 twice-updated posterior) (predictionGain_eq_infoGain_add_kl, Bellemare et al. 2016, Lemma 1), the chain 0 \u2264 infoGain \u2264 predictionGain \u2264 surprisal (reward_ladder, strict on one instance), the pointwise decomposition of surprisal, local noise separation, opposite rankings of two channels by expected surprisal and expected information gain, and S3.13's \"Once a joke is known, however, it is not funny any more\" exactly for a deterministic punchline in the S4.3 measure (known_joke_not_funny) with a noisy-retelling control.",
+      "relevance": "Schmidhuber's 2009 paper names three curiosity signals in S4 (prediction error, predictor improvement, prior-to-posterior relative entropy) and, in S2.1, the assumption that \"a better explanation of the past can only help to better predict the future\". On one finite Bayes mixture this module states what is true of those objects and where: the first half of the S2.1 sentence, read for an exact Bayes learner, holds in the learner's own prior expectation and fails under a fixed true hypothesis inside the prior's support, both kernel-checked; the expected S4.3 reward summed over any finite horizon is bounded by the entropy of the starting belief for a finite hypothesis class; the S3.13 joke sentence holds exactly for a deterministic punchline and fails on a noisy retelling (one kernel-checked control). Every general statement is textbook or published (Lindley 1956; the data-processing inequality; Bellemare et al. 2016; Sun, Gomez and Schmidhuber 2011; Orseau, Lattimore and Hutter 2013); the module adds kernel-checked finite statements, small witness computations, and the controls that show which hypotheses are load-bearing. Reuses mixJoint, evidence, bayesUpdate, infoGain, H_mixJoint, H_fst_mixJoint_eq_mutualInfo_add_condEntropy, mutualInfo_eq_zero_iff_indep, interesting_iff_live_hypotheses_disagree, bayesUpdate_eq_prior_of_const_on_support, mutualInfo_mixJoint_const, mutualInfo_reveal and fst_reveal from BayesMixture, and infoContent, H, klDivD, crossEntropy, mutualInfo, uniformDist, dirac, skewCoin and their lemmas from the in-tree Shannon subtree; no in-tree definition is re-declared.",
+      "diffRationale": "Easy. The data-processing gap is the chain rule H_mixJoint applied twice through the Bayes factorisation of the (past, future) joint; the additivity identity is one log_div expansion per term; the n-step forms are inductions on the horizon; the gap identity is the probe-verified per-term log algebra over the posterior's support. The witnesses are small rational computations on Fin 2 and Fin 3 plus monotonicity of log. Several statements are thin, definitional or bookkeeping and their docstrings say so in the first sentence. Zero sorrys, zero axioms, every theorem assert_pure_kernel-guarded.",
+      "ref": "Schmidhuber, \"Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes\", Journal of the Society of Instrument and Control Engineers 48(1):21-32 (2009), S2.1, S3.13, S4.1-S4.3; Lindley, \"On a Measure of the Information Provided by an Experiment\", The Annals of Mathematical Statistics 27(4), 986-1005 (1956), Theorem 2; Bellemare, Srinivasan, Ostrovski, Schaul, Saxton, Munos, \"Unifying Count-Based Exploration and Intrinsic Motivation\", arXiv:1606.01868v2 (2016), Theorem 1 and Lemma 1; Sun, Gomez, Schmidhuber, \"Planning to Be Surprised: Optimal Bayesian Exploration in Dynamic Environments\", arXiv:1103.5708 (2011), eq. (2)",
+      "url": "https://doi.org/10.11499/sicejl.48.21",
+      "links": [
+        {
+          "title": "Schmidhuber 2009, Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, ... (J. SICE 48(1))",
+          "url": "https://doi.org/10.11499/sicejl.48.21",
+          "type": "paper"
+        },
+        {
+          "title": "Lindley 1956, On a Measure of the Information Provided by an Experiment",
+          "url": "https://doi.org/10.1214/aoms/1177728069",
+          "type": "paper"
+        },
+        {
+          "title": "Bellemare et al. 2016, Unifying Count-Based Exploration and Intrinsic Motivation (v2)",
+          "url": "https://arxiv.org/abs/1606.01868v2",
+          "type": "paper"
+        },
+        {
+          "title": "Sun, Gomez & Schmidhuber 2011, Planning to Be Surprised",
+          "url": "https://arxiv.org/abs/1103.5708",
+          "type": "paper"
+        },
+        {
+          "title": "Orseau, Lattimore & Hutter 2013, Universal Knowledge-Seeking Agents for Stochastic Environments (author copy)",
+          "url": "https://hutter1.net/publ/ksaprob.pdf",
           "type": "paper"
         }
       ],
@@ -45563,6 +45809,48 @@
         {
           "title": "Good 1952: Rational Decisions",
           "url": "https://doi.org/10.1111/j.2517-6161.1952.tb00104.x",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/InformationTheory/PrequentialProgress.lean",
+      "id": "prequential_progress",
+      "label": "Prequential Progress (per-symbol codes, dark room)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "compression_progress",
+        "bayes_mixture",
+        "info_joint_distribution",
+        "cross_entropy_kl",
+        "shannon_entropy"
+      ],
+      "witness_level": "intended",
+      "domain": "information_theory",
+      "desc": "Compression-progress reward for a learner that codes its own growing history symbol by symbol. ONE definition set \u2014 symCount, empirical (the type of a history), codeLen (code length of the first t symbols under the model held at step s) \u2014 with the reward and the total taken from CompressionProgress (stepReward (codeLen q x), totalProgress); total_reward_eq (online code length minus final-model code length) is derived from its two-index identity. (1) METHOD OF TYPES: codeLen_eq_mul_crossEntropy and stepReward_eq_crossEntropy_drop (the reward is t + 1 times a cross-entropy drop, no hypothesis); the KL form only under absolute continuity. (2) MAXIMUM LIKELIHOOD: stepReward_genuine_ml \u2014 at a step whose newest symbol was seen before, the reward of the empirical-law learner is (t + 1) \u00b7 KL(new estimate \u2016 old estimate); controls show it fails at a first-seen symbol and for the Laplace learner, and that the reward is signed. (3) REGRET: under absolute continuity the total is at most the regret against the best static code, with equality iff the final model is the empirical law. (4) COUNTS: the reward is a |\u03b1|-term sum over symbol counts. (5) THE DARK ROOM AS A TABLE OF CONVENTIONS for the Laplace learner on the all-zeros stream, its code derived from codeLen: real-valued uncharged lengths pay between (t+1)/(t+2)^2 and 1/(t+3) per step, total in [log(n+1) - 1, log(n+1)]; whole bits pay exactly 0 at every t \u2265 3 (the rewards of step 4 on); charging the learner's counter makes the net negative at every step, total in [-1, 0]. The joke count law is well-foundedness of \u2115. Textbook throughout; no correction of the paper.",
+      "relevance": "Schmidhuber's 2009 paper pays a curious agent the \"number of saved bits\" (S2) and leaves open how to compute progress \"without frequent expensive compressor performance evaluations on the entire history\" (S6). For per-symbol codes this module gives the exact answer (counts suffice), relates the long version's eq. (5) reward to the 1995 Kullback-Leibler reward at steps whose new model is the empirical law (for the maximum-likelihood plug-in, every repeat-symbol step) and shows the relation fails for the Laplace learner, and replaces the scoping pass's \"the dark room pays at every step\" with a statement about conventions under which the paper's sentence that the dark room is boring holds. A later module imports symCount, empirical and codeLen.",
+      "diffRationale": "Easy. The method of types is a fiberwise regrouping (Finset.card_eq_sum_card_fiberwise, Finset.sum_fiberwise_of_maps_to); the total is the CompressionProgress identity; the KL and regret forms are the in-tree Gibbs lemmas extended to absolute continuity (klDivD_nonneg_of_absolutelyContinuous, Bayes.klDivD_eq_zero_iff_of_ac); the dark-room bounds are log x \u2264 x - 1 and 1 - 1/x \u2264 log x; the whole-bit statement uses the nine-digit bounds on log 2. Zero sorrys, zero axioms, every theorem assert_pure_kernel-guarded.",
+      "ref": "Schmidhuber, \"Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes\", Journal of the Society of Instrument and Control Engineers 48(1):21-32 (2009), S2, S3.5, S3.13, S4.3, S5, S6; Schmidhuber, \"Driven by Compression Progress\", arXiv:0812.4360 v2, Appendix A.5 eq. (5); Storck, Hochreiter, Schmidhuber, \"Reinforcement Driven Information Acquisition in Nondeterministic Environments\", Proc. ICANN'95, vol. 2, pages 159-164. EC2 & CIE, Paris, 1995",
+      "url": "https://doi.org/10.11499/sicejl.48.21",
+      "links": [
+        {
+          "title": "Schmidhuber 2009, Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, ... (J. SICE 48(1))",
+          "url": "https://doi.org/10.11499/sicejl.48.21",
+          "type": "paper"
+        },
+        {
+          "title": "Schmidhuber, Driven by Compression Progress (long version, arXiv:0812.4360 v2)",
+          "url": "https://arxiv.org/pdf/0812.4360",
+          "type": "paper"
+        },
+        {
+          "title": "Storck, Hochreiter & Schmidhuber 1995, Reinforcement Driven Information Acquisition in Nondeterministic Environments (author copy)",
+          "url": "https://people.idsia.ch/~juergen/icann95new.pdf",
           "type": "paper"
         }
       ],
@@ -46829,6 +47117,41 @@
       "sorry_count": 0
     },
     {
+      "file": "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean",
+      "id": "short_gap_detector",
+      "label": "Short Gap Detector (the encoding does the work)",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "bf_it_from_bit",
+        "bf_gap_correctness",
+        "fuel_bounded_agree_bf"
+      ],
+      "witness_level": "intended",
+      "domain": "information_theory",
+      "desc": "Schmidhuber's \"find a program that compresses the observed data better than the best previously known program\" (2009, Section 1), applied by analogy and by hand to the project's own It-from-Bit gap detector. Four parts. (1) TAIL INDEPENDENCE \u2014 bfRun_addTail: for ANY Brainfuck program, a fuel-bounded run that halts with unread input left over is unchanged by appending more input (helpers bfExecOne_inputBuf_nil, bfRun_inputBuf_nil, bfExecOne_addTail). This is the reusable lemma. (2) THE VERDICT IS TWO BYTES \u2014 hasGap_eq_gapFromPrefix2: under the in-tree unary tape encoding encodeUnary, the gap verdict of every finite spectrum is the predicate \"cell 0 is 2 and cell 1 is 1\" of the first two tape bytes; derived from the in-tree closed form gapDetectorDirect_eq_hasGap (restated in Prop as gapDetectorDirect_iff, thin). (3) A 19-INSTRUCTION PROGRAM \u2014 tinyGapDetector = ,[-[,[--[+>+<]]]]>. prints the two-byte predicate on every {1,2}-valued tape at every fuel from 19 up (tinyGapDetector_correct_of_vals_fuel; at fuel 100, tinyGapDetector_correct_of_vals), hence the gap verdict on every encodeUnary image (tinyGapDetector_correct_on_encodings), giving it_from_bit_tiny (fuel 100) and it_from_bit_tiny_fuel (every fuel from 19 up): a spectrum has a gap iff the 19-instruction program prints 1; the step bound 19 is exact for this program (it_from_bit_tiny_fuel_sharp). (4) CONTROLS AND COUNTS \u2014 the short program and the in-tree detector print the same output on every encodeUnary image (tinyGapDetector_agrees_on_encodings) and DIFFERENT outputs on the byte tape [2,1], which is no encoding (two_one_not_encoding, tinyGapDetector_differs_off_image, tinyGapDetector_differs_off_image_fuel); off the {1,2} alphabet the short program prints 1 where the two-byte predicate is false (tinyGapDetector_wrong_off_alphabet); the flat instruction counts 19 and 102 and the rendered lengths 19 and 102 are kernel-checked (flatCount_tinyGapDetector, flatCount_gapDetectorUnaryAST, tinyGapDetector_rendered_length, gapDetectorUnaryAST_rendered_length). The brevity comes from the encoding: encodeUnary has already evaluated the membership tests, so the detector only reads two answers. No lower bound on program size, no minimality, no statement about description length.",
+      "relevance": "The It-from-Bit capstone it_from_bit identifies a physical predicate (a finite spectrum has a gap) with the output bit of a concrete Brainfuck program. This module shows how much of that identification is carried by the tape encoding: on encodeUnary images the verdict is a function of two bytes, and a program less than a fifth as long (by flat instruction count, 19 against 102, both kernel-checked here) decides it at constant fuel. The off-image control shows the two programs are different functions on byte tapes that coincide on the image of the encoding, so \"same law, shorter program\" holds only relative to the encoding. The tail-independence lemma is independent of the gap detector and reusable for any Brainfuck correctness proof that reads a bounded prefix.",
+      "diffRationale": "Easy. bfRun_addTail is an induction on fuel over the in-tree interpreter (bfExecOne, bfRun). The two-byte form combines gapDetectorDirect_eq_hasGap, encodeUnary_getElem and spec_elem_lt_encodeLen with one observation: the last cell of an encoding is always 2, so \"cell 1 is 1\" already forces a third cell. Program correctness is 7 + 8 finite kernel evaluations at fuel 19 (decide +kernel only, no compiled evaluation) lifted to all tapes by tail independence and to all larger fuel by the in-tree fuel monotonicity lemma bfRunOnInput_of_eq_some_of_le. Zero sorrys, zero axioms, every theorem assert_pure_kernel-guarded.",
+      "ref": "Schmidhuber, \"Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes\", Journal of the Society of Instrument and Control Engineers 48(1):21-32 (2009), Section 1; in-tree gapDetectorDirect_eq_hasGap and gapDetectorUnary_correct (Foundations/ItFromBit/GapCorrectness.lean), it_from_bit (Foundations/ItFromBit/ItFromBit.lean)",
+      "url": "https://doi.org/10.11499/sicejl.48.21",
+      "links": [
+        {
+          "title": "Schmidhuber 2009, Simple Algorithmic Theory of Subjective Beauty ... (J. SICE 48(1):21-32)",
+          "url": "https://doi.org/10.11499/sicejl.48.21",
+          "type": "paper"
+        },
+        {
+          "title": "Schmidhuber, Driven by Compression Progress (long version, arXiv:0812.4360)",
+          "url": "https://arxiv.org/abs/0812.4360",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
       "body": "# Brainfuck is Turing Complete -- Simulation Proofs\n\nThis file contains the simulation infrastructure and correctness proofs\nestablishing that [Brainfuck](https://en.wikipedia.org/wiki/Brainfuck) can\nsimulate any [register machine](https://en.wikipedia.org/wiki/Register_machine).\nThe register machine model and compiler are defined in `RegisterMachine.lean`\nand `Compiler.lean` respectively.\n\n## Main results\n\n* `PhysProof.singleStepSimulation` -- one RM step corresponds to one BF\n  loop iteration\n* `PhysProof.multiStepSimulation` -- induction on fuel composing single steps\n* `PhysProof.brainfuck_simulates_register_machine_from_zero` -- the main\n  simulation theorem\n\n## \"It from Bit\" context\n\n[Turing completeness](https://en.wikipedia.org/wiki/Turing_completeness) is\nthe computational universality half of the\n\"[it from bit](https://en.wikipedia.org/wiki/It_from_bit)\" bridge: if BF can\nsimulate any register machine, it can compute any computable function.\nCombined with the gap detector, this shows that checking for spectral gaps\nis within the reach of a minimal binary-tape language.\n\n## Connection to Yang-Mills\n\nTuring completeness is what makes the spectral gap\n[undecidability result](https://arxiv.org/abs/1502.04573) possible: the\nencoding of the [halting problem](https://en.wikipedia.org/wiki/Halting_problem)\ninto lattice Hamiltonians relies on computational universality.",
       "id": "bf_turing_complete",
@@ -47404,6 +47727,73 @@
           "title": "Session 247 honest-count framework",
           "url": "docs/WITNESS-DEPTH.md",
           "type": "doc"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean",
+      "id": "schmidhuber_compiled",
+      "label": "Schmidhuber 2009, Compiled (the compression-progress claim register)",
+      "phase": 10,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "kolmogorov_uncomputable",
+        "compression_progress",
+        "bayes_mixture",
+        "curiosity_rewards",
+        "prequential_progress",
+        "bayes_learner_progress",
+        "short_gap_detector",
+        "source_coding",
+        "info_joint_distribution",
+        "honest_gaps"
+      ],
+      "witness_level": "intended",
+      "domain": "metamathematics",
+      "desc": "J. Schmidhuber's 2009 essay \"Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes\" (J. SICE 48(1):21-32) compiled into a machine-checkable register-sort of fifty checkable claims across ten verdicts \u2014 4 provenInHouse \u00b7 1 correctedInHouse \u00b7 6 definitionalReading \u00b7 16 scopeBoundary \u00b7 1 citedTheorem \u00b7 0 empiricallyAnchored \u00b7 0 selfMeasured \u00b7 1 permanentGap \u00b7 4 notFormalized \u00b7 17 outOfScope (schmidhuber_claims_audit, closed by decide). Every verdict that cites a theorem cites one that LANDED (the seven Schmidhuber modules of session 917, or an older in-tree theorem), and twenty-seven bridge theorems restate those anchors by reuse so the build checks that they exist and say what the row says. The four proved claims each hold for one stated model: no computable procedure finds a program within any fixed number of bits of the least index for Mathlib's Code numbering; a fuel-charged cost in the shape of the long version's eq. (4) is computable while the uncharged limit is not; a full-support predictor yields a prefix code within one bit of its cross entropy; and, on one finite Bayes mixture, error-type and improvement-type rewards rank a noise channel and an informative channel oppositely. The one correction is the sign of beauty, which the author repaired in 2010. Sixteen claims hold inside one model and fail or are unproved outside it. The essay's third thesis \u2014 curiosity as a reinforcement learner maximising expected future compression progress \u2014 is formalised nowhere (notFormalized). No new sorry: the essay's own admission that curiosity may \"kill the cat\" points at HonestGaps.is_implies_ought_gap. Nothing here is new mathematics.",
+      "relevance": "The owner asked how Schmidhuber's 2009 essay enters this library and which new proofs it yields. The scoping pass (META/schmidhuber-scope-2026-10-04/) verified sixteen candidates, landed seven modules, and found that most headline readings did not survive their skeptics. This register is the honest bookkeeping of that outcome: every checkable sentence of the essay gets a verdict, every verdict that leans on a theorem names one that is in the tree today, and rows whose only support was a scoping probe that did not land (curiosity budget, observer ranking, the self-symbol, the Mercury bit ledger, self-measurement, designer files) are re-graded to what the tree supports.",
+      "diffRationale": "inductive SchmidhuberClaim (50) + SchmidhuberVerdict (10) + total classifier + 50 rfl-exhibits + 27 proved-by-reuse bridge theorems (KolmogorovUncomputable, CompressionProgress, BayesMixture, CuriosityRewards, PrequentialProgress, BayesLearnerProgress, SourceCoding, JointDistribution) + the audit by decide + a lockstep check that every claim graded provenInHouse, correctedInHouse, definitionalReading or scopeBoundary is in the hand-kept list of bridged claims. The classifier is a tautology of construction (disclosed); the weight is in the exhibit docstrings and the bridges. Zero sorrys, zero axioms, no native_decide; every theorem and the classifier are assert_no_sorry and assert_pure_kernel guarded.",
+      "ref": "Schmidhuber, \"Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes\", Journal of the Society of Instrument and Control Engineers 48(1):21-32 (2009), doi:10.11499/sicejl.48.21; Schmidhuber, \"Driven by Compression Progress\", arXiv:0812.4360 v2 (2009), Appendix A; Schmidhuber, \"Formal Theory of Creativity, Fun, and Intrinsic Motivation (1990-2010)\", author's preprint; Lindley, Ann. Math. Statist. 27(4), 986-1005 (1956); Bellemare et al., arXiv:1606.01868v2 (2016); Orseau, Lattimore & Hutter (2013), author copy; Storck, Hochreiter & Schmidhuber, Proc. ICANN'95 vol. 2, 159-164 (1995), author copy; Mittal & Gupta, arXiv:2606.11417v1 (2026); Park et al., AJ 153:121 (2017), doi:10.3847/1538-3881/aa5be2 (row 5, as a negative)",
+      "url": "https://physproof.thisness.us/learning-curve",
+      "links": [
+        {
+          "title": "The Steepness of the Learning Curve, Compiled (companion paper)",
+          "url": "https://physproof.thisness.us/learning-curve",
+          "type": "paper"
+        },
+        {
+          "title": "Schmidhuber 2009, Simple Algorithmic Theory of Subjective Beauty ... (J. SICE 48(1):21-32)",
+          "url": "https://doi.org/10.11499/sicejl.48.21",
+          "type": "paper"
+        },
+        {
+          "title": "Schmidhuber, Driven by Compression Progress (long version, arXiv:0812.4360 v2)",
+          "url": "https://arxiv.org/abs/0812.4360",
+          "type": "paper"
+        },
+        {
+          "title": "Schmidhuber, Formal Theory of Creativity, Fun, and Intrinsic Motivation (1990-2010), author's preprint",
+          "url": "https://people.idsia.ch/~juergen/ieeecreative.pdf",
+          "type": "paper"
+        },
+        {
+          "title": "Lindley 1956, On a Measure of the Information Provided by an Experiment",
+          "url": "https://doi.org/10.1214/aoms/1177728069",
+          "type": "paper"
+        },
+        {
+          "title": "The Polynomial Haystack, Compiled (register-sort layout)",
+          "url": "https://physproof.thisness.us/p-vs-np",
+          "type": "paper"
+        },
+        {
+          "title": "The In-Verse Elephant, Compiled (the is-to-ought admission)",
+          "url": "https://physproof.thisness.us/in-verse",
+          "type": "paper"
         }
       ],
       "axiom_count": 0,
@@ -51726,7 +52116,7 @@
       "milestone": true,
       "desc": "HasBandGap := HasMassGap -- the definitional equality that unifies QCD and condensed matter",
       "relevance": "MILESTONE: Band gap IS mass gap. Same predicate, different Hamiltonian. Connects transistors to Yang-Mills.",
-      "diffRationale": "FILE IS SORRY-FREE. All 6 declarations proved: ssh_has_band_gap, silicon_has_band_gap, band_gap_it_from_bit, eigenspaceProjection, eigenspaceProjection_ne_zero_of_mem, finiteDimPVM. The SpectralMeasureSupportsSpectrum condition is taken as an explicit hypothesis (matching ItFromBitBridge convention).",
+      "diffRationale": "FILE IS SORRY-FREE. All 6 declarations proved: ssh_has_band_gap, silicon_has_band_gap, band_gap_it_from_bit, eigenspaceProjection, eigenspaceProjection_ne_zero_of_mem, finiteDimPVM. The SpectralMeasureSupportsSpectrum condition is taken as an explicit hypothesis (matching ItFromBitBridge convention); since s913 it is a theorem of every spectral measure (spectralMeasure_supportsSpectrum), so the binder can always be discharged.",
       "ref": "Ashcroft & Mermin Ch. 28; Su-Schrieffer-Heeger PRL 42 (1979)",
       "url": "https://en.wikipedia.org/wiki/Band_gap",
       "integrity": "100",
@@ -57404,7 +57794,7 @@
     },
     {
       "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
-      "body": "/- @experiment\n- name: mercury_perihelion_precession_arcsec_per_century\n  display_name: \"Mercury perihelion residual (Park et al. 2017)\"\n  lean_def: mercury_perihelion_residual\n  value: 42.9799\n  uncertainty: 0.0009\n  unit: \"arcseconds per Julian century\"\n  theory_bound: \"[42.5, 43.5]\"\n  theory_bound_name: \"GR: 42.98 arcsec/century\"\n  pass: true\n  reference: \"Park, Folkner, Konopliv, Williams, Smith, Zuber, AJ 153, 121 (2017)\"\n  doi: \"10.3847/1538-3881/aa5be2\"\n  year: 2017\n  lab: \"JPL / Mercury MESSENGER ranging\"\n- name: nanograv_15yr_gwb_amplitude\n  display_name: \"NANOGrav 15-yr stochastic GWB amplitude at f = 1/yr\"\n  lean_def: nanograv_15yr_amplitude\n  value: 2.4e-15\n  uncertainty: 0.7e-15\n  unit: \"dimensionless characteristic strain\"\n  theory_bound: \"[1e-15, 5e-15]\"\n  theory_bound_name: \"SMBHB inspiral envelope (1-5)\u00d710\u207b\u00b9\u2075\"\n  pass: true\n  reference: \"Agazie et al. (NANOGrav), ApJ Lett 951, L8 (2023)\"\n  doi: \"10.3847/2041-8213/acdac6\"\n  year: 2023\n  lab: \"NANOGrav 15-yr pulsar timing array\"\n- name: gw170817_chirp_mass_solar\n  display_name: \"GW170817 binary neutron star chirp mass\"\n  lean_def: gw170817_chirp_mass\n  value: 1.188\n  uncertainty: 0.004\n  unit: \"solar masses\"\n  theory_bound: \"[1.0, 2.0]\"\n  theory_bound_name: \"BNS-class chirp-mass envelope\"\n  pass: true\n  reference: \"Abbott et al. (LIGO-Virgo), PRL 119, 161101 (2017)\"\n  doi: \"10.1103/PhysRevLett.119.161101\"\n  year: 2017\n  lab: \"LIGO-Virgo / GW170817\"",
+      "body": "/- @experiment\n- name: mercury_perihelion_precession_arcsec_per_century\n  display_name: \"Mercury perihelion GR term, PPN-fitted (Park et al. 2017, Table 3)\"\n  lean_def: mercury_perihelion_residual\n  value: 42.9799\n  uncertainty: 0.0009\n  unit: \"arcseconds per Julian century\"\n  theory_bound: \"[42.5, 43.5]\"\n  theory_bound_name: \"GR: 42.98 arcsec/century\"\n  pass: true\n  reference: \"Park, Folkner, Konopliv, Williams, Smith, Zuber, AJ 153, 121 (2017)\"\n  doi: \"10.3847/1538-3881/aa5be2\"\n  year: 2017\n  lab: \"JPL / Mercury MESSENGER ranging\"\n- name: nanograv_15yr_gwb_amplitude\n  display_name: \"NANOGrav 15-yr stochastic GWB amplitude at f = 1/yr\"\n  lean_def: nanograv_15yr_amplitude\n  value: 2.4e-15\n  uncertainty: 0.7e-15\n  unit: \"dimensionless characteristic strain\"\n  theory_bound: \"[1e-15, 5e-15]\"\n  theory_bound_name: \"SMBHB inspiral envelope (1-5)\u00d710\u207b\u00b9\u2075\"\n  pass: true\n  reference: \"Agazie et al. (NANOGrav), ApJ Lett 951, L8 (2023)\"\n  doi: \"10.3847/2041-8213/acdac6\"\n  year: 2023\n  lab: \"NANOGrav 15-yr pulsar timing array\"\n- name: gw170817_chirp_mass_solar\n  display_name: \"GW170817 binary neutron star chirp mass\"\n  lean_def: gw170817_chirp_mass\n  value: 1.188\n  uncertainty: 0.004\n  unit: \"solar masses\"\n  theory_bound: \"[1.0, 2.0]\"\n  theory_bound_name: \"BNS-class chirp-mass envelope\"\n  pass: true\n  reference: \"Abbott et al. (LIGO-Virgo), PRL 119, 161101 (2017)\"\n  doi: \"10.1103/PhysRevLett.119.161101\"\n  year: 2017\n  lab: \"LIGO-Virgo / GW170817\"",
       "id": "classical_and_pta_test",
       "label": "Classical GR + Pulsar Timing Array Tests",
       "domain": "cosmology_gravity",
@@ -57416,8 +57806,8 @@
         "consistency",
         "testable_prediction"
       ],
-      "desc": "Three independent tests of strong-field GR \u2014 Mercury perihelion precession (Le Verrier-Einstein), NANOGrav 15-year stochastic gravitational-wave background (2023 detection), and the GW170817 binary neutron star chirp mass.",
-      "relevance": "Mercury's 43\"/century anomalous perihelion precession was one of GR's first three classical tests (Einstein 1915); modern radar ranging has driven the precision to milli-arcsecond level (Park et al. 2017). The NANOGrav 15-year data release (Agazie et al. 2023) reported the first evidence for a Hellings-Downs angular correlation, consistent with a stochastic gravitational-wave background at f = 1 yr\u207b\u00b9. GW170817's binary neutron star inspiral (Abbott et al. 2017) gave a precision chirp mass measurement consistent with two NS-class component masses. Domain cosmology_gravity expands from 20 to 23 benchmarks.",
+      "desc": "Three independent tests of GR in different regimes \u2014 Mercury perihelion precession (Le Verrier-Einstein; weak-field, first post-Newtonian), NANOGrav 15-year stochastic gravitational-wave background (2023 detection), and the GW170817 binary neutron star chirp mass.",
+      "relevance": "Mercury's 43\"/century anomalous perihelion precession was one of GR's first three classical tests (Einstein 1915); modern ephemeris fits to radiometric ranging of the MESSENGER spacecraft give the total precession to 0.0015\"/century, with the GR term computed inside the fitted PPN model rather than measured as a residual (Park et al. 2017). The NANOGrav 15-year data release (Agazie et al. 2023) reported the first evidence for a Hellings-Downs angular correlation, consistent with a stochastic gravitational-wave background at f = 1 yr\u207b\u00b9. GW170817's binary neutron star inspiral (Abbott et al. 2017) gave a precision chirp mass measurement consistent with two NS-class component masses. Domain cosmology_gravity expands from 20 to 23 benchmarks.",
       "diffRationale": "Three Measurement structures + three TestablePrediction instances + three consistency theorems, each closed by norm_num after unfolding. No sorrys, no axiom dependencies beyond the kernel.",
       "ref": "Park et al. (2017), Agazie et al. (NANOGrav 2023), Abbott et al. (LIGO-Virgo 2017)",
       "url": "https://doi.org/10.3847/1538-3881/aa5be2",

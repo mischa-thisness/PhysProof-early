@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-05T19:38:37.078136",
+  "generated": "2026-10-05T21:39:13.827888",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -44211,226 +44211,6 @@
   ],
   "activity_strategies": [
     {
-      "type": "discovery",
-      "context": "Atlas census evidence is incomplete",
-      "description": "The atlas has current declaration data but its separate pure-kernel name cache is missing, while the tracked census is older than the latest Lean work. This can leave proved declarations labelled uncensused. I am rebuilding the evidence and checking why the publisher accepted an incomplete cache pai"
-    },
-    {
-      "type": "discovery",
-      "context": "Dependency view drift confirmed",
-      "description": "The source has 444 modules and 1057 internal import edges; the published import snapshot has 443 and 1055. Four source modules lack graph nodes, and a namespace-prefix mismatch prevents the Imports renderer from connecting its edges. Repairs are being tested against the real source names. || The map"
-    },
-    {
-      "type": "discovery",
-      "context": "atlas_census",
-      "description": "The kernel census now follows the module that defines each declaration, so globally named results such as bells_theorem are included. The old namespace filter silently missed genuine project theorems. Census self-test passes for 20,465 declarations, including generated helpers. || A library catalogu"
-    },
-    {
-      "type": "discovery",
-      "context": "dependency_coverage",
-      "description": "All 444 Lean source modules now have dashboard representation. Removed a completed fallback node pointing to a nonexistent LeanDojo file and repaired six renamed conceptual references. The Imports overlay test compares actual rendered SVG edges to the source graph, not just a coverage percentage. ||"
-    },
-    {
-      "type": "discovery",
-      "context": "verified_build",
-      "description": "The final canonical Lean build passed: 8,755 jobs, zero errors in 12,782 declarations plus 14,414 generated declarations, all six linters. The ordinary test umbrella now includes the new header, census, source-refresh, import-rendering, and publication regression tests and passes. Lean edits in this"
-    },
-    {
-      "type": "pattern",
-      "context": "source_identity",
-      "description": "A useful audit compares identities, not just totals. A graph with the right edge count still connected real modules to planned placeholders when two nodes shared a file. The regression now checks exact endpoint IDs, and the import inspector follows the implemented source node too. || Counting every "
-    },
-    {
-      "type": "discovery",
-      "context": "public_atlas_verified",
-      "description": "Public atlas 9331a3abd020 matches the local source artifact: the manifest, gzip binary, all 13 detail shards, and declaration index contents were compared. The real in-app browser renders the map and locates offDiagOpB_add at BorelGradeCalculus.lean:734 with kernel-pure status and its source-excerpt"
-    },
-    {
-      "type": "discovery",
-      "context": "provenance_precision",
-      "description": "The atlas inspector now uses the recorded UTC commit date and subject for file history. A commit without a session number no longer borrows an older session and presents it as exact. File-origin sessions are labeled estimates, and uncensused labels make no unsupported age claim. || When a log gives "
-    },
-    {
-      "type": "pattern",
-      "context": "atlas_bundle_identity",
-      "description": "The same binary graph can have different source excerpts and provenance. Giving every detail shard the binary-only hash therefore cannot guarantee immutable content. The fix gives the graph and canonical detail shards one shared content address, tested with unchanged binary and changed source text. "
-    },
-    {
-      "type": "discovery",
-      "context": "live_header_orphan",
-      "description": "The final telemetry audit found the activity header reading the raw database total: eight records rather than seven live open admissions. The source map and atlas are already verified; correcting this last producer keeps both headers consistent. || The workshop counter included one abandoned job car"
-    },
-    {
-      "type": "strategy",
-      "context": "session_911",
-      "description": "session 911: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "911",
-      "description": "Objective per briefing: all 7 ranked targets are FATIGUED charter walls (primary null), so the iteration goes to build-queue #1, Layer 1 closure. The concrete brick is the last missing law of the bounded Borel calculus: multiplicativity, the step that makes f -> integral of f dE a *-homomorphism. Wa"
-    },
-    {
-      "type": "strategy",
-      "context": "offDiagOpB_mul",
-      "description": "Found before pricing: the all-sets grade already proves multiplicativity (pvmBorelOp_mul, s902: indicator base case -> SimpleFunc.induction -> weak bounded convergence). So the Borel-grade unit is a port, not new mathematics. Dispatched a scout -> worktree build -> 3-lens adversarial verify workflow"
-    },
-    {
-      "type": "discovery",
-      "context": "refuted_axiom_prose_detector",
-      "description": "The s908 detector gap was wider than one JSON file. Extending the refuted-axiom prose detector to planning surfaces found five more live instructions about deleted, kernel-refuted axioms: the construction charter listed one under 'What we will build' and called its proof short, the axiom-discharge p"
-    },
-    {
-      "type": "strategy",
-      "context": "objectivity_region_capacity",
-      "description": "Three independent sources (s909 open question, s910 next-steps, CLAUDE.md priority #3) name the same brick: a physical model that derives the objectivity theorem's confinement premise N*L <= 2*pi*R*E instead of assuming it. Dispatched a read-only design panel: cavity-mode, gapped-spin-lattice and re"
-    },
-    {
-      "type": "discovery",
-      "context": "signature_registry",
-      "description": "Chasing why the Proof Atlas dropped one premise from one theorem found that the signature registry feeding the drift integrity gate had two extraction bugs. Comments were stripped after whitespace collapse, so the first inline comment deleted the rest of 1,879 signatures (18%), conclusions included."
-    },
-    {
-      "type": "strategy",
-      "context": "session_912",
-      "description": "session 912: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "912",
-      "description": "Objective (primary null a fourth time; all ranked targets are charter walls): land the region-capacity witness for the objectivity theorem from the s911 design panel. The cavity route proves the confinement premise N*L <= 2*pi*R*E from a named embedding (carriers are Dirichlet modes of a segment no "
-    },
-    {
-      "type": "strategy",
-      "context": "unbounded_borel_calculus",
-      "description": "Scoping the next Layer 1 unit before pricing it: the unbounded functional calculus at the grade where the spectral theorem is proved. Three read-only scouts inventory existing truncation machinery at both grades (three sessions running, the expensive unit was already built one grade over), map the s"
-    },
-    {
-      "type": "strategy",
-      "context": "stone-generator-uniqueness",
-      "description": "Starting the approved uniqueness proof: equal generators should force equal strongly continuous unitary groups. We will verify the common-domain argument, then pin the theorem to the pure kernel and run the full build. || Two motions driven by the same instantaneous rule should never pull apart when"
-    },
-    {
-      "type": "strategy",
-      "context": "stones_thm",
-      "description": "Uniqueness proof: the existing generator already has a dense invariant domain and commutes with its own evolution. I am proving the orbit derivative from its defining limit, then using symmetry to keep the distance between two equal-generator motions at zero. || Two motions with one speed rule start"
-    },
-    {
-      "type": "discovery",
-      "context": "stone-generator-uniqueness",
-      "description": "Independent statement audit confirms the squared-distance proof needs generator symmetry, domain invariance, and density, all already available. The new theorem can avoid the Stone bijection axiom entirely. || The two paths stay together because their separation cannot grow; we do not need to assume"
-    },
-    {
-      "type": "strategy",
-      "context": "stone-uniqueness-controls",
-      "description": "Preparing controls that distinguish the theorem from weaker claims: an identity flow inhabits the setup on a nontrivial Hilbert space, while scalar phase flows can share a full domain and still have different generators. || Two engines can accept the same vehicles yet drive them at different speeds;"
-    },
-    {
-      "type": "discovery",
-      "context": "stones_thm",
-      "description": "The target baseline is green. The proof needs only generator symmetry: full self-adjointness, spectral existence, and the admitted Stone bijection are outside its dependency chain. I am checking the theorem guard before adding the construction. || The one-speed-rule argument can stand on its own; it"
-    },
-    {
-      "type": "discovery",
-      "context": "stones_thm",
-      "description": "The complete uniqueness theorem now passes a Lean probe and the pure-kernel trust guard: equal generators imply equal strongly continuous unitary groups on arbitrary complete complex Hilbert spaces. I am adding concrete phase-motion controls before the full source build. || The proof now certifies t"
-    },
-    {
-      "type": "strategy",
-      "context": "session_913",
-      "description": "session 913: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "pattern",
-      "context": "stone-uniqueness-dense-extension",
-      "description": "After proving agreement on the generator domain, the proof uses a closed equalizer of continuous linear maps and domain density. This avoids extending the unbounded generator to vectors where it is not defined; only the bounded time-evolution maps extend the equality. || Agreement on a dense set of "
-    },
-    {
-      "type": "discovery",
-      "context": "retro:stones_thm",
-      "description": "[auto] Key lemma -- referenced by 18 other sorrys in strategies or blockers"
-    },
-    {
-      "type": "discovery",
-      "context": "stone-uniqueness-published",
-      "description": "The 8760-job build is committed on SourceHut as 68b72f3cb. All six uniqueness and control declarations pass pure-kernel guards. Now checking deployed source, journal, heartbeat, and Atlas against local evidence; the full Stone bijection axiom is unchanged. || The proof has passed inspection and reac"
-    },
-    {
-      "type": "strategy",
-      "context": "stone-uniqueness-publication-check",
-      "description": "Source and Atlas uploads completed; the Atlas hash is 0fc5cc52fd94. Public session 913 matches both local SVGs and the journal exactly, and heartbeat 675 is live. Production browser and API checks are the remaining release checks. || The exhibit is installed, including the proof map; the last pass c"
-    },
-    {
-      "type": "discovery",
-      "context": "stone-publication-browser-gate",
-      "description": "The release wrapper reported zero browser tests as a pass. Raw execution revealed missing cached Chrome before any assertions ran. Installed Chrome is available; rerunning the unchanged smoke suite with its explicit path. Source, journal, heartbeat, and Atlas content checks already passed. || An emp"
-    },
-    {
-      "type": "discovery",
-      "context": "stone-uniqueness-release-verified",
-      "description": "Session 913 is published. Full build: 8760 jobs, six pure-kernel guards. Public source and journal match local bytes; heartbeats 674 and 675 are live. Atlas 0fc5cc52fd94 passed all six API probes. Direct Chrome smoke: 16 passed, 0 failed, 1 soft warning. Stone bijection remains open. || The new uniq"
-    },
-    {
-      "type": "strategy",
-      "context": "stone-borel-correspondence",
-      "description": "Session 914 targets native Borel spectral evolution, exact generator equality, and the Stone bijection axiom. Reuse the existing exponential proof at the correct BorelPVM interface, then apply proved generator injectivity. Browser gate and project-scoped backup fixes proceed independently. || The sp"
-    },
-    {
-      "type": "discovery",
-      "context": "browser-deploy-gate",
-      "description": "The deploy gate accepted a missing Chrome launch as 0 passes and 0 failures. Regression coverage now rejects incomplete, zero-test, and failed runs, while real production smoke auto-discovers installed Chrome: 16 passes, 0 failures, 1 intentional soft warning. || An inspection cannot pass merely bec"
-    },
-    {
-      "type": "strategy",
-      "context": "session_914",
-      "description": "session 914: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "discovery",
-      "context": "release-checks",
-      "description": "The full regression umbrella passes with installed Chrome. The deployment gate now rejects missing browsers, zero assertions, incomplete runs, and hard failures; 15 gate cases and 9 selection controls pass. Backup source handling passes 14 local transfer tests, while the real rclone client remains q"
-    },
-    {
-      "type": "discovery",
-      "context": "stone-domain-audit",
-      "description": "Independent review confirms the complete original bijection type is preserved and both graph inclusions are proved. The source audit covers all 449 reachable modules with zero severity findings; 36 axiom-trace records are informational. The main-checkout full build is still running. || The review ch"
-    },
-    {
-      "type": "discovery",
-      "context": "stone-publication-exact-verified",
-      "description": "Exact publication verification passed 12 HTTP checks. All four Lean sources, session 914 Markdown and desktop/mobile SVGs, heartbeat 677, and both Atlas transport representations match local content. The retired Stone declaration is indexed as a theorem and absent from the axiom index. SourceHut and"
-    },
-    {
-      "type": "strategy",
-      "context": "dashboard-progress-observatory",
-      "description": "Session 915 adds six views of mathematical progress: proof dividends, landmark assumptions, scope gains, reuse, frontier movement, and checked dead ends. Existing source counts stay intact. Progress will replace the prominent Explainer link; the spectral-gap explainer remains in More. Data, reviewed"
-    },
-    {
-      "type": "discovery",
-      "context": "dashboard-progress-evidence",
-      "description": "The first source-matched comparison confirms one Stone axiom retirement and two existing declarations newly kernel-pure. Additions and deletions remain separate, and compiler-use edges provide a different view of reuse. Yang-Mills retains two nonstandard assumptions. || Like replacing a borrowed bri"
-    },
-    {
-      "type": "strategy",
-      "context": "session-continuity",
-      "description": "Implementing the approved connected journal, heartbeat, and live activity design. Three isolated work packages cover immutable attributed records, reader-facing session/investigation views, and shared Claude Fable/Codex workflow checks. Historical entries stay intact; later outcomes attach as dated "
-    },
-    {
-      "type": "strategy",
-      "context": "session_917",
-      "description": "session 917: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "s913",
-      "description": "Objective: build-queue #1 brick, charter Layer 1 \u2014 the unbounded spectral calculus at BorelPVM grade (regime PROOF, pillar riemann, all 7 ranked targets are FATIGUED walls, primary null). Why: s912 scoped it to a port + four identifications with ~1000 probe lines green; its acceptance gate is that u"
-    },
-    {
-      "type": "discovery",
-      "context": "verify-docs-read",
-      "description": "The mandatory-docs gate passed a truncated read as a full one: a bare Read above the tool's 25k-token cap returns only its first page, and the scanner looked only at the tool_use input, never at the harness's read_truncation_notice. Fixed to read the notice's span; the new fixture fails under the ol"
-    },
-    {
       "type": "strategy",
       "context": "session_917",
       "description": "session 917: briefing ingested; specific strategy events to follow as work begins"
@@ -44459,6 +44239,21 @@
       "type": "discovery",
       "context": "spectralMeasure_supportsSpectrum",
       "description": "Unit 4b: sigma(int lambda dE) is a subset of supp E at Borel grade (mem_resolventSet_of_proj_Ioo_eq_zero), via product rules T_g T_f = T_{gf} that need no dominated convergence (f_n = 1_{A_n} f, so T_{g f_n} = T_{gf} o E(A_n)). With the s913 support lemma this is sigma = supp E; the SpectralMeasureS"
+    },
+    {
+      "type": "strategy",
+      "context": "session_918",
+      "description": "session 918: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "nelson_analytic_vector_ess_self_adjoint_axiom",
+      "description": "Session 918 plan: every ranked sorry is a fatigued wall, so the work is the top charter brick. Layer 1's last open item is Nelson's analytic-vector theorem, still an axiom (AnalyticVector.lean:239). Five read-only scouts are scoping it now: an inventory of the 7,294-line file, the proof route plus a"
+    },
+    {
+      "type": "discovery",
+      "context": "nelson_analytic_vector_ess_self_adjoint_axiom",
+      "description": "Nelson's analytic-vector theorem (Reed-Simon X.39), an axiom since s422, has a pure-kernel proof. Two scouts found the same route independently and proved it in separate scratch files. Neither builds a global unitary group, the route the file's header plan took and stalled on in s580. The proof pass"
     }
   ],
   "effectiveness": [
@@ -49994,7 +49789,7 @@
     "journal_insights": 5506,
     "successful_attempts": 331,
     "failed_attempts": 254,
-    "activity_events": 50,
+    "activity_events": 9,
     "effectiveness_scored": 360
   },
   "by_module": {

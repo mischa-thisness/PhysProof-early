@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-06T01:39:41.016683+00:00",
+  "generated": "2026-10-06T03:40:10.922045+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -656,6 +656,14 @@
     {
       "from": "PhysProof.Analysis.UnboundedOperator.AnalyticVector",
       "to": "PhysProof.Analysis.UnboundedOperator.Adjoint"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.AnalyticVector",
+      "to": "PhysProof.Analysis.UnboundedOperator.Closure"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.AnalyticVector",
+      "to": "PhysProof.Analysis.UnboundedOperator.Spectrum"
     },
     {
       "from": "PhysProof.Analysis.UnboundedOperator.AntiunitaryBorelConjugation",
@@ -4880,10 +4888,10 @@
   ],
   "stats": {
     "node_count": 457,
-    "edge_count": 1104,
+    "edge_count": 1106,
     "external_count": 318,
-    "total_bytes": 17348369,
-    "avg_bytes_per_module": 37961.4,
+    "total_bytes": 17405204,
+    "avg_bytes_per_module": 38085.8,
     "root_count": 143,
     "leaf_count": 40,
     "max_fan_in": 182,
@@ -5057,15 +5065,15 @@
         4
       ],
       [
+        "Mathlib.Analysis.SpecialFunctions.Exponential",
+        4
+      ],
+      [
         "Mathlib.Tactic.NormNum",
         4
       ],
       [
         "Mathlib.Data.List.Basic",
-        4
-      ],
-      [
-        "Mathlib.Data.Fintype.Basic",
         4
       ]
     ],
@@ -5123,16 +5131,16 @@
         8
       ],
       [
+        "PhysProof.Analysis.UnboundedOperator.Spectrum",
+        8
+      ],
+      [
         "PhysProof.Foundations.ItFromBit.GapDetector",
         8
       ],
       [
         "PhysProof.Foundations.ItFromBit.ItFromBit",
         8
-      ],
-      [
-        "PhysProof.Analysis.UnboundedOperator.Spectrum",
-        7
       ],
       [
         "PhysProof.Validation.ParticleZooTest",

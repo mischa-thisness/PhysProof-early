@@ -1,10 +1,10 @@
 {
-  "generated": "2026-10-06T01:38:59.697725+00:00",
+  "generated": "2026-10-06T03:39:35.963806+00:00",
   "axioms": [
     {
       "name": "ArisesFromOrthogonalizingEvolution",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1750,
+      "line": 1767,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Axiom in MathLibDebt infrastructure"
@@ -324,7 +324,7 @@
     {
       "name": "margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1843,
+      "line": 1860,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -341,14 +341,6 @@
       "name": "multivariate_continuous_to_shallow_relu_uat_axiom",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
       "line": 694,
-      "level": 2,
-      "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
-    },
-    {
-      "name": "nelson_analytic_vector_ess_self_adjoint_axiom",
-      "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 239,
       "level": 2,
       "level_name": "Mathlib Debt",
       "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
@@ -2888,14 +2880,6 @@
       ]
     },
     {
-      "node_id": "analytic_vector",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "nelson_analytic_vector_ess_self_adjoint_axiom"
-      ]
-    },
-    {
       "node_id": "bounded_verification_asymmetry",
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
@@ -2921,30 +2905,6 @@
       "trust_name": "Mathlib Debt",
       "axioms_in_closure": [
         "minlos_extension_axiom"
-      ]
-    },
-    {
-      "node_id": "diagonal_operator",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "nelson_analytic_vector_ess_self_adjoint_axiom"
-      ]
-    },
-    {
-      "node_id": "diagonal_operator_maximal",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "nelson_analytic_vector_ess_self_adjoint_axiom"
-      ]
-    },
-    {
-      "node_id": "diagonal_operator_spectrum",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "nelson_analytic_vector_ess_self_adjoint_axiom"
       ]
     },
     {
@@ -3165,6 +3125,12 @@
     },
     {
       "node_id": "algorithmic_probability",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "analytic_vector",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -3867,6 +3833,24 @@
     },
     {
       "node_id": "diagonal_on_hb",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "diagonal_operator",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "diagonal_operator_maximal",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "diagonal_operator_spectrum",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -5109,18 +5093,18 @@
     }
   ],
   "stats": {
-    "total_axioms": 147,
+    "total_axioms": 146,
     "by_level": {
-      "2": 55,
+      "2": 54,
       "3": 22,
       "4": 69,
       "5": 1
     },
-    "avg_trust_level": 1.96,
-    "avg_node_trust_level": 1.96,
-    "avg_axiom_level": 3.11,
+    "avg_trust_level": 1.95,
+    "avg_node_trust_level": 1.95,
+    "avg_axiom_level": 3.12,
     "nodes_total": 467,
-    "nodes_at_level_0_1": 327,
+    "nodes_at_level_0_1": 331,
     "nodes_at_level_3_plus": 112
   }
 }
