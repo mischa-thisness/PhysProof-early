@@ -106,6 +106,51 @@ repository will construct, not a ticket waiting on someone else.
 2. **The L5 placeholder.** One axiom sits at L5: `KillingFormNegativeDefinite.placeholder` (`PhysProof/Algebra/LieGroup/CompactSimple.lean`). It exists *because* s648 removed a degenerate-witness fake proof and replaced it with an honest named debt axiom — the level went 0 → 1 as the tree got more honest. It matches the `opaque P : Prop; axiom P.placeholder : P` shape that `axiom-stratification.py`'s ledgers exempt, but was never registered in `frontierResearchItems` or `mathlibDebtItems`. Whether it is L2 (Knapp Cor. IV.4.29, textbook) or L4 (blocked on our own placeholder `LieAlgebraOf` type) is an open classification call.
 3. **Trust average below target.** <!-- AUTO-STATE:axioms:trust-avg -->1.96<!-- /AUTO-STATE:axioms:trust-avg --> against the ≥ 2.20 goal.
 
+## Open items from session 917
+
+Each item has a decision record in `JOURNAL/continuity/`, and the session
+briefing lists it under "Recorded decisions". When an item is done, add a
+followup record with `python3 scripts/session-record.py add` (status `answered` or
+`resolved`, with evidence), then delete its entry here.
+
+0. **Mac seat: pull before `make session`.** Pull `main` (at or after
+   `9fa2c08f5`) first. Otherwise the allocator takes 917 again; with the pull it
+   takes 918. (`session-917-allocation`, resolved.)
+1. **Stone verify-fleet repairs** (`s917-stone-verify-findings`, revised). The
+   fleet's 242 files are committed under `META/s913-stone-verify/`, but its live
+   findings are not repaired yet:
+   - The modesty-drift scanner reads two phantom axioms, `has` and `was`, from
+     string literals in `PhysProof/Util/AxiomCarriers.lean` (:616, :495). Fix the
+     declaration regex and add a regression fixture.
+   - Stale prose still names `stones_theorem_bijection_nontrivial_axiom` as an
+     axiom in `Papers/riemann/index.html`, `Papers/yang-mills/index.html` and the
+     MathLibDebt module page. The ItFromBitBridge module page still carries its
+     "(Support hypothesis.)" block.
+   - The same three helper lemmas are copied in SpectralMeasure,
+     BorelGradeCalculus and BorelGradeUnbounded. Consolidate them.
+
+   EASY–MEDIUM: prose, one script fix, one refactor.
+2. **Published citation pages** (`s917-published-citation-pages`). Regenerate the
+   AlgorithmicProbability and KolmogorovComplexity module pages from the
+   REFERENCES blocks repaired in `59f70646a`. Remove the Kolmogorov 1965 DOI at
+   `KolmogorovComplexity.lean:98`: doi.org and Crossref both return 404 for it.
+   EASY, but mind the `.papers-db` export traps.
+3. **Mercury GR-term offset** (`s917-mercury-gr-term-offset`). At Park et al.
+   2017's fitted parameters, the in-tree 1PN formula sits 1.3σ–2σ from their
+   Table 3 row. Explain the gap, or land the staged, compiled β Measurement
+   (`META/schmidhuber-scope-2026-10-04/staging/mercury/optional/R12_park2017_ppn_beta.lean`)
+   so the validation tests what MESSENGER actually constrains. MEDIUM.
+4. **In-class expected Bayes budget** (`s917-inclass-expected-bayes-budget`).
+   Prove E[Σ reward] ≤ log(1/w θ) + (A − 1) for the Bayes plug-in learner over a
+   finite, full-support i.i.d. class, or kernel-check a counterexample. The sketch
+   is in `META/schmidhuber-scope-2026-10-04/verdicts/critic.md`. MEDIUM–HARD,
+   about 300–500 lines (uncalibrated).
+5. **Curiosity as an acting agent** (`s917-curiosity-agent-thesis`). Decide
+   whether to build a minimal acting-agent layer, a finite MDP or bandit with a
+   compression-progress reward, so that Schmidhuber's third thesis can be
+   stated at all. First check whether any other in-tree consumer would use it.
+   A design decision first; HARD if built.
+
 ---
 
 ## Invariants to protect
