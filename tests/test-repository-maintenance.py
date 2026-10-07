@@ -66,6 +66,18 @@ class DocumentationTests(unittest.TestCase):
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_input_hash_records_symlink_not_external_target(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "outside").write_text("first")
+            (root / "link").symlink_to("outside")
+            first = verify.sha(root / "link")
+            (root / "outside").write_text("changed")
+            self.assertEqual(first, verify.sha(root / "link"))
+            (root / "link").unlink()
+            (root / "link").symlink_to("missing")
+            self.assertNotEqual(first, verify.sha(root / "link"))
+
     def test_command_failure_is_recorded_with_real_exit(self):
         with tempfile.TemporaryDirectory() as td:
             out = Path(td)

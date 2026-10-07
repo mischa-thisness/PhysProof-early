@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "author": "Codex",
+  "session_id": "920",
+  "action": "Retire obsolete dependency namespace after publication of dedicated public fork",
+  "public_repository": "https://git.sr.ht/~thisness-us/Lean-QuantumInfo",
+  "public_main": "38b8b753fe860adff08b7a22e5fdcd1230594c49",
+  "physproof_pin": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+  "archived": [
+    {
+      "branch": "lean-quantuminfo/main",
+      "commit": "38b8b753fe860adff08b7a22e5fdcd1230594c49",
+      "tag": "archive/sourcehut-2026-10-06/lean-quantuminfo/main",
+      "tag_object": "aff1e67e5dd923007a83d452a13671becb0ff4c5"
+    },
+    {
+      "branch": "lean-quantuminfo/upgrade-lean-4.30",
+      "commit": "c8777afd38387a9ea53610fa067ef016f0fcee66",
+      "tag": "archive/sourcehut-2026-10-06/lean-quantuminfo/upgrade-lean-4.30",
+      "tag_object": "dcf70cc562012edb6c2b862730e62437a72bd729"
+    }
+  ],
+  "verification": "Both remote annotated tag objects and peeled commits matched before atomic expected-tip-leased branch deletion. Compatibility upgrade is an ancestor of public fork main."
+}

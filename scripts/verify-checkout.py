@@ -30,11 +30,12 @@ def git(*args, root=ROOT):
 
 
 def sha(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    payload = os.readlink(path).encode() if path.is_symlink() else path.read_bytes()
+    return hashlib.sha256(payload).hexdigest()
 
 
 def inputs(root=ROOT):
-    return {p: sha(root / p) if (root / p).is_file() else None
+    return {p: sha(root / p) if (root / p).is_file() or (root / p).is_symlink() else None
             for p in repo_state.tracked(root)}
 
 
@@ -110,6 +111,9 @@ def main():
                "platform": platform.platform(), "toolchain": (ROOT / "lean-toolchain").read_text().strip(),
                "input_sha256": before, "bootstrap": not args.skip_bootstrap,
                "preexisting_lake": (ROOT / ".lake").exists(), "steps": [], "errors": [],
+               "runtime_controls": {k: os.environ.get(k) for k in
+                                    ("LEAN_NUM_THREADS", "ENVCHECK_WORKERS", "ENVCHECK_TIMEOUT",
+                                     "PUPPETEER_EXECUTABLE_PATH", "PUPPETEER_SKIP_DOWNLOAD")},
                "state_before": repo_state.inventory(),
                "claim": "Commands and exact source/dependency identity; not independent kernel replay. Integrity includes existing advisory checks."}
     env = os.environ.copy()
