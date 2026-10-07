@@ -1,0 +1,16 @@
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh
+Exit code: 0
+Full output SHA-256: 1624dec63bb9456e5fc7bade0dd55ce03430e9c68b3f5daf4546c0f960594a9f
+Final output (excerpt):
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8772/8773] Built PhysProof (31s)
+warning: PhysProof.lean:1119:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1213:0: -- Found 0 errors in 14065 declarations (plus 15255 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+Build completed successfully (8773 jobs).

@@ -177,9 +177,11 @@ intended levels **different propositions with a proved strict ordering**:
   (`isAwareRich_underdetermines`); the A3 live-pipeline boundary, the
   Putnam-adversarial gap, and the Partrec/SRT embedding (now *provably*
   obstructed for the unrestricted form — `bf_unrestrictedSRT_false`)
-  remain open and documented. The rich A1/A3 legs ride disclosed
-  `native_decide` (the `parse_unary` idiom); the thermostat pair and the
-  grade bridge are pure-kernel.
+  remain open and documented. The earlier description of rich A1/A3 as
+  relying on `native_decide` is historical: `Rich.lean` now pins
+  `physproof_isAwareRich` and its declared-grade bridge with
+  `assert_pure_kernel` (added s787; rechecked 2026-10-06). This checks the
+  transitive axiom closure, not the live A3 pipeline's empirical behavior.
 
 ## Ongoing instances
 

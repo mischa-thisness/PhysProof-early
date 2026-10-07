@@ -1,0 +1,16 @@
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh
+Context: canonical PhysProof checkout; root import contains MeasureLogSobolev.
+
+    (∀ᵐ (x : Ω) ∂μ, 0 ≤ f x) →
+      Integrable (fun x ↦ f x ^ 2 * Real.log (f x ^ 2)) μ → Var[f; μ] ≤ entropy μ fun x ↦ f x ^ 2
+info: PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean:145:0: @FiniteLSI.poincare : ∀ {Ω : Type u_2} [inst : MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasure μ] [Fintype Ω]
+  [MeasurableSingletonClass Ω] {α : ℝ} (h : FiniteLSI μ α) (f : Ω → ℝ), Var[f; μ] ≤ 2 / α * h.dirichlet f
+⚠ [8773/8774] Built PhysProof (39s)
+warning: PhysProof.lean:1120:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1214:0: -- Found 0 errors in 14081 declarations (plus 15277 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+Build completed successfully (8774 jobs).

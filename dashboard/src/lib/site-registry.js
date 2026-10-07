@@ -32,6 +32,10 @@ export const SITE_SECTIONS = {
 };
 
 export const SITE_PAGES = [
+  {
+    href: '/openai-math', label: 'OpenAI math sidequest', section: 'explore',
+    thesis: 'A complete family audit, integration queue, scope gaps, and local verification receipts for useful mathematics from OpenAI’s release.',
+  },
   // ---- interactive explorers + reference (satellite chrome, P0) ----------
   {
     href: '/explain/spectral-gap', label: 'Spectral gap explainer', section: 'explore', darkOnly: true, ownChrome: true,

@@ -1,0 +1,50 @@
+<div class="pillar"><h3>Yang–Mills construction</h3><ul>
+<li><b>215, O(n) models.</b> Lean certifies: for n ≥ 3 and every β, finite free‑boundary pieces of ℤ² satisfy 0 ≤ ⟨σ_x·σ_y⟩ ≤ A·e^(−m|x−y|), uniformly in the volume. That is Polyakov's decay statement. The O(3) continuum limit (with OS axioms, a unique vacuum and a mass gap), the particle pole and the exact O(4) mass are manuscript claims only. Its setup matches PhysProof's M1 almost one‑to‑one; its decay mechanism (Ward identities, Ising‑sign embedding) does not carry over to SU(N).</li>
+<li><b>Layer 3.</b> Kolmogorov extension (274 lines), and a random‑Fourier‑series Gaussian on a torus from 371 (about 350 lines), a finite‑volume route into Layer 4.</li>
+<li><b>Layer 5.</b> OpenAI depends on <code>rellich-kondrachov</code> (H¹(ℝⁿ) and Rellich compactness, p = 2, first order). Not yet inspected; adding it would be L2.</li>
+<li><b>Layer 6.</b> π₁(Sᵏ) = 0 for k ≥ 2; a U(d) Weingarten formula (about 870 lines, needs a transfer to SU(N)); Hilbert–Smith (304), which sharpens PhysProof's no‑small‑subgroups definition but reaches no axiom.</li>
+<li><b>AQFT shape.</b> 280 builds conformal nets of <code>VonNeumannAlgebra H</code> with locality as <code>N I ≤ (N J).commutant</code>. That removes by construction the "algebra has no multiplication" blocker behind <code>einsteinCausality</code>. 282 (scale ⇒ conformal in 4‑D) assumes what PhysProof axiomatizes, so it discharges nothing.</li>
+<li><b>216, XY/BKT.</b> Could retarget <code>CondensedMatterClassicsTest.lean:507</code> to the universal Nelson–Kosterlitz jump 2/π.</li></ul></div>
+
+<div class="pillar"><h3>It from Bit and complexity</h3><ul>
+<li><b>376.</b> Kernel‑checked: for every Turing machine and input there is a smooth forced Navier–Stokes flow whose marked particle enters a box exactly when the machine halts. Citable beside the axiomatized Cubitt result.</li>
+<li><b>275.</b> QMA‑hardness of continuum Coulomb energy, certified on Mathlib's TM2 model. PhysProof has no QMA yet.</li>
+<li><b>242.</b> Single‑fold Diophantine representations (hence MRDP, which Mathlib lacks). The counter‑machine theorem inside it turns the prose claim at <code>TuringComplete.lean:80-82</code> into a theorem.</li>
+<li><b>235.</b> The random 3‑SAT threshold exists (distinct‑variable model) and is computable. C17 needs revising.</li>
+<li><b>Not relevant to the P‑vs‑NP paper's argument:</b> UGC, L = BPL, ω ≤ 9/4 and the circuit bounds. None of the 24 compiled claims depends on them. 108 and 112 are optional citations in the barriers section.</li></ul></div>
+
+<div class="pillar"><h3>Holography and gravity</h3><ul>
+<li><b>260, Penrose.</b> Certified: end replacement with ADM energy tending to the Bondi mass, and the Schwarzschild equality case, m = √(A/16π). The general inequality enters only as a hypothesis (<code>MainProof.lean:56</code>). The 336‑file relativity tree has explicit indefinite metrics, but no general Lorentzian geometry.</li>
+<li><b>348.</b> Riemann and Ricci curvature and the Einstein condition, defined on Mathlib manifolds. The positively curved closed Einstein 4‑manifolds are S⁴, CP² and RP⁴.</li>
+<li><b>265, area law.</b> Maps exactly onto <code>HolographicEntropyCone</code>'s <code>cut</code>, and makes precise the "gap implies area law" folklore in <code>QuantumInfoBridge</code>.</li>
+<li><b>337.</b> Integral currents with sharp fillings in CAT(0) spaces, a groundwork for continuum Ryu–Takayanagi. Worth a pointer in <code>HolographicEntropyCone.lean:10</code>.</li>
+<li><b>211.</b> FK planar maps with q &gt; 4 converge to the Brownian tree, a rigorous 2‑D branched‑polymer phase. Citation‑level only for CDT. The reviewer also flagged that the CDT phase labels at <code>CausalDynamicalTriangulations.lean:104-106</code> and <code>:284-290</code> may be swapped against the literature; verify before editing.</li></ul></div>
+
+<div class="pillar"><h3>Quantum information and many‑body</h3><ul>
+<li><b>Infrastructure</b> that complements Lean‑QuantumInfo, but is scattered across family trees: Holevo χ, operational capacity, Naimark dilation and a sequential decoder (276); POVM strategies and the Born rule (277); PPT, entanglement breaking and Choi matrices (272); an infinite‑dimensional trace, entropy and the Gibbs principle (273, 1,847 lines).</li>
+<li><b>269, Laughlin gap.</b> Certified: energy(ψ) ≥ (1/100)·dist²(ψ, Laughlin) for all large N, for the V₁ model. This would be PhysProof's first uniform many‑body gap if ported (about 77k lines).</li>
+<li><b>263, ionization.</b> Certified Thomas–Fermi asymptotics. The proof tree holds the Hardy, Coulomb‑stability and Lieb–Thirring lemmas that <code>SchrodingerEquation.lean:388-393</code> says are missing.</li>
+<li><b>271.</b> Certified: a translation‑invariant KMS state with ⟨S^z⟩ ≥ S/4 exists at low temperature, d ≥ 3, with a quasi‑local algebra and infinite‑volume dynamics. PhysProof has no KMS content. Bloch's T^(3/2) law is a manuscript claim only.</li>
+<li><b>268, Haldane gap.</b> No Lean (Python interval certificates). Even rings only, so it cannot instantiate <code>hasSpectralGap</code> as written.</li>
+<li><b>277 and Bell tests.</b> The repetition theorem does not strengthen Bell's theorem: as a falsifier it would need about 10⁵⁷ rounds. Its value is the model.</li></ul></div>
+
+<div class="pillar"><h3>Statistical mechanics</h3><ul>
+<li><b>214, percolation library.</b> Graph‑general bond percolation, Harris–FKG on Mathlib's <code>fkg</code>, a full van den Berg–Kesten inequality and a (D·p)ⁿ open‑path bound. Importing it pulls in about 2–3k lines. Of all the trees reviewed, this is the best fit for M2's counting step.</li>
+<li><b>213, 218.</b> Inhomogeneous Harris, a Russo‑type derivative, a Peierls interface for dependent events, a finite Edwards–Sokal coupling and an influence bound. Possible Z₂ warm‑up rung before SU(N).</li>
+<li><b>227.</b> Var f ≤ Ent(f²), the step PhysProof assumes in <code>lsi_implies_poincare</code>.</li>
+<li><b>230, 223, 225.</b> Chordal SLE is now defined in Lean (Loewner chain, Brownian driver) and dim ≥ 1+κ/8 is certified, citable for the 2‑D CFT line. OpenAI's newer Mathlib has <code>IsBrownianReal</code>, which would make <code>GaussianMeasure.lean:10</code> stale after a pin bump.</li>
+<li><b>237.</b> The 2‑D self‑avoiding walk exponent 3/4 is a possible validation entry against polymer measurements, once a source is re-verified.</li>
+<li>PhysProof has no percolation, FKG, BK, Peierls, Dobrushin, random‑cluster or SLE content today. Only one Lean file mentions Ising.</li></ul></div>
+
+<div class="pillar"><h3>Riemann pillar</h3><ul>
+<li><b>003, quasi‑RH.</b> Certified: <code>7/8 &lt; s.re → riemannZeta s ≠ 0</code> with Mathlib's ζ, the same bound for every Dirichlet L‑function, and a uniform Siegel‑zero bound. About 487k lines plus 70k.</li>
+<li><b>For Berry–Keating:</b> a zero‑free half‑plane only confines the ordinates to |Im t| &lt; 3/8. A self‑adjoint operator would force Im t = 0, so the existing axiom already implies this result, and the result changes nothing about it.</li>
+<li><b>Usable now:</b> Hadamard factorization (about 6.75k lines) and rectangle residues (about 1.3k) for Track A. The argument principle exists nowhere; Rouché exists only for one fixed rectangle.</li>
+<li><b>032, Hodge for CM abelian varieties.</b> Manuscript only. Optional one‑line note in FRONTIER §3.</li></ul></div>
+
+<div class="pillar"><h3>Honesty and method</h3><ul>
+<li><b>Comparator.</b> A frozen statement file plus solution module and permitted axioms, checked outside the elaborator. All 405 configurations permit only the standard three axioms; one enables nanoda.</li>
+<li><b>Scope gaps are common.</b> The paper headline often outruns the certified statement. Coverage is worst in mathematical physics (7 of 17 full) and probability (10 of 19). OpenAI records the gap only in prose, where PhysProof would require a typed <code>_unconditional</code> companion.</li>
+<li><b>Patching.</b> 23 dependencies were lifted to v4.34.1 by pinned, checked‑in patches. The same route could make PhysProof's quantumInfo fork buildable outside the LAN. Caution: some of those "compatibility" patches add whole new mathematics.</li>
+<li><b>266.</b> Lean certifies N(6) ≤ 5. N(6) = 3 rests on a C++ binary64 computation whose cited verification code is missing from the release.</li>
+<li><b>Proof economy.</b> The release is a second, much larger external data point for <code>ProofEconomyTest.lean</code> and <code>TaoICM.lean:178-179</code>: 722 manuscripts with review status <code>unchecked</code> and no referee reports.</li></ul></div>

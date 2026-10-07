@@ -1341,8 +1341,12 @@ step is precisely `variance f ≤ entropy f` — obtained by linearizing the
 LSI at `f = 1 + εg` — and here that step is ASSUMED as `hvar`, over
 abstract functionals that nothing ties to a probability measure (see the
 abstraction caveat on `LogSobInequality`). The classical theorem
-attribution belongs to the not-yet-formalized measure-theoretic
-instantiation, not to this lemma.
+attribution does not belong to this transitivity lemma. The companion
+`MeasureLogSobolev.lean` now proves a measure-theoretic variance bound:
+nonnegative variables are controlled by square entropy, and arbitrary
+finite-space variables by shifted-square entropy. With shift-invariant
+Dirichlet energy this gives the constant `2 / α`; the sharp linearized
+constant and Haar/Wilson–Gibbs LSI are still separate tasks.
 
 Reference: Gross, *Logarithmic Sobolev inequalities*, Amer. J. Math.
 97 (1975), 1061--1083; Ledoux, *The concentration of measure phenomenon*

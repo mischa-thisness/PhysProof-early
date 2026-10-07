@@ -1,0 +1,273 @@
+<title>PhysProof × openai/math</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column (prose ~70ch) inside a 1120px frame; tables and the
+   family register use the full frame. Palette follows the PhysProof dashboard:
+   cool neutrals, status green/amber, honesty purple, cyan accent. */
+:root{
+  --bg:#f5f6f8; --surface:#ffffff; --sunk:#eef0f3;
+  --ink:#1a1e23; --ink2:#434b54; --muted:#69717a; --rule:#dce0e5;
+  --accent:#0e7490;
+  --t1:#177a5b; --t2:#3b5fcc; --t3:#9a6213; --t4:#7d848c;
+  --lean:#177a5b; --claim:#9a6213; --pp:#6b3fcc; --warn:#c43c3b;
+  --t1-bg:#e3f2ec; --t2-bg:#e6ebfa; --t3-bg:#f6eedf; --t4-bg:#eceef0;
+  --f-display:"IBM Plex Sans Condensed","Arial Narrow",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1013; --surface:#15181c; --sunk:#1b1f24;
+  --ink:#e7e9ec; --ink2:#bac0c7; --muted:#8e959d; --rule:#2b3036;
+  --accent:#2bb6cc;
+  --t1:#35b98c; --t2:#93a8ff; --t3:#d9a041; --t4:#7a8189;
+  --lean:#35b98c; --claim:#d9a041; --pp:#ae9bf0; --warn:#ef6b6a;
+  --t1-bg:#12261f; --t2-bg:#171d33; --t3-bg:#2a2112; --t4-bg:#1e2226;
+  color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#0e1013; --surface:#15181c; --sunk:#1b1f24;
+  --ink:#e7e9ec; --ink2:#bac0c7; --muted:#8e959d; --rule:#2b3036;
+  --accent:#2bb6cc;
+  --t1:#35b98c; --t2:#93a8ff; --t3:#d9a041; --t4:#7a8189;
+  --lean:#35b98c; --claim:#d9a041; --pp:#ae9bf0; --warn:#ef6b6a;
+  --t1-bg:#12261f; --t2-bg:#171d33; --t3-bg:#2a2112; --t4-bg:#1e2226;
+  color-scheme:dark;}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-body);}
+.wrap{max-width:1120px;margin:0 auto;padding-inline:20px;padding-block:28px 64px}
+@media (max-width:520px){.wrap{padding-inline:16px}}
+.prose{max-width:70ch}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.15;margin:0}
+h1{font-size:clamp(2rem,4.6vw,3rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.65rem;font-weight:600;margin-top:3.2rem;padding-top:1rem;border-top:1px solid var(--rule)}
+h3{font-size:1.18rem;font-weight:600;margin-top:1.8rem}
+p{margin:.7rem 0}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+code{background:var(--sunk);padding:.08em .32em;border-radius:3px;overflow-wrap:anywhere}
+.eyebrow{font:600 .74rem/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.lede{font-size:1.15rem;color:var(--ink2);margin-top:1rem}
+.answer{margin-top:1.4rem;padding:1.1rem 1.25rem;background:var(--surface);border:1px solid var(--rule);border-left:4px solid var(--accent);border-radius:4px}
+.answer p{margin:.45rem 0}
+.answer strong{color:var(--ink)}
+
+/* tier bar */
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:1.6rem}
+.panel{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:14px 16px;min-width:0}
+.panel h4{margin:0 0 8px;font:600 .74rem/1.3 var(--f-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.bar{display:flex;height:22px;border-radius:3px;overflow:hidden;background:var(--sunk)}
+.bar span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font:500 .8rem/1.3 var(--f-mono);color:var(--ink2);font-variant-numeric:tabular-nums}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.big{font:600 1.9rem/1 var(--f-display);font-variant-numeric:tabular-nums}
+.small{font-size:.86rem;color:var(--ink2)}
+
+/* chips */
+.chip{display:inline-block;font:600 .7rem/1 var(--f-mono);letter-spacing:.04em;padding:.28em .5em;border-radius:3px;white-space:nowrap;vertical-align:.08em}
+.chip.T1{background:var(--t1-bg);color:var(--t1)} .chip.T2{background:var(--t2-bg);color:var(--t2)}
+.chip.T3{background:var(--t3-bg);color:var(--t3)} .chip.T4{background:var(--t4-bg);color:var(--t4)}
+.chip.lean{border:1px solid var(--lean);color:var(--lean)}
+.chip.claim{border:1px solid var(--claim);color:var(--claim)}
+.chip.pp{border:1px solid var(--pp);color:var(--pp)}
+.chip.lvl{background:var(--sunk);color:var(--ink2)}
+.chip.chk{color:var(--accent);border:1px dashed var(--accent)}
+
+dl.labels{display:grid;grid-template-columns:max-content 1fr;gap:10px 14px;margin:1rem 0}
+dl.labels dt{padding-top:.15rem} dl.labels dd{margin:0;color:var(--ink2)}
+@media (max-width:560px){dl.labels{grid-template-columns:1fr} dl.labels dd{margin-bottom:6px}}
+
+/* tables */
+.tscroll{overflow-x:auto;margin-top:1rem;border:1px solid var(--rule);border-radius:4px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--rule)}
+th{font:600 .72rem/1.3 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--sunk);position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--muted)}
+.actions td:nth-child(2){min-width:16rem} .actions td:nth-child(3){min-width:14rem} .actions td:nth-child(4){min-width:13rem}
+.stale td:first-child{min-width:13rem} .stale td:nth-child(2){min-width:16rem} .stale td:nth-child(3){min-width:17rem}
+td .sub{display:block;color:var(--muted);font-size:.82rem;margin-top:3px}
+
+/* pillar cards */
+.pillars{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px;margin-top:1rem}
+.pillar{background:var(--surface);border:1px solid var(--rule);border-radius:4px;padding:14px 16px;min-width:0}
+.pillar h3{margin:0 0 .4rem;font-size:1.08rem}
+.pillar ul{margin:.3rem 0 0;padding-left:1.1rem}
+.pillar li{margin:.45rem 0;color:var(--ink2);font-size:.93rem}
+.pillar li b{color:var(--ink);font-weight:600}
+
+ul.plain{padding-left:1.15rem} ul.plain li{margin:.4rem 0}
+
+/* register */
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:1rem}
+.controls input[type=search]{flex:1 1 240px;min-width:0;font:inherit;font-size:.95rem;padding:8px 10px;border:1px solid var(--rule);border-radius:4px;background:var(--surface);color:var(--ink)}
+.controls select{font:inherit;font-size:.9rem;padding:7px 8px;border:1px solid var(--rule);border-radius:4px;background:var(--surface);color:var(--ink);max-width:100%}
+.tbtn{font:600 .78rem/1 var(--f-mono);padding:8px 10px;border-radius:4px;border:1px solid var(--rule);background:var(--surface);color:var(--ink2);cursor:pointer}
+.tbtn[aria-pressed="true"]{border-color:currentColor}
+.tbtn.T1[aria-pressed="true"]{color:var(--t1);background:var(--t1-bg)} .tbtn.T2[aria-pressed="true"]{color:var(--t2);background:var(--t2-bg)}
+.tbtn.T3[aria-pressed="true"]{color:var(--t3);background:var(--t3-bg)} .tbtn.T4[aria-pressed="true"]{color:var(--t4);background:var(--t4-bg)}
+.count{font:500 .82rem var(--f-mono);color:var(--muted);margin-left:auto}
+#reg{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+details.fam{background:var(--surface);border:1px solid var(--rule);border-radius:4px}
+details.fam summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:3.2rem 3rem 1fr auto;gap:10px;align-items:baseline;padding:9px 12px}
+details.fam summary::-webkit-details-marker{display:none}
+details.fam .fn{font:600 .82rem var(--f-mono);color:var(--muted)}
+details.fam .ft{min-width:0;overflow-wrap:anywhere}
+details.fam .fl{font:500 .74rem var(--f-mono);color:var(--muted);white-space:nowrap}
+details.fam .body{padding:2px 14px 12px calc(12px + 3.2rem + 10px);color:var(--ink2);font-size:.9rem}
+details.fam .body p{margin:.35rem 0}
+details.fam .body .k{font:600 .7rem var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:6px}
+@media (max-width:640px){
+  details.fam summary{grid-template-columns:2.8rem 1fr;row-gap:4px}
+  details.fam .fl{grid-column:2} details.fam .body{padding-left:14px}
+}
+.foot{margin-top:3rem;font-size:.86rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">Relevance review · github.com/openai/math @ <span class="mono">adc7f12</span> · read 2026-10-06</div>
+  <h1>PhysProof × openai/math</h1>
+  <p class="lede prose">OpenAI's release holds 722 manuscripts in 372 result families, produced by an unreleased internal model, plus a single Lean 4 library of about 121,700 files. Every family was read and judged against PhysProof's anchors, open sorrys, axioms, build queue and published claims.</p>
+  <div class="answer prose">
+    <p><strong>Short answer.</strong> The release does not discharge any PhysProof sorry or axiom, and nothing in it touches 4‑D Yang–Mills, Wightman or Osterwalder–Schrader. It does three useful things for PhysProof.</p>
+    <p><strong>It makes about a dozen PhysProof statements stale</strong>, in <code>docs/FRONTIER-RESEARCH.md</code>, the Riemann and P‑vs‑NP pillars, the plane‑coloring record and the random 3‑SAT threshold.</p>
+    <p><strong>It supplies small, Mathlib‑only Lean files that fit PhysProof's own build queue.</strong> The best are a 274‑line Kolmogorov extension, the Layer‑3 step PhysProof's Minlos plan names, and a lattice correlation‑decay proof shaped like the planned strong‑coupling milestone M2.</p>
+    <p><strong>It shows a verification practice, Comparator challenge files, that PhysProof can adopt</strong> without changing its toolchain.</p>
+  </div>
+  <div class="glance" id="glance"></div>
+</header>
+
+<section>
+  <h2 id="labels">How to read the labels</h2>
+  <div class="prose">
+  <dl class="labels">
+    <dt><span class="chip lean">LEAN-CERTIFIED</span></dt><dd>The statement in OpenAI's Comparator challenge file. Grep finds no <code>sorry</code>, no <code>axiom</code> and no <code>native_decide</code> anywhere in the solution tree. The challenges permit only <code>propext</code>, <code>Quot.sound</code> and <code>Classical.choice</code>. This review did not build the library or run Comparator, and OpenAI's catalogue marks its own review as <code>unchecked</code>.</dd>
+    <dt><span class="chip claim">MANUSCRIPT</span></dt><dd>What a paper claims beyond the certified statement. OpenAI says unformalized results "could have issues". Coverage is often partial: of the 235 families with Lean, 171 certify the headline result in full, 34 only a named sub‑result, 26 a weaker variant and 4 a counterexample only.</dd>
+    <dt><span class="chip pp">PHYSPROOF</span></dt><dd>A fact about PhysProof's tree, cited as <code>file:line</code>.</dd>
+    <dt><span class="chip T1">T1</span> <span class="chip T2">T2</span> <span class="chip T3">T3</span> <span class="chip T4">T4</span></dt><dd>Relevance. <b>T1</b>: PhysProof can act now. <b>T2</b>: a real connection, but nothing to do yet. <b>T3</b>: context or citation only. <b>T4</b>: no bearing.</dd>
+    <dt><span class="chip lvl">L1</span> <span class="chip lvl">L2</span> <span class="chip lvl">L3</span></dt><dd>AUTONOMY.md levels. L1: Claude can do it and announce it. L2: write a proposal first. L3: wait for Mischa's approval; toolchain pins and published papers are L3.</dd>
+    <dt><span class="chip chk">checked</span></dt><dd>The coordinator re-read the cited lines in both repositories after the reviewer reported them.</dd>
+  </dl>
+  </div>
+</section>
+
+<section>
+  <h2 id="act">What PhysProof could do, ranked</h2>
+  <p class="prose">Ranked by value to the charter build queue and to PhysProof's published honesty. None of this changes a Lean statement or a public count without the proposal step the level shows.</p>
+  <div class="tscroll"><table class="actions"><thead><tr><th>#</th><th>Action</th><th>OpenAI source</th><th>PhysProof target</th><th>Level</th></tr></thead><tbody>
+  <!--ACTIONS-->
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2 id="stale">PhysProof statements that are now out of date</h2>
+  <p class="prose">The first group is made stale by this release. The second group turned up while reviewing: those are PhysProof's own drift, and OpenAI's work has nothing to do with them. Each line was read in place.</p>
+  <div class="tscroll"><table class="stale"><thead><tr><th>Where</th><th>What it says</th><th>What changed</th><th>Basis</th></tr></thead><tbody>
+  <!--STALE-->
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2 id="pillars">By pillar</h2>
+  <div class="pillars">
+  <!--PILLARS-->
+  </div>
+</section>
+
+<section>
+  <h2 id="nothelp">Where the release does not help</h2>
+  <ul class="plain prose">
+    <li><b>4‑D Yang–Mills.</b> No OpenAI Lean file mentions Wightman, Osterwalder–Schrader or reflection positivity. The 15 files that say "mass gap" are about GR collar fields, spin glasses, percolation and edit distance. The O(3) continuum limit with a mass gap is 2‑D, and its continuum limit and gap are manuscript claims only. PhysProof's claim to the first formal Wightman axioms still holds.</li>
+    <li><b>The open YM sorrys.</b> <code>Wightman_massGap_implies_OS_massGap</code>, <code>latticeGapSurvivesContinuumLimit_unconditional</code>, <code>uv_stability</code> and <code>haagKastler_is_lcqft_on_minkowski_unconditional</code> are untouched. The O(3) paper runs OS → Wightman, the opposite direction.</li>
+    <li><b>Layer‑1 and Layer‑6 axioms.</b> OpenAI's library has no projection-valued spectral theorem, no Stone's theorem and no Borel functional calculus. PhysProof is ahead on all three. <code>spectralPVM_exists_axiom</code> is unprovable in ZFC as quantified, so no outside result could discharge it. There is nothing for <code>compact_simple_classification</code>, <code>KillingFormNegativeDefinite.placeholder</code> or the horizontal‑lift sorrys.</li>
+    <li><b>Cluster expansions, renormalization, Gaussian free field.</b> Absent.</li>
+    <li><b>Hodge.</b> Family 032, rational Hodge for CM abelian varieties, has no Lean. FRONTIER‑RESEARCH's "20–40 person‑years" estimate for the Hodge conjecture stands.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 id="port">Porting constraints</h2>
+  <ul class="plain prose">
+    <li><b>Toolchain.</b> OpenAI uses Lean <code>v4.34.1</code>; PhysProof uses <code>v4.30.0-rc1</code>. Importing OpenAI's library as a Lake dependency is not workable: its lakefile runs <code>git clone</code> and <code>git apply</code> at configure time across 30 dependencies. Hand‑porting the Mathlib‑only files needs no toolchain change. A pin bump is a new L3 proposal; the already‑approved bump to v4.32.2 has not been carried out.</li>
+    <li><b>Licence.</b> OpenAI's code is Apache‑2.0 and PhysProof is CC0. PhysProof already ships <code>LICENSES/Apache-2.0.txt</code> for a vendored Mathlib backport, so ports are precedented, but they must keep notices and mark changes. The mixed‑licence question was flagged to Mischa in the 2026‑06‑10 audit and is still his call.</li>
+    <li><b>Size.</b> The best ports are small: Kolmogorov extension 274 lines, π₁(Sᵏ) about 1.5k, the coercive‑form operator 204, the seven‑color plane bound 518, the QMA definitions about 300, the quantum‑strategy model about 200. Whole proofs are not: quasi‑RH is about 560k lines, Laughlin about 77k, Vlasov–Maxwell about 90k.</li>
+    <li><b>Scope rule for any port.</b> Port the certified challenge statement as a theorem. Add the manuscript headline as an <code>_unconditional</code> sorry companion, never as a theorem.</li>
+  </ul>
+</section>
+
+<section>
+  <h2 id="all">All 372 families</h2>
+  <p class="prose">Each family's verdict, Lean coverage and reviewer note. Click a row for the certified statement and what stands between it and PhysProof.</p>
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search titles and notes" aria-label="Search families">
+    <button class="tbtn T1" data-t="T1" aria-pressed="true">T1</button>
+    <button class="tbtn T2" data-t="T2" aria-pressed="true">T2</button>
+    <button class="tbtn T3" data-t="T3" aria-pressed="true">T3</button>
+    <button class="tbtn T4" data-t="T4" aria-pressed="false">T4</button>
+    <select id="disc" aria-label="Discipline"><option value="">All disciplines</option></select>
+    <select id="leanf" aria-label="Lean coverage"><option value="">Any Lean coverage</option><option value="has">Has Lean</option><option value="none">No Lean</option><option value="full">Full</option><option value="partial">Sub‑result, weaker or counterexample</option></select>
+    <span class="count" id="count"></span>
+  </div>
+  <div id="reg"></div>
+</section>
+
+<footer class="foot prose">
+  <p><b>Method.</b> The coordinator read all 372 family summaries, the Lean catalogue and all 405 Comparator configurations. Ten reviewers read the manuscripts' LaTeX, the per‑family Lean scope documents and the solution trees for their clusters, against PhysProof's source, docs and papers. A further reviewer surveyed the Lean library for infrastructure the YM charter needs. Each reviewer wrote one verdict per family to disk. The coordinator re-read the load‑bearing citations in both repositories.</p>
+  <p><b>Limits.</b> Nothing was compiled and Comparator was not run. "Certified" is OpenAI's claim, checked here only by reading. No PhysProof file was changed, and no session lifecycle, emit or build ran. Reviewers ran on the session model (Opus) because Fable credits were exhausted earlier today in s919.</p>
+</footer>
+</div>
+
+<script>
+const DATA = /*DATA*/[];
+const LABEL = {T1:"T1",T2:"T2",T3:"T3",T4:"T4"};
+function esc(s){return String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+(function glance(){
+  const by={T1:0,T2:0,T3:0,T4:0}; let lean=0, full=0;
+  DATA.forEach(r=>{by[r.tier]=(by[r.tier]||0)+1; if(r.lean_n>0){lean++; if(r.scope==="full")full++;}});
+  const tot=DATA.length, col={T1:"var(--t1)",T2:"var(--t2)",T3:"var(--t3)",T4:"var(--t4)"};
+  const seg=Object.keys(by).map(k=>`<span style="width:${(by[k]/tot*100).toFixed(2)}%;background:${col[k]}" title="${k}: ${by[k]}"></span>`).join("");
+  const leg=Object.keys(by).map(k=>`<span><i style="background:${col[k]}"></i>${k} ${by[k]}</span>`).join("");
+  document.getElementById("glance").innerHTML=
+   `<div class="panel"><h4>Relevance of ${tot} families</h4><div class="bar" role="img" aria-label="${Object.keys(by).map(k=>k+' '+by[k]).join(', ')}">${seg}</div><div class="legend">${leg}</div></div>`+
+   `<div class="panel"><h4>Lean coverage</h4><div class="big">${lean}<span class="small"> of ${tot}</span></div><div class="small">families have at least one Comparator challenge (405 in all). ${full} certify the headline result in full.</div></div>`+
+   `<div class="panel"><h4>PhysProof impact</h4><div class="big">0</div><div class="small">sorrys or axioms discharged. About a dozen statements made stale, and a handful of small Lean files that fit PhysProof's build queue.</div></div>`;
+})();
+const discSel=document.getElementById("disc");
+[...new Set(DATA.map(r=>r.disc))].sort().forEach(d=>{const o=document.createElement("option");o.value=d;o.textContent=d;discSel.appendChild(o)});
+const state={tiers:new Set(["T1","T2","T3"]),q:"",disc:"",lean:""};
+try{const s=JSON.parse(localStorage.getItem("ppom.filter")||"null"); if(s){state.tiers=new Set(s.tiers);}}catch(e){}
+document.querySelectorAll(".tbtn").forEach(b=>{b.setAttribute("aria-pressed",state.tiers.has(b.dataset.t)?"true":"false");
+  b.addEventListener("click",()=>{const t=b.dataset.t; state.tiers.has(t)?state.tiers.delete(t):state.tiers.add(t);
+    b.setAttribute("aria-pressed",state.tiers.has(t)?"true":"false");
+    try{localStorage.setItem("ppom.filter",JSON.stringify({tiers:[...state.tiers]}))}catch(e){} render();});});
+document.getElementById("q").addEventListener("input",e=>{state.q=e.target.value.toLowerCase();render();});
+discSel.addEventListener("change",e=>{state.disc=e.target.value;render();});
+document.getElementById("leanf").addEventListener("change",e=>{state.lean=e.target.value;render();});
+function leanLabel(r){ if(!r.lean_n) return "no Lean"; const m={full:"full","sub-result":"sub‑result",weaker:"weaker",counterexample:"counterex.","counterexample-only":"counterex."}; return `${r.lean_n} chal · ${m[r.scope]||r.scope}`;}
+function render(){
+  const out=[]; let n=0;
+  DATA.forEach(r=>{
+    if(!state.tiers.has(r.tier)) return;
+    if(state.disc && r.disc!==state.disc) return;
+    if(state.lean==="has" && !r.lean_n) return;
+    if(state.lean==="none" && r.lean_n) return;
+    if(state.lean==="full" && r.scope!=="full") return;
+    if(state.lean==="partial" && !(r.lean_n && r.scope!=="full")) return;
+    if(state.q){const h=(r.n+" "+r.title+" "+r.note+" "+r.disc).toLowerCase(); if(!h.includes(state.q)) return;}
+    n++;
+    out.push(`<details class="fam"><summary><span class="fn">${r.n}</span><span class="chip ${r.tier}">${LABEL[r.tier]||r.tier}</span><span class="ft">${esc(r.title)}<span class="sub" style="display:block;color:var(--muted);font-size:.8rem">${esc(r.disc)}</span></span><span class="fl">${leanLabel(r)}</span></summary><div class="body">`+
+      (r.note?`<p><span class="k">Note</span>${esc(r.note)}</p>`:"")+
+      (r.certified?`<p><span class="k">Lean certifies</span>${esc(r.certified)}</p>`:"")+
+      (r.gapl?`<p><span class="k">Not in Lean</span>${esc(r.gapl)}</p>`:"")+
+      (r.gaps?`<p><span class="k">Gap to PhysProof</span>${esc(r.gaps)}</p>`:"")+
+      (r.anchors&&r.anchors.length?`<p><span class="k">PhysProof anchors</span><code>${r.anchors.map(esc).join("</code> · <code>")}</code></p>`:"")+
+      `</div></details>`);
+  });
+  document.getElementById("reg").innerHTML=out.join("")||`<p class="small">No families match these filters.</p>`;
+  document.getElementById("count").textContent=`${n} shown`;
+}
+render();
+</script>

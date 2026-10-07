@@ -190,6 +190,7 @@ import PhysProof.Analysis.PerronFrobenius
 -- Analysis: Measure theory in-house build queue (charter Layer 3)
 import PhysProof.Analysis.Measure.SignedRiesz
 import PhysProof.Analysis.Measure.Cylindrical
+import PhysProof.Analysis.Measure.Kolmogorov
 
 -- Analysis: Hermitian operators in-house build queue (charter Layer 1)
 import PhysProof.Analysis.Hermitian.CourantFischerMinMax
@@ -199,6 +200,7 @@ import PhysProof.Analysis.Hermitian.CauchyInterlacing
 import PhysProof.Analysis.FunctionalIntegral.GaussianMeasure
 import PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity
 import PhysProof.Analysis.SpectralGap.CorrelationDecay
+import PhysProof.Analysis.SpectralGap.MeasureLogSobolev
 
 -- Physics: Classical Mechanics & Field Theory
 import PhysProof.Physics.Classical.Lagrangian
