@@ -163,4 +163,3 @@ the correspondence; it *stated* it. This is on-paper honest (§5: "Proof:
 by exhibition of canonical examples") but easy to mis-read as a stronger
 result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
-

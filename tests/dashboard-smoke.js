@@ -126,7 +126,10 @@ function setupRequestInterception(page) {
     if (needLocalServer) {
       console.log('Starting wrangler dev in dashboard/ ...');
       const dashboardDir = path.resolve(__dirname, '..', 'dashboard');
-      wranglerProc = spawn('npx', ['wrangler', 'dev', '--port', '8787'], {
+      // Use the lockfile-installed binary directly: npx may consult the network
+      // before startup and consume the readiness timeout on an empty npm cache.
+      const wranglerBin = path.join(dashboardDir, 'node_modules', '.bin', 'wrangler');
+      wranglerProc = spawn(wranglerBin, ['dev', '--port', '8787'], {
         cwd: dashboardDir,
         stdio: ['ignore', 'pipe', 'pipe'],
         detached: false,
@@ -142,7 +145,7 @@ function setupRequestInterception(page) {
 
       wranglerProc.on('error', (err) => {
         console.error(`Failed to start wrangler: ${err.message}`);
-        console.error('Make sure wrangler is installed: npm i -g wrangler');
+        console.error('Install the pinned dashboard dependencies: npm ci --prefix dashboard');
         process.exit(1);
       });
 
