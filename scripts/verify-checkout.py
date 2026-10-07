@@ -108,6 +108,7 @@ def main():
     receipt = {"schema_version": 1, "started_at": utc(),
                "commit": git("rev-parse", "HEAD"), "tree": git("rev-parse", "HEAD^{tree}"),
                "initial_status": git("status", "--porcelain"),
+               "shallow_repository": git("rev-parse", "--is-shallow-repository") == "true",
                "platform": platform.platform(), "toolchain": (ROOT / "lean-toolchain").read_text().strip(),
                "input_sha256": before, "bootstrap": not args.skip_bootstrap,
                "preexisting_lake": (ROOT / ".lake").exists(), "steps": [], "errors": [],
