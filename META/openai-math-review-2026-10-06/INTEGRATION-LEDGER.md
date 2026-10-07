@@ -1,6 +1,6 @@
 # OpenAI math integration ledger
 
-Author: Codex. 2026-10-07T04:20:45.413006+00:00
+Author: Codex. 2026-10-07T04:59:35.589771+00:00
 
 This is generated from `integration.json`. The original audit remains unchanged.
 
@@ -10,10 +10,10 @@ Source inspection, local builds, independent replay and publication are distinct
 |---|---|---|---|
 | A01 | Correct stale frontier and pillar text | done | docs/FRONTIER-RESEARCH.md; docs/QUANTUM-GRAVITY-ROADMAP.md; docs/STRATEGY.md; docs/PILLAR-COMPLETION-CRITERIA.md; docs/AXIOM-LEDGER.md |
 | A02 | Reconcile the random 3-SAT models | queued | Integration candidate from the source audit; no local verification yet. |
-| A03 | Plane coloring: seven-color upper bound | queued | Integration candidate from the source audit; no local verification yet. |
+| A03 | Plane coloring: seven-color upper bound | in_progress | Inspected the pinned 8-module, 518-line seven-color construction and started local compatibility builds. Six-color lower bound remains source inspection only. |
 | A04 | Kolmogorov extension for real coordinates | done | PhysProof/Analysis/Measure/Kolmogorov.lean; PhysProof.lean; receipts/kolmogorov-build.log; receipts/full-build.txt |
 | A05 | Design the M2 percolation-comparison road | queued | Integration candidate from the source audit; no local verification yet. |
-| A06 | A measure-based entropy-to-variance bound | queued | Source rechecked: variance ≤ Ent(f²) requires nonnegative f. General f needs a constant shift and shift-invariance of the Dirichlet form; the audit’s direct unrestricted hvar reading is insufficient. |
+| A06 | A measure-based entropy-to-variance bound | done | PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean; receipts/entropy-build.log; receipts/wave2-full-build.txt |
 | A07 | Frozen capstone statements and Comparator | queued | Adopt the frozen-statement practice. Full Comparator execution needs reviewed tooling and definition/proof separation; definitions containing witnesses must never be holes. |
 | A08 | QMA definitions and NP inclusion | queued | Integration candidate from the source audit; no local verification yet. |
 | A09 | Derive the quantum benchmark statements | queued | Integration candidate from the source audit; no local verification yet. |

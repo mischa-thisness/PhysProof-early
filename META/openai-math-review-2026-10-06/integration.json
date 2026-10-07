@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-07T04:20:45.413006+00:00",
+  "updated_at": "2026-10-07T04:59:35.589771+00:00",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -50,8 +50,8 @@
       "sources": "158 no_proper_five_coloring, properColoring_seven LEAN-CERTIFIED checked",
       "targets": "Combinatorics/MoserSpindle.lean; Papers/proof-indigestion",
       "audit_level": "L1 Lean · L2 paper",
-      "status": "queued",
-      "note": "Integration candidate from the source audit; no local verification yet.",
+      "status": "in_progress",
+      "note": "Inspected the pinned 8-module, 518-line seven-color construction and started local compatibility builds. Six-color lower bound remains source inspection only.",
       "evidence": []
     },
     {
@@ -91,9 +91,13 @@
       "sources": "227 CriticalSK/EntropyBounds.lean:67 variance_le_entropy_square checked",
       "targets": "Analysis/SpectralGap/CorrelationDecay.lean:1350",
       "audit_level": "L1",
-      "status": "queued",
-      "note": "Source rechecked: variance ≤ Ent(f²) requires nonnegative f. General f needs a constant shift and shift-invariance of the Dirichlet form; the audit’s direct unrestricted hvar reading is insufficient.",
-      "evidence": []
+      "status": "done",
+      "note": "Proved variance ≤ square entropy for nonnegative L² variables on a probability space, then shifted finite signed functions. A measure-backed instance supplies the existing Poincare interface with no assumed hvar. Constant 2/α; sharp linearization and Haar/Wilson–Gibbs LSI remain separate. Full integration build: 8774 jobs; three pure-kernel guards.",
+      "evidence": [
+        "PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean",
+        "receipts/entropy-build.log",
+        "receipts/wave2-full-build.txt"
+      ]
     },
     {
       "id": "A07",
@@ -473,9 +477,33 @@
       "status": "queued",
       "detail": "Not run. A local build and axiom-closure check are not independent exported-proof replay.",
       "evidence": []
+    },
+    {
+      "label": "Measure-based entropy bridge",
+      "status": "done",
+      "detail": "Target and full integration builds passed. General nonnegative variables and finite signed variables are covered; no new axioms or admitted gaps in guarded declarations.",
+      "evidence": [
+        "receipts/entropy-build.log",
+        "receipts/wave2-full-build.txt"
+      ]
+    },
+    {
+      "label": "Live proof workshop",
+      "status": "done",
+      "detail": "Local browser checks passed for verified-only celebrations, no historical auto-celebration, duplicate suppression, explicit replay, stale/idle/offline states, reduced motion and mobile layout. Publication is checked separately.",
+      "evidence": [
+        "receipts/workshop-browser.log",
+        "receipts/wave2-browser.log"
+      ]
     }
   ],
   "updates": [
+    {
+      "date": "2026-10-07T04:59:35.589771+00:00",
+      "author": "Codex",
+      "title": "The workshop opens; entropy bridge integrated",
+      "text": "The owner authorized the complete campaign. The measure-based entropy bridge passes the full build, and the live workshop distinguishes recent checkpoints from unknown worker status. Seven-color lattice compilation is the next active port. The silent bell only celebrates explicitly verified milestones."
+    },
     {
       "date": "2026-10-06",
       "author": "Codex",

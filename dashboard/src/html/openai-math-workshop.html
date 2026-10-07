@@ -1,0 +1,103 @@
+<section id="workshop" aria-labelledby="workshop-title">
+<style>
+.workshop-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px}.workshop-stage{position:relative;background:var(--bg1);border:1px solid var(--border);border-radius:14px;overflow:hidden;padding:18px}.workshop-stage svg{width:100%;height:auto;display:block;color:var(--green,#177a5b)}.workshop-controls{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.workshop-controls button{font-size:12px}.workshop-feed{padding:0;list-style:none;max-height:360px;overflow:auto;margin:14px 0 0}.workshop-feed li{border-top:1px solid var(--border);padding:12px 0}.workshop-feed p{margin:5px 0}.workshop-feed time{font:11px ui-monospace,monospace;color:var(--text3)}.workshop-feed details{font-size:12px}.workshop-feed summary{font-weight:400}.workshop-state{font-size:13px;margin:8px 0}.workshop-stage .bug{transform-origin:185px 115px}.workshop-stage[data-recent="true"] .bug{animation:workshop-walk 2s ease-in-out infinite}.workshop-stage[data-recent="true"] .tile{animation:workshop-carry 2s ease-in-out infinite}.workshop-stage[data-celebrate="true"] .bell{transform-origin:359px 52px;animation:workshop-bell .6s ease-in-out 6}.workshop-stage[data-celebrate="true"] .spark{animation:workshop-spark 1.8s ease-out 2;transform-box:fill-box;transform-origin:center}.workshop-stage[data-celebrate="true"] .arch{stroke-dasharray:360;animation:workshop-bridge 1.5s ease-out both}.workshop-stage[data-paused="true"] *{animation:none!important}.workshop-stage .spark{opacity:0}.workshop-stage svg text{font:11px ui-monospace,monospace;fill:var(--text,#495057)}.workshop-stage .ground{stroke:var(--border3,#adb5bd)}#workshop-announcement{min-height:48px;font-size:13px;margin:10px 0 0}.workshop-caption{font-size:12px;color:var(--text3)}@keyframes workshop-walk{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-3px) rotate(1deg)}}@keyframes workshop-carry{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}@keyframes workshop-bell{0%,100%{transform:rotate(0)}25%{transform:rotate(16deg)}75%{transform:rotate(-16deg)}}@keyframes workshop-spark{0%{opacity:0;transform:translateY(10px) scale(.3)}35%{opacity:1}100%{opacity:0;transform:translateY(-30px) scale(1.4)}}@keyframes workshop-bridge{from{stroke-dashoffset:360}to{stroke-dashoffset:0}}@media(max-width:760px){.workshop-grid{grid-template-columns:1fr}.workshop-feed{max-height:300px}}@media(prefers-reduced-motion:reduce){.workshop-stage *{animation:none!important}.workshop-stage[data-celebrate="true"] .spark{opacity:1}}
+</style>
+<h2 id="workshop-title">The proof workshop</h2>
+<p>Small pieces, real checks, a bell when something holds.</p>
+<div class="workshop-grid">
+<div class="workshop-stage" id="workshop-stage" data-recent="false" data-paused="false">
+<svg viewBox="0 0 440 200" role="img" aria-labelledby="workshop-art-title workshop-art-desc">
+<title id="workshop-art-title">A stick bug carries a proof tile toward a bridge</title>
+<desc id="workshop-art-desc">The workshop illustrates the process. Only an explicitly verified milestone rings the bell; an open target is not shown as proved.</desc>
+<path class="ground" d="M15 145H180M260 145H425" fill="none" stroke-width="2"/>
+<path class="arch" d="M180 145Q220 72 260 145" fill="none" stroke="currentColor" stroke-width="3"/>
+<path d="M180 145Q220 72 260 145" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="3 5" opacity=".35"/>
+<g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="bug">
+<path d="M120 112L172 100L185 105M135 109L119 130L102 141M150 105L145 129L133 143M164 102L174 128L189 141M133 110L122 94L106 86M149 106L148 87L132 73M165 103L180 85L185 67M184 104L197 93M184 104L204 107"/>
+<circle cx="182" cy="103" r="4" fill="currentColor"/>
+</g>
+<g class="tile" fill="var(--bg3,#fff)" stroke="currentColor" stroke-width="1.5"><rect x="127" y="69" width="32" height="23" rx="4"/><path d="M136 81L141 85L150 76"/></g>
+<g class="bell" fill="none" stroke="currentColor" stroke-width="2"><path d="M346 80Q349 72 349 65Q349 55 359 55Q369 55 369 65Q369 72 372 80Z"/><path d="M355 85Q359 90 363 85M359 49V55"/></g>
+<g fill="var(--amber,#bc8321)"><path class="spark" d="M304 48l3 7 7 3-7 3-3 7-3-7-7-3 7-3Z"/><path class="spark" d="M396 67l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z"/><circle class="spark" cx="325" cy="91" r="3"/><circle class="spark" cx="385" cy="42" r="3"/></g>
+<text x="18" y="174">review</text><text x="196" y="174">build</text><text x="331" y="174">verify</text>
+</svg>
+<p class="workshop-caption">A sketch of the workflow, not a count of completed proofs.</p>
+<p id="workshop-announcement" role="status" aria-live="polite">Waiting for live checkpoints…</p>
+<div class="workshop-controls"><button id="workshop-motion" type="button" aria-pressed="false">Pause motion</button><button id="workshop-replay" type="button" disabled>Replay last verified milestone</button></div>
+</div>
+<div><p id="workshop-state" class="workshop-state" role="status">Checking recent activity…</p><p class="meta">Polls every 30 seconds. A checkpoint reports an observation; it does not guarantee a worker is still running.</p><ol id="workshop-feed" class="workshop-feed" aria-label="Recent sidequest checkpoints"></ol><a href="/live">Open the full live feed →</a></div>
+</div>
+</section>
+<script>
+(function () {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const stage = $('workshop-stage'), feed = $('workshop-feed');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let events = [], initialized = false, lastVerified = null, celebrating;
+  const seen = new Set();
+  const ttl = 15 * 60 * 1000;
+  function text(tag, value) { const n = document.createElement(tag); n.textContent = value; return n; }
+  function time(e) { return Date.parse(e.timestamp || e.received_at); }
+  function verified(e) { return e.type === 'milestone' && /^openai-math-verified:A\d{2}$/.test(e.target || ''); }
+  function setMotion(paused) {
+    stage.dataset.paused = String(paused);
+    $('workshop-motion').setAttribute('aria-pressed', String(paused));
+    $('workshop-motion').textContent = paused ? 'Resume motion' : 'Pause motion';
+  }
+  setMotion(reduced.matches);
+  $('workshop-motion').addEventListener('click', () => setMotion(stage.dataset.paused !== 'true'));
+  reduced.addEventListener('change', e => { if (e.matches) setMotion(true); });
+  function celebrate(e, replay) {
+    clearTimeout(celebrating);
+    stage.dataset.celebrate = 'false';
+    void stage.offsetWidth;
+    stage.dataset.celebrate = 'true';
+    $('workshop-announcement').textContent = (replay ? 'Replay · ' : 'Verified milestone · ') + e.message;
+    celebrating = setTimeout(() => { stage.dataset.celebrate = 'false'; }, 4000);
+  }
+  $('workshop-replay').addEventListener('click', () => { if (lastVerified) celebrate(lastVerified, true); });
+  function freshness() {
+    const latest = events[0], age = latest ? Date.now() - time(latest) : Infinity;
+    const stopped = latest && latest.target === 'openai-math-idle';
+    const recent = age >= -60000 && age <= ttl && !stopped;
+    stage.dataset.recent = String(recent);
+    $('workshop-state').textContent = latest ?
+      (stopped ? 'Last checkpoint: work paused or complete. ' : recent ? 'Recent working checkpoint · ' : 'No recent checkpoint; worker status unknown. ') +
+      new Date(time(latest)).toLocaleString() : 'No sidequest checkpoint is available; worker status unknown.';
+  }
+  async function refresh() {
+    try {
+      const response = await fetch('/api/events?limit=1000&channel=all', {cache:'no-store'});
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+      const rows = await response.json();
+      if (!Array.isArray(rows)) throw new Error('Invalid event feed');
+      events = rows.filter(e => e.investigation_id === 'openai-math-integration' &&
+        typeof e.event_id === 'string' && Number.isFinite(time(e)))
+        .sort((a,b) => time(b) - time(a));
+      const newMilestone = events.find(e => verified(e) && !seen.has(e.event_id));
+      events.forEach(e => seen.add(e.event_id));
+      lastVerified = events.find(verified) || lastVerified;
+      $('workshop-replay').disabled = !lastVerified;
+      feed.replaceChildren(...events.slice(0,12).map(e => {
+        const li = text('li', ''), t = text('time', new Date(time(e)).toLocaleString());
+        t.dateTime = new Date(time(e)).toISOString();
+        li.append(t, text('div', (e.agent || 'Unattributed') + ' · ' + e.type), text('p', e.message || ''));
+        if (e.analogy) { const d = text('details',''); d.append(text('summary','In plain language · confidence ' + e.analogy_conf + '/100'), text('p',e.analogy)); li.append(d); }
+        return li;
+      }));
+      if (initialized && newMilestone) celebrate(newMilestone, false);
+      else if (!initialized) $('workshop-announcement').textContent = lastVerified ?
+        'A verified milestone is available to replay. New milestones will ring the silent bell.' :
+        'The bell waits for an explicitly verified milestone.';
+      initialized = true;
+      freshness();
+    } catch (error) {
+      stage.dataset.recent = 'false';
+      $('workshop-state').textContent = 'Live feed unavailable (' + error.message + '); worker status unknown. Retrying in 30 seconds.';
+    }
+  }
+  refresh();
+  setInterval(refresh, 30000);
+})();
+</script>

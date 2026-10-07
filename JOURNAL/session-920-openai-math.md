@@ -113,3 +113,35 @@ The analogy tracks reuse and testing, but a proof is a logical construction,
 not a physical component whose reliability comes from repeated trials.
 
 Analogy confidence: 90/100
+
+## Autonomous campaign follow-up — 2026-10-06, Codex
+
+The owner requested the complete integration campaign and frequent creative live
+updates. The first follow-up integrates the measure-based entropy bridge and a
+live proof workshop. Three pure-kernel guards pass, and the full canonical build
+finishes with 8,774 jobs, zero errors in 14,081 declarations (15,277 generated),
+and all six linters passing. The measure theorem handles nonnegative L² random
+variables; a finite-space constant shift supplies the signed case. The
+log-Sobolev inequality itself remains a premise, and the resulting constant is
+2/α. This does not establish Haar or Wilson–Gibbs LSI.
+
+The workshop polls this investigation's archived events. A dated recent
+checkpoint is not a guarantee of a running worker; old, idle and unavailable
+states are explicit. The bug carries a proof tile, a bridge draws in, and a
+silent bell celebrates only `openai-math-verified:Axx` milestone events. Old
+history never auto-celebrates, duplicate IDs do not ring twice, and manual replay
+is labeled. Reduced motion and a pause control are implemented. Local browser
+checks cover these states, both More menus, failure handling and 390/768-pixel
+layouts. JavaScript validation and the main smoke test passed. Public deployment
+is the next verification stage.
+
+In plain language: the missing adapter has passed its bench test, and the
+workshop bell now checks a receipt before ringing. Confidence: 91/100. The
+analogy hides the distinction between a probability-measure entropy theorem and
+the separate mathematical task of proving a useful LSI constant.
+
+Evidence: `receipts/entropy-build.log`, `receipts/wave2-full-build.txt`,
+`receipts/workshop-browser.log` and `receipts/wave2-browser.log` under
+`META/openai-math-review-2026-10-06/`. Seven-color construction compatibility
+builds are active in the isolated integration worktree. No session-wide lifecycle
+command has been run by this cooperating author.

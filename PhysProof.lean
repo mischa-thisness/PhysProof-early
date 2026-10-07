@@ -200,6 +200,7 @@ import PhysProof.Analysis.Hermitian.CauchyInterlacing
 import PhysProof.Analysis.FunctionalIntegral.GaussianMeasure
 import PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity
 import PhysProof.Analysis.SpectralGap.CorrelationDecay
+import PhysProof.Analysis.SpectralGap.MeasureLogSobolev
 
 -- Physics: Classical Mechanics & Field Theory
 import PhysProof.Physics.Classical.Lagrangian

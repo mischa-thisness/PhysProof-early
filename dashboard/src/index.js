@@ -13,6 +13,7 @@ import { MANIFESTS_HTML } from './html/manifests.js';
 import { GROWTH_HTML } from './html/growth.js';
 import SPECTRAL_GAP_HTML from './html/spectral-gap.html';
 import OPENAI_MATH_HTML from './html/openai-math.html';
+import OPENAI_MATH_WORKSHOP from './html/openai-math-workshop.html';
 import OPENAI_MATH_DATA from './data/openai-math.json';
 import { ATLAS_HTML, ATLAS_JS, ATLAS_HASH, ATLAS_SCRIPT_RE, atlasHtmlWithBin } from './atlas/serve.js';
 import { KV_KEYS as ATLAS_KV_KEYS } from './atlas/data/format.js';
@@ -329,7 +330,7 @@ export default {
 
       // A build-time snapshot: audit judgments and local receipts stay distinct.
       if (path === '/openai-math') {
-        return new Response(withChrome(OPENAI_MATH_HTML, '/openai-math'), {
+        return new Response(withChrome(OPENAI_MATH_HTML.replace('<!-- OPENAI_MATH_WORKSHOP -->', OPENAI_MATH_WORKSHOP), '/openai-math'), {
           headers: withSecurityHeaders({
             'Content-Type': 'text/html; charset=utf-8',
             'Cache-Control': 'public, max-age=60',

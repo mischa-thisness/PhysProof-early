@@ -7546,7 +7546,7 @@ function renderHeaderHtml(navHtml) {
     + '</div>'
     + '<div class="pp-header-nav" style="display:flex;gap:8px;margin-left:auto;align-items:center;position:relative;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0">'
     + '<canvas id="stickbug-canvas" width="420" height="120" style="position:absolute;bottom:calc(100% - 4px);right:-86px;pointer-events:none;z-index:10;transform:scale(1.15);transform-origin:bottom right"></canvas>'
-    + '<a href="/openai-math" title="New sidequest: the OpenAI math audit, useful integrations and local verification receipts" class="stickbug-speech">New: OpenAI math sidequest &rarr;</a>'
+    + '<a href="/openai-math" title="New: a live proof workshop, verified milestone celebrations and the OpenAI math integration audit" class="stickbug-speech">New: the proof workshop &rarr;</a>'
     + '<div class="search-bar"><button class="search-bar-phone-toggle" id="search-phone-toggle" type="button">&#128269;</button><input type="text" id="searchInput" placeholder="Search Lean definitions\u2026" aria-label="Search Lean definitions"><button id="searchBtn" aria-label="Search">\u2315</button></div>'
     + navHtml
     // More menu (s851): every secondary route, paper, essay and doc, on
