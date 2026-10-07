@@ -75,6 +75,18 @@ run_expect() {
     checks=$((checks + 1))
 }
 export FAKE_MODE=clean
+# A malformed pin fails before replay; an unexpected checkout must attempt
+# installation rather than accepting the old binary/toolchain stamp.
+printf 'bad-pin\n' > scripts/lean4checker-revision
+run_expect 1 --force
+grep -q 'invalid lean4checker revision pin' report
+printf '%s\n' "$FIXTURE_CHECKER_REV" > scripts/lean4checker-revision
+FIXTURE_CHECKER_REV=0000000000000000000000000000000000000000 run_expect 1 --force
+grep -q 'Installing lean4checker' report
+# Installation is deliberately unavailable in this offline fixture; restore
+# the fake executable for the normal cache/replay tests.
+mkdir -p .lake/lean4checker/.lake/build/bin
+touch .lake/lean4checker/.lake/build/bin/lean4checker
 run_expect 0 --force
 case "$(uname -s)" in Linux) default_workers=8 ;; *) default_workers=1 ;; esac
 grep -q -- "--num-workers=$default_workers" checker-args

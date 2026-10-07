@@ -135,6 +135,8 @@ def main():
             if checker.is_dir():
                 receipt["checker"].update(actual_revision=git("rev-parse", "HEAD", root=checker),
                                           patch=git("diff", root=checker))
+            if receipt["checker"].get("actual_revision") != receipt["checker"]["expected_revision"]:
+                receipt["errors"].append("Missing or mismatched replay-helper checkout.")
             if not all(p["matches_pin"] for p in receipt["dependencies"]):
                 receipt["errors"].append("Missing, dirty or mismatched dependency checkout.")
         except Exception as exc:

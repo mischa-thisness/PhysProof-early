@@ -52,3 +52,11 @@ receipt's commit before accepting a job. Successful bundles are downloadable for
 Failed jobs print the receipt in the log; the service does not upload their
 artifacts. Archive release evidence before provider expiry. A local receipt does
 not establish that a remote CI job ran or that the public dashboard was deployed.
+
+## Hosting status at introduction
+
+On 2026-10-06 SourceHut accepted the verification branch but rejected job
+submission with “A paid account is required to use this feature.” The manifest
+is installed; no hosted CI success is claimed. The same runner can be executed
+locally from an anonymous public clone. Enabling the paid service is an owner
+account decision, separate from this repository change.
