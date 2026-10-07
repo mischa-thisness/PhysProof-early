@@ -1,0 +1,38 @@
+census: 199478 constants; uncached ⊋ cached on 635; cached ⊄ uncached on 0; missing a project axiom (beyond kernel3+sorryAx): 91; missing sorryAx: 0; PhysProof constants with any loss: 0
+per prefix [constants, kernel3-only loss, sorry loss, project loss, cached⊄uncached, loss-in-nontrivial-SCC]: [(Std,
+  [48278, 117, 0, 0, 0, 79]),
+ (Lean, [85082, 410, 0, 0, 0, 155]),
+ (Init, [63883, 17, 0, 0, 0, 13]),
+ (CacheDefectScratch, [2166, 0, 0, 91, 0, 47]),
+ (META, [69, 0, 0, 0, 0, 0])]
+named controls:
+name	in_env	cached	uncached	missing
+PhysProof.it_from_bit	false			
+PhysProof.TightBindingHamiltonian	false			
+PhysProof.TightBindingHamiltonian.mk	false			
+PhysProof.Pregeometry.Spinfoam	false			
+PhysProof.Pregeometry.Spinfoam.mk	false			
+PhysProof.LCQFT.LorentzianGlobHypSpacetime	false			
+PhysProof.LCQFT.LorentzianGlobHypSpacetime.mk	false			
+PhysProof.TestablePrediction	false			
+PhysProof.TestablePrediction.mk	false			
+PhysProof.Axioms.OrthogonalizingEvolution	false			
+PhysProof.Axioms.OrthogonalizingEvolution.mk	false			
+PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom	false			
+PhysProof.ml_axiom_predicts_action_datum_in_Ici	false			
+PhysProof.physproof_isAware	false			
+PhysProof.Awareness.physproof_isAware	false			
+guards: 6711 closure-based guard lines; unresolved 6711; distinct guarded constants 0; verdict flips (cached PASS, uncached FAIL) 0; site-view flips 0; site view ≠ final-env cached on 0
+guarded constants whose cached closure misses ANY axiom (kernel3 included): 0
+retired-from-axiom theorems (s913-s919):
+name	kind	module	cached	site_view_own_module	uncached	missing
+graph-BFS validation: 399 roots, 0 disagree with SCC
+name-BFS validation (edges recomputed from the kernel env, no graph): 0 roots, 0 disagree
+extended edges: 0 PhysProof roots, closures differ from faithful edges on 0
+[211 ms] roots (all constants): 199478
+[15303 ms] tarjan: nodes 199478; SCCs 194445; SCCs of size >= 2: 2978 (holding 8011 constants); max SCC 82; axioms reached 17
+[21728 ms] census: 199478 constants; uncached ⊋ cached on 635; cached ⊄ uncached on 0; missing a project axiom (beyond kernel3+sorryAx): 91; missing sorryAx: 0; PhysProof constants with any loss: 0
+[21793 ms] guards: 6711 closure-based guard lines; unresolved 6711; distinct guarded constants 0; verdict flips (cached PASS, uncached FAIL) 0; site-view flips 0; site view ≠ final-env cached on 0
+[21850 ms] retired done
+[25273 ms] graph-BFS validation: 399 roots, 0 disagree with SCC
+[26822 ms] extended edges: 0 PhysProof roots, closures differ from faithful edges on 0

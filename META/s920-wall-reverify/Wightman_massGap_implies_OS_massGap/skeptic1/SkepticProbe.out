@@ -1,0 +1,76 @@
+@Wightman_massGap_implies_OS_massGap : ∀ {FI : Type u_1} [inst : Fintype FI] [inst_1 : DecidableEq FI] {H : Type u_2}
+  [inst_2 : NormedAddCommGroup H] [inst_3 : InnerProductSpace ℂ H] [inst_4 : CompleteSpace H]
+  (_qft : WightmanTheory FI H) (Δ : ℝ), 0 < Δ → _qft.hasMassGap Δ → ∃ os, os.hasMassGap Δ
+'PhysProof.Wightman_massGap_implies_OS_massGap' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+PHYSPROOF_MODULES 55
+MOD PhysProof.Foundations.Convention
+MOD PhysProof.Physics.Quantum.HilbertSpaceQM
+MOD PhysProof.Physics.QFT.Axioms.PoincareGroup
+MOD PhysProof.Analysis.Distribution.SchwartzSpace
+MOD PhysProof.Analysis.Distribution.TemperedDistribution
+MOD PhysProof.Analysis.UnboundedOperator.Basic
+MOD PhysProof.Util.AssertPureKernel
+MOD PhysProof.Analysis.Distribution.OperatorValuedDistribution
+MOD PhysProof.Analysis.UnboundedOperator.Adjoint
+MOD PhysProof.Analysis.UnboundedOperator.Spectrum
+MOD PhysProof.Analysis.UnboundedOperator.SpectralMeasure
+MOD PhysProof.Util.AssertNotAxiom
+MOD PhysProof.Linter
+MOD PhysProof.Analysis.UnboundedOperator.PVMIntegration
+MOD PhysProof.Analysis.UnboundedOperator.ClampedIntegral
+MOD PhysProof.Analysis.SpectralTheory.PVMBridge
+MOD PhysProof.Analysis.UnboundedOperator.BorelPVM
+MOD PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction
+MOD PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration
+MOD PhysProof.Analysis.UnboundedOperator.SpectralTheorem
+MOD PhysProof.Analysis.SpectralTheory.BoundedTransformLift
+MOD PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration
+MOD PhysProof.Analysis.UnboundedOperator.BoundedMultiplication
+MOD PhysProof.Analysis.UnboundedOperator.DiagonalOnHilbertBasis
+MOD PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis
+MOD PhysProof.Analysis.UnboundedOperator.DiagonalAdjointOnHilbertBasis
+MOD PhysProof.Analysis.UnboundedOperator.DiagonalPVMOnHilbertBasis
+MOD PhysProof.Analysis.UnboundedOperator.DiagonalFunctionalCalculus
+MOD PhysProof.Analysis.UnboundedOperator.DiagonalMassGap
+MOD PhysProof.Analysis.SpectralTheory.SpectralUniqueness
+MOD PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure
+MOD PhysProof.Analysis.UnboundedOperator.BorelGradeCalculus
+MOD PhysProof.Analysis.UnboundedOperator.Closure
+MOD PhysProof.Analysis.UnboundedOperator.AnalyticVector
+MOD PhysProof.Analysis.UnboundedOperator.DiagonalOperator
+MOD PhysProof.Analysis.UnboundedOperator.DiagonalOperatorMaximal
+MOD PhysProof.Analysis.UnboundedOperator.DiagonalRepresents
+MOD PhysProof.Analysis.UnboundedOperator.BorelGradeUnbounded
+MOD PhysProof.Analysis.UnboundedOperator.StonesTheorem
+MOD PhysProof.Physics.QFT.Axioms.WightmanAxioms
+MOD PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
+MOD PhysProof.Mathlib.PermanentPosSemidef
+MOD PhysProof.Mathlib.ULiftInnerProduct
+MOD PhysProof.Mathlib.IteratedTensor
+MOD PhysProof.Mathlib.HilbertTensorProduct
+MOD PhysProof.Mathlib.SymMapDescent
+MOD PhysProof.Axioms.MathLibDebt
+MOD PhysProof.Physics.QFT.FreeField.FockSpace
+MOD PhysProof.Foundations.Units
+MOD PhysProof.Foundations.PhysicalConstants
+MOD PhysProof.Physics.QFT.FreeField.ScalarField
+MOD PhysProof.Analysis.FunctionalIntegral.GaussianMeasure
+MOD PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity
+MOD PhysProof.Analysis.UnboundedOperator.Semigroup
+MOD PhysProof.Physics.QFT.Axioms.Reconstruction
+'S920Skeptic1.wallStmt_eq_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Skeptic1.wallStmt_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Skeptic1.antiDeriv_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Skeptic1.linear_invariant_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Skeptic1.sTransl_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Skeptic1.schwinger_eq_zero_spatial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Skeptic1.schwingerFn_eq_trivial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Skeptic1.OSTheory_eq_trivial'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Skeptic1.wall_conclusion_iff'' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Skeptic1.S0_not_collapsed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Skeptic1.geom_hyps_hold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Skeptic1.mutantA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Skeptic1.mutantB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Skeptic1.tripwire_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Skeptic1.strengthened_gap_unsat' depends on axioms: [propext, Classical.choice, Quot.sound]
+SkepticProbe exit=0

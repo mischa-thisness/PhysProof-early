@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus 5.5",
+  "session_id": "920",
+  "decision_id": "s920-ostheory-test-function-restatement",
+  "investigation_id": "s920-wall-reverify",
+  "text": "OSTheory (OsterwalderSchrader.lean) has exactly one inhabitant: schwinger_linear over every function R^{4n} -> R plus invariance under one fixed time translation force S_n = 0 for n >= 1, and S_0 is evaluation (OSTheoryCollapse.OSTheory_eq_trivial, pure kernel, s920). Every declaration that quantifies over OSTheory therefore speaks about trivialOSTheory, including os_reconstruction_with_mass_gap_and_nontriviality_axiom, the thermodynamic-limit and lattice-to-Wightman chains and Wightman_massGap_implies_OS_massGap (whose conclusion is exactly 0 < Delta). No axiom becomes inconsistent. Should OSTheory be restated with Schwinger functions as tempered distributions (SchwartzMap (EuclideanSpace R (Fin (4n))) R ->L[R] R, linearity/covariance/positivity on Schwartz test functions only), hasMassGap moved to the connected two-point function with an integrable, polynomially bounded kernel, and the Wick-rotation statements tied to the Wightman theory? This is a statement change across the OS layer; the sibling consumers listed above need re-auditing either way.",
+  "status": "open",
+  "falsifier": "A restated OSTheory under which OSTheory_eq_trivial still elaborates would show the restatement did not remove the collapse.",
+  "evidence": [
+    {
+      "label": "In-tree kernel record",
+      "path": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean"
+    },
+    {
+      "label": "Probes and skeptic re-runs",
+      "path": "META/s920-wall-reverify/Wightman_massGap_implies_OS_massGap/NOTES.md"
+    }
+  ],
+  "id": "19e19ad1-8f5d-4a8b-92d5-893fbd83f0a0",
+  "recorded_at": "2026-10-07T01:13:08.257796Z"
+}

@@ -1,0 +1,43 @@
+Expr.equal (names+binders) live vs verbatim: true
+Expr.eqv (alpha) live vs verbatim: true
+levelParams live=[] verbatim=[]
+constants in live type: [Nat,
+ LE.le,
+ instLENat,
+ OfNat.ofNat,
+ instOfNatNat,
+ PhysProof.Constructive.BalabanStructuralPackage,
+ Exists,
+ Real,
+ And,
+ LT.lt,
+ Real.instLT,
+ Zero.toOfNat0,
+ Real.instZero,
+ PhysProof.Constructive.RGStep,
+ Eq,
+ PhysProof.Constructive.RGStep.coupling_in,
+ HAdd.hAdd,
+ instHAdd,
+ instAddNat,
+ PhysProof.Constructive.RGStep.coupling_out]
+live type mentions Classical.choose: false
+PhysProof.Constructive.uv_stability : ∀ (N : ℕ),
+  2 ≤ N →
+    PhysProof.Constructive.BalabanStructuralPackage 4 N →
+      ∃ g₀,
+        0 < g₀ ∧
+          ∀ (g : ℝ),
+            0 < g →
+              g < g₀ →
+                ∃ rg_steps,
+                  (rg_steps 0).coupling_in = g ∧
+                    (∀ (k : ℕ), (rg_steps (k + 1)).coupling_in = (rg_steps k).coupling_out) ∧
+                      ∀ (k : ℕ), (rg_steps k).coupling_out < (rg_steps k).coupling_in
+'S920SK.sk_concl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920SK.sk_uv_verbatim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920SK.sk_live_has_verbatim_type' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'S920SK.sk_live_type_proved' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920SK.sk_inner_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Constructive.uv_stability' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit=0

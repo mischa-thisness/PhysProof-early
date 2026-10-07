@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus 5.5",
+  "session_id": "920",
+  "decision_id": "s920-haag-kastler-restatement",
+  "investigation_id": "s920-wall-reverify",
+  "text": "haagKastler_is_lcqft_on_minkowski_unconditional (LCQFT.lean:587) is equivalent to True for every theory and spacetime (the empty Sigma witness; the shape holds for arbitrary types with no axioms), and its subalg is pinned to Type 0 while LocCovQFT.algebra lives in Type u. The in-file TODO plans an Einstein-causality field keyed on range disjointness (LCQFT.SpacelikeSeparated), which s920 found physically too strong: {0} and {(1,0,0,0)} are range-disjoint but causally related, so it would force timelike-related observables to commute. Should the wall (A) be retired as degenerate and re-pointed at the s799 causal companion plus a new locality theorem, or (B) be replaced by an honest version over a LocCovAlgQFT layer (mul, push_mul, causality keyed on CausalOrderOn spacelike separation), where probe P3 shows Haag-Kastler locality of the canonical net is a short corollary and a mutant control shows the causality field carries the weight?",
+  "status": "open",
+  "evidence": [
+    {
+      "label": "Probes and skeptic re-runs",
+      "path": "META/s920-wall-reverify/haagKastler_is_lcqft_on_minkowski_unconditional/NOTES.md"
+    }
+  ],
+  "id": "6ac926b6-f126-426b-b9eb-518998adc6f3",
+  "recorded_at": "2026-10-07T01:13:08.392565Z"
+}

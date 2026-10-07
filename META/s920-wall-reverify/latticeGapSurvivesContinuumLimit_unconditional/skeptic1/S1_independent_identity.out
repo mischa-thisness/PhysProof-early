@@ -1,0 +1,15 @@
+live levelParams: [u_1]
+live type: ∀ (_G : Type u_1) [Group _G] [inst : TopologicalSpace _G] [CompactSpace _G],
+  ∃ gapBound,
+    0 < gapBound ∧ ∃ latticeGap, (∀ (a : ℝ), 0 < a → gapBound ≤ latticeGap a) ∧ ∀ (a : ℝ), 0 < a → 0 < latticeGap a
+written levelParams: [u]
+Expr == (BEq: alpha-equivalence, binder names ignored): true
+Expr.equal (strict: binder names and annotations compared): false
+Meta.isDefEq: true
+constants mentioning the live decl (type or value): []
+'S920Skeptic1.hand_provable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Skeptic1.live_closed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Skeptic1.live_closed_written' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Skeptic1.hand_iff_exists_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920Skeptic1.live_iff_true'' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

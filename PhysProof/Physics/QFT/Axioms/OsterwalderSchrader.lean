@@ -863,6 +863,13 @@ directions unconstrained, and `K ≡ 0` satisfies the bound. What is established
 is the tension below, which is weaker, kernel-checked and sufficient to show the
 side-condition exists.
 
+*s920 note (2026-10-06):* the stronger s801 claim is TRUE, and needs no mass gap and no
+infinite-measure support. `OSTheoryCollapse.OSTheory_schwinger_eq_zero` proves
+`S_n ≡ 0` for every `n ≥ 1` and every `OSTheory`, from `schwinger_linear` over all
+functions plus invariance under one fixed time translation; and
+`OSTheory_eq_trivial` shows every `OSTheory` is `trivialOSTheory`. The paragraph above
+is kept as written.
+
 Third sighting of the junk-totalisation trap in this repository, after the s718
 dyadic variant and the s774 `RepresentsBW` polarization clause: **any clause of
 the form `∀ y, ⟨…⟩ = ∫ …` whose integrand's integrability depends on `y` is

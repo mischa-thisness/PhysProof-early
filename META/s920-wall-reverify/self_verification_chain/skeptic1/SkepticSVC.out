@@ -1,0 +1,54 @@
+self_verification_chain : (∀ (env : VEnv) (decl : VConstant) (fuel : ℕ),
+    typeCheck env decl fuel = TypeCheckResult.accepted → ∃ u, HasType env decl.uvars [] decl.type (VExpr.sort u)) →
+  (∀ (env : VEnv) (decl : VConstant) (fuel : ℕ), ∃ prog inp bfFuel output, bfRunOnInput prog inp bfFuel = some output) →
+    (∀ (spec : FiniteSpectrum) (fuel : ℕ),
+        (encodeUnary spec).length * 25 + 1200 ≤ fuel →
+          bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [if hasGap spec = true then 1 else 0]) →
+      ∃ prog,
+        ∀ (env : VEnv) (decl : VConstant) (fuel : ℕ),
+          ∃ inp bfFuel, bfRunOnInput prog inp bfFuel = some [verdictByte (typeCheck env decl fuel)]
+theorem PhysProof.Metatheory.self_verification_chain : (∀ (env : VEnv) (decl : VConstant) (fuel : ℕ),
+    typeCheck env decl fuel = TypeCheckResult.accepted → ∃ u, HasType env decl.uvars [] decl.type (VExpr.sort u)) →
+  (∀ (env : VEnv) (decl : VConstant) (fuel : ℕ), ∃ prog inp bfFuel output, bfRunOnInput prog inp bfFuel = some output) →
+    (∀ (spec : FiniteSpectrum) (fuel : ℕ),
+        (encodeUnary spec).length * 25 + 1200 ≤ fuel →
+          bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [if hasGap spec = true then 1 else 0]) →
+      ∃ prog,
+        ∀ (env : VEnv) (decl : VConstant) (fuel : ℕ),
+          ∃ inp bfFuel, bfRunOnInput prog inp bfFuel = some [verdictByte (typeCheck env decl fuel)] :=
+fun h_sound h_bf h_itfrombit => sorry
+/home/mischa/projects/PhysProof/META/s920-wall-reverify/self_verification_chain/skeptic1/SkepticSVC.lean:32:5: warning: unused variable `h_sound`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/mischa/projects/PhysProof/META/s920-wall-reverify/self_verification_chain/skeptic1/SkepticSVC.lean:35:5: warning: unused variable `h_bf`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/mischa/projects/PhysProof/META/s920-wall-reverify/self_verification_chain/skeptic1/SkepticSVC.lean:35:15: warning: unused variable `env`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/mischa/projects/PhysProof/META/s920-wall-reverify/self_verification_chain/skeptic1/SkepticSVC.lean:35:28: warning: unused variable `decl`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/mischa/projects/PhysProof/META/s920-wall-reverify/self_verification_chain/skeptic1/SkepticSVC.lean:35:47: warning: unused variable `fuel`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/mischa/projects/PhysProof/META/s920-wall-reverify/self_verification_chain/skeptic1/SkepticSVC.lean:39:5: warning: unused variable `h_itfrombit`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/mischa/projects/PhysProof/META/s920-wall-reverify/self_verification_chain/skeptic1/SkepticSVC.lean:40:9: warning: unused variable `hfuel`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'S920.SVCSk.svc_verbatim' depends on axioms: [propext, PhysProof.Metatheory.IsDefEq]
+'S920.SVCSk.svc_typeof' depends on axioms: [propext, PhysProof.Metatheory.IsDefEq]
+'S920.SVCSk.echo_any_checker' does not depend on any axioms
+'S920.SVCSk.bf_det' depends on axioms: [propext, Quot.sound]
+'S920.SVCSk.fixed_input_fails_nonconstant' depends on axioms: [propext, Quot.sound]
+'S920.SVCSk.fixed_input_holds_stub' does not depend on any axioms
+'S920.SVCSk.SVCType' depends on axioms: [propext, PhysProof.Metatheory.IsDefEq]
+'S920.SVCSk.verdict_is_two' does not depend on any axioms
+'PhysProof.Metatheory.self_verification_chain_conclusion_degenerate' does not depend on any axioms
+'PhysProof.Metatheory.verified_typeCheck_bf_simulable' does not depend on any axioms
+'PhysProof.gapDetectorUnary_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Metatheory.no_injective_venv_byte_encoder' depends on axioms: [propext, Quot.sound]
+'PhysProof.Metatheory.self_verification_chain' depends on axioms: [propext, sorryAx, PhysProof.Metatheory.IsDefEq]
+exit=0

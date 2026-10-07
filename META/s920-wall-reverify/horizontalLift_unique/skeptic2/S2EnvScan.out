@@ -1,0 +1,7 @@
+axioms scanned: 182
+axioms whose statement reaches the velocity choice: []
+PhysProof theorems with a DIRECT sorryAx whose statement reaches it: [PhysProof.horizontalLift_exists_unconditional, PhysProof.horizontalLift_unique]
+control (expect true) horizontalLift_unique reaches: true
+control (expect false) LieAlgValued1FormIsSmooth.placeholder reaches: false
+control (expect true, via parallelTransport def) parallelTransport_const_loop reaches: true
+exit=0

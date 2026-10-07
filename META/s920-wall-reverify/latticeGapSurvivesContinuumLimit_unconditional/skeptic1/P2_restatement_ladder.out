@@ -1,0 +1,31 @@
+@PhysProof.WilsonGibbs.wilsonGibbs : {N : ℕ} →
+  {E : Type u_1} →
+    [Fintype E] → Finset (Fin 4 → E × Bool) → ℝ → MeasureTheory.Measure (PhysProof.WilsonConfiguration.ConfigSpace N E)
+decls whose type mentions the 2-D closed-form eigenvalues: [S920LGSCL2.transferEv1_closed_form,
+ S920LGSCL2.ratio_2D_eq_s573,
+ S920LGSCL2.gap_2D_eq_s573,
+ PhysProof.Constructive.LatticeLimitStatementAudit.statement_ladder_summary,
+ PhysProof.Constructive.transferEv1_pos,
+ PhysProof.Constructive.latticeMassGap_transferEv_eq,
+ PhysProof.Constructive.transferEigenvalue2D_pos,
+ PhysProof.Constructive.LatticeLimitStatementAudit.definedPair_can_hold,
+ PhysProof.Constructive.transferEigenvalue2D.eq_1,
+ PhysProof.Constructive.transferEv0_pos,
+ PhysProof.Constructive.transferEv_ordered,
+ PhysProof.Constructive.latticeMassGap_transferEv_eq_massGap_2D_SUN,
+ PhysProof.Constructive.transferEv0_eq_one,
+ PhysProof.Constructive.transferEv0.eq_1,
+ PhysProof.Constructive.transferEv1.eq_1,
+ PhysProof.Constructive.latticeGapSurvives_2D_SUN_export]
+'S920LGSCL2.transferEv1_closed_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920LGSCL2.ratio_2D_eq_s573' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920LGSCL2.gap_2D_eq_s573' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920LGSCL2.fixed_all_spacings_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920LGSCL2.fixed_bounded_spacings_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920LGSCL2.existential_coupling_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920LGSCL2.neg_log_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920LGSCL2.existential_coupling_gamed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920LGSCL2.existential_coupling_bounded_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920LGSCL2.honest_shape_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920LGSCL2.honest_shape_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

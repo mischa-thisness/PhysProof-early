@@ -129,6 +129,7 @@ import PhysProof.Geometry.FiberBundle.PlaquetteModel
 import PhysProof.Geometry.FiberBundle.GeneralC1Assembly
 import PhysProof.Geometry.FiberBundle.SecondOrderTransport
 import PhysProof.Geometry.FiberBundle.HorizontalLiftGap
+import PhysProof.Geometry.FiberBundle.HorizontalLiftChoice
 import PhysProof.Geometry.FiberBundle.SecondOrderProduct
 import PhysProof.Geometry.FiberBundle.BracketExtraction
 import PhysProof.Geometry.FiberBundle.CrossChartLift
@@ -247,6 +248,7 @@ import PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect
 import PhysProof.Physics.QFT.Axioms.PoincareGroup
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
+import PhysProof.Physics.QFT.Axioms.OSTheoryCollapse
 import PhysProof.Physics.QFT.Axioms.HaagKastler
 import PhysProof.Physics.QFT.Axioms.Reconstruction
 -- Physics: QFT Constructive Methods & Renormalization

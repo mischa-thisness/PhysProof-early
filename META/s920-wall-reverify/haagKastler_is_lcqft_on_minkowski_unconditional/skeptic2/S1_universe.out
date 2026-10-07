@@ -1,0 +1,29 @@
+Type mismatch
+  A.algebra M
+has type
+  Type 1
+of sort `Type 2` but is expected to have type
+  Type
+of sort `Type 1`
+fun A M =>
+  Nonempty.intro
+    ⟨fun x => sorry,
+      (fun x x_1 x_2 x_3 => x_3, fun x x_1 =>
+        sorry)⟩ : ∀ (A : LocCovQFTTheory) (M : GlobHypSpacetime),
+  Nonempty
+    ((subalg : Set M.carrier → Type) ×
+      ((O₁ O₂ : Set M.carrier) → O₁ ⊆ O₂ → subalg O₁ → subalg O₂) × ((O : Set M.carrier) → subalg O → A.algebra M))
+'S920HKSk1.live_nonconstant_witness_u1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ PreservesOrientationM.placeholder]
+'S920HKSk1.unitTheory1' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ PreservesOrientationM.placeholder]
+'S920HKSk1.nonconstant_family' depends on axioms: [propext,
+ HasCauchySurfaceP.placeholder,
+ IsGloballyHyperbolicP.placeholder]
+exit=0

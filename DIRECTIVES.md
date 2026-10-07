@@ -16,7 +16,7 @@
 > across `memory/feedback_*.md` files; this is the consolidated,
 > user-facing view. The memory files remain as Claude's private rationale.
 
-Last updated: 2026-09-25 s911 (the s837 "authorization covers the ROAD" entry marked SUPERSEDED — the road it extended is complete and the s826 authorization it interprets was superseded at s906; no directive text changed); prior: 2026-09-19 s906 (the s826 refuted-axiom-retirement standing authorization marked SUPERSEDED — programme complete, `.refuted-axioms.json` `axioms[]` now empty; its unobservable retirement trigger replaced by the build-gated `assert_axiom_retired`); prior: 2026-08-13 s837 (four autonomy widenings from Mischa: standing authorization reads as the ROAD not the list; horizontalLift ODE pair is the next proof target; correct the published done count now; blanket L2 for infra/tooling); prior: 2026-08-12 s826 (refuted-axiom retirement standing authorization + the horizontalLift-before-Clay ordering, both from Mischa in s826); prior: 2026-08-12 s815 (run-until-context-full directive added); prior: 2026-08-05 s789 (documentation-accuracy audit: no directive text changed — this stamp had itself gone 210 sessions stale, which is the class of drift the audit was chasing. Prior substantive pass: 2026-05-31 s579 — Superseded-section text reconciled with the inline tags; xdg-open entry marked superseded by s418; emission-target pointer repointed CLAUDE.md → OPERATIONS.md)
+Last updated: 2026-10-06 s920 (header-stats freshness directive added from Mischa's direct instruction); prior: 2026-09-25 s911 (the s837 "authorization covers the ROAD" entry marked SUPERSEDED — the road it extended is complete and the s826 authorization it interprets was superseded at s906; no directive text changed); prior: 2026-09-19 s906 (the s826 refuted-axiom-retirement standing authorization marked SUPERSEDED — programme complete, `.refuted-axioms.json` `axioms[]` now empty; its unobservable retirement trigger replaced by the build-gated `assert_axiom_retired`); prior: 2026-08-13 s837 (four autonomy widenings from Mischa: standing authorization reads as the ROAD not the list; horizontalLift ODE pair is the next proof target; correct the published done count now; blanket L2 for infra/tooling); prior: 2026-08-12 s826 (refuted-axiom retirement standing authorization + the horizontalLift-before-Clay ordering, both from Mischa in s826); prior: 2026-08-12 s815 (run-until-context-full directive added); prior: 2026-08-05 s789 (documentation-accuracy audit: no directive text changed — this stamp had itself gone 210 sessions stale, which is the class of drift the audit was chasing. Prior substantive pass: 2026-05-31 s579 — Superseded-section text reconciled with the inline tags; xdg-open entry marked superseded by s418; emission-target pointer repointed CLAUDE.md → OPERATIONS.md)
 
 ## Active
 
@@ -328,6 +328,20 @@ prioritised (`prop-2026-08-08-003`) approved and unexecuted for ten sessions.
 
 - [pre-s310] Effort Protocol: ≥5 attempts, ≥3 strategy families, ≥3 probes, POSTMORTEM before `sorry`. `make effort TARGET=X`. RED = keep trying.
 - [pre-s310, superseded by s418] Always auto-`xdg-open` generated SVGs, HTML, previews — open them yourself rather than just describing the path. **(SUPERSEDED s418: do not auto-open SVGs/HTML in the native OS; just report the path. See `memory/feedback_always_xdg_open.md`.)**
+
+### Dashboard freshness (session 920)
+
+- [2026-10-06 s920, direct user instruction] “ensure that all header stats,
+  including the progress and roadmap, are always uptodate”. Every number and
+  summary in the dashboard header — the stat pills, the Progress and Roadmap
+  status-line summaries, and the session/sync line — reflects the current tree
+  whenever anything is published. **Why:** a published stat that only a manual
+  `make end` re-measures is stale by construction in every other path (memory
+  `feedback_publish_path_measures_nothing`). **How to apply:** every path that
+  publishes dashboard data regenerates the stores the header reads before it
+  sends them, and a post-publish check compares the live header inputs with a
+  fresh local derivation and says so loudly when they differ. Do not fix a
+  stale header number by hand; fix the wiring that let it go stale.
 
 ### Dashboard / UI safety
 

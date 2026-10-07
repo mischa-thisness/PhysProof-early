@@ -1,0 +1,58 @@
+Aesop.GlobalRuleSet.modifyBaseM [def] cached=[propext,
+ Quot.sound]; 16 direct successors; certified missing (one step) = []
+CategoryTheory.ShortComplex.RightHomologyData.H [def] cached=[]; 4 direct successors; certified missing (one step) = []
+TopologicalAddGroup.IsSES.isClosedEmbedding [thm] cached=[propext]; 11 direct successors; certified missing (one step) = []
+Lean.Elab.Structural.RecArgCandidates [induct] cached=[]; 1 direct successors; certified missing (one step) = [Quot.sound,
+ Classical.choice,
+ propext]
+    Lean.Elab.Structural.RecArgCandidates.mk  cached=[propext, Classical.choice, Quot.sound]  ⟶ certifies [propext, Classical.choice, Quot.sound]
+Lean.Meta.Grind.SplitCandidateWithAnchor [induct] cached=[]; 1 direct successors; certified missing (one step) = [propext]
+    Lean.Meta.Grind.SplitCandidateWithAnchor.mk  cached=[propext]  ⟶ certifies [propext]
+PhysProof.LatticeRectangle.not_hits_le_one_wrapped [thm] cached=[propext,
+ Classical.choice,
+ Quot.sound]; 28 direct successors; certified missing (one step) = []
+PhysProof.BorelPVM.inner_unbOpB_y_offdomain_witness [thm] cached=[propext,
+ Classical.choice,
+ Quot.sound]; 77 direct successors; certified missing (one step) = []
+PhysProof.signal_fraction_bracket [thm] cached=[propext,
+ Classical.choice,
+ Quot.sound]; 114 direct successors; certified missing (one step) = []
+PhysProof.ProjectionValuedMeasure.evenSampleSymbol_norm_le [thm] cached=[propext,
+ Classical.choice,
+ Quot.sound]; 73 direct successors; certified missing (one step) = []
+PhysProof.UnboundedOperator.le_adjoint_adjoint [thm] cached=[propext,
+ Classical.choice,
+ Quot.sound]; 79 direct successors; certified missing (one step) = []
+PhysProof.TightBindingHamiltonian [induct] cached=[]; 2 direct successors; certified missing (one step) = [Quot.sound,
+ Classical.choice,
+ propext]
+    PhysProof.TightBindingHamiltonian.mk  cached=[propext, Classical.choice, Quot.sound]  ⟶ certifies [propext, Classical.choice, Quot.sound]
+PhysProof.Pregeometry.Spinfoam [induct] cached=[]; 1 direct successors; certified missing (one step) = [Quot.sound,
+ propext]
+    PhysProof.Pregeometry.Spinfoam.mk  cached=[propext, Quot.sound]  ⟶ certifies [propext, Quot.sound]
+PhysProof.LCQFT.LorentzianGlobHypSpacetime [induct] cached=[]; 1 direct successors; certified missing (one step) = [Quot.sound,
+ Classical.choice,
+ propext]
+    PhysProof.LCQFT.LorentzianGlobHypSpacetime.mk  cached=[propext, Classical.choice, Quot.sound]  ⟶ certifies [propext, Classical.choice, Quot.sound]
+PhysProof.TestablePrediction [induct] cached=[]; 1 direct successors; certified missing (one step) = [Quot.sound,
+ Classical.choice,
+ propext]
+    PhysProof.TestablePrediction.mk  cached=[propext, Classical.choice, Quot.sound]  ⟶ certifies [propext, Classical.choice, Quot.sound]
+PhysProof.Axioms.OrthogonalizingEvolution [induct] cached=[propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Axioms.ArisesFromOrthogonalizingEvolution]; 1 direct successors; certified missing (one step) = []
+PhysProof.LCQFT.LocCovQFTTheory [induct] cached=[propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]; 1 direct successors; certified missing (one step) = []
+PhysProof.LCQFT.LocCovQFT [induct] cached=[PhysProof.LCQFT.CausallyConvexM.placeholder,
+ PhysProof.LCQFT.PreservesOrientationM.placeholder]; 1 direct successors; certified missing (one step) = []
+PhysProof.ProofEconomy.Net.parallel [ctor] cached=[]; 1 direct successors; certified missing (one step) = [Quot.sound,
+ Classical.choice,
+ propext]
+    PhysProof.ProofEconomy.Net  cached=[propext, Classical.choice, Quot.sound]  ⟶ certifies [propext, Classical.choice, Quot.sound]
+PhysProof.ItFromBit.ShortGapDetector.flatCount._unsafe_rec [def] cached=[]; 12 direct successors; certified missing (one step) = [propext]
+    PhysProof.ItFromBit.ShortGapDetector.instrCount._unsafe_rec  cached=[propext]  ⟶ certifies [propext]
+bash META/s920-wall-reverify/probe.sh   1.87s user 1.00s system 100% cpu 2.845 total

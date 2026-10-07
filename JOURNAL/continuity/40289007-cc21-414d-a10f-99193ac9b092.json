@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Opus 5.5",
+  "session_id": "920",
+  "decision_id": "s920-horizontal-lift-restatement",
+  "investigation_id": "s920-wall-reverify",
+  "text": "horizontalLift_unique and horizontalLift_exists_unconditional (Connection.lean) are choice-dependent as typed and jointly unsatisfiable: for every velocity assignment satisfying PathVelocityCoordsProperty, at most one holds (HorizontalLiftChoice.pair_unsat / live_pair_unsat, kernel-checked s920). So neither 'charter Layer 7 closes the two sorrys' nor further proof effort on them as typed can succeed, and parallelTransport_const_loop / holonomyGroup_one_mem rest on a jointly unsatisfiable pair. Which restatement should replace them together: (A) an explicit velocity parameter with a genuine-derivative hypothesis (cheap interim), or (B) charter Layer 7 proper: mfderivWithin under a smooth structure on P (or the s797 HorizontalVelocity chart-local interface) over a normed/matrix structure group, with a continuity/C^1 field on HorizontalPath.lift, so uniqueness follows from horizontalLift_Icc_unique_of_linear patched chart by chart? Each is a statement change.",
+  "status": "open",
+  "falsifier": "A legitimate velocity assignment under which both live markers hold would refute pair_unsat; none exists if the s920 proof is right.",
+  "evidence": [
+    {
+      "label": "In-tree kernel record",
+      "path": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean"
+    },
+    {
+      "label": "Probes and skeptic re-runs",
+      "path": "META/s920-wall-reverify/horizontalLift_unique/NOTES.md"
+    }
+  ],
+  "id": "40289007-cc21-414d-a10f-99193ac9b092",
+  "recorded_at": "2026-10-07T01:13:08.191968Z"
+}

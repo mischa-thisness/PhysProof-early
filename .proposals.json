@@ -1834,6 +1834,18 @@
       "status": "open",
       "resolved_at": null,
       "resolution_note": null
+    },
+    {
+      "id": "prop-2026-10-07-001",
+      "created_at": "2026-10-07T01:46:24Z",
+      "expires_at": "2026-11-06T01:46:24Z",
+      "session": 920,
+      "level": 2,
+      "title": "Header stats: five gated public-number corrections found by the s920 freshness audit",
+      "rationale": "The s920 header-freshness audit (META/s920-header-freshness/DESIGN.md \u00a72.8, verifier records verify-*.md) found five header numbers that stay wrong even when regenerated, because their definition or producer is wrong. Each changes a published number's value or definition, so per DIRECTIVES s837 they are filed, not executed. (1) R8 'sources' pill: extract-literature.py's SECTION_RE rejects the current '## Literature / Evidence' heading and BULLET_RE rejects plain bullets, so the parser has been frozen at s907; widening it moves the public sources count by about +10-35. (2) R9 'blocked' pill: blocked status is stored, not derived from the dependency graph; deriving it in sorry-scan Pass 4 changes stats.open and the closed-% denominator. (Interim wording fix for the false 'reclassify-unblocked flips this to ready' claims ships now.) (3) R11 empirical tooltip's strict-1-sigma clause comes from a code-bundled dataset that has drifted from the Lean sources (alpha_s(m_tau) since s726, glueball sigma since s797) and passes 6 checks vacuously; deriving it from Lean data in extract-experiment-benchmark.py is a definition change. (Interim 'code-bundled dataset' label ships now.) (4) Emission-compliance history froze at s912 because an end-session.sh session-id parse failed silently; the parse fix ships now, but backfilling s913-s919 rewrites published history. (5) plain-lang pill: switching its scope from the 583-gloss client rule to plg-confidence-metric.py's 1638-gloss scope changes the published mean. Recommended: approve 1, 3 and 4 (bug fixes to frozen or drifted producers); decide 2 and 5 on what the pills are meant to mean.",
+      "status": "open",
+      "resolved_at": null,
+      "resolution_note": null
     }
   ]
 }

@@ -1,0 +1,18 @@
+/home/mischa/projects/PhysProof/META/s920-wall-reverify/horizontalLift_exists_unconditional/hle_names.lean:10:8: error(lean.unknownIdentifier): Unknown identifier `horizontalLift_exists_smooth`
+@horizontalLift_deriv_existence : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {P : Type u_2} {M : Type u_3} {ι : Type u_4} [inst_2 : TopologicalSpace P] [inst_3 : TopologicalSpace M]
+  [inst_4 : MulAction (Multiplicative E) P] [CompleteSpace E]
+  (LTB : LocallyTrivialPrincipalBundle (Multiplicative E) P M ι) {γ : ℝ → M},
+  Continuous γ →
+    ∀ (A : ι → ℝ → E →L[ℝ] E) (Mb : ι → NNReal),
+      (∀ (i : ι) (t : ℝ), ‖A i t‖ ≤ ↑(Mb i)) →
+        (∀ (i : ι) (x : E), Continuous fun t => -(A i t) x) →
+          ∀ (p₀ : P), LTB.proj p₀ = γ 0 → HorizontalLiftDerivExistenceProperty LTB A γ p₀
+@horizontalLift_deriv_uniqueness : ∀ {E : Type u_1} [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E]
+  {P : Type u_2} {M : Type u_3} {ι : Type u_4} [inst_2 : TopologicalSpace P] [inst_3 : TopologicalSpace M]
+  [inst_4 : MulAction (Multiplicative E) P] (LTB : LocallyTrivialPrincipalBundle (Multiplicative E) P M ι)
+  (A : ι → ℝ → E →L[ℝ] E) (Mb : ι → NNReal),
+  (∀ (i : ι) (t : ℝ), ‖A i t‖ ≤ ↑(Mb i)) → ∀ (γ : ℝ → M), HorizontalLiftDerivUniquenessProperty LTB A γ
+'PhysProof.horizontalLift_deriv_existence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.horizontalLift_deriv_uniqueness' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=1

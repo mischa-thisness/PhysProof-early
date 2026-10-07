@@ -1,0 +1,35 @@
+haagKastler_is_lcqft_on_minkowski_unconditional : ∀ (A : LocCovQFTTheory) (M_Mink : GlobHypSpacetime),
+  Nonempty
+    ((subalg : Set M_Mink.carrier → Type) ×
+      ((O₁ O₂ : Set M_Mink.carrier) → O₁ ⊆ O₂ → subalg O₁ → subalg O₂) ×
+        ((O : Set M_Mink.carrier) → subalg O → A.algebra M_Mink))
+haagKastler_is_lcqft_on_minkowski_unconditional.{u_1} : ∀ (A : LocCovQFTTheory.{u_1}) (M_Mink : GlobHypSpacetime.{u_1}),
+  Nonempty.{max (u_1 + 1) ((max 1 u_1) + 1)}
+    ((subalg : Set.{u_1} (GlobHypSpacetime.carrier.{u_1} M_Mink) → Type) ×
+      Prod.{u_1, u_1}
+        ((O₁ O₂ : Set.{u_1} (GlobHypSpacetime.carrier.{u_1} M_Mink)) → Subset.{u_1} O₁ O₂ → subalg O₁ → subalg O₂)
+        ((O : Set.{u_1} (GlobHypSpacetime.carrier.{u_1} M_Mink)) →
+          subalg O → LocCovQFT.algebra.{u_1} (LocCovQFTTheory.toLocCovQFT.{u_1} A) M_Mink))
+LocCovQFT.algebra.{u_1} : LocCovQFT.{u_1} → GlobHypSpacetime.{u_1} → Type u_1
+'live_statement_degenerate_proof' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ PreservesOrientationM.placeholder]
+'live_iff_true' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ PreservesOrientationM.placeholder]
+'live_shape_holds_for_any_types' does not depend on any axioms
+'emptyLocCovQFTTheory' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ PreservesOrientationM.placeholder]
+'live_statement_constant_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ PreservesOrientationM.placeholder]
+exit=0

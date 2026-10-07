@@ -1,0 +1,51 @@
+Type mismatch
+  A.algebra (regionOf M O)
+has type
+  Type 1
+of sort `Type 2` but is expected to have type
+  Type
+of sort `Type 1`
+fun A M =>
+  Nonempty.intro
+    ⟨fun O => sorry,
+      (fun x x_1 h => sorry, fun O =>
+        sorry)⟩ : ∀ (A : LocCovQFTTheory) (M : GlobHypSpacetime),
+  Nonempty
+    ((subalg : Set M.carrier → Type) ×
+      ((O₁ O₂ : Set M.carrier) → O₁ ⊆ O₂ → subalg O₁ → subalg O₂) × ((O : Set M.carrier) → subalg O → A.algebra M))
+'S920HK.live_closed_by_canonical_net' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ HasCauchySurfaceP.placeholder,
+ IsGloballyHyperbolicP.placeholder,
+ PreservesOrientationM.placeholder]
+'S920HK.canonical_incl_refl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ HasCauchySurfaceP.placeholder,
+ IsGloballyHyperbolicP.placeholder,
+ PreservesOrientationM.placeholder]
+'S920HK.canonical_incl_trans' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ HasCauchySurfaceP.placeholder,
+ IsGloballyHyperbolicP.placeholder,
+ PreservesOrientationM.placeholder]
+'S920HK.canonical_embed_incl' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ HasCauchySurfaceP.placeholder,
+ IsGloballyHyperbolicP.placeholder,
+ PreservesOrientationM.placeholder]
+'S920HK.live_closed_by_library_canonical_net' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ HasCauchySurfaceP.placeholder,
+ IsGloballyHyperbolicP.placeholder,
+ PreservesOrientationM.placeholder]
+exit=0

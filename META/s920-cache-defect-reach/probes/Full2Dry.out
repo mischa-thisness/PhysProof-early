@@ -1,0 +1,30 @@
+census: 199478 constants; uncached ⊋ cached on 635; cached ⊄ uncached on 0; missing a project axiom (beyond kernel3+sorryAx): 91; missing sorryAx: 0; PhysProof constants with any loss: 0
+per prefix [constants, kernel3-only loss, sorry loss, project loss, cached⊄uncached, loss-in-nontrivial-SCC]: [(Std,
+  [48278, 117, 0, 0, 0, 79]),
+ (Lean, [85082, 410, 0, 0, 0, 155]),
+ (Init, [63883, 17, 0, 0, 0, 13]),
+ (CacheDefectScratch, [2166, 0, 0, 91, 0, 47]),
+ (META, [69, 0, 0, 0, 0, 0])]
+named controls:
+name	in_env	cached	uncached	missing
+PhysProof.it_from_bit	false			
+PhysProof.TightBindingHamiltonian	false			
+PhysProof.TightBindingHamiltonian.mk	false			
+PhysProof.Pregeometry.Spinfoam	false			
+PhysProof.Pregeometry.Spinfoam.mk	false			
+PhysProof.LCQFT.LorentzianGlobHypSpacetime	false			
+PhysProof.LCQFT.LorentzianGlobHypSpacetime.mk	false			
+PhysProof.TestablePrediction	false			
+PhysProof.TestablePrediction.mk	false			
+PhysProof.Axioms.OrthogonalizingEvolution	false			
+PhysProof.Axioms.OrthogonalizingEvolution.mk	false			
+PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom	false			
+PhysProof.ml_axiom_predicts_action_datum_in_Ici	false			
+PhysProof.physproof_isAware	false			
+PhysProof.Awareness.physproof_isAware	false			
+site-view cross-check (graph vs name-level BFS): 0 guards compared, 0 disagree []
+guards: 6711 closure-based guard lines; unresolved 6711; distinct guarded constants 0; verdict flips (cached PASS, uncached FAIL) 0; site-view flips 0; site view ≠ final-env cached on 0
+guarded constants whose cached closure misses ANY axiom (kernel3 included): 0
+retired-from-axiom theorems (s913-s919):
+name	kind	module	cached	site_view_own_module	uncached	missing
+graph-BFS validation: 0 roots (every PhysProof loss + 60 guarded), 0 disagree with SCC

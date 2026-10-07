@@ -1,0 +1,58 @@
+theorem PhysProof.Constructive.uv_stability : ∀ (N : ℕ),
+  2 ≤ N →
+    PhysProof.Constructive.BalabanStructuralPackage 4 N →
+      ∃ g₀,
+        0 < g₀ ∧
+          ∀ (g : ℝ),
+            0 < g →
+              g < g₀ →
+                ∃ rg_steps,
+                  (rg_steps 0).coupling_in = g ∧
+                    (∀ (k : ℕ), (rg_steps (k + 1)).coupling_in = (rg_steps k).coupling_out) ∧
+                      ∀ (k : ℕ), (rg_steps k).coupling_out < (rg_steps k).coupling_in :=
+fun N _hN _bsp => sorry
+structure PhysProof.Constructive.RGStep (d : ℕ) : Type
+number of parameters: 1
+fields:
+  PhysProof.Constructive.RGStep.blocking : PhysProof.Constructive.BlockSpinTransformation d
+  PhysProof.Constructive.RGStep.coupling_in : ℝ
+  PhysProof.Constructive.RGStep.coupling_out : ℝ
+  PhysProof.Constructive.RGStep.flow : self.coupling_out = self.blocking.effectiveCoupling self.coupling_in
+constructor:
+  PhysProof.Constructive.RGStep.mk {d : ℕ} (blocking : PhysProof.Constructive.BlockSpinTransformation d)
+    (coupling_in coupling_out : ℝ) (flow : coupling_out = blocking.effectiveCoupling coupling_in) :
+    PhysProof.Constructive.RGStep d
+structure PhysProof.Constructive.BlockSpinTransformation (d : ℕ) : Type
+number of parameters: 1
+fields:
+  PhysProof.Constructive.BlockSpinTransformation.blockFactor : ℕ
+  PhysProof.Constructive.BlockSpinTransformation.blockFactor_pos : 0 < self.blockFactor
+  PhysProof.Constructive.BlockSpinTransformation.effectiveCoupling : ℝ → ℝ
+  PhysProof.Constructive.BlockSpinTransformation.effectiveCoupling_pos : ∀ (g : ℝ), 0 < g → 0 < self.effectiveCoupling g
+constructor:
+  PhysProof.Constructive.BlockSpinTransformation.mk {d : ℕ} (blockFactor : ℕ) (blockFactor_pos : 0 < blockFactor)
+    (effectiveCoupling : ℝ → ℝ) (effectiveCoupling_pos : ∀ (g : ℝ), 0 < g → 0 < effectiveCoupling g) :
+    PhysProof.Constructive.BlockSpinTransformation d
+structure PhysProof.Constructive.BalabanStructuralPackage (d N : ℕ) : Prop
+number of parameters: 2
+fields:
+  PhysProof.Constructive.BalabanStructuralPackage.polymer_convergence : PhysProof.Constructive.BalabanPolymerRepresentation
+      d N
+  PhysProof.Constructive.BalabanStructuralPackage.oscillation_bound : PhysProof.Constructive.BalabanOscillationBound d N
+  PhysProof.Constructive.BalabanStructuralPackage.large_field_suppression : PhysProof.Constructive.BalabanLargeFieldSuppression
+      d N
+constructor:
+  PhysProof.Constructive.BalabanStructuralPackage.mk {d N : ℕ}
+    (polymer_convergence : PhysProof.Constructive.BalabanPolymerRepresentation d N)
+    (oscillation_bound : PhysProof.Constructive.BalabanOscillationBound d N)
+    (large_field_suppression : PhysProof.Constructive.BalabanLargeFieldSuppression d N) :
+    PhysProof.Constructive.BalabanStructuralPackage d N
+'S920UVSkeptic2.B_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920UVSkeptic2.inner_every' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920UVSkeptic2.uv_copy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920UVSkeptic2.copy_type_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920UVSkeptic2.uv_stability_as_stated_skeptic2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920UVSkeptic2.live_iff_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920UVSkeptic2.chain_preserves_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Constructive.uv_stability' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit=0

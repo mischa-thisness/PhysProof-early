@@ -1551,6 +1551,19 @@ theorem HorizontalLiftOdeUniquenessProperty.existsUnique_lift
     two together, so the discharge was warrant-empty). What is missing
     is a proof over an honest velocity.
 
+    **s920 correction (2026-10-06).** "The STATEMENT is true classical
+    mathematics" holds of the textbook theorem, not of this statement as
+    typed. As typed it is choice-dependent: TRUE at the zero velocity
+    assignment and FALSE at one that is nonzero off constant paths, and
+    both are legitimate values of the `Classical.choose` behind
+    `pathVelocity_coords` (`HorizontalLiftChoice.exists_true_at_zero`,
+    `exists_false_at_Vstar`). It is also jointly unsatisfiable with
+    `horizontalLift_unique` for EVERY such value
+    (`HorizontalLiftChoice.pair_unsat`, `live_pair_unsat`), so the two
+    open markers cannot both be closed as typed. The work is a joint
+    restatement over a velocity that is a real derivative (owner decision
+    `s920-horizontal-lift-restatement`), not further proof effort here.
+
     **History of the name.** From s469 (ST-B1) to s845 this marker had a
     twin: the conditional `horizontalLift_exists`, axiom-discharged
     against the ODE axiom, with this `_unconditional` companion as the
@@ -1628,6 +1641,14 @@ theorem horizontalLift_unique
   -- What separates that from THIS marker is the type gap (bare TopologicalSpace
   -- total space, `Classical.choose` velocity), not ODE mathematics — the
   -- scheduled Layer-7 build (DIRECTIVES.md s840) is the bundle-grade statement.
+  -- s920 correction (2026-10-06): "the STATEMENT is true classical mathematics"
+  -- holds of K&N I Prop. II.3.2, not of this statement as typed. As typed it is
+  -- choice-dependent (FALSE at the zero velocity assignment, TRUE at one that is
+  -- nonzero off constant paths; both legitimate values of the Classical.choose)
+  -- and jointly unsatisfiable with `horizontalLift_exists_unconditional`
+  -- (`HorizontalLiftChoice.live_iff_zuniq`, `live_choice_dependent`,
+  -- `live_pair_unsat`). Do not attack it further as typed; see decision
+  -- `s920-horizontal-lift-restatement`.
 
 /-- Parallel transport along a path γ : [0,1] → M.
 
@@ -1758,6 +1779,12 @@ def holonomyGroup
     state in s840. The *statement* is true mathematics
     (Kobayashi–Nomizu II.3.2) and becomes a genuine theorem when charter
     Layer 7 closes the two sorrys.
+    *s920 correction (2026-10-06):* that last sentence is false as the two
+    sorrys are typed. They are jointly unsatisfiable for every legitimate
+    velocity assignment (`HorizontalLiftChoice.live_pair_unsat`), so this
+    theorem again rests on a pair that cannot both hold, as it did over the
+    deleted axioms; it becomes genuine only after the pair is restated
+    together over a real derivative (`s920-horizontal-lift-restatement`).
 
     For the constant loop γ(t) = π(p), the horizontal lift is γ̃(t) = p (the constant
     path at p), so the parallel transport endpoint γ̃(1) = p.

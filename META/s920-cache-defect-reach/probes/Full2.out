@@ -1,0 +1,63 @@
+census: 780782 constants; uncached ⊋ cached on 1322; cached ⊄ uncached on 0; missing a project axiom (beyond kernel3+sorryAx): 0; missing sorryAx: 0; PhysProof constants with any loss: 15
+per prefix [constants, kernel3-only loss, sorry loss, project loss, cached⊄uncached, loss-in-nontrivial-SCC]: [(Init,
+  [63883, 17, 0, 0, 0, 13]),
+ (Batteries, [9712, 14, 0, 0, 0, 4]),
+ (Plausible, [596, 0, 0, 0, 0, 0]),
+ (Mathlib, [532231, 497, 0, 0, 0, 133]),
+ (LeanSearchClient, [202, 0, 0, 0, 0, 0]),
+ (Aesop, [6607, 241, 0, 0, 0, 46]),
+ (META, [69, 0, 0, 0, 0, 0]),
+ (PhysProof, [29191, 15, 0, 0, 0, 7]),
+ (Std, [48278, 117, 0, 0, 0, 79]),
+ (Qq, [633, 0, 0, 0, 0, 0]),
+ (ClassicalInfo, [279, 0, 0, 0, 0, 0]),
+ (Lean, [85082, 410, 0, 0, 0, 155]),
+ (QuantumInfo, [2932, 0, 0, 0, 0, 0]),
+ (Lake, [7, 0, 0, 0, 0, 0]),
+ (ProofWidgets, [984, 11, 0, 0, 0, 6]),
+ (ImportGraph, [96, 0, 0, 0, 0, 0])]
+named controls:
+name	in_env	cached	uncached	missing
+PhysProof.it_from_bit	true	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+PhysProof.TightBindingHamiltonian	true		propext,Classical.choice,Quot.sound	Classical.choice,propext,Quot.sound
+PhysProof.TightBindingHamiltonian.mk	true	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+PhysProof.Pregeometry.Spinfoam	true		propext,Quot.sound	propext,Quot.sound
+PhysProof.Pregeometry.Spinfoam.mk	true	propext,Quot.sound	propext,Quot.sound	
+PhysProof.LCQFT.LorentzianGlobHypSpacetime	true		propext,Classical.choice,Quot.sound	Classical.choice,propext,Quot.sound
+PhysProof.LCQFT.LorentzianGlobHypSpacetime.mk	true	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+PhysProof.TestablePrediction	true		propext,Classical.choice,Quot.sound	Classical.choice,propext,Quot.sound
+PhysProof.TestablePrediction.mk	true	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+PhysProof.Axioms.OrthogonalizingEvolution	true	propext,Classical.choice,Quot.sound,PhysProof.Axioms.ArisesFromOrthogonalizingEvolution	propext,Classical.choice,Quot.sound,PhysProof.Axioms.ArisesFromOrthogonalizingEvolution	
+PhysProof.Axioms.OrthogonalizingEvolution.mk	true	propext,Classical.choice,Quot.sound,PhysProof.Axioms.ArisesFromOrthogonalizingEvolution	propext,Classical.choice,Quot.sound,PhysProof.Axioms.ArisesFromOrthogonalizingEvolution	
+PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom	true	propext,Classical.choice,Quot.sound,PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom	propext,Classical.choice,Quot.sound,PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom	
+PhysProof.ml_axiom_predicts_action_datum_in_Ici	true	propext,Classical.choice,Quot.sound,PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom	propext,Classical.choice,Quot.sound,PhysProof.Axioms.ArisesFromOrthogonalizingEvolution,PhysProof.Axioms.margolus_levitin_action_lower_bound_axiom	
+PhysProof.physproof_isAware	false			
+PhysProof.Awareness.physproof_isAware	true	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+site-view cross-check (graph vs name-level BFS): 14 guards compared, 0 disagree []
+guards: 6711 closure-based guard lines; unresolved 0; distinct guarded constants 4559; verdict flips (cached PASS, uncached FAIL) 0; site-view flips 0; site view ≠ final-env cached on 0
+guarded constants whose cached closure misses ANY axiom (kernel3 included): 0
+retired-from-axiom theorems (s913-s919):
+name	kind	module	cached	site_view_own_module	uncached	missing
+PhysProof.hermitian_eigenvalues₀_continuous	thm	PhysProof.Foundations.ComputableAnalysis.NeuralGapDetection	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_smul	thm	PhysProof.Physics.QFT.FreeField.FockSpace	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+PhysProof.mathlib_debt_spectralMeasure_vanishes_off_spectrum	thm	PhysProof.Targets.ItFromBitBridge	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+PhysProof.stones_theorem_bijection_nontrivial_axiom	thm	PhysProof.Analysis.UnboundedOperator.StonesTheorem	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+PhysProof.instT2SpaceG₂	thm	PhysProof.Algebra.LieGroup.SOConnectivity	propext,Classical.choice,PhysProof.G₂,PhysProof.instCompactSimpleLieGroupG₂,PhysProof.instGroupG₂,PhysProof.instTopologicalSpaceG₂,Quot.sound	propext,Classical.choice,PhysProof.G₂,PhysProof.instCompactSimpleLieGroupG₂,PhysProof.instGroupG₂,PhysProof.instTopologicalSpaceG₂,Quot.sound	propext,Classical.choice,PhysProof.G₂,PhysProof.instCompactSimpleLieGroupG₂,PhysProof.instGroupG₂,PhysProof.instTopologicalSpaceG₂,Quot.sound	
+_private.PhysProof.Targets.MassGapFromLattice.0.PhysProof.transferMatrix_contraction_axiom	thm	PhysProof.Targets.MassGapFromLattice	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+PhysProof.RiemannHypothesis.berryKeatingConjecture_unconditional	thm	PhysProof.Targets.RiemannHypothesis	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+PhysProof.UnboundedOperator.nelson_analytic_vector_ess_self_adjoint_axiom	thm	PhysProof.Analysis.UnboundedOperator.AnalyticVector	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+PhysProof.transferMatrix_contraction	thm	PhysProof.Targets.MassGapFromLattice	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_add	thm	PhysProof.Physics.QFT.FreeField.FockSpace	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+PhysProof.CybenkoLemma1.relu_discriminatory_axiom	thm	PhysProof.Foundations.ComputableAnalysis.CybenkoLemma1	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+PhysProof.permSum_cons_laplace	thm	PhysProof.Physics.QFT.FreeField.FockSpace	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+PhysProof.RiemannHypothesis.berry_keating_operator_existence_axiom	thm	PhysProof.Targets.RiemannHypothesis	propext,Classical.choice,Quot.sound,PhysProof.RiemannHypothesis.riemann_hypothesis_axiom	propext,Classical.choice,Quot.sound,PhysProof.RiemannHypothesis.riemann_hypothesis_axiom	propext,Classical.choice,Quot.sound,PhysProof.RiemannHypothesis.riemann_hypothesis_axiom	
+PhysProof.QuantumDarwinism.strongSubadditivity_axiom	thm	PhysProof.Foundations.QuantumDarwinism.DensityOperator	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+PhysProof.instT2SpaceE₈	thm	PhysProof.Algebra.LieGroup.SOConnectivity	propext,Classical.choice,PhysProof.E₈,PhysProof.instCompactSimpleLieGroupE₈,PhysProof.instGroupE₈,PhysProof.instTopologicalSpaceE₈,Quot.sound	propext,Classical.choice,PhysProof.E₈,PhysProof.instCompactSimpleLieGroupE₈,PhysProof.instGroupE₈,PhysProof.instTopologicalSpaceE₈,Quot.sound	propext,Classical.choice,PhysProof.E₈,PhysProof.instCompactSimpleLieGroupE₈,PhysProof.instGroupE₈,PhysProof.instTopologicalSpaceE₈,Quot.sound	
+_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace	thm	PhysProof.Physics.QFT.FreeField.FockSpace	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+PhysProof.GaugeTransformation.continuous_gaugeElement_inv_smul	thm	PhysProof.Geometry.FiberBundle.GaugeTransformation	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt_ιMulti	thm	PhysProof.Physics.QFT.FreeField.FockSpace	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.fermionDualMapExt	def	PhysProof.Physics.QFT.FreeField.FockSpace	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+PhysProof.multivariate_continuous_to_shallow_relu_uat_axiom	thm	PhysProof.Foundations.ComputableAnalysis.NeuralApproximation	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	propext,Classical.choice,Quot.sound	
+graph-BFS validation: 75 roots (every PhysProof loss + 60 guarded), 0 disagree with SCC
+bash META/s920-wall-reverify/probe.sh   302.62s user 1.12s system 99% cpu 5:04.30 total
+rc=0

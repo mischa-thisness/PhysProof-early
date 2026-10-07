@@ -1,0 +1,108 @@
+PhysProof.S920.HLExistsPure.wallExists_live
+  uncached: [Classical.choice, Quot.sound, propext, sorryAx]
+  cached:   [Classical.choice, Quot.sound, propext, sorryAx]
+  agree: true
+PhysProof.S920.HLExistsPure.library_sorry_pair_proves_False
+  uncached: [Classical.choice, PhysProof.LieAlgValued1FormIsSmooth.placeholder, Quot.sound, propext, sorryAx]
+  cached:   [Classical.choice, PhysProof.LieAlgValued1FormIsSmooth.placeholder, Quot.sound, propext, sorryAx]
+  agree: true
+PhysProof.horizontalLift_exists_unconditional
+  uncached: [Classical.choice, Quot.sound, propext, sorryAx]
+  cached:   [Classical.choice, Quot.sound, propext, sorryAx]
+  agree: true
+PhysProof.S920.HLExists.body_iff
+  uncached: [Classical.choice, Quot.sound, propext]
+  cached:   [Classical.choice, Quot.sound, propext]
+  agree: true
+PhysProof.S920.HLExists.wall_of_zeroReading
+  uncached: [Classical.choice, Quot.sound, propext]
+  cached:   [Classical.choice, Quot.sound, propext]
+  agree: true
+PhysProof.S920.HLExists.zeroReading_of_wall
+  uncached: [Classical.choice, PhysProof.LieAlgValued1FormIsSmooth.placeholder, Quot.sound, propext]
+  cached:   [Classical.choice, PhysProof.LieAlgValued1FormIsSmooth.placeholder, Quot.sound, propext]
+  agree: true
+PhysProof.S920.HLExists.wall_iff_zeroReading
+  uncached: [Classical.choice, PhysProof.LieAlgValued1FormIsSmooth.placeholder, Quot.sound, propext]
+  cached:   [Classical.choice, PhysProof.LieAlgValued1FormIsSmooth.placeholder, Quot.sound, propext]
+  agree: true
+PhysProof.S920.HLExists.zeroReading_iff_choose_eq_zero
+  uncached: [Classical.choice, Quot.sound, propext]
+  cached:   [Classical.choice, Quot.sound, propext]
+  agree: true
+PhysProof.S920.HLExists.Vind_spec
+  uncached: [Classical.choice, Quot.sound, propext]
+  cached:   [Classical.choice, Quot.sound, propext]
+  agree: true
+PhysProof.S920.HLExists.bodyV_zero
+  uncached: [Classical.choice, Quot.sound, propext]
+  cached:   [Classical.choice, Quot.sound, propext]
+  agree: true
+PhysProof.S920.HLExists.bodyV_ind_fails
+  uncached: [Classical.choice, Quot.sound, propext]
+  cached:   [Classical.choice, Quot.sound, propext]
+  agree: true
+PhysProof.S920.HLExists.wallUnique_of_constReading
+  uncached: [Classical.choice, Quot.sound, propext]
+  cached:   [Classical.choice, Quot.sound, propext]
+  agree: true
+PhysProof.S920.HLExists.walls_jointly_refuted
+  uncached: [Classical.choice, PhysProof.LieAlgValued1FormIsSmooth.placeholder, Quot.sound, propext]
+  cached:   [Classical.choice, PhysProof.LieAlgValued1FormIsSmooth.placeholder, Quot.sound, propext]
+  agree: true
+PhysProof.S920.HLExistsPure.zeroReading_of_wall_of_form
+  uncached: [Classical.choice, Quot.sound, propext]
+  cached:   [Classical.choice, Quot.sound, propext]
+  agree: true
+PhysProof.S920.HLExistsPure.walls_jointly_refuted_of_forms
+  uncached: [Classical.choice, Quot.sound, propext]
+  cached:   [Classical.choice, Quot.sound, propext]
+  agree: true
+PhysProof.S920.HLExistsPure.forms_exist
+  uncached: [Classical.choice, PhysProof.LieAlgValued1FormIsSmooth.placeholder, Quot.sound, propext]
+  cached:   [Classical.choice, PhysProof.LieAlgValued1FormIsSmooth.placeholder, Quot.sound, propext]
+  agree: true
+PhysProof.S920.Skeptic2.zeroReading_ulift_of_wall
+  uncached: [Classical.choice, PhysProof.LieAlgValued1FormIsSmooth.placeholder, Quot.sound, propext]
+  cached:   [Classical.choice, PhysProof.LieAlgValued1FormIsSmooth.placeholder, Quot.sound, propext]
+  agree: true
+PhysProof.S920.Skeptic2.wall_false_of_choose_eq_Vind
+  uncached: [Classical.choice, PhysProof.LieAlgValued1FormIsSmooth.placeholder, Quot.sound, propext]
+  cached:   [Classical.choice, PhysProof.LieAlgValued1FormIsSmooth.placeholder, Quot.sound, propext]
+  agree: true
+PhysProof.S920.Skeptic2.Vind_is_spec_witness_ne_zero
+  uncached: [Classical.choice, Quot.sound, propext]
+  cached:   [Classical.choice, Quot.sound, propext]
+  agree: true
+PhysProof.horizontalLift_deriv_existence
+  uncached: [Classical.choice, Quot.sound, propext]
+  cached:   [Classical.choice, Quot.sound, propext]
+  agree: true
+PhysProof.horizontalLift_deriv_uniqueness
+  uncached: [Classical.choice, Quot.sound, propext]
+  cached:   [Classical.choice, Quot.sound, propext]
+  agree: true
+constants whose name contains 'exists_smooth': [exists_smooth_section_forall_mem_convex_of_local,
+ AlgebraicGeometry.exists_smooth_of_formallySmooth_stalk,
+ exists_smooth_one_nhds_of_subset_interior,
+ exists_smooth_tsupport_subset,
+ _private.Mathlib.AlgebraicGeometry.Morphisms.Smooth.0.AlgebraicGeometry.exists_smooth_of_formallySmooth_stalk._simp_1_1,
+ Metric.exists_smooth_forall_closedBall_subset,
+ exists_smooth_forall_mem_convex_of_local_const,
+ exists_smooth_zero_one_nhds_of_isClosed,
+ IsOpen.exists_smooth_support_eq,
+ exists_smooth_zero_one_of_isClosed,
+ Emetric.exists_smooth_forall_closedBall_subset,
+ exists_smooth_forall_mem_convex_of_local]
+'PhysProof.S920.Skeptic2.zeroReading_ulift_of_wall' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'PhysProof.S920.Skeptic2.not_zeroReading_of_choose_eq_Vind' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S920.Skeptic2.ujump_nonconst' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.S920.Skeptic2.wall_false_of_choose_eq_Vind' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ LieAlgValued1FormIsSmooth.placeholder]
+'PhysProof.S920.Skeptic2.Vind_is_spec_witness_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

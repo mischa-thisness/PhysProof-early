@@ -1,0 +1,43 @@
+V1 done; see META/s920-cache-defect-reach/verify/out/control/v1-report.txt
+V2 done; see META/s920-cache-defect-reach/verify/out/control/v2-report.txt
+META/s920-cache-defect-reach/verify/probes/VControl.lean:554:58: warning: `List.asString` has been deprecated: Use `String.ofList` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.asString` to `String.ofList x`).
+META/s920-cache-defect-reach/verify/probes/VControl.lean:588:70: warning: `List.asString` has been deprecated: Use `String.ofList` instead
+
+Note: The updated constant is in a different namespace. Dot notation may need to be changed (e.g., from `x.asString` to `String.ofList x`).
+VC: 3093 constants with a by-construction expected axiom; independent instrument misses it on 0; cached LOSSES per family (lost/total): [SorryP(type/thm) 0/1,
+ VAx(type/thm) 0/1,
+ VI(type/thm) 0/20,
+ VI.* 39/460,
+ VK(type/thm) 1/20,
+ VK.* 0/120,
+ VN(type/thm) 1/20,
+ VN.* 1/300,
+ VQ(type/thm) 19/30,
+ VQ.* 38/480,
+ VS(type/thm) 0/60,
+ VS.* 0/960,
+ cI(type/thm) 0/20,
+ cK(type/thm) 1/20,
+ cN(type/thm) 1/20,
+ cQ(type/thm) 19/30,
+ cS(type/thm) 0/60,
+ dI(type/thm) 0/20,
+ dK(type/thm) 1/20,
+ dN(type/thm) 1/20,
+ dQ(type/thm) 19/30,
+ dS(type/thm) 0/60,
+ instVK(type/thm) 0/20,
+ trigQ(type/thm) 0/300,
+ vAx(type/thm) 0/1]
+VC guards fooled (a guard PASSED that must FAIL by construction), per level:family: [imported(C):cI 0/20,
+ imported(C):cK 1/20,
+ imported(C):cN 1/20,
+ imported(C):cQ 19/30,
+ imported(C):cS 0/60,
+ local:dI 0/20,
+ local:dK 1/20,
+ local:dN 1/20,
+ local:dQ 19/30,
+ local:dS 0/60]

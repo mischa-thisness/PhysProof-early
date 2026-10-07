@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Claude Opus 5.5",
+  "session_id": "920",
+  "investigation_id": "s920-cache-defect-reach",
+  "subject": {
+    "kind": "decision",
+    "id": "s919-lean-axiom-cache-defect"
+  },
+  "status": "open",
+  "summary": "Evidence for the owner's choice, not an answer to it. An uncached, cycle-correct axiom-closure walk (iterative Tarjan SCC over the kernel environment's dependency graph, never reading exportedAxiomsExt; cross-checked by two memo-free BFS walks) was run over the whole `import PhysProof` environment of the HEAD 50f5f1589 build: 780,782 constants and all 6,711 closure-based guard lines. In the current build no project axiom and no sorryAx is missing from any cached closure, and no guard verdict flips; 1,322 constants under-report, each losing only kernel-three axioms (15 in PhysProof; the defect also appears inside Lean core's own oleans). A planted control compiled to a real olean reproduces the defect, and the REAL assert_pure_kernel / assert_not_axiom PASS on 28 of 122 downstream theorems that carry the planted axiom, so the hazard is real. An independent verifier with its own instrument SUPPORTED this and refined the exposure: 36 constants (16 theorems, all through OrthogonalizingEvolution and the LCQFT LocCovQFT/LocCovQFTTheory structures) can lose a project axiom if a rebuild re-rolls the export order; their 11 current guard lines are assert_no_sorry or assert_uses_axiom_matching, which cannot be fooled silently, but a future negative guard on them, or the collectAxioms-based reporters (Util/AxiomCarriers.lean, AxiomCooccurrence.lean), could be. The census takes about 3.5 minutes, is valid only for the oleans it ran against, and would have to re-run after every rebuild to keep this guarantee; that observation bears on option (b).",
+  "evidence": [
+    {
+      "label": "Measurement notes",
+      "path": "META/s920-cache-defect-reach/NOTES.md"
+    },
+    {
+      "label": "Independent verification",
+      "path": "META/s920-cache-defect-reach/VERIFY.md"
+    }
+  ],
+  "id": "16bf6592-c277-4f5b-a34b-d3b8f2c9e5da",
+  "recorded_at": "2026-10-07T01:58:30.413063Z"
+}

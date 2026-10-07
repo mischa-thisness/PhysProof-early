@@ -1,0 +1,24 @@
+s1_dropin.{u_1} : ∀ (A : LocCovQFTTheory.{u_1}) (M_Mink : GlobHypSpacetime.{u_1}),
+  Nonempty.{max (u_1 + 1) ((max 1 u_1) + 1)}
+    ((subalg : Set.{u_1} (GlobHypSpacetime.carrier.{u_1} M_Mink) → Type) ×
+      Prod.{u_1, u_1}
+        ((O₁ O₂ : Set.{u_1} (GlobHypSpacetime.carrier.{u_1} M_Mink)) → Subset.{u_1} O₁ O₂ → subalg O₁ → subalg O₂)
+        ((O : Set.{u_1} (GlobHypSpacetime.carrier.{u_1} M_Mink)) →
+          subalg O → LocCovQFT.algebra.{u_1} (LocCovQFTTheory.toLocCovQFT.{u_1} A) M_Mink))
+'s1_dropin' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ PreservesOrientationM.placeholder]
+'s1_comment_witness' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ PreservesOrientationM.placeholder]
+'PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_unconditional' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ CausallyConvexM.placeholder,
+ PreservesOrientationM.placeholder]
+exit=0

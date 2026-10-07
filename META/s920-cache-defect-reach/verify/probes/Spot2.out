@@ -1,0 +1,19 @@
+'TopologicalAddGroup.IsSES.isClosedEmbedding' depends on axioms: [propext]
+'Topology.IsClosedEmbedding' does not depend on any axioms
+'Topology.IsClosedEmbedding.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CategoryTheory.ShortComplex.RightHomologyData.H' does not depend on any axioms
+'CategoryTheory.ShortComplex.RightHomologyData' does not depend on any axioms
+'CategoryTheory.ShortComplex.RightHomologyData.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Aesop.GlobalRuleSet.modifyBaseM' depends on axioms: [propext, Quot.sound]
+'Aesop.GlobalRuleSet' depends on axioms: [propext, Quot.sound]
+'Aesop.GlobalRuleSet.mk' depends on axioms: [propext, Quot.sound]
+'Lean.Meta.Simp.Simprocs' does not depend on any axioms
+'Lean.Meta.Simp.Simprocs.mk' depends on axioms: [propext, Classical.choice, Quot.sound]
+edge TopologicalAddGroup.IsSES.isClosedEmbedding -> Topology.IsClosedEmbedding: in type true, in value false, ctor-of false
+edge Topology.IsClosedEmbedding -> Topology.IsClosedEmbedding.mk: in type false, in value false, ctor-of true
+edge CategoryTheory.ShortComplex.RightHomologyData.H -> CategoryTheory.ShortComplex.RightHomologyData: in type true, in value true, ctor-of false
+edge CategoryTheory.ShortComplex.RightHomologyData -> CategoryTheory.ShortComplex.RightHomologyData.mk: in type false, in value false, ctor-of true
+edge Aesop.GlobalRuleSet.modifyBaseM -> Aesop.GlobalRuleSet: in type true, in value true, ctor-of false
+edge Aesop.GlobalRuleSet -> Aesop.GlobalRuleSet.mk: in type false, in value false, ctor-of true
+edge Aesop.GlobalRuleSet.mk -> Lean.Meta.Simp.Simprocs: in type true, in value false, ctor-of false
+edge Lean.Meta.Simp.Simprocs -> Lean.Meta.Simp.Simprocs.mk: in type false, in value false, ctor-of true

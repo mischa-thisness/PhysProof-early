@@ -1,0 +1,10 @@
+[170 ms] roots (all constants): 199478
+[12471 ms] tarjan: nodes 199478; SCCs 194445; SCCs of size >= 2: 2978 (holding 8011 constants); max SCC 82; axioms reached 17
+[17860 ms] census: 199478 constants; uncached ⊋ cached on 635; cached ⊄ uncached on 0; missing a project axiom (beyond kernel3+sorryAx): 91; missing sorryAx: 0; PhysProof constants with any loss: 0
+[17860 ms] per prefix [constants, kernel3-only loss, sorry loss, project loss, cached⊄uncached, loss-in-nontrivial-SCC]: [(Std, #[48278, 117, 0, 0, 0, 79]), (Lean, #[85082, 410, 0, 0, 0, 155]), (Init, #[63883, 17, 0, 0, 0, 13]), (CacheDefectScratch, #[2166, 0, 0, 91, 0, 47]), (META, #[69, 0, 0, 0, 0, 0])]
+[18015 ms] site-view cross-check (graph vs name-level BFS): 0 guards compared, 0 disagree #[]
+[18015 ms] guards: 6711 closure-based guard lines; unresolved 6711; distinct guarded constants 0; verdict flips (cached PASS, uncached FAIL) 0; site-view flips 0; site view ≠ final-env cached on 0
+[18015 ms] guarded constants whose cached closure misses ANY axiom (kernel3 included): 0
+[18071 ms] retired done
+[18086 ms] graph-BFS validation: 0 roots (every PhysProof loss + 60 guarded), 0 disagree with SCC
+[18086 ms] done

@@ -1,0 +1,16 @@
+@horizontalLift_exists_unconditional.{1, 2,
+    3} : ∀ {G : Type 1} [inst : Group.{1} G] [inst_1 : TopologicalSpace.{1} G] [inst_2 : IsTopologicalGroup.{1} G]
+  {P : Type 2} {M : Type 3} [inst_3 : TopologicalSpace.{2} P] [inst_4 : MulAction.{1, 2} G P]
+  [inst_5 : TopologicalSpace.{3} M] {PB : PrincipalBundle.{1, 2, 3} G P M} (ω : ConnectionForm.{1, 2, 3} G P M PB)
+  (γ : ↑(Set.Icc.{0} 0 1) → M) (p₀ : P),
+  Eq.{4} (PrincipalBundle.proj.{1, 2, 3} PB p₀) (γ (Subtype.mk.{1} 0 ⋯)) →
+    ∃ hp, Eq.{3} (HorizontalPath.lift.{1, 2, 3} hp (Subtype.mk.{1} 0 ⋯)) p₀
+@horizontalLift_unique.{1, 2,
+    3} : ∀ {G : Type 1} [inst : Group.{1} G] [inst_1 : TopologicalSpace.{1} G] [inst_2 : IsTopologicalGroup.{1} G]
+  {P : Type 2} {M : Type 3} [inst_3 : TopologicalSpace.{2} P] [inst_4 : MulAction.{1, 2} G P]
+  [inst_5 : TopologicalSpace.{3} M] {PB : PrincipalBundle.{1, 2, 3} G P M} (ω : ConnectionForm.{1, 2, 3} G P M PB)
+  (γ : ↑(Set.Icc.{0} 0 1) → M) (hp₁ hp₂ : HorizontalPath.{1, 2, 3} ω γ),
+  Eq.{3} (HorizontalPath.lift.{1, 2, 3} hp₁ (Subtype.mk.{1} 0 ⋯))
+      (HorizontalPath.lift.{1, 2, 3} hp₂ (Subtype.mk.{1} 0 ⋯)) →
+    ∀ (t : ↑(Set.Icc.{0} 0 1)), Eq.{3} (HorizontalPath.lift.{1, 2, 3} hp₁ t) (HorizontalPath.lift.{1, 2, 3} hp₂ t)
+exit=0

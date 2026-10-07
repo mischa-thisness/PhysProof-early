@@ -1,11 +1,11 @@
 {
-  "generated": "2026-10-06T18:18:12.108690",
+  "generated": "2026-10-06T18:31:27.174257",
   "stats": {
     "total": 8,
     "open": 7,
     "orphaned": 1,
     "total_sorry_tokens": 8,
-    "done": 650,
+    "done": 664,
     "done_historical": 821,
     "provenance_census": {
       "present": 667,
@@ -93,9 +93,7 @@
         "open_tokens": 2,
         "done_tokens": 4
       }
-    },
-    "done_scanner_raw": 664,
-    "done_source": "classify-proof-kind.py (s837, prop-2026-08-12-011)"
+    }
   },
   "sorrys": [
     {
@@ -15881,10 +15879,12 @@
       "blocks": [
         "digital_physics"
       ],
-      "attempts": 25,
-      "last_attempt": "2026-09-17T18:00:53.847898",
-      "last_attempt_notes": "[fail] verification:R4-rederive-by-execution: R4 re-derivation (s904): RECORD CORRECTED in two places. HOLDS: the conclusion is degenerate-closable with all three link binders present, by two kernel-checked routes (constant-output '++.' with inp := [] while typeCheck is the constant .outOfFuel stub at VExpr.lean:351; echo ',.' via the \u2203inp slack, independent of the stub); closing that way is fraud. WRONG: 'transitively POISONED by sorry'd def verdictByte' \u2014 verdictByte and typeCheck are total, sorry-free, zero-axiom defs; the target's sorryAx is its OWN body; closure [propext, sorryAx, IsDefEq] where IsDefEq is the Lean4Lean-adapter axiom (Soundness.lean:180) entering through HasType in h_sound's type. WRONG/SUPERSEDED: 'blocked on finite-VEnv' \u2014 no such layer exists, and s803's no_injective_venv_byte_encoder proves no injective VEnv -> List UInt8 encoder exists at the current type. Referents live: godelEncode : VExpr -> \u2115 (encodes VExpr only), brainfuck_simulates_register_machine_from_zero (TuringComplete.lean:4430, Classical.choice, 256-instruction + rmTraceSmall side conditions); MISSING: a STRONG typeCheck_rm_simulable (decodeResult finalState = typeCheck env decl fuel) \u2014 only the weak single-halt form exists. Real degeneracy source: the constant typeCheck stub. Not an attempt.",
-      "tags": [],
+      "attempts": 26,
+      "last_attempt": "2026-10-06T19:12:07.842738",
+      "last_attempt_notes": "[fail] verification:s920-statement-reverify (kernel probes + 2 skeptics): STATEMENT: PROVABLE_AS_STATED_DEGENERATE. typeCheck is the constant .outOfFuel stub, so a constant-output BF program satisfies the conclusion (already in-tree as self_verification_chain_conclusion_degenerate, a refused escape). The 25 recorded attempts were against a statement provable as typed. Genuine restatement needs a real checker and a countable environment type with an injective encoder (RQ-3). Evidence: META/s920-wall-reverify/self_verification_chain/.",
+      "tags": [
+        "likely-bug"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -16069,9 +16069,17 @@
           "result": "fail",
           "reason": "R4 re-derivation (s904): RECORD CORRECTED in two places. HOLDS: the conclusion is degenerate-closable with all three link binders present, by two kernel-checked routes (constant-output '++.' with inp := [] while typeCheck is the constant .outOfFuel stub at VExpr.lean:351; echo ',.' via the \u2203inp slack, independent of the stub); closing that way is fraud. WRONG: 'transitively POISONED by sorry'd def verdictByte' \u2014 verdictByte and typeCheck are total, sorry-free, zero-axiom defs; the target's sorryAx is its OWN body; closure [propext, sorryAx, IsDefEq] where IsDefEq is the Lean4Lean-adapter axiom (Soundness.lean:180) entering through HasType in h_sound's type. WRONG/SUPERSEDED: 'blocked on finite-VEnv' \u2014 no such layer exists, and s803's no_injective_venv_byte_encoder proves no injective VEnv -> List UInt8 encoder exists at the current type. Referents live: godelEncode : VExpr -> \u2115 (encodes VExpr only), brainfuck_simulates_register_machine_from_zero (TuringComplete.lean:4430, Classical.choice, 256-instruction + rmTraceSmall side conditions); MISSING: a STRONG typeCheck_rm_simulable (decodeResult finalState = typeCheck env decl fuel) \u2014 only the weak single-halt form exists. Real degeneracy source: the constant typeCheck stub. Not an attempt.",
           "timestamp": "2026-09-17T18:00:53.847898"
+        },
+        {
+          "session": 920,
+          "strategy": "verification:s920-statement-reverify (kernel probes + 2 skeptics)",
+          "result": "fail",
+          "reason": "STATEMENT: PROVABLE_AS_STATED_DEGENERATE. typeCheck is the constant .outOfFuel stub, so a constant-output BF program satisfies the conclusion (already in-tree as self_verification_chain_conclusion_degenerate, a refused escape). The 25 recorded attempts were against a statement provable as typed. Genuine restatement needs a real checker and a countable environment type with an injective encoder (RQ-3). Evidence: META/s920-wall-reverify/self_verification_chain/.",
+          "timestamp": "2026-10-06T19:12:07.842738"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 920
     },
     {
       "file": "PhysProof/Foundations/Metatheory/TaoICM.lean",
@@ -19941,10 +19949,12 @@
         "digital_physics",
         "gauge_transform"
       ],
-      "attempts": 59,
-      "last_attempt": "2026-08-31T20:33:06.440296",
-      "last_attempt_notes": "[fail] brute:full-ladder-verdict: GENUINE ladder step 5 (the brute sweep), run for the first time on this target -- its 33-attempt history had no brute: entry, and docs/EFFORT-PROTOCOL.md prescribes the sweep before any bail. VERDICT: 25 tactics, none closed the goal. The apparent win on hint was a FALSE POSITIVE in brute-prove.py, found and fixed this session: hint admits the goal with sorryAx when no candidate closes it, and the engine's cleanliness guard spelled the admission warning with STRAIGHT quotes while Lean 4.30 emits BACKTICKS, so an admitted goal read as a clean build. Confirmed by hand -- patching the sorry to hint builds successfully AND warns 'Connection.lean:1586:8: declaration uses sorry'. Guard fixed, --self-test added whose first case is that exact output, mutation control (restoring the old guard) reproduces the false positive. This was the only brute success in the project's history, so nothing else is contaminated. The target's named referent is unchanged: charter Layer 7. What the sweep DOES tell us, and it is worth keeping: no off-the-shelf tactic touches this, which is consistent with the s846 grade verdict and the s896 underdeterminacy theorem for the sibling -- the obstruction is the type gap (bare TopologicalSpace total space, Classical.choose velocity), not a missing tactic.",
-      "tags": [],
+      "attempts": 60,
+      "last_attempt": "2026-10-06T19:11:50.470132",
+      "last_attempt_notes": "[fail] verification:s920-statement-reverify (kernel probes + 2 skeptics): STATEMENT: CHOICE_DEPENDENT as typed. TRUE at the zero velocity assignment (exists_true_at_zero: lifts need no continuity, any pointwise fibre choice works) and FALSE at Vstar (counterexample on the identity bundle over Z/2, exists_false_at_Vstar); jointly unsatisfiable with horizontalLift_unique (live_pair_unsat). Needs joint restatement (s920-horizontal-lift-restatement). Evidence: PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean, META/s920-wall-reverify/horizontalLift_exists_unconditional/.",
+      "tags": [
+        "likely-bug"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -20369,9 +20379,17 @@
           "result": "fail",
           "reason": "GENUINE ladder step 5 (the brute sweep), run for the first time on this target -- its 33-attempt history had no brute: entry, and docs/EFFORT-PROTOCOL.md prescribes the sweep before any bail. VERDICT: 25 tactics, none closed the goal. The apparent win on hint was a FALSE POSITIVE in brute-prove.py, found and fixed this session: hint admits the goal with sorryAx when no candidate closes it, and the engine's cleanliness guard spelled the admission warning with STRAIGHT quotes while Lean 4.30 emits BACKTICKS, so an admitted goal read as a clean build. Confirmed by hand -- patching the sorry to hint builds successfully AND warns 'Connection.lean:1586:8: declaration uses sorry'. Guard fixed, --self-test added whose first case is that exact output, mutation control (restoring the old guard) reproduces the false positive. This was the only brute success in the project's history, so nothing else is contaminated. The target's named referent is unchanged: charter Layer 7. What the sweep DOES tell us, and it is worth keeping: no off-the-shelf tactic touches this, which is consistent with the s846 grade verdict and the s896 underdeterminacy theorem for the sibling -- the obstruction is the type gap (bare TopologicalSpace total space, Classical.choose velocity), not a missing tactic.",
           "timestamp": "2026-08-31T20:33:06.440296"
+        },
+        {
+          "session": 920,
+          "strategy": "verification:s920-statement-reverify (kernel probes + 2 skeptics)",
+          "result": "fail",
+          "reason": "STATEMENT: CHOICE_DEPENDENT as typed. TRUE at the zero velocity assignment (exists_true_at_zero: lifts need no continuity, any pointwise fibre choice works) and FALSE at Vstar (counterexample on the identity bundle over Z/2, exists_false_at_Vstar); jointly unsatisfiable with horizontalLift_unique (live_pair_unsat). Needs joint restatement (s920-horizontal-lift-restatement). Evidence: PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean, META/s920-wall-reverify/horizontalLift_exists_unconditional/.",
+          "timestamp": "2026-10-06T19:11:50.470132"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 920
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
@@ -20394,10 +20412,12 @@
         "digital_physics",
         "gauge_transform"
       ],
-      "attempts": 10,
-      "last_attempt": "2026-08-31T19:49:20.794176",
-      "last_attempt_notes": "[fail] POSTMORTEM: ARCHITECTURE-BLOCKED: charter Layer 7 (replace pathVelocity with mfderivWithin under SmoothManifoldWithCorners, then manifold Picard-Lindelof uniqueness). TRIED: s846 grade pre-flight (verdict: not provable AND not refutable at the topological grade); s850 mathlib-lookup + decomposition, which LANDED horizontalLift_Icc_unique_of_linear (Gronwall, general-linear Banach grade, pure kernel); s851 decomposition, which LANDED the first non-abelian bundle-grade lift (UnitaryBundleLift.lean, U(n) all n); s896 decomposition, which LANDED lift_uniqueness_underdetermined. WHAT ERRORS: none -- there is no failing tactic to cite, and that is the finding. is_horizontal unfolds to omega.form.apply (lift t) (pathVelocity lift t) = 0; pathVelocity_coords is Exists.choose of a property whose ENTIRE content is 'constant paths have zero velocity', and the tree's proof term is the ZERO assignment, under which every path is horizontal. s896's theorem exhibits two lifts of one base path that agree at t=0, differ at t=1, and are both horizontal under that assignment. WHAT WOULD UNBLOCK: replacing pathVelocity by a real derivative (mfderivWithin) -- the general-linear grade of the SAME mathematics is already proved in-house (horizontalLift_Icc_unique_of_linear, s850), so what separates it from this marker is the TYPE GAP (bare TopologicalSpace total space, Classical.choose velocity), not ODE mathematics. NEXT SESSION SHOULD TRY FIRST: nothing on this marker. It is the s840-accepted hole; the door opens when charter Layer 7 lands. NOTE ON CLASSIFICATION: this target and its sibling horizontalLift_exists_unconditional are the only two the classifier still calls 'attackable', which is why the ranked objective has named one of them for eleven consecutive sessions and been declined each time. lift_uniqueness_underdetermined is corroborating evidence of a kind _sorry_classify has no vocabulary for -- neither 'false-statement' nor 'counterexample' (the statement is TRUE classical mathematics, K&N I Prop II.3.2) but UNDERDETERMINED by the exposed interface. Filed as a proposal rather than reclassified unilaterally, since routing both out flips the regime.",
-      "tags": [],
+      "attempts": 11,
+      "last_attempt": "2026-10-06T19:11:50.319804",
+      "last_attempt_notes": "[fail] verification:s920-statement-reverify (kernel probes + 2 skeptics): STATEMENT: CHOICE_DEPENDENT as typed. live statement <-> ZUniq pathVelocity_coords (HorizontalLiftChoice.live_iff_zuniq); FALSE at the zero velocity assignment (counterexample on a Z/2 bundle, schema_false_at_zero) and TRUE at Vstar (schema_true_at_Vstar), both legitimate values of the Classical.choose; jointly unsatisfiable with horizontalLift_exists_unconditional for every such value (live_pair_unsat). Not open ODE mathematics; needs joint restatement over a real derivative (decision s920-horizontal-lift-restatement). Evidence: PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean, META/s920-wall-reverify/horizontalLift_unique/.",
+      "tags": [
+        "likely-bug"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -20479,9 +20499,17 @@
           "result": "fail",
           "reason": "ARCHITECTURE-BLOCKED: charter Layer 7 (replace pathVelocity with mfderivWithin under SmoothManifoldWithCorners, then manifold Picard-Lindelof uniqueness). TRIED: s846 grade pre-flight (verdict: not provable AND not refutable at the topological grade); s850 mathlib-lookup + decomposition, which LANDED horizontalLift_Icc_unique_of_linear (Gronwall, general-linear Banach grade, pure kernel); s851 decomposition, which LANDED the first non-abelian bundle-grade lift (UnitaryBundleLift.lean, U(n) all n); s896 decomposition, which LANDED lift_uniqueness_underdetermined. WHAT ERRORS: none -- there is no failing tactic to cite, and that is the finding. is_horizontal unfolds to omega.form.apply (lift t) (pathVelocity lift t) = 0; pathVelocity_coords is Exists.choose of a property whose ENTIRE content is 'constant paths have zero velocity', and the tree's proof term is the ZERO assignment, under which every path is horizontal. s896's theorem exhibits two lifts of one base path that agree at t=0, differ at t=1, and are both horizontal under that assignment. WHAT WOULD UNBLOCK: replacing pathVelocity by a real derivative (mfderivWithin) -- the general-linear grade of the SAME mathematics is already proved in-house (horizontalLift_Icc_unique_of_linear, s850), so what separates it from this marker is the TYPE GAP (bare TopologicalSpace total space, Classical.choose velocity), not ODE mathematics. NEXT SESSION SHOULD TRY FIRST: nothing on this marker. It is the s840-accepted hole; the door opens when charter Layer 7 lands. NOTE ON CLASSIFICATION: this target and its sibling horizontalLift_exists_unconditional are the only two the classifier still calls 'attackable', which is why the ranked objective has named one of them for eleven consecutive sessions and been declined each time. lift_uniqueness_underdetermined is corroborating evidence of a kind _sorry_classify has no vocabulary for -- neither 'false-statement' nor 'counterexample' (the statement is TRUE classical mathematics, K&N I Prop II.3.2) but UNDERDETERMINED by the exposed interface. Filed as a proposal rather than reclassified unilaterally, since routing both out flips the regime.",
           "timestamp": "2026-08-31T19:49:20.794176"
+        },
+        {
+          "session": 920,
+          "strategy": "verification:s920-statement-reverify (kernel probes + 2 skeptics)",
+          "result": "fail",
+          "reason": "STATEMENT: CHOICE_DEPENDENT as typed. live statement <-> ZUniq pathVelocity_coords (HorizontalLiftChoice.live_iff_zuniq); FALSE at the zero velocity assignment (counterexample on a Z/2 bundle, schema_false_at_zero) and TRUE at Vstar (schema_true_at_Vstar), both legitimate values of the Classical.choose; jointly unsatisfiable with horizontalLift_exists_unconditional for every such value (live_pair_unsat). Not open ODE mathematics; needs joint restatement over a real derivative (decision s920-horizontal-lift-restatement). Evidence: PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean, META/s920-wall-reverify/horizontalLift_unique/.",
+          "timestamp": "2026-10-06T19:11:50.319804"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 920
     },
     {
       "attempt_history": [
@@ -26159,10 +26187,12 @@
         "jacobson_derivation",
         "pregeometry_target"
       ],
-      "attempts": 34,
-      "last_attempt": "2026-09-17T18:00:53.753927",
-      "last_attempt_notes": "[fail] verification:R4-rederive-by-execution: R4 re-derivation (s904): RECORD CORRECTED. HOLDS: the Nonempty-Sigma conclusion closes live by subalg := fun _ => Empty (and the in-file PEmpty form); its only Prop content is O\u2081 \u2286 O\u2082 \u2014 no isotony-as-law, locality or covariance. STALE: the referent clause 'lcqft_to_hkTheory_recovery bridge + Lorentzian-metric layer on GlobHypSpacetime (currently opaque/axiom)'. Live facts: (1) the causal prerequisite is CLOSED since s799 \u2014 CausalOrderOn minkowskiGlobHyp synthesizes, and the sorry-free companion haagKastler_is_lcqft_on_minkowski_causal (no sorryAx) already proves isotony-as-law, separation-grade locality and covariance over the canonical net; (2) the real obstruction is that A.algebra carries no Mul (HMul synth fails), so the Haag-Kastler commuting-subalgebras conclusion is UNSTATEABLE, and einsteinCausality is still a synTaut placeholder; (3) lcqft_to_hkTheory_recovery is still an unknown identifier in every namespace; (4) binder residue: an ARBITRARY M_Mink : GlobHypSpacetime has no CausalOrderOn instance, so the honest restatement must be typed over minkowskiGlobHyp as the companion is. Closure: [propext, sorryAx, Classical.choice, Quot.sound, CausallyConvexM.placeholder, PreservesOrientationM.placeholder]. Not an attempt.",
-      "tags": [],
+      "attempts": 35,
+      "last_attempt": "2026-10-06T19:12:07.657927",
+      "last_attempt_notes": "[fail] verification:s920-statement-reverify (kernel probes + 2 skeptics): STATEMENT: PROVABLE_AS_STATED_DEGENERATE. The Sigma-statement is equivalent to True for every A and M_Mink (empty witness; the shape holds for arbitrary types with no axioms), so it says nothing about Einstein causality or Minkowski space; subalg is pinned to Type 0 while LocCovQFT.algebra lives in Type u. Do not land the degenerate close. Referent: a multiplicative-algebra layer on LocCovQFT with causality keyed on causal (not range) disjointness; probe P3 shows HK locality is then a 3-line corollary with a mutant control. Evidence: META/s920-wall-reverify/haagKastler_is_lcqft_on_minkowski_unconditional/.",
+      "tags": [
+        "likely-bug"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -26410,9 +26440,17 @@
           "result": "fail",
           "reason": "R4 re-derivation (s904): RECORD CORRECTED. HOLDS: the Nonempty-Sigma conclusion closes live by subalg := fun _ => Empty (and the in-file PEmpty form); its only Prop content is O\u2081 \u2286 O\u2082 \u2014 no isotony-as-law, locality or covariance. STALE: the referent clause 'lcqft_to_hkTheory_recovery bridge + Lorentzian-metric layer on GlobHypSpacetime (currently opaque/axiom)'. Live facts: (1) the causal prerequisite is CLOSED since s799 \u2014 CausalOrderOn minkowskiGlobHyp synthesizes, and the sorry-free companion haagKastler_is_lcqft_on_minkowski_causal (no sorryAx) already proves isotony-as-law, separation-grade locality and covariance over the canonical net; (2) the real obstruction is that A.algebra carries no Mul (HMul synth fails), so the Haag-Kastler commuting-subalgebras conclusion is UNSTATEABLE, and einsteinCausality is still a synTaut placeholder; (3) lcqft_to_hkTheory_recovery is still an unknown identifier in every namespace; (4) binder residue: an ARBITRARY M_Mink : GlobHypSpacetime has no CausalOrderOn instance, so the honest restatement must be typed over minkowskiGlobHyp as the companion is. Closure: [propext, sorryAx, Classical.choice, Quot.sound, CausallyConvexM.placeholder, PreservesOrientationM.placeholder]. Not an attempt.",
           "timestamp": "2026-09-17T18:00:53.753927"
+        },
+        {
+          "session": 920,
+          "strategy": "verification:s920-statement-reverify (kernel probes + 2 skeptics)",
+          "result": "fail",
+          "reason": "STATEMENT: PROVABLE_AS_STATED_DEGENERATE. The Sigma-statement is equivalent to True for every A and M_Mink (empty witness; the shape holds for arbitrary types with no axioms), so it says nothing about Einstein causality or Minkowski space; subalg is pinned to Type 0 while LocCovQFT.algebra lives in Type u. Do not land the degenerate close. Referent: a multiplicative-algebra layer on LocCovQFT with causality keyed on causal (not range) disjointness; probe P3 shows HK locality is then a 3-line corollary with a mutant control. Evidence: META/s920-wall-reverify/haagKastler_is_lcqft_on_minkowski_unconditional/.",
+          "timestamp": "2026-10-06T19:12:07.657927"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 920
     },
     {
       "attempts": 0,
@@ -27607,10 +27645,12 @@
         "continuum",
         "digital_physics"
       ],
-      "attempts": 26,
-      "last_attempt": "2026-09-17T18:00:53.659220",
-      "last_attempt_notes": "[fail] verification:R4-rederive-by-execution: R4 re-derivation (s904, read-only scratch probes, META/blocker-rederive-s904): RECORD HOLDS. Gameability re-demonstrated live \u2014 the exact conclusion closes by <trivialOSTheory, trivialOSTheory_hasMassGap _h\u0394> with _qft/_hqft unused, and the s790 tripwire OS_massGap_existential_is_hypothesis_free is still pure kernel, so OSTheory.hasMassGap has not been strengthened; Wightman_to_OS is still a _qft-independent trivialOSTheory stub; the honest referent osFromWightman (Wightman -> OSTheory Wick map) still does not exist anywhere; WickRotation.lean: brick 1 (schwinger_two_point_decay, schwingerTwoPointB_decay) is axiom-clean, bricks 2-3 (polarization to off-diagonal, form->kernel, vacuum subtraction) not landed; WickTwoPointCompatible.placeholder still an axiom. Closure of the target: [propext, sorryAx, Classical.choice, Quot.sound]. Not an attempt; record confirmed, clock not reset.",
-      "tags": [],
+      "attempts": 27,
+      "last_attempt": "2026-10-06T19:12:07.469604",
+      "last_attempt_notes": "[fail] verification:s920-statement-reverify (kernel probes + 2 skeptics): STATEMENT: PROVABLE_AS_STATED_DEGENERATE. OSTheory has exactly one inhabitant (OSTheoryCollapse.OSTheory_eq_trivial: schwinger_linear over all functions + one fixed time translation force S_n = 0 for n >= 1), so the conclusion is exactly 0 < Delta (exists_hasMassGap_iff) and the Wightman hypotheses play no part. Do not land the degenerate close. Repair starts with OSTheory over Schwartz test functions (decision s920-ostheory-test-function-restatement). Evidence: PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean, META/s920-wall-reverify/Wightman_massGap_implies_OS_massGap/.",
+      "tags": [
+        "likely-bug"
+      ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
       "downgrade_strategy": "",
@@ -27802,9 +27842,17 @@
           "result": "fail",
           "reason": "R4 re-derivation (s904, read-only scratch probes, META/blocker-rederive-s904): RECORD HOLDS. Gameability re-demonstrated live \u2014 the exact conclusion closes by <trivialOSTheory, trivialOSTheory_hasMassGap _h\u0394> with _qft/_hqft unused, and the s790 tripwire OS_massGap_existential_is_hypothesis_free is still pure kernel, so OSTheory.hasMassGap has not been strengthened; Wightman_to_OS is still a _qft-independent trivialOSTheory stub; the honest referent osFromWightman (Wightman -> OSTheory Wick map) still does not exist anywhere; WickRotation.lean: brick 1 (schwinger_two_point_decay, schwingerTwoPointB_decay) is axiom-clean, bricks 2-3 (polarization to off-diagonal, form->kernel, vacuum subtraction) not landed; WickTwoPointCompatible.placeholder still an axiom. Closure of the target: [propext, sorryAx, Classical.choice, Quot.sound]. Not an attempt; record confirmed, clock not reset.",
           "timestamp": "2026-09-17T18:00:53.659220"
+        },
+        {
+          "session": 920,
+          "strategy": "verification:s920-statement-reverify (kernel probes + 2 skeptics)",
+          "result": "fail",
+          "reason": "STATEMENT: PROVABLE_AS_STATED_DEGENERATE. OSTheory has exactly one inhabitant (OSTheoryCollapse.OSTheory_eq_trivial: schwinger_linear over all functions + one fixed time translation force S_n = 0 for n >= 1), so the conclusion is exactly 0 < Delta (exists_hasMassGap_iff) and the Wightman hypotheses play no part. Do not land the degenerate close. Repair starts with OSTheory over Schwartz test functions (decision s920-ostheory-test-function-restatement). Evidence: PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean, META/s920-wall-reverify/Wightman_massGap_implies_OS_massGap/.",
+          "timestamp": "2026-10-06T19:12:07.469604"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 920
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
@@ -29014,12 +29062,13 @@
       "blocks": [
         "ym_mass_gap"
       ],
-      "attempts": 28,
-      "last_attempt": "2026-09-17T18:00:53.943656",
-      "last_attempt_notes": "[fail] verification:R4-rederive-by-execution: R4 re-derivation (s904): RECORD CORRECTED. HOLDS: constant-witness gameability and the refused escape. STALE: 'rung 3 requires a DEFINED 4-D eigenvalue pair and none exists' \u2014 a defined, axiom-clean pair DOES exist: transferMatrix_largestEigenvalue / transferMatrix_secondEigenvalue (Targets/MassGapFromLattice.lean:872/905, sSup over the eigenvalue set of the Bochner-integral transferMatrix on TimesliceHilbert; #print axioms = kernel trio). BUT restating this target at rung 3 over that pair is REFUSED because it is kernel-REFUTABLE (probe lgscl_probe6, compiled): that transfer matrix takes no lattice spacing, a enters latticeMassGap only through the -(1/a) prefactor, so latticeMassGap = C/a and no uniform positive floor over all a > 0 exists for any fixed (\u03b2, trace, n). The honest rung-3 restatement needs a spacing-dependent transfer operator with renormalised coupling \u03b2(a) \u2014 Balaban UV stability (charter Layer 14, entry file still absent) + cluster expansion \u2014 plus the Mercer debt item to certify the sSup values ARE the top two eigenvalues. SIDE FINDING: the sibling lattice_massGap_uniform (status done, conditional-form) has hypothesis hbound that this same probe refutes \u2014 a VACUOUS reduction lemma; landing its unsatisfiability theorem this session. Not an attempt.",
+      "attempts": 29,
+      "last_attempt": "2026-10-06T19:12:08.019532",
+      "last_attempt_notes": "[fail] verification:s920-statement-reverify (kernel probes + 2 skeptics): STATEMENT: PROVABLE_AS_STATED_DEGENERATE, live <-> (exists x : R, 0 < x) <-> True; the existing statement-bug tag and refused-escape entry are accurate. Landing the degenerate proof only as inhabitation_only, if the owner wants parity with yang_mills_continuum_limit_unconditional. Evidence: META/s920-wall-reverify/latticeGapSurvivesContinuumLimit_unconditional/.",
       "tags": [
         "honest-unconditional",
-        "statement-bug"
+        "statement-bug",
+        "likely-bug"
       ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -29226,9 +29275,17 @@
           "result": "fail",
           "reason": "R4 re-derivation (s904): RECORD CORRECTED. HOLDS: constant-witness gameability and the refused escape. STALE: 'rung 3 requires a DEFINED 4-D eigenvalue pair and none exists' \u2014 a defined, axiom-clean pair DOES exist: transferMatrix_largestEigenvalue / transferMatrix_secondEigenvalue (Targets/MassGapFromLattice.lean:872/905, sSup over the eigenvalue set of the Bochner-integral transferMatrix on TimesliceHilbert; #print axioms = kernel trio). BUT restating this target at rung 3 over that pair is REFUSED because it is kernel-REFUTABLE (probe lgscl_probe6, compiled): that transfer matrix takes no lattice spacing, a enters latticeMassGap only through the -(1/a) prefactor, so latticeMassGap = C/a and no uniform positive floor over all a > 0 exists for any fixed (\u03b2, trace, n). The honest rung-3 restatement needs a spacing-dependent transfer operator with renormalised coupling \u03b2(a) \u2014 Balaban UV stability (charter Layer 14, entry file still absent) + cluster expansion \u2014 plus the Mercer debt item to certify the sSup values ARE the top two eigenvalues. SIDE FINDING: the sibling lattice_massGap_uniform (status done, conditional-form) has hypothesis hbound that this same probe refutes \u2014 a VACUOUS reduction lemma; landing its unsatisfiability theorem this session. Not an attempt.",
           "timestamp": "2026-09-17T18:00:53.943656"
+        },
+        {
+          "session": 920,
+          "strategy": "verification:s920-statement-reverify (kernel probes + 2 skeptics)",
+          "result": "fail",
+          "reason": "STATEMENT: PROVABLE_AS_STATED_DEGENERATE, live <-> (exists x : R, 0 < x) <-> True; the existing statement-bug tag and refused-escape entry are accurate. Landing the degenerate proof only as inhabitation_only, if the owner wants parity with yang_mills_continuum_limit_unconditional. Evidence: META/s920-wall-reverify/latticeGapSurvivesContinuumLimit_unconditional/.",
+          "timestamp": "2026-10-06T19:12:08.019532"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 920
     },
     {
       "attempt_history": [
@@ -29297,11 +29354,12 @@
       "blocks": [
         "continuum"
       ],
-      "attempts": 27,
-      "last_attempt": "2026-09-17T18:00:54.038639",
-      "last_attempt_notes": "[fail] verification:R4-rederive-by-execution: R4 re-derivation (s904): RECORD HOLDS. The chained existential is still gameable by g/2^k (probe compiled); BalabanPolymerRepresentation / BalabanOscillationBound / BalabanLargeFieldSuppression are still opaque placeholder Props with no content; no module defines an RG map (WilsonGibbsMeasure/LatticeGaugeTheory/LatticeLimit/SymmetryRecovery checked); CouplingRecursion, coupling_control, coupling_tendsto_zero present; .refused-escapes.json registers uv_stability since s852 (shape geometric-coupling-sequence). SIDE FINDING: .refused-escapes.json line 39's note still recommends the rate-bound clause repair (prop-2026-08-19-003) that s856 executed against itself and REJECTED \u2014 stale prose in the registry, the sorry-db record itself is current. Closure: [propext, sorryAx, Classical.choice, Quot.sound]. Not an attempt.",
+      "attempts": 28,
+      "last_attempt": "2026-10-06T19:12:08.180829",
+      "last_attempt_notes": "[fail] verification:s920-statement-reverify (kernel probes + 2 skeptics): STATEMENT: PROVABLE_AS_STATED_DEGENERATE, the statement is equivalent to True; the s852 statement-bug registration and refused-escape entry are accurate and current. Keep the sorry (DO NOT CLOSE); restatement or removal from the open count is an owner decision. Evidence: META/s920-wall-reverify/uv_stability/.",
       "tags": [
-        "statement-bug"
+        "statement-bug",
+        "likely-bug"
       ],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -29501,9 +29559,17 @@
           "result": "fail",
           "reason": "R4 re-derivation (s904): RECORD HOLDS. The chained existential is still gameable by g/2^k (probe compiled); BalabanPolymerRepresentation / BalabanOscillationBound / BalabanLargeFieldSuppression are still opaque placeholder Props with no content; no module defines an RG map (WilsonGibbsMeasure/LatticeGaugeTheory/LatticeLimit/SymmetryRecovery checked); CouplingRecursion, coupling_control, coupling_tendsto_zero present; .refused-escapes.json registers uv_stability since s852 (shape geometric-coupling-sequence). SIDE FINDING: .refused-escapes.json line 39's note still recommends the rate-bound clause repair (prop-2026-08-19-003) that s856 executed against itself and REJECTED \u2014 stale prose in the registry, the sorry-db record itself is current. Closure: [propext, sorryAx, Classical.choice, Quot.sound]. Not an attempt.",
           "timestamp": "2026-09-17T18:00:54.038639"
+        },
+        {
+          "session": 920,
+          "strategy": "verification:s920-statement-reverify (kernel probes + 2 skeptics)",
+          "result": "fail",
+          "reason": "STATEMENT: PROVABLE_AS_STATED_DEGENERATE, the statement is equivalent to True; the s852 statement-bug registration and refused-escape entry are accurate and current. Keep the sorry (DO NOT CLOSE); restatement or removal from the open count is an owner decision. Evidence: META/s920-wall-reverify/uv_stability/.",
+          "timestamp": "2026-10-06T19:12:08.180829"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 920
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",

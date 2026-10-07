@@ -2058,6 +2058,16 @@ particular this theorem does NOT — even jointly with
 `OS_massGap_implies_Wightman_massGap` — establish the equivalence of the
 Euclidean and Minkowski mass-gap concepts; that equivalence is open.
 
+**s920 re-verification (2026-10-06).** The defect is in the type, not in this
+statement's witness. `OSTheory` has exactly ONE inhabitant
+(`OSTheoryCollapse.OSTheory_eq_trivial`): `schwinger_linear` over every function and
+one fixed translation make every `S_n` (`n ≥ 1`) vanish. So the conclusion is exactly
+`0 < Δ` (`OSTheoryCollapse.exists_hasMassGap_iff`), and no statement that ends in an
+`OSTheory` can express "the Wick rotation of `_qft` has decay rate `Δ`". This stays a
+`sorry` and must not be closed by the degenerate witness. It is a statement finding
+whose repair starts with `OSTheory` over Schwartz test functions (owner decision
+`s920-ostheory-test-function-restatement`).
+
 Reference: Osterwalder & Schrader, Commun. Math. Phys. 42 (1975). -/
 theorem Wightman_massGap_implies_OS_massGap {FI : Type*} [Fintype FI] [DecidableEq FI]
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
@@ -2104,6 +2114,13 @@ revision strengthens either one so the zero-kernel theory no longer counts as ha
 gap, **this theorem stops compiling** — and that failure is the signal that
 `Wightman_massGap_implies_OS_massGap` has become honestly attackable. A prose note
 cannot fire; this can.
+
+*s920 correction (2026-10-06):* the tripwire points the wrong way. Every `OSTheory`
+has `S₂ ≡ 0` (`OSTheoryCollapse.OSTheory_schwinger_eq_zero`), so strengthening
+`hasMassGap` ALONE so the zero kernel no longer counts would make the predicate
+unsatisfiable, and the wall false rather than attackable. Both `OSTheory` and
+`hasMassGap` have to change; `OSTheoryCollapse.OSTheory_eq_trivial` is the tripwire
+for the first.
 
 REFERENCE: Osterwalder & Schrader, Commun. Math. Phys. 42 (1975); the degeneracy is
 recorded in `trivialOSTheory_hasMassGap` (`OsterwalderSchrader.lean`). -/

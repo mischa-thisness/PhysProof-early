@@ -1,0 +1,42 @@
+constants in live type: [Group,
+ TopologicalSpace,
+ CompactSpace,
+ Exists,
+ Real,
+ And,
+ LT.lt,
+ Real.instLT,
+ OfNat.ofNat,
+ Zero.toOfNat0,
+ Real.instZero,
+ LE.le,
+ Real.instLE]
+mentions OSTheory/transfer/Wilson/Schwinger: false
+'PhysProof.latticeGapSurvivesContinuumLimit_unconditional' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound]
+'PhysProof.latticeGapSurvivesContinuumLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.transferMatrix_largestEigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.transferMatrix_secondEigenvalue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.latticeMassGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.lattice_massGap_uniform_hbound_unsatisfiable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.Constructive.latticeGapSurvives_2D_SUN_export' depends on axioms: [propext, Classical.choice, Quot.sound]
+PhysProof.Constructive.transferMatrix_spectral_square_root_exists : ∀ (d : ℕ) (G : Type u_1) [inst : Group G]
+  [inst_1 : TopologicalSpace G] [inst_2 : CompactSpace G] [inst_3 : MeasurableSpace G] (L : ℕ) (β : ℝ),
+  0 < β →
+    1 ≤ L →
+      2 ≤ d →
+        ∀ (μ : MeasureTheory.Measure G)
+          (temporalAction : (Fin ((d - 1) * L ^ (d - 1)) → G) → (Fin ((d - 1) * L ^ (d - 1)) → G) → ℝ),
+          PhysProof.Constructive.TransferMatrixSquareRootProperty d G L β μ temporalAction
+'PhysProof.Constructive.transferMatrix_spectral_square_root_exists' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Constructive.transferMatrix_spectral_square_root_exists]
+'S920LGSCL.live_provable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920LGSCL.audit_transcription_is_live' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920LGSCL.live_conclusion_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920LGSCL.live_iff_exists_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920LGSCL.live_iff_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

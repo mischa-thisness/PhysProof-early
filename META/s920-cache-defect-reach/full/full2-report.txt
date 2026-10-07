@@ -1,0 +1,10 @@
+[497 ms] roots (all constants): 780782
+[118002 ms] tarjan: nodes 780782; SCCs 769847; SCCs of size >= 2: 7353 (holding 18288 constants); max SCC 82; axioms reached 182
+[260004 ms] census: 780782 constants; uncached ⊋ cached on 1322; cached ⊄ uncached on 0; missing a project axiom (beyond kernel3+sorryAx): 0; missing sorryAx: 0; PhysProof constants with any loss: 15
+[260004 ms] per prefix [constants, kernel3-only loss, sorry loss, project loss, cached⊄uncached, loss-in-nontrivial-SCC]: [(Init, #[63883, 17, 0, 0, 0, 13]), (Batteries, #[9712, 14, 0, 0, 0, 4]), (Plausible, #[596, 0, 0, 0, 0, 0]), (Mathlib, #[532231, 497, 0, 0, 0, 133]), (LeanSearchClient, #[202, 0, 0, 0, 0, 0]), (Aesop, #[6607, 241, 0, 0, 0, 46]), (META, #[69, 0, 0, 0, 0, 0]), (PhysProof, #[29191, 15, 0, 0, 0, 7]), (Std, #[48278, 117, 0, 0, 0, 79]), (Qq, #[633, 0, 0, 0, 0, 0]), (ClassicalInfo, #[279, 0, 0, 0, 0, 0]), (Lean, #[85082, 410, 0, 0, 0, 155]), (QuantumInfo, #[2932, 0, 0, 0, 0, 0]), (Lake, #[7, 0, 0, 0, 0, 0]), (ProofWidgets, #[984, 11, 0, 0, 0, 6]), (ImportGraph, #[96, 0, 0, 0, 0, 0])]
+[270030 ms] site-view cross-check (graph vs name-level BFS): 14 guards compared, 0 disagree #[]
+[270030 ms] guards: 6711 closure-based guard lines; unresolved 0; distinct guarded constants 4559; verdict flips (cached PASS, uncached FAIL) 0; site-view flips 0; site view ≠ final-env cached on 0
+[270058 ms] guarded constants whose cached closure misses ANY axiom (kernel3 included): 0
+[271388 ms] retired done
+[300139 ms] graph-BFS validation: 75 roots (every PhysProof loss + 60 guarded), 0 disagree with SCC
+[300139 ms] done

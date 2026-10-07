@@ -1,0 +1,64 @@
+self_verification_chain : (∀ (env : VEnv) (decl : VConstant) (fuel : ℕ),
+    typeCheck env decl fuel = TypeCheckResult.accepted → ∃ u, HasType env decl.uvars [] decl.type (VExpr.sort u)) →
+  (∀ (env : VEnv) (decl : VConstant) (fuel : ℕ), ∃ prog inp bfFuel output, bfRunOnInput prog inp bfFuel = some output) →
+    (∀ (spec : FiniteSpectrum) (fuel : ℕ),
+        (encodeUnary spec).length * 25 + 1200 ≤ fuel →
+          bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [if hasGap spec = true then 1 else 0]) →
+      ∃ prog,
+        ∀ (env : VEnv) (decl : VConstant) (fuel : ℕ),
+          ∃ inp bfFuel, bfRunOnInput prog inp bfFuel = some [verdictByte (typeCheck env decl fuel)]
+typeCheck : VEnv → VConstant → ℕ → TypeCheckResult
+def PhysProof.Metatheory.typeCheck : VEnv → VConstant → ℕ → TypeCheckResult :=
+fun _env _decl _fuel => TypeCheckResult.outOfFuel
+/home/mischa/projects/PhysProof/META/s920-wall-reverify/self_verification_chain/skeptic2/SVCSkeptic2.lean:37:7: warning: unused variable `env`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/mischa/projects/PhysProof/META/s920-wall-reverify/self_verification_chain/skeptic2/SVCSkeptic2.lean:37:20: warning: unused variable `decl`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/mischa/projects/PhysProof/META/s920-wall-reverify/self_verification_chain/skeptic2/SVCSkeptic2.lean:37:39: warning: unused variable `fuel`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/mischa/projects/PhysProof/META/s920-wall-reverify/self_verification_chain/skeptic2/SVCSkeptic2.lean:86:25: warning: unused variable `env`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/mischa/projects/PhysProof/META/s920-wall-reverify/self_verification_chain/skeptic2/SVCSkeptic2.lean:86:38: warning: unused variable `decl`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/mischa/projects/PhysProof/META/s920-wall-reverify/self_verification_chain/skeptic2/SVCSkeptic2.lean:86:57: warning: unused variable `fuel`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+/home/mischa/projects/PhysProof/META/s920-wall-reverify/self_verification_chain/skeptic2/SVCSkeptic2.lean:108:14: warning: unused variable `a`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+UNCACHED PhysProof.Metatheory.self_verification_chain: [PhysProof.Metatheory.IsDefEq, propext, sorryAx]
+UNCACHED-TYPE-ONLY PhysProof.Metatheory.self_verification_chain: [PhysProof.Metatheory.IsDefEq, propext]
+UNCACHED PhysProof.Metatheory.self_verification_chain_conclusion_degenerate: []
+UNCACHED PhysProof.Metatheory.no_injective_venv_byte_encoder: [Quot.sound, propext]
+UNCACHED PhysProof.Metatheory.verified_typeCheck_bf_simulable: []
+UNCACHED PhysProof.gapDetectorUnary_correct: [Classical.choice, Quot.sound, propext]
+UNCACHED S920.Skeptic2.svc_type_is_verbatim: [PhysProof.Metatheory.IsDefEq, propext]
+UNCACHED S920.Skeptic2.echo2_prefix: []
+UNCACHED S920.Skeptic2.skeptic_svc: [PhysProof.Metatheory.IsDefEq, propext]
+UNCACHED S920.Skeptic2.one_program_every_function: []
+UNCACHED S920.Skeptic2.one_program_every_function_iff_true: []
+UNCACHED S920.Skeptic2.link1_holds: [PhysProof.Metatheory.IsDefEq]
+UNCACHED S920.Skeptic2.skeptic_svc_instantiated: [Classical.choice, PhysProof.Metatheory.IsDefEq, Quot.sound, propext]
+UNCACHED S920.Skeptic2.injective_encoder_loophole: []
+UNCACHED S920.Skeptic2.loophole_instantiated: []
+'S920.Skeptic2.svc_type_is_verbatim' depends on axioms: [propext, PhysProof.Metatheory.IsDefEq]
+'S920.Skeptic2.echo2_prefix' does not depend on any axioms
+'S920.Skeptic2.skeptic_svc' depends on axioms: [propext, PhysProof.Metatheory.IsDefEq]
+'S920.Skeptic2.one_program_every_function' does not depend on any axioms
+'S920.Skeptic2.one_program_every_function_iff_true' does not depend on any axioms
+'S920.Skeptic2.link1_holds' depends on axioms: [PhysProof.Metatheory.IsDefEq]
+'S920.Skeptic2.link2_holds' does not depend on any axioms
+'S920.Skeptic2.skeptic_svc_instantiated' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.Metatheory.IsDefEq]
+'S920.Skeptic2.injective_encoder_loophole' does not depend on any axioms
+'S920.Skeptic2.gToy_two_verdicts' does not depend on any axioms
+'S920.Skeptic2.loophole_instantiated' does not depend on any axioms
+'PhysProof.Metatheory.self_verification_chain' depends on axioms: [propext, sorryAx, PhysProof.Metatheory.IsDefEq]
+exit=0
