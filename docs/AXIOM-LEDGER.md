@@ -140,7 +140,7 @@ inherited by the two remaining `SpectralTheorem.lean` axioms):
 |---|---|---|
 | `su_n_simply_connected_axiom` | 49 | Layer 6 |
 | `constructSpectralPVM_domain_scalarMeasure_axiom` — **deleted 2026-09-07 (s902) as kernel-refuted (s807: `domain_secondMoment_characterisation_yields_false` derives `False` from it for every PVM assignment); registry `.refuted-axioms.json` `retired[]`. Not a build target** | 46 (at s887) | Layer 1 |
-| `tendsto_product_tfc_axiom` | 46 | Layer 1 |
+| `tendsto_product_tfc_axiom` (retired s905; historical row) | Historical: 46 | Layer 1; no longer a declared axiom |
 | `stones_theorem_bijection_nontrivial_axiom` — **retired 2026-09-29 by the Linux seat (b17079352, recorded as s917) with a pure-kernel theorem at the same type (`stonesEquivB`); proved independently in the Mac seat's sessions 913–914 (2026-10-03/04, 68b72f3cb and 3af4a3c40) by native Borel spectral evolution and full generator-domain equality** | 43 (at s887; historical) | Layer 1 |
 | `KillingFormNegativeDefinite.placeholder` — **the tree's only L5** | 40 | Layer 6 |
 | `compact_simple_classification` — **registered DEGENERATE in s919 (`degenerateStatementItems`). As typed it is provable, because `HasDynkinType G τ` never mentions `G`, so it carries no Killing–Cartan content. It stays an axiom. RQ-1 restates it with `G`-dependent content, and after that it is still an axiom, but no longer degenerate** | 40 | Layer 6 |

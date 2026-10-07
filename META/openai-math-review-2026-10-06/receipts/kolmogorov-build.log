@@ -1,0 +1,11 @@
+ℹ [3311/3311] Built PhysProof.Analysis.Measure.Kolmogorov (1.6s)
+info: PhysProof/Analysis/Measure/Kolmogorov.lean:346:0: @binary_projective_exists_unique : ∀ {I : Type u_1} (P : (S : Finset I) → Measure (↥S → Bool))
+  [∀ (S : Finset I), IsProbabilityMeasure (P S)], IsProjectiveMeasureFamily P → ∃! μ, IsProjectiveLimit (↑μ) P
+info: PhysProof/Analysis/Measure/Kolmogorov.lean:347:0: @CantorProjective.projective_exists_of_cantor_equiv : ∀ {I : Type u_1} {E : Type u_2} [inst : MeasurableSpace E]
+  (e : E ≃ᵐ (ℕ → Bool)) (P : (S : Finset I) → Measure (↥S → E)) [∀ (S : Finset I), IsProbabilityMeasure (P S)],
+  IsProjectiveMeasureFamily P → ∃ μ, IsProjectiveLimit (↑μ) P
+info: PhysProof/Analysis/Measure/Kolmogorov.lean:348:0: @CantorProjective.real_projective_exists : ∀ {I : Type u_1} (P : (S : Finset I) → Measure (↥S → ℝ))
+  [∀ (S : Finset I), IsProbabilityMeasure (P S)], IsProjectiveMeasureFamily P → ∃ μ, IsProjectiveLimit (↑μ) P
+info: PhysProof/Analysis/Measure/Kolmogorov.lean:349:0: @real_projective_exists_unique : ∀ {I : Type u_1} (P : (S : Finset I) → Measure (↥S → ℝ))
+  [∀ (S : Finset I), IsProbabilityMeasure (P S)], IsProjectiveMeasureFamily P → ∃! μ, IsProjectiveLimit (↑μ) P
+Build completed successfully (3311 jobs).

@@ -4,6 +4,9 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
+// Audit + authored ledger are the source of truth; regenerate on every deploy.
+execFileSync('python3', [fileURLToPath(new URL('../scripts/build-openai-math-dashboard.py', import.meta.url))], { stdio: 'inherit' });
+
 // The atlas client imports data/gloss.gen.js (glossary rollover excerpts).
 // Regenerate it from src/html/glossary.js before every build so the popovers
 // can never lag a glossary edit; the generator exits 1 on a missing

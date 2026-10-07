@@ -190,6 +190,7 @@ import PhysProof.Analysis.PerronFrobenius
 -- Analysis: Measure theory in-house build queue (charter Layer 3)
 import PhysProof.Analysis.Measure.SignedRiesz
 import PhysProof.Analysis.Measure.Cylindrical
+import PhysProof.Analysis.Measure.Kolmogorov
 
 -- Analysis: Hermitian operators in-house build queue (charter Layer 1)
 import PhysProof.Analysis.Hermitian.CourantFischerMinMax

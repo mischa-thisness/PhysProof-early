@@ -48,9 +48,11 @@ transfer-operator spectrum, which runs into the repo's own hardest wall (the
   measure (decomposed as **road-003**, `python3 scripts/road.py show
   road-2026-08-26-003`): configuration space as the finite product of Haar
   on SU(N); `exp(−β·S_Wilson)` density with `Z > 0` **proved**; plaquette
-  expectations as genuine integrals. The repo currently has **no** genuine
-  Wilson–Gibbs measure — `WilsonLoopExpectation` has *assumed* fields, and
-  the OS road's measure is the trivial vacuum.
+  expectations as genuine integrals. The finite-lattice construction landed
+  in s888/s895: `WilsonGibbsMeasure.lean` proves `partitionZ_pos` and
+  `wilsonGibbs_isProbability`, with pure-kernel guards. Older assumed-field
+  interfaces and the OS vacuum model are distinct objects; M2 must use
+  this constructed measure.
 - **M2** — strong-coupling correlation decay: the Dobrushin/cluster bound
   for the constructed measure at small β (exponential decay of plaquette
   correlations; charter Layer 13's strong-coupling milestone).
@@ -62,9 +64,10 @@ transfer-operator spectrum, which runs into the repo's own hardest wall (the
 - **M4** — the summit: the Osterwalder–Seiler theorem itself, at finite
   volume, over the M1 measure with the M2 bound.
 
-Nobody in any proof assistant appears to be working this lane
-(absence-of-search-results evidence, flagged as such in the package's
-inherited-authority list). Charter Layers 12/13 carry the mathematics; the
+The earlier absence claim was about lattice gauge theory, not every Gibbs
+model. OpenAI family 215 now supplies a source-inspected O(n) spin
+correlation-decay comparison (not rebuilt here); its spin hypotheses do not
+establish the SU(N) gauge result. See the OpenAI math integration ledger. Charter Layers 12/13 carry the mathematics; the
 D5 decision (OSforGFF: audit-then-port) covers the Layers-3/4/10 overlap.
 
 **The FockSpace architectural pause CLOSED (sessions 266–329):**
@@ -164,7 +167,7 @@ complete end to end.
 **Formalization landscape (snapshot, April 2026):**
 - `RiemannHypothesis : Prop` formally stated in Mathlib (Loeffler-Stoll)
 - PNT fully proved (two independent formalizations: PNT+ and strongpnt)
-- Critical Mathlib gap: no residue theorem, no contour integration
+- Remaining local task: general residue calculus; contour integration already exists in Mathlib
 - Berry-Keating spectral interpretation: ENTIRELY UNFORMALIZED anywhere
 
 **PhysProof's unique angle:** The ONLY formalized unbounded spectral
@@ -331,12 +334,11 @@ PhysProof is the ONLY project with:
 
 Rather than treat these as Mathlib-side blockers, PhysProof commits to
 constructing each one in-house under the Yang-Mills charter
-(`docs/YANG-MILLS-CONSTRUCTION.md`). The "field-wide" framing remains
-honest — these are open across every formalization project — but our
-posture is constructive, not anticipatory. If Mathlib lands the result
-first, we cooperate; if not, we build.
+(`docs/YANG-MILLS-CONSTRUCTION.md`). These are local construction needs, not blanket absence claims about
+every proof assistant. The October 2026 OpenAI audit identifies external
+pieces worth porting; exact scope and build evidence determine reuse.
 
-1. **Residue theorem / contour integration** — required for analytic
+1. **General residue calculus** — required for analytic
    number theory and the Riemann pillar. Build target:
    `Analysis/ComplexAnalysis/Residue.lean` (new). Charter Layer 2
    adjacency.

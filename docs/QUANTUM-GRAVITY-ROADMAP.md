@@ -40,9 +40,14 @@ quantum ≥ 1" across causal-set / spin-network / LQC). These *demonstrate
 structural unity across approaches*; they do not *prove* any approach from
 scratch. That is the honest scope of PhysProof's QG output so far.
 
-> Quote, `docs/FRONTIER-RESEARCH.md`: *"Nothing formalized in any [QG] approach.
-> The single biggest blocker is Lorentzian geometry."* The Holography and
-> Jacobson work since then are real, but the frontier diagnosis stands.
+**Landscape update (2026-10-06, Codex).** The April frontier survey is a
+historical snapshot. Alongside PhysProof's holography and Jacobson work,
+OpenAI family 260 now contains a concrete Schwarzschild spacetime metric
+and 3+1 initial-data constructions (source-inspected, not rebuilt here).
+These do not provide a general Lorentzian library or a quantum-gravity
+theory. The reusable Lorentzian and evolution layers remain construction
+tasks; the blanket "nothing formalized" wording no longer describes the
+landscape. See `META/openai-math-review-2026-10-06/INTEGRATION-LEDGER.md`.
 
 ---
 

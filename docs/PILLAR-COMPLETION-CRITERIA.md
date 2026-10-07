@@ -110,7 +110,7 @@ are status=done.
 
 ---
 
-### Pillar 4 — Riemann Hypothesis (largest unstarted; Mathlib-gated)
+### Pillar 4 — Riemann Hypothesis (in-house analytic build queue)
 
 **Status (session 394)**: SHAPED at the audit boundary (named-blocked structure). PNT shipped (dual formalizations). `berryKeatingConjecture_unconditional` is the single existing positioning sorry. Active-pillar rotated to `riemann` session 394 — Track A (Mathlib upstream campaign) IS the work the v4.0.0 release-audit upstream-campaign exit criterion names (≥3 PRs filed). Currently at 0 PRs filed.
 
@@ -132,7 +132,13 @@ item "RH itself proved" below is exactly what retiring it requires.
 
 **Two-track approach**:
 
-**Track A — Mathlib upstream campaign** (parallel, sessions 365+, ~15 sessions of upstream work):
+**Track A — In-house complex analysis, with upstream reuse** (s397 charter;
+wording reconciled 2026-10-06). Search Mathlib first, then construct or port
+missing pieces into `Analysis/ComplexAnalysis/`. The OpenAI math audit
+identifies specialized rectangle residues and Hadamard factorization as
+source-inspected candidates, not yet built here. The historical PR-count
+exit criterion above describes the s394 snapshot, not a condition for
+starting this mathematics:
 - Cauchy integral formula on bounded domains
 - Singularities classification (removable, pole, essential)
 - Residue formula

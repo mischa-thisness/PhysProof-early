@@ -3,6 +3,16 @@
 Comprehensive survey of six frontier areas for potential integration into PhysProof.
 Research conducted via parallel web agents checking all major proof assistants (Lean 4, Coq/Rocq, Isabelle, HOL Light).
 
+**Dated update, 2026-10-06 (Codex).** This is an April survey with historical
+estimates, not a current census. OpenAI's
+[math release at adc7f12](https://github.com/openai/math/tree/adc7f1241b42e322a6451854ab7e4b4c146bf78a)
+changes several absence claims below. The external statements and source
+were inspected, not rebuilt here; manuscript headlines can exceed their
+selected formal statements. See the audit and action ledger in
+`META/openai-math-review-2026-10-06/`. Its real-coordinate Kolmogorov extension
+has separately been ported and locally built in
+`PhysProof/Analysis/Measure/Kolmogorov.lean`; this does not discharge Minlos.
+
 ## Summary Table
 
 | Area | Existing Formalizations | PhysProof Infrastructure | Gap Size | Priority |
@@ -25,11 +35,16 @@ Research conducted via parallel web agents checking all major proof assistants (
 - **PhysLean** (Tooby-Smith): Lorentz group algebra, index notation, twin paradox. No Lorentzian manifolds.
 - **Mathlib**: `IsRiemannianManifold` typeclass (Gouëzel 2025), path lengths, tangent bundles, vector bundles, Lie brackets. Positive-definite only.
 
-### What Does NOT Exist (Anywhere)
+### General infrastructure still missing; concrete constructions now exist
 
-- **Lorentzian/semi-Riemannian geometry** — The fundamental blocker. No proof assistant supports indefinite metrics.
-- Riemann curvature tensor as an abstract geometric object
-- Ricci tensor, scalar curvature, Einstein tensor
+- **General Lorentzian/semi-Riemannian geometry** remains a construction task.
+  The old blanket absence claim was too strong: OpenAI family 260 defines
+  a concrete Schwarzschild spacetime bilinear metric (`advancedMetric`),
+  while its CKS work uses 3+1 initial data. This is not a general Lorentzian
+  manifold library or an Einstein evolution theorem.
+- Riemann/Ricci curvature and the Einstein condition occur in chart-based
+  constructions on Mathlib manifolds in family 348 (`EinsteinFour`).
+  A general reusable tensor and evolution interface is a separate task.
 - Einstein field equations G_μν + Λg_μν = 8πT_μν
 - Geodesics via connection (vs. integral curves)
 - Christodoulou-Klainerman stability (10-20+ years out)
@@ -71,19 +86,27 @@ Already has: fiber bundles with Ehresmann connections and curvature 2-forms, Hod
 - PNT proved (strongpnt project, ~25K lines; also Eberl-Paulson in Isabelle)
 - Complex analysis: Cauchy integral, Taylor series, open mapping, Liouville, Phragmén-Lindelöf, Jensen, Borel-Carathéodory
 
-**Isabelle**: 9/14 chapters of Apostol formalized (Eberl, ITP 2019), including contour integration that Lean lacks.
+**Isabelle**: 9/14 chapters of Apostol formalized (Eberl, ITP 2019).
+Mathlib also has contour integrals; the missing general residue infrastructure
+must not be conflated with absence of integration along contours.
 
 ### Critical Gap in Lean/Mathlib
 
-**No residue theorem.** No winding numbers, Laurent series (analytic), argument principle. Loeffler-Stoll deliberately used theta functions to avoid contour integrals, but deeper results (Perron's formula, explicit formula, Hadamard product) require them.
+**General residue calculus remains an in-house build task at PhysProof's pin.**
+PNT+ has rectangle residue/Perron machinery, and OpenAI's release includes a
+patched PNT+ snapshot with Hadamard factorization. Their existence in Lean
+does not mean they are imported into Mathlib or PhysProof. The scope and
+dependency chain must be checked before a port.
 
-### What's NOT Done (Anywhere)
+### April absence list, revised against the October release
 
-- Hadamard factorization theorem (entire functions of finite order)
-- Weierstrass product theorem (infinite products)
-- Hadamard product for zeta (product over zeros)
-- Explicit formula connecting primes and zeros
-- Zero density estimates
+- Hadamard factorization for finite-order entire functions and canonical
+  products appear in the released PNT+ patch (`hadamard_factorization_of_growth`).
+  This is source-inspected external work, not a local build receipt.
+- The audit reports a product for completed nontrivial primitive Dirichlet
+  L-functions, a smoothed explicit formula and specialized zero-density bounds.
+  These are scoped claims; they must not be relabeled a zeta product or a
+  general argument principle without checking the exact statements.
 - Selberg trace formula
 - Any actual approach to proving RH
 
@@ -213,7 +236,10 @@ Formalizing Chatterjee's conditional theorem (strong mass gap ⟹ area law) woul
 
 ### What Exists
 
-**Nothing formalized in any approach.** The single biggest blocker is Lorentzian geometry.
+**The April survey found no complete quantum-gravity construction.** Since
+then, PhysProof's partial foundations and the concrete classical spacetime
+and conformal-net constructions described above make a blanket absence claim
+misleading. A general Lorentzian library remains one shared construction need.
 
 **Closest work:**
 - PhysLean: Lorentz group algebra (not Lorentzian manifolds)
@@ -246,7 +272,11 @@ Formalizing Chatterjee's conditional theorem (strong mass gap ⟹ area law) woul
 
 **String Theory (mathematical):**
 - PARTIAL: Modular forms (Birkbeck), Clifford algebras (Wieser)
-- MISSING: Virasoro algebra, vertex operator algebras, 2D CFT, moduli spaces
+- OpenAI family 280's selected statement constructs an irreducible conformal
+  net from a simple unitary strongly rational VOA, with energy bounds and
+  strong locality. Its scope document explicitly excludes the paper's full
+  module-equivalence and extension-classification claims. General 2D CFT
+  and moduli-space infrastructure remain broader tasks.
 
 **AdS/CFT:**
 - MISSING: Everything (requires Lorentzian geometry + CFT + entanglement entropy)
@@ -278,7 +308,8 @@ Formalizing Chatterjee's conditional theorem (strong mass gap ⟹ area law) woul
 
 1. **Lorentzian/semi-Riemannian geometry** — Blocks GR, quantum gravity, AdS/CFT
 2. **Differential forms on manifolds** — Blocks de Rham, Hodge, Chern-Weil
-3. **Residue theorem / contour integration** — Blocks deeper analytic number theory
+3. **General residue calculus in the shared library** — specialized rectangle
+   calculus already supports external analytic number theory; reuse needs a port
 4. **Interacting QFT construction** — Open mathematical problem (Clay Millennium)
 5. **Unbounded spectral theory in Mathlib** — PhysProof is the only builder
 

@@ -1,0 +1,510 @@
+{
+  "schema_version": 1,
+  "title": "OpenAI math integration",
+  "author": "Codex",
+  "investigation_id": "openai-math-integration",
+  "session_id": "920",
+  "updated_at": "2026-10-07T04:20:45.413006+00:00",
+  "reviewed_on": "2026-10-06",
+  "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+  "source_url": "https://github.com/openai/math",
+  "review_author": "Claude (Opus 5.5) and eleven reviewer units",
+  "review_grade": "Source inspection only; no upstream build or Comparator run in the original audit.",
+  "license_note": "Copied source retains Apache-2.0 attribution and LICENSES/Apache-2.0.txt. The project-wide CC0 licence is unchanged.",
+  "actions": [
+    {
+      "id": "A01",
+      "rank": 1,
+      "title": "Correct stale frontier and pillar text",
+      "description": "Correct the stale frontier and pillar text (see the next section). It is the cheapest item, and it is a public honesty matter. FRONTIER‑RESEARCH should say exactly what now exists (rectangle residues, Hadamard factorization, a zero‑density estimate, concrete indefinite metrics, VOA nets) and what still doesn't (Mathlib residue theorem, general Lorentzian geometry, Hodge).",
+      "sources": "Families 003, 013, 260, 348, 280 checked",
+      "targets": "docs/FRONTIER-RESEARCH.md, docs/QUANTUM-GRAVITY-ROADMAP.md, docs/STRATEGY.md, docs/PILLAR-COMPLETION-CRITERIA.md, docs/AXIOM-LEDGER.md",
+      "audit_level": "L1",
+      "status": "done",
+      "note": "Reconciled the five named landscape/strategy documents against current source and pinned upstream artifacts. Also corrected witness-depth prose and the compiler-trust registry; other audit findings retain individual dispositions.",
+      "evidence": [
+        "docs/FRONTIER-RESEARCH.md",
+        "docs/QUANTUM-GRAVITY-ROADMAP.md",
+        "docs/STRATEGY.md",
+        "docs/PILLAR-COMPLETION-CRITERIA.md",
+        "docs/AXIOM-LEDGER.md"
+      ]
+    },
+    {
+      "id": "A02",
+      "rank": 2,
+      "title": "Reconcile the random 3-SAT models",
+      "description": "Revise claim C17 (random 3‑SAT threshold). Split it into C17a, the distinct‑variable model, now a cited result, and C17b, the model with repeated variables, still open. Leave the permanent sorry alone. Optional: port the 4.8k‑line, Mathlib‑only RandomSAT tree to make C17a provable in‑house.",
+      "sources": "235 FixedClauseThreshold.main, SATComputability.main LEAN-CERTIFIED checked",
+      "targets": "PvsNPCompiled.lean C17; RandomSAT.lean:37,156,181; Papers/p-vs-np",
+      "audit_level": "L1 prose · L2 paper · L3 republish",
+      "status": "queued",
+      "note": "Integration candidate from the source audit; no local verification yet.",
+      "evidence": []
+    },
+    {
+      "id": "A03",
+      "rank": 3,
+      "title": "Plane coloring: seven-color upper bound",
+      "description": "Update the plane‑coloring bracket to 6–7, and port the seven‑color upper bound. MoserSpindle.lean:81-83 lists that bound as an open build‑queue item. The seven‑color proof is 518 lines in 8 modules, Mathlib‑only, plus an isometry lemma from ℂ to ℝ×ℝ. Cite the 30k‑line lower bound rather than porting it.",
+      "sources": "158 no_proper_five_coloring, properColoring_seven LEAN-CERTIFIED checked",
+      "targets": "Combinatorics/MoserSpindle.lean; Papers/proof-indigestion",
+      "audit_level": "L1 Lean · L2 paper",
+      "status": "queued",
+      "note": "Integration candidate from the source audit; no local verification yet.",
+      "evidence": []
+    },
+    {
+      "id": "A04",
+      "rank": 4,
+      "title": "Kolmogorov extension for real coordinates",
+      "description": "Port the Kolmogorov extension theorem as the planned Analysis/Measure/Kolmogorov.lean. This is the first step of the retirement plan for minlos_extension_axiom. 274 lines, Mathlib‑only; every name it uses exists in PhysProof's Mathlib. Still needed afterwards: the nuclear‑concentration bound and the projection onto WeakDual (about 3k lines, per the plan).",
+      "sources": "Probability/StrongRayleigh/CantorProjective.lean real_projective_exists (in‑tree, family 231) checked",
+      "targets": "Analysis/Measure/Cylindrical.lean:393-425 (charter Layer 3)",
+      "audit_level": "L1",
+      "status": "done",
+      "note": "Real-coordinate product existence and uniqueness are integrated at the current Lean pin, with a concrete Dirac instance and pure-kernel guards. Minlos concentration and dual-space projection remain open.",
+      "evidence": [
+        "PhysProof/Analysis/Measure/Kolmogorov.lean",
+        "PhysProof.lean",
+        "receipts/kolmogorov-build.log",
+        "receipts/full-build.txt"
+      ]
+    },
+    {
+      "id": "A05",
+      "rank": 5,
+      "title": "Design the M2 percolation-comparison road",
+      "description": "Open a road for milestone M2 (strong‑coupling decay of the Wilson–Gibbs measure, which already exists) along a small‑β percolation comparison. The steps: 1. Write each plaquette weight as e^(−2β)(1+f_p). 2. Take the joint (link, activated‑plaquette) weight. 3. Run a duplicated‑system swap argument. 4. Bound with a path count Σ(2D(1−e^(−2β)))ⁿ. OpenAI supplies the path counting, product‑measure regrouping, Harris–FKG, BK, a dependent‑events Peierls interface and a finite Edwards–Sokal coupling. It does not supply SU(N), gauge invariance or a ℤ⁴ plaquette graph, which PhysProof must build.",
+      "sources": "214 UnimodularPercolation (bk, trailLength_probability_le); 215 ClassicalON (integral_grouped_product, card_simpleCoarseCode); 213 blocked_bound; 218 EdwardsSokal checked",
+      "targets": "Physics/QFT/Constructive/WilsonGibbsMeasure.lean; ClusterExpansion.lean:457 (polymerDistance := 1)",
+      "audit_level": "L2 road · L1 lemmas",
+      "status": "queued",
+      "note": "Integration candidate from the source audit; no local verification yet.",
+      "evidence": []
+    },
+    {
+      "id": "A06",
+      "rank": 6,
+      "title": "A measure-based entropy-to-variance bound",
+      "description": "Prove the step lsi_implies_poincare assumes. Give LogSobInequality an instance tied to a probability measure, and prove hvar there rather than assume it. About 50–100 lines. It gives no log‑Sobolev inequality for Haar measure on SU(N).",
+      "sources": "227 CriticalSK/EntropyBounds.lean:67 variance_le_entropy_square checked",
+      "targets": "Analysis/SpectralGap/CorrelationDecay.lean:1350",
+      "audit_level": "L1",
+      "status": "queued",
+      "note": "Source rechecked: variance ≤ Ent(f²) requires nonnegative f. General f needs a constant shift and shift-invariance of the Dirichlet form; the audit’s direct unrestricted hvar reading is insufficient.",
+      "evidence": []
+    },
+    {
+      "id": "A07",
+      "rank": 7,
+      "title": "Frozen capstone statements and Comparator",
+      "description": "Adopt Comparator challenge files for the capstones. Comparator checks that the theorem proved is the frozen statement, outside the elaborator, rejects native_decide, and can use a second kernel (nanoda). Comparator and lean4export both have v4.30.0-rc1 tags. Caveat: entries in definition_names are checked by type only, not by body, so no AWARENESS witness may be passed that way.",
+      "sources": "lean/ComparatorChallenges/* (405 configurations), leanprover/comparator checked",
+      "targets": "it_from_bit, physproof_isAwareRich, Nelson's theorem, stones_theorem_unconditional",
+      "audit_level": "L2",
+      "status": "queued",
+      "note": "Adopt the frozen-statement practice. Full Comparator execution needs reviewed tooling and definition/proof separation; definitions containing witnesses must never be holes.",
+      "evidence": []
+    },
+    {
+      "id": "A08",
+      "rank": 8,
+      "title": "QMA definitions and NP inclusion",
+      "description": "Add QMA to the complexity layer, then prove NP ⊆ QMA. This completes the spectral‑gap ladder: the gap is undecidable in the thermodynamic limit (Cubitt, axiomatized), QMA‑hard in finite volume (certified here), and solved for specific models (269). The QMA definitions are about 300 lines, on the same Turing.TM2ComputableInPolyTime base PhysProof's P and NP use. The 940‑file history‑state clock library could later support work toward the three Cubitt–Perez‑Garcia–Wolf encoding axioms.",
+      "sources": "275 ContinuumCoulombHardness LEAN-CERTIFIED checked",
+      "targets": "Foundations/Complexity/ (new QMA.lean); Targets/SpectralGapUndecidability.lean",
+      "audit_level": "L1",
+      "status": "queued",
+      "note": "Integration candidate from the source audit; no local verification yet.",
+      "evidence": []
+    },
+    {
+      "id": "A09",
+      "rank": 9,
+      "title": "Derive the quantum benchmark statements",
+      "description": "Replace asserted quantum results with derivations. Port the ~200‑line entangled‑strategy model (state vector, POVMs, Born rule) and use it to derive the singlet correlation that BellTheorem.lean:344 defines outright. Use the γ = 0 case of the amplitude‑damping capacity theorem (one bit per qubit, operationally) to derive holevo_qubit_bound. Use the circuit model to derive the 3‑qubit Grover success probability, 121/128.",
+      "sources": "277 EntangledGames/Model.lean; 276 AmplitudeDamping; 279 circuit model checked",
+      "targets": "Physics/Quantum/BellTheorem.lean:344; Validation/…/InformationTheoryBenchmarksTest.lean:264; QuantumAlgorithmBenchmarksTest.lean:477-480",
+      "audit_level": "L1",
+      "status": "queued",
+      "note": "Integration candidate from the source audit; no local verification yet.",
+      "evidence": []
+    },
+    {
+      "id": "A10",
+      "rank": 10,
+      "title": "State the two-dimensional area-law target",
+      "description": "State the 2‑D gapped area law as a target: S(A) ≤ C·cut(grid, A), using PhysProof's own cut, as a typed sorry citing the manuscript. The area law itself is a manuscript claim. OpenAI's Lean proves only a subvolume law and the matrix entropy inequalities; porting those is about 24k lines. This does not touch the MERA placeholder.",
+      "sources": "265 PEPSFilters/Basic.lean, PEPSSubvolume (in‑tree, not certified)",
+      "targets": "Targets/HolographicEntropyCone.lean:420; Bridge/QuantumInfoBridge.lean:103,198,239",
+      "audit_level": "L1 target · L2 port",
+      "status": "queued",
+      "note": "Integration candidate from the source audit; no local verification yet.",
+      "evidence": []
+    },
+    {
+      "id": "A11",
+      "rank": 11,
+      "title": "Simply connected spheres toward SU(N)",
+      "description": "Port the proof that π₁(Sᵏ) = 0 for k ≥ 2, one of the four missing pieces for su_n_simply_connected_axiom, which gates 49 nodes. With SU(2) ≃ S³ added in‑house, the n = 2 case becomes provable. About 1.5k lines by van Kampen, Mathlib‑only. For n ≥ 3, homotopy lifting along SU(n) → S^(2n−1) is still missing.",
+      "sources": "GroupTheory/FiniteType/SphereCover.lean:99 checked",
+      "targets": "Algebra/LieGroup/MatrixLieGroup.lean:1245 (charter Layer 6)",
+      "audit_level": "L1",
+      "status": "queued",
+      "note": "Integration candidate from the source audit; no local verification yet.",
+      "evidence": []
+    },
+    {
+      "id": "A12",
+      "rank": 12,
+      "title": "GW150914 radiated-energy validation",
+      "description": "Add a GW150914 radiated‑energy validation: Hawking's bound E_rad ≤ M₁+M₂−√(M₁²+M₂²), with the Penrose‑type mass–area relation as a cited premise. For GW150914 the check is 3.0 ≤ 18.8 solar masses, closable by norm_num from measurements already in the repo. Separately, OpenAI proves the horizon area 16πm² from the metric, where BekensteinTest.lean:201 takes it by definition.",
+      "sources": "260 CKSBondiPenrose LEAN-CERTIFIED (Schwarzschild case)",
+      "targets": "Foundations/Holography/AreaTheorem.lean:305; Validation/CosmologyGravity/",
+      "audit_level": "L1",
+      "status": "queued",
+      "note": "Integration candidate from the source audit; no local verification yet.",
+      "evidence": []
+    },
+    {
+      "id": "A13",
+      "rank": 13,
+      "title": "A lower bound for the hydrogen energy form",
+      "description": "Give the hydrogen Hamiltonian a real statement. The energy form on H¹ is bounded below, via a Hardy inequality and Coulomb stability. Keep the operator‑level Kato–Rellich claim as a typed sorry. PhysProof has no Friedrichs/KLMN theorem to turn the form into an operator. OpenAI's 204‑line CoerciveOperator.lean is a start.",
+      "sources": "263 nuclear_hardy, formEnergy_uniform_lower_bound checked",
+      "targets": "Physics/Quantum/SchrodingerEquation.lean:402 (@audit false-signature)",
+      "audit_level": "L1",
+      "status": "queued",
+      "note": "Integration candidate from the source audit; no local verification yet.",
+      "evidence": []
+    },
+    {
+      "id": "A14",
+      "rank": 14,
+      "title": "Machine-level complexity bridges",
+      "description": "Port the machine‑level complexity pieces: Cook–Levin on Mathlib's TM2 model, closure of P under composition, and counter‑machine universality. About 2k, 707 and 1–2k lines. These need bridge lemmas for OpenAI's finite‑alphabet definitions of P and NP. PhysProof's Brainfuck simulation stays bounded at 256 registers and 256 instructions.",
+      "sources": "102 DirectedFeedback/CookLevin; 125 FinitePolyTime.comp; 242 exists_counter",
+      "targets": "PvsNPCompiled.lean C4, C5, C7; PolyTime.lean:100-102; TuringComplete.lean:80-82",
+      "audit_level": "L2",
+      "status": "queued",
+      "note": "Integration candidate from the source audit; no local verification yet.",
+      "evidence": []
+    },
+    {
+      "id": "A15",
+      "rank": 15,
+      "title": "Hadamard and rectangle-residue ports",
+      "description": "Start the Riemann pillar's Track A code by porting the Hadamard‑factorization subtree and the rectangle residue theorem into a new Analysis/ComplexAnalysis/. About 6.75k and 1.3k lines; most of the Mathlib API they need is already at PhysProof's pin. The full quasi‑RH proof (about 560k lines) is not portable. A zero‑free half‑plane is not a spectral statement, so the Berry–Keating framing is unaffected.",
+      "sources": "003; PNT+ as patched (SiegelZeros/Growth.lean:377) checked",
+      "targets": "docs/STRATEGY.md:317-320 build target",
+      "audit_level": "L2",
+      "status": "queued",
+      "note": "Integration candidate from the source audit; no local verification yet.",
+      "evidence": []
+    },
+    {
+      "id": "A16",
+      "rank": 16,
+      "title": "Cite forced-flow universal computation",
+      "description": "Cite the Navier–Stokes universal‑computation theorem: a smooth forced Navier–Stokes flow decides halting, a kernel‑checked \"a physical system computes\" result. The forcing is defined from the velocity, so the computing happens in controlled transport, not autonomous fluid dynamics. It does not discharge the Cubitt axioms, which concern a quantum lattice spectral gap.",
+      "sources": "376 ForcedNavierStokesComputation LEAN-CERTIFIED",
+      "targets": "Targets/SpectralGapUndecidability.lean; Targets/DigitalPhysicsBootstrap.lean:520-543",
+      "audit_level": "L1",
+      "status": "queued",
+      "note": "Integration candidate from the source audit; no local verification yet.",
+      "evidence": []
+    },
+    {
+      "id": "A17",
+      "rank": 17,
+      "title": "Longer-term operator algebra and quantum matter",
+      "description": "Later, gated on charter decisions: a modular‑theory layer (Tomita–Takesaki, about 8k lines), toward the Casini bound behind CasiniBoundHolds.placeholder; a conformal‑net design template for restating Haag–Kastler; the Laughlin‑gap port (about 77k lines).",
+      "sources": "290 CanonicalTomita; 280 VertexAlgebraNet; 269",
+      "targets": "Targets/HolographicEntropy.lean:218-244; Physics/QFT/Axioms/LCQFT.lean:403-411, :587",
+      "audit_level": "L2– L3",
+      "status": "queued",
+      "note": "Integration candidate from the source audit; no local verification yet.",
+      "evidence": []
+    }
+  ],
+  "stale": [
+    {
+      "id": "S01",
+      "target": "docs/FRONTIER-RESEARCH.md:80-86 checked",
+      "before": "\"What's NOT Done (Anywhere)\": Hadamard factorization, Weierstrass products, the Hadamard product for zeta, the explicit formula, zero‑density estimates.",
+      "finding": "In Lean now: Hadamard factorization for finite‑order entire functions (hadamard_factorization_of_growth, in OpenAI's patch to PNT+), genus‑m canonical products, the Hadamard product for completed L‑functions of primitive χ ≠ 1 (not ζ), a smoothed explicit formula and a zero‑density estimate.",
+      "grade": "In‑tree Lean from families 003 and 013. These are internal lemmas, not themselves Comparator challenges.",
+      "status": "done",
+      "note": "Added a dated update separating source-inspected external theorems from local imports; removed blanket absence claims.",
+      "evidence": [
+        "docs/FRONTIER-RESEARCH.md"
+      ]
+    },
+    {
+      "id": "S02",
+      "target": "FRONTIER-RESEARCH.md:78, :280; docs/STRATEGY.md:157",
+      "before": "\"No residue theorem\"; the residue theorem \"blocks deeper analytic number theory\".",
+      "finding": "Still true of Mathlib at PhysProof's pin, but not of Lean: PNT+ has a residue theorem on rectangles, and about 560k lines of analytic number theory were done with rectangle contours alone. STRATEGY's \"no contour integration\" was already wrong for Mathlib (CauchyIntegral.lean:300).",
+      "grade": "In‑tree Lean (PNT+, as patched by OpenAI)",
+      "status": "done",
+      "note": "General residue calculus is distinguished from existing Mathlib contour integration and external rectangle machinery.",
+      "evidence": [
+        "docs/FRONTIER-RESEARCH.md",
+        "docs/STRATEGY.md"
+      ]
+    },
+    {
+      "id": "S03",
+      "target": "FRONTIER-RESEARCH.md:30 (also :31-33, :42-47, :216, :279); docs/QUANTUM-GRAVITY-ROADMAP.md:43-45 checked",
+      "before": "\"No proof assistant supports indefinite metrics\"; Lorentzian geometry is \"the fundamental blocker\"; \"the frontier diagnosis stands\".",
+      "finding": "OpenAI's Lean defines a concrete Schwarzschild spacetime metric on ℝ×ℝ³ (advancedMetric), initial‑data GR with constraint equations, the dominant energy condition, ADM/Bondi mass and minimum enclosing area. It also defines Riemann and Ricci curvature and the Einstein condition on Mathlib manifolds. General Lorentzian manifolds, null hypersurfaces, Raychaudhuri and Einstein evolution are still missing, so amend the sentence; don't invert it.",
+      "grade": "LEAN-CERTIFIED definitions in the 260 (CKSBondiPenrose) and 348 (EinsteinFour) challenges",
+      "status": "done",
+      "note": "Concrete classical spacetime and chart-curvature constructions are recorded without claiming a general Lorentzian library.",
+      "evidence": [
+        "docs/FRONTIER-RESEARCH.md",
+        "docs/QUANTUM-GRAVITY-ROADMAP.md"
+      ]
+    },
+    {
+      "id": "S04",
+      "target": "FRONTIER-RESEARCH.md:249",
+      "before": "Virasoro algebra, vertex operator algebras and 2‑D CFT are \"MISSING\".",
+      "finding": "Family 280 certifies that simple unitary strongly rational VOAs generate irreducible conformal nets of VonNeumannAlgebra H with locality, covariance and a unique vacuum.",
+      "grade": "LEAN-CERTIFIED (weaker than the paper's full claim)",
+      "status": "done",
+      "note": "VOA/net selected scope now described with explicit exclusions.",
+      "evidence": [
+        "docs/FRONTIER-RESEARCH.md"
+      ]
+    },
+    {
+      "id": "S05",
+      "target": "Foundations/Metatheory/PvsNPCompiled.lean:582-586 (also :180, :241, :721-724); Foundations/Complexity/RandomSAT.lean:181; Papers/p-vs-np/index.html:422 checked",
+      "before": "Claim C17: for k = 3, existence of a threshold constant is open.",
+      "finding": "FixedClauseThreshold.main proves a positive limiting threshold for every k ≥ 3 in the distinct‑variable, with‑replacement model; SATComputability.main proves the 3‑SAT threshold computable. OpenAI credits Carenini (ECCC TR26‑229) with priority. The permanent sorry three_sat_threshold_constant_open is stated for a different model, where a clause's three literals may repeat variables, so it stays. Its own note already says the gap between the two models must be bridged.",
+      "grade": "LEAN-CERTIFIED. Revising the paper is L2; republishing it is L3.",
+      "status": "queued",
+      "note": "Original audit finding; recheck current source before editing.",
+      "evidence": []
+    },
+    {
+      "id": "S06",
+      "target": "Combinatorics/MoserSpindle.lean:11, :78, :87, :121, :175-179, :343-350; Papers/proof-indigestion/main.tex:508-509, index.html:525, README.md:96 checked",
+      "before": "The chromatic number of the plane: \"the current record is 5 (de Grey 2018)\", \"5 ≤ χ(ℝ²) ≤ 7\".",
+      "finding": "no_proper_five_coloring: no 5‑coloring of ℂ separates every pair at distance 1, with no measurability assumption. A companion proves 7 colors suffice, so χ is 6 or 7. The theorem 4 < 5 ∧ 5 < 7 is still true arithmetic, but what it is meant to say is now wrong.",
+      "grade": "LEAN-CERTIFIED; unreviewed by referees",
+      "status": "queued",
+      "note": "Original audit finding; recheck current source before editing.",
+      "evidence": []
+    },
+    {
+      "id": "S07",
+      "target": "Validation/CondensedMatter/FQHEFractionalChargeTest.lean:541-556",
+      "before": "Honest‑scope note: plateau quantization and the existence of Laughlin quasiparticles are not proved from microscopics.",
+      "finding": "Still accurate, but now citable: for the V₁ model Hamiltonian at filling 1/3, a uniform gap above the Laughlin state (incompressibility) is kernel‑checked externally. The Coulomb gap and plateau quantization are still open, and the gap does not derive the e/3 charge.",
+      "grade": "LEAN-CERTIFIED (family 269)",
+      "status": "queued",
+      "note": "Original audit finding; recheck current source before editing.",
+      "evidence": []
+    },
+    {
+      "id": "S08",
+      "target": "docs/STRATEGY.md:65",
+      "before": "\"Nobody in any proof assistant appears to be working this lane.\"",
+      "finding": "Still true for lattice gauge theory. Add a qualifier: a machine‑checked correlation‑decay theorem for a lattice Gibbs measure, uniform in the volume, now exists for O(n) spins.",
+      "grade": "LEAN-CERTIFIED (215, ClassicalON)",
+      "status": "done",
+      "note": "Qualified the lattice-gauge absence claim with the external O(n) spin comparison.",
+      "evidence": [
+        "docs/STRATEGY.md"
+      ]
+    },
+    {
+      "id": "S09",
+      "target": "Papers/p-vs-np/index.html:440",
+      "before": "Cook–Levin mechanisations \"are in other proof assistants\".",
+      "finding": "A machine‑level Cook–Levin on Mathlib's TM2 model is kernel‑checked inside OpenAI's certified DirectedFeedback.main.",
+      "grade": "LEAN-CERTIFIED as part of family 102",
+      "status": "queued",
+      "note": "Original audit finding; recheck current source before editing.",
+      "evidence": []
+    },
+    {
+      "id": "S10",
+      "target": "docs/STRATEGY.md:51-53 checked",
+      "before": "\"The repo currently has no genuine Wilson–Gibbs measure.\"",
+      "finding": "Milestone M1 landed in s888 and s895: wilsonGibbs_isProbability and partitionZ_pos, guarded by assert_pure_kernel (WilsonGibbsMeasure.lean:206, :265-269). Only U4b‑iii is open; there is no M2 road yet.",
+      "grade": "PHYSPROOF",
+      "status": "done",
+      "note": "M1 construction and pure-kernel guards now named.",
+      "evidence": [
+        "docs/STRATEGY.md"
+      ]
+    },
+    {
+      "id": "S11",
+      "target": "docs/AXIOM-LEDGER.md:102 checked",
+      "before": "Lists tendsto_product_tfc_axiom as a live Layer‑1 axiom gating 46 nodes.",
+      "finding": "Deleted in s905 (Axioms/MathLibDebt.lean:1096). It is absent from both axiom censuses.",
+      "grade": "PHYSPROOF",
+      "status": "done",
+      "note": "Historical axiom row marked retired s905; declaration is absent.",
+      "evidence": [
+        "docs/AXIOM-LEDGER.md"
+      ]
+    },
+    {
+      "id": "S12",
+      "target": "docs/WITNESS-DEPTH.md:180-181",
+      "before": "\"The rich A1/A3 legs ride disclosed native_decide.\"",
+      "finding": "docs/AXIOM-LEDGER.md §3 records physproof_isAwareRich at the bare three kernel axioms since s787.",
+      "grade": "PHYSPROOF",
+      "status": "done",
+      "note": "Rich awareness pure-kernel guards pass in the integrated build.",
+      "evidence": [
+        "docs/WITNESS-DEPTH.md",
+        "receipts/full-build.txt"
+      ]
+    },
+    {
+      "id": "S13",
+      "target": ".compiler-trust-registry.json",
+      "before": "Lists the two implemented_by sites and \"46 native_decide uses remain\".",
+      "finding": "The implemented_by attributes were removed in s904; the kernel‑trust report counts 37.",
+      "grade": "PHYSPROOF",
+      "status": "done",
+      "note": "Moved the two obsolete implemented_by registrations to an attributed retired history. Current scan: no escape sites; 38 native_decide uses, not the audit’s dated 37.",
+      "evidence": [
+        ".compiler-trust-registry.json",
+        "receipts/compiler-trust.txt"
+      ]
+    },
+    {
+      "id": "S14",
+      "target": "Foundations/Metatheory/Lean4LeanAdapter.lean:1-60",
+      "before": "Lean4Lean is stuck on v4.29.",
+      "finding": "Lean4Lean master is on v4.33.0‑rc2, so PhysProof is now the side that lags.",
+      "grade": "PHYSPROOF (reviewer‑reported)",
+      "status": "queued",
+      "note": "Original audit finding; recheck current source before editing.",
+      "evidence": []
+    },
+    {
+      "id": "S15",
+      "target": "Physics/QFT/Constructive/ClusterExpansion.lean:9, :42, :299, :583; :96, :119-127",
+      "before": "The expansion converges at weak coupling (large β). Glimm–Jaffe–Spencer has a DOI from Acta Math. Scientia; Seiler 1982 has a Saturn‑ring abstract.",
+      "finding": "The declared Osterwalder–Seiler summit is a strong‑coupling (small β) result. The bad references were found by the 2026‑09‑03 audit (U48) and are still unfixed.",
+      "grade": "PHYSPROOF",
+      "status": "queued",
+      "note": "Original audit finding; recheck current source before editing.",
+      "evidence": []
+    },
+    {
+      "id": "S16",
+      "target": "Foundations/CellularAutomata.lean:41, :213-218",
+      "before": "A reversible automaton is \"bijective on configs\", justified by pigeonhole.",
+      "finding": "Pigeonhole fails on infinite configurations ℤ→S. The claim is true on ℤ, but by Hedlund's theorem (Garden of Eden), which family 197's injective‑not‑surjective automata make vivid.",
+      "grade": "PHYSPROOF",
+      "status": "queued",
+      "note": "Original audit finding; recheck current source before editing.",
+      "evidence": []
+    },
+    {
+      "id": "S17",
+      "target": "Foundations/Pregeometry/TensorNetwork.lean:276",
+      "before": "MeraEntanglementAreaLawHolds: entropy scales like |∂A|.",
+      "finding": "For 1‑D MERA the entropy scales like log|A|, not like the boundary.",
+      "grade": "PHYSPROOF",
+      "status": "queued",
+      "note": "Original audit finding; recheck current source before editing.",
+      "evidence": []
+    },
+    {
+      "id": "S18",
+      "target": "docs/PILLAR-COMPLETION-CRITERIA.md:113, :115, :122, :140",
+      "before": "The Riemann pillar is \"Mathlib‑gated\", with an upstream campaign as Track A; berryKeatingConjecture_unconditional is \"the single existing positioning sorry\".",
+      "finding": "Both conflict with the s397 in‑house charter, and the companion is axiom‑discharged (RiemannHypothesis.lean:61-67, :538).",
+      "grade": "PHYSPROOF",
+      "status": "done",
+      "note": "Preserved the historical s394 and s919 records; reconciled current heading and Track A with the in-house charter.",
+      "evidence": [
+        "docs/PILLAR-COMPLETION-CRITERIA.md"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "label": "Pinned source inspection",
+      "status": "done",
+      "detail": "Re-fetched selected upstream files at the full commit hash, inspected statements and scope notes, and recorded SHA-256 hashes. The entire upstream library has not been rebuilt.",
+      "evidence": [
+        "receipts/source-downloads.json"
+      ]
+    },
+    {
+      "label": "Kolmogorov local build",
+      "status": "done",
+      "detail": "Target build: 3311 jobs. Binary and real-coordinate existence/uniqueness guards passed, with a countable real Dirac example. No nonstandard axioms or admitted gaps in the guarded declarations.",
+      "evidence": [
+        "receipts/kolmogorov-build.log"
+      ]
+    },
+    {
+      "label": "Full PhysProof integration build",
+      "status": "done",
+      "detail": "Full build completed successfully: 8773 jobs; all linting checks passed. Root import includes the new module.",
+      "evidence": [
+        "receipts/full-build.txt"
+      ]
+    },
+    {
+      "label": "Dashboard browser verification",
+      "status": "done",
+      "detail": "Main dashboard smoke passes all hard assertions (one pre-existing soft D3 warning). The sidequest passes catalogue and filter behavior, deep links, failure states, desktop/tablet/phone layout, both More menus, the stick-bug hint and page-error checks.",
+      "evidence": [
+        "receipts/dashboard-browser.log",
+        "receipts/dashboard-smoke.log"
+      ]
+    },
+    {
+      "label": "Independent Comparator replay",
+      "status": "queued",
+      "detail": "Not run. A local build and axiom-closure check are not independent exported-proof replay.",
+      "evidence": []
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-10-06",
+      "author": "Codex",
+      "title": "First port built and integrated",
+      "text": "The real-coordinate Kolmogorov extension is now an in-house theorem, with uniqueness and pure-kernel guards. It supplies the product-space step toward Minlos, not the entire Minlos theorem."
+    },
+    {
+      "date": "2026-10-06",
+      "author": "Codex",
+      "title": "Port details that matter",
+      "text": "The port needed several adaptations to the current Mathlib APIs. For the next entropy candidate, preserve the source’s nonnegativity premise or prove the constant-shift step; the unrestricted direct bound is false."
+    },
+    {
+      "date": "2026-10-06",
+      "author": "Claude (Opus 5.5)",
+      "title": "Original audit retained",
+      "text": "372 families were reviewed across eleven units. Its tiers and Lean-scope judgments remain dated source-review evidence, separate from these integration results."
+    }
+  ],
+  "next_decisions": [
+    {
+      "id": "openai-math-minlos-next",
+      "question": "Does the new real-coordinate product measure concentrate on the continuous dual under the nuclear hypotheses?",
+      "next_step": "Build the nuclear concentration and measurable projection steps before attempting to retire minlos_extension_axiom."
+    },
+    {
+      "id": "openai-math-comparator-scope",
+      "question": "Can a frozen capstone challenge compare every witness-bearing definition by value?",
+      "next_step": "Inspect Comparator at the matching toolchain tag and design the trusted definition boundary before running it."
+    }
+  ]
+}

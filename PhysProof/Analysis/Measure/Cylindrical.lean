@@ -407,8 +407,9 @@ proofs in the Douglas–Hoback `bochner` repository (`Minlos/`, on
 0 axiom) against Mathlib v4.33.0-rc1.
 
 **Retirement target (in-house build):** `PhysProof/Analysis/Measure/Kolmogorov.lean`
-(NEW, ~0.6 k LOC: the general projective-limit theorem over Mathlib's
-`projectiveFamilyContent`) plus `PhysProof/Analysis/Measure/Minlos.lean` (NEW,
+(built 2026-10-06: real-coordinate projective-limit existence and uniqueness,
+ported from OpenAI math at adc7f12 with pure-kernel guards; the remaining
+Minlos concentration and dual-space projection are not implied) plus `PhysProof/Analysis/Measure/Minlos.lean` (NEW,
 ~3.5–4 k LOC ported: nuclear concentration ~1.8 k, measurable projection
 ~1.1 k, assembly + finite-dimensional `charFun` uniqueness). Statement is weaker
 than bochner's `minlos_theorem` (existence only; uniqueness on the cylinder

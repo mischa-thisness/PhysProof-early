@@ -12,6 +12,8 @@ import { DARWINISM_HTML } from './html/darwinism.js';
 import { MANIFESTS_HTML } from './html/manifests.js';
 import { GROWTH_HTML } from './html/growth.js';
 import SPECTRAL_GAP_HTML from './html/spectral-gap.html';
+import OPENAI_MATH_HTML from './html/openai-math.html';
+import OPENAI_MATH_DATA from './data/openai-math.json';
 import { ATLAS_HTML, ATLAS_JS, ATLAS_HASH, ATLAS_SCRIPT_RE, atlasHtmlWithBin } from './atlas/serve.js';
 import { KV_KEYS as ATLAS_KV_KEYS } from './atlas/data/format.js';
 import { corsHeaders } from './api/cors.js';
@@ -184,6 +186,11 @@ export default {
 
     try {
       // API routes + RSS/ATOM feeds
+      if (path === '/api/openai-math') {
+        return new Response(JSON.stringify(OPENAI_MATH_DATA), {
+          headers: withSecurityHeaders({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60' }),
+        });
+      }
       if (path.startsWith('/api/') || path === '/feed.xml' || path === '/atom.xml' || path === '/heartbeats.xml') {
         return handleApiRequest(request, env, path, url);
       }
@@ -317,6 +324,16 @@ export default {
             "Content-Type": "application/javascript; charset=utf-8",
             "Cache-Control": "public, max-age=31536000, immutable"
           })
+        });
+      }
+
+      // A build-time snapshot: audit judgments and local receipts stay distinct.
+      if (path === '/openai-math') {
+        return new Response(withChrome(OPENAI_MATH_HTML, '/openai-math'), {
+          headers: withSecurityHeaders({
+            'Content-Type': 'text/html; charset=utf-8',
+            'Cache-Control': 'public, max-age=60',
+          }),
         });
       }
 

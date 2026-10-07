@@ -6206,6 +6206,7 @@ var PP_MORE_GROUPS = [
   { key: 'pulse', label: 'Live & Reference' }
 ];
 var PP_MORE_ROUTES = [
+  { href: '/openai-math', label: 'OpenAI math sidequest', group: 'honesty', desc: 'New: the full family audit, integration queue, scope gaps and local build receipts' },
   { href: '/progress', view: 'progress', label: 'Mathematical progress', group: 'honesty', desc: 'Assumptions retired, scope gained, reuse, frontier movement, and verified dead ends' },
   { href: '/roadmap', view: 'roadmap', label: 'Roadmap', group: 'honesty', desc: 'Open items from ROADMAP.md, each with the current status of its decision record' },
   { href: '/sorrys', view: 'sorrys', label: 'Wall of Open Sorrys', group: 'honesty', desc: 'Every open sorry, plus the 26 permanent admissions' },
@@ -7545,7 +7546,7 @@ function renderHeaderHtml(navHtml) {
     + '</div>'
     + '<div class="pp-header-nav" style="display:flex;gap:8px;margin-left:auto;align-items:center;position:relative;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0">'
     + '<canvas id="stickbug-canvas" width="420" height="120" style="position:absolute;bottom:calc(100% - 4px);right:-86px;pointer-events:none;z-index:10;transform:scale(1.15);transform-origin:bottom right"></canvas>'
-    + '<a href="https://adam.math.hhu.de/#/g/leanprover-community/nng4" target="_blank" rel="noopener noreferrer" title="Natural Number Game \u2014 learn Lean4 interactively" class="stickbug-speech">Let\\u2019s lean into Natural Numbers!</a>'
+    + '<a href="/openai-math" title="New sidequest: the OpenAI math audit, useful integrations and local verification receipts" class="stickbug-speech">New: OpenAI math sidequest &rarr;</a>'
     + '<div class="search-bar"><button class="search-bar-phone-toggle" id="search-phone-toggle" type="button">&#128269;</button><input type="text" id="searchInput" placeholder="Search Lean definitions\u2026" aria-label="Search Lean definitions"><button id="searchBtn" aria-label="Search">\u2315</button></div>'
     + navHtml
     // More menu (s851): every secondary route, paper, essay and doc, on

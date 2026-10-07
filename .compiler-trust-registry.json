@@ -1,17 +1,24 @@
 {
-  "_comment": "Known compiler-trust escape sites (s853). @[csimp] / @[implemented_by] / @[extern] replace a definition's COMPILED implementation; native_decide runs the compiled code, so a proof closed that way trusts the replacement rather than the kernel, and the substitution does NOT appear in `#print axioms` (lean4#7463). Reason-required: an entry without a non-empty `reason` is ignored by the loader, so registering a site costs a sentence about what is being trusted. Both sites below were already documented in docs/RIGOR-DETECTORS.md; what was missing was a check that could see them -- the shell scanner this replaced matched only the @[implemented_by ...] block syntax and so found neither, while counting five docstrings that merely mention the attributes.",
-  "known": [
+  "_comment": "Active compiler-trust escape sites require a reason. Historical retired registrations remain under retired and do not authorize a reintroduced attribute. Reconciled by Codex against Interpreter.lean on 2026-10-06.",
+  "known": [],
+  "retired": [
     {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
       "attr": "implemented_by",
       "name": "bfRunImplFast",
-      "reason": "DISCLOSED, NOT DISCHARGED. bfRun's compiled behaviour is replaced by bfRunImplFast, a hand-written ByteArray reimplementation. @[implemented_by] carries no proof obligation (@[csimp] would), and no theorem anywhere in the tree establishes that the two agree. Every native_decide in the ItFromBit subtree therefore evaluates the replacement, not the interpreter the theorems are about. Documented in docs/RIGOR-DETECTORS.md; registered here so a NEW escape site turns the suite red while this known one does not."
+      "reason": "DISCLOSED, NOT DISCHARGED. bfRun's compiled behaviour is replaced by bfRunImplFast, a hand-written ByteArray reimplementation. @[implemented_by] carries no proof obligation (@[csimp] would), and no theorem anywhere in the tree establishes that the two agree. Every native_decide in the ItFromBit subtree therefore evaluates the replacement, not the interpreter the theorems are about. Documented in docs/RIGOR-DETECTORS.md; registered here so a NEW escape site turns the suite red while this known one does not.",
+      "retired_session": 904,
+      "verified_date": "2026-10-06",
+      "retirement_note": "The implemented_by attribute is absent from current source. Historical reason retained verbatim; it does not describe a live escape site."
     },
     {
       "file": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
       "attr": "implemented_by",
       "name": "bfRunOnInputImplFast",
-      "reason": "DISCLOSED, NOT DISCHARGED. Sibling of the bfRunImplFast entry above, for bfRunOnInput. Same trust chain: kernel -> Lean compiler -> an unverified replacement implementation. Retiring it means proving bfRunOnInputImplFast = bfRunOnInput, or converting the dependent native_decide sites to kernel decide (46 native_decide uses remain in the tree; s787 converted 46 of 88 and measured the threshold at 10^3-10^6 interpreter steps)."
+      "reason": "DISCLOSED, NOT DISCHARGED. Sibling of the bfRunImplFast entry above, for bfRunOnInput. Same trust chain: kernel -> Lean compiler -> an unverified replacement implementation. Retiring it means proving bfRunOnInputImplFast = bfRunOnInput, or converting the dependent native_decide sites to kernel decide (46 native_decide uses remain in the tree; s787 converted 46 of 88 and measured the threshold at 10^3-10^6 interpreter steps).",
+      "retired_session": 904,
+      "verified_date": "2026-10-06",
+      "retirement_note": "The implemented_by attribute is absent from current source. Historical reason retained verbatim; it does not describe a live escape site."
     }
   ]
 }
