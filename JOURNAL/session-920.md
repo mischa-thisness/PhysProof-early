@@ -1,0 +1,231 @@
+# Session 920 — 2026-10-06 (all seven open walls are statement findings; OSTheory has one inhabitant; header stats wired to stay current)
+
+## Goal
+
+Two threads, one from the owner and one from the loop.
+
+**The owner's mid-session instruction:** "ensure that all header stats, including the
+progress and roadmap, are always uptodate". It is recorded as a standing directive in
+`DIRECTIVES.md` (Dashboard freshness, session 920). It asks for wiring, not for a
+one-off correction: a published number that only a hand-run `make end` re-measures
+is stale by construction everywhere else (memory `feedback_publish_path_measures_nothing`).
+
+**The loop's thread:** the briefing's plan had no primary target. Every ranked target
+was a FATIGUED wall, and the wall rotation named `horizontalLift_unique`, with the
+success metric "a fresh statement re-verification that changes a wall's
+classification". The s919 sweep had left a lead in its notes. `ConnectionForm` is a
+subsingleton, so horizontality reduces to "the `Classical.choose` velocity vanishes",
+and that witness is pinned only on constant paths. So the plan was to re-verify the
+statement of every wall before any more proof effort, and to measure the reach of
+the s919 Lean axiom-cache defect for its pending owner decision.
+
+**Outcome:** all seven open, non-permanent sorrys are statement findings, not open
+mathematics as typed. All seven verdicts are kernel-checked, and fourteen skeptic
+re-runs refuted none. Two decisive results are landed as kernel records. No sorry
+was closed and no degenerate proof was landed. The cache defect hides no project
+axiom in the current build, and this was independently verified. HEADER-STATS
+OUTCOME: see the section below.
+
+## What we proved / What we advanced
+
+### The seven walls, re-verified (META/s920-wall-reverify/VERDICTS.md)
+
+One agent per wall re-read the statement and every definition it mentions,
+transitively. Each built probes compiled against the s920 build, and each verdict
+was then attacked by two independent skeptics who re-ran the probes and wrote their
+own. The table below is the result.
+
+| Wall | Verdict as typed |
+|---|---|
+| `horizontalLift_unique` | choice-dependent; jointly unsatisfiable with its sibling |
+| `horizontalLift_exists_unconditional` | choice-dependent, the opposite way |
+| `Wightman_massGap_implies_OS_massGap` | provable from `0 < Δ` alone (`OSTheory` has one inhabitant) |
+| `haagKastler_is_lcqft_on_minkowski_unconditional` | equivalent to `True` for every theory and spacetime |
+| `self_verification_chain` | provable with a constant BF program (the `typeCheck` stub) |
+| `latticeGapSurvivesContinuumLimit_unconditional` | equivalent to `True`; existing registration accurate |
+| `uv_stability` | equivalent to `True`; existing s852 registration accurate |
+
+**`PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean`** (new). This file settles
+the question that `HorizontalLiftGap.lean` (s889) explicitly left open: that file
+had said its result was "not a refutation". The new file proves five things:
+
+- Each live marker is a schema in the velocity family, instantiated at the
+  `Classical.choose` (`live_iff_schema`, `live_exists_iff_schema`).
+- Horizontality is exactly "the velocity vanishes", for every connection form
+  (`horizontal_iff`).
+- Uniqueness is false at the zero assignment, on a concrete ℤ/2 bundle with every
+  hypothesis instantiated (`schema_false_at_zero`). It is true at `Vstar`, which is zero
+  on constant paths and one elsewhere (`schema_true_at_Vstar`). Both assignments are
+  legitimate values of the choice.
+- Existence goes the other way (`exists_true_at_zero`, `exists_false_at_Vstar`).
+- **For every legitimate assignment the two cannot both hold** (`pair_unsat`, and
+  `live_pair_unsat` for the live markers, taken as hypotheses so the environment never
+  acquires `False`).
+
+So "charter Layer 7 closes the two sorrys" is impossible as typed, and
+`parallelTransport_const_loop` and `holonomyGroup_one_mem` rest on a jointly
+unsatisfiable pair. This is the s788 inconsistency of the deleted axiom pair, back
+in the form of two sorrys.
+
+**`PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean`** (new, pure kernel).
+`OSTheory_eq_trivial`: every OS theory is `trivialOSTheory`. The mechanism:
+
+- `schwinger_linear` holds over EVERY function, and `euclidean_covariance` at `R = 1`
+  with the unit time vector gives invariance under one fixed translation `τ`.
+- So every `g` is a coboundary `F − F∘τ`, where `F` is the discrete antiderivative
+  along `⌊x₀⌋` (`linear_invariant_zero`), and `S_n ≡ 0` for `n ≥ 1`.
+- `S₀` is evaluation on the one-point space.
+
+This strengthens s919's `os_hasMassGap_schwinger_two_eq_zero`: the gap hypothesis
+was never needed. `hasMassGap_iff` gives `os.hasMassGap Δ ↔ 0 < Δ`, and
+`exists_hasMassGap_iff` shows that the Wightman wall's conclusion is exactly `0 < Δ`.
+No axiom becomes inconsistent, and I checked every axiom whose type mentions
+`OSTheory`:
+
+- `os_reconstruction_…_axiom` reduces to "a nontrivial gapped Wightman theory exists"
+  (s919);
+- `WickTwoPointCompatible.placeholder` is opaque;
+- the two thermodynamic-limit axioms were already labelled degenerate.
+
+**Bookkeeping.**
+
+- Each wall got a `verification:` attempt with a `STATEMENT:` reason that cites the
+  evidence, plus the `likely-bug` tag. The classifier's statement-finding route needs
+  both. The attackable pool went from 2 to 0 and statement findings from 5 to 7.
+- I added dated s920 corrections where these results falsify existing notes and kept
+  the original sentences. In `Connection.lean` these are the two "the STATEMENT is
+  true classical mathematics" notes and the `parallelTransport_const_loop` docstring.
+  In `Reconstruction.lean` it is the Wightman wall docstring and the s790 tripwire,
+  which points the wrong way. In `OsterwalderSchrader.lean` it is the s803 note that
+  called the S₂ ≡ 0 claim unestablished.
+
+### The cache defect's reach (META/s920-cache-defect-reach/)
+
+**The instrument.** I built an uncached, cycle-correct closure walk. It is an
+iterative Tarjan SCC over the kernel environment's dependency graph that never reads
+`exportedAxiomsExt`, and two memo-free BFS walks cross-check it. I ran it over the
+whole `import PhysProof` environment: 780,782 constants and all 6,711 closure-based
+guard lines.
+
+**Current build.** No project axiom and no `sorryAx` hides from any cached closure,
+and no guard verdict flips. 1,322 constants under-report, but each loses only
+kernel-three axioms, 15 of them in PhysProof. The defect also shows inside Lean
+core's own oleans.
+
+**Control.** I planted the defect in a scratch module and compiled it to a real olean.
+The real `assert_pure_kernel` / `assert_not_axiom` then PASS on 28 of 122 downstream
+theorems that carry the planted axiom.
+
+**Independent verification.** A second instrument, sharing no code with the first,
+SUPPORTED the result and widened the exposure: 36 constants can lose a project axiom
+if a rebuild re-rolls the export order. All of them sit behind `OrthogonalizingEvolution`
+and the `LCQFT` structures. None of their 11 current guard lines can be fooled
+silently.
+
+This is filed as a follow-up on `s919-lean-axiom-cache-defect`. The option is still
+the owner's to choose.
+
+### Header stats (the owner's directive)
+
+HEADER-STATS RESULT TO BE WRITTEN WHEN THE IMPLEMENTATION AND REVIEW LAND.
+
+## What worked / what didn't
+
+- **Re-verifying statements instead of rotating past walls.** Seven sessions of
+  "wall rotation" had produced no artefact. One sweep of the statements reclassified
+  all seven, and two of the verdicts were strong enough to land as theorems.
+- **The decisive horizontal-lift fact was a property of the pair.** Re-checking one
+  marker at a time reproduces s889's "underdetermined, not a refutation", which is
+  correct and not enough. The joint unsatisfiability appears only when existence and
+  uniqueness are read together. Logged as `pexp-920-01`.
+- **The prior notes pointed the wrong way twice.** The s790 tripwire said that
+  strengthening `hasMassGap` would make the Wightman wall attackable; it would make
+  it false. The s803 note doubted the S₂ ≡ 0 claim that turns out to hold for every
+  theory.
+- **Fable credits were exhausted from the first agent of every fleet.** Every
+  `model: 'fable'` call failed at once, and the session-model fallback (memory
+  `fable_credits_fallback`) completed every agent. No work was lost.
+- **Probes waited on the asynchronous environment replay** (42 GB). Without the probe
+  runner's wait-for-`lean4checker` guard, the 4-slot fleet would have overlapped it.
+
+## Difficulty calibration
+
+The briefing priced `horizontalLift_unique` as HARD charter Layer 7 work
+("manifold Picard–Lindelöf"). As typed it is not Layer-7 mathematics at all: the
+statement is about a `Classical.choose`. The same holds for the other six. The cost
+that was actually paid, about 3 hours of agent time and two in-tree files of 465 and
+255 lines, bought a classification rather than a proof.
+
+## Literature / Evidence
+
+- Kobayashi & Nomizu, *Foundations of Differential Geometry* I, Prop. II.3.1–3.2
+  (horizontal lifts: the textbook theorem the markers were meant to state).
+- K. Osterwalder & R. Schrader, "Axioms for Euclidean Green's functions", Commun. Math.
+  Phys. 31 (1973) 83–112, and "… II", 42 (1975) 281–305
+  ([Project Euclid](https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-31/issue-2/Axioms-for-Euclidean-Greens-functions/cmp/1103858969.full)).
+  There the Schwinger functions are distributions on test functions, and dropping
+  that restriction is what collapses `OSTheory`.
+- R. Haag & D. Kastler, "An algebraic approach to quantum field theory", J. Math. Phys.
+  5 (1964) 848–861.
+- R. Brunetti, K. Fredenhagen & R. Verch, "The generally covariant locality principle",
+  Commun. Math. Phys. 237 (2003) 31–68
+  ([arXiv:math-ph/0112041](https://arxiv.org/abs/math-ph/0112041),
+  [doi:10.1007/s00220-003-0815-7](https://doi.org/10.1007/s00220-003-0815-7)). In
+  both, Einstein causality is keyed on causal separation of regions, not on
+  set-theoretic disjointness.
+- Citations checked by web search this session.
+- Receipts: `META/s920-wall-reverify/VERDICTS.md` (all probes and skeptic files),
+  `META/s920-cache-defect-reach/{NOTES,VERIFY}.md`, the s920 full build (8772 jobs,
+  0 errors, linters passed).
+
+## In plain language
+
+The seven "hardest open problems" on the board turned out to be doors painted on a
+wall. You cannot pick the lock of a painted door, and seven sessions of trying were
+spent on that. Two of them are a special case: a pair of contracts that each read
+fine but together promise the same car to two buyers. However the dealer's unwritten
+coin lands, one of them has to be broken. The work is to redraw the floor plan
+(restate the statements), not to keep picking locks.
+
+Analogy confidence: 70/100
+
+## What should happen next
+
+Owner decisions opened this session (records in `JOURNAL/continuity/`):
+
+- `s920-horizontal-lift-restatement`: (A) an explicit velocity with a
+  genuine-derivative hypothesis, or (B) charter Layer 7 proper. Either way the two
+  markers must be restated together.
+- `s920-ostheory-test-function-restatement`: `OSTheory` over Schwartz test functions.
+  The sibling consumers need re-auditing either way, and `OSTheory_eq_trivial` is the
+  regression check.
+- `s920-haag-kastler-restatement`: retire it as degenerate, or replace it with a
+  `LocCovAlgQFT` layer whose causality is keyed on `CausalOrderOn`.
+- `s920-statement-finding-walls-open-count`: how the public "Open: 7" should present
+  seven statement findings.
+- `prop-2026-10-07-001`: five gated header-number corrections.
+
+For the loop: the attackable pool is empty, so proof work moves to charter roads.
+road-003's last unit (U4b-iii) is a change to a published type and already needs a
+proposal. The M2 strong-coupling road has no decomposition yet.
+
+### Previous predictions
+
+s919 opened `s919-lean-axiom-cache-defect` with three options. s920 measured the
+defect's reach without choosing an option (follow-up 16bf6592).
+
+## Session audit
+
+- Integrated build: `bash scripts/lake-build.sh` full, 8772 jobs, 0 errors, all linting
+  checks passed (after the two new modules and the docstring corrections).
+- Environment replay at session start: CLEAN, 460 modules (`lean4checker`, 00:42Z).
+- Probes: every wall probe compiled with `lake env lean` against the s920 build. They
+  are not part of the build; the two landed files are.
+- Publication of heartbeat 689: sync acknowledged, and a public readback of the label,
+  session and title matched.
+
+## Sorry status changes
+
+None closed. Seven re-verified and retagged (`likely-bug` + a `STATEMENT:` verification
+attempt each): their class moved from attackable or statement finding to statement
+finding. The open count stays 7.

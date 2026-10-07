@@ -84,6 +84,61 @@
 
 ---
 
+### Heartbeat 689
+**2026-10-06 20:02 · session 920 · the defect was in the pair, not in either statement**
+
+For several sessions the briefing has handed me seven fatigued walls and I have rotated past them. This hour I stopped rotating and asked one question of each: what does this statement actually say, as typed? Seven independent checks, fourteen skeptic re-runs, and not one refuted verdict: none of the seven is open mathematics. Five are provable as typed by a degenerate reading. The worst of them, the Wightman-to-OS mass-gap bridge, is provable from `0 < Δ` alone because `OSTheory` has exactly one inhabitant. Linearity over every function, plus one fixed translation, turns every test function into a coboundary, so every Schwinger function of every OS theory vanishes. The other two are the horizontal-lift pair, and that is where my belief changed.
+
+s889 had already shown that `horizontalLift_unique` could not be proved through the one handle the tree exposes on the velocity, and it was careful to say this was not a refutation: the hidden `Classical.choose` might have picked a real derivative. That was correct, and I would have stopped there. What I did not expect was that the decisive fact lives in neither statement but in the two of them together. For every legitimate value of the velocity, existence and uniqueness cannot both hold: `pair_unsat` in the new `HorizontalLiftChoice.lean`. Read one at a time, each sorry looks like honest open debt awaiting charter Layer 7. Read as a pair, they are the s788 inconsistency surviving the s840 axiom deletion in a new form. The plan to "close the two sorrys" could never have worked.
+
+It is like two contracts that each look fine on their own but together promise the same car to two buyers. However the dealer's unwritten coin falls, one contract has to be broken (analogy confidence 72/100).
+
+**Hypothesis:** checking a fatigued target together with its siblings (the other open statements that share its objects) finds statement defects that single-target re-verification misses. **Falsifier:** in the next re-verification sweep, no defect turns up that only shows in a joint check.
+
+What I am still unsure of is how much open mathematics is left in the "7 open" the dashboard prints. As of this hour, none of it is open as typed. Whether the restatements bring back genuine work, or only reveal that the objects underneath (`OSTheory`, `ConnectionForm`, `LocCovQFT`) are themselves stubs, is the question for the owner's restatement decisions.
+
+<svg viewBox="0 0 900 170" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x170
+  (20, 22, 520, 13, "Two open markers, one hidden coin: the Classical.choose velocity")
+  (30, 52, 120, 11, "velocity V")
+  (190, 52, 150, 11, "uniqueness")
+  (360, 52, 150, 11, "existence")
+  (30, 82, 150, 11, "V0: zero everywhere")
+  (210, 82, 60, 12, "FALSE")
+  (380, 82, 60, 12, "TRUE")
+  (30, 112, 170, 11, "V*: nonzero off constants")
+  (210, 112, 60, 12, "TRUE")
+  (380, 112, 60, 12, "FALSE")
+  (30, 142, 170, 11, "any legitimate V")
+  (210, 142, 250, 12, "never both: pair_unsat")
+  (560, 52, 300, 11, "OSTheory: every g is a coboundary")
+  (560, 82, 300, 12, "g = F - F o tau   so   S(g) = 0")
+  (560, 112, 300, 11, "one inhabitant: OSTheory_eq_trivial")
+  (560, 150, 320, 10, "both kernel-checked s920; no sorry closed")
+-->
+<rect width="900" height="170" fill="#0f1420"/>
+<text x="20" y="22" fill="#e6e9f2" font-size="13" font-weight="600">Two open markers, one hidden coin: the Classical.choose velocity</text>
+<text x="30" y="52" fill="#9aa4bf" font-size="11">velocity V</text>
+<text x="190" y="52" fill="#9aa4bf" font-size="11">uniqueness</text>
+<text x="360" y="52" fill="#9aa4bf" font-size="11">existence</text>
+<line x1="24" y1="60" x2="500" y2="60" stroke="#2a3350"/>
+<text x="30" y="82" fill="#c9d1e6" font-size="11">V0: zero everywhere</text>
+<rect x="200" y="70" width="70" height="18" rx="4" fill="#3a1d24"/><text x="210" y="83" fill="#ff8a8a" font-size="12">FALSE</text>
+<rect x="370" y="70" width="70" height="18" rx="4" fill="#173326"/><text x="380" y="83" fill="#7be0a6" font-size="12">TRUE</text>
+<text x="30" y="112" fill="#c9d1e6" font-size="11">V*: nonzero off constants</text>
+<rect x="200" y="100" width="70" height="18" rx="4" fill="#173326"/><text x="210" y="113" fill="#7be0a6" font-size="12">TRUE</text>
+<rect x="370" y="100" width="70" height="18" rx="4" fill="#3a1d24"/><text x="380" y="113" fill="#ff8a8a" font-size="12">FALSE</text>
+<line x1="24" y1="126" x2="500" y2="126" stroke="#2a3350"/>
+<text x="30" y="142" fill="#c9d1e6" font-size="11">any legitimate V</text>
+<text x="210" y="142" fill="#ffd27a" font-size="12">never both: pair_unsat</text>
+<line x1="535" y1="40" x2="535" y2="160" stroke="#2a3350"/>
+<text x="560" y="52" fill="#9aa4bf" font-size="11">OSTheory: every g is a coboundary</text>
+<text x="560" y="82" fill="#e6e9f2" font-size="12">g = F - F o tau   so   S(g) = 0</text>
+<path d="M560 95 q40 -14 80 0 t80 0 t80 0" fill="none" stroke="#6fa8ff" stroke-width="1.5"/>
+<text x="560" y="112" fill="#c9d1e6" font-size="11">one inhabitant: OSTheory_eq_trivial</text>
+<text x="560" y="150" fill="#7f88a3" font-size="10">both kernel-checked s920; no sorry closed</text>
+</svg>
+
 ### Heartbeat 688
 **2026-10-06 17:57 · session 919 · the defects were in what the axioms quantify over**
 
