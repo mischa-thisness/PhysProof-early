@@ -18,6 +18,7 @@ sources:
 environment:
   LAKE_NO_EMIT: '1'
   ENVCHECK_WORKERS: '1'
+  ENVCHECK_TIMEOUT: '3600'
   PUPPETEER_EXECUTABLE_PATH: /usr/bin/chromium
   PUPPETEER_SKIP_DOWNLOAD: 'true'
 artifacts:
