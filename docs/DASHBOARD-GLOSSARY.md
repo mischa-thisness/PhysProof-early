@@ -525,9 +525,9 @@ A dimensionless LQG constant fixed by matching black-hole entropy to Bekenstein-
 
 ### GUT / grand unification {#gut}
 
-**In plain terms.** Imagine three brothers who look like strangers in the chilly outdoors, bundled in different coats, but who turn out to be one family once you step into a warm room. A **Grand Unified Theory** bets that the Standard Model's three forces are exactly like that: distinct at the low energies we live in, but a single force at scorching high energies where one larger symmetry group reigns. The magic is in the packing: a single `Spin(10)` spinor representation holds precisely one generation of matter — every quark and lepton, no leftovers, no missing seats. PhysProof formalizes the chain $\mathrm{SU}(5)\to\mathrm{Spin}(10)$ along with how that one symmetry breaks apart as things cool down.
+**In plain terms.** Imagine three brothers who look like strangers in the chilly outdoors, bundled in different coats, but who turn out to be one family once you step into a warm room. A **Grand Unified Theory** bets that the Standard Model's three forces are exactly like that: distinct at the low energies we live in, but a single force at scorching high energies where one larger symmetry group reigns. The magic is in the packing: a single `Spin(10)` spinor representation holds precisely one generation of matter — every quark and lepton, no leftovers, no missing seats. PhysProof states the chain $\mathrm{SU}(5)\to\mathrm{Spin}(10)$ (so far with maps too weak to promise a true embedding into $\mathrm{Spin}(10)$, a gap flagged in session 919) along with how that one symmetry breaks apart as things cool down.
 
-The Standard Model gauge group embeds into a simple group, SU(5) → Spin(10), one spinor per generation. PhysProof formalizes embeddings, anomaly cancellation, symmetry breaking, coupling unification.
+The Standard Model gauge group embeds into a simple group, SU(5) → Spin(10), one spinor per generation. PhysProof formalizes the Standard Model's embedding into SU(5), anomaly cancellation, symmetry breaking, coupling unification. The SU(5) and Pati-Salam inclusions into Spin(10) are homomorphism axioms that session 919 registered as degenerate statements: no injectivity or kernel condition yet, so no embedding into Spin(10) is asserted.
 
 ### anomaly cancellation {#anomaly}
 
@@ -553,6 +553,6 @@ The self-referential capstone: the proof that physics is computation is itself a
 
 *Last updated:
 <!-- AUTO-STATE:session -->
-918
+919
 <!-- /AUTO-STATE:session -->
 (refilled by `scripts/update-doc-state.py` on every `make end`).*

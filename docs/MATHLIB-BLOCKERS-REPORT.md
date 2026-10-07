@@ -1,5 +1,30 @@
 # Mathlib Blockers — Historical Reference / Now the In-House Build Queue
 
+> **Session 919 note (2026-10-06).** The body below is a session-234 snapshot.
+> s919 changed five of its items. The body is otherwise left as written.
+>
+> - **Gap 1 and the §4 "Session 235" plan** (permanent Laplace expansion). The s235
+>   axiom `bosonGramPerm_cons_laplace` is a theorem; the `fermionDualMapExt` quartet
+>   is now a def plus three theorems. `FockSpace.lean` declares no axiom.
+> - **Gap 4** (Cameron–Martin). `cameron_martin_withDensity_axiom` now assumes
+>   `[SecondCountableTopology H]`, because the unrestricted form rules out
+>   real-valued-measurable cardinals.
+> - **Gap 7, proposed solution 1** (`gaugeElement_continuous`). The tree's later
+>   inverse-continuity axiom, `gaugeElement_inv_continuous_axiom`, was kernel-refuted
+>   in s919 and deleted. `PrincipalBundle` gained the field `division_continuous`, and continuity
+>   is now the theorem `GaugeTransformation.continuous_gaugeElement_inv_smul`.
+> - **Gap 8 and the §4 "Session 237" item** (`transferMatrix_contraction`). The
+>   axiom `transferMatrix_contraction_axiom` (s239) is a pure-kernel theorem. Over
+>   Mathlib's `Measure.haar` its statement was equivalent to `Measure.haar univ = 1`.
+>   The owner-approved repair normalised the time-slice measures to `haarMeasure ⊤`.
+> - **Gap 9, proposed solution 1** (Baez–Huerta diagram axiom). The tree's
+>   `baez_huerta_commutative_axiom` has that shape. s919 found it satisfied by the
+>   trivial pair of inclusions (both `:= 1`), because `inclSU5_Spin10` and
+>   `inclPS_Spin10` are bare homs, now registered DEGENERATE. It carries no
+>   Baez–Huerta content until those two are restated (RQ-2).
+>
+> Evidence: `META/s919-scope/landing/fock/`, `META/s919-scope/repair/{cameron-martin,gauge-division,haar,degenerate-relabel}/`.
+>
 > **Session 397 charter banner (2026-05-03).** This document is now read
 > as the **historical snapshot of what later became the PhysProof in-house
 > build queue.** Per the Yang-Mills construction charter
@@ -447,6 +472,9 @@ obstruction behind Gribov ambiguity).
    `sorry`. Add a Mathlib-debt axiom `gaugeElement_continuous`
    given `smooth_torsor_action` hypothesis. **~15 lines axiom,
    10 lines to use.**
+   *(s919 note: the tree's inverse-continuity axiom was kernel-refuted
+   and deleted; continuity now comes from the `PrincipalBundle` field
+   `division_continuous`. See the Session 919 note at the top.)*
 2. **Punt `gribov_no_global_gauge`** — mark as an axiom with Singer
    theorem citation (Singer, Commun. Math. Phys. 60 (1978), 7-12).
    **~30 lines.** This is a *theorem in the smooth category* that
@@ -456,6 +484,9 @@ obstruction behind Gribov ambiguity).
    long-term.
 
 ### Gap 8 — Lattice transfer matrix contraction (Schur test)
+*(s919 note: `transferMatrix_contraction_axiom` is a pure-kernel theorem
+since s919. See the Session 919 note at the top.)*
+
 **Affected open sorrys:** 1
 - `transferMatrix_contraction` (`MassGapFromLattice.lean:1026`, hard)
 

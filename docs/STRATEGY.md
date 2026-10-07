@@ -33,7 +33,7 @@ the demonstration **visible, continuous, and accelerating**.
 
 ### Pillar 1: Yang-Mills Mass Gap ($1M Millennium Prize)
 
-**Current state (session <!-- AUTO-STATE:session -->918<!-- /AUTO-STATE:session -->):** <!-- AUTO-STATE:counts:open -->7<!-- /AUTO-STATE:counts:open --> attackable open, <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck (permanent-by-design admissions, preserved by policy). **Headline done <!-- AUTO-STATE:counts:headline -->649 = 555 genuine + 21 specified + 73 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->** (see `.proof-kind-history.jsonl` for the live split). **Pillar 1: SHAPED except 2 ledger-kind blockers** per `release-audit.py --pillar yang-mills` (s711): every YM-scope axiom again carries a named referent — the s711 registry fix ledgered the 20 docstring-declared debt axioms (16 `freeScalarField_*` W-axiom lifts, `bosonGramPerm_cons_laplace`, 2 `fermionDualMapExt_*`, `baez_huerta_commutative_axiom`) into `mathlibDebtItems`, flipping them from L4-unclassified back to L2-named and dropping the audit from 21 blockers to 2 — and every YM-scope `_unconditional` companion is status=done. That s711 snapshot named 2 remaining `mathlib_pr` ledger blockers; one of them, `weighted_stepFun_L2_convergence`, was never a legitimate upstream candidate — it was kernel-refuted in s800 (`False` is derivable from it) and deleted in s906, and its blocker entry was retired in s908 (dormant `retired_blocker` in `docs/pillar-criteria.json`, never to be filed). For the live list run `python3 scripts/release-audit.py --what-blocks yang-mills` (s911: 3 — two unclassified `fermionDualMapExt*` axioms and the drafted `spectral_theorem_bounded_self_adjoint` ledger entry, whose "filed upstream" exit criterion predates the in-house charter). Two attack strategies are formalized (lattice + Euclidean/OS). **Active pillar rotated yang-mills → riemann (session 394)** — yang-mills closed; the remaining deep work is the charter build queue in `docs/YANG-MILLS-CONSTRUCTION.md` (§3). Per-session closure history (s450 three-closure loop, s439–s443 companion sweep, s419 SignedRiesz arc, s394 Kraft/Clebsch reformulations, s392 Yarotsky, s331 Fermion bound ladder, …) lives in `JOURNAL/` and `.sorry-db` attempt history — those track it better than a changelog here.
+**Current state (session <!-- AUTO-STATE:session -->919<!-- /AUTO-STATE:session -->):** <!-- AUTO-STATE:counts:open -->7<!-- /AUTO-STATE:counts:open --> attackable open, <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> stuck (permanent-by-design admissions, preserved by policy). **Headline done <!-- AUTO-STATE:counts:headline -->649 = 555 genuine + 21 specified + 73 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->** (see `.proof-kind-history.jsonl` for the live split). **Pillar 1: SHAPED except 2 ledger-kind blockers** per `release-audit.py --pillar yang-mills` (s711): every YM-scope axiom again carries a named referent — the s711 registry fix ledgered the 20 docstring-declared debt axioms (16 `freeScalarField_*` W-axiom lifts, `bosonGramPerm_cons_laplace`, 2 `fermionDualMapExt_*`, `baez_huerta_commutative_axiom`) into `mathlibDebtItems`, flipping them from L4-unclassified back to L2-named and dropping the audit from 21 blockers to 2 — and every YM-scope `_unconditional` companion is status=done. That s711 snapshot named 2 remaining `mathlib_pr` ledger blockers; one of them, `weighted_stepFun_L2_convergence`, was never a legitimate upstream candidate — it was kernel-refuted in s800 (`False` is derivable from it) and deleted in s906, and its blocker entry was retired in s908 (dormant `retired_blocker` in `docs/pillar-criteria.json`, never to be filed). For the live list run `python3 scripts/release-audit.py --what-blocks yang-mills` (s911: 3 — two unclassified `fermionDualMapExt*` axioms and the drafted `spectral_theorem_bounded_self_adjoint` ledger entry, whose "filed upstream" exit criterion predates the in-house charter. s919 re-run, 2026-10-06, against the census generated 23:54Z, after the s919 FockSpace landing made `fermionDualMapExt` a def and `fermionDualMapExt_ιMulti` a theorem: 1 blocker, the drafted `spectral_theorem_bounded_self_adjoint` ledger entry; the two `fermionDualMapExt*` rows are gone. That census was regenerated while a build was in flight, so re-check the count at close-out). Two attack strategies are formalized (lattice + Euclidean/OS). **Active pillar rotated yang-mills → riemann (session 394)** — yang-mills closed; the remaining deep work is the charter build queue in `docs/YANG-MILLS-CONSTRUCTION.md` (§3). Per-session closure history (s450 three-closure loop, s439–s443 companion sweep, s419 SignedRiesz arc, s394 Kraft/Clebsch reformulations, s392 Yarotsky, s331 Fermion bound ladder, …) lives in `JOURNAL/` and `.sorry-db` attempt history — those track it better than a changelog here.
 
 **Summit reframe (session 888 — D1 of `prop-2026-08-26-001`, approved by
 Mischa).** The next summit theorem on the Yang-Mills road is the
@@ -106,7 +106,17 @@ PhysProof is the ONLY project building unbounded spectral theory.
 **Three-level unification already formalized:**
 
 1. **Physical:** SM gauge group `(SU(3) x SU(2) x U(1))/Z6` embeds into
-   compact simple G (SU(5), Spin(10), etc.)
+   compact simple G (SU(5), Spin(10), etc.). *s919 (2026-10-06):* the
+   Spin(10) leg is formalized only as the bare homs `inclSU5_Spin10` and
+   `inclPS_Spin10`. Both are registered as DEGENERATE statements
+   (`degenerateStatementItems`): the trivial hom inhabits them, so neither
+   states an embedding yet. The s336 deletion of the unused
+   `inclSU5_Spin10_injective` left the SU(5) map a bare hom; the Pati–Salam
+   map never carried a kernel condition. Item RQ-2 in
+   `META/s919-scope/repair/degenerate-relabel/FOLLOWUPS.md` §5 restates SU(5)
+   as an injective hom and Pati–Salam as a hom with kernel ℤ/2. Bare
+   injectivity would be false for Pati–Salam, because the Lean domain is
+   unquotiented.
 2. **Methodological:** `yang_mills_existence_and_mass_gap G` is quantified
    over ALL compact simple G -- one proof covers every GUT group
 3. **Philosophical:** The bootstrap closes computation -> information ->
@@ -178,8 +188,20 @@ Even as a sorry, this would be the first formal connection between
 RH and quantum mechanics, using PhysProof's unique spectral infrastructure.
 
 This signature has since been planted as `berryKeatingConjecture` in
-`PhysProof/Targets/RiemannHypothesis.lean` (with a `_unconditional`
-companion, both status=done over a registered Mathlib-debt axiom).
+`PhysProof/Targets/RiemannHypothesis.lean`, with a `_unconditional`
+companion. `berryKeatingConjecture` is status=done in conditional form
+(specified bucket) and was never an axiom carrier. Through s918 the companion was status=done over a
+registered Mathlib-debt axiom, `berry_keating_operator_existence_axiom`
+(the census lists it as one of that axiom's three carriers). In s919
+(2026-10-06) that axiom's statement was proved equivalent to Mathlib's
+`RiemannHypothesis`, in pure kernel
+(`berryKeatingOperatorExistenceProperty_iff_riemannHypothesis`). It is
+now restated and renamed `riemann_hypothesis_axiom : RiemannHypothesis`
+and ledgered in `frontierResearchItems` (level 4) rather than as debt.
+The old name survives as a deprecated theorem proved from it.
+`berryKeatingConjecture_unconditional` is pure kernel since s919: it is
+re-proved from the axiom-free diagonal witness
+`berryKeatingOperator_exists_diagonal`.
 Riemann is the active deep-work pillar (rotated in at s394); see
 `.sorry-db` for the live open set.
 

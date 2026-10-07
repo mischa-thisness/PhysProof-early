@@ -1246,10 +1246,11 @@ formalized at the level of a published proof in the research literature
 AND a Lean encoding becomes feasible. For most items in this list, this
 is years out.
 
-One entry is mathematics rather than physics: `riemann_hypothesis_axiom`
-(s919), an open conjecture stated verbatim as Mathlib's `RiemannHypothesis`.
-It sits here, not in `mathlibDebtItems`, because no Mathlib lemma or in-house
-construction retires it; only a proof of RH does. -/
+Some entries are mathematics rather than physics: the Connes trace-formula and
+Montgomery pair-correlation placeholders, and since s919 `riemann_hypothesis_axiom`,
+an open conjecture stated verbatim as Mathlib's `RiemannHypothesis`. It sits here,
+not in `mathlibDebtItems`, because no Mathlib lemma or in-house construction
+retires it; only a proof of RH does. -/
 def frontierResearchItems : List String :=
   [ -- Pregeometry / Spinfoam vertex amplitudes
     "BarrettCraneAmplitudeHolds.placeholder",

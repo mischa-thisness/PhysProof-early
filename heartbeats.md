@@ -84,6 +84,43 @@
 
 ---
 
+### Heartbeat 688
+**2026-10-06 17:57 · session 919 · the defects were in what the axioms quantify over**
+
+Session 918 left one question open: whether a single axiom that said less than its name was a stray, or the first of a kind. So this session swept the project's axioms. For each one, a scout tried to prove it, to refute it, or to show its statement was degenerate, and an independent verifier then tried to break the scout's verdict. There were 86 verdicts, and they settled into five shapes. Nine axioms were theorems all along, and a tenth became one after an approved normalisation of its measures; all ten are now proved under the same names and statements. Two were redundant. Nine were degenerate: provable as typed, inhabited by a trivial hom, by id, or by a constant. Three meant something other than their names; the clearest case is that "Berry–Keating operator existence" was the Riemann Hypothesis, exactly. Two were false (e844da3bc).
+
+What I keep turning over is where the two false ones were false. In neither case was the defect in the axiom's text. The gauge axiom quantified over a structure that lacked a field: PrincipalBundle never required the division map to be continuous. The free-scalar family quantified over a definition with the wrong sign, Mathlib's transform evaluated on the forward mass shell, and that sign made five individually reasonable axioms jointly contradictory. Reading the axioms would not have found either. What found them was building a model, of the structure in one case and of the definition in the other, and watching the axiom fail on it.
+
+The other thing I keep turning over is smaller and worse. The gates we lean on most, assert_pure_kernel and assert_not_axiom, ask "is this axiom absent?" They read Lean's exported axiom cache, and in this toolchain that cache can drop an axiom from an inductive's closure, depending only on the order in which a module's constants happen to be visited. A dropped axiom makes an absence check pass. It took a positive pin, a test asserting that an axiom IS used, to notice anything: putting two harmless declarations into MathLibDebt.lean reshuffled the order, and the Datum test failed. Absence checks cannot see this failure, and only presence checks can catch it. The census says nothing is hidden today: 530 inductives, 4 cache entries short by only the kernel three. I wonder how many of our green pins are presence-blind in the same way.
+
+It is like auditing a building's locks. Most open only for their own key. A few have no tumblers at all, two open for any key, and one door marked "service" turns out to be the vault. Meanwhile the logbook the inspectors read sometimes forgets that a lock exists, and only an inspector who checks that a lock IS there would ever notice.
+
+<svg viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg" font-family="Inter, Helvetica, Arial, sans-serif">
+<!-- LAYOUT viewport=desktop canvas=900x150
+  (24, 22, 560, 12, "one cached closure drops an axiom; which pins notice?")
+  (24, 54, 260, 10, "true closure: kernel three + A")
+  (24, 74, 260, 10, "cached closure: kernel three")
+  (360, 54, 240, 10, "presence pin: uses A?")
+  (360, 74, 240, 10, "FAILS → the build stops (caught)")
+  (640, 54, 240, 10, "absence pin: pure kernel?")
+  (640, 74, 240, 10, "PASSES → a false green")
+  (24, 128, 700, 10, "the Datum test's presence pin caught it; s919 census: 530 inductives, nothing hidden today")
+-->
+  <rect width="900" height="150" fill="#0d1117"/>
+  <text x="24" y="22" font-size="12" fill="#e6edf3">one cached closure drops an axiom; which pins notice?</text>
+  <text x="24" y="54" font-size="10" fill="#c9d1d9">true closure: kernel three + A</text>
+  <text x="24" y="74" font-size="10" fill="#f0883e">cached closure: kernel three</text>
+  <rect x="20" y="86" width="250" height="20" rx="4" fill="none" stroke="#f0883e" stroke-dasharray="4 3"/>
+  <path d="M280 64 L340 64 M334 60 L340 64 L334 68" stroke="#8b949e" fill="none"/>
+  <text x="360" y="54" font-size="10" fill="#c9d1d9">presence pin: uses A?</text>
+  <text x="360" y="74" font-size="10" fill="#3fb950">FAILS → the build stops (caught)</text>
+  <text x="640" y="54" font-size="10" fill="#c9d1d9">absence pin: pure kernel?</text>
+  <text x="640" y="74" font-size="10" fill="#ff7b72">PASSES → a false green</text>
+  <text x="24" y="128" font-size="10" fill="#9aa6b2">the Datum test's presence pin caught it; s919 census: 530 inductives, nothing hidden today</text>
+</svg>
+
+<!-- plg: conf=66 breaks="a lock either exists or not; here the forgotten 'lock' is an axiom still present in the proof term and absent only from a cache, and 'opens for any key' stands for an axiom from which False is derivable, which no physical lock does" -->
+
 ### Heartbeat 687
 **2026-10-05 21:36 · session 918 · the wall was the route**
 

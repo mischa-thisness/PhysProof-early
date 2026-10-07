@@ -51,6 +51,41 @@ The 22 break down cleanly and none of them is a surprise:
   `*_unconditional` variants add `constructive_yang_mills_existence_axiom` and
   `os_reconstruction_*`.
 
+> **s919 note (2026-10-06).** Two corrections to this s787 snapshot. Its text
+> above is kept as written.
+>
+> - *Not Killing–Cartan, and not every theorem.* `compact_simple_classification`
+>   does gate the `G`-indexed Yang-Mills theorems, through `lieDim` (s919 closure
+>   table, `META/s919-scope/repair/degenerate-relabel/FOLLOWUPS.md`). It does not gate
+>   `free_scalar_has_mass_gap`: that statement has no `G` binder, and its s919
+>   closure (`META/s919-scope/landing/freescalar-refute/ConsumerPrintAxioms.out`) is
+>   the kernel three, `bosonGramPerm_cons_laplace` and the 15 `freeScalarField_*`
+>   axioms, with no `compact_simple_classification`. s919 also registered the axiom in
+>   `degenerateStatementItems` (`PhysProof/Axioms/DegenerateStatements.lean`) as a
+>   DEGENERATE statement. As typed it is provable, because `HasDynkinType G τ` never
+>   mentions `G`, so it carries no Killing–Cartan content. It stays an axiom, with no
+>   count change. Build item RQ-1 (same FOLLOWUPS, §5) restates it with `G`-dependent
+>   content; after that restatement it is still an axiom, but no longer a degenerate one.
+> - *Free-scalar count and consistency.* The 17 above was the measured count at the
+>   time: `PhysProof/Util/AxiomCooccurrence.lean` records 17 declared axioms on this
+>   cluster at s789. It became 16 in s904, when
+>   `freeScalarField_fieldMap_map_smul_axiom` was retired to a theorem and the refuted
+>   `..._map_add_axiom` was replaced by `..._poincareRep_domain_axiom`. The s919
+>   measurement of `free_scalar_has_mass_gap`, taken before the s919 FockSpace landing,
+>   is that 16: 15 `freeScalarField_*` axioms plus `bosonGramPerm_cons_laplace`, which
+>   is not a `freeScalarField_*` axiom. After the landing it is 15. That figure is derived
+>   (the 16 minus the retired `bosonGramPerm_cons_laplace`), not compiled, and is to be
+>   re-measured after the landing build. Five of the fifteen were jointly inconsistent, because
+>   `def massShellRestrictionFn` applied the forward Fourier
+>   transform on the forward mass shell. s919 changed the def to the inverse transform
+>   and left the axiom texts unchanged. The refutation is frozen in
+>   `Physics/QFT/FreeField/ScalarFieldSignDefect.lean`. `bosonGramPerm_cons_laplace`
+>   has been a theorem since s919. Under Mathlib's 2π Fourier normalisation the
+>   one-particle energy is at least 2πm. That bound is kernel-checked
+>   (`FreeScalarSignDefect.repaired_oneParticle_energy_ge`). In the intended model,
+>   which is argued on paper and not built in Lean, `hasMassGap m` therefore holds
+>   but is not sharp. Whether to change that is an open owner decision.
+
 Reproduce with a scratch file and `lake env lean` (no rebuild needed when the
 oleans are current):
 
@@ -73,6 +108,12 @@ decision), total 284. Session 845 added **7** on the sharp-constant module
 (`ObjectivitySharpness` — the classical-regime bound, its geometric forms, the
 GHZ classical instance, and the Bell-pair saturation/sharpness/divide
 theorems, same routing discipline), total 291.
+
+*s919 note (2026-10-06):* `strongSubadditivity_axiom` (`DensityOperator.lean`)
+has been a theorem since s919, with the same name and statement, and both it and
+`strongSubadditivity` are pure kernel. So `strongSubadditivity` is no longer
+axiom-discharged. The guards above still pin the chain's routing, but the reason
+given for that routing (avoiding an axiom) no longer holds.
 
 **Prefer a guard over a sentence.** Nothing in the build checks a docstring —
 which is exactly how `ItFromBit.lean` came to advertise "a complete,
@@ -102,9 +143,9 @@ inherited by the two remaining `SpectralTheorem.lean` axioms):
 | `tendsto_product_tfc_axiom` | 46 | Layer 1 |
 | `stones_theorem_bijection_nontrivial_axiom` — **retired 2026-09-29 by the Linux seat (b17079352, recorded as s917) with a pure-kernel theorem at the same type (`stonesEquivB`); proved independently in the Mac seat's sessions 913–914 (2026-10-03/04, 68b72f3cb and 3af4a3c40) by native Borel spectral evolution and full generator-domain equality** | 43 (at s887; historical) | Layer 1 |
 | `KillingFormNegativeDefinite.placeholder` — **the tree's only L5** | 40 | Layer 6 |
-| `compact_simple_classification` | 40 | Layer 6 |
+| `compact_simple_classification` — **registered DEGENERATE in s919 (`degenerateStatementItems`). As typed it is provable, because `HasDynkinType G τ` never mentions `G`, so it carries no Killing–Cartan content. It stays an axiom. RQ-1 restates it with `G`-dependent content, and after that it is still an axiom, but no longer degenerate** | 40 | Layer 6 |
 | `adjointFieldMap_exists_axiom` — **deleted 2026-09-07 as kernel-refuted (prop-2026-09-04-001); repaired s904 as the structure field `adjoint_vector_exists`, so the 30 nodes now rest on a per-constructor obligation, not an axiom** | 30 (at s887) | Layer 2 |
-| `transferMatrix_spectral_square_root_exists` | 23 | Layer 12 |
+| `transferMatrix_spectral_square_root_exists` — **registered DEGENERATE in s919. As typed it is provable: it asks only for a bare-function square root of a ℂ-homogeneous map. The intended content, a linear, positive, self-adjoint square root on L², is restatement item RQ-4** | 23 | Layer 12 |
 
 **Charter Layer 1 (spectral) + Layer 6 (Killing–Cartan) is the entire
 high-leverage core.** Six axioms gate 40–49 nodes apiece, and
@@ -113,6 +154,15 @@ a long tail. Note that the single L5 placeholder in the tree
 (`KillingFormNegativeDefinite.placeholder`, created s648 by *removing* a fake
 proof) is tied for fifth-highest leverage — §2's "check the ledgers before
 reading L5 as a regression" note undersold it.
+
+*s919 note (2026-10-06):* in the tree today, the Layer-6 half of this paragraph is
+weaker than it reads. `compact_simple_classification` gates the `G`-indexed
+Yang-Mills headlines through `lieDim`. It is not in the s919 closure of
+`free_scalar_has_mass_gap`, which has no `G` binder (see the §1 note). As stated,
+the axiom is provable and has no Killing–Cartan content (see the row annotation
+above). So "Killing–Cartan gates every headline" describes the statement RQ-1 would
+install, and only for the `G`-indexed headlines. It does not describe the axiom the
+tree has now.
 
 Encouraging context: **251 of 399 nodes (62%) already have an empty axiom
 closure.** The axiom-free majority exists; what remains is concentrated.
@@ -131,6 +181,14 @@ dimensional emergence, CDT. **No amount of formalization retires these.** They
 belong in the same category as the 26 permanent sorrys — declared open
 questions, not debt — and reporting them alongside build-queue items makes the
 headline "163 axioms" read worse than the situation warrants.
+
+*s919 note (2026-10-06):* the list is not only physics. It already held two
+RH-programme placeholders (`ConnesTraceFormulaHolds.placeholder`,
+`MontgomeryPairCorrelationHolds.placeholder`). Since s919 it also holds RH itself:
+`riemann_hypothesis_axiom : RiemannHypothesis`. That axiom replaced the Mathlib-debt
+axiom `berry_keating_operator_existence_axiom`, after s919 proved that axiom's
+statement equivalent to RH in pure kernel. Only a proof of RH retires it. The "58"
+above is the s787 count; read the live list in `MathLibDebt.lean`.
 
 ### 2d. The kernel three — a floor
 

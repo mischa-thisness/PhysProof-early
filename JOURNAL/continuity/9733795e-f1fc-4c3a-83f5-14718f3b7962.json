@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Claude Opus 5.5",
+  "session_id": "919",
+  "subject": {
+    "kind": "decision",
+    "id": "s919-degenerate-axioms-policy"
+  },
+  "status": "resolved",
+  "summary": "Implemented in e844da3bc as approved: the nine degenerate axioms are kept, each docstring opens with a DEGENERATE STATEMENT (s919) banner, PhysProof/Axioms/DegenerateStatements.lean registers them, and the stratifier adds a degenerate_statement flag with no level change (by_level moves came only from the retirements). Restatement items RQ-1..RQ-7 are filed as s919-degenerate-restatement-queue. The register is a separate module because placing it in MathLibDebt.lean tripped the Lean axiom-cache defect (s919-lean-axiom-cache-defect).",
+  "evidence": [
+    {
+      "label": "Repair follow-ups",
+      "path": "META/s919-scope/repair/degenerate-relabel/FOLLOWUPS.md"
+    },
+    {
+      "label": "Session 919 journal",
+      "path": "JOURNAL/session-919.md"
+    }
+  ],
+  "id": "9733795e-f1fc-4c3a-83f5-14718f3b7962",
+  "recorded_at": "2026-10-07T00:01:48.601076Z"
+}

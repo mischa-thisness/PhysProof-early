@@ -52,14 +52,17 @@ All three GUT embeddings form a commutative square:
 
 This diagram COMMUTES: ι₃ ∘ ι₁ = ι₄ ∘ ι₂ (both compose to the same
 embedding SM → Spin(10)). This is the mathematical content of the
-statement that "all roads lead to Spin(10)."
+statement that "all roads lead to Spin(10)." In this library (s919) the two
+inclusions are bare homomorphisms registered as degenerate statements: the
+trivial hom inhabits each, so no embedding is asserted yet and the commuting
+square holds for the trivial pair (restatement item RQ-2).
 
 ## Main definitions
 
 * `Spin10` — Spin(10) as a compact simple Lie group (axiomatized)
 * `spinorRep16` — the 16-dimensional chiral spinor representation
-* `inclSU5_Spin10` — SU(5) ↪ Spin(10)
-* `inclPS_Spin10` — PS/Z₂ ↪ Spin(10)
+* `inclSU5_Spin10` — SU(5) → Spin(10) (a bare hom; degenerate statement, s919)
+* `inclPS_Spin10` — PS → Spin(10) (a bare hom; degenerate statement, s919)
 * `baez_huerta_commutative` — the commutative diagram theorem
 
 ## References
@@ -76,7 +79,9 @@ Spin(10) is the most elegant grand unified theory because one generation of ferm
 under SU(5), with the singlet being the right-handed neutrino that Spin(10) requires
 to exist. Both SU(5) and Pati-Salam embed as subgroups, and the Baez-Huerta
 commutative diagram shows that all embedding paths (SM -> SU(5) -> Spin(10) and
-SM -> PS -> Spin(10)) yield the same result. As a compact simple Lie group, Spin(10)
+SM -> PS -> Spin(10)) yield the same result. In this library the two inclusion
+axioms are, since s919, registered degenerate: they are bare homomorphisms that
+the trivial hom inhabits, so the embeddings are not yet stated. As a compact simple Lie group, Spin(10)
 satisfies CompactSimpleLieGroup and the Yang-Mills mass gap theorem applies directly.
 This file axiomatizes Spin(10), defines the spinor representation, and states the
 commutative diagram theorem.

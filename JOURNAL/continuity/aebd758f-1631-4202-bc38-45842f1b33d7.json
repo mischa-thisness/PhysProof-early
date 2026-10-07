@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Claude Opus 5.5",
+  "session_id": "919",
+  "subject": {
+    "kind": "decision",
+    "id": "s919-gauge-division-continuity"
+  },
+  "status": "resolved",
+  "summary": "Implemented in e844da3bc as approved. PrincipalBundle gains division_continuous : HasContinuousDivision G proj; gaugeElement_inv_continuous_axiom is deleted and its conclusion is the pure-kernel theorem GaugeTransformation.continuous_gaugeElement_inv_smul; the group instance on gauge transformations is axiom-free. The counter-model is kept over a verbatim frozen copy of the s918 field set (GaugeInvRefutation.PrincipalBundleWithoutDivision; principalBundleEquiv relates the two), and division_hypothesis_is_necessary proves the new field cannot be dropped. Root pin assert_axiom_retired holds; .refuted-axioms.json retired[] carries the record.",
+  "evidence": [
+    {
+      "label": "Repair follow-ups",
+      "path": "META/s919-scope/repair/gauge-division/FOLLOWUPS.md"
+    },
+    {
+      "label": "Session 919 journal",
+      "path": "JOURNAL/session-919.md"
+    }
+  ],
+  "id": "aebd758f-1631-4202-bc38-45842f1b33d7",
+  "recorded_at": "2026-10-07T00:01:48.515752Z"
+}

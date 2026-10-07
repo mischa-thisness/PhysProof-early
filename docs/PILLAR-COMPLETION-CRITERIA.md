@@ -114,6 +114,19 @@ are status=done.
 
 **Status (session 394)**: SHAPED at the audit boundary (named-blocked structure). PNT shipped (dual formalizations). `berryKeatingConjecture_unconditional` is the single existing positioning sorry. Active-pillar rotated to `riemann` session 394 — Track A (Mathlib upstream campaign) IS the work the v4.0.0 release-audit upstream-campaign exit criterion names (≥3 PRs filed). Currently at 0 PRs filed.
 
+**Status update (session 919, 2026-10-06)**: the s394 sentence above calling
+`berryKeatingConjecture_unconditional` "the single existing positioning sorry" no
+longer holds. The companion was status=done over the Mathlib-debt axiom
+`berry_keating_operator_existence_axiom` before s919. Since s919 it is pure
+kernel: it is re-proved from the axiom-free diagonal witness
+`berryKeatingOperator_exists_diagonal`. s919 also proved, in pure kernel, that the
+old axiom's statement is equivalent to Mathlib's `RiemannHypothesis`
+(`berryKeatingOperatorExistenceProperty_iff_riemannHypothesis`). The axiom is now
+restated and renamed `riemann_hypothesis_axiom : RiemannHypothesis` and ledgered in
+`frontierResearchItems` (level 4); the old name is a deprecated theorem. So the
+pillar's one RH-strength assumption now carries its real name. The out-of-scope
+item "RH itself proved" below is exactly what retiring it requires.
+
 **Scope paths**:
 - `PhysProof/Targets/RiemannHypothesis.lean`
 

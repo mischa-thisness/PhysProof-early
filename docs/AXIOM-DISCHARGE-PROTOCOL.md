@@ -16,10 +16,27 @@ than "all axioms closed."
 **Out of scope for any single session** (these are charter-Layer 11-15
 multi-session builds, not "wait for upstream" deferrals):
 `constructive_yang_mills_existence_axiom` (charter Layer 15),
-`berry_keating_operator_existence_axiom` (Riemann), `compact_simple_classification`
-(charter Layer 6, Killing-Cartan ~200pg), `os_reconstruction_*` (charter
-Layer 11, Glimm-Jaffe). These are multi-session in-house builds, with
-the construction stack itself the discharge plan.
+`compact_simple_classification` (charter Layer 6, Killing-Cartan ~200pg;
+see note (b) below), `os_reconstruction_*` (charter Layer 11, Glimm-Jaffe).
+These are multi-session in-house builds, with the construction stack itself
+the discharge plan.
+
+*s919 notes (2026-10-06).*
+
+(a) Until s919 this list also named `berry_keating_operator_existence_axiom`
+(Riemann) as an in-house build. s919 proved that axiom's statement equivalent
+to Mathlib's `RiemannHypothesis`, in pure kernel. It is now restated as
+`riemann_hypothesis_axiom : RiemannHypothesis` and ledgered in
+`frontierResearchItems` (level 4). No construction retires it; only a proof of
+RH does. It is out of scope for every session.
+
+(b) `compact_simple_classification` is registered in s919 as a DEGENERATE
+statement (`degenerateStatementItems`, `Axioms/DegenerateStatements.lean`). As typed it is
+provable, because `HasDynkinType G τ` never mentions `G`. Discharging it as
+stated would therefore prove nothing about Killing–Cartan. The multi-session
+work is restatement item RQ-1 in `META/s919-scope/repair/degenerate-relabel/FOLLOWUPS.md` §5:
+make `HasDynkinType` depend on `G`. RQ-1 expects the honest classification to
+stay an axiom afterwards.
 
 ## Step 0 — Session bootstrap
 
@@ -51,8 +68,15 @@ ourselves in-house. Mathlib lookup remains step 1 of the attempt ladder
   in-house target: port from Lean4Lean repo (Carneiro arXiv:2403.14064)
   into PhysProof's `Foundations/Metatheory/`. Charter-adjacent (not
   YM-specific but blocks the soundness story). ~2 k LOC.
-- `typeCheck_sound` — discharges from `IsDefEq.*` after those land.
-  Composition lemma; ~50 LOC.
+- `typeCheck_sound`. Until s919 this entry read "discharges from `IsDefEq.*`
+  after those land. Composition lemma; ~50 LOC." That plan was wrong. s919
+  registered the axiom as a DEGENERATE statement (`degenerateStatementItems`).
+  The local `typeCheck` is the constant `.outOfFuel` stub, so the axiom's
+  hypothesis never holds and the statement is provable today without the axiom.
+  Against a real fuel-bounded checker it would be the Lean4Lean checker-soundness
+  theorem, not a 50-LOC composition. That restatement is RQ-3
+  (`META/s919-scope/repair/degenerate-relabel/FOLLOWUPS.md` §5), which also
+  records an ordering constraint on the `IsDefEq.*` restatements.
 
 Retired (no longer Tier-0 targets — kept as discharge precedents):
 `weighted_stepFun_L2_convergence` is **not a target of any kind**: it was
@@ -121,6 +145,28 @@ E₈/G₂/Spin10 types, Killing-Cartan, OS reconstruction, Wightman axioms.
 4. Preserve the original statement — `True`, `trivial`, `exfalso`, or
    hypothesis-smuggling fall outside the honest pattern
 
+*s919 note (2026-10-06).* s919 registered nine axioms as DEGENERATE statements
+in `degenerateStatementItems` (`Axioms/DegenerateStatements.lean`). Each is provable as
+typed, so it carries none of the content its name and citation suggest. Six are
+level 3:
+- `compact_simple_classification`
+- `inclSU5_Spin10`, `inclPS_Spin10`
+- `OSHamiltonian_axiom`
+- `mathlib_debt_limit_cluster_decomposition`, `mathlib_debt_limit_temperedness`
+
+Three are level 2: `transferMatrix_spectral_square_root_exists`, `typeCheck_sound`
+and `wightman_forward_tube_analyticity_axiom`.
+
+All nine stay axioms by owner decision, with no change to the level counts. Each
+docstring opens with `**DEGENERATE STATEMENT (s919).**`. Proving one of them as
+stated would close none of its intended content. Their work item is a restatement:
+RQ-1 to RQ-7 in `META/s919-scope/repair/degenerate-relabel/FOLLOWUPS.md` §5.
+
+The checklist above does not apply to these nine as they now stand. Step 1's "states
+WHY principled" does not hold of a statement that is provable as typed. Step 4's
+"preserve the original statement" gives way to the RQ restatement. Apply the
+checklist to each one after it is restated.
+
 ### Tier 4 — Frontier stubs (~61 `.placeholder` axioms, Level 4)
 
 Pregeometry/LQG/CDT/spinfoam research-frontier conjectures. For EACH:
@@ -138,14 +184,24 @@ Pregeometry/LQG/CDT/spinfoam research-frontier conjectures. For EACH:
 
 These axioms retire when their charter-layer build lands. Each is a
 multi-session in-house construction, not a "wait for Mathlib" deferral.
+The exception, since s919, is `riemann_hypothesis_axiom`. No build retires it
+(see s919 note (a) at the top of this protocol); it is ledgered with the Tier-4 frontier items in
+`frontierResearchItems`, and stays listed here only because it replaced a Tier-5
+entry.
 
 - `constructive_yang_mills_existence_axiom` — Clay Millennium Prize.
   Retires when **all** of charter Layers 1-15 close. The aggregate
   in-house build is ~100 k LOC.
-- `berry_keating_operator_existence_axiom` — Riemann Hypothesis.
-  Retires via the spectral bridge in
-  `Targets/RiemannHypothesis.lean` once the unbounded-operator
-  spectral story (charter Layer 1) closes.
+- `riemann_hypothesis_axiom` — the Riemann Hypothesis itself, stated as
+  Mathlib's `RiemannHypothesis`. It was `berry_keating_operator_existence_axiom`
+  until s919. This entry then said it "retires via the spectral bridge in
+  `Targets/RiemannHypothesis.lean` once the unbounded-operator spectral story
+  (charter Layer 1) closes". s919 showed that was false. The statement is
+  equivalent to RH in pure kernel
+  (`berryKeatingOperatorExistenceProperty_iff_riemannHypothesis`), and its operator
+  half was already witnessed axiom-free by `berryKeatingOperator_exists_diagonal`.
+  Retiring it means proving RH. It is ledgered in `frontierResearchItems`
+  (level 4); the old name is a deprecated theorem proved from the new axiom.
 - `cubitt_perez_wolf_encoding*` — spectral gap undecidability (~200 pg
   CPW 2015). In-house build: ~30 k LOC of automaton + tile-system
   encoding, lives in a new `Foundations/Computability/CPW/` subtree.
@@ -156,6 +212,7 @@ multi-session in-house construction, not a "wait for Mathlib" deferral.
 For EACH: verify docstring names the in-house build target (the
 file, the LOC estimate, the charter layer) — not "missing Mathlib
 infrastructure." Verify the `_unconditional` companion exists.
+(Except `riemann_hypothesis_axiom`, which no build retires; see s919 note (a) at the top.)
 
 ## Step 3 — Parallel dispatch
 

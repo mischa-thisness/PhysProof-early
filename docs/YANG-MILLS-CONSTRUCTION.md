@@ -221,7 +221,12 @@ PhysProof currently has nothing in this layer; it is a new build.
   spaces.
 - Cameron-Martin theorem in the Hilbert-space Gaussian case (we use a
   general statement; many physics references state it on path-space
-  but the Hilbert version subsumes them).
+  but the Hilbert version subsumes them). *s919 (2026-10-06):* the
+  in-tree axiom `cameron_martin_withDensity_axiom` and its two theorems now
+  assume `[SecondCountableTopology H]`, so they cover separable Hilbert spaces
+  only. The unrestricted form was shown to rule out real-valued-measurable
+  cardinals (`META/s919-scope/repair/cameron-martin/`), so "general" here
+  means separable `H`.
 - Quasi-invariance of Gaussian measures under Cameron-Martin shifts.
 - Reproducing kernel Hilbert spaces (RKHS) and the construction of a
   Gaussian measure from an RKHS.
@@ -302,16 +307,30 @@ PhysProof's `Algebra/Lie/`.
 root-system machinery. PhysProof has the `CompactSimpleLieGroup`
 typeclass with instances for `SU(n)`, partial work on `Spin(n)`, and
 the `suEquiv` bridge connecting our `SU(n)` to Mathlib's
-`specialUnitaryGroup`. The `compact_simple_classification` axiom
-(Killing-Cartan) currently stands as a Tier-3 principled axiom.
+`specialUnitaryGroup`. Until s919 this paragraph said the
+`compact_simple_classification` axiom (Killing-Cartan) "currently stands as a
+Tier-3 principled axiom". *s919 (2026-10-06):* it is still a level-3 axiom, but
+it is now registered as a DEGENERATE statement (`degenerateStatementItems`,
+`Axioms/DegenerateStatements.lean`). `HasDynkinType G τ` never mentions `G`, so as typed
+the axiom is provable (about 80 LOC from a theorem) and carries no Killing–Cartan
+content.
 
 **What we will build.**
 
 - Discharge of `compact_simple_classification`. Killing-Cartan in full
   is ~200 pages in Bourbaki; we factor it through the existing root-system
   infrastructure plus a finite list of named-isomorphism instances.
+  *s919:* discharging the axiom as now stated would not be this build. The
+  prerequisite is restatement item RQ-1
+  (`META/s919-scope/repair/degenerate-relabel/FOLLOWUPS.md` §5): make
+  `HasDynkinType` compare `G`'s own root system by Cartan matrix. That needs
+  a Lie-algebra datum on `CompactSimpleLieGroup`, which the class lacks today.
+  RQ-1 estimates 2–4 k LOC and keeps the classification itself an axiom.
 - Instances `Spin(10)`, `E₈`, `G₂` as concrete Lie groups (currently
   `axiom`s). Each is a 1-2 k LOC build with established constructions.
+  (s919: the redundant `instT2SpaceG₂` / `instT2SpaceE₈` axioms became
+  projections of the sibling `CompactSimpleLieGroup` instance axioms, so they
+  are still axiom-backed.)
 - Maurer-Cartan form on a Lie group as a Lie-algebra-valued differential
   one-form.
 - Adjoint representation and its derivative; the `Ad`-invariance of
@@ -335,6 +354,11 @@ fibre bundles. PhysProof has `Geometry/FiberBundle/Connection.lean` and
 related files with three placeholder axioms (`horizontalLift_ode_existence`,
 `horizontalLift_ode_uniqueness`, `pathVelocity_const_coords`) tagged for
 in-house Picard-Lindelöf discharge.
+*s919 (2026-10-06):* `PrincipalBundle` gained the field `division_continuous`
+(continuous division on the fibres). The private axiom
+`gaugeElement_inv_continuous_axiom` had been kernel-refuted over the old field
+set and was deleted. Continuity of the inverse gauge transformation is now the
+theorem `GaugeTransformation.continuous_gaugeElement_inv_smul`.
 
 **What we will build.**
 
@@ -374,7 +398,14 @@ build-queue axioms (`fermionicCreationComponent_bounded_axiom`,
 `fermionicAnnihilationComponent_bounded_axiom`) were retired in session
 333 — proved as the theorems `fermionicCreationComponent_bounded` /
 `fermionicAnnihilationComponent_bounded` with the sharp `‖f‖` bound (no
-factorial loss); this layer's Tier-2 queue is clear.
+factorial loss); this layer's Tier-2 queue is clear. *s919 (2026-10-06):*
+`FockSpace.lean`'s last private axioms were `bosonGramPerm_cons_laplace` and the
+`fermionDualMapExt` quartet. Three of them (`bosonGramPerm_cons_laplace`,
+`fermionDualMapExt_add`, `fermionDualMapExt_smul`) were ledgered as Mathlib
+debt in s711; the data axiom `fermionDualMapExt` and `fermionDualMapExt_ιMulti`
+were never ledgered (L4 unclassified). All five were
+retired in s919 by proof and construction, with the same names and
+statements. The file now declares no axiom.
 
 **What we will build.**
 
@@ -403,6 +434,11 @@ Lorentz covariance, spectrum condition, vacuum cyclicity, positivity.
 **What exists.** PhysProof's `WightmanTheory` structure exists as the
 project's first formal statement of the Wightman axioms. Multiple
 Wightman-axiom-related axioms are present (e.g. `OSHamiltonian_axiom`).
+*s919 (2026-10-06):* `OSHamiltonian_axiom` and
+`wightman_forward_tube_analyticity_axiom` are registered as DEGENERATE
+statements (`degenerateStatementItems`). Both are provable as typed, so
+neither carries Hamiltonian or forward-tube content yet. The restatements are
+RQ-6 and RQ-5 in `META/s919-scope/repair/degenerate-relabel/FOLLOWUPS.md` §5.
 
 **What we will build.**
 
@@ -497,7 +533,18 @@ chain, reflection positivity verification for Wilson action.
 - The Wilson action as a measurable function on the configuration
   space, with explicit normalisation.
 - Transfer matrix `T = e^{−aH}` as a positivity-preserving
-  contraction on the time-slice Hilbert space.
+  contraction on the time-slice Hilbert space. *s919 (2026-10-06):* the L²
+  contraction `‖Tψ‖ ≤ ‖ψ‖` is built. `transferMatrix_contraction_axiom`
+  (`Targets/MassGapFromLattice.lean`, an axiom since s239) is now a pure-kernel
+  theorem with the same name and statement. First, the owner-approved repair
+  normalised the time-slice measures to `haarMeasure ⊤`. With Mathlib's
+  `Measure.haar` the statement had been equivalent to `Measure.haar univ = 1`,
+  a claim about which compact set `Classical.choice` picks, and so neither
+  provable nor refutable. The s919 change covers the contraction
+  only. Separately, the positive-square-root axiom
+  `transferMatrix_spectral_square_root_exists` is registered DEGENERATE as
+  stated; its restatement is RQ-4 in
+  `META/s919-scope/repair/degenerate-relabel/FOLLOWUPS.md` §5.
 - The lattice mass gap: `T` has a spectral gap above its top
   eigenvalue, equal to (lattice spacing) × (lattice mass).
 - `transferMatrix_eigenvalue_*` (4 sorrys) — the immediate close
@@ -804,3 +851,20 @@ follow; this is the contract under which they will be written.
   build-queue item 1 record that `nelson_analytic_vector_ess_self_adjoint_axiom`
   is a theorem (deficiency route on the closure); the bullet's s422 5-step plan
   is kept as written, and the update says which of its steps were not needed.
+- **v1.0.4** (2026-10-06, session 919) — factual update, no change to the
+  commitment, layers, or priority order. Six layers get dated s919 notes:
+  - Layer 3: the Cameron–Martin axiom is now stated for separable `H`.
+  - Layer 6: `compact_simple_classification` is registered DEGENERATE (provable
+    as typed, no Killing–Cartan content), so its discharge bullet now points at
+    restatement RQ-1; the `instT2SpaceG₂` / `instT2SpaceE₈` instances became
+    projections of the sibling instance axioms.
+  - Layer 7: `PrincipalBundle` gained `division_continuous`; the refuted
+    `gaugeElement_inv_continuous_axiom` is deleted and inverse continuity is a theorem.
+  - Layer 8: `FockSpace.lean` declares no axiom (its last private axioms were
+    retired by proof and construction).
+  - Layer 9: `OSHamiltonian_axiom` and `wightman_forward_tube_analyticity_axiom`
+    are registered DEGENERATE.
+  - Layer 12: `transferMatrix_contraction_axiom` is a pure-kernel theorem, after
+    the time-slice measures were normalised to `haarMeasure ⊤`.
+
+  The original sentences are kept as quoted history where they were wrong.
