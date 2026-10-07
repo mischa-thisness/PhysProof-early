@@ -1,0 +1,18 @@
+{
+  "type": "counterexample",
+  "target": "gaugeElement_inv_continuous_axiom",
+  "message": "Local check: the s239 axiom gaugeElement_inv_continuous_axiom derives False. PrincipalBundle never asks the division map to be continuous, so take G = Perm Q (discrete) acting on a copy of itself whose open sets are those closed under right multiplication by integer translations. p -> p*sigma^-1 (sigma = doubling) is a continuous gauge transformation, its gauge element is p sigma^-1 p^-1, and the axiom's map p -> p*sigma is discontinuous. Hypothesis form is pure kernel; live form's closure is the kernel three plus the axiom. || A map that is continuous going forward but not coming back: on a s",
+  "timestamp": "2026-10-06T22:03:47.565107+00:00",
+  "git_hash": "7b81e84b5",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A map that is continuous going forward but not coming back: on a strange enough space, pushing every point one step right is smooth, but pulling every point one step left tears it, because 'nearby' was defined in a way that only looks one direction.",
+  "analogy_conf": 55,
+  "analogy_breaks": "Real gauge theory uses manifolds where this cannot happen; the counter-model's topology is deliberately lopsided and is not a physical space",
+  "event_id": "f4c3dadd-bcab-4fdd-8801-3efaf212b893",
+  "session_id": "919",
+  "investigation_id": "s919-axiom-soundness-sweep",
+  "agent": "Claude Opus 5.5",
+  "attribution": "explicit"
+}

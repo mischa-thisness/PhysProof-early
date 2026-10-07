@@ -1,13 +1,14 @@
 {
-  "generated": "2026-10-06T03:39:35.963806+00:00",
+  "generated": "2026-10-07T00:18:34.277078+00:00",
   "axioms": [
     {
       "name": "ArisesFromOrthogonalizingEvolution",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1767,
+      "line": 1836,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Axiom in MathLibDebt infrastructure"
+      "reason": "Axiom in MathLibDebt infrastructure",
+      "degenerate_statement": false
     },
     {
       "name": "IsDefEq",
@@ -15,7 +16,8 @@
       "line": 180,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)"
+      "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)",
+      "degenerate_statement": false
     },
     {
       "name": "IsDefEq.closedN'",
@@ -23,7 +25,8 @@
       "line": 204,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)"
+      "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)",
+      "degenerate_statement": false
     },
     {
       "name": "IsDefEq.isType",
@@ -31,7 +34,8 @@
       "line": 246,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)"
+      "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)",
+      "degenerate_statement": false
     },
     {
       "name": "IsDefEq.uniq",
@@ -39,7 +43,8 @@
       "line": 280,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)"
+      "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)",
+      "degenerate_statement": false
     },
     {
       "name": "IsDefEq.weakN",
@@ -47,7 +52,8 @@
       "line": 229,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)"
+      "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)",
+      "degenerate_statement": false
     },
     {
       "name": "LieAlgValued1FormIsSmooth.placeholder",
@@ -55,7 +61,8 @@
       "line": 183,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "LieAlgValued2FormIsSmooth.placeholder",
@@ -63,7 +70,8 @@
       "line": 272,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "LieGroupRepIsSmooth.placeholder",
@@ -71,23 +79,17 @@
       "line": 212,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "baez_huerta_commutative_axiom",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 268,
+      "line": 306,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
-    },
-    {
-      "name": "berry_keating_operator_existence_axiom",
-      "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 463,
-      "level": 2,
-      "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "borchers_wightman_hk_gap_transfer",
@@ -95,7 +97,8 @@
       "line": 809,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "borchers_wightman_hk_net",
@@ -103,23 +106,17 @@
       "line": 736,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
-    },
-    {
-      "name": "bosonGramPerm_cons_laplace",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 784,
-      "level": 2,
-      "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "cameron_martin_withDensity_axiom",
       "file": "PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean",
-      "line": 823,
+      "line": 849,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "clebschGordan_equivariant_iso_inhabited_axiom",
@@ -127,7 +124,8 @@
       "line": 366,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "constructive_yang_mills_existence_axiom",
@@ -135,7 +133,8 @@
       "line": 476,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "cubitt_perez_wolf_encoding",
@@ -143,7 +142,8 @@
       "line": 737,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "cubitt_perez_wolf_encoding_computable",
@@ -151,7 +151,8 @@
       "line": 760,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "cubitt_perez_wolf_encoding_halting",
@@ -159,23 +160,8 @@
       "line": 840,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
-    },
-    {
-      "name": "fermionDualMapExt_add",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1746,
-      "level": 2,
-      "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
-    },
-    {
-      "name": "fermionDualMapExt_smul",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1752,
-      "level": 2,
-      "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "finite_lattice_gap_decidable_axiom",
@@ -183,151 +169,152 @@
       "line": 1208,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "freeScalarField_covariance_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1112,
+      "line": 1228,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "freeScalarField_energyMomentumOp_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 834,
+      "line": 938,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "freeScalarField_jointSpectralMeasure_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 883,
+      "line": 987,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "freeScalarField_locality_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1168,
+      "line": 1284,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "freeScalarField_momentum_selfAdjoint_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 839,
+      "line": 943,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "freeScalarField_poincareRep_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 796,
+      "line": 900,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "freeScalarField_poincareRep_domain_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 955,
+      "line": 1059,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "freeScalarField_poincareRep_mul_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 800,
+      "line": 904,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "freeScalarField_poincareRep_one_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 807,
+      "line": 911,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "freeScalarField_poincareRep_unitary_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 811,
+      "line": 915,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "freeScalarField_separable_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 791,
+      "line": 895,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "freeScalarField_spectralCondition_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 890,
+      "line": 994,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "freeScalarField_translations_generated_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 1153,
+      "line": 1269,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "freeScalarField_vacuum_invariant_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 819,
+      "line": 923,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "freeScalarField_vacuum_unique_axiom",
       "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-      "line": 827,
+      "line": 931,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
-    },
-    {
-      "name": "gaugeElement_inv_continuous_axiom",
-      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 216,
-      "level": 2,
-      "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
-    },
-    {
-      "name": "hermitian_eigenvalues₀_continuous",
-      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
-      "line": 187,
-      "level": 2,
-      "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "margolus_levitin_action_lower_bound_axiom",
       "file": "PhysProof/Axioms/MathLibDebt.lean",
-      "line": 1860,
+      "line": 1957,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "minlos_extension_axiom",
@@ -335,23 +322,17 @@
       "line": 425,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
-    },
-    {
-      "name": "multivariate_continuous_to_shallow_relu_uat_axiom",
-      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 694,
-      "level": 2,
-      "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1845,
+      "line": 1853,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "psu_simple_axiom",
@@ -359,15 +340,8 @@
       "line": 2776,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
-    },
-    {
-      "name": "relu_discriminatory_axiom",
-      "file": "PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean",
-      "line": 215,
-      "level": 2,
-      "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "son_simple_axiom",
@@ -375,7 +349,8 @@
       "line": 3164,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "spectralPVM_exists_axiom",
@@ -383,31 +358,26 @@
       "line": 565,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
-    },
-    {
-      "name": "transferMatrix_contraction_axiom",
-      "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1030,
-      "level": 2,
-      "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "transferMatrix_spectral_square_root_exists",
       "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
-      "line": 549,
+      "line": 582,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": true
     },
     {
       "name": "typeCheck_sound",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 322,
+      "line": 334,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)"
+      "reason": "Lean kernel metatheory (proved in Lean4Lean, axiomatized here)",
+      "degenerate_statement": true
     },
     {
       "name": "uniq_through_adapter",
@@ -415,31 +385,35 @@
       "line": 280,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "wightman_forward_tube_analyticity_axiom",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 781,
+      "line": 802,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": true
     },
     {
       "name": "wightman_reconstruction_antiunitary_axiom",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1270,
+      "line": 1291,
       "level": 2,
       "level_name": "Mathlib Debt",
-      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)"
+      "reason": "Listed in PhysProof.Axioms.mathlibDebtItems (debt-tracked)",
+      "degenerate_statement": false
     },
     {
       "name": "E₈",
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3279,
+      "line": 3280,
       "level": 3,
       "level_name": "Physics Standard",
-      "reason": "Type axiom for E₈ (Killing-Cartan classification)"
+      "reason": "Type axiom for E₈ (Killing-Cartan classification)",
+      "degenerate_statement": false
     },
     {
       "name": "G₂",
@@ -447,95 +421,107 @@
       "line": 3246,
       "level": 3,
       "level_name": "Physics Standard",
-      "reason": "Type axiom for G₂ (Killing-Cartan classification)"
+      "reason": "Type axiom for G₂ (Killing-Cartan classification)",
+      "degenerate_statement": false
     },
     {
       "name": "OSHamiltonian_axiom",
       "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
-      "line": 548,
+      "line": 558,
       "level": 3,
       "level_name": "Physics Standard",
-      "reason": "Physics standard: OS reconstruction (Glimm-Jaffe, Hille-Yosida)"
+      "reason": "Physics standard: OS reconstruction (Glimm-Jaffe, Hille-Yosida)",
+      "degenerate_statement": true
     },
     {
       "name": "Spin10",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 130,
+      "line": 135,
       "level": 3,
       "level_name": "Physics Standard",
-      "reason": "Type axiom for Spin10 (Killing-Cartan classification)"
+      "reason": "Type axiom for Spin10 (Killing-Cartan classification)",
+      "degenerate_statement": false
     },
     {
       "name": "Spin10.instCompactSimpleLieGroup",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 138,
+      "line": 143,
       "level": 3,
       "level_name": "Physics Standard",
-      "reason": "Instance axiom for Spin10 (Killing-Cartan classification)"
+      "reason": "Instance axiom for Spin10 (Killing-Cartan classification)",
+      "degenerate_statement": false
     },
     {
       "name": "Spin10.instGroup",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 132,
+      "line": 137,
       "level": 3,
       "level_name": "Physics Standard",
-      "reason": "Instance axiom for Spin10 (Killing-Cartan classification)"
+      "reason": "Instance axiom for Spin10 (Killing-Cartan classification)",
+      "degenerate_statement": false
     },
     {
       "name": "Spin10.instTopologicalSpace",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 133,
+      "line": 138,
       "level": 3,
       "level_name": "Physics Standard",
-      "reason": "Instance axiom for Spin10 (Killing-Cartan classification)"
+      "reason": "Instance axiom for Spin10 (Killing-Cartan classification)",
+      "degenerate_statement": false
     },
     {
       "name": "compact_simple_classification",
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-      "line": 850,
+      "line": 862,
       "level": 3,
       "level_name": "Physics Standard",
-      "reason": "Physics standard: Killing-Cartan classification theorem"
+      "reason": "Physics standard: Killing-Cartan classification theorem",
+      "degenerate_statement": true
     },
     {
       "name": "inclPS_Spin10",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 226,
+      "line": 252,
       "level": 3,
       "level_name": "Physics Standard",
-      "reason": "GUT embedding (Baez-Huerta, standard representation theory)"
+      "reason": "GUT embedding (Baez-Huerta, standard representation theory)",
+      "degenerate_statement": true
     },
     {
       "name": "inclSU5_Spin10",
       "file": "PhysProof/Physics/GUT/Spin10Model.lean",
-      "line": 214,
+      "line": 229,
       "level": 3,
       "level_name": "Physics Standard",
-      "reason": "GUT embedding (Baez-Huerta, standard representation theory)"
+      "reason": "GUT embedding (Baez-Huerta, standard representation theory)",
+      "degenerate_statement": true
     },
     {
       "name": "instCompactSimpleLieGroupE₈",
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3304,
+      "line": 3300,
       "level": 3,
       "level_name": "Physics Standard",
-      "reason": "Instance axiom for E₈ (Killing-Cartan classification)"
+      "reason": "Instance axiom for E₈ (Killing-Cartan classification)",
+      "degenerate_statement": false
     },
     {
       "name": "instCompactSimpleLieGroupG₂",
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3272,
+      "line": 3267,
       "level": 3,
       "level_name": "Physics Standard",
-      "reason": "Instance axiom for G₂ (Killing-Cartan classification)"
+      "reason": "Instance axiom for G₂ (Killing-Cartan classification)",
+      "degenerate_statement": false
     },
     {
       "name": "instGroupE₈",
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3291,
+      "line": 3292,
       "level": 3,
       "level_name": "Physics Standard",
-      "reason": "Instance axiom for E₈ (Killing-Cartan classification)"
+      "reason": "Instance axiom for E₈ (Killing-Cartan classification)",
+      "degenerate_statement": false
     },
     {
       "name": "instGroupG₂",
@@ -543,31 +529,17 @@
       "line": 3259,
       "level": 3,
       "level_name": "Physics Standard",
-      "reason": "Instance axiom for G₂ (Killing-Cartan classification)"
-    },
-    {
-      "name": "instT2SpaceE₈",
-      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3296,
-      "level": 3,
-      "level_name": "Physics Standard",
-      "reason": "Instance axiom for E₈ (Killing-Cartan classification)"
-    },
-    {
-      "name": "instT2SpaceG₂",
-      "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3264,
-      "level": 3,
-      "level_name": "Physics Standard",
-      "reason": "Instance axiom for G₂ (Killing-Cartan classification)"
+      "reason": "Instance axiom for G₂ (Killing-Cartan classification)",
+      "degenerate_statement": false
     },
     {
       "name": "instTopologicalSpaceE₈",
       "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
-      "line": 3286,
+      "line": 3287,
       "level": 3,
       "level_name": "Physics Standard",
-      "reason": "Instance axiom for E₈ (Killing-Cartan classification)"
+      "reason": "Instance axiom for E₈ (Killing-Cartan classification)",
+      "degenerate_statement": false
     },
     {
       "name": "instTopologicalSpaceG₂",
@@ -575,23 +547,26 @@
       "line": 3253,
       "level": 3,
       "level_name": "Physics Standard",
-      "reason": "Instance axiom for G₂ (Killing-Cartan classification)"
+      "reason": "Instance axiom for G₂ (Killing-Cartan classification)",
+      "degenerate_statement": false
     },
     {
       "name": "mathlib_debt_limit_cluster_decomposition",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 1301,
+      "line": 1314,
       "level": 3,
       "level_name": "Physics Standard",
-      "reason": "Physics standard (references: glimm, jaffe)"
+      "reason": "Physics standard (references: glimm, jaffe)",
+      "degenerate_statement": true
     },
     {
       "name": "mathlib_debt_limit_temperedness",
       "file": "PhysProof/Physics/QFT/Constructive/ThermodynamicLimit.lean",
-      "line": 1343,
+      "line": 1367,
       "level": 3,
       "level_name": "Physics Standard",
-      "reason": "Physics standard (references: glimm, jaffe, reed)"
+      "reason": "Physics standard (references: glimm, jaffe, reed)",
+      "degenerate_statement": true
     },
     {
       "name": "order_plus_number_eq_geometry",
@@ -599,15 +574,8 @@
       "line": 314,
       "level": 3,
       "level_name": "Physics Standard",
-      "reason": "Physics standard (references: bekenstein, malament)"
-    },
-    {
-      "name": "strongSubadditivity_axiom",
-      "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 1174,
-      "level": 3,
-      "level_name": "Physics Standard",
-      "reason": "Physics standard: Lieb-Ruskai strong subadditivity (1973)"
+      "reason": "Physics standard (references: bekenstein, malament)",
+      "degenerate_statement": false
     },
     {
       "name": "BDActionContinuumLimitHolds.placeholder",
@@ -615,7 +583,8 @@
       "line": 312,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "BarrettCraneAmplitudeHolds.placeholder",
@@ -623,15 +592,17 @@
       "line": 278,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "BekensteinVerificationBoundHolds.placeholder",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 535,
+      "line": 539,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "BitCountDeterminesDimensionHolds.placeholder",
@@ -639,7 +610,8 @@
       "line": 264,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "BitsToGeometryHolds.placeholder",
@@ -647,7 +619,8 @@
       "line": 140,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "BondIsBekenstein.placeholder",
@@ -655,7 +628,8 @@
       "line": 325,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "BootstrapHolds.placeholder",
@@ -663,7 +637,8 @@
       "line": 156,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "BoussoBoundHolds.placeholder",
@@ -671,7 +646,8 @@
       "line": 194,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "CasiniBoundHolds.placeholder",
@@ -679,7 +655,8 @@
       "line": 224,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "CausallyConvexM.placeholder",
@@ -687,7 +664,8 @@
       "line": 170,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "CdtPhaseStructureHolds.placeholder",
@@ -695,7 +673,8 @@
       "line": 298,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "CdtSpectralDimensionReductionHolds.placeholder",
@@ -703,7 +682,8 @@
       "line": 321,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "CheegerMullerSchraderHolds.placeholder",
@@ -711,15 +691,17 @@
       "line": 411,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "ConnesTraceFormulaHolds.placeholder",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 965,
+      "line": 1127,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "ConstructorRetainsAbility.placeholder",
@@ -727,7 +709,8 @@
       "line": 254,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "ContinuumLimitImpliesPoincareHolds.placeholder",
@@ -735,7 +718,8 @@
       "line": 308,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "EPRLAmplitudeHolds.placeholder",
@@ -743,7 +727,8 @@
       "line": 303,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "ElitzurTheoremHolds.placeholder",
@@ -751,7 +736,8 @@
       "line": 688,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "EntanglementIsGeometryHolds.placeholder",
@@ -759,7 +745,8 @@
       "line": 277,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "FmsMechanismHolds.placeholder",
@@ -767,7 +754,8 @@
       "line": 713,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "GeometryToGravityHolds.placeholder",
@@ -775,7 +763,8 @@
       "line": 145,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "GravityToMatterHolds.placeholder",
@@ -783,7 +772,8 @@
       "line": 150,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "HartleHawkingNoBoundaryHolds.placeholder",
@@ -791,7 +781,8 @@
       "line": 272,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "HasCauchySurfaceP.placeholder",
@@ -799,7 +790,8 @@
       "line": 139,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "HauptvermutungHolds.placeholder",
@@ -807,7 +799,8 @@
       "line": 151,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "HolographicPrincipleHolds.placeholder",
@@ -815,7 +808,8 @@
       "line": 254,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "IsGloballyHyperbolicP.placeholder",
@@ -823,7 +817,8 @@
       "line": 130,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "IsPerfectHaPPY.placeholder",
@@ -831,7 +826,8 @@
       "line": 208,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "ItFromBitHandlesContinuousSymmetriesHolds.placeholder",
@@ -839,7 +835,8 @@
       "line": 533,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "KleitmanRothschildHolds.placeholder",
@@ -847,7 +844,8 @@
       "line": 203,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "LawWithoutLawHolds.placeholder",
@@ -855,7 +853,8 @@
       "line": 243,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "MalamentTheoremHolds.placeholder",
@@ -863,7 +862,8 @@
       "line": 176,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "MeraEntanglementAreaLawHolds.placeholder",
@@ -871,15 +871,17 @@
       "line": 277,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "MontgomeryPairCorrelationHolds.placeholder",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 937,
+      "line": 1099,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "MyrheimMeyer2dHolds.placeholder",
@@ -887,7 +889,8 @@
       "line": 306,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "MyrheimMeyerDimensionHolds.placeholder",
@@ -895,7 +898,8 @@
       "line": 296,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "PageWoottersMechanismHolds.placeholder",
@@ -903,7 +907,8 @@
       "line": 239,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "PatiSalamSpinIsomorphismHolds.placeholder",
@@ -911,7 +916,8 @@
       "line": 641,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "PregeometryThesisHolds.placeholder",
@@ -919,7 +925,8 @@
       "line": 133,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "PreservesOrientationM.placeholder",
@@ -927,7 +934,8 @@
       "line": 179,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "ReggeParallelsWilsonHolds.placeholder",
@@ -935,7 +943,8 @@
       "line": 430,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "RideoutSorkinClassificationHolds.placeholder",
@@ -943,7 +952,8 @@
       "line": 303,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "Spin10SpinorAnomalyFreeHolds.placeholder",
@@ -951,7 +961,8 @@
       "line": 362,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "SpinNetworkFromTriangulationHolds.placeholder",
@@ -959,7 +970,8 @@
       "line": 387,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "SpinNetworkHolonomyHolds.placeholder",
@@ -967,7 +979,8 @@
       "line": 410,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "SpinfoamBoundaryHolds.placeholder",
@@ -975,7 +988,8 @@
       "line": 251,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "SpinfoamCompositionHolds.placeholder",
@@ -983,7 +997,8 @@
       "line": 416,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "SpinfoamCosmologicalConstantHolds.placeholder",
@@ -991,7 +1006,8 @@
       "line": 392,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "SpinfoamPartitionFunctionHolds.placeholder",
@@ -999,7 +1015,8 @@
       "line": 365,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "SpinfoamReggeLimitHolds.placeholder",
@@ -1007,7 +1024,8 @@
       "line": 334,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "SpontaneousDimensionalReductionHolds.placeholder",
@@ -1015,7 +1033,8 @@
       "line": 175,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "SprinklingExpectedCountHolds.placeholder",
@@ -1023,7 +1042,8 @@
       "line": 236,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "UniverseBitCountBoundHolds.placeholder",
@@ -1031,7 +1051,8 @@
       "line": 161,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "VerlindeEntropicGravityHolds.placeholder",
@@ -1039,7 +1060,8 @@
       "line": 733,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "VolumeOperatorSelfAdjointHolds.placeholder",
@@ -1047,7 +1069,8 @@
       "line": 365,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "WdwVsStoneHolds.placeholder",
@@ -1055,7 +1078,8 @@
       "line": 229,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "WickTwoPointCompatible.placeholder",
@@ -1063,7 +1087,8 @@
       "line": 198,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "WilsonActionClassicalLimitHolds.placeholder",
@@ -1071,7 +1096,8 @@
       "line": 280,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)"
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "bekenstein_constrains_causet_size",
@@ -1079,7 +1105,8 @@
       "line": 350,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Physics extended (some references: bekenstein)"
+      "reason": "Physics extended (some references: bekenstein)",
+      "degenerate_statement": false
     },
     {
       "name": "closedN'_through_adapter",
@@ -1087,7 +1114,8 @@
       "line": 297,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Physics extended (some references: lean4lean)"
+      "reason": "Physics extended (some references: lean4lean)",
+      "degenerate_statement": false
     },
     {
       "name": "correspondence_falsifier_axiom_discharged_to_H2",
@@ -1095,7 +1123,8 @@
       "line": 440,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Physics extended (some references: classification)"
+      "reason": "Physics extended (some references: classification)",
+      "degenerate_statement": false
     },
     {
       "name": "correspondence_falsifier_specified_to_H1",
@@ -1103,31 +1132,17 @@
       "line": 392,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "fermionDualMapExt",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1734,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
-    },
-    {
-      "name": "fermionDualMapExt_ιMulti",
-      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-      "line": 1740,
-      "level": 4,
-      "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
+      "reason": "Unclassified axiom (default level 4)",
+      "degenerate_statement": false
     },
     {
       "name": "gribov_no_global_gauge_axiom",
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 685,
+      "line": 696,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
+      "reason": "Unclassified axiom (default level 4)",
+      "degenerate_statement": false
     },
     {
       "name": "isType_through_adapter",
@@ -1135,7 +1150,17 @@
       "line": 329,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Physics extended (some references: lean4lean)"
+      "reason": "Physics extended (some references: lean4lean)",
+      "degenerate_statement": false
+    },
+    {
+      "name": "riemann_hypothesis_axiom",
+      "file": "PhysProof/Targets/RiemannHypothesis.lean",
+      "line": 944,
+      "level": 4,
+      "level_name": "Physics Extended",
+      "reason": "Listed in PhysProof.Axioms.frontierResearchItems (frontier-research)",
+      "degenerate_statement": false
     },
     {
       "name": "strong_qd_implies_approx_sbs",
@@ -1143,7 +1168,8 @@
       "line": 513,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
+      "reason": "Unclassified axiom (default level 4)",
+      "degenerate_statement": false
     },
     {
       "name": "su_n_simply_connected_axiom",
@@ -1151,7 +1177,8 @@
       "line": 1245,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Unclassified axiom (default level 4)"
+      "reason": "Unclassified axiom (default level 4)",
+      "degenerate_statement": false
     },
     {
       "name": "weakN_through_adapter",
@@ -1159,7 +1186,8 @@
       "line": 313,
       "level": 4,
       "level_name": "Physics Extended",
-      "reason": "Physics extended (some references: lean4lean)"
+      "reason": "Physics extended (some references: lean4lean)",
+      "degenerate_statement": false
     },
     {
       "name": "KillingFormNegativeDefinite.placeholder",
@@ -1167,7 +1195,8 @@
       "line": 328,
       "level": 5,
       "level_name": "Placeholder",
-      "reason": "Name contains placeholder/stub"
+      "reason": "Name contains placeholder/stub",
+      "degenerate_statement": false
     }
   ],
   "trust_scores": [
@@ -1287,17 +1316,11 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
-        "relu_discriminatory_axiom",
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
         "[open sorry in connection]",
         "LieAlgValued2FormIsSmooth.placeholder",
-        "bosonGramPerm_cons_laplace",
-        "fermionDualMapExt",
-        "fermionDualMapExt_ιMulti",
-        "fermionDualMapExt_add",
-        "fermionDualMapExt_smul",
         "freeScalarField_separable_axiom",
         "freeScalarField_poincareRep_axiom",
         "freeScalarField_poincareRep_mul_axiom",
@@ -1317,12 +1340,10 @@
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting",
         "finite_lattice_gap_decidable_axiom",
-        "gaugeElement_inv_continuous_axiom",
         "gribov_no_global_gauge_axiom",
         "cameron_martin_withDensity_axiom",
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer",
-        "transferMatrix_contraction_axiom",
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "spectralPVM_exists_axiom",
@@ -1342,11 +1363,6 @@
         "LieAlgValued1FormIsSmooth.placeholder",
         "[open sorry in connection]",
         "LieAlgValued2FormIsSmooth.placeholder",
-        "bosonGramPerm_cons_laplace",
-        "fermionDualMapExt",
-        "fermionDualMapExt_ιMulti",
-        "fermionDualMapExt_add",
-        "fermionDualMapExt_smul",
         "freeScalarField_separable_axiom",
         "freeScalarField_poincareRep_axiom",
         "freeScalarField_poincareRep_mul_axiom",
@@ -1366,12 +1382,10 @@
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting",
         "finite_lattice_gap_decidable_axiom",
-        "gaugeElement_inv_continuous_axiom",
         "gribov_no_global_gauge_axiom",
         "cameron_martin_withDensity_axiom",
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer",
-        "transferMatrix_contraction_axiom",
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "spectralPVM_exists_axiom",
@@ -1399,7 +1413,6 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
-        "gaugeElement_inv_continuous_axiom",
         "gribov_no_global_gauge_axiom",
         "LieAlgValued1FormIsSmooth.placeholder",
         "[open sorry in connection]",
@@ -1413,7 +1426,6 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
-        "gaugeElement_inv_continuous_axiom",
         "gribov_no_global_gauge_axiom",
         "LieAlgValued1FormIsSmooth.placeholder",
         "[open sorry in connection]",
@@ -1632,17 +1644,11 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
-        "multivariate_continuous_to_shallow_relu_uat_axiom",
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
         "[open sorry in connection]",
         "LieAlgValued2FormIsSmooth.placeholder",
-        "bosonGramPerm_cons_laplace",
-        "fermionDualMapExt",
-        "fermionDualMapExt_ιMulti",
-        "fermionDualMapExt_add",
-        "fermionDualMapExt_smul",
         "freeScalarField_separable_axiom",
         "freeScalarField_poincareRep_axiom",
         "freeScalarField_poincareRep_mul_axiom",
@@ -1662,12 +1668,10 @@
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting",
         "finite_lattice_gap_decidable_axiom",
-        "gaugeElement_inv_continuous_axiom",
         "gribov_no_global_gauge_axiom",
         "cameron_martin_withDensity_axiom",
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer",
-        "transferMatrix_contraction_axiom",
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "spectralPVM_exists_axiom",
@@ -1682,18 +1686,11 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
-        "hermitian_eigenvalues₀_continuous",
-        "multivariate_continuous_to_shallow_relu_uat_axiom",
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
         "[open sorry in connection]",
         "LieAlgValued2FormIsSmooth.placeholder",
-        "bosonGramPerm_cons_laplace",
-        "fermionDualMapExt",
-        "fermionDualMapExt_ιMulti",
-        "fermionDualMapExt_add",
-        "fermionDualMapExt_smul",
         "freeScalarField_separable_axiom",
         "freeScalarField_poincareRep_axiom",
         "freeScalarField_poincareRep_mul_axiom",
@@ -1713,12 +1710,10 @@
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting",
         "finite_lattice_gap_decidable_axiom",
-        "gaugeElement_inv_continuous_axiom",
         "gribov_no_global_gauge_axiom",
         "cameron_martin_withDensity_axiom",
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer",
-        "transferMatrix_contraction_axiom",
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "spectralPVM_exists_axiom",
@@ -1733,18 +1728,11 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
-        "hermitian_eigenvalues₀_continuous",
-        "multivariate_continuous_to_shallow_relu_uat_axiom",
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
         "[open sorry in connection]",
         "LieAlgValued2FormIsSmooth.placeholder",
-        "bosonGramPerm_cons_laplace",
-        "fermionDualMapExt",
-        "fermionDualMapExt_ιMulti",
-        "fermionDualMapExt_add",
-        "fermionDualMapExt_smul",
         "freeScalarField_separable_axiom",
         "freeScalarField_poincareRep_axiom",
         "freeScalarField_poincareRep_mul_axiom",
@@ -1764,12 +1752,10 @@
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting",
         "finite_lattice_gap_decidable_axiom",
-        "gaugeElement_inv_continuous_axiom",
         "gribov_no_global_gauge_axiom",
         "cameron_martin_withDensity_axiom",
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer",
-        "transferMatrix_contraction_axiom",
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "spectralPVM_exists_axiom",
@@ -1789,11 +1775,6 @@
         "LieAlgValued1FormIsSmooth.placeholder",
         "[open sorry in connection]",
         "LieAlgValued2FormIsSmooth.placeholder",
-        "bosonGramPerm_cons_laplace",
-        "fermionDualMapExt",
-        "fermionDualMapExt_ιMulti",
-        "fermionDualMapExt_add",
-        "fermionDualMapExt_smul",
         "freeScalarField_separable_axiom",
         "freeScalarField_poincareRep_axiom",
         "freeScalarField_poincareRep_mul_axiom",
@@ -1813,12 +1794,10 @@
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting",
         "finite_lattice_gap_decidable_axiom",
-        "gaugeElement_inv_continuous_axiom",
         "gribov_no_global_gauge_axiom",
         "cameron_martin_withDensity_axiom",
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer",
-        "transferMatrix_contraction_axiom",
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "spectralPVM_exists_axiom",
@@ -1868,17 +1847,11 @@
       "trust_level": 6,
       "trust_name": "Open Sorry",
       "axioms_in_closure": [
-        "multivariate_continuous_to_shallow_relu_uat_axiom",
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
         "[open sorry in connection]",
         "LieAlgValued2FormIsSmooth.placeholder",
-        "bosonGramPerm_cons_laplace",
-        "fermionDualMapExt",
-        "fermionDualMapExt_ιMulti",
-        "fermionDualMapExt_add",
-        "fermionDualMapExt_smul",
         "freeScalarField_separable_axiom",
         "freeScalarField_poincareRep_axiom",
         "freeScalarField_poincareRep_mul_axiom",
@@ -1898,12 +1871,10 @@
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting",
         "finite_lattice_gap_decidable_axiom",
-        "gaugeElement_inv_continuous_axiom",
         "gribov_no_global_gauge_axiom",
         "cameron_martin_withDensity_axiom",
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer",
-        "transferMatrix_contraction_axiom",
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "spectralPVM_exists_axiom",
@@ -1967,18 +1938,12 @@
         "SpinfoamPartitionFunctionHolds.placeholder",
         "SpinfoamCosmologicalConstantHolds.placeholder",
         "SpinfoamCompositionHolds.placeholder",
-        "strongSubadditivity_axiom",
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer",
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
         "LieAlgValued1FormIsSmooth.placeholder",
         "LieAlgValued2FormIsSmooth.placeholder",
-        "bosonGramPerm_cons_laplace",
-        "fermionDualMapExt",
-        "fermionDualMapExt_ιMulti",
-        "fermionDualMapExt_add",
-        "fermionDualMapExt_smul",
         "freeScalarField_separable_axiom",
         "freeScalarField_poincareRep_axiom",
         "freeScalarField_poincareRep_mul_axiom",
@@ -1998,10 +1963,8 @@
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting",
         "finite_lattice_gap_decidable_axiom",
-        "gaugeElement_inv_continuous_axiom",
         "gribov_no_global_gauge_axiom",
         "cameron_martin_withDensity_axiom",
-        "transferMatrix_contraction_axiom",
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "spectralPVM_exists_axiom",
@@ -2023,7 +1986,6 @@
         "CausallyConvexM.placeholder",
         "PreservesOrientationM.placeholder",
         "[open sorry in lcqft]",
-        "strongSubadditivity_axiom",
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer"
       ]
@@ -2072,11 +2034,6 @@
         "LieAlgValued1FormIsSmooth.placeholder",
         "[open sorry in connection]",
         "LieAlgValued2FormIsSmooth.placeholder",
-        "bosonGramPerm_cons_laplace",
-        "fermionDualMapExt",
-        "fermionDualMapExt_ιMulti",
-        "fermionDualMapExt_add",
-        "fermionDualMapExt_smul",
         "freeScalarField_separable_axiom",
         "freeScalarField_poincareRep_axiom",
         "freeScalarField_poincareRep_mul_axiom",
@@ -2096,12 +2053,10 @@
         "cubitt_perez_wolf_encoding_computable",
         "cubitt_perez_wolf_encoding_halting",
         "finite_lattice_gap_decidable_axiom",
-        "gaugeElement_inv_continuous_axiom",
         "gribov_no_global_gauge_axiom",
         "cameron_martin_withDensity_axiom",
         "borchers_wightman_hk_net",
         "borchers_wightman_hk_gap_transfer",
-        "transferMatrix_contraction_axiom",
         "su_n_simply_connected_axiom",
         "os_reconstruction_with_mass_gap_and_nontriviality_axiom",
         "spectralPVM_exists_axiom",
@@ -2293,12 +2248,10 @@
         "G₂",
         "instTopologicalSpaceG₂",
         "instGroupG₂",
-        "instT2SpaceG₂",
         "instCompactSimpleLieGroupG₂",
         "E₈",
         "instTopologicalSpaceE₈",
         "instGroupE₈",
-        "instT2SpaceE₈",
         "instCompactSimpleLieGroupE₈",
         "KillingFormNegativeDefinite.placeholder",
         "compact_simple_classification",
@@ -2404,57 +2357,6 @@
       ]
     },
     {
-      "node_id": "fock",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "bosonGramPerm_cons_laplace",
-        "fermionDualMapExt",
-        "fermionDualMapExt_ιMulti",
-        "fermionDualMapExt_add",
-        "fermionDualMapExt_smul"
-      ]
-    },
-    {
-      "node_id": "fockspace_continuity_harness",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "bosonGramPerm_cons_laplace",
-        "fermionDualMapExt",
-        "fermionDualMapExt_ιMulti",
-        "fermionDualMapExt_add",
-        "fermionDualMapExt_smul"
-      ]
-    },
-    {
-      "node_id": "free_field",
-      "trust_level": 4,
-      "trust_name": "Physics Extended",
-      "axioms_in_closure": [
-        "freeScalarField_separable_axiom",
-        "freeScalarField_poincareRep_axiom",
-        "freeScalarField_poincareRep_mul_axiom",
-        "freeScalarField_poincareRep_one_axiom",
-        "freeScalarField_poincareRep_unitary_axiom",
-        "freeScalarField_vacuum_invariant_axiom",
-        "freeScalarField_vacuum_unique_axiom",
-        "freeScalarField_energyMomentumOp_axiom",
-        "freeScalarField_momentum_selfAdjoint_axiom",
-        "freeScalarField_jointSpectralMeasure_axiom",
-        "freeScalarField_spectralCondition_axiom",
-        "freeScalarField_poincareRep_domain_axiom",
-        "freeScalarField_covariance_axiom",
-        "freeScalarField_translations_generated_axiom",
-        "freeScalarField_locality_axiom",
-        "bosonGramPerm_cons_laplace",
-        "fermionDualMapExt",
-        "fermionDualMapExt_ιMulti",
-        "fermionDualMapExt_add",
-        "fermionDualMapExt_smul"
-      ]
-    },
-    {
       "node_id": "holographic_entropy",
       "trust_level": 4,
       "trust_name": "Physics Extended",
@@ -2465,8 +2367,7 @@
         "EntanglementIsGeometryHolds.placeholder",
         "IsPerfectHaPPY.placeholder",
         "MeraEntanglementAreaLawHolds.placeholder",
-        "BondIsBekenstein.placeholder",
-        "strongSubadditivity_axiom"
+        "BondIsBekenstein.placeholder"
       ]
     },
     {
@@ -2478,7 +2379,6 @@
         "CasiniBoundHolds.placeholder",
         "HolographicPrincipleHolds.placeholder",
         "EntanglementIsGeometryHolds.placeholder",
-        "strongSubadditivity_axiom",
         "IsPerfectHaPPY.placeholder",
         "MeraEntanglementAreaLawHolds.placeholder",
         "BondIsBekenstein.placeholder"
@@ -2542,8 +2442,7 @@
       "trust_name": "Physics Extended",
       "axioms_in_closure": [
         "order_plus_number_eq_geometry",
-        "bekenstein_constrains_causet_size",
-        "strongSubadditivity_axiom"
+        "bekenstein_constrains_causet_size"
       ]
     },
     {
@@ -2551,8 +2450,7 @@
       "trust_level": 4,
       "trust_name": "Physics Extended",
       "axioms_in_closure": [
-        "strong_qd_implies_approx_sbs",
-        "strongSubadditivity_axiom"
+        "strong_qd_implies_approx_sbs"
       ]
     },
     {
@@ -2578,7 +2476,7 @@
       "trust_level": 4,
       "trust_name": "Physics Extended",
       "axioms_in_closure": [
-        "berry_keating_operator_existence_axiom",
+        "riemann_hypothesis_axiom",
         "MontgomeryPairCorrelationHolds.placeholder",
         "ConnesTraceFormulaHolds.placeholder"
       ]
@@ -2690,8 +2588,7 @@
       "axioms_in_closure": [
         "IsPerfectHaPPY.placeholder",
         "MeraEntanglementAreaLawHolds.placeholder",
-        "BondIsBekenstein.placeholder",
-        "strongSubadditivity_axiom"
+        "BondIsBekenstein.placeholder"
       ]
     },
     {
@@ -2732,132 +2629,12 @@
       ]
     },
     {
-      "node_id": "classical_broadcast",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "strongSubadditivity_axiom"
-      ]
-    },
-    {
-      "node_id": "collective_computation_test",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "strongSubadditivity_axiom"
-      ]
-    },
-    {
-      "node_id": "nonlocal_realism",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "strongSubadditivity_axiom"
-      ]
-    },
-    {
       "node_id": "os_axioms",
       "trust_level": 3,
       "trust_name": "Physics Standard",
       "axioms_in_closure": [
         "OSHamiltonian_axiom",
         "cameron_martin_withDensity_axiom"
-      ]
-    },
-    {
-      "node_id": "qd_broadcast_circuit",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "strongSubadditivity_axiom"
-      ]
-    },
-    {
-      "node_id": "qd_darwinism_test",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "strongSubadditivity_axiom"
-      ]
-    },
-    {
-      "node_id": "qd_density_operator",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "strongSubadditivity_axiom"
-      ]
-    },
-    {
-      "node_id": "qd_diagonal_energy",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "strongSubadditivity_axiom"
-      ]
-    },
-    {
-      "node_id": "qd_diagonal_entropy",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "strongSubadditivity_axiom"
-      ]
-    },
-    {
-      "node_id": "qd_einselection",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "strongSubadditivity_axiom"
-      ]
-    },
-    {
-      "node_id": "qd_envariance",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "strongSubadditivity_axiom"
-      ]
-    },
-    {
-      "node_id": "qd_objectivity_bound",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "strongSubadditivity_axiom"
-      ]
-    },
-    {
-      "node_id": "qd_objectivity_sharpness",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "strongSubadditivity_axiom"
-      ]
-    },
-    {
-      "node_id": "qd_redundancy",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "strongSubadditivity_axiom"
-      ]
-    },
-    {
-      "node_id": "qd_region_capacity",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "strongSubadditivity_axiom"
-      ]
-    },
-    {
-      "node_id": "qd_synergy_broadcast",
-      "trust_level": 3,
-      "trust_name": "Physics Standard",
-      "axioms_in_closure": [
-        "strongSubadditivity_axiom"
       ]
     },
     {
@@ -2916,6 +2693,50 @@
       ]
     },
     {
+      "node_id": "free_field",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "freeScalarField_separable_axiom",
+        "freeScalarField_poincareRep_axiom",
+        "freeScalarField_poincareRep_mul_axiom",
+        "freeScalarField_poincareRep_one_axiom",
+        "freeScalarField_poincareRep_unitary_axiom",
+        "freeScalarField_vacuum_invariant_axiom",
+        "freeScalarField_vacuum_unique_axiom",
+        "freeScalarField_energyMomentumOp_axiom",
+        "freeScalarField_momentum_selfAdjoint_axiom",
+        "freeScalarField_jointSpectralMeasure_axiom",
+        "freeScalarField_spectralCondition_axiom",
+        "freeScalarField_poincareRep_domain_axiom",
+        "freeScalarField_covariance_axiom",
+        "freeScalarField_translations_generated_axiom",
+        "freeScalarField_locality_axiom"
+      ]
+    },
+    {
+      "node_id": "free_scalar_sign_defect",
+      "trust_level": 2,
+      "trust_name": "Mathlib Debt",
+      "axioms_in_closure": [
+        "freeScalarField_separable_axiom",
+        "freeScalarField_poincareRep_axiom",
+        "freeScalarField_poincareRep_mul_axiom",
+        "freeScalarField_poincareRep_one_axiom",
+        "freeScalarField_poincareRep_unitary_axiom",
+        "freeScalarField_vacuum_invariant_axiom",
+        "freeScalarField_vacuum_unique_axiom",
+        "freeScalarField_energyMomentumOp_axiom",
+        "freeScalarField_momentum_selfAdjoint_axiom",
+        "freeScalarField_jointSpectralMeasure_axiom",
+        "freeScalarField_spectralCondition_axiom",
+        "freeScalarField_poincareRep_domain_axiom",
+        "freeScalarField_covariance_axiom",
+        "freeScalarField_translations_generated_axiom",
+        "freeScalarField_locality_axiom"
+      ]
+    },
+    {
       "node_id": "fuel_bounded_agree_bf",
       "trust_level": 2,
       "trust_name": "Mathlib Debt",
@@ -2969,14 +2790,6 @@
       "axioms_in_closure": [
         "ArisesFromOrthogonalizingEvolution",
         "margolus_levitin_action_lower_bound_axiom"
-      ]
-    },
-    {
-      "node_id": "mass_gap_lattice",
-      "trust_level": 2,
-      "trust_name": "Mathlib Debt",
-      "axioms_in_closure": [
-        "transferMatrix_contraction_axiom"
       ]
     },
     {
@@ -3556,6 +3369,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "classical_broadcast",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "clock_representation",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -3611,6 +3430,12 @@
     },
     {
       "node_id": "cognitive_architecture_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "collective_computation_test",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -3790,6 +3615,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "degenerate_statements",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "derivative_extraction",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -3941,6 +3772,18 @@
     },
     {
       "node_id": "finite_dim_spectral",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "fock",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "fockspace_continuity_harness",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4360,6 +4203,12 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "mass_gap_lattice",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "mass_gap_os",
       "trust_level": 1,
       "trust_name": "Mathlib",
@@ -4469,6 +4318,12 @@
     },
     {
       "node_id": "noether",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "nonlocal_realism",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -4648,7 +4503,79 @@
       "axioms_in_closure": []
     },
     {
+      "node_id": "qd_broadcast_circuit",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "qd_darwinism_test",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "qd_density_operator",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "qd_diagonal_energy",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "qd_diagonal_entropy",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "qd_einselection",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "qd_envariance",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "qd_objectivity_bound",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "qd_objectivity_sharpness",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
       "node_id": "qd_quantum_info_bridge",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "qd_redundancy",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "qd_region_capacity",
+      "trust_level": 1,
+      "trust_name": "Mathlib",
+      "axioms_in_closure": []
+    },
+    {
+      "node_id": "qd_synergy_broadcast",
       "trust_level": 1,
       "trust_name": "Mathlib",
       "axioms_in_closure": []
@@ -5093,18 +5020,20 @@
     }
   ],
   "stats": {
-    "total_axioms": 146,
+    "total_axioms": 133,
     "by_level": {
-      "2": 54,
-      "3": 22,
-      "4": 69,
+      "2": 45,
+      "3": 19,
+      "4": 68,
       "5": 1
     },
-    "avg_trust_level": 1.95,
-    "avg_node_trust_level": 1.95,
-    "avg_axiom_level": 3.12,
-    "nodes_total": 467,
-    "nodes_at_level_0_1": 331,
-    "nodes_at_level_3_plus": 112
+    "avg_trust_level": 1.87,
+    "avg_node_trust_level": 1.87,
+    "avg_axiom_level": 3.19,
+    "nodes_total": 469,
+    "nodes_at_level_0_1": 350,
+    "nodes_at_level_3_plus": 94,
+    "degenerate_statement_count": 9,
+    "degenerate_statement_unmatched": []
   }
 }

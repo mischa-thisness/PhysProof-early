@@ -1338,7 +1338,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean": {
       "confidence": 74,
-      "summary": "Charter Layer 1 \u2014 analytic-vector + Nelson essential self-adjointness; large file (4904 LOC) with one named L2 retirement axiom.",
+      "summary": "Charter Layer 1 \u2014 analytic-vector + Nelson essential self-adjointness; large file (4904 LOC) with one named L2 retirement axiom. [s918: the Nelson axiom is now a theorem of the same name (section NelsonRoute, pure kernel); this s498 rating predates that; re-rate pending.]",
       "axes": {
         "honest_count": {
           "genuine": 117,
@@ -1355,7 +1355,7 @@
           {
             "name": "nelson_analytic_vector_ess_self_adjoint_axiom",
             "level": "L2",
-            "category": "mathlib-debt; ~360 LOC retirement plan (charter Layer 1)"
+            "category": "mathlib-debt; ~360 LOC retirement plan (charter Layer 1) [s918: the Nelson axiom is now a theorem of the same name (section NelsonRoute, pure kernel); this s498 rating predates that; re-rate pending.]"
           }
         ],
         "statement_integrity": "pass",
@@ -1364,7 +1364,7 @@
         "witness_depth": "declared",
         "documentation": "pass"
       },
-      "justification": "Recently-closed Charter Layer 1 anchor \u2014 s450 landed norm_expOrbit_taylor_bound_at_t via HasSum.zero_add reindex + tsum_mul_left composition. Nelson's analytic-vector essential-self-adjointness axiom is the principled L2 placeholder with a named ~360 LOC retirement plan (s422). 2 done in .sorry-db. Score moderated by sheer scale and the still-open Mathlib gap."
+      "justification": "Recently-closed Charter Layer 1 anchor \u2014 s450 landed norm_expOrbit_taylor_bound_at_t via HasSum.zero_add reindex + tsum_mul_left composition. Nelson's analytic-vector essential-self-adjointness axiom is the principled L2 placeholder with a named ~360 LOC retirement plan (s422). 2 done in .sorry-db. Score moderated by sheer scale and the still-open Mathlib gap. [s918: the Nelson axiom is now a theorem of the same name (section NelsonRoute, pure kernel); this s498 rating predates that; re-rate pending.]"
     },
     "PhysProof/Analysis/UnboundedOperator/Spectrum.lean": {
       "confidence": 80,
@@ -1388,7 +1388,7 @@
         "witness_depth": "declared",
         "documentation": "pass"
       },
-      "justification": "864 LOC unbounded-operator spectrum infrastructure with zero axioms, zero open sorrys, zero contagion. Higher confidence than its sibling AnalyticVector since no L2 dependency. The 3 grep `sorry` hits are all in docstrings/identifiers."
+      "justification": "864 LOC unbounded-operator spectrum infrastructure with zero axioms, zero open sorrys, zero contagion. Higher confidence than its sibling AnalyticVector since no L2 dependency. The 3 grep `sorry` hits are all in docstrings/identifiers. [s918 note: AnalyticVector no longer has an L2 dependency either; Nelson's theorem is proved there since s918.]"
     },
     "PhysProof/Foundations/Awareness/Core.lean": {
       "confidence": 90,
@@ -2206,7 +2206,7 @@
     },
     "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean": {
       "confidence": 78,
-      "summary": "Stone's theorem with reverse direction sorry-free in-house and forward direction discharged against named L2 mathlib-debt axiom.",
+      "summary": "Stone's theorem with reverse direction sorry-free in-house and forward direction discharged against named L2 mathlib-debt axiom. [s918 note: since s913 stones_theorem_bijection_nontrivial_axiom is a theorem of the same name and statement (section StonePortB), and stones_theorem_unconditional is pure kernel; this s498 rating predates that; re-rate pending.]",
       "axes": {
         "honest_count": {
           "genuine": 49,
@@ -2229,10 +2229,10 @@
         "statement_integrity": "pass",
         "contagion": "clean (per .sorry-db all done; transitive sorry comments noted but tagged appropriately)",
         "physical_realism": "pass",
-        "witness_depth": "reverse direction sorry-free in-house, forward via single named L2 axiom; honest companion present",
+        "witness_depth": "reverse direction sorry-free in-house, forward via single named L2 axiom; honest companion present [s918 note: since s913 stones_theorem_bijection_nontrivial_axiom is a theorem of the same name and statement (section StonePortB), and stones_theorem_unconditional is pure kernel; this s498 rating predates that; re-rate pending.]",
         "documentation": "pass \u2014 diffRationale block extensive"
       },
-      "justification": "2651 LOC. 14 sorry-db entries \u2014 all status=done. Substantial spectral-measure machinery (~200 lines sorry-free for the reverse direction explicitly noted in docs). 18 assert_no_sorry guards. Honest-unconditional capstone companion convention respected. Single named mathlib-debt axiom retains honest visibility."
+      "justification": "2651 LOC. 14 sorry-db entries \u2014 all status=done. Substantial spectral-measure machinery (~200 lines sorry-free for the reverse direction explicitly noted in docs). 18 assert_no_sorry guards. Honest-unconditional capstone companion convention respected. Single named mathlib-debt axiom retains honest visibility. [s918 note: since s913 stones_theorem_bijection_nontrivial_axiom is a theorem of the same name and statement (section StonePortB), and stones_theorem_unconditional is pure kernel; this s498 rating predates that; re-rate pending.]"
     },
     "PhysProof/Foundations/Awareness/FixedPoint.lean": {
       "confidence": 82,

@@ -275,7 +275,7 @@ PhysProof/
 Three types of structured metadata live directly in Lean source files:
 
 - **`/- REFERENCES ... -/`** blocks — Academic citations enriched with DOIs, abstracts, citation counts via `scripts/enrich-references.py` (arXiv, Semantic Scholar, Crossref APIs). <!-- AUTO-STATE:reference-files -->286<!-- /AUTO-STATE:reference-files --> files have these.
-- **`/- NARRATIVE ... -/`** blocks — AI-generated prose descriptions of each module's mathematical content. <!-- AUTO-STATE:narrative-files -->370<!-- /AUTO-STATE:narrative-files --> files have these.
+- **`/- NARRATIVE ... -/`** blocks — AI-generated prose descriptions of each module's mathematical content. <!-- AUTO-STATE:narrative-files -->372<!-- /AUTO-STATE:narrative-files --> files have these.
 - **`/- @dashboard ... -/`** blocks — Dashboard node metadata (id, label, phase, difficulty, ref, url). All Targets/ and Validation/ files.
 
 ### Derived Databases (Ephemeral)

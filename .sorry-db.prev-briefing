@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-05T20:46:27.102480",
+  "generated": "2026-10-06T15:49:55.526833",
   "stats": {
     "total": 8,
     "open": 7,
@@ -5448,7 +5448,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1988,
+      "line": 1985,
       "name": "lemma AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
       "kind": "lemma",
       "decl_name": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
@@ -5544,7 +5544,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2236,
+      "line": 2233,
       "name": "lemma AnalyticOrbit.hasDerivAt_expOrbit_general",
       "kind": "lemma",
       "decl_name": "AnalyticOrbit.hasDerivAt_expOrbit_general",
@@ -5617,7 +5617,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
-      "line": 389,
+      "line": 387,
       "name": "theorem diagOp_isEssSelfAdjoint",
       "kind": "theorem",
       "decl_name": "diagOp_isEssSelfAdjoint",
@@ -5651,7 +5651,7 @@
       "external_tracker_url": "",
       "statement_typechecks": true,
       "attempt_history": [],
-      "proof_kind": "axiom_discharged",
+      "proof_kind": "genuine",
       "provenance": "present"
     },
     {
@@ -9899,7 +9899,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-20T00:00:00",
       "last_attempt_notes": "[session 77] [success] (from journal)",
-      "line": 320,
+      "line": 319,
       "missing_typeclasses": [],
       "name": "theorem K_not_computable",
       "reference": "Li & Vitanyi (2019), Theorem 2.1.1",
@@ -9947,7 +9947,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-24T00:00:00",
       "last_attempt_notes": "[session 94] [success] CanSimulate + mutual simulation",
-      "line": 407,
+      "line": 406,
       "missing_typeclasses": [],
       "name": "theorem invariance_theorem",
       "reference": "Li & Vitanyi (2019), Theorem 2.1.1",
@@ -41128,7 +41128,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "body": "# Analytic Vectors and Nelson's Theorem\n\nThis file scaffolds the analytic-vector criterion for essential self-adjointness\nof a symmetric unbounded operator (Nelson 1959, Reed\u2013Simon Vol II Theorem X.39).\n\n## Main definitions\n\n* `PhysProof.UnboundedOperator.AnalyticOrbit T x` \u2014 abstract orbit data\n  realising x as the head of an iterated sequence under T with bounded power\n  series. The structure carries the sequence (seq n), domain witnesses,\n  step relations, and a positive radius of convergence.\n* `PhysProof.UnboundedOperator.AnalyticVector T x` \u2014 `x` admits an\n  `AnalyticOrbit` for `T`.\n* `PhysProof.UnboundedOperator.HasDenseAnalyticVectors T` \u2014 the analytic\n  vectors of T are dense in H.\n\n## Key result\n\n* `nelson_analytic_vector_ess_self_adjoint_axiom` \u2014 every symmetric\n  operator with a dense set of analytic vectors is essentially self-adjoint.\n  Stated as a principled named in-house build target (see retirement plan\n  in this file's header docstring).\n\n## Connection to Yang-Mills\n\nSelf-adjointness of the Yang-Mills Hamiltonian H_YM is the single most\nimportant analytic property needed to define the mass gap. Nelson's theorem\nis the canonical route to discharge essential self-adjointness from a dense\ncore of analytic vectors \u2014 typically the C\u2080^\u221e (smooth compactly-supported)\nstates under the lattice approximation and the Schwartz space S(\u211d\u2074) under the\ncontinuum action. Both routes feed into the Layer-9 Wightman-axiom verification.",
+      "body": "# Analytic Vectors and Nelson's Theorem\n\nThis file scaffolds the analytic-vector criterion for essential self-adjointness\nof a symmetric unbounded operator (Nelson 1959, Reed\u2013Simon Vol II Theorem X.39).\n\n## Main definitions\n\n* `PhysProof.UnboundedOperator.AnalyticOrbit T x` \u2014 abstract orbit data\n  realising x as the head of an iterated sequence under T with bounded power\n  series. The structure carries the sequence (seq n), domain witnesses,\n  step relations, and a positive radius of convergence.\n* `PhysProof.UnboundedOperator.AnalyticVector T x` \u2014 `x` admits an\n  `AnalyticOrbit` for `T`.\n* `PhysProof.UnboundedOperator.HasDenseAnalyticVectors T` \u2014 the analytic\n  vectors of T are dense in H.\n\n## Key result\n\n* `nelson_analytic_vector_ess_self_adjoint_axiom` \u2014 every symmetric\n  operator with a dense set of analytic vectors is essentially self-adjoint.\n  A theorem since s918 (an axiom from s422 to s918; the name is kept), proved\n  in the final section by the deficiency route on the closure from the three\n  kernel axioms alone.\n\n## Connection to Yang-Mills\n\nSelf-adjointness of the Yang-Mills Hamiltonian H_YM is the single most\nimportant analytic property needed to define the mass gap. Nelson's theorem\nis the canonical route to discharge essential self-adjointness from a dense\ncore of analytic vectors \u2014 typically the C\u2080^\u221e (smooth compactly-supported)\nstates under the lattice approximation and the Schwartz space S(\u211d\u2074) under the\ncontinuum action. Both routes feed into the Layer-9 Wightman-axiom verification.",
       "id": "analytic_vector",
       "label": "Analytic Vectors & Nelson's Theorem",
       "phase": 1,
@@ -41141,7 +41141,7 @@
       ],
       "desc": "Nelson's analytic-vector criterion for essential self-adjointness; standard route to verify the Wightman positivity-of-energy axiom for symmetric Hamiltonians defined on a dense core",
       "relevance": "Nelson's theorem is the textbook route to upgrade a symmetric operator on a convenient dense core (e.g. C\u2080^\u221e, smooth compactly-supported states) to an essentially self-adjoint operator. Without this lift, Stone's theorem does not give unitary time evolution and the spectral theorem cannot be invoked to define the mass gap. The Wightman positivity-of-energy axiom is verified by exhibiting a dense set of analytic vectors for the Hamiltonian and applying this theorem.",
-      "diffRationale": "Mathlib has bounded power series (formalAddSeries, HasFPowerSeriesAt) but no notion of an analytic vector for an unbounded operator. The recursion T^n x cannot be expressed without iterated-domain bookkeeping, which Mathlib's LinearPMap does not carry. PhysProof builds the abstract orbit-data version of analytic vectors directly on UnboundedOperator's `domain : Submodule \u2102 H` + `toFun`. Stated as a principled named axiom (this file s422) until ~300-500 LOC of in-house power-series + closability machinery lands.",
+      "diffRationale": "Mathlib has bounded power series (formalAddSeries, HasFPowerSeriesAt) but no notion of an analytic vector for an unbounded operator. The recursion T^n x cannot be expressed without iterated-domain bookkeeping, which Mathlib's LinearPMap does not carry. PhysProof builds the abstract orbit-data version of analytic vectors directly on UnboundedOperator's `domain : Submodule \u2102 H` + `toFun`. Nelson's theorem was a principled named axiom from s422; s918 proved it (about 430 lines, the deficiency route on the closure), so the file is now axiom-free.",
       "ref": "Reed & Simon Vol. II, Thm X.39 (Nelson 1959)",
       "url": "https://en.wikipedia.org/wiki/Analytic_vector",
       "integrity": "100",
@@ -41185,7 +41185,7 @@
           "type": "paper"
         }
       ],
-      "axiom_count": 1,
+      "axiom_count": 0,
       "status": "done",
       "sorry_count": 0
     },
@@ -41903,7 +41903,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
-      "body": "# Diagonal operator on \u2113\u00b2(\u2115, \u2102)\n\nThe first genuinely *unbounded* concrete `UnboundedOperator`: `(D x)\u2096 = \u03bb\u2096 x\u2096`\non the dense finite-support core, with the number operator `N|n\u27e9 = n|n\u27e9` as\nheadline instance. Every finite-support vector is an entire analytic vector, so\nthe operator carries an unconditional global Stone isometry `e^{isD}` \u2014 proved\naxiom-free (s584). The file is sorry-free and declares no axiom; only the\nessential-self-adjointness theorems (s585) *use* the pre-existing Nelson\nanalytic-vector axiom, a dependency the docstrings flag explicitly.",
+      "body": "# Diagonal operator on \u2113\u00b2(\u2115, \u2102)\n\nThe first genuinely *unbounded* concrete `UnboundedOperator`: `(D x)\u2096 = \u03bb\u2096 x\u2096`\non the dense finite-support core, with the number operator `N|n\u27e9 = n|n\u27e9` as\nheadline instance. Every finite-support vector is an entire analytic vector, so\nthe operator carries an unconditional global Stone isometry `e^{isD}` \u2014 proved\naxiom-free (s584). The file is sorry-free and declares no axiom. The\nessential-self-adjointness theorems (s585) used the Nelson analytic-vector axiom\nuntil s918; since Nelson's theorem was proved in s918 they are pure kernel.",
       "id": "diagonal_operator",
       "label": "Diagonal Operator on \u2113\u00b2 (DiagonalOperator)",
       "phase": 1,
@@ -41912,8 +41912,8 @@
       "blockedBy": [
         "analytic_vector"
       ],
-      "desc": "Builds the unbounded diagonal operator D with real eigenvalues \u03bb : \u2115 \u2192 \u211d on \u2113\u00b2(\u2115, \u2102), defined on the dense core of finitely-supported vectors, and proves symmetry, dense analytic vectors, an unconditional global Stone isometry e^{isD}, and (via the Nelson axiom) essential self-adjointness.",
-      "relevance": "The first genuinely unbounded concrete instance on the Yang-Mills operator-theory road \u2014 the number operator N|n\u27e9 = n|n\u27e9 has no global norm bound, yet every finite-support vector is entire (per-vector bound \u2016D\u207fx\u2016 \u2264 M\u207f\u2016x\u2016 over the finite support), so the s580 analytic-vector machinery fires with density PROVED via lp.hasSum_single, not assumed. Key theorems: diagOp_exists_global_isometry and numberOperator_exists_global_isometry (axiom-free Stone isometries for an unbounded generator) and diagOp_isEssSelfAdjoint (a use-site of the Nelson analytic-vector axiom, explicitly NOT its retirement). Base of the whole s583\u2013s634 diagonal spectral arc.",
+      "desc": "Builds the unbounded diagonal operator D with real eigenvalues \u03bb : \u2115 \u2192 \u211d on \u2113\u00b2(\u2115, \u2102), defined on the dense core of finitely-supported vectors, and proves symmetry, dense analytic vectors, an unconditional global Stone isometry e^{isD}, and (via Nelson's theorem, an axiom from s422 to s918 and a theorem since) essential self-adjointness.",
+      "relevance": "The first genuinely unbounded concrete instance on the Yang-Mills operator-theory road \u2014 the number operator N|n\u27e9 = n|n\u27e9 has no global norm bound, yet every finite-support vector is entire (per-vector bound \u2016D\u207fx\u2016 \u2264 M\u207f\u2016x\u2016 over the finite support), so the s580 analytic-vector machinery fires with density PROVED via lp.hasSum_single, not assumed. Key theorems: diagOp_exists_global_isometry and numberOperator_exists_global_isometry (axiom-free Stone isometries for an unbounded generator) and diagOp_isEssSelfAdjoint (a use-site of Nelson's analytic-vector theorem; this file did not retire the axiom, s918 did by a different route in AnalyticVector.lean, so it is pure kernel since s918). Base of the whole s583\u2013s634 diagonal spectral arc.",
       "ref": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean, PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean, PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean, docs/YANG-MILLS-CONSTRUCTION.md",
       "integrity": "100",
       "findings": "0",
@@ -42067,7 +42067,7 @@
     },
     {
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalPointSpectrum.lean",
-      "body": "# Countable real sets as diagonal point spectra\n\nTwo s711 bricks: (1) every countable `S \u2286 \u211d` sits inside the point spectrum of\na self-adjoint `diagOpMax lam` via brute-force enumeration; (2) applied to the\ncountable set of Riemann-zeta-zero ordinates, `zetaDiagonalOperator` has every\nordinate as an eigenvalue. This is a *witness*, not a Hilbert\u2013Polya operator \u2014\nthe converse direction (every eigenvalue is an ordinate, from a natural\noperator) is explicitly not claimed. Sorry-free, no new axioms; the\nself-adjointness statement inherits the registered Nelson axiom via the\nclosure route.",
+      "body": "# Countable real sets as diagonal point spectra\n\nTwo s711 bricks: (1) every countable `S \u2286 \u211d` sits inside the point spectrum of\na self-adjoint `diagOpMax lam` via brute-force enumeration; (2) applied to the\ncountable set of Riemann-zeta-zero ordinates, `zetaDiagonalOperator` has every\nordinate as an eigenvalue. This is a *witness*, not a Hilbert\u2013Polya operator \u2014\nthe converse direction (every eigenvalue is an ordinate, from a natural\noperator) is explicitly not claimed. Sorry-free, no new axioms. The\nself-adjointness statement is pure kernel: until s808 it inherited the Nelson\naxiom through the closure route, s808 removed that dependency (see Axiom\ndependencies above), and s918 proved Nelson's theorem itself.",
       "id": "diagonal_point_spectrum",
       "label": "Countable Sets as Point Spectra + Zeta-Ordinate Operator (DiagonalPointSpectrum)",
       "phase": 1,
@@ -45507,7 +45507,7 @@
       "witness_level": "intended",
       "domain": "information_theory",
       "desc": "Compression-progress reward of the Bayes plug-in learner over a finite class of i.i.d. models, on every individual data string. ONE definition set \u2014 lik, seqEvidence, bayesPred, bayesLearner (indexed by evidence positivity, not by a hypothesis), postWeight, seqPosterior \u2014 tied to BayesMixture (the predictive is Bayes.evidence under the running posterior; the sequential posterior is iterated Bayes.bayesUpdate) and scored with PrequentialProgress.codeLen and CompressionProgress.totalProgress. (1) HEADLINE, thin: bayes_total_reward_eq \u2014 the summed eq.-(5) reward equals -log(seqEvidence n) minus the code length of the history under the final predictive (telescoping plus the chain rule for mixture evidence). (2) LOWER BOUND, content: netInfoGain_le_total_reward \u2014 KL(posterior_n \u2016 prior) \u2264 total, with no support hypothesis on the other hypotheses (one Jensen step restricted to the posterior's support); hence bayes_total_reward_nonneg. (3) UPPER BOUND, content: bayes_total_reward_le_prior_surprisal_add_kl_gap \u2014 total \u2264 -log w \u03b8 + n\u00b7(KL(emp \u2016 k \u03b8) - KL(emp \u2016 final predictive)); at a time n whose empirical law is k \u03b8 this reads total \u2264 -log w \u03b8. (4) LIMIT: on the alternating string 0,1,0,1,\u2026 with the coins {1/4, 3/4} and a uniform prior the total after 2m symbols is exactly m\u00b7log(4/3) while the posterior is back at the prior (alt_total_reward, alt_seqPosterior_even_eq_prior), so the total is unbounded (alt_total_reward_unbounded) and exceeds every prior surprisal after six symbols. The \u03b8-ledger is kept only as a corollary labelled \"Bayes' rule added and subtracted; \u03b8 cancels\". Textbook components throughout.",
-      "relevance": "Schmidhuber's 2009 paper says of a known joke that \"additional compression progress is impossible\" (S3.13) and asks experimenters \"Does the intrinsic reward indeed vanish as the predictions become perfect or do not improve any more?\" (S6). For one instantiation of the long version's eq. (5) \u2014 a Bayes plug-in learner over a finite i.i.d. class re-coding its whole history \u2014 this module says exactly what the summed reward is (mixture code length minus final plug-in code length), bounds it below by the net information gain and above by the prior surprisal of any class member plus a KL gap, and shows by a kernel-checked two-coin example, whose alternating data lie off class, that for that class and prior no data-independent bound on the summed reward exists. The in-class EXPECTED budget is not proved here.",
+      "relevance": "Schmidhuber's 2009 paper says of a known joke that \"additional compression progress is impossible\" (S3.13) and asks experimenters \"Does the intrinsic reward indeed vanish as the predictions become perfect or do not improve any more?\" (S6). For one instantiation of the long version's eq. (5) \u2014 a Bayes plug-in learner over a finite i.i.d. class re-coding its whole history \u2014 this module says exactly what the summed reward is (mixture code length minus final plug-in code length), bounds it below by the net information gain and above by the prior surprisal of any class member plus a KL gap, and shows by a kernel-checked two-coin example, whose alternating data lie off class, that for that class and prior no data-independent bound on the summed reward exists. In class, the EXPECTED summed reward under i.i.d. data from a class member is at most log (1 / w \u03b8) + (A - 1) at every horizon (expected_total_reward_le_card, s918); the budget term is necessary (expected_total_exceeds_prior_surprisal) and, numerically, loose.",
       "diffRationale": "Easy. The headline is two rewrites (PrequentialProgress.total_reward_eq and the chain rule for mixture evidence by induction); the lower bound is ConcaveOn.le_map_sum for log on the posterior's support; the upper bound is Finset.single_le_sum dominance plus the method of types (PrequentialProgress.codeLen_eq_mul_crossEntropy) and the in-tree Gibbs decomposition; the two-coin witness is exact arithmetic with (3/16)^m. Zero sorrys, zero axioms, every theorem assert_pure_kernel-guarded.",
       "ref": "Schmidhuber, \"Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes\", Journal of the Society of Instrument and Control Engineers 48(1):21-32 (2009), S3.13, S4.3, S6; Schmidhuber, \"Driven by Compression Progress\", arXiv:0812.4360 v2, Appendix A.5 eq. (5); Hutter, \"On Universal Prediction and Bayesian Confirmation\", arXiv:0709.1516, eqs. (2) and (5); Bellemare, Srinivasan, Ostrovski, Schaul, Saxton, Munos, \"Unifying Count-Based Exploration and Intrinsic Motivation\", arXiv:1606.01868v2, Theorem 1 and Lemma 1",
       "url": "https://doi.org/10.11499/sicejl.48.21",
@@ -47754,9 +47754,9 @@
       ],
       "witness_level": "intended",
       "domain": "metamathematics",
-      "desc": "J. Schmidhuber's 2009 essay \"Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes\" (J. SICE 48(1):21-32) compiled into a machine-checkable register-sort of fifty checkable claims across ten verdicts \u2014 4 provenInHouse \u00b7 1 correctedInHouse \u00b7 6 definitionalReading \u00b7 16 scopeBoundary \u00b7 1 citedTheorem \u00b7 0 empiricallyAnchored \u00b7 0 selfMeasured \u00b7 1 permanentGap \u00b7 4 notFormalized \u00b7 17 outOfScope (schmidhuber_claims_audit, closed by decide). Every verdict that cites a theorem cites one that LANDED (the seven Schmidhuber modules of session 917, or an older in-tree theorem), and twenty-seven bridge theorems restate those anchors by reuse so the build checks that they exist and say what the row says. The four proved claims each hold for one stated model: no computable procedure finds a program within any fixed number of bits of the least index for Mathlib's Code numbering; a fuel-charged cost in the shape of the long version's eq. (4) is computable while the uncharged limit is not; a full-support predictor yields a prefix code within one bit of its cross entropy; and, on one finite Bayes mixture, error-type and improvement-type rewards rank a noise channel and an informative channel oppositely. The one correction is the sign of beauty, which the author repaired in 2010. Sixteen claims hold inside one model and fail or are unproved outside it. The essay's third thesis \u2014 curiosity as a reinforcement learner maximising expected future compression progress \u2014 is formalised nowhere (notFormalized). No new sorry: the essay's own admission that curiosity may \"kill the cat\" points at HonestGaps.is_implies_ought_gap. Nothing here is new mathematics.",
+      "desc": "J. Schmidhuber's 2009 essay \"Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes\" (J. SICE 48(1):21-32) compiled into a machine-checkable register-sort of fifty checkable claims across ten verdicts \u2014 4 provenInHouse \u00b7 1 correctedInHouse \u00b7 6 definitionalReading \u00b7 17 scopeBoundary \u00b7 1 citedTheorem \u00b7 0 empiricallyAnchored \u00b7 0 selfMeasured \u00b7 1 permanentGap \u00b7 3 notFormalized \u00b7 17 outOfScope (schmidhuber_claims_audit, closed by decide; at the s917 publication: 16 scopeBoundary and 4 notFormalized, before C39's reading was proved in s918). Every verdict that cites a theorem cites one that LANDED (the seven Schmidhuber modules of session 917, or an older in-tree theorem), and twenty-eight bridge theorems (twenty-seven at s917) restate those anchors by reuse so the build checks that they exist and say what the row says. The four proved claims each hold for one stated model: no computable procedure finds a program within any fixed number of bits of the least index for Mathlib's Code numbering; a fuel-charged cost in the shape of the long version's eq. (4) is computable while the uncharged limit is not; a full-support predictor yields a prefix code within one bit of its cross entropy; and, on one finite Bayes mixture, error-type and improvement-type rewards rank a noise channel and an informative channel oppositely. The one correction is the sign of beauty, which the author repaired in 2010. Sixteen claims hold inside one model and fail or are unproved outside it. The essay's third thesis \u2014 curiosity as a reinforcement learner maximising expected future compression progress \u2014 is formalised nowhere (notFormalized). No new sorry: the essay's own admission that curiosity may \"kill the cat\" points at HonestGaps.is_implies_ought_gap. Nothing here is new mathematics.",
       "relevance": "The owner asked how Schmidhuber's 2009 essay enters this library and which new proofs it yields. The scoping pass (META/schmidhuber-scope-2026-10-04/) verified sixteen candidates, landed seven modules, and found that most headline readings did not survive their skeptics. This register is the honest bookkeeping of that outcome: every checkable sentence of the essay gets a verdict, every verdict that leans on a theorem names one that is in the tree today, and rows whose only support was a scoping probe that did not land (curiosity budget, observer ranking, the self-symbol, the Mercury bit ledger, self-measurement, designer files) are re-graded to what the tree supports.",
-      "diffRationale": "inductive SchmidhuberClaim (50) + SchmidhuberVerdict (10) + total classifier + 50 rfl-exhibits + 27 proved-by-reuse bridge theorems (KolmogorovUncomputable, CompressionProgress, BayesMixture, CuriosityRewards, PrequentialProgress, BayesLearnerProgress, SourceCoding, JointDistribution) + the audit by decide + a lockstep check that every claim graded provenInHouse, correctedInHouse, definitionalReading or scopeBoundary is in the hand-kept list of bridged claims. The classifier is a tautology of construction (disclosed); the weight is in the exhibit docstrings and the bridges. Zero sorrys, zero axioms, no native_decide; every theorem and the classifier are assert_no_sorry and assert_pure_kernel guarded.",
+      "diffRationale": "inductive SchmidhuberClaim (50) + SchmidhuberVerdict (10) + total classifier + 50 rfl-exhibits + 28 proved-by-reuse bridge theorems (27 at s917) (KolmogorovUncomputable, CompressionProgress, BayesMixture, CuriosityRewards, PrequentialProgress, BayesLearnerProgress, SourceCoding, JointDistribution) + the audit by decide + a lockstep check that every claim graded provenInHouse, correctedInHouse, definitionalReading or scopeBoundary is in the hand-kept list of bridged claims. The classifier is a tautology of construction (disclosed); the weight is in the exhibit docstrings and the bridges. Zero sorrys, zero axioms, no native_decide; every theorem and the classifier are assert_no_sorry and assert_pure_kernel guarded.",
       "ref": "Schmidhuber, \"Simple Algorithmic Theory of Subjective Beauty, Novelty, Surprise, Interestingness, Attention, Curiosity, Creativity, Art, Science, Music, Jokes\", Journal of the Society of Instrument and Control Engineers 48(1):21-32 (2009), doi:10.11499/sicejl.48.21; Schmidhuber, \"Driven by Compression Progress\", arXiv:0812.4360 v2 (2009), Appendix A; Schmidhuber, \"Formal Theory of Creativity, Fun, and Intrinsic Motivation (1990-2010)\", author's preprint; Lindley, Ann. Math. Statist. 27(4), 986-1005 (1956); Bellemare et al., arXiv:1606.01868v2 (2016); Orseau, Lattimore & Hutter (2013), author copy; Storck, Hochreiter & Schmidhuber, Proc. ICANN'95 vol. 2, 159-164 (1995), author copy; Mittal & Gupta, arXiv:2606.11417v1 (2026); Park et al., AJ 153:121 (2017), doi:10.3847/1538-3881/aa5be2 (row 5, as a negative)",
       "url": "https://physproof.thisness.us/learning-curve",
       "links": [

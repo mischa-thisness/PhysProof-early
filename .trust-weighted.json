@@ -1,13 +1,13 @@
 {
-  "generated": "2026-10-06T03:40:24.584571+00:00",
-  "raw_headline_done": 649,
-  "trust_weighted_done": 597.65,
-  "trust_ratio": 0.9209,
+  "generated": "2026-10-07T00:19:21.276950+00:00",
+  "raw_headline_done": 650,
+  "trust_weighted_done": 599.8,
+  "trust_ratio": 0.9228,
   "per_bucket": {
     "genuine": {
-      "count": 555,
+      "count": 559,
       "weight": 1.0,
-      "contribution": 555.0
+      "contribution": 559.0
     },
     "specified": {
       "count": 21,
@@ -30,25 +30,19 @@
       "contribution": 0.0
     },
     "axiom_discharged": {
-      "count": 73,
+      "count": 70,
       "by_level": {
         "-1": {
-          "count": 4,
+          "count": 3,
           "weight": 0.4,
-          "contribution": 1.6,
+          "contribution": 1.2,
           "level_name": "Unknown (defaulted to L4)"
         },
         "2": {
-          "count": 16,
+          "count": 15,
           "weight": 0.85,
-          "contribution": 13.6,
+          "contribution": 12.75,
           "level_name": "Mathlib Debt"
-        },
-        "3": {
-          "count": 1,
-          "weight": 0.6,
-          "contribution": 0.6,
-          "level_name": "Physics Standard"
         },
         "4": {
           "count": 51,
@@ -63,9 +57,9 @@
           "level_name": "Placeholder"
         }
       },
-      "total_contribution": 36.35,
-      "discharge_findings_total": 72,
-      "weighted_members": 73
+      "total_contribution": 34.5,
+      "discharge_findings_total": 69,
+      "weighted_members": 70
     }
   },
   "weights_used": {
@@ -96,25 +90,18 @@
     {
       "theorem": "cpt_theorem_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1615,
+      "line": 1636,
       "axiom": "jost_cpt_theorem",
       "reason": "unresolved discharge reference"
     },
     {
       "theorem": "cpt_implies_equal_masses_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1734,
+      "line": 1755,
       "axiom": "jost_cpt_theorem",
-      "reason": "unresolved discharge reference"
-    },
-    {
-      "theorem": "berryKeatingConjecture_unconditional",
-      "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 538,
-      "axiom": "berryKeatingOperatorExistenceProperty",
       "reason": "unresolved discharge reference"
     }
   ],
-  "unknown_axioms_count": 4,
+  "unknown_axioms_count": 3,
   "methodology": "Weights are applied per-bucket using `.proof-kind-summary.json` for genuine/specified/vacuous and the exact deduplicated classified sorry-db cohort for axiom-discharged. Direct and high-severity conclusion-defeq findings join by file/name/line; unresolved references receive the existing default weight and are disclosed. Resolved axiom chains use the least-trusted referenced axiom's existing weight. The total is the sum of contributions: count \u00d7 weight per bucket. The trust ratio is trust_weighted_done / raw_headline_done \u2014 a value below 1 indicates the kernel-honest count overstates trust because some 'done' entries lean on placeholder or extended physics axioms whose epistemological status is weaker than a Mathlib lemma."
 }

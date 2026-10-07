@@ -294,7 +294,7 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-05T21:40:31-06:00 -->
+<!-- Last updated: 2026-10-06T18:19:26-06:00 -->
 
 ## Current Project State
 
@@ -305,8 +305,8 @@ Build completed successfully.
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 32 — documented admissions; DO NOT DISCHARGE
 - Sorry tokens in source: 39 (= open + permanent)
-- Done: 649 — 555 genuine · 73 axiom-discharged · 21 specified (conditional-form)
-- Done (historical): 821 — 158 excluded as stale: 132 vanished, 23 missing-file, 3 now-axiom (provenance recount 2026-06-16)
+- Done: 650 — 559 genuine · 70 axiom-discharged · 21 specified (conditional-form)
+- Done (historical): 821 — 157 excluded as stale: 132 vanished, 23 missing-file, 2 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
 - Ready: 7
 - Blocked: 0
@@ -327,19 +327,15 @@ Build completed successfully.
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       918 sessions
+       919 sessions
 
 ### Next Priority
-- `s918-compact-simple-classification` (owner): retire the provable-as-stated axiom
-  with its group-independence theorem beside it, relabel it, or make
-  `HasDynkinType` depend on `G` first.
-- `s918-node-trust-kernel-census` (owner): should per-node trust be computed from the
-  kernel census? 10 nodes read L1 while their modules are kernel-impure.
-- `spectralPVM_exists_axiom` is the last Layer-1 item; it needs a fresh scope before
-  any pricing.
-- s917 finding (4), the triplicated private helpers, is deferred. It is a
-  multi-module refactor (L2) of low value.
-
-### Previous predictions
-
+Owner decisions opened this session, all with records in `JOURNAL/continuity/`:
+- `s919-free-scalar-gap-normalisation`: add a sharp `hasMassGap (2πm)`, add a
+  sharpness clause, rescale the shell, or leave it as is.
+- `s919-published-paper-revisions`: the Riemann paper (Berry–Keating was RH), the
+  Yang-Mills axiom tables, the signed-Riesz short, the objectivity-geometry routing
+  sentence, the GUP capstone conjunct.
+- `s919-lean-axiom-cache-defect`: an uncached, SCC-correct walk inside the gates; a
+  census gate; or an upstream report.
 - …(truncated — see latest journal)

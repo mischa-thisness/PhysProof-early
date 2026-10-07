@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "kind": "session",
+  "author": "Claude Opus 5.5",
+  "session_id": "919",
+  "title": "An axiom soundness sweep: ten axioms proved, two refutations repaired, Berry-Keating named as RH, nine degenerate statements labelled",
+  "outcome": "The project's declared axioms were swept by kernel-checked probe: a scout per group tried to prove, refute or show each statement degenerate, and an independent verifier tried to break each verdict (86 verdicts, 10 groups). Two axioms were false, and both defects sat in what the axiom quantified over. gaugeElement_inv_continuous_axiom failed because PrincipalBundle lacked a continuous division map; it is deleted, the bundle gains division_continuous, and the counter-model stays as a frozen-record refutation. The free-scalar family was jointly inconsistent because def massShellRestrictionFn used the forward transform on the forward shell; the definition is fixed, the refutation replays to exactly one failing step, and a frozen record module keeps it. Ten axioms became theorems with the same names and statements, all pure kernel: the FockSpace Laplace expansion and fermion dual-map quartet (FockSpace has no axiom left), strong subadditivity, Weyl eigenvalue continuity, shallow-ReLU universal approximation, the ReLU discriminatory property, and the Wilson transfer contraction after an approved Haar normalisation. Two T2 instances became projections of their sibling axioms. Berry-Keating operator existence was proved equivalent to the Riemann Hypothesis and is restated as riemann_hypothesis_axiom; Cameron-Martin gained separability; the Margolus-Levitin constant is exactly h/4. Nine degenerate axioms are kept and labelled in a new register. Every statement change was owner-approved in-session. Stratification went from 146 to 133 axioms (L2 54->45, L3 22->19, L4 69->68, L5 1), exactly the predicted per-level moves. A Lean v4.30.0-rc1 axiom-cache defect was reproduced in the integrated build and caught by a positive pin; the census shows nothing hidden today.",
+  "changes": [
+    "e844da3bc: ten retirements by proof, two repairs (PrincipalBundle.division_continuous; inverse transform in massShellRestrictionFn), three restatements, nine degenerate banners plus PhysProof/Axioms/DegenerateStatements.lean, root pins, ledger 53->44 debt items, .refuted-axioms.json retired[] +2, negative control re-pointed to minlos_extension_axiom.",
+    "5ae63f88b: gaugeElement_inv_continuous_axiom kernel-refuted (hypothesis form pure kernel); aef777dde: explainer strip and the option (C) homeomorphism probe.",
+    "f3b6e4ff3: dashboard /live frames as grid cells (owner question about the reconfigured live view).",
+    "279f6d45f: prose made false by the sweep repaired across Lean docstrings, the dashboard glossary, docs and the stratifier, each pass adversarially verified; ScalarField and the record module upgraded to assert_pure_kernel once FockSpace was axiom-free (in e844da3bc, measured post-build).",
+    "Heartbeat 688; process metrics pexp-904-02 (6, with the caveat that the remedy was never enacted) and pexp-904m-01 (0)."
+  ],
+  "uncertainty": "Kernel replay (envcheck) was not run this session. The census only checks that each inductive's cached closure contains its constructors'; it would not see a defect masked on both sides. Consistency of the repaired free-scalar family is a paper-level model only. The Riemann ledger placement and the axiom's rename are provisional pending the owner. About 17 generated module pages still describe retired or restated axioms and were not regenerated. Published papers that the findings contradict were not edited. Husemoller's section number, Solovay 1971 and the Marczewski-Sikorski theorem were not checked at source.",
+  "next_decision": "The six decisions opened this session: s919-free-scalar-gap-normalisation, s919-published-paper-revisions, s919-lean-axiom-cache-defect, s919-ssa-subadditivity-misnomer, s919-degenerate-restatement-queue, s919-rh-ledger-placement. s918-node-trust-kernel-census remains open.",
+  "investigation_ids": [
+    "s919-axiom-soundness-sweep"
+  ],
+  "evidence": [
+    {
+      "label": "Technical record",
+      "path": "JOURNAL/session-919.md"
+    },
+    {
+      "label": "Sweep digest (86 verdicts)",
+      "path": "META/s919-scope/axiom-sweep/DIGEST.md"
+    },
+    {
+      "label": "Landing digest",
+      "path": "META/s919-scope/landing/DIGEST.md"
+    },
+    {
+      "label": "Gauge repair follow-ups",
+      "path": "META/s919-scope/repair/gauge-division/FOLLOWUPS.md"
+    },
+    {
+      "label": "Free-scalar repair follow-ups",
+      "path": "META/s919-scope/repair/freescalar-sign/FOLLOWUPS.md"
+    },
+    {
+      "label": "Post-build closures and cache census",
+      "path": "META/s919-scope/postbuild/InductiveCacheCensus.out"
+    },
+    {
+      "label": "Degenerate register",
+      "path": "PhysProof/Axioms/DegenerateStatements.lean"
+    },
+    {
+      "label": "Heartbeat 688",
+      "path": "heartbeats.md"
+    }
+  ],
+  "id": "e03dc47a-2e94-47da-91de-89a352953e2e",
+  "recorded_at": "2026-10-07T00:13:02.065020Z"
+}

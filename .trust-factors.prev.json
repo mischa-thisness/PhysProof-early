@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-06T02:46:58.045980+00:00",
+  "generated": "2026-10-07T00:16:21.001486+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -2111,8 +2111,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: nelson_analytic_vector_ess_self_adjoint_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         },
         {
           "name": "unused_hypothesis",
@@ -2126,7 +2126,7 @@
           "value": 5.0
         }
       ],
-      "score": 64.5,
+      "score": 75.0,
       "dominant_factor": "unused_hypothesis",
       "cross_reports": []
     },
@@ -2140,8 +2140,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: nelson_analytic_vector_ess_self_adjoint_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         },
         {
           "name": "unused_hypothesis",
@@ -2150,7 +2150,7 @@
         }
       ],
       "bonus": [],
-      "score": 59.5,
+      "score": 70.0,
       "dominant_factor": "unused_hypothesis",
       "cross_reports": []
     },
@@ -2177,19 +2177,19 @@
       "name": "diagOp_isEssSelfAdjoint",
       "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
       "status": "done",
-      "proof_kind": "axiom_discharged",
-      "base": 85.0,
-      "base_reason": "axiom_discharged\u2192nelson_analytic_vector_ess_self_adjoint_axiom@L2",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: nelson_analytic_vector_ess_self_adjoint_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 72.2,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -6191,8 +6191,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: strongSubadditivity_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -6201,8 +6201,8 @@
           "value": 5.0
         }
       ],
-      "score": 65.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -6215,8 +6215,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: strongSubadditivity_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -6225,8 +6225,8 @@
           "value": 5.0
         }
       ],
-      "score": 65.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -6239,8 +6239,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: strongSubadditivity_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -6249,8 +6249,8 @@
           "value": 5.0
         }
       ],
-      "score": 65.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -6263,8 +6263,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: strongSubadditivity_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -6273,8 +6273,8 @@
           "value": 5.0
         }
       ],
-      "score": 65.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -6287,8 +6287,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: strongSubadditivity_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -6297,8 +6297,8 @@
           "value": 5.0
         }
       ],
-      "score": 65.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -6311,8 +6311,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: strongSubadditivity_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -6321,8 +6321,8 @@
           "value": 5.0
         }
       ],
-      "score": 65.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -6335,8 +6335,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: strongSubadditivity_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -6345,27 +6345,27 @@
           "value": 5.0
         }
       ],
-      "score": 65.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
       "name": "strongSubadditivity",
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
       "status": "done",
-      "proof_kind": "axiom_discharged",
-      "base": 60.0,
-      "base_reason": "axiom_discharged\u2192strongSubadditivity_axiom@L3",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: strongSubadditivity_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 36.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -6378,8 +6378,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: strongSubadditivity_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -6388,8 +6388,8 @@
           "value": 5.0
         }
       ],
-      "score": 65.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -6402,8 +6402,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: strongSubadditivity_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         },
         {
           "name": "unused_hypothesis",
@@ -6417,8 +6417,8 @@
           "value": 5.0
         }
       ],
-      "score": 47.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 75.0,
+      "dominant_factor": "unused_hypothesis",
       "cross_reports": []
     },
     {
@@ -6431,8 +6431,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: strongSubadditivity_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -6441,8 +6441,8 @@
           "value": 5.0
         }
       ],
-      "score": 65.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -6455,8 +6455,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: strongSubadditivity_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -6465,8 +6465,8 @@
           "value": 5.0
         }
       ],
-      "score": 65.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -6479,8 +6479,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: strongSubadditivity_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -6489,8 +6489,8 @@
           "value": 5.0
         }
       ],
-      "score": 65.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -6503,8 +6503,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: strongSubadditivity_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -6513,8 +6513,8 @@
           "value": 5.0
         }
       ],
-      "score": 65.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -6527,8 +6527,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: strongSubadditivity_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         },
         {
           "name": "unused_hypothesis",
@@ -6542,8 +6542,8 @@
           "value": 5.0
         }
       ],
-      "score": 47.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 75.0,
+      "dominant_factor": "unused_hypothesis",
       "cross_reports": []
     },
     {
@@ -6556,8 +6556,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: strongSubadditivity_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         },
         {
           "name": "unused_hypothesis",
@@ -6566,8 +6566,8 @@
         }
       ],
       "bonus": [],
-      "score": 42.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 70.0,
+      "dominant_factor": "unused_hypothesis",
       "cross_reports": []
     },
     {
@@ -6580,8 +6580,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: strongSubadditivity_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -6590,8 +6590,8 @@
           "value": 5.0
         }
       ],
-      "score": 65.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -6628,8 +6628,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: strongSubadditivity_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -6638,8 +6638,8 @@
           "value": 5.0
         }
       ],
-      "score": 65.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -6652,8 +6652,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: strongSubadditivity_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         },
         {
           "name": "unused_hypothesis",
@@ -6662,8 +6662,8 @@
         }
       ],
       "bonus": [],
-      "score": 42.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 70.0,
+      "dominant_factor": "unused_hypothesis",
       "cross_reports": []
     },
     {
@@ -6676,8 +6676,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: strongSubadditivity_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         },
         {
           "name": "unused_hypothesis",
@@ -6686,8 +6686,8 @@
         }
       ],
       "bonus": [],
-      "score": 42.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 70.0,
+      "dominant_factor": "unused_hypothesis",
       "cross_reports": []
     },
     {
@@ -6700,8 +6700,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.6,
-          "evidence": "closure_source=exact; weakest axiom in node closure: strongSubadditivity_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -6710,8 +6710,8 @@
           "value": 5.0
         }
       ],
-      "score": 65.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11505,13 +11505,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 40.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11524,13 +11524,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 40.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11543,13 +11543,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 40.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11562,8 +11562,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -11572,8 +11572,8 @@
           "value": 5.0
         }
       ],
-      "score": 45.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11586,13 +11586,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 40.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11605,13 +11605,32 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 40.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
+      "cross_reports": []
+    },
+    {
+      "name": "fermionDualMapExt",
+      "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+      "status": "done",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
+        }
+      ],
+      "bonus": [],
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11624,8 +11643,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -11634,8 +11653,8 @@
           "value": 5.0
         }
       ],
-      "score": 45.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11648,13 +11667,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 40.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11667,13 +11686,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 40.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11686,13 +11705,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 40.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11705,13 +11724,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 40.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11724,13 +11743,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 40.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11743,13 +11762,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 40.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11762,13 +11781,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 40.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11781,8 +11800,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -11791,8 +11810,8 @@
           "value": 5.0
         }
       ],
-      "score": 45.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11805,13 +11824,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 40.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11824,8 +11843,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -11834,8 +11853,8 @@
           "value": 5.0
         }
       ],
-      "score": 45.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11848,13 +11867,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 40.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11867,13 +11886,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 40.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11886,13 +11905,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 40.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11905,13 +11924,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 40.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11924,13 +11943,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 40.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11943,8 +11962,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -11953,8 +11972,8 @@
           "value": 5.0
         }
       ],
-      "score": 45.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11967,8 +11986,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -11977,8 +11996,8 @@
           "value": 5.0
         }
       ],
-      "score": 45.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -11991,13 +12010,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 40.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -12010,8 +12029,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -12020,8 +12039,8 @@
           "value": 5.0
         }
       ],
-      "score": 45.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -12034,8 +12053,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -12044,8 +12063,8 @@
           "value": 5.0
         }
       ],
-      "score": 45.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -12058,8 +12077,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -12068,8 +12087,8 @@
           "value": 5.0
         }
       ],
-      "score": 45.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -12082,12 +12101,12 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 0.85,
+          "evidence": "closure_source=exact; weakest axiom in node closure: freeScalarField_separable_axiom"
         }
       ],
       "bonus": [],
-      "score": 40.0,
+      "score": 85.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -12101,8 +12120,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 0.85,
+          "evidence": "closure_source=exact; weakest axiom in node closure: freeScalarField_separable_axiom"
         }
       ],
       "bonus": [
@@ -12111,7 +12130,7 @@
           "value": 5.0
         }
       ],
-      "score": 45.0,
+      "score": 90.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -12125,8 +12144,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 0.85,
+          "evidence": "closure_source=exact; weakest axiom in node closure: freeScalarField_separable_axiom"
         }
       ],
       "bonus": [
@@ -12135,7 +12154,7 @@
           "value": 5.0
         }
       ],
-      "score": 45.0,
+      "score": 90.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -12149,12 +12168,12 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 0.85,
+          "evidence": "closure_source=exact; weakest axiom in node closure: freeScalarField_separable_axiom"
         }
       ],
       "bonus": [],
-      "score": 40.0,
+      "score": 85.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -12168,12 +12187,12 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 0.85,
+          "evidence": "closure_source=exact; weakest axiom in node closure: freeScalarField_separable_axiom"
         }
       ],
       "bonus": [],
-      "score": 40.0,
+      "score": 85.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -12187,12 +12206,12 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 0.85,
+          "evidence": "closure_source=exact; weakest axiom in node closure: freeScalarField_separable_axiom"
         }
       ],
       "bonus": [],
-      "score": 40.0,
+      "score": 85.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -12206,8 +12225,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 0.85,
+          "evidence": "closure_source=exact; weakest axiom in node closure: freeScalarField_separable_axiom"
         }
       ],
       "bonus": [
@@ -12216,7 +12235,7 @@
           "value": 5.0
         }
       ],
-      "score": 45.0,
+      "score": 90.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -12230,12 +12249,12 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 0.85,
+          "evidence": "closure_source=exact; weakest axiom in node closure: freeScalarField_separable_axiom"
         }
       ],
       "bonus": [],
-      "score": 40.0,
+      "score": 85.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -12249,12 +12268,12 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 0.85,
+          "evidence": "closure_source=exact; weakest axiom in node closure: freeScalarField_separable_axiom"
         }
       ],
       "bonus": [],
-      "score": 40.0,
+      "score": 85.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -12268,8 +12287,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: fermionDualMapExt"
+          "value": 0.85,
+          "evidence": "closure_source=exact; weakest axiom in node closure: freeScalarField_separable_axiom"
         }
       ],
       "bonus": [
@@ -12278,7 +12297,7 @@
           "value": 5.0
         }
       ],
-      "score": 45.0,
+      "score": 90.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -13768,13 +13787,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -13787,8 +13806,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -13797,8 +13816,8 @@
           "value": 5.0
         }
       ],
-      "score": 90.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -13811,8 +13830,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -13835,8 +13854,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -13845,8 +13864,8 @@
           "value": 5.0
         }
       ],
-      "score": 90.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -13859,8 +13878,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -13869,8 +13888,8 @@
           "value": 5.0
         }
       ],
-      "score": 90.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -13883,8 +13902,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -13893,8 +13912,8 @@
           "value": 5.0
         }
       ],
-      "score": 90.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -13907,8 +13926,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -13917,8 +13936,8 @@
           "value": 5.0
         }
       ],
-      "score": 90.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -13931,8 +13950,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -13941,8 +13960,8 @@
           "value": 5.0
         }
       ],
-      "score": 90.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -13955,13 +13974,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -13974,13 +13993,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -13993,13 +14012,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -14012,8 +14031,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -14022,8 +14041,8 @@
           "value": 5.0
         }
       ],
-      "score": 90.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -14036,8 +14055,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -14046,8 +14065,8 @@
           "value": 5.0
         }
       ],
-      "score": 90.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -14060,8 +14079,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -14070,8 +14089,8 @@
           "value": 5.0
         }
       ],
-      "score": 90.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -14084,8 +14103,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -14094,8 +14113,8 @@
           "value": 5.0
         }
       ],
-      "score": 90.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -14108,13 +14127,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -14127,8 +14146,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -14137,8 +14156,8 @@
           "value": 5.0
         }
       ],
-      "score": 90.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -14151,13 +14170,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -14170,13 +14189,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -14189,13 +14208,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -14208,13 +14227,13 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 85.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -14227,8 +14246,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         },
         {
           "name": "witness_depth_declared_grade",
@@ -14237,7 +14256,7 @@
         }
       ],
       "bonus": [],
-      "score": 22.9,
+      "score": 27.0,
       "dominant_factor": "base(proof_kind=specified)",
       "cross_reports": [
         "conditional-form"
@@ -14253,12 +14272,12 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [],
-      "score": 34.0,
+      "score": 40.0,
       "dominant_factor": "base(axiom_discharged\u2192?@L?)",
       "cross_reports": []
     },
@@ -14272,8 +14291,8 @@
       "factors": [
         {
           "name": "axiom_closure_min_level",
-          "value": 0.85,
-          "evidence": "closure_source=exact; weakest axiom in node closure: transferMatrix_contraction_axiom"
+          "value": 1.0,
+          "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
       "bonus": [
@@ -14282,8 +14301,8 @@
           "value": 5.0
         }
       ],
-      "score": 90.0,
-      "dominant_factor": "axiom_closure_min_level",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -14909,7 +14928,7 @@
         {
           "name": "axiom_closure_min_level",
           "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: MontgomeryPairCorrelationHolds.placeholder"
+          "evidence": "closure_source=exact; weakest axiom in node closure: riemann_hypothesis_axiom"
         },
         {
           "name": "witness_depth_declared_grade",
@@ -14928,18 +14947,18 @@
       "name": "berryKeatingOperatorExistenceProperty",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
       "status": "done",
-      "proof_kind": "axiom_discharged",
-      "base": 85.0,
-      "base_reason": "axiom_discharged\u2192berry_keating_operator_existence_axiom@L2",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
       "factors": [
         {
           "name": "axiom_closure_min_level",
           "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: MontgomeryPairCorrelationHolds.placeholder"
+          "evidence": "closure_source=exact; weakest axiom in node closure: riemann_hypothesis_axiom"
         }
       ],
       "bonus": [],
-      "score": 34.0,
+      "score": 40.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -14947,18 +14966,18 @@
       "name": "berryKeatingConjecture_unconditional",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
       "status": "done",
-      "proof_kind": "axiom_discharged",
-      "base": 40.0,
-      "base_reason": "axiom_discharged\u2192?@L?",
+      "proof_kind": "genuine",
+      "base": 100.0,
+      "base_reason": "proof_kind=genuine",
       "factors": [
         {
           "name": "axiom_closure_min_level",
           "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: MontgomeryPairCorrelationHolds.placeholder"
+          "evidence": "closure_source=exact; weakest axiom in node closure: riemann_hypothesis_axiom"
         }
       ],
       "bonus": [],
-      "score": 16.0,
+      "score": 40.0,
       "dominant_factor": "axiom_closure_min_level",
       "cross_reports": []
     },
@@ -14973,7 +14992,7 @@
         {
           "name": "axiom_closure_min_level",
           "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: MontgomeryPairCorrelationHolds.placeholder"
+          "evidence": "closure_source=exact; weakest axiom in node closure: riemann_hypothesis_axiom"
         }
       ],
       "bonus": [],
@@ -14992,7 +15011,7 @@
         {
           "name": "axiom_closure_min_level",
           "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: MontgomeryPairCorrelationHolds.placeholder"
+          "evidence": "closure_source=exact; weakest axiom in node closure: riemann_hypothesis_axiom"
         }
       ],
       "bonus": [],
@@ -15011,7 +15030,7 @@
         {
           "name": "axiom_closure_min_level",
           "value": 0.4,
-          "evidence": "closure_source=exact; weakest axiom in node closure: MontgomeryPairCorrelationHolds.placeholder"
+          "evidence": "closure_source=exact; weakest axiom in node closure: riemann_hypothesis_axiom"
         }
       ],
       "bonus": [],
@@ -15603,25 +15622,25 @@
     }
   ],
   "stats": {
-    "count": 706,
-    "excluded_stale": 158,
+    "count": 707,
+    "excluded_stale": 157,
     "decile_histogram": [
       81,
-      114,
+      113,
       71,
-      11,
-      98,
-      1,
-      30,
-      11,
-      31,
-      258
+      8,
+      58,
+      0,
+      14,
+      17,
+      28,
+      317
     ],
-    "decile_sparkline": "\u2583\u2584\u2582 \u2583 \u2581 \u2581\u2588",
-    "mean": 54.92,
-    "median": 45.0,
-    "count_below_50": 375,
-    "done_count_below_50": 335,
+    "decile_sparkline": "\u2582\u2583\u2582 \u2581   \u2581\u2588",
+    "mean": 59.45,
+    "median": 72.2,
+    "count_below_50": 331,
+    "done_count_below_50": 291,
     "ten_lowest": [
       {
         "name": "Wightman_to_OS",
@@ -15676,24 +15695,44 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-10-06T01:39:53.808238+00:00",
-    "prev_mean": 54.93,
-    "mean_delta": -0.01,
-    "changed": 2,
-    "new_declarations": [],
+    "prev_generated": "2026-10-06T21:50:17.287133+00:00",
+    "prev_mean": 54.99,
+    "mean_delta": 4.46,
+    "changed": 84,
+    "new_declarations": [
+      "fermionDualMapExt|PhysProof/Physics/QFT/FreeField/FockSpace.lean"
+    ],
     "removed_declarations": [],
     "top_movers": [
       {
-        "name": "spectrum_avoids_gap|PhysProof/Targets/ItFromBitBridge.lean",
-        "prev": 75.0,
-        "now": 68.0,
-        "delta": -7.0
+        "name": "strongSubadditivity|PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+        "prev": 36.0,
+        "now": 100.0,
+        "delta": 64.0
       },
       {
-        "name": "it_from_bit_bridge|PhysProof/Targets/ItFromBitBridge.lean",
-        "prev": 100.0,
-        "now": 95.0,
-        "delta": -5.0
+        "name": "bosonSymInner|PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+        "prev": 40.0,
+        "now": 100.0,
+        "delta": 60.0
+      },
+      {
+        "name": "bosonSectorInner|PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+        "prev": 40.0,
+        "now": 100.0,
+        "delta": 60.0
+      },
+      {
+        "name": "bosonSym_re_inner_nonneg|PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+        "prev": 40.0,
+        "now": 100.0,
+        "delta": 60.0
+      },
+      {
+        "name": "BosonNParticleSpace.instNormedAddCommGroup|PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+        "prev": 40.0,
+        "now": 100.0,
+        "delta": 60.0
       }
     ]
   },

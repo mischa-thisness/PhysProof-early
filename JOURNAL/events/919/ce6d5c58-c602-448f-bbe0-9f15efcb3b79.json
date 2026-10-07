@@ -1,0 +1,16 @@
+{
+  "type": "insight",
+  "target": "assert_pure_kernel",
+  "message": "Lean v4.30.0-rc1's exported axiom cache can drop an axiom from an inductive's closure depending on constant order; absence pins (assert_pure_kernel, assert_not_axiom) then pass falsely, and only presence pins can fail. A presence pin in the Datum test caught it; census: 530 inductives, nothing hidden today",
+  "timestamp": "2026-10-07T00:12:33.068074+00:00",
+  "git_hash": "279f6d45f",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "An inspectors' logbook sometimes forgets a lock exists; an inspector checking that no lock is there will happily sign off, and only one checking that a lock IS there notices the page is missing",
+  "analogy_conf": 70,
+  "analogy_breaks": "the axiom is still in the proof term; only the cache that the check reads has lost it, so the building is unchanged and only the record is wrong",
+  "event_id": "ce6d5c58-c602-448f-bbe0-9f15efcb3b79",
+  "session_id": "919",
+  "attribution": "explicit"
+}

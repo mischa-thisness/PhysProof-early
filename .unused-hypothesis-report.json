@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-06T03:40:13.978764+00:00",
+  "generated": "2026-10-07T00:19:10.957323+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -96,7 +96,7 @@
     {
       "name": "cpt_translation_inner_product",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1772,
+      "line": 1793,
       "unused": [
         "hv"
       ],
@@ -120,7 +120,7 @@
     {
       "name": "neural_yangmills_gap_bound",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1270,
+      "line": 1284,
       "unused": [
         "h\u03b4"
       ],
@@ -144,7 +144,7 @@
     {
       "name": "polyEvalBound_pointwise",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5201,
+      "line": 5480,
       "unused": [
         "hM"
       ],
@@ -581,7 +581,7 @@
     {
       "name": "neural_certified_gap_detection",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5945,
+      "line": 6239,
       "unused": [
         "hn",
         "h\u03b5"
@@ -620,7 +620,7 @@
     {
       "name": "redundancy_le_of_capacity",
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 275,
+      "line": 280,
       "unused": [
         "h\u03b41",
         "hL"
@@ -763,7 +763,7 @@
     {
       "name": "tooth_eq_right",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 1160,
+      "line": 1439,
       "unused": [
         "hx0",
         "hx1"
@@ -789,7 +789,7 @@
     {
       "name": "AnalyticOrbit.expOrbit_term_deriv_norm_le",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1559,
+      "line": 1560,
       "unused": [
         "hr_nn"
       ],
@@ -801,7 +801,7 @@
     {
       "name": "AnalyticOrbit.hasDerivAt_expOrbit_general",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2233,
+      "line": 2234,
       "unused": [
         "ht"
       ],
@@ -813,7 +813,7 @@
     {
       "name": "AnalyticOrbit.hasDerivAt_shift_expOrbit_general",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 2367,
+      "line": 2368,
       "unused": [
         "ht"
       ],
@@ -825,7 +825,7 @@
     {
       "name": "AnalyticOrbit.norm_expOrbit_taylor_bound_at_t",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 1985,
+      "line": 1986,
       "unused": [
         "hh"
       ],
@@ -837,7 +837,7 @@
     {
       "name": "AnalyticOrbit.summable_unitary_smul",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 5523,
+      "line": 5524,
       "unused": [
         "hs"
       ],
@@ -881,6 +881,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   have hden : (Net.series a b).capacity = a.capacity := by     simp only [Net.capacity]; exact min_eq_left hle   rw [hden]   gcongr   exact Net.saturation b "
+    },
+    {
+      "name": "approx_of_continuous",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 932,
+      "unused": [
+        "hf"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   haveI : CompactSpace K := isCompact_iff_compactSpace.mp hK   apply approx_of_near   intro \u03b4 h\u03b4   obtain \u27e8g, hg\u27e9 := ContinuousMap.exists_mem_subalgebra_near"
     },
     {
       "name": "areaSpectrum_discrete",
@@ -1137,7 +1149,7 @@
     {
       "name": "coordPolynomialFunction_uniform_relu_approximable_affine",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 1042,
+      "line": 1321,
       "unused": [
         "h\u03b5"
       ],
@@ -1149,7 +1161,7 @@
     {
       "name": "coordPolynomialFunction_uniform_relu_approximable_zero",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 841,
+      "line": 1120,
       "unused": [
         "h\u03b5"
       ],
@@ -1353,7 +1365,7 @@
     {
       "name": "exists_yarotsky_precision",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5143,
+      "line": 5422,
       "unused": [
         "hC"
       ],
@@ -1725,7 +1737,7 @@
     {
       "name": "lattice_massGap_uniform_hbound_unsatisfiable",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1420,
+      "line": 1561,
       "unused": [
         "h\u0394\u2080"
       ],
@@ -1785,7 +1797,7 @@
     {
       "name": "minSufficientFraction_ge_inv_card",
       "file": "PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean",
-      "line": 150,
+      "line": 151,
       "unused": [
         "h\u03b41"
       ],
@@ -1857,7 +1869,7 @@
     {
       "name": "multivariate_UAT_relu_mlp_certified",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5665,
+      "line": 5950,
       "unused": [
         "hn"
       ],
@@ -2109,7 +2121,7 @@
     {
       "name": "quantumMutualInfo_nonneg",
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 813,
+      "line": 817,
       "unused": [
         "h_subadditive"
       ],
@@ -2145,7 +2157,7 @@
     {
       "name": "relu_multiplication_of_yarotsky",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5008,
+      "line": 5287,
       "unused": [
         "hM"
       ],
@@ -2157,7 +2169,7 @@
     {
       "name": "relu_pos_neg_offset",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2974,
+      "line": 3253,
       "unused": [
         "hc"
       ],
@@ -2169,7 +2181,7 @@
     {
       "name": "relu_squaring_of_yarotsky_k1",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4436,
+      "line": 4715,
       "unused": [
         "hM"
       ],
@@ -2397,7 +2409,7 @@
     {
       "name": "subadditivity_from_strongSubadditivity",
       "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-      "line": 1076,
+      "line": 1091,
       "unused": [
         "hSSA"
       ],
@@ -2457,7 +2469,7 @@
     {
       "name": "tooth_eq_left",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 1149,
+      "line": 1428,
       "unused": [
         "hx1"
       ],
@@ -2469,7 +2481,7 @@
     {
       "name": "tooth_on_right_dyadic_subinterval",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 1205,
+      "line": 1484,
       "unused": [
         "hj_hi"
       ],
@@ -2493,7 +2505,7 @@
     {
       "name": "uniformPLApprox_eq_active_sum_on_subinterval",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 3374,
+      "line": 3653,
       "unused": [
         "hj"
       ],
@@ -2505,7 +2517,7 @@
     {
       "name": "uniformPLApprox_one_error_bound",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2695,
+      "line": 2974,
       "unused": [
         "hxM"
       ],
@@ -2517,7 +2529,7 @@
     {
       "name": "uniformPLApprox_two_error_bound",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2765,
+      "line": 3044,
       "unused": [
         "hxM"
       ],
@@ -2529,7 +2541,7 @@
     {
       "name": "uniformPLApprox_zero_error_bound",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 2646,
+      "line": 2925,
       "unused": [
         "hxM"
       ],
@@ -2541,7 +2553,7 @@
     {
       "name": "unitaryStep",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 7346,
+      "line": 7347,
       "unused": [
         "hs"
       ],
@@ -2577,7 +2589,7 @@
     {
       "name": "yarotskyMLP_apply_eq_finSum",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 4152,
+      "line": 4431,
       "unused": [
         "fun"
       ],
@@ -2588,10 +2600,10 @@
     }
   ],
   "stats": {
-    "total_findings": 209,
+    "total_findings": 210,
     "findings_with_3plus": 15,
     "high_confidence": 14,
-    "low_confidence": 195,
+    "low_confidence": 196,
     "high_confidence_3plus": 3
   }
 }

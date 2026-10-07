@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-06T03:39:37.808782+00:00",
+  "generated": "2026-10-07T00:18:36.163629+00:00",
   "conditional_form": [
     {
       "name": "pvmRepresentsC_not_unique_of_dyadic_twin",
@@ -22,7 +22,7 @@
     {
       "name": "universal_approximation_certified",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 186,
+      "line": 189,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: approx, h\u03b5_bound",
       "self_annotated": true,
@@ -67,7 +67,7 @@
     {
       "name": "cpt_implies_equal_masses",
       "file": "PhysProof/Physics/QFT/Axioms/CPTTheorem.lean",
-      "line": 1697,
+      "line": 1718,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/2 elements from hypotheses: \u0398, h_intertwine",
       "self_annotated": true,
@@ -85,7 +85,7 @@
     {
       "name": "OS_reconstruction",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1513,
+      "line": 1521,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 6/6 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt",
       "self_annotated": true,
@@ -94,7 +94,7 @@
     {
       "name": "OS_massGap_implies_Wightman_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1583,
+      "line": 1591,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 6/6 elements from hypotheses: H_space, hnag, hips, hcs, qft, hgap",
       "self_annotated": true,
@@ -103,7 +103,7 @@
     {
       "name": "OSReconstructionWithMassGapProperty.exists_pos_gap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 1965,
+      "line": 1973,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 2/3 elements from hypotheses: \u0394, h\u0394, h.qft_hasMassGap",
       "self_annotated": true,
@@ -139,7 +139,7 @@
     {
       "name": "lattice_to_wightman",
       "file": "PhysProof/Targets/MassGapFromLattice.lean",
-      "line": 1477,
+      "line": 1618,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 9/9 elements from hypotheses: H_space, hnag, hips, hcs, qft, hnt, ...",
       "self_annotated": true,
@@ -157,7 +157,7 @@
     {
       "name": "neural_extends_bf_gap_detection",
       "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 1103,
+      "line": 1111,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 6/6 elements from hypotheses: m, W\u2081, b\u2081, W\u2082, b\u2082, h_approx",
       "self_annotated": true,
@@ -166,7 +166,7 @@
     {
       "name": "berryKeatingConjecture",
       "file": "PhysProof/Targets/RiemannHypothesis.lean",
-      "line": 307,
+      "line": 328,
       "classification": "CONDITIONAL-FORM",
       "reason": "Anonymous constructor with 5/5 elements from hypotheses: H, hnag, hips, hcs, \u27e8bk\u27e9",
       "self_annotated": true,
@@ -220,6 +220,15 @@
   ],
   "tautological": [
     {
+      "name": "multivariate_continuous_to_shallow_relu_uat_axiom",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 971,
+      "classification": "TAUTOLOGICAL",
+      "reason": "Forwards 6 hypotheses to `ShallowRelu.approx_of_continuous` with existential conclusion",
+      "self_annotated": false,
+      "counted_as_done": false
+    },
+    {
       "name": "polynomial_haystack_is_finite",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
       "line": 426,
@@ -231,7 +240,7 @@
     {
       "name": "gribov_no_global_gauge",
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 758,
+      "line": 769,
       "classification": "TAUTOLOGICAL",
       "reason": "Forwards 3 hypotheses to `gribov_no_global_gauge_axiom` with existential conclusion",
       "self_annotated": false,
@@ -240,9 +249,9 @@
     }
   ],
   "stats": {
-    "total_theorems": 8515,
+    "total_theorems": 8652,
     "conditional_count": 24,
-    "tautological_count": 2,
+    "tautological_count": 3,
     "done_counted": 21,
     "done_counted_undisclosed": 0,
     "done_counted_allowlisted": 1
@@ -252,7 +261,7 @@
     {
       "name": "gribov_no_global_gauge",
       "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 758,
+      "line": 769,
       "classification": "TAUTOLOGICAL",
       "reason": "Forwards 3 hypotheses to `gribov_no_global_gauge_axiom` with existential conclusion",
       "self_annotated": false,

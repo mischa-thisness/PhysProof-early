@@ -1,0 +1,579 @@
+Lean.Expr.forallE
+  `n
+  (Lean.Expr.const `Nat [])
+  (Lean.Expr.forallE
+    `k
+    (Lean.Expr.app
+      (Lean.Expr.const `Fin [])
+      (Lean.Expr.app
+        (Lean.Expr.app
+          (Lean.Expr.const `Fintype.card [Lean.Level.zero])
+          (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 0)))
+        (Lean.Expr.app (Lean.Expr.const `Fin.fintype []) (Lean.Expr.bvar 0))))
+    (Lean.Expr.app
+      (Lean.Expr.app
+        (Lean.Expr.app
+          (Lean.Expr.app
+            (Lean.Expr.app
+              (Lean.Expr.const `Continuous [Lean.Level.zero, Lean.Level.zero])
+              (Lean.Expr.app
+                (Lean.Expr.app
+                  (Lean.Expr.const `Subtype [Lean.Level.succ (Lean.Level.zero)])
+                  (Lean.Expr.app
+                    (Lean.Expr.app
+                      (Lean.Expr.app
+                        (Lean.Expr.const `Matrix [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])
+                        (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 1)))
+                      (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 1)))
+                    (Lean.Expr.const `Real [])))
+                (Lean.Expr.lam
+                  `H
+                  (Lean.Expr.app
+                    (Lean.Expr.app
+                      (Lean.Expr.app
+                        (Lean.Expr.const `Matrix [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])
+                        (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 1)))
+                      (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 1)))
+                    (Lean.Expr.const `Real []))
+                  (Lean.Expr.app
+                    (Lean.Expr.app
+                      (Lean.Expr.app
+                        (Lean.Expr.app
+                          (Lean.Expr.const `Matrix.IsHermitian [Lean.Level.zero, Lean.Level.zero])
+                          (Lean.Expr.const `Real []))
+                        (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 2)))
+                      (Lean.Expr.app
+                        (Lean.Expr.app
+                          (Lean.Expr.const `InvolutiveStar.toStar [Lean.Level.zero])
+                          (Lean.Expr.const `Real []))
+                        (Lean.Expr.app
+                          (Lean.Expr.app
+                            (Lean.Expr.app
+                              (Lean.Expr.const `StarAddMonoid.toInvolutiveStar [Lean.Level.zero])
+                              (Lean.Expr.const `Real []))
+                            (Lean.Expr.app
+                              (Lean.Expr.app
+                                (Lean.Expr.const `AddCommMonoid.toAddMonoid [Lean.Level.zero])
+                                (Lean.Expr.const `Real []))
+                              (Lean.Expr.app
+                                (Lean.Expr.app
+                                  (Lean.Expr.const `NonUnitalNonAssocSemiring.toAddCommMonoid [Lean.Level.zero])
+                                  (Lean.Expr.const `Real []))
+                                (Lean.Expr.app
+                                  (Lean.Expr.app
+                                    (Lean.Expr.const
+                                      `NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring
+                                      [Lean.Level.zero])
+                                    (Lean.Expr.const `Real []))
+                                  (Lean.Expr.app
+                                    (Lean.Expr.app
+                                      (Lean.Expr.const
+                                        `NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing
+                                        [Lean.Level.zero])
+                                      (Lean.Expr.const `Real []))
+                                    (Lean.Expr.app
+                                      (Lean.Expr.app
+                                        (Lean.Expr.const
+                                          `NonUnitalCommRing.toNonUnitalNonAssocCommRing
+                                          [Lean.Level.zero])
+                                        (Lean.Expr.const `Real []))
+                                      (Lean.Expr.app
+                                        (Lean.Expr.app
+                                          (Lean.Expr.const
+                                            `NonUnitalNormedCommRing.toNonUnitalCommRing
+                                            [Lean.Level.zero])
+                                          (Lean.Expr.const `Real []))
+                                        (Lean.Expr.app
+                                          (Lean.Expr.app
+                                            (Lean.Expr.const
+                                              `NormedCommRing.toNonUnitalNormedCommRing
+                                              [Lean.Level.zero])
+                                            (Lean.Expr.const `Real []))
+                                          (Lean.Expr.const `Real.normedCommRing [])))))))))
+                          (Lean.Expr.app
+                            (Lean.Expr.app
+                              (Lean.Expr.app
+                                (Lean.Expr.const `StarRing.toStarAddMonoid [Lean.Level.zero])
+                                (Lean.Expr.const `Real []))
+                              (Lean.Expr.app
+                                (Lean.Expr.app
+                                  (Lean.Expr.const `NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring [Lean.Level.zero])
+                                  (Lean.Expr.const `Real []))
+                                (Lean.Expr.app
+                                  (Lean.Expr.app
+                                    (Lean.Expr.const
+                                      `NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing
+                                      [Lean.Level.zero])
+                                    (Lean.Expr.const `Real []))
+                                  (Lean.Expr.app
+                                    (Lean.Expr.app
+                                      (Lean.Expr.const `NonUnitalCommRing.toNonUnitalNonAssocCommRing [Lean.Level.zero])
+                                      (Lean.Expr.const `Real []))
+                                    (Lean.Expr.app
+                                      (Lean.Expr.app
+                                        (Lean.Expr.const `NonUnitalNormedCommRing.toNonUnitalCommRing [Lean.Level.zero])
+                                        (Lean.Expr.const `Real []))
+                                      (Lean.Expr.app
+                                        (Lean.Expr.app
+                                          (Lean.Expr.const `NormedCommRing.toNonUnitalNormedCommRing [Lean.Level.zero])
+                                          (Lean.Expr.const `Real []))
+                                        (Lean.Expr.const `Real.normedCommRing [])))))))
+                            (Lean.Expr.const `instStarRingReal [])))))
+                    (Lean.Expr.bvar 0))
+                  (Lean.BinderInfo.default))))
+            (Lean.Expr.const `Real []))
+          (Lean.Expr.app
+            (Lean.Expr.app
+              (Lean.Expr.app
+                (Lean.Expr.const `instTopologicalSpaceSubtype [Lean.Level.zero])
+                (Lean.Expr.app
+                  (Lean.Expr.app
+                    (Lean.Expr.app
+                      (Lean.Expr.const `Matrix [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])
+                      (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 1)))
+                    (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 1)))
+                  (Lean.Expr.const `Real [])))
+              (Lean.Expr.lam
+                `H
+                (Lean.Expr.app
+                  (Lean.Expr.app
+                    (Lean.Expr.app
+                      (Lean.Expr.const `Matrix [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])
+                      (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 1)))
+                    (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 1)))
+                  (Lean.Expr.const `Real []))
+                (Lean.Expr.app
+                  (Lean.Expr.app
+                    (Lean.Expr.app
+                      (Lean.Expr.app
+                        (Lean.Expr.const `Matrix.IsHermitian [Lean.Level.zero, Lean.Level.zero])
+                        (Lean.Expr.const `Real []))
+                      (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 2)))
+                    (Lean.Expr.app
+                      (Lean.Expr.app
+                        (Lean.Expr.const `InvolutiveStar.toStar [Lean.Level.zero])
+                        (Lean.Expr.const `Real []))
+                      (Lean.Expr.app
+                        (Lean.Expr.app
+                          (Lean.Expr.app
+                            (Lean.Expr.const `StarAddMonoid.toInvolutiveStar [Lean.Level.zero])
+                            (Lean.Expr.const `Real []))
+                          (Lean.Expr.app
+                            (Lean.Expr.app
+                              (Lean.Expr.const `AddCommMonoid.toAddMonoid [Lean.Level.zero])
+                              (Lean.Expr.const `Real []))
+                            (Lean.Expr.app
+                              (Lean.Expr.app
+                                (Lean.Expr.const `NonUnitalNonAssocSemiring.toAddCommMonoid [Lean.Level.zero])
+                                (Lean.Expr.const `Real []))
+                              (Lean.Expr.app
+                                (Lean.Expr.app
+                                  (Lean.Expr.const `NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring [Lean.Level.zero])
+                                  (Lean.Expr.const `Real []))
+                                (Lean.Expr.app
+                                  (Lean.Expr.app
+                                    (Lean.Expr.const
+                                      `NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing
+                                      [Lean.Level.zero])
+                                    (Lean.Expr.const `Real []))
+                                  (Lean.Expr.app
+                                    (Lean.Expr.app
+                                      (Lean.Expr.const `NonUnitalCommRing.toNonUnitalNonAssocCommRing [Lean.Level.zero])
+                                      (Lean.Expr.const `Real []))
+                                    (Lean.Expr.app
+                                      (Lean.Expr.app
+                                        (Lean.Expr.const `NonUnitalNormedCommRing.toNonUnitalCommRing [Lean.Level.zero])
+                                        (Lean.Expr.const `Real []))
+                                      (Lean.Expr.app
+                                        (Lean.Expr.app
+                                          (Lean.Expr.const `NormedCommRing.toNonUnitalNormedCommRing [Lean.Level.zero])
+                                          (Lean.Expr.const `Real []))
+                                        (Lean.Expr.const `Real.normedCommRing [])))))))))
+                        (Lean.Expr.app
+                          (Lean.Expr.app
+                            (Lean.Expr.app
+                              (Lean.Expr.const `StarRing.toStarAddMonoid [Lean.Level.zero])
+                              (Lean.Expr.const `Real []))
+                            (Lean.Expr.app
+                              (Lean.Expr.app
+                                (Lean.Expr.const `NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring [Lean.Level.zero])
+                                (Lean.Expr.const `Real []))
+                              (Lean.Expr.app
+                                (Lean.Expr.app
+                                  (Lean.Expr.const `NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing [Lean.Level.zero])
+                                  (Lean.Expr.const `Real []))
+                                (Lean.Expr.app
+                                  (Lean.Expr.app
+                                    (Lean.Expr.const `NonUnitalCommRing.toNonUnitalNonAssocCommRing [Lean.Level.zero])
+                                    (Lean.Expr.const `Real []))
+                                  (Lean.Expr.app
+                                    (Lean.Expr.app
+                                      (Lean.Expr.const `NonUnitalNormedCommRing.toNonUnitalCommRing [Lean.Level.zero])
+                                      (Lean.Expr.const `Real []))
+                                    (Lean.Expr.app
+                                      (Lean.Expr.app
+                                        (Lean.Expr.const `NormedCommRing.toNonUnitalNormedCommRing [Lean.Level.zero])
+                                        (Lean.Expr.const `Real []))
+                                      (Lean.Expr.const `Real.normedCommRing [])))))))
+                          (Lean.Expr.const `instStarRingReal [])))))
+                  (Lean.Expr.bvar 0))
+                (Lean.BinderInfo.default)))
+            (Lean.Expr.app
+              (Lean.Expr.app
+                (Lean.Expr.app
+                  (Lean.Expr.app
+                    (Lean.Expr.const `instTopologicalSpaceMatrix [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])
+                    (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 1)))
+                  (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 1)))
+                (Lean.Expr.const `Real []))
+              (Lean.Expr.app
+                (Lean.Expr.app
+                  (Lean.Expr.const `UniformSpace.toTopologicalSpace [Lean.Level.zero])
+                  (Lean.Expr.const `Real []))
+                (Lean.Expr.app
+                  (Lean.Expr.app
+                    (Lean.Expr.const `PseudoMetricSpace.toUniformSpace [Lean.Level.zero])
+                    (Lean.Expr.const `Real []))
+                  (Lean.Expr.const `Real.pseudoMetricSpace []))))))
+        (Lean.Expr.app
+          (Lean.Expr.app
+            (Lean.Expr.const `UniformSpace.toTopologicalSpace [Lean.Level.zero])
+            (Lean.Expr.const `Real []))
+          (Lean.Expr.app
+            (Lean.Expr.app
+              (Lean.Expr.const `PseudoMetricSpace.toUniformSpace [Lean.Level.zero])
+              (Lean.Expr.const `Real []))
+            (Lean.Expr.const `Real.pseudoMetricSpace []))))
+      (Lean.Expr.lam
+        `p
+        (Lean.Expr.app
+          (Lean.Expr.app
+            (Lean.Expr.const `Subtype [Lean.Level.succ (Lean.Level.zero)])
+            (Lean.Expr.app
+              (Lean.Expr.app
+                (Lean.Expr.app
+                  (Lean.Expr.const `Matrix [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])
+                  (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 1)))
+                (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 1)))
+              (Lean.Expr.const `Real [])))
+          (Lean.Expr.lam
+            `H
+            (Lean.Expr.app
+              (Lean.Expr.app
+                (Lean.Expr.app
+                  (Lean.Expr.const `Matrix [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])
+                  (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 1)))
+                (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 1)))
+              (Lean.Expr.const `Real []))
+            (Lean.Expr.app
+              (Lean.Expr.app
+                (Lean.Expr.app
+                  (Lean.Expr.app
+                    (Lean.Expr.const `Matrix.IsHermitian [Lean.Level.zero, Lean.Level.zero])
+                    (Lean.Expr.const `Real []))
+                  (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 2)))
+                (Lean.Expr.app
+                  (Lean.Expr.app (Lean.Expr.const `InvolutiveStar.toStar [Lean.Level.zero]) (Lean.Expr.const `Real []))
+                  (Lean.Expr.app
+                    (Lean.Expr.app
+                      (Lean.Expr.app
+                        (Lean.Expr.const `StarAddMonoid.toInvolutiveStar [Lean.Level.zero])
+                        (Lean.Expr.const `Real []))
+                      (Lean.Expr.app
+                        (Lean.Expr.app
+                          (Lean.Expr.const `AddCommMonoid.toAddMonoid [Lean.Level.zero])
+                          (Lean.Expr.const `Real []))
+                        (Lean.Expr.app
+                          (Lean.Expr.app
+                            (Lean.Expr.const `NonUnitalNonAssocSemiring.toAddCommMonoid [Lean.Level.zero])
+                            (Lean.Expr.const `Real []))
+                          (Lean.Expr.app
+                            (Lean.Expr.app
+                              (Lean.Expr.const `NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring [Lean.Level.zero])
+                              (Lean.Expr.const `Real []))
+                            (Lean.Expr.app
+                              (Lean.Expr.app
+                                (Lean.Expr.const `NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing [Lean.Level.zero])
+                                (Lean.Expr.const `Real []))
+                              (Lean.Expr.app
+                                (Lean.Expr.app
+                                  (Lean.Expr.const `NonUnitalCommRing.toNonUnitalNonAssocCommRing [Lean.Level.zero])
+                                  (Lean.Expr.const `Real []))
+                                (Lean.Expr.app
+                                  (Lean.Expr.app
+                                    (Lean.Expr.const `NonUnitalNormedCommRing.toNonUnitalCommRing [Lean.Level.zero])
+                                    (Lean.Expr.const `Real []))
+                                  (Lean.Expr.app
+                                    (Lean.Expr.app
+                                      (Lean.Expr.const `NormedCommRing.toNonUnitalNormedCommRing [Lean.Level.zero])
+                                      (Lean.Expr.const `Real []))
+                                    (Lean.Expr.const `Real.normedCommRing [])))))))))
+                    (Lean.Expr.app
+                      (Lean.Expr.app
+                        (Lean.Expr.app
+                          (Lean.Expr.const `StarRing.toStarAddMonoid [Lean.Level.zero])
+                          (Lean.Expr.const `Real []))
+                        (Lean.Expr.app
+                          (Lean.Expr.app
+                            (Lean.Expr.const `NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring [Lean.Level.zero])
+                            (Lean.Expr.const `Real []))
+                          (Lean.Expr.app
+                            (Lean.Expr.app
+                              (Lean.Expr.const `NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing [Lean.Level.zero])
+                              (Lean.Expr.const `Real []))
+                            (Lean.Expr.app
+                              (Lean.Expr.app
+                                (Lean.Expr.const `NonUnitalCommRing.toNonUnitalNonAssocCommRing [Lean.Level.zero])
+                                (Lean.Expr.const `Real []))
+                              (Lean.Expr.app
+                                (Lean.Expr.app
+                                  (Lean.Expr.const `NonUnitalNormedCommRing.toNonUnitalCommRing [Lean.Level.zero])
+                                  (Lean.Expr.const `Real []))
+                                (Lean.Expr.app
+                                  (Lean.Expr.app
+                                    (Lean.Expr.const `NormedCommRing.toNonUnitalNormedCommRing [Lean.Level.zero])
+                                    (Lean.Expr.const `Real []))
+                                  (Lean.Expr.const `Real.normedCommRing [])))))))
+                      (Lean.Expr.const `instStarRingReal [])))))
+              (Lean.Expr.bvar 0))
+            (Lean.BinderInfo.default)))
+        (Lean.Expr.app
+          (Lean.Expr.app
+            (Lean.Expr.app
+              (Lean.Expr.app
+                (Lean.Expr.app
+                  (Lean.Expr.app
+                    (Lean.Expr.app
+                      (Lean.Expr.app
+                        (Lean.Expr.const `Matrix.IsHermitian.eigenvalues₀ [Lean.Level.zero, Lean.Level.zero])
+                        (Lean.Expr.const `Real []))
+                      (Lean.Expr.const `Real.instRCLike []))
+                    (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 2)))
+                  (Lean.Expr.app (Lean.Expr.const `Fin.fintype []) (Lean.Expr.bvar 2)))
+                (Lean.Expr.app
+                  (Lean.Expr.app
+                    (Lean.Expr.app
+                      (Lean.Expr.const `Subtype.val [Lean.Level.succ (Lean.Level.zero)])
+                      (Lean.Expr.app
+                        (Lean.Expr.app
+                          (Lean.Expr.app
+                            (Lean.Expr.const `Matrix [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])
+                            (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 2)))
+                          (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 2)))
+                        (Lean.Expr.const `Real [])))
+                    (Lean.Expr.lam
+                      `H
+                      (Lean.Expr.app
+                        (Lean.Expr.app
+                          (Lean.Expr.app
+                            (Lean.Expr.const `Matrix [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])
+                            (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 2)))
+                          (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 2)))
+                        (Lean.Expr.const `Real []))
+                      (Lean.Expr.app
+                        (Lean.Expr.app
+                          (Lean.Expr.app
+                            (Lean.Expr.app
+                              (Lean.Expr.const `Matrix.IsHermitian [Lean.Level.zero, Lean.Level.zero])
+                              (Lean.Expr.const `Real []))
+                            (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 3)))
+                          (Lean.Expr.app
+                            (Lean.Expr.app
+                              (Lean.Expr.const `InvolutiveStar.toStar [Lean.Level.zero])
+                              (Lean.Expr.const `Real []))
+                            (Lean.Expr.app
+                              (Lean.Expr.app
+                                (Lean.Expr.app
+                                  (Lean.Expr.const `StarAddMonoid.toInvolutiveStar [Lean.Level.zero])
+                                  (Lean.Expr.const `Real []))
+                                (Lean.Expr.app
+                                  (Lean.Expr.app
+                                    (Lean.Expr.const `AddCommMonoid.toAddMonoid [Lean.Level.zero])
+                                    (Lean.Expr.const `Real []))
+                                  (Lean.Expr.app
+                                    (Lean.Expr.app
+                                      (Lean.Expr.const `NonUnitalNonAssocSemiring.toAddCommMonoid [Lean.Level.zero])
+                                      (Lean.Expr.const `Real []))
+                                    (Lean.Expr.app
+                                      (Lean.Expr.app
+                                        (Lean.Expr.const
+                                          `NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring
+                                          [Lean.Level.zero])
+                                        (Lean.Expr.const `Real []))
+                                      (Lean.Expr.app
+                                        (Lean.Expr.app
+                                          (Lean.Expr.const
+                                            `NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing
+                                            [Lean.Level.zero])
+                                          (Lean.Expr.const `Real []))
+                                        (Lean.Expr.app
+                                          (Lean.Expr.app
+                                            (Lean.Expr.const
+                                              `NonUnitalCommRing.toNonUnitalNonAssocCommRing
+                                              [Lean.Level.zero])
+                                            (Lean.Expr.const `Real []))
+                                          (Lean.Expr.app
+                                            (Lean.Expr.app
+                                              (Lean.Expr.const
+                                                `NonUnitalNormedCommRing.toNonUnitalCommRing
+                                                [Lean.Level.zero])
+                                              (Lean.Expr.const `Real []))
+                                            (Lean.Expr.app
+                                              (Lean.Expr.app
+                                                (Lean.Expr.const
+                                                  `NormedCommRing.toNonUnitalNormedCommRing
+                                                  [Lean.Level.zero])
+                                                (Lean.Expr.const `Real []))
+                                              (Lean.Expr.const `Real.normedCommRing [])))))))))
+                              (Lean.Expr.app
+                                (Lean.Expr.app
+                                  (Lean.Expr.app
+                                    (Lean.Expr.const `StarRing.toStarAddMonoid [Lean.Level.zero])
+                                    (Lean.Expr.const `Real []))
+                                  (Lean.Expr.app
+                                    (Lean.Expr.app
+                                      (Lean.Expr.const
+                                        `NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring
+                                        [Lean.Level.zero])
+                                      (Lean.Expr.const `Real []))
+                                    (Lean.Expr.app
+                                      (Lean.Expr.app
+                                        (Lean.Expr.const
+                                          `NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing
+                                          [Lean.Level.zero])
+                                        (Lean.Expr.const `Real []))
+                                      (Lean.Expr.app
+                                        (Lean.Expr.app
+                                          (Lean.Expr.const
+                                            `NonUnitalCommRing.toNonUnitalNonAssocCommRing
+                                            [Lean.Level.zero])
+                                          (Lean.Expr.const `Real []))
+                                        (Lean.Expr.app
+                                          (Lean.Expr.app
+                                            (Lean.Expr.const
+                                              `NonUnitalNormedCommRing.toNonUnitalCommRing
+                                              [Lean.Level.zero])
+                                            (Lean.Expr.const `Real []))
+                                          (Lean.Expr.app
+                                            (Lean.Expr.app
+                                              (Lean.Expr.const
+                                                `NormedCommRing.toNonUnitalNormedCommRing
+                                                [Lean.Level.zero])
+                                              (Lean.Expr.const `Real []))
+                                            (Lean.Expr.const `Real.normedCommRing [])))))))
+                                (Lean.Expr.const `instStarRingReal [])))))
+                        (Lean.Expr.bvar 0))
+                      (Lean.BinderInfo.default)))
+                  (Lean.Expr.bvar 0)))
+              (Lean.Expr.app (Lean.Expr.const `instDecidableEqFin []) (Lean.Expr.bvar 2)))
+            (Lean.Expr.app
+              (Lean.Expr.app
+                (Lean.Expr.app
+                  (Lean.Expr.const `Subtype.property [Lean.Level.succ (Lean.Level.zero)])
+                  (Lean.Expr.app
+                    (Lean.Expr.app
+                      (Lean.Expr.app
+                        (Lean.Expr.const `Matrix [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])
+                        (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 2)))
+                      (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 2)))
+                    (Lean.Expr.const `Real [])))
+                (Lean.Expr.lam
+                  `H
+                  (Lean.Expr.app
+                    (Lean.Expr.app
+                      (Lean.Expr.app
+                        (Lean.Expr.const `Matrix [Lean.Level.zero, Lean.Level.zero, Lean.Level.zero])
+                        (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 2)))
+                      (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 2)))
+                    (Lean.Expr.const `Real []))
+                  (Lean.Expr.app
+                    (Lean.Expr.app
+                      (Lean.Expr.app
+                        (Lean.Expr.app
+                          (Lean.Expr.const `Matrix.IsHermitian [Lean.Level.zero, Lean.Level.zero])
+                          (Lean.Expr.const `Real []))
+                        (Lean.Expr.app (Lean.Expr.const `Fin []) (Lean.Expr.bvar 3)))
+                      (Lean.Expr.app
+                        (Lean.Expr.app
+                          (Lean.Expr.const `InvolutiveStar.toStar [Lean.Level.zero])
+                          (Lean.Expr.const `Real []))
+                        (Lean.Expr.app
+                          (Lean.Expr.app
+                            (Lean.Expr.app
+                              (Lean.Expr.const `StarAddMonoid.toInvolutiveStar [Lean.Level.zero])
+                              (Lean.Expr.const `Real []))
+                            (Lean.Expr.app
+                              (Lean.Expr.app
+                                (Lean.Expr.const `AddCommMonoid.toAddMonoid [Lean.Level.zero])
+                                (Lean.Expr.const `Real []))
+                              (Lean.Expr.app
+                                (Lean.Expr.app
+                                  (Lean.Expr.const `NonUnitalNonAssocSemiring.toAddCommMonoid [Lean.Level.zero])
+                                  (Lean.Expr.const `Real []))
+                                (Lean.Expr.app
+                                  (Lean.Expr.app
+                                    (Lean.Expr.const
+                                      `NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring
+                                      [Lean.Level.zero])
+                                    (Lean.Expr.const `Real []))
+                                  (Lean.Expr.app
+                                    (Lean.Expr.app
+                                      (Lean.Expr.const
+                                        `NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing
+                                        [Lean.Level.zero])
+                                      (Lean.Expr.const `Real []))
+                                    (Lean.Expr.app
+                                      (Lean.Expr.app
+                                        (Lean.Expr.const
+                                          `NonUnitalCommRing.toNonUnitalNonAssocCommRing
+                                          [Lean.Level.zero])
+                                        (Lean.Expr.const `Real []))
+                                      (Lean.Expr.app
+                                        (Lean.Expr.app
+                                          (Lean.Expr.const
+                                            `NonUnitalNormedCommRing.toNonUnitalCommRing
+                                            [Lean.Level.zero])
+                                          (Lean.Expr.const `Real []))
+                                        (Lean.Expr.app
+                                          (Lean.Expr.app
+                                            (Lean.Expr.const
+                                              `NormedCommRing.toNonUnitalNormedCommRing
+                                              [Lean.Level.zero])
+                                            (Lean.Expr.const `Real []))
+                                          (Lean.Expr.const `Real.normedCommRing [])))))))))
+                          (Lean.Expr.app
+                            (Lean.Expr.app
+                              (Lean.Expr.app
+                                (Lean.Expr.const `StarRing.toStarAddMonoid [Lean.Level.zero])
+                                (Lean.Expr.const `Real []))
+                              (Lean.Expr.app
+                                (Lean.Expr.app
+                                  (Lean.Expr.const `NonUnitalNonAssocRing.toNonUnitalNonAssocSemiring [Lean.Level.zero])
+                                  (Lean.Expr.const `Real []))
+                                (Lean.Expr.app
+                                  (Lean.Expr.app
+                                    (Lean.Expr.const
+                                      `NonUnitalNonAssocCommRing.toNonUnitalNonAssocRing
+                                      [Lean.Level.zero])
+                                    (Lean.Expr.const `Real []))
+                                  (Lean.Expr.app
+                                    (Lean.Expr.app
+                                      (Lean.Expr.const `NonUnitalCommRing.toNonUnitalNonAssocCommRing [Lean.Level.zero])
+                                      (Lean.Expr.const `Real []))
+                                    (Lean.Expr.app
+                                      (Lean.Expr.app
+                                        (Lean.Expr.const `NonUnitalNormedCommRing.toNonUnitalCommRing [Lean.Level.zero])
+                                        (Lean.Expr.const `Real []))
+                                      (Lean.Expr.app
+                                        (Lean.Expr.app
+                                          (Lean.Expr.const `NormedCommRing.toNonUnitalNormedCommRing [Lean.Level.zero])
+                                          (Lean.Expr.const `Real []))
+                                        (Lean.Expr.const `Real.normedCommRing [])))))))
+                            (Lean.Expr.const `instStarRingReal [])))))
+                    (Lean.Expr.bvar 0))
+                  (Lean.BinderInfo.default)))
+              (Lean.Expr.bvar 0)))
+          (Lean.Expr.bvar 1))
+        (Lean.BinderInfo.default)))
+    (Lean.BinderInfo.default))
+  (Lean.BinderInfo.default)

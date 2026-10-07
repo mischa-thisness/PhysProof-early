@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-06T02:50:08.450605+00:00",
-  "source_revision": "2591db3502cbcaf55204e8c0d58ef5381632ee17",
+  "generated_at": "2026-10-06T22:24:34.656915+00:00",
+  "source_revision": "f3b6e4ff3a8e09f131f667e4c6ee91adffb54a17",
   "dividends": {
     "status": "available",
     "items": [
@@ -516,9 +516,9 @@
           "An abstract Hilbert-space theorem. Real-time unitary evolution preserves norm; this does not prove a Yang–Mills mass gap or exponential decay."
         ],
         "annotation_status": "stale",
-        "status": "kernel_pure",
-        "kernel_pure": true,
-        "assumption_count": 0,
+        "status": "unknown",
+        "kernel_pure": null,
+        "assumption_count": null,
         "assumptions": []
       },
       {
@@ -536,9 +536,9 @@
           "Finite, unary-encoded spectra; fuel lower bound remains a hypothesis. It neither decides the general infinite spectral-gap problem nor proves that all physics is computable."
         ],
         "annotation_status": "stale",
-        "status": "kernel_pure",
-        "kernel_pure": true,
-        "assumption_count": 0,
+        "status": "unknown",
+        "kernel_pure": null,
+        "assumption_count": null,
         "assumptions": []
       },
       {
@@ -556,9 +556,9 @@
           "A Borel PVM is indexed by measurable sets. No extension to arbitrary subsets of the real line is asserted."
         ],
         "annotation_status": "stale",
-        "status": "kernel_pure",
-        "kernel_pure": true,
-        "assumption_count": 0,
+        "status": "unknown",
+        "kernel_pure": null,
+        "assumption_count": null,
         "assumptions": []
       },
       {
@@ -577,9 +577,9 @@
           "Structural closure, thermodynamic dossier, classifier coverage, and benchmark agreement. No phenomenal consciousness, sentience, moral status, or intentional agency follows; live-pipeline fidelity and the partial-recursive embedding remain separate questions."
         ],
         "annotation_status": "stale",
-        "status": "kernel_pure",
-        "kernel_pure": true,
-        "assumption_count": 0,
+        "status": "unknown",
+        "kernel_pure": null,
+        "assumption_count": null,
         "assumptions": []
       },
       {
@@ -600,31 +600,10 @@
           "Axiom-discharged: the constructive-existence axiom contains the desired existence and mass-gap conclusion. This is not a proof of the Clay problem. The compact-simple classification dependency is mathematics, even though the older stratification heuristic labels it Physics Standard."
         ],
         "annotation_status": "stale",
-        "status": "assumptions_remaining",
-        "kernel_pure": false,
-        "assumption_count": 2,
-        "assumptions": [
-          {
-            "name": "PhysProof.compact_simple_classification",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.compact_simple_classification",
-              "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
-              "line": 850,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "PhysProof.constructive_yang_mills_existence_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.constructive_yang_mills_existence_axiom",
-              "file": "PhysProof/Targets/YangMillsMassGap.lean",
-              "line": 476,
-              "kind": "axiom"
-            }
-          }
-        ]
+        "status": "unknown",
+        "kernel_pure": null,
+        "assumption_count": null,
+        "assumptions": []
       },
       {
         "id": "free-scalar",
@@ -658,171 +637,10 @@
           "Positive mass and the finite-particle common domain are part of the model. Remaining covariance, locality, representation, spectrum, and Fock-space assumptions must stay visible; sorry-free does not mean axiom-free."
         ],
         "annotation_status": "stale",
-        "status": "assumptions_remaining",
-        "kernel_pure": false,
-        "assumption_count": 16,
-        "assumptions": [
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.FockSpace.0.PhysProof.bosonGramPerm_cons_laplace",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.bosonGramPerm_cons_laplace",
-              "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-              "line": 784,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_covariance_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1112,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_energyMomentumOp_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 834,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 883,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_locality_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1168,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 839,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_poincareRep_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 796,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_domain_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_poincareRep_domain_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 955,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_mul_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_poincareRep_mul_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 800,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_one_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_poincareRep_one_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 807,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_unitary_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_poincareRep_unitary_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 811,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_separable_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 791,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_spectralCondition_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 890,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_translations_generated_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 1153,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_vacuum_invariant_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 819,
-              "kind": "axiom"
-            }
-          },
-          {
-            "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom",
-            "category": "unclassified",
-            "reference": {
-              "name": "PhysProof.freeScalarField_vacuum_unique_axiom",
-              "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-              "line": 827,
-              "kind": "axiom"
-            }
-          }
-        ]
+        "status": "unknown",
+        "kernel_pure": null,
+        "assumption_count": null,
+        "assumptions": []
       },
       {
         "id": "is-ought-admission",
@@ -841,16 +659,10 @@
           "The source explicitly discloses that its literal proposition admits degenerate witnesses. The sorry is a policy-protected symbolic marker, not an unsolved formal theorem or a proof that the philosophical gap is unbridgeable."
         ],
         "annotation_status": "stale",
-        "status": "assumptions_remaining",
-        "kernel_pure": false,
-        "assumption_count": 1,
-        "assumptions": [
-          {
-            "name": "sorryAx",
-            "category": "unclassified",
-            "reference": null
-          }
-        ]
+        "status": "unknown",
+        "kernel_pure": null,
+        "assumption_count": null,
+        "assumptions": []
       }
     ],
     "limits": []
@@ -1108,7 +920,7 @@
               {
                 "name": "PhysProof.K_hasGap_witnesses_it_from_bit",
                 "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-                "line": 443,
+                "line": 442,
                 "kind": "theorem"
               }
             ]
@@ -1291,14 +1103,14 @@
             "file": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
             "line": 103,
             "kind": "theorem",
-            "status": "cleared"
+            "status": "unknown"
           },
           {
             "name": "PhysProof.WilsonGibbs.haar_point_refutes_positivity",
             "file": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean",
             "line": 163,
             "kind": "theorem",
-            "status": "cleared"
+            "status": "unknown"
           }
         ],
         "relation": "recorded",
@@ -1311,10 +1123,10 @@
         "limits": [
           "The registry records an interface-design decision, not a missing positivity proof. Strict positivity is proved for the specified single-plaquette SU(2) construction at β>0 and refuted at β=0; this does not supply positivity for every rectangle or a general WilsonLoopExpectation instance. Movement is compared from before session 914: both recorded prerequisites were already proved then, so this interval has no newly cleared prerequisite for this target."
         ],
-        "cleared_count": 2,
+        "cleared_count": 0,
         "remaining_count": 0,
-        "unknown_count": 0,
-        "status": "prerequisites_cleared"
+        "unknown_count": 2,
+        "status": "unknown"
       }
     ],
     "limits": [
@@ -1323,7 +1135,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "2591db3502cbcaf55204e8c0d58ef5381632ee17",
+      "to_revision": "f3b6e4ff3a8e09f131f667e4c6ee91adffb54a17",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1335,10 +1147,21 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "2591db3502cbcaf55204e8c0d58ef5381632ee17",
+          "to_revision": "f3b6e4ff3a8e09f131f667e4c6ee91adffb54a17",
           "cleared": [],
           "became_blocked": [],
-          "unknown": [],
+          "unknown": [
+            {
+              "name": "PhysProof.LatticeRectangle.plaqExpectation_pos",
+              "file": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
+              "line": 103
+            },
+            {
+              "name": "PhysProof.WilsonGibbs.haar_point_refutes_positivity",
+              "file": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean",
+              "line": 163
+            }
+          ],
           "introduced": [],
           "removed": [],
           "status": "available"
@@ -1493,18 +1316,18 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "2591db3502cbcaf55204e8c0d58ef5381632ee17",
+      "revision": "f3b6e4ff3a8e09f131f667e4c6ee91adffb54a17",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "ed7c0546fa509cfe940c6cf31776d8a50af8ce58e808b247a83fff7032e27542"
+      "fingerprint": "90d0e77893a201d741bec5d1bd026a8125332b6489d22377058fb9d601dee7c1"
     },
     "replay": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-06T01:36:16Z",
+      "recorded_at": "2026-10-06T21:59:07Z",
       "detail": "Environment replay: CLEAN (458 modules verified); cache binds compiled artifacts, not a recorded Git revision.",
-      "fingerprint": "e6e634681f5e51735417dd6dfc517c2ee6be889308b6fec957a1cb399cda0b9b"
+      "fingerprint": "0e9508b08525fbee9d516bee7444a96cdfe9238325e3f81b46ec9f9bcf28bcd8"
     },
     "publication": {
       "status": "stale",
@@ -1520,7 +1343,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-06T01:12:13.983530+00:00",
+      "recorded_at": "2026-10-06T22:05:08.212977+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1534,15 +1357,15 @@
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 6597
+      "excluded_unresolved_consumers": 6614
     },
-    "census_status": "available",
-    "census_binding": "source-mtime",
+    "census_status": "stale",
+    "census_binding": null,
     "annotation_status": "stale",
     "annotation_revision": "f9793841f73b70ed30dc529de6ba71920225d125",
     "fingerprints": {
-      "lean_sources": "ed7c0546fa509cfe940c6cf31776d8a50af8ce58e808b247a83fff7032e27542",
-      "census": "5ea83be6549ad9b9a94b2d1b87ce303f24a0b2f755e9fc4e586728e747326b0f",
+      "lean_sources": "90d0e77893a201d741bec5d1bd026a8125332b6489d22377058fb9d601dee7c1",
+      "census": "40a987f15060b44f7effa8a9a4ac8951bf040ff79a2b972b885b012554929d3f",
       "annotations": "129855112b345067bb11d977d8f873af2e8d56d47be0a669cd77fa42c6259ac8"
     }
   }
