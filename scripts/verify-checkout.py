@@ -85,6 +85,7 @@ def planned_steps(bootstrap=True):
         ("statement-regressions", ["python3", "scripts/statement-repairs.py", "--build"]),
         ("integrity", ["make", "integrity"]),
         ("tooling-tests", ["python3", "tests/test-repository-maintenance.py"]),
+        ("replay-wrapper-tests", ["bash", "tests/envcheck-wrapper-regression.sh"]),
         ("docs-verifier", ["python3", "scripts/verify-docs-read.py", "--self-test"]),
         ("state-policy", ["python3", "scripts/repo_state.py", "--check"]),
         ("dashboard-build", ["npm", "run", "build", "--prefix", "dashboard"]),

@@ -139,7 +139,8 @@ def metadata(path):
 def walk_error(error):
     raise error
 
-record(["envcheck-fingerprint-v2-split", sys.argv[2]])
+record(["envcheck-fingerprint-v3-pinned-checker", sys.argv[2]])
+record(["checker_revision", Path("scripts/lean4checker-revision").read_text().strip()])
 checker = Path(sys.argv[1])
 record(["checker", metadata(checker) if checker.exists() else "missing"])
 for root, content in [(Path(".lake/build/lib/lean"), True), (Path(".lake/packages"), False)]:
@@ -278,7 +279,7 @@ fi
 # Check if we need to (re)install
 NEED_INSTALL=false
 if [ "$(git -C "$CHECKER_DIR" rev-parse HEAD 2>/dev/null || true)" != "$CHECKER_REV" ]; then
-    NEEDS_INSTALL=true
+    NEED_INSTALL=true
 elif [ ! -f "$CHECKER_BIN" ]; then
     NEED_INSTALL=true
 elif [ -f "$STAMP_FILE" ]; then

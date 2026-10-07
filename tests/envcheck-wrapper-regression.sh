@@ -9,6 +9,18 @@ mkdir -p "$CASE_DIR/bin" "$CASE_DIR/scripts" \
     "$CASE_DIR/.lake/lean4checker/.lake/build/bin" \
     "$CASE_DIR/.lake/build/lib/lean" "$CASE_DIR/.lake/packages"
 cp "$REPO/scripts/envcheck.sh" "$CASE_DIR/scripts/envcheck.sh"
+cp "$REPO/scripts/lean4checker-revision" "$CASE_DIR/scripts/lean4checker-revision"
+export FIXTURE_CHECKER_REV=$(cat "$CASE_DIR/scripts/lean4checker-revision")
+cat > "$CASE_DIR/bin/git" <<'FAKEGIT'
+#!/usr/bin/env bash
+if [ "${3:-}" = rev-parse ] && [ "${4:-}" = HEAD ]; then
+    printf '%s\n' "$FIXTURE_CHECKER_REV"
+    exit 0
+fi
+echo "Unexpected git call in offline fixture: $*" >&2
+exit 99
+FAKEGIT
+chmod +x "$CASE_DIR/bin/git"
 printf 'test-toolchain\n' > "$CASE_DIR/lean-toolchain"
 cp "$CASE_DIR/lean-toolchain" "$CASE_DIR/.lean4checker-stamp"
 touch "$CASE_DIR/.lake/lean4checker/.lake/build/bin/lean4checker"
