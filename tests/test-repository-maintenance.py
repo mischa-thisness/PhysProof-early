@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import mandatory_docs as docs
 import repo_state
+from _statement_repairs import active_repairs, repair_for
 
 
 def load(name, filename):
@@ -113,6 +114,24 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(commands["dashboard-smoke"], ["node", "tests/dashboard-smoke.js"])
         self.assertIn("integrity", commands)
 
+
+
+class RepairRoutingTests(unittest.TestCase):
+    def test_exact_target_and_file_match(self):
+        projects = active_repairs()
+        target = {"name": "theorem horizontalLift_unique", "file": "PhysProof/Geometry/FiberBundle/Connection.lean"}
+        self.assertEqual(repair_for(target, projects)["id"], "horizontal-lift")
+        self.assertIsNone(repair_for(dict(target, file="Unrelated.lean"), projects))
+        self.assertIsNone(repair_for(dict(target, name="another_theorem"), projects))
+
+    def test_dispatch_excludes_defect_but_keeps_ordinary_work(self):
+        meta = load("meta_repair_test", "meta-orchestrator.py")
+        broken = {"name": "horizontalLift_unique", "file": "PhysProof/Geometry/FiberBundle/Connection.lean", "status": "open"}
+        ordinary = {"name": "ordinary_target", "file": "PhysProof/Ordinary.lean", "status": "open"}
+        with patch.object(meta, "load_statement_validation", return_value={}), patch.object(meta, "load_cascade_downstream", return_value={}), patch.object(meta, "consecutive_empty_dispatches", return_value=99):
+            targets, skipped = meta.filter_targetable({"sorrys": [broken, ordinary]}, {})
+        self.assertEqual([t["name"] for t in targets], ["ordinary_target"])
+        self.assertIn("statement repair: horizontal-lift", skipped[0][1])
 
 class StateTests(unittest.TestCase):
     def test_research_never_classified_disposable_by_suffix(self):

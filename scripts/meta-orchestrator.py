@@ -30,6 +30,7 @@ import tempfile
 from datetime import datetime
 from collections import defaultdict
 from pathlib import Path
+from _statement_repairs import active_repairs, repair_for
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 os.chdir(PROJECT_ROOT)
@@ -296,6 +297,7 @@ WARN_VERDICTS = {'SUSPICIOUS', 'POISONED'}
 
 def filter_targetable(sorry_db, priority_db, min_score=-100):
     """Filter sorrys to those worth attempting in a parallel session."""
+    repairs = active_repairs()
     prio_map = {t['name']: t for t in priority_db.get('targets', [])}
     validation_map = load_statement_validation()
     cascade_map = load_cascade_downstream()
@@ -340,7 +342,10 @@ def filter_targetable(sorry_db, priority_db, min_score=-100):
         downstream = cascade_map.get(name, [])
 
         skip_reason = None
-        if effective_difficulty in SKIP_DIFFICULTIES:
+        repair = repair_for(s, repairs)
+        if repair is not None:
+            skip_reason = f"statement repair: {repair['id']} ({repair['decision_id']})"
+        elif effective_difficulty in SKIP_DIFFICULTIES:
             skip_reason = 'mathlib-blocker'
         elif verdict in SKIP_VERDICTS:
             skip_reason = f'triage: {verdict}'

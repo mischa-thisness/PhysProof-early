@@ -35,6 +35,7 @@ import time
 import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 import _persistence_score as _ps  # canonical never-give-up base score (audit 2026-06-18)
+from _statement_repairs import active_repairs, repair_for
 from _sorry_classify import is_permanent  # s849: shared permanent-admission router (was status-only here)
 
 DIFFICULTY_SCORES = _ps.DIFFICULTY_SCORES
@@ -276,6 +277,7 @@ def main():
 
     cur_session = _ps.current_session(db)
 
+    repairs = active_repairs()
     targets = []
     for s in all_sorrys:
         status = s.get('status', 'open')
@@ -287,6 +289,8 @@ def main():
         # a permanent-by-design admission whose status drifted back to open/ready
         # must never enter the target queue (PROTOCOLS.md § Target classes).
         if is_permanent(s):
+            continue
+        if repair_for(s, repairs) is not None:
             continue
         if not check_unblocked(s, all_sorrys, node_status):
             continue
@@ -316,10 +320,10 @@ def main():
         return
 
     if not targets:
-        print("No ready targets. Everything is either blocked or done.")
+        print("No ready ordinary proof targets. Check docs/STATEMENT-REPAIRS.md for known statement repairs.")
         blocked = [s for s in all_sorrys if s.get('status') == 'blocked']
         if blocked:
-            print(f"\n{len(blocked)} blocked sorrys waiting on upstream:")
+            print(f"\n{len(blocked)} blocked sorrys awaiting named in-house prerequisites:")
             for s in blocked[:5]:
                 print(f"  {s['name']} ← blocked by: {', '.join(s.get('blocked_by', []))}")
         return

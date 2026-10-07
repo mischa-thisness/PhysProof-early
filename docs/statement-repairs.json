@@ -10,9 +10,22 @@
       "problem": "The live existence and uniqueness schemas are jointly unsatisfiable for every allowed velocity witness.",
       "next_step": "Specify a genuine path derivative and admissible smooth connection together; prove an inhabited nonconstant model before migrating either theorem.",
       "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
-      "guards": ["assert_no_sorry PhysProof.HorizontalLiftChoice.pair_unsat", "assert_no_sorry PhysProof.HorizontalLiftChoice.live_pair_unsat"],
+      "guards": [
+        "assert_no_sorry PhysProof.HorizontalLiftChoice.pair_unsat",
+        "assert_no_sorry PhysProof.HorizontalLiftChoice.live_pair_unsat"
+      ],
       "evidence_limit": "The pair refutation is sorry-free but retains the disclosed LieAlgValued1FormIsSmooth.placeholder dependency; do not label it pure-kernel.",
-      "plan": "docs/STATEMENT-REPAIRS.md"
+      "plan": "docs/STATEMENT-REPAIRS.md",
+      "affected_targets": [
+        {
+          "name": "horizontalLift_exists_unconditional",
+          "file": "PhysProof/Geometry/FiberBundle/Connection.lean"
+        },
+        {
+          "name": "horizontalLift_unique",
+          "file": "PhysProof/Geometry/FiberBundle/Connection.lean"
+        }
+      ]
     },
     {
       "id": "os-test-functions",
@@ -22,9 +35,18 @@
       "problem": "Linearity on all functions and translation invariance collapse every current OSTheory to trivialOSTheory.",
       "next_step": "Design Schwinger functionals on Schwartz test functions, exhibit a nonzero continuous translation-invariant functional, then review covariance and positivity before migration.",
       "module": "PhysProof.Physics.QFT.Axioms.OSTheoryCollapse",
-      "guards": ["assert_pure_kernel PhysProof.OSTheoryCollapse.OSTheory_eq_trivial", "assert_pure_kernel PhysProof.OSTheoryCollapse.hasMassGap_iff"],
+      "guards": [
+        "assert_pure_kernel PhysProof.OSTheoryCollapse.OSTheory_eq_trivial",
+        "assert_pure_kernel PhysProof.OSTheoryCollapse.hasMassGap_iff"
+      ],
       "evidence_limit": "These collapse theorems are pure-kernel regressions of the current type; a full physical OS model is not thereby constructed.",
-      "plan": "docs/STATEMENT-REPAIRS.md"
+      "plan": "docs/STATEMENT-REPAIRS.md",
+      "affected_targets": [
+        {
+          "name": "Wightman_massGap_implies_OS_massGap",
+          "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean"
+        }
+      ]
     }
   ]
 }
