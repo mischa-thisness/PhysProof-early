@@ -46,8 +46,8 @@ marker without printing it, so the counts live here in prose instead):
 experiments across <!-- AUTO-STATE:validation-files -->78<!-- /AUTO-STATE:validation-files -->
 `Validation/` files · <!-- AUTO-STATE:docs-files -->38<!-- /AUTO-STATE:docs-files -->
 reference documents in `docs/` (of which
-<!-- AUTO-STATE:docs-mandated -->42<!-- /AUTO-STATE:docs-mandated --> files are
-on the mandatory session-start reading contract, counting the four root manuals) ·
+<!-- AUTO-STATE:docs-mandated -->4<!-- /AUTO-STATE:docs-mandated --> files form
+the mandatory core; the shared manifest selects additional task manuals) ·
 <!-- AUTO-STATE:journals -->851<!-- /AUTO-STATE:journals --> session journals ·
 <!-- AUTO-STATE:papers -->15<!-- /AUTO-STATE:papers --> companion papers.
 
