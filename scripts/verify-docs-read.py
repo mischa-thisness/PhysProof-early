@@ -3,7 +3,8 @@
 
 WHY THIS EXISTS
 ---------------
-CLAUDE.md declares the `docs/` contract MANDATORY. Until now the only gate
+AGENTS.md declares the core + task-topic contract (shared mandatory_docs.py).
+Historically, the only gate
 (`.claude/hooks/enforce-briefing-ingestion.js`) checked a flag file that
 Claude created for itself by running `scripts/mark-briefing-ingested.sh`.
 That is self-attestation: the same channel that would be wrong is the one
@@ -227,8 +228,8 @@ def scan_transcript(path: Path) -> Tuple[Set[str], Set[str]]:
 
 
 def verify(tier: str = "session",
-           transcript: Optional[Path] = None) -> Dict:
-    mandated = mandatory_docs.tier(tier)
+           transcript: Optional[Path] = None, topics=None, paths=()) -> Dict:
+    mandated = mandatory_docs.tier(tier, topics, paths)
     tpath = transcript or find_current_transcript()
     if tpath is None or not tpath.is_file():
         return {
@@ -240,6 +241,7 @@ def verify(tier: str = "session",
         }
 
     full, partial = scan_transcript(tpath)
+    full = {f for f in full if mandatory_docs.resolve(f).is_file()}
     read = [f for f in mandated if f in full]
     part = [f for f in mandated if f in partial]
     unread = [f for f in mandated if f not in full and f not in partial]
@@ -360,7 +362,7 @@ def self_test() -> int:
             ("all-partial", [(f, True) for f in mandated], "incomplete", 1,
              "non-tiling bounded reads must NOT satisfy the contract"),
             ("one-short", [(f, False) for f in mandated[:-1]], "incomplete", 1,
-             "39 of 40 must NOT pass"),
+             "omitting one mandated file must NOT pass"),
             ("irrelevant-reads", [("README.md", False)] * 3, "incomplete", 1,
              "reading unmandated files must NOT pass"),
             # Both directions of the tiling clause. The first case FAILS under
@@ -411,6 +413,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--tier", choices=["session", "agent"], default="session")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--topic", action="append", choices=mandatory_docs.TOPICS)
+    ap.add_argument("--path", action="append", default=[])
     ap.add_argument("--transcript",
                     help="explicit transcript path — the PreToolUse hook "
                          "passes the calling session's transcript_path here "
@@ -424,7 +428,7 @@ def main() -> int:
         return self_test()
 
     res = verify(args.tier,
-                 Path(args.transcript) if args.transcript else None)
+                 Path(args.transcript) if args.transcript else None, args.topic, args.path)
     print(json.dumps(res, indent=2) if args.json else render(res))
 
     if res["status"] == "undetermined":

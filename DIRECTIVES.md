@@ -20,6 +20,20 @@ Last updated: 2026-10-06 s920 (header-stats freshness directive added from Misch
 
 ## Active
 
+### Repository reproducibility and maintenance (session 920)
+
+- [2026-10-06 s920] **Implement the five repository improvements.** Mischa's
+  “do all of this” approves a public Lean-QuantumInfo fork at the existing exact
+  revision; clean-checkout CI with commit-bound receipts; a small mandatory
+  documentation core plus task routing; classification of durable research,
+  generated reports and disposable local state; and scoped repair projects for
+  OSTheory collapse and the horizontal-lift pair. This supersedes older all-docs
+  reading instructions. It does not change Lean/Mathlib pins, honest-count
+  definitions or permanent admissions. The repair work establishes reviewed
+  specifications, regression evidence and acceptance gates; migration of live
+  QFT/geometry statements is a separate reviewed change.
+
+
 ### Yang-Mills construction commitment (session 397)
 
 - [2026-05-03 s397] **Build all mathematics for Yang-Mills in-house.** PhysProof

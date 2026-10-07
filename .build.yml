@@ -1,0 +1,33 @@
+image: debian/trixie
+packages:
+  - elan
+  - git
+  - make
+  - gcc
+  - g++
+  - curl
+  - zstd
+  - ripgrep
+  - python3
+  - python3-yaml
+  - nodejs
+  - npm
+  - chromium
+sources:
+  - https://git.sr.ht/~thisness-us/PhysProof-alpha
+environment:
+  LAKE_NO_EMIT: '1'
+  PUPPETEER_EXECUTABLE_PATH: /usr/bin/chromium
+  PUPPETEER_SKIP_DOWNLOAD: 'true'
+artifacts:
+  - verification.tar.gz
+tasks:
+  - verify: |
+      cd PhysProof-alpha
+      rc=0
+      python3 scripts/verify-checkout.py --output ../verification || rc=$?
+      # SourceHut uploads artifacts only for successful jobs. A failed job keeps
+      # the receipt in its console; never turn a failing check into a green job.
+      if test -f ../verification/receipt.json; then cat ../verification/receipt.json; fi
+      tar --exclude=mathlib-cache --exclude=npm-cache --exclude=browser-cache -czf ../verification.tar.gz -C .. verification
+      exit "$rc"

@@ -612,7 +612,9 @@ def main(argv: list[str]) -> int:
         # counts are pinned to snapshot c7d74337 and enforced separately by
         # scripts/paper-numbers.py --check.
         args = [
+            "AGENTS.md",
             "CLAUDE.md",
+            "docs/PROJECT-CONTEXT.md",
             "README.md",
             "ROADMAP.md",
             "AUTONOMY.md",

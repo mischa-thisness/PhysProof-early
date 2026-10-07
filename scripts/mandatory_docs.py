@@ -1,134 +1,136 @@
 #!/usr/bin/env python3
-"""Single source of truth for the session documentation contract.
+"""Shared documentation contract: a small core plus task-specific manuals.
 
-WHY THIS EXISTS
----------------
-Before this module the mandate was defined in three places that disagreed:
+Approved by Mischa in s920 (2026-10-06). The previous all-docs rule is
+superseded, not silently treated as satisfied. Unknown/missing documents
+remain visible. Briefings, proof-agent prompts and transcript checks use
+this module; the complete docs inventory remains available for audits.
 
-  * `CLAUDE.md` § Reference Documents  — "all `docs/*.md`" + 4 root manuals
-  * `scripts/compose-briefing.py`      — a hardcoded 15-name `always_load` set,
-                                         everything else demoted to
-                                         "reference-only (read when topical)"
-  * `scripts/meta-orchestrator.py`     — a hand-written 6-doc list for agents
-
-A contract with three definitions has none. Worse, the briefing's
-always-load/reference-only split directly contradicted CLAUDE.md's "Files
-under `docs/` are part of the session contract, not 'on demand'".
-
-Measured before the fix (50 transcripts, 2026-07-24 -> 2026-08-11): median
-0 of 36 mandated docs read per session; 19 of 25 sessions read zero. The one
-gate that existed checked a flag file Claude created for itself. See
-`scripts/verify-docs-read.py` for the replacement, which measures from the
-session transcript -- a channel Claude does not author.
-
-TWO TIERS, DECLARED RATHER THAN ACCIDENTAL
-------------------------------------------
-`session_tier()` is the full contract: every `docs/*.md` plus the four root
-governance manuals. This is what CLAUDE.md says and what the briefing now
-renders.
-
-`agent_tier()` is deliberately narrower -- a parallel proof agent works one
-target in a worktree and does not need the dashboard or papers docs. The
-difference used to be an accident of two hand-maintained lists; here it is a
-named subset with a stated reason. Changing either tier is AUTONOMY level 3
-("add or remove a `docs/*.md` entry from the always-load list").
-
-Globbed at call time, so a new `docs/*.md` is mandated the moment it lands --
-no list to forget to update.
-
-Usage:
-    python3 scripts/mandatory_docs.py                # session tier, one path per line
-    python3 scripts/mandatory_docs.py --tier agent
-    python3 scripts/mandatory_docs.py --json         # with sizes + token estimates
+Set PHYSPROOF_DOC_TOPICS=proof,lifecycle before startup/dispatch, or pass
+--topic repeatedly. --path selects topics for intended repo-relative files.
+Changing scope means reading the additional manuals before that work.
 """
-
 from __future__ import annotations
 
 import argparse
 import json
-import sys
+import os
 from pathlib import Path
-from typing import List
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-
-# Repo-root governance files. Not documentation -- the collaboration contract.
-# Read before anything under docs/.
-ROOT_MANUALS: List[str] = [
-    "AUTONOMY.md",
-    "DIRECTIVES.md",
-    "PROTOCOLS.md",
-    "OPERATIONS.md",
-]
-
-# The narrower agent tier. A proof agent needs the honesty machinery and the
-# Lean traps; it does not need dashboard, papers, or roadmap docs.
-# `CLAUDE.md` is listed explicitly here because an agent prompt is not a
-# session -- it does not inherit the project memory file automatically.
-AGENT_TIER: List[str] = [
-    "CLAUDE.md",
-    "docs/EFFORT-PROTOCOL.md",
-    "docs/PARALLEL-SESSIONS.md",
-    "docs/GOTCHAS.md",
-    "docs/AUDIT-PROTOCOL.md",
-    "docs/AXIOM-DISCHARGE-PROTOCOL.md",
-    "docs/SESSION-PROTOCOL.md",
-]
+CORE = ["AGENTS.md", "DIRECTIVES.md", "AUTONOMY.md", "docs/SESSION-CONTINUITY.md"]
+TOPICS = {
+    "proof": ["PROTOCOLS.md", "docs/EFFORT-PROTOCOL.md", "docs/GOTCHAS.md",
+              "docs/AUDIT-PROTOCOL.md", "docs/WITNESS-DEPTH.md"],
+    "architecture": ["docs/ARCHITECTURE.md", "docs/YANG-MILLS-CONSTRUCTION.md"],
+    "axioms": ["docs/AXIOM-DISCHARGE-PROTOCOL.md", "docs/STATEMENT-REPAIRS.md"],
+    "validation": ["docs/VALIDATION-AS-PROOF.md", "docs/RESEARCH-EXPERIMENTAL-BENCHMARKS.md"],
+    "parallel": ["docs/PARALLEL-SESSIONS.md"],
+    "lifecycle": ["OPERATIONS.md", "docs/SESSION-PROTOCOL.md", "docs/LAND-CRITERIA.md",
+                  "docs/NEXT-LOOP-INSTRUCTIONS.md", "docs/PLAIN-LANGUAGE-PROTOCOL.md"],
+    "briefing": ["docs/BRIEFING-SYSTEM.md", "docs/DOCUMENTATION-CONTRACT.md"],
+    "dashboard": ["OPERATIONS.md", "docs/DASHBOARD-GUIDE.md", "docs/SVG-PROTOCOL.md",
+                  "docs/PLAIN-LANGUAGE-PROTOCOL.md"],
+    "governance": ["docs/AUTONOMOUS-GOVERNANCE.md"],
+    "reproducibility": ["docs/REPRODUCIBILITY.md", ".state/README.md"],
+    "papers": [".agents/skills/papers-index/SKILL.md", "docs/POST-PUBLICATION-PLAN.md"],
+}
 
 
-def session_tier() -> List[str]:
-    """The full contract: 4 root manuals + every docs/*.md, repo-relative."""
-    out = [n for n in ROOT_MANUALS if (PROJECT_ROOT / n).is_file()]
-    docs = PROJECT_ROOT / "docs"
-    if docs.is_dir():
-        out += [f"docs/{p.name}" for p in sorted(docs.glob("*.md"))]
-    return out
+def topics_for_paths(paths=()):
+    """Conservative routing; explicit topics can add context for conceptual work."""
+    selected = []
+    for raw in paths:
+        p = Path(raw)
+        if p.is_absolute():
+            p = p.relative_to(PROJECT_ROOT)
+        rel = p.as_posix().removeprefix("./")
+        if rel.startswith("PhysProof/") or rel.endswith(".lean"):
+            selected += ["proof", "architecture"]
+        if any(s in rel for s in ("/Axioms/", "HorizontalLift", "Osterwalder", "Reconstruction")):
+            selected += ["axioms"]
+        if rel.startswith("PhysProof/Validation/"):
+            selected += ["validation"]
+        if rel.startswith(("dashboard/", "tests/dashboard")):
+            selected += ["dashboard"]
+        if rel.startswith("Papers/"):
+            selected += ["papers"]
+        if rel.startswith("scripts/") or rel in ("Makefile", "OPERATIONS.md"):
+            selected += ["lifecycle"]
+        if any(s in rel for s in ("briefing", "mandatory_docs", "verify-docs-read", "meta-orchestrator")) or rel in ("AGENTS.md", "CLAUDE.md"):
+            selected += ["briefing"]
+        if rel.startswith(".build") or rel in ("lakefile.toml", "lake-manifest.json", "lean-toolchain"):
+            selected += ["reproducibility"]
+    return list(dict.fromkeys(selected))
 
 
-def agent_tier() -> List[str]:
-    """The declared narrower subset handed to parallel proof agents."""
-    return [n for n in AGENT_TIER if (PROJECT_ROOT / n).is_file()]
+def selected_topics(topics=None, paths=()):
+    names = (os.environ.get("PHYSPROOF_DOC_TOPICS", "").split(",")
+             if topics is None else list(topics))
+    names = [n.strip() for n in names if n.strip()] + topics_for_paths(paths)
+    unknown = set(names) - TOPICS.keys()
+    if unknown:
+        raise ValueError(f"Unknown documentation topics: {', '.join(sorted(unknown))}")
+    return list(dict.fromkeys(names))
 
 
-def tier(name: str = "session") -> List[str]:
-    return agent_tier() if name == "agent" else session_tier()
+def tier(name="session", topics=None, paths=()):
+    if name not in ("session", "agent"):
+        raise ValueError(f"Unknown documentation tier: {name}")
+    selected = selected_topics(topics, paths)
+    if name == "agent":
+        selected = list(dict.fromkeys(["proof", "parallel"] + selected))
+    return list(dict.fromkeys(CORE + [p for t in selected for p in TOPICS[t]]))
 
 
-def resolve(rel: str) -> Path:
+def session_tier(topics=None, paths=()):
+    return tier("session", topics, paths)
+
+
+def agent_tier(topics=None, paths=()):
+    return tier("agent", topics, paths)
+
+
+def all_docs():
+    """Full audit inventory; shrinking the reading core must not shrink audits."""
+    return list(dict.fromkeys(CORE + ["CLAUDE.md", "PROTOCOLS.md", "OPERATIONS.md"] +
+                              [p.relative_to(PROJECT_ROOT).as_posix()
+                               for p in sorted((PROJECT_ROOT / "docs").glob("*.md"))]))
+
+
+def resolve(rel):
     return PROJECT_ROOT / rel
 
 
-def describe(rel: str) -> dict:
+def describe(rel):
     p = resolve(rel)
-    try:
-        size = p.stat().st_size
-    except OSError:
-        size = 0
-    # Same chars/4 convention the rest of the tooling uses.
-    return {"path": rel, "bytes": size, "est_tokens": size // 4}
+    size = p.stat().st_size if p.is_file() else 0
+    return {"path": rel, "exists": p.is_file(), "bytes": size, "est_tokens": size // 4}
 
 
-def main() -> int:
+def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--tier", choices=["session", "agent"], default="session")
+    ap.add_argument("--topic", action="append", choices=TOPICS)
+    ap.add_argument("--path", action="append", default=[])
+    ap.add_argument("--all", action="store_true", help="full audit inventory")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
-
-    files = tier(args.tier)
+    try:
+        files = all_docs() if args.all else tier(args.tier, args.topic, args.path)
+    except ValueError as exc:
+        ap.error(str(exc))
+    rows = [describe(f) for f in files]
     if args.json:
-        rows = [describe(f) for f in files]
-        print(json.dumps({
-            "tier": args.tier,
-            "count": len(rows),
-            "total_bytes": sum(r["bytes"] for r in rows),
-            "total_est_tokens": sum(r["est_tokens"] for r in rows),
-            "files": rows,
-        }, indent=2))
+        print(json.dumps({"tier": args.tier, "count": len(rows),
+                          "topics": selected_topics(args.topic, args.path),
+                          "total_bytes": sum(r["bytes"] for r in rows),
+                          "total_est_tokens": sum(r["est_tokens"] for r in rows),
+                          "files": rows}, indent=2))
     else:
-        for f in files:
-            print(f)
-    return 0
+        print("\n".join(files))
+    return int(any(not r["exists"] for r in rows))
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

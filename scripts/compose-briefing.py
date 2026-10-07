@@ -2084,74 +2084,25 @@ def s_open_questions() -> str:
 
 
 def s_mandatory_docs() -> str:
-    """Hard directive: the orchestrator must Read every `docs/*.md` file
-    before taking any action this session. Summaries elsewhere in the
-    briefing (s_docs_excerpts, priority blocks, etc.) are *not* a
-    substitute — they are lossy. The source files are the contract.
-
-    This section is placed in the BRIEF tier so it is the first thing the
-    orchestrator sees after the meta/budget header. CLAUDE.md also carries
-    this directive under 'Reference Documents'.
-
-    The file list comes from `scripts/mandatory_docs.py` — the single source
-    of truth shared with `meta-orchestrator.py` and the verifier. Before that
-    module existed this function carried its own 15-name `always_load` set and
-    demoted the remaining docs to "reference-only", which contradicted
-    CLAUDE.md's "Files under `docs/` are part of the session contract, not
-    'on demand'". Three definitions, no contract. Do not reintroduce a local
-    list here; edit the manifest (AUTONOMY level 3)."""
-    _md = _load_mandatory_docs()
-    if _md is None:
-        return ("_(scripts/mandatory_docs.py unavailable — briefing contract "
-                "cannot be established; this is a hard failure, not a soft one)_")
-    mandated = _md.session_tier()
-    if not mandated:
-        return "_(mandatory-docs manifest resolved to zero files — contract broken)_"
-
-    # Purposes for the four root governance manuals. Documentation only; the
-    # authoritative membership question is answered by the manifest above.
-    root_always_load = [
-        ("AUTONOMY.md", "collaboration contract — 5 initiative levels + 10 invariants"),
-        ("DIRECTIVES.md", "Mischa's standing operational directives (precedence over CLAUDE.md defaults)"),
-        ("PROTOCOLS.md", "workflow rules (split from CLAUDE.md in s498 EW-13): honest-count, blockers, effort, contagion, coding, parallel scaling, file-confidence, parallel-agent"),
-        ("OPERATIONS.md", "lifecycle / dashboard / deploy (split from CLAUDE.md in s498 EW-13): emission protocol, intelligence layer, autonomous loop, innovation tooling, papers coverage, lifecycle wiring"),
-    ]
-
-    purposes = dict(root_always_load)
-    total_bytes = sum(_md.describe(rel)["bytes"] for rel in mandated)
-
+    """Render the same core + selected topics used by the transcript verifier."""
+    md = _load_mandatory_docs()
+    if md is None:
+        return "MANIFEST UNAVAILABLE — the reading contract cannot be established."
+    topics = md.selected_topics()
+    rows = [md.describe(p) for p in md.session_tier()]
     out = [
-        "**This is a hard instruction, not a suggestion.** Before taking any action",
-        "this session, use the Read tool on each file listed below — all "
-        f"{len(mandated)} of them (~{total_bytes // 4:,} est tokens).",
-        "Summaries elsewhere in this briefing are lossy — reading the full file at",
-        "session start is the contract.",
-        "",
-        "**This is now checked, not self-reported.** `scripts/verify-docs-read.py`",
-        "reads this session's transcript and reports which of these files have no",
-        "`Read` call. The `Task`/`Agent` gate blocks on that result, so agent",
-        "dispatch is unavailable until the contract is actually met. A partial",
-        "read (offset/limit) counts as unread.",
-        "",
-        f"**Mandatory — read every session ({len(mandated)} files):**",
+        "Read the full core and the manuals selected for this task before work.",
+        "The former all-docs rule was superseded by Mischa in s920.",
+        "Selected topics: " + (", ".join(topics) or "core only; select topics before specialist work"),
+        "Use `PHYSPROOF_DOC_TOPICS=proof,lifecycle` consistently for startup and dispatch.",
+        "`python3 scripts/mandatory_docs.py --path PATH` shows additional task manuals.",
+        "Read newly applicable manuals when scope changes; see docs/DOCUMENTATION-CONTRACT.md.",
+        "Transcript verification credits full reads or complete, untruncated tiled reads.",
+        "Missing transcripts remain unverified, never compliant.",
         "",
     ]
-    listed: List[str] = []
-    # Repo-root governance files come first — they are the collaboration
-    # contract, not documentation. Always read before anything else.
-    for rel in mandated:
-        info = _md.describe(rel)
-        note = f" — {purposes[rel]}" if rel in purposes else ""
-        listed.append(f"- `{rel}` ({info['bytes']:,} bytes){note}")
-
-    out.extend(listed if listed else ["_(manifest resolved to zero files — contract broken)_"])
-
-    out.append("")
-    out.append(
-        "See `CLAUDE.md` § Reference Documents for per-file purpose. "
-        "Parallel proof agents receive the same directive via "
-        "`scripts/meta-orchestrator.py` prompt generation."
-    )
+    out += [f"- `{r['path']}` ({r['bytes']:,} bytes)" +
+            (" — MISSING: contract incomplete" if not r['exists'] else "") for r in rows]
     return "\n".join(out)
 
 
@@ -2588,7 +2539,7 @@ def compose() -> str:
     # ── BRIEF layer ────────────────────────────────────────────────────────
     emit("briefing", target_id, "tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)")
     brief_blocks: List[Tuple[str, str]] = []
-    # Hard directive: the orchestrator must Read every docs/*.md before acting.
+    # Shared core and selected task manuals; full-docs audits remain separate.
     # Placed first so it is impossible to miss. See s_mandatory_docs() docstring.
     brief_blocks.append(("MANDATORY DOCS — read before any action", s_mandatory_docs()))
     # Session objective (WS-3, session 576): the single goal for THIS session,
@@ -2640,6 +2591,7 @@ def compose() -> str:
     brief_blocks.append(("Recorded decisions and legacy suggestions", s_carryforward()))
     brief_blocks.append(("Plausible plays (tactical menu — fallbacks if the objective is blocked)", s_plausible_plays()))
     brief_blocks.append(("Per-target strategy cards", s_strategy_cards()))
+    brief_blocks.append(("Statement repairs — resolve types before retrying proofs", run_helper("statement-repairs.py", timeout=10)))
     brief_blocks.append(("Top proof targets (ranked by impact)", s_top_targets()))
     brief_blocks.append(("Roads (construction-shaped work — salvage units)", s_roads()))
     # s905 (prop-2026-09-11-001): the full UNVERIFIED gate list rendered here

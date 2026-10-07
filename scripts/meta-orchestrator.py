@@ -605,21 +605,12 @@ _AGENT_DOC_PURPOSES = {
 }
 
 
-def _agent_docs_block():
-    """Render the agent-tier mandatory-doc list from the shared manifest.
-
-    The membership list lives in `scripts/mandatory_docs.py` (AGENT_TIER) so
-    that the agent tier and the session tier cannot drift apart silently, as
-    they did until this was centralised: the session contract said 40 files,
-    this prompt said 7, and neither knew about the other. The agent tier is
-    deliberately the narrower of the two — a proof agent works one target in
-    a worktree — but that narrowing is now declared in one place instead of
-    being an accident of two hand-maintained lists.
-    """
+def _agent_docs_block(paths=()):
+    """Proof/parallel manuals plus path-routed context from the shared manifest."""
     sys.path.insert(0, str(PROJECT_ROOT / "scripts"))
     try:
         import mandatory_docs
-        rels = mandatory_docs.agent_tier()
+        rels = mandatory_docs.agent_tier(paths=paths)
     except Exception:
         # Fail loud in the prompt rather than silently shipping no doc list.
         return ("  - MANIFEST UNAVAILABLE (scripts/mandatory_docs.py failed to\n"
@@ -664,7 +655,7 @@ will reject the dispatch if a touched target lacks ≥ 3 logged attempts.
 Summaries in this prompt are lossy. Skipping these is the top cause of agent
 drift (wrong vocabulary, faked proofs, session-247-style false-statement grinding).
 
-{_agent_docs_block()}
+{_agent_docs_block(files)}
 
 ## SETUP
 1. `bash scripts/setup-worktree.sh`

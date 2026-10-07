@@ -1,5 +1,15 @@
 # Briefing System v2
 
+## Reading scope (s920)
+
+The first capsule renders the core and selected task manuals from
+`scripts/mandatory_docs.py`. Set `PHYSPROOF_DOC_TOPICS` before startup and keep
+that selection for dispatch checks; expand it when scope grows. This supersedes
+the former all-docs startup rule. `docs/DOCUMENTATION-CONTRACT.md` describes
+routing and transcript evidence. Full documentation audits remain full-inventory.
+The statement-repair capsule appears before ordinary proof targets so known
+statement defects do not get recycled as unsolved proof targets.
+
 Reference document for `scripts/compose-briefing.py` and its synthesis helpers
 (originally 10 at the s267 launch; see the Helpers table below for the current set).
 Shipped 2026-04-22 (session 267, commit `2f600ff7`). Replaces the inline heredoc

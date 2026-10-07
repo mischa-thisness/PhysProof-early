@@ -69,7 +69,7 @@ bash scripts/lake-build.sh PhysProof.Foundations.Awareness.Core   # targeted
 
 [**physproof.thisness.us**](https://physproof.thisness.us/) shows project state updated at session boundaries:
 
-- **Stats bar** — open sorrys, honest-done count, axiom count, experiment count. Click the "proved" pill to see the five-bucket honest-count breakdown.
+- **Stats bar** — open sorrys, honest-done count, axiom count, experiment count. Click the "proved" pill to see the six-bucket honest-count breakdown.
 - **Graph** — module dependency graph with node inspect panels (per-node health grade, triage verdict, axiom trust level, strategy journal).
 - **Live feed** (`/live`) — real-time events emitted during sessions: strategy changes, discoveries, pivots, proved theorems, session SVG art.
 - **Papers** — rendered `Papers/awareness/` and `Papers/in-verse-elephant/` HTML + per-module HTML renders from `Papers/modules/`.
@@ -91,7 +91,7 @@ That file is a good study-sample for how this project writes Lean: heavy docstri
 
 ## What a `sorry` means here
 
-Not "placeholder." Every `sorry` is a type-checked specification that records exactly what's missing. Four kinds ([`docs/WITNESS-DEPTH.md`](WITNESS-DEPTH.md) covers a fifth):
+Not "placeholder." Every `sorry` is a type-checked specification that records exactly what's missing. Six classifications in the honest-count framework (see [`PROTOCOLS.md`](../PROTOCOLS.md); witness depth is a separate diagnostic axis):
 
 | Kind | What it means |
 |------|---------------|
@@ -99,6 +99,8 @@ Not "placeholder." Every `sorry` is a type-checked specification that records ex
 | **specified** | Conditional-form: theorem takes the conclusion as a hypothesis and projects it out. Still useful as a reduction lemma; not a "proof." |
 | **axiom-discharged** | Body is `some_axiom args`. The axiom carries the content. |
 | **vacuous** | `exfalso` from false hypothesis, or conclusion is `True`. Not a proof. |
+| **warrant-empty** | A nominally proved declaration depends on a refuted axiom. |
+| **inhabitation-only** | A constant witness inhabits the type while the statement has no failing input. |
 
 Run `make honest` to see the breakdown. The "proved" count on the dashboard is the honest headline number; the pill's modal shows the buckets.
 
@@ -110,7 +112,7 @@ Run `make honest` to see the breakdown. The "proved" count on the dashboard is t
 
 This project runs sessions of ~5 hours. Each starts with `make session` (briefing, freshness check, budget probe) and ends with `make end` (integrity, honesty, retrospective, dashboard sync, commit-push). Journals land in `JOURNAL/session-NNN.md` with a hand-composed SVG.
 
-For autonomous (unattended) runs: `make loop-start` → the loop iterates → `make loop-end`. The loop auto-stops when the active arc closes (regime = LAND, attackable pool exhausted, or hard error). The 5h rate-limit window's "remaining minutes" is a *reset countdown* — when it elapses, the token allowance refreshes — and stays informational telemetry, separate from the loop-stop decision.
+For autonomous (unattended) runs: `make loop-start` → the loop iterates → `make loop-end`. Regime `LAND` is informational: the loop continues with charter build-queue work. Stops are explicit `make loop-end`, rate-limit handling, `regime_error`, or the SVG smoke gate; see DIRECTIVES.md. The 5h rate-limit window's "remaining minutes" is a *reset countdown* — when it elapses, the token allowance refreshes — and stays informational telemetry, separate from the loop-stop decision.
 
 See [`docs/SESSION-PROTOCOL.md`](SESSION-PROTOCOL.md) for the full lifecycle.
 

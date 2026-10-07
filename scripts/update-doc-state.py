@@ -398,7 +398,7 @@ def render_docs_mandated() -> str:
     try:
         sys.path.insert(0, str(PROJECT_DIR / "scripts"))
         import mandatory_docs  # noqa: PLC0415
-        n = len(mandatory_docs.session_tier())
+        n = len(mandatory_docs.CORE)
     except Exception:
         return "(mandated-doc count unavailable)"
     return str(n) if n else "(mandated-doc count unavailable)"

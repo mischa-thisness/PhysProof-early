@@ -77,14 +77,9 @@ tests/node_modules/
 # Sidecars .axle-audit.json / .axle-intel.json are dashboard data (commit when wired).
 .axle-cache/
 
-# Generated databases — TRACKED, uniformly with the other regenerated state
-# files (.audit-db, .proof-metrics-db, the *-report.json set, etc).
-# 2026-05-20 audit: the prior "Generated databases" ignore block listed
-# .sorry-db / .papers-db / .signature-registry / .contagion-db /
-# .kernel-sorry-db / .references-db while their same-character siblings
-# were tracked. For already-tracked files (.sorry-db) the ignore was a
-# no-op that only made `git status` misreport them; the rest are now
-# tracked too so fresh clones carry dashboard data. Accept the churn.
+# Durable/mixed research databases stay tracked. Legacy generated report paths
+# remain tracked for their consumers; new verification runs archive report hashes
+# with exact input revisions. See .state/README.md and scripts/repo_state.py.
 
 # axiom-closure census sibling: ~700 KB pure-kernel name list, regenerable (s849)
 .axiom-closure-pure.json
@@ -235,3 +230,17 @@ docs/papers/*.pdf
 
 # hook-written backup of the sorry catalogue (sorry-db-guard), never committed (s902)
 .sorry-db.bak
+
+# Disposable state (explicit s920 allowlist; local files and Git history retained).
+/.auto-emit-state.json
+/.build-clean-stamp
+/.daemon-registry.json
+/.emit-stats-done
+/.file-confidence.prev-briefing.json
+/.last-build-emit
+/.lean4checker-stamp
+/.proof-kind-summary.prev.json
+/.push-inverter.lock
+/.sorry-db.prev-briefing
+/.sysmetrics.lock
+/.trust-factors.prev.json

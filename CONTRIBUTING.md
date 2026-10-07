@@ -1,6 +1,6 @@
 # Contributing to PhysProof
 
-This is the condensed entry-point. [`CLAUDE.md`](CLAUDE.md) is the full manifesto — read that when you need depth. This file is "what a new contributor needs to stop making expensive mistakes in their first week."
+This is the condensed entry-point. [`AGENTS.md`](AGENTS.md) is the shared instruction entry point. This file is "what a new contributor needs to stop making expensive mistakes in their first week."
 
 ---
 
@@ -22,7 +22,7 @@ If you can't prove it, leave `sorry` with a `-- NOTE:` comment explaining what's
 ## Quickstart
 
 ```bash
-git clone <repo>
+git clone https://git.sr.ht/~thisness-us/PhysProof-alpha PhysProof
 cd PhysProof
 # Lean toolchain pinned in lean-toolchain; elan reads it.
 bash scripts/lake-build.sh              # NEVER use raw `lake build` — see below
@@ -60,9 +60,9 @@ Per-target minimum before you're allowed to say "blocked":
 - ≥ 3 `example` / `#check` probes in-file
 - ≥ 1 Mathlib search with `exact?`/`apply?` output recorded
 - ≥ 1 counterexample attempt
-- ≥ 200k tokens spent on this target
+- Token investment follows the difficulty-scaled table in `docs/EFFORT-PROTOCOL.md` (TRIVIAL 10–30k through HARD 300k–1M); there is no blanket 200k floor.
 
-`make effort TARGET=<name>` prints the verdict. **RED verdict = keep trying.** Budget and token spend are not scarce; the 5-hour session budget exists to be spent.
+`make effort TARGET=<name>` prints the verdict. **RED verdict = keep trying.** Record actual effort; do not fabricate counts to clear a gate.
 
 When you finally do classify a target as blocked, **name the specific missing lemma** — "Mathlib-blocked" or "needs infrastructure" without a concrete referent is banned vocabulary. See [`docs/EFFORT-PROTOCOL.md`](docs/EFFORT-PROTOCOL.md) for the full rules.
 
@@ -102,8 +102,8 @@ When you finally do classify a target as blocked, **name the specific missing le
 
 - Signed-off commits follow the existing style. See `git log --oneline -20` for examples.
 - Don't commit `.env` or anything in the global `.gitleaksignore`.
-- Don't commit files that the `.gitignore` lists (generated DBs, session artifacts).
-- For every new `sorry` or removed `sorry`, the post-commit hook auto-updates `.sorry-db`.
+- Keep disposable local state untracked; preserve durable DBs and explicitly classified report snapshots. See `.state/README.md`.
+- Refresh `.sorry-db` through the scan/lifecycle tooling when sorry declarations change; the pre-commit guard checks consistency. The post-commit hook syncs changed heartbeat/nature files.
 
 ---
 
@@ -131,7 +131,7 @@ By contributing you dedicate your contribution to the public domain under [CC0 1
 - [`docs/STRATEGY.md`](docs/STRATEGY.md) — "the living proof" vision, 5-pillar attack order.
 - [`docs/SESSION-PROTOCOL.md`](docs/SESSION-PROTOCOL.md) — `make session` / `make end` / autonomous loop.
 - [`docs/GOTCHAS.md`](docs/GOTCHAS.md) — Lean4/Mathlib pitfalls specific to this project.
-- [`CLAUDE.md`](CLAUDE.md) — the authoritative manifesto (read sections as needed, not cover-to-cover).
+- [`AGENTS.md`](AGENTS.md) — shared core and task-specific reading routes.
 
 ---
 

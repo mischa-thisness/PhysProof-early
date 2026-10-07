@@ -19,6 +19,10 @@ iteration follows.
 Each autonomous iteration discovers what to work on by reading, in
 this order:
 
+0. **Statement repair projects.** The briefing renders `docs/statement-repairs.json`
+   before ordinary targets. Follow the acceptance gates in `docs/STATEMENT-REPAIRS.md`;
+   do not retry the jointly refuted horizontal-lift pair or exploit OSTheory collapse.
+   These are reviewed design projects, not permission to silently restate live types.
 1. **The latest `JOURNAL/session-NNN.md` tail.** Every session journal
    closes with a carry-forward list — durable items (FockSpace refactor,
    pending statement decisions, pending user-authorization needs) and
@@ -38,8 +42,8 @@ this order:
    the loop's own phenomenology (decay modes, template thrall,
    convergence signals). Not a priority source; a context source.
 
-None of these are authored. All of them are generated at session
-bookends from scripts that read live state.
+Journals, heartbeats, decisions and repair specifications are authored records.
+Rankings and briefing summaries are generated from those records and live state.
 
 ## Durable rules (these apply to every iteration)
 

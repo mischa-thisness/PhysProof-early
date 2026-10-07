@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Regression controls for documentation scope, evidence identity and state retention."""
+import importlib.util
+import json
+import os
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import mandatory_docs as docs
+import repo_state
+
+
+def load(name, filename):
+    spec = importlib.util.spec_from_file_location(name, ROOT / "scripts" / filename)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+verify = load("verify_checkout", "verify-checkout.py")
+reader = load("verify_docs", "verify-docs-read.py")
+
+
+class DocumentationTests(unittest.TestCase):
+    def test_small_core_and_additive_topics(self):
+        self.assertEqual(docs.session_tier(topics=[]), docs.CORE)
+        proof = docs.agent_tier(topics=[], paths=["PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean"])
+        self.assertTrue(set(docs.CORE) <= set(proof))
+        self.assertIn("docs/STATEMENT-REPAIRS.md", proof)
+        self.assertIn("docs/PARALLEL-SESSIONS.md", proof)
+        self.assertNotIn("docs/DASHBOARD-GUIDE.md", proof)
+        self.assertEqual(len(proof), len(set(proof)))
+
+    def test_unknown_topic_fails(self):
+        with self.assertRaises(ValueError):
+            docs.session_tier(topics=["porof"])
+        with self.assertRaises(ValueError):
+            docs.tier("typo")
+
+    def test_environment_selection_shared_with_verifier(self):
+        with patch.dict(os.environ, {"PHYSPROOF_DOC_TOPICS": "dashboard"}):
+            scope = docs.session_tier()
+            with tempfile.TemporaryDirectory() as td:
+                path = reader._fixture(Path(td), "core.jsonl", [(p, False) for p in docs.CORE])
+                result = reader.verify(transcript=path)
+                self.assertEqual(result["status"], "incomplete")
+                self.assertEqual(result["mandated"], len(scope))
+                self.assertIn("docs/DASHBOARD-GUIDE.md", result["unread"])
+
+    def test_missing_required_file_not_silently_removed(self):
+        with tempfile.TemporaryDirectory() as td, patch.object(docs, "PROJECT_ROOT", Path(td)):
+            self.assertEqual(docs.session_tier(topics=[]), docs.CORE)
+            self.assertFalse(docs.describe(docs.CORE[0])["exists"])
+
+    def test_audits_still_cover_all_docs(self):
+        self.assertTrue({p.relative_to(ROOT).as_posix() for p in (ROOT / "docs").glob("*.md")} <= set(docs.all_docs()))
+        for topic in docs.TOPICS:
+            for rel in docs.session_tier(topics=[topic]):
+                self.assertTrue((ROOT / rel).is_file(), rel)
+
+
+class EvidenceTests(unittest.TestCase):
+    def test_command_failure_is_recorded_with_real_exit(self):
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td)
+            result = verify.run_step("negative-control", [sys.executable, "-c", "print('deliberate failure'); raise SystemExit(7)"], ROOT, out, os.environ.copy())
+            self.assertEqual(result["exit_code"], 7)
+            self.assertEqual(result["log_sha256"], verify.sha(out / result["log"]))
+            self.assertIn("deliberate failure", (out / result["log"]).read_text())
+
+    def test_absent_dependency_cannot_be_parent_repository(self):
+        with tempfile.TemporaryDirectory(dir=ROOT) as td:
+            root = Path(td)
+            (root / "packages" / "missing").mkdir(parents=True)
+            (root / "lake-manifest.json").write_text(json.dumps({"packagesDir": "packages", "packages": [{"name": "missing", "type": "git", "rev": verify.git("rev-parse", "HEAD") }]}))
+            row = verify.dependencies(root)[0]
+            self.assertFalse(row["matches_pin"])
+            self.assertIsNone(row["actual_rev"])
+
+    def test_mismatched_and_dirty_dependencies_fail(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            dep = root / "packages" / "example"
+            dep.mkdir(parents=True)
+            (root / "lake-manifest.json").write_text(json.dumps({"packagesDir": "packages", "packages": [{"name": "example", "type": "git", "rev": "a" * 40}]}))
+            for actual, dirty in [("b" * 40, ""), ("a" * 40, " M file")]:
+                with patch.object(verify, "git", side_effect=[str(dep), actual, dirty]):
+                    self.assertFalse(verify.dependencies(root)[0]["matches_pin"])
+            with patch.object(verify, "git", side_effect=[str(dep), "a" * 40, ""]):
+                self.assertTrue(verify.dependencies(root)[0]["matches_pin"])
+
+    def test_checks_include_real_build_and_strict_smoke(self):
+        commands = dict(verify.planned_steps())
+        self.assertEqual(commands["build"], ["bash", "scripts/lake-build.sh"])
+        self.assertEqual(commands["dashboard-smoke"], ["node", "tests/dashboard-smoke.js"])
+        self.assertIn("integrity", commands)
+
+
+class StateTests(unittest.TestCase):
+    def test_research_never_classified_disposable_by_suffix(self):
+        for path in [".sorry-db", ".refuted-axioms.json", ".proposals.json", ".new-finding-report.json", ".session-loop-stops.log"]:
+            self.assertEqual(repo_state.classify(path), "research-state")
+        self.assertEqual(repo_state.classify("JOURNAL/session-920.md"), "source")
+        self.assertEqual(repo_state.classify(".sysmetrics.lock"), "local")
+        self.assertEqual(repo_state.classify(".proof-kind-summary.json"), "report")
+        self.assertEqual(repo_state.classify(".build.yml"), "configuration")
+
+    def test_statement_regressions_stay_wired(self):
+        result = subprocess.run([sys.executable, str(ROOT / "scripts/statement-repairs.py"), "--check"], capture_output=True, text=True)
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

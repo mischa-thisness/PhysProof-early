@@ -1,21 +1,9 @@
 #!/usr/bin/env node
 /**
- * PreToolUse hook: blocks subagent (Task/Agent) tool calls until
- * .briefing-ingested exists. Registered in .claude/settings.json under
- * PreToolUse with matcher "Task|Agent" — the subagent dispatch tool is
- * named "Task" in current Claude Code ("Agent" in older versions).
- * (Audit 2026-06: this was previously wired under SessionStart, where the
- * input JSON carries no tool_name, so the gate was a silent no-op.)
- *
- * After `make session`, Claude must fully ingest the session briefing before
- * launching any agents. This hook enforces that by checking for a flag file.
- *
- * The flag file is created by `scripts/mark-briefing-ingested.sh` which Claude
- * must call after confirming full briefing ingestion.
- *
- * Also blocks if usage stats haven't been emitted (checks .emit-stats-done
- * flag, which is auto-created by `scripts/emit.sh --stats` — no manual step
- * needed).
+ * Dispatch gate: verifies the selected documentation contract from the calling
+ * session transcript, then checks the emitted-usage flag. The manifest is shared
+ * with briefings; PHYSPROOF_DOC_TOPICS selects manuals beyond the session core.
+ * Unknown transcript coverage remains explicitly unverified.
  */
 
 const fs = require('fs');
@@ -91,14 +79,14 @@ process.stdin.on('end', () => {
           "BLOCKED: the documentation contract is not met.\n\n" +
           `${verdict.read}/${verdict.mandated} mandated files fully read; ` +
           `${verdict.unread_count} unread, ${verdict.partial_count} partial.\n\n` +
-          "Read these with the Read tool (whole file — no offset/limit):\n" +
+          "Read these with the Read tool (whole file or complete untruncated tiles):\n" +
           shown.map((f) => "  - " + f).join("\n") +
           (missing.length > shown.length
             ? `\n  ... and ${missing.length - shown.length} more` : "") +
           "\n\nThis is measured from the session transcript, not self-reported, " +
           "so re-running a flag script will not clear it. " +
           "Verify yourself with: python3 scripts/verify-docs-read.py\n" +
-          "Contract: CLAUDE.md § Reference Documents. Manifest: scripts/mandatory_docs.py."
+          "Contract: AGENTS.md and docs/DOCUMENTATION-CONTRACT.md. Manifest: scripts/mandatory_docs.py."
       }));
       return;
     }

@@ -344,7 +344,7 @@ def _staleness_by_file() -> Dict[str, int]:
 def collect_docs(files: Optional[List[str]] = None) -> Dict:
     if files is None:
         md = L.load_script("mandatory_docs")
-        files = list(md.session_tier())
+        files = list(md.all_docs())
         for extra in ROOT_MANUALS_EXTRA:
             if extra not in files:
                 files.append(extra)

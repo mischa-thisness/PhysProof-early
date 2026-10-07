@@ -5,10 +5,11 @@ the guards previously lived only in untracked `.git/hooks` and would
 silently vanish on re-clone). `core.hooksPath` points here; it is set
 once per clone and re-asserted idempotently by `scripts/start-session.sh`.
 
-Bodies are verbatim copies of the previously-active `.git/hooks` hooks —
-behavior is unchanged. Keep them executable (`chmod +x`).
+Hooks are maintained here. Keep them executable (`chmod +x`).
+Install in a fresh clone with `git config core.hooksPath .githooks`; install
+gitleaks and configure your own signing identity before committing.
 
-## pre-commit — five gates
+## pre-commit — six gates
 
 1. **gitleaks** — `gitleaks protect --staged`; blocks on detected secrets.
 2. **Bound-widening** (`scripts/check-bound-widening.py`) — blocks when a
@@ -24,6 +25,13 @@ behavior is unchanged. Keep them executable (`chmod +x`).
 5. **Doc-freshness guard** (`scripts/doc-freshness-guard.sh`, s646) —
    when a `JOURNAL/session-NNN.md` is staged, self-heals AUTO-STATE
    regions and blocks on stale doc counts. Bypass: `SKIP_DOC_FRESHNESS=1`.
+
+6. **Closeout build guard** (`scripts/closeout-build-guard.sh`) — checks scratch
+   modules, stale artifacts and the local build stamp when a session journal is
+   staged. Stamp freshness is not an exact-commit verification receipt.
+
+These descriptions do not authorize bypassing hooks; AUTONOMY.md requires normal
+hooks and signing unless Mischa explicitly requests an exception.
 
 ## post-commit — dashboard sync (non-blocking)
 
