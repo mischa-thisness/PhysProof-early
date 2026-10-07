@@ -17,6 +17,7 @@ sources:
   - https://git.sr.ht/~thisness-us/PhysProof-alpha
 environment:
   LAKE_NO_EMIT: '1'
+  ENVCHECK_WORKERS: '1'
   PUPPETEER_EXECUTABLE_PATH: /usr/bin/chromium
   PUPPETEER_SKIP_DOWNLOAD: 'true'
 artifacts:

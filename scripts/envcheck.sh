@@ -51,6 +51,11 @@ done
 CHECKER_DIR=".lake/lean4checker"
 CHECKER_BIN="$CHECKER_DIR/.lake/build/bin/lean4checker"
 TOOLCHAIN=$(cat lean-toolchain 2>/dev/null || echo "unknown")
+CHECKER_REV=$(cat scripts/lean4checker-revision)
+if ! [[ "$CHECKER_REV" =~ ^[0-9a-f]{40}$ ]]; then
+    echo "ERROR: invalid lean4checker revision pin" >&2
+    exit 1
+fi
 STAMP_FILE=".lean4checker-stamp"
 
 # Cache of the last completed replay: line 1 fingerprint, line 2 ISO
@@ -84,7 +89,10 @@ install_checker() {
         rm -rf "$CHECKER_DIR"
     fi
 
-    git clone --depth 1 https://github.com/leanprover/lean4checker "$CHECKER_DIR" 2>&1 | sed 's/^/  /' >&2
+    git init -q "$CHECKER_DIR"
+    git -C "$CHECKER_DIR" remote add origin https://github.com/leanprover/lean4checker
+    git -C "$CHECKER_DIR" fetch --depth 1 origin "$CHECKER_REV"
+    git -C "$CHECKER_DIR" checkout --detach "$CHECKER_REV"
 
     # Set the toolchain to match our project
     echo "$TOOLCHAIN" > "$CHECKER_DIR/lean-toolchain"
@@ -269,7 +277,9 @@ fi
 
 # Check if we need to (re)install
 NEED_INSTALL=false
-if [ ! -f "$CHECKER_BIN" ]; then
+if [ "$(git -C "$CHECKER_DIR" rev-parse HEAD 2>/dev/null || true)" != "$CHECKER_REV" ]; then
+    NEEDS_INSTALL=true
+elif [ ! -f "$CHECKER_BIN" ]; then
     NEED_INSTALL=true
 elif [ -f "$STAMP_FILE" ]; then
     INSTALLED_TC=$(cat "$STAMP_FILE")

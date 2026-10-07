@@ -129,6 +129,11 @@ def main():
                                   ("python-version", ["python3", "--version"])] + planned_steps(not args.skip_bootstrap):
                 receipt["steps"].append(run_step(name, command, ROOT, out, env))
             receipt["dependencies"] = dependencies()
+            checker = ROOT / ".lake/lean4checker"
+            receipt["checker"] = {"expected_revision": (ROOT / "scripts/lean4checker-revision").read_text().strip()}
+            if checker.is_dir():
+                receipt["checker"].update(actual_revision=git("rev-parse", "HEAD", root=checker),
+                                          patch=git("diff", root=checker))
             if not all(p["matches_pin"] for p in receipt["dependencies"]):
                 receipt["errors"].append("Missing, dirty or mismatched dependency checkout.")
         except Exception as exc:

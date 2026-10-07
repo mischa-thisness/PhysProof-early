@@ -1,7 +1,10 @@
 # Verify a public checkout
 
 PhysProof pins Lean in `lean-toolchain` and every Lake dependency in
-`lake-manifest.json`. The public compatibility fork is
+`lake-manifest.json`. The replay helper is pinned in
+`scripts/lean4checker-revision` at the revision already used locally; its
+toolchain file is deliberately adjusted to match PhysProof and recorded in the
+receipt. The public compatibility fork is
 [Lean-QuantumInfo](https://git.sr.ht/~thisness-us/Lean-QuantumInfo). Its
 `physproof-lean-4.30` branch retains `c5b75059d51f59d1e4ff6107ee1e6a35f0b17773`;
 the build uses that exact revision, not a floating branch. The upstream project
