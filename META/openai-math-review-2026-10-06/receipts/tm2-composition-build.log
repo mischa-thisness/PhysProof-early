@@ -1,0 +1,82 @@
+⚠ [8265/8266] Replayed PhysProof.Foundations.Complexity.FiniteMachineTrace
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:25:20: missing space in the source
+
+This part of the code
+  'a=some'
+should be written as
+  'a = some'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:25:37: missing space in the source
+
+This part of the code
+  'a)=some'
+should be written as
+  'a) = some'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:40:35: missing space in the source
+
+This part of the code
+  'a)=some'
+should be written as
+  'a) = some'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:73:1: 'theorem polynomial_eval_mono (p : Polynomial ℕ) {a b : ℕ} (h : a ≤ b) : p.eval a ≤ p.eval b := by
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq => simpa only [Polynomial.eval_add] using Nat.add_le_add hp hq
+  | monomial n x =>
+    simpa only [Polynomial.eval_monomial] using
+      Nat.mul_le_mul_left x
+        (Nat.pow_le_pow_left h n)' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+⚠ [8266/8266] Built PhysProof.Foundations.Complexity.FiniteComposition (4.2s)
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:434:4: 'simp [boundaryCfg, transferCfg, twoStacks, Machine.single, source, target,
+      sourceAlphabet, targetAlphabet, auxiliary]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/FiniteComposition.lean:436:4: 'exact ⟨fun _ => rfl, fun _ => rfl⟩' uses '⊢'!
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:549:61: missing space in the source
+
+This part of the code
+  'a=some'
+should be written as
+  'a = some'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:584:1: 'theorem output_length (M : Machine) {s t : List Bool} {n : ℕ} (h : Trace M.step n (M.initialCfg s) (M.finalCfg t)) :
+    t.length ≤ s.length + n * M.growth := by
+  simpa only [initial_volume, final_volume] using
+    M.trace_volume h' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:648:1: 'theorem length_bound (P : PolyProgram ea eb f) (a : α) : (eb (f a)).length ≤ P.sizeBound.eval (ea a).length :=
+  by
+  obtain ⟨n, hn, ht⟩ := P.outputs a
+  have hl := P.machine.output_length ht
+  simp only [sizeBound, Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_mul, Polynomial.eval_C]
+  exact
+    hl.trans
+      (Nat.add_le_add_left (Nat.mul_le_mul_right _ hn)
+        _)' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:673:1: 'def congr (P : PolyProgram ea eb f) (f' : α → β) (h : ∀ a, f a = f' a) : PolyProgram ea eb f'
+    where
+  machine := P.machine
+  time := P.time
+  outputs
+    a := by rw [← h a];
+    exact P.outputs a' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:5:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+Build completed successfully (8266 jobs).

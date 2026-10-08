@@ -2,6 +2,15 @@
 
 Author: Codex. Shared session: 920. Investigation: `openai-math-integration`.
 
+**8 October 2026 UTC checkpoint (Codex):** the campaign now has 12 completed
+actions, three partial integrations and two queued actions. The latest full
+main build passed 8,810 jobs and six linters. Hydrogen has a genuine form-energy
+floor; P now has actual machine composition and complement closure; QMA has a
+complex-witness circuit interface. The area-law and concrete Coulomb-operator
+theorems are explicitly open. Earlier observations below retain their dates.
+
+### Initial integration record
+
 PhysProof now has a locally built Kolmogorov extension theorem for arbitrary
 real-coordinate products, including uniqueness. This supplies the product-space
 step of the Minlos retirement plan; it does not supply concentration on the
@@ -208,3 +217,60 @@ The general state/POVM definitions are extracted with attribution from OpenAI's
 68-line entangled-game model; its repetition theorem is not imported. The
 operational Holevo-capacity component remains open. Evidence:
 `receipts/wave4-main-build.txt` and the three quantum target receipts.
+
+## 2026-10-08 UTC — an energy floor and a stronger composition theorem
+
+The Coulomb import is a ten-module extraction, with actual L² weak derivatives,
+normalized antisymmetric form vectors, a constructed nonempty domain, nuclear
+Hardy inequality and Coulomb stability. `HydrogenForm.hydrogen_energy_lower_bound`
+and `hydrogen_ground_energy_lower_bound` give −1/2 in atomic units. Three pure-kernel
+guards cover these conclusions and inhabitation. The unique self-adjoint
+realization is a separate new typed admission over L²(ℝ³), agreeing with
+−½Δ−Z/|x| on every Schwartz function. It asserts no solved operator construction.
+
+`GridAreaLaw.lean` supplies the requested open 2-D uniform target: actual local
+Hamiltonian, unique normalized ground state, full gap and reduced-density-matrix
+entropy bounded by the existing graph cut. A 2×2 corner boundary equals two by
+kernel proof. The volume-uniform entropy bound is a typed sorry, not a consequence
+claimed from the weaker source subvolume theorem. These are the two new admissions
+in this batch; no permanent admission or prior theorem type was changed.
+
+`QMA.lean` extracts the circuit prerequisites without pulling in the unrelated
+Coulomb hardness development. It defines complex witnesses, H/T/CNOT gates,
+zero ancillas, a final output measurement and a polynomial-time TM2 generator.
+Circuit encoding round-trip, Hadamard involution and nonnegative acceptance have
+pure-kernel guards. The full decision-problem wrapper uses the original P/NP
+carrier. NP ⊆ QMA, gate-family normalization, and a uniform reversible simulation
+remain separate work; no local QMA-hardness theorem is claimed.
+
+The composition port improved on its audited scope. OpenAI's wrapper required
+finite work alphabets, but the construction never used that field. The local
+machine only needs finite stack indices/control/state and a finite input alphabet,
+which follows from its Bool equivalence. Removing the unused field gives actual
+composition on Mathlib's exact existing TM2 model. Its time bound accounts for
+both programs and two passes over the intermediate output. A one-step Boolean
+negation transducer then proves complement closure. `PolyTimeClosure.InP.precompose`
+and `.complement` and the dated `PvsNPCompiled.closureProperties_now` are guarded
+proofs. The historical classifier and count stay unchanged; the paper's HTML
+and README now explain C7's dated followup. P and NP were not redefined.
+
+Validation: target builds passed, followed by a full main build of **8,810 jobs**;
+**14,685 source declarations + 16,011 generated declarations**, with **zero errors
+across six linters**. Paper inline JavaScript syntax passed for all three scripts.
+Receipts: `META/openai-math-review-2026-10-06/receipts/wave5-main-build.txt`,
+`wave5-port-files.json`, `hydrogen-area-targets.log`, `tm2-composition-build.log`,
+`polytime-closure-build.log`, and `qma-build.log`. Main compiler logs retain
+upstream style warnings; those do not establish or undermine scientific claims.
+
+Publication is a separate receipt. The wave-4 catalogue exactly matched local
+bytes semantically, including its 10-done/1-partial snapshot; both public browser
+suites passed. A first fidelity check found old `lastSync` beside new state data.
+The final full header check passed all 28 checks, while `make deploy` correctly
+retained exit 2 from the earlier mismatch. Both outcomes are preserved under
+`publication/wave4-*`. The new wave-5 content requires its own publication check.
+
+In plain language: a verified energy floor and a verified machine-to-machine
+handoff are useful pieces with different unfinished neighbours. The floor does
+not construct time evolution; the handoff does not establish NP ⊆ QMA or P ≠ NP.
+Analogy confidence 97/100: the “floor” is a lower bound on a form, and the “handoff”
+is an actual TM2 transfer with a proved polynomial bound.

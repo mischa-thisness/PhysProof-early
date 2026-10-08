@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-08T00:15:05.258070+00:00",
+  "updated_at": "2026-10-08T00:40:06.986054+00:00",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -140,9 +140,13 @@
       "sources": "275 ContinuumCoulombHardness LEAN-CERTIFIED checked",
       "targets": "Foundations/Complexity/ (new QMA.lean); Targets/SpectralGapUndecidability.lean",
       "audit_level": "L1",
-      "status": "queued",
-      "note": "Integration candidate from the source audit; no local verification yet.",
-      "evidence": []
+      "status": "partial",
+      "note": "The circuit codec and actual complex-witness H/T/CNOT verifier now compile; decision problems connect to the existing P/NP carrier. Hadamard involution, nonnegative Born acceptance and codec round-trip are kernel guarded. NP ⊆ QMA and a circuit-generation simulation remain open; no QMA-hardness theorem has been imported.",
+      "evidence": [
+        "PhysProof/Foundations/Complexity/QMA.lean",
+        "receipts/qma-build.log",
+        "receipts/wave5-main-build.txt"
+      ]
     },
     {
       "id": "A09",
@@ -167,9 +171,13 @@
       "sources": "265 PEPSFilters/Basic.lean, PEPSSubvolume (in‑tree, not certified)",
       "targets": "Targets/HolographicEntropyCone.lean:420; Bridge/QuantumInfoBridge.lean:103,198,239",
       "audit_level": "L1 target · L2 port",
-      "status": "queued",
-      "note": "Integration candidate from the source audit; no local verification yet.",
-      "evidence": []
+      "status": "done",
+      "note": "Stated the uniform 2-D gapped area-law target with an intentional typed sorry: actual local grid Hamiltonian, unique ground state, full gap and reduced-matrix entropy; PhysProof graph-cut boundary. A 2×2 corner has boundary 2. This completes target formulation, not an area-law proof.",
+      "evidence": [
+        "PhysProof/Targets/GridAreaLaw.lean",
+        "PhysProof/Physics/Quantum/GridState.lean",
+        "receipts/wave5-main-build.txt"
+      ]
     },
     {
       "id": "A11",
@@ -211,9 +219,13 @@
       "sources": "263 nuclear_hardy, formEnergy_uniform_lower_bound checked",
       "targets": "Physics/Quantum/SchrodingerEquation.lean:402 (@audit false-signature)",
       "audit_level": "L1",
-      "status": "queued",
-      "note": "Integration candidate from the source audit; no local verification yet.",
-      "evidence": []
+      "status": "done",
+      "note": "Ported the weak-derivative Coulomb form domain, constructive nonemptiness, Hardy inequality and stability bounds. Hydrogen form energy and its infimum are ≥ −1/2, with pure-kernel guards. A separate typed sorry fixes the unique self-adjoint Coulomb realization on L²(ℝ³); no arbitrary-operator witness is used.",
+      "evidence": [
+        "PhysProof/Physics/Quantum/HydrogenForm.lean",
+        "receipts/hydrogen-area-targets.log",
+        "receipts/wave5-main-build.txt"
+      ]
     },
     {
       "id": "A14",
@@ -223,9 +235,15 @@
       "sources": "102 DirectedFeedback/CookLevin; 125 FinitePolyTime.comp; 242 exists_counter",
       "targets": "PvsNPCompiled.lean C4, C5, C7; PolyTime.lean:100-102; TuringComplete.lean:80-82",
       "audit_level": "L2",
-      "status": "queued",
-      "note": "Integration candidate from the source audit; no local verification yet.",
-      "evidence": []
+      "status": "partial",
+      "note": "General TM2 composition, polynomial-time preprocessing and complement closure are proved on the original InP definition. The upstream all-work-alphabets-finite field was unused and removed. C7 has a dated genuine proof companion while historical verdicts remain intact. Cook–Levin and counter-machine bridges remain.",
+      "evidence": [
+        "PhysProof/Foundations/Complexity/FiniteComposition.lean",
+        "PhysProof/Foundations/Complexity/PolyTimeClosure.lean",
+        "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+        "receipts/polytime-closure-build.log",
+        "receipts/wave5-main-build.txt"
+      ]
     },
     {
       "id": "A15",
@@ -560,9 +578,35 @@
         "receipts/workshop-browser.log",
         "receipts/wave2-browser.log"
       ]
+    },
+    {
+      "label": "Wave 5 main integration",
+      "status": "done",
+      "detail": "8810-job full main build and six linters passed. Target guards separate genuine new form/closure proofs from the two intentional open targets.",
+      "evidence": [
+        "receipts/wave5-main-build.txt",
+        "receipts/wave5-port-files.json"
+      ]
+    },
+    {
+      "label": "Wave 4 public readback",
+      "status": "done",
+      "detail": "Public audit JSON exactly matched the 10-done/1-partial snapshot; both browser suites passed. An earlier KV timestamp mismatch kept deploy exit 2, but final full header freshness passed all 28 checks. These receipts precede wave 5 publication.",
+      "evidence": [
+        "publication/wave4-browser.log",
+        "publication/wave4-catalogue-readback.json",
+        "publication/wave4-final-header-freshness.json",
+        "publication/wave4-deploy-verification.log"
+      ]
     }
   ],
   "updates": [
+    {
+      "date": "2026-10-08",
+      "author": "Codex",
+      "title": "Hydrogen energy and actual machine closure",
+      "text": "Full main build: 8810 jobs; 14685 source declarations plus 16011 generated declarations; all six linters passed. A10 and A13 completed at their stated scope. QMA definitions and general TM2 composition landed as partial A08/A14 progress. The two new admissions are explicitly the area-law and concrete Coulomb-operator construction targets."
+    },
     {
       "date": "2026-10-08T00:15:05.258070+00:00",
       "author": "Codex",
@@ -609,7 +653,7 @@
     {
       "id": "openai-math-comparator-scope",
       "question": "Can a frozen capstone challenge compare every witness-bearing definition by value?",
-      "next_step": "Inspect Comparator at the matching toolchain tag and design the trusted definition boundary before running it."
+      "next_step": "Answered by the frozen-capstone replay and rejection controls; see continuity followup 774f19f9-0d7e-45bc-9804-59d296fe3f64. Definition bodies are checked; Nanoda and adversarial-build sandboxing remain outside this receipt."
     }
   ]
 }

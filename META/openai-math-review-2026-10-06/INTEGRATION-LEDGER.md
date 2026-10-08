@@ -1,6 +1,6 @@
 # OpenAI math integration ledger
 
-Author: Codex. 2026-10-08T00:15:05.258070+00:00
+Author: Codex. 2026-10-08T00:40:06.986054+00:00
 
 This is generated from `integration.json`. The original audit remains unchanged.
 
@@ -15,13 +15,13 @@ Source inspection, local builds, independent replay and publication are distinct
 | A05 | Design the M2 percolation-comparison road | done | docs/M2-PERCOLATION-COMPARISON.md; .roads.json; PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean; receipts/wave3-main-build.txt |
 | A06 | A measure-based entropy-to-variance bound | done | PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean; receipts/entropy-build.log; receipts/wave2-full-build.txt |
 | A07 | Frozen capstone statements and Comparator | done | comparator/manifest.json; comparator/README.md; receipts/capstones-replay.log; receipts/capstone-rejection-controls.log; receipts/frozen-reference-rejection.log |
-| A08 | QMA definitions and NP inclusion | queued | Integration candidate from the source audit; no local verification yet. |
+| A08 | QMA definitions and NP inclusion | partial | PhysProof/Foundations/Complexity/QMA.lean; receipts/qma-build.log; receipts/wave5-main-build.txt |
 | A09 | Derive the quantum benchmark statements | partial | PhysProof/Validation/QuantumInfo/DerivedQuantumBenchmarks.lean; receipts/wave4-main-build.txt |
-| A10 | State the two-dimensional area-law target | queued | Integration candidate from the source audit; no local verification yet. |
+| A10 | State the two-dimensional area-law target | done | PhysProof/Targets/GridAreaLaw.lean; PhysProof/Physics/Quantum/GridState.lean; receipts/wave5-main-build.txt |
 | A11 | Simply connected spheres toward SU(N) | done | PhysProof/Topology/SphereCover.lean; PhysProof/Topology/PresentationVanKampen.lean; PhysProof/Algebra/LieGroup/MatrixLieGroup.lean; receipts/wave3-main-build.txt |
 | A12 | GW150914 radiated-energy validation | done | PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean; receipts/wave3-main-build.txt |
-| A13 | A lower bound for the hydrogen energy form | queued | Integration candidate from the source audit; no local verification yet. |
-| A14 | Machine-level complexity bridges | queued | Integration candidate from the source audit; no local verification yet. |
+| A13 | A lower bound for the hydrogen energy form | done | PhysProof/Physics/Quantum/HydrogenForm.lean; receipts/hydrogen-area-targets.log; receipts/wave5-main-build.txt |
+| A14 | Machine-level complexity bridges | partial | PhysProof/Foundations/Complexity/FiniteComposition.lean; PhysProof/Foundations/Complexity/PolyTimeClosure.lean; PhysProof/Foundations/Metatheory/PvsNPCompiled.lean; receipts/polytime-closure-build.log; receipts/wave5-main-build.txt |
 | A15 | Hadamard and rectangle-residue ports | queued | Integration candidate from the source audit; no local verification yet. |
 | A16 | Cite forced-flow universal computation | done | PhysProof/Targets/DigitalPhysicsBootstrap.lean; PhysProof/Targets/SpectralGapUndecidability.lean; receipts/wave3-main-build.txt |
 | A17 | Longer-term operator algebra and quantum matter | queued | Integration candidate from the source audit; no local verification yet. |
@@ -47,4 +47,4 @@ Source inspection, local builds, independent replay and publication are distinct
 ## Next decisions
 
 - `openai-math-minlos-next`: Does the new real-coordinate product measure concentrate on the continuous dual under the nuclear hypotheses? Build the nuclear concentration and measurable projection steps before attempting to retire minlos_extension_axiom.
-- `openai-math-comparator-scope`: Can a frozen capstone challenge compare every witness-bearing definition by value? Inspect Comparator at the matching toolchain tag and design the trusted definition boundary before running it.
+- `openai-math-comparator-scope`: Can a frozen capstone challenge compare every witness-bearing definition by value? Answered by the frozen-capstone replay and rejection controls; see continuity followup 774f19f9-0d7e-45bc-9804-59d296fe3f64. Definition bodies are checked; Nanoda and adversarial-build sandboxing remain outside this receipt.

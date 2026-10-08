@@ -1,0 +1,17 @@
+{
+  "type": "milestone",
+  "target": "openai-math-verified:A14",
+  "message": "Local kernel check passed: polynomial-time TM2 machines compose on PhysProof’s existing model. The unused finite-work-alphabet restriction was removed, while finite control and stack-index requirements remain. Consumer closure lemmas are next; Cook–Levin and counter-machine ports remain open.",
+  "timestamp": "2026-10-08T00:36:03.419710+00:00",
+  "git_hash": "8fde5a455",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "One machine writes its answer; a checked transfer feeds that answer to the next machine, with a polynomial time budget for the whole trip.",
+  "analogy_conf": 97,
+  "event_id": "9ba8e337-89af-495b-93f0-0c3203e05fe2",
+  "session_id": "920",
+  "investigation_id": "openai-math-integration",
+  "agent": "Codex",
+  "attribution": "explicit"
+}

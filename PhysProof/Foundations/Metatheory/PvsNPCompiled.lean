@@ -204,6 +204,7 @@ TEXTBOOK: Arora, S., Barak, B. — "Computational Complexity: A Modern Approach"
 -/
 
 import PhysProof.Foundations.Complexity.PolyTime
+import PhysProof.Foundations.Complexity.PolyTimeClosure
 import PhysProof.Foundations.Complexity.BoundedVerificationAsymmetry
 import PhysProof.Foundations.Complexity.RandomSAT
 import PhysProof.Foundations.Complexity.PhysicalSearchBudget
@@ -556,12 +557,25 @@ theorem karpThreeSat_verdict : classifyPvsNPClaim .karpThreeSat = .citedTheorem 
 theorem modelRobustness_verdict :
     classifyPvsNPClaim .modelRobustness = .citedTheorem := rfl
 
-/-- **C7 — closure properties → out of scope.** Composition of polynomial-time TM2
-    machines is `proof_wanted TM2ComputableInPolyTime.comp` in Mathlib
-    (`Computability/TuringMachine/Computable.lean`); complement closure is left out
-    with it. Not adjudicated here. -/
+/-- **C7 — original register: out of scope.** Preserved as the original
+    publication verdict. Since s920, `closureProperties_now` below proves both
+    closure properties on the same InP definition. No historical count or
+    original verdict is silently rewritten. -/
 theorem closureProperties_verdict :
     classifyPvsNPClaim .closureProperties = .outOfScope := rfl
+
+/-- Dated C7 followup (2026-10-08 UTC): actual machine-level closure proofs.
+The first clause is complement; the second is polynomial-time preprocessing. -/
+theorem closureProperties_now :
+    (∀ L : DecisionProblem, InP L → InP (fun x => !(L x))) ∧
+    (∀ (L : DecisionProblem) (f : List Bool → List Bool), InP L →
+      Nonempty (Turing.TM2ComputableInPolyTime id id f) → InP (L ∘ f)) := by
+  constructor
+  · exact fun _ h => h.complement
+  · rintro L f hL ⟨hf⟩
+    exact hL.precompose hf
+
+assert_pure_kernel closureProperties_now
 
 /-- **C8 — the unbounded asymmetry → proven in house.** Session 902,
     `Interpretability/VerificationAsymmetry.lean`: `primrec_evaln` and

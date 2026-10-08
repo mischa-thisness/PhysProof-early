@@ -1,6 +1,6 @@
 # The Polynomial Haystack, Compiled
 
-**Status:** V1.1 · 2026-10-07 · original session 904; s920 source reconciliation · LIVE
+**Status:** V1.2 · 2026-10-08 · original session 904; s920 source reconciliation · LIVE
 **Slug / URL:** `/p-vs-np` → physproof.thisness.us/p-vs-np
 **Subject:** the P versus NP problem, compiled into the honest-count idiom: what is proved,
 what is measured, and what stays open.
@@ -73,7 +73,7 @@ python3 scripts/sat-hardness.py --out .sat-hardness.json --report reports/sat-ha
 It does not claim that P ≠ NP or that P = NP; it does not claim the experiment bears on the
 conjecture (Theorem 5.2 says it cannot); it does not claim Cook–Levin, Ladner, the time hierarchy
 theorem or the barriers are formalised here; it does not claim SAT ∈ NP at the machine level in this
-library; it does not claim closure properties of its class P; it does not claim the physical bounds
+library; it does not claim the physical bounds
 are theorems of physics; and it does not claim the June 2026 preprint is wrong — only what its own
 inventory says it rests on.
 
@@ -84,3 +84,13 @@ Carenini (ECCC TR26-229) and the pinned OpenAI family 235 scope. C17b retains th
 repeated-variable statement and its permanent sorry. The 24-entry base register
 remains unchanged; a two-entry sampling-model companion explicitly audits the
 cited/open distinction. No threshold proof or model-transfer proof is claimed.
+
+## V1.2 — C7 now has machine-level proofs
+
+Codex, 8 October 2026 UTC: `FiniteComposition.lean` constructs polynomial-time
+TM2 composition on the exact existing model; `PolyTimeClosure.lean` proves
+preprocessing and complement closure, including a one-step Boolean transducer.
+The upstream all-work-alphabets-finite premise was unused in the construction
+and removed. `PvsNPCompiled.closureProperties_now` is the dated proof companion;
+the original classifier, historical counts and permanent admissions are preserved.
+This fills a formalization gap and establishes neither P = NP nor P ≠ NP.

@@ -38,7 +38,7 @@ machine. Zero sorrys, zero axioms.
 
 THE MODEL (`DecisionProblem`, `InP`). A decision problem is a function
 List Bool → Bool. L ∈ P means Nonempty (TM2ComputableInPolyTime id (fun b => [b]) L):
-some FinTM2 — Carneiro's TM2, a finite family of stacks over finite alphabets with
+some FinTM2 — Carneiro's TM2, a finite family of stacks with a finite input alphabet and
 finitely many labels and internal states, bundled by Spelier and van Gent — reads the
 input string on its input stack, leaves the single symbol L x on its output stack,
 and does so within time.eval x.length steps for a fixed Polynomial ℕ time. This is
@@ -97,9 +97,9 @@ itself is an ordinary def.
 
 WHAT IS NOT CLAIMED. (1) Model robustness — TM2-P = textbook P — is cited, not
 proved. (2) "Checking the certificate is in P" is part of the definition of NP, not a
-theorem about checking. (3) Closure of P under composition or complement is left
-out: Mathlib's TM2ComputableInPolyTime.comp is a proof_wanted, and composing two
-FinTM2s honestly is machine construction, not a one-liner. (4) No bridge from
+theorem about checking. (3) Closure now lives in the sibling PolyTimeClosure.lean:
+its actual machine constructions prove preprocessing and complement closure
+without changing InP. Mathlib's generic comp declaration remains proof_wanted. (4) No bridge from
 TM2ComputableInPolyTime to Computable or Nat.Partrec is built, so no problem is shown
 to lie outside P — not even an undecidable one. (5) SAT ∈ NP at the machine level is
 not proved: it needs a TM2 CNF evaluator, a named build-queue item. (6) Cook–Levin —
@@ -182,7 +182,7 @@ PAPER: Gäher & Kunze, "Mechanising Complexity Theory: The Cook-Levin Theorem in
 
 PAPER: Carneiro, Mathlib `Computability/TuringMachine` (TM0, TM1, TM2); Spelier & van Gent, Mathlib `Computability/TuringMachine/Computable` (`FinTM2`, `TM2ComputableInPolyTime`)
   url: https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine/Computable.html
-  "The machine model `InP` is defined over; `TM2ComputableInPolyTime.comp` is a `proof_wanted` there, which is why closure of `P` under composition is left out here."
+  "The machine model `InP` is defined over; `TM2ComputableInPolyTime.comp` is a `proof_wanted` there, the sibling FiniteComposition.lean supplies the construction in-house."
 -/
 
 import Mathlib.Computability.TuringMachine.Computable
@@ -237,8 +237,8 @@ van Gent) and `Turing.TM2ComputableInPolyTime`, whose step bound is a
 
 - Model robustness (TM2-P = textbook P; Arora–Barak Ch. 1) is cited, not proved.
 - "Checking the certificate is in `P`" is a clause of `InNP`, not a theorem.
-- Closure of `P` under composition or complement is left out: Mathlib's
-  `TM2ComputableInPolyTime.comp` is a `proof_wanted`.
+- Composition and complement closure are proved in `PolyTimeClosure.lean`
+  (OpenAI integration, s920), on exactly the InP definition in this file.
 - No bridge from `TM2ComputableInPolyTime` to `Computable` / `Nat.Partrec`
   is built, so no problem is shown to lie outside `P`.
 - `SAT ∈ NP` at the machine level is not proved (a TM2 CNF evaluator is a
@@ -263,7 +263,7 @@ abbrev DecisionProblem := List Bool → Bool
     number of steps: `Nonempty` of Mathlib's `Turing.TM2ComputableInPolyTime` at
     the identity input encoding `fun x => x`, the one-symbol output encoding
     `fun b => [b]`, and the function `L`. Unfolded, that is a bundled `FinTM2`
-    (Carneiro's TM2 — finitely many stacks over finite alphabets, finitely many
+    (Carneiro's TM2 — finitely many stacks, a finite input alphabet, finitely many
     labels and internal states — bundled by Spelier and van Gent), alphabet
     equivalences to `Bool` on the input and output stacks, a `time : Polynomial ℕ`,
     and a proof that on every input `x` the machine halts with `[L x]` on its
