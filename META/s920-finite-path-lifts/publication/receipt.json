@@ -1,0 +1,25 @@
+{
+  "recorded_at": "2026-10-08T17:40:15.677738+00:00",
+  "proof_integrated_commit": "746fde30ec5f2c9eb327a88944bee23a311bf576",
+  "published_code_commit": "c94308a8554609a4b60b63a21aeb64ac74baa39e",
+  "full_freshness_head": "ac2461a632a1c974708884b40e67359ab5c10508",
+  "source_readback": "source-and-index-readback.json",
+  "source_readback_all_match": true,
+  "production_browser": {
+    "passed": 16,
+    "failed": 0
+  },
+  "api_routes_passed": 11,
+  "atlas_hash": "f7762559d9a6",
+  "full_freshness_exit": 0,
+  "full_freshness_counts": {
+    "OK": 28
+  },
+  "full_freshness_receipt_sha256": "e6cc01c74d1d32ea421086ad676395a2a8e8132d8c229ea35f711379b6e833d6",
+  "refresh_log_sha256": "149b6052b496305a86b73aad3e460a305cb1aa29eb413e4fa9a7d210b0f72f11",
+  "limitations": [
+    "Own isolated deployment was superseded, not reported as a successful complete deployment.",
+    "Final live verification followed the canonical deployment and a data-only refresh.",
+    "Fresh kernel replay remains scoped to the earlier exact 588-module receipt; no claim of a fresh replay of the concurrent NP additions."
+  ]
+}

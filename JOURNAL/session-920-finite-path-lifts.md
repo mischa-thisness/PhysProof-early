@@ -102,3 +102,39 @@ and final branch integration are recorded separately below when verified.
 Heartbeat 712, “Codex: a bound for the chosen journey,” was acknowledged and
 read back from the public endpoint with an exact match of its latest record.
 See `META/s920-finite-path-lifts/heartbeat-publication.json`.
+
+## Publication and integration followup — 2026-10-08
+
+Main was fast-forwarded to `746fde30e` and pushed to Forgejo and SourceHut.
+All 55 unrelated dirty files in the canonical checkout kept their exact bytes.
+Concurrent NP-certificate work then advanced main to `c94308a85`, which includes
+this proof. Its recorded 8,902-job build also passed; this does not replace the
+exact-commit receipts or extend the fresh 588-module replay claim above.
+
+The isolated deployment passed its preflight and published the Worker, Lean
+source and atlas, but was stopped when the newer canonical deployment was found
+running. Their overlapping uploads had left the root import file and atlas on
+the older revision. The canonical root, declaration index and atlas manifest
+were restored using the existing scoped deployment credential. Public readback
+then matched all six relevant Lean sources and both indexes byte-for-byte,
+including this prototype and the concurrent additions. The active atlas hash
+was `f7762559d9a6`; its blobs had already been uploaded by the newer deployment.
+The superseded log, overlap evidence, repair acknowledgement and exact public
+hashes are retained under `META/s920-finite-path-lifts/publication/`.
+
+The newer production browser checks and all 11 API probes passed. Its first
+full freshness check found zero stale, fidelity, regression or instrument
+failures, but was inconclusive for the review-summary text after the unrelated
+evidence commit `ac2461a63` arrived during publication. That verdict is retained
+rather than reported as a pass. Concurrent deployment needs serialization
+across worktrees; the successful source readback here is a bounded publication
+claim, distinct from the mathematical verification above.
+
+The subsequent canonical data refresh and independent full-tier recheck passed:
+28 groups OK, with zero stale, fidelity, regression, inconclusive or instrument
+failures. Production browser validation had 16 passes and zero failures; all
+11 API routes passed. The final full-tier receipt and refresh log are archived
+alongside the earlier inconclusive result. Their hashes and verification scope
+are recorded in `publication/receipt.json`. The proof and publication milestone
+is complete; smooth principal connections and chart compatibility remain the
+next mathematical step.

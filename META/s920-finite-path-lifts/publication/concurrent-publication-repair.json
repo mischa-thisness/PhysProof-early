@@ -1,0 +1,24 @@
+{
+  "recorded_at": "2026-10-08T17:30:23.958618+00:00",
+  "reason": "Repair older deployment overlap using canonical c94308a85 payloads; the newer manifest blobs were already uploaded by the active canonical deployment.",
+  "writes": [
+    {
+      "key": "lean-file:PhysProof.lean",
+      "file": "PhysProof.lean",
+      "sha256": "f4f2fe075897aba9da89ad3c93e9261cd547491f55b71af3b9a27e771ac6773f",
+      "acknowledged": true
+    },
+    {
+      "key": "decl-index",
+      "file": ".decl-index.json",
+      "sha256": "66ba4b8caf4434e11dce21684c6d312bf0e82120662e81be0ceb81d297f53fd2",
+      "acknowledged": true
+    },
+    {
+      "key": "atlas:manifest",
+      "file": ".proof-atlas/manifest.json",
+      "sha256": "41d61cbc90e1502785c9376c62c8a8d9b8adc0d7faed63cbceb3c092ff4b71ee",
+      "acknowledged": true
+    }
+  ]
+}
