@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-07T00:19:10.957323+00:00",
+  "generated": "2026-10-08T00:09:34.460326+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -423,6 +423,19 @@
       "proof_preview": "by   rw [fluxQuantumNatural]   field_simp"
     },
     {
+      "name": "activationProbability_le_uniform",
+      "file": "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean",
+      "line": 50,
+      "unused": [
+        "h\u03b2",
+        "hs"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   unfold activationProbability   have h := Real.exp_le_exp.mpr (show -2 * \u03b2 \u2264 -\u03b2 * (2 - s) by nlinarith)   linarith"
+    },
+    {
       "name": "bekensteinBound_pos",
       "file": "PhysProof/Physics/Quantum/BekensteinBound.lean",
       "line": 216,
@@ -568,7 +581,7 @@
     {
       "name": "mooreRead_half_flux_pumped_charge",
       "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-      "line": 605,
+      "line": 611,
       "unused": [
         "he",
         "hh"
@@ -883,6 +896,18 @@
       "proof_preview": "by   have hden : (Net.series a b).capacity = a.capacity := by     simp only [Net.capacity]; exact min_eq_left hle   rw [hden]   gcongr   exact Net.saturation b "
     },
     {
+      "name": "OSTheory_schwinger_eq_zero",
+      "file": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "line": 161,
+      "unused": [
+        "hn"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   let i0 : Fin (4 * n) := \u27e80, by omega\u27e9   have hc0 : cPat n i0 = 1 := by simp [cPat, i0]   let k : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u2124 :=     fun x => \u230aWithLp"
+    },
+    {
       "name": "approx_of_continuous",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
       "line": 932,
@@ -1101,13 +1126,13 @@
     {
       "name": "cluster_expansion_exponentialDecay",
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 498,
+      "line": 490,
       "unused": [
         "hm"
       ],
       "total_hypotheses": 6,
       "confidence": "low",
-      "self_annotated": false,
+      "self_annotated": true,
       "proof_preview": "by                                       refine \u27e8max 1 \u2191(X \u222a Y).card,     lt_max_of_lt_left one_pos, ?_\u27e9   have hd1 : d \u2264 1 := _hdist   unfold pressure   calc \u2211"
     },
     {
@@ -1281,7 +1306,7 @@
     {
       "name": "det_surjective_onto_U1",
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1399,
+      "line": 1390,
       "unused": [
         "hn"
       ],
@@ -1361,6 +1386,30 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   field_simp"
+    },
+    {
+      "name": "exists_measurable_unit_distance_coloring_of_center_cover",
+      "file": "PhysProof/Combinatorics/PlaneColoring/MeasurableAssembly.lean",
+      "line": 18,
+      "unused": [
+        "hdiam"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   classical   obtain \u27e8e, he\u27e9 := exists_surjective_nat I   have hcoverNat : \u2200 x : X, \u2203 n : \u2115, dist x (center (e n)) \u2264 r := by     intro x     obtain \u27e8i, hi\u27e9 :"
+    },
+    {
+      "name": "exists_unit_distance_coloring_of_center_cover",
+      "file": "PhysProof/Combinatorics/PlaneColoring/Assembly.lean",
+      "line": 19,
+      "unused": [
+        "hdiam"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   classical   choose cell hcell using hcover   refine \u27e8fun x => color (cell x), ?_\u27e9   intro x y hdist hcolor   by_cases hsame : cell x = cell y   \u00b7 have htri"
     },
     {
       "name": "exists_yarotsky_precision",
@@ -1605,7 +1654,7 @@
     {
       "name": "hasMassGap_of_dirichletFormLink",
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 1398,
+      "line": 1402,
       "unused": [
         "h\u03b1"
       ],
@@ -1665,7 +1714,7 @@
     {
       "name": "killingForm_negative_definite",
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1330,
+      "line": 1321,
       "unused": [
         "hn"
       ],
@@ -1677,7 +1726,7 @@
     {
       "name": "kpMargin_pos",
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 845,
+      "line": 823,
       "unused": [
         "h"
       ],
@@ -1689,7 +1738,7 @@
     {
       "name": "kpMargin_resilient",
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 863,
+      "line": 841,
       "unused": [
         "hbound"
       ],
@@ -2131,6 +2180,18 @@
       "proof_preview": "by   unfold quantumMutualInfo; linarith"
     },
     {
+      "name": "radiatedEnergy_le_of_mass_area",
+      "file": "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean",
+      "line": 32,
+      "unused": [
+        "henergy"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hs : Real.sqrt (m\u2081 ^ 2 + m\u2082 ^ 2) \u2264 mf :=     (Real.sqrt_le_iff).2 \u27e8hf, harea\u27e9   unfold radiatedEnergyBound   linarith"
+    },
+    {
       "name": "rate_bounded_conclusion_still_gameable",
       "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
       "line": 384,
@@ -2253,7 +2314,7 @@
     {
       "name": "satProb_le",
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 473,
+      "line": 475,
       "unused": [
         "hn"
       ],
@@ -2600,10 +2661,10 @@
     }
   ],
   "stats": {
-    "total_findings": 210,
+    "total_findings": 215,
     "findings_with_3plus": 15,
     "high_confidence": 14,
-    "low_confidence": 196,
+    "low_confidence": 201,
     "high_confidence_3plus": 3
   }
 }

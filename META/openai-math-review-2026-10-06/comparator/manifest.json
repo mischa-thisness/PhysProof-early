@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "author": "Codex",
+  "created_at": "2026-10-08T00:06:10.166084+00:00",
+  "baseline_commit": "6bbe58385d6804141cfc9691a6fdca1ff94c84d9",
+  "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "comparator_commit": "0ff36dde148dfea82dbdcf3baf91d6e1a8195554",
+  "lean4export_commit": "048394e1afeeb52b0fa27bcf3f1ade2ff0f0ab6d",
+  "lean4checker_commit": "b7398199245524275543dec6113229c9bb4902e5",
+  "reference_export_sha256": "1e83ed4abf39928fdbada096b8b2913de028c9dfa0b654bb337bb78bc3968f10",
+  "solution_export_sha256": "2ae17978a248eb9fc1eb2086585602aa5898da07454632cb97d57e945a633664",
+  "targets": [
+    "PhysProof.FrozenCapstones.it_from_bit",
+    "PhysProof.FrozenCapstones.rich_awareness",
+    "PhysProof.FrozenCapstones.nelson",
+    "PhysProof.FrozenCapstones.stone"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "nanoda": false,
+  "reference_provenance": "Challenge and solution were built against the reviewed canonical capstone sources at baseline 6bbe58385, before the wave3 integration. The challenge proof holes are intentional and excluded from the PhysProof source tree; its statement definitions remain concrete.",
+  "frontend_sha256": "382b3255ee635edaeddad0ec87c97daa6149568eb3cb86a49e1d02aa158691f8"
+}

@@ -1,0 +1,39 @@
+META/s920-structure-census/PolymerModel/P2_diagonal.lean:83:50: error: unexpected token '('; expected ','
+META/s920-structure-census/PolymerModel/P2_diagonal.lean:83:6: error: Application type mismatch: The argument
+  fun p => Finset.filter p Finset.univ.powerset
+has type
+  (Finset γ → Prop) → Finset (Finset γ)
+but is expected to have type
+  Finset ?m.4
+in the application
+  Finset.sum fun p => Finset.filter p Finset.univ.powerset
+META/s920-structure-census/PolymerModel/P2_diagonal.lean:82:2: error: unsolved goals
+γ : Type
+inst✝¹ : Fintype γ
+inst✝ : PolymerType γ
+M : PolymerModel γ
+⊢ ℝ
+META/s920-structure-census/PolymerModel/P2_diagonal.lean:87:8: warning: declaration uses `sorry`
+META/s920-structure-census/PolymerModel/P2_diagonal.lean:96:2: warning: 'rw [Finset.filter_congr_decidable, hfil, ← Finset.prod_one_add]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+META/s920-structure-census/PolymerModel/P2_diagonal.lean:97:2: warning: 'simp [singleModel]' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+META/s920-structure-census/PolymerModel/P2_diagonal.lean:97:2: warning: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+META/s920-structure-census/PolymerModel/P2_diagonal.lean:141:8: error(lean.unknownIdentifier): Unknown constant `Real.exp_lt_one`
+META/s920-structure-census/PolymerModel/P2_diagonal.lean:186:14: error(lean.unknownIdentifier): Unknown constant `Real.exp_one_gt_d9`
+'S920PolymerModelP2.lattice_relation_not_a_polymerModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920PolymerModelP2.fin1_relation_forced_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920PolymerModelP2.kp_holds_for_every_activity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920PolymerModelP2.kp_any_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920PolymerModelP2.partitionFn_single' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'S920PolymerModelP2.kp_holds_but_Z_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'S920PolymerModelP2.kp_holds_but_Z_negative' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'S920PolymerModelP2.kpClosed_activity_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920PolymerModelP2.kpClosed_rejects_Z_zero' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'S920PolymerModelP2.trivialPolymerModel_not_closedKP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920PolymerModelP2.hardCore2'_closedKP' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+exit 1

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-07T00:18:31Z",
+  "generated_at": "2026-10-08T00:08:31Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -10,11 +10,11 @@
   "counts": {
     "total_open": 7,
     "total_orphaned": 1,
-    "total_attackable": 2,
+    "total_attackable": 0,
     "total_fatigued_blocker": 0,
     "total_permanent": 32,
     "red": 0,
-    "yellow": 2,
+    "yellow": 0,
     "green": 0,
     "zero_attempts": 0,
     "with_postmortem": 5
@@ -40,93 +40,6 @@
     "verification"
   ],
   "targets": [
-    {
-      "name": "theorem horizontalLift_unique",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1608,
-      "status": "open",
-      "difficulty": "hard",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "YELLOW",
-      "raw_verdict": "YELLOW",
-      "attempts": 9,
-      "real_attempts": 4,
-      "distinct_families": 3,
-      "probes": 0,
-      "mathlib_searches": 1,
-      "counterexample_attempts": 0,
-      "postmortem_written": true,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "legacy": 2,
-        "verification": 3,
-        "mathlib-lookup": 1,
-        "decomposition": 3
-      },
-      "sessions_touched": [
-        78,
-        80,
-        846,
-        850,
-        851,
-        858,
-        860,
-        896,
-        901
-      ],
-      "unmet": [
-        "probes 0/3",
-        "counterexample attempts 0/1"
-      ]
-    },
-    {
-      "name": "theorem horizontalLift_exists_unconditional",
-      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1586,
-      "status": "open",
-      "difficulty": "unknown",
-      "tags": [],
-      "class": "attackable",
-      "verdict": "YELLOW",
-      "raw_verdict": "YELLOW",
-      "attempts": 54,
-      "real_attempts": 51,
-      "distinct_families": 4,
-      "probes": 2,
-      "mathlib_searches": 0,
-      "counterexample_attempts": 7,
-      "postmortem_written": true,
-      "ladder_max_step": 8,
-      "family_counts": {
-        "legacy": 1,
-        "verification": 2,
-        "brute": 45,
-        "decomposition": 4,
-        "parallel": 2
-      },
-      "sessions_touched": [
-        573,
-        576,
-        605,
-        670,
-        671,
-        680,
-        711,
-        783,
-        784,
-        785,
-        799,
-        845,
-        847,
-        848,
-        901
-      ],
-      "unmet": [
-        "probes 2/3",
-        "mathlib searches 0/1"
-      ]
-    },
     {
       "name": "theorem asymptotic_internal_transparency_open",
       "file": "PhysProof/Foundations/Metatheory/TegmarkIPAM.lean",
@@ -457,7 +370,7 @@
     {
       "name": "theorem p_ne_np_open",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 709,
+      "line": 746,
       "status": "permanent",
       "difficulty": "unknown",
       "tags": [
@@ -484,7 +397,7 @@
     {
       "name": "theorem physical_np_hardness_open",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 777,
+      "line": 816,
       "status": "permanent",
       "difficulty": "unknown",
       "tags": [
@@ -565,7 +478,7 @@
     {
       "name": "theorem three_sat_threshold_constant_open",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 738,
+      "line": 777,
       "status": "permanent",
       "difficulty": "unknown",
       "tags": [
@@ -1025,6 +938,46 @@
       "unmet": []
     },
     {
+      "name": "theorem horizontalLift_unique",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1621,
+      "status": "open",
+      "difficulty": "hard",
+      "tags": [
+        "likely-bug"
+      ],
+      "class": "statement_finding",
+      "verdict": "N/A",
+      "raw_verdict": "N/A",
+      "attempts": 10,
+      "real_attempts": 4,
+      "distinct_families": 3,
+      "probes": 0,
+      "mathlib_searches": 1,
+      "counterexample_attempts": 1,
+      "postmortem_written": true,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "legacy": 2,
+        "verification": 4,
+        "mathlib-lookup": 1,
+        "decomposition": 3
+      },
+      "sessions_touched": [
+        78,
+        80,
+        846,
+        850,
+        851,
+        858,
+        860,
+        896,
+        901,
+        920
+      ],
+      "unmet": []
+    },
+    {
       "name": "theorem correspondence_falsifier_specified_to_H1_unconditional",
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
       "line": 421,
@@ -1061,14 +1014,16 @@
     {
       "name": "theorem Wightman_massGap_implies_OS_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 2062,
+      "line": 2072,
       "status": "open",
       "difficulty": "very-hard",
-      "tags": [],
+      "tags": [
+        "likely-bug"
+      ],
       "class": "statement_finding",
       "verdict": "N/A",
       "raw_verdict": "N/A",
-      "attempts": 25,
+      "attempts": 26,
       "real_attempts": 23,
       "distinct_families": 4,
       "probes": 0,
@@ -1077,7 +1032,7 @@
       "postmortem_written": true,
       "ladder_max_step": 8,
       "family_counts": {
-        "verification": 2,
+        "verification": 3,
         "decomposition": 3,
         "brute": 19,
         "direct": 1
@@ -1088,7 +1043,8 @@
         711,
         790,
         826,
-        904
+        904,
+        920
       ],
       "unmet": []
     },
@@ -1098,11 +1054,13 @@
       "line": 574,
       "status": "open",
       "difficulty": "very-hard",
-      "tags": [],
+      "tags": [
+        "likely-bug"
+      ],
       "class": "statement_finding",
       "verdict": "N/A",
       "raw_verdict": "N/A",
-      "attempts": 25,
+      "attempts": 26,
       "real_attempts": 22,
       "distinct_families": 4,
       "probes": 0,
@@ -1111,7 +1069,7 @@
       "postmortem_written": false,
       "ladder_max_step": 8,
       "family_counts": {
-        "verification": 3,
+        "verification": 4,
         "brute": 19,
         "decomposition": 2,
         "direct": 1
@@ -1121,7 +1079,8 @@
         676,
         711,
         803,
-        904
+        904,
+        920
       ],
       "unmet": []
     },
@@ -1132,12 +1091,13 @@
       "status": "open",
       "difficulty": "unknown",
       "tags": [
-        "statement-bug"
+        "statement-bug",
+        "likely-bug"
       ],
       "class": "statement_finding",
       "verdict": "N/A",
       "raw_verdict": "N/A",
-      "attempts": 26,
+      "attempts": 27,
       "real_attempts": 23,
       "distinct_families": 4,
       "probes": 0,
@@ -1150,7 +1110,7 @@
         "decomposition": 2,
         "brute": 19,
         "direct": 2,
-        "verification": 2
+        "verification": 3
       },
       "sessions_touched": [
         648,
@@ -1159,7 +1119,8 @@
         795,
         852,
         856,
-        904
+        904,
+        920
       ],
       "unmet": []
     },
@@ -1171,12 +1132,13 @@
       "difficulty": "unknown",
       "tags": [
         "honest-unconditional",
-        "statement-bug"
+        "statement-bug",
+        "likely-bug"
       ],
       "class": "statement_finding",
       "verdict": "N/A",
       "raw_verdict": "N/A",
-      "attempts": 28,
+      "attempts": 29,
       "real_attempts": 23,
       "distinct_families": 4,
       "probes": 0,
@@ -1186,7 +1148,7 @@
       "ladder_max_step": 8,
       "family_counts": {
         "legacy": 2,
-        "verification": 3,
+        "verification": 4,
         "brute": 20,
         "decomposition": 1,
         "direct": 2
@@ -1200,7 +1162,8 @@
         797,
         855,
         856,
-        904
+        904,
+        920
       ],
       "unmet": []
     },
@@ -1210,11 +1173,13 @@
       "line": 587,
       "status": "open",
       "difficulty": "unknown",
-      "tags": [],
+      "tags": [
+        "likely-bug"
+      ],
       "class": "statement_finding",
       "verdict": "N/A",
       "raw_verdict": "N/A",
-      "attempts": 33,
+      "attempts": 34,
       "real_attempts": 27,
       "distinct_families": 4,
       "probes": 0,
@@ -1224,7 +1189,7 @@
       "ladder_max_step": 8,
       "family_counts": {
         "legacy": 2,
-        "verification": 4,
+        "verification": 5,
         "brute": 21,
         "decomposition": 3,
         "direct": 3
@@ -1243,7 +1208,55 @@
         793,
         794,
         799,
-        904
+        904,
+        920
+      ],
+      "unmet": []
+    },
+    {
+      "name": "theorem horizontalLift_exists_unconditional",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1599,
+      "status": "open",
+      "difficulty": "unknown",
+      "tags": [
+        "likely-bug"
+      ],
+      "class": "statement_finding",
+      "verdict": "N/A",
+      "raw_verdict": "N/A",
+      "attempts": 55,
+      "real_attempts": 51,
+      "distinct_families": 4,
+      "probes": 2,
+      "mathlib_searches": 0,
+      "counterexample_attempts": 8,
+      "postmortem_written": true,
+      "ladder_max_step": 8,
+      "family_counts": {
+        "legacy": 1,
+        "verification": 3,
+        "brute": 45,
+        "decomposition": 4,
+        "parallel": 2
+      },
+      "sessions_touched": [
+        573,
+        576,
+        605,
+        670,
+        671,
+        680,
+        711,
+        783,
+        784,
+        785,
+        799,
+        845,
+        847,
+        848,
+        901,
+        920
       ],
       "unmet": []
     }

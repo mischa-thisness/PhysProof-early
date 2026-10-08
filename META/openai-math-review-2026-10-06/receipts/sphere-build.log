@@ -1,0 +1,41 @@
+⚠ [8266/8266] Built PhysProof.Topology.SphereCover (9.2s)
+warning: PhysProof/Topology/SphereCover.lean:102:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Topology/SphereCover.lean:88:32: missing space in the source
+
+This part of the code
+  'n+3) (v'
+should be written as
+  'n + 3)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Topology/SphereCover.lean:113:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Topology/SphereCover.lean:122:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Topology/SphereCover.lean:108:32: missing space in the source
+
+This part of the code
+  'n+3) :'
+should be written as
+  'n + 3)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Topology/SphereCover.lean:150:32: missing space in the source
+
+This part of the code
+  'n+3) :'
+should be written as
+  'n + 3)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+info: PhysProof/Topology/SphereCover.lean:168:0: @simplyConnected : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  (n : ℕ), Module.finrank ℝ E = n + 3 → SimplyConnectedSpace ↑(Sphere E)
+info: PhysProof/Topology/SphereCover.lean:169:0: PhysProof.SphereCover.sphere_three_simplyConnected : SimplyConnectedSpace ↑(Sphere (EuclideanSpace ℝ (Fin 4)))
+Build completed successfully (8266 jobs).

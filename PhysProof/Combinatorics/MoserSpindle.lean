@@ -8,7 +8,7 @@ blockedBy:
 witness_level: intended
 domain: combinatorics
 desc: A fully in-house lower bound for constant C27a of the optimization-constants database Tao lists on ICM-2026 slide 52 as infrastructure for the age of proof abundance. Two halves, both kernel-checked. COMBINATORIAL — the Moser spindle, an eleven-edge graph on seven vertices, admits no proper 3-colouring (by decide over all 3^7 = 2187 colourings) and does admit a proper 4-colouring, so its chromatic number is exactly 4. GEOMETRIC — an explicit realization of those seven vertices as points of the Euclidean plane with algebraic coordinates over sqrt(3) and sqrt(11), in which every one of the eleven edges has length exactly 1, verified as a polynomial identity rather than numerically. Together: the chromatic number of the plane is at least 4 (Nelson 1950; Moser & Moser 1961).
-relevance: Tao's slide 52 lists a shared database of optimization constants among the "new workflows and infrastructures" the community needs once proofs become abundant. This is what a contribution to such a database looks like when the contribution is machine-checked rather than asserted: not the current record (that is 5, de Grey 2018, via a 1581-vertex graph well beyond this scale) but a small classical bound whose ENTIRE argument — combinatorics and geometry both — fits in one kernel-checkable file. The honest-count point is that a database entry has two independently falsifiable halves, and separating them is what makes the entry auditable.
+relevance: Tao's slide 52 lists a shared database of optimization constants among the "new workflows and infrastructures" the community needs once proofs become abundant. This is what a contribution to such a database looks like when the contribution is machine-checked rather than asserted: the local lower bound; the pinned OpenAI family 158 now reports a six-color lower bound, source-inspected but not rebuilt here but a small classical bound whose ENTIRE argument — combinatorics and geometry both — fits in one kernel-checkable file. The honest-count point is that a database entry has two independently falsifiable halves, and separating them is what makes the entry auditable.
 diffRationale: Explicit edge list on Fin 7 + decidable properness predicate closed by decide (2187 and 16384 cases); seven explicit points of ℝ × ℝ over sqrt(3), sqrt(11); eleven squared-distance identities discharged by expanding the surds (the sqrt(33) cross terms cancel exactly, which is why the construction closes at all). Zero sorrys, zero axioms.
 ref: Nelson (1950, via Soifer, The Mathematical Coloring Book, 2009); Moser & Moser, Canad. Math. Bull. 4 (1961), 187-189; de Grey, "The chromatic number of the plane is at least 5", Geombinatorics 28 (2018), arXiv:1804.02385; Davis, Ivanisvili & Tao, optimization-constants database, constant C27a
 url: https://github.com/teorth/optimizationproblems
@@ -75,16 +75,18 @@ Only together do they bound the plane. `chromatic_number_of_plane_ge_four`
 states the conjunction: seven points of the plane, eleven pairs at distance
 exactly 1, and no way to 3-colour them.
 
-WHAT THIS IS NOT. It is not the current record — that is 5, and this file
-records the gap rather than papering over it (`recorded_bounds_are_not_tight`).
-It is not a formalization of de Grey's result, which would need a different
-technique at a hundred times the scale. And the upper bound 7, which needs a
-hexagonal tiling argument, is not here either; the database entry's other half
-remains an in-house build-queue item.
+SOURCE UPDATE (2026-10-07). OpenAI family 158 at adc7f124 reports that five
+colors fail, with no regularity restriction on the coloring; that larger proof
+is source-inspected, not locally rebuilt. The upper bound is now integrated in
+`PlaneColoring/Seven.lean`, with measurable boundary assignment.
+`PlaneColoring/Bounds.lean` connects its Euclidean coordinates to this file and
+proves both local bounds under one definition. The old
+`recorded_bounds_are_not_tight` remains historical arithmetic, not a geometric
+proof. The local checked bracket is still four to seven.
 -/
 
 /- PLAIN
-Suppose you want to colour every point of an infinite sheet of paper so that any two points exactly one inch apart get different colours. How few colours could possibly work? This file proves you need **at least four**, by building a specific little constellation of seven pins — two diamond shapes sharing a corner, tilted against each other by exactly the right angle so that their outer tips land one inch apart — and then checking, by brute force over all 2187 ways of using three colours, that three is never enough. The tilt is the whole trick: get it wrong by a hair and the two tips are not an inch apart and the constellation falls apart. The best known answer today is that you need at least five, which takes a constellation of 1581 pins — far too big for this file, and the file says so rather than pretending otherwise.
+Suppose you want to colour every point of an infinite sheet of paper so that any two points exactly one inch apart get different colours. How few colours could possibly work? This file proves you need **at least four**, by building a specific little constellation of seven pins — two diamond shapes sharing a corner, tilted against each other by exactly the right angle so that their outer tips land one inch apart — and then checking, by brute force over all 2187 ways of using three colours, that three is never enough. The tilt is the whole trick: get it wrong by a hair and the two tips are not an inch apart and the constellation falls apart. The local proof still establishes four. A new external release reports six, but its lower-bound proof has not been rebuilt here; the seven-color upper bound now has its own checked companion module.
 confidence: 94
 breaks: the "pins on paper" picture hides that the seven points have irrational coordinates chosen so the distances come out exactly right — nothing here is approximate, and a picture drawn by hand would not satisfy the theorem.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
@@ -118,7 +120,7 @@ PAPER: Moser & Moser, "Solution to problem 10", Canad. Math. Bull. 4 (1961), 187
 PAPER: de Grey, "The chromatic number of the plane is at least 5", Geombinatorics 28 (2018), 18-31
   url: https://arxiv.org/abs/1804.02385
   arxiv: 1804.02385
-  "The current record, via a 1581-vertex unit-distance graph. Out of reach at this scale; recorded here as the gap this file does NOT close."
+  "The 2018 five-color lower bound, via a 1581-vertex unit-distance graph. The pinned OpenAI family 158 now reports six; neither larger lower-bound proof is imported here."
 
 TEXTBOOK: Soifer, The Mathematical Coloring Book, Springer (2009)
   "History of the Hadwiger-Nelson problem, including Nelson's 1950 formulation and the 4-7 bracket that stood until 2018."
@@ -340,12 +342,11 @@ theorem chromatic_number_of_plane_ge_four :
     (¬ ∃ c : Fin 7 → Fin 3, IsProperColoring c) :=
   ⟨moser_edges_are_unit_distance, moser_spindle_not_3_colorable⟩
 
-/-- **The recorded bracket is NOT closed here.** The database entry for C27a
-    reads `5 ≤ χ(ℝ²) ≤ 7`: the lower bound is de Grey's 2018 result via a
-    1581-vertex graph, and the upper bound is the hexagonal tiling. This file
-    formalizes neither. It proves the 1961 bound `4`, which is strictly weaker
-    than the record, and the statement below records that gap in the kernel
-    rather than leaving it to prose. -/
+/-- **Historical arithmetic from the original C27a entry.** These natural-number
+    inequalities do not themselves prove a geometric coloring claim. The 2018
+    comparison is preserved. The new `PlaneColoring/Bounds.lean` proves the
+    local four-to-seven geometric bounds; OpenAI family 158 reports six as an
+    external lower bound whose proof has not been locally rebuilt. -/
 theorem recorded_bounds_are_not_tight :
     (4 : ℕ) < 5 ∧ (5 : ℕ) < 7 := by decide
 

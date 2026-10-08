@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "investigation",
+  "author": "Codex",
+  "session_id": "920",
+  "investigation_id": "sourcehut-branch-reconciliation-2026-10-06",
+  "title": "SourceHut branch cleanup preserves history and reduces 37 branches to 3",
+  "question": "Which SourceHut branches need merging, and which can be retired without losing their original histories?",
+  "session_ids": [
+    "920"
+  ],
+  "targets": [
+    "SourceHut PhysProof-alpha branch inventory",
+    "archive/sourcehut-2026-10-06/"
+  ],
+  "status": "resolved",
+  "evidence": [
+    {
+      "label": "Exact remote refs, archive targets, recovery bundle and validation receipt",
+      "path": "META/sourcehut-branch-cleanup-2026-10-06.json"
+    }
+  ],
+  "id": "83edadb7-457f-4c65-b75c-95f820957c9f",
+  "recorded_at": "2026-10-07T04:16:37.120435Z"
+}

@@ -201,6 +201,10 @@ import PhysProof.Analysis.FunctionalIntegral.GaussianMeasure
 import PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity
 import PhysProof.Analysis.SpectralGap.CorrelationDecay
 import PhysProof.Analysis.SpectralGap.MeasureLogSobolev
+import PhysProof.Validation.CosmologyGravity.HawkingRadiatedEnergy
+import PhysProof.Physics.QFT.Constructive.ActivatedPlaquette
+import PhysProof.Topology.SphereCover
+import PhysProof.Combinatorics.PlaneColoring.Bounds
 
 -- Physics: Classical Mechanics & Field Theory
 import PhysProof.Physics.Classical.Lagrangian
@@ -575,6 +579,7 @@ import PhysProof.Foundations.Complexity.BoundedVerificationAsymmetry
 import PhysProof.Foundations.Complexity.RandomSAT
 import PhysProof.Foundations.Complexity.PhysicalSearchBudget
 import PhysProof.Validation.SATHardnessTest
+import PhysProof.Validation.Omnibus
 import PhysProof.Foundations.Metatheory.PvsNPCompiled
 
 -- Foundations: compression progress (Phase 10 — Juergen Schmidhuber, "Simple

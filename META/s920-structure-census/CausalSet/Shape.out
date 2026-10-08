@@ -1,0 +1,41 @@
+class PhysProof.Pregeometry.CausalSet.{u_1} (C : Type u_1) : Type u_1
+number of parameters: 1
+parents:
+  PhysProof.Pregeometry.CausalSet.toPartialOrder : PartialOrder C
+  PhysProof.Pregeometry.CausalSet.toLocallyFiniteOrder : LocallyFiniteOrder C
+fields:
+  LE.le : C → C → Prop
+  LT.lt : C → C → Prop :=
+    fun a b => a ≤ b ∧ ¬b ≤ a
+  Preorder.le_refl : ∀ (a : C), a ≤ a
+  Preorder.le_trans : ∀ (a b c : C), a ≤ b → b ≤ c → a ≤ c
+  Preorder.lt_iff_le_not_ge : ∀ (a b : C), a < b ↔ a ≤ b ∧ ¬b ≤ a := by
+    intros; rfl
+  PartialOrder.le_antisymm : ∀ (a b : C), a ≤ b → b ≤ a → a = b
+  LocallyFiniteOrder.finsetIcc : C → C → Finset C
+  LocallyFiniteOrder.finsetIco : C → C → Finset C
+  LocallyFiniteOrder.finsetIoc : C → C → Finset C
+  LocallyFiniteOrder.finsetIoo : C → C → Finset C
+  LocallyFiniteOrder.finset_mem_Icc : ∀ (a b x : C), x ∈ LocallyFiniteOrder.finsetIcc a b ↔ a ≤ x ∧ x ≤ b
+  LocallyFiniteOrder.finset_mem_Ico : ∀ (a b x : C), x ∈ LocallyFiniteOrder.finsetIco a b ↔ a ≤ x ∧ x < b
+  LocallyFiniteOrder.finset_mem_Ioc : ∀ (a b x : C), x ∈ LocallyFiniteOrder.finsetIoc a b ↔ a < x ∧ x ≤ b
+  LocallyFiniteOrder.finset_mem_Ioo : ∀ (a b x : C), x ∈ LocallyFiniteOrder.finsetIoo a b ↔ a < x ∧ x < b
+  PhysProof.Pregeometry.CausalSet.countable : Countable C
+constructor:
+  PhysProof.Pregeometry.CausalSet.mk.{u_1} {C : Type u_1} [toPartialOrder : PartialOrder C]
+    [toLocallyFiniteOrder : LocallyFiniteOrder C] [countable : Countable C] : CausalSet C
+field notation resolution order:
+  PhysProof.Pregeometry.CausalSet, PartialOrder, LocallyFiniteOrder, Preorder, LE, LT
+@CausalSet.toPartialOrder : {C : Type u_1} → [self : CausalSet C] → PartialOrder C
+@CausalSet.toLocallyFiniteOrder : {C : Type u_1} → [self : CausalSet C] → LocallyFiniteOrder C
+@CausalSet.countable : ∀ {C : Type u_1} [self : CausalSet C], Countable C
+'S920CausalSetCensus.chain2_ne_anti2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920CausalSetCensus.not_subsingleton_causalSet_fin2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920CausalSetCensus.chain2_causalVolume' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920CausalSetCensus.anti2_causalVolume' depends on axioms: [propext, Quot.sound]
+'S920CausalSetCensus.chain2_isLink' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920CausalSetCensus.anti2_not_isLink' depends on axioms: [propext, Quot.sound]
+'S920CausalSetCensus.causalSet_eq_of_le_iff' depends on axioms: [propext, Quot.sound]
+'S920CausalSetCensus.lightcone2d_diamond' depends on axioms: [propext, Classical.choice, Quot.sound]
+'S920CausalSetCensus.lightcone2d_spacelike' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit 0

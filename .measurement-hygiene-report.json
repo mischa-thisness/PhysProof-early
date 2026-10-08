@@ -1,5 +1,5 @@
 {
-  "generated": "2026-09-01T18:24:33.207992+00:00",
+  "generated": "2026-10-07T23:55:16.155950+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -56,6 +56,29 @@
       "experimentName": "GW250114 inspiral-vs-postmerger remnant spin consistency",
       "value": "-1/100",
       "uncertainty": "11/100"
+    },
+    {
+      "decl": "sat3_sat_fraction_n60_a55",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 451,
+      "check": "uncertainty-exceeds-value",
+      "severity": "high",
+      "detail": "uncertainty 3/400 \u2265 |value| 3/400 \u2014 the interval [0, 3/200] contains 0, so the record is statistically consistent with the quantity not existing, yet it is encoded as a positive anchor.",
+      "experimentName": "random 3-SAT model W, n = 60, \u03b1 = 5.5: satisfiable fraction (rule-of-three interval)",
+      "value": "3/400",
+      "uncertainty": "3/400"
+    },
+    {
+      "decl": "sat3_median_visits_n60_a426",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 534,
+      "check": "sigfig-over-quoted",
+      "severity": "high",
+      "detail": "value written to a resolution of 1 while the uncertainty is 41000 \u2014 the value claims more than two decimal digits the error bar cannot resolve (resolution < uncertainty/200). Typical cause: a full reference digit-string pasted next to a coarse or invented error bar, or an uncertainty that is off by a power of ten.",
+      "experimentName": "random 3-SAT model W, n = 60, \u03b1 = 4.26: median literal evaluations during search",
+      "value": "206344",
+      "uncertainty": "41000",
+      "value_resolution": "1"
     },
     {
       "decl": "awareness_A1_witness_length",
@@ -283,6 +306,182 @@
       "experimentName": "hypothetical super-Holevo claim (falsifier probe)",
       "value": "5/2",
       "uncertainty": "1/50"
+    },
+    {
+      "decl": "sat3_sat_count_n60_a70",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 422,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "random 3-SAT model W, n = 60, \u03b1 = 7.0: satisfiable count of 200 (Popper cell)",
+      "value": "0",
+      "uncertainty": "0"
+    },
+    {
+      "decl": "sat3_sat_fraction_n60_a426",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 436,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "random 3-SAT model W, n = 60, \u03b1 = 4.26: satisfiable fraction",
+      "value": "47/100",
+      "uncertainty": "71/1000"
+    },
+    {
+      "decl": "sat3_sat_fraction_n60_a55",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 451,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "random 3-SAT model W, n = 60, \u03b1 = 5.5: satisfiable fraction (rule-of-three interval)",
+      "value": "3/400",
+      "uncertainty": "3/400"
+    },
+    {
+      "decl": "sat3_median_decisions_n60_a30",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 464,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "random 3-SAT model W, n = 60, \u03b1 = 3.0: median DPLL decisions",
+      "value": "11",
+      "uncertainty": "1"
+    },
+    {
+      "decl": "sat3_median_decisions_n60_a426",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 475,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "random 3-SAT model W, n = 60, \u03b1 = 4.26: median DPLL decisions",
+      "value": "55",
+      "uncertainty": "10"
+    },
+    {
+      "decl": "sat3_median_decisions_n60_a55",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 486,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "random 3-SAT model W, n = 60, \u03b1 = 5.5: median DPLL decisions",
+      "value": "39",
+      "uncertainty": "4"
+    },
+    {
+      "decl": "sat3_median_decisions_n60_a60",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 497,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "random 3-SAT model W, n = 60, \u03b1 = 6.0: median DPLL decisions",
+      "value": "30",
+      "uncertainty": "3"
+    },
+    {
+      "decl": "sat3_median_decisions_n60_a70",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 508,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "random 3-SAT model W, n = 60, \u03b1 = 7.0: median DPLL decisions",
+      "value": "20",
+      "uncertainty": "1"
+    },
+    {
+      "decl": "sat3_median_visits_n60_a30",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 521,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "random 3-SAT model W, n = 60, \u03b1 = 3.0: median literal evaluations during search",
+      "value": "53673/2",
+      "uncertainty": "860"
+    },
+    {
+      "decl": "sat3_median_visits_n60_a426",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 534,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "random 3-SAT model W, n = 60, \u03b1 = 4.26: median literal evaluations during search",
+      "value": "206344",
+      "uncertainty": "41000"
+    },
+    {
+      "decl": "sat3_median_visits_n60_a60",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 545,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "random 3-SAT model W, n = 60, \u03b1 = 6.0: median literal evaluations during search",
+      "value": "279579/2",
+      "uncertainty": "12000"
+    },
+    {
+      "decl": "sat3_median_propagations_n60_a426",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 557,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "random 3-SAT model W, n = 60, \u03b1 = 4.26: median unit propagations during search",
+      "value": "974",
+      "uncertainty": "200"
+    },
+    {
+      "decl": "sat3_alpha_half_n20",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 571,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "random 3-SAT model W, n = 20: clause density at which the satisfiable fraction crosses 1/2",
+      "value": "252/55",
+      "uncertainty": "41/500"
+    },
+    {
+      "decl": "sat3_alpha_half_n60",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 584,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "random 3-SAT model W, n = 60: clause density at which the satisfiable fraction crosses 1/2",
+      "value": "339/80",
+      "uncertainty": "19/500"
+    },
+    {
+      "decl": "sat3_alpha_half_n100",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 596,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "random 3-SAT model W, n = 100: clause density at which the satisfiable fraction crosses 1/2",
+      "value": "1701/400",
+      "uncertainty": "53/1000"
+    },
+    {
+      "decl": "sat3_scaling_slope_w",
+      "file": "PhysProof/Validation/SATHardnessTest.lean",
+      "line": 610,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "random 3-SAT model W, \u03b1 = 4.26, n = 20\u2026100: slope of log\u2082(median decisions) per variable",
+      "value": "389/5000",
+      "uncertainty": "17/5000"
     },
     {
       "decl": "energy_to_surpass_biosphere_measurement",
@@ -814,14 +1013,14 @@
     }
   ],
   "stats": {
-    "literal_field_sites": 305,
-    "literals_seen": 304,
-    "literal_sites_upper_bound": 305,
-    "records_parsed": 297,
+    "literal_field_sites": 364,
+    "literals_seen": 363,
+    "literal_sites_upper_bound": 364,
+    "records_parsed": 356,
     "records_skipped": 7,
-    "physics_records": 284,
+    "physics_records": 343,
     "toy_records_excluded": 13,
-    "parse_success_rate": 97.4,
+    "parse_success_rate": 97.8,
     "head_vs_field_site_gap": 1,
     "skip_reasons": {
       "derived combinator (uncertainty-propagation def)": 6,
@@ -830,35 +1029,36 @@
     "unparsed_value_forms": [],
     "unparsed_uncertainty_forms": [],
     "suppressed_records": 15,
-    "zero_uncertainty_records": 55,
+    "zero_uncertainty_records": 99,
     "zero_uncertainty_buckets": {
-      "exact-count": 13,
+      "exact-count": 42,
       "unclassified": 8,
       "si-exact-2019": 3,
-      "theoretical-value": 22,
-      "project-self-record": 5,
-      "proposal-design": 4
+      "theoretical-value": 27,
+      "project-self-record": 14,
+      "proposal-design": 5
     },
     "value_quote_forms": {
-      "decimal": 188,
-      "integer": 78,
-      "exact-rational": 11,
+      "decimal": 189,
+      "integer": 129,
+      "exact-rational": 18,
       "compound": 9,
       "scientific": 11
     },
     "sigfig_status": {
-      "coherent": 216,
+      "coherent": 223,
       "skipped: single-significant-digit integer reference value carries no decimal-place claim": 8,
-      "n/a (uncertainty is exactly 0)": 55,
+      "n/a (uncertainty is exactly 0)": 99,
       "skipped: value written as `compound` \u2014 no decimal resolution is defined for it": 9,
-      "over-quoted": 2,
+      "over-quoted": 3,
       "under-quoted": 1,
-      "skipped: value written as `exact-rational` \u2014 no decimal resolution is defined for it": 6
+      "skipped: value written as `exact-rational` \u2014 no decimal resolution is defined for it": 13
     },
-    "findings_total": 51,
+    "findings_total": 69,
     "findings_by_check": {
-      "uncertainty-exceeds-value": 5,
-      "empty-doi-on-cited-record": 15,
+      "uncertainty-exceeds-value": 6,
+      "sigfig-over-quoted": 1,
+      "empty-doi-on-cited-record": 31,
       "year-source-mismatch": 7,
       "stale-codata-edition": 6,
       "cross-source-tension": 4,
@@ -866,8 +1066,8 @@
       "stale-pdg-edition": 11
     },
     "findings_by_severity": {
-      "high": 5,
-      "low": 22,
+      "high": 7,
+      "low": 38,
       "informational": 24
     },
     "duplicate_cluster_count": 0

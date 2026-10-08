@@ -294,12 +294,12 @@ result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-06T18:19:26-06:00 -->
+<!-- Last updated: 2026-10-07T18:09:57-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build completed successfully.
+Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
 
 ### Sorry Stats
 - Open: 7 (+1 orphaned DB record(s) with no live declaration)
@@ -327,15 +327,9 @@ Build completed successfully.
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       919 sessions
+       921 sessions
 
 ### Next Priority
-Owner decisions opened this session, all with records in `JOURNAL/continuity/`:
-- `s919-free-scalar-gap-normalisation`: add a sharp `hasMassGap (2πm)`, add a
-  sharpness clause, rescale the shell, or leave it as is.
-- `s919-published-paper-revisions`: the Riemann paper (Berry–Keating was RH), the
-  Yang-Mills axiom tables, the signed-Riesz short, the objectivity-geometry routing
-  sentence, the GUP capstone conjunct.
-- `s919-lean-axiom-cache-defect`: an uncached, SCC-correct walk inside the gates; a
-  census gate; or an upstream report.
-- …(truncated — see latest journal)
+Read `docs/SESSION-CONTINUITY.md`. Add the authored capsule with `python3 scripts/session-record.py add --file INPUT.json`, then run `python3 scripts/session-record.py check --session 921`. Record future work as explicit decisions; this draft creates none.
+
+Auto-generated: yes

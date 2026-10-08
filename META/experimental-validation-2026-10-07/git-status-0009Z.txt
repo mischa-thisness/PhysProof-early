@@ -1,0 +1,188 @@
+ M .audit-db
+ M .auto-emit-state.json
+ M .axiom-closure-census.json
+ M .axiom-dependency-matrix.json
+ M .axiom-discharge-report.json
+ M .axiom-stratification.json
+ M .blocker-reverify-report.json
+ M .calibration-delta.json
+ M .conclusion-defeq-report.json
+ M .conditional-form-report.json
+ M .conjunct-independence-report.json
+ M .construction-tautology-report.json
+ M .contagion-db
+ M .contagion-heatmap.json
+ M .daemon-registry.json
+ M .dimensional-consistency-report.json
+ M .directive-audit.json
+ M .effort-summary.json
+ M .emission-analytics.json
+ M .emission-compliance.json
+ M .emit-stats-done
+ M .empirical-slack-report.json
+ M .exfalso-vacuous-report.json
+ M .governance-state.json
+ M .heartbeat-signals.json
+ M .honesty-self-test.json
+ M .kernel-trust-report.json
+ M .last-build-emit
+ M .mathlib-gaps.json
+ M .measurement-hygiene-report.json
+ M .module-import-graph.json
+ M .narratives-db
+ M .orphan-premise-report.json
+ M .phantom-enforcement-report.json
+ M .priority-ranking.json
+ M .progress-observatory.json
+ M .proof-kind-history.jsonl
+ M .proof-kind-summary.json
+ M .proof-kind-summary.prev.json
+ M .proof-metrics-db
+ M .references-db
+ M .retrospective.json
+ M .rigor-suite.json
+ M .roads.json
+ M .session-continuity.json
+ M .session-loop-stops.log
+ M .session-number
+ M .signature-drift.json
+ M .signature-registry
+ M .sketch-db.json
+ M .sorry-db
+ M .sorry-db.prev-briefing
+ M .strategy-index.json
+ M .sysmetrics.lock
+ M .temporal-state.json
+ M .triage-report.json
+ M .trust-factors.json
+ M .trust-factors.prev.json
+ M .trust-weighted.json
+ M .unfalsifiable-prediction-report.json
+ M .unused-hypothesis-report.json
+ M JOURNAL/activity.log
+ M Papers/p-vs-np/README.md
+ M Papers/p-vs-np/index.html
+ M Papers/proof-indigestion/README.md
+ M Papers/proof-indigestion/index.html
+ M Papers/proof-indigestion/main.tex
+ M PhysProof.lean
+ M PhysProof/Algebra/LieGroup/MatrixLieGroup.lean
+ M PhysProof/Combinatorics/MoserSpindle.lean
+ M PhysProof/Foundations/CellularAutomata.lean
+ M PhysProof/Foundations/Complexity/RandomSAT.lean
+ M PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean
+ M PhysProof/Foundations/Metatheory/PvsNPCompiled.lean
+ M PhysProof/Foundations/Pregeometry/TensorNetwork.lean
+ M PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean
+ M PhysProof/Targets/DigitalPhysicsBootstrap.lean
+ M PhysProof/Targets/SpectralGapUndecidability.lean
+ M PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean
+ M dashboard/src/data/openai-math.json
+ M data/experiment-benchmark.json
+ M docs/DASHBOARD-GLOSSARY.md
+ M docs/PITCHES.md
+ M docs/STRATEGY.md
+ M heartbeats.md
+?? .brute-hl.log
+?? .emit-queue-archive
+?? .resume-900.log
+?? .resume-901.log
+?? .resume-901b.log
+?? .session-921-start.log
+?? JOURNAL/continuity/83edadb7-457f-4c65-b75c-95f820957c9f.json
+?? JOURNAL/events/919/688c0600-051f-4640-af05-1e6a0f22a003.json
+?? JOURNAL/events/919/841b2797-f49f-47fb-bd4c-382c8ed85f93.json
+?? JOURNAL/events/919/a1c10fbd-3d21-4da9-ad0e-2881585dae16.json
+?? JOURNAL/events/919/d46df71d-05e4-4b0b-a2cf-258e1e361c16.json
+?? JOURNAL/events/919/e8958eae-c575-4601-9446-fe006a2c2e17.json
+?? JOURNAL/events/920/04960682-8d87-41b6-8166-c77465ca98e8.json
+?? JOURNAL/events/920/04b2a709-2e7e-4710-b364-3bedc8c7f067.json
+?? JOURNAL/events/920/06ce401c-0e42-4f59-9bdc-a52eeab51a33.json
+?? JOURNAL/events/920/07809474-1ddd-413e-b096-34da3a14862e.json
+?? JOURNAL/events/920/0f5c3207-3cd4-4f4b-a343-224f4d9570a7.json
+?? JOURNAL/events/920/1041f03f-dc5d-49df-b323-9f4a9eb30278.json
+?? JOURNAL/events/920/11bf720b-1ad4-4830-9be4-ba835b709183.json
+?? JOURNAL/events/920/15df0010-b8df-4369-b6ea-45467a4126b3.json
+?? JOURNAL/events/920/1c5e9a53-8036-4780-9820-01cb8c240d63.json
+?? JOURNAL/events/920/21aedafc-74e4-423e-bee9-4f3de731abd3.json
+?? JOURNAL/events/920/22cfd20c-2980-4302-9efe-4a39990ba198.json
+?? JOURNAL/events/920/23e36780-3588-448a-9656-c3d9c965cede.json
+?? JOURNAL/events/920/2ef86eca-ba2e-4cef-9b7c-820aa7248b57.json
+?? JOURNAL/events/920/2fb0df81-a923-4ebd-89f2-8962c6f989e4.json
+?? JOURNAL/events/920/2fff2ba9-1744-4e1e-a394-f80cdb2b7ab0.json
+?? JOURNAL/events/920/31f9269d-5883-4688-9987-85f379ea76b7.json
+?? JOURNAL/events/920/32673610-86f6-41d5-b492-eefb44a33408.json
+?? JOURNAL/events/920/346e6256-0e85-4924-9f01-13fc8e5a1ebe.json
+?? JOURNAL/events/920/3dd81228-58e9-4a5f-a7c5-9d801a939f52.json
+?? JOURNAL/events/920/3e9ef47e-468f-4811-b983-5728f800ed3e.json
+?? JOURNAL/events/920/57f6bbe9-3740-4593-9f4e-57ac6a09e4f6.json
+?? JOURNAL/events/920/5bea54db-8902-4172-800f-a18757805c08.json
+?? JOURNAL/events/920/60c7856f-0946-4663-aec8-1bbf77c8b025.json
+?? JOURNAL/events/920/6a3d91ce-bc66-43f1-82ad-6bf39baab66d.json
+?? JOURNAL/events/920/6a85ed29-9533-42f2-bc0d-988e38b6e505.json
+?? JOURNAL/events/920/7de8df51-9bb6-4098-b031-445ca5849e77.json
+?? JOURNAL/events/920/9a3e41d6-365b-4f3d-adad-3f1108711933.json
+?? JOURNAL/events/920/9b93f43f-2261-4c07-b697-a673e64f6fb8.json
+?? JOURNAL/events/920/9de4eac3-1b8f-4ee2-8596-f1a3fb7c4315.json
+?? JOURNAL/events/920/9dfc9649-222b-4eb6-abcf-311a0858d76b.json
+?? JOURNAL/events/920/ad726ad0-d959-4c54-86f2-ee8fa386e741.json
+?? JOURNAL/events/920/b1be6b85-dfe9-43a5-9aac-42aa2ff661f0.json
+?? JOURNAL/events/920/b1e9a396-4428-4868-beeb-e84c3b2e37d0.json
+?? JOURNAL/events/920/b556b8b0-4b45-467e-b95b-a9d1e123714a.json
+?? JOURNAL/events/920/b5e05fc5-4599-498e-9861-58a54ee274db.json
+?? JOURNAL/events/920/b669ada4-ef20-44aa-8222-d27f7541e0eb.json
+?? JOURNAL/events/920/ba416de4-2bc9-4c18-8efa-d0aba217e30c.json
+?? JOURNAL/events/920/bebd8baa-2d13-4c9b-b35a-e4efdb019db9.json
+?? JOURNAL/events/920/c5c7336a-3935-4602-92cd-bea7fab6798f.json
+?? JOURNAL/events/920/c6d8a0b6-0f35-4cdf-9050-e29ec9bc9aa1.json
+?? JOURNAL/events/920/c814eb01-8852-4a44-86b5-2727a178aa3e.json
+?? JOURNAL/events/920/c9700a05-21f6-4b25-a00c-aff34a676f17.json
+?? JOURNAL/events/920/c9c382ea-9b8f-4464-8a06-a3c8d03a87fc.json
+?? JOURNAL/events/920/ce76968d-5af2-4ee2-a45a-dc3f69c60acd.json
+?? JOURNAL/events/920/d253704a-f01a-4aaf-9741-0d94c0b4c537.json
+?? JOURNAL/events/920/d298758e-db81-4745-9a9b-b7ec5f677d49.json
+?? JOURNAL/events/920/d945f3e8-92cd-4611-a6fa-f9a5b5bea9bf.json
+?? JOURNAL/events/920/e4d18170-e753-4e94-91da-31843ea682c0.json
+?? JOURNAL/events/920/e62ff344-a23f-4460-9c50-8639f8c4fafd.json
+?? JOURNAL/events/920/f292ccfc-ea6e-4516-b2fd-b52dc92b52c4.json
+?? JOURNAL/events/920/f4b377ff-bf6a-4349-ba66-3570a7f9f19f.json
+?? JOURNAL/events/920/f7f8fa1d-35f8-401f-b80a-eb775da6a9c0.json
+?? JOURNAL/events/920/fd491918-0eaa-45ec-84a0-72ab0b2053dc.json
+?? JOURNAL/events/920/fe41a4c1-42a6-4cf0-9bf4-c33b9c646219.json
+?? JOURNAL/events/921/
+?? JOURNAL/session-921.md
+?? META/experimental-validation-2026-10-07/
+?? META/openai-math-review-2026-10-06/comparator/
+?? META/openai-math-review-2026-10-06/publication/heartbeat-692-readback.json
+?? META/openai-math-review-2026-10-06/publication/wave2-browser.log
+?? META/openai-math-review-2026-10-06/publication/wave2-catalogue-readback.json
+?? META/openai-math-review-2026-10-06/publication/wave2-header-inconclusive.log
+?? META/openai-math-review-2026-10-06/receipts/activation-build.log
+?? META/openai-math-review-2026-10-06/receipts/capstones-replay.log
+?? META/openai-math-review-2026-10-06/receipts/plane-bounds-build.log
+?? META/openai-math-review-2026-10-06/receipts/sphere-build.log
+?? META/openai-math-review-2026-10-06/receipts/wave3-worktree-build.txt
+?? META/s920-cache-defect-reach/control/olean/
+?? META/s920-cache-defect-reach/verify/control/olean/
+?? META/s920-structure-census/AutonomousLagrangian/
+?? META/s920-structure-census/CausalSet/
+?? META/s920-structure-census/CompactSimpleLieGroup/
+?? META/s920-structure-census/EntropyVector/
+?? META/s920-structure-census/LieGroupRep/
+?? META/s920-structure-census/LocMorphism/
+?? META/s920-structure-census/LocallyTrivialPrincipalBundle/
+?? META/s920-structure-census/LorentzianManifold/
+?? META/s920-structure-census/Observable/
+?? META/s920-structure-census/PolymerModel/
+?? META/s920-structure-census/QDarwinismSetup/
+?? META/s920-structure-census/SymBilinForm/
+?? META/sourcehut-branch-cleanup-2026-10-06.json
+?? PhysProof/Combinatorics/PlaneColoring/
+?? PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean
+?? PhysProof/Topology/
+?? PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean
+?? PhysProof/Validation/Omnibus.lean
+?? data/validation-omnibus.json
+?? docs/M2-PERCOLATION-COMPARISON.md
+?? scripts/generate-validation-omnibus.py
+?? scripts/replay-frozen-capstones.py

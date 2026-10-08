@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "s919-lean-axiom-cache-defect",
+  "message": "Measured (local check, independent verify pending): an uncached, SCC-correct closure walk over all 780,782 constants of the build finds NO project axiom and no sorryAx hidden from any cached closure — 0 of 6,711 guard lines flip, 0 of 20 retired theorems. The defect is live only for kernel-3 axioms (1,322 constants, 15 in PhysProof). Latent exposure is exactly three structures whose project axioms enter only via a constructor (OrthogonalizingEvolution, LCQFT.LocCovQFT/LocCovQFTTheory); a scratch control shows assert_pure_kernel passing when it should fail in that shape. Hash order re-rolls on ",
+  "timestamp": "2026-10-07T01:41:45.390003+00:00",
+  "git_hash": "50f5f1589",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The till balances today, and we found the three drawers where a misplaced coin could go uncounted — which is a reason to count those drawers every night, not a reason to stop counting",
+  "analogy_conf": 76,
+  "event_id": "9dfc9649-222b-4eb6-abcf-311a0858d76b",
+  "session_id": "920",
+  "investigation_id": "s920-cache-defect-reach",
+  "agent": "Claude Opus 5.5",
+  "attribution": "explicit"
+}

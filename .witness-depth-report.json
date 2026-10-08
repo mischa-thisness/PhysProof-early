@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-07T00:19:21.225937+00:00",
+  "generated": "2026-10-08T00:09:50.190427+00:00",
   "stats": {
     "companions_total": 74,
     "by_classification": {
@@ -1161,7 +1161,9 @@
         "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
         "line": 587,
         "status": "open",
-        "tags": [],
+        "tags": [
+          "likely-bug"
+        ],
         "hypotheses": [
           "A",
           "M_Mink",
@@ -1233,9 +1235,11 @@
       "unconditional": {
         "name": "horizontalLift_exists_unconditional",
         "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-        "line": 1586,
+        "line": 1599,
         "status": "open",
-        "tags": [],
+        "tags": [
+          "likely-bug"
+        ],
         "hypotheses": [
           "hp",
           "hp\u2080",
@@ -1531,7 +1535,8 @@
         "status": "open",
         "tags": [
           "honest-unconditional",
-          "statement-bug"
+          "statement-bug",
+          "likely-bug"
         ],
         "hypotheses": [
           "a",
@@ -3341,7 +3346,7 @@
     {
       "conditional_name": "polynomial_haystack_is_finite",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 426,
+      "line": 462,
       "classification": "TAUTOLOGICAL",
       "expected_companion": "polynomial_haystack_is_finite_unconditional"
     },

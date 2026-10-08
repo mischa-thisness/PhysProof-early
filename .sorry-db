@@ -1,11 +1,11 @@
 {
-  "generated": "2026-10-06T18:31:27.174257",
+  "generated": "2026-10-07T18:07:56.236002",
   "stats": {
     "total": 8,
     "open": 7,
     "orphaned": 1,
     "total_sorry_tokens": 8,
-    "done": 664,
+    "done": 650,
     "done_historical": 821,
     "provenance_census": {
       "present": 667,
@@ -93,7 +93,9 @@
         "open_tokens": 2,
         "done_tokens": 4
       }
-    }
+    },
+    "done_scanner_raw": 664,
+    "done_source": "classify-proof-kind.py (s837, prop-2026-08-12-011)"
   },
   "sorrys": [
     {
@@ -1669,7 +1671,7 @@
     },
     {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1248,
+      "line": 1239,
       "name": "theorem simply_connected",
       "kind": "theorem",
       "decl_name": "simply_connected",
@@ -1739,7 +1741,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T00:00:00",
       "last_attempt_notes": "[session 57] [success] real proofs!",
-      "line": 1303,
+      "line": 1294,
       "missing_typeclasses": [],
       "name": "theorem pauli_comm_T1_T2",
       "reference": "Hall, Lie Groups, Lie Algebras, and Representations, Example 3.27",
@@ -1774,7 +1776,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T20:38:27.291830",
       "last_attempt_notes": "",
-      "line": 1309,
+      "line": 1300,
       "missing_typeclasses": [],
       "name": "theorem pauli_comm_T2_T3",
       "reference": "Hall, Lie Groups, Lie Algebras, and Representations, Example 3.27",
@@ -1809,7 +1811,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T21:04:56.904105",
       "last_attempt_notes": "",
-      "line": 1326,
+      "line": 1317,
       "missing_typeclasses": [],
       "name": "def killingForm",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -1862,7 +1864,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-27T00:00:00",
       "last_attempt_notes": "[session 113] [success] (from journal)",
-      "line": 1330,
+      "line": 1321,
       "missing_typeclasses": [],
       "name": "theorem killingForm_negative_definite",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -1897,7 +1899,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-15T11:23:31.872132",
       "last_attempt_notes": "",
-      "line": 1399,
+      "line": 1390,
       "missing_typeclasses": [],
       "name": "theorem det_surjective_onto_U1",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -1932,7 +1934,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-17T12:51:58.680093",
       "last_attempt_notes": "",
-      "line": 1436,
+      "line": 1427,
       "missing_typeclasses": [],
       "name": "def SU_into_SL",
       "reference": "[Hall, Lie Groups, Lie Algebras, and Representations; Knapp, Lie Groups Beyond an Introduction](https://link.springer.com/book/10.1007/978-3-319-13467-3)",
@@ -4730,7 +4732,7 @@
     },
     {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 1446,
+      "line": 1450,
       "name": "theorem logSobolev_implies_spectral_gap",
       "kind": "theorem",
       "decl_name": "logSobolev_implies_spectral_gap",
@@ -15090,7 +15092,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 709,
+      "line": 746,
       "name": "theorem p_ne_np_open",
       "kind": "theorem",
       "decl_name": "p_ne_np_open",
@@ -15133,7 +15135,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 738,
+      "line": 777,
       "name": "theorem three_sat_threshold_constant_open",
       "kind": "theorem",
       "decl_name": "three_sat_threshold_constant_open",
@@ -15176,7 +15178,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 777,
+      "line": 816,
       "name": "theorem physical_np_hardness_open",
       "kind": "theorem",
       "decl_name": "physical_np_hardness_open",
@@ -16078,8 +16080,7 @@
           "timestamp": "2026-10-06T19:12:07.842738"
         }
       ],
-      "proof_kind": "open",
-      "last_attempt_session": 920
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/TaoICM.lean",
@@ -17792,7 +17793,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
-      "line": 288,
+      "line": 291,
       "name": "theorem mera_entanglement_area_law",
       "kind": "theorem",
       "decl_name": "mera_entanglement_area_law",
@@ -17831,7 +17832,7 @@
     },
     {
       "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
-      "line": 334,
+      "line": 337,
       "name": "theorem bond_dimension_is_bekenstein",
       "kind": "theorem",
       "decl_name": "bond_dimension_is_bekenstein",
@@ -19930,7 +19931,7 @@
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1586,
+      "line": 1599,
       "name": "theorem horizontalLift_exists_unconditional",
       "kind": "theorem",
       "decl_name": "horizontalLift_exists_unconditional",
@@ -20388,12 +20389,11 @@
           "timestamp": "2026-10-06T19:11:50.470132"
         }
       ],
-      "proof_kind": "open",
-      "last_attempt_session": 920
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1608,
+      "line": 1621,
       "name": "theorem horizontalLift_unique",
       "kind": "theorem",
       "decl_name": "horizontalLift_unique",
@@ -20508,8 +20508,7 @@
           "timestamp": "2026-10-06T19:11:50.319804"
         }
       ],
-      "proof_kind": "open",
-      "last_attempt_session": 920
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -20545,7 +20544,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 68] [success] genuine definition",
-      "line": 1652,
+      "line": 1673,
       "missing_typeclasses": [],
       "name": "def parallelTransport",
       "reference": "[Kobayashi-Nomizu Vol. I, Theorem II.3.1](https://doi.org/10.1002/9781118165584)",
@@ -20593,7 +20592,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-18T00:00:00",
       "last_attempt_notes": "[session 68] [success] genuine definition",
-      "line": 1706,
+      "line": 1727,
       "missing_typeclasses": [],
       "name": "def holonomy",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -20640,7 +20639,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-14T00:00:00",
       "last_attempt_notes": "[session 16] [success] (from journal)",
-      "line": 1734,
+      "line": 1755,
       "missing_typeclasses": [],
       "name": "def holonomyGroup",
       "reference": "[Nakahara, Geometry, Topology and Physics; Kobayashi & Nomizu, Foundations of Differential Geometry](https://doi.org/10.1201/9781315275826)",
@@ -20688,7 +20687,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 73] [success] via constant horizontal path + lift uniqueness",
-      "line": 1771,
+      "line": 1798,
       "missing_typeclasses": [],
       "name": "theorem parallelTransport_const_loop",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -20735,7 +20734,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-19T00:00:00",
       "last_attempt_notes": "[session 70] [success] constant loop",
-      "line": 1818,
+      "line": 1845,
       "missing_typeclasses": [],
       "name": "theorem holonomyGroup_one_mem",
       "reference": "Kobayashi & Nomizu, Vol. I, Proposition II.3.2",
@@ -26449,8 +26448,7 @@
           "timestamp": "2026-10-06T19:12:07.657927"
         }
       ],
-      "proof_kind": "open",
-      "last_attempt_session": 920
+      "proof_kind": "open"
     },
     {
       "attempts": 0,
@@ -27626,7 +27624,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 2062,
+      "line": 2072,
       "name": "theorem Wightman_massGap_implies_OS_massGap",
       "kind": "theorem",
       "decl_name": "Wightman_massGap_implies_OS_massGap",
@@ -27851,12 +27849,11 @@
           "timestamp": "2026-10-06T19:12:07.469604"
         }
       ],
-      "proof_kind": "open",
-      "last_attempt_session": 920
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 2132,
+      "line": 2149,
       "name": "theorem Wightman_to_OS",
       "kind": "theorem",
       "decl_name": "Wightman_to_OS",
@@ -28376,7 +28373,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 87] [success] KP condition + exp(a(\u03b3))\u22651",
-      "line": 415,
+      "line": 407,
       "missing_typeclasses": [],
       "name": "theorem cluster_expansion_convergence",
       "reference": "Brydges, Les Houches (1984), Thm 2.1",
@@ -28425,7 +28422,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 87] [success] Bridge polymer union bound",
-      "line": 498,
+      "line": 490,
       "missing_typeclasses": [],
       "name": "theorem cluster_expansion_exponentialDecay",
       "reference": "Glimm, Jaffe & Spencer (1975), Thm 4.1",
@@ -28474,7 +28471,7 @@
       "known_elaborator_errors": "",
       "last_attempt": "2026-03-21T00:00:00",
       "last_attempt_notes": "[session 87] [success] \u03b2_c=1, \u0394=\u03b2/2",
-      "line": 605,
+      "line": 583,
       "missing_typeclasses": [],
       "name": "theorem weakCoupling_massGap",
       "reference": "Seiler (1982), Ch. 4; Osterwalder & Seiler (1978)",
@@ -29284,8 +29281,7 @@
           "timestamp": "2026-10-06T19:12:08.019532"
         }
       ],
-      "proof_kind": "open",
-      "last_attempt_session": 920
+      "proof_kind": "open"
     },
     {
       "attempt_history": [
@@ -29568,8 +29564,7 @@
           "timestamp": "2026-10-06T19:12:08.180829"
         }
       ],
-      "proof_kind": "open",
-      "last_attempt_session": 920
+      "proof_kind": "open"
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/SymmetryRecovery.lean",
@@ -43473,7 +43468,7 @@
       "witness_level": "intended",
       "domain": "combinatorics",
       "desc": "A fully in-house lower bound for constant C27a of the optimization-constants database Tao lists on ICM-2026 slide 52 as infrastructure for the age of proof abundance. Two halves, both kernel-checked. COMBINATORIAL \u2014 the Moser spindle, an eleven-edge graph on seven vertices, admits no proper 3-colouring (by decide over all 3^7 = 2187 colourings) and does admit a proper 4-colouring, so its chromatic number is exactly 4. GEOMETRIC \u2014 an explicit realization of those seven vertices as points of the Euclidean plane with algebraic coordinates over sqrt(3) and sqrt(11), in which every one of the eleven edges has length exactly 1, verified as a polynomial identity rather than numerically. Together: the chromatic number of the plane is at least 4 (Nelson 1950; Moser & Moser 1961).",
-      "relevance": "Tao's slide 52 lists a shared database of optimization constants among the \"new workflows and infrastructures\" the community needs once proofs become abundant. This is what a contribution to such a database looks like when the contribution is machine-checked rather than asserted: not the current record (that is 5, de Grey 2018, via a 1581-vertex graph well beyond this scale) but a small classical bound whose ENTIRE argument \u2014 combinatorics and geometry both \u2014 fits in one kernel-checkable file. The honest-count point is that a database entry has two independently falsifiable halves, and separating them is what makes the entry auditable.",
+      "relevance": "Tao's slide 52 lists a shared database of optimization constants among the \"new workflows and infrastructures\" the community needs once proofs become abundant. This is what a contribution to such a database looks like when the contribution is machine-checked rather than asserted: the local lower bound; the pinned OpenAI family 158 now reports a six-color lower bound, source-inspected but not rebuilt here but a small classical bound whose ENTIRE argument \u2014 combinatorics and geometry both \u2014 fits in one kernel-checkable file. The honest-count point is that a database entry has two independently falsifiable halves, and separating them is what makes the entry auditable.",
       "diffRationale": "Explicit edge list on Fin 7 + decidable properness predicate closed by decide (2187 and 16384 cases); seven explicit points of \u211d \u00d7 \u211d over sqrt(3), sqrt(11); eleven squared-distance identities discharged by expanding the surds (the sqrt(33) cross terms cancel exactly, which is why the construction closes at all). Zero sorrys, zero axioms.",
       "ref": "Nelson (1950, via Soifer, The Mathematical Coloring Book, 2009); Moser & Moser, Canad. Math. Bull. 4 (1961), 187-189; de Grey, \"The chromatic number of the plane is at least 5\", Geombinatorics 28 (2018), arXiv:1804.02385; Davis, Ivanisvili & Tao, optimization-constants database, constant C27a",
       "url": "https://github.com/teorth/optimizationproblems",
@@ -44225,7 +44220,7 @@
     },
     {
       "file": "PhysProof/Foundations/CellularAutomata.lean",
-      "body": "# Cellular Automata: Zuse's Computational Substrate\n\n> \"Rechnender Raum\" (Calculating Space)\n> \u2014 Konrad Zuse (1969)\n\nZuse proposed in 1969 that the universe is computed by a cellular automaton.\nThis file formalizes the basic theory: deterministic evolution, reversibility,\nand the key theorem that reversible CAs conserve information (no entropy\nincrease when the rule is injective).\n\n## Main definitions\n\n* `CellularAutomaton` \u2014 a CA with finite state set and local transition rule\n* `CellularAutomaton.evolve` \u2014 deterministic n-step evolution\n* `CellularAutomaton.IsReversible` \u2014 the global rule is injective (bijective on configs)\n* `CA_deterministic` \u2014 evolution is a function (deterministic by construction)\n* `reversible_CA_information_conservation` \u2014 injective rule \u2192 information is preserved\n\n## Connection to Digital Physics\n\nThe BF tape in `ItFromBit/Brainfuck.lean` IS a 1D cellular automaton with\na moving head. Formalizing CAs separately gives a cleaner foundation for\nZuse's thesis: the universe is a CA, and the BF interpreter is a specific\ninstance of CA-like computation on a tape.\n\n## Connection to Yang-Mills\n\nLattice gauge theory (`LatticeGaugeTheory.lean`) discretizes Yang-Mills on\na lattice \u2014 effectively a cellular automaton where the state at each link\nis a group element and the update rule is the Wilson action. The spectral\ngap of the lattice Hamiltonian is the mass gap in the continuum limit.",
+      "body": "# Cellular Automata: Zuse's Computational Substrate\n\n> \"Rechnender Raum\" (Calculating Space)\n> \u2014 Konrad Zuse (1969)\n\nZuse proposed in 1969 that the universe is computed by a cellular automaton.\nThis file formalizes the basic theory: deterministic evolution, reversibility,\nand the key theorem that reversible CAs conserve information (no entropy\nincrease when the rule is injective).\n\n## Main definitions\n\n* `CellularAutomaton` \u2014 a CA with finite state set and local transition rule\n* `CellularAutomaton.evolve` \u2014 deterministic n-step evolution\n* `CellularAutomaton.IsReversible` \u2014 the global rule is injective (surjectivity is not proved here)\n* `CA_deterministic` \u2014 evolution is a function (deterministic by construction)\n* `reversible_CA_information_conservation` \u2014 injective rule \u2192 information is preserved\n\n## Connection to Digital Physics\n\nThe BF tape in `ItFromBit/Brainfuck.lean` IS a 1D cellular automaton with\na moving head. Formalizing CAs separately gives a cleaner foundation for\nZuse's thesis: the universe is a CA, and the BF interpreter is a specific\ninstance of CA-like computation on a tape.\n\n## Connection to Yang-Mills\n\nLattice gauge theory (`LatticeGaugeTheory.lean`) discretizes Yang-Mills on\na lattice \u2014 effectively a cellular automaton where the state at each link\nis a group element and the update rule is the Wilson action. The spectral\ngap of the lattice Hamiltonian is the mass gap in the continuum limit.",
       "id": "cellular_automata",
       "label": "Cellular Automata",
       "phase": 9,
@@ -44840,7 +44835,7 @@
       "witness_level": "intended",
       "domain": "metamathematics",
       "desc": "The with-replacement random 3-SAT model \u2014 n variables, a clause is three independent uniform literals (Clause3 n = Literal n \u00d7 Literal n \u00d7 Literal n, so a clause may repeat a variable or contain a literal together with its negation), a formula is m independent clauses (Formula n m = Fin m \u2192 Clause3 n) \u2014 and the Franco\u2013Paull first-moment bound on its satisfiable fraction, proved as finite counting over Fintype universes. (i) card_Clause3: there are (2n)\u00b3 clauses; litFalse_card: exactly n of the 2n literals are false under any fixed assignment \u03c3; falsified_card: exactly n\u00b3 of the (2n)\u00b3 clauses are falsified by \u03c3 \u2014 a fraction of exactly 1/8 \u2014 and satisfied_card: the other 7n\u00b3 are satisfied. (ii) card_formula: |Formula n m| = ((2n)\u00b3)^m, and sat_by_card: exactly (7n\u00b3)^m formulas are satisfied by a fixed \u03c3. (iii) The union bound satisfiable_card_le: at most 2^n (7n\u00b3)^m formulas are satisfiable at all, hence satProb_le: satProb n m \u2264 2^n (7/8)^m for every n \u2265 1 and every m, where satProb n m is the exact satisfiable fraction as a rational. (iv) first_moment_tendsto_zero: for every real \u03b1 > log 2 / log(8/7) the bound 2^n (7/8)^(\u03b1n) \u2192 0 as n \u2192 \u221e, and first_moment_constant_bracket: that constant lies in (5.19, 5.20), from six Taylor terms of log(1 \u2212 1/8) (Real.abs_log_sub_add_sum_range_le) against Mathlib's nine-digit bounds on log 2. (v) Three numeric cells at n = 60 that the session-904 experiment (scripts/sat-hardness.py, model W) tests \u2014 first_moment_n60_alpha55: at \u03b1 = 5.5 the bound is below 0.085; first_moment_n60_alpha6: at \u03b1 = 6 below 0.002; first_moment_n60_alpha7: 200 instances at \u03b1 = 7 have expected satisfiable count below 10\u207b\u00b3. (vi) The literature constants for the DISTINCT-variable model as documented \u211a defs \u2014 kkl_lower 3.52, mmz_cavity 4.2667, dkmp_upper 4.4898 \u2014 and bracket_consistent ordering them below first_moment_alpha 5.191. The bound gives the UNSAT side only; nothing here proves that a threshold exists. Zero sorrys, zero axioms.",
-      "relevance": "Franco & Paull's 1983 first-moment argument is the oldest rigorous fact about random k-SAT and still the only elementary one \u2014 above clause density \u2248 5.19 almost every random 3-CNF is unsatisfiable. Mitchell, Selman & Levesque (AAAI 1992) and Kirkpatrick & Selman (Science 264, 1297) found the easy\u2013hard\u2013easy pattern with the hardest instances near density 4.26; Friedgut (J. AMS 12, 1017) proved the transition is sharp; M\u00e9zard, Parisi & Zecchina (Science 297, 812) predicted its location by the cavity method; Ding, Sly & Sun (Ann. Math. 196, 1) proved the satisfiability conjecture for all large k. For k = 3 the exact threshold is open. The paper reads P versus NP as the polynomial-budget form of session 902's verification asymmetry, and the random-SAT phase transition is where that budget is measured experimentally. These theorems are the kernel-checked edge of that experiment: the exact 1/8 and the 2^n (7/8)^m bound are what Validation/SATHardnessTest.lean's TestablePrediction and its Popper cell (200 instances at \u03b1 = 7, expected satisfiable count < 10\u207b\u00b3) rest on.",
+      "relevance": "Franco & Paull's 1983 first-moment argument is the oldest rigorous fact about random k-SAT and still the only elementary one \u2014 above clause density \u2248 5.19 almost every random 3-CNF is unsatisfiable. Mitchell, Selman & Levesque (AAAI 1992) and Kirkpatrick & Selman (Science 264, 1297) found the easy\u2013hard\u2013easy pattern with the hardest instances near density 4.26; Friedgut (J. AMS 12, 1017) proved the transition is sharp; M\u00e9zard, Parisi & Zecchina (Science 297, 812) predicted its location by the cavity method; Ding, Sly & Sun (Ann. Math. 196, 1) proved the satisfiability conjecture for all large k. For k = 3, distinct-variable threshold existence is now cited (Carenini 2026; OpenAI family 235); its exact numerical value and the local model-transfer proof are not supplied. The paper reads P versus NP as the polynomial-budget form of session 902's verification asymmetry, and the random-SAT phase transition is where that budget is measured experimentally. These theorems are the kernel-checked edge of that experiment: the exact 1/8 and the 2^n (7/8)^m bound are what Validation/SATHardnessTest.lean's TestablePrediction and its Popper cell (200 instances at \u03b1 = 7, expected satisfiable count < 10\u207b\u00b3) rest on.",
       "diffRationale": "Hard for the counting, not for the mathematics. The clause and formula counts are Finset combinatorics on a Pi type (Fintype.piFinset, Fintype.card_piFinset_const, Finset.card_biUnion_le, Finset.filter_product), and the exact 1/8 needs the false-literal count to be exactly n via an explicit embedding i \u21a6 (i, \u00ac\u03c3 i). The analytic part is rpow/exp bookkeeping (Real.rpow_def_of_pos, Real.tendsto_exp_atBot composed with Filter.Tendsto.atTop_mul_const_of_neg); the bracket is Real.abs_log_sub_add_sum_range_le at six terms plus Real.log_two_gt_d9 / Real.log_two_lt_d9 and linarith. The three numeric cells raise exponentiation.threshold to 1000 so norm_num may evaluate 7^420 \u2014 the option lifts a guard on numeral evaluation; nothing is assumed. Zero sorrys, zero axioms, every declaration assert_pure_kernel-guarded.",
       "ref": "Franco & Paull, Discrete Appl. Math. 5, 77 (1983); Chv\u00e1tal & Reed, FOCS 1992; Mitchell, Selman & Levesque, AAAI 1992; Kirkpatrick & Selman, Science 264, 1297 (1994); Friedgut, J. AMS 12, 1017 (1999); M\u00e9zard, Parisi & Zecchina, Science 297, 812 (2002); Mertens, M\u00e9zard & Zecchina, Random Struct. Alg. 28, 340 (2006); Kaporis, Kirousis & Lalas, Random Struct. Alg. 28, 444 (2006); D\u00edaz, Kirousis, Mitsche & P\u00e9rez-Gim\u00e9nez, Theor. Comput. Sci. 410, 2920 (2009); Ding, Sly & Sun, Ann. Math. 196, 1 (2022)",
       "url": "https://physproof.thisness.us/p-vs-np",
@@ -47635,7 +47630,7 @@
     },
     {
       "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
-      "body": "# Lean4Lean Adapter (Local Stub)\n\nThis file is the **adapter layer** that prepares PhysProof for the\nmechanical discharge of its `IsDefEq` axiom family once Lean4Lean\npublishes a v4.30-compatible branch. Session 252 (Agent 7) found the\ntwo APIs diverged in four structural ways:\n\n- PhysProof: `IsDefEq (env : VEnv) (n : Nat) (ctx : VCtx) (e e' \u03b1 : VExpr) : Prop`\n  \u2014 free-standing axiom.\n  Lean4Lean: `VEnv.IsDefEq (env : VEnv) (uvars : Nat) : List VExpr \u2192`\n  `VExpr \u2192 VExpr \u2192 VExpr \u2192 Prop` \u2014 inductive method.\n- PhysProof: `VCtx = List VLocalDecl` (lambda or let entries).\n  Lean4Lean: `\u0393 : List VExpr` (flat list of binder types).\n- PhysProof: no explicit side conditions.\n  Lean4Lean: requires `CtxClosed`, `OnCtx`, `VEnv.WF`.\n- PhysProof: `IsDefEq.weakN : ctx ++ ctx'` extension.\n  Lean4Lean: `Ctx.LiftN n k \u0393 \u0393'` lift relation.\n\nSession 253 (2026-04-21) re-verified that Lean4Lean master is still on\n`leanprover/lean4:v4.29.0` (commit `9e068dc21e6bebb8642e00c91305d03794355c46`,\n2026-04-13) with branches {bitvec_example, cpp2025, cpp2026, itp2024,\nlogrel, master, types2025, v4.27.0-rc1} and no tags. No v4.30 branch\nexists; the direct `[[require]]` still fails at\n`Batteries/Data/List/Basic.lean:114:4` with the `List.splitOnP` clash.\n\nThis file therefore builds the **adapter locally** so that when Lean4Lean\nlands, each `IsDefEq.*` axiom in `Soundness.lean` can be replaced with\na thin wrapper theorem delegating through `toVExprCtx`.\n\n## Contents\n\n1. `toVExpr : VLocalDecl \u2192 VExpr` \u2014 extract the type component of a\n   local decl (vlam stores type; vlet stores type+value, we take type).\n2. `toVExprCtx : VCtx \u2192 List VExpr` \u2014 pointwise map.\n3. `CtxClosed`, `OnCtx`, `WFCtx` \u2014 structural side conditions.\n4. Glue axioms linking PhysProof's `IsDefEq env n ctx e e' \u03b1` to the\n   to-be-imported `env.IsDefEq uvars (toVExprCtx ctx) e e' \u03b1`.\n5. **No proofs of the IsDefEq metatheorems themselves** \u2014 only the\n   adapter shape. Discharge is blocked on the upstream toolchain bump.\n\n## Discharge Path (future)\n\nWhen Lean4Lean v4.30 lands:\n\n1. Add `[[require]] name = \"Lean4Lean\"` pointing at the v4.30 branch.\n2. Replace each `axiom` in this file with a `theorem` delegating to\n   `Lean4Lean.VEnv.IsDefEq.*`.\n3. In `Soundness.lean`, replace each `axiom IsDefEq.*` with a\n   `theorem IsDefEq.*` whose body is one line: `adapter_name args`.\n4. Run `#print axioms` on each discharged theorem \u2014 the new axiom set\n   should reference only Lean4Lean + Lean kernel axioms.",
+      "body": "# Lean4Lean Adapter (Local Stub)\n\nThis file is the **adapter layer** that prepares PhysProof for the\neventual discharge of its `IsDefEq` axiom family after a reviewed compatibility\nport. Upstream has advanced beyond the PhysProof pin, so waiting for an upstream\nbump is no longer the task. Session 252 (Agent 7) found the\ntwo APIs diverged in four structural ways:\n\n- PhysProof: `IsDefEq (env : VEnv) (n : Nat) (ctx : VCtx) (e e' \u03b1 : VExpr) : Prop`\n  \u2014 free-standing axiom.\n  Lean4Lean: `VEnv.IsDefEq (env : VEnv) (uvars : Nat) : List VExpr \u2192`\n  `VExpr \u2192 VExpr \u2192 VExpr \u2192 Prop` \u2014 inductive method.\n- PhysProof: `VCtx = List VLocalDecl` (lambda or let entries).\n  Lean4Lean: `\u0393 : List VExpr` (flat list of binder types).\n- PhysProof: no explicit side conditions.\n  Lean4Lean: requires `CtxClosed`, `OnCtx`, `VEnv.WF`.\n- PhysProof: `IsDefEq.weakN : ctx ++ ctx'` extension.\n  Lean4Lean: `Ctx.LiftN n k \u0393 \u0393'` lift relation.\n\nHistorical observation, session 253 (2026-04-21): Lean4Lean master was on\n`leanprover/lean4:v4.29.0` (commit `9e068dc21e6bebb8642e00c91305d03794355c46`,\n2026-04-13) with branches {bitvec_example, cpp2025, cpp2026, itp2024,\nlogrel, master, types2025, v4.27.0-rc1} and no tags. No v4.30 branch\nexists; the direct `[[require]]` still fails at\n`Batteries/Data/List/Basic.lean:114:4` with the `List.splitOnP` clash.\n\nCurrent source check (2026-10-07): commit\n`8223d223ed98661882e95d9d6a7126df7097cd76` declares `leanprover/lean4:v4.33.0-rc2`\nin `lean-toolchain`. PhysProof remains on v4.30.0-rc1. This file is the\n**local adapter stub**; after compatibility and definition review, each `IsDefEq.*` axiom in `Soundness.lean` can be replaced with\na thin wrapper theorem delegating through `toVExprCtx`.\n\n## Contents\n\n1. `toVExpr : VLocalDecl \u2192 VExpr` \u2014 extract the type component of a\n   local decl (vlam stores type; vlet stores type+value, we take type).\n2. `toVExprCtx : VCtx \u2192 List VExpr` \u2014 pointwise map.\n3. `CtxClosed`, `OnCtx`, `WFCtx` \u2014 structural side conditions.\n4. Glue axioms linking PhysProof's `IsDefEq env n ctx e e' \u03b1` to the\n   to-be-imported `env.IsDefEq uvars (toVExprCtx ctx) e e' \u03b1`.\n5. **No proofs of the IsDefEq metatheorems themselves** \u2014 only the\n   adapter shape. Discharge requires a local compatibility port and checked glue.\n\n## Discharge Path (future)\n\nAfter reviewing a compatible Lean4Lean revision or port:\n\n1. Pin that exact revision, or port the required definitions at PhysProof\u2019s pin.\n2. Replace each `axiom` in this file with a `theorem` delegating to\n   `Lean4Lean.VEnv.IsDefEq.*`.\n3. In `Soundness.lean`, replace each `axiom IsDefEq.*` with a\n   `theorem IsDefEq.*` whose body is one line: `adapter_name args`.\n4. Run `#print axioms` on each discharged theorem \u2014 the new axiom set\n   should reference only Lean4Lean + Lean kernel axioms.",
       "id": "metatheory_lean4lean_adapter",
       "label": "Lean4Lean Adapter (Local Stub)",
       "phase": 9,
@@ -47647,7 +47642,7 @@
         "metatheory_vexpr"
       ],
       "desc": "Local adapter layer bridging PhysProof's VCtx = List VLocalDecl to \\",
-      "relevance": "Session 253 re-verified upstream Lean4Lean is still on v4.29.0 \\",
+      "relevance": "Rechecked 2026-10-07 at Lean4Lean commit 8223d223ed98661882e95d9d6a7126df7097cd76: upstream uses v4.33.0-rc2, ahead of PhysProof v4.30.0-rc1. The April 2026 toolchain observation below is historical. This adapter remains a local stub; no upstream soundness proof is imported.",
       "diffRationale": "Medium. The adapter itself is a structural mapping. \\",
       "ref": "Carneiro (2024), arXiv:2403.14064, Section 2.4",
       "url": "https://arxiv.org/abs/2403.14064",
@@ -53921,7 +53916,7 @@
     },
     {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "body": "# Cluster Expansion for Lattice Gauge Theory\n\nThe cluster expansion (also called Mayer expansion or polymer expansion) is the\nfundamental analytic tool in constructive quantum field theory. It provides a\nconvergent expansion of the logarithm of the partition function and of connected\ncorrelation functions in terms of \"polymers\" (connected subsets of the lattice).\n\n## Physics context\n\nThe partition function Z = \u222b exp(-S) d\u03bc factorizes into local contributions\nplus corrections. The cluster expansion writes log Z as a convergent sum over\nconnected \"clusters\" (polymers), where the contribution of each polymer decays\nexponentially with its size. When this expansion converges, it immediately implies:\n\n1. **Exponential clustering**: connected correlations decay as exp(-m|x-y|)\n2. **Mass gap**: the decay rate m > 0 is the mass gap \u0394\n3. **Thermodynamic limit**: free energy density exists and is analytic in \u03b2\n\nThe expansion converges at weak coupling (large \u03b2 for lattice gauge theory),\nwhich by asymptotic freedom corresponds to small lattice spacing a \u2192 0.\n\n## Strategy\n\nWe follow Brydges' presentation using polymer models:\n1. Define polymers as elements of an abstract type with a size function\n2. Define activities (weights) for each polymer from the interaction\n3. Prove convergence via Koteck\u00fd-Preiss criterion\n4. Extract exponential decay of truncated correlations\n\n## Main definitions\n\n* `Polymer` \u2014 abstract polymer with a size/weight (generalized from lattice subsets)\n* `PolymerModel` \u2014 collection of polymers with compatibility relation and activities\n* `KoteckyPreissCondition` \u2014 the sufficient condition for convergence\n* `cluster_expansion_convergence` \u2014 convergence under KP condition\n* `cluster_expansion_exponentialDecay` \u2014 exponential decay of connected correlations\n* `weakCoupling_massGap` \u2014 existence of mass gap at weak coupling\n\n## References\n\n* Glimm, Jaffe & Spencer, *Commun. Math. Phys.* 45 (1975)\n* Brydges, *A Short Course on Cluster Expansions*, Les Houches (1984)\n* Koteck\u00fd & Preiss, *Commun. Math. Phys.* 103 (1986) 491-505\n* Seiler, *Gauge Theories as a Problem of Constructive QFT* (1982)\n* Glimm & Jaffe, *Quantum Physics*, Ch. 18",
+      "body": "# Cluster Expansion for Lattice Gauge Theory\n\nThe cluster expansion (also called Mayer expansion or polymer expansion) is the\nfundamental analytic tool in constructive quantum field theory. It provides a\nconvergent expansion of the logarithm of the partition function and of connected\ncorrelation functions in terms of \"polymers\" (connected subsets of the lattice).\n\n## Physics context\n\nThe partition function Z = \u222b exp(-S) d\u03bc factorizes into local contributions\nplus corrections. The cluster expansion writes log Z as a convergent sum over\nconnected \"clusters\" (polymers), where the contribution of each polymer decays\nexponentially with its size. When this expansion converges, it immediately implies:\n\n1. **Exponential clustering**: connected correlations decay as exp(-m|x-y|)\n2. **Mass gap**: the decay rate m > 0 is the mass gap \u0394\n3. **Thermodynamic limit**: free energy density exists and is analytic in \u03b2\n\nThe intended Wilson lattice-gauge expansion converges at strong coupling (small \u03b2),\nwhich by asymptotic freedom corresponds to small lattice spacing a \u2192 0.\n\n## Strategy\n\nWe follow Brydges' presentation using polymer models:\n1. Define polymers as elements of an abstract type with a size function\n2. Define activities (weights) for each polymer from the interaction\n3. Prove convergence via Koteck\u00fd-Preiss criterion\n4. Extract exponential decay of truncated correlations\n\n## Main definitions\n\n* `Polymer` \u2014 abstract polymer with a size/weight (generalized from lattice subsets)\n* `PolymerModel` \u2014 collection of polymers with compatibility relation and activities\n* `KoteckyPreissCondition` \u2014 the sufficient condition for convergence\n* `cluster_expansion_convergence` \u2014 convergence under KP condition\n* `cluster_expansion_exponentialDecay` \u2014 exponential decay of connected correlations\n* `weakCoupling_massGap` \u2014 legacy name for an abstract pressure bound, not a spectral gap\n\n## References\n\n* Glimm, Jaffe & Spencer, *Commun. Math. Phys.* 45 (1975)\n* Brydges, *A Short Course on Cluster Expansions*, Les Houches (1984)\n* Koteck\u00fd & Preiss, *Commun. Math. Phys.* 103 (1986) 491-505\n* Seiler, *Gauge Theories as a Problem of Constructive QFT* (1982)\n* Glimm & Jaffe, *Quantum Physics*, Ch. 18",
       "id": "cluster_expansion",
       "label": "Cluster Expansion",
       "phase": 4,
@@ -53934,7 +53929,7 @@
         "wilson"
       ],
       "desc": "Cluster (Mayer) expansion for lattice gauge theory \u2014 exponential decay of connected correlations",
-      "relevance": "The cluster expansion is the primary tool for proving a mass gap in constructive QFT. It establishes exponential decay of connected correlation functions, which by the spectral gap \u2194 correlation decay equivalence (CorrelationDecay.lean) implies a positive mass gap. The expansion converges at weak coupling (large \u03b2), providing the first rigorous evidence that the lattice theory has a mass gap. Glimm-Jaffe-Spencer (1975) pioneered this approach for \u03c6\u2074 and P(\u03c6)\u2082 theories; the extension to lattice gauge theory uses polymer expansion techniques.",
+      "relevance": "The cluster expansion is the primary tool for proving a mass gap in constructive QFT. It establishes exponential decay of connected correlation functions, which by the spectral gap \u2194 correlation decay equivalence (CorrelationDecay.lean) implies a positive mass gap. The intended Wilson lattice-gauge expansion is a strong-coupling, small-\u03b2 construction. This file proves abstract polymer-activity estimates; it does not construct a Wilson correlation-decay or Hamiltonian gap theorem. Glimm-Jaffe-Spencer (1975) pioneered this approach for \u03c6\u2074 and P(\u03c6)\u2082 theories; the extension to lattice gauge theory uses polymer expansion techniques.",
       "diffRationale": "Requires polymer algebra, convergence estimates, and exponential clustering. ~500 lines. The combinatorics of connected components is the main challenge.",
       "ref": "Brydges (1984), Koteck\u00fd-Preiss (1986)",
       "url": "https://en.wikipedia.org/wiki/Cluster_expansion",
@@ -53956,17 +53951,12 @@
         },
         {
           "title": "Glimm, Jaffe & Spencer (1975)",
-          "url": "https://doi.org/10.1007/BF01609397",
-          "type": "paper"
-        },
-        {
-          "title": "Brydges, A Short Course on Cluster Expansions (1984)",
-          "url": "https://doi.org/10.1007/3-540-16777-3_74",
+          "url": "https://doi.org/10.1007/BF01608328",
           "type": "paper"
         },
         {
           "title": "Koteck\u00fd & Preiss (1986)",
-          "url": "https://doi.org/10.1007/BF01596529",
+          "url": "https://doi.org/10.1007/BF01211762",
           "type": "paper"
         },
         {
@@ -53976,7 +53966,7 @@
         },
         {
           "title": "Seiler, Gauge Theories as a Problem of Constructive QFT (1982)",
-          "url": "https://doi.org/10.1007/BFb0012234",
+          "url": "https://doi.org/10.1007/3-540-11559-5",
           "type": "paper"
         },
         {
@@ -58673,6 +58663,39 @@
       "desc": "Specification strength validation -- deliberately mutate experimental values and verify",
       "relevance": "Interval containment proves that correct values are accepted. Mutation testing proves",
       "ref": "DeMillo, Lipton, Sayward, \"Hints on Test Data Selection\" (1978)",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "links": [
+        {
+          "title": "Validation as Proof (methodology paper)",
+          "url": "/validation-as-proof",
+          "type": "paper"
+        }
+      ],
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Validation/Omnibus.lean",
+      "id": "validation_omnibus",
+      "label": "Validation Omnibus \u2014 every registered experiment in one theorem",
+      "phase": 10,
+      "difficulty": "easy",
+      "blocks": [],
+      "blockedBy": [
+        "testable_prediction",
+        "consistency",
+        "falsifiability"
+      ],
+      "witness_level": "stub",
+      "domain": "other",
+      "desc": "GENERATED by scripts/generate-validation-omnibus.py (session 921). One Lean conjunction, validation_omnibus_conj, whose type lists every closed TestablePrediction.isConsistent theorem in Validation/ \u2014 216 registered predictions over 215 of the 329 benchmark experiments \u2014 and whose proof is the tuple of those theorems. A second list, refutationRegistry, carries the 62 closed refutations (a cited datum proved to lie OUTSIDE a rival theory's band, the modus-tollens half). The counts are kernel-checked by rfl, so the module cannot claim more entries than it carries, and `--check` fails the generator when a consistency theorem exists in Validation/ that the registry omits.",
+      "relevance": "The owner's standing goal is a single theorem incorporating all experimental validation. This module is the honest form of that object at the DECLARED witness level (docs/WITNESS-DEPTH.md): it aggregates what the library has kernel-checked against published measurements, and it names the INTENDED witness \u2014 every quantitative law of known physics with a published measurement \u2014 as open. It proves nothing a constituent theorem did not; its content is (a) the single object and (b) the sync contract that keeps the object complete relative to the files.",
+      "diffRationale": "Pure aggregation: a structure bundling a phantom experiment type, its TestablePrediction instance and its consistency theorem; a generated list; an explicit And-chain; rfl length facts. Zero sorrys, zero axioms by construction (every entry is an existing kernel-checked theorem).",
+      "ref": "Popper, The Logic of Scientific Discovery (1959); PhysProof docs/VALIDATION-AS-PROOF.md, docs/WITNESS-DEPTH.md, docs/AXIOM-LEDGER.md \u00a74",
+      "url": "https://physproof.thisness.us/validation-as-proof",
       "integrity": "100",
       "findings": "0",
       "contagion": "0",

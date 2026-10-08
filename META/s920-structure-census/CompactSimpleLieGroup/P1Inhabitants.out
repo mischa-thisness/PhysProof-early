@@ -1,0 +1,19 @@
+'PhysProof.SU2_is_compact_simple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.psu_simple_axiom✝]
+'PhysProof.SU3_is_compact_simple' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.psu_simple_axiom✝]
+'PhysProof.S920CSLG.so3_cslg' depends on axioms: [propext, Classical.choice, Quot.sound, PhysProof.son_simple_axiom✝]
+META/s920-structure-census/CompactSimpleLieGroup/P1Inhabitants.lean:36:7: error: unsolved goals
+⊢ - -1 = 1
+META/s920-structure-census/CompactSimpleLieGroup/P1Inhabitants.lean:42:11: warning: declaration uses `sorry`
+'PhysProof.S920CSLG.su2_not_iso_so3' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]
+'PhysProof.S920CSLG.cslg_two_noniso_inhabitants' depends on axioms: [propext,
+ sorryAx,
+ Classical.choice,
+ Quot.sound,
+ PhysProof.psu_simple_axiom✝,
+ PhysProof.son_simple_axiom✝]

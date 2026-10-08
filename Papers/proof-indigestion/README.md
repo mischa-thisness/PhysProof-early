@@ -93,7 +93,7 @@ is stated: one external referee report refutes it.
 | `PhysProof/Foundations/ProofEconomy/ExpositionChannel.lean` | `readingCost` as cross-entropy; faithful-is-uniquely-optimal; `friction_value_eq_klDiv`; `flattening_carries_no_signal`; `misleading_worse_than_flat`; `slick_exposition_unbounded` |
 | `PhysProof/Foundations/Metatheory/TaoICM.lean` | The sixteen claims, five verdicts, sixteen exhibits, omnibus distribution; `CapabilitySpec` partial order + non-totality; the conditional/unconditional pair; **three permanent sorrys** |
 | `PhysProof/Validation/ProofEconomyTest.lean` | First Proof second-batch Measurements with sources; PhysProof's own stage profile; `physproof_definitive_rate_eq_zero`; the falsifier |
-| `PhysProof/Combinatorics/MoserSpindle.lean` | **(V1.1)** a machine-checked entry for constant C27a of the optimization-constants database Tao lists on slide 52: `moser_spindle_not_3_colorable` (decide, 2187 cases), `moser_edges_are_unit_distance` (eleven exact surd identities), `chromatic_number_of_plane_ge_four`, and `recorded_bounds_are_not_tight` — which states in the kernel that this is NOT the record (5, de Grey 2018) |
+| `PhysProof/Combinatorics/MoserSpindle.lean` | **(V1.1)** a machine-checked entry for constant C27a of the optimization-constants database Tao lists on slide 52: `moser_spindle_not_3_colorable` (decide, 2187 cases), `moser_edges_are_unit_distance` (eleven exact surd identities), `chromatic_number_of_plane_ge_four`, and `recorded_bounds_are_not_tight` — historical arithmetic 4 < 5 < 7, not itself a geometric bound; see the 2026-10-07 addendum |
 | `PhysProof/Validation/ExpositionChannelTest.lean` | **(V1.1)** the §7.1 measurement: six Measurements, `docstrings_beat_chance`, `docstrings_worse_than_flat`, `proxies_agree_on_both_signs`, `signal_fraction_bracket`, `exposition_measurement_falsifier` |
 
 All seven modules are sorry-free and axiom-free except for the three permanent
@@ -152,3 +152,11 @@ idealization; the pipeline theorems are elementary; no real exposition is
 measured; the register-sort is defined rather than discovered; the paper takes
 no position on AI capability; and PhysProof is offered as an *instance* of the
 phenomenon, not a counterexample to it.
+
+## Source reconciliation — 2026-10-07, Codex
+
+The seven-color upper bound is now ported with measurable boundary assignment.
+`PlaneColoring/Bounds.lean` connects it to the existing spindle under one
+Euclidean distance definition. Local kernel-checked scope: three colors fail,
+seven suffice. OpenAI family 158 reports the stronger six-color lower bound;
+that source was inspected but its proof was not locally rebuilt or replayed.

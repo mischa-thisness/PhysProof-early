@@ -505,13 +505,15 @@ cancel exactly --- that cancellation \emph{is} the construction. A regression
 theorem drops the eleventh edge and shows the rest \emph{is} 3-colourable, so
 the load-bearing edge is load-bearing in the kernel too.
 
-What it does not do, stated in Lean rather than prose: the database's lower
-bound is \textbf{5} (de Grey 2018, a 1581-vertex graph two orders of magnitude
-beyond this scale) and the upper bound 7 is not formalized here either.
-\code{recorded\_bounds\_are\_not\_tight} states the gap as a theorem, so a
-reader cannot mistake the entry for a closed bracket. That is the discipline a
-machine-checked entry buys: not that the number is right, but that \emph{which
-part of it has been checked} is itself checkable.
+Source reconciliation (7 October 2026, Codex): the seven-color upper bound is
+now ported in \code{Combinatorics/PlaneColoring/Seven.lean}, including measurable
+boundary assignment. \code{PlaneColoring/Bounds.lean} bridges its Euclidean
+coordinates to the spindle and proves that three colors fail and seven suffice
+for one coloring predicate. The pinned OpenAI family 158 reports the stronger
+six-color lower bound; that source was inspected but its proof was not locally
+rebuilt or independently replayed. The local checked bracket remains four to
+seven. \code{recorded\_bounds\_are\_not\_tight} retains the historical arithmetic
+$4<5<7$; those numerical inequalities alone do not prove a geometric bound.
 
 \section{What this paper does not claim}
 

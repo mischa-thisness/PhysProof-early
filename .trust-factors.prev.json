@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-07T00:16:21.001486+00:00",
+  "generated": "2026-10-07T23:43:45.240845+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -15695,46 +15695,13 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-10-06T21:50:17.287133+00:00",
-    "prev_mean": 54.99,
-    "mean_delta": 4.46,
-    "changed": 84,
-    "new_declarations": [
-      "fermionDualMapExt|PhysProof/Physics/QFT/FreeField/FockSpace.lean"
-    ],
+    "prev_generated": "2026-10-07T00:29:05.243143+00:00",
+    "prev_mean": 59.45,
+    "mean_delta": 0.0,
+    "changed": 0,
+    "new_declarations": [],
     "removed_declarations": [],
-    "top_movers": [
-      {
-        "name": "strongSubadditivity|PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
-        "prev": 36.0,
-        "now": 100.0,
-        "delta": 64.0
-      },
-      {
-        "name": "bosonSymInner|PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-        "prev": 40.0,
-        "now": 100.0,
-        "delta": 60.0
-      },
-      {
-        "name": "bosonSectorInner|PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-        "prev": 40.0,
-        "now": 100.0,
-        "delta": 60.0
-      },
-      {
-        "name": "bosonSym_re_inner_nonneg|PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-        "prev": 40.0,
-        "now": 100.0,
-        "delta": 60.0
-      },
-      {
-        "name": "BosonNParticleSpace.instNormedAddCommGroup|PhysProof/Physics/QFT/FreeField/FockSpace.lean",
-        "prev": 40.0,
-        "now": 100.0,
-        "delta": 60.0
-      }
-    ]
+    "top_movers": []
   },
   "methodology": "Per-declaration composite trust: score = min(100, base \u00d7 \u03a0(penalty factors) + bonus). Multiplicative so a single fraud signal cannot be averaged away. Base from proof_kind (axiom_discharged scaled by the discharged axiom's stratification-level weight); penalties from the honesty detector reports; closure factor REUSES .axiom-stratification.json per-node closures (node-granular \u2014 over-penalizes, never under-penalizes; closure_source records exact/approx/none). Bonuses are additive, bounded, and capped at 100. Stale-provenance entries are excluded. Every score decomposes into the recorded {base, factors, bonus}. See the module docstring's false-positive profile before trusting any single low score."
 }

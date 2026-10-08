@@ -1,0 +1,17 @@
+{
+  "type": "strategy",
+  "target": "s919-lean-axiom-cache-defect",
+  "message": "Measuring before deciding: the s919 census checked each inductive against its constructors with the same cached collectAxioms it was auditing, so a defect one level deeper is invisible to it. Building an uncached, cycle-correct closure walk (no exportedAxiomsExt) and diffing it against the cached closure for every assert_pure_kernel / assert_not_axiom target and every s913-s919 retirement — read-only evidence for the owner's choice. || Auditing a ledger by re-adding its subtotals proves nothing if the subtotals are where the error lives; you have to re-add from the receipts",
+  "timestamp": "2026-10-07T00:40:11.105171+00:00",
+  "git_hash": "50f5f1589",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Auditing a ledger by re-adding its subtotals proves nothing if the subtotals are where the error lives; you have to re-add from the receipts",
+  "analogy_conf": 82,
+  "event_id": "c9c382ea-9b8f-4464-8a06-a3c8d03a87fc",
+  "session_id": "920",
+  "investigation_id": "s920-cache-defect-reach",
+  "agent": "Claude Opus 5.5",
+  "attribution": "explicit"
+}

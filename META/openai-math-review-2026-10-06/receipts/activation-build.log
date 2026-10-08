@@ -1,0 +1,11 @@
+lake-build.sh: another build is running (lock held). Waiting up to 600s...
+lake-build.sh: lock acquired after 5s wait.
+lake-build.sh: previous build was for 'PhysProof.Topology.SphereCover', current target is 'PhysProof.Physics.QFT.Constructive.ActivatedPlaquette' — rebuilding.
+⚠ [3286/3286] Built PhysProof.Physics.QFT.Constructive.ActivatedPlaquette (2.0s)
+warning: PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean:42:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean:68:0: PhysProof.ActivatedPlaquette.weight_split (β s : ℝ) : Real.exp (-β * s) = Real.exp (-2 * β) * (1 + activity β s)
+info: PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean:69:0: PhysProof.ActivatedPlaquette.degree_weight_lt_one {β degree : ℝ} (hd : 0 < degree) (hβ : β < 1 / (2 * degree)) :
+  degree * (1 - Real.exp (-2 * β)) < 1
+Build completed successfully (3286 jobs).
