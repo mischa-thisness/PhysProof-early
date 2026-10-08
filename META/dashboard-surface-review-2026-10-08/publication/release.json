@@ -1,0 +1,37 @@
+{
+  "verified_at": "2026-10-08T22:33:51.839242+00:00",
+  "release_revision": "e5966bbb8c1db8145f4ce5b99536a0f909344254",
+  "status": "published and verified",
+  "surfaces": [
+    "Logo explanation",
+    "It from Bit explanation and build receipt",
+    "Live header telemetry and host details",
+    "Reach, Reading experience and Service health analytics",
+    "Shared searchable glossary"
+  ],
+  "validation": {
+    "full_build_jobs": 8927,
+    "linters": 6,
+    "detector_build_jobs": 868,
+    "browser_widths": [
+      1440,
+      1035,
+      768,
+      320
+    ],
+    "production_browser": "passed with real data, including command palette and iframe focus wrapping",
+    "api_routes": 11,
+    "full_freshness_rows": 28,
+    "full_freshness_exit": 0,
+    "glossary_entries": 539,
+    "glossary_ui_links": 50,
+    "journal_content_gate": "passed",
+    "session_scope": "dashboard-surface-audit capsule valid and conflict-free",
+    "global_session_check": "fails on two concurrent horizontal-lift-repair capsules; preserved without editing those records"
+  },
+  "limits": [
+    "Zone analytics unavailable with current token; no permissions changed",
+    "Five glossary definitions reviewed; other entries retain explicit legacy-review labels",
+    "SourceHut hosted CI unavailable; reported build verification is local"
+  ]
+}
