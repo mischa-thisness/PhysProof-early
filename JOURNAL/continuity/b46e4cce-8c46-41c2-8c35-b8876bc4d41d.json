@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "kind": "session",
+  "author": "Claude Fable",
+  "session_id": "921",
+  "investigation_id": "experimental-validation-2026-10-07",
+  "title": "One kernel-checked theorem over every registered experiment; the experiment-to-proof map; five new derived-bound validation files",
+  "outcome": "PhysProof/Validation/Omnibus.lean is generated from every closed consistency, refutation and band-claim theorem in Validation/ and builds pure kernel: validation_omnibus_conj lists 245 TestablePrediction.isConsistent statements in its type and is proved by their tuple, refutationRegistry carries 81 refutations and bandRegistry 59 band claims, covering 257 of 351 benchmark rows (73.2 %); make omnibus-check reads IN SYNC. It is an aggregation with a completeness contract, not a derivation, and its docstrings say so. Six research agents mapped every physics-bearing declaration to existing and proposed experiments (472 ledger findings, 35 priority-1 proposals with resolved citations, META/experimental-validation-2026-10-07/). Seven authoring agents landed, in isolated worktrees, five new Validation files (22 rows, every bound derived from an in-house theorem: the CHSH corpus window from chsh_inequality and the Pauli operator norm; the GW250114 initial horizon area 237371 < A < 237372 km² from the component masses; the neutron charge and matter neutrality against the derived point 0 and the CKM first-row sum against the derived point 1 with a kernel-checked 1σ miss; the hydrogen 1S–3S ladder ratio exactly 32/27, the 1S Lamb shift inside the Dirac sandwich, muonium and positronium against the derived Bohr prediction; three Landauer-ladder data against the derived kT ln 2 floor) and three citation-repair passes (no number changed). The root build with every import is green (8815 jobs, local check).",
+  "changes": [
+    "scripts/generate-validation-omnibus.py (new, with a planted-fixture --self-test and mutation control) generates Validation/Omnibus.lean and data/validation-omnibus.json; make omnibus / make omnibus-check; stats.omnibus ships inside data/experiment-benchmark.json and the empirical modal shows 'N/351 in one theorem'.",
+    "Five new Validation files and 22 benchmark rows (329 → 351; 78 → 83 files), 23 new registered predictions (222 → 245) and 19 new registered refutations (62 → 81), all pure kernel.",
+    "Citation metadata repaired in 18 existing Validation files where a research agent verified the replacement (a top-quark row whose arXiv id was a geometry paper, a Higgs DOI pointing at the ATLAS couplings paper, a BCS gap-ratio DOI resolving to a polynomial-zeros paper, every gw250114_* row's 404 DOI, three GRB 221009A rows citing the afterglow paper); fifteen value/band/tag defects annotated in source and recorded for the owner, no number moved.",
+    "Two owner decisions recorded: s921-axiom-matrix-phantom-edges (the published 37.6 % axiom-experiment coverage is dashboard-DAG topology, 0 of 133 at the kernel level) and s921-benchmark-value-defects; one tooling decision s921-omnibus-gate-wiring; one follow-up to s917-seat-session-numbering (a cooperating author's close-out in this checkout swept this session's in-progress files, stubbed its journal and reset the session number)."
+  ],
+  "uncertainty": "The omnibus proves nothing a constituent theorem did not; 'all of known physics' is the intended witness and is open. Kernel replay (envcheck) was not run by this session. The axiom-experiment coverage figure on the dashboard is unchanged pending the owner's decision. The close-out was performed by explicit staging rather than make end, because the checkout carries another author's uncommitted Lean files and the lifecycle commit would sweep them; the dashboard data sync runs after the regenerated stores, the one-sentence client change ships with the next code deploy.",
+  "next_decision": "The owner's answers to s921-axiom-matrix-phantom-edges and s921-benchmark-value-defects decide whether the coverage instrument is recomputed from the kernel census and which of the fifteen rows move; a clean make omnibus-check at the start of a later session on a tree where someone else added a Validation file decides s921-omnibus-gate-wiring.",
+  "evidence": [
+    {
+      "label": "Technical record",
+      "path": "JOURNAL/session-921.md"
+    },
+    {
+      "label": "The generated omnibus module",
+      "path": "PhysProof/Validation/Omnibus.lean"
+    },
+    {
+      "label": "Omnibus sidecar (counts, coverage, uncovered rows with reasons)",
+      "path": "data/validation-omnibus.json"
+    },
+    {
+      "label": "Research synthesis (totals, priority-1 queue, flagged rows)",
+      "path": "META/experimental-validation-2026-10-07/SYNTHESIS.md"
+    },
+    {
+      "label": "Session artwork",
+      "path": "JOURNAL/session-921.svg"
+    }
+  ],
+  "id": "b46e4cce-8c46-41c2-8c35-b8876bc4d41d",
+  "recorded_at": "2026-10-08T01:00:54.138182Z"
+}

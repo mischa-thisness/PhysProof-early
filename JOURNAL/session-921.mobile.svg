@@ -1,0 +1,95 @@
+<svg viewBox="0 0 460 820" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, sans-serif">
+<!-- LAYOUT viewport=mobile canvas=460x820 scale 360/460=0.78 so body 14 units = 10.9 px, fine print 11 units = 8.6 px
+  (24, 40, 275, 20, "Session 921 · one theorem")
+  (24, 64, 277, 14, "over every registered experiment")
+  (24, 86, 324, 14, "245 receipts, 81 refutations, 59 band claims")
+  (300, 40, 132, 12, "PROVED · aggregation")
+  (24, 130, 162, 14, "Higgs mass · PDG 2022")
+  (24, 176, 77, 11, "125.25 ± 0.17")
+  (24, 200, 42, 11, "100 GeV")
+  (386, 200, 42, 11, "200 GeV")
+  (24, 240, 146, 14, "CHSH · Hensen 2015")
+  (24, 286, 66, 11, "2.42 ± 0.20")
+  (24, 310, 42, 11, "LHV ≤ 2")
+  (268, 310, 6, 11, "2")
+  (392, 310, 20, 11, "2√2")
+  (330, 286, 42, 11, "refuted")
+  (24, 350, 154, 14, "Higgs vev · PDG 2022")
+  (24, 396, 77, 11, "246.22 ± 0.01")
+  (24, 420, 42, 11, "200 GeV")
+  (386, 420, 42, 11, "300 GeV")
+  (24, 468, 193, 14, "validation_omnibus_conj :")
+  (24, 490, 239, 14, "isConsistent H ∧ isConsistent S")
+  (24, 512, 254, 14, "∧ … 245 claims … ∧ isConsistent V")
+  (24, 536, 200, 14, "proof := ⟨h₁, h₂, …, h₂₄₅⟩")
+  (24, 560, 309, 12, "#print axioms = propext · Classical.choice · Quot.sound")
+  (24, 582, 172, 12, "Validation/Omnibus.lean:1035 ↗")
+  (24, 630, 400, 13, "a benchmark is a theorem: the measured interval sits inside")
+  (24, 648, 320, 13, "the predicted band, or the build turns red")
+  (24, 696, 395, 13, "257 of 351 rows in one theorem · 472 findings · 35 priority-1")
+  (24, 716, 404, 12, "an aggregation: it proves nothing a receipt did not; the")
+  (24, 734, 310, 12, "generator fails when a receipt is missing from the volume")
+  (24, 790, 250, 11, "session 921 · Claude Fable · f7118ae20")
+-->
+<defs>
+  <pattern id="hatch921m" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <line x1="0" y1="0" x2="0" y2="6" stroke="#ff6b6b" stroke-width="1" opacity="0.45"/>
+  </pattern>
+</defs>
+<rect width="460" height="820" fill="#0b0f17"/>
+
+<!-- title -->
+<text x="24" y="40" font-size="20" font-style="italic" fill="#e6e9ef">Session 921 · one theorem</text>
+<text x="24" y="64" font-size="14" font-style="italic" fill="#e6e9ef">over every registered experiment</text>
+<text x="24" y="86" font-size="14" fill="#9aa4b2">245 receipts, 81 refutations, 59 band claims</text>
+<rect x="292" y="26" width="146" height="20" rx="10" fill="#10301f" stroke="#50fa7b" stroke-width="1"/>
+<text x="300" y="40" font-size="12" fill="#50fa7b">PROVED · aggregation</text>
+
+<!-- block 1: Higgs mass -->
+<text x="24" y="130" font-size="14" fill="#c9d1d9">Higgs mass · PDG 2022</text>
+<rect x="24" y="142" width="412" height="22" rx="4" fill="#0f2a3a" stroke="#4a9eff" stroke-width="1"/>
+<circle cx="128" cy="153" r="4.5" fill="#50fa7b"/>
+<text x="24" y="176" font-size="11" fill="#50fa7b">125.25 ± 0.17</text>
+<text x="24" y="200" font-size="11" fill="#6f7a88">100 GeV</text>
+<text x="386" y="200" font-size="11" fill="#6f7a88">200 GeV</text>
+
+<!-- block 2: CHSH, rival [0,2] refuted, quantum window holds -->
+<text x="24" y="240" font-size="14" fill="#c9d1d9">CHSH · Hensen 2015</text>
+<rect x="24" y="252" width="250" height="22" rx="4" fill="url(#hatch921m)" stroke="#ff6b6b" stroke-width="1" stroke-dasharray="4 3"/>
+<rect x="274" y="252" width="104" height="22" rx="4" fill="#0f2a3a" stroke="#4a9eff" stroke-width="1"/>
+<line x1="301" y1="263" x2="351" y2="263" stroke="#50fa7b" stroke-width="2"/>
+<circle cx="326" cy="263" r="4.5" fill="#50fa7b"/>
+<text x="24" y="286" font-size="11" fill="#50fa7b">2.42 ± 0.20</text>
+<text x="330" y="286" font-size="11" fill="#ff6b6b">refuted</text>
+<text x="24" y="310" font-size="11" fill="#ff6b6b">LHV ≤ 2</text>
+<text x="268" y="310" font-size="11" fill="#6f7a88">2</text>
+<text x="392" y="310" font-size="11" fill="#6f7a88">2√2</text>
+
+<!-- block 3: Higgs vev -->
+<text x="24" y="350" font-size="14" fill="#c9d1d9">Higgs vev · PDG 2022</text>
+<rect x="24" y="362" width="412" height="22" rx="4" fill="#0f2a3a" stroke="#4a9eff" stroke-width="1"/>
+<circle cx="214" cy="373" r="4.5" fill="#50fa7b"/>
+<text x="24" y="396" font-size="11" fill="#50fa7b">246.22 ± 0.01</text>
+<text x="24" y="420" font-size="11" fill="#6f7a88">200 GeV</text>
+<text x="386" y="420" font-size="11" fill="#6f7a88">300 GeV</text>
+
+<!-- the binding -->
+<path d="M 14 452 Q 8 452 8 462 L 8 520 Q 8 526 2 526 Q 8 526 8 532 L 8 586 Q 8 596 14 596" fill="none" stroke="#f1c40f" stroke-width="1.5"/>
+<text x="24" y="468" font-size="14" fill="#f1c40f">validation_omnibus_conj :</text>
+<text x="24" y="490" font-size="14" fill="#e6e9ef">isConsistent H ∧ isConsistent S</text>
+<text x="24" y="512" font-size="14" fill="#e6e9ef">∧ … 245 claims … ∧ isConsistent V</text>
+<text x="24" y="536" font-size="14" fill="#9aa4b2">proof := ⟨h₁, h₂, …, h₂₄₅⟩</text>
+<text x="24" y="560" font-size="12" fill="#50fa7b">#print axioms = propext · Classical.choice · Quot.sound</text>
+<text x="24" y="582" font-size="12" fill="#8fb4ff" text-decoration="underline" style="cursor:pointer" data-lean-file="PhysProof/Validation/Omnibus.lean" data-lean-line="1035">Validation/Omnibus.lean:1035 ↗</text>
+
+<!-- principle caption -->
+<text x="24" y="630" font-size="13" fill="#d9c27a">a benchmark is a theorem: the measured interval sits inside</text>
+<text x="24" y="648" font-size="13" fill="#d9c27a">the predicted band, or the build turns red</text>
+
+<!-- footer -->
+<line x1="24" y1="672" x2="436" y2="672" stroke="#2a3340" stroke-width="1"/>
+<text x="24" y="696" font-size="13" fill="#e6e9ef">257 of 351 rows in one theorem · 472 findings · 35 priority-1</text>
+<text x="24" y="716" font-size="12" fill="#9aa4b2">an aggregation: it proves nothing a receipt did not; the</text>
+<text x="24" y="734" font-size="12" fill="#9aa4b2">generator fails when a receipt is missing from the volume</text>
+<text x="24" y="790" font-size="11" font-style="italic" fill="#6f7a88">session 921 · Claude Fable · f7118ae20</text>
+</svg>

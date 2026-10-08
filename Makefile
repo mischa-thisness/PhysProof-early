@@ -950,10 +950,13 @@ benchmark:
 # data/validation-omnibus.json from every closed isConsistent / refutation theorem
 # in Validation/, and the sync gate that fails when a theorem exists that the
 # registry omits. The gate is NOT in INTEGRITY_CHECKS yet (three-clean-run rule,
-# docs/ARC-289-299-RETROSPECTIVE.md); run `make benchmark` after `make omnibus`
-# so stats.omnibus in the benchmark JSON matches the module.
+# docs/ARC-289-299-RETROSPECTIVE.md). `omnibus` runs the benchmark extractor on
+# both sides of the generator: the generator reads the benchmark for its row
+# coverage, and the benchmark embeds the generator's counts as stats.omnibus.
 omnibus:
+	@python3 scripts/extract-experiment-benchmark.py > /dev/null
 	@python3 scripts/generate-validation-omnibus.py
+	@python3 scripts/extract-experiment-benchmark.py > /dev/null
 omnibus-check:
 	@python3 scripts/generate-validation-omnibus.py --check
 

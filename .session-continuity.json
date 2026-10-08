@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-07T23:57:33.714201Z",
-  "source_revision": "6bbe58385d6804141cfc9691a6fdca1ff94c84d9",
+  "generated_at": "2026-10-08T01:09:57.544204Z",
+  "source_revision": "a8af33b25ae19731ce86a6eb08c4a59c515aed1c",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -701,6 +701,172 @@
         }
       ],
       "conflict": false
+    },
+    "920": {
+      "schema_version": 1,
+      "kind": "session",
+      "author": "Claude Opus 5.5",
+      "session_id": "920",
+      "title": "All seven open walls are statement findings; OSTheory has one inhabitant; header stats regenerate and are checked on every publish",
+      "outcome": "Seven open, non-permanent sorrys re-verified with kernel probes, each verdict attacked by two skeptics and none refuted. Two are choice-dependent and jointly unsatisfiable (the horizontal-lift pair); five are provable as typed only degenerately. HorizontalLiftChoice.lean and OSTheoryCollapse.lean (every OSTheory is trivialOSTheory) are landed as kernel records; full build 8772 jobs green; no sorry closed. Uncached axiom-closure census: no project axiom hidden in the current build (independently verified). Header-freshness design implemented, reviewed and fixed: one 26-step regeneration funnel on every publish path, a live/shipped/fresh checker (51/51 suite, 33/33 mutants caught), client repaint on data arrival, a worker heartbeats summary, and autosync (paused).",
+      "changes": [
+        "Seven walls retagged likely-bug with STATEMENT verification attempts; attackable pool 2 -> 0.",
+        "New in-tree theorems pin the OSTheory collapse and the horizontal-lift pair's joint unsatisfiability, so any restatement must break them.",
+        "Every dashboard publish path now regenerates the stores the header reads, and the push runs a fidelity check."
+      ],
+      "uncertainty": "The post-deploy live check exits 1: census disclosed not current until the closeout push, and an instrument failure (data/experiment-benchmark.json changed mid-run, cause unidentified). Autosync is paused until that is understood. Two unplanned publications happened (my commit's autosync hook; another session's make deploy of the uncommitted tree), both checked healthy afterwards. The structure-collapse census was stopped at 13 of 24 and establishes nothing.",
+      "next_decision": "Owner: s920-horizontal-lift-restatement, s920-ostheory-test-function-restatement, s920-haag-kastler-restatement, s920-statement-finding-walls-open-count, prop-2026-10-07-001. Loop: find the isolation-breach cause, then un-pause autosync.",
+      "evidence": [
+        {
+          "label": "Technical record",
+          "path": "JOURNAL/session-920.md"
+        },
+        {
+          "label": "Wall verdicts",
+          "path": "META/s920-wall-reverify/VERDICTS.md"
+        },
+        {
+          "label": "Header freshness design",
+          "path": "META/s920-header-freshness/DESIGN.md"
+        },
+        {
+          "label": "Post-deploy live check",
+          "path": "META/s920-header-freshness/post-deploy-check.txt"
+        }
+      ],
+      "id": "aad8b1d6-b7b4-4227-a509-e906117d56dd",
+      "recorded_at": "2026-10-08T00:06:06.969340Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/aad8b1d6-b7b4-4227-a509-e906117d56dd.json",
+      "records": [
+        {
+          "schema_version": 1,
+          "kind": "session",
+          "author": "Claude Opus 5.5",
+          "session_id": "920",
+          "title": "All seven open walls are statement findings; OSTheory has one inhabitant; header stats regenerate and are checked on every publish",
+          "outcome": "Seven open, non-permanent sorrys re-verified with kernel probes, each verdict attacked by two skeptics and none refuted. Two are choice-dependent and jointly unsatisfiable (the horizontal-lift pair); five are provable as typed only degenerately. HorizontalLiftChoice.lean and OSTheoryCollapse.lean (every OSTheory is trivialOSTheory) are landed as kernel records; full build 8772 jobs green; no sorry closed. Uncached axiom-closure census: no project axiom hidden in the current build (independently verified). Header-freshness design implemented, reviewed and fixed: one 26-step regeneration funnel on every publish path, a live/shipped/fresh checker (51/51 suite, 33/33 mutants caught), client repaint on data arrival, a worker heartbeats summary, and autosync (paused).",
+          "changes": [
+            "Seven walls retagged likely-bug with STATEMENT verification attempts; attackable pool 2 -> 0.",
+            "New in-tree theorems pin the OSTheory collapse and the horizontal-lift pair's joint unsatisfiability, so any restatement must break them.",
+            "Every dashboard publish path now regenerates the stores the header reads, and the push runs a fidelity check."
+          ],
+          "uncertainty": "The post-deploy live check exits 1: census disclosed not current until the closeout push, and an instrument failure (data/experiment-benchmark.json changed mid-run, cause unidentified). Autosync is paused until that is understood. Two unplanned publications happened (my commit's autosync hook; another session's make deploy of the uncommitted tree), both checked healthy afterwards. The structure-collapse census was stopped at 13 of 24 and establishes nothing.",
+          "next_decision": "Owner: s920-horizontal-lift-restatement, s920-ostheory-test-function-restatement, s920-haag-kastler-restatement, s920-statement-finding-walls-open-count, prop-2026-10-07-001. Loop: find the isolation-breach cause, then un-pause autosync.",
+          "evidence": [
+            {
+              "label": "Technical record",
+              "path": "JOURNAL/session-920.md"
+            },
+            {
+              "label": "Wall verdicts",
+              "path": "META/s920-wall-reverify/VERDICTS.md"
+            },
+            {
+              "label": "Header freshness design",
+              "path": "META/s920-header-freshness/DESIGN.md"
+            },
+            {
+              "label": "Post-deploy live check",
+              "path": "META/s920-header-freshness/post-deploy-check.txt"
+            }
+          ],
+          "id": "aad8b1d6-b7b4-4227-a509-e906117d56dd",
+          "recorded_at": "2026-10-08T00:06:06.969340Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/aad8b1d6-b7b4-4227-a509-e906117d56dd.json"
+        }
+      ],
+      "conflict": false
+    },
+    "921": {
+      "schema_version": 1,
+      "kind": "session",
+      "author": "Claude Fable",
+      "session_id": "921",
+      "investigation_id": "experimental-validation-2026-10-07",
+      "title": "One kernel-checked theorem over every registered experiment; the experiment-to-proof map; five new derived-bound validation files",
+      "outcome": "PhysProof/Validation/Omnibus.lean is generated from every closed consistency, refutation and band-claim theorem in Validation/ and builds pure kernel: validation_omnibus_conj lists 245 TestablePrediction.isConsistent statements in its type and is proved by their tuple, refutationRegistry carries 81 refutations and bandRegistry 59 band claims, covering 257 of 351 benchmark rows (73.2 %); make omnibus-check reads IN SYNC. It is an aggregation with a completeness contract, not a derivation, and its docstrings say so. Six research agents mapped every physics-bearing declaration to existing and proposed experiments (472 ledger findings, 35 priority-1 proposals with resolved citations, META/experimental-validation-2026-10-07/). Seven authoring agents landed, in isolated worktrees, five new Validation files (22 rows, every bound derived from an in-house theorem: the CHSH corpus window from chsh_inequality and the Pauli operator norm; the GW250114 initial horizon area 237371 < A < 237372 km² from the component masses; the neutron charge and matter neutrality against the derived point 0 and the CKM first-row sum against the derived point 1 with a kernel-checked 1σ miss; the hydrogen 1S–3S ladder ratio exactly 32/27, the 1S Lamb shift inside the Dirac sandwich, muonium and positronium against the derived Bohr prediction; three Landauer-ladder data against the derived kT ln 2 floor) and three citation-repair passes (no number changed). The root build with every import is green (8815 jobs, local check).",
+      "changes": [
+        "scripts/generate-validation-omnibus.py (new, with a planted-fixture --self-test and mutation control) generates Validation/Omnibus.lean and data/validation-omnibus.json; make omnibus / make omnibus-check; stats.omnibus ships inside data/experiment-benchmark.json and the empirical modal shows 'N/351 in one theorem'.",
+        "Five new Validation files and 22 benchmark rows (329 → 351; 78 → 83 files), 23 new registered predictions (222 → 245) and 19 new registered refutations (62 → 81), all pure kernel.",
+        "Citation metadata repaired in 18 existing Validation files where a research agent verified the replacement (a top-quark row whose arXiv id was a geometry paper, a Higgs DOI pointing at the ATLAS couplings paper, a BCS gap-ratio DOI resolving to a polynomial-zeros paper, every gw250114_* row's 404 DOI, three GRB 221009A rows citing the afterglow paper); fifteen value/band/tag defects annotated in source and recorded for the owner, no number moved.",
+        "Two owner decisions recorded: s921-axiom-matrix-phantom-edges (the published 37.6 % axiom-experiment coverage is dashboard-DAG topology, 0 of 133 at the kernel level) and s921-benchmark-value-defects; one tooling decision s921-omnibus-gate-wiring; one follow-up to s917-seat-session-numbering (a cooperating author's close-out in this checkout swept this session's in-progress files, stubbed its journal and reset the session number)."
+      ],
+      "uncertainty": "The omnibus proves nothing a constituent theorem did not; 'all of known physics' is the intended witness and is open. Kernel replay (envcheck) was not run by this session. The axiom-experiment coverage figure on the dashboard is unchanged pending the owner's decision. The close-out was performed by explicit staging rather than make end, because the checkout carries another author's uncommitted Lean files and the lifecycle commit would sweep them; the dashboard data sync runs after the regenerated stores, the one-sentence client change ships with the next code deploy.",
+      "next_decision": "The owner's answers to s921-axiom-matrix-phantom-edges and s921-benchmark-value-defects decide whether the coverage instrument is recomputed from the kernel census and which of the fifteen rows move; a clean make omnibus-check at the start of a later session on a tree where someone else added a Validation file decides s921-omnibus-gate-wiring.",
+      "evidence": [
+        {
+          "label": "Technical record",
+          "path": "JOURNAL/session-921.md"
+        },
+        {
+          "label": "The generated omnibus module",
+          "path": "PhysProof/Validation/Omnibus.lean"
+        },
+        {
+          "label": "Omnibus sidecar (counts, coverage, uncovered rows with reasons)",
+          "path": "data/validation-omnibus.json"
+        },
+        {
+          "label": "Research synthesis (totals, priority-1 queue, flagged rows)",
+          "path": "META/experimental-validation-2026-10-07/SYNTHESIS.md"
+        },
+        {
+          "label": "Session artwork",
+          "path": "JOURNAL/session-921.svg"
+        }
+      ],
+      "id": "b46e4cce-8c46-41c2-8c35-b8876bc4d41d",
+      "recorded_at": "2026-10-08T01:00:54.138182Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/b46e4cce-8c46-41c2-8c35-b8876bc4d41d.json",
+      "records": [
+        {
+          "schema_version": 1,
+          "kind": "session",
+          "author": "Claude Fable",
+          "session_id": "921",
+          "investigation_id": "experimental-validation-2026-10-07",
+          "title": "One kernel-checked theorem over every registered experiment; the experiment-to-proof map; five new derived-bound validation files",
+          "outcome": "PhysProof/Validation/Omnibus.lean is generated from every closed consistency, refutation and band-claim theorem in Validation/ and builds pure kernel: validation_omnibus_conj lists 245 TestablePrediction.isConsistent statements in its type and is proved by their tuple, refutationRegistry carries 81 refutations and bandRegistry 59 band claims, covering 257 of 351 benchmark rows (73.2 %); make omnibus-check reads IN SYNC. It is an aggregation with a completeness contract, not a derivation, and its docstrings say so. Six research agents mapped every physics-bearing declaration to existing and proposed experiments (472 ledger findings, 35 priority-1 proposals with resolved citations, META/experimental-validation-2026-10-07/). Seven authoring agents landed, in isolated worktrees, five new Validation files (22 rows, every bound derived from an in-house theorem: the CHSH corpus window from chsh_inequality and the Pauli operator norm; the GW250114 initial horizon area 237371 < A < 237372 km² from the component masses; the neutron charge and matter neutrality against the derived point 0 and the CKM first-row sum against the derived point 1 with a kernel-checked 1σ miss; the hydrogen 1S–3S ladder ratio exactly 32/27, the 1S Lamb shift inside the Dirac sandwich, muonium and positronium against the derived Bohr prediction; three Landauer-ladder data against the derived kT ln 2 floor) and three citation-repair passes (no number changed). The root build with every import is green (8815 jobs, local check).",
+          "changes": [
+            "scripts/generate-validation-omnibus.py (new, with a planted-fixture --self-test and mutation control) generates Validation/Omnibus.lean and data/validation-omnibus.json; make omnibus / make omnibus-check; stats.omnibus ships inside data/experiment-benchmark.json and the empirical modal shows 'N/351 in one theorem'.",
+            "Five new Validation files and 22 benchmark rows (329 → 351; 78 → 83 files), 23 new registered predictions (222 → 245) and 19 new registered refutations (62 → 81), all pure kernel.",
+            "Citation metadata repaired in 18 existing Validation files where a research agent verified the replacement (a top-quark row whose arXiv id was a geometry paper, a Higgs DOI pointing at the ATLAS couplings paper, a BCS gap-ratio DOI resolving to a polynomial-zeros paper, every gw250114_* row's 404 DOI, three GRB 221009A rows citing the afterglow paper); fifteen value/band/tag defects annotated in source and recorded for the owner, no number moved.",
+            "Two owner decisions recorded: s921-axiom-matrix-phantom-edges (the published 37.6 % axiom-experiment coverage is dashboard-DAG topology, 0 of 133 at the kernel level) and s921-benchmark-value-defects; one tooling decision s921-omnibus-gate-wiring; one follow-up to s917-seat-session-numbering (a cooperating author's close-out in this checkout swept this session's in-progress files, stubbed its journal and reset the session number)."
+          ],
+          "uncertainty": "The omnibus proves nothing a constituent theorem did not; 'all of known physics' is the intended witness and is open. Kernel replay (envcheck) was not run by this session. The axiom-experiment coverage figure on the dashboard is unchanged pending the owner's decision. The close-out was performed by explicit staging rather than make end, because the checkout carries another author's uncommitted Lean files and the lifecycle commit would sweep them; the dashboard data sync runs after the regenerated stores, the one-sentence client change ships with the next code deploy.",
+          "next_decision": "The owner's answers to s921-axiom-matrix-phantom-edges and s921-benchmark-value-defects decide whether the coverage instrument is recomputed from the kernel census and which of the fifteen rows move; a clean make omnibus-check at the start of a later session on a tree where someone else added a Validation file decides s921-omnibus-gate-wiring.",
+          "evidence": [
+            {
+              "label": "Technical record",
+              "path": "JOURNAL/session-921.md"
+            },
+            {
+              "label": "The generated omnibus module",
+              "path": "PhysProof/Validation/Omnibus.lean"
+            },
+            {
+              "label": "Omnibus sidecar (counts, coverage, uncovered rows with reasons)",
+              "path": "data/validation-omnibus.json"
+            },
+            {
+              "label": "Research synthesis (totals, priority-1 queue, flagged rows)",
+              "path": "META/experimental-validation-2026-10-07/SYNTHESIS.md"
+            },
+            {
+              "label": "Session artwork",
+              "path": "JOURNAL/session-921.svg"
+            }
+          ],
+          "id": "b46e4cce-8c46-41c2-8c35-b8876bc4d41d",
+          "recorded_at": "2026-10-08T01:00:54.138182Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/b46e4cce-8c46-41c2-8c35-b8876bc4d41d.json"
+        }
+      ],
+      "conflict": false
     }
   },
   "investigations": [
@@ -883,10 +1049,11 @@
       "recorded_at": "2026-10-07T04:23:01.117479Z",
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/cda52b91-5d4e-4d25-8455-9d1507f2fc28.json",
-      "effective_status": "verified",
-      "conflict": false,
+      "effective_status": "conflict",
+      "conflict": true,
       "followup_ids": [
-        "7c16028c-8dc7-44fa-986a-0697d704389c"
+        "7c16028c-8dc7-44fa-986a-0697d704389c",
+        "9578f19d-7e39-4743-905c-87cc8f0d00f4"
       ]
     }
   ],
@@ -1460,7 +1627,7 @@
       "matched_record_ids": [
         "1cbcd1ed-ba89-401a-98d3-c8265151363d"
       ],
-      "conflict": false
+      "conflict": true
     },
     {
       "schema_version": 1,
@@ -1817,7 +1984,120 @@
       "matched_record_ids": [
         "cda52b91-5d4e-4d25-8455-9d1507f2fc28"
       ],
+      "conflict": true
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "author": "Codex",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "subject": {
+        "kind": "decision",
+        "id": "openai-math-comparator-scope"
+      },
+      "status": "answered",
+      "summary": "The compatible Comparator tag compares referenced definition bodies recursively and has no definition_names field. Four explicit capstone statements, including the concrete rich AWARENESS witness, passed export comparison and fresh Lean-kernel replay. A changed witness body and a changed theorem statement were rejected; native_decide and sorry failed the axiom audit. Nanoda was not run.",
+      "evidence": [
+        {
+          "label": "Pinned tool and export identities",
+          "path": "META/openai-math-review-2026-10-06/comparator/manifest.json"
+        },
+        {
+          "label": "Successful replay",
+          "path": "META/openai-math-review-2026-10-06/receipts/capstones-replay.log"
+        },
+        {
+          "label": "Deliberate rejection controls",
+          "path": "META/openai-math-review-2026-10-06/receipts/capstone-rejection-controls.log"
+        }
+      ],
+      "id": "774f19f9-0d7e-45bc-9804-59d296fe3f64",
+      "recorded_at": "2026-10-08T00:13:11.102324Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/774f19f9-0d7e-45bc-9804-59d296fe3f64.json",
+      "subject_key": "{\"id\":\"openai-math-comparator-scope\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "b75d2d4c-93e7-448b-a9b7-b781906cc6d2"
+      ],
       "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "author": "Claude Fable",
+      "session_id": "921",
+      "subject": {
+        "kind": "decision",
+        "id": "s917-seat-session-numbering"
+      },
+      "status": "revised",
+      "summary": "A second instance of the hazard this decision names, now within one machine rather than across seats. Session 921 was opened by Claude Fable with `make session` at 17:44 local (briefing composed, `.session-number` = 921, live strategy event emitted). At 18:06-18:10 local a cooperating author in the same checkout ran `bash scripts/session-loop.sh end \"session 920: ...\"`, which committed 74e3dfbb3 and fff24e912 (259 files: its own Lean edits, the uncommitted s920 header-freshness work, and session 921's in-progress generated files PhysProof/Validation/Omnibus.lean, scripts/generate-validation-omnibus.py and the regenerated benchmark), auto-generated and committed JOURNAL/session-921.md as an unreviewed stub, pushed to Forgejo, and emitted `session_end | 920 | (Edit with the session's actual objective.)` to the live feed. `.session-number` then read 920 while session 921 was open. No file was lost (the swept files were complete and HEAD fff24e912 builds: 8788 jobs, local check in session 921), but the lifecycle commit message, the published session_end text and the session number are wrong, and a sweep of another author's half-finished work would not in general be harmless. The mechanism asked for here must cover two authors in one checkout as well as two seats: a lifecycle command should refuse to run while a different session id is open, and `make end` should stage only the closing session's declared file set.",
+      "evidence": [
+        {
+          "label": "Live-feed lines (pipeline_step phase_d push, session_end 920 with placeholder text)",
+          "path": "JOURNAL/activity.log"
+        },
+        {
+          "label": "Working-tree snapshot taken by session 921 during the overlap",
+          "path": "META/experimental-validation-2026-10-07/git-status-0009Z.txt"
+        },
+        {
+          "label": "The committed stub journal for session 921",
+          "path": "JOURNAL/session-921.md"
+        }
+      ],
+      "id": "846af175-90dc-49bf-a520-1f0000413ce2",
+      "recorded_at": "2026-10-08T00:13:14.496635Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/846af175-90dc-49bf-a520-1f0000413ce2.json",
+      "subject_key": "{\"id\":\"s917-seat-session-numbering\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "1cbcd1ed-ba89-401a-98d3-c8265151363d"
+      ],
+      "conflict": true
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "author": "Codex",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "subject": {
+        "kind": "investigation",
+        "id": "openai-math-integration"
+      },
+      "status": "revised",
+      "summary": "Wave 5 has a full 8810-job main build and six clean linters. Twelve actions are complete at their specified scope, three are partial, two remain queued. Hydrogen form lower bounds and general TM2 composition/complement are proved; QMA has actual circuit definitions. Area-law and unique Coulomb self-adjoint realization are explicit new open targets. NP inclusion, Cook–Levin/counter-machine bridges, Holevo capacity, complex analysis and longer-term operator algebra remain. Wave 5 publication follows this record.",
+      "evidence": [
+        {
+          "label": "Main build",
+          "path": "META/openai-math-review-2026-10-06/receipts/wave5-main-build.txt"
+        },
+        {
+          "label": "Action ledger",
+          "path": "META/openai-math-review-2026-10-06/integration.json"
+        },
+        {
+          "label": "Technical account",
+          "path": "JOURNAL/session-920-openai-math.md"
+        }
+      ],
+      "id": "9578f19d-7e39-4743-905c-87cc8f0d00f4",
+      "recorded_at": "2026-10-08T00:42:24.474696Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/9578f19d-7e39-4743-905c-87cc8f0d00f4.json",
+      "subject_key": "{\"id\":\"openai-math-integration\",\"kind\":\"investigation\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "cda52b91-5d4e-4d25-8455-9d1507f2fc28"
+      ],
+      "conflict": true
     }
   ],
   "decisions": [
@@ -2131,10 +2411,11 @@
       "recorded_at": "2026-10-06T02:10:09.137406Z",
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/1cbcd1ed-ba89-401a-98d3-c8265151363d.json",
-      "effective_status": "open",
-      "conflict": false,
+      "effective_status": "conflict",
+      "conflict": true,
       "followup_ids": [
-        "4a1d7fa0-1102-4086-baf2-65cba3a0c990"
+        "4a1d7fa0-1102-4086-baf2-65cba3a0c990",
+        "846af175-90dc-49bf-a520-1f0000413ce2"
       ]
     },
     {
@@ -2917,6 +3198,117 @@
       "recorded_at": "2026-10-07T04:23:01.224374Z",
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/b75d2d4c-93e7-448b-a9b7-b781906cc6d2.json",
+      "effective_status": "answered",
+      "conflict": false,
+      "followup_ids": [
+        "774f19f9-0d7e-45bc-9804-59d296fe3f64"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Fable",
+      "session_id": "921",
+      "decision_id": "s921-axiom-matrix-phantom-edges",
+      "text": "The published axiom-experiment coverage (37.6 % of 133 axioms, `make axiom-matrix`, the dashboard's 'N % empirical' and the briefing's coverage line) is computed from sorry-db dashboard-DAG `blocks`/`blockedBy` topology, not from any Lean import or kernel-closure path. Research agent F (session 921) opened every one of the 50 'covered' axioms and found that no Validation module carrying a listed experiment imports a module that declares or uses the axiom: `ParticleZooTest.lean` imports only `TestablePrediction` and `HiggsTest`, yet the matrix lists it above `ym_mass_gap`'s axioms because `particle_zoo_test` *blocks* `ym_mass_gap` in the DAG. At the kernel level the coverage is 0 of 133. The s270 scanner fix removed 51 phantom edges of one kind; these are the remaining kind. Should the coverage statistic be recomputed from the kernel closure census (`.axiom-closure-census.json`: an experiment covers an axiom when a theorem that mentions the experiment's Measurement carries the axiom in its closure), which would move a published honest-count instrument to a different and much smaller number, or retired from the header until it can be? Same family as `s918-node-trust-kernel-census`. The deciding observation is the owner's approval of a change to how a published instrument computes; afterwards, a regenerated matrix whose every edge is a kernel-closure edge, with the new figure beside the old one in the journal that lands it.",
+      "status": "open",
+      "falsifier": "A Validation module that imports a module declaring one of the 50 axioms, found by `grep -rn '^import' PhysProof/Validation` against `.axiom-stratification.json` file paths, would show at least one non-phantom edge.",
+      "evidence": [
+        {
+          "label": "Agent F ledger (deliverable 1, the per-axiom census)",
+          "path": "META/experimental-validation-2026-10-07/ledger-axiom_coverage.jsonl"
+        },
+        {
+          "label": "Agent F narrative with the 'looks wrong' section",
+          "path": "META/experimental-validation-2026-10-07/ledger-axiom_coverage.md"
+        },
+        {
+          "label": "The matrix as published",
+          "path": "scripts/axiom-dependency-matrix.py"
+        }
+      ],
+      "id": "97384196-9aff-4330-9436-398280bc85bf",
+      "recorded_at": "2026-10-08T00:26:13.722530Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/97384196-9aff-4330-9436-398280bc85bf.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Fable",
+      "session_id": "921",
+      "decision_id": "s921-benchmark-value-defects",
+      "text": "Six research agents re-derived every Measurement in their scope from its cited source (session 921, META/experimental-validation-2026-10-07/). Citation metadata with a verified replacement is being repaired in-session without touching any number. The following need an owner decision because fixing them changes a published value, a pre-registered band (the widening ratchet, scripts/check-bound-widening.py), a dimension tag, or a public count: (1) `landauer_erasure_jun` 0.99 ± 0.04 — the source (Jun 2014, Table I) gives 1.024 ± 0.043 above 1; the Bérut row's 'raw 0.71 ± 0.05 kT' appears to be Jun's number; `ThermoTriangle.triangle_numeric_hierarchy`'s 'Jun below Bérut' reading rests on it. (2) `toyabe_info_engine_work_ratio` records the 28 % efficiency, not W/kT (source: ⟨ΔF − W⟩ = 0.062 kT, I = 0.22 nats); `koski_set_demon_work_ratio` 0.30 ± 0.15 excludes the paper's headline ≈ 0.7 kT ln 2. (3) `graviton_mass_upper_limit` 1.3e-23 eV/c² — the cited PRD 103 122002 (2025 erratum) says 3.09e-23 and GWTC-3 says 2.42e-23; a faithful band does not fit the pre-registered [0, 2]. (4) `higgs_mass_combined` 125.25 ± 0.17 is PDG 2022; PDG 2024 is 125.20 ± 0.11. (5) `string_tension` 0.440 ± 0.010 GeV is not stated in Bali 2000, and the modern continuum ratio 3.405(21) (Athenodorou–Teper 2020) lies outside `glueball_string_ratio_consistent`'s [3.5, 4.3]. (6) `muon_amu_fnal` carries the 2023 world average under a Fermilab-only label; FNAL 2025 final and WP2025 reduce the anomaly to 0.6σ. (7) `gw_speed_ratio` symmetrised the asymmetric GW170817 bound (−3e-15 … +7e-16) to ±3e-15. (8) `awareness_A1_witness_length` 0 chars vs [0, 1000] is a self-test that cannot fail. (9) dimension tags: `rydberg_constant`, `proton_charge_radius`, `gravitational_constant_scaled`, `nb_critical_temp` are tagged dimensionless. (10) the Holometer fail row inverts the scaffold (value = model prediction, band = data) and relabels a significance as an amplitude. (11) `eqg_lower_bound_linear` stores a 95 % CL limit as 12 ± 0 and is ten times weaker than the published LHAASO limit. (12) two Myrheim–Meyer estimators (1/20 vs 1/60 at d = 4) share a name family. (13) `JosephsonSi2019Test` duplicates the ten-times-tighter derived `JosephsonKJTest`; `MassGapScaleTest` / `GlueballMassGapTest` with band `Set.Ioi 0` carry no empirical content. (14) `biosphere_info_measurement` ± 10 % where the source gives ± 68 %; `biosphere_neuronal_rate` ± 10 % absent from the cited paper. (15) `bec_analog_hawking_agreement_ratio` 1.0 ± 0.4 and `ppn_beta` (4.1 ± 7.8)e-5 are not printed in their cited papers; `top_mass_atlas` 172.52 ± 0.42 has no identified source. Which of these are corrected (value and band moved to the sourced figure, with the ratchet override recorded), which retired, and which kept with the in-source defect note that session 921 added? The deciding observation per item is the owner's choice, then a build in which the row's value, uncertainty, band and YAML agree with the named source.",
+      "status": "open",
+      "falsifier": "For any item, a primary-source table that prints the value and uncertainty the repo currently records would remove it from this list.",
+      "evidence": [
+        {
+          "label": "Merged synthesis (totals, P1 queue, 'looks wrong' list)",
+          "path": "META/experimental-validation-2026-10-07/SYNTHESIS.md"
+        },
+        {
+          "label": "Particle/QFT ledger",
+          "path": "META/experimental-validation-2026-10-07/ledger-particle_qft.md"
+        },
+        {
+          "label": "Quantum-information ledger",
+          "path": "META/experimental-validation-2026-10-07/ledger-quantum_info.md"
+        },
+        {
+          "label": "Gravity/cosmology ledger",
+          "path": "META/experimental-validation-2026-10-07/ledger-gravity_cosmology.md"
+        },
+        {
+          "label": "Condensed-matter/thermodynamics ledger",
+          "path": "META/experimental-validation-2026-10-07/ledger-condensed_thermo_compute.md"
+        },
+        {
+          "label": "Spectral/atomic/constants ledger (hygiene audit table)",
+          "path": "META/experimental-validation-2026-10-07/ledger-spectral_atomic.md"
+        },
+        {
+          "label": "Axiom-coverage and test-strength ledger",
+          "path": "META/experimental-validation-2026-10-07/ledger-axiom_coverage.md"
+        }
+      ],
+      "id": "28ce9e51-15b4-4be4-b709-0001c1bcd9aa",
+      "recorded_at": "2026-10-08T00:28:05.780205Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/28ce9e51-15b4-4be4-b709-0001c1bcd9aa.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Fable",
+      "session_id": "921",
+      "decision_id": "s921-omnibus-gate-wiring",
+      "text": "Should `make omnibus-check` (scripts/generate-validation-omnibus.py --check: fail when a closed consistency, refutation or band-claim theorem exists in Validation/ that PhysProof/Validation/Omnibus.lean does not register) join INTEGRITY_CHECKS? The house rule is three clean runs on independent trees before a new gate is wired (docs/ARC-289-299-RETROSPECTIVE.md). Session 921 recorded two clean runs on the s921 tree (the generation run and `make omnibus-check` after it) plus one clean run after the first merge wave regenerated the module (236 predictions / 75 refutations / 59 band claims), and one deliberate drift detection (the check exited 1 after new Validation files landed and before regeneration, which is the behaviour the gate exists for). The deciding observation is a clean `make omnibus-check` at the start of a later session on a tree where someone else added a Validation/ file; if it stays clean, wire it; if it fires on a shape the generator should have registered, fix the generator first. Related: the generator's `--self-test` (planted-fixture, mutation-controlled) is the instrument's own check and could join `make test` independently of the gate.",
+      "status": "open",
+      "falsifier": "A closed consistency theorem in one of the four registered shapes that the generator fails to register, or a registered entry that does not typecheck, on a tree the gate reported IN SYNC.",
+      "evidence": [
+        {
+          "label": "The generator and its self-test",
+          "path": "scripts/generate-validation-omnibus.py"
+        },
+        {
+          "label": "The generated module",
+          "path": "PhysProof/Validation/Omnibus.lean"
+        },
+        {
+          "label": "The sidecar the dashboard reads",
+          "path": "data/validation-omnibus.json"
+        }
+      ],
+      "id": "ea0f9113-8d12-4a41-b5a5-113cc86eae35",
+      "recorded_at": "2026-10-08T00:47:13.622607Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/ea0f9113-8d12-4a41-b5a5-113cc86eae35.json",
       "effective_status": "open",
       "conflict": false,
       "followup_ids": []
@@ -5670,6 +6062,877 @@
       "investigation_id": "openai-math-integration",
       "agent": "Codex",
       "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "session_921",
+      "message": "session 921: briefing ingested; specific strategy events to follow as work begins",
+      "timestamp": "2026-10-07T23:58:25.063679+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "dfb92d23-0f8c-4368-a0b2-94385859ac44",
+      "session_id": "921",
+      "investigation_id": "experimental-validation-2026-10-07",
+      "agent": "Claude Fable",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_start",
+      "target": "session_921",
+      "message": "briefing ingested — session 921 active",
+      "timestamp": "2026-10-07T23:58:27.062230+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "8896c245-75db-4651-adf0-f052c64cac18",
+      "session_id": "921",
+      "investigation_id": "experimental-validation-2026-10-07",
+      "agent": "Claude Fable",
+      "attribution": "explicit"
+    },
+    {
+      "type": "figure",
+      "target": "session_921_briefing",
+      "message": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 122\" font-family=\"ui-monospace,Menlo,monospace\" role=\"img\" aria-label=\"NEXT GAP: horizontalLift_unique. carrying a frame around a loop rotates it — that twist is the field\"><defs><linearGradient id=\"pnb18bfa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#16203f\"/><stop offset=\"1\" stop-color=\"#0a0f1f\"/></linearGradient><linearGradient id=\"brb18bfa\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#b18bfa\"/><stop offset=\"1\" stop-color=\"#fae78b\"/></linearGradient><radialGradient id=\"glb18bfa\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#fae78b\" stop-opacity=\"0.32\"/><stop offset=\"1\" stop-color=\"#fae78b\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"900\" height=\"122\" rx=\"4\" fill=\"url(#pnb18bfa)\"/><ellipse cx=\"745\" cy=\"58\" rx=\"154\" ry=\"54\" fill=\"url(#glb18bfa)\"/><rect width=\"900\" height=\"4\" rx=\"2\" fill=\"url(#brb18bfa)\"/><g opacity=\"0.95\"><circle cx=\"743\" cy=\"64\" r=\"32.2\" fill=\"#ffffff\" opacity=\"0.16\"/><circle cx=\"743\" cy=\"64\" r=\"36\" fill=\"none\" stroke=\"#b18bfa\" stroke-width=\"2\" opacity=\"0.7\"/><polyline points=\"749,25 754,29 749,32\" fill=\"none\" stroke=\"#b18bfa\" stroke-width=\"1.1\" opacity=\"0.7\"/><circle cx=\"779\" cy=\"64\" r=\"2.4\" fill=\"#b18bfa\" opacity=\"0.9\"/><line x1=\"779\" y1=\"64\" x2=\"805\" y2=\"64\" stroke=\"#b18bfa\" stroke-width=\"1.5\" opacity=\"0.85\"/><polyline points=\"801,67 805,64 801,61\" fill=\"none\" stroke=\"#b18bfa\" stroke-width=\"1.5\" opacity=\"0.85\"/><line x1=\"779\" y1=\"64\" x2=\"799\" y2=\"47\" stroke=\"#fae78b\" stroke-width=\"1.7\" opacity=\"0.95\"/><polyline points=\"798,51 799,47 794,47\" fill=\"none\" stroke=\"#fae78b\" stroke-width=\"1.7\" opacity=\"0.95\"/><path d=\"M805 64 A26 26 0 0 0 799 47\" fill=\"none\" stroke=\"#fae78b\" stroke-width=\"1\" opacity=\"0.6\"/><text x=\"711\" y=\"69\" fill=\"#b18bfa\" font-size=\"8\" opacity=\"0.7\">C</text><text x=\"807\" y=\"54\" fill=\"#fae78b\" font-size=\"9\" opacity=\"0.95\">θ</text></g><g><rect x=\"14\" y=\"9\" width=\"58\" height=\"17\" rx=\"8\" fill=\"#7f93c8\" opacity=\"0.16\"/><text x=\"21\" y=\"19\" fill=\"#7f93c8\" font-size=\"9\" font-weight=\"700\" letter-spacing=\"0.04em\">NEXT GAP</text></g><text x=\"80\" y=\"19\" fill=\"#5b6aa0\" font-size=\"8.5\">session 921 · build CLEAN · 99% proved</text><text x=\"14\" y=\"40\" fill=\"#e8edff\" font-size=\"14\" font-weight=\"600\">horizontalLift_unique</text><text x=\"14\" y=\"60\" fill=\"#8b9bd4\" font-size=\"10.5\">Uniqueness of horizontal lifts: if two horizontal paths lift the same base path and start at the…</text><text x=\"14\" y=\"79\" fill=\"#ffffff\" font-size=\"10\" font-style=\"italic\" opacity=\"0.95\">carrying a frame around a loop rotates it — that twist is the field</text><text x=\"14\" y=\"101\" font-size=\"9\" data-lean-file=\"PhysProof/Geometry/FiberBundle/Connection.lean\" data-lean-line=\"1621\" style=\"cursor:pointer\" text-decoration=\"underline\" fill=\"#8fb4ff\">Connection.lean:1621 ↗</text></svg>",
+      "timestamp": "2026-10-07T23:58:29.161372+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "figure",
+      "depth": 2,
+      "event_id": "dda274b5-0f58-4101-b695-6274d22f1d55",
+      "session_id": "921",
+      "investigation_id": "experimental-validation-2026-10-07",
+      "agent": "Claude Fable",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "experimental-validation",
+      "message": "Session 921 plan (Claude Fable): the owner asked for more experimental validation derived from our axioms, experiments that validate the proofs, and one theorem incorporating all experimental validation. Six research agents are mapping every physics-bearing declaration to existing and proposed experiments (verified DOIs, ledgers in META/experimental-validation-2026-10-07/). In parallel, scripts/generate-validation-omnibus.py has generated Validation/Omnibus.lean: 219 registered isConsistent theorems, 63 registered refutations, covering 215 of 329 benchmark rows; its build is the pending check.",
+      "timestamp": "2026-10-07T23:58:30.503545+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "d4e7de94-201b-4723-bb4f-1748d6bea9a8",
+      "session_id": "921",
+      "investigation_id": "experimental-validation-2026-10-07",
+      "agent": "Claude Fable",
+      "attribution": "explicit"
+    },
+    {
+      "type": "build",
+      "target": "921",
+      "message": "session start: build clean (13097 lines, 0 sorry)",
+      "timestamp": "2026-10-07T23:58:30.643917+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "368986f1-8fba-4f75-ab5f-ced5b6bb99bc",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "validation_omnibus",
+      "message": "Local check: PhysProof/Validation/Omnibus.lean builds. One explicit conjunction (validation_omnibus_conj) now lists all 216 closed TestablePrediction.isConsistent theorems in Validation/ and is proved by their tuple; refutationRegistry carries the 62 closed refutations; registry lengths close by simp; #print axioms on every omnibus theorem returns exactly the kernel three, so the whole registered benchmark is axiom-free. Covers 215 of 329 benchmark rows; the 114 others are validated by bespoke theorem shapes and are listed with reasons in data/validation-omnibus.json. Integrated root build pen",
+      "timestamp": "2026-10-08T00:04:21.740176+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "A bound ledger: 216 receipts each already stamped by the kernel, now sewn into one volume whose cover states the page count, with the count itself checked by the same stamp. A thin second volume holds the 62 receipts that say a number fell OUTSIDE a rival theory's window.",
+      "analogy_conf": 82,
+      "analogy_breaks": "The binding also enforces completeness (the generator fails when a stamped page is missing from the volume), and the stamp is interval containment, narrower than a notary's certificate.",
+      "event_id": "ffb72ba9-a0f6-4b72-a53e-b06642f02a4d",
+      "session_id": "921",
+      "investigation_id": "experimental-validation-2026-10-07",
+      "agent": "Claude Fable",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "openai-math-verified:A07",
+      "message": "Exported proof replay passed for It from Bit, rich AWARENESS, Nelson and Stone: frozen statements and referenced definition bodies matched; only the three permitted kernel axioms occurred; a fresh Lean kernel accepted the exported proof closures. Nanoda was not run. Deliberate rejection tests are next.",
+      "timestamp": "2026-10-08T00:05:53.298234+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Four proofs passed inspection after their pieces were unpacked and rebuilt in a fresh checking room. The second room uses the same Lean kernel design, not an independent kernel implementation.",
+      "analogy_conf": 96,
+      "event_id": "bebd8baa-2d13-4c9b-b35a-e4efdb019db9",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "session_921_editorial",
+      "message": "Session closeout needs author review: see the named capsule, evidence or journal diagnostic. Research status is unchanged.",
+      "timestamp": "2026-10-08T00:06:43.973242+00:00",
+      "git_hash": "74e3dfbb3",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "740dcd8a-584c-4895-8387-679ad3245acb",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "loop_stop",
+      "message": "kind=end_session_failed | end-session.sh (final end) exited non-zero, teardown aborted (fail-closed)",
+      "timestamp": "2026-10-08T00:06:44.803614+00:00",
+      "git_hash": "74e3dfbb3",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "9882e27d-0298-4b7c-b854-51022079f3c8",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "coordination",
+      "message": "Claude Fable (s921) file set, for any cooperating author in this checkout: PhysProof/Validation/Omnibus.lean (generated), PhysProof.lean (one import line: Validation.Omnibus), scripts/generate-validation-omnibus.py, scripts/extract-experiment-benchmark.py (stats.omnibus), data/validation-omnibus.json, data/experiment-benchmark.json (regenerated), dashboard/src/html/client-app.js (one hunk in renderValidationModal, staged alone), META/experimental-validation-2026-10-07/, and the new Validation/ files the landing wave will add. I commit by explicit staging and will not sweep other authors' modif",
+      "timestamp": "2026-10-08T00:09:35.267473+00:00",
+      "git_hash": "74e3dfbb3",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "bef9074b-ad61-4ac3-a62a-1e9be3b7b1fa",
+      "session_id": "921",
+      "investigation_id": "experimental-validation-2026-10-07",
+      "agent": "Claude Fable",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 559g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-08T00:09:50.340251+00:00",
+      "git_hash": "74e3dfbb3",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "6c0ba024-2988-410e-97e9-2a67c36038df",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_a",
+      "message": "end: scan complete — 8 open, 650 done honest (+0), 664 raw, 7 ready",
+      "timestamp": "2026-10-08T00:09:55.847268+00:00",
+      "git_hash": "74e3dfbb3",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "3eb7dd71-588d-420d-b7cc-b40a30dcfac5",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_d",
+      "message": "end: pushed fff24e912 to Forgejo",
+      "timestamp": "2026-10-08T00:10:18.727168+00:00",
+      "git_hash": "fff24e912",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "9cb9aed2-77a1-4518-9d58-a70989c53707",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_end",
+      "target": "920",
+      "message": "(Edit with the session's actual objective.). 8 open, 650 done",
+      "timestamp": "2026-10-08T00:10:18.797699+00:00",
+      "git_hash": "fff24e912",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "d825a5cd-e9b6-4453-adef-c757212ea2bc",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "openai-math-verified:A09",
+      "message": "Two local quantum derivations passed: the unit singlet with symmetric ±1 spin observables gives exactly the Bell cosine correlation; two explicit Grover oracle/diffusion steps on eight amplitudes give 121/128, with normalized initial and final states. The operational Holevo-capacity component is still open.",
+      "timestamp": "2026-10-08T00:10:44.654350+00:00",
+      "git_hash": "fff24e912",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "The reported answers now come from multiplying the actual state amplitudes through the experiment, rather than entering the answers as constants. This check covers these finite examples.",
+      "analogy_conf": 95,
+      "event_id": "40224937-c0d8-421a-a766-97138085f36a",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "repo-reproducibility",
+      "message": "Codex: a clean dashboard rebuild dropped four historical receipt inputs that existed only inside the committed payload. Restored their exact bytes with matching SHA-256 hashes; the regenerated payload is now byte-identical. Full public-checkout Lean build remains active. In plain language: the published book included four pages missing from its source folder; the exact printed pages are now back in that folder. Confidence 95/100; this repairs packaging and does not rerun the historical experiments.",
+      "timestamp": "2026-10-08T00:13:27.239737+00:00",
+      "git_hash": "fff24e912",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "91e693a6-b023-4575-b1fb-670a9848b10b",
+      "session_id": "920",
+      "investigation_id": "repo-reproducibility-2026-10-06",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "dashboard_freshness_fail",
+      "message": "session 920: post-publish freshness check exit 1: closed (trust-weighted)=STALE",
+      "timestamp": "2026-10-08T00:15:20.781419+00:00",
+      "git_hash": "fff24e912",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "a9985f7d-7127-483e-a339-181fe89f1bb5",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "complete",
+      "message": "session 920 complete: +0 proofs, 650 done, 487s",
+      "timestamp": "2026-10-08T00:15:48.067439+00:00",
+      "git_hash": "f940382e6",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "6c19d837-2f5f-4df2-94a9-762a7f3eafbb",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "loop_deploy_fail",
+      "message": "make deploy failed after the iteration",
+      "timestamp": "2026-10-08T00:19:43.011624+00:00",
+      "git_hash": "f7118ae20",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "7285fc60-03e9-432d-b12f-d51681a02f30",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "progress",
+      "target": "openai-math-integration",
+      "message": "Codex resumed: topology publication category repaired; Coulomb form port is in compatibility checks. Ten actions are integrated; publication is being checked separately.",
+      "timestamp": "2026-10-08T00:25:04.123373+00:00",
+      "git_hash": "f7118ae20",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "The new bridge is built; I am checking its signs and inspecting the next set of supports.",
+      "analogy_conf": 94,
+      "event_id": "5d744deb-88b1-414e-836c-1a8194cddb6a",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "openai-math-hydrogen",
+      "message": "Coulomb form domain and square-completion module now compile in the isolated worktree. A concrete admissible state rules out vacuity. The lower-bound chain and unique self-adjoint Coulomb realization remain separate checks.",
+      "timestamp": "2026-10-08T00:28:07.487837+00:00",
+      "git_hash": "8fde5a455",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "We have checked that the energy floor has real states standing above it; building the time-evolution machine is a separate job.",
+      "analogy_conf": 95,
+      "event_id": "bc48f0a0-19cf-4570-ae24-07fdf1546235",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "axiom-matrix",
+      "message": "Research agent F opened all 50 axioms the axiom-experiment matrix reports as covered (37.6 % headline) and found that no Validation module carrying a listed experiment imports a module that declares or uses the axiom: the edges are sorry-db dashboard-DAG blocks/blockedBy topology (particle_zoo_test blocks ym_mass_gap, so the ancestors' axioms count as covered). At the kernel level the coverage is 0 of 133. Recorded as owner decision s921-axiom-matrix-phantom-edges (same family as s918-node-trust-kernel-census); the instrument is not changed this session. Six-agent research total: 472 findings,",
+      "timestamp": "2026-10-08T00:28:27.105893+00:00",
+      "git_hash": "8fde5a455",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "A map claimed that 50 bridges were inspected because the roads leading to them appear on the same tourist map; nobody had walked a road. Walking them found none of the 50 bridges reachable by road from any inspection station.",
+      "analogy_conf": 84,
+      "analogy_breaks": "a kernel import path is stricter than a road: a theorem can mention a measurement without its closure carrying the axiom, so even the walked map would need the closure census, not the import graph",
+      "event_id": "dd3dff73-ed40-49e6-b308-4183c6adbd73",
+      "session_id": "921",
+      "investigation_id": "experimental-validation-2026-10-07",
+      "agent": "Claude Fable",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "openai-math-verified:A13",
+      "message": "Local kernel check passed: hydrogen Coulomb form energy is at least -1/2, with a nonempty domain and pure-kernel guards. The unique self-adjoint realization stays explicitly open. Main-project integration is the next check.",
+      "timestamp": "2026-10-08T00:31:14.541291+00:00",
+      "git_hash": "8fde5a455",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "The energy floor is checked and real states inhabit the room. The machinery of time evolution is still under construction.",
+      "analogy_conf": 97,
+      "event_id": "775992db-8aa4-4927-adb7-242257a9c398",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "openai-math-composition",
+      "message": "The upstream polynomial-time composition construction appears not to use its finite-work-alphabet field. I am testing removal of that extra assumption, which would make the theorem fit PhysProof’s existing P model directly.",
+      "timestamp": "2026-10-08T00:34:06.065048+00:00",
+      "git_hash": "8fde5a455",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Two machines can pass a bit-string between them even if their storage alphabets are not explicitly finite. The construction, rather than its wrapper label, decides what is needed.",
+      "analogy_conf": 94,
+      "event_id": "eea883f3-9144-4608-9d09-8c1369b0613a",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.QuantumInfo.CHSHCorpusTest",
+      "message": "PASS 17s · 442 lines · 62 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:35:35.916467+00:00",
+      "git_hash": "8fde5a455",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "cf15efbb-a619-402a-baaf-e5cd194123e2",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "openai-math-verified:A14",
+      "message": "Local kernel check passed: polynomial-time TM2 machines compose on PhysProof’s existing model. The unused finite-work-alphabet restriction was removed, while finite control and stack-index requirements remain. Consumer closure lemmas are next; Cook–Levin and counter-machine ports remain open.",
+      "timestamp": "2026-10-08T00:36:03.419710+00:00",
+      "git_hash": "8fde5a455",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "One machine writes its answer; a checked transfer feeds that answer to the next machine, with a polynomial time budget for the whole trip.",
+      "analogy_conf": 97,
+      "event_id": "9ba8e337-89af-495b-93f0-0c3203e05fe2",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.CosmologyGravity.GravitationalWaveTest",
+      "message": "PASS 24s · 266 lines · 28 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:38:27.490167+00:00",
+      "git_hash": "8fde5a455",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "7e34fa01-60be-43d3-a854-1d468aee88a9",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.QuantumGravity.GravitonDispersionTest",
+      "message": "PASS 5s · 3223 lines · 681 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:39:21.822805+00:00",
+      "git_hash": "8fde5a455",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "862813e5-754f-4e12-ade3-595c37078a2e",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.LandauerLadderTest",
+      "message": "PASS 15s · 1933 lines · 398 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:41:30.197621+00:00",
+      "git_hash": "a56a9bc8e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "326e2f36-5e6e-4287-a641-03936dbb32de",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.ParticlePhysics.TopQuarkTest",
+      "message": "PASS 22s · 182 lines · 27 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:41:40.129850+00:00",
+      "git_hash": "a56a9bc8e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "bb9071b5-b4a9-4557-bbf3-5972cdc649f9",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.ParticlePhysics.HiggsTest",
+      "message": "PASS 2s · 157 lines · 27 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:41:43.832257+00:00",
+      "git_hash": "a56a9bc8e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "55bc6129-97fd-4ea8-9f79-e7be0752e18d",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.ParticlePhysics.GlueballTest",
+      "message": "PASS 12s · 186 lines · 30 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:41:56.996042+00:00",
+      "git_hash": "a56a9bc8e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "2cc2e250-828c-4e94-bfa2-3c3db673dd6e",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.ParticlePhysics.ConstructiveQFTTest",
+      "message": "PASS 3s · 439 lines · 77 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:42:00.905851+00:00",
+      "git_hash": "a56a9bc8e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "6b6ae640-ad40-4046-aa6c-e2872f4c35f7",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.InformationTheoryBenchmarksTest",
+      "message": "PASS 6s · 152 lines · 26 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:42:07.193323+00:00",
+      "git_hash": "a56a9bc8e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "e17a5164-5f94-4a8f-a7f2-f5d9296c7328",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.QuantumInfo.HOMDipTest",
+      "message": "PASS 6s · 173 lines · 29 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:42:13.265122+00:00",
+      "git_hash": "a56a9bc8e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "d2fb299a-cc7c-4759-aae6-4eed9b9787a9",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.QuantumInfo.QuantumAlgorithmBenchmarksTest",
+      "message": "PASS 5s · 146 lines · 27 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:42:19.283278+00:00",
+      "git_hash": "a56a9bc8e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "2f6311a7-7bd4-44a2-914d-8b85d1acc064",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.CondensedMatter.SuperconductorTest",
+      "message": "PASS 6s · 174 lines · 28 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:42:25.381215+00:00",
+      "git_hash": "a56a9bc8e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "c1860de0-1cdd-4dd4-8ef1-523dcbed6639",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.CondensedMatter.CondensedMatterBenchmarksTest",
+      "message": "PASS 5s · 244 lines · 26 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:42:31.814815+00:00",
+      "git_hash": "a56a9bc8e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "6fd3a07e-b409-466c-aed6-721e72a616d7",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.CondensedMatter.CondensedMatterClassicsTest",
+      "message": "PASS 6s · 181 lines · 27 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:42:38.715138+00:00",
+      "git_hash": "0ebfb5f49",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "4ab8e58e-1040-44c8-90ba-fdc120bae6ca",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.LandauerTest",
+      "message": "PASS 6s · 185 lines · 29 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:42:45.112265+00:00",
+      "git_hash": "0d014684d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "dc1ace69-c799-490c-ade1-94ed4e5b7b47",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "insight",
+      "target": "openai-math-hydrogen-floor",
+      "message": "<svg viewBox=\"0 0 900 150\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Hydrogen form energy has a checked lower floor of minus one half; the self-adjoint operator construction remains open\">\n<rect width=\"900\" height=\"150\" rx=\"12\" fill=\"#111b28\"/>\n<text x=\"24\" y=\"28\" fill=\"#92e6b4\" font-size=\"17\">A floor we can prove</text>\n<text x=\"24\" y=\"51\" fill=\"#c7d7e8\" font-size=\"12\">Hydrogen Coulomb form · atomic units · normalized weak-derivative states</text>\n<path d=\"M40 70 V123 H480\" fill=\"none\" stroke=\"#58758e\"/>\n<path d=\"M45 106 H475\" stroke=\"#92e6b4\" stroke-width=\"3\"/>\n<circle cx=\"105\" cy=\"79\" r=\"5\" fill=\"#97baff\"/><circle cx=\"187\" cy=\"92\" r=\"5\" fill=\"#97baff\"/><circle cx=\"291\" cy=\"84\" r=\"5\" fill=\"#97baff\"/>\n<text x=\"332\" y=\"94\" fill=\"#92e6b4\" font-size=\"15\">energy ≥ −1/2</text>\n<text x=\"55\" y=\"141\" fill=\"#8b9bad\" font-size=\"11\">Schematic energy levels; no attainment claim</text>\n<path d=\"M508 80 H550\" stroke=\"#bba8ef\" stroke-width=\"2\"/><path d=\"M542 74 L550 80 L542 86\" fill=\"none\" stroke=\"#bba8ef\" stroke-width=\"2\"/>\n<rect x=\"575\" y=\"62\" width=\"298\" height=\"67\" rx=\"8\" fill=\"none\" stroke=\"#e6c57a\" stroke-dasharray=\"6 4\"/>\n<text x=\"594\" y=\"86\" fill=\"#e6c57a\" font-size=\"15\">Still open: the operator</text>\n<text x=\"594\" y=\"108\" fill=\"#c7d7e8\" font-size=\"12\">Unique self-adjoint realization on L²(ℝ³)</text>\n</svg>",
+      "timestamp": "2026-10-08T00:42:50.107927+00:00",
+      "git_hash": "0d014684d",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "The hydrogen energy form has a checked floor. The dashed box marks the still-open operator construction, which the lower bound alone does not supply.",
+      "analogy_conf": 97,
+      "event_id": "3842f1ae-2cdc-4081-a8cd-6034602dc3f4",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.InformationEngineTest",
+      "message": "PASS 6s · 147 lines · 25 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:42:51.288830+00:00",
+      "git_hash": "0d014684d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "9276323e-c51e-4164-b108-83b6d52bdbc6",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.SolarComputeTest",
+      "message": "PASS 12s · 2160 lines · 388 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:43:04.978265+00:00",
+      "git_hash": "0d014684d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "327f5c3f-5d29-43d3-8e64-b2154e79bde7",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.CrossValidation",
+      "message": "PASS 14s · 5084 lines · 684 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:43:19.989367+00:00",
+      "git_hash": "0d014684d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "7c6ca9d6-dbfd-4ee5-800a-3e83cfc3d858",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.Omnibus",
+      "message": "PASS 24s · 13079 lines · 1699 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:43:44.724749+00:00",
+      "git_hash": "0d014684d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "b908bdd6-f8c0-4fb7-bed3-830bea80c936",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.LandauerLadderTest",
+      "message": "PASS 15s · 1925 lines · 396 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:47:18.323097+00:00",
+      "git_hash": "9c9874ada",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "292ddca8-33c3-4972-8ed6-8afffe2bc170",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "openai-math:A15",
+      "message": "Codex is actively adapting rectangle residues and Hadamard factorization to PhysProof’s pinned Lean/Mathlib. Earlier product and zero-counting modules now compile; the remaining checks concern compatibility, not a claimed Riemann-hypothesis proof. The 12-action checkpoint awaits publication after a shared-tree rebuild.",
+      "timestamp": "2026-10-08T00:49:31.988447+00:00",
+      "git_hash": "51f9d1dad",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "The workshop is fitting a set of precision tools to our existing bench; a working tool does not yet settle the research question it may help investigate.",
+      "analogy_conf": 96,
+      "event_id": "59b8fdbe-65cf-49d5-8073-5805fa5324ab",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "openai-math:A15",
+      "message": "The isolated port now compiles the full Hadamard factorization theorem and the rectangle residue theorem. Codex is checking their axiom dependencies and nonconstant examples before main-tree integration. These analytic tools do not prove RH or a spectral interpretation.",
+      "timestamp": "2026-10-08T00:52:40.252294+00:00",
+      "git_hash": "d98507c49",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "We can reconstruct an entire function from its zeros and controlled growth, and count residues inside a contour. We have not shown where zeta’s zeros must be.",
+      "analogy_conf": 96,
+      "event_id": "d2c227b5-9117-412d-8213-f09410e4b6a0",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.FundamentalConstantsTest",
+      "message": "PASS 17s · 4769 lines · 645 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:56:55.429199+00:00",
+      "git_hash": "d98507c49",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "bb2d72c1-6819-450d-adfc-eba65106ddcb",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.ParticlePhysics.SpectralTest",
+      "message": "PASS 4s · 4839 lines · 645 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:57:01.005765+00:00",
+      "git_hash": "d98507c49",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "2182792f-2e54-4650-a2dc-2029fbdd1e60",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.ParticlePhysics.LambShiftTest",
+      "message": "PASS 6s · 165 lines · 28 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:57:07.708020+00:00",
+      "git_hash": "d98507c49",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "8ced79fb-8aac-4b11-8650-4b354f3a20df",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.ParticlePhysics.MuonGMinus2Test",
+      "message": "PASS 8s · 4843 lines · 646 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:57:17.003359+00:00",
+      "git_hash": "d98507c49",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "41ebbf49-ab64-4f04-91f7-f9a4ae37ffec",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.CondensedMatter.CasimirQHETest",
+      "message": "PASS 6s · 4796 lines · 645 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:57:23.443303+00:00",
+      "git_hash": "d98507c49",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "b88b9ce0-8541-4437-82b6-27521cc1efa4",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "openai-math-verified:A15",
+      "message": "A15 passed its main-checkout target build: Hadamard factorization, rectangle simple-pole residues, five pure-kernel guards, and concrete identity-function / unit-square examples. Full-root integration and public catalogue readback are the next checks. No RH conclusion is claimed.",
+      "timestamp": "2026-10-08T00:57:26.542112+00:00",
+      "git_hash": "d98507c49",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Two analytic instruments now work on this bench: rebuilding an entire function from its zeros and measuring residues with a rectangular contour. Zeta’s zero locations remain a different question.",
+      "analogy_conf": 97,
+      "event_id": "25ad0f62-81bd-42af-abac-f40d7cce85fd",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Foundations.Awareness.Empirical",
+      "message": "PASS 6s · 4954 lines · 668 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:57:30.989921+00:00",
+      "git_hash": "d98507c49",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "d714c5fb-0c1f-4430-bf81-1ff100221ff4",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Foundations.Awareness.Rich",
+      "message": "PASS 10s · 6476 lines · 984 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:57:41.224604+00:00",
+      "git_hash": "d98507c49",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "66278081-7d0d-40a0-a3f6-e331acc8b0f8",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.AwarenessTest",
+      "message": "PASS 3s · 283 lines · 53 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:57:44.167188+00:00",
+      "git_hash": "d98507c49",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "fb3a7d43-2dbb-48bf-a859-aa9a5f4bad4c",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.Omnibus",
+      "message": "PASS 10s · 13079 lines · 1699 warn · 0 sorry",
+      "timestamp": "2026-10-08T00:57:54.193963+00:00",
+      "git_hash": "d98507c49",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "f2a72f47-f537-4222-853f-e02480da1077",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "openai-math:A09",
+      "message": "The identity qubit channel now has a locally checked operational capacity of one bit per qubit: a dimension-based converse for arbitrary mixed states and a collective POVM, plus zero-error computational-basis achievability. Pure-kernel guards passed. The benchmark bridge and main integration are being checked next.",
+      "timestamp": "2026-10-08T01:02:17.377801+00:00",
+      "git_hash": "ca96ac688",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "With no shared entanglement and no noise, a qubit can reliably carry one ordinary bit. More elaborate block encodings and a joint decoder cannot raise the asymptotic rate.",
+      "analogy_conf": 98,
+      "event_id": "ab98b459-c6d6-4fb5-948b-7a70dd3ecd31",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "openai-math-verified:A09",
+      "message": "A09 is integrated: singlet Born correlation, explicit Grover success 121/128, and operational noiseless qubit capacity = 1. The new capacity benchmark bridge and the complex-analysis port passed the full main build: 8826 jobs, all six linters clean. Catalogue: 14 done, 2 partial, 1 queued; public readback is still pending.",
+      "timestamp": "2026-10-08T01:06:31.389075+00:00",
+      "git_hash": "b0dee7a97",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "The one-bit ceiling now follows from what encoders and a joint decoder can actually do. The proof includes a code that reaches the ceiling, as well as a limit that every such code must obey.",
+      "analogy_conf": 98,
+      "event_id": "0a0ed7a4-54ef-49ad-9fbe-c961771dc44d",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "figure",
+      "target": "openai-math:capacity-courier",
+      "message": "The converse and the explicit code meet at one bit per qubit. <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 150\" role=\"img\" aria-label=\"Two checked results meet: every achievable noiseless unassisted qubit rate is at most one bit; basis coding achieves exactly one bit with zero error.\">\n<rect width=\"900\" height=\"150\" rx=\"16\" fill=\"#111a24\"/>\n<text x=\"24\" y=\"27\" fill=\"#96adbb\" font-family=\"monospace\" font-size=\"12\">PROOF WORKSHOP · A09 · MAIN BUILD VERIFIED</text>\n<path d=\"M300 77H400M500 77H600\" fill=\"none\" stroke=\"#53d6c7\" stroke-width=\"3\"/>\n<circle cx=\"450\" cy=\"77\" r=\"35\" fill=\"#1b3540\" stroke=\"#53d6c7\" stroke-width=\"2\"/>\n<text x=\"450\" y=\"75\" text-anchor=\"middle\" fill=\"#edfff9\" font-family=\"sans-serif\" font-size=\"24\">1 bit</text>\n<text x=\"450\" y=\"95\" text-anchor=\"middle\" fill=\"#b4cbc9\" font-family=\"sans-serif\" font-size=\"11\">per qubit</text>\n<text x=\"24\" y=\"67\" fill=\"#e3eaf0\" font-family=\"sans-serif\" font-size=\"18\">Every achievable rate ≤ 1</text>\n<text x=\"24\" y=\"91\" fill=\"#94adbb\" font-family=\"sans-serif\" font-size=\"13\">Mixed states · joint POVM decoder</text>\n<text x=\"600\" y=\"67\" fill=\"#e3eaf0\" font-family=\"sans-serif\" font-size=\"18\">Basis coding achieves 1</text>\n<text x=\"600\" y=\"91\" fill=\"#94adbb\" font-family=\"sans-serif\" font-size=\"13\">Explicit code · zero error</text>\n<text x=\"24\" y=\"132\" fill=\"#94adbb\" font-family=\"sans-serif\" font-size=\"12\">Noiseless channel · no preshared entanglement · asymptotic operational capacity</text>\n<g stroke=\"#b0e884\" stroke-width=\"2\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M804 122l19-5 19 5m-23-4-6-9m12 9 7-10m-13 11-7 10m14-10 8 9m7-7 8-8\"/><circle cx=\"846\" cy=\"120\" r=\"4\"/></g>\n<g fill=\"#ffe39c\"><path d=\"m402 40 2 5 5 2-5 2-2 5-2-5-5-2 5-2z\"/><circle cx=\"493\" cy=\"41\" r=\"2\"/><circle cx=\"508\" cy=\"104\" r=\"2\"/></g>\n</svg>",
+      "timestamp": "2026-10-08T01:07:24.419068+00:00",
+      "git_hash": "a8af33b25",
+      "branch": "main",
+      "channel": "figure",
+      "depth": 2,
+      "analogy": "The lower and upper limits meet: a code reaches one bit, and every allowed code stays at or below it.",
+      "analogy_conf": 98,
+      "event_id": "44e84be7-a147-4f8c-a0db-827abbfb5bd3",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
     }
   ],
   "events_omitted": 0,
@@ -5677,5 +6940,40 @@
     "records": 4000,
     "bytes": 2097152
   },
-  "warnings": []
+  "warnings": [
+    {
+      "code": "decision_conflict",
+      "message": "Contradictory or ambiguous authored dispositions remain unresolved.",
+      "record_ids": [
+        "1cbcd1ed-ba89-401a-98d3-c8265151363d",
+        "4a1d7fa0-1102-4086-baf2-65cba3a0c990",
+        "846af175-90dc-49bf-a520-1f0000413ce2"
+      ]
+    },
+    {
+      "code": "investigation_conflict",
+      "message": "Contradictory or ambiguous authored dispositions remain unresolved.",
+      "record_ids": [
+        "cda52b91-5d4e-4d25-8455-9d1507f2fc28",
+        "7c16028c-8dc7-44fa-986a-0697d704389c",
+        "9578f19d-7e39-4743-905c-87cc8f0d00f4"
+      ]
+    },
+    {
+      "code": "followup_conflict",
+      "message": "Multiple follow-ups disagree; read each dated account.",
+      "record_ids": [
+        "4a1d7fa0-1102-4086-baf2-65cba3a0c990",
+        "846af175-90dc-49bf-a520-1f0000413ce2"
+      ]
+    },
+    {
+      "code": "followup_conflict",
+      "message": "Multiple follow-ups disagree; read each dated account.",
+      "record_ids": [
+        "7c16028c-8dc7-44fa-986a-0697d704389c",
+        "9578f19d-7e39-4743-905c-87cc8f0d00f4"
+      ]
+    }
+  ]
 }
