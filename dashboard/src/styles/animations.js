@@ -147,7 +147,7 @@ export const ANIMATION_CSS = `
 }
 .ots-pulse-stat.off { display: none; }
 .ots-pulse-label {
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-ui);
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;

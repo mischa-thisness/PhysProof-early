@@ -2797,7 +2797,7 @@ export const GLOSSARY_HTML = `<!DOCTYPE html>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" crossorigin="anonymous"><\/script>
 <script>
 document.addEventListener("DOMContentLoaded", function() {
-  renderMathInElement(document.body, {
+  if (typeof renderMathInElement === 'function') renderMathInElement(document.body, {
     delimiters: [
       { left: "$$", right: "$$", display: true },
       { left: "$",  right: "$",  display: false }

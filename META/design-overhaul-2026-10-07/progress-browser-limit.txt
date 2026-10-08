@@ -1,0 +1,32 @@
+Client errors: []
+{
+  url: 'http://localhost:18789/atlas?focus=d%3APhysProof.stones_theorem_unconditional&names=lean',
+  text: 'k alone, 1 a definition\n' +
+    'PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSelfAdjoint.lean — 7 declarations · tallest chain 8 steps · 7 proved from the bedrock alone\n' +
+    'PhysProof/Analysis/ModularTheory/StrongLimits.lean — 6 declarations · tallest chain 10 steps · 6 proved from the bedrock alone\n' +
+    'PhysProof/Analysis/UnboundedOperator/DiagonalAdjointOnHilbertBasis.lean — 6 declarations · tallest chain 8 steps · 5 proved from the bedrock alone, 1 other declaration\n' +
+    'PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean — 5 declarations · tallest chain 5 steps · 4 proved from the bedrock alone, 1 a definition\n' +
+    'PhysProof/Analysis/UnboundedOperator/DiagonalEigenstatesOnHilbertBasis.lean — 5 declarations · tallest chain 5 steps · 4 proved from the bedrock alone, 1 other declaration\n' +
+    'PhysProof/Analysis/UnboundedOperator/DiagonalGapOnHilbertBasis.lean — 4 declarations · tallest chain 9 steps · 4 proved from the bedrock alone\n' +
+    'PhysProof/Analysis/UnboundedOperator/PVMIntegrationAxiomAudit.lean — 0 declarations · tallest chain 0 steps ·\n' +
+    'The Spectral Road — 1822 declarations, 100% of theorems kernel-pure\n' +
+    'Quantum Field Theory — 1275 declarations, 94% of theorems kernel-pure\n' +
+    'The Summits — 780 declarations, 92% of theorems kernel-pure\n' +
+    'Geometry & Bundles — 1070 declarations, 95% of theorems kernel-pure\n' +
+    'Symmetry & Unification — 463 declarations, 92% of theorems kernel-pure\n' +
+    'Quantum Mechanics — 559 declarations, 99% of theorems kernel-pure\n' +
+    'Validation against Experiment — 2417 declarations, 100% of theorems kernel-pure\n' +
+    'Spacetime, Gravity & Cosmology — 413 declarations, 85% of theorems kernel-pure\n' +
+    'Computation & It from Bit — 1621 declarations, 94% of theorems kernel-pure\n' +
+    'Information & Thermodynamics — 1390 declarations, 99% of theorems kernel-pure\n' +
+    'Awareness & Metatheory — 935 declarations, 95% of theorems kernel-pure\n' +
+    'Scaffolding & Debt — 322 declarations, 94% of theorems kernel-pure\n' +
+    'Mathematical Bedrock — 192 named constants and 23 library namespaces the project takes as given'
+}
+TimeoutError: Waiting failed: 45000ms exceeded
+    at new WaitTask (/home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/common/WaitTask.js:48:34)
+    at IsolatedWorld.waitForFunction (/home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/api/Realm.js:25:26)
+    at CdpFrame.waitForFunction (/home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/api/Frame.js:571:43)
+    at CdpFrame.<anonymous> (/home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/util/decorators.js:109:27)
+    at CdpPage.waitForFunction (/home/mischa/projects/PhysProof/tests/node_modules/puppeteer-core/lib/cjs/puppeteer/api/Page.js:1434:37)
+    at main (/home/mischa/projects/PhysProof/tests/progress-browser.js:164:16)

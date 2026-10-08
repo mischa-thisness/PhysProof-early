@@ -1,6 +1,8 @@
 // SPA HTML template - assembles the complete single-page application HTML
 // Imports CSS modules and combines with HTML structure and client-side JavaScript
 import { THEME_CSS } from '../styles/theme.js';
+import { FONT_HEAD } from '../styles/typography.js';
+import { FOUNDATION_CSS, APP_DESIGN_CSS } from '../styles/design-system.js';
 import { BASE_CSS } from '../styles/base.js';
 import { GRAPH_CSS } from '../styles/graph.js';
 import { LIVE_CSS } from '../styles/live.js';
@@ -55,17 +57,11 @@ const HTML_HEAD = `<!DOCTYPE html>
 <title>PhysProof — Dependency Graph</title>
 <link rel="alternate" type="application/rss+xml" title="PhysProof Session Journal" href="/feed.xml">
 <link rel="alternate" type="application/rss+xml" title="PhysProof Heartbeats" href="/heartbeats.xml">
-<style>
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/jetbrains-mono-v21-latin-regular.woff2') format('woff2'); }
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/jetbrains-mono-v21-latin-600.woff2') format('woff2'); }
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/jetbrains-mono-v21-latin-700.woff2') format('woff2'); }
-</style>
-<link rel="preload" href="/fonts/jetbrains-mono-v21-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
+${FONT_HEAD}
 <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js" integrity="sha384-eEu5CTj3qGvu9PdJuS+YlkNi7d2XxQROAFYOr59zgObtlcux1ae1Il3u7jvdCSWu" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js" integrity="sha384-trt5UkaI73mRdcngswspDe4cRMaS9HcWgFr+IgtdUGBbsS4/9FF7MDIX7xl+O9zI" crossorigin="anonymous"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" crossorigin="anonymous">
-<link rel="stylesheet" href="https://fonts.cdnfonts.com/css/latin-modern-roman" media="print" onload="this.media='all'">
 `;
 
 // HTML body, modals, client-side JavaScript, and closing tags (lines 1550-5315 of original)
@@ -775,6 +771,9 @@ export function buildSpaHtml(opts) {
     // !important. See dashboard/src/styles/responsive.js.
     + RESPONSIVE_CSS + '\n'
     + SESSION_CONTINUITY_CSS + '\n'
+    + '</style>\n<style id="pp-design-system">\n'
+    + FOUNDATION_CSS + '\n'
+    + APP_DESIGN_CSS + '\n'
     + '</style>\n'
     + '</head>\n'
     + HTML_BODY;

@@ -274,7 +274,12 @@ function renderProgressSummary(data) {
   var review=data && data.methodology ? data.methodology : null;
   if(review && review.annotation_status==='stale') { var lag=poCount(review.review_lag_commits); text+=' · source changed since this review'+(lag?' · '+lag+' commit'+(lag===1?'':'s')+' since review':''); }
   else if(review && review.annotation_status==='unavailable') text+=' · review status unknown';
-  return '<a class="pp-observatory-summary" href="/progress" data-progress-route="true"><strong>Progress</strong><span>· '+poEsc(text)+'</span></a>';
+  var compact=latest ? 'review s'+poText(latest.session)+' · '+latest.retired_axioms.length+' retired' : known ? 'review records' : PP_PROGRESS.phase==='loading'?'loading':'unavailable';
+  if(PP_PROGRESS.error && data) compact+=' · refresh failed';
+  else if(review && review.annotation_status==='stale') compact+=' · review stale';
+  else if(review && review.annotation_status==='unavailable') compact+=' · status unknown';
+  else if(p.status==='stale'||p.status==='partial') compact+=' · '+poStatus(p.status).toLowerCase();
+  return '<a class="pp-observatory-summary" href="/progress" data-progress-route="true" aria-label="Progress: '+poEsc(text)+'"><strong>Progress</strong><span class="pp-summary-full">· '+poEsc(text)+'</span><span class="pp-summary-compact" aria-hidden="true">· '+poEsc(compact)+'</span></a>';
 }
 function renderProgress(data) {
   if(arguments.length===0) data=PP_PROGRESS.data;
@@ -297,7 +302,7 @@ function renderProgress(data) {
 }
 function poInstallStyles() {
   if(document.getElementById('progress-observatory-style')) return;
-  var style=document.createElement('style'); style.id='progress-observatory-style'; style.textContent=PP_PROGRESS_CSS; document.head.appendChild(style);
+  var style=document.createElement('style'); style.id='progress-observatory-style'; style.textContent=PP_PROGRESS_CSS; var contract=document.getElementById('pp-design-system'); if(contract) document.head.insertBefore(style,contract); else document.head.appendChild(style);
 }
 function poUpdateMounted() {
   var root=document.getElementById('progress-observatory');

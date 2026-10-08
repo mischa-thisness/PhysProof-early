@@ -280,7 +280,7 @@ export default {
       // Interactive research explainer. Its own navigation and proof-status
       // labels are part of the standalone HTML, bundled from one source file.
       if (path === "/explain/spectral-gap" || path === "/explain/spectral-gap/") {
-        return new Response(SPECTRAL_GAP_HTML, { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
+        return new Response(withChrome(SPECTRAL_GAP_HTML, "/explain/spectral-gap"), { headers: withSecurityHeaders({ "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }) });
       }
 
       // Proof Atlas — every module and declaration of the Lean source as one

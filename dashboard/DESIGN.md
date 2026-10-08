@@ -1,0 +1,107 @@
+# PhysProof observatory design
+
+The interface should make a large research record easy to inspect, read, and
+question. Its visual identity combines warm paper, deep green ink, restrained
+teal interaction, and an editorial reading hierarchy.
+
+## Shared sources
+
+- src/styles/theme.js: colors, semantic evidence states, type scale, radii,
+  control sizes, shadows, and motion.
+- src/styles/typography.js: self-hosted font declarations and the common
+  preload. Source Sans 3 is licensed in LICENSES/SourceSans3-OFL.txt.
+- src/styles/design-system.js: shared foundations and the app, Atlas, and
+  satellite presentation contracts.
+- src/styles/responsive.js: layout and scroll ownership at each breakpoint.
+- src/html/shell.js: installs the app contract after legacy component rules.
+  Dynamically installed Progress and Roadmap CSS goes before that contract.
+- src/lib/satellite-chrome.js: applies the same fonts, palette, masthead,
+  controls, and reading profile to registered standalone pages.
+
+Keep authored diagrams, equations, syntax tokens, chart geometry, and
+scientific color encodings local to their renderer. Interface consistency
+must not change what an illustration or evidence status means.
+
+## Typography
+
+| Role | Family | Application |
+|---|---|---|
+| Interface | Source Sans 3 | Navigation, labels, controls, working prose, metadata |
+| Editorial | Crimson Pro | Identity, page titles, paper titles, long-form readers |
+| Technical | JetBrains Mono | Lean source, theorem identifiers, numeric evidence |
+
+Use the --font-ui, --font-reading, and --font-mono variables. Do not add
+another font CDN or a near-duplicate local font name. The variable sans and
+serif faces cover their declared weight ranges; monospace has 400/600/700.
+
+Body UI text starts at 15px. Reading prose is 19px with generous leading.
+Dense metadata uses 12–13px; short uppercase labels can use 11px. Text inside
+an authored SVG follows its coordinate system rather than a global font-size
+override. KaTeX keeps its own mathematical faces.
+
+## Color and surfaces
+
+Both themes use the same hierarchy: page ground, quiet surface, inset
+surface, and raised surface. Teal means interaction or selection. Green,
+amber, red, blue, and purple retain their evidence meanings and accompany
+words or marks; they are not interchangeable decorative accents.
+
+Use borders and spacing before shadows. Controls use the small radius,
+cards the medium radius, dialogs the large radius. Pills are for statuses,
+not every piece of navigation. The graph retains categorical phase hues
+while its large backgrounds and proven nodes stay quiet. Persistent glow
+is limited to selected or active nodes.
+
+The Atlas canvas retains its dark galaxy and blueprint stages. Those
+data-visualization palettes have their own contrast and semantic constraints.
+Its navigation and inspector use the shared interface system.
+
+## Layout and interactions
+
+The header has an identity/navigation row and a full-width evidence strip.
+Desktop keeps the complete metric set. Phone keeps the existing explicit
+“more” disclosure and the five navigation destinations. The compact Progress
+summary still states when a review is stale or a refresh failed; its accessible
+name retains the full account.
+
+At 599px and below, bottom navigation and a single-column reading layout
+apply. At 600–1023px, tablet navigation and the Live segmented control apply.
+At 1024px and above, inspectors and the Live research columns can share the
+screen. Short landscape viewports retain the compact header rules.
+
+#content is the one scrolling container on phone and tablet. Desktop panels
+retain min-height: 0 so scrollable content can shrink inside the workspace.
+Dialogs and drawers contain their own scrolling.
+
+Every selected graph lens/filter exposes aria-pressed; route links expose
+aria-current where appropriate. Keyboard focus uses a visible teal outline.
+Reduced-motion preferences shorten transitions and stop decorative animation.
+Touch controls use the existing 44px tier rules. Disabled, missing, stale,
+failed, and unknown evidence remain separate states.
+
+Paper readers use the shared screen typography and colors while keeping
+their print rules. Light-authored figures remain on light plates in dark
+reading mode. Pages with dedicated narrative navigation retain it while
+adopting the common tokens and font assets.
+
+## Verification
+
+Build and validate the emitted JavaScript, then run the existing smoke,
+header-metric, Progress, Roadmap, and Live continuity checks. Inspect actual
+screenshots; a successful build does not establish a usable layout.
+
+    node tests/design-system-browser.mjs --url URL --all
+
+This checks every registered route in both themes at phone and desktop
+widths, plus narrow, tablet, and landscape shell cases. It checks font loading,
+body typography, overflow, header/content budget, semantic text contrast,
+page errors, palette keyboard operation, graph selection state, phone
+navigation, and reduced motion. It saves a JSON report and screenshots under
+/tmp/physproof-design-audit.
+
+That test deliberately blocks optional third-party CDN resources so the
+self-hosted interface remains testable without them. It does not certify
+KaTeX, D3, WebGL rendering, all assistive technologies, or mathematical
+correctness. The separate smoke and Atlas suites retain those narrower
+integration checks. Use tests/dashboard-mobile-audit.js for detailed
+touch-target, content-vitality, scrolling, and short-viewport diagnostics.

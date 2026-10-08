@@ -10,9 +10,9 @@
 // pattern (memoized per isolate; sources stay pristine; one implementation
 // instead of edits to every page/bundler). It inserts:
 //   <head>  — theme bootstrap (verbatim from html/shell.js so the pages agree
-//             on the localStorage key), JetBrains Mono @font-face + preload,
+//             on the localStorage key), shared local fonts + preload,
 //             THEME_CSS tokens, and the masthead stylesheet
-//   <body>  — a slim 44px masthead: wordmark → /, section label, page label,
+//   <body>  — a responsive masthead: wordmark → /, section label, page label,
 //             prev/next siblings, theme toggle (hidden on darkOnly pages —
 //             their own body is hardcoded dark, and flipping the tokens would
 //             relight only the chrome)
@@ -23,6 +23,8 @@
 // the masthead's wordmark carries that job now.
 
 import { THEME_CSS } from '../styles/theme.js';
+import { FONT_HEAD } from '../styles/typography.js';
+import { FOUNDATION_CSS, SATELLITE_DESIGN_CSS } from '../styles/design-system.js';
 import { sitePage, siteSiblings, SITE_SECTIONS } from './site-registry.js';
 
 // Copied VERBATIM from html/shell.js (same contract as atlas/shell.js): the
@@ -34,12 +36,7 @@ const THEME_BOOTSTRAP = `<script>
 })();
 </script>`;
 
-const FONT_FACES = `<style>
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/jetbrains-mono-v21-latin-regular.woff2') format('woff2'); }
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/jetbrains-mono-v21-latin-600.woff2') format('woff2'); }
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/jetbrains-mono-v21-latin-700.woff2') format('woff2'); }
-</style>
-<link rel="preload" href="/fonts/jetbrains-mono-v21-latin-regular.woff2" as="font" type="font/woff2" crossorigin>`;
+
 
 // Masthead styles ride the THEME_CSS tokens, so the bar follows the page's
 // resolved theme (pinned dark on darkOnly pages via data-theme).
@@ -88,16 +85,6 @@ const CHROME_SCRIPT = `<script>
 </script>`;
 
 // ---- papers profile (Stage 2 P1) ------------------------------------------
-// The CSP bundlers strip Google-Fonts links from every paper, so the ten
-// papers that ask for 'Crimson Pro' had silently rendered in Georgia since
-// they shipped. These are the self-hosted latin-subset VARIABLE files (one
-// upright file covers 400–900; the CSS2 API served byte-identical files for
-// the two weights, which is how the variable font announced itself).
-const PAPER_FONT_FACES = `<style>
-@font-face { font-family: 'Crimson Pro'; font-style: normal; font-weight: 200 900; font-display: swap; src: url('/fonts/crimson-pro-v28-latin-var.woff2') format('woff2'); }
-@font-face { font-family: 'Crimson Pro'; font-style: italic; font-weight: 200 900; font-display: swap; src: url('/fonts/crimson-pro-v28-latin-var-italic.woff2') format('woff2'); }
-</style>`;
-
 // One dark override for the shared paper var family (all 15+ Papers/ sources
 // use the same --paper/--ink names; validation-as-proof adds four extras,
 // covered below). Scoped @media screen so PRINT keeps cream-and-ink, and
@@ -105,9 +92,9 @@ const PAPER_FONT_FACES = `<style>
 // blocks regardless of injection order. Figures become "plates": the papers'
 // hand-authored SVGs were inked for cream paper, so dark mode gives each one
 // a soft paper backing instead of pretending they were drawn for night.
-const PAPER_DARK_VARS = '--paper:#16130f;--paper-edge:#0d0b08;--ink:#e6dfd2;--ink-soft:#c6bfae;--ink-dim:#98917f;'
-  + '--rule:#3a352c;--code-bg:#211d17;--quote-bg:#1d1913;'
-  + '--muted:#9b937f;--faint:#221f19;--sel:#2c3322;'
+const PAPER_DARK_VARS = '--paper:var(--bg);--paper-edge:var(--bg1);--ink:var(--text);--ink-soft:var(--text2);--ink-dim:var(--text3);'
+  + '--rule:var(--border);--code-bg:var(--bg2);--quote-bg:var(--bg1);'
+  + '--muted:var(--text3);--faint:var(--bg2);--sel:var(--accent-soft);'
   + 'color-scheme:dark;';
 const PAPER_DARK_EXTRAS = 'body{background:var(--paper) !important;}'
   + 'figure, .figure, .fig { background:#f6f2e9; border-radius:6px; padding:10px 12px; }'
@@ -241,18 +228,23 @@ export function withChrome(html, href) {
   let out = CHROME_CACHE.get(key);
   if (out !== undefined) return out;
   const page = sitePage(href);
-  if (!page || page.ownChrome) { CHROME_CACHE.set(key, html); return html; }
+  if (!page) { CHROME_CACHE.set(key, html); return html; }
   const isPaper = !!PAPER_SECTIONS[page.section];
   const isShortPaper = !!PAPER_SHORT_SECTIONS[page.section];
   const headBlock = THEME_BOOTSTRAP
     + (page.darkOnly ? DARK_PIN : '')
-    + FONT_FACES
-    + (isPaper ? PAPER_FONT_FACES + PAPER_DARK_CSS + PAPER_TOC_CSS : '')
-    + '<style>' + THEME_CSS + '</style>'
+    + FONT_HEAD
+    + (isPaper ? PAPER_DARK_CSS + PAPER_TOC_CSS : '')
     + CHROME_CSS
     + (isShortPaper ? PAPER_SHORT_CSS : '')
     + (/property="og:title"/.test(html) ? '' : ogMetaHtml(page));
   out = html;
+  // Every profile now loads the same local font assets. Remove obsolete font
+  // CDN hints/links left in older standalone sources.
+  out = out.replace(/<link\b[^>]*href=["']https:\/\/fonts\.(?:googleapis|gstatic|cdnfonts)\.com[^>]*>/gi, '');
+  // This essay predates the site-wide theme key. Its dedicated switch and
+  // the common masthead must read/write the same preference.
+  if (href === '/wheeler-universe') out = out.replaceAll("'wheeler-theme'", "'theme'");
   // <head> anchor (fall back to prepending before <title> if a page ever
   // drops the plain tag; nothing matches → head block is skipped, the page
   // still serves).
@@ -264,7 +256,17 @@ export function withChrome(html, href) {
   }
   // <body> anchor for the masthead.
   const bm = out.match(/<body[^>]*>/);
-  if (bm) out = out.replace(bm[0], bm[0] + mastheadHtml(page));
+  if (bm) {
+    let bodyTag = bm[0];
+    if (isPaper) {
+      bodyTag = /\bclass="/.test(bodyTag)
+        ? bodyTag.replace('class="', 'class="pp-reading ')
+        : bodyTag.replace('>', ' class="pp-reading">');
+    }
+    out = out.replace(bm[0], bodyTag + (page.ownChrome ? '' : mastheadHtml(page)));
+  }
+  // Shared screen styles leave authored content and print geometry intact.
+  out = out.replace('</head>', '<style>' + THEME_CSS + '@media screen {' + FOUNDATION_CSS + '}' + SATELLITE_DESIGN_CSS + '</style></head>');
   // toggle/iframe script before </body> (append if the tag is missing).
   const tailBlock = CHROME_SCRIPT + (isPaper ? PAPER_TOC_SCRIPT : '');
   if (out.indexOf('</body>') !== -1) {

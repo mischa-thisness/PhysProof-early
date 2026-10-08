@@ -244,7 +244,7 @@ function renderRoadmapSummary() {
 }
 function rmInstallStyles() {
   if(typeof document==='undefined' || document.getElementById('roadmap-view-style')) return;
-  var style=document.createElement('style'); style.id='roadmap-view-style'; style.textContent=PP_ROADMAP_CSS; document.head.appendChild(style);
+  var style=document.createElement('style'); style.id='roadmap-view-style'; style.textContent=PP_ROADMAP_CSS; var contract=document.getElementById('pp-design-system'); if(contract) document.head.insertBefore(style,contract); else document.head.appendChild(style);
 }
 function rmUpdateMounted() {
   var root=document.getElementById('roadmap-view');
