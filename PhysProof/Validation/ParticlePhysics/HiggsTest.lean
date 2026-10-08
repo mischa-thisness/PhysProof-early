@@ -6,14 +6,14 @@ phase: 4
 difficulty: easy
 blocks: grand_unification
 blockedBy: measurement, consistency, testable_prediction
-desc: ATLAS+CMS combined Higgs boson mass measurement from CERN LHC
-relevance: The Higgs boson mass m_H = 125.25 ± 0.17 GeV (ATLAS+CMS combined, Nature 607,
-  2022) validates the spontaneous symmetry breaking mechanism formalized in
+desc: PDG 2022 world-average Higgs boson mass (ATLAS and CMS inputs) from CERN LHC
+relevance: The Higgs boson mass m_H = 125.25 ± 0.17 GeV (PDG 2022 world average; citation
+  repaired s921) validates the spontaneous symmetry breaking mechanism formalized in
   SymmetryBreaking.lean. The Higgs field acquiring a vacuum expectation value
   v = 246 GeV breaks electroweak symmetry SU(2)×U(1) → U(1)_EM, giving mass
   to W and Z bosons while keeping the photon massless.
-ref: ATLAS & CMS Collaborations, Nature 607, 52-59 (2022)
-url: https://doi.org/10.1038/s41586-022-04893-w
+ref: PDG 2022, Workman et al., PTEP 2022, 083C01
+url: https://doi.org/10.1093/ptep/ptac097
 links:
   - ATLAS+CMS 2023: Combined measurement of the Higgs boson mass from H to gamma gamma and H to ZZ to 4l decays | https://arxiv.org/abs/2308.04775 | paper
   - ATLAS+CMS 2015: Combined Measurement of the Higgs Boson Mass in pp Collisions at 7 and 8 TeV | https://arxiv.org/abs/1503.07589 | paper
@@ -23,7 +23,7 @@ contagion: 0
 ---
 /- @experiment
 - name: higgs_mass_combined
-  display_name: "Higgs boson mass (ATLAS+CMS combined)"
+  display_name: "Higgs boson mass (PDG 2022 world average)"
   lean_def: higgs_mass_combined
   value: 125.25
   uncertainty: 0.17
@@ -31,10 +31,10 @@ contagion: 0
   theory_bound: "[100, 200]"
   theory_bound_name: "SM perturbative + LEP exclusion"
   pass: true
-  reference: "ATLAS & CMS Collaborations, Nature 607, 52-59 (2022)"
-  doi: "10.1038/s41586-022-04893-w"
+  reference: "PDG 2022, Workman et al., PTEP 2022, 083C01 — world average of the ATLAS and CMS measurements. Citation repaired s921: the earlier Nature 607, 52 (2022) DOI is the ATLAS coupling-map paper, which does not measure the mass. PDG 2024 gives 125.20 ± 0.11 GeV (owner decision pending; not changed)"
+  doi: "10.1093/ptep/ptac097"
   year: 2022
-  lab: "CERN"
+  lab: "PDG"
 - name: higgs_vev
   display_name: "Higgs vacuum expectation value"
   lean_def: higgs_vev
@@ -79,18 +79,19 @@ symmetry breaking mechanism in our GUT formalization.
 
 ## Main definitions
 
-- `higgs_mass_combined` : m_H = 125.25 ± 0.17 GeV (ATLAS+CMS combined)
+- `higgs_mass_combined` : m_H = 125.25 ± 0.17 GeV (PDG 2022 world average; citation repaired s921)
 - `higgs_vev`           : v = 246.22 ± 0.01 GeV (Higgs vacuum expectation value)
 
 ## References
 
-- ATLAS & CMS Collaborations, Nature 607, 52-59 (2022)
-- doi: 10.1038/s41586-022-04893-w
+- PDG 2022, Workman et al., Prog. Theor. Exp. Phys. 2022, 083C01
+- doi: 10.1093/ptep/ptac097
 -/
 
 /- NARRATIVE
-This file validates the spontaneous symmetry breaking mechanism by encoding the ATLAS+CMS
-combined Higgs boson mass measurement m_H = 125.25 +- 0.17 GeV (Nature 2022) and the
+This file validates the spontaneous symmetry breaking mechanism by encoding the PDG 2022
+world-average Higgs boson mass m_H = 125.25 +- 0.17 GeV (ATLAS and CMS inputs; citation
+repaired s921) and the
 Higgs vacuum expectation value v = 246.22 +- 0.01 GeV. The file proves the mass is
 consistent with the SM perturbative window [100, 200] GeV (bounded below by LEP exclusion
 and above by vacuum stability), that the Higgs is lighter than the VEV as expected from
@@ -103,12 +104,6 @@ critical input for vacuum stability analysis relevant to the hierarchy problem.
 -/
 
 /- REFERENCES
-PAPER: ATLAS & CMS Collaborations, "A detailed map of Higgs boson interactions", Nature 607, 52 (2022)
-  url: https://doi.org/10.1038/s41586-022-04893-w
-  doi: 10.1038/s41586-022-04893-w
-  cited_by: 1300
-  "Combined ATLAS+CMS Higgs mass: m_H = 125.25 +- 0.17 GeV"
-
 PAPER: ATLAS Collaboration, "Observation of a new particle in the search for the Standard Model Higgs boson", Phys. Lett. B 716, 1 (2012)
   url: https://doi.org/10.1016/j.physletb.2012.08.020
   doi: 10.1016/j.physletb.2012.08.020
@@ -119,7 +114,7 @@ PAPER: PDG 2022, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
   url: https://pdg.lbl.gov/
   doi: 10.1093/ptep/ptac097
   cited_by: 8000
-  "Higgs VEV v = 246.22 GeV derived from Fermi constant G_F"
+  "Higgs mass world average m_H = 125.25 +- 0.17 GeV (citation repaired s921; the PDG 2024 edition gives 125.20 +- 0.11 GeV, owner decision pending); Higgs VEV v = 246.22 GeV derived from Fermi constant G_F"
 -/
 
 import PhysProof.Validation.Falsifiability
@@ -134,12 +129,19 @@ set_option relaxedAutoImplicit false
 set_option linter.style.longLine false
 namespace PhysProof
 
-/-- Higgs boson mass (ATLAS+CMS combined).
-    Reference: ATLAS & CMS Collaborations, Nature 607, 52-59 (2022). -/
+/-- Higgs boson mass, PDG 2022 world average of the ATLAS and CMS measurements:
+    m_H = 125.25 ± 0.17 GeV.
+    **CITATION REPAIRED (s921):** this row cited "ATLAS & CMS, Nature 607, 52 (2022)",
+    DOI 10.1038/s41586-022-04893-w, which is the ATLAS-only coupling-map paper; it does not
+    measure the mass (its text takes 125.09 GeV as an input). The value is the PDG 2022
+    world average — see META/experimental-validation-2026-10-07/ledger-particle_qft.md.
+    Owner question (not changed here): PDG 2024 now gives 125.20 ± 0.11 GeV (S = 1.4),
+    a different datum; refreshing would also tighten `higgs_quartic_lambda_derived`.
+    Reference: PDG 2022, Workman et al., Prog. Theor. Exp. Phys. 2022, 083C01. -/
 def higgs_mass_combined : Measurement where
-  experimentName := "Higgs boson mass (ATLAS+CMS combined)"
-  source := "ATLAS & CMS Collaborations, Nature 607, 52-59 (2022)"
-  doi := "10.1038/s41586-022-04893-w"
+  experimentName := "Higgs boson mass (PDG 2022 world average)"
+  source := "PDG 2022, Workman et al., Prog. Theor. Exp. Phys. 2022, 083C01 (world average)"
+  doi := "10.1093/ptep/ptac097"
   year := 2022
   value := 12525 / 100 -- 125.25 GeV
   uncertainty := 17 / 100 -- ± 0.17 GeV
@@ -299,14 +301,14 @@ theorem higgsVEVTest_consistent :
 
 /-! ## Long-chain reasoning: Higgs mass + VEV → quartic coupling λ ≈ 0.129 -/
 
-/-- **Long-chain reasoning theorem** linking the ATLAS+CMS combined
-    Higgs mass measurement to the PDG Higgs VEV and the derived
+/-- **Long-chain reasoning theorem** linking the PDG 2022 world-average
+    Higgs mass to the PDG Higgs VEV and the derived
     quartic coupling `λ ≈ m_H²/(2v²)`.
 
     ### The chain
 
     1. **Higgs mass** (`higgs_mass_combined`): `m_H = 125.25 ± 0.17 GeV`
-       (ATLAS+CMS combined, *Nature* 2022).
+       (PDG 2022 world average).
 
     2. **Higgs VEV** (`higgs_vev`): `v = 246.22 ± 0.01 GeV` (PDG 2022,
        derived from G_F).

@@ -103,8 +103,8 @@ breaks: The nested-interval image captures the consistency and disjointness proo
   theory_bound: "[1400, 1800]"
   theory_bound_name: "Pippard/BCS coherence length for Type-I Al"
   pass: true
-  reference: "Tinkham, Introduction to Superconductivity (Dover, 2nd ed., 2004)"
-  doi: "10.1007/b97452"
+  reference: "Tinkham, Introduction to Superconductivity (Dover, 2nd ed., 2004), ISBN 978-0486435039. Citation repaired s921: the earlier DOI 10.1007/b97452 resolves to an unrelated Fourier-analysis book; the Dover edition has no DOI"
+  doi: ""
   year: 2004
   lab: "Type-I superconductor parameter (textbook reference)"
 -/
@@ -247,7 +247,8 @@ T_λ ≈ 2.18 K (bulk).
   in Two-Dimensional ⁴He Films." *Phys. Rev. Lett.* **40**, 1727. DOI:
   10.1103/PhysRevLett.40.1727.
 - Tinkham, M. (2004). *Introduction to Superconductivity*. 2nd ed.
-  Dover. DOI: 10.1007/b97452.
+  Dover. ISBN 978-0486435039 (no DOI; the 10.1007/b97452 formerly listed here
+  resolves to an unrelated book — repaired s921).
 - Kosterlitz, J.M., Thouless, D.J. (1973). "Ordering, metastability and
   phase transitions in two-dimensional systems." *J. Phys. C* **6**, 1181.
 - Nelson, D.R., Kosterlitz, J.M. (1977). "Universal Jump in the
@@ -296,11 +297,10 @@ PAPER: Bishop, Reppy, "Study of the Superfluid Transition in Two-Dimensional 4He
   cited_by: 2400
   "First experimental observation of the Kosterlitz-Thouless universal jump in superfluid density in 2D 4He films."
 
-TEXTBOOK: Tinkham, "Introduction to Superconductivity", Dover (2nd ed., 2004)
-  url: https://doi.org/10.1007/b97452
-  doi: 10.1007/b97452
-  cited_by: 4500
-  "Standard reference for BCS/Pippard coherence lengths; Al has xi_0 ≈ 1600 nm."
+TEXTBOOK: Tinkham, "Introduction to Superconductivity", Dover (2nd ed., 2004), ISBN 978-0486435039
+  url: ""
+  doi: ""
+  "Standard reference for BCS/Pippard coherence lengths; Al has xi_0 ≈ 1600 nm. No DOI: the 10.1007/b97452 previously given here resolves to an unrelated Fourier-analysis book (repaired s921)"
 -/
 
 import PhysProof.Validation.TestablePrediction
@@ -401,11 +401,14 @@ def bkt_universal_jump_temperature : Measurement where
     free-electron inputs; the kernel will refuse the honest version,
     and any passing version requires cherry-picking v_F (see
     `aluminum_coherence_free_electron_derivation_excluded`).
-    Reference: Tinkham, Introduction to Superconductivity (2004). -/
+    **CITATION REPAIRED (citation audit 2026-10-07):** the DOI 10.1007/b97452 previously
+    carried here resolves to an unrelated Fourier-analysis book; the Dover edition has
+    no DOI, so the field is empty and the ISBN is given in `source` — see META/experimental-validation-2026-10-07/ledger-condensed_thermo_compute.md.
+    Reference: Tinkham, Introduction to Superconductivity, 2nd ed. (Dover, 2004). -/
 def aluminum_coherence_length : Measurement where
   experimentName := "Aluminum BCS coherence length ξ₀"
-  source := "Tinkham, Introduction to Superconductivity (Dover, 2nd ed., 2004)"
-  doi := "10.1007/b97452"
+  source := "Tinkham, Introduction to Superconductivity (Dover, 2nd ed., 2004), ISBN 978-0486435039"
+  doi := ""
   year := 2004
   value := 1600 -- 1600 nm
   uncertainty := 100 -- ± 100 nm
