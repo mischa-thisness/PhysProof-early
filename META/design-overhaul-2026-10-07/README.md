@@ -30,3 +30,18 @@ These checks are not full accessibility, print-pagination, mathematical or
 every-device certification. The normal-browser Atlas observation covers one
 specific declaration-navigation path; it does not erase the earlier restricted
 test's failure or certify every rendering mode.
+
+## Publication followup — 2026-10-08 UTC
+
+The Worker upload, production JavaScript validation, 16 production smoke checks,
+11 API probes, and session-journal readback succeeded. The first complete deploy
+returned exit 2 because source revisions and derived inputs changed during the
+shared publication. A first data-only retry also observed different revision
+stamps. Both failures are preserved in `deploy-first.txt`, `freshness-first.json`,
+`data-retry-first.txt`, and `freshness-retry-first.json`.
+
+After the source revision stabilized, the data-only retry passed. The independent
+full freshness check then passed against revision `a39b57137`: **0 STALE,
+0 FIDELITY, 0 REGRESSED, 0 INCONCLUSIVE, 0 instrument failures**. See
+`data-sync-final.txt`, `fidelity-final.json`, `freshness-final.json`, and
+`freshness-final.txt`. This later success does not change the earlier exit codes.
