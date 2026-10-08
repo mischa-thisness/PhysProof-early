@@ -1,0 +1,7 @@
+PASS: deployed /live sanitizer contains SVG selectors {
+  before: 'rgb(0, 0, 0)',
+  after: 'rgb(0, 0, 0)',
+  inside: 'rgb(255, 0, 0)',
+  scoped: true,
+  purifier: 'function'
+}

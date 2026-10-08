@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-08T02:21:53.331880+00:00",
+  "updated_at": "2026-10-08T02:54:19.242340+00:00",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -239,7 +239,7 @@
       "targets": "PvsNPCompiled.lean C4, C5, C7; PolyTime.lean:100-102; TuringComplete.lean:80-82",
       "audit_level": "L2",
       "status": "partial",
-      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. Remaining: exact-versus-bounded certificate normalization, full NP-class equivalence, actual polynomial-time CNF serialization, and unbounded-counter encoding into byte-valued BF cells.",
+      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. A finite TM2 now evaluates each fixed natural polynomial on unary inputs within a proved polynomial bound, with clean halting tapes. Remaining: exact-versus-bounded certificate normalization, full NP-class equivalence, actual polynomial-time CNF serialization, and unbounded-counter encoding into byte-valued BF cells.",
       "evidence": [
         "PhysProof/Foundations/Complexity/FiniteComposition.lean",
         "PhysProof/Foundations/Complexity/PolyTimeClosure.lean",
@@ -262,7 +262,13 @@
         "WAVE9-FRAMING.md",
         "CERTIFICATE-RUNTIME-NEXT.md",
         "receipts/wave9-framing-local.txt",
-        "receipts/wave9-main-build.txt"
+        "receipts/wave9-main-build.txt",
+        "PhysProof/Foundations/Complexity/CookLevin/PolynomialMachine.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/unary-source-manifest.json",
+        "WAVE10-POLYNOMIAL.md",
+        "receipts/wave10-polynomial-local.txt",
+        "receipts/wave10-main-build.txt",
+        "receipts/wave10-source-files.json"
       ]
     },
     {
@@ -713,9 +719,38 @@
         "receipts/wave9-source-files.json",
         "WAVE9-FRAMING.md"
       ]
+    },
+    {
+      "label": "Wave 9 publication and remaining header diagnostics",
+      "status": "partial",
+      "detail": "The public catalogue matches exactly and both browser suites pass. The first attempt stopped on stale Atlas interfaces; after a full rebuild, code deployed. The retry failed on an intermediate lagging sync stamp, then the final check found emission-history coverage stale and Progress inconclusive after a concurrent commit. All observations are retained.",
+      "evidence": [
+        "publication/wave9-preflight-failure.log",
+        "publication/wave9-retry-verification.log",
+        "publication/wave9-final-header-check.json",
+        "publication/wave9-catalogue-readback.json",
+        "publication/wave9-browser.log"
+      ]
+    },
+    {
+      "label": "Wave 10 polynomial evaluator integration",
+      "status": "done",
+      "detail": "Full main build: 8878 jobs, 16728 declarations plus 18380 generated declarations, all six linters passed. Eight generic machine modules construct fixed-polynomial unary evaluation with clean halting tapes. Pure-kernel guards and zero/constant/quadratic executions pass. Certificate normalization and full NP-class equivalence remain open.",
+      "evidence": [
+        "WAVE10-POLYNOMIAL.md",
+        "receipts/wave10-polynomial-local.txt",
+        "receipts/wave10-main-build.txt",
+        "receipts/wave10-source-files.json"
+      ]
     }
   ],
   "updates": [
+    {
+      "date": "2026-10-08T02:54:19.242340+00:00",
+      "author": "Codex",
+      "title": "A checked calculator for certificate bounds",
+      "text": "An actual finite TM2 computes any fixed natural polynomial on unary inputs with a proved polynomial time bound and clean halting tapes. The eight-module extraction passed the full 8878-job main build. Input/certificate length comparison and padding still need construction; A14 remains partial."
+    },
     {
       "date": "2026-10-08T02:21:53.331880+00:00",
       "author": "Codex",
@@ -802,7 +837,7 @@
     {
       "id": "s920-openai-np-encoding",
       "question": "How do the unary-framed, bounded-length, finite-work-alphabet source verifiers map to the original exact-length concatenated InNP definition?",
-      "next_step": "Alphabet restriction and framed-input conversion are now constructed. The original exact certificate-length clause is preserved. Build polynomial-time length calculation/comparison or padding, prove exact-versus-bounded normalization and the reverse direction before identifying the NP classes."
+      "next_step": "Finite-alphabet restriction, framed-input conversion, and a clean fixed-polynomial unary evaluator are constructed. Build length reading/comparison or padding while preserving input and certificate, then prove exact-versus-bounded normalization and both NP-class directions."
     }
   ]
 }

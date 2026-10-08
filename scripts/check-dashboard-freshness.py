@@ -510,7 +510,9 @@ class Checker:
         waits = [float(x) for x in self.args.poll_schedule.split(",")] if self.args.poll_schedule else DEFAULT_SCHEDULE
         cap = float(self.args.poll_cap) if self.args.poll_cap is not None else DEFAULT_CAP
         cap = max(min(5.0, cap), cap - float(self.poll.get("window_s") or 0))  # one propagation budget in total
-        others = [k for k in eps if k not in nonce_paths]
+        # An aggregate endpoint can carry both a current nonce and a stale
+        # secondary KV value (notably last-sync). Recheck that endpoint too.
+        others = eps
         t0 = time.monotonic()
         rounds = []
         for off in [0.0] + schedule_offsets(waits[1:] or [cap], cap):
@@ -531,6 +533,21 @@ class Checker:
         if r.get("status") != 200:
             return False  # a failing endpoint is reported as such, not waited out
         for row in self.manifest["rows"]:
+            # Worker-authored timestamps cannot be compared to the locally
+            # materialized response. They CAN be checked for same-sync
+            # coherence, using the same manifest contract as the verdict.
+            if any(c.get("name") == "sync_stamp" for c in row.get("contracts", [])):
+                stamps = {f["name"]: f["live"] for f in row.get("fields", [])
+                          if f["name"] in ("synced_at", "last_sync")}
+                if len(stamps) == 2 and any(s.partition(":")[0] == key for s in stamps.values()):
+                    try:
+                        synced = self.resolve(stamps["synced_at"], self.live, "live")
+                        last = self.resolve(stamps["last_sync"], self.live, "live")
+                    except EndpointFailed:
+                        pass  # endpoint errors remain instrument failures
+                    else:
+                        if synced is not MISSING and last is not MISSING and synced != last:
+                            return True
             for f in row.get("fields", []):
                 spec = f["live"]
                 if not isinstance(spec, str) or spec.partition(":")[0] != key or not f.get("fidelity", True):

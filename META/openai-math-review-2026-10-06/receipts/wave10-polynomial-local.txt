@@ -1,0 +1,27 @@
+Codex, session 920. Isolated managed worktree, current PhysProof Lean toolchain unchanged.
+LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.PolynomialMachine
+
+Result: exit 0, Build completed successfully (8275 jobs).
+Pure-kernel guards pass on guard/loop, adder, copy/transfer, transducer, multiplier, radix, Horner and complete evaluator. Concrete zero, constant and quadratic execution examples checked. Eight Lean modules, no new axiom/sorry/native escape. This is a local check, not yet a main build or kernel replay.
+Log SHA256: 935ba2fc0979980f90a7fb4d2e23c8ec25a0bf2d5da672342a281a7079078089
+
+  StateTransition.EvalsToInTime (Turing.TM2.step p)
+    { l := some (labels MachineHorner.Label.start), var := ((ambient, ()), register), stk := base }
+    (some
+      { l := exit, var := ((ambient, ()), none),
+        stk := MachineHorner.resultTapes slots base (MachineHorner.value radix digits width) })
+    (Polynomial.eval (MachineHorner.operandLength radix digits width) (MachineHorner.timePolynomial width))
+⚠ [8275/8275] Built PhysProof.Foundations.Complexity.CookLevin.PolynomialMachine (4.4s)
+warning: PhysProof/Foundations/Complexity/CookLevin/PolynomialMachine.lean:381:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/PolynomialMachine.lean:426:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PhysProof/Foundations/Complexity/CookLevin/PolynomialMachine.lean:440:0: PhysProof.CookLevin.Machines.quadraticOutputs :
+  Turing.TM2OutputsInTime (PolynomialMachine.machine (2 * Polynomial.X ^ 2 + 3 * Polynomial.X + 1)) (natBits 4)
+    (some (natBits 45))
+    (Polynomial.eval 4 (PolynomialMachine.timePolynomial (2 * Polynomial.X ^ 2 + 3 * Polynomial.X + 1)))
+info: PhysProof/Foundations/Complexity/CookLevin/PolynomialMachine.lean:442:0: PhysProof.CookLevin.Machines.PolynomialMachine.computableInPolyTime (p : Polynomial ℕ) :
+  Turing.TM2ComputableInPolyTime encodeWord encodeWord fun x ↦ Polynomial.eval x p
+Build completed successfully (8275 jobs).

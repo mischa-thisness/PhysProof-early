@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-08T02:21:53.331880+00:00",
+  "updated_at": "2026-10-08T02:54:19.242340+00:00",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -239,7 +239,7 @@
       "targets": "PvsNPCompiled.lean C4, C5, C7; PolyTime.lean:100-102; TuringComplete.lean:80-82",
       "audit_level": "L2",
       "status": "partial",
-      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. Remaining: exact-versus-bounded certificate normalization, full NP-class equivalence, actual polynomial-time CNF serialization, and unbounded-counter encoding into byte-valued BF cells.",
+      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. A finite TM2 now evaluates each fixed natural polynomial on unary inputs within a proved polynomial bound, with clean halting tapes. Remaining: exact-versus-bounded certificate normalization, full NP-class equivalence, actual polynomial-time CNF serialization, and unbounded-counter encoding into byte-valued BF cells.",
       "evidence": [
         "PhysProof/Foundations/Complexity/FiniteComposition.lean",
         "PhysProof/Foundations/Complexity/PolyTimeClosure.lean",
@@ -262,7 +262,13 @@
         "WAVE9-FRAMING.md",
         "CERTIFICATE-RUNTIME-NEXT.md",
         "receipts/wave9-framing-local.txt",
-        "receipts/wave9-main-build.txt"
+        "receipts/wave9-main-build.txt",
+        "PhysProof/Foundations/Complexity/CookLevin/PolynomialMachine.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/unary-source-manifest.json",
+        "WAVE10-POLYNOMIAL.md",
+        "receipts/wave10-polynomial-local.txt",
+        "receipts/wave10-main-build.txt",
+        "receipts/wave10-source-files.json"
       ]
     },
     {
@@ -713,9 +719,38 @@
         "receipts/wave9-source-files.json",
         "WAVE9-FRAMING.md"
       ]
+    },
+    {
+      "label": "Wave 9 publication and remaining header diagnostics",
+      "status": "partial",
+      "detail": "The public catalogue matches exactly and both browser suites pass. The first attempt stopped on stale Atlas interfaces; after a full rebuild, code deployed. The retry failed on an intermediate lagging sync stamp, then the final check found emission-history coverage stale and Progress inconclusive after a concurrent commit. All observations are retained.",
+      "evidence": [
+        "publication/wave9-preflight-failure.log",
+        "publication/wave9-retry-verification.log",
+        "publication/wave9-final-header-check.json",
+        "publication/wave9-catalogue-readback.json",
+        "publication/wave9-browser.log"
+      ]
+    },
+    {
+      "label": "Wave 10 polynomial evaluator integration",
+      "status": "done",
+      "detail": "Full main build: 8878 jobs, 16728 declarations plus 18380 generated declarations, all six linters passed. Eight generic machine modules construct fixed-polynomial unary evaluation with clean halting tapes. Pure-kernel guards and zero/constant/quadratic executions pass. Certificate normalization and full NP-class equivalence remain open.",
+      "evidence": [
+        "WAVE10-POLYNOMIAL.md",
+        "receipts/wave10-polynomial-local.txt",
+        "receipts/wave10-main-build.txt",
+        "receipts/wave10-source-files.json"
+      ]
     }
   ],
   "updates": [
+    {
+      "date": "2026-10-08T02:54:19.242340+00:00",
+      "author": "Codex",
+      "title": "A checked calculator for certificate bounds",
+      "text": "An actual finite TM2 computes any fixed natural polynomial on unary inputs with a proved polynomial time bound and clean halting tapes. The eight-module extraction passed the full 8878-job main build. Input/certificate length comparison and padding still need construction; A14 remains partial."
+    },
     {
       "date": "2026-10-08T02:21:53.331880+00:00",
       "author": "Codex",
@@ -802,7 +837,7 @@
     {
       "id": "s920-openai-np-encoding",
       "question": "How do the unary-framed, bounded-length, finite-work-alphabet source verifiers map to the original exact-length concatenated InNP definition?",
-      "next_step": "Alphabet restriction and framed-input conversion are now constructed. The original exact certificate-length clause is preserved. Build polynomial-time length calculation/comparison or padding, prove exact-versus-bounded normalization and the reverse direction before identifying the NP classes."
+      "next_step": "Finite-alphabet restriction, framed-input conversion, and a clean fixed-polynomial unary evaluator are constructed. Build length reading/comparison or padding while preserving input and certificate, then prove exact-versus-bounded normalization and both NP-class directions."
     }
   ],
   "families": [
@@ -9442,6 +9477,11 @@
       "sha256": "a3da9e91fa023198b52c94ff27f1a724fcb7049f87f96bc358da0ccf966c3435"
     },
     {
+      "name": "svg-selector-isolation.txt",
+      "text": "Before: node tests/dashboard-smoke.js — all hard assertions passed (one soft warning).\nAfter: node tests/dashboard-smoke.js — all hard assertions passed (one soft warning).\nnode tests/svg-style-isolation.js — PASS: diagram selector isolation, styles in defs, CSS animation, reduced motion, repeated rendering, malformed CSS/XML and unsupported-browser fallback.\n\nThe regression caught nested implicit scopes on repeated sanitization; flattened them before the final passing run. Tests cover the actual sanitizer helper in Chromium. Name-defining CSS rules still require authored unique names.\n",
+      "sha256": "046ff4e416d8fe89864184ed50af5cb3cf7d12057a492cb8ff596ce50a25d93e"
+    },
+    {
       "name": "tm2-composition-build.log",
       "text": "⚠ [8265/8266] Replayed PhysProof.Foundations.Complexity.FiniteMachineTrace\nwarning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:25:20: missing space in the source\n\nThis part of the code\n  'a=some'\nshould be written as\n  'a = some'\n\n\nNote: This linter can be disabled with `set_option linter.style.whitespace false`\nwarning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:25:37: missing space in the source\n\nThis part of the code\n  'a)=some'\nshould be written as\n  'a) = some'\n\n\nNote: This linter can be disabled with `set_option linter.style.whitespace false`\nwarning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:40:35: missing space in the source\n\nThis part of the code\n  'a)=some'\nshould be written as\n  'a) = some'\n\n\nNote: This linter can be disabled with `set_option linter.style.whitespace false`\nwarning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:73:1: 'theorem polynomial_eval_mono (p : Polynomial ℕ) {a b : ℕ} (h : a ≤ b) : p.eval a ≤ p.eval b := by\n  induction p using Polynomial.induction_on' with\n  | add p q hp hq => simpa only [Polynomial.eval_add] using Nat.add_le_add hp hq\n  | monomial n x =>\n    simpa only [Polynomial.eval_monomial] using\n      Nat.mul_le_mul_left x\n        (Nat.pow_le_pow_left h n)' starts on column 1, but all commands should start at the beginning of the line.\n\nNote: This linter can be disabled with `set_option linter.style.whitespace false`\n⚠ [8266/8266] Built PhysProof.Foundations.Complexity.FiniteComposition (4.2s)\nwarning: PhysProof/Foundations/Complexity/FiniteComposition.lean:434:4: 'simp [boundaryCfg, transferCfg, twoStacks, Machine.single, source, target,\n      sourceAlphabet, targetAlphabet, auxiliary]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.\n\nNote: This linter can be disabled with `set_option linter.flexible false`\ninfo: PhysProof/Foundations/Complexity/FiniteComposition.lean:436:4: 'exact ⟨fun _ => rfl, fun _ => rfl⟩' uses '⊢'!\nwarning: PhysProof/Foundations/Complexity/FiniteComposition.lean:549:61: missing space in the source\n\nThis part of the code\n  'a=some'\nshould be written as\n  'a = some'\n\n\nNote: This linter can be disabled with `set_option linter.style.whitespace false`\nwarning: PhysProof/Foundations/Complexity/FiniteComposition.lean:584:1: 'theorem output_length (M : Machine) {s t : List Bool} {n : ℕ} (h : Trace M.step n (M.initialCfg s) (M.finalCfg t)) :\n    t.length ≤ s.length + n * M.growth := by\n  simpa only [initial_volume, final_volume] using\n    M.trace_volume h' starts on column 1, but all commands should start at the beginning of the line.\n\nNote: This linter can be disabled with `set_option linter.style.whitespace false`\nwarning: PhysProof/Foundations/Complexity/FiniteComposition.lean:648:1: 'theorem length_bound (P : PolyProgram ea eb f) (a : α) : (eb (f a)).length ≤ P.sizeBound.eval (ea a).length :=\n  by\n  obtain ⟨n, hn, ht⟩ := P.outputs a\n  have hl := P.machine.output_length ht\n  simp only [sizeBound, Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_mul, Polynomial.eval_C]\n  exact\n    hl.trans\n      (Nat.add_le_add_left (Nat.mul_le_mul_right _ hn)\n        _)' starts on column 1, but all commands should start at the beginning of the line.\n\nNote: This linter can be disabled with `set_option linter.style.whitespace false`\nwarning: PhysProof/Foundations/Complexity/FiniteComposition.lean:673:1: 'def congr (P : PolyProgram ea eb f) (f' : α → β) (h : ∀ a, f a = f' a) : PolyProgram ea eb f'\n    where\n  machine := P.machine\n  time := P.time\n  outputs\n    a := by rw [← h a];\n    exact P.outputs a' starts on column 1, but all commands should start at the beginning of the line.\n\nNote: This linter can be disabled with `set_option linter.style.whitespace false`\nwarning: PhysProof/Foundations/Complexity/FiniteComposition.lean:5:100: This line exceeds the 100 character limit, please shorten it!\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\nBuild completed successfully (8266 jobs).\n",
       "sha256": "562bc57fb243b4238562577fc2fd520246f04903123f5b341a27c05047354135"
@@ -9450,6 +9490,21 @@
       "name": "topology-smoke.log",
       "text": "Starting wrangler dev in dashboard/ ...\nWaiting for http://localhost:8787 to be ready (max 30s) ...\nServer is ready.\nLaunching headless browser ...\nNavigating to http://localhost:8787/ ...\nWaiting 5s for JS rendering ...\nScreenshot saved to /home/mischa/projects/PhysProof/tests/dashboard-screenshot.png\nNarrative screenshot saved to /home/mischa/projects/PhysProof/tests/narrative-screenshot.png\nD3 visualization screenshot saved to /home/mischa/projects/PhysProof/tests/narrative-d3-screenshot.png\nContradiction screenshot saved to /home/mischa/projects/PhysProof/tests/dashboard-contradiction-screenshot.png\n\n--- Smoke Test Results ---\n  ✓ PASS: Page is not blank (body.innerText.length > 100) (body.innerText.length = 5339)\n  ✓ PASS: #app-shell exists and is visible (exists=true, visible=true)\n  ✓ PASS: #header exists and is visible (exists=true, visible=true)\n  ✓ PASS: #content exists and is visible (exists=true, visible=true)\n  ✓ PASS: NAR-06/D-07: Reduced motion CSS media query exists (soft) (@media (prefers-reduced-motion) found: true)\n  ✓ PASS: VIZ-D3-01: D3 CDN script tag present in HTML (soft) (script[src*=\"d3@7\"] found: true)\n  ⚠ WARN: VIZ-D3-02: Fallback content renders when D3 blocked (soft) (graphic panels have content: false)\n  ✓ PASS: VIZ-D3-03: No d3-related console errors (graceful degradation) (no d3 errors (typeof d3 guard works))\n  ✓ PASS: PAGE-ERR: No uncaught page errors since load (soft) (no uncaught page errors)\n  ✓ PASS: CTR-02: Overlay created with graph + slider (soft -- D3 blocked) (overlay: true, graph: true, slider: true)\n  ✓ PASS: CTR-03: Close button removes overlay (soft -- depends on CTR-02) (overlay removed: true)\n  ✓ PASS: ATLAS-01: /atlas renders its root element (atlas-app present=true visible=true)\n  ✓ PASS: ATLAS-02: /atlas has explanatory text (> 100 chars) (944 chars)\n  ✓ PASS: ATLAS-03: no uncaught page errors on /atlas (clean)\n  ✓ PASS: ATLAS-04: unpublished-data state shown, or points lit (soft) (status=\"\" fallback=true lit=0)\n  ✓ PASS: ATLAS-05: same-origin atlas script tag present (soft) (script=true)\n  ✓ PASS: ATLAS-06: WebGL tier under headless Chrome (report only) (gl=none)\n\nAll hard assertions passed (1 soft warning).\nStopping wrangler dev ...\n",
       "sha256": "5b69d9077da66f7d751714942635d30af76d17b529cb19f20e4e38d282b3a99c"
+    },
+    {
+      "name": "wave10-main-build.txt",
+      "text": "Codex, session 920. Full integrated main build, guarded wrapper, current toolchain unchanged.\nResult: exit 0, 8878 jobs; zero linter errors in 16728 declarations plus 18380 generated declarations; all six linters pass.\nLog SHA256: cb14706cbe768492b73968cfa9bbf602b035d7096a0b9ec431433a6e50c13917\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\nwarning: PhysProof/Interactive/Explore.lean:86:100: This line exceeds the 100 character limit, please shorten it!\nYou can use \"string gaps\" to format long strings: within a string quotation, using a '\\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\n⚠ [8877/8878] Built PhysProof (37s)\nwarning: PhysProof.lean:1144:100: This line exceeds the 100 character limit, please shorten it!\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\ninfo: PhysProof.lean:1238:0: -- Found 0 errors in 16728 declarations (plus 18380 automatically generated ones) in PhysProof with 6 linters\n\n\n-- All linting checks passed!\nBuild completed successfully (8878 jobs).\n",
+      "sha256": "b0631163a4409e9a611c804d2fbbffd230b84ed40bac2cd7c5fe037bd0a08d13"
+    },
+    {
+      "name": "wave10-polynomial-local.txt",
+      "text": "Codex, session 920. Isolated managed worktree, current PhysProof Lean toolchain unchanged.\nLAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.PolynomialMachine\n\nResult: exit 0, Build completed successfully (8275 jobs).\nPure-kernel guards pass on guard/loop, adder, copy/transfer, transducer, multiplier, radix, Horner and complete evaluator. Concrete zero, constant and quadratic execution examples checked. Eight Lean modules, no new axiom/sorry/native escape. This is a local check, not yet a main build or kernel replay.\nLog SHA256: 935ba2fc0979980f90a7fb4d2e23c8ec25a0bf2d5da672342a281a7079078089\n\n  StateTransition.EvalsToInTime (Turing.TM2.step p)\n    { l := some (labels MachineHorner.Label.start), var := ((ambient, ()), register), stk := base }\n    (some\n      { l := exit, var := ((ambient, ()), none),\n        stk := MachineHorner.resultTapes slots base (MachineHorner.value radix digits width) })\n    (Polynomial.eval (MachineHorner.operandLength radix digits width) (MachineHorner.timePolynomial width))\n⚠ [8275/8275] Built PhysProof.Foundations.Complexity.CookLevin.PolynomialMachine (4.4s)\nwarning: PhysProof/Foundations/Complexity/CookLevin/PolynomialMachine.lean:381:100: This line exceeds the 100 character limit, please shorten it!\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\nwarning: PhysProof/Foundations/Complexity/CookLevin/PolynomialMachine.lean:426:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\ninfo: PhysProof/Foundations/Complexity/CookLevin/PolynomialMachine.lean:440:0: PhysProof.CookLevin.Machines.quadraticOutputs :\n  Turing.TM2OutputsInTime (PolynomialMachine.machine (2 * Polynomial.X ^ 2 + 3 * Polynomial.X + 1)) (natBits 4)\n    (some (natBits 45))\n    (Polynomial.eval 4 (PolynomialMachine.timePolynomial (2 * Polynomial.X ^ 2 + 3 * Polynomial.X + 1)))\ninfo: PhysProof/Foundations/Complexity/CookLevin/PolynomialMachine.lean:442:0: PhysProof.CookLevin.Machines.PolynomialMachine.computableInPolyTime (p : Polynomial ℕ) :\n  Turing.TM2ComputableInPolyTime encodeWord encodeWord fun x ↦ Polynomial.eval x p\nBuild completed successfully (8275 jobs).\n",
+      "sha256": "09f2ca816ea111dad924caaddb6cefbdcdcb26cc70b78062e3c5f9c90a9c7280"
+    },
+    {
+      "name": "wave10-source-files.json",
+      "text": "{\n  \"source_commit\": \"adc7f1241b42e322a6451854ab7e4b4c146bf78a\",\n  \"files\": [\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean\",\n      \"sha256\": \"96e5c9977632852260d7f13c0f81b3a44e1337403a5e58bbcf8f42e3d5ad3b8f\",\n      \"lines\": 755\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/MachinePrimitives.lean\",\n      \"sha256\": \"5b706c63d6d87478249ec1fe4dd9eb3598e18871e1a649ed9bfb93a3d64975a9\",\n      \"lines\": 56\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/PolynomialMachine.lean\",\n      \"sha256\": \"02f16bb808c7908fe2ca5392189a42d99c3b3242f0fe43a7338eccdafec84061\",\n      \"lines\": 445\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean\",\n      \"sha256\": \"d185412ce62949772980419081c6f1bedc8f90199e4c11b50feb494be60e6550\",\n      \"lines\": 375\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/TransducerCopy.lean\",\n      \"sha256\": \"dc3ae03646d344df119b0bf11a74027fe578ad879cef3760f6fe2e405091396b\",\n      \"lines\": 318\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/UnaryAdd.lean\",\n      \"sha256\": \"bb5ec459bda6a95622e7dce4a5cf6d17f26416297f2e063776317b217458f828\",\n      \"lines\": 246\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/UnaryLoops.lean\",\n      \"sha256\": \"bddfe8e5561ba3c28844570b4f07562e05ff9e098c7251beda768a25f7e76227\",\n      \"lines\": 325\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/UnaryMultiply.lean\",\n      \"sha256\": \"c02393b69a9fa7a905313a9c57b595f0c867079d5d15c2252433d86a6744b67e\",\n      \"lines\": 300\n    }\n  ]\n}\n",
+      "sha256": "917945133c7d9bcce776f5da40115dfe493bb86096cb02332af22d5259f49c38"
     },
     {
       "name": "wave2-browser.log",

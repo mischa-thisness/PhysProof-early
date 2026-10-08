@@ -1,0 +1,68 @@
+Outcome: make deploy exit 2. Code deployed, exact catalogue match and both browser suites PASS; publication verification incomplete. Intermediate sync failed on a lagging last-sync KV value. Final header check: emission-history coverage stale and Progress inconclusive because another author committed a dashboard design update while checking.
+Full log SHA256: d8a8f8c8b1de94b22829a1e39e0e4fa0af344679af54c0b9f7315e76d486ac03
+
+K/decl                    712.2                               712.2                               —                                   OK           
+energy                    689372                              689372                              —                                   OK           
+honesty                   passed=10 total=10 all_pass=True    passed=10 total=10 all_pass=True    —                                   OK           
+rigor                     actionable=40 detectors=9 total_f…  actionable=40 detectors=9 total_f…  —                                   OK           
+build                     clean                               clean                               —                                   OK           
+revision                  git_hash=1009d5398 history_tail=1…  git_hash=1009d5398 history_tail=1…  —                                   OK           
+⧖ sync                    synced_at=2026-10-08T02… last_syn…                                      —                                   FIDELITY     
+      FIDELITY: lastSync 2026-10-08T02:29:39.194Z ≠ state.synced_at 2026-10-08T02:47:04.511Z (two syncs interleaved)
+      synced_at 2026-10-08T02:47:04.511Z ≥ response 2026-10-08T02:47:04.511Z
+sources                   distinct=471 citations=716          distinct=471 citations=716          —                                   OK           
+heartbeats                count=699 svg_count=162 latest_la…  count=699 svg_count=162 latest_la…  —                                   OK           
+plain-lang                mean=79.275 n=600                   mean=79.275 n=600                   —                                   OK           
+latest session            session=922 pill=— trend_tail_ses…  session=922 trend_tail_session=92…  —                                   OK           
+emission tooltip          trend=declining max_session=920     trend=declining max_session=920     —                                   OK           
+      advisory (does not change this tier's exit code): STALE in the full tier: max_session behind the session odometer: compliance.max_session 920 < published session 922 − 1
+Progress line             rendered=Progress· Lat… source_re…  rendered=Progress· Lat… source_re…  —                                   OK           
+Roadmap page              markdown_sha256=43522b5c44d8d… de…  markdown_sha256=43522b5c44d8d… de…  —                                   OK           
+exit 1 — 0 STALE, 1 FIDELITY, 0 REGRESSED, 0 INCONCLUSIVE, 0 instrument failure(s), 1 advisory (fidelity window 0.94 s)
+  ❌ PUSHED BUT NOT LIVE: the fidelity check found live values that differ from what was shipped (see the table above and .dashboard-freshness.json).
+  All sessions already in JOURNAL/
+-> Pushing session journals...
+  ✅ Pushed 855 session journals (57 chunks, 1-way parallel)
+  ✅ Verified: session 922 present on dashboard
+   ❌ Source data sync failed
+  ✅ Layer 4 (API): /api/atlas/bin/84c6a60b9523 → 200 gzip 457254 bytes (budget 614400)
+  ✅ Layer 4 (API routes): 11 routes OK
+-> Layer 5: header freshness (live vs shipped vs fresh)...
+Dashboard freshness (full tier) against https://physproof.thisness.us
+stat                      live                                shipped                             fresh                               verdict      
+publish nonce                                                                                                                         OK           
+closed (trust-weighted)   raw=650 weighted=599.8 ratio=0.92…  raw=650 weighted=599.8 ratio=0.92…  raw=650 weighted=599.8 ratio=0.92…  OK           
+closed (tracked)          done=650 open=9 total=10            done=650 open=9 total=10            done=650 open=9 total=10            OK           
+the work                  attackable=2 open=9 red=2 yellow=0  attackable=2 open=9 red=2 yellow=0  attackable=2 open=9 red=2 yellow=0  OK           
+blocked / in progress     blocked=0 in_progress=0             blocked=0 in_progress=0             blocked=0 in_progress=0             OK           
+pillars                   [6]#4e082ea4                        [6]#4e082ea4                        [6]#4e082ea4                        OK           
+empirical                 total=351 pass=346 fail=5 domains…  total=351 pass=346 fail=5 domains…  total=351 pass=346 fail=5 domains…  OK           
+derived                   count=88 files_with=43 files_tota…  count=88 files_with=43 files_tota…  count=88 files_with=43 files_tota…  OK           
+axioms                    [2]#de783882                        [2]#de783882                        [2]#de783882                        OK           
+spectral gap              0.017928                            0.017928                            0.017928                            OK           
+S_vN                      7.975                               7.975                               7.975                               OK           
+classical                 classical=38 decoherent=115 quant…  classical=38 decoherent=115 quant…  classical=38 decoherent=115 quant…  OK           
+K/decl                    712.2                               712.2                               712.2                               OK           
+energy                    689372                              689372                              689372                              OK           
+honesty                   passed=10 total=10 all_pass=True    passed=10 total=10 all_pass=True    passed=10 total=10 all_pass=True    OK           
+rigor                     actionable=40 detectors=9 total_f…  actionable=40 detectors=9 total_f…  actionable=40 detectors=9 total_f…  OK           
+build                     clean                               clean                               clean                               OK           
+revision                  git_hash=1009d5398 history_tail=1…  git_hash=1009d5398 history_tail=1…                                      OK           
+⧖ sync                    synced_at=2026-10-08T02… last_syn…                                                                          OK           
+sources                   distinct=471 citations=716          distinct=471 citations=716          distinct=471 citations=716          OK           
+heartbeats                count=699 svg_count=162 latest_la…  count=699 svg_count=162 latest_la…  count=699 svg_count=162 latest_la…  OK           
+plain-lang                mean=79.275 n=600                   mean=79.275 n=600                   mean=79.275 n=600                   OK           
+latest session            session=922 pill=922 trend_tail_s…  session=922 trend_tail_session=92…  session=922 pill=922 trend_tail_s…  OK           
+emission tooltip          trend=declining max_session=920     trend=declining max_session=920     trend=declining max_session=920     STALE        
+      STALE: max_session behind the session odometer: compliance.max_session 920 < published session 922 − 1
+Progress line             rendered=Progress· Lat… source_re…  rendered=Progress· Lat… source_re…  rendered=Progress· Lat…             INCONCLUSIVE 
+      INCONCLUSIVE: rendered: shipped Progress· Latest review… ≠ fresh Progress· Latest review…, but the tree moved since the ship (HEAD moved since the ship (1009d539… -> 8354e68ac))
+Roadmap page              markdown_sha256=43522b5c44d8d… de…  markdown_sha256=43522b5c44d8d… de…  markdown_sha256=43522b5c44d8d… de…  OK           
+header coverage                                                                                                                       OK           
+regeneration funnel                                                                                                                   OK           
+exit 1 — 1 STALE, 0 FIDELITY, 0 REGRESSED, 1 INCONCLUSIVE, 0 instrument failure(s) (fidelity window 1.41 s)
+  ❌ Layer 5 (header freshness): stale, overwritten or rolled-back header stats (exit 1; table above, .dashboard-freshness.json)
+-> ❌ POST-DEPLOY VERIFICATION FAILED
+   The site may be broken. Check https://physproof.thisness.us/ immediately.
+   To rollback: git stash dashboard changes, rebuild, redeploy.
+make: *** [Makefile:887: deploy] Error 2
