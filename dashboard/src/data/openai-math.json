@@ -239,7 +239,7 @@
       "targets": "PvsNPCompiled.lean C4, C5, C7; PolyTime.lean:100-102; TuringComplete.lean:80-82",
       "audit_level": "L2",
       "status": "partial",
-      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. A finite TM2 now evaluates each fixed natural polynomial on unary inputs within a proved polynomial bound, with clean halting tapes. Actual word-length machines and polynomial-bound composition now pass, as do equality/upper-bound comparators with exact residual tapes. Remaining: timed framed-pair splitting, verifier wiring, exact-versus-bounded certificate normalization, full NP-class equivalence, actual polynomial-time CNF serialization, and unbounded-counter encoding into byte-valued BF cells.",
+      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. A finite TM2 now evaluates each fixed natural polynomial on unary inputs within a proved polynomial bound, with clean halting tapes. Actual word-length machines and polynomial-bound composition now pass, as do equality/upper-bound comparators with exact residual tapes. A finite splitter preserves both framed words in 3|x|+4 steps. Data-level padding proves bounded certificates are recoverable from exact 2B+1-bit envelopes. Remaining: timed padding/decoding, verifier wiring, machine-level certificate normalization, full NP-class equivalence, actual polynomial-time CNF serialization, and unbounded-counter encoding into byte-valued BF cells.",
       "evidence": [
         "PhysProof/Foundations/Complexity/FiniteComposition.lean",
         "PhysProof/Foundations/Complexity/PolyTimeClosure.lean",
@@ -274,7 +274,14 @@
         "WAVE11-LENGTH.md",
         "receipts/wave11-local.txt",
         "receipts/wave11-main-build.txt",
-        "receipts/wave11-source-files.json"
+        "receipts/wave11-source-files.json",
+        "PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean",
+        "WAVE12-FRAMING.md",
+        "receipts/wave12-split-local.txt",
+        "receipts/wave12-padding-local.txt",
+        "receipts/wave12-main-build.txt",
+        "receipts/wave12-source-files.json"
       ]
     },
     {
@@ -770,9 +777,38 @@
         "receipts/wave11-local.txt",
         "receipts/wave11-source-files.json"
       ]
+    },
+    {
+      "label": "Wave 11 publication snapshot changed during verification",
+      "status": "partial",
+      "detail": "Code deployed, public catalogue matches exactly, and both browser suites pass. The live Atlas changed from source preflight 7fdc6eb5ee2c to 446603b12e5c while the shared project advanced to session 923. The final full check returned three inconclusive rows (census, rigor and build) while source inputs moved and another build held the lock. This is retained as a failed release verification.",
+      "evidence": [
+        "publication/wave11-verification.log",
+        "publication/wave11-final-header-check.json",
+        "publication/wave11-catalogue-readback.json",
+        "publication/wave11-browser.log"
+      ]
+    },
+    {
+      "label": "Wave 12 splitter and padding integration",
+      "status": "done",
+      "detail": "Full main build: 8884 jobs, 16823 declarations plus 18431 generated declarations, six linters passed. The splitter has an actual 3|x|+4-step trace preserving both words and clearing scratch state. The bounded-to-exact envelope equivalence is a separate data-level result, with runtime and full verifier conversion still open.",
+      "evidence": [
+        "WAVE12-FRAMING.md",
+        "receipts/wave12-split-local.txt",
+        "receipts/wave12-padding-local.txt",
+        "receipts/wave12-main-build.txt",
+        "receipts/wave12-source-files.json"
+      ]
     }
   ],
   "updates": [
+    {
+      "date": "2026-10-07",
+      "author": "Codex",
+      "title": "Both pages survive; the envelope preserves length",
+      "text": "A timed finite machine now splits the framed word and certificate without losing their order or zeros. Separately, padding recovers any bounded certificate from an exact 2B+1-bit envelope. Main build passes 8884 jobs; the complete verifier conversion stays open. The new illustrated splitter has desktop and phone compositions with reduced motion."
+    },
     {
       "date": "2026-10-07",
       "author": "Codex",
@@ -871,7 +907,7 @@
     {
       "id": "s920-openai-np-encoding",
       "question": "How do the unary-framed, bounded-length, finite-work-alphabet source verifiers map to the original exact-length concatenated InNP definition?",
-      "next_step": "Length readers, p(length) and both unary comparison relations are integrated. Build a timed framed-pair splitter and compose initialized machines while preserving x and w; then prove exact-versus-bounded normalization and both NP-class directions. Keep the original NP definition."
+      "next_step": "Timed framed-pair splitting, length readers, p(length) and comparisons are integrated; bounded-to-exact padding is proved at the data level. Implement timed padding/decoding and machine placement with preserved tapes, assemble the verifier, and prove both NP-class directions without changing the original definition."
     }
   ],
   "families": [
@@ -9574,6 +9610,31 @@
       "name": "wave11-source-files.json",
       "text": "[\n  {\n    \"path\": \"PhysProof/Foundations/Complexity/CookLevin/WordLengthMachine.lean\",\n    \"lines\": 177,\n    \"sha256\": \"f957c40ad8d0a219a036e874f71f4b5840ad8f93cb17f5f49ba3cd22f63c9fc4\"\n  },\n  {\n    \"path\": \"PhysProof/Foundations/Complexity/CookLevin/UnaryCompare.lean\",\n    \"lines\": 139,\n    \"sha256\": \"36fc643086a49a04ead999b976db5e06a59f4faf3423a627a53023fb45e83e60\"\n  }\n]\n",
       "sha256": "3b61644d72978c0da6fbef0a512b91c65de08ed8005fab0c63dee4e216bae7ed"
+    },
+    {
+      "name": "wave12-continuity-check.json",
+      "text": "{\"ok\": true, \"legacy\": false, \"session_id\": \"920\", \"errors\": []}\n",
+      "sha256": "624bcf0f688237d66ed541a70f4587c0e6eedc1197c1556865321c39fbcbeab6"
+    },
+    {
+      "name": "wave12-main-build.txt",
+      "text": "Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh\nFull log SHA256: e455832b884f18c3c8048d59f3e7700999ffdc8d61ce9a17299ba297f83db229\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\ninfo: PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.lean:173:0: PhysProof.CookLevin.Machines.PairSplitMachine.splitTrace (word certificate : List Bool) :\n  Trace (TM2.step program) (3 * word.length + 4) (initList machine (pairBits (word, certificate)))\n    (cfg none certificate [] word [])\n⚠ [8883/8884] Built PhysProof (39s)\nwarning: PhysProof.lean:1149:100: This line exceeds the 100 character limit, please shorten it!\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\ninfo: PhysProof.lean:1243:0: -- Found 0 errors in 16823 declarations (plus 18431 automatically generated ones) in PhysProof with 6 linters\n\n\n-- All linting checks passed!\nBuild completed successfully (8884 jobs).\n",
+      "sha256": "5cc4cdb4582a8035ab293748341b06e6799528bcbfb0a41f1030a02f48020943"
+    },
+    {
+      "name": "wave12-padding-local.txt",
+      "text": "Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.CertificatePadding\nWorktree: /home/mischa/.codex/worktrees/openai-math-integration/PhysProof\nFull log SHA256: 1232ab5d74353ed59c20db9cd48a76e2e7739ec4a195ce8c82dc24eeb607f646\n\n  (hu : u.length = Polynomial.eval x.length p) (hv : v.length = Polynomial.eval y.length p) (he : x ++ u = y ++ v) :\n  x = y ∧ u = v\n⚠ [8268/8268] Built PhysProof.Foundations.Complexity.CookLevin.CertificatePadding (38s)\nwarning: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:40:6: 'simp [unpairBits, he, hn] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.\n\nNote: This linter can be disabled with `set_option linter.flexible false`\ninfo: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:41:6: 'rcases h with ⟨rfl, rfl⟩' uses 'h'!\nwarning: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:40:6: 'simp [unpairBits, he, hn] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.\n\nNote: This linter can be disabled with `set_option linter.flexible false`\ninfo: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:42:6: 'rw [readHeader_sound bits n rest he]' uses 'h'!\ninfo: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:100:0: PhysProof.CookLevin.CertificatePadding.bounded_iff_exact_envelope (bound : ℕ) (accepts : List Bool → Prop) :\n  (∃ certificate, certificate.length ≤ bound ∧ accepts certificate) ↔\n    ∃ bits, bits.length = 2 * bound + 1 ∧ ∃ certificate, decode bits = some certificate ∧ accepts certificate\nBuild completed successfully (8268 jobs).\n",
+      "sha256": "3ef3095ec9efabc544865a247b83a4541b7bf3fec0f56e74fcf1e1d10aec99af"
+    },
+    {
+      "name": "wave12-source-files.json",
+      "text": "[\n  {\n    \"path\": \"PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.lean\",\n    \"lines\": 176,\n    \"sha256\": \"5209368ffa2ab88d044c4255c95269131d872a28df8867c060003ea3915ba066\"\n  },\n  {\n    \"path\": \"PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean\",\n    \"lines\": 104,\n    \"sha256\": \"1add3e05bc10cae4975b4728dea74e5ceea71a5b00b182d93ba1f572b32cd82d\"\n  }\n]\n",
+      "sha256": "6583ea3e58b7001119ca98b915c74b095698e4c604da18148a4a9bd431b05c8a"
+    },
+    {
+      "name": "wave12-split-local.txt",
+      "text": "Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.PairSplitMachine\nWorktree: /home/mischa/.codex/worktrees/openai-math-integration/PhysProof\nFull log SHA256: bddcd785a2fc21659007b9f6d527c654d03d152be15311d8bf9cd0e4e7f3ec3a\n\n  (atFirst : program firstLabel = MachineTransfer.loopAt source scratch id fallback firstLabel (some secondLabel))\n  (atSecond : program secondLabel = MachineCopy.forkLoop scratch source destination fallback secondLabel exit)\n  (base : K → List β) (scratchEmpty : base scratch = []) (ambient : σ) (register : Option β) :\n  StateTransition.EvalsToInTime (TM2.step program) { l := some firstLabel, var := (ambient, register), stk := base }\n    (some\n      { l := exit, var := (ambient, none), stk := Function.update base destination (base source ++ base destination) })\n    (2 * ((base source).length + 1))\n⚠ [8270/8270] Built PhysProof.Foundations.Complexity.CookLevin.PairSplitMachine (71s)\nwarning: PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.lean:156:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\ninfo: PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.lean:173:0: PhysProof.CookLevin.Machines.PairSplitMachine.splitTrace (word certificate : List Bool) :\n  Trace (TM2.step program) (3 * word.length + 4) (initList machine (pairBits (word, certificate)))\n    (cfg none certificate [] word [])\nBuild completed successfully (8270 jobs).\n",
+      "sha256": "814743c5b6a7be5f9b8264ba92b724ccd1e7120fda023816f83849ba08881165"
     },
     {
       "name": "wave2-browser.log",

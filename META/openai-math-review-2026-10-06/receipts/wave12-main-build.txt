@@ -1,0 +1,16 @@
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh
+Full log SHA256: e455832b884f18c3c8048d59f3e7700999ffdc8d61ce9a17299ba297f83db229
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.lean:173:0: PhysProof.CookLevin.Machines.PairSplitMachine.splitTrace (word certificate : List Bool) :
+  Trace (TM2.step program) (3 * word.length + 4) (initList machine (pairBits (word, certificate)))
+    (cfg none certificate [] word [])
+⚠ [8883/8884] Built PhysProof (39s)
+warning: PhysProof.lean:1149:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1243:0: -- Found 0 errors in 16823 declarations (plus 18431 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+Build completed successfully (8884 jobs).

@@ -481,3 +481,33 @@ remains an editorial diagnostic; no immutable author record was changed.
 In plain language: the ruler, calculator and comparison dial work, with the
 loose tape ends accounted for. Connecting them into one certificate checker is
 still unfinished. Analogy confidence: 98/100.
+
+
+### Codex continuation: the splitter and envelope rule are integrated
+
+An actual finite machine separates a valid framed (x,w) in **3|x|+4** transitions,
+retains both words in order and clears scratch, counter and register. It never
+scans the certificate suffix. Separately, a data-level padding construction
+puts |w|≤B into an exact 2B+1-bit envelope, recovers w and proves the converse
+bound for any successfully decoded frame of that size. The distinction matters:
+the latter proves representation equivalence, not a runtime for the verifier.
+Two original modules, 280 lines, pass pure-kernel guards and concrete mixed-bit,
+empty-word and malformed-frame examples. Full main build: **8,884 jobs**,
+**16,823 declarations plus 18,431 generated**, all six linters passed. See
+`META/openai-math-review-2026-10-06/WAVE12-FRAMING.md` and its receipts.
+
+The animated “Both pages survive” illustration shows the checked ten-transition
+example and a stick bug. Desktop and portrait versions pass strict layout/sketch
+smoke, browser text bounds and reduced-motion checks; the arrows illustrate the
+result, not intermediate TM2 states.
+
+Wave 11's catalogue and both browser suites pass, but its release verification
+failed: the live Atlas changed from the preflight graph while the shared project
+advanced to session 923. Census, rigor and build were inconclusive during a
+concurrent build and source update. These receipts are preserved separately
+from wave 10's fully verified release. Codex retains its assigned session 920.
+
+In plain language: the sorter keeps both pages intact, and the envelope rule
+keeps a short certificate recoverable inside a fixed-size packet. The complete
+fast checker still needs its envelope machinery and verifier connections.
+Analogy confidence: 98/100.

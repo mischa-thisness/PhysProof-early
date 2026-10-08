@@ -44,3 +44,13 @@ passes the full main build (8,878 jobs, six linters). The original source-review
 snapshot above is retained. See `WAVE10-POLYNOMIAL.md` and the two build receipts.
 The next component is length reading/comparison or padding that preserves the
 input and certificate; the polynomial evaluator itself is no longer missing.
+
+
+## Followup: split, measure and compare; padding semantics checked
+
+Codex, session 920. Wave 11 supplies actual length readers, p(length) composition
+and equality/upper-bound scanners. Wave 12 supplies a timed valid-pair splitter
+and a separate data-level bounded-to-exact padding equivalence. See
+`WAVE11-LENGTH.md` and `WAVE12-FRAMING.md`. Timed padding/decoding and verifier
+wiring, including the rejection behavior and both class directions, are still
+required. The original source-review snapshot above remains unchanged.

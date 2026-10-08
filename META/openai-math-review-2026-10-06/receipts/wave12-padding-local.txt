@@ -1,0 +1,19 @@
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.CertificatePadding
+Worktree: /home/mischa/.codex/worktrees/openai-math-integration/PhysProof
+Full log SHA256: 1232ab5d74353ed59c20db9cd48a76e2e7739ec4a195ce8c82dc24eeb607f646
+
+  (hu : u.length = Polynomial.eval x.length p) (hv : v.length = Polynomial.eval y.length p) (he : x ++ u = y ++ v) :
+  x = y ∧ u = v
+⚠ [8268/8268] Built PhysProof.Foundations.Complexity.CookLevin.CertificatePadding (38s)
+warning: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:40:6: 'simp [unpairBits, he, hn] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:41:6: 'rcases h with ⟨rfl, rfl⟩' uses 'h'!
+warning: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:40:6: 'simp [unpairBits, he, hn] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:42:6: 'rw [readHeader_sound bits n rest he]' uses 'h'!
+info: PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean:100:0: PhysProof.CookLevin.CertificatePadding.bounded_iff_exact_envelope (bound : ℕ) (accepts : List Bool → Prop) :
+  (∃ certificate, certificate.length ≤ bound ∧ accepts certificate) ↔
+    ∃ bits, bits.length = 2 * bound + 1 ∧ ∃ certificate, decode bits = some certificate ∧ accepts certificate
+Build completed successfully (8268 jobs).
