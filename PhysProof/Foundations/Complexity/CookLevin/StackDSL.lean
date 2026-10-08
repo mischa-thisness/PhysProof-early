@@ -5,7 +5,6 @@ Source: RankGraph/Store.lean, lines 7–247.
 PhysProof changes: scoped extraction, namespaces, imports, local Mathlib names.
 See compiler-source-manifest.json and NOTICE.md.
 -/
-import Mathlib
 import PhysProof.Foundations.Complexity.CookLevin.Model
 
 namespace PhysProof.CookLevin
