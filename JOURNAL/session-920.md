@@ -909,3 +909,29 @@ art are publicly verified; the wave-24 code publication is checked separately.
 In plain language: a reusable six-gate switch now has its entire wave action
 checked, including phases. Building the factory that prints whole verifier
 circuits is still a separate task. Analogy confidence: 98/100.
+
+### Codex: wave 24 verified; wave 25 exact gate actions integrated
+
+The NOT release is verified at `d9b839e13`: exact catalogue/source, both browser
+suites, 16 smoke checks, 11 API routes and all 28 full-tier freshness rows pass.
+Verified Workshop event: `ac0d5709-3de8-4199-8607-e0c58eb43814`. One journal
+batch timed out; direct comparison confirms all 15 entries (690–704) including
+art match the source. The first comparator used POST `session_id` against GET
+`session_id`; GET uses `id`. Both the initial instrument-error receipt and the
+corrected matching receipt are preserved under `publication/wave24-*`.
+
+Wave 25 adds exact basis-column actions for H, T and CNOT, preserving phases
+and spectators, in 117 lines. The full build passes 8,925 jobs, 17,746 declarations
+plus 19,647 generated and all six linters; no new admissions or scanner findings
+in the module. Its public readback is a separate pending check.
+
+A pinned Qiskit Toffoli candidate passes an external exact-arithmetic experiment
+on eight columns and 64 embedded cases. Omitting one T gate preserves all basis
+destinations but corrupts four phases. This selects the next Lean target; it
+is not yet a formal Toffoli proof. Reproduction, primary-source links and the
+remaining construction are in
+`META/openai-math-review-2026-10-06/WAVE25-QMA-GATE-ACTION.md`.
+
+In plain language: the checked gate formulas now follow the waves as well as
+their basis labels. The experiment exposed why both matter; the kernel proof
+of the larger switch is still next. Analogy confidence: 98/100.

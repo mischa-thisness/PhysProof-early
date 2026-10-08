@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "920",
+  "investigation_id": "openai-math-integration",
+  "subject": {
+    "kind": "decision",
+    "id": "s920-openai-np-qma"
+  },
+  "status": "open",
+  "summary": "Wave 25 proves exact sparse basis-column actions for the real H/T/CNOT gates, with arbitrary valid wire positions and untouched spectator coordinates. The 8925-job main build and all six linters pass. An externally checked 33-gate Toffoli candidate has exact amplitude and negative phase-control evidence, but no Lean Toffoli theorem yet. The evaluator, binary circuit writer and uniform NP inclusion remain open. Wave 24 is verified live at d9b839e13; wave 25 publication is separately pending.",
+  "evidence": [
+    {
+      "label": "Gate-action theorem and source experiment",
+      "path": "META/openai-math-review-2026-10-06/WAVE25-QMA-GATE-ACTION.md"
+    },
+    {
+      "label": "Full main build",
+      "path": "META/openai-math-review-2026-10-06/receipts/wave25-main-summary.txt"
+    },
+    {
+      "label": "Verified NOT publication",
+      "path": "META/openai-math-review-2026-10-06/publication/wave24-final-header-check.json"
+    },
+    {
+      "label": "Timed-out journal batch exact readback",
+      "path": "META/openai-math-review-2026-10-06/publication/wave24-journal-chunk42-confirmed.json"
+    }
+  ],
+  "id": "03476e84-330d-4cd9-b5fd-6c0994887423",
+  "recorded_at": "2026-10-08T19:47:15.388893Z"
+}

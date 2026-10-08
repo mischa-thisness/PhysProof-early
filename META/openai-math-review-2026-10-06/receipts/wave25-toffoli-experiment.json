@@ -1,0 +1,10 @@
+{
+  "grade": "external exact arithmetic experiment, not a Lean theorem",
+  "script": "META/openai-math-review-2026-10-06/experiments/toffoli-exact-probe.py",
+  "script_sha256": "71bce4a2c5d6cf8f6606f15ad3b48c74b0b28b2b21e625eb3c3546e3c4e7645d",
+  "result": "META/openai-math-review-2026-10-06/experiments/toffoli-exact-probe-result.json",
+  "result_sha256": "bd7953290c16e9d144f7ae09f2fbf6dc4559e8a8a1b76d54b61d29939140defc",
+  "reproduced_same_result_ignoring_timestamp": true,
+  "checks": "33 gates; 8 exact basis columns; 64 spectator-layout cases; missing-T negative control: all destinations still correct, 4 phases wrong",
+  "source_review": "META/openai-math-review-2026-10-06/experiments/toffoli-source-review.json"
+}

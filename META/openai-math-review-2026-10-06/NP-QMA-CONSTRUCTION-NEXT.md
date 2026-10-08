@@ -97,3 +97,13 @@ proved in `QMAReversible.lean`, with the 8,924-job main build and six linters
 passing. This answers the first NOT subtask of obligation 1. Toffoli, the
 reversible formula evaluator and obligations 2–3 remain open. See
 `WAVE24-QMA-NOT.md`; the original construction plan above is retained.
+
+## Wave 25 checkpoint — 2026-10-08
+
+Exact H/T/CNOT basis-column actions now compile for arbitrary valid wire
+positions, with the 8,925-job main build passing. An explicitly pinned Qiskit
+CCX word becomes 33 H/T/CNOT gates; the external exact-arithmetic experiment
+checks eight columns and 64 spectator-layout cases. Omitting one T preserves
+all basis destinations but corrupts four phases. The arbitrary-wire Lean
+Toffoli proof remains open. See `WAVE25-QMA-GATE-ACTION.md` for source hashes,
+reproduction and the precise evidence boundary.
