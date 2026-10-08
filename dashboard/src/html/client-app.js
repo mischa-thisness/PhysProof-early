@@ -11092,7 +11092,7 @@ function updateSelection() {
     var opacity = !selectedNode ? 1
       : (isSelected || isConnected) ? 1
       : 0.55;
-    graphAttr(el, 'opacity', opacity);
+    graphNodeOpacity(entry, opacity);
     graphAttr(el, 'aria-selected', isSelected);
     // Only the old and new selection change card style. An explicit body
     // reference also keeps the colour-mode corner chip out of this update.
@@ -15078,7 +15078,7 @@ function _applyGraphFilterOpacity() {
   var runtime = currentGraphRuntime();
   if (!runtime) return;
   runtime.nodes.forEach(function(entry) {
-    var g = entry.el, id = entry.id;
+    var id = entry.id;
     // Resolve visibility: filter+search first, then hover-fisheye within that.
     var allowed = !anyFilter && !anySearch ? true : !!matches[id];
     var op, pe;
@@ -15094,8 +15094,8 @@ function _applyGraphFilterOpacity() {
     } else {
       op = '1'; pe = '';
     }
-    graphStyle(g, 'opacity', op);
-    graphStyle(g, 'pointerEvents', pe);
+    graphNodeStyle(entry, 'opacity', op);
+    graphNodeStyle(entry, 'pointerEvents', pe);
   });
   // Update the search count pill.
   var countEl = document.getElementById('graph-search-count');

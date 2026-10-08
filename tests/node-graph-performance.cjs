@@ -91,6 +91,7 @@ async function main() {
         for (const key of ['hideProved', 'onlyFrontier', 'axiomOnly']) {
           toggleGraphFilter(key);
           for (const entry of currentGraphRuntime().nodes) {
+            if (entry.el.style.display === 'none') continue;
             const n = NODE_MAP[entry.id];
             const allowed = key === 'hideProved' ? !(n.status === 'done' && !n.sorry)
               : key === 'onlyFrontier' ? !!(n.isFrontier || ['open', 'stuck', 'ready'].includes(n.status)) : n.axiom_count > 0;
@@ -99,6 +100,40 @@ async function main() {
           toggleGraphFilter(key);
         }
         return currentGraphRuntime().svg === svg && svg.getAttribute('viewBox') === vb;
+      });
+      await check('Filters defer all style writes on culled cards', () => {
+        const r = currentGraphRuntime();
+        const hidden = new Set(r.nodes.filter(n => n.el.style.display === 'none').map(n => n.el));
+        const observer = new MutationObserver(() => {});
+        observer.observe(r.svg, { attributes: true, subtree: true });
+        // Exercise several changes before reveal: only the newest state matters.
+        toggleGraphFilter('hideProved'); toggleGraphFilter('hideProved');
+        toggleGraphFilter('axiomOnly');
+        const records = observer.takeRecords(); observer.disconnect();
+        r.svg.focus();
+        return hidden.size > 0 && !records.some(record => hidden.has(record.target));
+      });
+      await page.keyboard.press('End');
+      await wait(100);
+      await check('Keyboard reveal applies the latest deferred filter before painting', () => {
+        const r = currentGraphRuntime(), n = r.nodes.at(-1), allowed = NODE_MAP[n.id].axiom_count > 0;
+        const ok = document.activeElement === n.el && n.el.style.display !== 'none'
+          && getComputedStyle(n.el).opacity === (allowed ? '1' : '0.12')
+          && (n.el.style.pointerEvents !== 'none') === allowed;
+        toggleGraphFilter('axiomOnly');
+        return ok;
+      });
+      await page.keyboard.press('Home');
+      await wait(100);
+      await check('Selection defers hidden opacity writes without losing selected state', () => {
+        const r = currentGraphRuntime();
+        const hidden = new Set(r.nodes.filter(n => n.el.style.display === 'none').map(n => n.el));
+        const observer = new MutationObserver(() => {});
+        observer.observe(r.svg, { attributes: true, subtree: true });
+        selectedNode = NODES[7]; updateSelection();
+        const records = observer.takeRecords(); observer.disconnect();
+        return !records.some(record => hidden.has(record.target) && record.attributeName === 'opacity')
+          && r.nodes.every(n => n.el.getAttribute('aria-selected') === String(n.id === selectedNode.id));
       });
       await check('Repeated selection makes no graph DOM writes', () => {
         selectedNode = NODES[7]; updateSelection();
@@ -137,9 +172,10 @@ async function main() {
         await new Promise(requestAnimationFrame); await new Promise(requestAnimationFrame);
         const now = r.nodes.filter(n => n.el.style.display !== 'none');
         const changed = now.some(n => !firstVisible.includes(n.id)) && r.nodes.some(n => firstVisible.includes(n.id) && n.el.style.display === 'none');
+        const restored = now.every(n => n.el.style.opacity === '' && n.el.style.pointerEvents === '');
         wrap.scrollTop = 0;
         await new Promise(requestAnimationFrame); await new Promise(requestAnimationFrame);
-        return changed && now.length < r.nodes.length / 2;
+        return changed && restored && now.length < r.nodes.length / 2;
       });
       await check('Motion toggles preserve SVG and viewport', () => {
         const s = currentGraphRuntime().svg, vb = s.getAttribute('viewBox'); toggleGraphMotion();

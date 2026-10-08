@@ -11,6 +11,27 @@ function graphAttr(el, key, value) {
 function graphStyle(el, key, value) {
   if (el.style[key] !== value) el.style[key] = value;
 }
+// Visual filter and selection state stays on the record when a card is culled.
+// Mutating a hidden SVG descendant can still invalidate SVG layout, so defer
+// its styles until it is revealed and apply them before it can be painted.
+function graphNodeStyle(entry, key, value) {
+  entry.styles[key] = value;
+  if (entry.visible) graphStyle(entry.el, key, value);
+}
+function graphNodeOpacity(entry, value) {
+  entry.opacity = value;
+  if (entry.visible) graphAttr(entry.el, 'opacity', value);
+}
+function setGraphNodeVisible(entry, visible) {
+  if (visible) {
+    if (entry.opacity != null) graphAttr(entry.el, 'opacity', entry.opacity);
+    Object.keys(entry.styles).forEach(function(key) {
+      graphStyle(entry.el, key, entry.styles[key]);
+    });
+  }
+  entry.visible = visible;
+  graphStyle(entry.el, 'display', visible ? '' : 'none');
+}
 function disposeGraphRuntime() {
   if (_graphRuntime) {
     if (_graphRuntime.visibility) _graphRuntime.visibility.disconnect();
@@ -48,7 +69,8 @@ function installGraphRuntime(root, viewport) {
     nodes: Array.from(svg.querySelectorAll('g[data-id]')).map(function(el) {
       var id = el.getAttribute('data-id');
       var body = el.querySelector('.graph-node-body');
-      return { el: el, id: id, body: body, selected: !!(selectedNode && selectedNode.id === id),
+      return { el: el, id: id, body: body, styles: Object.create(null), visible: false,
+        selected: !!(selectedNode && selectedNode.id === id),
         x: Number(body.getAttribute('x')), y: Number(body.getAttribute('y')),
         w: Number(body.getAttribute('width')), h: Number(body.getAttribute('height')) };
     }),
@@ -63,6 +85,8 @@ function installGraphRuntime(root, viewport) {
   // Keep all node records/positions for search and arrow navigation, but only
   // ask SVG to lay out and paint cards near the clipped viewport. The explicit
   // viewBox fixes the full scroll extent even while distant cards are hidden.
+  rt.byId = Object.create(null);
+  rt.nodes.forEach(function(n) { rt.byId[n.id] = n; });
   rt.clips = viewport.clips;
   rt.scheduleViewport = function() {
     if (rt.frame || _graphRuntime !== rt) return;
@@ -89,7 +113,7 @@ function updateGraphViewport(viewport) {
   if (!rt) return;
   var m = viewport ? viewport.matrix : rt.svg.getScreenCTM();
   if (!m || !m.a || !m.d) {
-    rt.nodes.forEach(function(n) { graphStyle(n.el, 'display', ''); });
+    rt.nodes.forEach(function(n) { setGraphNodeVisible(n, true); });
     return;
   }
   var left = 0, top = 0, right = window.innerWidth, bottom = window.innerHeight;
@@ -110,13 +134,16 @@ function updateGraphViewport(viewport) {
   var y0 = (top - margin - m.f) / m.d, y1 = (bottom + margin - m.f) / m.d;
   rt.nodes.forEach(function(n) {
     var visible = n.x + n.w + 16 >= x0 && n.x - 16 <= x1 && n.y + n.h + 16 >= y0 && n.y - 16 <= y1;
-    graphStyle(n.el, 'display', visible ? '' : 'none');
+    setGraphNodeVisible(n, visible);
   });
 }
 function revealGraphOption(el) {
   // Arrow/Home/End can target a card outside the rendered window. Reveal it
   // before native focus scrolls it into view; the scroll listener reculls.
-  graphStyle(el, 'display', '');
+  var rt = currentGraphRuntime();
+  var entry = rt && rt.byId[el.getAttribute('data-id')];
+  if (entry && entry.el === el) setGraphNodeVisible(entry, true);
+  else graphStyle(el, 'display', '');
 }
 function currentGraphRuntime() {
   var root = document.getElementById('graph-svg');
