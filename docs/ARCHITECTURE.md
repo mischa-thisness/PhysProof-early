@@ -154,6 +154,10 @@ PhysProof/
 │   │   └── Riemannian/
 │   │       └── HodgeStar.lean                  # Hodge star operator and differential forms
 │   │
+│   ├── Topology/
+│   │   ├── PresentationVanKampen.lean         # Open-cover simple connectivity
+│   │   └── SphereCover.lean                   # Spheres S^k, k ≥ 2; SU(2) bridge remains open
+│   │
 │   ├── Algebra/
 │   │   └── LieGroup/
 │   │       ├── MatrixLieGroup.lean             # SU(n) as Lie groups + dimension helpers
