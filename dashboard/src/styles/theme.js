@@ -13,66 +13,66 @@ export const THEME_CSS = `
   --tabbar-h: calc(52px + env(safe-area-inset-bottom, 0px));
 
   /* Background tones */
-  --bg: light-dark(#f8f9fa, #0d0d0d);
-  --bg1: light-dark(#f1f3f5, #111);
-  --bg2: light-dark(#e9ecef, #1a1a1a);
-  --bg3: light-dark(#ffffff, #0c0c0c);
+  --bg: light-dark(#f3f2ed, #11191c);
+  --bg1: light-dark(#fcfbf7, #172226);
+  --bg2: light-dark(#e9ece6, #213035);
+  --bg3: light-dark(#ffffff, #1b282d);
 
   /* Borders */
-  --border: light-dark(#dee2e6, #222);
-  --border2: light-dark(#ced4da, #2a2a2a);
-  --border3: light-dark(#adb5bd, #333);
+  --border: light-dark(#d9ded7, #304247);
+  --border2: light-dark(#c7d0c8, #42585d);
+  --border3: light-dark(#acbbb1, #577076);
 
   /* Text hierarchy — light-theme greys darkened + dark-theme muted lifted so the
      secondary/tertiary tiers clear WCAG AA (the old --text-muted was 1.97:1 light
      / 2.61:1 dark, --text3 3.15:1 light); hierarchy preserved text2<text3<muted.
      (mobile-audit a11y P2) */
-  --text: light-dark(#495057, #ccc);
-  --text2: light-dark(#656d75, #9a9a9a);
-  --text3: light-dark(#6a7178, #909090);
-  --text4: light-dark(#656d75, #999);
-  --heading-color: light-dark(#111111, #eee);
-  --text-bright: light-dark(#212529, #ddd);
-  --text-dim: light-dark(#495057, #bbb);
-  --text-muted: light-dark(#767d84, #8a8a8a);
-  --text-code: light-dark(#8b3a3a, #daa);
+  --text: light-dark(#273b3a, #d6e2dd);
+  --text2: light-dark(#51635e, #adbfb9);
+  --text3: light-dark(#5b6b65, #99afa8);
+  --text4: var(--text2);
+  --heading-color: light-dark(#163b37, #eef4e9);
+  --text-bright: var(--heading-color);
+  --text-dim: var(--text);
+  --text-muted: var(--text3);
+  --text-code: light-dark(#85572c, #e4bc87);
 
   /* Brand accent colors (darkened ~12% for WCAG AA on light bg) */
-  --green: light-dark(#177a5b, #1D9E75);
-  --amber: light-dark(#9a6213, #BA7517);
-  --red: light-dark(#c43c3b, #EA5C5B);
-  --blue: light-dark(#3b5fcc, #a28de8);
-  --purple: light-dark(#6b3fcc, #a28de8);
-  --coral: light-dark(#b94c28, #E36A40);
-  --pink: light-dark(#802d48, #993556);
-  --gray: light-dark(#4e4d4a, #5F5E5A);
-  --cyan: light-dark(#0e7490, #06b6d4);
+  --green: light-dark(#236344, #82cca1);
+  --amber: light-dark(#895616, #e3b46c);
+  --red: light-dark(#ac3b39, #f19b93);
+  --blue: light-dark(#285f91, #8abedf);
+  --purple: light-dark(#735697, #bba8db);
+  --coral: light-dark(#a64c30, #e8a085);
+  --pink: light-dark(#8a4265, #dba4bd);
+  --gray: light-dark(#586963, #9baea7);
+  --cyan: light-dark(#116c66, #84d7c4);
 
   /* Status colors */
-  --status-done: light-dark(#177a5b, #1D9E75);
-  --status-ready: light-dark(#9a6213, #BA7517);
-  --status-open: light-dark(#6c757d, #888780);
-  --status-blocked: light-dark(#4e4d4a, #5F5E5A);
-  --status-stuck: light-dark(#c43c3b, #E24B4A);
-  --status-in-progress: light-dark(#a28de8, #a28de8);
-  --status-planned: light-dark(#6c757d, #4A4A6A);
+  --status-done: var(--green);
+  --status-ready: var(--amber);
+  --status-open: var(--text3);
+  --status-blocked: var(--gray);
+  --status-stuck: var(--red);
+  --status-in-progress: var(--purple);
+  --status-planned: var(--text3);
 
-  /* Phase colors — rainbow spectrum 0→X (red→violet→white) */
-  --phase-0: light-dark(#6c757d, #888888);   /* grey — primordial */
-  --phase-1: light-dark(#cc3333, #FF4444);   /* red — foundations */
-  --phase-2: light-dark(#cc6d1b, #FF8822);   /* orange — classical gauge */
-  --phase-3: light-dark(#cc9900, #FFCC00);   /* gold — axiomatic QFT */
-  --phase-4: light-dark(#1bb05f, #22DD77);   /* green — lattice */
-  --phase-5: light-dark(#8844cc, #AA55FF);   /* violet — the prize */
-  --phase-6: light-dark(#cc4488, #FF5599);   /* hot pink — pregeometry */
-  --phase-7: light-dark(#11998B, #22BBBB);   /* teal — computable physics */
-  --phase-8: light-dark(#DAA520, #FFD700);   /* gold — grand unified proof */
+  /* Phase taxonomy retains its hue identities without neon decoration. */
+  --phase-0: var(--gray);                  /* grey — primordial */
+  --phase-1: var(--red);                   /* red — foundations */
+  --phase-2: var(--coral);                 /* orange — classical gauge */
+  --phase-3: var(--amber);                 /* gold — axiomatic QFT */
+  --phase-4: var(--green);                 /* green — lattice */
+  --phase-5: var(--purple);                /* violet — the prize */
+  --phase-6: var(--pink);                  /* rose — pregeometry */
+  --phase-7: var(--cyan);                  /* teal — computable physics */
+  --phase-8: light-dark(#80641d, #d9c181);  /* gold — grand unified proof */
   --phase-9: light-dark(#222222, #FFFFFF);   /* white/black — simulation (PHASE X) */
 
   /* Graph node fills */
-  --node-fill: light-dark(#ffffff, #191919);
-  --node-fill-selected: light-dark(#f0f0f0, #222);
-  --node-fill-proven: light-dark(#e8f5e9, #0f1f18);
+  --node-fill: var(--bg1);
+  --node-fill-selected: var(--bg2);
+  --node-fill-proven: light-dark(#edf3eb, #20352e);
   --node-fill-axiom: light-dark(#fef3c7, #1f1a0f);
   --node-fill-audit: light-dark(#fef9ee, #15120d);
   --node-fill-planned: light-dark(#f0f0f8, #18182a);
@@ -109,7 +109,7 @@ export const THEME_CSS = `
   /* Edges and decorations */
   --edge-default: light-dark(#ccc, #333);
   --edge-critical: light-dark(#a28de8, #a28de8);
-  --link-hover: var(--amber);
+  --link-hover: var(--accent);
   --modal-bg: var(--bg1);
   --code-bg: var(--bg2);
 
@@ -177,8 +177,8 @@ export const THEME_CSS = `
   --trust-poisoned:  light-dark(#6b1a1a, #8b2252);   /* dark red/maroon -- contagion */
 
   /* Non-color theme-dependent values */
-  --modal-shadow: 0 8px 32px rgba(0,0,0,0.6);
-  --overlay-bg: rgba(0,0,0,0.6);
+  --modal-shadow: 0 24px 80px rgba(0,0,0,0.32);
+  --overlay-bg: light-dark(#142b3066, #071014b8);
 
   /* === Design tokens (session-of-audit) ===
      Reference these in all NEW code. Existing magic-number paddings/sizes
@@ -195,20 +195,34 @@ export const THEME_CSS = `
   --bp-phone: 599px;     /* below: phone layout */
   --bp-tablet: 1023px;   /* below: tablet layout (no SVG graph yet) */
 
-  --fs-xs: 10px;
-  --fs-sm: 11px;
-  --fs-md: 12px;
-  --fs-lg: 14px;
-  --fs-xl: 16px;
-  --fs-h2: 20px;
-  --fs-h1: 28px;
+  --font-ui: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-reading: 'Crimson Pro', Georgia, 'Times New Roman', serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+  --mono: var(--font-mono);
+  --fs-xs: 12px;
+  --fs-sm: 13px;
+  --fs-md: 15px;
+  --fs-lg: 17px;
+  --fs-xl: 20px;
+  --fs-h2: 28px;
+  --fs-h1: clamp(32px, 3.2vw, 46px);
 
-  --radius-sm: 3px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --control-height: 36px;
+  --control-touch: 44px;
+  --reading-width: 70ch;
+  --shadow-sm: 0 1px 3px light-dark(#142b3009, #00000020);
+  --shadow-popover: 0 14px 48px light-dark(#142b3024, #00000055);
+  --motion-fast: 140ms;
+  --motion-ease: cubic-bezier(.2,.7,.3,1);
 
   /* Semantic role aliases — prefer these over the raw hue names */
-  --accent: var(--amber);
+  --accent: var(--cyan);
+  --accent-soft: color-mix(in srgb, var(--accent) 9%, var(--bg1));
+  --focus-ring: var(--accent);
   --success: var(--green);
   --warning: var(--amber);
   --danger: var(--red);

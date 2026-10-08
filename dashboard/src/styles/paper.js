@@ -3,7 +3,7 @@
 
 export const PAPER_CSS = `
 .paper-body {
-  font-family: 'Latin Modern Roman', Georgia, 'Times New Roman', serif;
+  font-family: var(--font-reading);
   font-size: 14px;
   line-height: 1.8;
   white-space: normal;
@@ -14,7 +14,7 @@ export const PAPER_CSS = `
 .paper-body h3 { font-size: 15px; margin: 18px 0 6px; color: var(--heading-color); }
 .paper-body p { margin: 8px 0; }
 .paper-body code, .paper-body pre {
-  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  font-family: var(--font-mono);
   font-size: 12px;
 }
 .paper-body .katex-display { overflow-x: auto; padding: 4px 0; }

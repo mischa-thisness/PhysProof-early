@@ -280,7 +280,7 @@ export const RESPONSIVE_CSS = `
 .more-item-rich { padding-top: 6px; padding-bottom: 6px; }
 .more-line { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
 .more-name { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.more-stat { flex: 0 0 auto; font-size: 9px; font-weight: 400; color: var(--cyan); font-family: JetBrainsMono, monospace; white-space: nowrap; }
+.more-stat { flex: 0 0 auto; font-size: 9px; font-weight: 400; color: var(--cyan); font-family: var(--font-mono); white-space: nowrap; }
 .more-desc { display: block; margin-top: 1px; font-size: 10px; font-weight: 400; line-height: 1.35; color: var(--text3); white-space: normal; }
 .more-item:hover .more-desc, .more-item:focus-visible .more-desc { color: var(--text2); }
 .more-popover { min-width: 300px; }

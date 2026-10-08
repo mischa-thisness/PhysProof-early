@@ -5445,7 +5445,7 @@ function showStatTip(which) {
       defHtml += '</div>';
       defHtml += '<div style="font-size:10px;color:var(--text3);margin-top:5px;line-height:1.5">' + c.desc + '</div>';
       var pkEx = pkExemplar(c.key, intelData);
-      if (pkEx) defHtml += '<div style="font-size:9px;color:var(--text2);margin-top:4px;font-family:ui-monospace,monospace;word-break:break-word;line-height:1.4">' + pkEx + '</div>';
+      if (pkEx) defHtml += '<div style="font-size:9px;color:var(--text2);margin-top:4px;font-family:var(--font-mono);word-break:break-word;line-height:1.4">' + pkEx + '</div>';
       if (c.extra) defHtml += c.extra;
       defHtml += '</div>';
     });
@@ -7274,7 +7274,7 @@ function renderHeader() {
     // header row (131px -> 179px) — the same two-row shape the header already
     // takes at <=800px (192px). Nothing overflows or overlaps at any width.
     var aria = n.icon ? ' aria-label="' + (n.aria || n.label) + '"' : '';
-    return '<a href="' + n.href + '" class="' + cls + '"' + navAttr + style + aria + ' title="' + n.tip + '">' + label + '</a>';
+    return '<a href="' + n.href + '" class="' + cls + '"' + navAttr + style + aria + (n.id === currentView ? ' aria-current="page"' : '') + ' title="' + n.tip + '">' + label + '</a>';
   }).join('');
 
   document.getElementById('header').innerHTML = renderHeaderHtml(navHtml);
@@ -7305,9 +7305,9 @@ function renderHeader() {
   // Phone bottom-tab bar: exactly 5 items — Graph · Live · Journals · Heartbeats · More.
   // Search + Theme moved into the More popover (they are actions, not routes), keeping
   // the bar uncramped at 320px. (audit s580 NAV)
-  tabBar.innerHTML = '<a href="/" class="bottom-tab-item' + (currentView === 'graph' ? ' active' : '') + '" data-nav="graph">'
+  tabBar.innerHTML = '<a href="/" class="bottom-tab-item' + (currentView === 'graph' ? ' active' : '') + '" data-nav="graph"' + (currentView === 'graph' ? ' aria-current="page"' : '') + '>'
     + '<span class="bottom-tab-icon">' + iconGraph + '</span><span>Graph</span></a>'
-    + '<a href="/live" class="bottom-tab-item' + (currentView === 'live' ? ' active' : '') + '" data-nav="live">'
+    + '<a href="/live" class="bottom-tab-item' + (currentView === 'live' ? ' active' : '') + '" data-nav="live"' + (currentView === 'live' ? ' aria-current="page"' : '') + '>'
     + '<span class="bottom-tab-icon">' + iconLive + '</span><span>Live</span></a>'
     // href="/live" (not /journals|/heartbeats — those aren't Worker routes and
     // would 404 on new-tab/direct load): these are sub-views INSIDE the live
@@ -7659,22 +7659,22 @@ function renderHeaderHtml(navHtml) {
     + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-width:0;flex:1 1 0">'
     + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(&apos;PhysProof.lean&apos;);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span></h1>'
     + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(&apos;wheeler-essay-modal&apos;,this);return false" title="Wheeler&apos;s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" rel="noopener noreferrer">Christopher Strachey</a></div></div></span> toward a tractable, constructive <span class="itfrombit-trigger" id="itfrombit-trigger" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--amber)" title="The Living Proof: click to see how this project demonstrates It from Bit">\\u201cit from bit\\u201d</span></div>'
-    + '<div id="stats-inline" role="status" aria-live="polite" aria-atomic="false" aria-label="Project metrics"></div>'
     + '</div>'
     + '</div>'
-    + '<div class="pp-header-nav" style="display:flex;gap:8px;margin-left:auto;align-items:center;position:relative;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0">'
+    + '<nav aria-label="Primary navigation" class="pp-header-nav" style="display:flex;gap:8px;margin-left:auto;align-items:center;position:relative;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0">'
     + '<canvas id="stickbug-canvas" width="420" height="120" style="position:absolute;bottom:calc(100% - 4px);right:-86px;pointer-events:none;z-index:10;transform:scale(1.15);transform-origin:bottom right"></canvas>'
     + '<a href="/openai-math" title="New: a live proof workshop, verified milestone celebrations and the OpenAI math integration audit" class="stickbug-speech">New: the proof workshop &rarr;</a>'
-    + '<div class="search-bar"><button class="search-bar-phone-toggle" id="search-phone-toggle" type="button">&#128269;</button><input type="text" id="searchInput" placeholder="Search Lean definitions\u2026" aria-label="Search Lean definitions"><button id="searchBtn" aria-label="Search">\u2315</button></div>'
+    + '<div class="search-bar"><button class="search-bar-phone-toggle" id="search-phone-toggle" type="button" aria-label="Search definitions">&#128269;</button><input type="search" id="searchInput" placeholder="Search definitions\u2026" aria-label="Search Lean definitions"><button id="searchBtn" aria-label="Search">\u2315</button></div>'
     + navHtml
     // More menu (s851): every secondary route, paper, essay and doc, on
     // desktop AND tablet. Before this the tablet tier had no path at all to
     // /sorrys, /falsifiers, /lessons, /honest-history or /axiom-simulator --
     // they were reachable only by keyboard palette or by typing the URL.
-    + '<span class="nav-more-wrap"><button type="button" class="nav-link nav-more-btn" id="nav-more-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleNavMore(this);return false" title="Papers, essays, docs and the other views">More <span class="ps-caret">\u25be</span></button>'
+    + '<span class="nav-more-wrap"><button type="button" class="nav-link nav-more-btn" id="nav-more-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleNavMore(this);return false" title="Papers, essays, docs and the other views">Explore <span class="ps-caret">\u25be</span></button>'
     + '<div class="proof-stories-popover more-popover" id="nav-more-popover" role="menu">' + renderMoreMenuHtml(true) + '</div></span>'
+    + '</nav>'
     + '</div>'
-    + '</div>';
+    + '<div id="stats-inline" role="status" aria-live="polite" aria-atomic="false" aria-label="Project metrics"></div>';
 }
 
 function initStickbug() {
@@ -8651,9 +8651,6 @@ function getNodeStyle(node, isSelected) {
   var isSimulation = node.phase === 9;
   var isGUT = node.phase === 8;
   var provenFill = 'var(--node-fill-proven)';
-  if (isProven && typeof node.phase === 'number') {
-    provenFill = 'var(--node-fill-proven-' + node.phase + ', var(--node-fill-proven))';
-  }
   var gutFill = isProven ? provenFill : 'var(--node-fill-gut)';
   if (isValidation) {
     return {
@@ -9559,7 +9556,7 @@ function _renderGraphInner(graphEl) {
     var phC = _bandColor(b.p, _lens);
     var isPhase9 = (_lens === 'phase' && b.p === 9);
     var isPhase8 = (_lens === 'phase' && b.p === 8);
-    var bandOpacity = isPhase9 ? '0.92' : isPhase8 ? '0.25' : (_lens === 'layer' ? '0.18' : '0.12');
+    var bandOpacity = isPhase9 ? '0.92' : isPhase8 ? '0.06' : (_lens === 'layer' ? '0.05' : '0.035');
     svg += '<rect x="0" y="'+b.y+'" width="'+W+'" height="'+b.h+'" style="fill:'+phC+';opacity:'+bandOpacity+'"/>';
   });
 
@@ -10484,11 +10481,11 @@ function _renderGraphInner(graphEl) {
       }
       var patRef = 'url(#' + patId + ')';
       var provenGlowColor = isCriticalNode ? 'var(--edge-critical)' : (n.phase === 8) ? phColor : 'var(--success-text)';
-      svg += '<rect x="'+(px-nw/2)+'" y="'+(py-nh/2)+'" width="'+nw+'" height="'+nh+'" rx="'+nrx+'" fill="'+patRef+'"/>';
+      svg += '<rect x="'+(px-nw/2)+'" y="'+(py-nh/2)+'" width="'+nw+'" height="'+nh+'" rx="'+nrx+'" fill="'+patRef+'" opacity="0.35"/>';
       // Node heartbeat: proven nodes breathe with staggered animation-delay
       var breathDelay = (nodeBreathIdx * 0.7) % 4;
       nodeBreathIdx++;
-      svg += '<rect x="'+(px-nw/2)+'" y="'+(py-nh/2)+'" width="'+nw+'" height="'+nh+'" rx="'+nrx+'"'
+      if (isSelected || isActive) svg += '<rect x="'+(px-nw/2)+'" y="'+(py-nh/2)+'" width="'+nw+'" height="'+nh+'" rx="'+nrx+'"'
         + ' fill="none" stroke="'+provenGlowColor+'" stroke-width="2" filter="url(#proven-glow-filter)"'
         + ' style="animation:nodeBreath 4s ease-in-out infinite;animation-delay:'+breathDelay.toFixed(1)+'s"'
         + ' opacity="'+(isSelected ? '1' : '0.8')+'"/>';
@@ -13175,7 +13172,7 @@ function openCommandPalette() {
   overlay.setAttribute('aria-label', 'Command palette');
   overlay.style.cssText = 'display:flex;align-items:flex-start;justify-content:center;padding-top:16vh;background:var(--overlay-bg);z-index:9999';
   overlay.innerHTML =
-    '<div role="combobox" aria-haspopup="listbox" aria-expanded="true" style="background:var(--bg1);border:1px solid var(--border2);border-radius:10px;box-shadow:var(--modal-shadow);width:min(640px,92vw);max-height:70vh;display:flex;flex-direction:column;overflow:hidden">'
+    '<div id="cmdk-box" role="combobox" aria-haspopup="listbox" aria-expanded="true" style="background:var(--bg1);border:1px solid var(--border2);border-radius:10px;box-shadow:var(--modal-shadow);width:min(640px,92vw);max-height:70vh;display:flex;flex-direction:column;overflow:hidden">'
     + '<div style="display:flex;align-items:center;border-bottom:1px solid var(--border)">'
     + '<input id="cmdk-input" type="search" autocomplete="off" placeholder="Jump to anything — declaration, file, node, sorry, route…" aria-label="Command palette search" style="flex:1;border:0;outline:0;padding:14px 18px;font-size:15px;background:transparent;color:var(--text)">'
     + '<button type="button" id="cmdk-close" aria-label="Close search" style="flex:0 0 auto;width:40px;height:40px;margin-right:6px;border:none;background:transparent;color:var(--text3);font-size:20px;cursor:pointer;border-radius:8px;font-family:inherit">×</button>'
@@ -14829,7 +14826,7 @@ function renderGraphControls() {
        + '<div style="' + groupStyle + '" title="Layout lens — choose how nodes are grouped"><span style="' + labelStyle + '">Lens</span>';
   lensChoices.forEach(function(c) {
     var act = GRAPH_LENS === c.k;
-    html += '<button title="'+c.title+'" onclick="setGraphLens(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--amber)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--amber) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--amber)' : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + '</button>';
+    html += '<button aria-pressed="' + act + '" title="'+c.title+'" onclick="setGraphLens(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--amber)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--amber) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--amber)' : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + '</button>';
   });
   html += '</div>';
   // --- Color scheme ---
@@ -14843,7 +14840,7 @@ function renderGraphControls() {
   html += '<div style="' + groupStyle + '"><span style="' + labelStyle + '">Color</span>';
   colorChoices.forEach(function(c) {
     var act = GRAPH_COLOR_MODE === c.k;
-    html += '<button title="'+c.title+'" onclick="setGraphColorMode(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--cyan)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--cyan) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--cyan)' : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + '</button>';
+    html += '<button aria-pressed="' + act + '" title="'+c.title+'" onclick="setGraphColorMode(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--cyan)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--cyan) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--cyan)' : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + '</button>';
   });
   html += '</div>';
   // --- Filter chips ---
@@ -14855,7 +14852,7 @@ function renderGraphControls() {
   html += '<div style="' + groupStyle + '"><span style="' + labelStyle + '">Filter</span>';
   filterChoices.forEach(function(c) {
     var act = !!GRAPH_FILTERS[c.k];
-    html += '<button title="'+c.title+'" onclick="toggleGraphFilter(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--green)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--green) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--green)' : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + (act ? ' ✓' : '') + '</button>';
+    html += '<button aria-pressed="' + act + '" title="'+c.title+'" onclick="toggleGraphFilter(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--green)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--green) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--green)' : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + (act ? ' ✓' : '') + '</button>';
   });
   html += '</div>';
   // --- Overlay toggles ---
@@ -14871,17 +14868,17 @@ function renderGraphControls() {
   overlayChoices.forEach(function(c) {
     var act = !!GRAPH_OVERLAYS[c.k];
     var handler = 'toggle' + c.k.charAt(0).toUpperCase() + c.k.slice(1) + '()';
-    html += '<button title="'+c.title+'" onclick="'+handler+'" style="' + btnStyle + 'border:1px solid ' + (act ? c.color : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, ' + c.color + ' 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? c.color : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + (act ? ' ✓' : '') + '</button>';
+    html += '<button aria-pressed="' + act + '" title="'+c.title+'" onclick="'+handler+'" style="' + btnStyle + 'border:1px solid ' + (act ? c.color : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, ' + c.color + ' 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? c.color : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + (act ? ' ✓' : '') + '</button>';
   });
-  html += '<button title="Show proof timeline panel below the graph" onclick="toggleTimeline()" style="' + btnStyle + 'border:1px solid ' + (showTimeline ? 'var(--green)' : 'var(--border)') + ';background:' + (showTimeline ? 'color-mix(in srgb, var(--green) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showTimeline ? 'var(--green)' : 'var(--text2)') + ';font-weight:' + (showTimeline ? '700' : '500') + '">' + (showTimeline ? 'Timeline ✓' : 'Timeline') + '</button>';
-  html += '<button title="Animate the dependency edges (flowing lines) and node pulses. Off by default — continuous SVG animation is CPU-heavy and causes flicker on this many nodes. Your choice is remembered." onclick="toggleGraphMotion()" style="' + btnStyle + 'border:1px solid ' + (GRAPH_MOTION ? 'var(--coral)' : 'var(--border)') + ';background:' + (GRAPH_MOTION ? 'color-mix(in srgb, var(--coral) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (GRAPH_MOTION ? 'var(--coral)' : 'var(--text2)') + ';font-weight:' + (GRAPH_MOTION ? '700' : '500') + '">' + (GRAPH_MOTION ? 'Motion ✓' : 'Motion') + '</button>';
+  html += '<button aria-pressed="' + showTimeline + '" title="Show proof timeline panel below the graph" onclick="toggleTimeline()" style="' + btnStyle + 'border:1px solid ' + (showTimeline ? 'var(--green)' : 'var(--border)') + ';background:' + (showTimeline ? 'color-mix(in srgb, var(--green) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (showTimeline ? 'var(--green)' : 'var(--text2)') + ';font-weight:' + (showTimeline ? '700' : '500') + '">' + (showTimeline ? 'Timeline ✓' : 'Timeline') + '</button>';
+  html += '<button aria-pressed="' + GRAPH_MOTION + '" title="Animate the dependency edges (flowing lines) and node pulses. Off by default — continuous SVG animation is CPU-heavy and causes flicker on this many nodes. Your choice is remembered." onclick="toggleGraphMotion()" style="' + btnStyle + 'border:1px solid ' + (GRAPH_MOTION ? 'var(--coral)' : 'var(--border)') + ';background:' + (GRAPH_MOTION ? 'color-mix(in srgb, var(--coral) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (GRAPH_MOTION ? 'var(--coral)' : 'var(--text2)') + ';font-weight:' + (GRAPH_MOTION ? '700' : '500') + '">' + (GRAPH_MOTION ? 'Motion ✓' : 'Motion') + '</button>';
   // Proof Atlas (s851): the declaration-level GPU map lives on its own page —
   // this chip is the hand-off from the module-level graph.
   html += '<a href="/atlas" title="Open the Proof Atlas: every module AND every declaration of the Lean source on one GPU-rendered polar map (radius = dependency depth above Mathlib, colour = honest-count status)." style="' + btnStyle + 'text-decoration:none;display:inline-block;border:1px solid var(--purple);background:color-mix(in srgb, var(--purple) 14%, var(--bg2));color:var(--purple);font-weight:600">Atlas ↗</a>';
   html += '</div>';
   // --- Pathway dropdown ---
   var selectStyle = 'font-size:10px;padding:2px 7px;border-radius:4px;cursor:pointer;font-family:inherit;border:1px solid var(--border);background:var(--bg2);color:var(--text2);line-height:1.3;';
-  var pwSelect = '<select onchange="setGraphPathway(this.value)" style="' + selectStyle + '">';
+  var pwSelect = '<select aria-label="Graph story pathway" onchange="setGraphPathway(this.value)" style="' + selectStyle + '">';
   pwSelect += '<option value="">Story: — none —</option>';
   NAMED_PATHWAYS.forEach(function(p) {
     var sel = (GRAPH_OVERLAYS.pathway === p.id) ? ' selected' : '';
@@ -17256,7 +17253,7 @@ function renderLiveView() {
   html += '<div class="journal-panel">'
     + '<div class="journal-header"><span>Session journal</span>'
     + '<div class="feed-header-sep">|</div>'
-    + renderJournalHeaderLimits()
+    + '<div class="journal-limits">' + renderJournalHeaderLimits() + '</div>'
     + '<a href="/feed.xml" target="_blank" rel="noopener noreferrer" title="RSS Feed" class="journal-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a></div>'
 ;
   if (!SC.session && !SC.investigation && !SC.reader) {
@@ -17420,9 +17417,10 @@ function _surfaceShell(title, lede, bodyHtml, maxW) {
   // so cards use the full desktop width; the title/lede stay at reading width.
   // (desktop UI/UX audit P2)
   content.innerHTML =
-    '<div style="max-width:' + (maxW || '1100px') + ';margin:0 auto;padding:18px 22px 60px">'
-    + '<h1 style="font-size:22px;margin:8px 0 4px;color:var(--text-bright);font-weight:600;letter-spacing:-0.01em;max-width:1100px">' + esc(title) + '</h1>'
-    + (lede ? '<p style="color:var(--text2);font-size:13px;line-height:1.5;margin:0 0 18px;max-width:780px">' + lede + '</p>' : '')
+    '<div class="pp-surface" style="max-width:' + (maxW || '1100px') + '">'
+    + '<header class="pp-surface-header"><div class="pp-eyebrow">PhysProof / Research observatory</div>'
+    + '<h1>' + esc(title) + '</h1>'
+    + (lede ? '<p class="pp-surface-lede">' + lede + '</p>' : '') + '</header>'
     + bodyHtml
     + '</div>';
 }
@@ -17573,7 +17571,7 @@ function renderSorrysView() {
     + '.sorry-card{background:var(--bg1);border:1px solid var(--border);border-left:3px solid var(--text3);border-radius:6px;padding:10px 12px;cursor:pointer;transition:border-color 120ms,transform 120ms}'
     + '.sorry-card:hover{border-color:var(--amber);transform:translateY(-1px)}'
     + '.sorry-card.good-first{border-left-color:var(--green)}'
-    + '.sorry-card-title{font-family:JetBrainsMono,monospace;font-size:12px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:3px}'
+    + '.sorry-card-title{font-family:var(--font-mono);font-size:12px;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-bottom:3px}'
     + '.sorry-card-file{font-size:10px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
     + '.sorry-card-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;align-items:center}'
     + '.sorry-card-badge{font-size:10px;padding:1px 6px;border-radius:3px;text-transform:uppercase;letter-spacing:0.4px}'
@@ -17629,8 +17627,8 @@ function renderSorrysView() {
     if (e.sketchPct > 0) badges += '<span class="sorry-card-badge" style="background:var(--bg2);color:var(--text2)">sketch ' + e.sketchPct + '%</span>';
     return '<div class="sorry-dossier" style="background:var(--bg1);border:1px solid var(--border);border-left:3px solid ' + pillarColor(e.pillar) + ';border-radius:8px;padding:13px 16px">'
       + '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:baseline">'
-      + '<span class="sorry-card" data-name="' + esc(s.name || '') + '" data-file="' + esc(s.file || '') + '" tabindex="0" role="button" style="font-family:JetBrainsMono,monospace;font-size:13px;color:var(--text-bright);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px" title="Open in the graph / source viewer">' + esc(_twBareName(s.name || '')) + '</span>'
-      + '<span class="sd-micro" style="font-family:JetBrainsMono,monospace">' + esc(fileShort) + (s.line ? ':' + esc(String(s.line)) : '') + '</span>'
+      + '<span class="sorry-card" data-name="' + esc(s.name || '') + '" data-file="' + esc(s.file || '') + '" tabindex="0" role="button" style="font-family:var(--font-mono);font-size:13px;color:var(--text-bright);cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px" title="Open in the graph / source viewer">' + esc(_twBareName(s.name || '')) + '</span>'
+      + '<span class="sd-micro" style="font-family:var(--font-mono)">' + esc(fileShort) + (s.line ? ':' + esc(String(s.line)) : '') + '</span>'
       + '<span style="margin-left:auto;display:flex;gap:5px;flex-wrap:wrap">' + badges + '</span>'
       + '</div>'
       + (s.description ? '<div style="margin-top:6px;font-size:11px;color:var(--text2);line-height:1.5">' + esc(String(s.description).slice(0, 260)) + '</div>' : '')
@@ -17703,8 +17701,8 @@ function renderSorrysView() {
           + groups[g].map(function(s) {
             var fileShort = (s.file || '').replace(/^PhysProof\\//, '');
             return '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px solid color-mix(in srgb,var(--border) 50%,transparent)">'
-              + '<button type="button" class="perm-sorry" data-file="' + esc(s.file || '') + '" data-line="' + esc(String(s.line || '')) + '" style="background:none;border:0;padding:0;color:var(--text);font-family:JetBrainsMono,monospace;font-size:11px;cursor:pointer;text-align:left;text-decoration:underline dotted;text-underline-offset:2px" title="Open the admission in the Lean source viewer">' + esc(_twBareName(s.name || '')) + '</button>'
-              + '<span style="font-size:9px;color:var(--text3);font-family:JetBrainsMono,monospace">' + esc(fileShort) + (s.line ? ':' + esc(String(s.line)) : '') + '</span>'
+              + '<button type="button" class="perm-sorry" data-file="' + esc(s.file || '') + '" data-line="' + esc(String(s.line || '')) + '" style="background:none;border:0;padding:0;color:var(--text);font-family:var(--font-mono);font-size:11px;cursor:pointer;text-align:left;text-decoration:underline dotted;text-underline-offset:2px" title="Open the admission in the Lean source viewer">' + esc(_twBareName(s.name || '')) + '</button>'
+              + '<span style="font-size:9px;color:var(--text3);font-family:var(--font-mono)">' + esc(fileShort) + (s.line ? ':' + esc(String(s.line)) : '') + '</span>'
               + (s.description ? '<span style="flex-basis:100%;font-size:10px;color:var(--text2);line-height:1.45">' + esc(s.description) + '</span>' : '')
               + '</div>';
           }).join('')
@@ -17815,7 +17813,7 @@ function renderAwarenessLiveView() {
   function sealRow(thm, note) {
     return '<div style="margin-top:9px;display:flex;flex-wrap:wrap;gap:8px;align-items:center">'
       + '<span style="font-size:8px;letter-spacing:0.6px;padding:1px 6px;border-radius:8px;border:1px solid var(--green);color:var(--green);text-transform:uppercase">kernel-checked</span>'
-      + '<button type="button" class="aw-anchor" data-name="' + thm + '" style="background:none;border:0;padding:0;color:var(--green);font-family:JetBrainsMono,monospace;font-size:10px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px" title="Open in the Lean source viewer">' + thm + '</button>'
+      + '<button type="button" class="aw-anchor" data-name="' + thm + '" style="background:none;border:0;padding:0;color:var(--green);font-family:var(--font-mono);font-size:10px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px" title="Open in the Lean source viewer">' + thm + '</button>'
       + (note ? '<span style="font-size:9px;color:var(--text3)">' + note + '</span>' : '')
       + '</div>';
   }
@@ -17828,7 +17826,7 @@ function renderAwarenessLiveView() {
   // sub-Landauer countermodel 1e-22 J (REJECTED); stored 1e12 bits vs the
   // conservative Bekenstein lower bracket 2.5e42 bits for a 1 kg, 0.1 m
   // enclosure. Lane 1 maps log10 J over [-23,-13]; lane 2 log10 bits [10,44].
-  var a2Svg = '<svg viewBox="0 0 720 160" role="img" aria-label="Log-scale brackets: declared erasure budget clears the Landauer floor by six orders of magnitude; stored bits sit thirty orders of magnitude under the Bekenstein capacity" style="width:100%;height:auto;display:block;margin-top:12px;font-family:JetBrainsMono,monospace">'
+  var a2Svg = '<svg viewBox="0 0 720 160" role="img" aria-label="Log-scale brackets: declared erasure budget clears the Landauer floor by six orders of magnitude; stored bits sit thirty orders of magnitude under the Bekenstein capacity" style="width:100%;height:auto;display:block;margin-top:12px;font-family:var(--font-mono)">'
     + '<text x="40" y="13" font-size="10" fill="var(--text3)">energy per erased bit (J, log scale)</text>'
     + '<line x1="40" y1="46" x2="680" y2="46" stroke="var(--border)" stroke-width="1"/>'
     + '<text x="36" y="49" font-size="8" fill="var(--text3)" text-anchor="end">10\\u207b\\u00b2\\u00b3</text>'
@@ -17868,7 +17866,7 @@ function renderAwarenessLiveView() {
       + '<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:6px">'
       + ['genuine','specified','axiom_discharged','vacuous','stuck'].map(function(k) {
         var v = a3[k];
-        return '<div style="font-family:JetBrainsMono,monospace;font-size:12px;color:var(--text)"><span style="color:var(--text3);font-size:10px;display:block;text-transform:uppercase;letter-spacing:0.4px">' + esc(k.replace('_',' ')) + '</span><strong style="font-size:14px">' + v + '</strong></div>';
+        return '<div style="font-family:var(--font-mono);font-size:12px;color:var(--text)"><span style="color:var(--text3);font-size:10px;display:block;text-transform:uppercase;letter-spacing:0.4px">' + esc(k.replace('_',' ')) + '</span><strong style="font-size:14px">' + v + '</strong></div>';
       }).join('')
       + '</div>'
       + sealRow('honest_count_pipeline_live', 'axiom retired s340');
@@ -17891,7 +17889,7 @@ function renderAwarenessLiveView() {
   function gradeCell(pass, thm) {
     return '<td style="border:1px solid var(--border);padding:10px 12px;text-align:center;vertical-align:top">'
       + '<div style="font-size:18px;line-height:1;color:' + (pass ? 'var(--green)' : 'var(--red)') + '">' + (pass ? '\\u2713' : '\\u2717') + '</div>'
-      + '<button type="button" class="aw-anchor" data-name="' + thm + '" style="background:none;border:0;padding:0;margin-top:6px;color:var(--text2);font-family:JetBrainsMono,monospace;font-size:9px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px;word-break:break-all" title="Open in the Lean source viewer">' + thm + '</button>'
+      + '<button type="button" class="aw-anchor" data-name="' + thm + '" style="background:none;border:0;padding:0;margin-top:6px;color:var(--text2);font-family:var(--font-mono);font-size:9px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px;word-break:break-all" title="Open in the Lean source viewer">' + thm + '</button>'
       + '</td>';
   }
   var ladderHtml = '<h2 style="font-size:14px;color:var(--text-bright);margin:26px 0 6px">Two witness grades, strictly ordered</h2>'
@@ -17909,7 +17907,7 @@ function renderAwarenessLiveView() {
     + gradeCell(true, 'physproof_isAwareRich')
     + '</tr>'
     + '</table></div>'
-    + '<div style="margin-top:8px;font-size:11px;color:var(--text2)">That asymmetric column is the theorem <button type="button" class="aw-anchor" data-name="declared_strictly_below_rich" style="background:none;border:0;padding:0;color:var(--green);font-family:JetBrainsMono,monospace;font-size:10px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px">declared_strictly_below_rich</button> \\u2014 a thermostat provably passes the declared grade and provably cannot be extended to the rich one. The stub grade\\u2019s vacuity is a proved fact about this project\\u2019s own paper, kept on the books.</div>';
+    + '<div style="margin-top:8px;font-size:11px;color:var(--text2)">That asymmetric column is the theorem <button type="button" class="aw-anchor" data-name="declared_strictly_below_rich" style="background:none;border:0;padding:0;color:var(--green);font-family:var(--font-mono);font-size:10px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px">declared_strictly_below_rich</button> \\u2014 a thermostat provably passes the declared grade and provably cannot be extended to the rich one. The stub grade\\u2019s vacuity is a proved fact about this project\\u2019s own paper, kept on the books.</div>';
   // ---- the section-4 negatives seal (P5.5) --------------------------------
   var NEGATIVES = [
     { label: 'consciousness', thm: 'consciousness_underdetermined' },
@@ -17923,7 +17921,7 @@ function renderAwarenessLiveView() {
     + NEGATIVES.map(function(n) {
       return '<div style="background:var(--bg1);border:1px solid var(--border);border-radius:6px;padding:8px 12px;min-width:150px">'
         + '<div style="font-size:11px;color:var(--text-bright)">' + n.label + ' <span style="color:var(--purple);font-size:9px">underdetermined</span></div>'
-        + '<button type="button" class="aw-anchor" data-name="' + n.thm + '" style="background:none;border:0;padding:0;margin-top:4px;color:var(--text2);font-family:JetBrainsMono,monospace;font-size:9px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px;word-break:break-all" title="Open in the Lean source viewer">' + n.thm + '</button>'
+        + '<button type="button" class="aw-anchor" data-name="' + n.thm + '" style="background:none;border:0;padding:0;margin-top:4px;color:var(--text2);font-family:var(--font-mono);font-size:9px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px;word-break:break-all" title="Open in the Lean source viewer">' + n.thm + '</button>'
         + '</div>';
     }).join('')
     + '</div>'
@@ -18020,7 +18018,7 @@ function renderFalsifiersView() {
           var flag = experimentFlagInfo(e);
           var tk = [esc(flag.label), flag.color];
           return '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;background:color-mix(in srgb,var(--amber) 6%,var(--bg1));border:1px solid var(--border);border-left:3px solid ' + tk[1] + ';border-radius:6px;padding:8px 12px">'
-            + '<span style="font-family:JetBrainsMono,monospace;font-size:11px;color:var(--text)">' + esc(e.name || '') + '</span>'
+            + '<span style="font-family:var(--font-mono);font-size:11px;color:var(--text)">' + esc(e.name || '') + '</span>'
             + '<span style="font-size:10px;color:' + tk[1] + '">' + tk[0] + '</span>'
             + (e.domain ? '<span style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.4px">' + esc(e.domain) + '</span>' : '')
             + '</div>';
@@ -18058,8 +18056,8 @@ function renderFalsifiersView() {
         var m = c.approach_margin;
         return '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:5px 8px;border-bottom:1px solid color-mix(in srgb,var(--border) 55%,transparent)">'
           + marginBar(m)
-          + '<span style="font-family:JetBrainsMono,monospace;font-size:10px;color:' + marginColor(m) + ';min-width:74px">' + (m >= 0 ? '+' : '') + m.toFixed(2) + ' dec</span>'
-          + '<button type="button" class="fals-claim" data-file="' + esc(c.file || '') + '" data-line="' + esc(String(c.line || '')) + '" style="background:none;border:0;padding:0;font-family:JetBrainsMono,monospace;font-size:11px;color:var(--text);cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:340px" title="Open in the Lean source viewer">' + esc(c.name || '') + '</button>'
+          + '<span style="font-family:var(--font-mono);font-size:10px;color:' + marginColor(m) + ';min-width:74px">' + (m >= 0 ? '+' : '') + m.toFixed(2) + ' dec</span>'
+          + '<button type="button" class="fals-claim" data-file="' + esc(c.file || '') + '" data-line="' + esc(String(c.line || '')) + '" style="background:none;border:0;padding:0;font-family:var(--font-mono);font-size:11px;color:var(--text);cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:340px" title="Open in the Lean source viewer">' + esc(c.name || '') + '</button>'
           + '<span style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.4px">' + esc(c.klass || '') + '</span>'
           + (c.measurement ? '<span style="font-size:10px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px">vs ' + esc(c.measurement) + '</span>' : '')
           + '</div>';
@@ -18204,7 +18202,7 @@ function renderLessonsView() {
       + '<div style="font-size:12px;color:var(--text);line-height:1.55;overflow-wrap:anywhere">' + fmtDesc(e.description) + '</div>'
       + ((e.sorry_refs && e.sorry_refs.length)
         ? '<div style="margin-top:3px">' + e.sorry_refs.filter(function(rf, i) { return e.sorry_refs.indexOf(rf) === i; }).slice(0, 6).map(function(rf) {
-            return '<button type="button" class="lsn-ref" data-name="' + esc(rf) + '" style="background:var(--bg2);border:0;padding:1px 6px;margin-right:6px;border-radius:3px;color:var(--cyan);font-family:JetBrainsMono,monospace;font-size:9px;cursor:pointer" title="Open in the Lean source viewer">' + esc(rf) + '</button>';
+            return '<button type="button" class="lsn-ref" data-name="' + esc(rf) + '" style="background:var(--bg2);border:0;padding:1px 6px;margin-right:6px;border-radius:3px;color:var(--cyan);font-family:var(--font-mono);font-size:9px;cursor:pointer" title="Open in the Lean source viewer">' + esc(rf) + '</button>';
           }).join('') + '</div>'
         : '')
       + '</div>'
@@ -18218,7 +18216,7 @@ function renderLessonsView() {
     rowsUsed += group.length;
     groupsHtml += '<div style="background:var(--bg1);border:1px solid var(--border);border-radius:6px;margin-bottom:10px;overflow:hidden">'
       + '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 14px;background:var(--bg2);border-bottom:1px solid var(--border)">'
-      + '<span style="font-family:JetBrainsMono,monospace;font-size:12px;color:var(--text-bright)">s' + s + '</span>'
+      + '<span style="font-family:var(--font-mono);font-size:12px;color:var(--text-bright)">s' + s + '</span>'
       + '<span style="font-size:9px;color:var(--text3)">' + bySession[s].length + ' insight' + (bySession[s].length === 1 ? '' : 's') + ' \\u00b7 JOURNAL/session-' + s + '.md</span>'
       + '</div>'
       + group.map(entryRow).join('')
@@ -18233,7 +18231,7 @@ function renderLessonsView() {
       return '<button type="button" class="lsn-head" data-h="' + esc(pair[0]) + '" aria-pressed="' + on + '" style="font-family:inherit;font-size:10px;padding:3px 10px;border-radius:11px;cursor:pointer;border:1px solid ' + (on ? color : 'var(--border)') + ';background:' + (on ? 'color-mix(in srgb,' + color + ' 12%,transparent)' : 'transparent') + ';color:' + (on ? color : 'var(--text3)') + '">' + pair[1] + '</button>';
     }).join('')
     + '</div>';
-  var statHtml = '<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:baseline;margin-bottom:10px;font-family:JetBrainsMono,monospace">'
+  var statHtml = '<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:baseline;margin-bottom:10px;font-family:var(--font-mono)">'
     + '<span style="font-size:12px;color:var(--text)"><strong style="color:var(--green);font-size:16px">' + entries.length + '</strong> insights</span>'
     + '<span style="font-size:12px;color:var(--text)"><strong style="color:var(--blue);font-size:16px">' + sessKeys.length + '</strong> sessions</span>'
     + '<span style="font-size:10px;color:var(--text3)">index generated ' + esc(String(LD.generated || '').slice(0, 10)) + '</span>'
@@ -18371,7 +18369,7 @@ function renderHonestHistoryView() {
     if (present.length) {
       annotLedger = '<div style="display:flex;flex-direction:column;gap:3px;margin-top:10px">'
         + present.map(function(a) {
-          return '<div style="font-size:10px;color:var(--text2)"><span style="color:var(--amber);font-family:JetBrainsMono,monospace">s' + a.s + '</span> \\u2014 ' + esc(a.label) + '</div>';
+          return '<div style="font-size:10px;color:var(--text2)"><span style="color:var(--amber);font-family:var(--font-mono)">s' + a.s + '</span> \\u2014 ' + esc(a.label) + '</div>';
         }).join('')
         + '</div>';
     }
@@ -18520,7 +18518,7 @@ function renderAxiomSimulatorView() {
     var active = n === (sel && (sel.name || sel.axiom));
     return '<div style="display:flex;align-items:center;border-bottom:1px solid var(--border);background:' + (active ? 'var(--bg2)' : 'transparent') + ';border-left:2px solid ' + (active ? 'var(--amber)' : 'transparent') + '">'
       + '<input type="checkbox" class="ax-pick" data-name="' + esc(n) + '"' + (picks[n] ? ' checked' : '') + ' aria-label="Include ' + esc(n) + ' in the what-if" style="margin:0 0 0 8px;accent-color:var(--amber);cursor:pointer">'
-      + '<button class="ax-row' + (active ? ' active' : '') + '" data-name="' + esc(n) + '" type="button" style="display:flex;justify-content:space-between;align-items:center;flex:1;min-width:0;text-align:left;padding:7px 10px;background:none;border:0;color:var(--text);font-family:JetBrainsMono,monospace;font-size:11px;cursor:pointer">'
+      + '<button class="ax-row' + (active ? ' active' : '') + '" data-name="' + esc(n) + '" type="button" style="display:flex;justify-content:space-between;align-items:center;flex:1;min-width:0;text-align:left;padding:7px 10px;background:none;border:0;color:var(--text);font-family:var(--font-mono);font-size:11px;cursor:pointer">'
       + '<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1">' + esc(n) + '</span>'
       + '<span style="display:flex;gap:8px;align-items:center;flex-shrink:0">'
       + '<span style="font-size:9px;color:' + lvlColor(l) + ';border:1px solid ' + lvlColor(l) + ';padding:0 5px;border-radius:9px">L' + esc(String(l)) + '</span>'
@@ -18530,7 +18528,7 @@ function renderAxiomSimulatorView() {
       + '</div>';
   }).join('');
   var detail = '<div style="background:var(--bg1);border:1px solid var(--border);border-radius:6px;padding:14px 16px">'
-    + '<div style="font-family:JetBrainsMono,monospace;font-size:13px;color:var(--text-bright);margin-bottom:6px;word-break:break-all">' + esc(sel.name || sel.axiom || '') + '</div>'
+    + '<div style="font-family:var(--font-mono);font-size:13px;color:var(--text-bright);margin-bottom:6px;word-break:break-all">' + esc(sel.name || sel.axiom || '') + '</div>'
     + '<div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px">'
     + '<span style="font-size:10px;color:var(--text3)">Trust level <strong style="color:' + lvlColor(sel.level || sel.trust_level) + '">L' + esc(String(sel.level != null ? sel.level : (sel.trust_level != null ? sel.trust_level : '?'))) + '</strong> (' + esc(sel.level_name || levelLabel[parseInt(sel.level || sel.trust_level, 10)] || 'unknown') + ')</span>'
     + '<span style="font-size:10px;color:var(--text3)">Dependents <strong style="color:var(--blue)">' + depCount + '</strong></span>'
@@ -18539,12 +18537,12 @@ function renderAxiomSimulatorView() {
     // axiom) so the landing pane is informative even when dependency data is
     // not yet populated. (desktop UI/UX audit P2 — empty-pane follow-up)
     + (sel.reason ? '<div style="font-size:11px;color:var(--text2);margin:8px 0;line-height:1.5"><strong style="color:var(--text-bright);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">Why it is an axiom</strong>' + esc(sel.reason) + '</div>' : '')
-    + (sel.file ? '<div style="font-size:10px;color:var(--text3);margin:4px 0 0;font-family:JetBrainsMono,monospace;word-break:break-all">' + esc(sel.file) + (sel.line ? ':' + esc(String(sel.line)) : '') + '</div>' : '')
+    + (sel.file ? '<div style="font-size:10px;color:var(--text3);margin:4px 0 0;font-family:var(--font-mono);word-break:break-all">' + esc(sel.file) + (sel.line ? ':' + esc(String(sel.line)) : '') + '</div>' : '')
     + (sel.retirement_plan ? '<div style="background:var(--bg2);border-left:2px solid var(--green);padding:8px 12px;margin:8px 0;font-size:11px;color:var(--text2);border-radius:0 4px 4px 0"><strong style="color:var(--green);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">retirement plan</strong>' + esc(sel.retirement_plan) + '</div>' : '')
     + (sel.justification ? '<div style="font-size:11px;color:var(--text2);margin:8px 0;line-height:1.5"><strong style="color:var(--text-bright);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">justification</strong>' + esc(sel.justification) + '</div>' : '')
     + '<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">'
     + '<div style="font-size:11px;color:var(--text);font-weight:600;margin-bottom:8px">If discharged today, this would unblock:</div>'
-    + (depCount ? '<ul style="margin:0;padding-left:20px;font-family:JetBrainsMono,monospace;font-size:11px;color:var(--green)">' + (Array.isArray(deps) ? deps : []).slice(0, 12).map(function(d) { var dn = (typeof d === 'string' ? d : (d.name || d.id || '')); return '<li style="margin-bottom:2px"><button type="button" class="ax-dep" data-name="' + esc(dn) + '" style="background:none;border:0;padding:0;color:var(--green);font-family:inherit;font-size:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px" title="Open in the Lean source viewer">' + esc(dn) + '</button></li>'; }).join('') + '</ul>' : '<div style="font-size:11px;color:var(--text3);font-style:italic">No tracked dependents \\u2014 axiom is leaf-level (or graph not yet populated).</div>')
+    + (depCount ? '<ul style="margin:0;padding-left:20px;font-family:var(--font-mono);font-size:11px;color:var(--green)">' + (Array.isArray(deps) ? deps : []).slice(0, 12).map(function(d) { var dn = (typeof d === 'string' ? d : (d.name || d.id || '')); return '<li style="margin-bottom:2px"><button type="button" class="ax-dep" data-name="' + esc(dn) + '" style="background:none;border:0;padding:0;color:var(--green);font-family:inherit;font-size:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px" title="Open in the Lean source viewer">' + esc(dn) + '</button></li>'; }).join('') + '</ul>' : '<div style="font-size:11px;color:var(--text3);font-style:italic">No tracked dependents \\u2014 axiom is leaf-level (or graph not yet populated).</div>')
     + (depCount > 12 ? '<div style="font-size:10px;color:var(--text3);margin-top:6px">\\u2026 and ' + (depCount - 12) + ' more</div>' : '')
     + '</div>'
     + '</div>';
@@ -18564,7 +18562,7 @@ function renderAxiomSimulatorView() {
     + '<div style="padding:4px 16px 14px">'
     + GRAVEYARD.map(function(g) {
       return '<div style="padding:8px 0;border-bottom:1px solid color-mix(in srgb,var(--border) 50%,transparent)">'
-        + '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:baseline"><span style="font-family:JetBrainsMono,monospace;font-size:11px;color:var(--text);text-decoration:line-through;text-decoration-color:var(--red)">' + esc(g.name) + '</span>'
+        + '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:baseline"><span style="font-family:var(--font-mono);font-size:11px;color:var(--text);text-decoration:line-through;text-decoration-color:var(--red)">' + esc(g.name) + '</span>'
         + '<span style="font-size:9px;color:var(--text3)">' + g.span + '</span></div>'
         + '<div style="font-size:11px;color:var(--text2);line-height:1.5;margin-top:3px">' + g.epitaph + '</div>'
         + '</div>';
@@ -18617,13 +18615,13 @@ function renderAxiomSimulatorView() {
     var stillCarrying = affectedList.length - freed.length;
     box.innerHTML = '<div style="background:color-mix(in srgb,var(--green) 7%,var(--bg1));border:1px solid color-mix(in srgb,var(--green) 30%,transparent);border-radius:8px;padding:13px 16px;margin-bottom:16px">'
       + '<div style="font-size:12px;font-weight:600;color:var(--text-bright)">What-if: discharge ' + picked.length + ' axiom' + (picked.length === 1 ? '' : 's') + ' today</div>'
-      + '<div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:8px;font-family:JetBrainsMono,monospace">'
+      + '<div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:8px;font-family:var(--font-mono)">'
       + '<span style="font-size:12px;color:var(--text)"><strong style="color:var(--blue);font-size:16px">' + affectedList.length + '</strong> declarations shed at least one axiom</span>'
       + '<span style="font-size:12px;color:var(--text)"><strong style="color:var(--green);font-size:16px">' + freed.length + '</strong> would carry ZERO remaining tracked axioms</span>'
       + (stillCarrying ? '<span style="font-size:12px;color:var(--text3)">' + stillCarrying + ' still carry others</span>' : '')
       + '</div>'
       + (freed.length ? '<div style="margin-top:9px;font-size:10px;color:var(--text2);line-height:1.7">' + freed.slice(0, 24).map(function(dn) {
-          return '<button type="button" class="ax-dep" data-name="' + esc(dn) + '" style="background:none;border:0;padding:0;margin-right:10px;color:var(--green);font-family:JetBrainsMono,monospace;font-size:10px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px">' + esc(dn.replace(/^PhysProof\\./, '')) + '</button>';
+          return '<button type="button" class="ax-dep" data-name="' + esc(dn) + '" style="background:none;border:0;padding:0;margin-right:10px;color:var(--green);font-family:var(--font-mono);font-size:10px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px">' + esc(dn.replace(/^PhysProof\\./, '')) + '</button>';
         }).join('') + (freed.length > 24 ? ' \\u2026 and ' + (freed.length - 24) + ' more' : '') + '</div>' : '')
       + '<div style="margin-top:8px;font-size:9px;color:var(--text3)">Exact over the ' + axioms.length + ' tracked project axioms (complete kernel-closure census). \\u201cZero remaining tracked axioms\\u201d is not yet kernel-pure \\u2014 sorryAx and compiler trust are counted separately by the census.</div>'
       + '</div>';
@@ -18692,25 +18690,24 @@ function renderAxiomSimulatorView() {
 // dependencies: this page can never ghost.
 function renderPapersView() {
   function card(p, kind) {
-    return '<a href="' + p.href + '" class="pp-paper-card" style="display:block;background:var(--bg1);border:1px solid var(--border);border-radius:8px;padding:14px 16px;text-decoration:none;transition:border-color 120ms,transform 120ms">'
-      + (p.date ? '<div style="font-size:9px;color:var(--amber);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:5px">' + p.date + '</div>' : '')
-      + '<div style="font-size:14px;font-weight:600;color:var(--text-bright);line-height:1.3;margin-bottom:6px">' + esc(p.label) + '</div>'
-      + (p.tip ? '<div style="font-size:11px;color:var(--text2);line-height:1.5">' + esc(p.tip) + '</div>' : '')
-      + '<div style="margin-top:9px;font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.5px">' + kind + '</div>'
+    return '<a href="' + p.href + '" class="pp-paper-card">'
+      + (p.date ? '<div class="pp-paper-date">' + p.date + '</div>' : '')
+      + '<div class="pp-paper-name">' + esc(p.label) + '</div>'
+      + (p.tip ? '<div class="pp-paper-thesis">' + esc(p.tip) + '</div>' : '')
+      + '<div class="pp-paper-kind">' + kind + '</div>'
       + '</a>';
   }
   var companions = PP_PAPERS.slice().reverse();
   var body =
-    '<style>.pp-paper-card:hover{border-color:var(--amber);transform:translateY(-1px)}</style>'
-    + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px">'
+    '<div class="pp-paper-grid">'
     + companions.map(function(p) { return card(p, 'companion paper'); }).join('')
     + '</div>'
-    + '<h2 style="font-size:14px;color:var(--text-bright);margin:26px 0 10px">Pillar papers</h2>'
-    + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px">'
+    + '<h2 class="pp-surface-section">Pillar papers</h2>'
+    + '<div class="pp-paper-grid">'
     + PP_PILLARS.map(function(p) { return card(p, 'pillar paper'); }).join('')
     + '</div>'
-    + '<h2 style="font-size:14px;color:var(--text-bright);margin:26px 0 10px">First-person essays</h2>'
-    + '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px">'
+    + '<h2 class="pp-surface-section">First-person essays</h2>'
+    + '<div class="pp-paper-grid">'
     + PP_FIRST_PERSON.map(function(p) { return card(p, 'essay'); }).join('')
     + '</div>'
     + '<div style="margin-top:26px;padding-top:14px;border-top:1px dashed var(--border);font-size:11px;color:var(--text3)">'
@@ -18785,7 +18782,7 @@ function renderLighthouse() {
   var html = '<div id="living-lighthouse" style="background:linear-gradient(90deg, color-mix(in srgb, ' + v.color + ' 12%, transparent), transparent);border-left:3px solid ' + v.color + ';padding:10px 16px 10px;margin:8px 0 12px;border-radius:4px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">'
     + '<div style="min-width:0;flex:1">'
     + '<div style="font-size:9px;text-transform:uppercase;letter-spacing:0.7px;color:' + v.color + ';margin-bottom:3px">' + v.tag + '</div>'
-    + '<div style="font-size:13px;color:var(--text-bright);font-weight:600;font-family:JetBrainsMono,monospace;margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + v.headline + '</div>'
+    + '<div style="font-size:13px;color:var(--text-bright);font-weight:600;font-family:var(--font-mono);margin-bottom:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' + v.headline + '</div>'
     + '<div style="font-size:11px;color:var(--text2);line-height:1.4">' + v.body + '</div>'
     + '</div>'
     + '<div style="display:flex;gap:4px">'

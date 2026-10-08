@@ -126,7 +126,7 @@ async function main() {
       assert.ok(dims.font >= 14, 'phone body font floor');
       await page.screenshot({ path: path.join(shotDir, `progress-${width}-${theme}.png`) });
       if (width === 320 && theme === 'light') {
-        await page.click('#tab-more-toggle');
+        await page.locator('#tab-more-toggle').click();
         const phoneExplainer = await page.$('#tab-more-menu a[href="/explain/spectral-gap"]');
         assert.ok(phoneExplainer, 'phone More includes Explainer');
         await phoneExplainer.evaluate(el => el.scrollIntoView({ block: 'center' }));

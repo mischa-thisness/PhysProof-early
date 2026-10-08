@@ -12,6 +12,8 @@
 // All prose here is count-free (check-doc-freshness): live counts are
 // filled from the manifest into elements carrying data-atlas-stat.
 import { THEME_CSS } from '../styles/theme.js';
+import { FONT_HEAD } from '../styles/typography.js';
+import { FOUNDATION_CSS, ATLAS_DESIGN_CSS } from '../styles/design-system.js';
 
 // The 5-line theme bootstrap, copied VERBATIM from html/shell.js so the two
 // pages agree on the localStorage key and the pre-paint attribute.
@@ -23,14 +25,6 @@ const THEME_BOOTSTRAP = `<script>
 </script>`;
 
 const FAVICON = `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 88'><path d='M 20 18 V 60 A 30 30 0 0 0 80 60 V 22' fill='none' stroke='white' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/><line x1='20' y1='40' x2='40' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><line x1='60' y1='40' x2='80' y2='40' stroke='white' stroke-width='5' stroke-linecap='round'/><circle cx='20' cy='11' r='9' fill='white'/><circle cx='80' cy='11' r='9' fill='none' stroke='white' stroke-width='4'/></svg>">`;
-
-// The three @font-face lines from html/shell.js + the preload.
-const FONT_FACES = `<style>
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url('/fonts/jetbrains-mono-v21-latin-regular.woff2') format('woff2'); }
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url('/fonts/jetbrains-mono-v21-latin-600.woff2') format('woff2'); }
-@font-face { font-family: 'JetBrains Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url('/fonts/jetbrains-mono-v21-latin-700.woff2') format('woff2'); }
-</style>
-<link rel="preload" href="/fonts/jetbrains-mono-v21-latin-regular.woff2" as="font" type="font/woff2" crossorigin>`;
 
 // Atlas-only stylesheet. Everything themed via tokens from styles/theme.js.
 // DOM text >= 12 px; clickable rows >= 44 px tall on phones; the canvases are
@@ -632,8 +626,8 @@ export function buildAtlasHtml(opts) {
     + '<title>PhysProof — Proof Atlas</title>\n'
     + '<meta name="description" content="Every module and declaration of the PhysProof Lean source as one GPU-drawn map: distance from the centre is depth of reasoning above the mathematical bedrock, light is kernel purity.">\n'
     + '<meta name="theme-color" content="#0d0d0d">\n'
-    + FONT_FACES + '\n'
-    + '<style>' + THEME_CSS + ATLAS_CSS + '</style>\n'
+    + FONT_HEAD + '\n'
+    + '<style>' + THEME_CSS + ATLAS_CSS + FOUNDATION_CSS + ATLAS_DESIGN_CSS + '</style>\n'
     + '</head>\n<body>'
     + BODY
     + '<script defer src="' + scriptSrc + '"><\/script>\n'

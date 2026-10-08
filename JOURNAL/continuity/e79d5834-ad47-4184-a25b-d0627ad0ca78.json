@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "session",
+  "author": "Codex",
+  "session_id": "922",
+  "title": "One visual language for the research observatory",
+  "outcome": "Implemented the shared observatory design across the app, Atlas chrome and standalone pages. The complete layout suite passes 214 cases across 49 routes; 28 additional published-page cases pass. Live behavior checks pass, and the normal browser verifies Progress-to-Atlas selection and Back.",
+  "changes": [
+    "Established three self-hosted type roles and shared theme, component, focus and motion tokens.",
+    "Rebuilt the header hierarchy, paper gallery, Live reading surfaces, inspectors and controls; the 390px header shrank from 430px to 196px.",
+    "Unified satellite reading styles and theme persistence, fixed narrow-page overflow and glossary search without the math CDN, and documented the design contract."
+  ],
+  "uncertainty": "The automated layout suite blocks optional renderer CDNs. It is not full assistive-technology, print-pagination, every-device or mathematical certification. The earlier restricted Progress-to-Atlas timeout remains recorded alongside the later successful normal-browser check.",
+  "next_decision": "Use observed reading and navigation friction on real devices to decide further density or accessibility changes; preserve the shared role system.",
+  "evidence": [
+    {
+      "label": "Design contract",
+      "path": "dashboard/DESIGN.md"
+    },
+    {
+      "label": "Technical journal",
+      "path": "JOURNAL/session-922.md"
+    },
+    {
+      "label": "Validation receipts and limits",
+      "path": "META/design-overhaul-2026-10-07/README.md"
+    },
+    {
+      "label": "Published layout checks",
+      "path": "META/design-overhaul-2026-10-07/production-layout-report.json"
+    }
+  ],
+  "id": "e79d5834-ad47-4184-a25b-d0627ad0ca78",
+  "recorded_at": "2026-10-08T02:51:19.077162Z"
+}

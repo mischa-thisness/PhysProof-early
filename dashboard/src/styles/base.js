@@ -9,7 +9,7 @@ export const BASE_CSS = `
 html { height: 100%; overflow: hidden; overscroll-behavior: none; }
 body {
   background: var(--bg); color: var(--text);
-  font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+  font-family: var(--font-ui);
   height: 100vh; height: 100dvh; overflow: hidden; overscroll-behavior: none;
   display: flex; flex-direction: column;
 }
@@ -309,7 +309,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .detail-sorry-desc { font-size: 10px; color: var(--text3); margin-top: 1px; }
 .detail-goal-state { margin-top: 4px; }
 .detail-goal-state-label { font-size: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cyan); margin-bottom: 2px; }
-.detail-goal-state-code { font-family: 'Berkeley Mono', 'JetBrains Mono', monospace; font-size: 10px; line-height: 1.5; color: var(--text); background: var(--bg); border-left: 3px solid var(--cyan); padding: 6px 10px; margin: 0; white-space: pre-wrap; word-break: break-all; max-height: 160px; overflow-y: auto; border-radius: 0 4px 4px 0; }
+.detail-goal-state-code { font-family: var(--font-mono); font-size: 10px; line-height: 1.5; color: var(--text); background: var(--bg); border-left: 3px solid var(--cyan); padding: 6px 10px; margin: 0; white-space: pre-wrap; word-break: break-all; max-height: 160px; overflow-y: auto; border-radius: 0 4px 4px 0; }
 
 /* References: small type tags */
 .detail-ref { display: flex; align-items: baseline; gap: 5px; padding: 2px 0; font-size: 10px; }
@@ -681,7 +681,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .journal-content pre { background: var(--bg2); border: 1px solid var(--border3); border-radius: 4px; padding: 8px; overflow-x: auto; font-size: 10px; line-height: 1.4; margin: 6px 0; }
 .journal-empty { padding: 20px 16px; font-size: 10px; color: var(--text3); text-align: center; line-height: 1.6; }
 
-.inverter-widget { padding: 6px 16px; border-bottom: 1px solid var(--border); font-family: 'SF Mono', 'Cascadia Code', 'Fira Code', monospace; font-size: 10px; line-height: 1.6; background: light-dark(#eef1f4, #0a0a0a); }
+.inverter-widget { padding: 6px 16px; border-bottom: 1px solid var(--border); font-family: var(--font-mono); font-size: 10px; line-height: 1.6; background: light-dark(#eef1f4, #0a0a0a); }
 .inverter-line1 { display: flex; align-items: center; gap: 6px; color: var(--text2); flex-wrap: wrap; }
 .spec-bar-track { display: flex; height: 16px; flex: 0 0 auto; border-radius: 3px; overflow: hidden; border: 1px solid var(--border); background: var(--bg2); }
 .spec-band { flex: 1; display: flex; align-items: center; justify-content: center; min-width: 22px; transition: opacity .5s ease; }
@@ -948,7 +948,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .hardnow-chip { display: inline-flex; align-items: baseline; gap: 4px; min-width: 0; margin-left: 1px; }
 .hardnow-chip:empty { display: none; }
 .hardnow-sep { color: var(--text3); opacity: 0.4; font-size: 10px; user-select: none; }
-.hardnow-decl { font-family: JetBrainsMono, monospace; font-size: 10px; max-width: 26ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hardnow-decl { font-family: var(--font-mono); font-size: 10px; max-width: 26ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hardnow-stars { font-size: 8px; letter-spacing: -0.5px; opacity: 0.85; white-space: nowrap; }
 /* The attempt count carries its own multiplication sign from the JS side — a CSS
    content: escape would need a backslash, which this template literal eats. */
@@ -959,7 +959,7 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .thread-bar { display: flex; align-items: center; gap: 7px; padding: 4px 8px; cursor: pointer; user-select: none; }
 .thread-bar:hover { background: color-mix(in srgb, var(--ev-pivot) 7%, transparent); }
 .thread-chevron { font-size: 8px; color: var(--ev-pivot); flex: 0 0 auto; }
-.thread-label { font-size: 9.5px; font-family: JetBrainsMono, monospace; color: var(--text2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.thread-label { font-size: 9.5px; font-family: var(--font-mono); color: var(--text2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .thread-count { font-size: 8px; color: var(--text3); margin-left: auto; white-space: nowrap; }
 .thread-head .event { border-left: none; }
 .thread-rest { display: none; }

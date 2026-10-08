@@ -195,18 +195,22 @@ async function main() {
     assert.equal(new URL(page.url()).searchParams.get('reader'), '1');
     await page.click('.sc-journal-technical summary');
     const typography = await page.$eval('.sc-technical-body', e => ({ prose: getComputedStyle(e.querySelector('p')).fontFamily, code: getComputedStyle(e.querySelector('code')).fontFamily }));
-    assert.match(typography.prose, /system-ui/); assert.match(typography.code, /Mono|monospace/);
+    assert.match(typography.prose, /Source Sans 3/); assert.match(typography.code, /Mono|monospace/);
     for (const width of [320, 390, 1440]) for (const theme of ['dark', 'light']) {
       await page.setViewport({ width, height: width < 600 ? 900 : 1000 });
       await page.evaluate(theme => document.documentElement.setAttribute('data-theme', theme), theme);
       await page.$eval('#content', e => { e.scrollTop = 0; });
+      // Reader settings are intentionally collapsed. Measure their controls
+      // while visible; a hidden select has a zero layout box.
+      await page.locator('[data-sc-detail="reader-settings"] > summary').click();
       const dims = await page.$eval('.sc-live', e => ({ width: e.clientWidth, scroll: e.scrollWidth, right: e.getBoundingClientRect().right }));
       assert.ok(dims.scroll <= dims.width + 1 && dims.right <= width + 1, `overflow at ${width}/${theme}: ${JSON.stringify(dims)}`);
       assert.ok(await page.$eval('#sc-session-select', e => e.getBoundingClientRect().height >= 44));
+      await page.locator('[data-sc-detail="reader-settings"] > summary').click();
       await page.screenshot({ path: path.join(shots, `reader-${width}-${theme}.png`) });
     }
     await page.setViewport({ width: 320, height: 900 });
-    await page.click('[data-sc-detail="reader-settings"] > summary');
+    await page.locator('[data-sc-detail="reader-settings"] > summary').click();
     await page.select('#sc-session-select', '913');
     assert.equal(await page.$eval('.sc-journal-reader', e => e.dataset.scSession), '913', 'phone selection changes real content');
     await page.click('#sc-reader-focus');
