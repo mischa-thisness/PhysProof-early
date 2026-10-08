@@ -107,3 +107,12 @@ checks eight columns and 64 spectator-layout cases. Omitting one T preserves
 all basis destinations but corrupts four phases. The arbitrary-wire Lean
 Toffoli proof remains open. See `WAVE25-QMA-GATE-ACTION.md` for source hashes,
 reproduction and the precise evidence boundary.
+
+## Wave 26 checkpoint — 2026-10-08
+
+The selected Toffoli word now has its arbitrary-wire exact matrix theorem,
+gate count and well-formedness in `QMAToffoli.lean`. Main passes 8,926 jobs
+and six linters. Together with NOT and CNOT, this answers the gate-gadget
+portion of obligation 1. Reversible formula assembly and obligations 2–3
+remain open. The earlier experiment and pending-proof statements above are
+retained as dated checkpoints. See `WAVE26-QMA-TOFFOLI.md`.

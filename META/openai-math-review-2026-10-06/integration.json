@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-08T19:47:15.352940+00:00",
+  "updated_at": "2026-10-08T20:10:21.003426+00:00",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -141,7 +141,7 @@
       "targets": "Foundations/Complexity/ (new QMA.lean); Targets/SpectralGapUndecidability.lean",
       "audit_level": "L1",
       "status": "partial",
-      "note": "The circuit codec and actual complex-witness H/T/CNOT verifier now compile; decision problems connect to the existing P/NP carrier. Hadamard involution, nonnegative Born acceptance and codec round-trip are kernel guarded. NP ⊆ QMA and a circuit-generation simulation remain open; no QMA-hardness theorem has been imported. Wave 22 proves the actual H/T/CNOT matrices and their circuit product unitary, the zero-ancilla witness embedding isometric, and acceptance in [0,1] for every normalized witness. Empty circuits accept with probability zero; a checked counterexample demonstrates why CNOT wires must differ. The 8922-job main build and all six linters pass. Uniform NP simulation and NP inclusion remain open. Wave 23 derives all-complex-witness soundness and basis-witness completeness from actual basis-permutation circuit semantics. The acceptance formula is a sum of accepted squared amplitudes, with actual CNOT examples. The supplied QuantumVerifier retains its real polynomial-time generator and size bound; constructing it for arbitrary NP verifiers remains open. Main: 8923 jobs and six linters. Audit follow-up: a construction disclosure and equivalent CNOT predicate notation clear the new scanner warnings without changing mathematics or suppressing findings. Full-tree scanners and the 8923-job build pass for the clarified module. The next construction plan keeps unary compiler output distinct from the marked-binary circuit codec. Wave 24 proves exact six-gate NOT synthesis on any valid wire, matrix and permutation composition of gate words, and full-witness-mass acceptance when flipping the measured zero ancilla. The 8924-job main build and all six linters pass. Toffoli, reversible CNF evaluation and the actual marked-binary circuit generator remain open; A08 stays partial. Wave 25 proves exact sparse basis-column actions for the real H/T/CNOT gates, with arbitrary valid wire positions and untouched spectator coordinates. The 8925-job main build and all six linters pass. An externally checked 33-gate Toffoli candidate has exact amplitude and negative phase-control evidence, but no Lean Toffoli theorem yet. The evaluator, binary circuit writer and uniform NP inclusion remain open.",
+      "note": "The circuit codec and actual complex-witness H/T/CNOT verifier now compile; decision problems connect to the existing P/NP carrier. Hadamard involution, nonnegative Born acceptance and codec round-trip are kernel guarded. NP ⊆ QMA and a circuit-generation simulation remain open; no QMA-hardness theorem has been imported. Wave 22 proves the actual H/T/CNOT matrices and their circuit product unitary, the zero-ancilla witness embedding isometric, and acceptance in [0,1] for every normalized witness. Empty circuits accept with probability zero; a checked counterexample demonstrates why CNOT wires must differ. The 8922-job main build and all six linters pass. Uniform NP simulation and NP inclusion remain open. Wave 23 derives all-complex-witness soundness and basis-witness completeness from actual basis-permutation circuit semantics. The acceptance formula is a sum of accepted squared amplitudes, with actual CNOT examples. The supplied QuantumVerifier retains its real polynomial-time generator and size bound; constructing it for arbitrary NP verifiers remains open. Main: 8923 jobs and six linters. Audit follow-up: a construction disclosure and equivalent CNOT predicate notation clear the new scanner warnings without changing mathematics or suppressing findings. Full-tree scanners and the 8923-job build pass for the clarified module. The next construction plan keeps unary compiler output distinct from the marked-binary circuit codec. Wave 24 proves exact six-gate NOT synthesis on any valid wire, matrix and permutation composition of gate words, and full-witness-mass acceptance when flipping the measured zero ancilla. The 8924-job main build and all six linters pass. Toffoli, reversible CNF evaluation and the actual marked-binary circuit generator remain open; A08 stays partial. Wave 25 proves exact sparse basis-column actions for the real H/T/CNOT gates, with arbitrary valid wire positions and untouched spectator coordinates. The 8925-job main build and all six linters pass. An externally checked 33-gate Toffoli candidate has exact amplitude and negative phase-control evidence, but no Lean Toffoli theorem yet. The evaluator, binary circuit writer and uniform NP inclusion remain open. Wave 26 proves the actual 33-gate H/T/CNOT Toffoli word equals its exact basis permutation on arbitrary distinct wires, with phases and spectators preserved. Gate count, well-formedness and involution are checked; main passes 8926 jobs and six linters. The former external candidate now has a formal circuit theorem. NOT/CNOT/Toffoli are ready; reversible CNF assembly and the actual timed marked-binary generator remain open.",
       "evidence": [
         "PhysProof/Foundations/Complexity/QMA.lean",
         "receipts/qma-build.log",
@@ -167,7 +167,13 @@
         "receipts/wave25-main-summary.txt",
         "receipts/wave25-source-files.json",
         "receipts/wave25-scanners.json",
-        "receipts/wave25-toffoli-experiment.json"
+        "receipts/wave25-toffoli-experiment.json",
+        "PhysProof/Foundations/Complexity/QMAToffoli.lean",
+        "WAVE26-QMA-TOFFOLI.md",
+        "receipts/wave26-main-summary.txt",
+        "receipts/wave26-source-files.json",
+        "receipts/wave26-scanners.json",
+        "receipts/wave26-art-check.json"
       ]
     },
     {
@@ -1151,6 +1157,19 @@
         "receipts/wave25-scanners.json",
         "receipts/wave25-toffoli-experiment.json"
       ]
+    },
+    {
+      "label": "Exact Toffoli synthesis on arbitrary distinct wires",
+      "status": "done",
+      "detail": "Wave 26 proves the actual 33-gate H/T/CNOT Toffoli word equals its exact basis permutation on arbitrary distinct wires, with phases and spectators preserved. Gate count, well-formedness and involution are checked; main passes 8926 jobs and six linters. The former external candidate now has a formal circuit theorem. NOT/CNOT/Toffoli are ready; reversible CNF assembly and the actual timed marked-binary generator remain open.",
+      "evidence": [
+        "PhysProof/Foundations/Complexity/QMAToffoli.lean",
+        "WAVE26-QMA-TOFFOLI.md",
+        "receipts/wave26-main-summary.txt",
+        "receipts/wave26-source-files.json",
+        "receipts/wave26-scanners.json",
+        "receipts/wave26-art-check.json"
+      ]
     }
   ],
   "updates": [
@@ -1310,7 +1329,7 @@
     {
       "id": "s920-openai-np-qma",
       "question": "Can the original NP verifier be simulated by a uniform polynomial-size H/T/CNOT circuit with soundness for every complex witness?",
-      "next_step": "Probability semantics and all-witness soundness for actual basis-permutation circuits are now proved. The remaining construction is reversible classical gate gadgets and an actual polynomial-time H/T/CNOT circuit generator for each NP verifier, with size and exact matrix semantics proved. See WAVE23-QMA-CLASSICAL.md; the class inclusion remains open. The scoped route is NP-QMA-CONSTRUCTION-NEXT.md: reuse the tableau, handle repeated query wires, and prove a real marked-binary circuit serializer rather than identifying it with the current unary emitter. Wave 24 completes NOT and exact gate-word composition. Next: distinct-wire Toffoli and the actual circuit-codec writer. Wave 25 supplies exact gate actions on basis columns. The selected 33-gate Toffoli word passes an external exact-arithmetic experiment; its arbitrary-wire Lean matrix proof is next."
+      "next_step": "Probability semantics and all-witness soundness for actual basis-permutation circuits are now proved. The remaining construction is reversible classical gate gadgets and an actual polynomial-time H/T/CNOT circuit generator for each NP verifier, with size and exact matrix semantics proved. See WAVE23-QMA-CLASSICAL.md; the class inclusion remains open. The scoped route is NP-QMA-CONSTRUCTION-NEXT.md: reuse the tableau, handle repeated query wires, and prove a real marked-binary circuit serializer rather than identifying it with the current unary emitter. Wave 24 completes NOT and exact gate-word composition. Next: distinct-wire Toffoli and the actual circuit-codec writer. Wave 25 supplies exact gate actions on basis columns. The selected 33-gate Toffoli word passes an external exact-arithmetic experiment; its arbitrary-wire Lean matrix proof is next. Wave 26 answers the Toffoli matrix obligation with arbitrary distinct wires and exact phases. Next: reversible formula assembly and a genuine polynomial-time marked-binary circuit generator."
     }
   ]
 }

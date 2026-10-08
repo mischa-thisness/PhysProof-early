@@ -1,0 +1,225 @@
+{
+  "orphan": {
+    "input_sha256": "7be14e65a3f7b82c307ca2553d7094e7c6d5446ec3bc01a1bf22fdd4c6336d22",
+    "summary": {
+      "files_scanned": 615,
+      "declarations_parsed": 17032,
+      "prop_valued_defs": 108,
+      "prop_def_unfoldings": 125,
+      "definition_sites": 4159,
+      "producer_symbols": 1518,
+      "theorems_with_premises": 6442,
+      "suppressed_declarations": 0,
+      "data_alias_premises_skipped": 2521,
+      "placeholder_only_symbols": 51,
+      "sorry_db_loaded": true,
+      "findings_total": 79,
+      "closed_unreachable": 14,
+      "done_and_unreachable": 6
+    },
+    "module_findings": {
+      "findings": [],
+      "undisclosed": [],
+      "disclosed": []
+    }
+  },
+  "construction": {
+    "input_sha256": "6014e9533673b8fdd54bf79dcfb6c08237e2783cba76a02af6a14393b810e7a6",
+    "summary": {
+      "files_scanned": 615,
+      "proof_decls_scanned": 11939,
+      "definitional_closures": 1022,
+      "excluded_unfolding_lemma": 81,
+      "excluded_interface_lemma": 412,
+      "excluded_numeric_or_nonlocal": 47,
+      "excluded_low_locality": 57,
+      "suppressed": 0,
+      "undisclosed_count": 136,
+      "disclosed_count": 289,
+      "total_findings": 425,
+      "disclosed_ratio": 0.68,
+      "undisclosed_high": 2,
+      "undisclosed_by_scope_module_disclosed": 214
+    },
+    "module_findings": {
+      "findings": [],
+      "undisclosed": [],
+      "disclosed": [
+        {
+          "name": "circuit_nil_action",
+          "kind": "theorem",
+          "file": "PhysProof/Foundations/Complexity/QMAToffoli.lean",
+          "line": 113,
+          "closer": "simp-local",
+          "locality": 1.0,
+          "unfold_locality": 1.0,
+          "project_symbols": 1,
+          "same_file_symbols": [],
+          "same_dir_symbols": [
+            "qmaCircuitMatrix"
+          ],
+          "elsewhere_symbols": [],
+          "external_symbol_count": 2,
+          "stipulation_span": null,
+          "stipulation_symbol": null,
+          "disclosed": true,
+          "disclosure_scope": "decl",
+          "disclosure_terms": [
+            "by construction"
+          ],
+          "severity": "informational",
+          "opaque_computation": false,
+          "note": null,
+          "statement_preview": "qmaCircuitMatrix \u27e8work, witness, []\u27e9 *\u1d65 v = v",
+          "proof_preview": "by simp [qmaCircuitMatrix]",
+          "recommendation": "informational \u2014 disclosure already present"
+        },
+        {
+          "name": "example@277",
+          "kind": "example",
+          "file": "PhysProof/Foundations/Complexity/QMAToffoli.lean",
+          "line": 277,
+          "closer": "decide",
+          "locality": 1.0,
+          "unfold_locality": 1.0,
+          "project_symbols": 1,
+          "same_file_symbols": [
+            "qmaToffoliBits"
+          ],
+          "same_dir_symbols": [],
+          "elsewhere_symbols": [],
+          "external_symbol_count": 0,
+          "stipulation_span": 145,
+          "stipulation_symbol": "PhysProof.Complexity.Quantum.qmaToffoliBits",
+          "disclosed": true,
+          "disclosure_scope": "decl",
+          "disclosure_terms": [
+            "by construction"
+          ],
+          "severity": "informational",
+          "opaque_computation": false,
+          "note": null,
+          "statement_preview": "qmaToffoliBits ![1, 1, 0] = ![1, 1, 1]",
+          "proof_preview": "by decide",
+          "recommendation": "informational \u2014 disclosure already present"
+        },
+        {
+          "name": "example@280",
+          "kind": "example",
+          "file": "PhysProof/Foundations/Complexity/QMAToffoli.lean",
+          "line": 280,
+          "closer": "decide",
+          "locality": 1.0,
+          "unfold_locality": 1.0,
+          "project_symbols": 1,
+          "same_file_symbols": [
+            "qmaToffoliBits"
+          ],
+          "same_dir_symbols": [],
+          "elsewhere_symbols": [],
+          "external_symbol_count": 0,
+          "stipulation_span": 148,
+          "stipulation_symbol": "PhysProof.Complexity.Quantum.qmaToffoliBits",
+          "disclosed": true,
+          "disclosure_scope": "decl",
+          "disclosure_terms": [
+            "by construction"
+          ],
+          "severity": "informational",
+          "opaque_computation": false,
+          "note": null,
+          "statement_preview": "qmaToffoliBits ![1, 0, 1] = ![1, 0, 1]",
+          "proof_preview": "by decide",
+          "recommendation": "informational \u2014 disclosure already present"
+        }
+      ]
+    }
+  },
+  "pre_disclosure": {
+    "input_sha256": "0bf4254c7b8cb0216bf6101bc6dbf01eca3f317a8725bee1cf23652938ed9340",
+    "undisclosed": [
+      {
+        "name": "circuit_nil_action",
+        "kind": "theorem",
+        "file": "PhysProof/Foundations/Complexity/QMAToffoli.lean",
+        "line": 111,
+        "closer": "simp-local",
+        "locality": 1.0,
+        "unfold_locality": 1.0,
+        "project_symbols": 1,
+        "same_file_symbols": [],
+        "same_dir_symbols": [
+          "qmaCircuitMatrix"
+        ],
+        "elsewhere_symbols": [],
+        "external_symbol_count": 2,
+        "stipulation_span": null,
+        "stipulation_symbol": null,
+        "disclosed": false,
+        "disclosure_scope": null,
+        "disclosure_terms": [],
+        "severity": "medium",
+        "opaque_computation": false,
+        "note": null,
+        "statement_preview": "qmaCircuitMatrix \u27e8work, witness, []\u27e9 *\u1d65 v = v",
+        "proof_preview": "by simp [qmaCircuitMatrix]",
+        "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+      },
+      {
+        "name": "example@273",
+        "kind": "example",
+        "file": "PhysProof/Foundations/Complexity/QMAToffoli.lean",
+        "line": 273,
+        "closer": "decide",
+        "locality": 1.0,
+        "unfold_locality": 1.0,
+        "project_symbols": 1,
+        "same_file_symbols": [
+          "qmaToffoliBits"
+        ],
+        "same_dir_symbols": [],
+        "elsewhere_symbols": [],
+        "external_symbol_count": 0,
+        "stipulation_span": 143,
+        "stipulation_symbol": "PhysProof.Complexity.Quantum.qmaToffoliBits",
+        "disclosed": false,
+        "disclosure_scope": null,
+        "disclosure_terms": [],
+        "severity": "low",
+        "opaque_computation": false,
+        "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+        "statement_preview": "qmaToffoliBits ![1, 1, 0] = ![1, 1, 1]",
+        "proof_preview": "by decide",
+        "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.Complexity.Quantum.qmaToffoliBits` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+      },
+      {
+        "name": "example@274",
+        "kind": "example",
+        "file": "PhysProof/Foundations/Complexity/QMAToffoli.lean",
+        "line": 274,
+        "closer": "decide",
+        "locality": 1.0,
+        "unfold_locality": 1.0,
+        "project_symbols": 1,
+        "same_file_symbols": [
+          "qmaToffoliBits"
+        ],
+        "same_dir_symbols": [],
+        "elsewhere_symbols": [],
+        "external_symbol_count": 0,
+        "stipulation_span": 144,
+        "stipulation_symbol": "PhysProof.Complexity.Quantum.qmaToffoliBits",
+        "disclosed": false,
+        "disclosure_scope": null,
+        "disclosure_terms": [],
+        "severity": "low",
+        "opaque_computation": false,
+        "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+        "statement_preview": "qmaToffoliBits ![1, 0, 1] = ![1, 0, 1]",
+        "proof_preview": "by decide",
+        "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.Complexity.Quantum.qmaToffoliBits` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+      }
+    ],
+    "change": "Declaration docstrings disclose the empty-word construction and finite truth-table examples. No theorem body, statement, detector or suppression changed."
+  }
+}

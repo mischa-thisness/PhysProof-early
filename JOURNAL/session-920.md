@@ -935,3 +935,28 @@ remaining construction are in
 In plain language: the checked gate formulas now follow the waves as well as
 their basis labels. The experiment exposed why both matter; the kernel proof
 of the larger switch is still next. Analogy confidence: 98/100.
+
+### Codex: gate actions verified; exact Toffoli now kernel checked
+
+Wave 25 is verified live at `b6a409f33`: exact catalogue/source, both browser
+suites, 16 smoke checks, 11 API routes and all 28 freshness rows pass. Verified
+Workshop event: `2f97dbfb-c361-47a5-af5b-1df43b2cf636`.
+
+Wave 26 turns the selected Toffoli experiment into an exact arbitrary-wire Lean
+matrix theorem. A checked three-wire placement reduces the proof to eight
+logical columns without discarding phases or spectator coordinates. The 298-line
+module passes 8,272 isolated jobs and 8,926 main jobs, with 17,772 declarations
+plus 19,658 generated and six linters. No new admissions, no native_decide.
+Full-tree scanners report no orphan premises or undisclosed constructions in
+the module; three disclosed helper/example findings remain informational.
+
+Detailed proof, primary-source gate sequence, hashes and remaining scope:
+`META/openai-math-review-2026-10-06/WAVE26-QMA-TOFFOLI.md`. Reversible CNF
+assembly and the real marked-binary circuit factory still keep A08 partial.
+Heartbeat 717 and its new desktop/mobile artwork explain why the finite
+calculation applies to arbitrary larger registers. Code publication is checked
+separately from the full build.
+
+In plain language: the three-bit switch now works wherever three distinct wires
+are chosen, with the surrounding wires preserved. The circuit assembly and its
+checked clock remain ahead. Analogy confidence: 99/100.
