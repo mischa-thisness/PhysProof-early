@@ -6,6 +6,8 @@ inputs, not public theorem migrations or closures of the three open statements.
 
 ## Horizontal lifts
 
+### Initial bounded prototype (2026-10-07)
+
 `PhysProof/Geometry/FiberBundle/PlanarPathLift.lean` uses the existing nonabelian
 unitary solver instead of duplicating the older additive model.
 
@@ -32,18 +34,51 @@ unitary solver instead of duplicating the older additive model.
   the old jumping-path construction fails here.
 
 All named result guards use `assert_pure_kernel`: no custom smoothness or ODE
-axioms. The theorem hypotheses remain **stronger and narrower than the desired
+axioms. The initial theorem hypotheses are **stronger and narrower than the desired
 public principal-bundle theorem**: a single global planar trivialization,
 bounded coefficients and velocity, initial value `1`, and the unitary group of a
 complete real normed star algebra. Smoothness is proved for the concrete example,
 not silently attributed to every `PlanarConnection`.
 
-Next design step: connect a genuine smooth principal connection to these local
-coefficients, prove their change-of-chart law, transport from arbitrary initial
-fibre points, and weaken global bounds to bounds on each compact path interval.
-Review the common existence/uniqueness signature before replacing either legacy
-statement. Freeze the old types with their counterexample when migration happens;
-for now `HorizontalLiftChoice` and the live declarations are byte-for-byte unchanged.
+### Finite-interval extension (2026-10-08)
+
+The owner approved the next bounded deliverable: arbitrary unitary initial values
+and finite-interval bounds. The extension is additive in `PlanarPathLift.lean`.
+
+- `C1PathOn T` requires actual within-interval derivatives of both coordinates,
+  with continuous velocities on `[0,T]`. It imposes no conditions away from
+  that interval and no global velocity bound.
+- `ContinuousPlanarConnection` carries continuous anti-Hermitian component fields
+  without a global field bound. `along_bounded` derives a bound for the actual
+  pulled-back coefficient from continuity and compactness of `[0,T]`.
+- `ContinuousPlanarConnection.exists_horizontalAlong_from` constructs a lift
+  from **any** `a : unitary 𝔸` for `0 ≤ T`, including the singleton interval.
+  The existing linear ODE existence theorem takes the derived interval bound;
+  the conservation theorem keeps the solution unitary throughout the interval.
+- `horizontalAlong_unique`, `total_hasDerivWithinAt`, and
+  `not_horizontalAlong_of_ne` retain the same interval and actual derivative.
+  Uniqueness is equality on `[0,T]`, not equality of unconstrained representatives
+  outside it.
+- `BoundedC1Path.onInterval` and `PlanarConnection.toContinuous` preserve the old
+  horizontal equation definitionally. `PlanarConnection.exists_horizontalAlong_from`
+  exposes arbitrary starts through the original bounded interface as well.
+- The new example uses the parabola `(t²,t)`, fields `A₁(x,y)=xi`, `A₂(x,y)=yj`,
+  and initial quaternion `i`. Both fields are genuinely smooth and are
+  noncommuting at `(1,1)`. The coefficient is `2t³i+tj`. Lean proves that the
+  first velocity component and first field have no global bound, so this is
+  a strict expansion of the old input class. Inline examples cover horizons
+  `1` and `0`, a nonidentity initial value, and the original circle from `j`.
+
+The new headline results and controls have `assert_pure_kernel` guards. This
+still uses one global planar trivialization in a complete real normed star
+algebra. It does not supply a smooth principal connection or chart covariance.
+The old public connection statements and their regression remain unchanged.
+
+Next design step: connect a genuine smooth principal connection to local
+coefficients and prove the change-of-chart law. Review the common
+existence/uniqueness signature before replacing either legacy statement, then
+migrate the transport/holonomy family together. Freeze the old types with their
+counterexample when migration happens.
 
 ### Geometry consumer inventory
 
