@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "922",
+  "investigation_id": "design-overhaul-2026-10-07",
+  "subject": {
+    "kind": "event",
+    "session_id": "922",
+    "target": "papers-design-followup",
+    "type": "strategy"
+  },
+  "status": "verified",
+  "summary": "The five UI changes are publicly deployed. Four public Papers theme/viewport cases, two additional interaction cases at 1035px and 390px, all fourteen added reading destinations, and sixteen production smoke checks pass. This verifies the interface; the separate research-data freshness audit remains in the deployment log.",
+  "evidence": [
+    {
+      "label": "Public interface cases",
+      "path": "META/design-overhaul-2026-10-07/papers-review/published-layout.json"
+    },
+    {
+      "label": "Public controls and geometry",
+      "path": "META/design-overhaul-2026-10-07/papers-review/published-interactions.json"
+    },
+    {
+      "label": "Added destinations",
+      "path": "META/design-overhaul-2026-10-07/papers-review/published-destinations.json"
+    }
+  ],
+  "id": "7a0e7989-971a-4b4f-a92c-4b3ad96205de",
+  "recorded_at": "2026-10-08T03:48:04.924066Z"
+}
