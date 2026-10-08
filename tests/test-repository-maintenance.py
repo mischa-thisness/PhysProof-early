@@ -133,6 +133,19 @@ class RepairRoutingTests(unittest.TestCase):
         self.assertEqual([t["name"] for t in targets], ["ordinary_target"])
         self.assertIn("statement repair: horizontal-lift", skipped[0][1])
 
+class ImportCheckerTests(unittest.TestCase):
+    def test_no_import_file_does_not_hide_duplicate_report(self):
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / "PhysProof").mkdir()
+            (root / "PhysProof/Empty.lean").write_text("def x := 1\n")
+            (root / "PhysProof/Duplicate.lean").write_text("import Mathlib\nimport Mathlib\n")
+            result = subprocess.run(["bash", str(ROOT / "scripts/check-imports.sh"), "--summary"], cwd=root, capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            self.assertIn("2 files, 2 imports.", result.stdout)
+            self.assertIn("Dupes: 1.", result.stdout)
+
+
 class StateTests(unittest.TestCase):
     def test_research_never_classified_disposable_by_suffix(self):
         for path in [".sorry-db", ".refuted-axioms.json", ".proposals.json", ".new-finding-report.json", ".session-loop-stops.log"]:

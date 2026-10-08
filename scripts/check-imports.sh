@@ -155,7 +155,8 @@ NUCLEAR_COUNT=${NUCLEAR_COUNT:-0}
 DUPES=""
 for f in $LEAN_FILES; do
     [ -f "$f" ] || continue
-    DUP_LINES=$(grep '^import ' "$f" 2>/dev/null | sort | uniq -d)
+    # Zero imports is valid; awk returns success without masking read errors.
+    DUP_LINES=$(awk '/^import /' "$f" | sort | uniq -d)
     if [ -n "$DUP_LINES" ]; then
         DUPES="$DUPES\n    $f: $(echo "$DUP_LINES" | tr '\n' ', ')"
     fi
