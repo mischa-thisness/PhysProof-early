@@ -192,3 +192,37 @@ unresolved public migration. Their immutable text is preserved. This editorial
 check is **not passed**; `continuity-check.json` records the result. No lifecycle
 policy or conflict detector was weakened to clear it. The technical exact-commit
 checks above remain distinct from this later authored-record diagnostic.
+
+## Integration and public readback
+
+Main was fast-forwarded to the recorded proof/evidence commit `7cd209639` and
+pushed to both remotes. All 55 pre-existing modified canonical files retained
+exactly their original bytes across that merge; the four owned event archives
+also matched exactly. SourceHut explicitly skipped hosted CI; local verification
+is the evidence. `main-merge-preservation.json` records the merge boundary.
+
+The isolated `make deploy` uploaded the runtime, all three changed Lean files
+and atlas `b37a69e7e7f6`. A newer canonical deployment then started with a fresh
+source-bound detector receipt and the same merged Lean work. I stopped the
+older isolated run before its data-sync phase to avoid overwriting newer header
+data. Its interrupted exit is not a successful deployment verdict; its log and
+supersession record are retained. The branch then incorporated main's newer
+receipt and documentation at `e5966bbb8`.
+
+Public readback matched the complete bytes of `PhysProof.lean`, `StackDSL.lean`
+and `SmoothPlanarConnection.lean` against that commit. The live atlas matched
+the newer canonical preflight `bb16ec0facc2`, with 16,290 nodes and 493,519 gzip
+bytes. The live browser suite passed the real analytics routes, header sample,
+command-palette wrap in both directions, glossary navigation and focus return,
+with no page errors. Receipts and browser output are in the adjacent META bundle.
+The publication-input snapshot records the real activity-log bytes copied under
+the canonical log lock; no synthetic activity or adjusted odometer was used.
+
+The newer canonical `make deploy` completed successfully at main `e5966bbb8`:
+11 API routes passed; the live atlas hash matched its exact preflight; the full
+header freshness check exited zero with **0 stale, 0 fidelity mismatches,
+0 regressions, 0 inconclusive results and 0 instrument failures**. The recorded
+canonical deployment log, full freshness JSON and published atlas manifest are
+archived here. This verified publication supersedes the interrupted isolated
+run. The outstanding continuity-capsule diagnostic above remains disclosed;
+publication success does not clear that editorial warning.
