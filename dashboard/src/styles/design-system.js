@@ -291,6 +291,16 @@ export const APP_DESIGN_CSS = String.raw`
   .pp-stats { column-gap:8px; }
   .pp-metric-proof .pp-metric-heading { flex-basis:100%; max-width:none; margin-bottom:3px!important; }
   .main-3col { grid-template-columns:minmax(0,1fr) 310px; }
+  /* The Live page needs room for both rows of its reading panels. */
+  body:has(.sc-live) .pp-metric-proof { display:contents; }
+  body:has(.sc-live) .pp-metric-proof .pp-metric-heading,body:has(.sc-live) .pp-metric-proof > .pp-stat:not(:first-of-type) { display:none; }
+  body:has(.sc-live) .pp-stats-toggle { display:inline-flex; align-items:center; justify-content:center; min-height:36px; }
+  body:has(.sc-live) .pp-stats .pp-stats-extra { display:none; }
+  body:has(.sc-live) .pp-stats .pp-stats-extra.expanded { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  body:has(.sc-live) .pp-stats:has(.pp-stats-extra.expanded) .pp-metric-proof { display:flex; }
+  body:has(.sc-live) .pp-stats:has(.pp-stats-extra.expanded) .pp-metric-proof > .pp-stat { display:inline-flex; }
+  body:has(.sc-live) .pp-stats:has(.pp-stats-extra.expanded) .pp-metric-heading { display:block; max-width:none; flex-basis:100%; }
+  body:has(.sc-live) #stats-inline:has(.pp-stats-extra.expanded) { max-height:min(50dvh,420px); overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
 }
 @media (max-width:1023px) {
   #header { padding:12px 14px 8px; }

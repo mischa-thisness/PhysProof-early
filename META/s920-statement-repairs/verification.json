@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "investigation_id": "statement-repairs-2026-10-07",
+  "session_id": "920",
+  "recorded_at": "2026-10-08T03:38:24.000841+00:00",
+  "source_base_revision": "d1c4fc756866a61b40c3d9549620dbe6ec7b7f87",
+  "checks": {
+    "root_build": {
+      "exit_code": 0,
+      "jobs": 8882,
+      "root_linters": 6,
+      "log": "verification/final-integrated-build.log.gz"
+    },
+    "non_replay_integrity": {
+      "exit_code": 0,
+      "configured_targets": 47,
+      "log": "verification/final-nonreplay-integrity.log.gz",
+      "note": "Existing rigor findings remain advisory under the repository configuration; no gate was weakened."
+    },
+    "kernel_replay": {
+      "completed_baseline_modules": 570,
+      "baseline_receipt": "verification/initial-replay-result.txt",
+      "baseline_sources": "verification/replayed-source-manifest.json",
+      "subsequent_full_attempt": {
+        "exit_code": 2,
+        "timeout_seconds": 900,
+        "verified": false,
+        "log": "verification/integrity-replay-timeout.log.gz"
+      },
+      "incremental_replay": {
+        "exit_code": 0,
+        "modules": 5,
+        "log": "verification/incremental-replay.log.gz",
+        "source_files": [
+          "PhysProof/Foundations/Complexity/CookLevin/PolynomialMachine.lean",
+          "PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean",
+          "PhysProof/Foundations/Complexity/CookLevin/TransducerCopy.lean",
+          "PhysProof/Foundations/Complexity/CookLevin/UnaryCompare.lean",
+          "PhysProof/Foundations/Complexity/CookLevin/WordLengthMachine.lean"
+        ]
+      },
+      "integrated_sources": "verification/integrated-lean-source-manifest.json",
+      "coverage": "The baseline covers every unchanged project module. The five changed or new declaration-bearing modules passed direct lean4checker replay. The root has imports, commands and guards, no declarations; its new environment passed the complete root build. This is composed coverage, not one completed full replay of the final 572-module checkout.",
+      "cache_policy": "The normal environment replay cache remains stale; no receipt was synthesized."
+    },
+    "continuity": {
+      "python_tests": 26,
+      "python_exit_code": 0,
+      "rendering_exit_code": 0,
+      "api_exit_code": 0,
+      "staging_tests": 2,
+      "staging_exit_code": 0,
+      "shared_capsule_browser_exit_code": 0,
+      "final_full_browser_exit_code": 0,
+      "final_browser_log": "verification/continuity-browser-final.log.gz",
+      "dashboard_smoke_hard_failures": 0,
+      "dashboard_smoke_soft_warnings": 1
+    },
+    "heartbeat_702": {
+      "exact_public_readback": true,
+      "receipt": "verification/heartbeat-702-readback.json"
+    }
+  },
+  "scope_limits": [
+    "No legacy sorry is closed.",
+    "The two prototypes do not complete smooth principal-bundle or OS-theory migration.",
+    "Builds used an existing dependency cache; this is not a cold bootstrap."
+  ],
+  "publication": {
+    "status": "pending",
+    "note": "Code and authored outcome records will be landed, pushed and deployed after this verification commit; a separate publication receipt will record observed results."
+  }
+}

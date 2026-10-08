@@ -145,6 +145,13 @@ async function main() {
       assert.ok(f.journal.left === f.heartbeats.left && f.context.left === f.feed.left && f.journal.left < f.context.left, `quadrants at 1100x800: ${JSON.stringify(f)}`);
       assert.ok(f.heartbeats.top > f.journal.bottom - 2 && f.feed.top > f.context.bottom - 2, 'Journal over Heartbeats, Context over Recorded activity');
       assert.ok(f.feed.h >= 200 && f.journal.h >= 200 && f.heartbeats.h >= 120, `no frame squeezed at 1100x800: ${JSON.stringify(f)}`);
+      assert.equal(await page.$eval('.pp-stats-extra', e => getComputedStyle(e).display), 'none', 'narrow Live header starts compact');
+      await page.click('#stats-toggle-btn');
+      assert.equal(await page.$eval('#stats-toggle-btn', e => e.getAttribute('aria-expanded')), 'true');
+      assert.notEqual(await page.$eval('.pp-stats-extra', e => getComputedStyle(e).display), 'none', 'all statistics remain available');
+      await page.click('#stats-toggle-btn');
+      assert.equal(await page.$eval('.pp-stats-extra', e => getComputedStyle(e).display), 'none');
+      await page.screenshot({ path: path.join(shots, 'narrow-live-header.png') });
     }
     await page.setViewport({ width: 1440, height: 1000 });
     const openHeartbeats = (await frames()).heartbeats.h;
