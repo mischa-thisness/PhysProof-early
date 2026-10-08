@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-08T18:43:58.903588+00:00",
+  "updated_at": "2026-10-08T19:01:44.519269+00:00",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -141,7 +141,7 @@
       "targets": "Foundations/Complexity/ (new QMA.lean); Targets/SpectralGapUndecidability.lean",
       "audit_level": "L1",
       "status": "partial",
-      "note": "The circuit codec and actual complex-witness H/T/CNOT verifier now compile; decision problems connect to the existing P/NP carrier. Hadamard involution, nonnegative Born acceptance and codec round-trip are kernel guarded. NP ⊆ QMA and a circuit-generation simulation remain open; no QMA-hardness theorem has been imported. Wave 22 proves the actual H/T/CNOT matrices and their circuit product unitary, the zero-ancilla witness embedding isometric, and acceptance in [0,1] for every normalized witness. Empty circuits accept with probability zero; a checked counterexample demonstrates why CNOT wires must differ. The 8922-job main build and all six linters pass. Uniform NP simulation and NP inclusion remain open.",
+      "note": "The circuit codec and actual complex-witness H/T/CNOT verifier now compile; decision problems connect to the existing P/NP carrier. Hadamard involution, nonnegative Born acceptance and codec round-trip are kernel guarded. NP ⊆ QMA and a circuit-generation simulation remain open; no QMA-hardness theorem has been imported. Wave 22 proves the actual H/T/CNOT matrices and their circuit product unitary, the zero-ancilla witness embedding isometric, and acceptance in [0,1] for every normalized witness. Empty circuits accept with probability zero; a checked counterexample demonstrates why CNOT wires must differ. The 8922-job main build and all six linters pass. Uniform NP simulation and NP inclusion remain open. Wave 23 derives all-complex-witness soundness and basis-witness completeness from actual basis-permutation circuit semantics. The acceptance formula is a sum of accepted squared amplitudes, with actual CNOT examples. The supplied QuantumVerifier retains its real polynomial-time generator and size bound; constructing it for arbitrary NP verifiers remains open. Main: 8923 jobs and six linters.",
       "evidence": [
         "PhysProof/Foundations/Complexity/QMA.lean",
         "receipts/qma-build.log",
@@ -149,7 +149,10 @@
         "PhysProof/Foundations/Complexity/QMAUnitary.lean",
         "WAVE22-QMA-PROBABILITY.md",
         "receipts/wave22-main-summary.txt",
-        "receipts/wave22-source-manifest.json"
+        "receipts/wave22-source-manifest.json",
+        "PhysProof/Foundations/Complexity/QMAClassical.lean",
+        "WAVE23-QMA-CLASSICAL.md",
+        "receipts/wave23-main-summary.txt"
       ]
     },
     {
@@ -1081,9 +1084,28 @@
         "receipts/wave22-source-files.json",
         "receipts/wave22-art-check.json"
       ]
+    },
+    {
+      "label": "Reversible classical circuits are sound on arbitrary quantum witnesses",
+      "status": "done",
+      "detail": "8923-job main build, 17726 declarations plus 19636 generated, all six linters. Actual basis-permutation circuits accept according to the sum of accepted classical squared amplitudes. Classical rejection yields zero acceptance for every complex witness; an accepted certificate yields a unit witness with certainty. Actual CNOT examples instantiate the interface. Uniform NP circuit construction remains open.",
+      "evidence": [
+        "PhysProof/Foundations/Complexity/QMAClassical.lean",
+        "WAVE23-QMA-CLASSICAL.md",
+        "receipts/wave23-local-summary.txt",
+        "receipts/wave23-main-summary.txt",
+        "receipts/wave23-source-files.json",
+        "receipts/wave23-source-review.json"
+      ]
     }
   ],
   "updates": [
+    {
+      "date": "2026-10-08",
+      "author": "Codex",
+      "title": "Reversible classical checks are sound on quantum witnesses",
+      "text": "For a circuit whose actual matrix is a basis permutation, acceptance is exactly the sum of accepted certificate weights. Rejecting every classical certificate therefore rejects every complex witness. Actual CNOT examples and the full 8923-job build pass. Building the uniform NP circuit generator remains open. Wave 22 normalization is fully verified live."
+    },
     {
       "date": "2026-10-08",
       "author": "Codex",
@@ -1234,7 +1256,7 @@
     {
       "id": "s920-openai-np-qma",
       "question": "Can the original NP verifier be simulated by a uniform polynomial-size H/T/CNOT circuit with soundness for every complex witness?",
-      "next_step": "The probability semantics are now proved. Build and check reversible classical gate gadgets, then an actual polynomial-time circuit generator and its action on arbitrary superpositions. Keep machine uniformity, workspace cleanup, and all-witness soundness explicit."
+      "next_step": "Probability semantics and all-witness soundness for actual basis-permutation circuits are now proved. The remaining construction is reversible classical gate gadgets and an actual polynomial-time H/T/CNOT circuit generator for each NP verifier, with size and exact matrix semantics proved. See WAVE23-QMA-CLASSICAL.md; the class inclusion remains open."
     }
   ]
 }

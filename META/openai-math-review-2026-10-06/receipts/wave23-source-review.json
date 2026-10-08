@@ -1,0 +1,31 @@
+{
+  "pin": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+  "license": "Apache-2.0",
+  "inspected": [
+    {
+      "path": "lean/OAI/MathematicalPhysics/ContinuumCoulomb/Quantum/QuantumCircuitCode.lean",
+      "sha256": "723559beda2d87ddca1f1b8567283842733b875bcf5d39b97d873590d165796e",
+      "lines": 150,
+      "disposition": "inspected after wave 22 implementation; not imported or copied into wave 23"
+    },
+    {
+      "path": "lean/OAI/MathematicalPhysics/ContinuumCoulomb/Quantum/QuantumEvolution.lean",
+      "sha256": "f12ed745c4bf2c34081f901452db2cea1e214555766ee8d9fc5c6db5b7defc63",
+      "lines": 46,
+      "disposition": "inspected after wave 22 implementation; not imported or copied into wave 23"
+    },
+    {
+      "path": "lean/OAI/MathematicalPhysics/ContinuumCoulomb/Quantum/QuantumAcceptance.lean",
+      "sha256": "dd4742c26fa13b96939f67e52359aaac09351f784638ef1dbf18d922b8ede0a0",
+      "lines": 115,
+      "disposition": "inspected after wave 22 implementation; not imported or copied into wave 23"
+    },
+    {
+      "path": "lean/OAI/MathematicalPhysics/ContinuumCoulomb/Quantum/QuantumAncilla.lean",
+      "sha256": "ef161fc1ebc5f0a17178f7c63a682a66c1873716b44374109da66fab320c8cb7",
+      "lines": 77,
+      "disposition": "inspected after wave 22 implementation; not imported or copied into wave 23"
+    }
+  ],
+  "finding": "The pinned source already proves probability normalization in QuantumAcceptance, with related gate/evolution/ancilla results. Wave 22 supplies a compact local implementation of these standard properties. The inspected circuit-code module provides encodings and bounded capping, not an inspected NP-to-QMA simulation. No absence claim is made about the other source files."
+}

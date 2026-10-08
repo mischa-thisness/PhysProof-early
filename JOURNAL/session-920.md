@@ -832,3 +832,32 @@ rendered layout and reduced-motion checks pass.
 In plain language: the quantum probability meter now stays inside its dial for
 a reason we can check, and the forbidden wiring actually loses information.
 Analogy confidence: 99/100.
+
+### Codex: wave 22 verified publication
+
+Quantum probability normalization is verified live at `c855c6564`: exact catalogue and source, both browser suites, 16 smoke checks, 11 API routes and all 28 full-tier header rows pass. Heartbeat 715 including both animated SVGs also matches its public entry. The verified celebration is `4fa7d9b4-5ebd-4d69-9f94-6c8c729b2fc7`. Receipts: `META/openai-math-review-2026-10-06/publication/wave22-*`. Both Git pushes succeeded; SourceHut hosted CI requires a paid account and did not run.
+
+In plain language: the probability dial and its wiring counterexample are on the public shelf with their checks. Analogy confidence: 99/100.
+
+### Codex: wave 23 lifts reversible classical semantics to quantum soundness
+
+For an actual circuit implementing a basis permutation, acceptance is exactly
+the sum of accepted classical certificate weights. Thus a classical no-instance
+is rejected for every complex witness; an accepted certificate gives a unit
+basis witness accepted with certainty. The verifier lifting retains the actual
+polynomial-time generator and its semantics as explicit construction obligations.
+It does not prove NP inclusion. A08 and `s920-openai-np-qma` remain partial/open.
+
+The actual CNOT circuit supplies a concrete example on basis states and arbitrary
+complex one-qubit witnesses. The 212-line module passes 8,269 isolated jobs and
+8,923 main jobs, with 17,726 declarations plus 19,636 generated and six linters.
+All new claims are pure-kernel guarded. Full logs are losslessly compressed and
+hashed. Details: `META/openai-math-review-2026-10-06/WAVE23-QMA-CLASSICAL.md`.
+A later source inspection finds upstream probability normalization already in
+QuantumAcceptance; wave 22 is a compact local implementation of standard math,
+not a novelty claim. The source review is preserved with exact file hashes.
+
+In plain language: distinct output branches prevent a quantum mixture from
+manufacturing an accepted certificate when the reversible classical checker
+rejects every one. This claim depends on the proved permutation semantics.
+Analogy confidence: 98/100.
