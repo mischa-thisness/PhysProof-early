@@ -7664,7 +7664,7 @@ function renderHeaderHtml(navHtml) {
     + '<nav aria-label="Primary navigation" class="pp-header-nav" style="display:flex;gap:8px;margin-left:auto;align-items:center;position:relative;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0">'
     + '<canvas id="stickbug-canvas" width="420" height="120" style="position:absolute;bottom:calc(100% - 4px);right:-86px;pointer-events:none;z-index:10;transform:scale(1.15);transform-origin:bottom right"></canvas>'
     + '<a href="/openai-math" title="New: a live proof workshop, verified milestone celebrations and the OpenAI math integration audit" class="stickbug-speech">New: the proof workshop &rarr;</a>'
-    + '<div class="search-bar"><button class="search-bar-phone-toggle" id="search-phone-toggle" type="button" aria-label="Search definitions">&#128269;</button><input type="search" id="searchInput" placeholder="Search definitions\u2026" aria-label="Search Lean definitions"><button id="searchBtn" aria-label="Search">\u2315</button></div>'
+    + '<button type="button" class="nav-link pp-search-button" id="searchBtn" aria-haspopup="dialog" title="Search declarations, files and papers (Ctrl/Cmd K)"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" stroke-width="1.6"/><path d="m13 13 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>Search</span></button>'
     + navHtml
     // More menu (s851): every secondary route, paper, essay and doc, on
     // desktop AND tablet. Before this the tablet tier had no path at all to
@@ -8148,7 +8148,7 @@ function renderStats() {
   }
 
   var sep = '<span class="pp-stat-sep">|</span>';
-  var html = '<div class="pp-stats">';
+  var html = '<div class="pp-stats"><div class="pp-metric-group pp-metric-proof" role="group" aria-label="Proof and evidence"><span class="pp-metric-heading">Proof &amp; evidence</span>';
 
   // 1. Honest headline (session 576): lead with the trust-weighted number, not
   //    the rosy raw ratio. The bar is the trust-segmented Trust Bar (colored by
@@ -8358,11 +8358,12 @@ function renderStats() {
   var _emTrend = (emAnalytics && emAnalytics.compliance) ? (emAnalytics.compliance.trend || 'stable') : 'stable';
   var _emColor = _emTrend === 'declining' ? 'var(--red)' : (_emTrend === 'improving' ? 'var(--green)' : 'var(--cyan)');
 
+  html += '</div>';
   // Stats toggle button (visible on phone only via CSS)
   html += '<button class="pp-stats-toggle" id="stats-toggle-btn" aria-expanded="false" aria-label="Toggle stats">more</button>';
 
   // Extra stats wrapped for phone collapse
-  var extraHtml = '<div class="pp-stats-extra">';
+  var extraHtml = '<div class="pp-stats-extra"><div class="pp-metric-group pp-metric-physics" role="group" aria-label="Physics">';
 
   // 3. Self-referential physics metrics — PHYSICS group (s581).
   extraHtml += '<span class="pp-stat-grouplabel" title="Graph measurements and physical analogies about the project. Energy is a model estimate from assumed power and session duration, not a measured electrical total. Click any pill for the full report.">physics</span>';
@@ -8387,7 +8388,7 @@ function renderStats() {
   }
 
   // ── INTEGRITY group (s581): the checks that keep the other numbers honest ──
-  extraHtml += '<span class="pp-stat-grouplabel" title="Self-policing: a self-test that audits the fraud detectors, the live compile status, and a freshness clock. These are the checks that keep every other number on this page honest.">integrity</span>';
+  extraHtml += '</div><div class="pp-metric-group pp-metric-integrity" role="group" aria-label="Integrity"><span class="pp-stat-grouplabel" title="Self-policing: a self-test that audits the fraud detectors, the live compile status, and a freshness clock. These are the checks that keep every other number on this page honest.">integrity</span>';
   if (intelData && intelData.honesty_self_test && intelData.honesty_self_test.detectors_total) {
     var _hst = intelData.honesty_self_test;
     var _hcol = _hst.all_pass ? 'var(--green)' : 'var(--red)';
@@ -8437,7 +8438,7 @@ function renderStats() {
   }
 
   // ── NARRATIVE group (s581): the project's written + reflective record ──
-  extraHtml += '<span class="pp-stat-grouplabel" title="The written record: papers cited, hourly written reflections, self-graded plain-language explanations, and the session odometer. The project keeps its own lab notebook.">narrative</span>';
+  extraHtml += '</div><div class="pp-metric-group pp-metric-narrative" role="group" aria-label="Research record"><span class="pp-stat-grouplabel" title="The written record: papers cited, hourly written reflections, self-graded plain-language explanations, and the session odometer. The project keeps its own lab notebook.">research record</span>';
   if (intelData && intelData.literature && intelData.literature.total_distinct) {
     extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;literature&quot;)" title="Distinct papers, textbooks, and references cited in session journals &mdash; click for the most-cited sources and how they are counted"><div class="pp-stat-value" style="color:var(--cyan)">' + intelData.literature.total_distinct + '</div><div class="pp-stat-label">sources</div></div>';
   }
@@ -8492,7 +8493,7 @@ function renderStats() {
     + '<div class="pp-stat-label">latest session</div>'
     + '</div>';
 
-  extraHtml += '</div>';
+  extraHtml += '</div></div>';
   html += extraHtml;
 
   // Roadmap sits beside Progress on the same status line; its link is static
@@ -13150,10 +13151,12 @@ function performSearch(query) {
 // Triggered by Cmd-K / Ctrl-K (or by the "/" key when focus is on the body).
 
 var _cmdkOpen = false;
+var _cmdkReturnFocus = null;
 
-function openCommandPalette() {
+function openCommandPalette(trigger) {
   if (_cmdkOpen) return;
   _cmdkOpen = true;
+  _cmdkReturnFocus = trigger && trigger.nodeType === 1 ? trigger : document.activeElement;
   // Warm the declaration index so files and declarations are searchable here
   // too, not just nodes and open sorrys.
   if (window.PPLeanRefs && !window.PPLeanRefs.isReady()) {
@@ -13183,6 +13186,14 @@ function openCommandPalette() {
   document.body.appendChild(overlay);
   overlay.addEventListener('click', function(e) {
     if (e.target === overlay) closeCommandPalette();
+  });
+  overlay.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') { e.preventDefault(); closeCommandPalette(); return; }
+    if (e.key !== 'Tab') return;
+    var fields = Array.from(overlay.querySelectorAll('input,button,a[href],[tabindex="0"]')).filter(function(el) { return el.getClientRects().length; });
+    var first = fields[0], last = fields[fields.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
   var cmdkClose = document.getElementById('cmdk-close');
   if (cmdkClose) cmdkClose.addEventListener('click', function() { closeCommandPalette(); });
@@ -13222,6 +13233,9 @@ function closeCommandPalette() {
   _cmdkOpen = false;
   var o = document.getElementById('cmdk-overlay');
   if (o) o.remove();
+  var returnFocus = _cmdkReturnFocus && (_cmdkReturnFocus.isConnected ? _cmdkReturnFocus : document.getElementById(_cmdkReturnFocus.id));
+  if (returnFocus) returnFocus.focus({ preventScroll: true });
+  _cmdkReturnFocus = null;
 }
 
 function renderCommandPaletteResults(query) {
@@ -13407,35 +13421,7 @@ document.addEventListener('keydown', function(e) {
 
 function bindSearchBar() {
   var btn = document.getElementById('searchBtn');
-  var input = document.getElementById('searchInput');
-  if (btn) btn.onclick = function() { performSearch(input ? input.value : ''); };
-  if (input) {
-    input.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') performSearch(input.value);
-      if (e.key === 'Escape' && _searchMode) { clearSearch(); e.stopPropagation(); }
-    });
-  }
-
-  // Search collapse for phone
-  var searchBar = document.querySelector('.search-bar');
-  var searchPhoneToggle = document.getElementById('search-phone-toggle');
-  var searchInput = searchBar ? searchBar.querySelector('input') : null;
-  if (searchBar && searchPhoneToggle && searchInput) {
-    // Start collapsed on phone (CSS handles visibility)
-    searchBar.classList.add('collapsed');
-    searchPhoneToggle.addEventListener('click', function() {
-      searchBar.classList.remove('collapsed');
-      searchBar.classList.add('expanded');
-      searchInput.style.display = '';
-      searchInput.focus();
-    });
-    searchInput.addEventListener('blur', function() {
-      if (!searchInput.value) {
-        searchBar.classList.remove('expanded');
-        searchBar.classList.add('collapsed');
-      }
-    });
-  }
+  if (btn) btn.onclick = function() { openCommandPalette(btn); };
 }
 
 function openPaper(filePath) {
@@ -18697,25 +18683,47 @@ function renderPapersView() {
       + '<div class="pp-paper-kind">' + kind + '</div>'
       + '</a>';
   }
+  function collection(id, title, items, kind) {
+    return '<section class="pp-paper-collection" aria-labelledby="' + id + '"><h2 id="' + id + '" tabindex="-1" class="pp-surface-section">' + title + '</h2>'
+      + '<div class="pp-paper-grid">' + items.map(function(p) { return card(p, kind); }).join('') + '</div></section>';
+  }
+  // Reuse the navigation catalogs so new stories and corrected descriptions
+  // appear here too. These are reading aids, not additional companion papers.
+  var readingHrefs = ['/paper-manifests', '/glossary', '/atlas', '/chsh', '/darwinism', '/explain/spectral-gap'];
+  var readingTools = readingHrefs.map(function(href) { return PP_MORE_ROUTES.find(function(p) { return p.href === href; }); }).filter(Boolean);
+  var proofStories = PP_ESSAYS.filter(function(p) { return !PP_FIRST_PERSON.some(function(essay) { return essay.href === p.href; }); });
   var companions = PP_PAPERS.slice().reverse();
   var body =
-    '<div class="pp-paper-grid">'
-    + companions.map(function(p) { return card(p, 'companion paper'); }).join('')
-    + '</div>'
-    + '<h2 class="pp-surface-section">Pillar papers</h2>'
-    + '<div class="pp-paper-grid">'
-    + PP_PILLARS.map(function(p) { return card(p, 'pillar paper'); }).join('')
-    + '</div>'
-    + '<h2 class="pp-surface-section">First-person essays</h2>'
-    + '<div class="pp-paper-grid">'
-    + PP_FIRST_PERSON.map(function(p) { return card(p, 'essay'); }).join('')
-    + '</div>'
-    + '<div style="margin-top:26px;padding-top:14px;border-top:1px dashed var(--border);font-size:11px;color:var(--text3)">'
-    + 'Subscribe: <a href="/feed.xml" style="color:var(--blue)">RSS \\u2014 session journals</a>'
-    + ' \\u00b7 <a href="/atom.xml" style="color:var(--blue)">Atom \\u2014 the last 50 proved theorems</a>'
-    + ' \\u00b7 <a href="/heartbeats.xml" style="color:var(--blue)">heartbeats</a>'
-    + '</div>';
-  _surfaceShell('Papers', PP_PAPERS.length + ' companion papers, ' + PP_PILLARS.length + ' pillar papers, ' + PP_FIRST_PERSON.length + ' first-person essays \\u2014 every one anchored to Lean source the reader can compile and falsify. Newest first.', body, 'min(96vw,1400px)');
+    '<nav class="pp-collection-nav" aria-label="Paper collections">'
+    + [['companion-papers', 'Companion papers', PP_PAPERS.length], ['pillar-papers', 'Pillar papers', PP_PILLARS.length], ['first-person-essays', 'First-person essays', PP_FIRST_PERSON.length], ['proof-stories', 'Proof stories', proofStories.length], ['reading-tools', 'Reading tools', readingTools.length]].map(function(c) {
+      return '<a href="#' + c[0] + '">' + c[1] + '<span>' + c[2] + '</span></a>';
+    }).join('') + '</nav>'
+    + collection('companion-papers', 'Companion papers <span>Newest first</span>', companions, 'companion paper')
+    + collection('pillar-papers', 'Pillar papers', PP_PILLARS, 'pillar paper')
+    + collection('first-person-essays', 'First-person essays', PP_FIRST_PERSON, 'essay')
+    + collection('proof-stories', 'Proof stories', proofStories.map(function(p) { return { href:p.href, label:p.label, tip:p.desc }; }), 'research narrative')
+    + '<section class="pp-paper-collection" aria-labelledby="reading-tools"><h2 id="reading-tools" tabindex="-1" class="pp-surface-section">Reading tools</h2>'
+    + '<p class="pp-reading-note">Paper manifests collect the declared proof debt. Trace a declaration, check a term, or explore a model alongside the papers; each explorer describes what its calculations establish.</p>'
+    + '<div class="pp-reading-tools">' + readingTools.map(function(p) {
+      return '<a href="' + p.href + '" class="pp-reading-tool"><strong>' + esc(p.label) + '<span aria-hidden="true">↗</span></strong><span>' + esc(p.desc) + '</span></a>';
+    }).join('') + '</div></section>'
+    + '<div class="pp-paper-subscribe">Follow the research: <a href="/feed.xml">Session journals RSS</a><a href="/atom.xml">Proved theorems Atom</a><a href="/heartbeats.xml">Heartbeats RSS</a></div>';
+  _surfaceShell('Papers', 'Read the arguments, follow their Lean anchors, and inspect what remains open.', body, 'min(96vw,1400px)');
+  var collectionNav = document.querySelector('.pp-collection-nav');
+  if (collectionNav) collectionNav.addEventListener('click', function(e) {
+    var link = e.target.closest('a[href^="#"]');
+    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var heading = document.getElementById(link.hash.slice(1));
+    if (!heading) return;
+    e.preventDefault();
+    history.pushState(history.state, '', link.hash);
+    heading.scrollIntoView({ block:'start' });
+    heading.focus({ preventScroll:true });
+  });
+  if (location.hash) {
+    var heading = document.getElementById(location.hash.slice(1));
+    if (heading && heading.closest('.pp-paper-collection')) requestAnimationFrame(function() { heading.scrollIntoView({ block:'start' }); });
+  }
 }
 
 // ---- F3: Living Lighthouse rotating hero (graph view top) ----------------
@@ -22980,7 +22988,7 @@ if (currentView === 'live' && _isCompact()) {
 }
 
 // Replace initial history state so popstate works correctly
-history.replaceState({ view: currentView }, '', window.location.pathname + (currentView === 'live' ? window.location.search + window.location.hash : ''));
+history.replaceState({ view: currentView }, '', window.location.pathname + (currentView === 'live' ? window.location.search + window.location.hash : currentView === 'papers' ? window.location.hash : ''));
 
 // Initial render with loading state
 renderHeader();

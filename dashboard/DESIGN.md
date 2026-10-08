@@ -59,8 +59,10 @@ Its navigation and inspector use the shared interface system.
 ## Layout and interactions
 
 The header has an identity/navigation row and a full-width evidence strip.
-Desktop keeps the complete metric set. Phone keeps the existing explicit
-“more” disclosure and the five navigation destinations. The compact Progress
+Desktop keeps the complete metric set in four labeled groups: Proof & evidence,
+Physics, Integrity, and Research record. Phone and tablet use an explicit
+“more” disclosure; its expanded metrics scroll within a bounded panel. Phone
+keeps the five navigation destinations. The compact Progress
 summary still states when a review is stale or a refresh failed; its accessible
 name retains the full account.
 
@@ -72,6 +74,15 @@ screen. Short landscape viewports retain the compact header rules.
 #content is the one scrolling container on phone and tablet. Desktop panels
 retain min-height: 0 so scrollable content can shrink inside the workspace.
 Dialogs and drawers contain their own scrolling.
+
+The primary navigation has outlined controls. Search is one button opening the
+shared declaration/file/route palette, with trapped keyboard focus and return
+to its trigger on dismissal. The logo scales with the full identity text block.
+
+Papers has collection shortcuts, companion and pillar papers, first-person
+essays, milestone proof stories, and reading tools. Counts and descriptions
+derive from the shared navigation catalogs; a story already in the essay
+collection is not repeated. Section anchors survive reload and receive focus.
 
 Every selected graph lens/filter exposes aria-pressed; route links expose
 aria-current where appropriate. Keyboard focus uses a visible teal outline.
