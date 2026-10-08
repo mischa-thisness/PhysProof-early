@@ -74,11 +74,53 @@ still uses one global planar trivialization in a complete real normed star
 algebra. It does not supply a smooth principal connection or chart covariance.
 The old public connection statements and their regression remain unchanged.
 
-Next design step: connect a genuine smooth principal connection to local
-coefficients and prove the change-of-chart law. Review the common
+The next step after this finite-interval milestone was the smooth connection
+form and change-of-frame law, developed below. Review the common
 existence/uniqueness signature before replacing either legacy statement, then
 migrate the transport/holonomy family together. Freeze the old types with their
 counterexample when migration happens.
+
+### Smooth forms and unitary frame changes (2026-10-08)
+
+`SmoothPlanarConnection.lean` adds actual smooth component fields and the
+continuous linear one-form
+`ω_(x,g)(v,w) = star(g) * (A_x(v) * g + w)` in an ambient planar trivialization.
+The unitary subtype is the fibre; tangent vectors are ambient vectors satisfying
+the differentiated unitary constraint. The source proves, rather than assumes:
+
+- Joint smoothness in the point and tangent vector, anti-Hermitian values on
+  constrained tangent vectors, and the equivalence between the form's kernel
+  and the solved horizontal ODE.
+- Vertical reproduction and right equivariance. The vertical vector is obtained
+  by differentiating `g * exp(t • ξ)`; this actual curve stays unitary for an
+  anti-Hermitian generator. Right multiplication's actual Fréchet derivative
+  is also checked.
+- For a smooth unitary frame `u`, the transformed base form is
+  `(u * A(v) - Du(v)) * star(u)`. Its anti-Hermitian property follows by
+  differentiating `u * star(u) = 1`; its smoothness follows from the actual
+  Fréchet derivative of the smooth frame.
+- `form_gauge` evaluates the new form on the product-rule tangent and obtains
+  the old form exactly. `horizontalAlong_gauge_iff` proves both directions of
+  horizontality, using the inverse frame. Successive transformations compose
+  in the noncommutative order of the fibre coordinates.
+- `exists_compatible_lifts` constructs lifts independently in both frames from
+  corresponding arbitrary unitary starts. Uniqueness then proves equality
+  after changing coordinates on the whole finite interval.
+
+The moving quaternion frame is `cos(x) + sin(x)i`. Its actual derivative at the
+origin in the first coordinate is `i`. Transforming the nonconstant linear
+connection gives first coefficient `-i` there, while conjugation without the
+derivative term gives zero. This negative control detects omission of the
+inhomogeneous term. An inline case uses the parabolic path and initial value `j`.
+All headline results and the negative control have pure-kernel guards.
+
+This establishes smooth connection-form laws and compatibility **within planar
+trivializations with globally defined smooth unitary frame changes**. It does
+not install a manifold/tangent-bundle structure on the unitary subtype, construct
+an atlas on an arbitrary principal bundle, or glue path segments across chart
+domains. Open-domain frames, a manifold-level bridge and compatible finite-cover
+assembly remain the next geometric obligations. The legacy statements and their
+regression remain unchanged; no public admission is closed by this prototype.
 
 ### Geometry consumer inventory
 

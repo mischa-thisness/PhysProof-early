@@ -123,6 +123,7 @@ import PhysProof.Geometry.FiberBundle.SecondOrderExpansion
 import PhysProof.Geometry.FiberBundle.DerivativeExtraction
 import PhysProof.Geometry.FiberBundle.PlanarConnectionC1
 import PhysProof.Geometry.FiberBundle.PlanarPathLift
+import PhysProof.Geometry.FiberBundle.SmoothPlanarConnection
 import PhysProof.Geometry.FiberBundle.HolonomyIdentification
 import PhysProof.Geometry.FiberBundle.HolonomyRateSharp
 import PhysProof.Geometry.FiberBundle.CubicRateRefuted
