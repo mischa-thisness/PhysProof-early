@@ -72,7 +72,7 @@ breaks: The number-line image captures the bookkeeping faithfully -- a value sit
   theory_bound: "[3.0, 4.0]"
   theory_bound_name: "BCS weak-coupling: 2Δ/k_B T_c ≈ 3.528 (universal)"
   pass: true
-  reference: "Kittel, Introduction to Solid State Physics (8th ed., 2005), Ch. 10; BCS Phys. Rev. 108, 1175 (1957)"
+  reference: "Kittel, Introduction to Solid State Physics (8th ed., 2005), Ch. 10; BCS Phys. Rev. 108, 1175 (1957). CITATION DEFECT (s921): the DOI is the BCS theory paper, cited as the source of a tunneling measurement; measurement source to be supplied (ledger leads, values not read from them: Giaever & Megerle, Phys. Rev. 122, 1101 (1961), DOI 10.1103/PhysRev.122.1101; Townsend & Sutton, Phys. Rev. 128, 591 (1962)) — see META/experimental-validation-2026-10-07/ledger-condensed_thermo_compute.md"
   doi: "10.1103/PhysRev.108.1175"
   year: 1957
   lab: "tunneling spectroscopy, conventional superconductor"
@@ -85,7 +85,7 @@ breaks: The number-line image captures the bookkeeping faithfully -- a value sit
   theory_bound: "[3.0, 4.0]"
   theory_bound_name: "BCS weak-coupling: 2Δ/k_B T_c ≈ 3.528 (universal)"
   pass: true
-  reference: "Kittel, Introduction to Solid State Physics (8th ed., 2005), Ch. 10; BCS Phys. Rev. 108, 1175 (1957)"
+  reference: "Kittel, Introduction to Solid State Physics (8th ed., 2005), Ch. 10; BCS Phys. Rev. 108, 1175 (1957). CITATION DEFECT (s921): the DOI is the BCS theory paper, cited as the source of a tunneling measurement; measurement source to be supplied (ledger leads, values not read from them: Giaever & Megerle, Phys. Rev. 122, 1101 (1961), DOI 10.1103/PhysRev.122.1101; Townsend & Sutton, Phys. Rev. 128, 591 (1962)) — see META/experimental-validation-2026-10-07/ledger-condensed_thermo_compute.md"
   doi: "10.1103/PhysRev.108.1175"
   year: 1957
   lab: "tunneling spectroscopy, conventional superconductor"
@@ -269,7 +269,13 @@ def von_klitzing_constant_RK_2019 : Measurement where
 /-- BCS weak-coupling universal ratio `2Δ / (k_B T_c)` measured in tin via
     tunneling spectroscopy: `≈ 3.46 ± 0.1`. BCS theory predicts `≈ 3.528`;
     conventional (phonon-mediated) superconductors lie in the weak-coupling
-    band [3.0, 4.0]. Reference: Kittel (2005) Ch. 10; BCS (1957). -/
+    band [3.0, 4.0].
+    **CITATION DEFECT (s921):** the DOI on this record is the BCS 1957 theory paper,
+    cited as the source of a tunneling measurement; the measurement source is to be
+    supplied (ledger leads, values not read from them: Giaever & Megerle, Phys. Rev.
+    122, 1101 (1961); Townsend & Sutton, Phys. Rev. 128, 591 (1962)) — see
+    META/experimental-validation-2026-10-07/ledger-condensed_thermo_compute.md.
+    Reference: Kittel (2005) Ch. 10; BCS (1957). -/
 def bcs_ratio_tin : Measurement where
   experimentName := "BCS gap ratio 2Δ/k_B T_c (tin)"
   source := "Kittel, Introduction to Solid State Physics (8th ed., 2005), Ch. 10"
@@ -289,6 +295,11 @@ def bcs_ratio_tin : Measurement where
     stated as a `bcsGapRatio` inequality: Mathlib pins `γ_E` only to
     `(1/2, 2/3)`, capping the provable lower bound at `π ≈ 3.14 < 3.4`
     (proving `3.4 < bcsGapRatio` would need `γ_E < 0.614`).
+    **CITATION DEFECT (s921):** the DOI on this record is the BCS 1957 theory paper,
+    cited as the source of a tunneling measurement; the measurement source is to be
+    supplied (ledger leads, values not read from them: Giaever & Megerle, Phys. Rev.
+    122, 1101 (1961); Townsend & Sutton, Phys. Rev. 128, 591 (1962)) — see
+    META/experimental-validation-2026-10-07/ledger-condensed_thermo_compute.md.
     Reference: Kittel (2005) Ch. 10; BCS (1957). -/
 def bcs_ratio_aluminum : Measurement where
   experimentName := "BCS gap ratio 2Δ/k_B T_c (aluminum)"

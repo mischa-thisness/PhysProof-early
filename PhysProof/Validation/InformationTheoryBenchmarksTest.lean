@@ -61,10 +61,10 @@ breaks: The three aligned ceiling ticks read as one generic 'limit', hiding that
   theory_bound: "[0, 1.02]"
   theory_bound_name: "Holevo: chi <= log2 d = 1, + 1-sigma preparation/detector allowance"
   pass: true
-  reference: "Holevo, Probl. Inf. Transm. 9, 177 (1973); Roccia et al., PRL 121 (2018)"
-  doi: "10.1103/PhysRevLett.121.020503"
+  reference: "Holevo, Probl. Inf. Transm. 9, 177 (1973). CITATION DEFECT (s921): the value 1 ± 0.02 is the textbook identity chi = log2 2 = 1 with an asserted allowance, not a measurement — no experimental table was identified; the 'Roccia et al., PRL 121, 020503 (2018)' DOI previously given does not resolve — see META/experimental-validation-2026-10-07/ledger-quantum_info.md"
+  doi: ""
   year: 1973
-  lab: "Steklov / Rome experimental validation"
+  lab: "Theoretical ceiling (Holevo 1973); no experimental source identified"
 - name: micius_qkd_rate_ratio
   display_name: "Micius satellite QKD rate vs Lo-Chau bound (QBER ~1.1%)"
   lean_def: micius_qkd_rate_ratio
@@ -91,7 +91,8 @@ data, covering the classical (Shannon), quantum (Holevo), and cryptographic
 - `shannon_hartley_v92`    : V.92 modem throughput ratio vs Shannon-Hartley
   ceiling on a 3 kHz, ~50 dB SNR telephone channel (ratio ~1.06)
 - `holevo_qubit_bound`     : classical bits per qubit preparation, bounded
-  above by log2 d = 1 (Holevo 1973)
+  above by log2 d = 1 (Holevo 1973) — the stored 1 ± 0.02 is the textbook
+  identity, not a measurement (s921 CITATION DEFECT)
 - `micius_qkd_rate_ratio`  : Micius satellite secure-key-rate as a fraction
   of the Lo-Chau / Shor-Preskill theoretical ceiling at QBER ~1.1%
 
@@ -205,11 +206,10 @@ PAPER: Liao et al., "Satellite-to-ground quantum key distribution", Nature 549, 
   cited_by: 2300
   "Micius satellite-to-ground QKD at QBER ~1.1%; first demonstration of intercontinental free-space quantum key distribution over ~1200 km."
 
-PAPER: Roccia et al., "Multiparameter Approach to Quantum Phase Estimation with Limited Visibility", Phys. Rev. Lett. 121, 020503 (2018)
-  url: https://doi.org/10.1103/PhysRevLett.121.020503
-  doi: 10.1103/PhysRevLett.121.020503
-  cited_by: 120
-  "Experimental check of Holevo-type classical-capacity bounds under limited-visibility photonic preparations."
+PAPER: Roccia et al., "Multiparameter Approach to Quantum Phase Estimation with Limited Visibility" (as previously cited: Phys. Rev. Lett. 121, 020503 (2018)) — CITATION DEFECT (s921)
+  url: ""
+  doi: ""
+  "The DOI previously given here (10.1103/PhysRevLett.121.020503) does not resolve (Crossref and doi.org 404); the entry was not verified as a source for the 1 ± 0.02 datum, which no experimental table backs — see META/experimental-validation-2026-10-07/ledger-quantum_info.md"
 -/
 
 import PhysProof.Validation.TestablePrediction
@@ -253,18 +253,24 @@ def shannon_hartley_v92 : Measurement where
 
 /-! ## Holevo classical-capacity bound: one qubit -/
 
-/-- Classical information per qubit preparation, saturating the Holevo
+/-- Classical information per qubit preparation at the Holevo
     ceiling `χ ≤ log₂ d = 1` for `d = 2`.
 
-    Experimental realizations in the computational basis achieve
-    `χ = 1 ± 0.02` bits per qubit, where the uncertainty reflects
-    detector dark counts and imperfect state preparation.
+    **CITATION DEFECT (s921):** the stored `1 ± 0.02` is the textbook identity
+    `log₂ 2 = 1` with an asserted ± 0.02 allowance, not a measurement: no experimental
+    table backing it was identified, and the "Roccia et al., PRL 121, 020503 (2018)"
+    DOI previously carried by this record does not resolve. `year := 1973` is the
+    Holevo theorem's year (there is no resolved experimental source to date it to).
+    The earlier docstring sentence attributing the ± 0.02 to detector dark counts and
+    imperfect state preparation had no source. Numbers unchanged pending an owner
+    decision (re-source to a dense-coding / accessible-information experiment, or
+    reclassify as definitional with uncertainty 0) — see META/experimental-validation-2026-10-07/ledger-quantum_info.md.
 
-    Reference: Holevo (1973); Roccia et al., PRL 121 (2018). -/
+    Reference: Holevo, Probl. Inf. Transm. 9, 177 (1973). -/
 def holevo_qubit_bound : Measurement where
   experimentName := "Classical information per qubit preparation (Holevo bound)"
-  source := "Holevo, Probl. Inf. Transm. 9, 177 (1973); Roccia et al., PRL 121, 020503 (2018)"
-  doi := "10.1103/PhysRevLett.121.020503"
+  source := "Holevo, Probl. Inf. Transm. 9, 177 (1973); experimental source unidentified (s921 CITATION DEFECT)"
+  doi := ""
   year := 1973
   value := 1 -- 1 bit per qubit (saturates the bound)
   uncertainty := 2 / 100 -- ± 0.02

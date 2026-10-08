@@ -75,7 +75,7 @@ breaks: The vertical scale and dashed ceiling capture the size gap and the falsi
   theory_bound: "[0, 6.9e45]"
   theory_bound_name: "below Sun Landauer compute ceiling"
   pass: true
-  reference: "~10²⁴ neurons (Herculano-Houzel isotropic fractionator + invertebrate counts vs Bar-On 2018 biomass) × generous synaptic-rate upper bracket"
+  reference: "~10²⁴ neurons (Herculano-Houzel isotropic fractionator + invertebrate counts vs Bar-On 2018 biomass) × generous synaptic-rate upper bracket. VALUE DEFECT (s921, owner decision pending): the ± 10 % is not in the cited Bar-On 2018 paper, which reports biomass, not neuron counts; 10²⁶ ops/s is an in-house upper-bracket estimate — see META/experimental-validation-2026-10-07/ledger-condensed_thermo_compute.md"
   doi: "10.1073/pnas.1711842115"
   year: 2018
   lab: "Biosphere estimate (Herculano-Houzel methods + Bar-On 2018)"
@@ -88,7 +88,7 @@ breaks: The vertical scale and dashed ceiling capture the size gap and the falsi
   theory_bound: "[0, 3.6e82]"
   theory_bound_name: "below Sun Bekenstein capacity"
   pass: true
-  reference: "biosphere DNA ≈ 5.3e37 bp (Landenmark et al. 2015) ≈ 10³⁸ bits"
+  reference: "biosphere DNA ≈ 5.3e37 bp (Landenmark et al. 2015) ≈ 10³⁸ bits. VALUE DEFECT (s921, owner decision pending): the source abstract gives 5.3 × 10³¹ (± 3.6 × 10³¹) Mb, i.e. ± 68 %; the stored ± 10³⁷ bits (± 10 %) understates it ~7× (central value ≈ 1.06 × 10³⁸ bits at 2 bits/bp is fine) — see META/experimental-validation-2026-10-07/ledger-condensed_thermo_compute.md"
   doi: "10.1371/journal.pbio.1002168"
   year: 2015
   lab: "Biosphere DNA estimate (Landenmark 2015)"
@@ -103,7 +103,9 @@ measurements span the comparison:
 - `sun_landauer_rate_measurement`        :  6.9 × 10⁴⁵ ops/s   (Sun compute ceiling)
 - `sun_bekenstein_capacity_measurement`  :  3.6 × 10⁸² bits     (Sun info capacity)
 - `biosphere_neuronal_rate_measurement`  :  1.0 × 10²⁶ ops/s   (biosphere neurons)
+  [VALUE DEFECT s921: ± 10 % not in the cited biomass paper — in-house estimate]
 - `biosphere_info_measurement`           :  1.0 × 10³⁸ bits     (biosphere info)
+  [VALUE DEFECT s921: source gives ± 68 %, stored ± 10 %]
 - `energy_to_surpass_biosphere_measurement` : 5.5 × 10⁶ W       (≈ 1.4 × 10⁻²⁰ L☉)
 - `solar_luminosity_measurement`         :  3.8275 × 10²⁶ W     (L☉, IAU 2015)
 
@@ -196,7 +198,11 @@ def sun_bekenstein_capacity_measurement : Measurement where
     per-taxon neuron counts (Herculano-Houzel isotropic-fractionator methods
     for vertebrates; invertebrate counts scaled against Bar-On 2018 biomass) —
     replacing the V3.2 uncited blog attribution. Kept deliberately generous so
-    "the Sun exceeds the biosphere" is the harder claim. -/
+    "the Sun exceeds the biosphere" is the harder claim.
+    **VALUE DEFECT (s921, owner decision pending):** the ± 10 % (10²⁵ ops/s) is not in
+    the cited Bar-On et al. 2018 paper, which reports biomass, not neuron counts; the
+    10²⁶ ops/s is an in-house upper-bracket estimate with an uncertainty nothing in the
+    source supports. Nothing is changed here — see META/experimental-validation-2026-10-07/ledger-condensed_thermo_compute.md. -/
 def biosphere_neuronal_rate_measurement : Measurement where
   experimentName := "Terrestrial biosphere neuronal capacity (upper bracket)"
   source := "~10²⁴ neurons (Herculano-Houzel isotropic fractionator for vertebrates + invertebrate counts vs Bar-On 2018 biomass) × generous synaptic-rate bracket"
@@ -209,7 +215,11 @@ def biosphere_neuronal_rate_measurement : Measurement where
   dimension := Dimension.frequency
 
 /-- **Terrestrial biosphere information content** (upper bracket): biosphere DNA
-    `≈ 5.3 × 10³⁷` bp (Landenmark et al. 2015) `≈ 10³⁸` bits. -/
+    `≈ 5.3 × 10³⁷` bp (Landenmark et al. 2015) `≈ 10³⁸` bits.
+    **VALUE DEFECT (s921, owner decision pending):** the source abstract gives
+    5.3 × 10³¹ (± 3.6 × 10³¹) Mb of DNA, i.e. ± 68 %; the stored ± 10³⁷ bits (± 10 %)
+    understates that about 7×. The central value is fine (5.3 × 10³⁷ bp ≈ 1.06 × 10³⁸
+    bits at 2 bits/bp). Nothing is changed here — see META/experimental-validation-2026-10-07/ledger-condensed_thermo_compute.md. -/
 def biosphere_info_measurement : Measurement where
   experimentName := "Terrestrial biosphere information content (upper bracket)"
   source := "biosphere DNA ≈ 5.3e37 bp (Landenmark, Forgan & Cockell, PLOS Biol 2015) ≈ 10³⁸ bits"

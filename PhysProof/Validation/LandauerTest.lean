@@ -31,7 +31,7 @@ contagion: 0
   theory_bound: "[0.93, 2]"
   theory_bound_name: "Landauer principle Q >= kT ln 2 (1-sigma allowance below the limit)"
   pass: true
-  reference: "Berut et al., Nature 483, 187-189 (2012)"
+  reference: "Berut et al., Nature 483, 187-189 (2012). Note (s921, owner decision pending): the 'raw 0.71 ± 0.05 kT' this row is converted from coincides with Jun 2014 Table I's 0.71 ± 0.03 kT (possible cross-attribution); Bérut's own asymptotic value must be read from Nature 483 Fig. 3"
   doi: "10.1038/nature10872"
   year: 2012
   lab: "Lyon"
@@ -44,7 +44,7 @@ contagion: 0
   theory_bound: "[0.93, 2]"
   theory_bound_name: "Landauer principle Q >= kT ln 2 (1-sigma allowance below the limit)"
   pass: true
-  reference: "Jun et al., PRL 113, 190601 (2014)"
+  reference: "Jun et al., PRL 113, 190601 (2014). VALUE DEFECT (s921, owner decision pending): Table I gives the asymptotic full-erasure work as 0.71 ± 0.03 kT = 1.024 ± 0.043 kT ln 2 (above the limit), not 0.99 ± 0.04; see META/experimental-validation-2026-10-07/ledger-condensed_thermo_compute.md"
   doi: "10.1103/PhysRevLett.113.190601"
   year: 2014
   lab: "Simon Fraser"
@@ -80,6 +80,7 @@ validating the bit-energy bridge that connects computation to physics.
 - `landauer_erasure_berut` : measured erasure heat Q = (1.02 ± 0.07) kT ln 2
   [the paper reports (0.71 ± 0.05) kT; dividing by ln 2 ≈ 0.693 converts]
 - `landauer_erasure_jun`   : refined measurement Q = (0.99 ± 0.04) kT ln 2
+  [VALUE DEFECT s921: the source's Table I gives 0.71 ± 0.03 kT = 1.024 ± 0.043 kT ln 2]
 
 ## Physics context
 
@@ -123,13 +124,13 @@ PAPER: Berut et al., "Experimental verification of Landauer's principle linking 
   url: https://doi.org/10.1038/nature10872
   doi: 10.1038/nature10872
   cited_by: 1100
-  "First direct measurement of Landauer erasure cost: slowest-cycle mean heat Q = (0.71 +- 0.05)*kT = (1.02 +- 0.07)*kT*ln(2), saturating the bound from above"
+  "First direct measurement of Landauer erasure cost: slowest-cycle mean heat Q = (0.71 +- 0.05)*kT = (1.02 +- 0.07)*kT*ln(2), saturating the bound from above. [s921: the 0.71 kT figure coincides with Jun 2014 Table I; Berut's own asymptote is to be read from Nature 483 Fig. 3 — owner decision pending]"
 
 PAPER: Jun, Gavrilov & Bechhoefer, "High-Precision Test of Landauer's Principle in a Feedback Trap", PRL 113, 190601 (2014)
   url: https://doi.org/10.1103/PhysRevLett.113.190601
   doi: 10.1103/PhysRevLett.113.190601
   cited_by: 280
-  "Precision Landauer test: Q = (0.99 +- 0.04)*kT*ln(2)"
+  "Precision Landauer test. Table I asymptotic full-erasure work: 0.71 +- 0.03 kT = 1.024 +- 0.043 kT ln 2 (arXiv:1408.5089). The repo's 0.99 +- 0.04 is not reproducible from the paper — s921 VALUE DEFECT, owner decision pending"
 
 PAPER: Landauer, "Irreversibility and Heat Generation in the Computing Process", IBM J. Res. Dev. 5, 183 (1961)
   url: https://doi.org/10.1147/rd.53.0183
@@ -162,6 +163,10 @@ namespace PhysProof
     Session 647 audit: an earlier encoding stored 0.71 directly in
     kT ln 2 units (a kT vs kT ln 2 slip), which placed the value
     ~5σ below the bound this file exists to validate.
+    Owner note (citation audit 2026-10-07, decision pending): the raw 0.71 kT quoted
+    above coincides with Jun 2014 Table I's 0.71 ± 0.03 kT; Bérut's own asymptotic value
+    must be read from Nature 483 Fig. 3 before this row is confirmed — see the VALUE
+    DEFECT note on `landauer_erasure_jun`.
     Reference: Nature 483, 187-189 (2012). -/
 def landauer_erasure_berut : Measurement where
   experimentName := "Landauer erasure heat (Bérut 2012)"
@@ -178,7 +183,14 @@ def landauer_erasure_berut : Measurement where
 
 /-- Jun et al. (2014) precision measurement of Landauer erasure cost.
     Using feedback-controlled trap with slow erasure protocol.
-    Q = (0.99 ± 0.04) kT ln 2 — approaching the Landauer limit.
+    Stored as Q = (0.99 ± 0.04) kT ln 2 — approaching the Landauer limit.
+    **VALUE DEFECT (s921, owner decision pending):** the stored 0.99 ± 0.04 is not
+    reproducible from the paper. Jun et al. Table I ("Asymptotic work (±0.03)") gives the
+    full-erasure asymptotic work as 0.71 ± 0.03 kT = 1.024 ± 0.043 kT ln 2 — ABOVE the
+    limit, not below it; and the Bérut row's "raw 0.71 ± 0.05 kT" coincides with this Jun
+    number, so the two rows look cross-attributed. `jun_closer_to_limit`,
+    `ThermoTriangle.triangle_numeric_hierarchy` and the "Jun lands below the limit"
+    narrative rest on the 0.99. Nothing is changed here — see META/experimental-validation-2026-10-07/ledger-condensed_thermo_compute.md.
     Reference: PRL 113, 190601 (2014). -/
 def landauer_erasure_jun : Measurement where
   experimentName := "Landauer erasure heat (Jun 2014)"
@@ -199,7 +211,9 @@ theorem erasure_costs_energy :
 
 /-- The Jun measurement is closer to the theoretical limit than Bérut's:
     |0.99 − 1| = 0.01 < |1.02 − 1| = 0.02 (in units of kT ln 2).
-    As protocols become more quasi-static, Q → kT ln 2 from above. -/
+    As protocols become more quasi-static, Q → kT ln 2 from above.
+    Owner note (s921): the Jun literal this rests on is not reproducible from its
+    source — see the VALUE DEFECT note on `landauer_erasure_jun`. -/
 theorem jun_closer_to_limit :
     |((landauer_erasure_jun.value : ℝ)) - 1| < |((landauer_erasure_berut.value : ℝ)) - 1| := by
   simp [landauer_erasure_jun, landauer_erasure_berut]

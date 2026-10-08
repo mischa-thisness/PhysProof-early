@@ -36,8 +36,8 @@ links:
   theory_bound: "[1.0, 1.0]"
   theory_bound_name: "g²N/2, N=2, g=1 — kernel-exact"
   pass: true
-  reference: "Migdal, Phys. Lett. B 69 (1975)"
-  doi: "10.1016/0370-2693(75)90587-6"
+  reference: "Migdal 1975 exact 2D solution. CITATION DEFECT (s921): the DOI 10.1016/0370-2693(75)90587-6 previously given does not resolve; the ledger's unverified lead is Sov. Phys. JETP 42, 413 (1975) (Zh. Eksp. Teor. Fiz. 69, 810) — see META/experimental-validation-2026-10-07/ledger-particle_qft.md"
+  doi: ""
   year: 1975
   lab: "N/A"
 - name: mass_gap_2d_su3_g1
@@ -49,8 +49,8 @@ links:
   theory_bound: "[1.5, 1.5]"
   theory_bound_name: "g²N/2, N=3, g=1 — kernel-exact"
   pass: true
-  reference: "Migdal, Phys. Lett. B 69 (1975)"
-  doi: "10.1016/0370-2693(75)90587-6"
+  reference: "Migdal 1975 exact 2D solution. CITATION DEFECT (s921): the DOI 10.1016/0370-2693(75)90587-6 previously given does not resolve; the ledger's unverified lead is Sov. Phys. JETP 42, 413 (1975) (Zh. Eksp. Teor. Fiz. 69, 810) — see META/experimental-validation-2026-10-07/ledger-particle_qft.md"
+  doi: ""
   year: 1975
   lab: "N/A"
 -/
@@ -106,7 +106,7 @@ is benign prose, not a proof-term token.)
 
 * Eriksson, "Master Map audit paper", viXra:2602.0117v2
 * Gross & Wilczek, Phys. Rev. Lett. 30 (1973) — asymptotic freedom
-* Migdal, Phys. Lett. B 69 (1975) — 2D YM exact solution
+* Migdal (1975) — 2D YM exact solution; the DOI formerly cited does not resolve (s921 CITATION DEFECT, see REFERENCES)
 * Kotecký & Preiss, Commun. Math. Phys. 103 (1986) — cluster expansion criterion
 * Balaban, Commun. Math. Phys. 109 (1987) — coupling control
 -/
@@ -135,11 +135,10 @@ PAPER: Gross & Wilczek, "Ultraviolet Behavior of Non-Abelian Gauge Theories", Ph
   cited_by: 9600
   "One-loop beta function coefficient beta_0 = 11N/(48*pi^2)"
 
-PAPER: Migdal, "Recursion Equations in Gauge Field Theories", Phys. Lett. B 69, 421 (1975)
-  url: https://doi.org/10.1016/0370-2693(75)90587-6
-  doi: 10.1016/0370-2693(75)90587-6
-  cited_by: 230
-  "Exact solution of 2D Yang-Mills: mass gap Delta = g^2*N/2"
+PAPER: Migdal, "Recursion Equations in Gauge Field Theories" (1975) — CITATION DEFECT (s921)
+  url: ""
+  doi: ""
+  "Exact solution of 2D Yang-Mills: mass gap Delta = g^2*N/2. The DOI previously given here, 10.1016/0370-2693(75)90587-6 ('Phys. Lett. B 69, 421'), does not resolve (Crossref 404; DOI handle not found). Unverified lead: Sov. Phys. JETP 42, 413 (1975) [Zh. Eksp. Teor. Fiz. 69, 810] — see META/experimental-validation-2026-10-07/ledger-particle_qft.md"
 
 PAPER: Kotecky & Preiss, "Cluster Expansion for Abstract Polymer Models", Commun. Math. Phys. 103, 491 (1986)
   url: https://doi.org/10.1007/BF01211762
@@ -280,7 +279,8 @@ example : massGap_2D_SUN 2 3 = 6 := by unfold massGap_2D_SUN; norm_num
     both edges tighten). DERIVED: the equality (kernel, from the def g²N/2).
     ASSERTED: nothing — value literal 1.0 is the exact decimal of the proved
     rational. CITED: Migdal 1975 exact 2D solution (normalization per this
-    file's REFERENCES block). Flip test: a normalization drift to the Casimir
+    file's REFERENCES block; the DOI formerly cited there does not resolve —
+    s921 CITATION DEFECT, numbers untouched). Flip test: a normalization drift to the Casimir
     convention g²(N²−1)/(2N) gives 3/4 for SU(2) — this theorem stops
     compiling and 3/4 breaches the band. -/
 theorem massGap_2D_SU2_g1_exact : massGap_2D_SUN 1 2 = 1 := by

@@ -48,7 +48,7 @@ breaks: The green ceiling reads as a proved rule, but the file only checks the m
   theory_bound: "[0, 0.7]"
   theory_bound_name: "Szilard / Sagawa-Ueda: W_ext / kT <= ln 2 ≈ 0.693 per bit of mutual information"
   pass: true
-  reference: "Toyabe et al., Nature Physics 6, 988 (2010); Sagawa & Ueda PRL 104, 090602 (2010)"
+  reference: "Toyabe et al., Nature Physics 6, 988 (2010); Sagawa & Ueda PRL 104, 090602 (2010). VALUE DEFECT (s921, owner decision pending): 0.28 is the information-to-energy conversion EFFICIENCY ⟨ΔF − W⟩/(k_B T·I) = 28 %, not W/kT; the source gives ⟨ΔF − W⟩ = 0.062 k_B T per cycle with I = 0.22 nats (arXiv:1009.5287v2 p.2) and prints no ± 0.04 — see META/experimental-validation-2026-10-07/ledger-condensed_thermo_compute.md"
   doi: "10.1038/nphys1821"
   year: 2010
   lab: "U. Tokyo / Chuo U. — colloidal Brownian info engine"
@@ -61,7 +61,7 @@ breaks: The green ceiling reads as a proved rule, but the file only checks the m
   theory_bound: "[0, 0.7]"
   theory_bound_name: "Szilard / Sagawa-Ueda: W_ext / kT <= ln 2 (generalized second law)"
   pass: true
-  reference: "Koski, Maisi, Sagawa, Pekola, PRL 113, 030601 (2014)"
+  reference: "Koski, Maisi, Sagawa, Pekola, PRL 113, 030601 (2014). VALUE DEFECT (s921, owner decision pending): 0.30 ± 0.15 kT is not the paper's headline — it says the extracted work 'tends to approximately 0.7 k_B T ln 2' (≈ 0.485 kT) at the lowest measurement error (arXiv:1405.1272 p.4), outside this row's 1σ band [0.15, 0.45] — see META/experimental-validation-2026-10-07/ledger-condensed_thermo_compute.md"
   doi: "10.1103/PhysRevLett.113.030601"
   year: 2014
   lab: "Aalto U. / Stony Brook — SET Coulomb-blockade Maxwell demon"
@@ -88,7 +88,9 @@ Szilard 1929 ceiling with modern experimental realizations.
 ## Main definitions
 
 - `toyabe_info_engine_work_ratio`   : W_ext / kT ≈ 0.28 (Toyabe 2010, colloidal)
+  [VALUE DEFECT s921: 0.28 is the efficiency, not W/kT; source gives 0.062 kT, I = 0.22 nats]
 - `koski_set_demon_work_ratio`      : W_ext / kT ≈ 0.30 (Koski 2014, single-electron)
+  [VALUE DEFECT s921: paper headline ≈ 0.7 kT ln 2 ≈ 0.485 kT, outside the 1σ band]
 - `szilard_theoretical_ceiling`     : W_ext / kT = ln 2 ≈ 0.693 (Szilard 1929 max)
 
 ## Physics context
@@ -185,13 +187,13 @@ PAPER: Toyabe, Sagawa, Ueda, Muneyuki, Sano, "Experimental demonstration of info
   url: https://doi.org/10.1038/nphys1821
   doi: 10.1038/nphys1821
   cited_by: 1300
-  "Colloidal Brownian particle in a spiral-staircase feedback potential. First experimental demonstration of information-to-energy conversion. Reports W_ext ≈ 0.28 kT per feedback cycle, about 40% of the Szilard ceiling kT ln 2."
+  "Colloidal Brownian particle in a spiral-staircase feedback potential. First experimental demonstration of information-to-energy conversion. Reports ⟨ΔF − W⟩ = 0.062 k_B T per cycle with I = 0.22 nats, i.e. an information-to-energy efficiency of 28 % (arXiv:1009.5287v2 p.2). The repo row's 0.28 is that efficiency, not W/kT — s921 VALUE DEFECT, owner decision pending."
 
 PAPER: Koski, Maisi, Sagawa, Pekola, "Experimental observation of the role of mutual information in the nonequilibrium dynamics of a Maxwell demon", Phys. Rev. Lett. 113, 030601 (2014)
   url: https://arxiv.org/abs/1405.1272
   doi: 10.1103/PhysRevLett.113.030601
   cited_by: 430
-  "Single-electron Maxwell demon in an SET Coulomb-blockade device. Direct measurement of mutual information I and extracted work W, verifying the Sagawa-Ueda integral relation <exp(-βW+I)> = 1. Central work-extraction value ≈ 0.3 kT with bandwidth-dependent efficiency."
+  "Single-electron Maxwell demon in an SET Coulomb-blockade device. Direct measurement of mutual information I and extracted work W, verifying the Sagawa-Ueda integral relation <exp(-βW+I)> = 1. Headline: at the lowest measurement error the average extracted work 'tends to approximately 0.7 k_B T ln 2' ≈ 0.485 kT (arXiv:1405.1272 p.4); the repo row's 0.30 ± 0.15 kT is not the paper's figure — s921 VALUE DEFECT, owner decision pending."
 
 PAPER: Parrondo, Horowitz, Sagawa, "Thermodynamics of information", Nature Physics 11, 131 (2015)
   url: https://doi.org/10.1038/nphys3230
@@ -220,10 +222,16 @@ namespace PhysProof
 
 /-! ## Information-engine self-measurements -/
 
-/-- **Toyabe 2010** colloidal Brownian info engine: extracted work per
+/-- **Toyabe 2010** colloidal Brownian info engine: stored as extracted work per
     feedback cycle normalised to the thermal energy kT, central value
-    `W / kT ≈ 0.28` with ±0.04 experimental uncertainty. Published in
-    *Nature Physics* **6**, 988 (2010). -/
+    `W / kT ≈ 0.28` with ±0.04 uncertainty. Published in
+    *Nature Physics* **6**, 988 (2010).
+    **VALUE DEFECT (s921, owner decision pending):** 0.28 is the paper's
+    information-to-energy conversion EFFICIENCY `⟨ΔF − W⟩/(k_B T·I) = 28 %`, not
+    `W/kT`. The source (arXiv:1009.5287v2 p.2) gives `⟨ΔF − W⟩ = 0.062 k_B T` per cycle
+    with mutual information `I = 0.22` nats (`p = 0.059`), and prints no ± 0.04.
+    `toyabe_fraction_of_ceiling_matches_derived` therefore divides an efficiency by
+    ln 2. Nothing is changed here — see META/experimental-validation-2026-10-07/ledger-condensed_thermo_compute.md. -/
 def toyabe_info_engine_work_ratio : Measurement where
   experimentName := "Toyabe 2010 info-to-energy conversion (W/kT)"
   source := "Toyabe et al., Nature Physics 6, 988 (2010)"
@@ -238,7 +246,13 @@ def toyabe_info_engine_work_ratio : Measurement where
     per feedback cycle normalised to kT, central value `W / kT ≈ 0.30` with
     a wide ±0.15 uncertainty band reflecting the bandwidth-dependence of
     the SET-demon efficiency reported in *Phys. Rev. Lett.* **113**, 030601
-    (2014). -/
+    (2014).
+    **VALUE DEFECT (s921, owner decision pending):** 0.30 ± 0.15 kT is not the
+    paper's headline. At the lowest measurement error (ε = 0.02) the average
+    extracted work "tends to approximately 0.7 k_B T ln 2" ≈ 0.485 kT
+    (arXiv:1405.1272 p.4), outside this row's 1σ band [0.15, 0.45]; the ε-dependent
+    values run from ≈ 0.7 kT ln 2 down to negative at ε = 0.135. Nothing is changed
+    here — see META/experimental-validation-2026-10-07/ledger-condensed_thermo_compute.md. -/
 def koski_set_demon_work_ratio : Measurement where
   experimentName := "Koski 2014 SET Maxwell demon (W/kT)"
   source := "Koski, Maisi, Sagawa, Pekola, PRL 113, 030601 (2014)"
@@ -280,7 +294,9 @@ theorem toyabe_info_engine_work_ratio_value :
     literal (Toyabe et al. 2010) and the Sagawa-Ueda inequality
     `W_ext ≤ kT·I` remains the cited premise
     (`szilard_ceiling_matches_derived`); the derived element is the fraction
-    computed against the exact transcendental ceiling. -/
+    computed against the exact transcendental ceiling.
+    Owner note (citation audit 2026-10-07): the 0.28 literal is the paper's conversion
+    efficiency, not W/kT — see the VALUE DEFECT note on `toyabe_info_engine_work_ratio`. -/
 theorem toyabe_fraction_of_ceiling_matches_derived :
     (toyabe_info_engine_work_ratio.value : ℝ) / Real.log 2 ∈
       Set.Icc (40 / 100 : ℝ) (41 / 100) := by

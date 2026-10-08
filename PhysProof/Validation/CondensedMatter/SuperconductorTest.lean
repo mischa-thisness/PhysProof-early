@@ -8,7 +8,7 @@ blocks: ym_mass_gap
 blockedBy: measurement, consistency, testable_prediction, falsifiability
 desc: BCS gap ratio and critical temperatures — quantum macroscopic coherence
 relevance: The BCS universal gap ratio 2Δ/kT_c = 3.528 is one of the most successful predictions in condensed matter physics, analogous to the Tsirelson bound in quantum information. High-Tc superconductors (YBCO at 92 K) falsify simple BCS limits, demonstrating that quantum coherence persists to surprisingly high temperatures. Connects to our condensed matter validation suite.
-ref: BCS (1957), Townsend & Sutton (1961), Wu et al. (1987)
+ref: BCS (1957), Townsend & Sutton (1962), Wu et al. (1987)
 url: https://en.wikipedia.org/wiki/BCS_theory
 links:
   - Bardeen, Cooper & Schrieffer 1957: Theory of superconductivity | https://doi.org/10.1103/PhysRev.108.1175 | paper
@@ -27,10 +27,10 @@ contagion: 0
   theory_bound: "[3.50, 3.56]"
   theory_bound_name: "BCS universal prediction 3.528"
   pass: true
-  reference: "Townsend & Sutton, Proc. R. Soc. A 264, 119 (1961)"
-  doi: "10.1098/rspa.1961.0189"
-  year: 1961
-  lab: "Various"
+  reference: "Townsend & Sutton, Phys. Rev. 128, 591 (1962). Citation repaired s921: the earlier 'Proc. R. Soc. A 264, 119 (1961)' DOI resolves to a polynomial-zeros paper; the summary value 3.53 ± 0.02 was not re-verified against the paper's table (APS full text not reachable)"
+  doi: "10.1103/PhysRev.128.591"
+  year: 1962
+  lab: "Cambridge (electron tunneling in Nb, Ta, Sn, Pb)"
 - name: london_penetration_al
   display_name: "London penetration depth (aluminum)"
   lean_def: london_penetration_al
@@ -40,8 +40,8 @@ contagion: 0
   theory_bound: "[30, 70]"
   theory_bound_name: "BCS/London theory"
   pass: true
-  reference: "Tinkham, Introduction to Superconductivity (2004)"
-  doi: "10.1007/b97452"
+  reference: "Tinkham, Introduction to Superconductivity, 2nd ed. (Dover, 2004), ISBN 978-0486435039. Citation repaired s921: the earlier DOI 10.1007/b97452 resolves to an unrelated Fourier-analysis book; the Dover edition has no DOI"
+  doi: ""
   year: 2004
   lab: "Various"
 - name: nb_critical_temp
@@ -53,7 +53,7 @@ contagion: 0
   theory_bound: "[9, 10]"
   theory_bound_name: "BCS conventional range"
   pass: true
-  reference: "PDG/CRC Handbook"
+  reference: "PDG/CRC Handbook (as recorded). CITATION DEFECT (s921): no DOI and no primary source; measurement source to be supplied (ledger lead, not yet value-verified: Finnemore, Stromberg & Swenson, Phys. Rev. 149, 231 (1966), DOI 10.1103/PhysRev.149.231) — see META/experimental-validation-2026-10-07/ledger-condensed_thermo_compute.md"
   doi: ""
   year: 2024
   lab: "Various"
@@ -125,9 +125,9 @@ high-Tc superconductors, testing quantum macroscopic coherence.
 ## References
 
 - Bardeen, Cooper, Schrieffer, Phys. Rev. 108, 1175 (1957) — BCS theory
-- Townsend & Sutton, Proc. R. Soc. A 264, 119 (1961) — gap ratio measurement
+- Townsend & Sutton, Phys. Rev. 128, 591 (1962) — electron-tunneling gap measurements (citation repaired s921)
 - Wu et al., PRL 58, 908 (1987) — YBCO discovery
-- Tinkham, Introduction to Superconductivity (2004)
+- Tinkham, Introduction to Superconductivity, 2nd ed. (Dover, 2004), ISBN 978-0486435039 — no DOI (repaired s921)
 -/
 
 /- NARRATIVE
@@ -153,11 +153,10 @@ PAPER: Bardeen, Cooper & Schrieffer, "Theory of Superconductivity", Phys. Rev. 1
   cited_by: 14000
   "BCS theory: universal gap ratio 2*Delta/(k_B*T_c) = 3.528 for weak-coupling s-wave"
 
-PAPER: Townsend & Sutton, "Investigation by Electron Tunneling of the Superconducting Energy Gaps", Proc. R. Soc. A 264, 119 (1961)
-  url: https://doi.org/10.1098/rspa.1961.0189
-  doi: 10.1098/rspa.1961.0189
-  cited_by: 320
-  "Measured gap ratio 3.53 +- 0.02 for conventional superconductors"
+PAPER: Townsend & Sutton, "Investigation by Electron Tunneling of the Superconducting Energy Gaps in Nb, Ta, Sn, and Pb", Phys. Rev. 128, 591 (1962)
+  url: https://doi.org/10.1103/PhysRev.128.591
+  doi: 10.1103/PhysRev.128.591
+  "Electron-tunneling energy gaps of Nb, Ta, Sn, Pb. Citation repaired s921 (the earlier Proc. R. Soc. A 264 (1961) DOI resolves to a polynomial-zeros paper); the repo's summary 3.53 +- 0.02 was not re-verified against the paper's table"
 
 PAPER: Wu et al., "Superconductivity at 93 K in a New Mixed-Phase Y-Ba-Cu-O Compound System at Ambient Pressure", PRL 58, 908 (1987)
   url: https://doi.org/10.1103/PhysRevLett.58.908
@@ -165,11 +164,10 @@ PAPER: Wu et al., "Superconductivity at 93 K in a New Mixed-Phase Y-Ba-Cu-O Comp
   cited_by: 7200
   "Discovery of YBCO: T_c = 92 K, first superconductor above liquid nitrogen"
 
-TEXTBOOK: Tinkham, "Introduction to Superconductivity", Dover, 2nd ed. (2004)
-  url: https://doi.org/10.1007/b97452
-  doi: 10.1007/b97452
-  cited_by: 4500
-  "London penetration depth, Meissner effect, BCS gap equation"
+TEXTBOOK: Tinkham, "Introduction to Superconductivity", Dover, 2nd ed. (2004), ISBN 978-0486435039
+  url: ""
+  doi: ""
+  "London penetration depth, Meissner effect, BCS gap equation. No DOI: the 10.1007/b97452 previously given here resolves to an unrelated Fourier-analysis book (repaired s921)"
 -/
 
 import PhysProof.Validation.TestablePrediction
@@ -190,12 +188,17 @@ namespace PhysProof
 /-- BCS gap ratio for conventional superconductors.
     2Delta/(k_B T_c) = 3.53 +- 0.02. The BCS universal prediction is 3.528 = 2*pi/e^gamma.
     This is one of the most precisely confirmed predictions in condensed matter physics.
-    Reference: Townsend & Sutton, Proc. R. Soc. A 264, 119 (1961). -/
+    **CITATION REPAIRED (s921):** this record cited "Proc. R. Soc. A 264, 119 (1961)",
+    DOI 10.1098/rspa.1961.0189, which resolves to a polynomial-zeros paper; the electron-
+    tunneling measurement is Townsend & Sutton, Phys. Rev. 128, 591 (1962). The summary
+    value 3.53 ± 0.02 was not re-verified against the paper's table (APS full text not
+    reachable) — see META/experimental-validation-2026-10-07/ledger-condensed_thermo_compute.md.
+    Reference: Townsend & Sutton, Phys. Rev. 128, 591 (1962). -/
 def bcs_gap_ratio : Measurement where
   experimentName := "BCS gap ratio 2Delta/kT_c (conventional)"
-  source := "Townsend & Sutton, Proc. R. Soc. A 264, 119 (1961)"
-  doi := "10.1098/rspa.1961.0189"
-  year := 1961
+  source := "Townsend & Sutton, Phys. Rev. 128, 591 (1962)"
+  doi := "10.1103/PhysRev.128.591"
+  year := 1962
   value := 353 / 100 -- 3.53
   uncertainty := 2 / 100 -- +- 0.02
   uncertainty_nonneg := by norm_num
@@ -204,11 +207,14 @@ def bcs_gap_ratio : Measurement where
 /-- London penetration depth for aluminum.
     lambda_L = 50 +- 5 nm. Characterizes how deeply magnetic fields penetrate
     into a superconductor (Meissner effect).
-    Reference: Tinkham, Introduction to Superconductivity (2004). -/
+    **CITATION REPAIRED (s921):** the DOI 10.1007/b97452 previously carried here resolves
+    to an unrelated Fourier-analysis book; the Dover edition has no DOI, so the field is
+    empty and the ISBN is given in `source` — see META/experimental-validation-2026-10-07/ledger-condensed_thermo_compute.md.
+    Reference: Tinkham, Introduction to Superconductivity, 2nd ed. (Dover, 2004). -/
 def london_penetration_al : Measurement where
   experimentName := "London penetration depth (aluminum)"
-  source := "Tinkham, Introduction to Superconductivity (2004)"
-  doi := "10.1007/b97452"
+  source := "Tinkham, Introduction to Superconductivity, 2nd ed. (Dover, 2004), ISBN 978-0486435039"
+  doi := ""
   year := 2004
   value := 50 -- 50 nm
   uncertainty := 5 -- +- 5 nm
@@ -218,7 +224,12 @@ def london_penetration_al : Measurement where
 /-- Niobium critical temperature.
     T_c = 9.25 +- 0.02 K. Highest critical temperature among elemental
     superconductors, widely used in superconducting magnets and SRF cavities.
-    Reference: PDG/CRC Handbook. -/
+    **CITATION DEFECT (s921):** "PDG/CRC Handbook" is not a primary source and the record
+    carries no DOI; the measurement source is to be supplied (ledger lead, not yet
+    value-verified: Finnemore, Stromberg & Swenson, Phys. Rev. 149, 231 (1966),
+    DOI 10.1103/PhysRev.149.231). The ledger also flags `dimension := dimensionless` for a
+    temperature; nothing here is changed — see META/experimental-validation-2026-10-07/ledger-condensed_thermo_compute.md.
+    Reference: PDG/CRC Handbook (as recorded). -/
 def nb_critical_temp : Measurement where
   experimentName := "Niobium critical temperature T_c"
   source := "PDG/CRC Handbook"
