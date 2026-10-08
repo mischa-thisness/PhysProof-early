@@ -217,10 +217,14 @@ def ioStore (initial : S) (k : K) (input : List Bool) : Store K S :=
   initialState := (initial,none)
   m := c.compile id none
 
+/-- Definitional identity: `machine` and `ioStore` give the same initial configuration.
+The execution-correctness content is proved separately by `Exec.trace`. -/
 theorem machine_init (c : Code K S) (initial : S) (input output : K) (bits : List Bool) :
     initList (c.machine initial input output) bits = cfg (some c.entry) (ioStore initial input bits) := by
   rfl
 
+/-- Definitional identity: `machine` and `ioStore` give the same halting configuration.
+This exposes the output encoding; it does not assert that execution reaches it. -/
 theorem machine_halt (c : Code K S) (initial : S) (input output : K) (bits : List Bool) :
     haltList (c.machine initial input output) bits = cfg none (ioStore initial output bits) := by
   rfl
