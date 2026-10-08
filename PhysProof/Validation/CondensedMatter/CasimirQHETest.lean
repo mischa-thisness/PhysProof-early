@@ -71,10 +71,11 @@ contagion: 0
   theory_bound: "[137.03, 137.04]"
   theory_bound_name: "QED prediction"
   pass: true
-  reference: "CODATA 2018, Morel et al., Nature 588, 61 (2020)"
-  doi: "10.1038/s41586-020-2964-7"
-  year: 2020
-  lab: "LKB Paris"
+  reference: "Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)"
+  doi: "10.1103/RevModPhys.93.025010"
+  year: 2021
+  lab: "CODATA"
+  note: "VALUE DEFECT (s921, owner decision pending) — CITATION REPAIRED: the value 137.035999084(21) is the CODATA-2018 adjustment (Tiesinga et al., RMP 93, 025010), but until s921 this row and the Lean record cited Morel et al., Nature 588, 61 (2020), DOI 10.1038/s41586-020-2964-7, whose own Rb-recoil value is 137.035999206(11) — 122 x 10^-9 above the encoded centre (5.8 encoded half-widths, about 5.1σ in quadrature; the published 5.4σ figure is Cs-vs-Rb, Parker 2018 vs Morel 2020). The Morel value is kernel-excluded from this record's 1σ band by morel_value_outside_qhe_alpha_band. Numbers kept; owner decision whether to add Morel 2020 (with Parker 2018 and Fan 2023) as their own Measurements — the α-determination triple proposed in the ledger. Ledger: META/experimental-validation-2026-10-07/ledger-spectral_atomic.jsonl (qhe_alpha_inverse row)."
 -/
 
 /- PLAIN
@@ -140,11 +141,16 @@ PAPER: von Klitzing, Dorda & Pepper, "New Method for High-Accuracy Determination
   cited_by: 5200
   "Discovery of the integer quantum Hall effect; R_H = h/(nu*e^2) exact to ppb"
 
+PAPER: Tiesinga, Mohr, Newell & Taylor, "CODATA recommended values of the fundamental physical constants: 2018", Rev. Mod. Phys. 93, 025010 (2021)
+  url: https://doi.org/10.1103/RevModPhys.93.025010
+  doi: 10.1103/RevModPhys.93.025010
+  "alpha^{-1} = 137.035999084(21) — the value qhe_alpha_inverse encodes (citation repaired s921)"
+
 PAPER: Morel et al., "Determination of the fine-structure constant with an accuracy of 81 parts per trillion", Nature 588, 61 (2020)
   url: https://doi.org/10.1038/s41586-020-2964-7
   doi: 10.1038/s41586-020-2964-7
   cited_by: 450
-  "alpha^{-1} = 137.035999206(11) from Rb atom recoil"
+  "alpha^{-1} = 137.035999206(11) from Rb atom recoil — the literal in morel_value_outside_qhe_alpha_band, NOT the value qhe_alpha_inverse encodes (its doi pointed here until s921)"
 -/
 
 import PhysProof.Validation.TestablePrediction
@@ -207,13 +213,32 @@ def qhe_resistance : Measurement where
   dimension := Dimension.dimensionless
 
 /-- Quantum Hall fine structure constant determination.
-    α⁻¹ = 137.035999084 ± 0.000000021 from QHE measurements.
-    Reference: CODATA 2018 (partially from QHE). -/
+    α⁻¹ = 137.035999084 ± 0.000000021 — the CODATA-2018 adjustment value
+    (Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)), to which the quantum
+    Hall R_K = h/e² determinations contribute.
+
+    **CITATION REPAIRED (s921):** until s921 `source`/`doi`/`year` named Morel
+    et al., Nature 588, 61 (2020) while the value/uncertainty pair is CODATA
+    2018 — the s903 "DOI wearing the wrong number" pattern. They now name the
+    source whose value this is; the literal is shared verbatim with
+    `FundamentalConstantsTest.alpha_inverse_codata2018`
+    (`qhe_alpha_shares_codata2018_literal`).
+
+    **VALUE DEFECT (s921, owner decision pending):** Morel's own Rb-recoil
+    value, α⁻¹ = 137.035999206(11) (DOI 10.1038/s41586-020-2964-7), sits
+    122×10⁻⁹ above the encoded centre — 5.8 encoded half-widths, ≈ 5.1σ in
+    quadrature (the published 5.4σ figure is Cs-vs-Rb: Parker 2018 vs Morel
+    2020) — and is kernel-excluded from this record's 1σ band by
+    `morel_value_outside_qhe_alpha_band`. Numbers kept; whether to add Morel
+    2020 (with Parker 2018 and Fan 2023, the α-determination triple) as
+    Measurements in their own right is an owner decision. Ledger:
+    `META/experimental-validation-2026-10-07/ledger-spectral_atomic.jsonl`
+    (`qhe_alpha_inverse` row). -/
 def qhe_alpha_inverse : Measurement where
   experimentName := "Fine structure constant α⁻¹ (QHE + CODATA)"
-  source := "CODATA 2018, Morel et al., Nature 588, 61 (2020)"
-  doi := "10.1038/s41586-020-2964-7"
-  year := 2020
+  source := "Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)"
+  doi := "10.1103/RevModPhys.93.025010"
+  year := 2021
   value := 137035999084 / 1000000000 -- 137.035999084
   uncertainty := 21 / 1000000000 -- ± 0.000000021
   uncertainty_nonneg := by norm_num
@@ -338,10 +363,12 @@ tension. -/
 
     **Scope (`_literal`, not a derivation):** both defs *encode* CODATA
     2018; the lock certifies transcription consistency, nothing physical.
-    Known tension it disciplines: `qhe_alpha_inverse.doi` points at Morel
-    et al. 2020 (Nature 588, 61), whose published value is
-    `137.035999206(11)`, NOT the encoded CODATA-2018 `…084` — see
-    `morel_value_outside_qhe_alpha_band` below. A deliberate value update
+    Known tension it disciplined: until s921 `qhe_alpha_inverse.doi` pointed
+    at Morel et al. 2020 (Nature 588, 61), whose published value is
+    `137.035999206(11)`, NOT the encoded CODATA-2018 `…084` — the citation
+    now names CODATA 2018 (RMP 93, 025010) and Morel's value stays
+    kernel-excluded in `morel_value_outside_qhe_alpha_band` below. A
+    deliberate value update
     must co-update `alpha_inverse_codata2018` (or retire this lock),
     never patch around it. -/
 theorem qhe_alpha_shares_codata2018_literal :
@@ -350,9 +377,10 @@ theorem qhe_alpha_shares_codata2018_literal :
   constructor <;> rfl
 
 /-- **Honest negation — Morel's own published value lies outside the
-    encoded band.** The value published in the very paper `qhe_alpha_inverse`
-    cites as its `doi` (Morel et al., Nature 588, 61 (2020):
-    `α⁻¹ = 137.035999206(11)`) is NOT contained in `qhe_alpha_inverse`'s
+    encoded band.** The value published in the paper `qhe_alpha_inverse`
+    cited as its `doi` until s921 (Morel et al., Nature 588, 61 (2020), DOI
+    10.1038/s41586-020-2964-7: `α⁻¹ = 137.035999206(11)`; the record now
+    cites CODATA 2018, whose value it carries) is NOT contained in `qhe_alpha_inverse`'s
     own 1σ interval `[value − σ, value + σ]` — it sits `≈ 5.8×` the encoded
     half-width above the encoded CODATA-2018 centre.
 

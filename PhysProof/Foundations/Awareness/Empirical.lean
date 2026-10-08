@@ -6,14 +6,14 @@ difficulty: hard
 blocks:
 blockedBy: awareness_capstone
 witness_level: intended
-desc: Condition A4 (empirical coupling) proved on a REAL benchmark of nine PDG 2024 / CODATA 2022 measurements across spectroscopy, particle masses, and fundamental constants — not the single zero-deviation stub. Uses interval-membership (measured ∈ theory window), the shape the Validation scaffold actually supports, reusing the existing per-entry consistency theorems. The genuine empirical core is the Rydberg pair: the Lean-DERIVED 1S-2S prediction tracks the Parthey 2011 measurement, kernel-checked at BOTH bounds — rydberg_relative_agreement (the paper's 3% budget) and rydberg_relative_agreement_tight (the 5.4e-4 headline itself, s647).
+desc: Condition A4 (empirical coupling) proved on a REAL benchmark of nine PDG 2024 / CODATA 2022 measurements across spectroscopy, particle masses, and fundamental constants — not the single zero-deviation stub. Uses interval-membership (measured ∈ theory window), the shape the Validation scaffold actually supports, reusing the existing per-entry consistency theorems. The genuine empirical core is the Rydberg pair: the Lean-DERIVED 1S-2S prediction tracks the Matveev 2013 measurement (PRL 110, 230801; the record cited Parthey 2011 until s797, this header until s921), kernel-checked at BOTH bounds — rydberg_relative_agreement (the paper's 3% budget) and rydberg_relative_agreement_tight (the 5.4e-4 headline itself, s647).
 relevance: Moves A4 from "|0-0| ≤ 0.03" (empirically vacuous) to a non-vacuous claim that PhysProof's outputs track external ground truth. Honestly scoped: exactly one entry (Rydberg) is a genuine Lean-derived point prediction; the other eight are consistency checks against wide sanity windows. The σ-budget shape of the Core A4 predicate is physically unsatisfiable for high-precision predictions (Rydberg misses by ~1e11 σ); interval-membership is the honest fix.
 diffRationale: Two interval structures + EmpiricallyAnchoredInterval predicate + nine-entry real benchmark + fin_cases proof reusing Validation consistency theorems + rydberg relative-agreement pair (3% budget + 5.4e-4 tight bound, s647) + IsAwareEmpirical capstone (stub A1/A2/A3 + real A4). Zero axioms, zero sorrys.
-ref: Parthey et al., PRL 107, 203001 (2011); PDG 2024; CODATA 2022; Papers/awareness/ §4.4, §9 (2026)
+ref: Matveev et al., PRL 110, 230801 (2013); PDG 2024; CODATA 2022; Papers/awareness/ §4.4, §9 (2026)
 url: https://physproof.thisness.us/awareness
 links:
   - The Participatory Proof (paper) | https://physproof.thisness.us/awareness | paper
-  - Parthey 2011 · hydrogen 1S-2S | https://doi.org/10.1103/PhysRevLett.107.203001 | paper
+  - Matveev 2013 · hydrogen 1S-2S via a 920-km fiber link | https://doi.org/10.1103/PhysRevLett.110.230801 | paper
 -/
 
 /- NARRATIVE
@@ -25,7 +25,7 @@ audit behind this module found two things. First, the Core A4 predicate
 experimental σ, is physically unsatisfiable for any real high-precision point
 prediction: the one genuinely Lean-derived prediction in all of Validation/ — the
 Rydberg 1S-2S frequency rydbergPrediction_1s_2s = R·c·3/4 — differs from the
-Parthey 2011 measurement by ~1.3e12 Hz, which against an 11 Hz σ is ~1e11 σ.
+Matveev 2013 measurement by ~1.3e12 Hz, which against an 11 Hz σ is ~1e11 σ.
 Second, every other Validation entry is a recorded constant checked against a wide
 sanity window, so mapping it to (predicted, measured) would force predicted =
 measured, a tautology. The honest fix is to match the Validation scaffold's actual
@@ -48,7 +48,7 @@ sorrys, zero axioms; results assert_no_sorry + assert_pure_kernel guarded.
 -/
 
 /- PLAIN
-Think of a **scorecard** that holds the project's physics outputs up against real lab measurements. Each row is a measured number — a PDG/CODATA value with its error bar — that has to land inside the **window** the theory allows. Eight rows are deliberately wide sanity windows, just checking the answer is in the right ballpark. One row is the genuine catch: a hydrogen 1S-2S frequency the project **derives** from scratch lands almost dead-center on the Parthey 2011 measurement, agreeing to about five parts in ten thousand. That single tracking prediction is what turns condition A4 from an empty "0 equals 0" into real empirical coupling.
+Think of a **scorecard** that holds the project's physics outputs up against real lab measurements. Each row is a measured number — a PDG/CODATA value with its error bar — that has to land inside the **window** the theory allows. Eight rows are deliberately wide sanity windows, just checking the answer is in the right ballpark. One row is the genuine catch: a hydrogen 1S-2S frequency the project **derives** from scratch lands almost dead-center on the Matveev 2013 measurement, agreeing to about five parts in ten thousand. That single tracking prediction is what turns condition A4 from an empty "0 equals 0" into real empirical coupling.
 confidence: 85
 breaks: The drawing shows five rows for nine entries, so the one-genuine-vs-eight-ballpark honesty scope is conveyed only by the lone centered green window rather than by exact count.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -128,7 +128,8 @@ structure IntervalBenchmarkExperiment where
     census cannot see; this lifts one of them into a named producer instead of
     inventing a second, degenerate witness (`rydbergIntervalExperiment_mem` below
     certifies it is the same term, not a copy). NOT degenerate: `measured` is the
-    real Matveev 2013 / Parthey 2011 measurement (2466061413187018 ± 11 Hz) and
+    real Matveev 2013 measurement (2466061413187018 ± 11 Hz; PRL 110, 230801 —
+    attribution corrected s797, this docstring s921) and
     the window is the one `hydrogen_1s_2s_consistent_with_rydberg` certifies. What
     it does NOT carry: the theory window is a hand-set sanity band, not itself a
     Lean-derived bound. Named `def` rather than `example` so the witness census
@@ -222,7 +223,7 @@ theorem physproof_A4_empirical :
 /-! ## The genuine empirical core -/
 
 /-- **Rydberg 1S-2S relative agreement (the non-vacuous empirical headline).** The
-    Lean-derived prediction `rydbergPrediction_1s_2s = R·c·3/4` and the Parthey 2011
+    Lean-derived prediction `rydbergPrediction_1s_2s = R·c·3/4` and the Matveev 2013
     measurement agree to a relative `5.4e-4`, comfortably inside the paper's 3%
     budget. This is the one entry where PhysProof genuinely *predicts* a value from
     its own derivation and the prediction tracks external ground truth — A4 moving
@@ -245,7 +246,7 @@ theorem rydberg_relative_agreement :
 
 /-- **Rydberg 1S-2S relative agreement at the advertised precision (s647).**
     Kernel-checks the headline number itself: the Lean-derived prediction
-    deviates from the Parthey 2011 measurement by at most `5.4e-4` of the
+    deviates from the Matveev 2013 measurement by at most `5.4e-4` of the
     measured value (`54/100000`). The exact relative deviation is
     `1320057001082 / 2466061413187018 ≈ 5.35e-4`, so this bound is tight to two
     significant figures. Companion to `rydberg_relative_agreement`, which
