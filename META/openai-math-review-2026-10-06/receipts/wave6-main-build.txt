@@ -1,0 +1,17 @@
+Full main build via scripts/lake-build.sh
+Source commit: b0dee7a97 plus the two root imports and documented benchmark links
+Log: /tmp/openai-math-wave6-main-final.log
+SHA256: 25a1eb1260c233dff9deee6f748ac6d71733330d046b8b13444c5cac71484aa7
+
+  (f_simple_poles : RectangleResidues.HasSimplePolesOn f (z.Rectangle w)) :
+  RectangleResidues.RectangleIntegral' f z w =
+    RectangleResidues.sumResiduesIn f (z.Rectangle w ∩ {z | meromorphicOrderAt f z < 0})
+⚠ [8825/8826] Built PhysProof (33s)
+warning: PhysProof.lean:1132:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1226:0: -- Found 0 errors in 15057 declarations (plus 16281 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+Build completed successfully (8826 jobs).

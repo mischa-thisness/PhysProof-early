@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-08T00:40:06.986054+00:00",
+  "updated_at": "2026-10-08T01:05:50.657900+00:00",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -156,11 +156,14 @@
       "sources": "277 EntangledGames/Model.lean; 276 AmplitudeDamping; 279 circuit model checked",
       "targets": "Physics/Quantum/BellTheorem.lean:344; Validation/…/InformationTheoryBenchmarksTest.lean:264; QuantumAlgorithmBenchmarksTest.lean:477-480",
       "audit_level": "L1",
-      "status": "partial",
-      "note": "Integrated a unit singlet and symmetric involutory spin observables deriving the Bell cosine correlation, plus explicit oracle/diffusion steps deriving normalized three-qubit Grover success 121/128 at the recorded two iterations. Full main build passed. The operational Holevo-capacity component remains open.",
+      "status": "done",
+      "note": "Singlet Born correlation and explicit two-iteration Grover success 121/128 are integrated. The final component now proves operational unassisted identity-qubit capacity = 1 from arbitrary mixed-state encodings, a collective POVM dimension bound, and zero-error basis coding, and connects it to the recorded benchmark. This specializes the noiseless case directly; the full noisy amplitude-damping formula and entropy-information inequality are not imported. Full main build passed.",
       "evidence": [
         "PhysProof/Validation/QuantumInfo/DerivedQuantumBenchmarks.lean",
-        "receipts/wave4-main-build.txt"
+        "PhysProof/Validation/QuantumInfo/IdentityCapacityBenchmark.lean",
+        "PhysProof/Physics/Quantum/IdentityChannelCapacity.lean",
+        "receipts/identity-capacity.log",
+        "receipts/wave6-main-build.txt"
       ]
     },
     {
@@ -253,9 +256,14 @@
       "sources": "003; PNT+ as patched (SiegelZeros/Growth.lean:377) checked",
       "targets": "docs/STRATEGY.md:317-320 build target",
       "audit_level": "L2",
-      "status": "queued",
-      "note": "Integration candidate from the source audit; no local verification yet.",
-      "evidence": []
+      "status": "done",
+      "note": "Hadamard factorization and rectangular residues for finitely many simple poles are ported at the existing toolchain. Five pure-kernel guards and identity-function/unit-square examples passed. Full main build passed. No RH, arbitrary-pole residue theorem, or spectral bridge is claimed.",
+      "evidence": [
+        "PhysProof/Analysis/ComplexAnalysis/PortChecks.lean",
+        "receipts/wave6-local-final.log",
+        "receipts/wave6-port-files.json",
+        "receipts/wave6-main-build.txt"
+      ]
     },
     {
       "id": "A16",
@@ -282,7 +290,7 @@
       "targets": "Targets/HolographicEntropy.lean:218-244; Physics/QFT/Axioms/LCQFT.lean:403-411, :587",
       "audit_level": "L2– L3",
       "status": "queued",
-      "note": "Integration candidate from the source audit; no local verification yet.",
+      "note": "The 25-module Tomita construction closure has been audited and is being adapted in the isolated worktree. No main-tree modular-theory result yet. Casini needs additional relative-entropy and representation bridges; the conformal-net and Laughlin options remain separate scope decisions.",
       "evidence": []
     }
   ],
@@ -520,6 +528,16 @@
   ],
   "checks": [
     {
+      "label": "Wave 6 analytic tools and operational capacity",
+      "status": "done",
+      "detail": "Full main build passed 8826 jobs; six linters found zero errors in 15057 source declarations plus 16281 generated declarations. Local guards cover the headline analytic and coding results. Public catalogue readback is pending.",
+      "evidence": [
+        "receipts/wave6-main-build.txt",
+        "receipts/wave6-local-final.log",
+        "receipts/wave6-port-files.json"
+      ]
+    },
+    {
       "label": "Pinned source inspection",
       "status": "done",
       "detail": "Re-fetched selected upstream files at the full commit hash, inspected statements and scope notes, and recorded SHA-256 hashes. The entire upstream library has not been rebuilt.",
@@ -601,6 +619,12 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-10-08",
+      "author": "Codex",
+      "title": "Residues, factorization, and a one-bit coding theorem",
+      "text": "14 actions are complete, two partial and one queued. Hadamard factorization, rectangular simple-pole residues and operational identity-qubit capacity have passed the main build. A separate commit preserves these sources through concurrent merges; publication still needs a stable shared-tree audit and public readback."
+    },
     {
       "date": "2026-10-08",
       "author": "Codex",

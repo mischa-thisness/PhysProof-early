@@ -1,0 +1,526 @@
+⚠ [8263/8286] Replayed PhysProof.Analysis.ComplexAnalysis.Residues.Rectangle
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean:113:2: The following tactic starts with 5 goals and ends with 12 goals, 4 of which are not operated on.
+  refine ⟨⟨?_, ?_, ?_, ?_⟩, ?_, ?_, ?_, ?_⟩
+Please focus on the current goal, for instance using `·` (typed as "\.").
+
+Note: This linter can be disabled with `set_option linter.style.multiGoal false`
+⚠ [8264/8286] Replayed PhysProof.Analysis.ComplexAnalysis.Residues.ResidueCalcOnRectangles
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:18:37: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
+Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
+For theorem statements, either add missing decidability assumptions or use `open Classical in`.
+
+Note: This linter can be disabled with `set_option linter.style.openClassical false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:193:13: This simp argument is unused:
+  Complex.mul_re
+
+Hint: Omit it from the simp argument list.
+  simp only [̵C̵o̵m̵p̵l̵e̵x̵.̵m̵u̵l̵_̵r̵e̵,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵m̵u̵l̵_̵i̵m̵,̵[̲C̲o̲m̲p̲l̲e̲x̲.̲m̲u̲l̲_̲i̲m̲,̲ Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
+  ̲  ̲ ̲ ̲mul_one, mul_zero, add_zero, zero_add, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:193:29: This simp argument is unused:
+  Complex.mul_im
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.mul_re, C̵o̵m̵p̵l̵e̵x̵.̵m̵u̵l̵_̵i̵m̵,̵ ̵Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
+  ̲  ̲ ̲ ̲mul_one, mul_zero, add_zero, zero_add, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:193:45: This simp argument is unused:
+  Complex.ofReal_re
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.mul_re, Complex.mul_im, C̵o̵m̵p̵l̵e̵x̵.̵o̵f̵R̵e̵a̵l̵_̵r̵e̵,̵ ̵Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_one,
+  ̲  ̲ ̲ ̲mul_zero, add_zero, zero_add, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:193:64: This simp argument is unused:
+  Complex.ofReal_im
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, C̵o̵m̵p̵l̵e̵x̵.̵o̵f̵R̵e̵a̵l̵_̵i̵m̵,̵ ̵Complex.I_re, Complex.I_im, mul_one,
+  ̲  ̲ ̲ ̲mul_zero, add_zero, zero_add, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:193:83: This simp argument is unused:
+  Complex.I_re
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_r̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵I̵_̵im,
+  ̲  ̲ ̲ ̲mul_one, mul_zero, add_zero, zero_add, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:194:4: This simp argument is unused:
+  Complex.I_im
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
+      C̵o̵mp̵l̵e̵x̵.̵I̵_̵i̵m̵,̵ ̵m̵ul_one, mul_zero, add_zero, zero_add, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:244:13: This simp argument is unused:
+  Complex.mul_re
+
+Hint: Omit it from the simp argument list.
+  simp only [̵C̵o̵m̵p̵l̵e̵x̵.̵m̵u̵l̵_̵r̵e̵,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵m̵u̵l̵_̵i̵m̵,̵[̲C̲o̲m̲p̲l̲e̲x̲.̲m̲u̲l̲_̲i̲m̲,̲ Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
+  ̲  ̲ ̲ ̲mul_one, mul_zero, add_zero, zero_add, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:244:29: This simp argument is unused:
+  Complex.mul_im
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.mul_re, C̵o̵m̵p̵l̵e̵x̵.̵m̵u̵l̵_̵i̵m̵,̵ ̵Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im,
+  ̲  ̲ ̲ ̲mul_one, mul_zero, add_zero, zero_add, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:244:45: This simp argument is unused:
+  Complex.ofReal_re
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.mul_re, Complex.mul_im, C̵o̵m̵p̵l̵e̵x̵.̵o̵f̵R̵e̵a̵l̵_̵r̵e̵,̵ ̵Complex.ofReal_im, Complex.I_re, Complex.I_im, mul_one,
+  ̲  ̲ ̲ ̲mul_zero, add_zero, zero_add, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:244:64: This simp argument is unused:
+  Complex.ofReal_im
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, C̵o̵m̵p̵l̵e̵x̵.̵o̵f̵R̵e̵a̵l̵_̵i̵m̵,̵ ̵Complex.I_re, Complex.I_im, mul_one,
+  ̲  ̲ ̲ ̲mul_zero, add_zero, zero_add, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:244:83: This simp argument is unused:
+  Complex.I_re
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_r̵e̵,̵
+  ̵ ̵ ̵ ̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵I̵_̵im,
+  ̲  ̲ ̲ ̲mul_one, mul_zero, add_zero, zero_add, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:245:4: This simp argument is unused:
+  Complex.I_im
+
+Hint: Omit it from the simp argument list.
+  simp only [Complex.mul_re, Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
+      C̵o̵mp̵l̵e̵x̵.̵I̵_̵i̵m̵,̵ ̵m̵ul_one, mul_zero, add_zero, zero_add, sub_self]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:284:2: The following tactic starts with 2 goals and ends with 3 goals, 1 of which is not operated on.
+  have htop : RectangleBorderIntegrable f (↑z₀.re + ↑z₁.im * I) (↑z₃.re + ↑z₃.im * I) := ?_
+Please focus on the current goal, for instance using `·` (typed as "\.").
+
+Note: This linter can be disabled with `set_option linter.style.multiGoal false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:286:2: The following tactic starts with 3 goals and ends with 4 goals, 2 of which are not operated on.
+  have hleft : RectangleBorderIntegrable f (↑z₀.re + ↑z₁.im * I) (↑z₃.re + ↑z₂.im * I) := ?_
+Please focus on the current goal, for instance using `·` (typed as "\.").
+
+Note: This linter can be disabled with `set_option linter.style.multiGoal false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:288:2: The following tactic starts with 4 goals and ends with 5 goals, 3 of which are not operated on.
+  have hright : RectangleBorderIntegrable f (↑z₁.re + ↑z₁.im * I) (↑z₃.re + ↑z₂.im * I) := ?_
+Please focus on the current goal, for instance using `·` (typed as "\.").
+
+Note: This linter can be disabled with `set_option linter.style.multiGoal false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:297:2: The following tactic starts with 2 goals and ends with 3 goals, 1 of which is not operated on.
+  have htop' : z₂.im ∈ [[z₁.im, z₃.im]] := ?_
+Please focus on the current goal, for instance using `·` (typed as "\.").
+
+Note: This linter can be disabled with `set_option linter.style.multiGoal false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:298:2: The following tactic starts with 3 goals and ends with 4 goals, 2 of which are not operated on.
+  have hleft' : z₁.re ∈ [[z₀.re, z₃.re]] := ?_
+Please focus on the current goal, for instance using `·` (typed as "\.").
+
+Note: This linter can be disabled with `set_option linter.style.multiGoal false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:299:2: The following tactic starts with 4 goals and ends with 5 goals, 3 of which are not operated on.
+  have hright' : z₂.re ∈ [[z₁.re, z₃.re]] := ?_
+Please focus on the current goal, for instance using `·` (typed as "\.").
+
+Note: This linter can be disabled with `set_option linter.style.multiGoal false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:307:2: The following tactic starts with 2 goals and ends with 3 goals, 1 of which is not operated on.
+  have htop'' : Rectangle (↑z₀.re + ↑z₂.im * I) (↑z₃.re + ↑z₃.im * I) ⊆ Rectangle z₀ z₃ \ { p } := ?_
+Please focus on the current goal, for instance using `·` (typed as "\.").
+
+Note: This linter can be disabled with `set_option linter.style.multiGoal false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:309:2: The following tactic starts with 3 goals and ends with 4 goals, 2 of which are not operated on.
+  have hleft'' : Rectangle (↑z₀.re + ↑z₁.im * I) (↑z₁.re + ↑z₂.im * I) ⊆ Rectangle z₀ z₃ \ { p } := ?_
+Please focus on the current goal, for instance using `·` (typed as "\.").
+
+Note: This linter can be disabled with `set_option linter.style.multiGoal false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:311:2: The following tactic starts with 4 goals and ends with 5 goals, 3 of which are not operated on.
+  have hright'' : Rectangle (↑z₂.re + ↑z₁.im * I) (↑z₃.re + ↑z₂.im * I) ⊆ Rectangle z₀ z₃ \ { p } := ?_
+Please focus on the current goal, for instance using `·` (typed as "\.").
+
+Note: This linter can be disabled with `set_option linter.style.multiGoal false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:684:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:694:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:739:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:751:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:752:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:753:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:754:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:806:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:807:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:817:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:827:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:863:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:871:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:876:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:923:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:929:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:971:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:972:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:1002:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:1017:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:1029:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:1036:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:1045:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean:1051:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8269/8286] Replayed PhysProof.Physics.Quantum.IdentityChannelCapacity
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:37:0: `trace_product_nonneg` does not use the following hypothesis in its type:
+  • [DecidableEq ι] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:50:0: `trace_product_mono` does not use the following hypothesis in its type:
+  • [DecidableEq ι] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:51:13: missing space in the source
+
+This part of the code
+  '(B-A).PosSemidef)'
+should be written as
+  '(B - A).PosSemidef)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:82:0: `state_measurement_prob_le_trace` does not use the following hypothesis in its type:
+  • [DecidableEq ι] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:122:28: missing space in the source
+
+This part of the code
+  '1/2) :'
+should be written as
+  '1 / 2)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:132:28: missing space in the source
+
+This part of the code
+  '1/2) :'
+should be written as
+  '1 / 2)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:144:39: missing space in the source
+
+This part of the code
+  '(2^n)) :'
+should be written as
+  '(2 ^ n))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:147:49: missing space in the source
+
+This part of the code
+  '(2^n)) :'
+should be written as
+  '(2 ^ n))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+info: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:215:0: PhysProof.Quantum.IdentityChannel.code_success_dim_bound {n : ℕ} (C : Code n) :
+  ∑ a, (C.decoding a * C.encoding a).trace.re ≤ 2 ^ n
+info: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:216:0: PhysProof.Quantum.IdentityChannel.code_rate_bound {n : ℕ} (hn : 0 < n) (C : Code n) (he : averageError C ≤ 1 / 2) :
+  Real.log ↑C.messages / Real.log 2 / ↑n ≤ 1 + 1 / ↑n
+⚠ [8270/8286] Replayed PhysProof.Foundations.Units
+warning: PhysProof/Foundations/Units.lean:183:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:184:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:186:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:201:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:204:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:205:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:206:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:207:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:208:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:211:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:212:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:213:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:214:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:218:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:219:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:221:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Foundations/Units.lean:519:0: Quantity.ofReal Dimension.energy 1 : Quantity Dimension.energy
+info: PhysProof/Foundations/Units.lean:520:0: @Quantity.mul : {d e : Dimension} → Quantity d → Quantity e → Quantity (d + e)
+info: PhysProof/Foundations/Units.lean:521:0: @Quantity.cast : {d e : Dimension} → d = e → Quantity d → Quantity e
+warning: PhysProof/Foundations/Units.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:59:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:61:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:62:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:84:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:90:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:94:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:95:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+ℹ [8271/8286] Replayed PhysProof.Validation.Measurement
+info: PhysProof/Validation/Measurement.lean:311:0: PhysProof.Measurement : Type
+info: PhysProof/Validation/Measurement.lean:312:0: PhysProof.Measurement.interval (m : Measurement) : Set ℝ
+info: PhysProof/Validation/Measurement.lean:313:0: PhysProof.Measurement.interval_nonempty (m : Measurement) : ↑m.value - ↑m.uncertainty ≤ ↑m.value + ↑m.uncertainty
+info: PhysProof/Validation/Measurement.lean:314:0: PhysProof.Measurement.value_mem_interval (m : Measurement) : ↑m.value ∈ m.interval
+info: PhysProof/Validation/Measurement.lean:315:0: PhysProof.Measurement.addValues (m1 m2 : Measurement) : Measurement
+info: PhysProof/Validation/Measurement.lean:316:0: PhysProof.Measurement.addValues_interval_contains (m1 m2 : Measurement) (x y : ℝ) (hx : x ∈ m1.interval)
+  (hy : y ∈ m2.interval) : x + y ∈ (m1.addValues m2).interval
+info: PhysProof/Validation/Measurement.lean:317:0: PhysProof.Measurement.scaleValue (q : ℚ) (m : Measurement) : Measurement
+info: PhysProof/Validation/Measurement.lean:318:0: PhysProof.Measurement.scaleValue_interval_contains (q : ℚ) (m : Measurement) (x : ℝ) (hx : x ∈ m.interval) :
+  ↑q * x ∈ (Measurement.scaleValue q m).interval
+info: PhysProof/Validation/Measurement.lean:319:0: PhysProof.Measurement.subValues (m1 m2 : Measurement) : Measurement
+info: PhysProof/Validation/Measurement.lean:320:0: PhysProof.Measurement.subValues_interval_contains (m1 m2 : Measurement) (x y : ℝ) (hx : x ∈ m1.interval)
+  (hy : y ∈ m2.interval) : x - y ∈ (m1.subValues m2).interval
+ℹ [8272/8286] Replayed PhysProof.Validation.Consistency
+info: PhysProof/Validation/Consistency.lean:207:0: PhysProof.Measurement.consistentWith (m : Measurement) (bound : Set ℝ) : Prop
+info: PhysProof/Validation/Consistency.lean:208:0: PhysProof.Measurement.consistentWith_Icc_iff (m : Measurement) (lo hi : ℝ) :
+  m.consistentWith (Set.Icc lo hi) ↔ lo ≤ ↑m.value - ↑m.uncertainty ∧ ↑m.value + ↑m.uncertainty ≤ hi
+info: PhysProof/Validation/Consistency.lean:209:0: PhysProof.Measurement.consistentWith_Icc (m : Measurement) (lo hi : ℝ) (hlo : lo ≤ ↑m.value - ↑m.uncertainty)
+  (hhi : ↑m.value + ↑m.uncertainty ≤ hi) : m.consistentWith (Set.Icc lo hi)
+info: PhysProof/Validation/Consistency.lean:210:0: PhysProof.Measurement.consistentWith_mono {m : Measurement} {B1 B2 : Set ℝ} (h : m.consistentWith B1) (hsub : B1 ⊆ B2) :
+  m.consistentWith B2
+info: PhysProof/Validation/Consistency.lean:211:0: PhysProof.Measurement.disjointFrom (m₁ m₂ : Measurement) : Prop
+info: PhysProof/Validation/Consistency.lean:212:0: PhysProof.Measurement.disjointFrom_of_upper_lt_lower (m₁ m₂ : Measurement)
+  (h : ↑m₁.value + ↑m₁.uncertainty < ↑m₂.value - ↑m₂.uncertainty) : m₁.disjointFrom m₂
+info: PhysProof/Validation/Consistency.lean:213:0: PhysProof.Measurement.disjointFrom_of_upper_lt_lower' (m₁ m₂ : Measurement)
+  (h : ↑m₂.value + ↑m₂.uncertainty < ↑m₁.value - ↑m₁.uncertainty) : m₁.disjointFrom m₂
+info: PhysProof/Validation/Consistency.lean:214:0: PhysProof.Measurement.no_common_value_of_disjoint (m₁ m₂ : Measurement) (hd : m₁.disjointFrom m₂) :
+  ¬∃ x ∈ m₁.interval, x ∈ m₂.interval
+ℹ [8273/8286] Replayed PhysProof.Validation.TestablePrediction
+info: PhysProof/Validation/TestablePrediction.lean:173:0: TestablePrediction : Type u_1 → Type
+info: PhysProof/Validation/TestablePrediction.lean:174:0: @TestablePrediction.isConsistent : {alpha : Type u_1} → [inst : TestablePrediction alpha] → Prop
+info: PhysProof/Validation/TestablePrediction.lean:175:0: @TestablePrediction.falsify : ∀ {alpha : Type u_1} [inst : TestablePrediction alpha] {T : Prop},
+  (T → TestablePrediction.isConsistent) → ¬TestablePrediction.isConsistent → ¬T
+⚠ [8274/8286] Replayed PhysProof.Validation.InformationTheoryBenchmarksTest
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:428:0: PhysProof.shannon_hartley_v92 : Measurement
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:429:0: PhysProof.holevo_qubit_bound : Measurement
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:430:0: PhysProof.micius_qkd_rate_ratio : Measurement
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:431:0: PhysProof.shannon_hartley_v92_value : ↑shannon_hartley_v92.value = 106 / 100
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:432:0: PhysProof.holevo_qubit_bound_value : ↑holevo_qubit_bound.value = 1
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:433:0: PhysProof.micius_qkd_rate_ratio_value : ↑micius_qkd_rate_ratio.value = 12 / 100
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:434:0: PhysProof.information_benchmarks_positive :
+  0 < ↑shannon_hartley_v92.value ∧ 0 < ↑holevo_qubit_bound.value ∧ 0 < ↑micius_qkd_rate_ratio.value
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:435:0: PhysProof.ShannonHartleyV92Test : Type
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:436:0: PhysProof.HolevoQubitTest : Type
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:437:0: PhysProof.MiciusQKDTest : Type
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:438:0: PhysProof.shannonHartleyV92Test_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:439:0: PhysProof.holevoQubitTest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:440:0: PhysProof.miciusQKDTest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:441:0: PhysProof.holevo_sub_capacity_falsified : ¬holevo_qubit_bound.consistentWith (Set.Icc 0 (1 / 2))
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:442:0: PhysProof.holevo_superluminal_claim : Measurement
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:443:0: PhysProof.holevo_superluminal_rate_falsified :
+  ¬holevo_superluminal_claim.consistentWith (TestablePrediction.theoreticalBound HolevoQubitTest)
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:460:0: PhysProof.info_theory_benchmarks_long_chain_bundle :
+  TestablePrediction.isConsistent ∧
+    TestablePrediction.isConsistent ∧
+      TestablePrediction.isConsistent ∧ ¬holevo_qubit_bound.consistentWith (Set.Icc 0 (1 / 2))
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:488:0: holevo_qubit_ceiling_eq_log2_dim : Real.logb 2 2 = 1
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:489:0: holevo_qubit_value_eq_log2_dim : ↑holevo_qubit_bound.value = Real.logb 2 2
+warning: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:506:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:509:0: PhysProof.holevo_band_upper_edge_matches_rule : 102 / 100 = Real.logb 2 2 + ↑holevo_qubit_bound.uncertainty
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:510:0: PhysProof.holevo_bound_eq_ceiling_plus_sigma :
+  TestablePrediction.theoreticalBound HolevoQubitTest = Set.Icc 0 (Real.logb 2 2 + ↑holevo_qubit_bound.uncertainty)
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:582:0: PhysProof.shannon_hartley_log_bracket : 16 < Real.logb 2 100001 ∧ Real.logb 2 100001 < 17
+info: PhysProof/Validation/InformationTheoryBenchmarksTest.lean:583:0: PhysProof.shannon_ratio_matches_derived : 53000 / (3000 * Real.logb 2 100001) ∈ shannon_hartley_v92.interval
+ℹ [8275/8286] Built PhysProof.Validation.QuantumInfo.IdentityCapacityBenchmark (2.6s)
+info: PhysProof/Validation/QuantumInfo/IdentityCapacityBenchmark.lean:25:0: PhysProof.holevo_benchmark_eq_identity_capacity : ↑holevo_qubit_bound.value = Quantum.IdentityChannel.capacity
+info: PhysProof/Validation/QuantumInfo/IdentityCapacityBenchmark.lean:26:0: PhysProof.achievable_rate_le_holevo_benchmark {R : ℝ} (hR : Quantum.IdentityChannel.Achievable R) :
+  R ≤ ↑holevo_qubit_bound.value
+⚠ [8276/8286] Built PhysProof.Analysis.ComplexAnalysis.Hadamard.Products (4.0s)
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean:33:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                              ↓
+  ⏎open scoped BigOperators in⏎⏎lemma neg_log_one_sub_eq_tsum {z : ℂ} (hz : ‖z‖ < 1) :⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+⚠ [8277/8286] Replayed PhysProof.Analysis.ComplexAnalysis.Hadamard.CartanBounds
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean:32:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean:41:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean:141:46: The following tactic starts with 2 goals and ends with 1 goal, 1 of which is not operated on.
+  norm_num
+Please focus on the current goal, for instance using `·` (typed as "\.").
+
+Note: This linter can be disabled with `set_option linter.style.multiGoal false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean:724:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8278/8286] Built PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorBasics (3.0s)
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:100:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:138:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean:543:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                     ↓
+  ⏎    have : Fintype S := hS.fintype⏎⏎    let e : S ≃ Fin n :=⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+⚠ [8279/8286] Built PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorProducts (4.9s)
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean:535:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8280/8286] Replayed PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorLimits
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorLimits.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8283/8286] Built PhysProof.Analysis.ComplexAnalysis.Hadamard.ProductBounds (9.9s)
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean:510:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                                                          ↓
+  ⏎          have hmul := mul_le_mul_of_nonneg_left hsum_small_rpow_le hm0⏎⏎          simpa [htsum_bmτ, mul_assoc, mul_left_comm, mul_comm] using hmul⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+⚠ [8284/8286] Replayed PhysProof.Analysis.ComplexAnalysis.Hadamard.Exponential
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Exponential.lean:19:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/ComplexAnalysis/Hadamard/Exponential.lean:384:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+ℹ [8286/8286] Replayed PhysProof.Analysis.ComplexAnalysis.PortChecks
+info: PhysProof/Analysis/ComplexAnalysis/PortChecks.lean:36:0: PhysProof.ComplexAnalysis.HadamardSupport.Complex.Hadamard.hadamard_factorization_of_growth {f : ℂ → ℂ} {ρ : ℝ}
+  (hρ : 0 ≤ ρ) (hentire : Differentiable ℂ f) (hnot : ∃ z, f z ≠ 0)
+  (hgrowth : ∃ C > 0, ∀ (z : ℂ), Real.log (1 + ‖f z‖) ≤ C * (1 + ‖z‖) ^ ρ) :
+  ∃ P,
+    P.degree ≤ ↑⌊ρ⌋₊ ∧
+      ∀ (z : ℂ),
+        f z = Complex.exp (Polynomial.eval z P) * z ^ analyticOrderNatAt f 0 * divisorCanonicalProduct ⌊ρ⌋₊ f Set.univ z
+info: PhysProof/Analysis/ComplexAnalysis/PortChecks.lean:37:0: PhysProof.ComplexAnalysis.RectangleResidues.RectangleIntegral'_eq_sumResiduesIn {f : ℂ → ℂ} {z w : ℂ}
+  (zRe_le_wRe : z.re ≤ w.re) (zIm_le_wIm : z.im ≤ w.im) (f_mero : MeromorphicOn f (z.Rectangle w))
+  (f_no_poles_boundary : Disjoint (RectangleResidues.RectangleBorder z w) {z | meromorphicOrderAt f z < 0})
+  (f_poles_finite : (z.Rectangle w ∩ {z | meromorphicOrderAt f z < 0}).Finite)
+  (f_simple_poles : RectangleResidues.HasSimplePolesOn f (z.Rectangle w)) :
+  RectangleResidues.RectangleIntegral' f z w =
+    RectangleResidues.sumResiduesIn f (z.Rectangle w ∩ {z | meromorphicOrderAt f z < 0})
+Build completed successfully (8286 jobs).

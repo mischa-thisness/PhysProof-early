@@ -9,7 +9,8 @@ The recorded Grover iteration count is two. At precisely that number of
 oracle/diffusion steps the explicit eight-amplitude model gives 121/128.
 This is a theoretical success probability, not an experimental measurement.
 The singlet bridge identifies the Bell file's correlation with a unit-state
-Born expectation. Operational channel capacity is a separate task.
+Born expectation. `IdentityCapacityBenchmark.lean` separately connects the
+one-bit benchmark with a proved operational identity-channel capacity.
 -/
 namespace PhysProof
 

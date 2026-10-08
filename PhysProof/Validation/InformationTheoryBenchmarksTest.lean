@@ -472,11 +472,13 @@ literal: the prose (lines 43/228) states `χ ≤ log₂ d = log₂ 2 = 1`, but n
 computed it. Here that ceiling is *derived*: the saturating qubit value `1` is shown to
 equal `log₂` of the qubit Hilbert-space dimension `d = 2`, `Real.logb 2 2 = 1`.
 
-The *bound* this ceiling represents — accessible information `χ ≤ S(ρ) ≤ log d` for a
-`d`-dimensional system — is the genuine, sorry-free in-house theorem
-`QuantumDarwinism.vonNeumannEntropy_le_log_finrank` (Jensen's inequality on the
-eigenvalue distribution). This lemma wires the validation literal to the *dimensional*
-Holevo ceiling, a witness-depth upgrade from asserted to computed. -/
+The in-house theorem `QuantumDarwinism.vonNeumannEntropy_le_log_finrank` proves
+the entropy bound `S(ρ) ≤ log d` by Jensen's inequality on the eigenvalue distribution.
+It does not by itself prove an accessible-information or operational coding theorem.
+This lemma only identifies the numeric dimensional ceiling. The s920 companion
+`QuantumInfo/IdentityCapacityBenchmark.lean` now supplies a separate operational
+result: arbitrary mixed-state block encodings and collective POVM decoding have
+unassisted noiseless-qubit capacity exactly one bit per qubit. -/
 
 /-- `log₂ 2 = 1`: the Holevo ceiling at the qubit dimension. -/
 theorem holevo_qubit_ceiling_eq_log2_dim : Real.logb 2 2 = 1 :=
@@ -485,8 +487,9 @@ theorem holevo_qubit_ceiling_eq_log2_dim : Real.logb 2 2 = 1 :=
 /-- **The asserted Holevo qubit value equals the dimensional ceiling `log₂ d`.** The
     saturating measured value `1` of `holevo_qubit_bound` is exactly `log₂` of the qubit
     Hilbert-space dimension `2` — the Holevo ceiling `χ ≤ log₂ d`, now a computed quantity
-    rather than a hand-entered `1`. The underlying inequality `χ ≤ S(ρ) ≤ log d` is the
-    in-house `QuantumDarwinism.vonNeumannEntropy_le_log_finrank`. -/
+    rather than a hand-entered `1`. The entropy inequality `S(ρ) ≤ log d` is the in-house
+    `QuantumDarwinism.vonNeumannEntropy_le_log_finrank`; the operational result is
+    separately proved in `QuantumInfo/IdentityCapacityBenchmark.lean`. -/
 theorem holevo_qubit_value_eq_log2_dim :
     (holevo_qubit_bound.value : ℝ) = Real.logb 2 2 := by
   rw [holevo_qubit_ceiling_eq_log2_dim, holevo_qubit_bound_value]

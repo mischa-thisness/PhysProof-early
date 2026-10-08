@@ -1,0 +1,69 @@
+⚠ [8265/8265] Built PhysProof.Physics.Quantum.IdentityChannelCapacity (18s)
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:37:0: `trace_product_nonneg` does not use the following hypothesis in its type:
+  • [DecidableEq ι] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:50:0: `trace_product_mono` does not use the following hypothesis in its type:
+  • [DecidableEq ι] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:51:13: missing space in the source
+
+This part of the code
+  '(B-A).PosSemidef)'
+should be written as
+  '(B - A).PosSemidef)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:82:0: `state_measurement_prob_le_trace` does not use the following hypothesis in its type:
+  • [DecidableEq ι] (#3)
+
+Consider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).
+
+Note: This linter can be disabled with `set_option linter.unusedDecidableInType false`
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:122:28: missing space in the source
+
+This part of the code
+  '1/2) :'
+should be written as
+  '1 / 2)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:132:28: missing space in the source
+
+This part of the code
+  '1/2) :'
+should be written as
+  '1 / 2)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:144:39: missing space in the source
+
+This part of the code
+  '(2^n)) :'
+should be written as
+  '(2 ^ n))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:147:49: missing space in the source
+
+This part of the code
+  '(2^n)) :'
+should be written as
+  '(2 ^ n))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+info: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:215:0: PhysProof.Quantum.IdentityChannel.code_success_dim_bound {n : ℕ} (C : Code n) :
+  ∑ a, (C.decoding a * C.encoding a).trace.re ≤ 2 ^ n
+info: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean:216:0: PhysProof.Quantum.IdentityChannel.code_rate_bound {n : ℕ} (hn : 0 < n) (C : Code n) (he : averageError C ≤ 1 / 2) :
+  Real.log ↑C.messages / Real.log 2 / ↑n ≤ 1 + 1 / ↑n
+Build completed successfully (8265 jobs).
