@@ -1,0 +1,19 @@
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.PairSplitMachine
+Worktree: /home/mischa/.codex/worktrees/openai-math-integration/PhysProof
+Full log SHA256: bddcd785a2fc21659007b9f6d527c654d03d152be15311d8bf9cd0e4e7f3ec3a
+
+  (atFirst : program firstLabel = MachineTransfer.loopAt source scratch id fallback firstLabel (some secondLabel))
+  (atSecond : program secondLabel = MachineCopy.forkLoop scratch source destination fallback secondLabel exit)
+  (base : K → List β) (scratchEmpty : base scratch = []) (ambient : σ) (register : Option β) :
+  StateTransition.EvalsToInTime (TM2.step program) { l := some firstLabel, var := (ambient, register), stk := base }
+    (some
+      { l := exit, var := (ambient, none), stk := Function.update base destination (base source ++ base destination) })
+    (2 * ((base source).length + 1))
+⚠ [8270/8270] Built PhysProof.Foundations.Complexity.CookLevin.PairSplitMachine (71s)
+warning: PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.lean:156:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.lean:173:0: PhysProof.CookLevin.Machines.PairSplitMachine.splitTrace (word certificate : List Bool) :
+  Trace (TM2.step program) (3 * word.length + 4) (initList machine (pairBits (word, certificate)))
+    (cfg none certificate [] word [])
+Build completed successfully (8270 jobs).

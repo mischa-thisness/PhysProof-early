@@ -21,3 +21,34 @@ mode, screen reader, print layout, or any mathematical claim. Screenshots are
 point-in-time observations; live metrics can finish loading after first paint.
 The first grouping draft crowded tablets; the final layout uses a bounded
 disclosure below 1024px. Publication has a separate deploy receipt.
+
+## Published interface
+
+Code commit: `d90a9bac6`. Both Git remotes received it. The public Worker
+passed HTML and JavaScript validation and 16 production smoke checks.
+`published-layout.json` records four additional public Papers cases (both
+themes, phone and desktop), with no failures. `published-interactions.json`
+checks the annotated 1035px viewport and 390px phone, including Search focus,
+collection deep links/reload and metric disclosure. All fourteen added story
+and tool destinations returned their expected pages (`published-destinations.json`).
+The `published-papers-*` images were captured after the full metric data loaded.
+
+These are interface/publication receipts. The full deploy command additionally
+refreshes and compares the moving research tree; its final outcome is recorded
+separately rather than inferred from the UI checks.
+
+## Full deployment outcome
+
+`make deploy` published the Worker and data successfully, then exited 2 because
+the final research-data freshness gate did not pass. The earlier fidelity
+comparison passed with zero failures: live values matched the values shipped.
+The full comparison reported 1 STALE (the published census was not current),
+5 INCONCLUSIVE comparisons affected by concurrent tree changes, and 1
+instrument failure because `heartbeats.json` changed during the check. The
+interface build, JavaScript checks, public interactions, 16 production smoke
+checks and 11 API-route checks passed. See `deploy.txt` for the exact output.
+
+Other chats changed Lean files, committed new proof work and updated narrative
+stores during publication. This receipt does not certify research-data
+freshness, nor treat the final deployment gate as successful. Repeating a full
+publication against that moving tree is outside this interface followup.

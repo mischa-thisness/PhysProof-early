@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "atlas-rendering",
+  "message": "Atlas redraws were invalidating stationary pick geometry. Camera callbacks could also schedule a second frame while one was running. The update caches pick geometry separately, gives animation one scheduler, and makes ambient motion optional.",
+  "timestamp": "2026-10-08T03:32:47.858103+00:00",
+  "git_hash": "e328d0f14",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A map should not be reprinted every time a reader moves a finger across it; redraw only the parts that changed.",
+  "analogy_conf": 90,
+  "event_id": "c59c7212-30b2-41d0-87e5-c9a3f1419c2f",
+  "session_id": "923",
+  "investigation_id": "atlas-workspace",
+  "agent": "Codex",
+  "attribution": "explicit"
+}

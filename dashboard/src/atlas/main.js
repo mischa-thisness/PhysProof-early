@@ -46,6 +46,7 @@ import { createTour } from './ui/tour.js';
 import { createTimeline } from './ui/timeline.js';
 import { createInspect } from './ui/inspect.js';
 import { createSearch } from './ui/search.js';
+import { createExplorer } from './ui/explorer.js';
 import { renderFallback } from './fallback.js';
 import { STATUS, STATUS_NAMES, KIND_NAMES, NONE_U8, NONE_U16, EMP_ROLE, EMP_ROLE_NAMES, EMP_KLASS_NAMES, EMPQ } from './data/format.js';
 const EMP_ROLE_MEASUREMENT = EMP_ROLE.measurement;
@@ -78,6 +79,8 @@ function boot() {
     app: $('atlas-app'), margin: $('atlas-margin'), notes: $('atlas-notes'), revisions: $('atlas-revisions'),
     book: $('atlas-book'), btnBook: $('atlas-btn-book'), tour: $('atlas-tour'),
     titleBlock: $('atlas-title-block'), plates: $('atlas-plates'), mgRight: $('atlas-mg-right'),
+    explorer: $('atlas-explorer'), btnExplore: $('atlas-btn-explore'), context: $('atlas-context'),
+    btnDrawing: $('atlas-btn-drawing'), btnMotion: $('atlas-btn-motion'), settings: $('atlas-settings'),
   };
   let resolveReady; const ready = new Promise((r) => { resolveReady = r; });
   const debug = { gl: 'none', sample: () => ({ lit: 0 }), labels: () => 0, inspect: () => '', stats: () => ({}), errors: [] };
@@ -92,6 +95,8 @@ function boot() {
   if (!initial.nogl) ctx = createContext(els.gl);
   if (ctx) debug.gl = 'webgl2';
   const fail = (reason, atlas, detail) => {
+    for (const id of ['atlas-context', 'atlas-map-key', 'atlas-map-tools', 'atlas-explorer']) $(id).hidden = true;
+    for (const el of [els.btnExplore, els.btnDrawing, els.btnMotion]) el.disabled = true;
     if (els.labels) els.labels.hidden = true;
     for (const k of ['guide', 'legend', 'timeline', 'keys', 'inspect', 'tooltip', 'margin', 'book', 'tour']) if (els[k]) els[k].hidden = true;
     const fabs = $('atlas-fabs'); if (fabs) fabs.hidden = true;
@@ -144,13 +149,20 @@ function boot() {
         else if (side === 'b') box.b = Math.max(box.b, sr.bottom - r2.top + 10);
       };
       if (window.innerWidth > 599) {
-        claim(els.notes, 'l');
-        claim(els.mgRight, 'r');
-        claim(els.plates, 'b');
-      }
-      // never eat more than a third of the stage from any one side
-      box.l = Math.min(box.l, sr.width / 3); box.r = Math.min(box.r, sr.width / 3);
-      box.b = Math.min(box.b, sr.height / 3);
+        if (els.app.classList.contains('drawing-details')) {
+          claim(els.notes, 'l'); claim(els.mgRight, 'r'); claim(els.plates, 'b');
+        } else {
+          claim(els.explorer, 'l'); claim(els.inspect, 'r'); claim(els.legend, 'r');
+          box.t = 86; box.b = 64;
+        }
+      } else { box.t = 78; box.b = 64; claim(els.inspect, 'b'); }
+      if (window.innerHeight <= 500) { box.t = 42; box.b = 60; }
+      // Reserve the actual cards, including the phone's bottom inspector.
+      // Leave a usable camera area when panels occupy most of a small screen.
+      box.l = Math.min(box.l, Math.max(0, sr.width - 160));
+      box.r = Math.min(box.r, Math.max(0, sr.width - box.l - 160));
+      box.t = Math.min(box.t, sr.height / 3);
+      box.b = Math.min(box.b, Math.max(0, sr.height - box.t - 96));
       labels.setSafeArea(box);
       safeBox = box;
       // The guide panel used to sit at a fixed left:12 and lived UNDER the
@@ -162,15 +174,17 @@ function boot() {
     // Fit the WORLD into the safe rectangle (the stage minus the margin cards),
     // not into the raw canvas — otherwise the sun centres under the title block
     // and the legend covers its right limb.
-    function fitWorldSafe() {
-      const w = world.maxX - world.minX, h = world.maxY - world.minY;
+    function safeTarget(bounds, pad = 1.1, maxScale = 40) {
+      const w = Math.max(40, bounds.maxX - bounds.minX) * pad, h = Math.max(40, bounds.maxY - bounds.minY) * pad;
       const availW = Math.max(64, ctx.cssW - safeBox.l - safeBox.r);
       const availH = Math.max(64, ctx.cssH - safeBox.t - safeBox.b);
-      const s2 = Math.min(availW / w, availH / h) * 0.94;
+      const s2 = Math.max(0.05, Math.min(maxScale, availW / w, availH / h));
       const sx = safeBox.l + availW / 2, sy = safeBox.t + availH / 2;
-      camera.setView((world.minX + world.maxX) / 2 + (ctx.cssW / 2 - sx) / s2,
-                     (world.minY + world.maxY) / 2 + (ctx.cssH / 2 - sy) / s2, s2);
+      return { cx: (bounds.minX + bounds.maxX) / 2 + (ctx.cssW / 2 - sx) / s2,
+        cy: (bounds.minY + bounds.maxY) / 2 + (ctx.cssH / 2 - sy) / s2, scale: s2 };
     }
+    function fitWorldSafe() { const v = safeTarget(worldBounds()); camera.setView(v.cx, v.cy, v.scale); }
+    function worldBounds() { const R = atlas.world.R_MAX; return layoutT > 0.5 ? { minX: -R, maxX: R, minY: -R * 1.15, maxY: R * 0.12 } : world; }
     renderer.setCamera(camera);
     const world = { minX: -atlas.world.R_MAX, minY: -atlas.world.R_MAX, maxX: atlas.world.R_MAX, maxY: atlas.world.R_MAX };
     const labels = createLabels(els.labels, atlas, { palette, names: store.get().names, pos: null, rings: [], stage: stageName });
@@ -183,6 +197,7 @@ function boot() {
     }
     // positions for the label overlay come straight from the renderer's CPU arrays
     labels.setPositions(rendererPositions(renderer));
+    if (document.fonts) document.fonts.ready.then(() => { labels.clearMetrics(); labelsDirty = true; renderer.overlayChanged(); });
     labels.setRings(ringsOf(renderer));
     // the drawing's frame: geometry lives in gl/frame.js, its figures in
     // labels.js — handed over once so the two can never disagree
@@ -228,7 +243,7 @@ function boot() {
         // guard those two are a feedback loop that walks the camera into a
         // cell and zooms it in (measured: the atlas booted at band 2).
         // zoneEcho remembers what we just published so we never chase it.
-        onZone: (z) => { if (z && store.get().zone !== z) { zoneEcho = z; store.set({ zone: z }, { push: false }); } },
+        onZone: (z) => { if (z && store.get().zone !== z) { zoneEcho = z; store.set({ zone: z, v: camera.toV() }, { push: false }); } },
       },
     });
     const callouts = createCallouts(els.plates, atlas, { names: store.get().names, app: { focusNode: (i) => focusNode(i) } });
@@ -260,7 +275,7 @@ function boot() {
     function showRoute(k, o) {
       if (k === null || k === undefined || k < 0) {
         activeRoute = null; routeObj = null; labels.setRoute(null); book.setActiveRoute(-1);
-        labelsDirty = true; renderer.requestFrame(); return;
+        labelsDirty = true; renderer.overlayChanged(); return;
       }
       const pw = (atlas.manifest.pathways || [])[k];
       if (!pw) return;
@@ -286,10 +301,10 @@ function boot() {
           if (pxy[0] < minX) minX = pxy[0]; if (pxy[0] > maxX) maxX = pxy[0];
           if (pxy[1] < minY) minY = pxy[1]; if (pxy[1] > maxY) maxY = pxy[1];
         }
-        camera.flyTo({ cx: (minX + maxX) / 2, cy: (minY + maxY) / 2, scale: Math.min(camera.width / Math.max(60, (maxX - minX) * 1.3), camera.height / Math.max(60, (maxY - minY) * 1.3)) }, 700);
+        camera.flyTo(safeTarget({ minX, minY, maxX, maxY }, 1.3), 700);
         say('Route: ' + (pw.label || 'pathway') + ', drawn on the atlas.');
       }
-      labelsDirty = true; renderer.requestFrame();
+      labelsDirty = true; renderer.overlayChanged();
     }
     function toggleBook(force) {
       if (!els.book) return;
@@ -298,10 +313,11 @@ function boot() {
       if (show) book.open(); else book.close();
       if (els.app) els.app.classList.toggle('has-book', show);
       if (els.btnBook) els.btnBook.setAttribute('aria-pressed', show ? 'true' : 'false');
+      if (show) toggleExplorer(false);
       store.set({ book: show });
       if (!show) { showRoute(null); if (!sel.kind) setMask(null); }
       if (show && isCompactViewport()) for (const k2 of Object.keys(panels)) { if (k2 === 'keys') continue; panels[k2].hidden = true; if (panelBtn[k2]) panelBtn[k2].setAttribute('aria-pressed', 'false'); }
-      updateSafeArea(); labelsDirty = true; renderer.requestFrame();
+      updateSafeArea(); labelsDirty = true; renderer.overlayChanged();
       if (show && sel.kind) book.reveal(sel.kind, sel.idx);
       say(show ? 'The book is open. Scroll it and the camera follows; select on the map and the book turns to the page.' : 'Book closed.');
     }
@@ -337,20 +353,19 @@ function boot() {
     } });
     // the legend belongs in the right margin column, above the title block —
     // a drawing's key lives on the sheet, not behind a button
-    if (els.mgRight && els.legend && els.titleBlock) els.mgRight.insertBefore(els.legend, els.titleBlock);
-    els.legend.hidden = !(window.innerWidth >= 1024);
+    els.legend.hidden = true;
     els.btnLegend.setAttribute('aria-pressed', els.legend.hidden ? 'false' : 'true');
     const timeline = createTimeline(els.timeline, { min: sessionMin, max: sessionMax, value: store.get().t, motionOK, onChange: (v) => { renderer.setSession(v >= sessionMax ? 65535 : v); store.set({ t: v >= sessionMax ? null : v }); labelsDirty = true; } , onClose: () => togglePanel('time', false) });
     const inspect = createInspect(els.inspect, atlas, { palette, names: store.get().names, app: {
       close: () => clearSelection(), focusRoot: () => { clearSelection(); fit(); }, focusRegion: (r) => focusRegion(r), focusModule: (m) => focusModule(m), focusNode: (i) => focusNode(i),
       hoverNode: (i) => setHover(i), pulse: (i) => pulse(i), flood: (i) => flood(i), lightModule: (m) => lightModule(m), lightRegion: (r) => lightRegion(r),
     } });
-    const search = createSearch(els.search, els.searchResults, atlas, { onPick: (h) => { if (h.kind === 'm') focusModule(h.idx); else focusNode(h.idx); } });
+    const search = createSearch(els.search, els.searchResults, atlas, { onPick: (h) => { if (h.kind === 'r') focusRegion(h.idx); else if (h.kind === 'm') focusModule(h.idx); else focusNode(h.idx); } });
     createInteract({ canvas: els.gl, camera, renderer, motionOK, app: {
       hover: (idx, x, y, sticky) => { setHover(idx, x, y, sticky); },
-      select: (idx) => { if (idx >= 0) focusNode(idx, { fly: false }); else clearSelection(); },
+      select: (idx, opt) => { if (idx >= 0) focusNode(idx, { ...opt, fly: false }); else clearSelection(); },
       hasSelection: () => sel.kind === 'd' && sel.idx >= 0,
-      escape: () => { if (tour.isActive()) tour.exit(); else if (!els.keys.hidden) togglePanel('keys', false); else if (isolate.mode) legend.clear(); else clearSelection(); },
+      escape: () => { if (els.settings.open) els.settings.open = false; else if (tour.isActive()) tour.exit(); else if (!els.keys.hidden) togglePanel('keys', false); else if (isolate.mode) legend.clear(); else clearSelection(); },
       fit, focusSearch: () => search.focus(), bandSnap, cycleLabel, enter: () => { if (hover >= 0) focusNode(hover); },
       jump: (dir) => jump(dir), stepSession: (dir, n) => { togglePanel('time', true); timeline.step(dir, n); },
       toggleKeys: () => togglePanel('keys'), toggleLayout, toggleTime: () => togglePanel('time'), toggleGuide: () => togglePanel('guide'), toggleNames, pulse: () => { if (sel.kind === 'd') pulse(sel.idx); },
@@ -378,9 +393,11 @@ function boot() {
       p.hidden = !show;
       if (panelBtn[name] && name !== 'keys') panelBtn[name].setAttribute('aria-pressed', show ? 'true' : 'false');
       if (name === 'guide') { if (show) guide.show(); else guide.hide(); }
-      updateSafeArea(); labelsDirty = true;
+      updateSafeArea(); labelsDirty = true; renderer.overlayChanged();
+      els.settings.open = false;
       // one sheet at a time where there is no room for two
       if (show && isCompactViewport()) for (const k of Object.keys(panels)) if (k !== name && k !== 'keys') { panels[k].hidden = true; if (panelBtn[k]) panelBtn[k].setAttribute('aria-pressed', 'false'); }
+      if (show && isCompactViewport()) { els.explorer.hidden = true; els.app.classList.remove('has-explorer'); els.btnExplore.setAttribute('aria-pressed', 'false'); }
     }
     els.btnGuide.addEventListener('click', () => togglePanel('guide'));
     els.btnLegend.addEventListener('click', () => togglePanel('legend'));
@@ -393,14 +410,73 @@ function boot() {
     // conventions permanently, so the card auto-opens only on a first visit
     // (it still teaches the analogy once); afterwards it lives behind its
     // button. Compact viewports keep it closed as before.
-    let guideSeen = false; try { guideSeen = localStorage.getItem('atlasGuideSeen') === '1'; } catch (e) {}
-    if (isCompactViewport() || guideSeen) togglePanel('guide', false);
-    else try { localStorage.setItem('atlasGuideSeen', '1'); } catch (e) {}
+    togglePanel('guide', false);
     if (store.get().t !== null) togglePanel('time', true);
     els.btnLayout.addEventListener('click', toggleLayout);
     els.btnNames.addEventListener('click', toggleNames);
     els.btnNames.setAttribute('aria-pressed', store.get().names === 'lean' ? 'true' : 'false');
     els.btnLayout.setAttribute('aria-pressed', layoutT > 0.5 ? 'true' : 'false');
+    const lensNames = { purity: 'Honesty', kind: 'Kind', region: 'Region', age: 'Age', frontier: 'Frontier', empirical: 'Evidence' };
+    const lensHints = { purity: 'Colour shows proof dependencies and assumptions', kind: 'Shapes and colours identify declaration kinds', region: 'Colour groups related physics and mathematics', age: 'Colour shows the estimated session of file origin', frontier: 'Highlights statements whose prerequisites are kernel pure', empirical: 'Colour shows recorded experimental evidence' };
+    const explorer = createExplorer(els.explorer, atlas, {
+      close: () => toggleExplorer(false), overview: () => { clearSelection(); fit(); },
+      region: (r) => { if (window.innerWidth <= 1100) toggleExplorer(false); focusRegion(r); },
+      tour: (i) => { toggleExplorer(false); tour.start(i); },
+    });
+    function toggleExplorer(force) {
+      const show = force === undefined ? els.explorer.hidden : !!force;
+      els.explorer.hidden = !show; els.app.classList.toggle('has-explorer', show);
+      els.btnExplore.setAttribute('aria-pressed', String(show));
+      if (show && els.app.classList.contains('drawing-details')) toggleDrawing(false);
+      if (show && !els.book.hidden) toggleBook(false);
+      updateSafeArea(); labelsDirty = true; renderer.overlayChanged();
+      if (started && !sel.kind) fit();
+    }
+    function toggleDrawing(force) {
+      const show = force === undefined ? !els.app.classList.contains('drawing-details') : !!force;
+      els.app.classList.toggle('drawing-details', show);
+      els.btnDrawing.setAttribute('aria-pressed', String(show));
+      if (show) { els.mgRight.insertBefore(els.legend, els.titleBlock); toggleExplorer(false); }
+      else els.stage.appendChild(els.legend);
+      els.legend.hidden = !show;
+      els.btnLegend.setAttribute('aria-pressed', String(show));
+      els.margin.classList.toggle('is-sheet', show && window.innerWidth <= 599);
+      labels.setTechnical(show);
+      renderer.setTechnical(show);
+      els.settings.open = false; updateSafeArea(); labelsDirty = true; renderer.overlayChanged();
+      if (started && !sel.kind) fit();
+    }
+    function refreshWorkspace() {
+      const st = store.get();
+      if (sel.kind && window.innerWidth <= 1100 && !els.explorer.hidden) toggleExplorer(false);
+      els.btnLens.textContent = (lensNames[st.lens] || 'Honesty') + ' ⌄';
+      els.btnLayout.textContent = 'Layout: ' + (st.layout === 'strata' ? 'Depth section' : 'Radial map');
+      els.btnStage.textContent = 'Palette: ' + (stageName === 'blueprint' ? 'Blueprint' : 'Night');
+      const region = sel.kind === 'r' ? sel.idx : sel.kind === 'm' ? S.MREG[sel.idx] : sel.kind === 'd' ? S.REGN[sel.idx] : -1;
+      explorer.select(region);
+      const title = sel.kind === 'r' ? atlas.regionName(sel.idx) : sel.kind === 'm' ? labels.moduleText(sel.idx, st.names) : sel.kind === 'd' ? labels.declText(sel.idx, st.names) : 'The landscape of a proof';
+      const detail = sel.kind === 'r' ? atlas.regionGloss(sel.idx) : sel.kind === 'm' ? S.MCNT[sel.idx].toLocaleString() + ' declarations · ' + atlas.regionName(region) : sel.kind === 'd' ? (STATUS_PLAIN[STATUS_NAMES[S.STAT[sel.idx]]] || '') : atlas.nDecl.toLocaleString() + ' declarations · ' + atlas.M.toLocaleString() + ' files · ' + atlas.R + ' regions';
+      els.context.firstElementChild.textContent = title;
+      els.context.lastElementChild.textContent = detail;
+      document.title = sel.kind ? title + ' — Proof Atlas · PhysProof' : 'Proof Atlas — PhysProof';
+      els.app.classList.toggle('has-selection', !!sel.kind);
+      const key = $('atlas-map-key');
+      key.firstElementChild.textContent = lensNames[st.lens] || 'Honesty';
+      key.title = lensHints[st.lens] || '';
+      for (const span of Array.from(key.children).slice(1)) span.hidden = st.lens !== 'purity';
+      updateSafeArea(); labelsDirty = true; renderer.overlayChanged();
+    }
+    els.btnExplore.addEventListener('click', () => toggleExplorer());
+    els.btnDrawing.addEventListener('click', () => toggleDrawing());
+    els.btnMotion.disabled = !motionOK;
+    els.btnMotion.title = motionOK ? 'Animate open statements while the map is still' : 'Disabled by your reduced motion preference';
+    els.btnMotion.addEventListener('click', () => { renderer.setAmbientMotion(!renderer.getAmbientMotion()); els.btnMotion.setAttribute('aria-pressed', String(renderer.getAmbientMotion())); });
+    $('atlas-zoom-in').onclick = () => camera.zoomAt(camera.width / 2, camera.height / 2, 1.5);
+    $('atlas-zoom-out').onclick = () => camera.zoomAt(camera.width / 2, camera.height / 2, 1 / 1.5);
+    $('atlas-fit').onclick = () => { clearSelection(); fit(); };
+    document.addEventListener('pointerdown', (ev) => { if (!els.settings.contains(ev.target)) els.settings.open = false; });
+    toggleExplorer(window.innerWidth > 1100 && window.innerHeight > 500 && !initial.book && !initial.focus);
+    labels.setTechnical(false);
     // stage: the galaxy is the awe stage, the blueprint is the reading stage.
     // Same data, same geometry — only the look changes, and the title block
     // says which one you are on.
@@ -419,6 +495,7 @@ function boot() {
       labels.setPalette(palette); labels.setStage(stageName);
       legend.setPalette(palette); inspect.setPalette(palette); margin.setStage(stageName); margin.setPalette();
       labelsDirty = true; renderer.requestFrame();
+      refreshWorkspace();
       say('Stage: ' + (stageName === 'blueprint' ? 'blueprint sheet' : 'dark galaxy'));
     }
     // phones have no margin column; the cards become one sheet off the FAB
@@ -435,10 +512,18 @@ function boot() {
     els.btnLens.addEventListener('click', () => {
       if (lensMenu) { lensMenu.remove(); lensMenu = null; els.btnLens.setAttribute('aria-expanded', 'false'); return; }
       lensMenu = document.createElement('div'); lensMenu.className = 'a-menu'; lensMenu.setAttribute('role', 'menu');
+      lensMenu.setAttribute('aria-label', 'Colour by');
       const opts = [['purity', 'Honesty — proved from bedrock vs assumptions'], ['kind', 'Kind — theorems, definitions, instances, axioms'], ['region', 'Continent — which physics'], ['age', 'Age — session the file was born'], ['frontier', 'Frontier — ready to be closed today']];
       if (atlas.hasEmpirical) opts.push(['empirical', 'Empirical — how tightly each statement was tested against data']);
       for (const [id, label] of opts) { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'menuitemradio'); b.setAttribute('aria-checked', store.get().lens === id ? 'true' : 'false'); b.textContent = label; b.addEventListener('click', () => { store.set({ lens: id }); renderer.setLens(id); margin.setLens(id); guide.setLens(id); legend.setLens(id); lensMenu.remove(); lensMenu = null; els.btnLens.setAttribute('aria-expanded', 'false'); say('Lens: ' + label); }); lensMenu.appendChild(b); }
       els.btnLens.parentElement.appendChild(lensMenu); els.btnLens.setAttribute('aria-expanded', 'true');
+      lensMenu.querySelector('[aria-checked="true"]')?.focus();
+      lensMenu.addEventListener('keydown', (ev) => {
+        const buttons = Array.from(lensMenu.querySelectorAll('button'));
+        const current = buttons.indexOf(document.activeElement);
+        if (ev.key === 'Escape') { ev.preventDefault(); ev.stopPropagation(); lensMenu.remove(); lensMenu = null; els.btnLens.setAttribute('aria-expanded', 'false'); els.btnLens.focus(); }
+        else if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') { ev.preventDefault(); buttons[(current + (ev.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length].focus(); }
+      });
     });
     document.addEventListener('pointerdown', (ev) => { if (lensMenu && !lensMenu.contains(ev.target) && ev.target !== els.btnLens) { lensMenu.remove(); lensMenu = null; els.btnLens.setAttribute('aria-expanded', 'false'); } });
 
@@ -481,7 +566,8 @@ function boot() {
     // ---- focus / selection
     function crumbs(parts) {
       els.crumb.innerHTML = '';
-      parts.forEach((p, k) => { if (k) { const s = document.createElement('span'); s.className = 'a-sep'; s.textContent = '›'; els.crumb.appendChild(s); } const b = document.createElement('button'); b.type = 'button'; b.textContent = p.text; if (p.title) b.title = p.title; b.addEventListener('click', p.fn); els.crumb.appendChild(b); });
+      parts.forEach((p, k) => { if (k) { const s = document.createElement('span'); s.className = 'a-sep'; s.textContent = '›'; els.crumb.appendChild(s); } const b = document.createElement('button'); b.type = 'button'; b.textContent = p.text; if (p.title) b.title = p.title; if (k === parts.length - 1) b.setAttribute('aria-current', 'location'); b.addEventListener('click', p.fn); els.crumb.appendChild(b); });
+      refreshWorkspace();
     }
     function setMask(m) { mask = m; renderer.setMask(m); labelsDirty = true; }
     function clearSelection(opts) {
@@ -517,7 +603,7 @@ function boot() {
       store.set({ focus: (bedrock ? 'b:' : 'd:') + atlas.name(i) });
       if (opts.fly !== false) {
         if (bedrock) { if (camera.band() >= 2) fit(); }   // a star lights the whole sun: stay in the overview
-        else { const c = nodeCentre(i); camera.flyTo({ cx: c.cx, cy: c.cy, scale: Math.max(camera.scale, 4) }, 700); }
+        else { const c = nodeCentre(i), scale = Math.max(camera.scale, 4); camera.flyTo({ cx: c.cx + (safeBox.r - safeBox.l) / (2 * scale), cy: c.cy + (safeBox.b - safeBox.t) / (2 * scale), scale }, 700); }
       }
       if (isDatum) {
         // the evidence flood: one wavefront per depth level, OUTWARD, in the flood colour; the title
@@ -562,21 +648,25 @@ function boot() {
       say('Continent ' + atlas.regionName(r) + ': ' + atlas.regionGloss(r));
       if (book.isOpen()) book.reveal('r', r);
     }
-    function fitNodes(a, b, pad, minScale) {
+    function fitNodes(a, b, pad) {
       let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
       for (let i = a; i < b; i++) { const p = layoutT > 0.5 ? atlas.strataXY(i) : atlas.sunXY(i); if (p[0] < minX) minX = p[0]; if (p[0] > maxX) maxX = p[0]; if (p[1] < minY) minY = p[1]; if (p[1] > maxY) maxY = p[1]; }
       if (minX > maxX) return;
-      const w = Math.max(20, (maxX - minX) * (pad || 1.2)), h = Math.max(20, (maxY - minY) * (pad || 1.2));
-      const scale = Math.max(minScale || 0.05, Math.min(camera.width / w, camera.height / h));
-      camera.flyTo({ cx: (minX + maxX) / 2, cy: (minY + maxY) / 2, scale: Math.min(scale, 12) }, 700);
+      const target = safeTarget({ minX, maxX, minY, maxY }, pad || 1.2, 12);
+      camera.flyTo(target, 700);
     }
     function fitRegion(r) {
       let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
       for (let i = 0; i < atlas.nDecl; i++) { if (S.REGN[i] !== r) continue; const p = layoutT > 0.5 ? atlas.strataXY(i) : atlas.sunXY(i); if (p[0] < minX) minX = p[0]; if (p[0] > maxX) maxX = p[0]; if (p[1] < minY) minY = p[1]; if (p[1] > maxY) maxY = p[1]; }
       if (minX > maxX) return;
-      camera.flyTo({ cx: (minX + maxX) / 2, cy: (minY + maxY) / 2, scale: Math.min(camera.width / Math.max(40, (maxX - minX) * 1.15), camera.height / Math.max(40, (maxY - minY) * 1.15)) }, 700);
+      camera.flyTo(safeTarget({ minX, minY, maxX, maxY }, 1.15), 700);
     }
-    function fit() { return camera.flyTo({ cx: 0, cy: layoutT > 0.5 ? -atlas.world.R_MAX / 2 : 0, scale: Math.min(camera.width / (2 * atlas.world.R_MAX * 1.04), camera.height / (2 * atlas.world.R_MAX * 1.04)) }, 700); }
+    function fit() {
+      updateSafeArea();
+      return camera.flyTo(safeTarget(worldBounds()), 700).then(() => {
+        clearTimeout(camTimer); store.set({ v: camera.toV() }); store.flush();
+      });
+    }
     function pulse(i) { renderer.setSelection(i); renderer.setPulse(performance.now()); }
     function flood(ax) {
       const bfs = descendants(atlas, ax);
@@ -641,11 +731,10 @@ function boot() {
     // ---- layout morph
     let layoutAnim = 0;
     function toggleLayout() {
-      const target = layoutT > 0.5 ? 0 : 1;
+      const target = store.get().layout === 'strata' ? 0 : 1;
       store.set({ layout: target ? 'strata' : 'sun' });
       els.btnLayout.setAttribute('aria-pressed', target ? 'true' : 'false');
       margin.setLayout(target ? 'strata' : 'sun');
-      animateLayout(target);
       say(target ? 'Layout: cross-section — left to right is the angle around the sun, up is depth.' : 'Layout: sun.');
     }
     function animateLayout(target) {
@@ -655,8 +744,8 @@ function boot() {
       // the tower labels) instead of inheriting the sun's square framing
       const R = atlas.world.R_MAX;
       const camFrom = { cx: camera.cx, cy: camera.cy, scale: camera.scale };
-      const strataScale = Math.min(camera.width / (2 * R * 1.08), camera.height / (R * 1.45));
-      const camTo = target ? { cx: 0, cy: -R * 0.5, scale: strataScale } : { cx: 0, cy: 0, scale: Math.min(camera.width, camera.height) / (2 * R) * 0.92 };
+      updateSafeArea();
+      const camTo = safeTarget(target ? { minX: -R, maxX: R, minY: -R * 1.15, maxY: R * 0.12 } : world);
       const step = (now) => {
         const u = ms ? Math.min(1, (now - t0) / ms) : 1;
         const e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
@@ -682,7 +771,7 @@ function boot() {
       const x = document.createElement('button'); x.className = 'a-x'; x.type = 'button'; x.innerHTML = '&times;'; x.setAttribute('aria-label', 'Close shortcuts'); x.addEventListener('click', () => togglePanel('keys', false));
       head.append(h, x);
       const body = document.createElement('div'); body.className = 'a-panel-body';
-      const rows = [['←→↑↓', 'pan (↑↓ jump to the strongest dependency / dependent when a statement is selected)'], ['+ / −', 'zoom'], ['0', 'fit the whole atlas'], ['1 2 3', 'snap to continents / files / statements'], ['Esc', 'clear selection'], ['/', 'search'], ['Tab', 'cycle labelled statements'], ['Enter', 'open the highlighted statement'], ['[ ]', 'step the time-lapse (Shift: ×10)'], ['L', 'sun ⇄ cross-section'], ['S', 'galaxy ⇄ blueprint stage'], ['B', 'the companion book'], ['← → (in a tour)', 'previous / next stop'], ['T', 'time-lapse'], ['G', 'guide'], ['N', 'plain ⇄ Lean names'], ['P', 'pulse the selected statement’s ancestry'], ['?', 'this card']];
+      const rows = [['←→↑↓', 'pan (↑↓ jump to the strongest dependency / dependent when a statement is selected)'], ['+ / −', 'zoom'], ['0', 'fit the whole atlas'], ['1 2 3', 'snap to continents / files / statements'], ['Esc', 'clear selection'], ['/', 'search'], [', / .', 'cycle labelled statements'], ['Tab', 'move between controls'], ['Enter', 'open the highlighted statement from the map'], ['[ ]', 'step the time-lapse (Shift: ×10)'], ['L', 'radial map ⇄ depth section'], ['S', 'night ⇄ blueprint palette'], ['B', 'the companion book'], ['← → (in a tour)', 'previous / next stop'], ['T', 'session history'], ['G', 'guide'], ['N', 'plain ⇄ Lean names'], ['P', 'pulse the selected statement’s ancestry'], ['?', 'this card']];
       const table = document.createElement('table');
       for (const [k, v] of rows) { const tr = document.createElement('tr'); const td1 = document.createElement('td'); const kb = document.createElement('kbd'); kb.textContent = k; td1.appendChild(kb); const td2 = document.createElement('td'); td2.textContent = v; tr.append(td1, td2); table.appendChild(tr); }
       body.appendChild(table);
@@ -724,12 +813,14 @@ function boot() {
     void st0;
     store.subscribe((s, keys) => {
       if (keys.includes('focus') && ((s.focus || null) !== currentFocusString())) applyFocus(s.focus, true);
-      if (keys.includes('layout')) { const t = s.layout === 'strata' ? 1 : 0; if (t !== (layoutT > 0.5 ? 1 : 0)) { els.btnLayout.setAttribute('aria-pressed', t ? 'true' : 'false'); animateLayout(t); } }
+      if (keys.includes('layout')) { const t = s.layout === 'strata' ? 1 : 0; els.btnLayout.setAttribute('aria-pressed', String(!!t)); margin.setLayout(s.layout); animateLayout(t); }
       if (keys.includes('lens')) {
         if (s.lens === 'empirical' && !atlas.hasEmpirical) { store.set({ lens: 'purity' }, { push: false }); setStatus('This atlas carries no experimental data — showing honesty instead.'); }
         else { renderer.setLens(s.lens); margin.setLens(s.lens); guide.setLens(s.lens); legend.setLens(s.lens); }
       }
       if (keys.includes('stage') && s.stage !== stageName) setStage(s.stage);
+      if (keys.includes('names')) { labels.setNames(s.names); legend.setNames(s.names); guide.setNames(s.names); inspect.setNames(s.names); callouts.setNames(s.names); els.btnNames.setAttribute('aria-pressed', String(s.names === 'lean')); }
+      if (keys.some((k) => ['lens', 'layout', 'names', 'focus'].includes(k))) refreshWorkspace();
       if (keys.includes('zone') && s.zone && s.zone !== zoneEcho && !keys.includes('v')) {
         zoneEcho = s.zone;
         const z = margin.zones.zoneCentre(s.zone, { width: camera.width, height: camera.height });
@@ -789,7 +880,7 @@ function boot() {
     debug.dimensions = () => (renderer.dimensions || []).length;
     debug.inspect = (i) => { inspect.render({ kind: 'd', idx: i }); return inspect.text(); };
     debug.stats = () => Object.assign({}, renderer.stats, { band: camera.band(), scale: camera.scale, labels: labels.count(), N: atlas.N, E: S.ETGT.length, SE: S.STGT.length, gl: ctx.info(), labelMs: { last: labelMs.last, p50: labelMs.p50, p95: labelMs.p95, n: labelMs.n }, load: loadTimings() });
-    debug.labelMs = () => ({ last: labelMs.last, p50: labelMs.p50, p95: labelMs.p95, n: labelMs.n });
+    debug.labelMs = () => ({ last: labelMs.last, p50: labelMs.p50, p95: labelMs.p95, n: labelMs.n, candidates: labels.candidates() });
     // Drop the warm-up samples. The first pass pays for font load and a cold
     // advance cache and is 5-10x the steady state, and it never leaves a
     // 120-sample rolling window on its own — so a harness that wants a budget
@@ -803,6 +894,7 @@ function boot() {
     debug.tour = () => tour.current();
     debug.startTour = (k, st2) => tour.start(k, st2 || 0); debug.tourNext = () => tour.next(); debug.tourExit = () => tour.exit();
     debug.toggleBook = toggleBook; debug.showRoute = showRoute; debug.peekRegion = peekRegion;
+    debug.toggleDrawing = toggleDrawing;
     // the empirical layer, for the harness: is it on, what the bin says, what the sheet shows
     debug.empirical = () => ({
       on: !!atlas.hasEmpirical, roles: atlas.validation ? atlas.validation.roles : null,

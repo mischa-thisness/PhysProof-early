@@ -541,3 +541,11 @@ comparisons. Length measurement treats every bit as data; unary comparison
 uses false delimiters and proves both suffixes retained. The root imports these
 components. The comparison result records residual operands rather than claiming
 clean output tapes or a completed verifier conversion.
+
+`PairSplitMachine.lean` adds a finite, timed parser on valid framed pairs,
+returning both words in order with scratch/counter/register cleared. Its two
+outputs are kept explicit. `CertificatePadding.lean` proves recoverable
+fixed-length envelopes for bounded certificates at the data level; it does
+not claim a runtime for padding, decoding or an arbitrary acceptance predicate.
+Both are root-imported. Machine placement, timed normalization and the full
+verifier conversion remain distinct follow-on obligations.

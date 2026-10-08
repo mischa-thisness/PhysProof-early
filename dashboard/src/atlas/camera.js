@@ -15,7 +15,7 @@ export function createCamera(opts) {
     width: 1, height: 1,
     motionOK: opts.motionOK !== false,
     _band: 0,
-    _vx: 0, _vy: 0, _lastMove: 0,
+    _vx: 0, _vy: 0, _lastMove: 0, _dragging: false,
     _fly: null,
     onChange: opts.onChange || (() => {}),
   };
@@ -63,7 +63,9 @@ export function createCamera(opts) {
     cam._fly = null;
     cam.onChange(cam);
   };
+  cam.beginDrag = () => { cam._dragging = true; };
   cam.releaseWithInertia = () => {
+    cam._dragging = false;
     if (!cam.motionOK) { cam._vx = cam._vy = 0; return; }
     if (performance.now() - cam._lastMove > 80) { cam._vx = cam._vy = 0; }
   };
@@ -96,7 +98,7 @@ export function createCamera(opts) {
       cam.cy = f.from.cy + (f.to.cy - f.from.cy) * e;
       moved = true;
       if (u >= 1) { cam._fly = null; f.resolve && f.resolve(); }
-    } else if (cam.motionOK && (Math.abs(cam._vx) > 0.02 || Math.abs(cam._vy) > 0.02)) {
+    } else if (!cam._dragging && cam.motionOK && (Math.abs(cam._vx) > 0.02 || Math.abs(cam._vy) > 0.02)) {
       cam.cx -= cam._vx * 16 / cam.scale; cam.cy -= cam._vy * 16 / cam.scale;
       cam._vx *= 0.9; cam._vy *= 0.9;
       moved = true;
@@ -105,8 +107,8 @@ export function createCamera(opts) {
     if (moved) cam.onChange(cam);
     return moved;
   };
-  cam.isAnimating = () => !!cam._fly || Math.abs(cam._vx) > 0.02 || Math.abs(cam._vy) > 0.02;
-  cam.stop = () => { cam._fly = null; cam._vx = cam._vy = 0; };
+  cam.isAnimating = () => !!cam._fly || (!cam._dragging && cam.motionOK && (Math.abs(cam._vx) > 0.02 || Math.abs(cam._vy) > 0.02));
+  cam.stop = () => { cam._fly = null; cam._vx = cam._vy = 0; cam._dragging = false; };
   cam.toV = () => cam.cx.toFixed(1) + ',' + cam.cy.toFixed(1) + ',' + cam.scale.toFixed(3);
   cam.fromV = (v) => { const p = String(v || '').split(','); if (p.length === 3) { const cx = +p[0], cy = +p[1], s = +p[2]; if (isFinite(cx) && isFinite(cy) && isFinite(s) && s > 0) { cam.setView(cx, cy, s); return true; } } return false; };
   return cam;

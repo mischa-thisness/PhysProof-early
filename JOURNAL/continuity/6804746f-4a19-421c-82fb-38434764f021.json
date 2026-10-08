@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "session",
+  "author": "Codex",
+  "session_id": "923",
+  "investigation_id": "atlas-workspace",
+  "title": "Atlas browsing and rendering redesigned",
+  "outcome": "The Atlas navigation and graphics were redesigned, with all hard local browser and integration checks passing. Publication remains a separate verification step.",
+  "changes": [
+    "Added region browsing, contextual titles, keyboard search, panel-aware camera framing and optional technical drawing.",
+    "Eliminated redundant picking and frame scheduling; narrowed label candidates; made ambient motion optional."
+  ],
+  "uncertainty": "The SwiftShader pixel-count flood diagnostic remains soft; hardware FPS and independent exact-commit kernel replay are not established.",
+  "next_decision": "Check the deployed asset before declaring publication; later device feedback can guide label density.",
+  "evidence": [
+    {
+      "label": "Authored technical record",
+      "path": "JOURNAL/session-923.md"
+    },
+    {
+      "label": "Local browser and integration evidence",
+      "path": "META/atlas-workspace-2026-10-07/verification.md"
+    }
+  ],
+  "id": "6804746f-4a19-421c-82fb-38434764f021",
+  "recorded_at": "2026-10-08T03:52:23.739518Z"
+}
