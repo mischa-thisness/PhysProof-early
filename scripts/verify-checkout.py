@@ -160,7 +160,9 @@ def main():
     snapshots.mkdir()
     for row in receipt["state_after"]:
         if row["kind"] == "report" and row["sha256"]:
-            shutil.copyfile(ROOT / row["path"], snapshots / row["path"].lstrip("."))
+            destination = snapshots / row["path"].lstrip(".")
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / row["path"], destination)
     receipt["snapshot_claim"] = "Observed report bytes after the listed commands; individual cache freshness is not inferred."
     receipt["finished_at"] = utc()
     receipt["passed"] = not receipt["errors"] and bool(receipt["steps"]) and all(s["exit_code"] == 0 for s in receipt["steps"])

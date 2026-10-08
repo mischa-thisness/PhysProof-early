@@ -151,6 +151,23 @@ class ImportCheckerTests(unittest.TestCase):
 
 
 class StateTests(unittest.TestCase):
+    def test_generated_catalogue_is_snapshotted_but_its_inputs_remain_source(self):
+        report = "dashboard/src/data/openai-math.json"
+        self.assertEqual(repo_state.classify(report), "report")
+        for path in ("dashboard/src/data/unknown.json", "dashboard/src/html/client-app.js",
+                     "META/openai-math-review-2026-10-06/integration.json"):
+            self.assertEqual(repo_state.classify(path), "source")
+        with tempfile.TemporaryDirectory() as td:
+            root = Path(td)
+            (root / report).parent.mkdir(parents=True)
+            (root / report).write_text('{"generated": true}')
+            with patch.object(repo_state, "tracked", return_value=[report]):
+                rows = repo_state.inventory(root)
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["path"], report)
+            self.assertEqual(rows[0]["kind"], "report")
+            self.assertEqual(rows[0]["sha256"], verify.sha(root / report))
+
     def test_research_never_classified_disposable_by_suffix(self):
         for path in [".sorry-db", ".refuted-axioms.json", ".proposals.json", ".new-finding-report.json", ".session-loop-stops.log"]:
             self.assertEqual(repo_state.classify(path), "research-state")

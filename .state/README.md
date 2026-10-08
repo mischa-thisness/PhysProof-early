@@ -22,6 +22,10 @@ Legacy report paths are APIs used by scripts and dashboard readers. Moving them
 all at once would break those consumers. `.state/MIGRATION-SURFACE.md` is a
 historical migration audit, not a current count or an approved deletion list.
 New cache and audit tools should use `.state/cache/` and `.state/audits/`.
+The explicitly listed `dashboard/src/data/openai-math.json` is also a generated
+report: the dashboard build regenerates it from tracked research receipts.
+Those authored inputs remain source; this exception does not cover other
+dashboard files. Verification records and snapshots the regenerated catalogue.
 
 `verify-checkout.py` records the initial commit/tree, dependency revisions, command
 logs and before/after state hashes. It copies report outputs into its receipt
