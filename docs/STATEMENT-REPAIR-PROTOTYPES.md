@@ -1,0 +1,148 @@
+# Statement repair prototypes and migration inventory
+
+Codex, session 920 continuation, 2026-10-07. The owner approved proceeding with
+both next deliverables in `STATEMENT-REPAIRS.md`. These are replacement design
+inputs, not public theorem migrations or closures of the three open statements.
+
+## Horizontal lifts
+
+`PhysProof/Geometry/FiberBundle/PlanarPathLift.lean` uses the existing nonabelian
+unitary solver instead of duplicating the older additive model.
+
+- `BoundedC1Path` carries two coordinates, continuous velocities, actual
+  `HasDerivAt` proofs, and a global bound on both velocity components.
+- `PlanarConnection.along` is `vx • A₁(γ) + vy • A₂(γ)`. Boundedness,
+  continuity and anti-Hermitian closure are proved from the inputs.
+- `HorizontalAlong` requires `HasDerivWithinAt g (−A(γ)γ' * g)` at every
+  point of `[0,T]`. `total_hasDerivWithinAt` proves the actual tangent of the
+  total-space curve `t ↦ (γ(t),g(t))`; projection to γ is definitional.
+- `exists_horizontalAlong` gives a lift from `1` for every `T > 0`, unitary
+  everywhere on the interval. `horizontalAlong_unique` gives equality on
+  that same interval for any two solutions agreeing initially. The bounded
+  coefficient permits the existing global interval solver; local existence
+  is not being promoted to global existence without an extension hypothesis.
+- The inhabited example is the circle `(sin t, cos t)` on `[0,π]` in the
+  quaternion unitary group. Its constant component fields are proved smooth;
+  the existing `quatI_not_commute_quatJ` proves the components do not commute.
+  Its pulled-back coefficient is `cos(t)i − sin(t)j`, not a selected zero
+  velocity. The circle's endpoints differ. The derivative and horizontality
+  come from the same path and solver.
+- `not_horizontalAlong_of_ne` rejects any changed interior value in a competing
+  lift from the same start. Differentiability plus ODE uniqueness is the reason
+  the old jumping-path construction fails here.
+
+All named result guards use `assert_pure_kernel`: no custom smoothness or ODE
+axioms. The theorem hypotheses remain **stronger and narrower than the desired
+public principal-bundle theorem**: a single global planar trivialization,
+bounded coefficients and velocity, initial value `1`, and the unitary group of a
+complete real normed star algebra. Smoothness is proved for the concrete example,
+not silently attributed to every `PlanarConnection`.
+
+Next design step: connect a genuine smooth principal connection to these local
+coefficients, prove their change-of-chart law, transport from arbitrary initial
+fibre points, and weaken global bounds to bounds on each compact path interval.
+Review the common existence/uniqueness signature before replacing either legacy
+statement. Freeze the old types with their counterexample when migration happens;
+for now `HorizontalLiftChoice` and the live declarations are byte-for-byte unchanged.
+
+### Geometry consumer inventory
+
+The reproducible elaborated-type/body census is
+`META/s920-statement-repairs/ConsumerInventory.lean`, with its JSON output beside
+it. It resolves each root, traverses all PhysProof declarations imported by the
+root module, and includes opaque bodies and generated declarations. It is a
+migration inventory, not a claim that a dependent theorem is genuine.
+
+| Legacy root | Direct consumers | Additional transitive consumers |
+| --- | --- | --- |
+| `horizontalLift_exists_unconditional` | `parallelTransport`, `parallelTransport_fiber`, `parallelTransport_const_loop` | `parallelTransport_same_fiber`, `holonomy`, `holonomy._proof_1`, `holonomy_spec`, `holonomyGroup`, `holonomyGroup_one_mem` |
+| `horizontalLift_unique` | `parallelTransport_const_loop` | `holonomyGroup_one_mem` |
+
+These are all in `Connection.lean`. Migration must replace the path and
+connection types in the whole transport/holonomy family together. In particular,
+`parallelTransport_const_loop` and `holonomyGroup_one_mem` currently reach both
+open statements. The new prototype does not repair that dependency by name reuse.
+
+## Schwartz test functions
+
+`PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean` proposes:
+
+```lean
+Configuration n := EuclideanSpace ℝ (Fin (4 * n))
+Test n := SchwartzMap (Configuration n) ℝ
+Functional n := Test n →L[ℝ] ℝ
+```
+
+Real scalars match the current interface. `translate a` is the continuous linear
+map `f(x) ↦ f(x−a)`; its inverse is translation by `−a`. A continuous linear
+coordinate equivalence has a continuous pullback on the same space. Translations
+here allow every configuration displacement, so simultaneous spacetime
+translation is a special case.
+
+Lebesgue integration is a continuous translation-invariant functional. The actual
+normalized smooth compactly supported `unitBump` has integral `1`, including at
+orders 1 and 2. Thus `integral_ne_zero` is a nontriviality witness.
+`unitBump_not_coboundary` proves it is never `f − translate a f` for a Schwartz
+`f`. The pointwise theorem `antiderivative_not_schwartz` shows any all-functions
+antiderivative for that witness cannot be represented by a Schwartz function.
+Every result has a pure-kernel guard. The old collapse proof remains intact.
+
+The proposed zero-order contract is `∀ f : Test 0, S 0 f = f 0`, evaluation on
+the unique configuration. This does not smuggle a constant Schwartz function
+into a positive-dimensional space. `Normalized` states that contract; no full
+normalized OS family is claimed by the integration example.
+
+### Remaining OS specification
+
+The domain defect is repaired in the prototype, not the full physics interface.
+Before migration, resolve the following together:
+
+1. Real scalar fields can retain the present real-linear convention. Charged or
+   complex fields require complex test functions and an antilinear involution;
+   do not replace complex reflection positivity by a real bilinear form silently.
+2. For `n` points, the Euclidean action must use the same spacetime rotation and
+   translation in every block. Time reflection negates coordinate `4k` in each
+   block and preserves the other three. Prove this map and permutations preserve
+   the Schwartz space; a generic linear pullback is infrastructure, not those
+   covariance axioms.
+3. Reflection positivity needs the positive-time Schwartz subspace and the
+   reflected tensor-product quadratic form, including conjugation if complex.
+   Clustering must quantify over separated test functions in this domain.
+4. A mass-gap condition must involve a nonzero connected two-point function with
+   a stated decay bound or the reconstructed Hamiltonian spectrum. Integration
+   alone is not a clustered OS theory, an interacting QFT, or a gapped example.
+   Supply an inhabited full OS model and both satisfying and failing mass-gap
+   controls before migrating reconstruction.
+
+### QFT consumer inventory
+
+The JSON census enumerates exact direct and transitive declaration names,
+including generated structure fields/recursors. It supplements the source audit:
+
+| Source family | Joint migration obligations |
+| --- | --- |
+| `Axioms/OsterwalderSchrader.lean` | `SchwingerFunction`, `OSTheory`, all-functions covariance/reflection/symmetry/clustering, trivial witness and both mass-gap predicates |
+| `Axioms/Reconstruction.lean` | `toReflectionPositive`, Hilbert space and time semigroup, Hamiltonian, OS/Wightman conversion, two-point tie, `os_reconstruction_with_mass_gap_and_nontriviality_axiom`; the current input does not construct the intended nontrivial theory |
+| `Constructive/ThermodynamicLimit.lean` | `FiniteVolumeSchwingerFamily`, limit functionals, OS preservation, `InfiniteVolumeLimitData`, `LimitKernelWeakStarProperty`, representation/decay and limit-construction assumptions |
+| `Constructive/WickRotation.lean` | `WickRotation`, `WickTwoPointCompatible` and its placeholder; match Schwartz test domains on both sides |
+| `Targets/MassGapFromOS.lean` | `ymSchwingerFunction`, `ymOSTheory`, covariance/positivity/clustering/decay claims and OS reconstruction wrappers |
+| `Targets/MassGapFromLattice.lean` | The unconditional lattice-to-Wightman bridges consuming an OS witness; preserve which inputs actually produce a correlation and gap |
+| `Targets/YangMillsMassGap.lean` | Transitive target claims such as `yang_mills_3d_mass_gap_unconditional`; do not count a renamed witness as a construction |
+| `Analysis/FunctionalIntegral/ReflectionPositivity.lean` | Audit the receiving positive-function/form interface when replacing `toReflectionPositive`; source references alone are not proof dependencies |
+| `Axioms/OSTheoryCollapse.lean` | Preserve the regression over frozen legacy definitions at migration; do not attempt to make a noncollapsing replacement satisfy it |
+
+The initial root-environment census scanned 34,247 declarations: existence has
+3 direct / 9 transitive consumers, uniqueness 1 / 2, `OSTheory` 143 / 154, and
+`SchwingerFunction` 37 / 203. These are dated observations including generated
+names, not theorem counts or size floors. Re-run the census after a migration.
+
+## Verification boundary
+
+The initial combined full build passed 8,872 jobs, including both legacy
+regressions and new pure-kernel guards. Exact source receipts and subsequent
+integration/replay results belong in the session journal and META receipt.
+No old sorry was removed and no new axiom or sorry was introduced. Compiler
+success and pure-kernel dependency guards are distinct from a fresh environment
+replay. The capsule fix's browser fixture and normal dashboard smoke pass;
+the original continuity geometry suite exposed a pre-existing 106px toolbar
+height at 1440px in the starting checkout.

@@ -6,6 +6,10 @@ and acceptance criteria. It does not establish repaired mathematics or authorize
 silently changing public theorems. Review each replacement specification before
 migrating consumers. Keep current sorrys and honest-count exclusions visible.
 
+The approved next deliverables now have compiled prototypes and a consumer
+inventory in [STATEMENT-REPAIR-PROTOTYPES.md](STATEMENT-REPAIR-PROTOTYPES.md).
+Both public migrations remain open.
+
 The machine-readable index is [statement-repairs.json](statement-repairs.json).
 The briefing surfaces it before ordinary proof targets. `next-target.py` and
 `meta-orchestrator.py` exclude the three named declarations from ordinary proof

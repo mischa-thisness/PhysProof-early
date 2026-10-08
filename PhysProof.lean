@@ -122,6 +122,7 @@ import PhysProof.Geometry.FiberBundle.UnitaryBundleLiftStatementAudit
 import PhysProof.Geometry.FiberBundle.SecondOrderExpansion
 import PhysProof.Geometry.FiberBundle.DerivativeExtraction
 import PhysProof.Geometry.FiberBundle.PlanarConnectionC1
+import PhysProof.Geometry.FiberBundle.PlanarPathLift
 import PhysProof.Geometry.FiberBundle.HolonomyIdentification
 import PhysProof.Geometry.FiberBundle.HolonomyRateSharp
 import PhysProof.Geometry.FiberBundle.CubicRateRefuted
@@ -265,6 +266,7 @@ import PhysProof.Physics.QFT.Axioms.PoincareGroup
 import PhysProof.Physics.QFT.Axioms.WightmanAxioms
 import PhysProof.Physics.QFT.Axioms.OsterwalderSchrader
 import PhysProof.Physics.QFT.Axioms.OSTheoryCollapse
+import PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions
 import PhysProof.Physics.QFT.Axioms.HaagKastler
 import PhysProof.Physics.QFT.Axioms.Reconstruction
 -- Physics: QFT Constructive Methods & Renormalization
