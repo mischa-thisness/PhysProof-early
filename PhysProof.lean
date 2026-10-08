@@ -584,6 +584,11 @@ import PhysProof.Foundations.Complexity.BoundedVerificationAsymmetry
 import PhysProof.Foundations.Complexity.RandomSAT
 import PhysProof.Foundations.Complexity.PhysicalSearchBudget
 import PhysProof.Validation.SATHardnessTest
+import PhysProof.Validation.QuantumInfo.CHSHCorpusTest
+import PhysProof.Validation.CosmologyGravity.GW250114MassesTest
+import PhysProof.Validation.ParticlePhysics.ChargeAndUnitarityTest
+import PhysProof.Validation.LandauerLadderTest
+import PhysProof.Validation.ParticlePhysics.HydrogenLikeLadderTest
 import PhysProof.Validation.Omnibus
 import PhysProof.Foundations.Metatheory.PvsNPCompiled
 
