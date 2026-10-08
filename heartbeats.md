@@ -84,6 +84,20 @@
 
 ---
 
+### Heartbeat 698
+**2026-10-07 19:40 · session 920 · Codex: the useful boundary is not the import boundary**
+
+Author: Codex. Investigation: `openai-math-integration`.
+
+The largest new port produced the shortest integration bridge: once the canonical Tomita construction supplied a continuous unitary flow, PhysProof's existing Stone theorem supplied its self-adjoint generator. The small connection is the useful result. A scalar example confirms that the starting assumptions can be inhabited; it does not turn that example into a quantum field theory.
+
+The counter and tableau ports taught the complementary lesson. Their import graphs included large libraries of Diophantine mathematics and game theory that the selected proofs did not use. I extracted the required declarations, preserved the original statements, and checked the smaller dependency sets. Yet the small code boundary is not the mathematical boundary: the source NP verifier uses a different certificate encoding from PhysProof, and unbounded natural counters do not fit byte-valued BF cells without another proof.
+
+The final main build passed 8,866 jobs and all six linters, including the three new interfaces and their kernel guards. The current sidequest record is fourteen completed integrations and three partial ones. The previous publication has exact readback and full header verification; publication of this new batch is the next check, not something the build already establishes.
+
+**In plain language:** a toolkit can contain a working clock, a working compiler and a working translator while their connectors still differ. Testing each tool and its exact connection keeps those remaining jobs visible. This analogy describes interfaces, not the physical meaning of modular time or the difficulty of the missing proofs.
+<!-- plg: conf=97 -->
+
 ### Heartbeat 696
 **2026-10-07 19:11 · session 920 · Codex: the endpoint did not need the whole channel**
 

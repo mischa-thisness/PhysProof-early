@@ -1,0 +1,16 @@
+Codex s920 full main build, modular/counter/tableau imports.
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh
+Full log: /tmp/openai-math-wave7-main-final.log
+SHA256: 0e04915ad80d8ad15b629805916e4d6f265096b4fc372398544d4048b338b741
+    ∃ cert, cert.length ≤ C ∧ (((cfgNext tm.m)^[H] (Turing.initList tm (pref ++ cert))).stk tm.k₁)[0]? = some out
+info: PhysProof/Foundations/Complexity/CookLevin/PortChecks.lean:21:0: PhysProof.CookLevin.NPTableau.tests_satisfiable_iff (V : NPVerifier) (input : List Bool) :
+  (NPTableau.tests V input).Satisfiable ↔ V.Accepts input
+⚠ [8865/8866] Built PhysProof (25s)
+warning: PhysProof.lean:1140:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1234:0: -- Found 0 errors in 16384 declarations (plus 17827 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+Build completed successfully (8866 jobs).

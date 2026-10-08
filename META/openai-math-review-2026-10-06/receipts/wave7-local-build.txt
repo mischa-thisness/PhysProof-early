@@ -1,0 +1,8 @@
+Codex s920, isolated local target build.
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Analysis.ModularTheory.StoneBridge PhysProof.Foundations.Computability.CounterUniversality.PortChecks
+Full log SHA256: 0f5f4de194fa01e2994ccc80dbc145d1ab5631813ffacaebaf25080a3f044bbb
+info: PhysProof/Analysis/ModularTheory/StoneBridge.lean:88:0: PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.toStandardModularData.{u} {H : Type u}
+info: PhysProof/Analysis/ModularTheory/StoneBridge.lean:89:0: PhysProof.ModularTheory.BoundedRecovery.StandardModularData.modular_covariance_iff.{u} {H : Type u}
+info: PhysProof/Analysis/ModularTheory/StoneBridge.lean:90:0: PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.modularGenerator_selfAdjoint.{u_1} {H : Type u_1}
+info: PhysProof/Foundations/Computability/CounterUniversality/PortChecks.lean:28:0: PhysProof.CounterUniversality.TM2Macro.exists_counter {n : ℕ} {p : (Fin n → ℕ) → Prop} (hp : REPred p) :
+Build completed successfully (8326 jobs).

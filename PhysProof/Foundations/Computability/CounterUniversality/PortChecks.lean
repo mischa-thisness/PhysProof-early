@@ -6,9 +6,10 @@ import PhysProof.Util.AssertPureKernel
 
 Every recursively enumerable predicate on a finite tuple of natural numbers has
 an accepting finite counter machine, compiled from Mathlib's partial-recursive
-TM2 representation. The number of control states and registers is not fixed at
-256. This theorem therefore does not upgrade PhysProof's bounded Brainfuck
-compiler to an unrestricted universality theorem.
+TM2 representation. Control size and natural counter values are unbounded across machines.
+PhysProof's existing Brainfuck simulation bounds program length by 256 and
+register values along the trace below 256; its register count is arbitrary.
+This theorem does not upgrade that compiler to unrestricted universality.
 -/
 namespace PhysProof.CounterUniversality
 

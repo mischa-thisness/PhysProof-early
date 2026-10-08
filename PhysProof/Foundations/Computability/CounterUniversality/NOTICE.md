@@ -18,6 +18,6 @@ register type, preserving acceptance through Mathlib's TM2 representation.
 The countdown example also checks actual execution to the first halt.
 
 This is not a proof of the SingleFold Diophantine headline. Nor does it fit an
-arbitrary compiled program into PhysProof's fixed 256-instruction/256-register
-Brainfuck model: a separate general compiler or an explicit bounded encoding
+arbitrary compiled program into PhysProof's 256-instruction, byte-valued-register
+Brainfuck simulation: a separate general compiler or an explicit bounded encoding
 would be needed for that bridge. Cook–Levin is a separate remaining item.

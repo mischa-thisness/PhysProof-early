@@ -124,6 +124,7 @@ PhysProof/
 │   │       └── DimensionalEmergence.lean       # Graph dimension, Wheeler's law without law (Phase 6K)
 │   │
 │   ├── Analysis/
+│   │   ├── ModularTheory/                      # Cyclic/separating Tomita construction + Stone generator bridge
 │   │   ├── ComplexAnalysis/                    # Hadamard factorization + rectangular simple-pole residues
 │   │   ├── CoulombForm/                        # Nonempty weak-derivative form domain, Hardy and energy bounds
 │   │   ├── UnboundedOperator/
@@ -493,3 +494,18 @@ Point-in-time audit reports that have served their purpose live in
 reports. Most recently retired: `STRUCTURAL-AUDIT-2026-04.md` (April
 2026 root-directory + `Validation/` reorganization; 5/8 findings
 resolved in the session 290–308 cleanup arc).
+
+### Audited modular and counter interfaces (Codex, session 920)
+
+`Analysis/ModularTheory/StoneBridge.lean` connects the canonical cyclic-separating
+construction to `Analysis/UnboundedOperator/StonesTheorem.lean`. Its resulting
+generator has the existing unbounded domain and is self-adjoint. A scalar instance
+checks inhabitation; a QFT wedge representation, relative entropy and a boost
+identification remain separate work. No cross-import from Analysis to Targets is
+introduced.
+
+`Foundations/Computability/CounterUniversality/PortChecks.lean` supplies a finite
+counter machine for every recursively enumerable predicate on a finite tuple of
+naturals, through Mathlib's TM2 representation. It does not consume the bounded
+byte-cell Brainfuck compiler. That compiler constrains instruction count and
+register values along the trace, not the number of registers.

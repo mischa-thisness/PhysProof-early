@@ -1,6 +1,6 @@
 # OpenAI math integration ledger
 
-Author: Codex. 2026-10-08T01:11:20.573663+00:00
+Author: Codex. 2026-10-08T01:39:33.070909+00:00
 
 This is generated from `integration.json`. The original audit remains unchanged.
 
@@ -21,10 +21,10 @@ Source inspection, local builds, independent replay and publication are distinct
 | A11 | Simply connected spheres toward SU(N) | done | PhysProof/Topology/SphereCover.lean; PhysProof/Topology/PresentationVanKampen.lean; PhysProof/Algebra/LieGroup/MatrixLieGroup.lean; receipts/wave3-main-build.txt |
 | A12 | GW150914 radiated-energy validation | done | PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean; receipts/wave3-main-build.txt |
 | A13 | A lower bound for the hydrogen energy form | done | PhysProof/Physics/Quantum/HydrogenForm.lean; receipts/hydrogen-area-targets.log; receipts/wave5-main-build.txt |
-| A14 | Machine-level complexity bridges | partial | PhysProof/Foundations/Complexity/FiniteComposition.lean; PhysProof/Foundations/Complexity/PolyTimeClosure.lean; PhysProof/Foundations/Metatheory/PvsNPCompiled.lean; receipts/polytime-closure-build.log; receipts/wave5-main-build.txt |
+| A14 | Machine-level complexity bridges | partial | PhysProof/Foundations/Complexity/FiniteComposition.lean; PhysProof/Foundations/Complexity/PolyTimeClosure.lean; PhysProof/Foundations/Metatheory/PvsNPCompiled.lean; receipts/polytime-closure-build.log; receipts/wave5-main-build.txt; PhysProof/Foundations/Computability/CounterUniversality/PortChecks.lean; receipts/wave7-local-build.txt; WAVE7-BRIDGES.md; PhysProof/Foundations/Complexity/CookLevin/PortChecks.lean; receipts/cooklevin-tableau-local.txt; receipts/wave7-main-build.txt |
 | A15 | Hadamard and rectangle-residue ports | done | PhysProof/Analysis/ComplexAnalysis/PortChecks.lean; receipts/wave6-local-final.log; receipts/wave6-port-files.json; receipts/wave6-main-build.txt |
 | A16 | Cite forced-flow universal computation | done | PhysProof/Targets/DigitalPhysicsBootstrap.lean; PhysProof/Targets/SpectralGapUndecidability.lean; receipts/wave3-main-build.txt |
-| A17 | Longer-term operator algebra and quantum matter | queued | The 25-module Tomita construction closure has been audited and is being adapted in the isolated worktree. No main-tree modular-theory result yet. Casini needs additional relative-entropy and representation bridges; the conformal-net and Laughlin options remain separate scope decisions. |
+| A17 | Longer-term operator algebra and quantum matter | partial | PhysProof/Analysis/ModularTheory/StoneBridge.lean; PhysProof/Analysis/ModularTheory/NOTICE.md; receipts/wave7-local-build.txt; WAVE7-BRIDGES.md; receipts/wave7-main-build.txt |
 | S01 | docs/FRONTIER-RESEARCH.md:80-86 checked | done | docs/FRONTIER-RESEARCH.md |
 | S02 | FRONTIER-RESEARCH.md:78, :280; docs/STRATEGY.md:157 | done | docs/FRONTIER-RESEARCH.md; docs/STRATEGY.md |
 | S03 | FRONTIER-RESEARCH.md:30 (also :31-33, :42-47, :216, :279); docs/QUANTUM-GRAVITY-ROADMAP.md:43-45 checked | done | docs/FRONTIER-RESEARCH.md; docs/QUANTUM-GRAVITY-ROADMAP.md |
@@ -48,3 +48,5 @@ Source inspection, local builds, independent replay and publication are distinct
 
 - `openai-math-minlos-next`: Does the new real-coordinate product measure concentrate on the continuous dual under the nuclear hypotheses? Build the nuclear concentration and measurable projection steps before attempting to retire minlos_extension_axiom.
 - `openai-math-comparator-scope`: Can a frozen capstone challenge compare every witness-bearing definition by value? Answered by the frozen-capstone replay and rejection controls; see continuity followup 774f19f9-0d7e-45bc-9804-59d296fe3f64. Definition bodies are checked; Nanoda and adversarial-build sandboxing remain outside this receipt.
+- `s920-openai-modular-stone-bridge`: Can the canonical modular construction supply a PhysProof self-adjoint generator? Answered by StoneBridge and its pure-kernel guards. The next Casini obligations are relative entropy and a represented boost identification.
+- `s920-openai-np-encoding`: How do the unary-framed, bounded-length, finite-work-alphabet source verifiers map to the original exact-length concatenated InNP definition? Prove the encoding and finite-alphabet simulation bridge before claiming Cook–Levin or NP inclusion in the QMA circuit model for that original class.

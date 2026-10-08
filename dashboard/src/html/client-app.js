@@ -1259,6 +1259,7 @@ function wrapDiagnostics(inner) {
 // Order matters: most specific first.
 var SEMANTIC_PATH_RULES = [
   // Track D — Computation
+  { match: new RegExp("^(PhysProof/)?Foundations/(Computability|Complexity)/"), sub_phase: null, track: "D", layer: 1, pillar: "bootstrap", cluster: "it-from-bit" },
   { match: new RegExp("^(PhysProof/)?Foundations/ItFromBit/"), sub_phase: "6E", track: "D", layer: 1, pillar: "bootstrap", cluster: "it-from-bit" },
   { match: new RegExp("^(PhysProof/)?Foundations/CellularAutomata"), sub_phase: "6A", track: "D", layer: 1, pillar: "bootstrap", cluster: "cellular-automata" },
   { match: new RegExp("^(PhysProof/)?Foundations/ReversibleComputation"), sub_phase: "6A", track: "D", layer: 1, pillar: "bootstrap", cluster: "reversible-computation" },
@@ -1312,6 +1313,7 @@ var SEMANTIC_PATH_RULES = [
   { match: new RegExp("^(PhysProof/)?Analysis/SpectralGap/"), sub_phase: "1B", track: "A", layer: 3, pillar: "yang_mills", cluster: "spectral-gap" },
   { match: new RegExp("^(PhysProof/)?Analysis/Distribution/"), sub_phase: null, track: "C", layer: 3, pillar: "yang_mills", cluster: "distributions" },
   { match: new RegExp("^(PhysProof/)?Analysis/FunctionalIntegral/"), sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "functional-integral" },
+  { match: new RegExp("^(PhysProof/)?Analysis/ModularTheory/"), sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "unbounded-operators" },
   { match: new RegExp("^(PhysProof/)?Analysis/ComplexAnalysis/"), sub_phase: null, track: "A", layer: 3, pillar: "riemann", cluster: "complex-analysis" },
   { match: new RegExp("^(PhysProof/)?Analysis/"), sub_phase: "1A", track: "A", layer: 3, pillar: "yang_mills", cluster: "analysis" },
   // Track B — Geometry
