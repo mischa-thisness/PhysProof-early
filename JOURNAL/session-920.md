@@ -645,3 +645,39 @@ the successful Lean build is local and recorded.
 In plain language: the maker and opener have reached the public workbench with
 their checked instructions. Finishing the whole verifier still means connecting
 them to the question and the checking procedure. Analogy confidence: 98/100.
+
+### Codex continuation: the first NP-class inclusion is constructed
+
+The original exact-length NP class now embeds in the framed, bounded-length,
+finite-work-alphabet class. `VerifierAssembly.original_inNP_to_framed` constructs
+a polynomial-time verifier that calculates p(question length), measures the
+certificate, checks equality and conjoins that result with the original verifier.
+Shorter witnesses allowed by the outer class are rejected by this witness
+machine. Both definitions remain unchanged. This closes one class direction,
+with pure-kernel guards, rather than only a data-level encoding equivalence.
+
+Seven original modules (1,226 lines; no new sorry or axiom) supply transfers that
+retain surrounding tapes, a context-preserving wrapper, framed swapping and
+duplication, product/conjunction closure, clean unary comparison and the assembly.
+The full main build passed **8,898 jobs**, **17,082 declarations plus 18,601
+generated**, all six linters. See `META/openai-math-review-2026-10-06/WAVE17-VERIFIER.md`
+and its source/local/main receipts. A proposed exact overhead of eight missed
+the restored delimiter; Lean required nine. A concrete 28-step trace preserves
+a question containing zero while the inner computation returns rejection.
+
+Heartbeat 709 reflects on the distinction between a wider certificate class and
+a verifier that enforces its original exact size. Its desktop/mobile gate diagrams
+show an always-accepting original verifier combined with a rejecting length test.
+Strict SVG validation, actual Chromium text bounds, active/reduced animation and
+visual inspection passed after correcting a mobile title overlap.
+
+The reverse direction still requires a timed inverse-length split for original
+plain concatenations and the envelope/verifier assembly. The new theorem's input
+domain is valid framed pairs; it does not establish raw malformed-frame rejection.
+The separate earlier total validator/decoder receipts retain their scope. A14
+remains partial. Wave 16 publication was fully verified; wave 17 publication
+requires its own evidence.
+
+In plain language: the new desk permits smaller envelopes, but this checker
+measures each one to enforce the old exact size. The return route still needs
+to find the seam where the old packaging has no divider. Analogy confidence: 98/100.

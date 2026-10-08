@@ -1,0 +1,518 @@
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh
+Main proof commit: 9567b491f plus root import of VerifierAssembly
+Full log SHA256: 96504e8c1760074228a011aaf142aed8cc12800711eba6977d40fd689d125643
+
+.landauer_gaudenzi2018_fe8 : Measurement
+info: PhysProof/Validation/LandauerLadderTest.lean:339:0: PhysProof.landauer_ladder_floor_matches_derived (T Q : ℝ) (hT : 0 < T) :
+  ↑Awareness.kB_J_per_K * T * Real.log 2 ≤ Q ↔ 1 ≤ Q / (↑Awareness.kB_J_per_K * T * Real.log 2)
+info: PhysProof/Validation/LandauerLadderTest.lean:340:0: @landauerAccounted_ratio_clears_floor : ∀ {P : Awareness.PhysicalSystem} {T : Awareness.ThermoAccounting P},
+  Awareness.LandauerAccounted T → 1 ≤ ↑T.energyPerErasure_J / (↑Awareness.kB_J_per_K * ↑T.temperature_K * Real.log 2)
+info: PhysProof/Validation/LandauerLadderTest.lean:441:0: PhysProof.landauer_hong2016_encoding_matches_derived :
+  |145 / 100 / Real.log 2 - ↑landauer_hong2016_nanomagnet.value| < 1 / 200 ∧
+    |35 / 100 / Real.log 2 - ↑landauer_hong2016_nanomagnet.uncertainty| < 1 / 200
+info: PhysProof/Validation/LandauerLadderTest.lean:442:0: PhysProof.landauer_jun2014_encoding_matches_derived :
+  |71 / 100 / Real.log 2 - ↑landauer_jun2014_asymptotic.value| < 1 / 2000 ∧
+    |3 / 100 / Real.log 2 - ↑landauer_jun2014_asymptotic.uncertainty| < 1 / 2000
+info: PhysProof/Validation/LandauerLadderTest.lean:443:0: PhysProof.landauer_gaudenzi2018_encoding_matches_derived :
+  |↑Awareness.kB_J_per_K * 10 ^ 23 * Real.log 2 - 9570 / 10000| < 1 / 20000 ∧
+    |11828 / 10000 / (9570 / 10000) - ↑landauer_gaudenzi2018_fe8.value| < 1 / 200 ∧
+      |3322 / 10000 / (9570 / 10000) - ↑landauer_gaudenzi2018_fe8.uncertainty| < 1 / 200
+info: PhysProof/Validation/LandauerLadderTest.lean:499:0: PhysProof.landauerHong2016Test_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/LandauerLadderTest.lean:500:0: PhysProof.landauerJun2014AsymptoticTest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/LandauerLadderTest.lean:501:0: PhysProof.landauerGaudenzi2018Test_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/LandauerLadderTest.lean:559:0: PhysProof.landauer_hong2016_band_lower_edge_matches_derived :
+  TestablePrediction.theoreticalBound LandauerHong2016Test = Set.Icc 1 3 ∧
+    ∀ (T Q : ℝ), 0 < T → (↑Awareness.kB_J_per_K * T * Real.log 2 ≤ Q ↔ 1 ≤ Q / (↑Awareness.kB_J_per_K * T * Real.log 2))
+info: PhysProof/Validation/LandauerLadderTest.lean:560:0: PhysProof.landauer_jun2014_band_lower_edge_matches_derived :
+  TestablePrediction.theoreticalBound LandauerJun2014AsymptoticTest =
+    Set.Icc (1 - ↑landauer_jun2014_asymptotic.uncertainty) 3
+info: PhysProof/Validation/LandauerLadderTest.lean:561:0: PhysProof.landauer_gaudenzi2018_band_lower_edge_matches_derived :
+  TestablePrediction.theoreticalBound LandauerGaudenzi2018Test = Set.Icc (1 - ↑landauer_gaudenzi2018_fe8.uncertainty) 3
+info: PhysProof/Validation/LandauerLadderTest.lean:562:0: PhysProof.landauer_ladder_floor_minus_sigma_band_iff (m : Measurement) (hi : ℝ) :
+  m.consistentWith (Set.Icc (1 - ↑m.uncertainty) hi) ↔ 1 ≤ ↑m.value ∧ ↑m.value + ↑m.uncertainty ≤ hi
+info: PhysProof/Validation/LandauerLadderTest.lean:600:0: PhysProof.landauer_hong2016_whole_interval_above_floor :
+  1 < ↑landauer_hong2016_nanomagnet.value - ↑landauer_hong2016_nanomagnet.uncertainty
+info: PhysProof/Validation/LandauerLadderTest.lean:601:0: PhysProof.landauer_jun2014_asymptotic_straddles_floor :
+  ↑landauer_jun2014_asymptotic.value - ↑landauer_jun2014_asymptotic.uncertainty < 1 ∧
+    1 ≤ ↑landauer_jun2014_asymptotic.value ∧
+      1 ≤ ↑landauer_jun2014_asymptotic.value + ↑landauer_jun2014_asymptotic.uncertainty
+info: PhysProof/Validation/LandauerLadderTest.lean:602:0: PhysProof.landauer_gaudenzi2018_fe8_straddles_floor :
+  ↑landauer_gaudenzi2018_fe8.value - ↑landauer_gaudenzi2018_fe8.uncertainty < 1 ∧
+    1 ≤ ↑landauer_gaudenzi2018_fe8.value ∧ 1 ≤ ↑landauer_gaudenzi2018_fe8.value + ↑landauer_gaudenzi2018_fe8.uncertainty
+info: PhysProof/Validation/LandauerLadderTest.lean:603:0: PhysProof.landauer_ladder_central_values_ordered :
+  ↑landauer_jun2014_asymptotic.value < ↑landauer_gaudenzi2018_fe8.value ∧
+    ↑landauer_gaudenzi2018_fe8.value < ↑landauer_hong2016_nanomagnet.value
+info: PhysProof/Validation/LandauerLadderTest.lean:654:0: PhysProof.landauer_hong2016_not_sub_landauer : ¬landauer_hong2016_nanomagnet.consistentWith (Set.Iio 1)
+info: PhysProof/Validation/LandauerLadderTest.lean:655:0: PhysProof.sub_landauer_erasure_falsified (T : Prop) (hT : T → landauer_hong2016_nanomagnet.consistentWith (Set.Iio 1)) :
+  ¬T
+info: PhysProof/Validation/LandauerLadderTest.lean:656:0: PhysProof.landauer_floor_violating_theory_falsified (T : Prop)
+  (hT : T → ¬landauer_hong2016_nanomagnet.consistentWith (Set.Icc 1 3)) : ¬T
+info: PhysProof/Validation/LandauerLadderTest.lean:684:0: PhysProof.gaudenzi2018_action_product_clears_ml_floor :
+  Axioms.piHbarHalfJouleSeconds ≤ 231 / 100 * 10 ^ (-30) ∧
+    10 ^ 4 * Axioms.piHbarHalfJouleSeconds ≤ 231 / 100 * 10 ^ (-30)
+info: PhysProof/Validation/LandauerLadderTest.lean:705:0: PhysProof.landauer_ladder_dimensions :
+  landauer_hong2016_nanomagnet.dimension = Dimension.energy ∧
+    landauer_jun2014_asymptotic.dimension = Dimension.energy ∧ landauer_gaudenzi2018_fe8.dimension = Dimension.energy
+ℹ [8886/8898] Replayed PhysProof.Validation.ParticlePhysics.HydrogenLikeLadderTest
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:873:0: PhysProof.hydrogen_1s_3s_grinin2020 : Measurement
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:874:0: PhysProof.hydrogen_ladder_ratio_1s3s_1s2s : Measurement
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:875:0: PhysProof.hydrogen_lamb_1s_berkeland1995 : Measurement
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:876:0: PhysProof.muonium_1s_2s_meyer2000 : Measurement
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:877:0: PhysProof.positronium_1s_2s_fee1993 : Measurement
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:878:0: PhysProof.hydrogen_like_ladder_dimensions :
+  hydrogen_1s_3s_grinin2020.dimension = Dimension.frequency ∧
+    hydrogen_lamb_1s_berkeland1995.dimension = Dimension.frequency ∧
+      muonium_1s_2s_meyer2000.dimension = Dimension.frequency ∧
+        positronium_1s_2s_fee1993.dimension = Dimension.frequency ∧
+          hydrogen_ladder_ratio_1s3s_1s2s.dimension = Dimension.dimensionless
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:879:0: PhysProof.hydrogen_ladder_ratio_is_quotient :
+  hydrogen_ladder_ratio_1s3s_1s2s.value = hydrogen_1s_3s_grinin2020.value / hydrogen_1s_2s.value
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:880:0: PhysProof.hydrogen_ladder_ratio_uncertainty_conservative :
+  (hydrogen_1s_3s_grinin2020.value + hydrogen_1s_3s_grinin2020.uncertainty) /
+        (hydrogen_1s_2s.value - hydrogen_1s_2s.uncertainty) ≤
+      hydrogen_ladder_ratio_1s3s_1s2s.value + hydrogen_ladder_ratio_1s3s_1s2s.uncertainty ∧
+    hydrogen_ladder_ratio_1s3s_1s2s.value - hydrogen_ladder_ratio_1s3s_1s2s.uncertainty ≤
+      (hydrogen_1s_3s_grinin2020.value - hydrogen_1s_3s_grinin2020.uncertainty) /
+        (hydrogen_1s_2s.value + hydrogen_1s_2s.uncertainty)
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:881:0: PhysProof.ladder_ratio_1s3s_over_1s2s_matches_derived (R : ℚ) (hR : R ≠ 0) :
+  rydbergTransition R 1 3 ⋯ ⋯ / rydbergTransition R 1 2 ⋯ ⋯ = 32 / 27
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:882:0: PhysProof.ladder_ratio_reduced_mass_cancels (R μ : ℚ) (hR : R ≠ 0) (hμ : μ ≠ 0) :
+  rydbergTransition (R * μ) 1 3 ⋯ ⋯ / rydbergTransition (R * μ) 1 2 ⋯ ⋯ =
+    rydbergTransition R 1 3 ⋯ ⋯ / rydbergTransition R 1 2 ⋯ ⋯
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:883:0: PhysProof.ladder_band_lock :
+  32 / 27 * (1 - 3 / 10 ^ 6) < 11851817 / 10000000 ∧
+    11851887 / 10000000 < 32 / 27 * (1 + 3 / 10 ^ 6) ∧ 11851817 / 10000000 < 32 / 27 ∧ 32 / 27 < 11851887 / 10000000
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:884:0: PhysProof.hydrogenLadderRatioTest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:885:0: PhysProof.ladder_ratio_not_consistent_at_1e6 :
+  ¬hydrogen_ladder_ratio_1s3s_1s2s.consistentWith (Set.Icc (37037 / 31250) (1000001 / 843750))
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:886:0: PhysProof.ladder_ratio_fine_structure_resolved :
+  130 / 10 ^ 8 < hydrogen_ladder_ratio_1s3s_1s2s.value / (32 / 27) - 1 ∧
+    hydrogen_ladder_ratio_1s3s_1s2s.value / (32 / 27) - 1 < 132 / 10 ^ 8 ∧
+      110 / 10 ^ 8 < 1 / (48 * alpha_inverse_codata2022.value ^ 2) ∧
+        1 / (48 * alpha_inverse_codata2022.value ^ 2) < 112 / 10 ^ 8 ∧
+          18 / 10 ^ 8 <
+              hydrogen_ladder_ratio_1s3s_1s2s.value / (32 / 27) - 1 - 1 / (48 * alpha_inverse_codata2022.value ^ 2) ∧
+            hydrogen_ladder_ratio_1s3s_1s2s.value / (32 / 27) - 1 - 1 / (48 * alpha_inverse_codata2022.value ^ 2) <
+              22 / 10 ^ 8
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:887:0: PhysProof.hydrogen_1s_3s_reducedMass_matches_derived :
+  hydrogen_1s_3s_reducedMass_Hz = 8 / 9 * rydbergFrequency.value * reducedMassFactor ∧
+    2922712205851 * 10 ^ 3 < hydrogen_1s_3s_reducedMass_Hz ∧ hydrogen_1s_3s_reducedMass_Hz < 2922712205852 * 10 ^ 3
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:888:0: PhysProof.hydrogen1S3SReducedMassTest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:889:0: PhysProof.hydrogen_1s_3s_infiniteMass_bohr_falsified :
+  ¬hydrogen_1s_3s_grinin2020.consistentWith (Set.Icc (3289743264991992476 / 1125) (3289940655509607524 / 1125))
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:890:0: PhysProof.lamb_1s_band_matches_derived :
+  725396 / 100 < lamb1S_sandwich_lo_MHz ∧
+    lamb1S_sandwich_lo_MHz < 725397 / 100 ∧
+      846296 / 100 < lamb1S_sandwich_hi_MHz ∧ lamb1S_sandwich_hi_MHz < 846297 / 100
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:891:0: PhysProof.lamb_residual_MHz_in_sandwich_band :
+  lamb1S_sandwich_lo_MHz < (ionization_dirac_codata_eV - hydrogen_ionization_nist.value) * eOverH_HzPerEV / 10 ^ 6 ∧
+    (ionization_dirac_codata_eV - hydrogen_ionization_nist.value) * eOverH_HzPerEV / 10 ^ 6 < lamb1S_sandwich_hi_MHz
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:892:0: PhysProof.lamb_1s_residual_brackets :
+  8147 < (ionization_dirac_codata_eV - hydrogen_ionization_nist.value) * eOverH_HzPerEV / 10 ^ 6 ∧
+    (ionization_dirac_codata_eV - hydrogen_ionization_nist.value) * eOverH_HzPerEV / 10 ^ 6 < 8148 ∧
+      25 <
+          hydrogen_lamb_1s_berkeland1995.value -
+            (ionization_dirac_codata_eV - hydrogen_ionization_nist.value) * eOverH_HzPerEV / 10 ^ 6 ∧
+        hydrogen_lamb_1s_berkeland1995.value -
+            (ionization_dirac_codata_eV - hydrogen_ionization_nist.value) * eOverH_HzPerEV / 10 ^ 6 <
+          251 / 10
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:893:0: PhysProof.hydrogenLamb1STest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:894:0: PhysProof.lamb_1s_falsifies_dirac : ¬hydrogen_lamb_1s_berkeland1995.consistentWith (Set.Icc 0 1)
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:895:0: PhysProof.muoniumPrediction_1s_2s_matches_derived :
+  muoniumPrediction_1s_2s = 3 / 4 * rydbergFrequency.value * muoniumReducedMassFactor ∧
+    2455505829507 * 10 ^ 3 < muoniumPrediction_1s_2s ∧ muoniumPrediction_1s_2s < 2455505829508 * 10 ^ 3
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:896:0: PhysProof.muoniumReducedMassTest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:897:0: PhysProof.muonium_residual_bracket :
+  9 / 10 ^ 6 < muonium_1s_2s_meyer2000.value / muoniumPrediction_1s_2s - 1 ∧
+    muonium_1s_2s_meyer2000.value / muoniumPrediction_1s_2s - 1 < 10 / 10 ^ 6 ∧
+      9 / 10 ^ 6 < hydrogen_1s_2s.value / reducedMassPrediction_1s_2s - 1 ∧
+        hydrogen_1s_2s.value / reducedMassPrediction_1s_2s - 1 < 10 / 10 ^ 6
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:898:0: PhysProof.muonium_infiniteMass_bohr_falsified :
+  ¬muonium_1s_2s_meyer2000.consistentWith (Set.Icc (1233666061279348119 / 500) (1233715408908751881 / 500))
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:899:0: PhysProof.positroniumPrediction_1s_2s_matches_derived :
+  positroniumPrediction_1s_2s = 3 / 8 * rydbergFrequency.value ∧
+    positroniumPrediction_1s_2s = rydbergPrediction_1s_2s / 2 ∧ positroniumPrediction_1s_2s = 1233690735094050
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:900:0: PhysProof.positroniumBohrTest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:901:0: PhysProof.positronium_naive_not_consistent_at_3e5 :
+  ¬positronium_1s_2s_fee1993.consistentWith (Set.Icc (12336537243719971785 / 10000) (12337277458161028215 / 10000))
+info: PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean:902:0: PhysProof.positronium_residual_bracket :
+  -7 / 10 ^ 5 < positronium_1s_2s_fee1993.value / positroniumPrediction_1s_2s - 1 ∧
+    positronium_1s_2s_fee1993.value / positroniumPrediction_1s_2s - 1 < -6 / 10 ^ 5
+⚠ [8888/8898] Replayed PhysProof.Foundations.Metatheory.PvsNPCompiled
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:438:0: PhysProof.Metatheory.PvsNPCompiled.threshold_models_audit :
+  classifyThresholdSampling ThresholdSampling.distinctVariables = PvsNPVerdict.citedTheorem ∧
+    classifyThresholdSampling ThresholdSampling.repeatedVariables = PvsNPVerdict.openProblem
+warning: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:760:8: declaration uses `sorry`
+warning: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:791:8: declaration uses `sorry`
+warning: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:830:8: declaration uses `sorry`
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:851:0: classifyPvsNPClaim : PvsNPClaim → PvsNPVerdict
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:852:0: pvsnp_claims_audit : (List.filter (fun c ↦ classifyPvsNPClaim c == PvsNPVerdict.provenInHouse) allPvsNPClaims).length =
+    11 ∧
+  (List.filter (fun c ↦ classifyPvsNPClaim c == PvsNPVerdict.citedTheorem) allPvsNPClaims).length = 5 ∧
+    (List.filter (fun c ↦ classifyPvsNPClaim c == PvsNPVerdict.empiricallyAnchored) allPvsNPClaims).length = 1 ∧
+      (List.filter (fun c ↦ classifyPvsNPClaim c == PvsNPVerdict.selfMeasured) allPvsNPClaims).length = 2 ∧
+        (List.filter (fun c ↦ classifyPvsNPClaim c == PvsNPVerdict.openProblem) allPvsNPClaims).length = 2 ∧
+          (List.filter (fun c ↦ classifyPvsNPClaim c == PvsNPVerdict.permanentGap) allPvsNPClaims).length = 1 ∧
+            (List.filter (fun c ↦ classifyPvsNPClaim c == PvsNPVerdict.outOfScope) allPvsNPClaims).length = 2
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:853:0: p_within_np : ∀ (L : DecisionProblem), InP L → InNP L
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:854:0: p_eq_np_iff_np_within_p : (∀ (L : DecisionProblem), InNP L → InP L) ↔ ∀ (L : DecisionProblem), InP L ↔ InNP L
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:855:0: unbounded_needle_and_haystack : (Computable fun p ↦ Nat.Partrec.Code.evaln p.1.1 p.1.2 p.2) ∧
+  ∀ (n : ℕ), ¬ComputablePred fun c ↦ (c.eval n).Dom
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:856:0: polynomial_haystack_is_finite : ∀ (V : List Bool → Bool) (k : ℕ) (x : List Bool),
+  ((∃ u, u.length = k ∧ V (x ++ u) = true) ↔ ∃ u, V (x ++ ↑u) = true) ∧ Fintype.card (List.Vector Bool k) = 2 ^ k
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:857:0: finite_table_does_not_fix_growth : ∀ (N : ℕ),
+  ∃ f g,
+    (∀ n ≤ N, f n = g n) ∧
+      (∃ p, ∀ (n : ℕ), f n ≤ Polynomial.eval n p) ∧ ∀ (p : Polynomial ℕ), ∃ n, Polynomial.eval n p < g n
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:858:0: every_polynomial_falls_below_two_pow : ∀ (p : Polynomial ℕ) (M : ℕ), ∃ n, M < n ∧ Polynomial.eval n p < 2 ^ n
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:859:0: one_clause_in_eight_is_falsified : ∀ (n : ℕ) (σ : Fin n → Bool),
+  8 * {c | satisfies σ c = false}.card = Fintype.card (Clause3 n)
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:860:0: first_moment_bound_holds : ∀ (n m : ℕ), 0 < n → satProb n m ≤ 2 ^ n * (7 / 8) ^ m
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:861:0: first_moment_threshold_bracketed : (∀ (α : ℝ),
+    Real.log 2 / Real.log (8 / 7) < α → Tendsto (fun n ↦ 2 ^ n * (7 / 8) ^ (α * ↑n)) atTop (𝓝 0)) ∧
+  519 / 100 < Real.log 2 / Real.log (8 / 7) ∧ Real.log 2 / Real.log (8 / 7) < 52 / 10
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:862:0: brute_force_leaves_the_universe : ∀ (n : ℕ), 399 ≤ n → universeOps_lloyd2002 < 2 ^ n
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:863:0: brute_force_leaves_the_laptop : ∀ (n : ℕ), 228 ≤ n → laptopLifetimeOps < 2 ^ n
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:864:0: p_ne_np_open : PNeNP
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:902:0: 'PhysProof.Metatheory.PvsNPCompiled.pvsnp_claims_audit' does not depend on any axioms
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:903:0: 'PhysProof.Metatheory.PvsNPCompiled.p_within_np' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:904:0: 'PhysProof.Metatheory.PvsNPCompiled.first_moment_threshold_bracketed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:905:0: 'PhysProof.Metatheory.PvsNPCompiled.brute_force_leaves_the_universe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [8889/8898] Replayed PhysProof.Interactive.Explore
+info: PhysProof/Interactive/Explore.lean:130:0: some 4
+info: PhysProof/Interactive/Explore.lean:135:0: 29
+info: PhysProof/Interactive/Explore.lean:145:0: true
+info: PhysProof/Interactive/Explore.lean:149:0: false
+info: PhysProof/Interactive/Explore.lean:153:0: false
+info: PhysProof/Interactive/Explore.lean:157:0: true
+info: PhysProof/Interactive/Explore.lean:161:0: 29
+info: PhysProof/Interactive/Explore.lean:188:0: false
+info: PhysProof/Interactive/Explore.lean:189:0: true
+info: PhysProof/Interactive/Explore.lean:190:0: true
+info: PhysProof/Interactive/Explore.lean:204:0: PhysProof.z_boson_mass : Measurement
+info: PhysProof/Interactive/Explore.lean:208:0: PhysProof.z_boson_mass_consistent : z_boson_mass.consistentWith (Set.Icc 88 95)
+info: PhysProof/Interactive/Explore.lean:212:0: PhysProof.neutron_heavier_than_proton :
+  ↑proton_mass_mev.value + ↑proton_mass_mev.uncertainty < ↑neutron_mass_mev.value - ↑neutron_mass_mev.uncertainty
+info: PhysProof/Interactive/Explore.lean:216:0: PhysProof.lepton_mass_hierarchy :
+  ↑electron_mass_mev.value + ↑electron_mass_mev.uncertainty < ↑muon_mass_mev.value - ↑muon_mass_mev.uncertainty ∧
+    ↑muon_mass_mev.value + ↑muon_mass_mev.uncertainty < ↑tau_lepton_mass.value - ↑tau_lepton_mass.uncertainty
+info: PhysProof/Interactive/Explore.lean:225:0: PhysProof.alpha_inverse_codata2022 : Measurement
+info: PhysProof/Interactive/Explore.lean:229:0: PhysProof.alpha_codata_shift_detected : alpha_inverse_codata2018.disjointFrom alpha_inverse_codata2022
+info: PhysProof/Interactive/Explore.lean:233:0: PhysProof.alpha_s_mz : Measurement
+info: PhysProof/Interactive/Explore.lean:242:0: PhysProof.hensen2015 : Measurement
+info: PhysProof/Interactive/Explore.lean:246:0: PhysProof.hensen_violates_lhv : ¬hensen2015.consistentWith (Set.Icc 0 2)
+info: PhysProof/Interactive/Explore.lean:249:0: PhysProof.hensen_consistent_with_qm : hensen2015.consistentWith (Set.Icc 0 (2 * √2))
+info: PhysProof/Interactive/Explore.lean:252:0: PhysProof.lhv_falsified_by_hensen (T : Prop) (hT : T → hensen2015.consistentWith (Set.Icc 0 2)) : ¬T
+info: PhysProof/Interactive/Explore.lean:264:0: noether_conservation : ∀ (L : AutonomousLagrangian ℝ) (sym : ActionSymmetry L) (q : ℝ → ℝ),
+  isEulerLagrange L q →
+    ContDiff ℝ 2 q →
+      ContDiff ℝ 2 (Function.uncurry L.toFun) →
+        ∀ (t : ℝ), HasDerivAt (fun s ↦ NoetherCharge L sym (q s) (deriv q s)) 0 t
+info: PhysProof/Interactive/Explore.lean:268:0: translation_symmetry_implies_momentum_conservation : ∀ (L : AutonomousLagrangian ℝ) (q : ℝ → ℝ),
+  isEulerLagrange L q →
+    ContDiff ℝ 2 q →
+      ContDiff ℝ 2 (Function.uncurry L.toFun) →
+        (∀ (a x v : ℝ), L.toFun (x + a) v = L.toFun x v) →
+          ∀ (t : ℝ), HasDerivAt (fun s ↦ deriv (L.toFun (q s)) (deriv q s)) 0 t
+info: PhysProof/Interactive/Explore.lean:271:0: time_translation_implies_energy_conservation : ∀ (L : AutonomousLagrangian ℝ) (q : ℝ → ℝ),
+  isEulerLagrange L q →
+    ContDiff ℝ 2 q →
+      ContDiff ℝ 2 (Function.uncurry L.toFun) →
+        ∀ (t : ℝ),
+          HasDerivAt (fun s ↦ (fderiv ℝ (fun v ↦ L.toFun (q s) v) (deriv q s)) (deriv q s) - L.toFun (q s) (deriv q s))
+            0 t
+info: PhysProof/Interactive/Explore.lean:274:0: @rotation_symmetry_implies_angular_momentum_conservation : ∀ {n : ℕ}
+  (L : AutonomousLagrangian (EuclideanSpace ℝ (Fin n))) (q : ℝ → EuclideanSpace ℝ (Fin n)),
+  (∀ (R : Matrix (Fin n) (Fin n) ℝ),
+      R * R.transpose = 1 →
+        R.det = 1 →
+          ∀ (x v : EuclideanSpace ℝ (Fin n)),
+            L.toFun ((EuclideanSpace.equiv (Fin n) ℝ).symm (R.mulVec ((EuclideanSpace.equiv (Fin n) ℝ) x)))
+                ((EuclideanSpace.equiv (Fin n) ℝ).symm (R.mulVec ((EuclideanSpace.equiv (Fin n) ℝ) v))) =
+              L.toFun x v) →
+    ContDiff ℝ 2 q →
+      ContDiff ℝ 2 (Function.uncurry L.toFun) →
+        (∀ (t : ℝ),
+            HasDerivAt (fun s ↦ fderiv ℝ (L.toFun (q s)) (deriv q s)) (fderiv ℝ (fun x ↦ L.toFun x (deriv q t)) (q t))
+              t) →
+          (∀ (ξ : Matrix (Fin n) (Fin n) ℝ),
+              ξ.transpose = -ξ →
+                ∀ (x v : EuclideanSpace ℝ (Fin n)),
+                  (fderiv ℝ (fun x' ↦ L.toFun x' v) x)
+                        ((EuclideanSpace.equiv (Fin n) ℝ).symm (ξ.mulVec ((EuclideanSpace.equiv (Fin n) ℝ) x))) +
+                      (fderiv ℝ (L.toFun x) v)
+                        ((EuclideanSpace.equiv (Fin n) ℝ).symm (ξ.mulVec ((EuclideanSpace.equiv (Fin n) ℝ) v))) =
+                    0) →
+            ∀ (ξ : Matrix (Fin n) (Fin n) ℝ),
+              ξ.transpose = -ξ →
+                ∀ (t : ℝ),
+                  HasDerivAt
+                    (fun s ↦
+                      have qCoord := (EuclideanSpace.equiv (Fin n) ℝ) (q s);
+                      have _vCoord := (EuclideanSpace.equiv (Fin n) ℝ) (deriv q s);
+                      (fderiv ℝ (L.toFun (q s)) (deriv q s)) ((EuclideanSpace.equiv (Fin n) ℝ).symm (ξ.mulVec qCoord)))
+                    0 t
+info: PhysProof/Interactive/Explore.lean:282:0: ConstructorTheory.Task : Type u_1 → Type u_1
+info: PhysProof/Interactive/Explore.lean:285:0: @ConstructorTheory.Task.IsPossible : {S : Type u_1} → ConstructorTheory.Task S → Prop
+info: PhysProof/Interactive/Explore.lean:288:0: @ConstructorTheory.Task.compose : {S : Type u_1} →
+  ConstructorTheory.Task S → ConstructorTheory.Task S → ConstructorTheory.Task S
+info: PhysProof/Interactive/Explore.lean:295:0: fredkinGate_bijective : Function.Bijective fredkinGate
+info: PhysProof/Interactive/Explore.lean:298:0: toffoliGate_bijective : Function.Bijective toffoliGate
+info: PhysProof/Interactive/Explore.lean:301:0: @reversible_CA_information_conservation : ∀ {S : Type u_1} [inst : Fintype S] [inst_1 : DecidableEq S]
+  (ca : CellularAutomaton S), ca.IsReversible → ∀ (n : ℕ), Function.Injective fun x ↦ ca.evolve x n
+info: PhysProof/Interactive/Explore.lean:310:0: yang_mills_existence_and_mass_gap : ∀ (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G]
+  [inst_2 : CompactSimpleLieGroup G] (H_space : Type) [hnag : NormedAddCommGroup H_space]
+  [hips : InnerProductSpace ℂ H_space] [hcs : CompleteSpace H_space]
+  (qft : WightmanTheory (yangMillsFieldContent G) H_space) (classicalAction : (MinkowskiSpace → ℝ) → ℝ)
+  (eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ),
+  qft.isNontrivial →
+    ∀ (Δ : ℝ),
+      0 < Δ →
+        qft.hasMassGap Δ →
+          qft.hasClassicalLimit classicalAction eulerLagrangeOp →
+            ∃ H_space x x_1,
+              ∃ (x_2 : CompleteSpace H_space),
+                ∃ qft,
+                  qft.isNontrivial ∧
+                    (∃ Δ, 0 < Δ ∧ qft.hasMassGap Δ) ∧ qft.hasClassicalLimit classicalAction eulerLagrangeOp
+warning: PhysProof/Interactive/Explore.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Interactive/Explore.lean:53:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Interactive/Explore.lean:55:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Interactive/Explore.lean:56:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Interactive/Explore.lean:77:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Interactive/Explore.lean:86:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+ℹ [8890/8898] Built PhysProof.Foundations.Complexity.CookLevin.BitTransfer (2.1s)
+info: PhysProof/Foundations/Complexity/CookLevin/BitTransfer.lean:78:0: PhysProof.CookLevin.Machines.BitTransfer.fromTapes {K Λ σ : Type} {Γ : K → Type} [DecidableEq K] (src dst : K)
+  (hne : src ≠ dst) (ea : Γ src ≃ Bool) (eb : Γ dst ≃ Bool) (label : Λ) (target : Option Λ)
+  (code : Λ → TM2.Stmt Γ Λ (σ × Option Bool)) (hcode : code label = loop src dst ea eb label target)
+  (base : (k : K) → List (Γ k)) (s : σ) :
+  Trace (TM2.step code) ((base src).length + 1) { l := some label, var := (s, none), stk := base }
+    { l := target, var := (s, none),
+      stk := tapesAt src dst base [] (List.map (fun a ↦ eb.symm (ea a)) (base src).reverse ++ base dst) }
+⚠ [8891/8898] Built PhysProof.Foundations.Complexity.CookLevin.DuplicateMachine (2.7s)
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:52:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:59:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:66:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:73:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:101:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:111:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:121:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:131:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:144:18: 'simp [Machine.initialCfg, Machine.single, machine, cfg]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:144:18: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue]
+info: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:144:78: 'exact List.map_id bits' uses '⊢'!
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:144:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:150:18: 'simp [Machine.finalCfg, Machine.single, machine, cfg]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:150:18: Try this:
+  [apply] simp only [Fin.reduceFinMk, Fin.isValue]
+info: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:150:76: 'exact List.map_id bits' uses '⊢'!
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:150:72: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:178:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:179:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Foundations/Complexity/CookLevin/DuplicateMachine.lean:181:0: PhysProof.CookLevin.Machines.DuplicateMachine.computable : TM2ComputableInPolyTime id pairBits fun word ↦ (word, word)
+⚠ [8892/8898] Built PhysProof.Foundations.Complexity.CookLevin.SwapMachine (2.7s)
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:48:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:55:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:62:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:69:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:76:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:83:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:90:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:114:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:128:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:138:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:148:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:158:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:171:18: 'simp [Machine.initialCfg, Machine.single, machine, cfg]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:171:18: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue]
+info: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:171:78: 'exact List.map_id bits' uses '⊢'!
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:171:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:177:18: 'simp [Machine.finalCfg, Machine.single, machine, cfg]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:177:18: Try this:
+  [apply] simp only [Fin.reduceFinMk, Fin.isValue]
+info: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:177:76: 'exact List.map_id bits' uses '⊢'!
+warning: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:177:72: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PhysProof/Foundations/Complexity/CookLevin/SwapMachine.lean:215:0: PhysProof.CookLevin.Machines.SwapMachine.computable : TM2ComputableInPolyTime pairBits pairBits Prod.swap
+⚠ [8893/8898] Built PhysProof.Foundations.Complexity.CookLevin.MapSecondMachine (3.2s)
+warning: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:182:39: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:190:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:243:54: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:252:6: 'simp [Machine.initialCfg, Machine.single, machine, cfg, extras, MachineEmbedding.tapes]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:252:6: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue]
+info: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:252:98: 'exact List.map_id bits' uses '⊢'!
+warning: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:252:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:252:94: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:261:6: 'simp [Machine.finalCfg, Machine.single, machine, cfg, extras, MachineEmbedding.tapes]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:261:6: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue]
+info: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:261:96: 'exact List.map_id bits' uses '⊢'!
+warning: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:261:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:261:92: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:316:0: PhysProof.CookLevin.Machines.MapSecondMachine.run (M : Machine) {n : ℕ} {word output : List Bool}
+  (h : Trace M.step n (M.initialCfg word) (M.finalCfg output)) (question : List Bool) :
+  Trace (machine M).step (n + 4 * question.length + 2 * word.length + 2 * output.length + 9)
+    ((machine M).initialCfg (pairBits (question, word))) ((machine M).finalCfg (pairBits (question, output)))
+info: PhysProof/Foundations/Complexity/CookLevin/MapSecondMachine.lean:317:0: PhysProof.CookLevin.Machines.MapSecondMachine.computable {α β : Type} {ea : α → List Bool} {eb : β → List Bool}
+  {f : α → β} (h : TM2ComputableInPolyTime ea eb f) :
+  TM2ComputableInPolyTime (pairEncoding ea) (pairEncoding eb) fun p ↦ (p.1, f p.2)
+ℹ [8894/8898] Built PhysProof.Foundations.Complexity.CookLevin.ContextClosure (1.9s)
+info: PhysProof/Foundations/Complexity/CookLevin/ContextClosure.lean:114:0: PhysProof.CookLevin.ContextClosure.mapFirst {α β γ : Type} (ec : γ → List Bool) {ea : α → List Bool}
+  {eb : β → List Bool} {f : α → β} (P : PolyProgram ea eb f) :
+  PolyProgram (pairEncoding ea ec) (pairEncoding eb ec) fun p ↦ (f p.1, p.2)
+info: PhysProof/Foundations/Complexity/CookLevin/ContextClosure.lean:115:0: PhysProof.CookLevin.ContextClosure.fanout {α β γ : Type} {ea : α → List Bool} {eb : β → List Bool} {ec : γ → List Bool}
+  {f : α → β} {g : α → γ} (P : PolyProgram ea eb f) (Q : PolyProgram ea ec g) :
+  PolyProgram ea (pairEncoding eb ec) fun a ↦ (f a, g a)
+info: PhysProof/Foundations/Complexity/CookLevin/ContextClosure.lean:116:0: PhysProof.CookLevin.ContextClosure.conjunction {α : Type} {ea : α → List Bool} {f g : α → Bool}
+  (P : PolyProgram ea (fun b ↦ [b]) f) (Q : PolyProgram ea (fun b ↦ [b]) g) :
+  PolyProgram ea (fun b ↦ [b]) fun a ↦ f a && g a
+⚠ [8895/8898] Built PhysProof.Foundations.Complexity.CookLevin.UnaryDecision (2.2s)
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean:56:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean:63:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean:70:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean:77:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean:84:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean:161:18: 'simp [Machine.initialCfg, Machine.single, machine, cfg]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean:161:18: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue]
+info: PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean:161:78: 'exact List.map_id bits' uses '⊢'!
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean:161:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean:167:18: 'simp [Machine.finalCfg, Machine.single, machine, cfg]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean:167:18: Try this:
+  [apply] simp only [Fin.reduceFinMk, Fin.isValue]
+info: PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean:167:76: 'exact List.map_id bits' uses '⊢'!
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean:167:72: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean:221:0: PhysProof.CookLevin.Machines.UnaryDecision.equality :
+  PolyProgram (ContextClosure.pairEncoding natBits natBits) (fun b ↦ [b]) fun p ↦ decide (p.1 = p.2)
+ℹ [8896/8898] Built PhysProof.Foundations.Complexity.CookLevin.VerifierAssembly (1.8s)
+info: PhysProof/Foundations/Complexity/CookLevin/VerifierAssembly.lean:74:0: PhysProof.CookLevin.VerifierAssembly.computation (p : Polynomial ℕ) (V : Complexity.DecisionProblem)
+  (hV : TM2ComputableInPolyTime id (fun b ↦ [b]) V) :
+  TM2ComputableInPolyTime pairBits (fun b ↦ [b]) (checkedVerifier p V)
+info: PhysProof/Foundations/Complexity/CookLevin/VerifierAssembly.lean:75:0: PhysProof.CookLevin.VerifierAssembly.original_inNP_to_framed (L : Complexity.DecisionProblem) (hL : Complexity.InNP L) :
+  InNP fun x ↦ L x = true
+⚠ [8897/8898] Built PhysProof (39s)
+warning: PhysProof.lean:1155:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1249:0: -- Found 0 errors in 17082 declarations (plus 18601 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+Build completed successfully (8898 jobs).

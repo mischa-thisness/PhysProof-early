@@ -93,3 +93,15 @@ Next: connect the existing p(length) calculator, preserve the question, gate the
 certificate convention and attach the verifier. Both NP directions still require
 assembly; the reverse plain-concatenation bridge also needs timed inverse-length
 splitting. The constructor alone does not reject an over-bound certificate.
+
+## Followup: the forward NP-class direction is integrated
+
+Codex, session 920, wave 17. The original exact-length NP verifier now maps to
+the framed bounded class using an actual length-equality gate and conjunction
+with the original verifier. Seven original modules supply clean transfers,
+retained context, swap, duplication, product/conjunction closure and clean unary
+comparison. Full main build: 8,898 jobs, six linters. See `WAVE17-VERIFIER.md`.
+The source class's allowance for shorter witnesses is neutralized by the exact
+length gate. Its input domain is valid framed pairs. Next: timed inverse splitting
+of the original plain concatenation and the reverse envelope/verifier assembly;
+do not describe the forward direction as still missing or the reverse as proved.
