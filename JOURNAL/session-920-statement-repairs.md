@@ -156,6 +156,10 @@ Their original source timestamps were restored after that comparison; compiler
 bytes and replay receipts were untouched. The pair hashes are recorded. This
 remains a warm-cache validation, not a cold rebuild. Later independent commits
 on shared main are outside the checked snapshot.
+After the final merge, the continuity-only record was rebuilt from the complete
+canonical checkout and its public readback matched exactly. This includes the
+newer shared accounts and evidence, without replacing any proof metrics. The
+final canonical session-920 continuity check passes.
 
 ## Next decision
 
