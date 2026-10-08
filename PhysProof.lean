@@ -223,6 +223,7 @@ import PhysProof.Targets.GridAreaLaw
 import PhysProof.Foundations.Complexity.QMA
 import PhysProof.Foundations.Complexity.QMAUnitary
 import PhysProof.Foundations.Complexity.QMAClassical
+import PhysProof.Foundations.Complexity.QMAReversible
 import PhysProof.Foundations.Complexity.PolyTimeClosure
 import PhysProof.Foundations.Complexity.CookLevin.PortChecks
 import PhysProof.Foundations.Complexity.CookLevin.FiniteAlphabetBridge

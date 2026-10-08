@@ -884,3 +884,28 @@ queries must not collapse distinct gate wires.
 In plain language: the proof was present; the audit now sees its existing
 example. The next circuit factory still needs an adapter for its exact wire
 format, with a checked clock. Analogy confidence: 98/100.
+
+### Codex: audit clarification verified, then exact NOT construction
+
+The wave-23 audit clarification is verified live at `e93a5382f`: exact catalogue
+and source, both browser suites, 16 smoke checks, 11 API routes and all 28
+full-tier header rows pass. The calibration event
+`1b127c8b-5908-4b72-a680-83536ac70583` also reads back exactly. This changes no
+mathematics; the notation and disclosure make the existing proof easier to audit.
+
+Wave 24 then proves the exact H,T,T,T,T,H NOT gadget on arbitrary valid wires,
+composition of actual circuit matrices/permutations, and full witness-mass
+acceptance when the measured zero ancilla is flipped. The 193-line module has
+pure-kernel guards and inline zero-qubit/CNOT composition examples. The isolated
+build passes 8,270 jobs; main passes 8,924 jobs, 17,739 declarations plus 19,645
+generated, with all six linters. Full-tree scanners find no premise or
+construction findings in the module. Detailed evidence and remaining scope:
+`META/openai-math-review-2026-10-06/WAVE24-QMA-NOT.md`.
+
+A08 remains partial. Toffoli, reversible CNF evaluation and the timed marked-binary
+circuit writer remain necessary. Heartbeat 716 and its animated desktop/mobile
+art are publicly verified; the wave-24 code publication is checked separately.
+
+In plain language: a reusable six-gate switch now has its entire wave action
+checked, including phases. Building the factory that prints whole verifier
+circuits is still a separate task. Analogy confidence: 98/100.

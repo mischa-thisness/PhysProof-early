@@ -1,0 +1,2554 @@
+{
+  "orphan": {
+    "input_sha256": "835c45ab46d8319277f6e6583297db6bad0ff342bf7f28b0619af6bcd05ad5a4",
+    "stats": {
+      "files_scanned": 613,
+      "declarations_parsed": 16994,
+      "prop_valued_defs": 108,
+      "prop_def_unfoldings": 125,
+      "definition_sites": 4153,
+      "producer_symbols": 1518,
+      "theorems_with_premises": 6419,
+      "suppressed_declarations": 0,
+      "data_alias_premises_skipped": 2495,
+      "placeholder_only_symbols": 51,
+      "sorry_db_loaded": true,
+      "findings_total": 79,
+      "by_tier": {
+        "unreachable_theorem": 14,
+        "premise_currently_unsuppliable": 65
+      },
+      "by_severity": {
+        "high": 14,
+        "medium": 65
+      },
+      "closed_unreachable": 14,
+      "done_and_unreachable": 6
+    },
+    "module_findings": {
+      "findings": [],
+      "undisclosed": [],
+      "disclosed": []
+    }
+  },
+  "construction": {
+    "input_sha256": "b1047b6fe5f2f1e97070e14ff35a13eed6121614d2aad67b5d00e4d2804865a9",
+    "stats": {
+      "files_scanned": 613,
+      "proof_decls_scanned": 11907,
+      "definitional_closures": 1018,
+      "excluded_unfolding_lemma": 81,
+      "excluded_interface_lemma": 412,
+      "excluded_numeric_or_nonlocal": 47,
+      "excluded_low_locality": 56,
+      "suppressed": 0,
+      "by_closer": {
+        "term-rfl": 659,
+        "simp-local": 143,
+        "rfl": 32,
+        "decide": 134,
+        "rfl-tuple": 16,
+        "native_decide": 34
+      },
+      "interface_lemma_examples": [
+        {
+          "name": "lieAlgJ_coords",
+          "file": "PhysProof/Algebra/LieGroup/Representations.lean",
+          "line": 550,
+          "owner": "PhysProof.lieAlgJ"
+        },
+        {
+          "name": "character_trivial",
+          "file": "PhysProof/Algebra/LieGroup/Representations.lean",
+          "line": 1199,
+          "owner": "character"
+        },
+        {
+          "name": "gluonRep_dim",
+          "file": "PhysProof/Algebra/LieGroup/Representations.lean",
+          "line": 1613,
+          "owner": "PhysProof.DynkinType.dim"
+        },
+        {
+          "name": "blockEmbedMatrix_succ_succ",
+          "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
+          "line": 222,
+          "owner": "blockEmbedMatrix"
+        },
+        {
+          "name": "spinDim_zero",
+          "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+          "line": 143,
+          "owner": "PhysProof.SU2Irreps.spinDim"
+        },
+        {
+          "name": "spinDim_fundamental",
+          "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+          "line": 146,
+          "owner": "PhysProof.SU2Irreps.spinDim"
+        },
+        {
+          "name": "spinDim_adjoint",
+          "file": "PhysProof/Algebra/LieGroup/SU2Irreps.lean",
+          "line": 149,
+          "owner": "PhysProof.SU2Irreps.spinDim"
+        },
+        {
+          "name": "divisorCanonicalProduct_zero",
+          "file": "PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean",
+          "line": 94,
+          "owner": "PhysProof.ComplexAnalysis.HadamardSupport.Complex.Hadamard.divisorCanonicalProduct"
+        },
+        {
+          "name": "mem_divisorZeroIndex\u2080FiberFinset",
+          "file": "PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean",
+          "line": 525,
+          "owner": "PhysProof.ComplexAnalysis.Complex.Hadamard.divisorZeroIndex\u2080FiberFinset"
+        },
+        {
+          "name": "weakGraphValue_smoothGraph",
+          "file": "PhysProof/Analysis/CoulombForm/FormDomain/WeakDerivative.lean",
+          "line": 204,
+          "owner": "smoothGraph"
+        },
+        {
+          "name": "unitTimePoint_mem",
+          "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
+          "line": 261,
+          "owner": "PhysProof.ReflPos.unitTimePoint"
+        },
+        {
+          "name": "padLin_apply_last",
+          "file": "PhysProof/Analysis/Hermitian/CauchyInterlacing.lean",
+          "line": 93,
+          "owner": "padLin"
+        },
+        {
+          "name": "restrictedOperator_coe",
+          "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
+          "line": 386,
+          "owner": "restrictedOperator"
+        },
+        {
+          "name": "posPart_neg",
+          "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
+          "line": 541,
+          "owner": "posPart"
+        },
+        {
+          "name": "swapR_pair",
+          "file": "PhysProof/Analysis/ModularTheory/CanonicalGraph.lean",
+          "line": 162,
+          "owner": "PhysProof.ModularTheory.BoundedRecovery.HilbertPair.pair"
+        },
+        {
+          "name": "twistR_pair",
+          "file": "PhysProof/Analysis/ModularTheory/CanonicalGraph.lean",
+          "line": 186,
+          "owner": "PhysProof.ModularTheory.BoundedRecovery.HilbertPair.pair"
+        },
+        {
+          "name": "spectralBorelPVMUnbounded_proj",
+          "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
+          "line": 181,
+          "owner": "PhysProof.PrincipalBundle.proj"
+        },
+        {
+          "name": "cfcApply_toClm",
+          "file": "PhysProof/Analysis/SpectralTheory/PVMBridge.lean",
+          "line": 311,
+          "owner": "PhysProof.OrthogonalProjection.toClm"
+        },
+        {
+          "name": "norm_le_specRadius",
+          "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+          "line": 267,
+          "owner": "PhysProof.specRadius"
+        },
+        {
+          "name": "polarRe_zero_right",
+          "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+          "line": 686,
+          "owner": "polarRe"
+        },
+        {
+          "name": "diagMass_empty",
+          "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+          "line": 1024,
+          "owner": "diagMass"
+        },
+        {
+          "name": "formIntegralOf_coe",
+          "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+          "line": 1827,
+          "owner": "formIntegralOf"
+        },
+        {
+          "name": "borelSpectralProj_toClm",
+          "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+          "line": 2482,
+          "owner": "PhysProof.OrthogonalProjection.toClm"
+        },
+        {
+          "name": "spectralBorelPVM_proj",
+          "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
+          "line": 2506,
+          "owner": "PhysProof.PrincipalBundle.proj"
+        },
+        {
+          "name": "mem_analyticSubmodule_iff",
+          "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+          "line": 510,
+          "owner": "PhysProof.UnboundedOperator.analyticSubmodule"
+        },
+        {
+          "name": "AnalyticOrbit.shift_seq_zero",
+          "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+          "line": 1470,
+          "owner": "seq"
+        },
+        {
+          "name": "AnalyticOrbit.shift_seq",
+          "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+          "line": 1477,
+          "owner": "seq"
+        },
+        {
+          "name": "AnalyticOrbit.shift_radius",
+          "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+          "line": 1484,
+          "owner": "PhysProof.CookLevin.radius"
+        },
+        {
+          "name": "AnalyticOrbit.kthExpOrbit_succ",
+          "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+          "line": 2409,
+          "owner": "kthExpOrbit"
+        },
+        {
+          "name": "candidateU_LinearMap_compatible",
+          "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+          "line": 3720,
+          "owner": "AnalyticVector.candidateU_LinearMap"
+        },
+        {
+          "name": "uniformAnalyticSubmodule_proof_irrelevance",
+          "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+          "line": 3970,
+          "owner": "uniformAnalyticSubmodule"
+        },
+        {
+          "name": "candidateU_LinearMap_apply_eq",
+          "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+          "line": 4046,
+          "owner": "AnalyticVector.candidateU_LinearMap"
+        },
+        {
+          "name": "candidateU_pmapAt_domain",
+          "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+          "line": 6495,
+          "owner": "candidateU_pmapAt"
+        },
+        {
+          "name": "trivialZeroOperator_toFun",
+          "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+          "line": 6884,
+          "owner": "PhysProof.GaugeInvRefutation.GaugeTransformationWithoutDivision.toFun"
+        },
+        {
+          "name": "ofContinuousLinearMap_toFun",
+          "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
+          "line": 7032,
+          "owner": "PhysProof.UnboundedOperator.ofContinuousLinearMap"
+        },
+        {
+          "name": "conjBorelPVM_proj",
+          "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean",
+          "line": 136,
+          "owner": "PhysProof.PrincipalBundle.proj"
+        },
+        {
+          "name": "conjPVM_proj",
+          "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
+          "line": 310,
+          "owner": "PhysProof.PrincipalBundle.proj"
+        },
+        {
+          "name": "mem_unbDomainB",
+          "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+          "line": 242,
+          "owner": "PhysProof.BorelPVM.unbDomainB"
+        },
+        {
+          "name": "id\u2102_real",
+          "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+          "line": 591,
+          "owner": "PhysProof.id\u2102"
+        },
+        {
+          "name": "SpectralMeasure.ofBorelCalculus_pvm",
+          "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
+          "line": 1309,
+          "owner": "PhysProof.SpectralMeasure.pvm"
+        },
+        {
+          "name": "stepApprox_zero",
+          "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+          "line": 927,
+          "owner": "stepApprox"
+        },
+        {
+          "name": "pushforward_proj",
+          "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
+          "line": 1037,
+          "owner": "PhysProof.PrincipalBundle.proj"
+        },
+        {
+          "name": "ofLinearPMap_domain",
+          "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+          "line": 99,
+          "owner": "ofLinearPMap"
+        },
+        {
+          "name": "ofLinearPMap_toFun",
+          "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+          "line": 102,
+          "owner": "PhysProof.GaugeInvRefutation.GaugeTransformationWithoutDivision.toFun"
+        },
+        {
+          "name": "mem_essRange_iff",
+          "file": "PhysProof/Analysis/UnboundedOperator/ContinuousMultiplicationOnL2.lean",
+          "line": 189,
+          "owner": "essRange"
+        },
+        {
+          "name": "mem_finiteSupp",
+          "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean",
+          "line": 140,
+          "owner": "PhysProof.UnboundedOperator.finiteSupp"
+        },
+        {
+          "name": "mem_maxDomain",
+          "file": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean",
+          "line": 104,
+          "owner": "PhysProof.UnboundedOperator.maxDomain"
+        },
+        {
+          "name": "diagPVM_proj",
+          "file": "PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean",
+          "line": 467,
+          "owner": "PhysProof.PrincipalBundle.proj"
+        },
+        {
+          "name": "offsetApprox_zero",
+          "file": "PhysProof/Analysis/UnboundedOperator/DyadicAveragedSampling.lean",
+          "line": 404,
+          "owner": "PhysProof.ProjectionValuedMeasure.offsetApprox"
+        },
+        {
+          "name": "dyadicLevel_zero",
+          "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
+          "line": 508,
+          "owner": "PhysProof.Dyadic.dyadicLevel"
+        },
+        {
+          "name": "dist_stepFun",
+          "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
+          "line": 640,
+          "owner": "stepFun"
+        },
+        {
+          "name": "stepApprox_zero",
+          "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+          "line": 446,
+          "owner": "stepApprox"
+        },
+        {
+          "name": "mem_pvmUnbDomain",
+          "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+          "line": 3945,
+          "owner": "pvmUnbDomain"
+        },
+        {
+          "name": "pvmUnbOperator_domain",
+          "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
+          "line": 4237,
+          "owner": "PhysProof.ProjectionValuedMeasure.pvmUnbOperator"
+        },
+        {
+          "name": "tfc_eq_symTrunc",
+          "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+          "line": 1167,
+          "owner": "ProjectionValuedMeasure.symTrunc"
+        },
+        {
+          "name": "truncFun_eq_symTrunc",
+          "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+          "line": 1170,
+          "owner": "ProjectionValuedMeasure.symTrunc"
+        },
+        {
+          "name": "riemannVal_eq_dyadicLeft",
+          "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
+          "line": 1402,
+          "owner": "riemannVal"
+        },
+        {
+          "name": "stoneUnitaryB_toClm",
+          "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+          "line": 3103,
+          "owner": "BorelPVM.stoneUnitaryB"
+        },
+        {
+          "name": "stoneGroupB_U",
+          "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+          "line": 3168,
+          "owner": "stoneGroupB"
+        },
+        {
+          "name": "stoneGroupB_U_toClm",
+          "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+          "line": 3170,
+          "owner": "stoneGroupB"
+        },
+        {
+          "name": "stoneGroupB_U_toClm_eq_offDiagOpB",
+          "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+          "line": 3175,
+          "owner": "stoneGroupB"
+        },
+        {
+          "name": "expOp_eq_stoneOpB",
+          "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+          "line": 4287,
+          "owner": "expOp"
+        },
+        {
+          "name": "unitaryGroup_eq_stoneGroupB",
+          "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+          "line": 4290,
+          "owner": "stoneGroupB"
+        },
+        {
+          "name": "mem_unbdMulDomain",
+          "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+          "line": 110,
+          "owner": "unbdMulDomain"
+        },
+        {
+          "name": "unbdMulOp_domain",
+          "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
+          "line": 332,
+          "owner": "PhysProof.UnboundedOperator.unbdMulOp"
+        },
+        {
+          "name": "unbdMulUO_domain",
+          "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean",
+          "line": 116,
+          "owner": "unbdMulUO"
+        },
+        {
+          "name": "mem_conjugate_domain",
+          "file": "PhysProof/Analysis/UnboundedOperator/UnitaryConjugation.lean",
+          "line": 144,
+          "owner": "T.domain"
+        },
+        {
+          "name": "conjugateMk_coe",
+          "file": "PhysProof/Analysis/UnboundedOperator/UnitaryConjugation.lean",
+          "line": 151,
+          "owner": "conjugateMk"
+        },
+        {
+          "name": "InformationMassGap.ofGap_correlationBound",
+          "file": "PhysProof/Bridge/QuantumInfoBridge.lean",
+          "line": 254,
+          "owner": "InformationMassGap.ofGap"
+        },
+        {
+          "name": "isGlobalSection_of_fun",
+          "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
+          "line": 184,
+          "owner": "IsGlobalSection"
+        },
+        {
+          "name": "moserEdges_length",
+          "file": "PhysProof/Combinatorics/MoserSpindle.lean",
+          "line": 224,
+          "owner": "moserEdges.length"
+        },
+        {
+          "name": "triangularLattice_zero",
+          "file": "PhysProof/Combinatorics/PlaneColoring/Metric.lean",
+          "line": 21,
+          "owner": "triangularLattice"
+        },
+        {
+          "name": "triangularLattice_one",
+          "file": "PhysProof/Combinatorics/PlaneColoring/Metric.lean",
+          "line": 24,
+          "owner": "triangularLattice"
+        },
+        {
+          "name": "closure_iff_alphabetizationClosure",
+          "file": "PhysProof/Foundations/Awareness/AlphabetRelativity.lean",
+          "line": 171,
+          "owner": "PhysProof.Awareness.AlphabetRelativity.Closure"
+        },
+        {
+          "name": "exec_inert_same_enc",
+          "file": "PhysProof/Foundations/Awareness/AlphabetRelativity.lean",
+          "line": 283,
+          "owner": "execAlph.enc"
+        },
+        {
+          "name": "gapOutput_nonconstant",
+          "file": "PhysProof/Foundations/Awareness/RichWitness.lean",
+          "line": 252,
+          "owner": "gapOutput"
+        },
+        {
+          "name": "bf_tape_is_CA_configuration",
+          "file": "PhysProof/Foundations/CellularAutomata.lean",
+          "line": 285,
+          "owner": "PhysProof.Configuration"
+        },
+        {
+          "name": "bisimilar_refl",
+          "file": "PhysProof/Foundations/Cognition/BisimUndecidable.lean",
+          "line": 84,
+          "owner": "Bisimilar"
+        },
+        {
+          "name": "all_length",
+          "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
+          "line": 255,
+          "owner": "PhysProof.Cognition.NewellLevel.all"
+        },
+        {
+          "name": "all_length",
+          "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
+          "line": 249,
+          "owner": "PhysProof.Cognition.NewellLevel.all"
+        },
+        {
+          "name": "modulatoryCMC_workingMemory_isHub",
+          "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
+          "line": 438,
+          "owner": "PhysProof.Cognition.modulatoryCMC"
+        },
+        {
+          "name": "directCMC_workingMemory_isHub",
+          "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
+          "line": 442,
+          "owner": "directCMC.IsHub"
+        },
+        {
+          "name": "mixedCMC_workingMemory_isHub",
+          "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
+          "line": 447,
+          "owner": "PhysProof.Cognition.mixedCMC"
+        },
+        {
+          "name": "mixedCMC_proceduralMemory_not_hub",
+          "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
+          "line": 480,
+          "owner": "PhysProof.Cognition.mixedCMC"
+        },
+        {
+          "name": "daisyChainLinks_head",
+          "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
+          "line": 560,
+          "owner": "daisyChainLinks"
+        },
+        {
+          "name": "starProcedural_hub_is_procedural",
+          "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
+          "line": 604,
+          "owner": "PhysProof.Cognition.starProcedural"
+        },
+        {
+          "name": "starProcedural_workingMemory_not_hub",
+          "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
+          "line": 611,
+          "owner": "PhysProof.Cognition.starProcedural"
+        },
+        {
+          "name": "blockingClause_length",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/CNFExpansion.lean",
+          "line": 56,
+          "owner": "PhysProof.CookLevin.BoundedExpr.LDef.length"
+        },
+        {
+          "name": "numbered_holds_iff",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/CNFSerialization.lean",
+          "line": 86,
+          "owner": "Formula.Holds"
+        },
+        {
+          "name": "multiplySlots_zero",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+          "line": 30,
+          "owner": "multiplySlots"
+        },
+        {
+          "name": "multiplySlots_one",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+          "line": 31,
+          "owner": "multiplySlots"
+        },
+        {
+          "name": "multiplySlots_two",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+          "line": 32,
+          "owner": "multiplySlots"
+        },
+        {
+          "name": "multiplySlots_three",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+          "line": 33,
+          "owner": "multiplySlots"
+        },
+        {
+          "name": "multiplySlots_four",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+          "line": 34,
+          "owner": "multiplySlots"
+        },
+        {
+          "name": "resultTapes_output",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+          "line": 67,
+          "owner": "PhysProof.CookLevin.Machines.MachineHorner.resultTapes"
+        },
+        {
+          "name": "radixSlots_base",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+          "line": 264,
+          "owner": "PhysProof.CookLevin.Machines.MachineHorner.radixSlots"
+        },
+        {
+          "name": "radixSlots_acc",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+          "line": 266,
+          "owner": "radixSlots"
+        },
+        {
+          "name": "radixSlots_digit",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+          "line": 268,
+          "owner": "PhysProof.CookLevin.Machines.MachineHorner.radixSlots"
+        },
+        {
+          "name": "radixSlots_out",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+          "line": 270,
+          "owner": "radixSlots"
+        },
+        {
+          "name": "radixSlots_counter",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+          "line": 272,
+          "owner": "PhysProof.CookLevin.Machines.MachineHorner.radixSlots"
+        },
+        {
+          "name": "radixSlots_scratch",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+          "line": 274,
+          "owner": "PhysProof.CookLevin.Machines.MachineHorner.radixSlots"
+        },
+        {
+          "name": "resultTapes_output",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+          "line": 725,
+          "owner": "PhysProof.CookLevin.Machines.MachineHorner.resultTapes"
+        },
+        {
+          "name": "tapes_inl",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean",
+          "line": 31,
+          "owner": "tapes"
+        },
+        {
+          "name": "tapes_inr",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean",
+          "line": 34,
+          "owner": "tapes"
+        },
+        {
+          "name": "liftExecutionInTime_steps",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean",
+          "line": 203,
+          "owner": "PhysProof.CookLevin.Machines.MachineUnaryMultiply.steps"
+        },
+        {
+          "name": "advance_none",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/MachinePrimitives.lean",
+          "line": 18,
+          "owner": "PhysProof.CookLevin.StackDSL.Code.advance"
+        },
+        {
+          "name": "advance_some",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/MachinePrimitives.lean",
+          "line": 21,
+          "owner": "PhysProof.CookLevin.StackDSL.Code.advance"
+        },
+        {
+          "name": "tapesAt_dst",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/MachinePrimitives.lean",
+          "line": 41,
+          "owner": "tapesAt"
+        },
+        {
+          "name": "tapesAt_self",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/MachinePrimitives.lean",
+          "line": 51,
+          "owner": "PhysProof.CookLevin.Machines.MachineTransfer.tapesAt"
+        },
+        {
+          "name": "escape_append",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/MarkerEnvelope.lean",
+          "line": 16,
+          "owner": "escape"
+        },
+        {
+          "name": "LocalCSP.pad_satisfiable_iff",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean",
+          "line": 823,
+          "owner": "Satisfiable"
+        },
+        {
+          "name": "inputPolynomial_eval",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/SerializedTableau.lean",
+          "line": 96,
+          "owner": "inputPolynomial"
+        },
+        {
+          "name": "advance_some",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/StackDSL.lean",
+          "line": 135,
+          "owner": "PhysProof.CookLevin.StackDSL.Code.advance"
+        },
+        {
+          "name": "put_tape_same",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean",
+          "line": 23,
+          "owner": "PhysProof.BFState.tape"
+        },
+        {
+          "name": "flag_tape",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean",
+          "line": 31,
+          "owner": "PhysProof.BFState.tape"
+        },
+        {
+          "name": "put_put",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean",
+          "line": 32,
+          "owner": "PhysProof.CookLevin.StackDSL.Store.put"
+        },
+        {
+          "name": "put_flag",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean",
+          "line": 41,
+          "owner": "PhysProof.CookLevin.StackDSL.Store.put"
+        },
+        {
+          "name": "forkTapes_right",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean",
+          "line": 166,
+          "owner": "forkTapes"
+        },
+        {
+          "name": "forkTapes_self",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean",
+          "line": 171,
+          "owner": "forkTapes"
+        },
+        {
+          "name": "rawInitialAccepts_eq",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/StepDefinability.lean",
+          "line": 230,
+          "owner": "rawInitialAccepts"
+        },
+        {
+          "name": "LocalCSP.padAt_satisfiable_iff",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/TableauIndexing.lean",
+          "line": 34,
+          "owner": "Satisfiable"
+        },
+        {
+          "name": "unaryTapes_destination",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/UnaryAdd.lean",
+          "line": 47,
+          "owner": "PhysProof.CookLevin.Machines.MachineUnaryAddAt.unaryTapes"
+        },
+        {
+          "name": "addInTime_steps",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/UnaryAdd.lean",
+          "line": 213,
+          "owner": "PhysProof.KernelComputation.steps"
+        },
+        {
+          "name": "counterTapes_counter",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/UnaryLoops.lean",
+          "line": 33,
+          "owner": "PhysProof.CookLevin.Machines.MachineUnaryCounter.counterTapes"
+        },
+        {
+          "name": "totalSteps_zero",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/UnaryLoops.lean",
+          "line": 176,
+          "owner": "totalSteps"
+        },
+        {
+          "name": "resultTapes_output",
+          "file": "PhysProof/Foundations/Complexity/CookLevin/UnaryMultiply.lean",
+          "line": 69,
+          "owner": "PhysProof.CookLevin.Machines.MachineHorner.resultTapes"
+        },
+        {
+          "name": "restrictPolyTime_time",
+          "file": "PhysProof/Foundations/Complexity/FiniteAlphabet.lean",
+          "line": 360,
+          "owner": "PhysProof.TM2FiniteAlphabet.restrictPolyTime"
+        },
+        {
+          "name": "code_left",
+          "file": "PhysProof/Foundations/Complexity/FiniteComposition.lean",
+          "line": 293,
+          "owner": "PhysProof.CookLevin.Machines.SwapMachine.code"
+        },
+        {
+          "name": "code_right",
+          "file": "PhysProof/Foundations/Complexity/FiniteComposition.lean",
+          "line": 296,
+          "owner": "right"
+        },
+        {
+          "name": "twoStacks_target",
+          "file": "PhysProof/Foundations/Complexity/FiniteComposition.lean",
+          "line": 334,
+          "owner": "twoStacks"
+        },
+        {
+          "name": "copyWitness_wellFormed",
+          "file": "PhysProof/Foundations/Complexity/QMAClassical.lean",
+          "line": 166,
+          "owner": "copyWitnessCircuit.WellFormed"
+        },
+        {
+          "name": "star_bellScale",
+          "file": "PhysProof/Foundations/Complexity/QMAUnitary.lean",
+          "line": 52,
+          "owner": "bellScale"
+        },
+        {
+          "name": "conj_bellScale",
+          "file": "PhysProof/Foundations/Complexity/QMAUnitary.lean",
+          "line": 55,
+          "owner": "bellScale"
+        },
+        {
+          "name": "mod5_val",
+          "file": "PhysProof/Foundations/Computability/CounterUniversality/MacroMachine.lean",
+          "line": 275,
+          "owner": "mod5"
+        },
+        {
+          "name": "symbol_zero",
+          "file": "PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean",
+          "line": 46,
+          "owner": "PhysProof.Complexity.FiniteComposition.Embedding.symbol"
+        },
+        {
+          "name": "pack_nil",
+          "file": "PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean",
+          "line": 53,
+          "owner": "PhysProof.CookLevin.MarkerEnvelope.pack"
+        },
+        {
+          "name": "pack_cons",
+          "file": "PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean",
+          "line": 54,
+          "owner": "pack"
+        },
+        {
+          "name": "values_inl",
+          "file": "PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean",
+          "line": 95,
+          "owner": "values"
+        },
+        {
+          "name": "values_inr",
+          "file": "PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean",
+          "line": 96,
+          "owner": "values"
+        },
+        {
+          "name": "initValues_main",
+          "file": "PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean",
+          "line": 197,
+          "owner": "main"
+        },
+        {
+          "name": "initValues_rev",
+          "file": "PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean",
+          "line": 198,
+          "owner": "initValues"
+        },
+        {
+          "name": "initValues_input",
+          "file": "PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean",
+          "line": 199,
+          "owner": "initValues"
+        },
+        {
+          "name": "pathTridiag3_isUnreducedTridiagonal",
+          "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+          "line": 1057,
+          "owner": "PhysProof.pathTridiag3"
+        },
+        {
+          "name": "eigApprox_eq",
+          "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+          "line": 1340,
+          "owner": "PhysProof.eigApprox"
+        },
+        {
+          "name": "computableEigenvalues_approx",
+          "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+          "line": 1346,
+          "owner": "PhysProof.ComputableReal.approx"
+        },
+        {
+          "name": "leadR_n",
+          "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+          "line": 1677,
+          "owner": "leadR"
+        },
+        {
+          "name": "leadR_castSucc",
+          "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+          "line": 1766,
+          "owner": "leadR"
+        },
+        {
+          "name": "leadR_castSucc_castSucc",
+          "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+          "line": 1770,
+          "owner": "leadR"
+        },
+        {
+          "name": "prefixChanges_n",
+          "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+          "line": 1977,
+          "owner": "PhysProof.prefixChanges"
+        },
+        {
+          "name": "prefixChanges_zero",
+          "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+          "line": 1980,
+          "owner": "PhysProof.prefixChanges"
+        },
+        {
+          "name": "flagB_iff",
+          "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+          "line": 1991,
+          "owner": "flagB"
+        },
+        {
+          "name": "countEigsBelow_eq_prefixChanges",
+          "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
+          "line": 1998,
+          "owner": "PhysProof.countEigsBelow"
+        },
+        {
+          "name": "toothIter_zero",
+          "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+          "line": 1560,
+          "owner": "Yarotsky.toothIter"
+        },
+        {
+          "name": "toothIter_succ",
+          "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+          "line": 1562,
+          "owner": "Yarotsky.toothIter"
+        },
+        {
+          "name": "uniformPLApprox_eq_plReluSum",
+          "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+          "line": 3818,
+          "owner": "Yarotsky.plReluSum"
+        },
+        {
+          "name": "multiplyViaYarotskyDeep_eq_polarisation",
+          "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+          "line": 5379,
+          "owner": "multiplyViaYarotskyDeep"
+        },
+        {
+          "name": "blockCount_zero",
+          "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
+          "line": 113,
+          "owner": "PhysProof.blockCount"
+        },
+        {
+          "name": "blockCount_n",
+          "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
+          "line": 118,
+          "owner": "PhysProof.blockCount"
+        },
+        {
+          "name": "Abad_symm",
+          "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
+          "line": 484,
+          "owner": "Abad"
+        },
+        {
+          "name": "canonicalImpossibilityTriangle_no_cloning",
+          "file": "PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean",
+          "line": 218,
+          "owner": "PhysProof.ConstructorTheory.canonicalImpossibilityTriangle"
+        },
+        {
+          "name": "canonicalImpossibilityTriangle_no_signaling",
+          "file": "PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean",
+          "line": 224,
+          "owner": "PhysProof.ConstructorTheory.canonicalImpossibilityTriangle"
+        },
+        {
+          "name": "canonicalImpossibilityTriangle_mass_gap",
+          "file": "PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean",
+          "line": 230,
+          "owner": "PhysProof.ConstructorTheory.canonicalImpossibilityTriangle"
+        },
+        {
+          "name": "task_compose_id_left",
+          "file": "PhysProof/Foundations/ConstructorTheory/Task.lean",
+          "line": 221,
+          "owner": "Task.id"
+        },
+        {
+          "name": "task_compose_id_right",
+          "file": "PhysProof/Foundations/ConstructorTheory/Task.lean",
+          "line": 226,
+          "owner": "Task.id"
+        },
+        {
+          "name": "canonicalBekensteinBoussoTriangle_bekenstein",
+          "file": "PhysProof/Foundations/Holography/BekensteinBousso.lean",
+          "line": 220,
+          "owner": "PhysProof.Holography.canonicalBekensteinBoussoTriangle"
+        },
+        {
+          "name": "canonicalBekensteinBoussoTriangle_bousso",
+          "file": "PhysProof/Foundations/Holography/BekensteinBousso.lean",
+          "line": 225,
+          "owner": "PhysProof.Holography.canonicalBekensteinBoussoTriangle"
+        },
+        {
+          "name": "canonicalBekensteinBoussoTriangle_saturation",
+          "file": "PhysProof/Foundations/Holography/BekensteinBousso.lean",
+          "line": 231,
+          "owner": "PhysProof.Holography.canonicalBekensteinBoussoTriangle"
+        },
+        {
+          "name": "face_static_triangle_eq",
+          "file": "PhysProof/Foundations/Holography/BekensteinBousso.lean",
+          "line": 472,
+          "owner": "face_static_triangle"
+        },
+        {
+          "name": "altData_even",
+          "file": "PhysProof/Foundations/InformationTheory/BayesLearnerProgress.lean",
+          "line": 788,
+          "owner": "altData"
+        },
+        {
+          "name": "uniformDist_fin_two_prob_pos",
+          "file": "PhysProof/Foundations/InformationTheory/BayesLearnerProgress.lean",
+          "line": 807,
+          "owner": "LocalHiddenVariableModel.prob"
+        },
+        {
+          "name": "finCount_zero",
+          "file": "PhysProof/Foundations/InformationTheory/BayesLearnerProgress.lean",
+          "line": 1059,
+          "owner": "finCount"
+        },
+        {
+          "name": "fst_mixJoint_prob",
+          "file": "PhysProof/Foundations/InformationTheory/BayesMixture.lean",
+          "line": 294,
+          "owner": "fst.prob"
+        },
+        {
+          "name": "lazySchedule_final",
+          "file": "PhysProof/Foundations/InformationTheory/CompressionProgress.lean",
+          "line": 306,
+          "owner": "PhysProof.InformationTheory.CompressionProgress.lazySchedule"
+        },
+        {
+          "name": "prod_prob",
+          "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
+          "line": 149,
+          "owner": "LocalHiddenVariableModel.prob"
+        },
+        {
+          "name": "codeLen_zero_length",
+          "file": "PhysProof/Foundations/InformationTheory/PrequentialProgress.lean",
+          "line": 313,
+          "owner": "PhysProof.InformationTheory.codeLen"
+        },
+        {
+          "name": "dirac_prob",
+          "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
+          "line": 239,
+          "owner": "PhysProof.BorelPVM.dirac"
+        },
+        {
+          "name": "mem_sparseCone",
+          "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+          "line": 162,
+          "owner": "PhysProof.InformationTheory.SparseSubframe.sparseCone"
+        },
+        {
+          "name": "mem_jSpace",
+          "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
+          "line": 167,
+          "owner": "JSpace"
+        },
+        {
+          "name": "canonicalTriangle_landauer",
+          "file": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+          "line": 206,
+          "owner": "PhysProof.Pregeometry.canonicalTriangle"
+        },
+        {
+          "name": "canonicalTriangle_szilard",
+          "file": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+          "line": 211,
+          "owner": "PhysProof.Pregeometry.canonicalTriangle"
+        },
+        {
+          "name": "canonicalTriangle_speed_limit",
+          "file": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+          "line": 216,
+          "owner": "PhysProof.Pregeometry.canonicalTriangle"
+        },
+        {
+          "name": "canonicalTetrahedron_toTriangle",
+          "file": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+          "line": 412,
+          "owner": "PhysProof.Pregeometry.canonicalTetrahedron"
+        },
+        {
+          "name": "canonicalTetrahedron_operational",
+          "file": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+          "line": 417,
+          "owner": "PhysProof.Pregeometry.canonicalTetrahedron"
+        },
+        {
+          "name": "face_theoretical_triangle_eq",
+          "file": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
+          "line": 524,
+          "owner": "face_theoretical_triangle"
+        },
+        {
+          "name": "liter_laptop_lloyd_ceiling",
+          "file": "PhysProof/Foundations/InformationThermodynamics/UltimateLaptop.lean",
+          "line": 290,
+          "owner": "PhysProof.InformationThermodynamics.liter_laptop"
+        },
+        {
+          "name": "black_hole_computer_lloyd_ceiling",
+          "file": "PhysProof/Foundations/InformationThermodynamics/UltimateLaptop.lean",
+          "line": 296,
+          "owner": "PhysProof.InformationThermodynamics.black_hole_computer"
+        },
+        {
+          "name": "gapOracle_isSome",
+          "file": "PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean",
+          "line": 434,
+          "owner": "gapOracle"
+        },
+        {
+          "name": "fitDescriptionLength_eq_mdl",
+          "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+          "line": 304,
+          "owner": "mdl"
+        },
+        {
+          "name": "logPlus_zero",
+          "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+          "line": 314,
+          "owner": "logPlus"
+        },
+        {
+          "name": "dlInt_zero",
+          "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+          "line": 352,
+          "owner": "PhysProof.Interpretability.dlInt"
+        },
+        {
+          "name": "dlInt_neg",
+          "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+          "line": 360,
+          "owner": "PhysProof.Interpretability.dlInt"
+        },
+        {
+          "name": "dlNat_one",
+          "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
+          "line": 363,
+          "owner": "dlNat"
+        },
+        {
+          "name": "revealedFraction_zero",
+          "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
+          "line": 347,
+          "owner": "revealedFraction"
+        },
+        {
+          "name": "encodeBitmap_getElem",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean",
+          "line": 1135,
+          "owner": "encodeBitmap"
+        },
+        {
+          "name": "singleNonzeroTail_any_nonzero",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
+          "line": 153,
+          "owner": "PhysProof.singleNonzeroTail"
+        },
+        {
+          "name": "gapDetectorBitmapAST_decomp",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
+          "line": 437,
+          "owner": "gapDetectorBitmapAST"
+        },
+        {
+          "name": "bfRun_succ_nil",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
+          "line": 580,
+          "owner": "PhysProof.bfRun"
+        },
+        {
+          "name": "bitmapPhases14_split",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
+          "line": 769,
+          "owner": "PhysProof.bitmapPhases14"
+        },
+        {
+          "name": "scanBody_cell10_check_00",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+          "line": 154,
+          "owner": "scanBody_cell10_check"
+        },
+        {
+          "name": "scanBody_cell10_check_01",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+          "line": 157,
+          "owner": "scanBody_cell10_check"
+        },
+        {
+          "name": "scanBody_cell10_check_10",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+          "line": 160,
+          "owner": "scanBody_cell10_check"
+        },
+        {
+          "name": "scanBody_cell10_check_11",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+          "line": 163,
+          "owner": "scanBody_cell10_check"
+        },
+        {
+          "name": "scanBody_fullCheck_00",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+          "line": 213,
+          "owner": "PhysProof.scanBody_fullCheck"
+        },
+        {
+          "name": "scanBody_fullCheck_01",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+          "line": 214,
+          "owner": "PhysProof.scanBody_fullCheck"
+        },
+        {
+          "name": "scanBody_fullCheck_10",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+          "line": 215,
+          "owner": "PhysProof.scanBody_fullCheck"
+        },
+        {
+          "name": "scanBody_fullCheck_11",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+          "line": 216,
+          "owner": "PhysProof.scanBody_fullCheck"
+        },
+        {
+          "name": "scanBody_tapeCheck_00",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+          "line": 257,
+          "owner": "PhysProof.scanBody_tapeCheck"
+        },
+        {
+          "name": "scanBody_tapeCheck_01",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+          "line": 258,
+          "owner": "PhysProof.scanBody_tapeCheck"
+        },
+        {
+          "name": "scanBody_tapeCheck_10",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+          "line": 259,
+          "owner": "PhysProof.scanBody_tapeCheck"
+        },
+        {
+          "name": "scanBody_tapeCheck_11",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+          "line": 260,
+          "owner": "PhysProof.scanBody_tapeCheck"
+        },
+        {
+          "name": "scanBody_wideTapeCheck_00",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+          "line": 296,
+          "owner": "PhysProof.scanBody_wideTapeCheck"
+        },
+        {
+          "name": "scanBody_wideTapeCheck_01",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+          "line": 298,
+          "owner": "PhysProof.scanBody_wideTapeCheck"
+        },
+        {
+          "name": "scanBody_wideTapeCheck_10",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+          "line": 300,
+          "owner": "PhysProof.scanBody_wideTapeCheck"
+        },
+        {
+          "name": "scanBody_wideTapeCheck_11",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+          "line": 302,
+          "owner": "PhysProof.scanBody_wideTapeCheck"
+        },
+        {
+          "name": "bitmapScanLoop_eq_loop_scanBody",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+          "line": 502,
+          "owner": "scanBody"
+        },
+        {
+          "name": "scanBody_eq_prefix_suffix",
+          "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
+          "line": 598,
+          "owner": "scanBody"
+        },
+        {
+          "name": "encodeUnary_nil",
+          "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
+          "line": 233,
+          "owner": "PhysProof.encodeUnary"
+        },
+        {
+          "name": "flatCount_tinyGapDetector",
+          "file": "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean",
+          "line": 720,
+          "owner": "PhysProof.ItFromBit.ShortGapDetector.tinyGapDetector"
+        },
+        {
+          "name": "flatCount_gapDetectorUnaryAST",
+          "file": "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean",
+          "line": 728,
+          "owner": "gapDetectorUnaryAST"
+        },
+        {
+          "name": "tinyGapDetector_rendered_length",
+          "file": "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean",
+          "line": 734,
+          "owner": "PhysProof.ItFromBit.ShortGapDetector.tinyGapDetector"
+        },
+        {
+          "name": "gapDetectorUnaryAST_rendered_length",
+          "file": "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean",
+          "line": 742,
+          "owner": "PhysProof.gapDetectorUnaryAST"
+        },
+        {
+          "name": "compile_eq",
+          "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+          "line": 220,
+          "owner": "PhysProof.CookLevin.StackDSL.Code.compile"
+        },
+        {
+          "name": "compileLoopBody_eq",
+          "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+          "line": 3460,
+          "owner": "PhysProof.compileLoopBody"
+        },
+        {
+          "name": "mkBFState_tape",
+          "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+          "line": 3814,
+          "owner": "PhysProof.BFState.tape"
+        },
+        {
+          "name": "toVExprCtx_nil",
+          "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+          "line": 165,
+          "owner": "toVExprCtx"
+        },
+        {
+          "name": "toVExprCtx_cons",
+          "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+          "line": 167,
+          "owner": "toVExprCtx"
+        },
+        {
+          "name": "imp_irrefl",
+          "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+          "line": 247,
+          "owner": "PhysProof.Metatheory.LiveImportHollow.imp"
+        },
+        {
+          "name": "self_mem_downList",
+          "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+          "line": 280,
+          "owner": "downList"
+        },
+        {
+          "name": "downList_closed",
+          "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
+          "line": 284,
+          "owner": "downList"
+        },
+        {
+          "name": "memDown_iff_importLE",
+          "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
+          "line": 168,
+          "owner": "ImportLE"
+        },
+        {
+          "name": "mem_causalPast_self",
+          "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+          "line": 242,
+          "owner": "causalPast"
+        },
+        {
+          "name": "mem_causalFuture_self",
+          "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
+          "line": 247,
+          "owner": "causalFuture"
+        },
+        {
+          "name": "pointSpacetime_volume_zero",
+          "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
+          "line": 420,
+          "owner": "PhysProof.Pregeometry.pointSpacetime"
+        },
+        {
+          "name": "areaEigenvalue_empty",
+          "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
+          "line": 213,
+          "owner": "areaEigenvalue"
+        },
+        {
+          "name": "canonicalTriangle_causal_set",
+          "file": "PhysProof/Foundations/Pregeometry/Triangle.lean",
+          "line": 189,
+          "owner": "PhysProof.Pregeometry.canonicalTriangle"
+        },
+        {
+          "name": "canonicalTriangle_spin_network",
+          "file": "PhysProof/Foundations/Pregeometry/Triangle.lean",
+          "line": 194,
+          "owner": "PhysProof.Pregeometry.canonicalTriangle"
+        },
+        {
+          "name": "canonicalTriangle_lqc_bounce",
+          "file": "PhysProof/Foundations/Pregeometry/Triangle.lean",
+          "line": 199,
+          "owner": "PhysProof.Pregeometry.canonicalTriangle"
+        },
+        {
+          "name": "canonicalTetrahedron_toTriangle",
+          "file": "PhysProof/Foundations/Pregeometry/Triangle.lean",
+          "line": 324,
+          "owner": "PhysProof.Pregeometry.canonicalTetrahedron"
+        },
+        {
+          "name": "canonicalTetrahedron_operational",
+          "file": "PhysProof/Foundations/Pregeometry/Triangle.lean",
+          "line": 329,
+          "owner": "PhysProof.Pregeometry.canonicalTetrahedron"
+        },
+        {
+          "name": "bornProbability_self",
+          "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
+          "line": 205,
+          "owner": "bornProbability"
+        },
+        {
+          "name": "road_length",
+          "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+          "line": 277,
+          "owner": "RoadStage.all.length"
+        },
+        {
+          "name": "road_all_nodup",
+          "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+          "line": 284,
+          "owner": "PhysProof.ProofEconomy.RoadStage.all"
+        },
+        {
+          "name": "road_remaining_count",
+          "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+          "line": 289,
+          "owner": "RoadStage.remaining"
+        },
+        {
+          "name": "road_remaining_stages",
+          "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+          "line": 295,
+          "owner": "RoadStage.remaining"
+        },
+        {
+          "name": "stageNet_capacity",
+          "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+          "line": 313,
+          "owner": "PhysProof.Quantum.IdentityChannel.capacity"
+        },
+        {
+          "name": "liveRoadNet_stageCaps",
+          "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+          "line": 351,
+          "owner": "liveRoadNet"
+        },
+        {
+          "name": "liveRoadNet_capacity",
+          "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+          "line": 356,
+          "owner": "PhysProof.Quantum.IdentityChannel.capacity"
+        },
+        {
+          "name": "liveRoadDownstream_capacity",
+          "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
+          "line": 364,
+          "owner": "PhysProof.Quantum.IdentityChannel.capacity"
+        },
+        {
+          "name": "Net.parallel_capacity",
+          "file": "PhysProof/Foundations/ProofEconomy/Pipeline.lean",
+          "line": 311,
+          "owner": "PhysProof.ProofEconomy.Net.capacity"
+        },
+        {
+          "name": "taoChain_capacity",
+          "file": "PhysProof/Foundations/ProofEconomy/Pipeline.lean",
+          "line": 426,
+          "owner": "PhysProof.ProofEconomy.taoChain"
+        },
+        {
+          "name": "taoNet_capacity",
+          "file": "PhysProof/Foundations/ProofEconomy/Pipeline.lean",
+          "line": 455,
+          "owner": "PhysProof.Quantum.IdentityChannel.capacity"
+        },
+        {
+          "name": "ghzVec_literal",
+          "file": "PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean",
+          "line": 158,
+          "owner": "PhysProof.QuantumDarwinism.ghzVec"
+        },
+        {
+          "name": "inner_pureStateDensity_op",
+          "file": "PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean",
+          "line": 966,
+          "owner": "PhysProof.Observable.op"
+        },
+        {
+          "name": "diagonalOp_eq_diagRealOp",
+          "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEnergy.lean",
+          "line": 104,
+          "owner": "diagRealOp"
+        },
+        {
+          "name": "diagonalDensityOperator_op",
+          "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+          "line": 181,
+          "owner": "PhysProof.Observable.op"
+        },
+        {
+          "name": "uniformTwo_prob",
+          "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean",
+          "line": 384,
+          "owner": "PhysProof.QuantumDarwinism.uniformTwo"
+        },
+        {
+          "name": "casBroadcastSetupH_\u03c1_S",
+          "file": "PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean",
+          "line": 293,
+          "owner": "casBroadcastSetupH"
+        },
+        {
+          "name": "infoThermoFamilyAbstract_commonRole",
+          "file": "PhysProof/Foundations/TrianglePattern.lean",
+          "line": 247,
+          "owner": "infoThermoFamilyAbstract.commonRole"
+        },
+        {
+          "name": "holographicFamilyAbstract_commonRole",
+          "file": "PhysProof/Foundations/TrianglePattern.lean",
+          "line": 289,
+          "owner": "holographicFamilyAbstract.commonRole"
+        },
+        {
+          "name": "pregeometricFamilyAbstractAtMin_commonRole",
+          "file": "PhysProof/Foundations/TrianglePattern.lean",
+          "line": 334,
+          "owner": "TrianglePattern.pregeometricFamilyAbstractAtMin"
+        },
+        {
+          "name": "Dimension.add_length",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 180,
+          "owner": "PhysProof.CookLevin.BoundedExpr.LDef.length"
+        },
+        {
+          "name": "Dimension.add_mass",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 181,
+          "owner": "mass"
+        },
+        {
+          "name": "Dimension.add_time",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 182,
+          "owner": "PhysProof.CookLevin.BoundedExpr.Output.time"
+        },
+        {
+          "name": "Dimension.add_current",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 183,
+          "owner": "PhysProof.Dimension.current"
+        },
+        {
+          "name": "Dimension.add_temperature",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 184,
+          "owner": "PhysProof.Awareness.PhysicalSystem.temperature"
+        },
+        {
+          "name": "Dimension.add_amount",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 185,
+          "owner": "PhysProof.Dimension.amount"
+        },
+        {
+          "name": "Dimension.add_luminosity",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 186,
+          "owner": "luminosity"
+        },
+        {
+          "name": "Dimension.neg_length",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 187,
+          "owner": "PhysProof.CookLevin.BoundedExpr.LDef.length"
+        },
+        {
+          "name": "Dimension.neg_mass",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 188,
+          "owner": "mass"
+        },
+        {
+          "name": "Dimension.neg_time",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 189,
+          "owner": "PhysProof.CookLevin.BoundedExpr.Output.time"
+        },
+        {
+          "name": "Dimension.neg_current",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 190,
+          "owner": "PhysProof.Dimension.current"
+        },
+        {
+          "name": "Dimension.neg_temperature",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 191,
+          "owner": "PhysProof.Awareness.PhysicalSystem.temperature"
+        },
+        {
+          "name": "Dimension.neg_amount",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 192,
+          "owner": "PhysProof.Dimension.amount"
+        },
+        {
+          "name": "Dimension.neg_luminosity",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 193,
+          "owner": "luminosity"
+        },
+        {
+          "name": "Dimension.zero_length",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 194,
+          "owner": "PhysProof.CookLevin.BoundedExpr.LDef.length"
+        },
+        {
+          "name": "Dimension.zero_mass",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 195,
+          "owner": "mass"
+        },
+        {
+          "name": "Dimension.zero_time",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 196,
+          "owner": "PhysProof.CookLevin.BoundedExpr.Output.time"
+        },
+        {
+          "name": "Dimension.zero_current",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 197,
+          "owner": "PhysProof.Dimension.current"
+        },
+        {
+          "name": "Dimension.zero_temperature",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 198,
+          "owner": "PhysProof.Awareness.PhysicalSystem.temperature"
+        },
+        {
+          "name": "Dimension.zero_amount",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 199,
+          "owner": "PhysProof.Dimension.amount"
+        },
+        {
+          "name": "Dimension.zero_luminosity",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 200,
+          "owner": "luminosity"
+        },
+        {
+          "name": "Dimension.nsmul_length",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 201,
+          "owner": "PhysProof.CookLevin.BoundedExpr.LDef.length"
+        },
+        {
+          "name": "Dimension.nsmul_mass",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 202,
+          "owner": "mass"
+        },
+        {
+          "name": "Dimension.nsmul_time",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 203,
+          "owner": "PhysProof.CookLevin.BoundedExpr.Output.time"
+        },
+        {
+          "name": "Dimension.nsmul_current",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 204,
+          "owner": "PhysProof.Dimension.current"
+        },
+        {
+          "name": "Dimension.nsmul_temperature",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 205,
+          "owner": "PhysProof.Awareness.PhysicalSystem.temperature"
+        },
+        {
+          "name": "Dimension.nsmul_amount",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 206,
+          "owner": "PhysProof.Dimension.amount"
+        },
+        {
+          "name": "Dimension.nsmul_luminosity",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 207,
+          "owner": "luminosity"
+        },
+        {
+          "name": "Dimension.zsmul_length",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 208,
+          "owner": "PhysProof.CookLevin.BoundedExpr.LDef.length"
+        },
+        {
+          "name": "Dimension.zsmul_mass",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 209,
+          "owner": "mass"
+        },
+        {
+          "name": "Dimension.zsmul_time",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 210,
+          "owner": "PhysProof.CookLevin.BoundedExpr.Output.time"
+        },
+        {
+          "name": "Dimension.zsmul_current",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 211,
+          "owner": "PhysProof.Dimension.current"
+        },
+        {
+          "name": "Dimension.zsmul_temperature",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 212,
+          "owner": "PhysProof.Awareness.PhysicalSystem.temperature"
+        },
+        {
+          "name": "Dimension.zsmul_amount",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 213,
+          "owner": "PhysProof.Dimension.amount"
+        },
+        {
+          "name": "Dimension.zsmul_luminosity",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 214,
+          "owner": "luminosity"
+        },
+        {
+          "name": "Dimension.sub_length",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 215,
+          "owner": "PhysProof.CookLevin.BoundedExpr.LDef.length"
+        },
+        {
+          "name": "Dimension.sub_mass",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 216,
+          "owner": "mass"
+        },
+        {
+          "name": "Dimension.sub_time",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 217,
+          "owner": "PhysProof.CookLevin.BoundedExpr.Output.time"
+        },
+        {
+          "name": "Dimension.sub_current",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 218,
+          "owner": "PhysProof.Dimension.current"
+        },
+        {
+          "name": "Dimension.sub_temperature",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 219,
+          "owner": "PhysProof.Awareness.PhysicalSystem.temperature"
+        },
+        {
+          "name": "Dimension.sub_amount",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 220,
+          "owner": "PhysProof.Dimension.amount"
+        },
+        {
+          "name": "Dimension.sub_luminosity",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 221,
+          "owner": "luminosity"
+        },
+        {
+          "name": "Dimension.temperature_length",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 277,
+          "owner": "Dimension.temperature_.length"
+        },
+        {
+          "name": "Dimension.temperature_mass",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 279,
+          "owner": "Dimension.temperature_.mass"
+        },
+        {
+          "name": "Dimension.temperature_time",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 281,
+          "owner": "Dimension.temperature_.time"
+        },
+        {
+          "name": "Dimension.temperature_current",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 283,
+          "owner": "Dimension.temperature_.current"
+        },
+        {
+          "name": "Dimension.temperature_temperature",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 285,
+          "owner": "Dimension.temperature_.temperature"
+        },
+        {
+          "name": "Dimension.temperature_amount",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 287,
+          "owner": "Dimension.temperature_.amount"
+        },
+        {
+          "name": "Dimension.temperature_luminosity",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 289,
+          "owner": "Dimension.temperature_.luminosity"
+        },
+        {
+          "name": "Dimension.frequency_length",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 292,
+          "owner": "PhysProof.Dimension.frequency"
+        },
+        {
+          "name": "Dimension.frequency_mass",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 294,
+          "owner": "PhysProof.Dimension.frequency"
+        },
+        {
+          "name": "Dimension.frequency_time",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 296,
+          "owner": "Dimension.frequency.time"
+        },
+        {
+          "name": "Dimension.frequency_current",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 298,
+          "owner": "PhysProof.Dimension.frequency"
+        },
+        {
+          "name": "Dimension.frequency_temperature",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 300,
+          "owner": "Dimension.frequency.temperature"
+        },
+        {
+          "name": "Dimension.frequency_amount",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 302,
+          "owner": "PhysProof.Dimension.frequency"
+        },
+        {
+          "name": "Dimension.frequency_luminosity",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 304,
+          "owner": "PhysProof.Dimension.frequency"
+        },
+        {
+          "name": "Dimension.frequency_add_time",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 308,
+          "owner": "Dimension.frequency"
+        },
+        {
+          "name": "Dimension.force_add_velocity",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 343,
+          "owner": "PhysProof.Dimension.velocity"
+        },
+        {
+          "name": "Dimension.pressure_add_area",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 348,
+          "owner": "PhysProof.Dimension.pressure"
+        },
+        {
+          "name": "Dimension.momentum_add_velocity",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 353,
+          "owner": "PhysProof.Dimension.velocity"
+        },
+        {
+          "name": "Dimension.energy_add_time",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 358,
+          "owner": "Dimension.energy"
+        },
+        {
+          "name": "Dimension.momentum_add_frequency",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 363,
+          "owner": "PhysProof.Dimension.momentum"
+        },
+        {
+          "name": "val_ofReal",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 433,
+          "owner": "ofReal"
+        },
+        {
+          "name": "val_zero",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 453,
+          "owner": "val"
+        },
+        {
+          "name": "val_add",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 454,
+          "owner": "val"
+        },
+        {
+          "name": "val_neg",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 456,
+          "owner": "val"
+        },
+        {
+          "name": "val_sub",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 458,
+          "owner": "val"
+        },
+        {
+          "name": "val_smul",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 460,
+          "owner": "val"
+        },
+        {
+          "name": "val_mul",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 468,
+          "owner": "val"
+        },
+        {
+          "name": "val_div",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 476,
+          "owner": "val"
+        },
+        {
+          "name": "val_zpow",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 484,
+          "owner": "val"
+        },
+        {
+          "name": "val_cast",
+          "file": "PhysProof/Foundations/Units.lean",
+          "line": 493,
+          "owner": "val"
+        },
+        {
+          "name": "pathVelocity_const_basePoint",
+          "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+          "line": 926,
+          "owner": "PhysProof.pathVelocity"
+        },
+        {
+          "name": "sqrtCap_zero",
+          "file": "PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean",
+          "line": 88,
+          "owner": "sqrtCap"
+        },
+        {
+          "name": "sqrtPrim_zero",
+          "file": "PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean",
+          "line": 99,
+          "owner": "PhysProof.UnitaryBundleLift.Identification.sqrtPrim"
+        },
+        {
+          "name": "sqrtShear_F_zero",
+          "file": "PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean",
+          "line": 190,
+          "owner": "PhysProof.UnitaryBundleLift.Identification.sqrtShear"
+        },
+        {
+          "name": "sqrtShear_bottom",
+          "file": "PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean",
+          "line": 193,
+          "owner": "sqrtShear.toPlanarConnection.bottom"
+        },
+        {
+          "name": "sqrtShear_top",
+          "file": "PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean",
+          "line": 196,
+          "owner": "sqrtShear.toPlanarConnection.top"
+        },
+        {
+          "name": "sqrtShear_right",
+          "file": "PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean",
+          "line": 199,
+          "owner": "sqrtShear.toPlanarConnection.right"
+        },
+        {
+          "name": "sqrtShear_left",
+          "file": "PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean",
+          "line": 202,
+          "owner": "sqrtShear.toPlanarConnection.left"
+        },
+        {
+          "name": "sinShear_extraction_coeff",
+          "file": "PhysProof/Geometry/FiberBundle/DerivativeExtraction.lean",
+          "line": 236,
+          "owner": "PhysProof.UnitaryBundleLift.sinShear"
+        },
+        {
+          "name": "dAt_antisym",
+          "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
+          "line": 147,
+          "owner": "PhysProof.ExteriorDerivative.dAt"
+        },
+        {
+          "name": "Fcurv_zero_shift_eq_bracket",
+          "file": "PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean",
+          "line": 202,
+          "owner": "Fcurv"
+        },
+        {
+          "name": "mem_gaugeOrbit_iff",
+          "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+          "line": 603,
+          "owner": "PhysProof.GaugeOrbit"
+        },
+        {
+          "name": "jumpLift_zero",
+          "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
+          "line": 183,
+          "owner": "jumpLift"
+        },
+        {
+          "name": "jumpLift_one",
+          "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
+          "line": 186,
+          "owner": "jumpLift"
+        },
+        {
+          "name": "linearDrift_drift",
+          "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean",
+          "line": 409,
+          "owner": "linearDriftAbelianTrivConnectionData.drift"
+        },
+        {
+          "name": "horizontalVelocity_forall_iff_solOde",
+          "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
+          "line": 216,
+          "owner": "SolOde"
+        },
+        {
+          "name": "restrict_sect",
+          "file": "PhysProof/Geometry/FiberBundle/LocalTriviality.lean",
+          "line": 444,
+          "owner": "PhysProof.PrincipalBundle.LocalTrivialization.sect"
+        },
+        {
+          "name": "fibreCoordPath_const",
+          "file": "PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean",
+          "line": 236,
+          "owner": "fibreCoordPath"
+        },
+        {
+          "name": "constPlanarC1_F",
+          "file": "PhysProof/Geometry/FiberBundle/PlanarConnectionC1.lean",
+          "line": 124,
+          "owner": "constPlanarC1"
+        },
+        {
+          "name": "PlanarConnection.horizontalAlong_onInterval_iff",
+          "file": "PhysProof/Geometry/FiberBundle/PlanarPathLift.lean",
+          "line": 341,
+          "owner": "onInterval"
+        },
+        {
+          "name": "mem_restTransportSubgroup",
+          "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+          "line": 606,
+          "owner": "restTransportSubgroup"
+        },
+        {
+          "name": "mem_restTransportSubgroup_iff_of_mem_unitary",
+          "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+          "line": 613,
+          "owner": "restTransportSubgroup"
+        },
+        {
+          "name": "quatI_re",
+          "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+          "line": 1358,
+          "owner": "quatI"
+        },
+        {
+          "name": "quatJ_re",
+          "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+          "line": 1359,
+          "owner": "quatJ"
+        },
+        {
+          "name": "star_quatI",
+          "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+          "line": 1363,
+          "owner": "quatI"
+        },
+        {
+          "name": "star_quatJ",
+          "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+          "line": 1366,
+          "owner": "quatJ"
+        },
+        {
+          "name": "constPlanar_firstOrderTerm",
+          "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+          "line": 2598,
+          "owner": "firstOrderTerm"
+        },
+        {
+          "name": "squareBound_zero",
+          "file": "PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean",
+          "line": 3033,
+          "owner": "squareBound"
+        },
+        {
+          "name": "commensurable_iff_hoSubset",
+          "file": "PhysProof/Physics/Cosmology/CyclicUniverse/CommensurabilityOrigin.lean",
+          "line": 108,
+          "owner": "PhysProof.CyclicUniverse.Commensurable"
+        },
+        {
+          "name": "protonLifetime_scaling_eq_from_gut",
+          "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
+          "line": 402,
+          "owner": "protonLifetime_scaling"
+        },
+        {
+          "name": "weinbergAngle_GUT_value",
+          "file": "PhysProof/Physics/GUT/StandardModelGroup.lean",
+          "line": 503,
+          "owner": "weinbergAngle_GUT"
+        },
+        {
+          "name": "causallyPrecedes_subtype_iff",
+          "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+          "line": 135,
+          "owner": "causallyPrecedes"
+        },
+        {
+          "name": "minkowskiGlobHyp_causal_order_is_minkowskiPrecedes",
+          "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+          "line": 283,
+          "owner": "MinkowskiPrecedes"
+        },
+        {
+          "name": "minkowskiGlobHyp_causallyPrecedes_iff",
+          "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+          "line": 288,
+          "owner": "causallyPrecedes"
+        },
+        {
+          "name": "minkowskiRegionIncl_refl",
+          "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+          "line": 320,
+          "owner": "PhysProof.LCQFT.minkowskiRegionIncl"
+        },
+        {
+          "name": "minkowskiRegionIncl_trans",
+          "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+          "line": 325,
+          "owner": "minkowskiRegionIncl"
+        },
+        {
+          "name": "minkowskiRegionEmbed_incl",
+          "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
+          "line": 332,
+          "owner": "PhysProof.LCQFT.minkowskiRegionEmbed"
+        },
+        {
+          "name": "haarMoment_zero",
+          "file": "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean",
+          "line": 77,
+          "owner": "PhysProof.LatticeRectangle.haarMoment"
+        },
+        {
+          "name": "plaquetteVariable_trivialConfig",
+          "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+          "line": 512,
+          "owner": "plaquetteVariable"
+        },
+        {
+          "name": "wilsonLoop_nil",
+          "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+          "line": 537,
+          "owner": "PhysProof.Constructive.wilsonLoop"
+        },
+        {
+          "name": "wilsonLoop_singleton",
+          "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+          "line": 546,
+          "owner": "PhysProof.Constructive.wilsonLoop"
+        },
+        {
+          "name": "wilsonAction_zero_coupling",
+          "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+          "line": 584,
+          "owner": "PhysProof.Constructive.wilsonAction"
+        },
+        {
+          "name": "polyakovLoop_trivialConfig",
+          "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
+          "line": 659,
+          "owner": "PhysProof.Constructive.polyakovLoop"
+        },
+        {
+          "name": "forwardLeg_length",
+          "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+          "line": 209,
+          "owner": "PhysProof.LatticeRectangle.forwardLeg"
+        },
+        {
+          "name": "loopHolonomy_nil",
+          "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+          "line": 324,
+          "owner": "PhysProof.LatticeRectangle.loopHolonomy"
+        },
+        {
+          "name": "loopHolonomy_cons",
+          "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+          "line": 327,
+          "owner": "PhysProof.LatticeRectangle.loopHolonomy"
+        },
+        {
+          "name": "loopHolonomy_append",
+          "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+          "line": 331,
+          "owner": "PhysProof.LatticeRectangle.loopHolonomy"
+        },
+        {
+          "name": "rectangleLoop_one_one",
+          "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+          "line": 352,
+          "owner": "PhysProof.LatticeRectangle.rectangleLoop"
+        },
+        {
+          "name": "anchorRectangle_length",
+          "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
+          "line": 394,
+          "owner": "anchorRectangle.length"
+        },
+        {
+          "name": "wilsonGibbsAction_singleton",
+          "file": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
+          "line": 69,
+          "owner": "PhysProof.wilsonGibbsAction"
+        },
+        {
+          "name": "anchorRect21_hits_base",
+          "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+          "line": 502,
+          "owner": "PhysProof.LatticeRectangle.hits"
+        },
+        {
+          "name": "halvingSteps_coupling_in",
+          "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+          "line": 174,
+          "owner": "PhysProof.Constructive.RenormalizationGroupStatementAudit.halvingSteps"
+        },
+        {
+          "name": "halvingSteps_coupling_out",
+          "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+          "line": 177,
+          "owner": "PhysProof.Constructive.RenormalizationGroupStatementAudit.halvingSteps"
+        },
+        {
+          "name": "oneLoopSteps_coupling_in",
+          "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+          "line": 364,
+          "owner": "coupling_in"
+        },
+        {
+          "name": "oneLoopSteps_coupling_out",
+          "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
+          "line": 367,
+          "owner": "PhysProof.Constructive.RGStep.coupling_out"
+        },
+        {
+          "name": "transferEv0_eq_one",
+          "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
+          "line": 1174,
+          "owner": "transferEv0"
+        },
+        {
+          "name": "prependCons_eq_cons",
+          "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+          "line": 3441,
+          "owner": "BoseFockSpace.prependCons"
+        },
+        {
+          "name": "prependCons_zero",
+          "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+          "line": 3444,
+          "owner": "BoseFockSpace.prependCons"
+        },
+        {
+          "name": "prependCons_succ",
+          "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+          "line": 3447,
+          "owner": "BoseFockSpace.prependCons"
+        },
+        {
+          "name": "mem_finiteParticle_iff",
+          "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+          "line": 5406,
+          "owner": "finiteParticle"
+        },
+        {
+          "name": "repDim_SU2_one",
+          "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+          "line": 217,
+          "owner": "repDim_SU2"
+        },
+        {
+          "name": "transferMatrixEigenvalue_SU2_trivial",
+          "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+          "line": 247,
+          "owner": "PhysProof.TwoDimensional.transferMatrixEigenvalue_SU2"
+        },
+        {
+          "name": "energy_SU2_vacuum",
+          "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+          "line": 363,
+          "owner": "energy_SU2"
+        },
+        {
+          "name": "hermiteFunction_succ_eq",
+          "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+          "line": 1266,
+          "owner": "hermiteFunction"
+        },
+        {
+          "name": "coherentState_eq",
+          "file": "PhysProof/Physics/Quantum/HarmonicOscillator.lean",
+          "line": 1506,
+          "owner": "coherentState"
+        },
+        {
+          "name": "ghzModel_S",
+          "file": "PhysProof/Targets/HolographicEntropyCone.lean",
+          "line": 520,
+          "owner": "PhysProof.Targets.ghzModel"
+        },
+        {
+          "name": "temporalPlaquetteHolonomy_one",
+          "file": "PhysProof/Targets/MassGapFromLattice.lean",
+          "line": 496,
+          "owner": "PhysProof.temporalPlaquetteHolonomy"
+        },
+        {
+          "name": "plaquetteHolonomy_one",
+          "file": "PhysProof/Targets/MassGapFromLattice.lean",
+          "line": 503,
+          "owner": "plaquetteHolonomy"
+        },
+        {
+          "name": "ymSchwingerFunction_zero",
+          "file": "PhysProof/Targets/MassGapFromOS.lean",
+          "line": 279,
+          "owner": "PhysProof.ymSchwingerFunction"
+        },
+        {
+          "name": "intervalPath_zero_one",
+          "file": "PhysProof/Topology/PresentationVanKampen.lean",
+          "line": 38,
+          "owner": "PhysProof.PresentationVanKampen.intervalPath"
+        },
+        {
+          "name": "portion_self",
+          "file": "PhysProof/Topology/PresentationVanKampen.lean",
+          "line": 57,
+          "owner": "portion"
+        },
+        {
+          "name": "pathIn_map",
+          "file": "PhysProof/Topology/PresentationVanKampen.lean",
+          "line": 174,
+          "owner": "PhysProof.PresentationVanKampen.pathIn"
+        },
+        {
+          "name": "derived_dS_temperature_eV_eq",
+          "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
+          "line": 492,
+          "owner": "PhysProof.derived_dS_temperature_eV"
+        },
+        {
+          "name": "su3_gauge_dimension_kernel_check",
+          "file": "PhysProof/Validation/ParticlePhysics/QCDTest.lean",
+          "line": 258,
+          "owner": "PhysProof.su3_gauge_dimension"
+        },
+        {
+          "name": "spectral_measurements_dimension_frequency",
+          "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+          "line": 242,
+          "owner": "rydbergFrequency.dimension"
+        },
+        {
+          "name": "bd_chain_example_value_matches_measurement",
+          "file": "PhysProof/Validation/QuantumGravity/BenincasaDowkerTest.lean",
+          "line": 359,
+          "owner": "bd_2d_chain_action.value"
+        },
+        {
+          "name": "chshCorpus_length",
+          "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+          "line": 633,
+          "owner": "chshCorpus.length"
+        },
+        {
+          "name": "ofParallel_globalStep",
+          "file": "PhysProof/Wheeler/Architecture.lean",
+          "line": 193,
+          "owner": "PhysProof.Wheeler.NetworkMachine.globalStep"
+        },
+        {
+          "name": "card_metaphorId",
+          "file": "PhysProof/Wheeler/Basic.lean",
+          "line": 144,
+          "owner": "PhysProof.Wheeler.MetaphorId"
+        },
+        {
+          "name": "nand_functional_completeness",
+          "file": "PhysProof/Wheeler/InformationReduction.lean",
+          "line": 116,
+          "owner": "nand"
+        }
+      ],
+      "undisclosed_count": 136,
+      "disclosed_count": 286,
+      "total_findings": 422,
+      "disclosed_ratio": 0.678,
+      "undisclosed_high": 2,
+      "undisclosed_by_scope_module_disclosed": 214,
+      "top_files": [
+        "PhysProof/Foundations/Complexity/CookLevin/CNFFamilyMachine.lean",
+        "PhysProof/Wheeler/Catalogue.lean",
+        "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
+        "PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/VerifierAssembly.lean",
+        "PhysProof/Physics/Quantum/BuzekHillery.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/CNFSerialization.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/CSPWriter.lean",
+        "PhysProof/Targets/ConstructiveProofChain.lean",
+        "PhysProof/Validation/SATHardnessTest.lean",
+        "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
+        "PhysProof/Foundations/Complexity/RandomSAT.lean"
+      ]
+    },
+    "module_findings": {
+      "findings": [],
+      "undisclosed": [],
+      "disclosed": []
+    }
+  }
+}

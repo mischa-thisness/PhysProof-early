@@ -89,3 +89,11 @@ at `adc7f1241b42e322a6451854ab7e4b4c146bf78a`.
 In plain language: the formula and the quantum probability argument are ready;
 we still need a reversible evaluator and a factory that prints its circuit in
 the right format within a checked time bound. Analogy confidence: 99/100.
+
+## Wave 24 checkpoint — 2026-10-08
+
+The exact NOT gadget and gate-word matrix/permutation composition are now
+proved in `QMAReversible.lean`, with the 8,924-job main build and six linters
+passing. This answers the first NOT subtask of obligation 1. Toffoli, the
+reversible formula evaluator and obligations 2–3 remain open. See
+`WAVE24-QMA-NOT.md`; the original construction plan above is retained.

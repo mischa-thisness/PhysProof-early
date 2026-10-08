@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "920",
+  "investigation_id": "openai-math-integration",
+  "subject": {
+    "kind": "decision",
+    "id": "s920-openai-np-qma"
+  },
+  "status": "open",
+  "summary": "Wave 24 proves exact six-gate NOT synthesis on any valid wire, matrix and permutation composition of gate words, and full-witness-mass acceptance when flipping the measured zero ancilla. The 8924-job main build and all six linters pass. Toffoli, reversible CNF evaluation and the actual marked-binary circuit generator remain open; A08 stays partial. The preceding audit clarification is separately verified live at e93a5382f. Heartbeat 716 including both SVGs is publicly verified. Wave-24 source publication is pending its own readback.",
+  "evidence": [
+    {
+      "label": "Exact NOT construction",
+      "path": "META/openai-math-review-2026-10-06/WAVE24-QMA-NOT.md"
+    },
+    {
+      "label": "Full main build",
+      "path": "META/openai-math-review-2026-10-06/receipts/wave24-main-summary.txt"
+    },
+    {
+      "label": "Previous audit public verification",
+      "path": "META/openai-math-review-2026-10-06/publication/wave23-audit-final-header-check.json"
+    },
+    {
+      "label": "Heartbeat 716 readback",
+      "path": "META/openai-math-review-2026-10-06/publication/heartbeat-716-readback.json"
+    }
+  ],
+  "id": "0612942b-908c-4cfd-85e4-4c3a33d6d6c5",
+  "recorded_at": "2026-10-08T19:32:00.296709Z"
+}
