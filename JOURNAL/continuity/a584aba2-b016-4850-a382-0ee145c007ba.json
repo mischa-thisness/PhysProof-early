@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "920",
+  "investigation_id": "openai-math-integration",
+  "subject": {
+    "kind": "decision",
+    "id": "s920-openai-np-encoding"
+  },
+  "status": "open",
+  "summary": "The length-measurement and comparison prerequisites are now integrated: actual linear-time word-length readers, p(input length) by composition, and unary equality/upper-bound comparators. Full main build passes 8880 jobs and all six linters. Timed framed-pair splitting, verifier wiring, exact-versus-bounded normalization and both NP-class directions remain open.",
+  "evidence": [
+    {
+      "label": "Machine results and remaining scope",
+      "path": "META/openai-math-review-2026-10-06/WAVE11-LENGTH.md"
+    },
+    {
+      "label": "Full main build",
+      "path": "META/openai-math-review-2026-10-06/receipts/wave11-main-build.txt"
+    }
+  ],
+  "id": "a584aba2-b016-4850-a382-0ee145c007ba",
+  "recorded_at": "2026-10-08T03:17:21.270907Z"
+}

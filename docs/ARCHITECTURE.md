@@ -534,3 +534,10 @@ trace/monotonicity layer; no game-theory, graph, or paper import is introduced.
 The root library imports the evaluator. Clean halting includes reset state and
 empty non-output tapes. The next verifier bridge still needs length comparison
 or padding, exact-versus-bounded normalization, and both NP-class directions.
+
+`WordLengthMachine.lean` and `UnaryCompare.lean` then provide actual length
+measurement, composition computing p(input length), and unary equality/order
+comparisons. Length measurement treats every bit as data; unary comparison
+uses false delimiters and proves both suffixes retained. The root imports these
+components. The comparison result records residual operands rather than claiming
+clean output tapes or a completed verifier conversion.

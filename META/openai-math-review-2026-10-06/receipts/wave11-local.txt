@@ -1,0 +1,29 @@
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.UnaryCompare
+Worktree: /home/mischa/.codex/worktrees/openai-math-integration/PhysProof
+Full log SHA256: ec01da5ade4d7db5171413493eb03660380b5a5c8382ba3431b26d8eb36721b0
+
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryCompare.lean:45:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryCompare.lean:73:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryCompare.lean:79:2: try 'simp' instead of 'simpa'
+
+Note: This linter can be disabled with `set_option linter.unnecessarySimpa false`
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryCompare.lean:95:10: This simp argument is unused:
+  Nat.min_eq_left h
+
+Hint: Omit it from the simp argument list.
+  s̵i̵m̵p̵ ̵[̵N̵a̵t̵.̵m̵i̵n̵_̵e̵q̵_̵l̵e̵f̵t̵ ̵h̵,̵ ̵h̵]̵s̲i̲m̲p̲ ̲[̲h̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Foundations/Complexity/CookLevin/UnaryCompare.lean:135:0: PhysProof.CookLevin.Machines.UnaryCompare.compareTrace (a b : ℕ) (leftSuffix rightSuffix output : List Bool) :
+  Trace (TM2.step program) (min a b + 1) (cfg (some ()) (natBits a ++ leftSuffix) (natBits b ++ rightSuffix) output)
+    (cfg none (List.drop (min a b + 1) (natBits a ++ leftSuffix)) (List.drop (min a b + 1) (natBits b ++ rightSuffix))
+      (decide (a = b) :: output))
+info: PhysProof/Foundations/Complexity/CookLevin/UnaryCompare.lean:136:0: PhysProof.CookLevin.Machines.UnaryCompare.leTrace (a b : ℕ) (leftSuffix rightSuffix output : List Bool) :
+  Trace (TM2.step leProgram) (min a b + 1) (cfg (some ()) (natBits a ++ leftSuffix) (natBits b ++ rightSuffix) output)
+    (cfg none (List.drop (min a b + 1) (natBits a ++ leftSuffix)) (List.drop (min a b + 1) (natBits b ++ rightSuffix))
+      (decide (a ≤ b) :: output))
+Build completed successfully (8280 jobs).
