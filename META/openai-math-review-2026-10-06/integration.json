@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-08T04:14:21.176448+00:00",
+  "updated_at": "2026-10-08T04:28:29.328547+00:00",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -239,7 +239,7 @@
       "targets": "PvsNPCompiled.lean C4, C5, C7; PolyTime.lean:100-102; TuringComplete.lean:80-82",
       "audit_level": "L2",
       "status": "partial",
-      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. A finite TM2 now evaluates each fixed natural polynomial on unary inputs within a proved polynomial bound, with clean halting tapes. Actual word-length machines and polynomial-bound composition now pass, as do equality/upper-bound comparators with exact residual tapes. A finite splitter preserves both framed words in 3|x|+4 steps. Data-level padding proves bounded certificates are recoverable from exact 2B+1-bit envelopes. Generic phase embedding now preserves successful step counts and neighboring storage; a continuation example runs its own next step. Timed saturated subtraction and clean zero generation supply padding primitives. Remaining: assembled padding/decoding with rejection, verifier wiring, machine-level certificate normalization, full NP-class equivalence, actual polynomial-time CNF serialization, and unbounded-counter encoding into byte-valued BF cells.",
+      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. A finite TM2 now evaluates each fixed natural polynomial on unary inputs within a proved polynomial bound, with clean halting tapes. Actual word-length machines and polynomial-bound composition now pass, as do equality/upper-bound comparators with exact residual tapes. A finite splitter preserves both framed words in 3|x|+4 steps. Data-level padding proves bounded certificates are recoverable from exact 2B+1-bit envelopes. Generic phase embedding now preserves successful step counts and neighboring storage; a continuation example runs its own next step. Timed saturated subtraction and clean zero generation supply padding primitives. A total finite-alphabet validator now decides frame validity in 2X+3 time and rejects malformed input with clean output; it consumes its input. Remaining: assembled padding/decoding with preserved inputs, verifier wiring, machine-level certificate normalization, full NP-class equivalence, actual polynomial-time CNF serialization, and unbounded-counter encoding into byte-valued BF cells.",
       "evidence": [
         "PhysProof/Foundations/Complexity/FiniteComposition.lean",
         "PhysProof/Foundations/Complexity/PolyTimeClosure.lean",
@@ -289,7 +289,12 @@
         "receipts/wave13-embedding-local.txt",
         "receipts/wave13-padding-local.txt",
         "receipts/wave13-main-build.txt",
-        "receipts/wave13-source-files.json"
+        "receipts/wave13-source-files.json",
+        "PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean",
+        "WAVE14-VALIDITY.md",
+        "receipts/wave14-local.txt",
+        "receipts/wave14-main-build.txt",
+        "receipts/wave14-source-files.json"
       ]
     },
     {
@@ -834,6 +839,30 @@
         "receipts/wave13-main-build.txt",
         "receipts/wave13-source-files.json"
       ]
+    },
+    {
+      "label": "Wave 13 publication fully verified",
+      "status": "done",
+      "detail": "Exact catalogue readback, both sidequest browser suites, 16 core smoke checks, 11 API routes and final full freshness all passed. Zero stale, fidelity, regressed, inconclusive or instrument-failure rows. Atlas 0478bd3512b0 shipped at 470887 gzip bytes.",
+      "evidence": [
+        "publication/wave13-final-header-check.json",
+        "publication/wave13-verification.log",
+        "publication/wave13-catalogue-readback.json",
+        "publication/wave13-browser.log",
+        "publication/heartbeat-707-readback.json"
+      ]
+    },
+    {
+      "label": "Wave 14 total frame validator integrated",
+      "status": "done",
+      "detail": "Full main build: 8888 jobs, 16895 declarations plus 18479 generated, six linters passed. Actual finite TM2 decides unpairBits validity on every bit string in 2X+3 time, rejects missing delimiters and short payloads, and clears non-output storage. Input preservation for verifier assembly is still required.",
+      "evidence": [
+        "PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean",
+        "WAVE14-VALIDITY.md",
+        "receipts/wave14-local.txt",
+        "receipts/wave14-main-build.txt",
+        "receipts/wave14-source-files.json"
+      ]
     }
   ],
   "updates": [
@@ -941,7 +970,7 @@
     {
       "id": "s920-openai-np-encoding",
       "question": "How do the unary-framed, bounded-length, finite-work-alphabet source verifiers map to the original exact-length concatenated InNP definition?",
-      "next_step": "Machine placement preserves neighboring tapes; timed subtraction and zero generation are integrated alongside split, length, polynomial-bound and comparison machines. Assemble timed padding/decoding with the required rejection behavior and preserved inputs, connect the verifier, and prove both NP-class directions without changing the original definition."
+      "next_step": "Total frame validity now has a finite 2X+3-time decider, which consumes its input. Retain a copy or combine this rejection logic with the preserving parser; assemble timed padding/decoding, connect the verifier, and prove both NP-class directions without changing the original definition."
     }
   ]
 }

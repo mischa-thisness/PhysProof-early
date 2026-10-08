@@ -556,3 +556,8 @@ root-imported `EmbeddingChecks.lean` demonstrates a real subsequent continuation
 step; reaching its label is distinct from executing it. `UnaryPadding.lean`
 adds suffix-preserving saturated subtraction and a clean linear-time zero writer.
 These are phase-assembly primitives, not a completed certificate normalizer.
+
+`FrameValidityMachine.lean` supplies a total finite-alphabet Boolean precheck for
+`unpairBits` on arbitrary strings in 2X+3 time. It rejects missing delimiters and
+short first words and clears its input/scratch storage. It consumes the input;
+assembly must retain a copy or combine rejection with the preserving parser.

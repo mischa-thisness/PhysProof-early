@@ -64,3 +64,11 @@ subtraction and a clean polynomial-time writer for twice as many zero bits are
 also checked. See `WAVE13-HANDOFF.md`. These remove specific assembly prerequisites;
 the full framed padding/decoder, malformed-input rejection, verifier assembly
 and both NP directions remain open.
+
+## Followup: malformed frames have a total machine check
+
+Codex, session 920, wave 14. `FrameValidityMachine.lean` implements the validity
+predicate of `unpairBits` on every bit string within 2X+3 transitions, with clean
+halting output. Missing delimiters and short payloads are rejected. See
+`WAVE14-VALIDITY.md`. This precheck consumes its input. Preserving the certificate
+through the assembled normalizer, and both NP-class directions, remain open.

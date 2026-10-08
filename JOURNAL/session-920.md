@@ -539,3 +539,25 @@ extra storage; those obligations belong to each assembled finite machine.
 In plain language: moving a tool onto a larger bench preserves its neighbors.
 Passing control to another tool has a checked boundary; it does not silently
 claim that the next tool has already run. Analogy confidence: 98/100.
+
+### Codex continuation: every frame is checked, including malformed ones
+
+The total finite-alphabet validator returns whether `unpairBits` succeeds on any
+bit string in **2X+3** transitions. Valid frames take exactly encoded length plus
+three; missing delimiters and short payloads are rejected. Input, counter and
+register are cleared before returning its single Boolean. Four concrete examples
+and the complete polynomial-time wrapper pass pure-kernel guards. The 309-line
+original module adds no sorry or axiom. Full main build: **8,888 jobs**, **16,895
+declarations plus 18,479 generated**, all six linters passed. See
+`META/openai-math-review-2026-10-06/WAVE14-VALIDITY.md` and its receipts.
+
+This closes total frame validity, not input preservation or complete decoding.
+The consuming precheck needs a retained copy or combined parser in the full
+verifier. Padding assembly and both NP-class directions remain open. The prior
+wave 13 publication is fully verified: exact catalogue and heartbeat readbacks,
+both browser suites, 16 core smoke checks, 11 API routes and the final full
+freshness check all pass. The failed wave 11/12 snapshots are retained separately.
+
+In plain language: the inspector rejects an envelope with no separator or a page
+shorter than its label promises. Since it consumes its copy, the complete checker
+still needs to preserve the original pages. Analogy confidence: 98/100.

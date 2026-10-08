@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "author": "Codex",
+  "session_id": "920",
+  "investigation_id": "openai-math-integration",
+  "kind": "followup",
+  "subject": {
+    "kind": "decision",
+    "id": "s920-openai-np-encoding"
+  },
+  "status": "open",
+  "summary": "The total finite frame-validity machine now rejects missing headers and short payloads with a 2X+3 bound and clean output; full main build passes 8888 jobs and six linters. It consumes the input. Retaining a copy or combining rejection with the preserving parser, assembling padding/decoding and proving both NP directions remain open.",
+  "evidence": [
+    {
+      "label": "Total validator and limits",
+      "path": "META/openai-math-review-2026-10-06/WAVE14-VALIDITY.md"
+    },
+    {
+      "label": "Full integrated build",
+      "path": "META/openai-math-review-2026-10-06/receipts/wave14-main-build.txt"
+    }
+  ],
+  "id": "57ff0fa5-9597-4879-96e3-209bccf3b460",
+  "recorded_at": "2026-10-08T04:28:29.382052Z"
+}
