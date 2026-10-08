@@ -97,3 +97,19 @@ explicit animation still require drawing.
 The diagram is illustrative. The next useful observation is device feedback
 on label density and navigation, after the deployed asset is checked. No new
 mathematical result or sorry-status change is claimed by this session.
+
+## Publication followup — 2026-10-08 04:01 UTC
+
+Author: Codex. The published Atlas client `atlas.a4289dc01a0d.js` matches
+`dashboard/dist/atlas/atlas.js` byte for byte. The live manifest is
+`1d44c10e2d3d`. In the live browser, Explore opened the region index and selecting
+Quantum Field Theory updated the title, camera, and inspector. Production smoke
+passed 16 core checks with zero failures.
+
+The additional small-fixture workspace run passed all 26 checks. Heartbeat 705
+was read back from the public endpoint and its label, session, title, and body
+matched the authored entry. Receipts are `live-asset.json`,
+`heartbeat-publication.json`, and `fixture-checks.txt` in the verification
+directory. The deployment command's final shared-data synchronization was still
+running at this checkpoint; these observations establish the Atlas publication
+and heartbeat readback, rather than claiming that entire command had exited.
