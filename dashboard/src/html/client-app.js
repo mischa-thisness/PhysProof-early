@@ -48,8 +48,15 @@ ${ANALYTICS_VIEW_JS}
 var glossarySearchIndex = ${JSON.stringify(GLOSSARY_INDEX)};
 
 function trapFocus(modalEl, triggerEl) {
-  var FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
-  function getFocusable() { return modalEl.querySelectorAll(FOCUSABLE); }
+  var FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, summary, iframe, [tabindex]:not([tabindex="-1"])';
+  function visibleFocusable(root) { return Array.from(root.querySelectorAll(FOCUSABLE)).filter(function(el) { return el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden'; }); }
+  function getFocusable() { return visibleFocusable(modalEl); }
+  function focusEdge(el, end) {
+    if (el.tagName === 'IFRAME') {
+      try { var inner = visibleFocusable(el.contentDocument); if (inner.length) { inner[end ? inner.length-1 : 0].focus(); return; } } catch (_) {}
+    }
+    el.focus();
+  }
   var els = getFocusable();
   if (els.length) els[0].focus();
 
@@ -66,10 +73,11 @@ function trapFocus(modalEl, triggerEl) {
     if (!focusable.length) return;
     var first = focusable[0];
     var last = focusable[focusable.length - 1];
+    if (!e.shiftKey && last.tagName === 'IFRAME' && document.activeElement === focusable[focusable.length-2]) { e.preventDefault(); focusEdge(last, false); return; }
     if (e.shiftKey) {
-      if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+      if (document.activeElement === first) { e.preventDefault(); focusEdge(last, true); }
     } else {
-      if (document.activeElement === last) { e.preventDefault(); first.focus(); }
+      if (document.activeElement === last) { e.preventDefault(); focusEdge(first, false); }
     }
   }
 
@@ -200,6 +208,10 @@ window.addEventListener('message', function(e) {
   var d = e && e.data;
   if (!d || typeof d !== 'object') return;
   if (d.type === 'glossary-close') closeModal('glossary-modal');
+  if (d.type === 'glossary-focus-edge' && document.getElementById('glossary-modal').style.display !== 'none') {
+    var controls = Array.from(document.getElementById('glossary-modal').querySelectorAll('a[href],button')).filter(function(el) { return el.getClientRects().length; });
+    if (controls.length) controls[d.direction === 'previous' ? controls.length-1 : 0].focus();
+  }
   if (d.type === 'glossary-version') {
     glossaryLiveVersion = String(d.version || '');
     updateGlossaryNewDot();
@@ -12999,8 +13011,8 @@ function openCommandPalette(trigger) {
     if (e.key !== 'Tab') return;
     var fields = Array.from(overlay.querySelectorAll('input,button,a[href],[tabindex="0"]')).filter(function(el) { return el.getClientRects().length; });
     var first = fields[0], last = fields[fields.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); focusEdge(last, true); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); focusEdge(first, false); }
   });
   var cmdkClose = document.getElementById('cmdk-close');
   if (cmdkClose) cmdkClose.addEventListener('click', function() { closeCommandPalette(); });
