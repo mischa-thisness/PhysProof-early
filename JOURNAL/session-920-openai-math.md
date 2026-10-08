@@ -145,3 +145,66 @@ Evidence: `receipts/entropy-build.log`, `receipts/wave2-full-build.txt`,
 `META/openai-math-review-2026-10-06/`. Seven-color construction compatibility
 builds are active in the isolated integration worktree. No session-wide lifecycle
 command has been run by this cooperating author.
+
+## 2026-10-08 UTC — coloring, topology, physical bounds and replay
+
+The sidequest now has a locally proved seven-color upper bound and a geometric
+bridge to the Moser spindle, simple connectivity of spheres of dimension at
+least two, and scalar activation estimates for the new M2 construction road.
+The GW150914 radiated-energy benchmark follows from an explicit mass–area
+premise, with the entire measured energy interval below the bound even at the
+recorded lower initial-mass endpoints. All eighteen stale-text findings are
+reconciled. The canonical integration build passed 8,788 jobs and all six
+linters. These files were included in the coordinator's session-920 commit
+`fff24e912`; that shared commit also contains other authors' work.
+
+The distinctions matter: the local plane-coloring bracket is four to seven;
+the external six-color lower bound remains source-inspected. The sphere port
+does not construct SU(2) ≅ S³ or the higher-rank fibration. The M2 road has a
+proved scalar first step, while its actual joint measure, gauge covariance
+comparison and lattice path count remain open. The SAT paper separates the
+cited distinct-variable threshold from the repeated-variable model; the
+historical 24-claim base and permanent sorry statements stay unchanged. HTML
+and TeX source were revised; no PDF compilation was available in this shell.
+
+Four frozen capstones—It from Bit, rich AWARENESS, Nelson and Stone—passed
+exported statement/definition comparison, axiom-closure checking and replay
+in a fresh Lean kernel. The compatible Comparator version compares referenced
+definition bodies; no witness is a type-only hole. Deliberate controls rejected
+a changed witness body, changed statement, native_decide, and sorry. The local
+wrapper also rejected a changed reference hash. Exact tool commits and export
+identities are retained in `comparator/manifest.json`. Large exports are retained
+in the local cache described by that directory's README. Nanoda was not run,
+and no sandboxed adversarial-build assurance is claimed.
+
+The workshop's public browser checks and exact catalogue readback passed.
+The global post-deploy header check was **inconclusive**, with an instrument
+failure: concurrent session changes moved shared inputs during verification.
+The failed receipt is preserved as `publication/wave2-header-inconclusive.log`;
+it does not establish a current header-freshness pass. Heartbeat 692 was
+published and its full public entry matched the authored local entry exactly.
+
+In plain language: a tested bridge section now comes with a label naming both
+banks it actually reaches. Replaying four proofs also checked the labels and
+the internal pieces before rebuilding them in a fresh checking room. Confidence:
+95/100. The second room uses the same Lean kernel design; it is not a second
+independent implementation.
+
+Evidence under `META/openai-math-review-2026-10-06/`: the wave3 worktree/main
+build receipts, source hashes, capstone replay and rejection controls, exact
+public catalogue readback, and heartbeat-692 readback. The next batch derives
+the singlet cosine correlation and Grover's 121/128 success probability from
+explicit states and oracle/diffusion steps; their local builds passed and the
+main build is running. The operational Holevo capacity component remains open.
+
+### Quantum derivations integrated
+
+The singlet and Grover batch passed the canonical full build: **8,792 jobs**,
+**14,276 declarations plus 15,484 generated declarations**, all six linters.
+`DerivedQuantumBenchmarks.lean` ties the theoretical 121/128 success probability
+to the recorded two-iteration count and bridges the singlet Born expectation
+to the existing Bell correlation. It adds no experimental success measurement.
+The general state/POVM definitions are extracted with attribution from OpenAI's
+68-line entangled-game model; its repetition theorem is not imported. The
+operational Holevo-capacity component remains open. Evidence:
+`receipts/wave4-main-build.txt` and the three quantum target receipts.

@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-07T04:59:35.589771+00:00",
+  "updated_at": "2026-10-08T00:15:05.258070+00:00",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -38,9 +38,14 @@
       "sources": "235 FixedClauseThreshold.main, SATComputability.main LEAN-CERTIFIED checked",
       "targets": "PvsNPCompiled.lean C17; RandomSAT.lean:37,156,181; Papers/p-vs-np",
       "audit_level": "L1 prose · L2 paper · L3 republish",
-      "status": "queued",
-      "note": "Integration candidate from the source audit; no local verification yet.",
-      "evidence": []
+      "status": "done",
+      "note": "Separated the distinct-variable cited threshold C17a from repeated-variable C17b; the historical 24-claim base ledger and all permanent sorry statements remain unchanged. Paper HTML/source revised; no new PDF was compiled.",
+      "evidence": [
+        "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+        "PhysProof/Foundations/Complexity/RandomSAT.lean",
+        "Papers/p-vs-np/index.html",
+        "receipts/wave3-main-build.txt"
+      ]
     },
     {
       "id": "A03",
@@ -50,9 +55,14 @@
       "sources": "158 no_proper_five_coloring, properColoring_seven LEAN-CERTIFIED checked",
       "targets": "Combinatorics/MoserSpindle.lean; Papers/proof-indigestion",
       "audit_level": "L1 Lean · L2 paper",
-      "status": "in_progress",
-      "note": "Inspected the pinned 8-module, 518-line seven-color construction and started local compatibility builds. Six-color lower bound remains source inspection only.",
-      "evidence": []
+      "status": "done",
+      "note": "Seven-color construction and a Euclidean bridge to the Moser spindle are integrated and pure-kernel guarded. Local geometric bracket: 4–7. The reported external 6–7 bracket remains source-inspected; its six-color lower bound was not imported or replayed.",
+      "evidence": [
+        "PhysProof/Combinatorics/PlaneColoring/Bounds.lean",
+        "PhysProof/Combinatorics/PlaneColoring/Seven.lean",
+        "Papers/proof-indigestion/index.html",
+        "receipts/wave3-main-build.txt"
+      ]
     },
     {
       "id": "A04",
@@ -79,9 +89,14 @@
       "sources": "214 UnimodularPercolation (bk, trailLength_probability_le); 215 ClassicalON (integral_grouped_product, card_simpleCoarseCode); 213 blocked_bound; 218 EdwardsSokal checked",
       "targets": "Physics/QFT/Constructive/WilsonGibbsMeasure.lean; ClusterExpansion.lean:457 (polymerDistance := 1)",
       "audit_level": "L2 road · L1 lemmas",
-      "status": "queued",
-      "note": "Integration candidate from the source audit; no local verification yet.",
-      "evidence": []
+      "status": "done",
+      "note": "Opened first-class road road-2026-10-07-001 and proved scalar weight splitting and activation bounds. Trace/graph, joint measure, gauge swap, and path-tail obligations remain open. This completes the road-design action, not M2.",
+      "evidence": [
+        "docs/M2-PERCOLATION-COMPARISON.md",
+        ".roads.json",
+        "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean",
+        "receipts/wave3-main-build.txt"
+      ]
     },
     {
       "id": "A06",
@@ -107,9 +122,15 @@
       "sources": "lean/ComparatorChallenges/* (405 configurations), leanprover/comparator checked",
       "targets": "it_from_bit, physproof_isAwareRich, Nelson's theorem, stones_theorem_unconditional",
       "audit_level": "L2",
-      "status": "queued",
-      "note": "Adopt the frozen-statement practice. Full Comparator execution needs reviewed tooling and definition/proof separation; definitions containing witnesses must never be holes.",
-      "evidence": []
+      "status": "done",
+      "note": "Four frozen capstones passed statement/definition comparison, axiom audit and fresh Lean-kernel replay. Controls reject a changed witness body, changed statement, native_decide, sorry and a modified reference hash. No Nanoda or adversarial-build sandbox claim.",
+      "evidence": [
+        "comparator/manifest.json",
+        "comparator/README.md",
+        "receipts/capstones-replay.log",
+        "receipts/capstone-rejection-controls.log",
+        "receipts/frozen-reference-rejection.log"
+      ]
     },
     {
       "id": "A08",
@@ -131,9 +152,12 @@
       "sources": "277 EntangledGames/Model.lean; 276 AmplitudeDamping; 279 circuit model checked",
       "targets": "Physics/Quantum/BellTheorem.lean:344; Validation/…/InformationTheoryBenchmarksTest.lean:264; QuantumAlgorithmBenchmarksTest.lean:477-480",
       "audit_level": "L1",
-      "status": "queued",
-      "note": "Integration candidate from the source audit; no local verification yet.",
-      "evidence": []
+      "status": "partial",
+      "note": "Integrated a unit singlet and symmetric involutory spin observables deriving the Bell cosine correlation, plus explicit oracle/diffusion steps deriving normalized three-qubit Grover success 121/128 at the recorded two iterations. Full main build passed. The operational Holevo-capacity component remains open.",
+      "evidence": [
+        "PhysProof/Validation/QuantumInfo/DerivedQuantumBenchmarks.lean",
+        "receipts/wave4-main-build.txt"
+      ]
     },
     {
       "id": "A10",
@@ -155,9 +179,14 @@
       "sources": "GroupTheory/FiniteType/SphereCover.lean:99 checked",
       "targets": "Algebra/LieGroup/MatrixLieGroup.lean:1245 (charter Layer 6)",
       "audit_level": "L1",
-      "status": "queued",
-      "note": "Integration candidate from the source audit; no local verification yet.",
-      "evidence": []
+      "status": "done",
+      "note": "Ported open-cover van Kampen and simple connectivity of spheres S^k for k≥2, including S³, with pure-kernel guards. The explicit SU(2) homeomorphism and higher-rank homotopy lifting are still in-house construction tasks; the SU(N) axiom remains.",
+      "evidence": [
+        "PhysProof/Topology/SphereCover.lean",
+        "PhysProof/Topology/PresentationVanKampen.lean",
+        "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
+        "receipts/wave3-main-build.txt"
+      ]
     },
     {
       "id": "A12",
@@ -167,9 +196,12 @@
       "sources": "260 CKSBondiPenrose LEAN-CERTIFIED (Schwarzschild case)",
       "targets": "Foundations/Holography/AreaTheorem.lean:305; Validation/CosmologyGravity/",
       "audit_level": "L1",
-      "status": "queued",
-      "note": "Integration candidate from the source audit; no local verification yet.",
-      "evidence": []
+      "status": "done",
+      "note": "Derived the radiated-energy inequality from an explicit nonnegative-remnant mass–area premise. The complete GW150914 energy interval fits even at lower recorded initial-mass endpoints. This is Schwarzschild interval arithmetic, not a Kerr posterior analysis or a proof of the general area theorem.",
+      "evidence": [
+        "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean",
+        "receipts/wave3-main-build.txt"
+      ]
     },
     {
       "id": "A13",
@@ -215,9 +247,13 @@
       "sources": "376 ForcedNavierStokesComputation LEAN-CERTIFIED",
       "targets": "Targets/SpectralGapUndecidability.lean; Targets/DigitalPhysicsBootstrap.lean:520-543",
       "audit_level": "L1",
-      "status": "queued",
-      "note": "Integration candidate from the source audit; no local verification yet.",
-      "evidence": []
+      "status": "done",
+      "note": "Added the controlled forced-flow computation citation with its actual scope. It neither establishes autonomous unforced fluid computation nor discharges the quantum spectral-gap encoding axioms.",
+      "evidence": [
+        "PhysProof/Targets/DigitalPhysicsBootstrap.lean",
+        "PhysProof/Targets/SpectralGapUndecidability.lean",
+        "receipts/wave3-main-build.txt"
+      ]
     },
     {
       "id": "A17",
@@ -289,9 +325,13 @@
       "before": "Claim C17: for k = 3, existence of a threshold constant is open.",
       "finding": "FixedClauseThreshold.main proves a positive limiting threshold for every k ≥ 3 in the distinct‑variable, with‑replacement model; SATComputability.main proves the 3‑SAT threshold computable. OpenAI credits Carenini (ECCC TR26‑229) with priority. The permanent sorry three_sat_threshold_constant_open is stated for a different model, where a clause's three literals may repeat variables, so it stays. Its own note already says the gap between the two models must be bridged.",
       "grade": "LEAN-CERTIFIED. Revising the paper is L2; republishing it is L3.",
-      "status": "queued",
-      "note": "Original audit finding; recheck current source before editing.",
-      "evidence": []
+      "status": "done",
+      "note": "Reconciled the current source with the pinned audit, preserving original theorem statements and permanent admissions. Integrated full build passed.",
+      "evidence": [
+        "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+        "Papers/p-vs-np/index.html",
+        "receipts/wave3-main-build.txt"
+      ]
     },
     {
       "id": "S06",
@@ -299,9 +339,13 @@
       "before": "The chromatic number of the plane: \"the current record is 5 (de Grey 2018)\", \"5 ≤ χ(ℝ²) ≤ 7\".",
       "finding": "no_proper_five_coloring: no 5‑coloring of ℂ separates every pair at distance 1, with no measurability assumption. A companion proves 7 colors suffice, so χ is 6 or 7. The theorem 4 < 5 ∧ 5 < 7 is still true arithmetic, but what it is meant to say is now wrong.",
       "grade": "LEAN-CERTIFIED; unreviewed by referees",
-      "status": "queued",
-      "note": "Original audit finding; recheck current source before editing.",
-      "evidence": []
+      "status": "done",
+      "note": "Reconciled the current source with the pinned audit, preserving original theorem statements and permanent admissions. Integrated full build passed.",
+      "evidence": [
+        "PhysProof/Combinatorics/MoserSpindle.lean",
+        "Papers/proof-indigestion/index.html",
+        "receipts/wave3-main-build.txt"
+      ]
     },
     {
       "id": "S07",
@@ -309,9 +353,12 @@
       "before": "Honest‑scope note: plateau quantization and the existence of Laughlin quasiparticles are not proved from microscopics.",
       "finding": "Still accurate, but now citable: for the V₁ model Hamiltonian at filling 1/3, a uniform gap above the Laughlin state (incompressibility) is kernel‑checked externally. The Coulomb gap and plateau quantization are still open, and the gap does not derive the e/3 charge.",
       "grade": "LEAN-CERTIFIED (family 269)",
-      "status": "queued",
-      "note": "Original audit finding; recheck current source before editing.",
-      "evidence": []
+      "status": "done",
+      "note": "Reconciled the current source with the pinned audit, preserving original theorem statements and permanent admissions. Integrated full build passed.",
+      "evidence": [
+        "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
+        "receipts/wave3-main-build.txt"
+      ]
     },
     {
       "id": "S08",
@@ -331,9 +378,12 @@
       "before": "Cook–Levin mechanisations \"are in other proof assistants\".",
       "finding": "A machine‑level Cook–Levin on Mathlib's TM2 model is kernel‑checked inside OpenAI's certified DirectedFeedback.main.",
       "grade": "LEAN-CERTIFIED as part of family 102",
-      "status": "queued",
-      "note": "Original audit finding; recheck current source before editing.",
-      "evidence": []
+      "status": "done",
+      "note": "Reconciled the current source with the pinned audit, preserving original theorem statements and permanent admissions. Integrated full build passed.",
+      "evidence": [
+        "Papers/p-vs-np/index.html",
+        "receipts/wave3-main-build.txt"
+      ]
     },
     {
       "id": "S10",
@@ -391,9 +441,12 @@
       "before": "Lean4Lean is stuck on v4.29.",
       "finding": "Lean4Lean master is on v4.33.0‑rc2, so PhysProof is now the side that lags.",
       "grade": "PHYSPROOF (reviewer‑reported)",
-      "status": "queued",
-      "note": "Original audit finding; recheck current source before editing.",
-      "evidence": []
+      "status": "done",
+      "note": "Reconciled the current source with the pinned audit, preserving original theorem statements and permanent admissions. Integrated full build passed.",
+      "evidence": [
+        "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
+        "receipts/wave3-main-build.txt"
+      ]
     },
     {
       "id": "S15",
@@ -401,9 +454,12 @@
       "before": "The expansion converges at weak coupling (large β). Glimm–Jaffe–Spencer has a DOI from Acta Math. Scientia; Seiler 1982 has a Saturn‑ring abstract.",
       "finding": "The declared Osterwalder–Seiler summit is a strong‑coupling (small β) result. The bad references were found by the 2026‑09‑03 audit (U48) and are still unfixed.",
       "grade": "PHYSPROOF",
-      "status": "queued",
-      "note": "Original audit finding; recheck current source before editing.",
-      "evidence": []
+      "status": "done",
+      "note": "Reconciled the current source with the pinned audit, preserving original theorem statements and permanent admissions. Integrated full build passed.",
+      "evidence": [
+        "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
+        "receipts/wave3-main-build.txt"
+      ]
     },
     {
       "id": "S16",
@@ -411,9 +467,12 @@
       "before": "A reversible automaton is \"bijective on configs\", justified by pigeonhole.",
       "finding": "Pigeonhole fails on infinite configurations ℤ→S. The claim is true on ℤ, but by Hedlund's theorem (Garden of Eden), which family 197's injective‑not‑surjective automata make vivid.",
       "grade": "PHYSPROOF",
-      "status": "queued",
-      "note": "Original audit finding; recheck current source before editing.",
-      "evidence": []
+      "status": "done",
+      "note": "Reconciled the current source with the pinned audit, preserving original theorem statements and permanent admissions. Integrated full build passed.",
+      "evidence": [
+        "PhysProof/Foundations/CellularAutomata.lean",
+        "receipts/wave3-main-build.txt"
+      ]
     },
     {
       "id": "S17",
@@ -421,9 +480,12 @@
       "before": "MeraEntanglementAreaLawHolds: entropy scales like |∂A|.",
       "finding": "For 1‑D MERA the entropy scales like log|A|, not like the boundary.",
       "grade": "PHYSPROOF",
-      "status": "queued",
-      "note": "Original audit finding; recheck current source before editing.",
-      "evidence": []
+      "status": "done",
+      "note": "Reconciled the current source with the pinned audit, preserving original theorem statements and permanent admissions. Integrated full build passed.",
+      "evidence": [
+        "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
+        "receipts/wave3-main-build.txt"
+      ]
     },
     {
       "id": "S18",
@@ -458,9 +520,9 @@
     {
       "label": "Full PhysProof integration build",
       "status": "done",
-      "detail": "Full build completed successfully: 8773 jobs; all linting checks passed. Root import includes the new module.",
+      "detail": "Full canonical build passed after the quantum derivations: 8792 jobs, 14276 declarations plus 15484 generated declarations, all six linters.",
       "evidence": [
-        "receipts/full-build.txt"
+        "receipts/wave4-main-build.txt"
       ]
     },
     {
@@ -473,10 +535,13 @@
       ]
     },
     {
-      "label": "Independent Comparator replay",
-      "status": "queued",
-      "detail": "Not run. A local build and axiom-closure check are not independent exported-proof replay.",
-      "evidence": []
+      "label": "Exported capstone replay",
+      "status": "done",
+      "detail": "Four explicitly frozen capstones passed Comparator comparison and fresh Lean-kernel replay, including all referenced definition bodies. This is an independent checking run with the same Lean kernel implementation; Nanoda was not run.",
+      "evidence": [
+        "receipts/capstones-replay.log",
+        "receipts/capstone-rejection-controls.log"
+      ]
     },
     {
       "label": "Measure-based entropy bridge",
@@ -498,6 +563,18 @@
     }
   ],
   "updates": [
+    {
+      "date": "2026-10-08T00:15:05.258070+00:00",
+      "author": "Codex",
+      "title": "Born and Grover values now derived",
+      "text": "The normalized singlet model yields the Bell cosine correlation, and two explicit Grover steps yield 121/128. Both are integrated and kernel guarded. The operational Holevo-capacity proof remains a separate open component."
+    },
+    {
+      "date": "2026-10-08T00:11:55.332684+00:00",
+      "author": "Codex",
+      "title": "Coloring, topology and physical bounds integrated",
+      "text": "The full main build passed with the seven-color proof, sphere simple connectivity, activation estimates, GW150914 interval check and all remaining stale-text corrections. Four capstones also passed exported Lean-kernel replay. Quantum Born/circuit derivations are the next integration batch."
+    },
     {
       "date": "2026-10-07T04:59:35.589771+00:00",
       "author": "Codex",

@@ -202,6 +202,7 @@ import PhysProof.Analysis.FunctionalIntegral.ReflectionPositivity
 import PhysProof.Analysis.SpectralGap.CorrelationDecay
 import PhysProof.Analysis.SpectralGap.MeasureLogSobolev
 import PhysProof.Validation.CosmologyGravity.HawkingRadiatedEnergy
+import PhysProof.Validation.QuantumInfo.DerivedQuantumBenchmarks
 import PhysProof.Physics.QFT.Constructive.ActivatedPlaquette
 import PhysProof.Topology.SphereCover
 import PhysProof.Combinatorics.PlaneColoring.Bounds

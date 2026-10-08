@@ -1,0 +1,5 @@
+PASS: valid fixture accepted after kernel replay
+PASS: ChangedWitness rejected: uncaught exception: Const does not match between challenge and target 'FrozenWitnessProbe.witness'
+PASS: ChangedStatement rejected: uncaught exception: Challenge and solution theorem statement do not match: 'FrozenWitnessProbe.witness_ok'
+PASS: Native rejected: uncaught exception: Illegal axiom detected: 'FrozenWitnessProbe.witness_ok._native.native_decide.ax_1_1'
+PASS: Admitted rejected: uncaught exception: Illegal axiom detected: 'sorryAx'
