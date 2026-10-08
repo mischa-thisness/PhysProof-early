@@ -179,6 +179,77 @@ def kill_stale_daemon():
         pass
 
 
+_prev_swap = None
+_prev_swap_time = None
+
+
+def pressure_snapshot():
+    """Linux PSI: percentage stalled over the last 10 seconds; absent stays null."""
+    result = {}
+    for resource in ("cpu", "memory", "io"):
+        result[resource] = {"some": None, "full": None}
+        try:
+            with open("/proc/pressure/" + resource) as stream:
+                for line in stream:
+                    kind, *fields = line.split()
+                    if kind in result[resource]:
+                        result[resource][kind] = float(dict(f.split("=") for f in fields)["avg10"])
+        except (OSError, ValueError, KeyError):
+            pass
+    return result
+
+
+def agent_heartbeats():
+    """Only explicit, expiring reports; process heuristics cannot claim agent liveness."""
+    import glob
+    import datetime
+    reports = []
+    for path in glob.glob(os.path.join(PROJECT_DIR, ".agent-status", "*.json")):
+        try:
+            with open(path) as stream:
+                r = json.load(stream)
+            age = time.time() - datetime.datetime.fromisoformat(r["reported_at"]).timestamp()
+            if 0 <= age <= min(300, int(r.get("ttl_seconds", 120))):
+                reports.append({key: r[key] for key in ("agent", "phase", "reported_at", "ttl_seconds")})
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+    return reports[:12]
+
+
+def build_status():
+    """Read an explicit runner report; never borrow jobs from an older process."""
+    import datetime
+    import re
+    status = {"build_completed": None, "build_total": None, "verified_build_revision": None}
+    try:
+        with open(os.path.join(PROJECT_DIR, ".verified-build-status.json")) as stream:
+            verified = json.load(stream)
+        status["verified_build_revision"] = verified.get("revision")
+        status["verified_build_at"] = verified.get("finished_at")
+    except (OSError, ValueError):
+        pass
+    try:
+        with open(os.path.join(PROJECT_DIR, ".build-status.json")) as stream:
+            report = json.load(stream)
+        if report.get("state") != "running" or not psutil.pid_exists(report["pid"]):
+            return status
+        start = datetime.datetime.fromisoformat(report["started_at"]).timestamp()
+        # Reused PIDs cannot revive an old report.
+        if abs(psutil.Process(report["pid"]).create_time() - report["process_started_at"]) > 0.1:
+            return status
+        with open(report["log"], "rb") as stream:
+            stream.seek(0, 2)
+            stream.seek(max(0, stream.tell() - 65536))
+            tail = stream.read().decode("utf-8", errors="replace")
+        matches = re.findall(r"\[(\d+)/(\d+)\]", tail)
+        if matches:
+            completed, total = max((int(a), int(b)) for a, b in matches)
+            status.update(build_completed=completed, build_total=total)
+    except (OSError, ValueError, KeyError, psutil.Error):
+        pass
+    return status
+
+
 def collect_metrics():
     """Collect a single snapshot of system + lean metrics."""
     import datetime
@@ -186,6 +257,7 @@ def collect_metrics():
     # RAPL energy sample — read before and after cpu_percent's 0.5s sleep
     rapl_path = "/sys/class/powercap/intel-rapl:0/energy_uj"
     rapl_uj_0 = None
+    rapl_start = time.monotonic()
     try:
         with open(rapl_path) as f:
             rapl_uj_0 = int(f.read().strip())
@@ -204,8 +276,10 @@ def collect_metrics():
                 rapl_uj_1 = int(f.read().strip())
             delta_uj = rapl_uj_1 - rapl_uj_0
             if delta_uj < 0:  # counter wrapped
-                delta_uj += 2**32
-            pkg_watts = round(delta_uj / 500000, 1)  # 0.5s interval, uj→W
+                with open("/sys/class/powercap/intel-rapl:0/max_energy_range_uj") as stream:
+                    delta_uj += int(stream.read().strip())
+            elapsed = time.monotonic() - rapl_start
+            pkg_watts = round(delta_uj / elapsed / 1000000, 1) if elapsed > 0 and delta_uj >= 0 else None
         except (OSError, ValueError):
             pass
 
@@ -224,6 +298,15 @@ def collect_metrics():
     # Memory
     mem = psutil.virtual_memory()
     swap = psutil.swap_memory()
+    global _prev_swap, _prev_swap_time
+    swap_now = time.monotonic()
+    swap_in = swap_out = None
+    if _prev_swap is not None and swap_now > _prev_swap_time:
+        elapsed = swap_now - _prev_swap_time
+        if swap.sin >= _prev_swap.sin and swap.sout >= _prev_swap.sout:
+            swap_in = round((swap.sin - _prev_swap.sin) / elapsed / 1048576, 4)
+            swap_out = round((swap.sout - _prev_swap.sout) / elapsed / 1048576, 4)
+    _prev_swap, _prev_swap_time = swap, swap_now
 
     # Disk I/O rates (MB/s from delta between samples)
     global _prev_disk, _prev_disk_time
@@ -278,6 +361,7 @@ def collect_metrics():
                 lake_procs.append({
                     "pid": info["pid"],
                     "module": module,
+                    "elapsed_s": round(time.time() - info["create_time"], 1) if info.get("create_time") else None,
                 })
 
             # Count Claude Code agent instances (terminal sessions)
@@ -368,6 +452,13 @@ def collect_metrics():
     uptime_secs = int(datetime.datetime.now().timestamp() - boot)
 
     return {
+        "sampled_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "pressure": pressure_snapshot(),
+        "swap_in_mibs": swap_in,
+        "swap_out_mibs": swap_out,
+        "agent_heartbeats": agent_heartbeats(),
+        "build_elapsed_s": max((p.get("elapsed_s") or 0 for p in lake_procs), default=None),
+        **build_status(),
         "cpu_avg": cpu_avg,
         "cpu_per": [round(c, 1) for c in cpu_per],
         "cpu_count": len(cpu_per),

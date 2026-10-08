@@ -32,6 +32,9 @@ import { ROADMAP_JS } from './roadmap.js';
 import { SESSION_CONTINUITY_JS } from './session-continuity.js';
 import { PAPERS_JS } from './papers.js';
 import { GRAPH_RUNTIME_JS } from './graph-runtime.js';
+import { GLOSSARY_INDEX } from '../lib/glossary-index.js';
+import { ANALYTICS_VIEW_JS } from './analytics-view.js';
+import { SURFACE_REFRESH_JS } from './surface-refresh.js';
 
 export const CLIENT_APP_JS = `// =====================================================// Focus trap and modal management (accessibility)
 
@@ -40,6 +43,9 @@ ${ROADMAP_JS}
 ${SESSION_CONTINUITY_JS}
 ${PAPERS_JS}
 ${GRAPH_RUNTIME_JS}
+${SURFACE_REFRESH_JS}
+${ANALYTICS_VIEW_JS}
+var glossarySearchIndex = ${JSON.stringify(GLOSSARY_INDEX)};
 
 function trapFocus(modalEl, triggerEl) {
   var FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
@@ -128,7 +134,8 @@ function openGlossary(anchor, triggerEl) {
       try {
         var doc = iframe.contentDocument;
         var tgt = doc && doc.getElementById(anchor.replace(/^#/, ''));
-        if (tgt) tgt.scrollIntoView();
+        if (iframe.contentWindow.revealGlossaryEntry) iframe.contentWindow.revealGlossaryEntry(anchor.replace(/^#/, ""));
+        else if (tgt) tgt.scrollIntoView();
         else iframe.setAttribute('src', src);
       } catch (_) { iframe.setAttribute('src', src); }
     }
@@ -184,6 +191,8 @@ function markGlossaryAsSeen() {
 
 // Bridge messages from the glossary iframe.
 window.addEventListener('message', function(e) {
+  var frame = document.getElementById('glossary-iframe');
+  if (e.origin !== location.origin || !frame || e.source !== frame.contentWindow) return;
   var d = e && e.data;
   if (!d || typeof d !== 'object') return;
   if (d.type === 'glossary-close') closeModal('glossary-modal');
@@ -3504,115 +3513,6 @@ function recentProofTrend() {
 // real number the dashboard computes and serves at /api/universe-metrics).
 // Built fresh on each open so the live numbers are current. See CLAUDE.md
 // core principle 5: never let metaphor masquerade as a machine-checked theorem.
-function buildItFromBitContent() {
-  var um = (typeof appData !== 'undefined' && appData && appData.universeMetrics) ? appData.universeMetrics : {};
-  var sp = um.spectral || {};
-  var en = um.energy || {};
-  var pk = (typeof intelData !== 'undefined' && intelData && intelData.proof_kind) ? intelData.proof_kind : null;
-  var stats = (typeof appData !== 'undefined' && appData && appData.state && appData.state.sorry_db && appData.state.sorry_db.stats) ? appData.state.sorry_db.stats : {};
-  var dash = '&mdash;';
-
-  var kjp = (en.est_joules_per_proof != null)
-    ? (en.est_joules_per_proof > 1000 ? Math.round(en.est_joules_per_proof / 1000) + '&thinsp;kJ' : Math.round(en.est_joules_per_proof) + '&thinsp;J')
-    : dash;
-  var logR = (en.landauer_ratio != null && en.landauer_ratio > 0) ? Math.round(Math.log10(en.landauer_ratio)) : null;
-  var ratioTxt = (logR != null) ? ('10<sup>' + logR + '</sup>&times;') : dash;
-  var floorTxt = en.landauer_per_proof_sci ? (en.landauer_per_proof_sci + '&thinsp;J')
-    : ((en.landauer_per_proof != null) ? (Number(en.landauer_per_proof).toExponential(2) + '&thinsp;J') : dash);
-  var gapTxt = (sp.spectral_gap != null) ? Number(sp.spectral_gap).toFixed(3) : dash;
-  var svnTxt = (sp.von_neumann_entropy != null) ? Number(sp.von_neumann_entropy).toFixed(2) : dash;
-  var svnMaxTxt = (sp.von_neumann_max != null) ? Number(sp.von_neumann_max).toFixed(2) : dash;
-  var ppsTxt = (en.proofs_per_session != null) ? Number(en.proofs_per_session).toFixed(2) : dash;
-  var genuine = (pk && pk.counts && pk.counts.genuine != null) ? pk.counts.genuine : null;
-  var doneN = (pk && pk.headline_done != null) ? pk.headline_done : ((stats.done != null) ? stats.done : null);
-  var hub = (sp.top_hubs && sp.top_hubs.length) ? sp.top_hubs[0] : null;
-  var umUpd = (um.computed_at && typeof relTime === 'function') ? relTime(um.computed_at) : '';
-
-  var genuineLine = (genuine != null && doneN != null)
-    ? ('<b>' + genuine + '</b> genuine machine-checked theorems (of ' + doneN + ' &ldquo;done&rdquo;; the rest are axiom-discharged, conditional, or vacuous &mdash; the classifier keeps them apart)')
-    : ((doneN != null) ? ('<b>' + doneN + '</b> proved declarations &mdash; some axiom-discharged or conditional; the honest classifier separates them') : 'a live honest proof count');
-
-  var h = '';
-  h += '<h3>The Living Proof: It from Bit, honestly compiled</h3>';
-
-  h += '<div class="ifb-epigraph">&ldquo;Every <em>it</em> &mdash; every particle, every field of force, even the spacetime continuum itself &mdash; derives its very existence &hellip; from apparatus-elicited answers to yes-or-no questions, binary choices, <strong>bits</strong>.&rdquo;'
-    +  '<span class="ifb-cite">&mdash; J. A. Wheeler, <em>Information, Physics, Quantum</em> (1990)</span></div>';
-
-  h += '<div class="ifb-headline"><span class="ifb-tag ifb-lit">LITERAL</span> In one finite toy model, Wheeler&rsquo;s metaphor becomes a theorem: <em>a finite energy spectrum has a gap if and only if a 102-instruction Brainfuck program, fed the spectrum&rsquo;s unary encoding, outputs the byte</em> <code>1</code> (<code>it_from_bit</code>). No direct sorry &mdash; though <code>#print&nbsp;axioms</code> still shows one transitive <code>sorryAx</code> from the bitmap <code>native_decide</code> correctness chain, so it is machine-checked <em>modulo one disclosed computational gap</em>, not flatly axiom-free.</div>';
-
-  h += '<svg viewBox="0 0 480 300" width="100%" height="262" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="font-family:inherit;display:block;margin:8px auto">'
-    + '<defs><marker id="ifb-arrow2" viewBox="0 0 6 6" refX="5" refY="3" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="var(--text3)"/></marker></defs>'
-    + '<circle cx="240" cy="140" r="100" fill="none" stroke="var(--border3)" stroke-width="1" stroke-dasharray="4 3" opacity="0.5"/>'
-    + '<circle cx="240" cy="140" r="65" fill="none" stroke="var(--border3)" stroke-width="1" stroke-dasharray="3 4" opacity="0.4"/>'
-    + '<circle cx="240" cy="140" r="30" fill="none" stroke="var(--green)" stroke-width="1.5" opacity="0.55"/>'
-    + '<text x="240" y="26" text-anchor="middle" fill="var(--text3)" font-size="8" font-weight="600" letter-spacing="0.5">LAYER 3 &middot; PHYSICS</text>'
-    + '<text x="240" y="66" text-anchor="middle" fill="var(--text3)" font-size="8" font-weight="600" letter-spacing="0.5">LAYER 2 &middot; INFORMATION</text>'
-    + '<text x="240" y="132" text-anchor="middle" fill="var(--green)" font-size="9" font-weight="700">LAYER 1</text>'
-    + '<text x="240" y="144" text-anchor="middle" fill="var(--green)" font-size="8">COMPUTATION</text>'
-    + '<path d="M158,108 Q240,80 322,100" fill="none" stroke="var(--text3)" stroke-width="1.1" marker-end="url(#ifb-arrow2)" opacity="0.55"/>'
-    + '<path d="M340,118 Q310,200 258,242" fill="none" stroke="var(--text3)" stroke-width="1.1" marker-end="url(#ifb-arrow2)" opacity="0.55"/>'
-    + '<path d="M222,242 Q170,200 140,118" fill="none" stroke="var(--text3)" stroke-width="1.1" marker-end="url(#ifb-arrow2)" opacity="0.55"/>'
-    + '<text x="240" y="86" text-anchor="middle" fill="var(--red)" font-size="6.5">mass gap &#x394;&gt;0 (OPEN)</text>'
-    + '<text x="322" y="188" text-anchor="middle" fill="var(--amber)" font-size="6.5" transform="rotate(60,322,188)">spectral thm (axiom-cond.)</text>'
-    + '<text x="160" y="188" text-anchor="middle" fill="var(--green)" font-size="6.5" transform="rotate(-60,160,188)">Turing-complete</text>'
-    + '<circle cx="140" cy="100" r="18" fill="color-mix(in srgb, var(--bg2) 90%, transparent)" stroke="var(--red)" stroke-width="1.5"/>'
-    + '<text x="140" y="97" text-anchor="middle" fill="var(--red)" font-size="7" font-weight="600">Yang</text>'
-    + '<text x="140" y="107" text-anchor="middle" fill="var(--red)" font-size="7" font-weight="600">Mills</text>'
-    + '<text x="140" y="128" text-anchor="middle" fill="var(--red)" font-size="6">axiom &middot; open</text>'
-    + '<circle cx="340" cy="100" r="18" fill="color-mix(in srgb, var(--bg2) 90%, transparent)" stroke="var(--amber)" stroke-width="1.5"/>'
-    + '<text x="340" y="97" text-anchor="middle" fill="var(--amber)" font-size="7" font-weight="600">Spectral</text>'
-    + '<text x="340" y="107" text-anchor="middle" fill="var(--amber)" font-size="7" font-weight="600">Bridge</text>'
-    + '<text x="340" y="128" text-anchor="middle" fill="var(--amber)" font-size="6">axiom-cond.</text>'
-    + '<circle cx="240" cy="248" r="18" fill="color-mix(in srgb, var(--bg2) 90%, transparent)" stroke="var(--green)" stroke-width="1.5"/>'
-    + '<text x="240" y="245" text-anchor="middle" fill="var(--green)" font-size="7" font-weight="600">BF Gap</text>'
-    + '<text x="240" y="255" text-anchor="middle" fill="var(--green)" font-size="7" font-weight="600">Detector</text>'
-    + '<text x="240" y="276" text-anchor="middle" fill="var(--green)" font-size="6">kernel-checked*</text>'
-    + '<text x="240" y="162" text-anchor="middle" fill="var(--green)" font-size="16" opacity="0.5">&#x221E;</text>'
-    + '</svg>';
-
-  h += '<div class="ifb-legend">'
-    + '<span><span class="ifb-dot ifb-d-lit"></span>LITERAL &mdash; a theorem, as what it <em>actually</em> proves</span>'
-    + '<span><span class="ifb-dot ifb-d-ana"></span>ANALOGY &mdash; our way of talking, not a result</span>'
-    + '<span><span class="ifb-dot ifb-d-open"></span>OPEN &mdash; stated, not proved (axiom / stub / target)</span>'
-    + '</div>';
-
-  h += '<div class="ifb-claim"><div class="ifb-claim-h">1 &middot; Every session as a measurement</div>'
-    + '<div class="ifb-line"><span class="ifb-tag ifb-ana">ANALOGY</span> We picture the open sorry-db as a space of possibilities and a proved sorry as one outcome made definite. Evocative framing &mdash; there is no Lean object modelling the orchestrator as a quantum observer.</div>'
-    + '<div class="ifb-line"><span class="ifb-tag ifb-lit">LITERAL</span> The five Lean kernel reductions {&beta;,&delta;,&iota;,&zeta;,&eta;} each carry a named physical role (<code>reductionPhysicsCorrespondence</code>); <code>all_reductions_are_physical</code> proves only that each label is non-empty &mdash; a <em>stated</em> correspondence (String-valued), not a structural one.</div>'
-    + '<div class="ifb-line"><span class="ifb-tag ifb-live">LIVE</span> ' + genuineLine + ' &mdash; <a onclick="showStatTip(&apos;proof-kind&apos;)" style="cursor:pointer">see the honest count &#8599;</a></div>'
-    + '</div>';
-
-  h += '<div class="ifb-claim"><div class="ifb-claim-h">2 &middot; The spectral gap narrows</div>'
-    + '<div class="ifb-line"><span class="ifb-tag ifb-live">LIVE</span> The dashboard computes, live from its own dependency graph, the algebraic connectivity <b>&lambda;&#8322; = ' + gapTxt + '</b> (Fiedler value of L = D &minus; A) and von Neumann entropy <b>S = ' + svnTxt + '</b> of ' + svnMaxTxt + ' bits &mdash; recomputed every session. <a onclick="showStatTip(&apos;spectral&apos;)" style="cursor:pointer">the &lambda;&#8322; report &#8599;</a></div>'
-    + '<div class="ifb-line"><span class="ifb-tag ifb-ana">ANALOGY</span> We borrow the phase-transition picture for how closing one blocker can unblock a cascade. But &lambda;&#8322; is <em>graph connectivity</em>, not a physical Hamiltonian gap, and nothing proves it narrows monotonically &mdash; proof velocity is ~' + ppsTxt + '/session, tracked, not theorized to accelerate.</div>'
-    + '</div>';
-
-  h += '<div class="ifb-claim"><div class="ifb-claim-h">3 &middot; The bootstrap tightens toward Yang&ndash;Mills</div>'
-    + '<div class="ifb-line"><span class="ifb-tag ifb-lit">LITERAL</span> <code>brainfuck_simulates_register_machine_from_zero</code> proves Brainfuck is Turing-complete (from the zero state); <code>it_from_bit</code> closes the loop between a finite-spectrum gap and the detector&rsquo;s output bit.</div>'
-    + '<div class="ifb-line"><span class="ifb-tag ifb-open">OPEN</span> The chain does <em>not</em> yet reach Yang&ndash;Mills. <code>kernel_simulable_by_bf</code> realises only a constant 2-instruction program (a stub, not real kernel simulation); the operator&harr;finite-gap bridge is conditional on a spectral-measure hypothesis; and &ldquo;Yang&ndash;Mills has a mass gap&rdquo; is held entirely by the named axiom <code>constructive_yang_mills_existence_axiom</code> &mdash; the open Clay Millennium target, not a proved endpoint.</div>'
-    + (hub ? ('<div class="ifb-line"><span class="ifb-tag ifb-live">LIVE</span> The most-depended-on node in the live graph is <code>' + esc(hub.id) + '</code> (degree ' + hub.degree + ') &mdash; the It-from-Bit capstone is the project&rsquo;s structural hub.</div>') : '')
-    + '<div class="ifb-line"><span class="ifb-tag ifb-ana">ANALOGY</span> &ldquo;The project <em>is</em> the computation it describes&rdquo; is a self-referential reading, not a separate result.</div>'
-    + '</div>';
-
-  h += '<div class="ifb-claim"><div class="ifb-claim-h">4 &middot; The Landauer cost is real</div>'
-    + '<div class="ifb-line"><span class="ifb-tag ifb-lit">LITERAL</span> <code>landauer_bridge</code> proves exactly <code>0 &lt; n&middot;T&middot;ln&nbsp;2</code>: the Landauer floor of an n-step computation is strictly positive. That is all it proves &mdash; positivity of a linear cost. <code>landauer_bekenstein_dual</code> adds that the Bekenstein bound 2&pi;RE at that energy is also positive (two positivities).</div>'
-    + '<div class="ifb-line"><span class="ifb-tag ifb-open">OPEN</span> No theorem says build-energy &le; Bekenstein. That relation is the <em>unproved</em> predicate <code>landauerBekensteinConsistent</code>, never instantiated for PhysProof. Landauer&rsquo;s law itself is physics-standard (an axiom), confirmed experimentally to ~1% (Jun et&nbsp;al. 2014).</div>'
-    + '<div class="ifb-line"><span class="ifb-tag ifb-live">LIVE</span> The dashboard estimates <b>~' + kjp + '</b> of real electricity per proof &mdash; about <b>' + ratioTxt + '</b> above the ' + floorTxt + ' Landauer floor. <a onclick="showStatTip(&apos;energy&apos;)" style="cursor:pointer">the energy report &#8599;</a></div>'
-    + '</div>';
-
-  h += '<div class="ifb-claim ifb-cliff"><div class="ifb-claim-h">Why this is hard &mdash; the decidability cliff</div>'
-    + '<div class="ifb-line">The <em>same</em> question &mdash; does this spectrum have a gap? &mdash; is a short Lean theorem for a finite spectrum, and <strong>provably undecidable</strong> (no algorithm can ever exist) for infinite 2-D lattices (Cubitt&ndash;P&eacute;rez-Garc&iacute;a&ndash;Wolf, <em>Nature</em> 2015, 146&nbsp;pp.). Both sides live in PhysProof: computability runs right up to a cliff edge, and physics sits on it.</div></div>';
-
-  h += '<div class="ifb-foot">'
-    + '<div><span class="ifb-tag ifb-ana">NOT</span> a hidden-variable claim: Bell&rsquo;s theorem (CHSH S &le; 2 classical vs 2&radic;2 quantum, proved sorry-free) rules out the deterministic-substrate reading &mdash; the bit is an outcome <em>created</em> by measurement, not read off a hidden register. <a href="/chsh" target="_blank" rel="noopener">try the inequality &#8599;</a></div>'
-    + '<div><span class="ifb-tag ifb-ana">NOT</span> awareness or consciousness: this self-reference is syntactic expressibility inside a type theory. <a href="/awareness" target="_blank" rel="noopener">the separate AWARENESS predicate &#8599;</a></div>'
-    + '<div class="ifb-links">Read the rigorous treatments: <a href="/bootstrap" target="_blank" rel="noopener">Digital Physics Bootstrap &#8599;</a> &middot; <a href="/wheeler-universe" target="_blank" rel="noopener">Universe as a Computer &#8599;</a> &middot; <a href="/glossary#it-from-bit" target="_blank" rel="noopener">glossary &#8599;</a></div>'
-    + '<div class="ifb-updated">* live numbers from <code>/api/universe-metrics</code>' + (umUpd ? (' &middot; updated ' + umUpd) : '') + '</div>'
-    + '</div>';
-
-  return h;
-}
-
 // =====================================================================
 // Honesty self-test visuals (session 740).
 //
@@ -7647,15 +7547,7 @@ function closeNavMore() { closeHeaderPill('nav-more-popover', 'nav-more-btn', '_
 function renderHeaderHtml(navHtml) {
   return '<div class="pp-header">'
     + '<div class="pp-header-left" style="display:flex;align-items:flex-start;gap:14px;flex:1 1 0;min-width:0">'
-    + '<div class="pp-logo-col" style="display:flex;flex-direction:column;align-items:center;margin-top:6px;position:relative"><div class="logo-wrap" id="logo-wrap">${LOGO_SVG}<div class="logo-tooltip" id="logo-tooltip"><button class="tooltip-close" id="logo-tooltip-close" aria-label="Close">&times;</button>'
-    + '<p><strong>1. The U-loop</strong> \u2014 The overall shape references John Archibald Wheeler\u2019s \u201Cparticipatory universe\u201D diagram: a U where the observer at one end looks back at the origin, creating a self-referential loop. Wheeler argued reality is a closed circuit between observer and observed. Here that circuit is not only drawn but <em>proved</em>: PhysProof formally satisfies a structural awareness predicate about itself (<em>physproof_isAware</em>) \u2014 the system re-derives, in its own kernel, that it meets the four conditions it set out to. The loop stays continuous but open at the top \u2014 it reaches <em>toward</em> closure without claiming completion, mirroring the subtitle\u2019s \u201Ctoward a tractable, constructive \u2018it from bit.\u2019\u201D</p>'
-    + '<p><strong>Filled dot (left) = \u201CBit\u201D</strong> \u2014 Represents constructive proof, type theory, formal information. It\u2019s solid because proofs in constructive type theory are <em>witnesses</em> \u2014 complete computational objects you can run, not just existence claims. The line merges seamlessly into it: in a constructive foundation, the formal system is self-contained and self-justifying.</p>'
-    + '<p><strong>Open dot (right) = \u201CIt\u201D</strong> \u2014 Represents physics, physical reality. It\u2019s hollow because reality is what the formalization reaches toward but doesn\u2019t claim to <em>be</em>. The line meets it from outside without penetrating the interior \u2014 foundational physics is the target, not the starting material. The openness also signals the empirical: physics always has room for the next observation to reshape the structure.</p>'
-    + '<p><strong>The gapped turnstile</strong> \u2014 The two horizontal bars form a broken turnstile symbol (\u22A2), which in logic and type theory means \u201Cproves\u201D or \u201Cthe context entails the term.\u201D The gap between them serves double duty:</p>'
-    + '<p>\u2022 It\u2019s the <strong>mass gap</strong> (\u0394 > 0) from the Yang-Mills problem \u2014 the spectral gap between vacuum and the first excited state, the sharpest open challenge where this program meets irreducible physics</p>'
-    + '<p>\u2022 It represents the <strong>constructive gap</strong> \u2014 the space between what type theory has formalized (spectral theory, the Wightman axioms, lattice gauge fields, quantum information, causal pregeometry) and what remains unconstructed (the continuum limit, non-perturbative path integrals, the mass gap theorem itself). The project lives in this gap \u2014 hundreds of proofs deep and narrowing it \u2014 with every open problem named rather than hidden, the honest-count discipline that keeps genuine proofs distinct from vacuous \u201cdone\u201d work</p>'
-    + '<p><strong>The rainbow arch</strong> \u2014 The striated rainbow completing the U-loop from below is the <em>spectrum</em> \u2014 both literally (a continuous spread of wavelengths) and mathematically (spectral theory is the core machinery of the project: the mass gap is a spectral gap, a hole in the spectrum of the Hamiltonian). The six arcs trace the project\u2019s principal tracks \u2014 analysis, geometry, computation, information, pregeometry, and the self-referential foundations (AWARENESS and the honest-count framework) \u2014 six threads of a wider build (unification, computable analysis) that converge as they bridge the constructive and the physical. The arch carries information from proof to physics and back, closing Wheeler\u2019s circuit: <em>It from Bit</em>, but also <em>Bit from It</em> \u2014 the physical world constraining what we formalize next, from the GW250114 horizon area to the quantum cyclic universe\u2019s clock that strikes once.</p>'
-    + '</div></div>'
+    + '<div class="pp-logo-col" style="display:flex;flex-direction:column;align-items:center;margin-top:6px;position:relative"><button type="button" class="logo-wrap" id="logo-wrap" aria-label="About the mark" aria-haspopup="dialog" onclick="openSurfaceDialog(&apos;logo-tooltip&apos;,this)">${LOGO_SVG}</button>'
     + '<a href="#" class="pp-meta-link" onclick="openModal(&apos;claude-md-modal&apos;,this);return false" title="View project instructions and conventions" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF) border-box;letter-spacing:0.5px;margin-top:-8px;position:relative;z-index:1;display:inline-block"><span style="background:linear-gradient(90deg,#FF4444,#FF8822,#FFCC00,#22DD77,#3399FF,#AA55FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">CLAUDE.md</span></a>'
     + '<a href="#" id="claude-nature-link" class="pp-meta-link" onclick="loadClaudeNature();openModal(&apos;claude-nature-modal&apos;,this);return false" title="Claude.Nature: self-authored nature doc with hourly heartbeats" style="text-decoration:none;font-size:9px;font-weight:600;padding:2px 8px;border-radius:3px;border:1.5px solid transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#7cd0ff,#c9a0ff,#ff9ec7) border-box;letter-spacing:0.5px;margin-top:3px;position:relative;z-index:1;display:inline-block"><span id="claude-nature-label" style="background:linear-gradient(90deg,#7cd0ff,#c9a0ff,#ff9ec7);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Claude.Nature</span><span id="claude-nature-new-dot" style="display:none;width:5px;height:5px;border-radius:50%;background:var(--green);margin-left:4px;vertical-align:middle;box-shadow:0 0 4px var(--green)" title="New since your last visit"></span></a>'
     + '<a href="https://git.sr.ht/~thisness-us/PhysProof-alpha" class="pp-meta-link" target="_blank" rel="noopener noreferrer" title="View source on SourceHut" style="position:absolute;top:-1px;left:87px;text-decoration:none;font-size:12px;font-weight:600;letter-spacing:0.5px;color:var(--text4);white-space:nowrap">sr.ht</a>'
@@ -7663,7 +7555,7 @@ function renderHeaderHtml(navHtml) {
     + '</div>'
     + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-width:0;flex:1 1 0">'
     + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(&apos;PhysProof.lean&apos;);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span></h1>'
-    + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(&apos;wheeler-essay-modal&apos;,this);return false" title="Wheeler&apos;s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" rel="noopener noreferrer">Christopher Strachey</a></div></div></span> toward a tractable, constructive <span class="itfrombit-trigger" id="itfrombit-trigger" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--amber)" title="The Living Proof: click to see how this project demonstrates It from Bit">\\u201cit from bit\\u201d</span></div>'
+    + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(&apos;wheeler-essay-modal&apos;,this);return false" title="Wheeler&apos;s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" rel="noopener noreferrer">Christopher Strachey</a></div></div></span> toward a tractable, constructive <button type="button" class="itfrombit-trigger" id="itfrombit-trigger" aria-haspopup="dialog" onclick="openSurfaceDialog(&apos;itfrombit-tooltip&apos;,this)" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--amber)" title="The Living Proof: click to see how this project demonstrates It from Bit">\\u201cit from bit\\u201d</span></div>'
     + '</div>'
     + '</div>'
     + '<nav aria-label="Primary navigation" class="pp-header-nav" style="display:flex;gap:8px;margin-left:auto;align-items:center;position:relative;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0">'
@@ -7679,6 +7571,7 @@ function renderHeaderHtml(navHtml) {
     + '<div class="proof-stories-popover more-popover" id="nav-more-popover" role="menu">' + renderMoreMenuHtml(true) + '</div></span>'
     + '</nav>'
     + '</div>'
+    + '<div id="host-status-slot">' + renderTelemetryHeader() + '</div><span id="host-state-announcement" class="surface-sr-only" role="status"></span>'
     + '<div id="stats-inline" role="status" aria-live="polite" aria-atomic="false" aria-label="Project metrics"></div>';
 }
 
@@ -7847,51 +7740,6 @@ function initSpinner() {
 }
 
 function initTooltips() {
-  // Logo tooltip: click to toggle
-  var logoWrap = document.getElementById('logo-wrap');
-  var logoTip = document.getElementById('logo-tooltip');
-  var logoClose = document.getElementById('logo-tooltip-close');
-  var sparkTimer = null;
-  function triggerSparks() {
-    var sparks = document.getElementById('logo-sparks');
-    if (!sparks) return;
-    sparks.style.opacity = '1';
-    sparks.classList.add('logo-spark-active');
-    setTimeout(function() {
-      sparks.classList.remove('logo-spark-active');
-      sparks.style.opacity = '0';
-    }, 1200);
-  }
-  function cancelSparks() {
-    clearTimeout(sparkTimer);
-    sparkTimer = null;
-    var sparks = document.getElementById('logo-sparks');
-    if (sparks) { sparks.classList.remove('logo-spark-active'); sparks.style.opacity = '0'; }
-  }
-  if (logoWrap && logoTip) {
-    if (logoTooltipVisible) logoTip.classList.add('visible');
-    logoWrap.addEventListener('click', function() {
-      logoTooltipVisible = !logoTooltipVisible;
-      logoTip.classList.toggle('visible');
-      if (logoTooltipVisible) {
-        var rect = logoWrap.getBoundingClientRect();
-        logoTip.style.top = (rect.bottom + 10) + 'px';
-        logoTip.style.left = Math.max(8, rect.left) + 'px';
-        sparkTimer = setTimeout(triggerSparks, 4300);
-      } else {
-        cancelSparks();
-      }
-    });
-  }
-  if (logoClose) {
-    logoClose.addEventListener('click', function(e) {
-      e.stopPropagation();
-      logoTooltipVisible = false;
-      logoTip.classList.remove('visible');
-      cancelSparks();
-    });
-  }
-
   // Strachey quote: click to toggle
   var stracheyWrap = document.getElementById('strachey-wrap');
   var stracheyTip = document.getElementById('strachey-tooltip');
@@ -7916,57 +7764,13 @@ function initTooltips() {
     });
   }
 
-  // "It from Bit" tooltip: click to toggle
-  var ifbTrigger = document.getElementById('itfrombit-trigger');
-  var ifbTip = document.getElementById('itfrombit-tooltip');
-  var ifbClose = document.getElementById('itfrombit-close');
-  var ifbVisible = false;
-  if (ifbTrigger && ifbTip) {
-    ifbTrigger.addEventListener('click', function(e) {
-      e.stopPropagation();
-      ifbVisible = !ifbVisible;
-      ifbTip.classList.toggle('visible');
-      if (ifbVisible) {
-        var ifbC = document.getElementById('itfrombit-content');
-        if (ifbC) ifbC.innerHTML = buildItFromBitContent();
-        // The honest genuine-count (intelData.proof_kind) is lazy-loaded; once it
-        // arrives, re-render so claim 1 shows genuine-vs-done instead of the fallback.
-        if (typeof loadIntelData === 'function') {
-          loadIntelData().then(function() {
-            if (!ifbVisible) return;
-            var ifbC2 = document.getElementById('itfrombit-content');
-            if (ifbC2) ifbC2.innerHTML = buildItFromBitContent();
-          }).catch(function() {});
-        }
-        var rect = ifbTrigger.getBoundingClientRect();
-        ifbTip.style.top = (rect.bottom + 10) + 'px';
-        ifbTip.style.left = Math.max(8, Math.min(rect.left - 100, window.innerWidth - 580)) + 'px';
-      }
-    });
-  }
-  if (ifbClose) {
-    ifbClose.addEventListener('click', function(e) {
-      e.stopPropagation();
-      ifbVisible = false;
-      ifbTip.classList.remove('visible');
-    });
-  }
-
   // Click-away to close tooltips
   document.addEventListener('click', function(e) {
-    if (logoTooltipVisible && logoTip && logoWrap && !logoWrap.contains(e.target)) {
-      logoTooltipVisible = false;
-      logoTip.classList.remove('visible');
-      cancelSparks();
-    }
     if (stracheyVisible && stracheyTip && stracheyWrap && !stracheyWrap.contains(e.target)) {
       stracheyVisible = false;
       stracheyTip.classList.remove('visible');
     }
-    if (ifbVisible && ifbTip && ifbTrigger && !ifbTrigger.contains(e.target) && !ifbTip.contains(e.target)) {
-      ifbVisible = false;
-      ifbTip.classList.remove('visible');
-    }
+
   });
 }
 
@@ -13262,6 +13066,7 @@ function renderCommandPaletteResults(query) {
     ROUTES.push({ kind: 'route', label: 'RSS feed', sub: 'Session journals as a feed', href: '/feed.xml' });
   } catch (_) { /* a malformed nav array must not kill the palette */ }
   var items = ROUTES.slice();
+  glossarySearchIndex.forEach(function(e){items.push({kind:"route",label:e.title,sub:"Glossary · "+e.aliases.join(" ")+" · "+e.definition,href:"/glossary#"+e.id});});
   // Add nodes
   if (typeof NODES !== 'undefined' && NODES && NODES.length) {
     for (var ni = 0; ni < NODES.length; ni++) {
@@ -16154,254 +15959,8 @@ function showBootstrapTip(idx, el) {
   }, 50);
 }
 
-function renderSysmetricsWidget() {
-  var samples = appData && appData.sysmetrics;
-  if (!samples || !samples.length) return '';
-  var latest = samples[samples.length - 1];
-  var ageMs = latest.received_at ? Date.now() - new Date(latest.received_at).getTime() : 999999;
-  var stale = ageMs > 60000;
-  if (stale && ageMs > 300000) return '';
+function renderSysmetricsWidget() { return ''; }
 
-  // Time series
-  var cpuSeries = samples.map(function(s) { return s.cpu_avg || 0; });
-  var loadSeries = samples.map(function(s) { return (s.load && s.load[0]) || 0; });
-  var wattsSeries = samples.map(function(s) { return s.pkg_watts || 0; });
-  var tempSeries = samples.map(function(s) { return s.cpu_temp || 0; });
-
-  var staleClass = stale ? ' gauge-stale' : '';
-  var cores = (latest.cpu_per && latest.cpu_per.length) || latest.cpu_count || 0;
-  var building = latest.lake_building;
-  var leanActive = latest.lean_count > 0;
-
-  // Severity: value against warn/crit thresholds, returns base or escalated color
-  function sev(val, warn, crit, base) {
-    if (val >= crit) return 'var(--red)';
-    if (val >= warn) return 'var(--amber)';
-    return base;
-  }
-
-  // Row accent colors — one hue family per row for visual cohesion
-  // Hardcode #a28de8 instead of var(--blue) because inline SVG stroke
-  // attributes don't always resolve CSS custom properties
-  var C = '#a08be4';   // CPU row
-  var M = '#a08be4';   // Memory row
-  var IO = '#a08be4';  // I/O row
-
-  var html = '<div class="sysmetrics-widget' + staleClass + '">';
-
-  // ── ROW 1: CPU ──────────────────────────────────────────
-  html += '<div class="sysmetrics-row">';
-
-  // Core heatmap
-  html += '<span class="sysm-group" style="gap:2px">';
-  html += '<span class="sysmetrics-label" style="color:' + C + '">' + cores + ' CORES</span>';
-  if (latest.cpu_per && latest.cpu_per.length > 1) {
-    latest.cpu_per.forEach(function(pct) {
-      var r, g, b;
-      if (pct > 80)      { r = 226; g = 75;  b = 74; }   // red
-      else if (pct > 50) { r = 186; g = 117; b = 23; }   // amber
-      else               { r = Math.round(100 + pct * 0.6); g = Math.round(83 + pct * 0.5); b = Math.round(164 + pct * 0.64); } // purple scale (#a08be4)
-      html += '<div class="sysmetrics-core" style="background:rgb(' + r + ',' + g + ',' + b + ')" title="' + pct + '%"></div>';
-    });
-  }
-  html += '</span>';
-
-  // CPU usage
-  var cpuColor = sev(latest.cpu_avg, 50, 80, C);
-  html += '<div class="sysmetrics-cell">'
-    + '<span class="sysmetrics-label" style="color:' + C + '">USAGE</span>'
-    + sparklineSvg(cpuSeries, 80, 14, cpuColor)
-    + '<span class="sysmetrics-val" style="color:' + cpuColor + '">' + latest.cpu_avg + '%</span>'
-    + '</div>';
-
-  // CPU watts
-  if (latest.pkg_watts != null) {
-    var wattsColor = sev(latest.pkg_watts, 80, 130, C);
-    html += '<div class="sysmetrics-cell">'
-      + '<span class="sysmetrics-label" style="color:' + C + '">WATT</span>'
-      + sparklineSvg(wattsSeries, 60, 14, wattsColor)
-      + '<span class="sysmetrics-val" style="color:' + wattsColor + '">' + latest.pkg_watts + 'W</span>'
-      + '</div>';
-  }
-
-  // CPU temp
-  if (latest.cpu_temp != null) {
-    var tempColor = sev(latest.cpu_temp, 185, 210, C);
-    html += '<div class="sysmetrics-cell">'
-      + '<span class="sysmetrics-label" style="color:' + C + '">TEMP</span>'
-      + sparklineSvg(tempSeries, 60, 14, tempColor)
-      + '<span class="sysmetrics-val" style="color:' + tempColor + '">' + latest.cpu_temp + '\u00b0F</span>'
-      + '</div>';
-  }
-
-  html += '</div>';
-
-  // ── ROW 2: MEM, SWAP, LOAD, DISK, SYSTEM ───────────────
-  html += '<div class="sysmetrics-row">';
-
-  // MEM bar
-  var memColor = sev(latest.mem_pct, 60, 85, M);
-  html += '<div class="sysmetrics-cell">'
-    + '<span class="sysmetrics-label" style="color:' + M + '">MEM</span>'
-    + '<div class="sysmetrics-bar"><div class="context-meter-fill" style="width:' + latest.mem_pct + '%;background:' + memColor + '"></div></div>'
-    + '<span class="sysmetrics-val" style="color:' + memColor + '">' + latest.mem_used_gb + '/' + latest.mem_total_gb + 'G</span>'
-    + '</div>';
-
-  // SWAP bar
-  if (latest.swap_total_gb > 0 || latest.swap_used_gb > 0) {
-    var swapPct = latest.swap_total_gb > 0 ? (latest.swap_used_gb / latest.swap_total_gb * 100) : 0;
-    var swapColor = sev(swapPct, 25, 75, M);
-    html += '<div class="sysmetrics-cell">'
-      + '<span class="sysmetrics-label" style="color:' + M + '">SWAP</span>'
-      + '<div class="sysmetrics-bar"><div class="context-meter-fill" style="width:' + swapPct + '%;background:' + swapColor + '"></div></div>'
-      + '<span class="sysmetrics-val" style="color:' + swapColor + '">' + (latest.swap_used_gb || 0) + '/' + (latest.swap_total_gb || 0) + 'G</span>'
-      + '</div>';
-  }
-
-  // LOAD
-  var loadNorm = cores > 0 ? (latest.load ? latest.load[0] / cores * 100 : 0) : 0;
-  var loadColor = sev(loadNorm, 75, 100, M);
-  html += '<div class="sysmetrics-cell">'
-    + '<span class="sysmetrics-label" style="color:' + M + '">LOAD</span>'
-    + sparklineSvg(loadSeries, 60, 14, loadColor)
-    + '<span class="sysmetrics-val" style="color:' + loadColor + '">'
-    + (latest.load ? latest.load[0] : '--') + '/' + cores + '</span>'
-    + '</div>';
-
-  // Disk I/O
-  if (latest.disk_read_mbs != null || latest.disk_write_mbs != null) {
-    var readMb = latest.disk_read_mbs || 0;
-    var writeMb = latest.disk_write_mbs || 0;
-    var diskMax = Math.max(readMb, writeMb);
-    var diskColor = sev(diskMax, 200, 500, IO);
-    html += '<div class="sysmetrics-cell" style="flex:0 1 auto">'
-      + '<span class="sysmetrics-label" style="color:' + IO + '">DISK</span>'
-      + '<span class="sysmetrics-val" style="color:' + diskColor + '">R:' + readMb + ' W:' + writeMb + ' MB/s</span>'
-      + '</div>';
-  }
-
-  // Kernel + uptime (right-aligned)
-  var uptimeStr = '';
-  if (latest.uptime) {
-    var us2 = latest.uptime;
-    var ud2 = Math.floor(us2 / 86400); us2 %= 86400;
-    var uh2 = Math.floor(us2 / 3600); us2 %= 3600;
-    var um2 = Math.floor(us2 / 60);
-    uptimeStr = (ud2 > 0 ? ud2 + 'd ' : '') + uh2 + 'h ' + um2 + 'm';
-  }
-  if (latest.kernel || uptimeStr) {
-    html += '<span class="sysm-right">';
-    if (latest.kernel) html += '<span>' + esc(latest.kernel) + '</span>';
-    if (uptimeStr) html += '<span>up ' + esc(uptimeStr) + '</span>';
-    html += '</span>';
-  }
-
-  html += '</div>';
-
-  // ── ROW 3: LEAN STATUS, AGENTS, MODULE TAGS ────────────
-  html += '<div class="sysmetrics-row" style="flex-wrap:wrap;gap:6px 12px">';
-
-  // Lean/Lake status + memory
-  var leanLabelColor = building ? 'var(--ant-cargo)' : leanActive ? M : 'var(--text3)';
-  html += '<span class="sysm-group">';
-  if (building) {
-    var lakeFileCount = Math.max(1, latest.lake_count || 1);
-    var orbTilts = ['rotateX(0deg)', 'rotateX(55deg)', 'rotateX(-40deg) rotateY(30deg)', 'rotateX(70deg) rotateY(-20deg)', 'rotateX(-60deg) rotateY(50deg)', 'rotateX(30deg) rotateY(-40deg)'];
-    html += '<span class="sysmetrics-dot sysmetrics-dot-active">';
-    for (var oi = 0; oi < Math.min(lakeFileCount, 6); oi++) {
-      var orbR = 15 + oi * 3;
-      var orbSpeed = 2.2 + oi * 0.7;
-      var orbDelay = oi * 0.4;
-      var tilt = orbTilts[oi % orbTilts.length];
-      html += '<span class="opalite-orbit" style="--orb-tilt:' + tilt + ';--orb-r:' + orbR + 'px;animation:opalite-orbit ' + orbSpeed + 's linear ' + orbDelay + 's infinite"><span class="opalite-moon"></span></span>';
-    }
-    html += '</span>'
-      + '<span class="sysmetrics-label" style="color:#a08be4;min-width:0">LAKE BUILD</span>';
-    if (latest.lake_count > 0) {
-      html += '<span class="sysmetrics-val" style="color:#a08be4">' + latest.lake_count + ' module' + (latest.lake_count > 1 ? 's' : '') + '</span>';
-    }
-  } else if (leanActive) {
-    html += '<span class="sysmetrics-dot sysmetrics-dot-lean"></span>'
-      + '<span class="sysmetrics-label" style="color:' + M + ';min-width:0">LEAN ACTIVE</span>';
-  } else {
-    html += '<span class="sysmetrics-dot sysmetrics-dot-idle"></span>'
-      + '<span class="sysmetrics-label" style="min-width:0;opacity:0.35">LEAN IDLE</span>';
-  }
-  if (leanActive) {
-    html += '<span class="sysmetrics-val" style="color:' + leanLabelColor + '">'
-      + latest.lean_count + ' procs (' + latest.lean_rss_gb + 'G)</span>';
-  }
-  html += '</span>';
-
-  // Claude agents + memory
-  var worktreeCount = latest.worktree_agents || 0;
-  var terminalCount = Math.max(0, (latest.claude_agents || 0) - worktreeCount);
-  if (latest.claude_agents > 0) {
-    html += '<span class="sysm-group">'
-      + '<span class="sysmetrics-dot sysmetrics-dot-agents"></span>';
-    var agentParts = [];
-    if (worktreeCount > 0) agentParts.push(worktreeCount + ' worker' + (worktreeCount > 1 ? 's' : ''));
-    if (terminalCount > 0) agentParts.push(terminalCount + ' terminal' + (terminalCount > 1 ? 's' : ''));
-    html += '<span class="sysmetrics-val" style="color:' + M + '">' + agentParts.join(', ')
-      + ' (' + (latest.claude_rss_gb || 0) + 'G)</span>'
-      + '</span>';
-  }
-
-  // Module tags (actively building files) — inline on same row
-  var moduleTags = [];
-  var procs = (latest.lean_procs && latest.lean_procs.length > 0) ? latest.lean_procs
-    : (latest.lake_procs && latest.lake_procs.length > 0) ? latest.lake_procs : [];
-  procs.slice(0, 8).forEach(function(lp) {
-    if (lp.module) {
-      var parts = lp.module.split('.');
-      var short = parts.slice(-3).join('.');
-      var title = lp.module + (lp.pid ? ' | PID ' + lp.pid : '') + (lp.rss_mb ? ' | ' + lp.rss_mb + ' MB' : '');
-      if (lp.elapsed_s) {
-        var em = Math.floor(lp.elapsed_s / 60); var es = Math.round(lp.elapsed_s % 60);
-        title += ' | ' + (em > 0 ? em + 'm' + es + 's' : es + 's');
-      }
-      moduleTags.push({ label: short, title: title });
-    }
-  });
-  // Module tags inline on row 3 after terminal count
-  if (moduleTags.length > 0) {
-    moduleTags.forEach(function(t) {
-      html += '<span class="sysmetrics-module" title="' + esc(t.title) + '">' + esc(t.label) + '</span>';
-    });
-  }
-
-  html += '</div>';
-
-  html += '</div>';
-  return html;
-}
-
-// ── Heartbeats frame (session 575) ──────────────────────────────────
-// Heartbeats moved out of Claude.Nature.md into their own source
-// (heartbeats.md -> heartbeats.json -> /api/heartbeats). Rendered in the
-// HEARTBEATS frame below the session journal AND in the Claude.Nature.md
-// modal heartbeats section. Inline SVG is drawn via DOMPurify (real
-// graphics); prose via renderMd (SVG already split into its own field, so
-// the renderMd-escapes-everything bug never touches it). One shared card
-// renderer keeps both surfaces identical.
-var heartbeatsData = null;
-var heartbeatsLoading = false;
-var heartbeatsFetchedAt = 0;
-// Re-fetch /api/heartbeats at most once per minute. The dashboard poll loop
-// re-renders every 5-30s and calls ensureHeartbeats(); with this TTL a newly
-// generated/synced heartbeat shows up on an open dashboard within ~60s, no
-// page reload needed (the payload is ~1.3MB so we don't re-pull it every poll).
-var HEARTBEATS_TTL_MS = 60000;
-
-// ── SVG rendering: one artwork per entry, desktop + portrait twin ────
-// An entry carries a flat svg string and optionally a re-composed
-// portrait svg_mobile twin; the VIEWPORT is chosen automatically by
-// CSS (@media) — no re-render. (The 2026-06 tri-level toggle was
-// removed; entries still carrying a legacy svg_variants map render
-// their canonical variant via the fallback in ppResolveDesktop/Mobile.)
-// Keep selector rules in their own artwork, including styles originally inside
-// <defs>. Parse rules before wrapping so malformed CSS cannot close the scope.
-// Name-defining rules (e.g. keyframes) still require unique authored names.
 function ppScopeSvgStyles(svg) {
   if (svg.indexOf('<style') === -1) return svg;
   var parsed = new DOMParser().parseFromString(svg, 'image/svg+xml');
@@ -21902,31 +21461,10 @@ async function fetchData(retries) {
       }
     }
 
-    // Sysmetrics: always patch in-place (never triggers full re-render)
     var oldSm = appData && appData.sysmetrics;
     var newSm = newData.sysmetrics;
-    if (newSm && (!oldSm || newSm.length !== oldSm.length
-        || (newSm.length && oldSm.length && newSm[newSm.length-1].ts !== oldSm[oldSm.length-1].ts))) {
-      if (appData) appData.sysmetrics = newSm;
-      var existingWidget = document.querySelector('.sysmetrics-widget');
-      var savedSm = appData ? appData.sysmetrics : null;
-      if (appData) appData.sysmetrics = newSm;
-      var newHtml = renderSysmetricsWidget();
-      if (appData) appData.sysmetrics = savedSm || newSm;
-      if (newHtml) {
-        var tmp = document.createElement('div');
-        tmp.innerHTML = newHtml;
-        if (existingWidget) {
-          existingWidget.replaceWith(tmp.firstChild);
-        } else {
-          // Widget didn't exist on initial render — insert before event filters
-          var filtersEl = document.getElementById('new-events-badge');
-          if (filtersEl) {
-            filtersEl.parentNode.insertBefore(tmp.firstChild, filtersEl);
-          }
-        }
-      }
-    }
+    if (newSm && appData) appData.sysmetrics = newSm;
+    refreshTelemetry();
 
     // Inverter: always patch in-place
     var newInv = newData.inverter;
@@ -22632,146 +22170,6 @@ function loadReadme() {
     var el = document.getElementById("readme-body");
     if (el) el.innerHTML = renderMd(txt);
   }).catch(function(){});
-}
-
-// Analytics modal
-var analyticsCache = {};
-
-function showAnalytics() {
-  openModal('analytics-modal');
-  loadAnalytics(30);
-}
-
-function loadAnalytics(days) {
-  // Update period button states
-  var btns = document.querySelectorAll('.analytics-periods button');
-  btns.forEach(function(b) { b.classList.toggle('active', b.textContent.indexOf(days) >= 0); });
-  var el = document.getElementById('analytics-content');
-  if (!el) return;
-  if (analyticsCache[days] && (Date.now() - analyticsCache[days]._ts < 300000)) {
-    renderAnalytics(analyticsCache[days], days);
-    return;
-  }
-  el.innerHTML = '<div style="color:var(--text3);padding:20px 0;text-align:center">Loading analytics...</div>';
-  fetch('/api/analytics?days=' + days)
-    .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(function(data) {
-      if (data.error) {
-        el.innerHTML = '<div style="color:var(--red);padding:20px 0;text-align:center">' + esc(data.error) + '</div>';
-        return;
-      }
-      data._ts = Date.now();
-      analyticsCache[days] = data;
-      renderAnalytics(data, days);
-    })
-    .catch(function(err) {
-      el.innerHTML = '<div style="color:var(--red);padding:20px 0;text-align:center">Failed to load analytics</div>';
-    });
-}
-
-function renderAnalytics(data, days) {
-  var el = document.getElementById('analytics-content');
-  if (!el) return;
-  // Prefer server-side totals (densified). Fall back to client recompute for older payloads.
-  var totals = data.totals || {};
-  var totalViews = totals.views;
-  var totalVisits = totals.visits;
-  var avgDaily = totals.avg_per_day;
-  if (totalViews == null) {
-    totalViews = 0; totalVisits = 0;
-    (data.series || []).forEach(function(s) { totalViews += s.count || 0; totalVisits += (s.sum && s.sum.visits) || 0; });
-    avgDaily = data.series && data.series.length ? Math.round(totalViews / data.series.length) : 0;
-  }
-  var countries = totals.countries != null ? totals.countries : (data.topCountries || []).length;
-  var peakDay = totals.peak_day;
-  var lastDataDate = totals.last_data_date;
-  var staleDays = totals.days_since_last_data;
-  var html = '';
-  // Empty-window banner with auto-suggest
-  if (totalViews === 0) {
-    var nextWindow = days === 7 ? 30 : (days === 30 ? 90 : null);
-    html += '<div style="background:rgba(255,170,80,0.08);border:1px solid rgba(255,170,80,0.3);border-radius:6px;padding:10px 12px;margin-bottom:14px;font-size:10px;color:var(--text2)">';
-    html += '<div style="font-weight:600;color:#ffaa50;margin-bottom:3px">No traffic in this window</div>';
-    if (lastDataDate) {
-      html += 'Most recent recorded view: <strong>' + esc(lastDataDate) + '</strong>';
-      if (staleDays != null) html += ' (' + staleDays + ' day' + (staleDays === 1 ? '' : 's') + ' ago)';
-      html += '. ';
-    } else {
-      html += 'Cloudflare Web Analytics has no non-bot pageviews recorded for this period. ';
-    }
-    if (nextWindow) {
-      html += '<a href="#" style="color:var(--blue);text-decoration:underline" onclick="event.preventDefault();loadAnalytics(' + nextWindow + ')">Try ' + nextWindow + ' days &rarr;</a>';
-    }
-    html += '</div>';
-  }
-  // Summary stats (5 cards now: views / visits / countries / avg / peak)
-  html += '<div class="analytics-summary">';
-  html += '<div class="analytics-stat"><div class="analytics-stat-val">' + totalViews.toLocaleString() + '</div><div class="analytics-stat-label">Page views</div></div>';
-  html += '<div class="analytics-stat"><div class="analytics-stat-val">' + totalVisits.toLocaleString() + '</div><div class="analytics-stat-label">Visits</div></div>';
-  html += '<div class="analytics-stat"><div class="analytics-stat-val">' + countries + '</div><div class="analytics-stat-label">Countries</div></div>';
-  html += '<div class="analytics-stat"><div class="analytics-stat-val">' + (avgDaily || 0).toLocaleString() + '</div><div class="analytics-stat-label">Avg / day</div></div>';
-  if (peakDay && peakDay.count) {
-    html += '<div class="analytics-stat"><div class="analytics-stat-val">' + peakDay.count.toLocaleString() + '</div><div class="analytics-stat-label">Peak (' + esc(peakDay.date.slice(5)) + ')</div></div>';
-  }
-  html += '</div>';
-  // Time-series chart — always render if we have any series rows (densified server-side)
-  if (data.series && data.series.length > 1) {
-    html += '<div class="analytics-chart"><canvas id="analytics-canvas" height="140"></canvas></div>';
-  }
-  // Tables grid
-  html += '<div class="analytics-grid">';
-  html += analyticsTable('Top pages', data.topPaths || [], function(r) { return r.dimensions.requestPath || '/'; }, true);
-  html += analyticsTable('Top referrers', data.topReferrers || [], function(r) { var h = r.dimensions.refererHost || ''; return h || '(direct)'; }, true);
-  html += '</div>';
-  // Geographic + device row: countries chart + device donut
-  var hasGeo = (data.topCountries && data.topCountries.length);
-  var hasDev = (data.topDevices && data.topDevices.length);
-  if (hasGeo || hasDev) {
-    html += '<div class="analytics-geo-row" style="display:grid;grid-template-columns:1fr 180px;gap:14px;margin-top:12px;align-items:start">';
-    if (hasGeo) {
-      html += '<div class="analytics-table"><div class="analytics-table-title">Countries</div>';
-      var geoTotal = data.topCountries.reduce(function(a, r) { return a + r.count; }, 0) || 1;
-      var maxGeo = data.topCountries[0].count || 1;
-      html += '<table>';
-      data.topCountries.forEach(function(r) {
-        var pct = Math.round(r.count / geoTotal * 100);
-        var barW = Math.max(2, Math.round(r.count / maxGeo * 80));
-        html += '<tr><td><span class="analytics-bar" style="width:' + barW + 'px;height:6px;opacity:0.85"></span>' + esc(r.dimensions.countryName || 'Unknown') + '</td>';
-        html += '<td>' + r.count.toLocaleString() + ' <span style="color:var(--text3);font-weight:400">(' + pct + '%)</span></td></tr>';
-      });
-      html += '</table></div>';
-    } else {
-      html += '<div></div>';
-    }
-    if (hasDev) {
-      html += '<div class="analytics-table" style="text-align:center"><div class="analytics-table-title" style="text-align:left">Devices</div>';
-      html += '<canvas id="analytics-device-canvas" width="160" height="160" style="max-width:160px"></canvas>';
-      html += '<div id="analytics-device-legend" style="text-align:left;margin-top:6px;font-size:9px"></div>';
-      html += '</div>';
-    } else {
-      html += '<div></div>';
-    }
-    html += '</div>';
-  }
-  // Browsers (full width)
-  if (data.topBrowsers && data.topBrowsers.length) {
-    html += '<div style="margin-top:12px">';
-    html += '<div class="analytics-table"><div class="analytics-table-title">Browsers</div><table>';
-    var brTotal = data.topBrowsers.reduce(function(a, r) { return a + r.count; }, 0) || 1;
-    var brMax = data.topBrowsers[0].count || 1;
-    data.topBrowsers.forEach(function(r) {
-      var pct = Math.round(r.count / brTotal * 100);
-      var barW = Math.max(2, Math.round(r.count / brMax * 80));
-      html += '<tr><td><span class="analytics-bar" style="width:' + barW + 'px"></span>' + esc(r.dimensions.userAgentBrowser || 'Unknown') + '</td>';
-      html += '<td>' + r.count.toLocaleString() + ' <span style="color:var(--text3);font-weight:400">(' + pct + '%)</span></td></tr>';
-    });
-    html += '</table></div></div>';
-  }
-  html += '<div style="color:var(--text3);font-size:8px;margin-top:14px;text-align:right">Fetched ' + relTime(data.fetched_at) + ' &middot; ' + days + '-day window &middot; Bot traffic excluded</div>';
-  el.innerHTML = html;
-  // Draw charts
-  if (data.series && data.series.length > 1) drawAnalyticsChart(data.series);
-  if (hasDev) drawDeviceDonut(data.topDevices);
 }
 
 function drawDeviceDonut(devices) {

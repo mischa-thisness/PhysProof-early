@@ -379,7 +379,7 @@ function fetchDataHarness(app, newData) {
     // path under test surfaces as a stale-data notice instead of hanging.
     setTimeout: (fn, ms) => { calls.timers.push(ms); if (ms === 1000) fn(); return calls.timers.length; },
     _clearStaleDataNotice() {}, _schedulePanelData() {}, _showStaleDataNotice(e) { calls.staleNotice = e; },
-    updateGaugeAgeLabels() {}, updateRelativeTimes() { calls.relTimes++; }, scEnsureContinuity() {},
+    refreshTelemetry() {}, updateGaugeAgeLabels() {}, updateRelativeTimes() { calls.relTimes++; }, scEnsureContinuity() {},
     loadIntelData: force => { calls.intel.push(force); return Promise.resolve(); },
     poLoad: force => { calls.poLoad.push(force); },
     syncAPP() {}, buildNodes() {}, _tryOpenNodeFromHash() {}, renderHeader() {}, renderStats() { calls.stats++; },

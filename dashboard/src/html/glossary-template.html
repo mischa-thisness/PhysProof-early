@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<script>try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t);}catch(_){}</script>
+<title>Dashboard Glossary — PhysProof</title>
+<link crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css" integrity="sha384-zh0CIslj+VczCZtlzBcjt5ppRcsAmDnRem7ESsYwWwg3m/OaJ2l4x7YBZl9Kxxib" rel="stylesheet"/>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: light-dark(#f8f9fa, #0c0d12); --bg2: light-dark(#eceef2, #15161d);
+    --fg: light-dark(#1f2328, #e6e6e6); --fg-dim: light-dark(#54585f, #aaaaaa); --fg-mute: light-dark(#6a7178, #8a8a8a);
+    --accent: light-dark(#6b3fcc, #a28de8); --accent2: light-dark(#0e7490, #7ad7f0);
+    --rule: light-dark(#d4d7dd, #2a2b35); --code-bg: light-dark(#ecebe4, #1b1d27);
+    --ok: light-dark(#177a5b, #6dd58c); --warn: light-dark(#9a6213, #e2b06c); --bad: light-dark(#c43c3b, #e26c7a);
+    --heading: light-dark(#16191e, #ffffff);
+  }
+  html[data-theme="light"] { color-scheme: light; }
+  html[data-theme="dark"]  { color-scheme: dark; }
+  html { background: var(--bg); color: var(--fg); }
+  body { font-family: 'JetBrains Mono', 'SF Mono', 'Fira Code', ui-monospace, monospace; max-width: 820px; margin: 0 auto; padding: 2.4rem 1.2rem 6rem; line-height: 1.68; font-size: 14px; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px dotted var(--accent); }
+  a:hover { color: var(--accent2); border-bottom-color: var(--accent2); }
+  .back { display: inline-block; margin-bottom: 1.4rem; font-size: 12px; color: var(--fg-dim); border-bottom: 1px dotted var(--fg-dim); }
+  .back:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  h1 { font-size: 1.55rem; font-weight: 700; letter-spacing: -0.01em; margin: 0 0 0.3rem; color: var(--heading); }
+  .subtitle { color: var(--fg-dim); font-size: 12.5px; max-width: 700px; margin: 0 0 2rem; line-height: 1.6; }
+  h2 { font-size: 1.05rem; font-weight: 600; color: var(--accent); margin: 2.4rem 0 0.6rem; padding-bottom: 0.3rem; border-bottom: 1px solid var(--rule); letter-spacing: 0.01em; text-transform: uppercase; font-size: 11px; }
+  h3 { font-size: 1rem; font-weight: 700; color: var(--heading); margin: 1.3rem 0 0.25rem; scroll-margin-top: 1rem; }
+  h3 .anchor { color: var(--fg-mute); font-size: 11px; margin-left: 8px; font-weight: 400; opacity: 0; transition: opacity 0.15s; border-bottom: none; }
+  h3:hover .anchor { opacity: 1; }
+  h3:target { color: var(--accent); }
+  h3:target::before { content: '▸ '; color: var(--accent); }
+  p { margin: 0.4rem 0 0.8rem; color: var(--fg); }
+  ul { padding-left: 1.2rem; margin: 0.4rem 0 0.8rem; }
+  li { margin: 0.25rem 0; }
+  code { font-family: inherit; background: var(--code-bg); padding: 0.08em 0.4em; border-radius: 2px; font-size: 0.92em; color: var(--accent2); overflow-wrap: anywhere; word-break: break-word; }
+  .katex { font-size: 1em !important; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  .footer-note { margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--rule); color: var(--fg-mute); font-size: 11.5px; font-style: italic; }
+  .pill-legend { display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 10px; margin-right: 4px; letter-spacing: 0.04em; }
+  .pill-legend.good { background: rgba(109, 213, 140, 0.14); color: var(--ok); }
+  .pill-legend.warn { background: rgba(226, 176, 108, 0.14); color: var(--warn); }
+  .pill-legend.bad  { background: rgba(226, 108, 122, 0.14); color: var(--bad);  }
+  .nav { display: flex; flex-wrap: wrap; gap: 0.45rem 0.5rem; font-size: 11px; padding: 0.8rem 1rem; background: var(--bg2); border-radius: 4px; margin: 0 0 1.8rem; }
+  .nav a { color: var(--fg); border-bottom: none; background: var(--code-bg); border: 1px solid var(--rule); border-radius: 10px; padding: 2px 9px; transition: color 0.12s, border-color 0.12s; }
+  .nav a:hover { color: var(--accent); border-color: var(--accent); }
+  /* Embedded mode: shrink padding + widen the column when iframed by the dashboard modal */
+  body.embedded { max-width: 1080px; padding: 1.1rem 1.4rem 3rem; font-size: 13px; line-height: 1.62; }
+  body.embedded h1 { font-size: 1.3rem; }
+  body.embedded .subtitle { margin-bottom: 1.2rem; }
+  body.embedded h2 { margin-top: 1.6rem; }
+  body.embedded h3 { margin-top: 1rem; }
+  body.embedded .nav { margin-bottom: 1.2rem; }
+
+  /* Search box: filters the h3 entries on the page */
+  .search-box { position: sticky; top: 0; z-index: 10; background: var(--bg); padding: 0.7rem 0; margin: 0 0 1rem; border-bottom: 1px solid var(--rule); display: flex; align-items: center; gap: 0.6rem; }
+  .search-box input { flex: 1 1 auto; background: var(--bg2); border: 1px solid var(--rule); border-radius: 3px; color: var(--fg); padding: 0.5rem 0.8rem; font-family: inherit; font-size: 12.5px; line-height: 1.4; outline: none; transition: border-color 0.15s; }
+  .search-box input:focus { border-color: var(--accent); }
+  .search-box .search-count { font-size: 10.5px; color: var(--fg-mute); white-space: nowrap; min-width: 80px; text-align: right; }
+  .search-box .search-clear { font-size: 11px; color: var(--fg-dim); cursor: pointer; border: none; background: transparent; padding: 4px 8px; }
+  .search-box .search-clear:hover { color: var(--accent); }
+  .entry { transition: opacity 0.12s; }
+  .entry.hidden { display: none; }
+  .entry mark { background: rgba(162, 141, 232, 0.35); color: inherit; padding: 0 1px; border-radius: 2px; }
+  .search-empty { display: none; color: var(--fg-mute); font-style: italic; padding: 1.2rem 0; text-align: center; font-size: 12px; }
+  .search-box input::placeholder { color: var(--fg-dim); opacity: 1; }
+
+  /* Plain-language explainer card: a metaphor SVG + a 3-5 sentence analogical
+     intuition, one per glossary entry. Sits directly under the h3, above the
+     formal definition. SVGs use the page CSS variables so they track the theme. */
+  .plain { display: flex; gap: 0.9rem; align-items: center; margin: 0.55rem 0 0.95rem; padding: 0.75rem 0.9rem; background: var(--bg2); border: 1px solid var(--rule); border-left: 3px solid var(--accent2); border-radius: 5px; }
+  .plain-svg { flex: 0 0 auto; width: 74px; height: 74px; color: var(--accent); }
+  .plain-svg svg { width: 74px; height: 74px; display: block; overflow: visible; }
+  .plain-text { margin: 0; font-size: 12.5px; line-height: 1.62; color: var(--fg-dim); }
+  .plain-text strong { color: var(--fg); font-weight: 600; }
+  .plain-text code { font-size: 0.9em; }
+  body.embedded .plain-svg, body.embedded .plain-svg svg { width: 66px; height: 66px; }
+  @media (max-width: 480px) { .plain { gap: 0.65rem; padding: 0.6rem 0.65rem; } .plain-svg, .plain-svg svg { width: 58px; height: 58px; } }
+
+  /* Changelog cards: replaces the old flat ul with a discrete-card layout */
+  .changelog-cards { display: grid; grid-template-columns: 1fr; gap: 0.7rem; margin: 0 0 1.4rem; }
+  body.embedded .changelog-cards { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  @media (min-width: 1280px) { body:not(.embedded) .changelog-cards { grid-template-columns: 1fr 1fr; gap: 0.6rem; } }
+  .cl-card { background: var(--bg2); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 3px; padding: 0.7rem 0.9rem; }
+  .cl-card:first-child { border-left-color: var(--accent2); }
+  .cl-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.4rem; }
+  .cl-tag { font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--accent); text-transform: uppercase; }
+  .cl-card:first-child .cl-tag { color: var(--accent2); }
+  .cl-when { font-size: 11px; color: var(--fg-mute); font-variant-numeric: tabular-nums; }
+  .cl-body p { margin: 0; font-size: 12px; line-height: 1.55; color: var(--fg); }
+</style>
+</head>
+<body>
+{{GLOSSARY_BODY}}
+<details class="glossary-history"><summary>Changelog · historical entries</summary><h2 id="changelog-heading">Changelog</h2>
+<p style="color:var(--fg-dim);font-size:12px;margin:0 0 0.9rem">Entries added to this glossary, newest first. The project's autonomous session loop batches commits, so calendar dates cluster around a small number of landing days; ordering is the reliable signal, not the date.</p>
+<div class="changelog-cards" id="changelog">
+<article class="cl-card"><header class="cl-head"><span class="cl-tag">Session 920 · Codex</span><span class="cl-when">2026-10-08 · navigation and claim review</span></header><div class="cl-body"><p><strong>One searchable reference.</strong> All 539 entries now share a source with the command palette and generated documentation. Definitions lead; analogies expand on demand. Five project entries were checked against current sources, including the seven classifier categories and the finite It from Bit theorem. Other entries retain their content with an explicit legacy-review label.</p></div></article>
+<article class="cl-card">
+<header class="cl-head">
+<span class="cl-tag">Session 919</span>
+<span class="cl-when">27 fixes</span>
+</header>
+<div class="cl-body">
+<p><strong>Status lines brought up to date with the session-919 axiom sweep.</strong> Entries that still described retired axioms as live now say what changed and when: the five Fock-space axioms (<a href="#hilbert-direct-sum">direct sum</a>, <a href="#symmetric-exterior-power">symmetric/exterior power</a> and five neighbouring entries), <a href="#strong-subadditivity">strong subadditivity</a> (with <a href="#density-operator">density operator</a>), <a href="#weyl-eigenvalue-continuity">Weyl eigenvalue continuity</a> and the <a href="#universal-approximation">universal approximation theorem</a>, all proved under their old names. The Berry–Keating axiom, shown equivalent to RH, is now the axiom <code>riemann_hypothesis_axiom</code> (<a href="#critical-line">critical line</a>, <a href="#berry-keating">Berry–Keating</a>, <a href="#hilbert-polya">Hilbert–Pólya</a>, <a href="#nontrivial-zero">nontrivial zero</a>). The refuted gauge-inverse axiom is gone (<a href="#gribov-ambiguity">Gribov ambiguity</a>, <a href="#principal-bundle">principal bundle</a>); the free-scalar sign repair, the separable-space Cameron–Martin axiom and the exact $h/4$ Margolus–Levitin threshold are recorded (<a href="#free-field">free field</a>, <a href="#gaussian-measure">Gaussian measure</a>, <a href="#characteristic-function">characteristic function</a>, <a href="#margolus-levitin">Margolus–Levitin</a>); and four axioms that are provable as typed are flagged as degenerate statements (<a href="#compact-simple-lie-group">compact simple Lie group</a>, <a href="#spin-group-spinor">Spin(n)</a>, <a href="#spin10-gut">Spin(10) GUT</a>, <a href="#gut">GUT</a>, <a href="#gut-embeddings">GUT embeddings</a>, <a href="#lean4lean-typechecker">Lean4Lean checker</a>). Two stale axiom counts were corrected on the way: <code>Spin10Model.lean</code> has 7, not 6, and <code>ScalarField.lean</code> has 15, not 16.</p>
+</div>
+</article>
+<article class="cl-card">
+<header class="cl-head">
+<span class="cl-tag">Session 917</span>
+<span class="cl-when">+2 entries</span>
+</header>
+<div class="cl-body">
+<p><strong>The reward is the bits saved, and most of the essay is a scope note.</strong> The fifteenth companion paper, <a href="/learning-curve">The Steepness of the Learning Curve, Compiled</a>, compiles Schmidhuber's 2009 essay on beauty, curiosity and compression progress into a claim register whose counts are closed by <code>decide</code>: four claims proved, each for one stated model; one sign of beauty corrected, as the author himself did in 2010; sixteen that hold inside one model only; the third thesis, curiosity as a reinforcement learner, formalised nowhere. The uncomputability result is for one numbering (Mathlib's <code>Nat.Partrec.Code</code>), the Bayesian layer is textbook, and none of it is new mathematics. Vocabulary that comes with it: <a href="#compression-progress">compression progress</a> (the reward ledger, bookkeeping by telescoping) and <a href="#bayesian-surprise">Bayesian surprise</a> (whose expectation is mutual information, Lindley 1956).</p>
+</div>
+</article>
+<article class="cl-card">
+<header class="cl-head">
+<span class="cl-tag">Session 904m</span>
+<span class="cl-when">+3 entries</span>
+</header>
+<div class="cl-body">
+<p><strong>The haystack has exactly 2^k straws, and the needle stays open.</strong> The fourteenth companion paper, <a href="/p-vs-np">The Polynomial Haystack, Compiled</a>, compiles P versus NP as the polynomial-budget form of the verification asymmetry session 902m proved unbounded — P ⊆ NP over Mathlib's Turing machines, the certificate space counted, every polynomial put below 2^n, the random-3-SAT first-moment bound with its threshold constant bracketed in (5.19, 5.20), brute force priced against Lloyd's universe — and records a seeded DPLL experiment whose pre-registered search/verify prediction was refuted on its own units and is reported as refuted. The conjecture itself is typed and left as one of two permanent sorrys whose candour says it is not degenerately provable; the finite-data theorem is why the experiment cannot bear on it. Vocabulary that comes with it: <a href="#p-vs-np">P versus NP</a>, <a href="#np-completeness">NP-completeness</a> (Cook–Levin and 3-SAT, cited not formalized), and the random-3-SAT <a href="#phase-transition">phase transition</a> (easy–hard–easy at 4.26 clauses per variable). The first paper in the series with canvas figures, each graded against the Lean-pinned numbers by a fail-loud self-check at page load.</p>
+</div>
+</article>
+<article class="cl-card">
+<header class="cl-head">
+<span class="cl-tag">Session 902m</span>
+<span class="cl-when">+2 entries</span>
+</header>
+<div class="cl-body">
+<p><strong>The spec is the uncertified member.</strong> The thirteenth companion paper, <a href="/extractable-fraction">The Extractable Fraction, Compiled</a>, compiles Max Tegmark's IPAM 2026 interpretability lecture into twenty-five claims sorted by register — the clock as an additive character, starvation as a counting bound, the modularity signature as a chain rule, MDL minimizers as Pareto points, the Gullstrand–Painlevé pullback, and the verification asymmetry (checking a certificate is computable, finding one is not) — and then measures the one thing the lecture's trusted base leaves out. Vocabulary that comes with it: <a href="#extractable-fraction">extractable fraction</a> (Tegmark's <em>f</em>; PhysProof's own value 557/657, spec-failure rate 123/680) and <a href="#vericoding">vericoding</a> (the model writes code and proof against a specification the checker cannot certify). The self-measurement is unflattering by design; its falsifier is the next <code>make honesty</code> run.</p>
+</div>
+</article>
+<article class="cl-card">
+<header class="cl-head">
+<span class="cl-tag">Session 888</span>
+<span class="cl-when">+3 entries</span>
+</header>
+<div class="cl-body">
+<p><strong>The atlas touches the world.</strong> The Proof Atlas gains a third channel beside honesty (fill) and the census record (ring): how each statement touches experiment. Interior marks cut out of the dots — a reticle for a cited datum record, a <a href="#band-dot">band-dot</a> with the bead at the datum’s true position for a prediction proved inside its band, a bead beyond a short slit for a claim proved outside one, two slits for a derived cross-reference — an <a href="#empirical-lens">empirical lens</a> that colours accuracy and verdict, an outward <a href="#evidence-flood">evidence flood</a> from any selected datum, a “Touches the world” section in the inspect panel with the exact band, datum and approach margin, a validation ledger in the Book, and the Empirical Anchor route. Every figure is computed at build time from the benchmark, the slack report and the kernel closure; every verdict colour needs the exact fact behind it.</p>
+</div>
+</article>
+<article class="cl-card">
+<header class="cl-head">
+<span class="cl-tag">Session 856</span>
+<span class="cl-when">+2 entries</span>
+</header>
+<div class="cl-body">
+<p><strong>The atlas becomes a blueprint.</strong> The Proof Atlas now annotates itself like an engineering drawing — title block, general notes, revision table, dimension lines, lettered detail callouts, a zone grid, and a cyanotype <a href="#blueprint-stage">blueprint stage</a> — and gains the <a href="#atlas-frontier">frontier</a> lens: the statements whose every prerequisite is already proved, closable today. It also gains <a href="#atlas-book">the Book</a>: the same atlas as a scroll-linked companion document — one chapter per continent, live schedule tables, landmark statements, and the named pathways drawn as routes — and <a href="#atlas-tours">guided tours</a> that walk a route stop by stop with the story. A follow-up pass made the sheet self-explaining: every node’s map glyph appears in its inspect header, the Kind lens double-encodes shape and colour, dotted glossary terms across the margins pop their plain-language excerpt in place, and the boot chain preloads in parallel.</p>
+</div>
+</article>
+<article class="cl-card">
+<header class="cl-head">
+<span class="cl-tag">Session 851</span>
+<span class="cl-when">+11 entries</span>
+</header>
+<div class="cl-body">
+<p><strong>Proof Atlas.</strong> The dashboard gains a declaration-level GPU graph view at <a href="/atlas">/atlas</a> — every module and every declaration of the Lean source on one polar map, edges from the compiler's own reference index rather than curated adjacency. Vocabulary that comes with it: <a href="#proof-atlas">Proof Atlas</a>, <a href="#bedrock">bedrock</a>, <a href="#bedrock-star">bedrock star</a>, <a href="#dependency-depth">dependency depth</a>, <a href="#fan-in">fan-in</a>, <a href="#kernel-pure">kernel-pure</a>, <a href="#axiom-closure">axiom closure</a>, <a href="#semantic-zoom">semantic zoom</a>, <a href="#atlas-continent">atlas continent</a>, <a href="#proof-lineage">proof lineage</a>, <a href="#time-lapse">time-lapse</a>.</p>
+</div>
+</article>
+<article class="cl-card">
+<header class="cl-head">
+<span class="cl-tag">Session 763</span>
+<span class="cl-when">+1 entry</span>
+</header>
+<div class="cl-body">
+<p><strong>Language of thought.</strong> Kean et al. (<em>PNAS</em> 2026) show the human language network is not engaged by logical reasoning, and profound aphasia spares it entirely. Compiling that result found a defect in our own definition — <a href="#isaware-predicate">IsAware</a> bundles the alphabet as a structure <em>field</em>, so it was always alphabet-relative and nobody had said so. <a href="#language-of-thought">language of thought</a> enters the vocabulary alongside <code>Foundations/Awareness/AlphabetRelativity.lean</code>, which settles which half of an alphabet A1 needs: a faithful relabelling is free in both directions, and two systems differing only in their interpreter split on <code>IsAware</code>. Companion paper: <a href="/language-of-thought" target="_blank">The Executable Alphabet, Compiled</a>.</p>
+</div>
+</article>
+<article class="cl-card">
+<header class="cl-head">
+<span class="cl-tag">Session 738</span>
+<span class="cl-when">+1 entry</span>
+</header>
+<div class="cl-body">
+<p><strong>Proof indigestion.</strong> Terence Tao's ICM 2026 coinage enters the project vocabulary as <a href="#proof-indigestion">proof indigestion</a>, alongside the Lean subtree that turns it into a theorem — <code>Foundations/ProofEconomy/</code>: a series-parallel capacity algebra with min-cut for a chain, saturation, the Amdahl ceiling, bottleneck migration, and a sharp backlog dichotomy, none of which takes an AI-capability hypothesis. Companion paper: <a href="/proof-indigestion" target="_blank">Proof Indigestion, Compiled</a>.</p>
+</div>
+</article>
+<article class="cl-card">
+<header class="cl-head">
+<span class="cl-tag">Session 667</span>
+<span class="cl-when">+333 entries · +57 lead-ins</span>
+</header>
+<div class="cl-body">
+<p><strong>Comprehensive undergrad + project sweep.</strong> A multi-agent review of the full codebase, all docs, every paper, and the dashboard surfaces added three foundations sections — <a href="#sec-math">Mathematical foundations</a> (Hilbert space, eigenvalue, self-adjoint, tensor product, group / Lie group, measure, manifold, category …), <a href="#sec-phys-found">Physical foundations</a> (Hamiltonian, gauge theory, SU(N), general relativity, Planck units, the A1–A4 predicate …), and <a href="#sec-infocs">Information &amp; computation</a> (bit / qubit, Shannon entropy, KL divergence, Turing-completeness, Solomonoff, Curry–Howard …) — plus deep extensions to <a href="#sec-physics">Physics</a>, the <a href="#sec-extended">extended</a> physics / pregeometry set, graph metrics, data sources, and operations, and new project-vocabulary terms. Every new entry leads with an intuitive explainer; 57 existing technical-only entries gained an “Intuitively,” lead-in. A new coverage gate (<code>check-glossary-coverage.py</code>, wired into <code>INTEGRITY_CHECKS</code>) keeps the glossary from drifting behind the project again.</p>
+</div>
+</article>
+<article class="cl-card">
+<header class="cl-head">
+<span class="cl-tag">Session 605</span>
+<span class="cl-when">+28 entries · 7 fixes</span>
+</header>
+<div class="cl-body">
+<p><strong>Completeness audit + honesty pass.</strong> Added the operator-theory / spectral cluster from the s588–605 arc (<a href="#number-operator">number operator</a>, <a href="#diagonal-operator">diagonal operator</a>, <a href="#point-spectrum">spectrum / point spectrum</a>, <a href="#resolvent">resolvent</a>, <a href="#essential-self-adjointness">essential self-adjointness</a>, <a href="#operator-closure">operator closure</a>, <a href="#nelson-analytic-vector">Nelson analytic vector</a>, <a href="#ladder-operators">ladder operators</a>, <a href="#fock-space">Fock space</a>); the missing strategy pillars and headline deliverables (<a href="#berry-keating">Berry-Keating / Riemann</a>, <a href="#wheeler-universe">universe as a computer</a>, <a href="#yang-mills-2d">2D Yang-Mills</a>, <a href="#jacobson-equation-of-state">Jacobson</a>, <a href="#hawking-area-theorem">Hawking area theorem</a>, <a href="#bekenstein-hawking-entropy">Bekenstein-Hawking entropy</a>, <a href="#quantum-speed-limit">quantum speed limit</a>, <a href="#ultimate-laptop">ultimate laptop</a>, <a href="#wick-rotation">Wick rotation</a>); and the dashboard operational vocabulary (<a href="#confidence">file confidence</a> — resolving a broken modal link — plus <a href="#heartbeat">heartbeat</a>, <a href="#trust-weighted">trust-weighted</a>, <a href="#universe-metrics">universe metrics</a>, <a href="#live-feed">live feed</a>, <a href="#contagion">contagion</a>, <a href="#integrity">integrity audit</a>, <a href="#calibration">calibration</a>, <a href="#pillar">pillar</a>, <a href="#graph-lenses">graph lenses</a>). The same pass corrected the <a href="#it-from-bit">it-from-bit</a> / <a href="#bootstrap">bootstrap</a> “zero sorrys, zero axioms” overclaim (both carry a transitive sorryAx), reconciled the 95-vs-102 character count, and refreshed two stale counts.</p>
+</div>
+</article>
+<article class="cl-card">
+<header class="cl-head">
+<span class="cl-tag">Session 574</span>
+<span class="cl-when">+28 entries</span>
+</header>
+<div class="cl-body">
+<p><strong>Exhaustive vocabulary pass</strong> — added two sections. <em>Autopilot &amp; operations</em>: <a href="#build-queue">build-queue</a>, <a href="#charter">charter</a>, <a href="#mathlib-debt">Mathlib-debt</a>, <a href="#axiom-discharge">axiom-discharge</a>, <a href="#exfalso">exfalso</a>, <a href="#supersession">supersession</a>, <a href="#testable-prediction">TestablePrediction</a>, <a href="#tetrahedron">Tetrahedron</a> — the PhysProof-specific operational terms a reader hits in the briefing and dashboard and cannot look up elsewhere. <em>Physics &amp; information theory (extended)</em>: <a href="#stones-theorem">Stone's theorem</a>, <a href="#lattice-gauge">lattice gauge</a>, <a href="#transfer-matrix">transfer matrix</a>, <a href="#reflection-positivity">reflection positivity</a>, <a href="#cluster-expansion">cluster expansion</a>, <a href="#renormalization-group">RG / asymptotic freedom</a>, <a href="#constructor-theory">constructor theory</a>, <a href="#brainfuck">Brainfuck</a>, <a href="#solomonoff">Solomonoff</a>, <a href="#kraft">Kraft</a>, <a href="#born-rule">Born rule</a>, <a href="#bell-theorem">Bell / Tsirelson</a>, <a href="#pregeometry">pregeometry</a>, <a href="#causal-set">causal set</a>, <a href="#regge">Regge</a>, <a href="#lcqft">LCQFT</a>, <a href="#wheeler-dewitt">Wheeler-DeWitt</a>, <a href="#holographic-entropy">Ryu-Takayanagi</a>, <a href="#bousso">Bousso</a>, <a href="#barbero-immirzi">Barbero-Immirzi</a>, <a href="#gut">GUT</a>, <a href="#anomaly">anomaly cancellation</a>, <a href="#lean4lean">Lean4Lean</a>, <a href="#bootstrap">bootstrap</a>.</p>
+</div>
+</article>
+<article class="cl-card">
+<header class="cl-head">
+<span class="cl-tag">Session 320</span>
+<span class="cl-when">+4 entries</span>
+</header>
+<div class="cl-body">
+<p><strong>Session-classifier vocabulary</strong> — added <a href="#regime">session regime</a>, <a href="#permanent-admission">permanent admission</a>, <a href="#fatigued-blocker">fatigued blocker</a>, and <a href="#attackable-sorry">attackable sorry</a>. The regime classifier landed in session 308 (<code>scripts/regime-detect.py</code> + <code>.regime.json</code>) but the briefing-driven labels weren't defined in the glossary. Adding them closes the gap between what the dashboard surfaces and what the reader can look up.</p>
+</div>
+</article>
+<article class="cl-card">
+<header class="cl-head">
+<span class="cl-tag">Session 290</span>
+<span class="cl-when">+1 entry</span>
+</header>
+<div class="cl-body">
+<p><a href="#witness-depth">witness depth</a> — fifth honest-count dimension; the <code>*_unconditional</code> capstone-companion convention (session 247) named in the glossary for the first time. Triggered by session 289's discovery of a link whose visible slug ("witness-depth") pointed to a different anchor ("proof-kind"); that incident also produced <code>check-glossary-semantic.py</code>, wired into <code>INTEGRITY_CHECKS</code> by session 292.</p>
+</div>
+</article>
+<article class="cl-card">
+<header class="cl-head">
+<span class="cl-tag">Sessions 286-288</span>
+<span class="cl-when">+2 entries</span>
+</header>
+<div class="cl-body">
+<p><a href="#kolmogorov">Kolmogorov complexity $K$</a> · <a href="#it-from-bit">it from bit</a> — Wheeler 1990 formalized from both sides at once: 95-character Brainfuck gap-detector (constructive) <em>and</em> the Cubitt–Pérez-García–Wolf undecidability result (general case). The $K(\mathtt{hasGap}) \le 95$ exhibition is the first concrete quantitative form of it-from-bit on a decidable slice.</p>
+</div>
+</article>
+<article class="cl-card">
+<header class="cl-head">
+<span class="cl-tag">Session 257</span>
+<span class="cl-when">+1 entry</span>
+</header>
+<div class="cl-body">
+<p><a href="#awareness">AWARENESS (small caps)</a> — four-condition structural predicate introduced with <em><a href="/awareness">The Participatory Proof</a></em> (April 2026). Entry includes the paper's §4 negative propositions verbatim so no reader mistakes the technical term for phenomenal consciousness.</p>
+</div>
+</article>
+<article class="cl-card">
+<header class="cl-head">
+<span class="cl-tag">Sessions 272 / 276 / 280</span>
+<span class="cl-when">+1 entry</span>
+</header>
+<div class="cl-body">
+<p><a href="#triangle">Triangle pattern</a> — three independent physical regimes sharing a mathematical fixed point. Entry covers all three completed families: info-thermodynamic ($kT \ln 2$), holographic ($1/4$), pregeometric (minimum discrete quantum $\ge 1$), each with a Tetrahedron 4th vertex. Bekenstein vs. Bekenstein–Hawking attribution fixed in the same revision.</p>
+</div>
+</article>
+<article class="cl-card">
+<header class="cl-head">
+<span class="cl-tag">CHSH cross-link</span>
+<span class="cl-when">+1 entry</span>
+</header>
+<div class="cl-body">
+<p><a href="#chsh">CHSH</a> — cross-linked to the interactive <a href="/chsh">/chsh</a> widget, the first hands-on physics surface on the dashboard (drag four measurement angles; watch $S$ move between the classical ceiling at 2 and Tsirelson's at $2\sqrt{2}$).</p>
+</div>
+</article>
+<article class="cl-card">
+<header class="cl-head">
+<span class="cl-tag">Initial cut</span>
+<span class="cl-when">25 entries</span>
+</header>
+<div class="cl-body">
+<p>Project vocabulary (<a href="#sorry-db">sorry-db</a>, <a href="#honest-count">honest-count</a>, <a href="#proof-kind">proof kind</a>, <a href="#conditional-form">conditional form</a>, <a href="#effort-protocol">effort protocol</a>, <a href="#silent-findings">silent findings</a>, <a href="#session">session</a>); physics (<a href="#wightman">Wightman</a>, <a href="#pvm">PVM</a>, <a href="#mass-gap">mass gap</a>, <a href="#spectral-gap">spectral gap</a>, <a href="#os-reconstruction">OS reconstruction</a>, <a href="#cfc">CFC</a>, <a href="#landauer">Landauer</a>, <a href="#bekenstein">Bekenstein</a>); graph &amp; information theory (<a href="#laplacian">Laplacian</a>, <a href="#density-matrix">density matrix</a>, <a href="#vn-entropy">von Neumann entropy</a>, <a href="#quantum-darwinism">quantum Darwinism</a>, <a href="#redundancy">redundancy R</a>, <a href="#cheeger">Cheeger</a>); data sources (<a href="#pdg">PDG</a>, <a href="#codata">CODATA</a>, <a href="#arxiv">arXiv</a>).</p>
+</div>
+</article>
+</div>
+<p class="footer-note">This glossary is edited alongside the dashboard. If a term on a stat modal isn't here, that's a bug — open an issue on <a href="https://git.sr.ht/~thisness/PhysProof" rel="noopener" target="_blank">sourcehut</a>.</p>
+</details>
+<script crossorigin="anonymous" integrity="sha384-Rma6DA2IPUwhNxmrB/7S3Tno0YY7sFu9WSYMCuulLhIqYSGZ2gKCJWIqhBWqMQfh" src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.js"></script>
+<script crossorigin="anonymous" integrity="sha384-hCXGrW6PitJEwbkoStFjeJxv+fSOOQKOPbJxSfM6G5sWZjAyWhXiTIIAmQqnlLlh" src="https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/contrib/auto-render.min.js"></script>
+<script>{{GLOSSARY_RUNTIME}}</script>
+</body></html>

@@ -13,6 +13,8 @@ import { RESPONSIVE_CSS } from '../styles/responsive.js';
 // The nine SVG / data / icon bindings these three modules provided are now
 // imported by html/client-app.js, which is the only place that referenced
 // them (verified: each appeared exactly once in shell.js — its own import).
+import { ANALYTICS_VIEW_CSS } from './analytics-view.js';
+import { SURFACE_REFRESH_CSS } from './surface-refresh.js';
 import { CLIENT_APP_JS } from './client-app.js';
 import { SESSION_CONTINUITY_CSS } from './session-continuity.js';
 import { LEAN_REFS_JS, LEAN_REFS_CSS } from '../lib/lean-refs.js';
@@ -89,7 +91,6 @@ const HTML_BODY = `
       <span id="glossary-modal-title" style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:var(--text3)">Dashboard Glossary</span>
       <a href="/glossary" target="_blank" rel="noopener" id="glossary-modal-open" title="Open standalone page in a new tab" style="font-size:10px;color:var(--text3);text-decoration:none;border-bottom:1px dotted var(--text3)">open in new tab ↗</a>
       <a href="#" id="glossary-modal-changelog" onclick="scrollGlossaryIframeTo('changelog');return false" title="Jump to changelog (recent additions)" style="font-size:10px;color:var(--accent,#a28de8);text-decoration:none;border-bottom:1px dotted var(--accent,#a28de8);margin-left:8px;display:inline-flex;align-items:center;gap:4px">changelog ↓<span id="glossary-new-dot" style="display:none;width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 4px var(--green)" title="New entries since your last visit"></span></a>
-      <input id="glossary-modal-search" type="search" placeholder="Filter terms..." autocomplete="off" spellcheck="false" oninput="syncGlossarySearch(this.value)" style="flex:1 1 200px;max-width:340px;background:var(--bg2);border:1px solid var(--border);border-radius:3px;color:var(--text);padding:4px 8px;font-family:inherit;font-size:11px;outline:none;margin-left:auto">
       <button class="modal-close" aria-label="Close" onclick="closeModal('glossary-modal')" style="position:static;float:none">&times;</button>
     </div>
     <iframe id="glossary-iframe" src="about:blank" title="Dashboard Glossary" style="border:0;width:100%;flex:1 1 auto;background:var(--bg1)" loading="lazy"></iframe>
@@ -254,10 +255,9 @@ const HTML_BODY = `
 <div class="alffa-video-popup" id="alffa-video-popup"><button class="alffa-video-close" id="alffa-video-close" aria-label="Close">&times;</button><div id="alffa-video-content"></div></div>
 <div class="alffa-video-popup" id="wheeler-video-popup"><button class="alffa-video-close" id="wheeler-video-close" aria-label="Close">&times;</button><div id="wheeler-video-content"></div></div>
 
-<div class="itfrombit-tooltip" id="itfrombit-tooltip">
-  <button class="tooltip-close" id="itfrombit-close" aria-label="Close">&times;</button>
-  <div id="itfrombit-content"></div>
-</div>
+<div id="logo-tooltip" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="logo-dialog-title" onclick="if(event.target===this)closeModal(this.id)"><div class="modal-content surface-dialog"><button class="modal-close" aria-label="Close" onclick="closeModal('logo-tooltip')">&times;</button><div id="logo-content"></div></div></div>
+<div id="itfrombit-tooltip" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="itfrombit-title" onclick="if(event.target===this)closeModal(this.id)"><div class="modal-content surface-dialog"><button class="modal-close" id="itfrombit-close" aria-label="Close" onclick="closeModal('itfrombit-tooltip')">&times;</button><div id="itfrombit-content"></div></div></div>
+<div id="host-details-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="host-details-title" onclick="if(event.target===this)closeModal(this.id)"><div class="modal-content surface-dialog"><button class="modal-close" aria-label="Close" onclick="closeModal('host-details-modal')">&times;</button><div id="host-details-body"></div></div></div>
 
 <div id="wheeler-essay-modal" class="modal-overlay" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal(this.id)">
   <div class="modal-content" style="max-width:700px">
@@ -468,13 +468,14 @@ const HTML_BODY = `
     <button class="modal-close" aria-label="Close" onclick="closeModal('analytics-modal')">&times;</button>
     <div class="modal-body" id="analytics-body" style="font-size:11px;line-height:1.6">
       <h2 style="color:var(--blue);margin:0 0 4px">Site Analytics</h2>
-      <p style="color:var(--text3);font-size:9px;margin:0 0 12px">Powered by <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener noreferrer" style="color:var(--blue)">Cloudflare Web Analytics</a> &mdash; privacy-first, no cookies, no tracking</p>
+      <p style="color:var(--text3);font-size:9px;margin:0 0 12px">Powered by <a href="https://www.cloudflare.com/web-analytics/" target="_blank" rel="noopener noreferrer" style="color:var(--blue)">Cloudflare Web Analytics</a> &mdash; no analytics cookies or cross-site visitor profiling</p>
+      <div class="analytics-tabs" aria-label="Analytics view"><button data-analytics-view="reach" aria-pressed="true" onclick="setAnalyticsView('reach',this)">Reach</button><button data-analytics-view="experience" aria-pressed="false" onclick="setAnalyticsView('experience',this)">Reading experience</button><button data-analytics-view="service" aria-pressed="false" onclick="setAnalyticsView('service',this)">Service health</button></div>
       <div class="analytics-periods">
-        <button onclick="loadAnalytics(7)">7 days</button>
-        <button class="active" onclick="loadAnalytics(30)">30 days</button>
-        <button onclick="loadAnalytics(90)">90 days</button>
+        <button data-days="7" onclick="loadAnalytics(7)">7 days</button>
+        <button class="active" data-days="30" onclick="loadAnalytics(30)">30 days</button>
+        <button data-days="90" onclick="loadAnalytics(90)">90 days</button>
       </div>
-      <div id="analytics-content"><div style="color:var(--text3);padding:20px 0;text-align:center">Loading analytics...</div></div>
+      <label class="surface-note" id="analytics-bot-option"><input type="checkbox" onchange="analyticsIncludeBots=this.checked;loadAnalytics(analyticsDays)"> Include bot traffic in Reach</label><div id="analytics-content"><div style="color:var(--text3);padding:20px 0;text-align:center">Loading analytics...</div></div>
     </div>
   </div>
 </div>
@@ -771,6 +772,8 @@ export function buildSpaHtml(opts) {
     // !important. See dashboard/src/styles/responsive.js.
     + RESPONSIVE_CSS + '\n'
     + SESSION_CONTINUITY_CSS + '\n'
+    + SURFACE_REFRESH_CSS + '\n'
+    + ANALYTICS_VIEW_CSS + '\n'
     + '</style>\n<style id="pp-design-system">\n'
     + FOUNDATION_CSS + '\n'
     + APP_DESIGN_CSS + '\n'

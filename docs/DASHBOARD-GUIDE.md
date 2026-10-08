@@ -843,3 +843,20 @@ Managed via `.sysmetrics.pid`:
 - **[AUDIT-PROTOCOL.md](AUDIT-PROTOCOL.md)** — integrity system, scan deduplication
 - **[ARCHITECTURE.md](ARCHITECTURE.md)** — Knowledge architecture, reference enrichment pipeline
 - **[PARALLEL-SESSIONS.md](PARALLEL-SESSIONS.md)** — Multi-agent sessions, worktree setup, scaling limits
+
+## Shared glossary and surface receipts (2026-10-08)
+
+Edit glossary entries in `dashboard/src/data/glossary-entries.json`; run
+`python3 scripts/build-glossary.py`. This generates the browser glossary,
+command-palette index, and `docs/generated/dashboard-glossary.md` from the same
+539-entry source. Layout lives in `glossary-template.html`,
+`glossary-runtime.js`, and `styles/glossary-refresh.css`. Legacy scientific
+entries retain an explicit review label; changing presentation does not certify
+their claims. Reviewed entries record the source revision and analogy limits.
+
+The It from Bit dialog derives its build claim from a source-hash receipt in
+`META/dashboard-surface-review-2026-10-08/detector-build.json`. The bundler runs
+`build-surface-receipt.mjs`; changed inputs remove the verified claim until a
+new successful scoped build is recorded. Host freshness uses collector UTC
+sample time. Explicit agent phase reports expire, and observed host activity
+is separate from attributed agent liveness.

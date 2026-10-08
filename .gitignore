@@ -262,3 +262,9 @@ docs/papers/*.pdf
 # atomic-write temporaries of the records above (name.<pid>.tmp)
 .dashboard-*.tmp
 META/s920-header-freshness/scratch/
+
+# Expiring host telemetry reports (not research records)
+.agent-status/
+.build-status.json
+.verified-build-status.json
+.build-status-*

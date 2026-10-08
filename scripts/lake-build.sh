@@ -131,8 +131,10 @@ if [ "${SKIP_BUILD:-}" != "true" ]; then
     # previous build's result.
     printf '%s' "$*" > "${LOG_FILE}.target"
     rm -f "${LOG_FILE}.exit"
+    python3 "$SCRIPT_DIR/build-status.py" start --pid "$$" --log "$LOG_FILE" --target "$*" || true
     lake build ${VERBOSE_FLAG:+"$VERBOSE_FLAG"} "$@" 2>&1 | tee "$LOG_FILE"
     BUILD_EXIT=${PIPESTATUS[0]}
+    python3 "$SCRIPT_DIR/build-status.py" finish --pid "$$" --exit-code "$BUILD_EXIT" || true
 
     # Persist the real exit code for lock-waiters, before releasing the lock
     # so a reuser never sees the finished log without it.

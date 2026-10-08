@@ -1,0 +1,60 @@
+{
+  "status": "available",
+  "dataset": "workersInvocationsAdaptive",
+  "range": {
+    "start": "2026-10-07T21:47:51.342Z",
+    "end_exclusive": "2026-10-08T21:47:51.342Z",
+    "kind": "rolling",
+    "timezone": "UTC"
+  },
+  "rows": [
+    {
+      "quantiles": {
+        "cpuTimeP50": 5037,
+        "cpuTimeP99": 103582
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 16448,
+        "responseBodySize": 5364551782
+      }
+    }
+  ],
+  "outcomes": [
+    {
+      "dimensions": {
+        "status": "success"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 16398
+      }
+    },
+    {
+      "dimensions": {
+        "status": "clientDisconnected"
+      },
+      "sum": {
+        "errors": 0,
+        "requests": 50
+      }
+    }
+  ],
+  "cache": [
+    {
+      "dimensions": {
+        "cacheStatus": "unknown"
+      },
+      "sum": {
+        "requests": 16448
+      }
+    }
+  ],
+  "scope": "Worker invocations, including API and bot traffic. Different denominator from browser page views.",
+  "zone": {
+    "status": "unavailable",
+    "reason": "No accessible zone was returned for this site with the existing analytics token; HTTP status and zone cache data are unavailable."
+  },
+  "view": "service",
+  "fetched_at": "2026-10-08T21:47:52.124Z"
+}
