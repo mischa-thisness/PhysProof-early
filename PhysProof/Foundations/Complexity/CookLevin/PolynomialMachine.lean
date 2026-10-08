@@ -202,9 +202,13 @@ def fieldIndices (p : Polynomial Nat) : List (Layout p) :=
 theorem fieldIndices_nodup (p : Polynomial Nat) : (fieldIndices p).Nodup :=
   (List.nodup_finRange _).map Sum.inr_injective
 
+/-- Holds by construction: `fieldIndices` lists only `Sum.inr` coefficient tapes,
+so no work-tape index `Sum.inl i` belongs to it. -/
 @[simp] theorem inl_not_mem_fields (p : Polynomial Nat) (i : Fin 6) :
     Sum.inl i ∉ fieldIndices p := by simp [fieldIndices]
 
+/-- Holds by construction: `fieldIndices` enumerates every coefficient-tape
+index through `List.finRange`; this is a membership identity, not a runtime bound. -/
 @[simp] theorem inr_mem_fields (p : Polynomial Nat) (i : Fin (width p)) :
     Sum.inr i ∈ fieldIndices p := by simp [fieldIndices]
 

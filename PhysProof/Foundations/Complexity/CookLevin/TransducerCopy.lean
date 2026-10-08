@@ -98,6 +98,9 @@ private theorem update_scratch_inline_MachineTransducerCopy (source scratch dest
     · subst k; simp [tapes, MachineCopy.forkTapes, Ne.symm scratchDestination]
     · simp [tapes, MachineCopy.forkTapes, ht, hd]
 
+/-- A definitional update identity: `tapes` writes the destination last,
+so replacing its output word only changes that final write. This is bookkeeping,
+not the transducer execution theorem. -/
 private theorem update_output_inline_MachineTransducerCopy (source scratch destination : K) (base : K → List Bool)
     (input scratchWord outputWord replacement : List Bool) :
     Function.update (tapes source scratch destination base input scratchWord outputWord)
