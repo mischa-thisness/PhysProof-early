@@ -1,0 +1,21 @@
+2026-10-08 UTC — Codex interactive browser verification
+
+Built Worker preview: http://127.0.0.1:18792/progress
+Normal Codex in-app browser resources; no test request interception.
+
+Clicked the visible "Find PhysProof.stones_theorem_unconditional in current
+Proof Atlas" link in the Remaining assumptions section.
+
+PASS: navigated to /atlas?focus=d%3APhysProof.stones_theorem_unconditional&names=lean
+PASS: #atlas-inspect displayed PhysProof.stones_theorem_unconditional, theorem,
+kernel pure, source statement, Open source, docstring, honesty and provenance.
+PASS: screenshot showed the selected named node and populated inspector.
+PASS: Back returned to Progress with heading "What changed in the proof?".
+
+This supersedes the uncertainty about this one interaction, not the historical
+failure of the CDN-restricted Progress test saved in progress-browser-limit.txt.
+It does not certify all WebGL modes, devices, or assistive technologies.
+
+Additional published-page check: /glossary, normal browser. Typing Landauer
+into the searchbox reduced the visible entries to matching sections/terms,
+including Landauer’s principle and A2 thermodynamic grounding. Search passed.

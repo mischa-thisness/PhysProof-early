@@ -89,3 +89,12 @@ Analogy confidence: 97/100
 The next design decision should follow actual reading and navigation friction.
 The current automated evidence covers the shared layout contract; observations
 from real devices and assistive technologies can expose what that contract misses.
+
+## Followup — 2026-10-08 UTC, normal browser Atlas verification
+
+After the restricted test above, the normal in-app browser successfully followed
+the Stone declaration from Progress into Atlas. The named declaration was selected,
+its source/evidence inspector populated, and Back returned to Progress. The receipt
+is `META/design-overhaul-2026-10-07/interactive-atlas.txt`. The earlier restricted
+test failure remains preserved; this later check resolves its uncertainty for
+that particular navigation path.
