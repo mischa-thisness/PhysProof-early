@@ -1030,8 +1030,8 @@ var LENS_NARRATIVES = {
     },
     riemann: {
       title: "Riemann Spectral Bridge",
-      subtitle: "Hilbert-Polya operator, Berry-Keating",
-      body: "The Riemann Hypothesis approached via spectral theory. The Hilbert-Polya conjecture: there exists a self-adjoint operator whose eigenvalues are the imaginary parts of the non-trivial zeta zeros. The Berry-Keating xp model. PhysProof commits to building the operator-existence half in-house (charter Layer 1 + 15) — the eigenvalue-identification half remains research-frontier.",
+      subtitle: "Analytic tools and spectral conjectures",
+      body: "The current formal operator structure records zero ordinates in a spectrum. A diagonal witness already exists and does not imply the Riemann Hypothesis: an ordinate is real regardless of a zero's real part. The checked complex-analysis tools now include Hadamard factorization and rectangle residues for finitely many simple poles. Zeta-specific growth, critical-line locations and a stronger spectral correspondence remain separate research questions.",
       massGap: "Riemann is the mass-gap pillar's distant cousin: another spectral statement that asks whether a particular self-adjoint operator's spectrum has a specific structure. The infrastructure (Track A unbounded operators) is shared with Yang-Mills. If the YM mass-gap proof techniques mature, they may transfer to Hilbert-Polya as a side effect.",
       itFromBit: "The Riemann zeros are the prime numbers' fingerprints; the primes are the integers' multiplicative atoms. The Riemann pillar IS information-theoretic: it asks whether the bit-pattern of the integers' factorisation is governed by a spectrum.",
       digitalPhysics: "Berry-Keating's xp model proposes a quantum system whose energy levels would BE the Riemann zeros \\u2014 a physical realisation of a number-theoretic spectrum. If digital physics ever simulates this system, the simulation's output sequence is computable; the Riemann Hypothesis becomes a question about a computable comparison.",
@@ -1312,6 +1312,7 @@ var SEMANTIC_PATH_RULES = [
   { match: new RegExp("^(PhysProof/)?Analysis/SpectralGap/"), sub_phase: "1B", track: "A", layer: 3, pillar: "yang_mills", cluster: "spectral-gap" },
   { match: new RegExp("^(PhysProof/)?Analysis/Distribution/"), sub_phase: null, track: "C", layer: 3, pillar: "yang_mills", cluster: "distributions" },
   { match: new RegExp("^(PhysProof/)?Analysis/FunctionalIntegral/"), sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "functional-integral" },
+  { match: new RegExp("^(PhysProof/)?Analysis/ComplexAnalysis/"), sub_phase: null, track: "A", layer: 3, pillar: "riemann", cluster: "complex-analysis" },
   { match: new RegExp("^(PhysProof/)?Analysis/"), sub_phase: "1A", track: "A", layer: 3, pillar: "yang_mills", cluster: "analysis" },
   // Track B — Geometry
   { match: new RegExp("^(PhysProof/)?Topology/"), sub_phase: "2A", track: "B", layer: 3, pillar: "yang_mills", cluster: "geometry" },

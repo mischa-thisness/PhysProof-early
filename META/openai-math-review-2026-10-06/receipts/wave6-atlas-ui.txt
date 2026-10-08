@@ -1,0 +1,38 @@
+Wave 6 Atlas classification and caption checks. Codex, session 920.
+Added complex-analysis to both semantic rules and the Atlas region registry.
+
+/tmp/openai-math-wave6-atlas.log SHA256 36c61d7af0f55cd7118699f4c5cc19c9a5caf1ed6135b3c6ed1db92df411ffa1
+      emp: role=measurement q=0 x=64 pos=255 klass=None margin=None
+    PhysProof.hensen_consistent_with_qm: status=KERNEL_PURE trust=KERNEL_PURE kind=theorem depth=6 height=4 region=validation cluster=validation-particle deps=3 fanIn=3 closure=0 sorry=- birth=87 prov=0 doc=yes sig=yes r=700 θ=105° PhysProof/Validation/ParticlePhysics/BellTest.lean:291
+      emp: role=prediction q=17 x=68 pos=217 klass=DISCRIMINATING margin=-0.2831
+    PhysProof.chsh_tsirelson_matches_derived: status=KERNEL_PURE trust=KERNEL_PURE kind=theorem depth=8 height=0 region=validation cluster=validation-particle deps=5 fanIn=0 closure=0 sorry=- birth=87 prov=0 doc=yes sig=yes r=725 θ=105° PhysProof/Validation/ParticlePhysics/BellTest.lean:613
+      emp: role=derived q=17 x=4 pos=217 klass=DISCRIMINATING margin=-0.2831
+    PhysProof.gr_prediction_not_mem_hulse_taylor_1sigma: status=KERNEL_PURE trust=KERNEL_PURE kind=theorem depth=3 height=0 region=validation cluster=validation-cosmo deps=2 fanIn=0 closure=0 sorry=- birth=266 prov=0 doc=yes sig=yes r=593 θ=120° PhysProof/Validation/CosmologyGravity/PrecisionGRTest.lean:420
+      emp: role=negation q=32 x=0 pos=254 klass=None margin=None
+    PhysProof.bbn_lithium7_not_consistent_with_sbbn_band: status=KERNEL_PURE trust=KERNEL_PURE kind=theorem depth=5 height=2 region=validation cluster=validation-cosmo deps=3 fanIn=1 closure=0 sorry=- birth=658 prov=0 doc=yes sig=yes r=682 θ=116° PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean:433
+      emp: role=falsifier q=103 x=0 pos=0 klass=NEGATED_CLAIM margin=None
+    PhysProof.hensenBellTest_consistent: status=KERNEL_PURE trust=KERNEL_PURE kind=theorem depth=7 height=3 region=validation cluster=validation-particle deps=3 fanIn=2 closure=0 sorry=- birth=87 prov=0 doc=yes sig=yes r=719 θ=104° PhysProof/Validation/ParticlePhysics/BellTest.lean:373
+      emp: role=prediction q=17 x=84 pos=217 klass=DISCRIMINATING margin=-0.2831
+wrote /home/mischa/projects/PhysProof/.proof-atlas (hash 9968c2998974, 14022 nodes, bin.gz 428535 B, 1 warning(s))
+
+/tmp/openai-math-wave6-js-final.log SHA256 ffd8b153809616279fa70f87e4c2e9c8eedc743c4266ef9745704053e399256e
+  Source checks (shell.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  Source checks (client-app.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  esbuild config: minify is true
+  Build output: V8 syntax OK (1,941,284 chars of client JS)
+  Build output: no known bad patterns
+  ✅ All pre-deploy validation checks passed
+
+/tmp/openai-math-wave6-smoke-final.log SHA256 5b69d9077da66f7d751714942635d30af76d17b529cb19f20e4e38d282b3a99c
+  ✓ PASS: PAGE-ERR: No uncaught page errors since load (soft) (no uncaught page errors)
+  ✓ PASS: CTR-02: Overlay created with graph + slider (soft -- D3 blocked) (overlay: true, graph: true, slider: true)
+  ✓ PASS: CTR-03: Close button removes overlay (soft -- depends on CTR-02) (overlay removed: true)
+  ✓ PASS: ATLAS-01: /atlas renders its root element (atlas-app present=true visible=true)
+  ✓ PASS: ATLAS-02: /atlas has explanatory text (> 100 chars) (944 chars)
+  ✓ PASS: ATLAS-03: no uncaught page errors on /atlas (clean)
+  ✓ PASS: ATLAS-04: unpublished-data state shown, or points lit (soft) (status="" fallback=true lit=0)
+  ✓ PASS: ATLAS-05: same-origin atlas script tag present (soft) (script=true)
+  ✓ PASS: ATLAS-06: WebGL tier under headless Chrome (report only) (gl=none)
+
+All hard assertions passed (1 soft warning).
+Stopping wrangler dev ...
