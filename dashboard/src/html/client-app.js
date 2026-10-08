@@ -30,12 +30,16 @@ import { ICON_MASS_GAP, ICON_NONLOCALITY, ICON_BEKENSTEIN, ICON_SPECTRAL, ICON_G
 import { PROGRESS_JS } from './progress.js';
 import { ROADMAP_JS } from './roadmap.js';
 import { SESSION_CONTINUITY_JS } from './session-continuity.js';
+import { PAPERS_JS } from './papers.js';
+import { GRAPH_RUNTIME_JS } from './graph-runtime.js';
 
 export const CLIENT_APP_JS = `// =====================================================// Focus trap and modal management (accessibility)
 
 ${PROGRESS_JS}
 ${ROADMAP_JS}
 ${SESSION_CONTINUITY_JS}
+${PAPERS_JS}
+${GRAPH_RUNTIME_JS}
 
 function trapFocus(modalEl, triggerEl) {
   var FOCUSABLE = 'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])';
@@ -6238,6 +6242,7 @@ function setGraphMode(mode) {
     // Release the SVG so a phone that peeked at the graph does not keep
     // ~283 nodes of DOM alive for the rest of the session.
     var host = document.getElementById('graph-svg');
+    disposeGraphRuntime();
     if (host) host.innerHTML = '';
     window._lastGraphSig = '';
   }
@@ -8355,8 +8360,7 @@ function renderStats() {
   // surfacing as its own pill. Hoisted here because the merged pill lives in extraHtml.
   var emAnalytics = (intelData && intelData.emission_analytics) || null;
   var _emSess = (emAnalytics && emAnalytics.trends) ? (emAnalytics.trends.sessions_analyzed || 0) : 0;
-  var _emTrend = (emAnalytics && emAnalytics.compliance) ? (emAnalytics.compliance.trend || 'stable') : 'stable';
-  var _emColor = _emTrend === 'declining' ? 'var(--red)' : (_emTrend === 'improving' ? 'var(--green)' : 'var(--cyan)');
+  var _emThrough = emAnalytics && emAnalytics.trends && emAnalytics.trends.max_session;
 
   html += '</div>';
   // Stats toggle button (visible on phone only via CSS)
@@ -8486,7 +8490,7 @@ function renderStats() {
   // Session identifier + recent direction from the tracked-closure history.
   // Gaps and variant journal IDs make the identifier unsuitable as a journal count.
   var _ptr = recentProofTrend();
-  extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;sessions-total&apos;)" title="latest session #' + sessionCount + ' (session identifier, not journal count; identifiers may have gaps)' + (_ptr.arrow ? '; recent tracked-closure trend ' + _ptr.arrow + (_ptr.delta ? ' ' + (_ptr.delta > 0 ? '+' : '') + _ptr.delta : ' flat') : '') + (_emSess ? '; ' + _emSess + ' analyzed (' + _emTrend + ')' : '') + ' — click for the journal index" style="cursor:pointer">'
+  extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;sessions-total&apos;)" title="latest session #' + sessionCount + ' (session identifier, not journal count; identifiers may have gaps)' + (_ptr.arrow ? '; recent tracked-closure trend ' + _ptr.arrow + (_ptr.delta ? ' ' + (_ptr.delta > 0 ? '+' : '') + _ptr.delta : ' flat') : '') + (_emSess ? '; activity from ' + _emSess + ' sessions' + (_emThrough != null ? ', through s' + _emThrough : ', coverage unknown') : '') + ' — click for the journal index" style="cursor:pointer">'
     + '<div class="pp-stat-value" style="color:var(--text2)">' + sessionCount
     + (_ptr.arrow ? '<span style="color:' + _ptr.color + ';font-size:12px;margin-left:1px">' + _ptr.arrow + '</span>' : '')
     + '</div>'
@@ -8827,7 +8831,7 @@ function bindListViewHandlers() {
   }
 }
 
-function renderDetailInDrawer() {
+function renderDetailInDrawer(panelIsCurrent) {
   var drawerContent = document.getElementById('detail-drawer-content');
   if (!drawerContent || !selectedNode) return;
   var node = NODE_MAP[selectedNode.id || selectedNode];
@@ -8836,7 +8840,7 @@ function renderDetailInDrawer() {
   // Trigger normal renderDetail which populates #detail-panel
   var tempPanel = document.getElementById('detail-panel');
   if (tempPanel) {
-    renderDetail();
+    if (!panelIsCurrent) renderDetail();
     // Copy the rendered HTML to the drawer
     drawerContent.innerHTML = tempPanel.innerHTML;
   }
@@ -9150,10 +9154,7 @@ function renderGraph() {
     // Honour reduced-motion for SMIL: animation-play-state and the CSS dur hack
     // do not actually stop animate/animateMotion, so freeze the timeline in JS.
     try {
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        var _rmSvg = graphEl.querySelector('svg');
-        if (_rmSvg && _rmSvg.pauseAnimations) _rmSvg.pauseAnimations();
-      }
+      syncGraphMotion();
     } catch (_) {}
   } catch(err) {
     console.error('renderGraph crashed:', err);
@@ -10172,6 +10173,7 @@ function _renderGraphInner(graphEl) {
   });
 
   var nodeBreathIdx = 0; // Counter for staggering proven node heartbeat animation
+  var nodePositionIdx = 0;
   var renderAdj = selectedNode ? (ADJ[selectedNode.id] || {}) : {};
   NODES.forEach(function(n) {
     // Session 253: skip nodes filtered out by current lens (no layout entry).
@@ -10207,11 +10209,11 @@ function _renderGraphInner(graphEl) {
     // COLOR-mode drop-shadow glow: entire node group gets a halo in the
     // mode color (e.g. cyan for kind, red for heat). Composes with any
     // existing styles on children.
-    var groupStyleAttr = 'cursor:pointer';
+    var groupStyleAttr = 'cursor:pointer;display:none';
     if (ns.modeColor) {
       groupStyleAttr += ';filter:drop-shadow(0 0 3px ' + ns.modeColor + ')';
     }
-    svg += '<g data-id="'+n.id+'" style="'+groupStyleAttr+'" opacity="'+opacity+'" role="option" tabindex="-1" aria-selected="false" aria-label="'+esc(n.label)+'">';
+    svg += '<g data-id="'+n.id+'" style="'+groupStyleAttr+'" opacity="'+opacity+'" role="option" tabindex="-1" aria-setsize="'+layoutNodes.length+'" aria-posinset="'+(++nodePositionIdx)+'" aria-selected="'+!!isSelected+'" aria-label="'+esc(n.label)+'">';
     // Full-name hover tooltip (desktop UI/UX audit P2): card titles wrap+truncate,
     // and same-prefix siblings (e.g. several "BF Gap Correctne…") can't be told
     // apart without clicking — a native <title> surfaces the full name on hover.
@@ -10248,7 +10250,7 @@ function _renderGraphInner(graphEl) {
         + ' fill="none" stroke="var(--heat-glow)" stroke-width="2" filter="url(#proven-glow-filter)"'
         + ' style="opacity:0.6;animation:heatPulse 3s ease-in-out infinite"/>';
     }
-    svg += '<rect x="'+(px-nw/2)+'" y="'+(py-nh/2)+'" width="'+nw+'" height="'+nh+'" rx="'+nrx+'"'
+    svg += '<rect class="graph-node-body" x="'+(px-nw/2)+'" y="'+(py-nh/2)+'" width="'+nw+'" height="'+nh+'" rx="'+nrx+'"'
       + ' style="fill:'+ns.fill+';stroke:'+ns.stroke+';stroke-width:'+ns.strokeW+'"'
       + ns.dash +'/>';
     // Validation inner glow overlay
@@ -10865,7 +10867,10 @@ function _renderGraphInner(graphEl) {
     }
   }
 
+  var initialViewport = captureGraphViewport(graphEl, W);
+  disposeGraphRuntime();
   graphEl.innerHTML = svg;
+  installGraphRuntime(graphEl, initialViewport);
 
   // Set up SVG as listbox container with roving tabindex
   var svgEl = graphEl.querySelector('svg');
@@ -10904,7 +10909,7 @@ function _renderGraphInner(graphEl) {
           syncAPP();
           updateSelection();
           renderDetail();
-          if (_isCompact()) { renderDetailInDrawer(); openDrawer(); }
+          if (_isCompact()) { renderDetailInDrawer(true); openDrawer(); }
         }
         return;
       } else if (e.key === 'Escape') {
@@ -10924,6 +10929,7 @@ function _renderGraphInner(graphEl) {
         items[current].setAttribute('aria-selected', 'false');
         items[next].setAttribute('tabindex', '0');
         items[next].setAttribute('aria-selected', 'true');
+        revealGraphOption(items[next]);
         items[next].focus();
         // Update selected node for detail panel
         var nodeId = items[next].getAttribute('data-id');
@@ -10936,7 +10942,7 @@ function _renderGraphInner(graphEl) {
   }
 
   // Click handler for individual graph nodes (keyboard handled by SVG container above)
-  document.querySelectorAll("[data-id]").forEach(function(el) {
+  graphEl.querySelectorAll("g[data-id]").forEach(function(el) {
     el.addEventListener("click", function() {
       var id = el.getAttribute("data-id");
       if (selectedNode && selectedNode.id === id) {
@@ -10948,8 +10954,8 @@ function _renderGraphInner(graphEl) {
       updateSelection();
       renderDetail();
       // Open drawer on phone/tablet for node details
-      if (selectedNode) {
-        renderDetailInDrawer();
+      if (selectedNode && _isCompact()) {
+        renderDetailInDrawer(true);
         openDrawer();
       } else {
         closeDrawer();
@@ -10975,15 +10981,16 @@ function _renderGraphInner(graphEl) {
 
 function initNodeSpinners() {
   if (window._nodeSpinnerTimer) clearInterval(window._nodeSpinnerTimer);
+  window._nodeSpinnerTimer = null;
   var graphEl = document.getElementById('graph-svg');
-  if (!graphEl) return;
+  if (!graphEl || !graphMotionAllowed()) return;
   var nodeSpinners = graphEl.querySelectorAll('.node-spinner');
   if (nodeSpinners.length > 0) {
     var nsFrames = ['\\u00b7', '\\u2722', '\\u2733', '\\u2217', '\\u273b', '\\u273d'];
     var nsIdx = 0;
     window._nodeSpinnerTimer = setInterval(function() {
       nsIdx = (nsIdx + 1) % nsFrames.length;
-      nodeSpinners.forEach(function(s) { s.textContent = nsFrames[nsIdx]; });
+      nodeSpinners.forEach(function(s) { if (!s.closest('.graph-offscreen')) s.textContent = nsFrames[nsIdx]; });
     }, 140);
   }
 }
@@ -11073,45 +11080,39 @@ function setupHoverMinicard(graphEl) {
 }
 
 function updateSelection() {
-  var graphEl = document.getElementById("graph-svg");
-  if (!graphEl) return;
+  var runtime = currentGraphRuntime();
+  if (!runtime) return;
   // Pre-compute neighbor set for selected node (O(1) lookups via ADJ map)
   var selAdj = selectedNode && ADJ[selectedNode.id] || {};
   // Update node opacity and highlight
-  graphEl.querySelectorAll("[data-id]").forEach(function(el) {
-    var id = el.getAttribute("data-id");
-    var isSelected = selectedNode && selectedNode.id === id;
+  runtime.nodes.forEach(function(entry) {
+    var el = entry.el, id = entry.id;
+    var isSelected = !!(selectedNode && selectedNode.id === id);
     var isConnected = selectedNode && !!selAdj[id];
     var opacity = !selectedNode ? 1
       : (isSelected || isConnected) ? 1
       : 0.55;
-    el.setAttribute("opacity", opacity);
-    // Update stroke on the main rect (first rect child without filter)
-    var rects = el.querySelectorAll("rect");
-    for (var ri = 0; ri < rects.length; ri++) {
-      var r = rects[ri];
-      var rFill = r.style.fill || r.getAttribute("fill");
-      if (rFill && rFill.indexOf("url(") === -1 && rFill !== "none" && !r.getAttribute("filter")) {
-        var node = NODE_MAP[id];
-        if (node) {
-          var ns = getNodeStyle(node, isSelected);
-          r.style.stroke = ns.stroke;
-          r.style.fill = ns.fill;
-        }
-        break;
-      }
+    graphAttr(el, 'opacity', opacity);
+    graphAttr(el, 'aria-selected', isSelected);
+    // Only the old and new selection change card style. An explicit body
+    // reference also keeps the colour-mode corner chip out of this update.
+    if (entry.selected !== isSelected && entry.body && NODE_MAP[id]) {
+      var ns = getNodeStyle(NODE_MAP[id], isSelected);
+      graphStyle(entry.body, 'stroke', ns.stroke);
+      graphStyle(entry.body, 'fill', ns.fill);
+      graphStyle(entry.body, 'strokeWidth', String(ns.strokeW));
     }
+    entry.selected = isSelected;
   });
   // Toggle Digital Physics rainbow border
   var isDigitalSelected = selectedNode && selectedNode.id === 'digital_physics';
-  graphEl.querySelectorAll(".dp-rainbow-border").forEach(function(el) {
-    el.style.display = isDigitalSelected ? "inline" : "none";
+  runtime.rainbow.forEach(function(el) {
+    graphStyle(el, 'display', isDigitalSelected ? "inline" : "none");
   });
   // Show/hide edges and proof particles based on connection to selected node
   // Simulation edges (to digital_physics) only show when digital_physics is selected
-  graphEl.querySelectorAll("path[data-from], circle[data-from]").forEach(function(el) {
-    var from = el.getAttribute("data-from");
-    var to = el.getAttribute("data-to");
+  runtime.edges.forEach(function(edge) {
+    var el = edge.el, from = edge.from, to = edge.to;
     var isSimEdge = to === 'digital_physics' && from !== 'neural_verification';
     var show;
     if (isSimEdge) {
@@ -11119,25 +11120,23 @@ function updateSelection() {
     } else {
       show = selectedNode && (selectedNode.id === from || selectedNode.id === to);
     }
-    el.style.display = show ? "inline" : "none";
+    graphStyle(el, 'display', show ? "inline" : "none");
   });
   // Sorry-level dependency edges: highlight connected ones when node is selected
   if (GRAPH_OVERLAYS.sorryDeps) {
-    graphEl.querySelectorAll(".sorry-dep-edge").forEach(function(el) {
-      var from = el.getAttribute("data-dep-from");
-      var to = el.getAttribute("data-dep-to");
+    runtime.deps.forEach(function(edge) {
+      var el = edge.el, from = edge.from, to = edge.to;
       if (selectedNode) {
         var isUpstream = selectedNode.id === to;   // blocker of selected
         var isDownstream = selectedNode.id === from; // blocked by selected
         var isConnected = isUpstream || isDownstream;
-        el.style.strokeWidth = isConnected ? '1.8' : '0.8';
-        el.style.opacity = isConnected ? '0.85' : '0.2';
-        if (isUpstream) el.style.stroke = 'var(--red)';
-        else if (isDownstream) el.style.stroke = 'var(--amber)';
+        graphStyle(el, 'strokeWidth', isConnected ? '1.8' : '0.8');
+        graphStyle(el, 'opacity', isConnected ? '0.85' : '0.2');
+        graphStyle(el, 'stroke', isUpstream ? 'var(--red)' : isDownstream ? 'var(--amber)' : '');
       } else {
-        el.style.strokeWidth = '0.8';
-        el.style.opacity = '';
-        el.style.stroke = '';
+        graphStyle(el, 'strokeWidth', '0.8');
+        graphStyle(el, 'opacity', '');
+        graphStyle(el, 'stroke', '');
       }
     });
   }
@@ -13111,7 +13110,7 @@ function navigateToSearchFile(filePath) {
     selectedNode = target;
     _searchMode = false;
     renderDetail();
-    renderGraph();
+    if (currentGraphRuntime()) updateSelection(); else renderGraph();
   }
 }
 
@@ -13690,9 +13689,8 @@ function focusNode(nodeId) {
   if (target) {
     selectedNode = target;
     renderDetail();
-    renderDetailInDrawer();
-    openDrawer();
-    renderGraph();
+    if (_isCompact()) { renderDetailInDrawer(true); openDrawer(); }
+    if (currentGraphRuntime()) updateSelection(); else renderGraph();
   }
 }
 
@@ -14838,7 +14836,7 @@ function renderGraphControls() {
   html += '<div style="' + groupStyle + '"><span style="' + labelStyle + '">Filter</span>';
   filterChoices.forEach(function(c) {
     var act = !!GRAPH_FILTERS[c.k];
-    html += '<button aria-pressed="' + act + '" title="'+c.title+'" onclick="toggleGraphFilter(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--green)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--green) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--green)' : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + (act ? ' ✓' : '') + '</button>';
+    html += '<button data-graph-filter="'+c.k+'" data-label="'+c.label+'" aria-pressed="' + act + '" title="'+c.title+'" onclick="toggleGraphFilter(&#39;'+c.k+'&#39;)" style="' + btnStyle + 'border:1px solid ' + (act ? 'var(--green)' : 'var(--border)') + ';background:' + (act ? 'color-mix(in srgb, var(--green) 22%, var(--bg2))' : 'var(--bg2)') + ';color:' + (act ? 'var(--green)' : 'var(--text2)') + ';font-weight:' + (act ? '700' : '500') + '">' + c.label + (act ? ' ✓' : '') + '</button>';
   });
   html += '</div>';
   // --- Overlay toggles ---
@@ -14991,6 +14989,7 @@ function setupLensMouseTracking() {
 
 function setGraphLens(lens) {
   if (['phase','track','layer','pillar','cluster','frontier'].indexOf(lens) < 0) return;
+  if (GRAPH_LENS === lens) return;
   GRAPH_LENS = lens;
   _writeGraphStateToURL();
   renderGraph();
@@ -14998,6 +14997,7 @@ function setGraphLens(lens) {
 }
 function setGraphColorMode(mode) {
   if (['status','kind','trust','heat','recency'].indexOf(mode) < 0) return;
+  if (GRAPH_COLOR_MODE === mode) return;
   GRAPH_COLOR_MODE = mode;
   _groundingCache = null;
   _writeGraphStateToURL();
@@ -15012,8 +15012,18 @@ function setGraphPathway(pid) {
 function toggleGraphFilter(key) {
   GRAPH_FILTERS[key] = !GRAPH_FILTERS[key];
   _writeGraphStateToURL();
-  renderGraph();
-  renderLegend();
+  document.querySelectorAll('[data-graph-filter]').forEach(function(b) {
+    var on = !!GRAPH_FILTERS[b.getAttribute('data-graph-filter')];
+    graphAttr(b, 'aria-pressed', on);
+    graphStyle(b, 'borderColor', on ? 'var(--green)' : 'var(--border)');
+    graphStyle(b, 'background', on ? 'color-mix(in srgb, var(--green) 22%, var(--bg2))' : 'var(--bg2)');
+    graphStyle(b, 'color', on ? 'var(--green)' : 'var(--text2)');
+    graphStyle(b, 'fontWeight', on ? '700' : '500');
+    var label = b.getAttribute('data-label') + (on ? ' ✓' : '');
+    if (b.textContent !== label) b.textContent = label;
+  });
+  var icon = document.querySelector('#graph-controls .lens-icon');
+  if (icon) icon.classList.toggle('has-filter', !!(GRAPH_FILTERS.hideProved || GRAPH_FILTERS.onlyFrontier || GRAPH_FILTERS.axiomOnly));
   _applyGraphFilterOpacity();
 }
 // Session 308: per-node dimming via <g data-id="..."> wrappers at shell.js:5996.
@@ -15065,9 +15075,10 @@ function _applyGraphFilterOpacity() {
       frontier = next;
     }
   }
-  var groups = root.querySelectorAll('g[data-id]');
-  groups.forEach(function(g) {
-    var id = g.getAttribute('data-id');
+  var runtime = currentGraphRuntime();
+  if (!runtime) return;
+  runtime.nodes.forEach(function(entry) {
+    var g = entry.el, id = entry.id;
     // Resolve visibility: filter+search first, then hover-fisheye within that.
     var allowed = !anyFilter && !anySearch ? true : !!matches[id];
     var op, pe;
@@ -15083,17 +15094,18 @@ function _applyGraphFilterOpacity() {
     } else {
       op = '1'; pe = '';
     }
-    g.style.opacity = op;
-    g.style.pointerEvents = pe;
+    graphStyle(g, 'opacity', op);
+    graphStyle(g, 'pointerEvents', pe);
   });
   // Update the search count pill.
   var countEl = document.getElementById('graph-search-count');
   if (countEl) {
     if (anySearch) {
       var matchCount = Object.keys(matches).length;
-      countEl.textContent = matchCount + ' of ' + NODES.length;
+      var countText = matchCount + ' of ' + NODES.length;
+      if (countEl.textContent !== countText) countEl.textContent = countText;
     } else {
-      countEl.textContent = '';
+      if (countEl.textContent) countEl.textContent = '';
     }
   }
 }
@@ -15156,14 +15168,12 @@ function toggleTimeline() {
   renderLegend();
 }
 
-// Motion toggle (s672). Default OFF: edges/nodes are static so the SVG stops
-// repainting (the lag/blink/CPU fix). Toggling flips the graph-static class via a
-// full graph rebuild (cheap — only #graph-svg) and persists the choice. We rebuild
-// rather than hot-swap the class so SMIL <animateMotion> particles re-evaluate too.
+// Motion changes the animation lifecycle without rebuilding cards or resetting
+// the reader's touch viewport. SMIL is paused explicitly by syncGraphMotion.
 function toggleGraphMotion() {
   GRAPH_MOTION = !GRAPH_MOTION;
   try { localStorage.setItem('graphMotion', GRAPH_MOTION ? 'on' : 'off'); } catch (_) {}
-  renderGraph();
+  syncGraphMotion();
   renderGraphControls();
 }
 
@@ -18668,64 +18678,6 @@ function renderAxiomSimulatorView() {
   });
 }
 
-// ---- Papers gallery (s873, MORE-audit P3) ---------------------------------
-// The papers' front door. Every PP_PAPERS companion paper as a card (newest first),
-// the five pillar papers, and the four first-person essays — the last two
-// groups had been near-orphans reachable only from deep inside the
-// node-inspect panel or the Claude.Nature modal. Static content, no data
-// dependencies: this page can never ghost.
-function renderPapersView() {
-  function card(p, kind) {
-    return '<a href="' + p.href + '" class="pp-paper-card">'
-      + (p.date ? '<div class="pp-paper-date">' + p.date + '</div>' : '')
-      + '<div class="pp-paper-name">' + esc(p.label) + '</div>'
-      + (p.tip ? '<div class="pp-paper-thesis">' + esc(p.tip) + '</div>' : '')
-      + '<div class="pp-paper-kind">' + kind + '</div>'
-      + '</a>';
-  }
-  function collection(id, title, items, kind) {
-    return '<section class="pp-paper-collection" aria-labelledby="' + id + '"><h2 id="' + id + '" tabindex="-1" class="pp-surface-section">' + title + '</h2>'
-      + '<div class="pp-paper-grid">' + items.map(function(p) { return card(p, kind); }).join('') + '</div></section>';
-  }
-  // Reuse the navigation catalogs so new stories and corrected descriptions
-  // appear here too. These are reading aids, not additional companion papers.
-  var readingHrefs = ['/paper-manifests', '/glossary', '/atlas', '/chsh', '/darwinism', '/explain/spectral-gap'];
-  var readingTools = readingHrefs.map(function(href) { return PP_MORE_ROUTES.find(function(p) { return p.href === href; }); }).filter(Boolean);
-  var proofStories = PP_ESSAYS.filter(function(p) { return !PP_FIRST_PERSON.some(function(essay) { return essay.href === p.href; }); });
-  var companions = PP_PAPERS.slice().reverse();
-  var body =
-    '<nav class="pp-collection-nav" aria-label="Paper collections">'
-    + [['companion-papers', 'Companion papers', PP_PAPERS.length], ['pillar-papers', 'Pillar papers', PP_PILLARS.length], ['first-person-essays', 'First-person essays', PP_FIRST_PERSON.length], ['proof-stories', 'Proof stories', proofStories.length], ['reading-tools', 'Reading tools', readingTools.length]].map(function(c) {
-      return '<a href="#' + c[0] + '">' + c[1] + '<span>' + c[2] + '</span></a>';
-    }).join('') + '</nav>'
-    + collection('companion-papers', 'Companion papers <span>Newest first</span>', companions, 'companion paper')
-    + collection('pillar-papers', 'Pillar papers', PP_PILLARS, 'pillar paper')
-    + collection('first-person-essays', 'First-person essays', PP_FIRST_PERSON, 'essay')
-    + collection('proof-stories', 'Proof stories', proofStories.map(function(p) { return { href:p.href, label:p.label, tip:p.desc }; }), 'research narrative')
-    + '<section class="pp-paper-collection" aria-labelledby="reading-tools"><h2 id="reading-tools" tabindex="-1" class="pp-surface-section">Reading tools</h2>'
-    + '<p class="pp-reading-note">Paper manifests collect the declared proof debt. Trace a declaration, check a term, or explore a model alongside the papers; each explorer describes what its calculations establish.</p>'
-    + '<div class="pp-reading-tools">' + readingTools.map(function(p) {
-      return '<a href="' + p.href + '" class="pp-reading-tool"><strong>' + esc(p.label) + '<span aria-hidden="true">↗</span></strong><span>' + esc(p.desc) + '</span></a>';
-    }).join('') + '</div></section>'
-    + '<div class="pp-paper-subscribe">Follow the research: <a href="/feed.xml">Session journals RSS</a><a href="/atom.xml">Proved theorems Atom</a><a href="/heartbeats.xml">Heartbeats RSS</a></div>';
-  _surfaceShell('Papers', 'Read the arguments, follow their Lean anchors, and inspect what remains open.', body, 'min(96vw,1400px)');
-  var collectionNav = document.querySelector('.pp-collection-nav');
-  if (collectionNav) collectionNav.addEventListener('click', function(e) {
-    var link = e.target.closest('a[href^="#"]');
-    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var heading = document.getElementById(link.hash.slice(1));
-    if (!heading) return;
-    e.preventDefault();
-    history.pushState(history.state, '', link.hash);
-    heading.scrollIntoView({ block:'start' });
-    heading.focus({ preventScroll:true });
-  });
-  if (location.hash) {
-    var heading = document.getElementById(location.hash.slice(1));
-    if (heading && heading.closest('.pp-paper-collection')) requestAnimationFrame(function() { heading.scrollIntoView({ block:'start' }); });
-  }
-}
-
 // ---- F3: Living Lighthouse rotating hero (graph view top) ----------------
 var _lighthouseIdx = 0;
 function renderLighthouse() {
@@ -21667,6 +21619,7 @@ function renderCurrentView() {
   // navigation — their render paths early-return on non-graph views, so they
   // would otherwise persist as floating UI on /sorrys, /lessons, etc.
   if (currentView !== 'graph') {
+    disposeGraphRuntime();
     var stale = document.getElementById('welcome-card');
     if (stale) stale.remove();
     // Stop the mascot animation loops when navigating away — the sidebar mascot
@@ -22988,7 +22941,7 @@ if (currentView === 'live' && _isCompact()) {
 }
 
 // Replace initial history state so popstate works correctly
-history.replaceState({ view: currentView }, '', window.location.pathname + (currentView === 'live' ? window.location.search + window.location.hash : currentView === 'papers' ? window.location.hash : ''));
+history.replaceState({ view: currentView }, '', window.location.pathname + (currentView === 'live' || currentView === 'papers' ? window.location.search + window.location.hash : ''));
 
 // Initial render with loading state
 renderHeader();
@@ -23057,12 +23010,12 @@ document.addEventListener('visibilitychange', function() {
     // Freeze SMIL animations in the graph SVG (turbulence seed, particle motion).
     // Unlike rAF/CSS animations, SMIL is not throttled by the browser on a hidden
     // tab, so it keeps burning GPU. pauseAnimations() holds the timeline.
-    try { var _gsvgH = document.querySelector('#graph-svg svg'); if (_gsvgH && _gsvgH.pauseAnimations) _gsvgH.pauseAnimations(); } catch (_) {}
+    syncGraphMotion();
     // Stop polling while tab is hidden — saves network + CPU
     clearInterval(_pollTimer);
     window._pollPaused = true;
   } else {
-    try { var _gsvgV = document.querySelector('#graph-svg svg'); if (_gsvgV && _gsvgV.unpauseAnimations) _gsvgV.unpauseAnimations(); } catch (_) {}
+    syncGraphMotion();
     if (window._claudeSpinnerPaused) { window._claudeSpinnerPaused = false; initSpinner(); }
     if (window._nodeSpinnerPaused) {
       window._nodeSpinnerPaused = false;
@@ -23093,9 +23046,23 @@ function initTouchPanZoom() {
   //     in the source but could not be reached on any touch device.
   if (wrap._ppTouchBound) return;
   wrap._ppTouchBound = true;
-  function currentSvg() { return wrap.querySelector('svg'); }
+  function currentSvg() { return wrap.querySelector('#graph-svg > svg'); }
 
-  var state = { dist: 0, vb: null, mid: null, panning: false, startX: 0, startY: 0, startVB: null, natW: 0 };
+  var state = { dist: 0, vb: null, mid: null, panning: false, startX: 0, startY: 0, startVB: null, natW: 0, svg: null, width: 1, frame: 0, pending: null };
+  function flushViewBox() {
+    if (state.frame) cancelAnimationFrame(state.frame);
+    state.frame = 0;
+    var next = state.pending;
+    state.pending = null;
+    if (next && next.svg.isConnected && next.svg === currentSvg()) {
+      graphAttr(next.svg, 'viewBox', next.value);
+      if (currentGraphRuntime()) currentGraphRuntime().scheduleViewport();
+    }
+  }
+  function queueViewBox(svg, value) {
+    state.pending = { svg: svg, value: value };
+    if (!state.frame) state.frame = requestAnimationFrame(flushViewBox);
+  }
 
   function getDist(touches) {
     var dx = touches[1].clientX - touches[0].clientX;
@@ -23114,7 +23081,7 @@ function initTouchPanZoom() {
     if (!el) return null;
     var vb = el.getAttribute('viewBox');
     if (!vb) return null;
-    var parts = vb.split(/[\s,]+/).map(Number);
+    var parts = vb.split(/[\\s,]+/).map(Number);
     if (parts.length < 4 || parts.some(isNaN)) return null;
     return { x: parts[0], y: parts[1], w: parts[2], h: parts[3] };
   }
@@ -23123,6 +23090,10 @@ function initTouchPanZoom() {
   // one-finger drag can tell "zoomed in, pan the graph" from "not zoomed,
   // let the page scroll".
   function naturalWidth(el) {
+    if (state.svg !== el) {
+      state.svg = el;
+      state.natW = 0;
+    }
     if (!state.natW) {
       var vb0 = parseVB(el);
       if (vb0) state.natW = vb0.w;
@@ -23131,8 +23102,10 @@ function initTouchPanZoom() {
   }
 
   wrap.addEventListener('touchstart', function(e) {
+    flushViewBox();
     var svg = currentSvg();
-    if (!svg) return;
+    if (!svg || !svg.contains(e.target)) return;
+    state.width = Math.max(1, svg.getBoundingClientRect().width);
     if (e.touches.length === 2) {
       e.preventDefault();
       state.dist = getDist(e.touches);
@@ -23158,27 +23131,34 @@ function initTouchPanZoom() {
       e.preventDefault();
       var scale = state.dist / getDist(e.touches);
       var curMid = getMid(e.touches);
-      var ratio = state.vb.w / wrap.clientWidth;
+      var ratio = state.vb.w / state.width;
       var dx = (state.mid.x - curMid.x) * ratio;
       var dy = (state.mid.y - curMid.y) * ratio;
       var newW = state.vb.w * scale;
       var newH = state.vb.h * scale;
-      svg.setAttribute('viewBox',
+      queueViewBox(svg,
         (state.vb.x + dx) + ' ' + (state.vb.y + dy) + ' ' + newW + ' ' + newH);
     } else if (e.touches.length === 1 && state.panning && state.startVB) {
       // Claim the gesture so the page does not scroll under the pan.
       e.preventDefault();
-      var pratio = state.startVB.w / wrap.clientWidth;
+      var pratio = state.startVB.w / state.width;
       var pdx = (state.startX - e.touches[0].clientX) * pratio;
       var pdy = (state.startY - e.touches[0].clientY) * pratio;
-      svg.setAttribute('viewBox',
+      queueViewBox(svg,
         (state.startVB.x + pdx) + ' ' + (state.startVB.y + pdy) + ' ' + state.startVB.w + ' ' + state.startVB.h);
     }
   }, { passive: false });
 
   wrap.addEventListener('touchend', function(e) {
+    flushViewBox();
     if (e.touches.length < 2) { state.vb = null; }
     if (e.touches.length === 0) { state.panning = false; state.startVB = null; }
+  });
+  wrap.addEventListener('touchcancel', function() {
+    flushViewBox();
+    state.vb = null;
+    state.panning = false;
+    state.startVB = null;
   });
 }
 

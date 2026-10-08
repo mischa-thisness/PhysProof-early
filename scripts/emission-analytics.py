@@ -177,7 +177,7 @@ def compute_trends(session_stats: list[dict]) -> dict:
     # orphan events that don't belong to a specific session.
     named = [s for s in session_stats if s['session_id'] is not None]
     if not named:
-        return {'sessions_analyzed': 0}
+        return {'sessions_analyzed': 0, 'max_session': None}
 
     window = min(10, len(named))
     proved_trend, signal_trend, cognitive_trend = [], [], []
@@ -222,6 +222,10 @@ def compute_trends(session_stats: list[dict]) -> dict:
 
     return {
         'sessions_analyzed': len(named),
+        # Current event coverage is independent of the preserved closeout
+        # score history. Publishing must not backfill that history to make
+        # a live header look current.
+        'max_session': max(s['session_id'] for s in named),
         'total_proved': total_proved,
         'avg_proved_per_session': round(total_proved / len(named), 2),
         'proved_trend': proved_trend[-20:],

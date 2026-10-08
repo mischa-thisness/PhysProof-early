@@ -227,10 +227,34 @@ export const APP_DESIGN_CSS = String.raw`
 .pp-paper-card { display:flex; flex-direction:column; min-height:220px; background:var(--bg1); border:1px solid var(--border); border-radius:var(--radius-md); padding:24px; text-decoration:none; box-shadow:var(--shadow-sm); }
 .pp-paper-card:hover { border-color:var(--accent); background:var(--accent-soft); }
 .pp-paper-date { font:600 11px/1.4 var(--font-ui); color:var(--accent); letter-spacing:.08em; text-transform:uppercase; margin-bottom:16px; }
-.pp-paper-name { font:500 26px/1.15 var(--font-reading); color:var(--heading-color); margin-bottom:12px; }
+.pp-paper-name { font:500 26px/1.15 var(--font-reading); color:var(--heading-color); margin:0 0 12px; }
 .pp-paper-thesis { font:15px/1.6 var(--font-ui); color:var(--text2); }
 .pp-paper-kind { display:flex; align-items:center; justify-content:space-between; font:600 11px/1.4 var(--font-ui); letter-spacing:.08em; text-transform:uppercase; color:var(--text3); margin-top:auto; padding-top:22px; }
-.pp-paper-kind::after { content:'↗'; font-size:18px; color:var(--accent); }
+.pp-paper-kind > span { color:var(--accent); }
+.pp-paper-card[hidden],.pp-paper-collection[hidden],.pp-paper-empty[hidden] { display:none; }
+.pp-paper-scope { font:14px/1.5 var(--font-ui); color:var(--text2); border-left:2px solid var(--amber); padding-left:12px; margin:16px 0; }
+.pp-paper-scope strong { display:block; font-size:11px; letter-spacing:.07em; text-transform:uppercase; color:var(--amber); margin-bottom:3px; }
+.pp-paper-topics { display:flex; flex-wrap:wrap; gap:6px 12px; font:12px/1.4 var(--font-ui); color:var(--text3); }
+.pp-reading-paths { margin:24px 0; border:1px solid var(--border2); border-radius:var(--radius-md); background:var(--bg1); }
+.pp-reading-paths > summary { cursor:pointer; padding:16px 20px; font:600 17px/1.5 var(--font-ui); color:var(--heading-color); }
+.pp-reading-paths > summary span { font-size:13px; font-weight:400; color:var(--text2); margin-left:12px; }
+.pp-path-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:24px; padding:4px 20px 24px; }
+.pp-path-grid section { border-top:2px solid var(--accent); padding-top:16px; }
+.pp-path-grid h3 { font:500 25px/1.2 var(--font-reading); color:var(--heading-color); margin:0 0 12px; }
+.pp-path-grid p,.pp-path-grid li { font:14px/1.55 var(--font-ui); color:var(--text2); }
+.pp-path-grid ol { padding-left:22px; margin-bottom:0; }
+.pp-path-grid li { padding:8px 0 8px 4px; }
+.pp-path-grid a { color:var(--accent); display:inline-block; padding:4px 0; font-weight:600; }
+.pp-path-grid li span { display:block; }
+.pp-paper-filter { display:flex; flex-wrap:wrap; align-items:end; gap:12px; margin-top:28px; }
+.pp-paper-filter > div:first-child { flex:2 1 260px; }
+.pp-paper-filter > div:nth-child(2) { flex:1 1 220px; }
+.pp-paper-filter label { display:block; font:600 13px/1.5 var(--font-ui); margin-bottom:6px; color:var(--text2); }
+.pp-paper-filter :is(input,select) { box-sizing:border-box; width:100%; min-height:44px; padding:10px 12px; font:16px/1.4 var(--font-ui); border:1px solid var(--border2); border-radius:var(--radius-sm); color:var(--text); background:var(--bg1); }
+.pp-paper-filter button { min-height:44px; padding:10px 16px; border:1px solid var(--border2); border-radius:var(--radius-sm); color:var(--text); background:var(--bg1); font:600 14px/1.4 var(--font-ui); cursor:pointer; }
+.pp-paper-filter button:hover { border-color:var(--accent); background:var(--accent-soft); }
+.pp-paper-filter > p { flex-basis:100%; font:13px/1.5 var(--font-ui); color:var(--text2); margin:0; }
+.pp-paper-empty { padding:24px; margin:20px 0; border:1px dashed var(--border2); border-radius:var(--radius-md); color:var(--text2); }
 .pp-collection-nav { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 16px; }
 .pp-collection-nav a { display:inline-flex; align-items:center; gap:12px; min-height:40px; padding:8px 12px; border:1px solid var(--border2); border-radius:var(--radius-sm); background:var(--bg1); color:var(--text); font:600 14px/1.2 var(--font-ui); text-decoration:none; }
 .pp-collection-nav a:hover { border-color:var(--accent); background:var(--accent-soft); }

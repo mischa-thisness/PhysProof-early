@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "session",
+  "author": "Codex",
+  "session_id": "924",
+  "investigation_id": "node-graph-performance",
+  "title": "A window onto the graph",
+  "outcome": "The node graph reuses its SVG during filters and selection, and renders nearby cards. Nineteen focused checks pass; matched local medians fell from 897.1 to 181.2 ms for filtering and 27.3 to 3.5 ms for selection.",
+  "changes": [
+    "Cached DOM references and changed-value writes reduce selection mutations from 1447 to 26 in the fixture.",
+    "Viewport culling retains complete graph positions and keyboard access; touch writes are batched per frame.",
+    "Graph animation follows motion preferences, document visibility, and route lifecycle."
+  ],
+  "uncertainty": "The timings are local headless samples, not real-device FPS. The unchanged graph metadata audit still reports missing module coverage. Live deployment is a separate check.",
+  "next_decision": "Use a physical phone trace to decide between simplifying card decoration and caching inspector rendering.",
+  "evidence": [
+    {
+      "label": "Technical journal",
+      "path": "JOURNAL/session-924.md"
+    },
+    {
+      "label": "Benchmark and validation",
+      "path": "META/node-graph-performance-2026-10-08/verification.md"
+    }
+  ],
+  "id": "93229903-2269-4c4e-b530-4b6df9f4b232",
+  "recorded_at": "2026-10-08T17:03:33.378526Z"
+}
