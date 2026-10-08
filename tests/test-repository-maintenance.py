@@ -113,6 +113,8 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(commands["build"], ["bash", "scripts/lake-build.sh"])
         self.assertEqual(commands["dashboard-smoke"], ["node", "tests/dashboard-smoke.js"])
         self.assertIn("integrity", commands)
+        self.assertEqual(commands["catalogue-scan"], ["bash", "scripts/sorry-scan.sh"])
+        self.assertLess(list(commands).index("catalogue-scan"), list(commands).index("integrity"))
 
 
 

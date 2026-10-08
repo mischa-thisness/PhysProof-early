@@ -58,6 +58,7 @@ def UniformAreaLaw : Prop :=
 /-- Open target requested by the integration audit; not a failed proof attempt.
     NOTE: the source's checked subvolume result is weaker than this claim. -/
 theorem uniform_area_law_unconditional : UniformAreaLaw := by
+  -- NOTE: the checked subvolume estimate does not prove this uniform area law; the target remains open.
   -- TODO: construct a volume-uniform area-law argument from the local gapped Hamiltonian.
   sorry
 

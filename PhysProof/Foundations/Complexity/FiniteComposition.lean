@@ -5,6 +5,7 @@ Source: lean/OAI/Combinatorics/KMedian/Hardness/Composition.lean
 PhysProof changes: namespaces/imports, minimal trace dependencies; generalized work alphabets; the original
 InP and InNP definitions are unchanged. See LICENSES/Apache-2.0.txt.
 -/
+import Mathlib.Computability.TuringMachine.Computable
 import PhysProof.Foundations.Complexity.FiniteMachineTrace
 import PhysProof.Util.AssertPureKernel
 namespace PhysProof

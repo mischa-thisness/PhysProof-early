@@ -1,3 +1,4 @@
+import Mathlib.Analysis.Distribution.SchwartzSpace
 import PhysProof.Analysis.CoulombForm.Ionization.IntegratedStability
 import PhysProof.Analysis.CoulombForm.FormDomain.TrialSmoothTest
 import PhysProof.Analysis.UnboundedOperator.Adjoint
@@ -66,6 +67,7 @@ theorem coulomb_selfadjoint_realization_unconditional (Z : ℝ) (hZ : 0 < Z) :
     ∃! T : UnboundedOperator CoulombHilbert, T.IsSelfAdjoint ∧ RealizesCoulomb Z T := by
   -- TODO: prove the Coulomb perturbation is relatively Laplacian bounded,
   -- construct its self-adjoint sum, and prove the Schwartz core property.
+  -- NOTE: the form bound does not construct the self-adjoint realization; this target remains open.
   sorry
 
 #check hydrogen_energy_lower_bound
