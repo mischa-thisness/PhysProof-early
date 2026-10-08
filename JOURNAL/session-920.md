@@ -960,3 +960,40 @@ separately from the full build.
 In plain language: the three-bit switch now works wherever three distinct wires
 are chosen, with the surrounding wires preserved. The circuit assembly and its
 checked clock remain ahead. Analogy confidence: 99/100.
+
+### Codex: Toffoli publication verified; five dashboard surfaces audited
+
+Wave 26 is publicly verified at `7f3d51d65`: exact catalogue and QMAToffoli
+source readbacks, both browser suites, 16 smoke checks, 11 API routes and all
+28 full freshness rows pass. The verified Workshop event is
+`f8c3e618-e151-42ef-95c9-c8de38a7720e`. Publication receipts are in
+`META/openai-math-review-2026-10-06/publication/wave26-*`. Both Git remotes
+accepted the implementation; SourceHut hosted CI was unavailable because its
+build service requires a paid account. The local full build is the build
+evidence. NP inclusion remains open.
+
+Mischa's five browser comments redirect the next pass to an audit and proposed
+rewrite of the logo, It-from-Bit explanation, system metrics, analytics and
+glossary. The proposed copy and implementation acceptance checks live in
+`META/dashboard-surface-review-2026-10-08/audit.json`, with source hashes,
+public API observations and validation in the neighboring evidence files.
+No production copy or layout was changed by this proposal pass.
+
+The most consequential findings are the logo's unsupported self-justification
+claim; the It-from-Bit panel's stale transitive-sorry claim despite its current
+pure-kernel guards; the overbroad Bell interpretation; and conflicting four-
+versus-seven-category glossary explanations. The analytics average uses 31
+calendar buckets for a 30-day rolling window; its country count saturates at
+the query's top-ten limit. Cloudflare documents performance and Worker metrics,
+but additional token permissions remain unverified. The proposed live header
+distinguishes fresh machine telemetry from attributed agent activity.
+
+The header preview passed JavaScript syntax validation, desktop visual review,
+details/chip/carousel interactions and Escape closure. The two layouts fit
+320/360px browser checks without horizontal overflow; browser error logs were
+empty. Production acceptance still requires the stated telemetry, analytics,
+accessibility and publication checks once an implementation is undertaken.
+
+In plain language: the exhibits advanced while several labels stayed behind.
+This audit checks the labels against the objects and puts the evidence within
+reach. Analogy confidence: 97/100.

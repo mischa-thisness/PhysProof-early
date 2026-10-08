@@ -1,0 +1,15 @@
+{
+  "type": "discovery",
+  "target": "graph-filter-layout",
+  "message": "Resumed profiling found layout dominates filter cost. In a controlled browser experiment, skipping style writes to culled cards reduced warm filter samples from roughly 250 ms to 25 ms at 4x CPU slowdown. Implement deferred state applied before reveal, then test scrolling and keyboard correctness.",
+  "timestamp": "2026-10-08T21:17:02.379534+00:00",
+  "git_hash": "7f3d51d65",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "event_id": "8640e33d-715a-47b4-85cc-0a53b9164a6b",
+  "session_id": "924",
+  "investigation_id": "node-graph-performance",
+  "agent": "Codex",
+  "attribution": "explicit"
+}

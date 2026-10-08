@@ -165,3 +165,12 @@ index, observers, scroll listeners, and spinner timers.
 Motion off stops both CSS animation and the SMIL timeline. Reduced motion
 and hidden tabs take precedence over the saved motion preference. With motion
 enabled, offscreen card and edge CSS animation pauses until visible again.
+
+Deferred card styling (session 924 continuation): filter opacity, pointer
+behavior, and selection opacity are stored on each card record. Culled cards
+receive no visual style writes until they are shown. Both scroll culling and
+keyboard reveal flush the latest state before clearing `display:none`.
+`aria-selected` stays current independently of rendering. The browser regression
+suite checks zero hidden filter writes, filter state on keyboard reveal, and
+cleared filters on cards revealed by scrolling. Hiding SVG cards alone is not
+sufficient: changing their styles can still invalidate the parent's layout.

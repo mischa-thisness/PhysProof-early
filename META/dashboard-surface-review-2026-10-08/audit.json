@@ -1,0 +1,145 @@
+{
+  "schema_version": 1,
+  "author": "Codex",
+  "session_id": "920",
+  "investigation_id": "dashboard-surface-audit",
+  "reviewed_source_commit": "7f3d51d65a2eb9062ae4790a59d162bb73049179",
+  "scope": "Five user-marked surfaces on /live and /papers. Audit and proposed changes only; production UI was not edited.",
+  "priority": ["Correct scientific scope and stale trust claims", "Make operating status and freshness legible", "Repair analytics denominators and labels", "Simplify glossary navigation and maintain one vocabulary source"],
+  "surfaces": [
+    {
+      "comment": 1,
+      "name": "Logo explanation",
+      "source": "dashboard/src/html/client-app.js:7650",
+      "findings": [
+        {"severity": "high", "claim": "The circuit is proved; the formal system is self-contained and self-justifying.", "assessment": "The IsAware theorem establishes a specified structural predicate. It does not establish Wheeler's cosmology, the kernel's consistency or its own correctness. Remove the self-justification claim.", "evidence": ["PhysProof/Foundations/Awareness/PhysProof.lean:403", "PhysProof/Foundations/Awareness/Core.lean"]},
+        {"severity": "high", "claim": "Proofs are complete computational objects you can run, not just existence claims.", "assessment": "This is too broad for this Lean library: classical reasoning and noncomputable definitions are used. Proof terms are checked; not every existence proof yields an executable witness."},
+        {"severity": "medium", "claim": "The gap is between the vacuum and the first excited state.", "assessment": "Use a positive lower bound on non-vacuum energies. An isolated first excited eigenvector is not required in the general spectral formulation."},
+        {"severity": "medium", "claim": "The rainbow is literally a continuous spectrum and closes Wheeler's circuit.", "assessment": "Present the colors and open loop as design symbolism. A colored drawing proves no physical spectrum or closure."},
+        {"severity": "medium", "claim": "Long click tooltip on a non-button div.", "assessment": "Use a keyboard-operable About the mark button and the existing accessible dialog behavior, with Escape, focus restoration and a compact summary."}
+      ],
+      "replacement": {
+        "title": "A loop still being built",
+        "intro": "The mark brings formal proof and physical inquiry into one unfinished loop, inspired by Wheeler's participatory-universe image.",
+        "parts": [
+          {"label": "Filled dot · Bit", "text": "Formal statements and proof terms that Lean can check."},
+          {"label": "Open dot · It", "text": "The physical world our models aim to describe, with room for new evidence."},
+          {"label": "Broken turnstile", "text": "The distance between a stated claim and a completed proof. It also recalls the Yang–Mills mass-gap problem, which remains open."},
+          {"label": "Rainbow arch", "text": "The project's connected mathematical strands and the spectral theory running through them."}
+        ],
+        "boundary": "PhysProof proves a precisely defined structural AWARENESS property of its model. This establishes neither consciousness nor a self-justifying formal system. The logo expresses the research program; the linked theorems establish its individual results.",
+        "links": ["Source and assumptions", "Open construction", "About AWARENESS"]
+      }
+    },
+    {
+      "comment": 2,
+      "name": "It from Bit explanation",
+      "source": "dashboard/src/html/client-app.js:3506",
+      "findings": [
+        {"severity": "high", "claim": "it_from_bit carries one transitive sorryAx from a bitmap native_decide chain.", "assessment": "Stale and false for the current guarded theorem. The source prints its axiom closure and enforces assert_no_sorry and assert_pure_kernel. The full 8926-job build passed at the reviewed source boundary. Current census marks this declaration pure.", "evidence": ["PhysProof/Foundations/ItFromBit/ItFromBit.lean:323", "PhysProof/Foundations/ItFromBit/ItFromBit.lean:366", "META/openai-math-review-2026-10-06/receipts/wave26-main-summary.txt"]},
+        {"severity": "high", "claim": "Wheeler's metaphor becomes a theorem.", "assessment": "The theorem proves a program-correctness equivalence for a specific finite natural-number spectrum predicate and encoding, with sufficient fuel. It does not establish a metaphysical origin of matter."},
+        {"severity": "medium", "claim": "A 102-instruction detector is the central result.", "assessment": "102 is the rendered-character count, not a minimality claim. A guarded 19-instruction version already exists. It works on valid encodeUnary images, whose preprocessing is material to the result. Show program size only in evidence details.", "evidence": ["PhysProof/Foundations/ItFromBit/GapDetector.lean:217", "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean:598"]},
+        {"severity": "high", "claim": "Bell rules out the deterministic-substrate reading and shows bits are created by measurement.", "assessment": "The local-hidden-variable assumptions are essential. CHSH excludes the specified local models reproducing the violating correlations; it does not exclude every deterministic theory or prove an interpretation of measurement.", "evidence": ["PhysProof/Physics/Quantum/BellTheorem.lean:134"]},
+        {"severity": "medium", "claim": "The spectral gap narrows.", "assessment": "The displayed gap is graph connectivity, not the physical Hamiltonian gap, and there is no monotonicity result. Rename to Measuring the proof graph; show generation time and source revision."},
+        {"severity": "medium", "claim": "The rest of the headline done count includes vacuous theorems.", "assessment": "The classifier excludes vacuous entries from the headline. Describe tracked closures and categories separately from the total number of library theorems.", "evidence": ["scripts/classify-proof-kind.py:650"]},
+        {"severity": "medium", "claim": "kernel_simulable_by_bf uses a constant two-instruction program.", "assessment": "The current witness has two instructions for accept and one for reject. It prints the supplied decision; this statement does not itself implement the kernel. Keep this boundary without the inaccurate universal size."},
+        {"severity": "medium", "claim": "The most depended-on node is dynamically shown, but the following text always calls It-from-Bit the structural hub.", "assessment": "Only describe the actual selected node, or remove the unsupported fixed conclusion."},
+        {"severity": "medium", "claim": "Live numbers and energy per proof.", "assessment": "These are computed snapshots and estimates with their own timestamps, not live physical observations of every proof. Landauer positivity is not a measured build-energy inequality."}
+      ],
+      "replacement": {
+        "title": "It from Bit: one precise bridge",
+        "intro": "PhysProof connects a question about a finite mathematical model to the output of a concrete program.",
+        "checked": "For a finite list of natural-number energy levels, the formal gap condition holds exactly when the Brainfuck detector returns [1] on the specified encoding, given sufficient execution fuel. The condition requires level 0, at least one excited level, and an empty band of width at least 2 above zero.",
+        "trust": "The current proof is checked by Lean with its standard logical axioms. Build guards exclude sorryAx, project axioms and native-evaluation axioms from this theorem's dependency closure.",
+        "encoding": "The encoding is part of the construction. A shorter 19-instruction detector is also checked on valid encoded inputs; neither program length establishes optimality or a general algorithm for physical spectra.",
+        "open": "Constructing the four-dimensional Yang–Mills theory and proving its mass gap remain open. The finite detector does not establish those results or Wheeler's philosophical thesis.",
+        "measurements": "The dashboard also reports properties of the proof graph and estimates of computation cost. Each is labeled by its source, time and scope.",
+        "bell": "The CHSH result rules out the specified local-hidden-variable models for the violating correlations. It does not settle every interpretation of quantum mechanics.",
+        "links": ["Read the theorem", "Inspect assumptions", "Try a finite example", "See the open bridge"]
+      },
+      "layout": "Three visible sections: Checked result, Trust and encoding, Open bridge. Move the broad philosophical essay and graph measurements to linked detail views. Generate trust chips from a commit-bound receipt rather than static prose. Use Checked, Conditional, Open, Estimate and Analogy with text labels."
+    },
+    {
+      "comment": 3,
+      "name": "Machine metrics and live header",
+      "source": "dashboard/src/html/client-app.js:16152",
+      "findings": [
+        {"severity": "high", "assessment": "A telemetry sample establishes that the collector is reporting, not that an AI agent is working. The current agent counter includes process/worktree heuristics and must not become an authoritative agent heartbeat."},
+        {"severity": "medium", "assessment": "Missing chart samples are converted to zero, each sparkline autoscales, and its time window is unlabeled. Show gaps for missing values, timestamps on the x axis, a fixed 0–100% CPU domain and a duration label."},
+        {"severity": "medium", "assessment": "Metrics disappear after five minutes. Retain an explicit stale/unavailable status and the age of the last sample; stop animation and do not display stale values as current."},
+        {"severity": "medium", "assessment": "WATT is CPU package power from RAPL, not wall power. CPU count is logical CPUs; memory uses GiB and disk throughput MiB/s despite abbreviated G/MB labels."},
+        {"severity": "medium", "assessment": "Swap occupancy alone does not show active swapping. Add rates and memory pressure rather than treating every occupied swap page as current pressure."}
+      ],
+      "proposal": {
+        "header": ["Fresh machine telemetry / stale / unavailable", "Observed build state, separate from agent state", "CPU utilization", "Available memory", "Sample age", "Expand details"],
+        "placement": "A slim row below navigation on /live. Other routes get one compact Live chip only while freshness is valid. Keep project proof metrics separate and preserve existing viewport space.",
+        "already_collected": ["Available RAM", "Lean process count and RSS", "Lake process count", "CPU package watts", "CPU package temperature", "Disk read/write rates", "Load average", "Sample timestamp"],
+        "add_collector": ["Linux CPU/memory/I/O pressure-stall counters with explicit units", "Swap-in/swap-out rates", "Build elapsed time and completed/total jobs when the runner reports them", "Attributed agent heartbeat and current phase", "Explicit verified build revision"],
+        "defer": ["GPU utilization unless a GPU workload actually runs", "Per-proof energy efficiency rankings", "ETA without enough measured history"],
+        "behavior": "Three states: fresh, stale after 60 seconds, unavailable after 5 minutes or no sample. Agent activity is a separate signal with explicit heartbeat expiry. Reduced motion disables pulses. Announce state changes, not every sample. Show a short celebration only after a newly verified result; never interpret high CPU as mathematical progress.",
+        "units": "GiB; MiB/s; CPU package W; optional °C/°F. Keep host metrics visibly host-wide rather than attributed to one investigation."
+      }
+    },
+    {
+      "comment": 4,
+      "name": "Cloudflare analytics",
+      "source": "dashboard/src/api/routes.js:1269",
+      "findings": [
+        {"severity": "medium", "assessment": "The 30-day rolling range is densified into 31 inclusive UTC calendar buckets and its mean divides by bucket count. Use 30 complete UTC days or an explicit rolling 720-hour denominator; shade incomplete endpoints."},
+        {"severity": "medium", "assessment": "Countries is topCountries.length with query limit 10, so it saturates at 10. Country/browser percentages use the sum of returned top-N groups; use the overall denominator and show Other/unknown, or explicitly label share of top-N."},
+        {"severity": "medium", "assessment": "The current response has no sampleInterval, coverage start/end or collection-health metadata. Multiples of ten alone do not prove a sampling rate. Add supported metadata and label unknown sampling rather than guessing."},
+        {"severity": "medium", "assessment": "The leading referrer is the same site. Separate internal navigation, external referrals and direct/unknown entry. Visits are not unique people."},
+        {"severity": "medium", "assessment": "Filling absent rows with zero is valid only for a successfully queried and available interval. Missing account data currently falls through to empty arrays; treat malformed or missing account results as unavailable."},
+        {"severity": "low", "assessment": "The footer always says bots excluded while the API supports bots=1. Return and render the actual applied filter. Replace no tracking with the narrower no analytics cookies or cross-site visitor profiling."}
+      ],
+      "proposal": {
+        "layout": "Three views: Reach, Reading experience, Service health. Default Reach shows page views and visits, a legible time chart, top content and external referrals. Put country/device/browser breakdowns behind details; use simple labeled bars rather than a large donut.",
+        "reach": ["Exact UTC range and comparable prior period", "Per-page views and entry visits", "Page groups: papers, proofs, live, glossary, workshop", "External referrals separate from internal navigation", "Coverage and sampling disclosure", "Accessible data table / CSV"],
+        "reading_experience": ["LCP p75: content load speed", "INP p75: interaction response", "CLS: layout stability", "Eligible sample counts and device/path breakdowns", "Missing browser measurements displayed as unavailable, not zero"],
+        "service_health": ["Worker requests, errors and CPU-time percentiles", "HTTP status distribution, bytes and cache outcomes where the zone permits", "Distinct source and denominator from browser page views"],
+        "availability": "Existing public API successfully returns the six queried Web Analytics datasets. Cloudflare documents additional RUM and Workers metrics, but the deployed token's settings/schema permissions were not introspected. No local CF analytics credential was available. Check dataset settings and a small read-only query before promising each addition.",
+        "not_available_from_current_beacon": ["Unique-person counts", "Reading completion or time engaged", "Paper-download clicks", "Custom interaction events", "UTM/query-string campaign attribution"],
+        "collection_scope": "Additional custom event collection would be a separate instrumentation choice; it cannot be reconstructed honestly from current page-view totals."
+      },
+      "sources": [
+        "https://developers.cloudflare.com/web-analytics/data-metrics/high-level-metrics/",
+        "https://developers.cloudflare.com/web-analytics/data-metrics/core-web-vitals/",
+        "https://developers.cloudflare.com/web-analytics/faq/",
+        "https://developers.cloudflare.com/analytics/graphql-api/tutorials/querying-workers-metrics/",
+        "https://developers.cloudflare.com/analytics/graphql-api/features/discovery/settings/",
+        "https://developers.cloudflare.com/analytics/graphql-api/limits/"
+      ]
+    },
+    {
+      "comment": 5,
+      "name": "Glossary",
+      "source": "dashboard/src/html/glossary.js",
+      "findings": [
+        {"severity": "high", "assessment": "The honest-count analogy says four kinds; the precise entry says seven. The current classifier includes sorry_transitive as the seventh completed-entry classification. Generate names/order from the classifier; do not infer the taxonomy from stale operating prose."},
+        {"severity": "medium", "assessment": "The sorry-db analogy describes every record as still open and the headline as cards removed from a board. Records retain history, and classified closures are not all library theorems. Explain the scope and exclusions."},
+        {"severity": "medium", "assessment": "The effort entry retains a blanket 200k-token floor. The current effort protocol uses difficulty tiers; link the authoritative protocol instead of copying stale thresholds."},
+        {"severity": "medium", "assessment": "The modal shows two search fields, a giant term cloud and nested scrolling before the definition. One search and a compact category selector should lead immediately to results."}
+      ],
+      "proposal": {
+        "layout": "One search field, result count and clear action in the dialog header. Desktop: compact category list plus one reading column. Phone: a category selector and one column. One reading scroller, readable type, no nested term-cloud scroller.",
+        "entry": ["One-sentence definition", "Plain-language analogy with its limitation and fidelity rating", "Precise meaning and hypotheses", "Small concrete example", "Where it appears in PhysProof", "Source, last reviewed revision, related terms and copy link"],
+        "search": "Title and alias matches first (sorry → admission; gap → spectral gap/mass gap; proof → proof kind). Highlight matches, preserve the search during a selected-term drill-down, and open directly at a linked term.",
+        "honest_count_replacement": "The honest-count framework checks what a recorded closure establishes. It distinguishes genuine, specified, axiom-discharged, vacuous, warrant-empty, inhabitation-only and sorry-transitive entries. The headline includes the first three; the excluded categories remain visible. These are audit classifications of tracked records, not a guarantee that every mathematical specification is correct.",
+        "sorry_db_replacement": "The sorry database is a ledger of tracked proof obligations and their history. A closed record stays in the ledger with its classification and evidence. Its closure total does not count every theorem in the library.",
+        "maintenance": "Keep one structured entry source for the standalone page, modal, command palette and documentation mirror. Mark conflicting or outdated entries as needing review. Preserve existing deep links and historical changelog entries."
+      }
+    }
+  ],
+  "acceptance_checks": [
+    "Production rewrite, when requested: source-backed trust chips and no blanket cosmological/self-justification claims.",
+    "Keyboard open/close, Escape, focus return and deep links for all explanatory dialogs.",
+    "320px phone, 768px tablet, 1035px marked viewport and desktop layouts without horizontal overflow.",
+    "Fresh/stale/offline/null/zero telemetry fixtures; elapsed time cannot imply a live agent.",
+    "Analytics fixtures with more than ten countries, top-N truncation, missing account, sampled/unknown data, zero baseline, partial days and both bot filters.",
+    "One glossary search control per view; generated classification labels agree with the classifier.",
+    "Reduced motion, visible text alternatives, accessible chart table, no live-region announcements on every tick.",
+    "Syntax checks, relevant browser suites and public readback before claiming any production changes shipped."
+  ],
+  "plain_language": "The exhibits have advanced while several labels have stayed behind. Check each label against the actual object, then make the first sentence understandable and leave the evidence within reach.",
+  "analogy_confidence": 97
+}

@@ -1,0 +1,60 @@
+/tmp/openai-math-wave17-deploy.log
+classical                 classical=38 decoherent=115 quant…  classical=38 decoherent=115 quant…  classical=38 decoherent=115 quant…  OK           
+K/decl                    686.8                               686.8                               686.8                               OK           
+energy                    690868                              690868                              690868                              OK           
+honesty                   passed=10 total=10 all_pass=True    passed=10 total=10 all_pass=True    passed=10 total=10 all_pass=True    OK           
+rigor                     actionable=42 detectors=9 total_f…  actionable=42 detectors=9 total_f…  actionable=42 detectors=9 total_f…  OK           
+build                     clean                               clean                               clean                               OK           
+revision                  git_hash=1883974b4 history_tail=1…  git_hash=1883974b4 history_tail=1…                                      OK           
+⧖ sync                    synced_at=2026-10-08T17… last_syn…                                                                          OK           
+sources                   distinct=471 citations=716          distinct=471 citations=716          distinct=471 citations=716          OK           
+heartbeats                count=711 svg_count=168 latest_la…  count=710 svg_count=167 latest_la…  count=710 svg_count=167 latest_la…  STALE        
+      STALE: count: live 711 ≠ fresh 710
+      STALE: svg_count: live 168 ≠ fresh 167
+      STALE: latest_label: live 712 ≠ fresh 711
+      STALE: api_count: live 711 ≠ fresh 710
+plain-lang                mean=79.505747 n=609                mean=79.505747 n=609                mean=79.505747 n=609                OK           
+latest session            session=924 pill=924 trend_tail_s…  session=924 trend_tail_session=92…  session=924 pill=924 trend_tail_s…  OK           
+emission tooltip          max_session=924 sessions_analyzed…  max_session=924 sessions_analyzed…  max_session=924 sessions_analyzed…  OK           
+Progress line             rendered=Progress· Lat… source_re…  rendered=Progress· Lat… source_re…  rendered=Progress· Lat…             INCONCLUSIVE 
+      INCONCLUSIVE: rendered: shipped Progress· Latest review… ≠ fresh Progress· Latest review…, but the tree moved since the ship (HEAD moved since the ship (1883974b… -> d3ef83b82))
+Roadmap page              markdown_sha256=ff5a92e4fd5f5… de…  markdown_sha256=ff5a92e4fd5f5… de…  markdown_sha256=ff5a92e4fd5f5… de…  OK           
+header coverage                                                                                                                       OK           
+regeneration funnel                                                                                                                   OK           
+exit 1 — 1 STALE, 0 FIDELITY, 0 REGRESSED, 1 INCONCLUSIVE, 0 instrument failure(s) (fidelity window 2.31 s)
+  ❌ Layer 5 (header freshness): stale, overwritten or rolled-back header stats (exit 1; table above, .dashboard-freshness.json)
+-> ❌ POST-DEPLOY VERIFICATION FAILED
+   The site may be broken. Check https://physproof.thisness.us/ immediately.
+   To rollback: git stash dashboard changes, rebuild, redeploy.
+make: *** [Makefile:887: deploy] Error 2
+
+/tmp/physproof-reading-release-deploy.log
+S_vN                      7.975                               7.975                               7.975                               OK           
+classical                 classical=38 decoherent=115 quant…  classical=38 decoherent=115 quant…  classical=38 decoherent=115 quant…  OK           
+K/decl                    686.8                               686.8                               686.8                               OK           
+energy                    690868                              690868                              690868                              OK           
+honesty                   passed=10 total=10 all_pass=True    passed=10 total=10 all_pass=True    passed=10 total=10 all_pass=True    OK           
+rigor                     actionable=42 detectors=9 total_f…  actionable=42 detectors=9 total_f…  actionable=42 detectors=9 total_f…  OK           
+build                     clean                               clean                               clean                               OK           
+revision                  git_hash=d3ef83b82 history_tail=d…  git_hash=d3ef83b82 history_tail=d…                                      OK           
+⧖ sync                    synced_at=2026-10-08T17… last_syn…                                                                          OK           
+sources                   distinct=471 citations=716          distinct=471 citations=716          distinct=471 citations=716          OK           
+heartbeats                count=712 svg_count=169 latest_la…  count=710 svg_count=167 latest_la…  count=710 svg_count=167 latest_la…  STALE        
+      STALE: count: live 712 ≠ fresh 710
+      STALE: svg_count: live 169 ≠ fresh 167
+      STALE: latest_label: live 713 ≠ fresh 711
+      STALE: api_count: live 712 ≠ fresh 710
+plain-lang                mean=79.505747 n=609                mean=79.505747 n=609                mean=79.505747 n=609                OK           
+latest session            session=924 pill=924 trend_tail_s…  session=924 trend_tail_session=92…  session=924 pill=924 trend_tail_s…  OK           
+emission tooltip          max_session=924 sessions_analyzed…  max_session=924 sessions_analyzed…  max_session=924 sessions_analyzed…  OK           
+Progress line             rendered=Progress· Lat… source_re…  rendered=Progress· Lat… source_re…  rendered=Progress· Lat…             OK           
+Roadmap page              markdown_sha256=ff5a92e4fd5f5… de…  markdown_sha256=ff5a92e4fd5f5… de…  markdown_sha256=ff5a92e4fd5f5… de…  OK           
+header coverage                                                                                                                       OK           
+regeneration funnel                                                                                                                   OK           
+exit 1 — 1 STALE, 0 FIDELITY, 0 REGRESSED, 0 INCONCLUSIVE, 0 instrument failure(s) (fidelity window 0.97 s)
+  ❌ Layer 5 (header freshness): stale, overwritten or rolled-back header stats (exit 1; table above, .dashboard-freshness.json)
+-> ❌ POST-DEPLOY VERIFICATION FAILED
+   The site may be broken. Check https://physproof.thisness.us/ immediately.
+   To rollback: git stash dashboard changes, rebuild, redeploy.
+make: *** [Makefile:887: deploy] Error 2
+

@@ -1,0 +1,56 @@
+{
+  "stateSha256": "419ea84bfd02f70d281d1b55cfeeb6fc2f15373143bf4a3538e43e3fd976f1f7",
+  "cpuSlowdown": 4,
+  "checks": [
+    "Offscreen cards are culled; positions and accessible list size remain complete",
+    "Static mode stops SMIL and spinner timers",
+    "All filters keep SVG identity and viewport; filtering still matches data",
+    "Filters defer all style writes on culled cards",
+    "Keyboard reveal applies the latest deferred filter before painting",
+    "Selection defers hidden opacity writes without losing selected state",
+    "Repeated selection makes no graph DOM writes",
+    "Colour-mode selection styles the card and preserves its corner chip",
+    "End reveals, scrolls to, and focuses the final node",
+    "Home returns to the first node without losing the graph",
+    "Scroll reveals lower cards and culls the old viewport",
+    "Motion toggles preserve SVG and viewport",
+    "Reduced motion wins over the saved motion setting",
+    "Hidden/visible round trip keeps Motion off paused",
+    "Search focus preserves the SVG",
+    "A pointer selection renders its inspector only once",
+    "Phone list releases graph runtime and timers",
+    "Touch pinch changes the graph once per frame, leaving control icons alone",
+    "Pinch viewport survives filter and motion changes",
+    "All lenses rebuild their own runtime without missing cards",
+    "Leaving the graph disposes runtime, observers and spinner",
+    "No uncaught browser errors"
+  ],
+  "measurement": {
+    "nodes": 478,
+    "elements": 10256,
+    "renderMs": [
+      798.5,
+      761.0999999940395,
+      717.4000000059605,
+      719.5,
+      764.7000000029802
+    ],
+    "selectionMs": [
+      32.5,
+      2.5999999940395355,
+      2,
+      1.4000000059604645,
+      1.3999999910593033
+    ],
+    "selectionMutations": 19,
+    "filterMs": [
+      32.599999994039536,
+      20.5,
+      19.700000002980232,
+      18.899999991059303,
+      20.099999994039536
+    ],
+    "filterReplacedSvg": false
+  },
+  "errors": []
+}
