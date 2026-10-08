@@ -604,3 +604,12 @@ encoding with round-trip and output-size proofs, preserving empty clauses.
 formula and an explicit polynomial bound on its bit length. It is root-imported
 and stays within Foundations. The actual TM2 generator and runtime theorem
 remain open; these data-level theorems do not establish a Cook–Levin reduction.
+
+`StackDSL` and `StackDSLOps` now compile counted stack-language executions to
+actual finite TM2 traces. `BoundedExpr`, `ExprCompiler`, `OutputCompiler` and
+`BoundedMachine` construct polynomial-time writers from fixed bounded syntax,
+including output transfer and scratch cleanup. `ExprDefinability` and
+`OutputDefinability` provide closure rules. The root imports `CNFFamilyMachine`,
+which uses this compiler for our exact CNF serialization and two concrete input
+families. These modules stay within Foundations. Instantiating the full NP
+tableau's query and acceptance enumeration is the remaining runtime obligation.

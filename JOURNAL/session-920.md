@@ -746,3 +746,27 @@ checks a concrete writer against our CNF encoding before any full runtime claim.
 
 **In plain language (confidence 98/100):** the printed formula is faithful and
 its paper bill is bounded. The next proof must put a clock on the printing press.
+
+### Codex: the compiler now constructs timed CNF writers (2026-10-08)
+
+`CNFFamilyMachine.Family.computation` constructs an actual finite-alphabet TM2
+for our exact nested-list CNF format from bounded-expression witnesses. The
+full 8,914-job main build and all six linters pass (17,554 declarations plus
+19,484 generated). Nine modules total 2,432 Lean lines. The isolated commit
+`1357d6a1f` is integrated as `86d2fde60`. The source selections, changes,
+concrete examples and runtime boundary are documented in
+[WAVE20-BOUNDED-COMPILER.md](../META/openai-math-review-2026-10-06/WAVE20-BOUNDED-COMPILER.md),
+with immutable local/main/source receipts. No new admission is introduced.
+
+The pinned source changed the plan: its generic bounded-expression compiler
+supplies execution traces, finite tape restriction, polynomial cost and cleanup.
+That lets a new writer be constructed by expression witnesses. This is now
+checked machinery, but the full NP tableau's event/query arithmetic and
+initial/transition tests still need those witnesses and an acceptance bridge.
+The original size theorem and this runtime layer have distinct evidence.
+A14 remains partial. The diagram shows one concrete clause and its exact bits;
+desktop/phone layout, motion and reduced-motion checks pass, with visual review.
+
+**In plain language (confidence 98/100):** the printing press now comes with a
+clock, and it prints our formula format exactly. We must still teach it the
+complete tableau recipe. Heartbeat 714 records this change in approach.

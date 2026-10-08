@@ -238,6 +238,7 @@ import PhysProof.Foundations.Complexity.CookLevin.EnvelopeRoundTrip
 import PhysProof.Foundations.Complexity.CookLevin.VerifierAssembly
 import PhysProof.Foundations.Complexity.CookLevin.ReverseVerifier
 import PhysProof.Foundations.Complexity.CookLevin.SerializedTableau
+import PhysProof.Foundations.Complexity.CookLevin.CNFFamilyMachine
 import PhysProof.Foundations.Computability.CounterUniversality.PortChecks
 import PhysProof.Physics.Quantum.HarmonicOscillator
 import PhysProof.Physics.Quantum.BellTheorem

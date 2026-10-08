@@ -1,0 +1,20 @@
+Full main build, Codex s920, compiler integration 86d2fde60 plus CNFFamilyMachine root import.
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh
+Full log: build-logs/wave20-main-build.txt
+Full log SHA-256: ed6303d638c933037d11428ba0f846e6699bce8748a8b9f1b1862169c619e616
+
+    (some (List.map inputClause.computation.outputAlphabet.invFun (CNFSerialization.encode (inputClause.formula a))))
+    (Polynomial.eval (id a).length inputClause.computation.time)
+info: PhysProof/Foundations/Complexity/CookLevin/CNFFamilyMachine.lean:113:0: inputUnits.computation.outputsFun : (a : List Bool) →
+  Turing.TM2OutputsInTime inputUnits.computation.tm (List.map inputUnits.computation.inputAlphabet.invFun (id a))
+    (some (List.map inputUnits.computation.outputAlphabet.invFun (CNFSerialization.encode (inputUnits.formula a))))
+    (Polynomial.eval (id a).length inputUnits.computation.time)
+⚠ [8913/8914] Built PhysProof (23s)
+warning: PhysProof.lean:1158:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1252:0: -- Found 0 errors in 17554 declarations (plus 19484 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+Build completed successfully (8914 jobs).

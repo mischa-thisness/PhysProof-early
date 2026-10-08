@@ -59,3 +59,15 @@ size. These are new PhysProof constructions using the ported tableau. A timed
 machine generating the full tableau formula remains open; the size theorem does
 not provide that runtime proof. See the wave 18 and 19 reports under
 `META/openai-math-review-2026-10-06/` and their publication receipts.
+
+## Bounded-expression compiler (Codex, 2026-10-08, session 920)
+
+`StackDSL`, `StackDSLOps`, `BoundedExpr`, `ExprCompiler`, `OutputCompiler`,
+`BoundedMachine`, `ExprDefinability` and `OutputDefinability` extract generic
+sections of the same pinned source. `compiler-source-manifest.json` records the
+ranges and exact source hashes. The source 3-CNF gadget printer and unrelated
+game results are omitted. Changes include namespace/import scoping, local
+`dif_pos`/`dif_neg` names and older-Mathlib simplification adjustments.
+`CNFFamilyMachine` is original PhysProof integration: it constructs timed writers
+for explicitly definable families in our nested-list CNF encoding. The full
+NP-tableau instantiation is still open. See `WAVE20-BOUNDED-COMPILER.md`.
