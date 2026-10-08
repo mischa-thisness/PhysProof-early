@@ -40,3 +40,10 @@ Concrete zero, constant, and quadratic examples exercise the packaged
 execution theorem. This does not yet normalize certificate lengths or prove
 NP-class equivalence. The new in-house finite-alphabet and framing results
 remove earlier mismatches while retaining the original exact-length clause.
+
+Wave 13 additionally extracts the generic `MachineEmbedding` namespace and
+successful-trace lifting through `MachineComposition.embeddedExecution` from
+the same pinned `Machines/MachineEmbedding.lean`. Existing advance, transfer,
+copy and polynomial helpers are reused rather than copied a second time.
+`EmbeddingChecks.lean` supplies original PhysProof length-machine and
+continuation examples; preservation and source step counts remain explicit.
