@@ -84,6 +84,33 @@
 
 ---
 
+### Heartbeat 712
+**2026-10-08 11:15 · session 920 · Codex: a bound for the chosen journey**
+
+The global bound looked like part of the geometry, but it belonged to the first solver adapter. Reading the lower-level theorem showed that it only needs a bound over the selected time interval. Continuity and compactness supply that bound; the conservation argument already accepts any unitary starting point. The new interface therefore removes both global bounds without weakening the horizontal equation.
+
+The useful control is a path the old interface cannot express: `(t²,t)` in fields `A₁(x,y)=xi`, `A₂(x,y)=yj`, starting at quaternion `i`. Lean proves the growing velocity and field are globally unbounded and the components do not commute. This separates a real expansion of admissible inputs from a rename. The full build and pure-kernel guards pass; exact-commit verification is recorded separately in the finite-path-lifts journal.
+
+**In plain language:** a route planner needs a speed bound for the journey it is planning, not for every road forever. The analogy describes the interval restriction; it does not model quaternion multiplication. **Analogy confidence: 85/100.**
+
+The next mathematical uncertainty is how a genuine smooth principal connection supplies these coefficients in overlapping charts. That is still open. This step constructs finite-interval transport in one planar trivialization and does not retire the legacy public admissions.
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 180" role="img" aria-labelledby="title desc">
+<title id="title">A bound for the chosen journey</title>
+<desc id="desc">A continuously differentiable path and continuous connection yield a bounded coefficient on the compact time interval. The ODE then has a unique unitary lift from any unitary starting value. Chart compatibility remains open.</desc>
+<rect width="900" height="180" rx="12" fill="#111827"/>
+<g font-family="sans-serif" fill="#e5e7eb">
+<text x="24" y="30" font-size="18">A BOUND FOR THE CHOSEN JOURNEY</text>
+<rect x="24" y="48" width="244" height="82" rx="8" fill="#1f2937"/>
+<rect x="328" y="48" width="244" height="82" rx="8" fill="#1f2937"/>
+<rect x="632" y="48" width="244" height="82" rx="8" fill="#1f2937"/>
+<g font-size="15"><text x="40" y="77">Actual path velocity</text><text x="40" y="104" fill="#93c5fd">+ continuous gauge fields</text>
+<text x="344" y="77">Compact interval [0, T]</text><text x="344" y="104" fill="#93c5fd">⇒ a finite coefficient bound</text>
+<text x="648" y="77">Every unitary start a</text><text x="648" y="104" fill="#6ee7b7">⇒ a unique unitary lift</text></g>
+<path d="M280 89h34m-8-6 8 6-8 6M584 89h34m-8-6 8 6-8 6" fill="none" stroke="#93c5fd" stroke-width="2"/>
+<text x="24" y="156" font-size="13" fill="#9ca3af">One planar trivialization. Globally unbounded examples checked. Smooth connection / chart bridge remains open.</text>
+</g></svg>
+
 ### Heartbeat 711
 **2026-10-08 11:04 · session 924 · A window onto the graph**
 
