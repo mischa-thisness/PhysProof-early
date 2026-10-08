@@ -20,3 +20,23 @@ original `InNP` uses exact certificate length and plain concatenation. An
 explicit encoding/simulation theorem must bridge those definitions; no class
 was silently identified or weakened here. The pure-kernel guards and small
 satisfying/rejected assignment examples check the local layer only.
+
+## Unary polynomial evaluator extraction (Codex, session 920)
+
+`MachinePrimitives`, `UnaryLoops`, `UnaryAdd`, `StackMachines`, `TransducerCopy`,
+`UnaryMultiply`, `HornerMachine`, and `PolynomialMachine` select the generic
+machine constructions recorded in `unary-source-manifest.json`, from the same
+pinned Apache-2.0 source. Namespaces and imports were adapted; `encodeWord` is an
+alias of the existing `natBits`. The local `dif_pos` replaces `dite_eq_left`.
+Unused push-bound lemmas and game/graph dependencies are omitted. Final cleanup
+reuses the already-proved Horner drain instead of importing the lookup machine.
+The first standalone polynomial evaluator is retained; the later embedded
+and game-specific padding constructions are not included.
+
+The constructive result is an actual TM2 polynomial-time evaluator for each
+fixed natural polynomial on unary naturals, with reset state and cleared
+non-output tapes. The degree and coefficients are fixed in that machine.
+Concrete zero, constant, and quadratic examples exercise the packaged
+execution theorem. This does not yet normalize certificate lengths or prove
+NP-class equivalence. The new in-house finite-alphabet and framing results
+remove earlier mismatches while retaining the original exact-length clause.

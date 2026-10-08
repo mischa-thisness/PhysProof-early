@@ -1,0 +1,40 @@
+{
+  "commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+  "files": [
+    {
+      "path": "lean/OAI/Computability/DirectedFeedback/Machines/MachineEmbedding.lean",
+      "sha256": "09368a75a7daf058fa1d56672bd2c84fdff1e5441c1ccfc820a559626d655b7a",
+      "selection": "advance, exitAt, tapesAt, generic MachineTransfer loopAt and its execution proof, MachineCopy namespace"
+    },
+    {
+      "path": "lean/OAI/Computability/DirectedFeedback/Machines/MachineSubdivisionRows.lean",
+      "sha256": "cb9806829baa6dd40eebae4aaa13462bcef598a23b4fb2d7b48bccea8cf9ea49",
+      "selection": "MachineUnaryCounter except the unused statementPushBound lemma"
+    },
+    {
+      "path": "lean/OAI/Computability/DirectedFeedback/Machines/MachineAffineLookup.lean",
+      "sha256": "bd388455e322818f9a9152e73f120e2a61463c4b07339c74c63ad85e7ab48543",
+      "selection": "MachineCountedLoop and MachineUnaryMultiply namespaces only"
+    },
+    {
+      "path": "lean/OAI/Computability/DirectedFeedback/Machines/MachineUnaryAdd.lean",
+      "sha256": "5477fc22f578d1df75d01484f5b9ce202ae0e7dd35e24e47f77e77cdeff897fd",
+      "selection": "MachineUnaryAddAt, MachineRadixStep and MachineHorner; omit unused loopPushBound lemma"
+    },
+    {
+      "path": "lean/OAI/Computability/DirectedFeedback/Machines/MachineSubstitution.lean",
+      "sha256": "e3abeec26046e5e449885606e4c847cc73b7efc6129d684dda61b642dc6c386a",
+      "selection": "pushWord and stepAux_pushWord only"
+    },
+    {
+      "path": "lean/OAI/Computability/DirectedFeedback/Machines/MachineTransducer.lean",
+      "sha256": "1547200a99aefa4f6f3548a466db1051e5a92366f986b7876fc3d5729503496c",
+      "selection": "output recursion and MachineTransducerCopy, excluding two unused statementPushBound lemmas"
+    },
+    {
+      "path": "lean/OAI/Computability/DirectedFeedback/CookLevin/PolynomialMachine.lean",
+      "sha256": "cd7d5f46404d2018d8c1026cd74b624cea3fe7f4f04d80a0b269ec2599bb77f2",
+      "selection": "first standalone PolynomialMachine namespace only; replace lookup discard with already-proved Horner drain"
+    }
+  ]
+}
