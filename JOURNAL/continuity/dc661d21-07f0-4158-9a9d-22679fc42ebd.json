@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "920",
+  "subject": {
+    "kind": "heartbeat",
+    "id": "720"
+  },
+  "status": "verified",
+  "summary": "All five requested dashboard surfaces are published and verified at e5966bbb8. Real-data production browser tests, 11 API routes and all 28 full freshness rows pass. The merged main build passed 8,927 jobs and six linters; detector guards passed 868 jobs. Cloudflare zone metrics remain unavailable under existing permissions. A separate global session warning concerns concurrent horizontal-lift records; the dashboard audit capsule itself is valid and conflict-free.",
+  "evidence": [
+    {
+      "label": "Verified release and limitations",
+      "path": "META/dashboard-surface-review-2026-10-08/publication/release.json"
+    },
+    {
+      "label": "Full independent freshness check",
+      "path": "META/dashboard-surface-review-2026-10-08/publication/freshness.json"
+    },
+    {
+      "label": "Real-data browser checks",
+      "path": "META/dashboard-surface-review-2026-10-08/publication/checks.json"
+    },
+    {
+      "label": "Merged main build",
+      "path": "META/dashboard-surface-review-2026-10-08/merged-full-build.json"
+    }
+  ],
+  "id": "dc661d21-07f0-4158-9a9d-22679fc42ebd",
+  "recorded_at": "2026-10-08T22:33:51.881495Z"
+}

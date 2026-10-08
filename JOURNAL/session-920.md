@@ -1051,3 +1051,26 @@ log tail. The final deployment still needs its independent freshness gate.
 In plain language: new parts arrived while the labels were being printed. The
 whole assembled machine now passes its build check; the published labels must
 be compared with that assembly once more. Analogy confidence: 97/100.
+
+### Codex: five-surface publication verified
+
+The release at `e5966bbb8` is publicly verified: all five surfaces pass the
+real-data production browser check, all 11 API routes pass, and all 28 full
+freshness rows are OK with no stale, fidelity, regression or inconclusive
+findings. The glossary application bytes match the production renderer, apart
+from Cloudflare's injected edge script. Published screenshots, API responses
+and verification receipts are in
+`META/dashboard-surface-review-2026-10-08/publication/`. Heartbeat 720 has a
+dated verified followup; the proposal and intermediate observations remain
+historical. Both remotes accepted the changes.
+
+The existing token exposes Web Vitals and Worker metrics, but no zone analytics.
+Five core glossary definitions were reviewed; legacy entries retain explicit
+review labels. The dashboard audit capsule is valid and conflict-free. The
+global session-record check separately flags two concurrent horizontal-lift
+capsules; those records were preserved without rewriting their authors'
+claims. The journal content gate passes.
+
+In plain language: the control panel is installed and its readings agree with
+the inspected machine. Missing instruments and disputed records still have
+visible labels. Analogy confidence: 97/100.

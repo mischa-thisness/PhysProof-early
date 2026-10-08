@@ -1,0 +1,188 @@
+{
+  "status": "available",
+  "dataset": "rumWebVitalsEventsAdaptiveGroups",
+  "range": {
+    "start": "2026-10-07T22:34:13.082Z",
+    "end_exclusive": "2026-10-08T22:34:13.082Z",
+    "kind": "rolling",
+    "timezone": "UTC"
+  },
+  "metrics": [
+    {
+      "name": "LCP",
+      "unit": "ms",
+      "value": 1880,
+      "eligible": 54
+    },
+    {
+      "name": "INP",
+      "unit": "ms",
+      "value": 392,
+      "eligible": 15
+    },
+    {
+      "name": "CLS",
+      "unit": "score",
+      "value": 0.24,
+      "eligible": 52
+    }
+  ],
+  "devices": [
+    {
+      "dimensions": {
+        "deviceType": "desktop"
+      },
+      "metrics": [
+        {
+          "name": "LCP",
+          "unit": "ms",
+          "value": 1386,
+          "eligible": 43
+        },
+        {
+          "name": "INP",
+          "unit": "ms",
+          "value": 392,
+          "eligible": 15
+        },
+        {
+          "name": "CLS",
+          "unit": "score",
+          "value": 0.275,
+          "eligible": 45
+        }
+      ]
+    },
+    {
+      "dimensions": {
+        "deviceType": "mobile"
+      },
+      "metrics": [
+        {
+          "name": "LCP",
+          "unit": "ms",
+          "value": 7686,
+          "eligible": 11
+        },
+        {
+          "name": "INP",
+          "unit": "ms",
+          "value": null,
+          "eligible": 0
+        },
+        {
+          "name": "CLS",
+          "unit": "score",
+          "value": 0.046,
+          "eligible": 7
+        }
+      ]
+    }
+  ],
+  "paths": [
+    {
+      "dimensions": {
+        "requestPath": "/live"
+      },
+      "metrics": [
+        {
+          "name": "LCP",
+          "unit": "ms",
+          "value": 1664,
+          "eligible": 9
+        },
+        {
+          "name": "INP",
+          "unit": "ms",
+          "value": 336,
+          "eligible": 2
+        },
+        {
+          "name": "CLS",
+          "unit": "score",
+          "value": 0.275,
+          "eligible": 10
+        }
+      ]
+    },
+    {
+      "dimensions": {
+        "requestPath": "/papers"
+      },
+      "metrics": [
+        {
+          "name": "LCP",
+          "unit": "ms",
+          "value": 760,
+          "eligible": 22
+        },
+        {
+          "name": "INP",
+          "unit": "ms",
+          "value": 128,
+          "eligible": 6
+        },
+        {
+          "name": "CLS",
+          "unit": "score",
+          "value": 0.29,
+          "eligible": 23
+        }
+      ]
+    },
+    {
+      "dimensions": {
+        "requestPath": "/"
+      },
+      "metrics": [
+        {
+          "name": "LCP",
+          "unit": "ms",
+          "value": 7543,
+          "eligible": 18
+        },
+        {
+          "name": "INP",
+          "unit": "ms",
+          "value": 448,
+          "eligible": 5
+        },
+        {
+          "name": "CLS",
+          "unit": "score",
+          "value": 0.186,
+          "eligible": 14
+        }
+      ]
+    },
+    {
+      "dimensions": {
+        "requestPath": "/progress"
+      },
+      "metrics": [
+        {
+          "name": "LCP",
+          "unit": "ms",
+          "value": 1052,
+          "eligible": 5
+        },
+        {
+          "name": "INP",
+          "unit": "ms",
+          "value": 120,
+          "eligible": 2
+        },
+        {
+          "name": "CLS",
+          "unit": "score",
+          "value": 0.188,
+          "eligible": 5
+        }
+      ]
+    }
+  ],
+  "sample_count": 86,
+  "scope": "Eligible performance events. Missing browser APIs and blocked beacons are absent; per-metric eligible counts are reported separately.",
+  "view": "experience",
+  "fetched_at": "2026-10-08T22:34:13.380Z"
+}
