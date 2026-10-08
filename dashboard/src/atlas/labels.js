@@ -29,6 +29,7 @@
 // Every drawn item is recorded in list() with a `kind`, which is what the
 // render harness asserts against.
 import { STATUS, KIND, FLAG, NONE_U8, NONE_U16 } from './data/format.js';
+import { createSpatialIndex } from './graph/spatial.js';
 
 const FONT = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace";
 
@@ -59,6 +60,8 @@ export function createLabels(canvas, atlas, opts) {
   let frame = null;            // {sectors, bands, dimensions, cutMarks} from gl/frame.js
   let callouts = [];           // [{letter, idx, name, statement, status}] resolved by main.js
   let route = null;            // {label, color, steps:[{sun:[x,y], strata:[x,y]}]} — an active Book route
+  let technical = false, spatial = null, candidatesLast = 0;
+  const measureCache = new Map();
   let stage = opts.stage === 'blueprint' ? 'blueprint' : 'galaxy';
   // The margin cards sit ON the stage, so the stage's usable area is smaller
   // than the canvas. Continent blocks are clamped into THIS box, not the
@@ -117,6 +120,9 @@ export function createLabels(canvas, atlas, opts) {
     rank[i] = 2 * Math.log2(1 + fan) + 6 * milestone + 8 * capstone + 5 * (st === STATUS.SORRY_OPEN ? 1 : 0) + 3 * (st === STATUS.AXIOM ? 1 : 0) + ((d !== NONE_U8 && d >= 27) ? 1 : 0);
   }
   for (let i = atlas.nDecl; i < atlas.N; i++) rank[i] = 1.5 * Math.log2(1 + S.FANI[i]);
+  const towers = Array.from({ length: atlas.nDecl }, (_, i) => i)
+    .filter((i) => S.DPTH[i] !== NONE_U8 && S.DPTH[i] >= 27)
+    .sort((a, b) => S.DPTH[b] - S.DPTH[a] || S.FANI[b] - S.FANI[a]);
 
   function resize() {
     dpr = Math.min(2, Math.max(1, (typeof devicePixelRatio === 'number' ? devicePixelRatio : 1)));
@@ -202,9 +208,14 @@ export function createLabels(canvas, atlas, opts) {
   }
 
   function measure(text, size, weight, tracking) {
+    const key = [text, size, weight || 400, tracking || 0].join('|');
+    if (measureCache.has(key)) return measureCache.get(key);
     ctx2d.font = (weight || 400) + ' ' + size + 'px ' + FONT;
     try { ctx2d.letterSpacing = (tracking || 0) + 'px'; } catch (e) { /* ignore */ }
-    return ctx2d.measureText(text).width;
+    const width = ctx2d.measureText(text).width;
+    if (measureCache.size > 4096) measureCache.clear();
+    measureCache.set(key, width);
+    return width;
   }
 
   // ---- curved text ---------------------------------------------------------
@@ -306,12 +317,12 @@ export function createLabels(canvas, atlas, opts) {
 
   // st: {cam, band, t, session, sel, hover, mask, hasSel, isolate, isolateKind, selNeighbours:[idx], fade}
   function render(st) {
-    resize();
     ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx2d.clearRect(0, 0, cssW, cssH);
     const cam = st.cam; if (!cam) { lastCount = 0; return; }
     const band = st.band, t = st.t === undefined ? 0 : st.t, session = st.session === undefined ? 65535 : st.session;
     const placer = makePlacer();
+    placer.boxes.push([0, 0, safe.l, cssH], [cssW - safe.r, 0, cssW, cssH], [0, 0, cssW, safe.t], [0, cssH - safe.b, cssW, cssH]);
     const placed = new Set();
     const list = [];
     const w2s = (x, y) => cam.worldToScreen(x, y);
@@ -437,7 +448,7 @@ export function createLabels(canvas, atlas, opts) {
     }
 
     // ---- detail callouts: circled letters on the landmarks, bent leaders
-    if (callouts.length) {
+    if (technical && callouts.length) {
       for (const c of callouts) {
         if (c.idx < 0 || c.idx >= atlas.N) continue;
         if (!alive(c.idx) || !passesIsolate(c.idx)) continue;
@@ -463,8 +474,8 @@ export function createLabels(canvas, atlas, opts) {
     // measurement; both are small and fixed. Continent names have three radii
     // to choose from and are clamped back into the viewport, so they can give
     // way without being lost.
-    drawFrameText(st, placer, list, t, w2s, onScreen, text3, lineCol);
-    if (band !== 2) drawDepthFigures(st, placer, list, t, w2s, onScreen, lineCol, text3);
+    if (technical) drawFrameText(st, placer, list, t, w2s, onScreen, text3, lineCol);
+    if (technical && band !== 2) drawDepthFigures(st, placer, list, t, w2s, onScreen, lineCol, text3);
 
     if (band === 0) {
       // ---- continents
@@ -480,16 +491,17 @@ export function createLabels(canvas, atlas, opts) {
         items.push({ r, cands, worldRadii: radii, n: rs.n, pct: rs.th ? Math.round(100 * rs.pure / rs.th) : 0 });
       }
       items.sort((a, b) => b.n - a.n);
-      const nameSize = phone ? 13 : 16, small = 12;
+      const nameSize = phone ? 13 : technical ? 16 : 15, small = 12;
+      const nameWeight = technical ? 700 : 600, nameTracking = technical ? 1.5 : 0.25;
       const origin = w2s(0, 0);
       for (const it of items) {
         if (!it.cands.some((c) => onScreen(c[0], c[1], 160))) continue;
         const rs = regionStats[it.r];
-        const name = atlas.regionName(it.r).toUpperCase();
+        const name = technical ? atlas.regionName(it.r).toUpperCase() : atlas.regionName(it.r);
         // Every authored gloss is 57-88 chars; the old truncate(gloss, 46)
         // ellipsised all 13 of them on screen. Wrap to <=2 lines instead —
         // the drawing should carry its own words in full.
-        const glossLines = phone ? [] : wrapWords(atlas.regionGloss(it.r), 46, 2);
+        const glossLines = phone || !technical ? [] : wrapWords(atlas.regionGloss(it.r), 46, 2);
         let stat = it.n + ' · ' + it.pct + '% of theorems kernel-pure';
         // the empirical layer's line: a continent that carries cited data says so; one that only
         // mentions data says that (figures live, words authored, no count baked in)
@@ -497,6 +509,7 @@ export function createLabels(canvas, atlas, opts) {
           if (rs.meas || rs.inBand || rs.outside) stat = it.n + ' · ' + it.pct + '% kernel-pure · ' + rs.meas + ' cited data · ' + rs.inBand + ' in band · ' + rs.outside + ' outside';
           else if (rs.anch) stat += ' · ' + rs.anch + ' mention a datum';
         }
+        if (!technical) stat = it.n.toLocaleString() + ' declarations';
         const col = pal ? pal.css.regionCss[Math.min(12, it.r)] : textCol;
 
         // Preferred form in the sun: the name curved along its own sector arc,
@@ -505,7 +518,7 @@ export function createLabels(canvas, atlas, opts) {
         let curvedBox = null;
         if (t <= 0.5 && !phone) {
           const screenR = it.worldRadii[0] * cam.scale;
-          const a2 = advances(name, nameSize, 700, 1.6);
+          const a2 = advances(name, nameSize, nameWeight, nameTracking);
           const spanNeeded = a2.total / Math.max(screenR, 1);
           // a name may overrun its own sector a little — maps do this, and the
           // alternative is that only the widest continents ever get a curve
@@ -519,7 +532,7 @@ export function createLabels(canvas, atlas, opts) {
             // straight block — which the safe-area clamp CAN move.
             const inSafe = probe[0] >= safe.l && probe[1] >= safe.t && probe[2] <= cssW - safe.r && probe[3] <= cssH - safe.b;
             if (inSafe && onScreen((probe[0] + probe[2]) / 2, (probe[1] + probe[3]) / 2, 200) && placer.tryPlace(probe[0], probe[1], probe[2], probe[3])) {
-              curvedBox = drawArcText(name, origin[0], origin[1], screenR, rs.mid, { size: nameSize, weight: 700, tracking: 1.6, color: col, maxSpan });
+              curvedBox = drawArcText(name, origin[0], origin[1], screenR, rs.mid, { size: nameSize, weight: nameWeight, tracking: nameTracking, color: col, maxSpan });
               if (curvedBox) {
                 placed.add('r' + it.r);
                 list.push({ r: it.r, text: name, x: (probe[0] + probe[2]) / 2, y: (probe[1] + probe[3]) / 2, kind: 'region-curved' });
@@ -528,7 +541,7 @@ export function createLabels(canvas, atlas, opts) {
           }
         }
 
-        const w1 = measure(name, nameSize, 700, 1.5), w3 = measure(stat, small, 400);
+        const w1 = measure(name, nameSize, nameWeight, nameTracking), w3 = measure(stat, small, 400);
         const w2 = glossLines.length ? Math.max.apply(null, glossLines.map((g) => measure(g, small, 400))) : 0;
         if (curvedBox) {
           // the name is on the arc; hang the gloss + count just outside it
@@ -537,7 +550,7 @@ export function createLabels(canvas, atlas, opts) {
           const wBlk = Math.max(w2, w3), lines = 1 + glossLines.length;
           const h = lines * (small + 3);
           let x0 = c2[0] - wBlk / 2, y0 = c2[1] - h / 2;
-          x0 = Math.max(safe.l, Math.min(cssW - wBlk - safe.r, x0)); y0 = Math.max(safe.t, Math.min(cssH - h - safe.b, y0));
+          x0 = Math.max(safe.l + 6, Math.min(cssW - wBlk - safe.r - 6, x0)); y0 = Math.max(safe.t + 4, Math.min(cssH - h - safe.b - 4, y0));
           if (placer.tryPlace(x0 - 6, y0 - 4, x0 + wBlk + 6, y0 + h + 4)) {
             const cx2 = x0 + wBlk / 2;
             let yy = y0 + small / 2;
@@ -555,14 +568,14 @@ export function createLabels(canvas, atlas, opts) {
           const w = Math.max(w1, useGloss ? w2 : 0, w3), lines = 2 + (useGloss ? glossLines.length : 0), h = nameSize + 4 + (lines - 1) * (small + 3);
           for (const c of it.cands) {
             let x0 = c[0] - w / 2, y0 = c[1] - h / 2;
-            x0 = Math.max(safe.l, Math.min(cssW - w - safe.r, x0)); y0 = Math.max(safe.t, Math.min(cssH - h - safe.b, y0));
+            x0 = Math.max(safe.l + 6, Math.min(cssW - w - safe.r - 6, x0)); y0 = Math.max(safe.t + 4, Math.min(cssH - h - safe.b - 4, y0));
             if (placer.tryPlace(x0 - 6, y0 - 4, x0 + w + 6, y0 + h + 4)) { placedAt = { x0, y0, w, h, useGloss }; break; }
           }
         }
         if (!placedAt) continue;
         const { x0, y0, w, useGloss } = placedAt;
         const cx = x0 + w / 2;
-        drawText(name, cx, y0 + nameSize / 2, { size: nameSize, weight: 700, align: 'center', color: col, tracking: 1.5 });
+        drawText(name, cx, y0 + nameSize / 2, { size: nameSize, weight: nameWeight, align: 'center', color: col, tracking: nameTracking });
         let yy = y0 + nameSize + 4 + small / 2;
         if (useGloss) for (const gl2 of glossLines) { drawText(gl2, cx, yy, { size: small, align: 'center', color: text2 }); yy += small + 3; }
         drawText(stat, cx, yy, { size: small, align: 'center', color: text3 });
@@ -573,18 +586,17 @@ export function createLabels(canvas, atlas, opts) {
       // bedrock
       const [bx, by] = w2s(...polarXY(0, 0, t));
       if (onScreen(bx, by, 60) && !st.isolate) {
-        const text = 'MATHEMATICAL BEDROCK';
+        const text = technical ? 'MATHEMATICAL BEDROCK' : 'Mathematical bedrock';
         const w = measure(text, 12, 700, 1.2);
         const yb = by + (t > 0.5 ? 0 : atlas.world.R_CORE * cam.scale + 14);
         if (placer.tryPlace(bx - w / 2 - 4, yb - 8, bx + w / 2 + 4, yb + 8)) { drawText(text, bx, yb, { size: 12, weight: 700, align: 'center', color: pal ? pal.css.mathlib : '#2aa198', tracking: 1.2 }); list.push({ text, x: bx, y: yb, kind: 'bedrock' }); }
       }
       // top-3 towers (depth >= 27) as landmarks
-      const towers = [];
-      for (let i = 0; i < atlas.nDecl; i++) { const d = S.DPTH[i]; if (d !== NONE_U8 && d >= 27 && alive(i) && passesIsolate(i)) towers.push(i); }
-      towers.sort((a, b) => S.DPTH[b] - S.DPTH[a] || S.FANI[b] - S.FANI[a]);
       let placedTowers = 0;
       for (const i of towers) {
+        if (!technical) break;
         if (placedTowers >= 3) break;
+        if (!alive(i) || !passesIsolate(i)) continue;
         const [x, y] = nodeXY(i, t); const [sx, sy] = w2s(x, y);
         if (!onScreen(sx, sy, 20)) continue;
         const text = declText(i, names) + ' · ' + S.DPTH[i] + ' steps';
@@ -627,7 +639,12 @@ export function createLabels(canvas, atlas, opts) {
       const dBest = new Map();
       const minRank = band === 1 ? 6 : -1;
       const nodesEnd = band === 2 ? atlas.N : atlas.nDecl;
-      for (let i = 0; i < nodesEnd; i++) {
+      const pad = 40 / cam.scale;
+      const candidates = spatial ? spatial.query(t, cam.cx - cssW / (2 * cam.scale) - pad, cam.cy - cssH / (2 * cam.scale) - pad,
+        cam.cx + cssW / (2 * cam.scale) + pad, cam.cy + cssH / (2 * cam.scale) + pad) : Array.from({ length: nodesEnd }, (_, i) => i);
+      candidatesLast = candidates.length;
+      for (const i of candidates) {
+        if (i >= nodesEnd) continue;
         if (!alive(i) || !passesIsolate(i)) continue;
         if (st.hasSel && st.mask && st.mask[i] === 0) continue;
         let r = rank[i]; if (r < minRank) continue;
@@ -637,7 +654,7 @@ export function createLabels(canvas, atlas, opts) {
         if (st.hasSel && st.mask && st.mask[i] > 0) r += 4;
         const key = ((sx / dGrid) | 0) * 100000 + ((sy / dGrid) | 0);
         const cur = dBest.get(key);
-        if (!cur || cur.r < r) dBest.set(key, { i, r, sx, sy });
+        if (!cur || cur.r < r || (cur.r === r && i < cur.i)) dBest.set(key, { i, r, sx, sy });
       }
       const decls = Array.from(dBest.values()).sort((a, b) => b.r - a.r);
       const cap = band === 1 ? 12 : capDecl;
@@ -760,12 +777,15 @@ export function createLabels(canvas, atlas, opts) {
     setFrame(f) { frame = f || null; },
     setCallouts(list) { callouts = Array.isArray(list) ? list : []; },
     setRoute(r2) { route = r2 || null; },
+    setTechnical(on) { technical = !!on; },
+    clearMetrics() { measureCache.clear(); advCache.clear(); },
+    candidates: () => candidatesLast,
     setStage(name) { stage = name === 'blueprint' ? 'blueprint' : 'galaxy'; },
     setSafeArea(s2) { safe = { l: s2.l || 6, t: s2.t || 6, r: s2.r || 6, b: s2.b || 6 }; },
     safeArea: () => safe,
     getStage: () => stage,
     setModuleLabels(map) { for (const [k, v] of map) moduleLabels.set(k, v); },
-    setPositions(p) { pos = p; },
+    setPositions(p) { pos = p; spatial = p ? createSpatialIndex(p, atlas.N) : null; },
     rank, regionStats,
     declText, moduleText,
   };

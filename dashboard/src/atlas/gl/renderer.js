@@ -20,6 +20,11 @@ export function createRenderer(ctx, atlas, opts) {
   const gl = ctx.gl;
   let palette = opts.palette;
   const motionOK = opts.motionOK !== false;
+  // Ambient shimmer is opt-in. Camera flights and explicit ancestry pulses
+  // still animate; a reader studying a stationary map spends no GPU frames.
+  let ambientMotion = false;
+  let technical = false;
+  let suspended = document.hidden;
 
   // ---- GPU objects (rebuilt on context restore)
   const arrays = buildNodeArrays(atlas);
@@ -55,9 +60,9 @@ export function createRenderer(ctx, atlas, opts) {
   const LENS_ID = { purity: 0, kind: 1, region: 2, age: 3, frontier: 4, empirical: 5 };
   const dirty = { scene: true, hulls: true };
   let pending = null; // {x, y, resolve}
-  let raf = 0, running = false, destroyed = false;
+  let raf = 0, running = false, destroyed = false, inFrame = false;
   const frameHooks = new Set();
-  const stats = { fps: 0, p50: 0, p95: 0, draws: 0, frames: 0, gpuMs: null, lastFrameMs: 0 };
+  const stats = { fps: 0, p50: 0, p95: 0, draws: 0, frames: 0, pickPasses: 0, pickReads: 0, hullRebuilds: 0, gpuMs: null, lastFrameMs: 0 };
   const times = [];
   let fpsCount = 0, fpsT0 = 0;
 
@@ -66,7 +71,7 @@ export function createRenderer(ctx, atlas, opts) {
   let timerQuery = null, timerBusy = false;
 
   buildGpu();
-  ctx.onLost(() => { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; });
+  ctx.onLost(() => { running = false; if (raf) cancelAnimationFrame(raf); raf = 0; if (pending) { pending.resolve(-1); pending = null; } });
   ctx.onRestored(() => { try { buildGpu(); } catch (e) { console.error(e); } requestFrame(); });
   ctx.onResize(() => { dirty.scene = dirty.hulls = true; if (pick) pick.invalidate(); requestFrame(); });
 
@@ -79,7 +84,7 @@ export function createRenderer(ctx, atlas, opts) {
     const u12 = Math.min(1, Math.max(0, (s - b1 + 0.3) / 0.6));   // 0 in band 1, 1 into band 2
     return {
       pointAlpha: 0.42 + 0.58 * u01,
-      pointGlow: 0.55 + 0.45 * u01 - 0.25 * u12,
+      pointGlow: 0.24 + 0.40 * u01 - 0.20 * u12,
       sizeMul: 0.85 + 0.15 * u01,
       edgeAlpha: 0.035 * u01 * (1 - u12) + 0.06 * u12,
       starAlpha: 0.10 + 0.15 * u12,
@@ -100,7 +105,7 @@ export function createRenderer(ctx, atlas, opts) {
     const common = {
       mat: target.mat, viewport: [target.cssW, target.cssH], scale: target.scale, t: state.t, session: state.session,
       hasSel: state.hasSel, sel: state.sel, hover: state.hover, time: now, pulseT0: state.pulseT0 / 1000, pulseOn: state.pulseOn, pulseDir: state.pulseDir,
-      selDepth: state.selDepth, motion: motionOK, lens: state.lens, lut, sessionMin, sessionMax: manifestMax,
+      selDepth: state.selDepth, motion: motionOK && (ambientMotion || state.pulseOn), lens: state.lens, lut, sessionMin, sessionMax: manifestMax,
       nDecl: atlas.nDecl, isolate: state.isolate, isolateKind: state.isolateKind, aa: 0.75 / ctx.dpr,
       stage: state.stage, ringPx: 1.2, ghost: state.session !== 65535,
     };
@@ -119,8 +124,9 @@ export function createRenderer(ctx, atlas, opts) {
       draws++;
     }
     // hulls
-    if (dirty.hulls || target.isSample) {
+    if (bp.hullK > 0 && (dirty.hulls || target.isSample)) {
       hulls.rebuild(textures, Object.assign({}, common, { devW: target.devW, devH: target.devH }));
+      stats.hullRebuilds++;
       dirty.hulls = false;
       // hulls.rebuild binds its own FBOs and leaves the DEFAULT framebuffer
       // bound. When drawScene is rendering into an offscreen target (sampleLit)
@@ -133,19 +139,19 @@ export function createRenderer(ctx, atlas, opts) {
       gl.viewport(0, 0, target.devW, target.devH);
     }
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    hulls.composite({
+    if (bp.hullK > 0) { hulls.composite({
       devW: target.devW, devH: target.devH, k: bp.hullK,
       cam: state.cam ? [state.cam.cx, state.cam.cy] : [0, 0],
       scale: target.scale, dpr: target.isSample ? 1 : ctx.dpr, t: state.t,
       hatchA: bpStage ? 0.17 : 0.06, hatchCol,
-    }); draws++;
+    }); draws++; }
     // the drawing's frame: neatline, zone ticks, dimensions, cutting plane
-    sheet.draw({
+    if (technical) { sheet.draw({
       mat: target.mat, t: state.t, col: lineCol, dimCol: lineCol,
       alpha: bpStage ? 0.55 : 0.26,
       dimAlpha: (bpStage ? 0.60 : 0.32) * (1 - 0.55 * Math.min(1, Math.max(0, (Math.log(Math.max(1e-3, target.scale)) - Math.log(3.0) + 0.3) / 0.6))),
       cutAlpha: (bpStage ? 0.50 : 0.24) * (1 - state.t),
-    }); draws++;
+    }); draws++; }
     // rings + core + towers
     const ringCol = lut.subarray(LUT.RING * 3, LUT.RING * 3 + 3);
     const pureCol = lut.subarray(LUT.PULSE * 3, LUT.PULSE * 3 + 3);
@@ -156,7 +162,7 @@ export function createRenderer(ctx, atlas, opts) {
     const litN = state.hasSel ? state.maskCount : (state.hover >= 0 ? state.hoverFan : 0);
     const maskScale = litN > 300 ? Math.max(0.12, 300 / litN) : 1;
     const eu = Object.assign({}, common, { alpha: bp.edgeAlpha, starAlpha: bp.starAlpha, width: bp.edgeWidth, col: edgeCol, colLit: pureCol, maskScale });
-    edges.draw(textures, eu); draws++;
+    if (bp.edgeAlpha > 0.001 || state.hasSel || state.hover >= 0) { edges.draw(textures, eu); draws++; }
     if (state.hasSel || state.hover >= 0) { edges.drawStars(textures, eu); draws++; }
     // points
     points.draw(textures, atlas.N, Object.assign({}, common, { sizeMul: bp.sizeMul, alphaMul: bp.pointAlpha, glowMul: bp.pointGlow, pickMode: false })); draws++;
@@ -165,13 +171,16 @@ export function createRenderer(ctx, atlas, opts) {
 
   function frame(ts) {
     raf = 0;
-    if (destroyed || ctx.lost) { running = false; return; }
+    if (destroyed || ctx.lost || suspended) { running = false; return; }
+    inFrame = true;
     const t0 = performance.now();
     let camMoved = false;
-    if (state.cam) { camMoved = state.cam.tick(t0); if (camMoved) syncCamera(); }
+    // tick notifies cameraChanged itself. Do not schedule a second rAF from
+    // that callback while this frame is already running.
+    if (state.cam) camMoved = state.cam.tick(t0);
     const pulseActive = state.pulseOn && (t0 - state.pulseT0) < 3000;
     if (state.pulseOn && !pulseActive) { state.pulseOn = false; dirty.scene = true; }
-    const emberAnim = motionOK && emberCount > 0 && state.band >= 1;
+    const emberAnim = motionOK && ambientMotion && emberCount > 0 && state.band >= 1;
     const animating = pulseActive || emberAnim || camMoved || (state.cam && state.cam.isAnimating());
     if (dirty.scene || animating) {
       let gpuBegan = false;
@@ -180,7 +189,8 @@ export function createRenderer(ctx, atlas, opts) {
       try { stats.draws = drawScene(target); } catch (e) { console.error(e); }
       if (gpuBegan) gl.endQuery(timerExt.TIME_ELAPSED_EXT);
       dirty.scene = false;
-      pick.invalidate();
+      // Colour, hover and pulse do not move the pick geometry. Invalidating
+      // here rebuilt a full-resolution ID buffer on every hover/pulse frame.
       stats.frames++;
       for (const fn of frameHooks) { try { fn(state, t0); } catch (e) { console.error(e); } }
     }
@@ -192,6 +202,7 @@ export function createRenderer(ctx, atlas, opts) {
       const p = pending; pending = null;
       try {
         if (!pick.valid) {
+          stats.pickPasses++;
           pick.render(ctx.w, ctx.h, () => {
             const bp = bandParams(state.band, state.scale);
             points.draw(textures, atlas.N, {
@@ -202,6 +213,7 @@ export function createRenderer(ctx, atlas, opts) {
             });
           });
         }
+        stats.pickReads++;
         p.resolve(pick.read(p.x * ctx.dpr, p.y * ctx.dpr));
       } catch (e) { p.resolve(-1); }
     }
@@ -210,13 +222,23 @@ export function createRenderer(ctx, atlas, opts) {
     times.push(dt); if (times.length > 120) times.shift();
     fpsCount++;
     if (t0 - fpsT0 >= 1000) { stats.fps = Math.round(fpsCount * 1000 / Math.max(1, t0 - fpsT0)); fpsCount = 0; fpsT0 = t0; const s = times.slice().sort((a, b) => a - b); stats.p50 = s[Math.floor(s.length * 0.5)] || 0; stats.p95 = s[Math.floor(s.length * 0.95)] || 0; }
-    if (animating || dirty.scene || pending) { raf = requestAnimationFrame(frame); }
+    inFrame = false;
+    if (animating || dirty.scene || pending) { requestFrame(); }
     else running = false;
   }
   function requestFrame() {
-    if (destroyed) return;
+    if (destroyed || suspended || ctx.lost || inFrame) return;
     if (!raf) { running = true; raf = requestAnimationFrame(frame); }
   }
+  function onVisibility() {
+    suspended = document.hidden;
+    if (suspended) {
+      if (raf) cancelAnimationFrame(raf);
+      raf = 0; running = false;
+      if (pending) { pending.resolve(-1); pending = null; }
+    } else { dirty.scene = true; requestFrame(); }
+  }
+  document.addEventListener('visibilitychange', onVisibility);
   function syncCamera() {
     const cam = state.cam; if (!cam) return;
     state.mat = cam.matrix(); state.scale = cam.scale; state.viewport = [cam.width, cam.height];
@@ -237,20 +259,25 @@ export function createRenderer(ctx, atlas, opts) {
     getStage() { return state.stage === 1 ? 'blueprint' : 'galaxy'; },
     setCamera(cam) { state.cam = cam; syncCamera(); requestFrame(); },
     cameraChanged() { if (!state.cam) return; syncCamera(); requestFrame(); },
-    setLayoutT(t) { t = Math.min(1, Math.max(0, t)); if (t !== state.t) { state.t = t; dirty.scene = dirty.hulls = true; requestFrame(); } },
-    setSession(s) { s = (s === null || s === undefined) ? 65535 : s; if (s !== state.session) { state.session = s; dirty.scene = dirty.hulls = true; requestFrame(); } },
+    setLayoutT(t) { t = Math.min(1, Math.max(0, t)); if (t !== state.t) { state.t = t; dirty.scene = dirty.hulls = true; pick.invalidate(); requestFrame(); } },
+    setSession(s) { s = (s === null || s === undefined) ? 65535 : s; if (s !== state.session) { state.session = s; dirty.scene = dirty.hulls = true; pick.invalidate(); requestFrame(); } },
     getSession() { return state.session; },
+    setAmbientMotion(on) { ambientMotion = !!on && motionOK; dirty.scene = true; requestFrame(); },
+    setTechnical(on) { technical = !!on; dirty.scene = true; requestFrame(); },
+    getAmbientMotion() { return ambientMotion; },
+    // Overlay-only changes need a drawn frame to run the label hooks.
+    overlayChanged() { dirty.scene = true; requestFrame(); },
     setLens(id) { const v = LENS_ID[id] !== undefined ? LENS_ID[id] : 0; if (v !== state.lens) { state.lens = v; dirty.scene = true; requestFrame(); } },
     setMask(u8) { state.mask = u8 || null; textures.setMask(u8); state.hasSel = !!u8; let c = 0; if (u8) for (let i = 0; i < u8.length; i++) if (u8[i]) c++; state.maskCount = c; dirty.scene = true; requestFrame(); },
     setSelection(idx) { idx = idx === undefined ? -1 : idx; if (idx !== state.sel) { state.sel = idx; state.selDepth = (idx >= 0 && idx < atlas.nDecl && S.DPTH[idx] !== 255) ? S.DPTH[idx] : 0; dirty.scene = true; requestFrame(); } },
     setHover(idx) { idx = idx === undefined ? -1 : idx; if (idx !== state.hover) { state.hover = idx; state.hoverFan = idx >= 0 ? (idx >= atlas.nDecl ? atlas.srev.off[idx + 1] - atlas.srev.off[idx] : S.SOFF[idx + 1] - S.SOFF[idx]) : 0; dirty.scene = true; requestFrame(); } },
     // dir: +1 (default) the ancestry pulse travelling INWARD from the selection toward the bedrock;
     // -1 the evidence flood travelling OUTWARD from a cited datum through everything that leans on it
-    setPulse(t0, dir) { state.pulseT0 = t0 || 0; state.pulseOn = !!t0; state.pulseDir = dir === -1 ? -1 : 1; dirty.scene = true; requestFrame(); },
+    setPulse(t0, dir) { state.pulseT0 = t0 || 0; state.pulseOn = !!t0 && motionOK; state.pulseDir = dir === -1 ? -1 : 1; dirty.scene = true; requestFrame(); },
     setBand(b) { if (b !== state.band) { state.band = b; dirty.scene = dirty.hulls = true; requestFrame(); } },
     setIsolate(mode, kind) { mode = mode | 0; kind = kind | 0; if (mode !== state.isolate || kind !== state.isolateKind) { state.isolate = mode; state.isolateKind = kind; dirty.scene = dirty.hulls = true; pick.invalidate(); requestFrame(); } },
     setPalette(p) { palette = p; dirty.scene = dirty.hulls = true; requestFrame(); },
-    pick(x, y) { return new Promise((resolve) => { if (pending) pending.resolve(-1); pending = { x, y, resolve }; requestFrame(); }); },
+    pick(x, y) { if (destroyed || suspended || ctx.lost) return Promise.resolve(-1); return new Promise((resolve) => { if (pending) pending.resolve(-1); pending = { x, y, resolve }; requestFrame(); }); },
     requestFrame, onFrame(fn) { frameHooks.add(fn); return () => frameHooks.delete(fn); },
     get state() { return state; },
     invalidate() { dirty.scene = dirty.hulls = true; requestFrame(); },
@@ -294,7 +321,7 @@ export function createRenderer(ctx, atlas, opts) {
       }
       return (opts2 && opts2.detail) ? { lit, corner } : lit;
     },
-    destroy() { destroyed = true; if (raf) cancelAnimationFrame(raf); textures.destroy(); points.destroy(); edges.destroy(); rings.destroy(); hulls.destroy(); sheet.destroy(); pick.destroy(); },
+    destroy() { destroyed = true; document.removeEventListener('visibilitychange', onVisibility); if (raf) cancelAnimationFrame(raf); if (pending) pending.resolve(-1); textures.destroy(); points.destroy(); edges.destroy(); rings.destroy(); hulls.destroy(); sheet.destroy(); pick.destroy(); },
     emberCount, sessionMin, sessionMax: manifestMax,
   };
   return renderer;

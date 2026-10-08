@@ -14,6 +14,7 @@
 import { THEME_CSS } from '../styles/theme.js';
 import { FONT_HEAD } from '../styles/typography.js';
 import { FOUNDATION_CSS, ATLAS_DESIGN_CSS } from '../styles/design-system.js';
+import { WORKSPACE_CSS } from './workspace-style.js';
 
 // The 5-line theme bootstrap, copied VERBATIM from html/shell.js so the two
 // pages agree on the localStorage key and the pre-paint attribute.
@@ -551,27 +552,47 @@ const BODY = String.raw`
   <a href="#atlas-search" class="a-skip">Skip to search</a>
   <header id="atlas-bar" role="banner">
     <a class="a-back" href="/" title="Back to the PhysProof dashboard">&larr; PhysProof</a>
-    <span class="a-title">Proof Atlas</span>
-    <nav id="atlas-crumb" aria-label="Breadcrumb"></nav>
+    <div class="a-identity"><h1 class="a-title">Proof Atlas</h1><p class="a-subtitle">A map of what follows from what.</p></div>
     <div id="atlas-search-wrap">
-      <input id="atlas-search" type="search" placeholder="Search a statement or file  ( / )" autocomplete="off" spellcheck="false" aria-label="Search declarations and modules" aria-expanded="false" aria-controls="atlas-search-results">
+      <input id="atlas-search" type="search" role="combobox" aria-autocomplete="list" placeholder="Find a region, file or statement…  /" autocomplete="off" spellcheck="false" aria-label="Search regions, declarations and modules" aria-expanded="false" aria-controls="atlas-search-results">
       <div id="atlas-search-results" role="listbox" hidden></div>
     </div>
-    <div class="a-btns" role="toolbar" aria-label="Atlas controls">
-      <div class="a-menu-wrap"><button class="a-btn" id="atlas-btn-lens" aria-haspopup="menu" aria-expanded="false" title="Colour the atlas by a different question">Lens</button></div>
-      <button class="a-btn" id="atlas-btn-layout" aria-pressed="false" title="Toggle the polar sun and the flat cross-section">Layout</button>
-      <button class="a-btn" id="atlas-btn-stage" aria-pressed="false" title="Draw the atlas as a blueprint sheet instead of a dark galaxy">Stage</button>
-      <button class="a-btn" id="atlas-btn-book" aria-pressed="false" title="The companion book: the atlas as chapters, scroll-linked to the drawing">Book</button>
-      <button class="a-btn" id="atlas-btn-time" aria-pressed="false" title="Show the time-lapse scrubber">Time</button>
-      <button class="a-btn" id="atlas-btn-guide" aria-pressed="true" title="What am I looking at?">Guide</button>
-      <button class="a-btn" id="atlas-btn-legend" aria-pressed="false" title="What every colour and shape means">Legend</button>
-      <button class="a-btn" id="atlas-btn-names" aria-pressed="false" title="Plain words or Lean names">Names</button>
-      <button class="a-btn a-small" id="atlas-btn-keys" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts">?</button>
+    <div class="a-workbar" aria-label="Atlas controls">
+      <button class="a-btn a-primary" id="atlas-btn-explore" aria-pressed="false" aria-controls="atlas-explorer">Explore</button>
+      <div class="a-menu-wrap"><button class="a-btn" id="atlas-btn-lens" aria-haspopup="menu" aria-expanded="false" title="Choose what the colours show">Honesty ⌄</button></div>
+      <button class="a-btn" id="atlas-btn-book" aria-pressed="false" title="Read the companion chapters beside the map">Read</button>
+      <details class="a-settings" id="atlas-settings">
+        <summary class="a-btn">View</summary>
+        <div class="a-settings-pop">
+          <h3>Map appearance</h3>
+          <button class="a-btn" id="atlas-btn-layout" aria-pressed="false">Layout: Radial map</button>
+          <button class="a-btn" id="atlas-btn-stage" aria-pressed="false">Palette: Night</button>
+          <button class="a-btn" id="atlas-btn-names" aria-pressed="false">Lean identifiers</button>
+          <button class="a-btn" id="atlas-btn-motion" aria-pressed="false">Ambient animation</button>
+          <h3>Tools &amp; context</h3>
+          <button class="a-btn" id="atlas-btn-drawing" aria-pressed="false">Technical drawing</button>
+          <button class="a-btn" id="atlas-btn-legend" aria-pressed="false">Colour &amp; symbol key</button>
+          <button class="a-btn" id="atlas-btn-time" aria-pressed="false">Session history</button>
+          <button class="a-btn" id="atlas-btn-guide" aria-pressed="false">How to read this map</button>
+          <button class="a-btn" id="atlas-btn-keys">Keyboard shortcuts</button>
+          <p>The map rests when still. Turn on ambient animation for pulsing open work.</p>
+        </div>
+      </details>
+      <div class="a-toolbar-spacer"></div>
+      <nav id="atlas-crumb" aria-label="Breadcrumb"></nav>
     </div>
   </header>
   <main id="atlas-stage" role="main" aria-label="Proof atlas stage">
     <canvas id="atlas-gl" aria-label="Interactive map of every declaration in the PhysProof Lean source" role="img" tabindex="0"></canvas>
     <canvas id="atlas-labels" aria-hidden="true"></canvas>
+    <div id="atlas-context"><strong>Explore the proof</strong><span>Loading regions and declarations…</span></div>
+    <aside id="atlas-explorer" aria-label="Explore regions" hidden></aside>
+    <div id="atlas-map-key" aria-label="Map colour summary"><span class="a-key-label">Honesty</span><span><i></i>Kernel pure</span><span><i class="a-key-open"></i>Open work</span><span><i class="a-key-axiom"></i>Project axioms</span></div>
+    <div id="atlas-map-tools" aria-label="Map navigation">
+      <button id="atlas-zoom-out" aria-label="Zoom out" title="Zoom out (−)">−</button>
+      <button id="atlas-fit" title="Fit the whole atlas (0)">Fit map</button>
+      <button id="atlas-zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+    </div>
     <div id="atlas-tooltip" role="status" hidden></div>
     <div id="atlas-status" role="status" aria-live="polite"></div>
     <div id="atlas-fallback" hidden></div>
@@ -591,7 +612,7 @@ const BODY = String.raw`
       </div>
     </div>
     <aside id="atlas-inspect" class="a-panel" aria-label="Inspect" hidden></aside>
-    <section id="atlas-guide" class="a-panel" aria-label="Guide"></section>
+    <section id="atlas-guide" class="a-panel" aria-label="Guide" hidden></section>
     <section id="atlas-legend" class="a-panel" aria-label="Legend" hidden></section>
     <section id="atlas-timeline" class="a-panel" aria-label="Time-lapse" hidden></section>
     <section id="atlas-keys" class="a-panel" aria-label="Keyboard shortcuts" hidden></section>
@@ -627,7 +648,7 @@ export function buildAtlasHtml(opts) {
     + '<meta name="description" content="Every module and declaration of the PhysProof Lean source as one GPU-drawn map: distance from the centre is depth of reasoning above the mathematical bedrock, light is kernel purity.">\n'
     + '<meta name="theme-color" content="#0d0d0d">\n'
     + FONT_HEAD + '\n'
-    + '<style>' + THEME_CSS + ATLAS_CSS + FOUNDATION_CSS + ATLAS_DESIGN_CSS + '</style>\n'
+    + '<style>' + THEME_CSS + ATLAS_CSS + FOUNDATION_CSS + ATLAS_DESIGN_CSS + WORKSPACE_CSS + '</style>\n'
     + '</head>\n<body>'
     + BODY
     + '<script defer src="' + scriptSrc + '"><\/script>\n'

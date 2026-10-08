@@ -3,7 +3,7 @@
 // pointer → pick → hover (tooltip); click → select; drag → pan (inertia);
 // wheel → zoom about cursor; pinch; double-tap/-click → zoom in ×2;
 // long-press (phone) → tooltip. Keyboard: arrows pan, +/- zoom, 0 fit, Esc
-// clear, / search, 1 2 3 band snap, Tab cycle labelled nodes, Enter open,
+// clear, / search, 1 2 3 band snap, comma/period cycle labelled nodes, Enter open,
 // ↓/↑ jump to highest-fan-in dep / dependent, [ ] session step, ? shortcuts,
 // L layout, S stage (galaxy/blueprint), T time-lapse, G guide, N names.
 export function createInteract(o) {
@@ -14,22 +14,26 @@ export function createInteract(o) {
   let pinchDist = 0, pinchScale = 1, pinchMid = null;
   let hoverTimer = 0, lastHoverAt = 0, longPress = 0;
   let lastTap = 0;
+  let hoverVersion = 0;
   const HOVER_MS = 40;
 
   function rel(ev) { const r = canvas.getBoundingClientRect(); return [ev.clientX - r.left, ev.clientY - r.top]; }
   function fine() { try { return matchMedia('(pointer: fine)').matches; } catch (e) { return true; } }
 
   async function doHover(x, y) {
-    if (!fine()) return;
+    if (!fine() || dragging || pointers.size) return;
     const now = performance.now();
     if (now - lastHoverAt < HOVER_MS) { clearTimeout(hoverTimer); hoverTimer = setTimeout(() => doHover(x, y), HOVER_MS); return; }
     lastHoverAt = now;
+    const version = ++hoverVersion;
     const idx = await renderer.pick(x, y);
+    if (version !== hoverVersion || dragging || pointers.size) return;
     app.hover(idx, x, y);
     canvas.classList.toggle('is-pointing', idx >= 0);
   }
 
   canvas.addEventListener('pointerdown', (ev) => {
+    clearTimeout(hoverTimer); hoverVersion++;
     canvas.focus({ preventScroll: true });
     canvas.setPointerCapture(ev.pointerId);
     const [x, y] = rel(ev);
@@ -37,6 +41,7 @@ export function createInteract(o) {
     if (pointers.size === 1) {
       dragging = true; moved = false; downX = lastX = x; downY = lastY = y;
       camera.stop();
+      camera.beginDrag();
       if (!fine()) { clearTimeout(longPress); longPress = setTimeout(async () => { const idx = await renderer.pick(x, y); app.hover(idx, x, y, true); }, 450); }
     } else if (pointers.size === 2) {
       const ps = Array.from(pointers.values());
@@ -79,18 +84,19 @@ export function createInteract(o) {
     if (dragging && pointers.size === 0) {
       dragging = false;
       canvas.classList.remove('is-dragging');
-      if (moved) { camera.releaseWithInertia(); if (motionOK) renderer.requestFrame(); }
-      else {
+      if (moved && ev.type !== 'pointercancel') { camera.releaseWithInertia(); if (motionOK) renderer.requestFrame(); }
+      else if (ev.type === 'pointercancel') camera.stop();
+      else if (ev.type !== 'pointercancel') {
         const now = performance.now();
         if (now - lastTap < 320 && !fine()) { camera.zoomAt(x, y, 2); lastTap = 0; }
         else { lastTap = now; renderer.pick(x, y).then((idx) => app.select(idx, { fromClick: true })); }
       }
     }
-    if (pointers.size === 0) dragging = false;
+    if (pointers.size === 0) { dragging = false; camera._dragging = false; }
   };
   canvas.addEventListener('pointerup', finish);
   canvas.addEventListener('pointercancel', finish);
-  canvas.addEventListener('pointerleave', () => { if (!dragging) app.hover(-1); });
+  canvas.addEventListener('pointerleave', () => { clearTimeout(hoverTimer); hoverVersion++; if (!dragging) app.hover(-1); canvas.classList.remove('is-pointing'); });
   canvas.addEventListener('wheel', (ev) => {
     ev.preventDefault();
     const [x, y] = rel(ev);
@@ -103,9 +109,13 @@ export function createInteract(o) {
   canvas.addEventListener('contextmenu', (ev) => ev.preventDefault());
 
   // ---- keyboard (on the canvas and document when nothing editable has focus)
-  function editable(el) { return el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable); }
+  function editable(el) { return el && (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.tagName === 'SELECT' || el.isContentEditable); }
   document.addEventListener('keydown', (ev) => {
+    if (ev.defaultPrevented || ev.metaKey || ev.ctrlKey) return;
     if (editable(document.activeElement)) { if (ev.key === 'Escape') { document.activeElement.blur(); app.escape(); } return; }
+    // Native controls keep their Enter/Space/arrow/Tab behavior. In particular,
+    // pressing Enter on a menu item must not also select the hovered node.
+    if (document.activeElement?.closest('button, a, summary, [role="menu"]') && ev.key !== 'Escape' && ev.key !== '/') return;
     const step = 60;
     switch (ev.key) {
       case 'ArrowLeft': if (app.tourActive && app.tourActive()) { app.tourStep(-1); } else if (ev.altKey) { app.jump('dep'); } else camera.panBy(step, 0); break;
@@ -120,7 +130,8 @@ export function createInteract(o) {
       case '1': app.bandSnap(0); break;
       case '2': app.bandSnap(1); break;
       case '3': app.bandSnap(2); break;
-      case 'Tab': if (document.activeElement === canvas || document.activeElement === document.body) { ev.preventDefault(); app.cycleLabel(ev.shiftKey ? -1 : 1); } break;
+      case '.': app.cycleLabel(1); break;
+      case ',': app.cycleLabel(-1); break;
       case 'Enter': app.enter(); break;
       case '[': app.stepSession(-1, ev.shiftKey ? 10 : 1); break;
       case ']': app.stepSession(1, ev.shiftKey ? 10 : 1); break;

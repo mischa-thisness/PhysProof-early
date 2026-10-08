@@ -56,6 +56,25 @@ The Atlas canvas retains its dark galaxy and blueprint stages. Those
 data-visualization palettes have their own contrast and semantic constraints.
 Its navigation and inspector use the shared interface system.
 
+Atlas opens as a map with a region index, a descriptive title, search, and
+visible zoom/fit controls. **Explore** browses regions and guided journeys;
+**Read** opens the companion chapters; **View** contains layout, palette,
+identifiers, the colour key, history, and the optional technical drawing.
+The selected region, file, or statement supplies the map and browser titles.
+Region counts come from the loaded atlas. The drafting frame, revisions,
+callouts, and full legend remain available in Technical drawing.
+
+Camera framing reserves the visible explorer and inspector, including the
+phone's bottom sheet. Region browsing closes the explorer on compact screens.
+Search has keyboard options and an explicit empty state; Tab follows native
+controls, while comma/period cycle labelled statements on the map.
+
+The map rests when still. Ambient animation is opt-in and reduced motion is
+respected. Picking is invalidated by geometry changes, independently of colour
+and hover. Label candidates use world-space buckets at each fixed layout and
+a full scan during the layout morph. Text metrics are cached and refreshed
+after fonts load. Keep those invalidation rules explicit when adding effects.
+
 ## Layout and interactions
 
 The header has an identity/navigation row and a full-width evidence strip.
@@ -116,3 +135,11 @@ KaTeX, D3, WebGL rendering, all assistive technologies, or mathematical
 correctness. The separate smoke and Atlas suites retain those narrower
 integration checks. Use tests/dashboard-mobile-audit.js for detailed
 touch-target, content-vitality, scrolling, and short-viewport diagnostics.
+
+For Atlas, run `node tests/atlas-render.mjs --require-gl` against the current
+generated atlas. `--workspace-only` checks navigation, responsiveness, idle
+rendering, picking reuse, camera reload, and fallback without the longer book
+and evidence exercises. `tests/atlas-spatial.mjs` compares candidate buckets
+against a brute-force oracle; `tests/atlas-camera.mjs` checks drag displacement
+and inertia. Headless SwiftShader timings are diagnostic, not hardware FPS.
+`tests/atlas-state.mjs` checks immediate camera saving and silent history restore.

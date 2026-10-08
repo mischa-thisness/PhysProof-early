@@ -94,7 +94,7 @@ export function createStore(initial) {
       }
       if (!changed.length) return;
       emit(changed);
-      if (opts.silent) return;
+      if (opts.silent || suppress) return;
       const push = opts.push !== undefined ? opts.push : changed.includes('focus');
       if (push) { clearTimeout(replaceTimer); writeURL(true); }
       else {
@@ -102,9 +102,13 @@ export function createStore(initial) {
         replaceTimer = setTimeout(() => writeURL(false), 250);
       }
     },
+    // Explicit navigation such as Fit map commits its final camera before a
+    // reload; pointer-driven updates still use the debounce above.
+    flush() { clearTimeout(replaceTimer); writeURL(false); },
     snapshot,
     // Restore from popstate without writing the URL back.
     restore(snap) {
+      clearTimeout(replaceTimer);
       suppress = true;
       try { store.set(snap, { silent: false }); } finally { suppress = false; }
     },

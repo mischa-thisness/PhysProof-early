@@ -3,8 +3,8 @@
 //
 // Beyond the render floors (labels, lit pixels, inspect, fallback) this also
 // asserts the BLUEPRINT layer added in the "atlas as blueprint" pass: the
-// title block carries live values, the legend is on the sheet without being
-// asked for, the frontier pass found work, dimension figures are drawn, and
+// title block carries live values, Technical drawing puts its legend on the
+// sheet, the frontier pass found work, dimension figures are drawn, and
 // the second stage renders on a different ground. Fields the pipeline supplies
 // optionally (callouts, revisions) are asserted PRESENT when the manifest has
 // them and asserted ABSENT-AND-SILENT when it does not, so an older manifest
@@ -19,7 +19,7 @@
 // tried and the one that yields a webgl2 context is reported. Then the page is
 // relaunched with WebGL disabled to assert the DOM fallback.
 //
-//   node tests/atlas-render.mjs [--data DIR] [--out DIR] [--require-gl]
+//   node tests/atlas-render.mjs [--data DIR] [--out DIR] [--require-gl] [--workspace-only]
 //
 // Data dir default: .proof-atlas if it has a manifest.json, else
 // tests/fixtures/atlas. Exit 1 on a hard failure.
@@ -34,6 +34,7 @@ const ROOT = path.resolve(HERE, '..');
 const argv = process.argv.slice(2);
 const arg = (k, d) => { const i = argv.indexOf(k); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };
 const REQUIRE_GL = argv.includes('--require-gl');
+const WORKSPACE_ONLY = argv.includes('--workspace-only');
 const OUT = path.resolve(arg('--out', path.join(ROOT, '.atlas-render-out')));
 let DATA = arg('--data', null);
 if (!DATA) DATA = fs.existsSync(path.join(ROOT, '.proof-atlas', 'manifest.json')) ? path.join(ROOT, '.proof-atlas') : path.join(ROOT, 'tests', 'fixtures', 'atlas');
@@ -249,6 +250,44 @@ console.log('using flag set: ' + chosen.name);
     await page.screenshot({ path: path.join(OUT, 'atlas-band0.png') });
     await page.screenshot({ path: path.join(OUT, 'atlas-galaxy-band0.png') });
 
+    // Default workspace: browsing is visible, drafting detail is optional.
+    const workspace = await page.evaluate(() => ({
+      regions: document.querySelectorAll('.a-ex-region').length,
+      heading: document.querySelector('#atlas-context strong').textContent,
+      technical: getComputedStyle(document.getElementById('atlas-margin')).display,
+      title: document.title,
+    }));
+    check('workspace starts with the region index and a clear overview title', workspace.regions === manifest.counts.regions && workspace.heading.length > 10 && workspace.technical === 'none', JSON.stringify(workspace));
+    const workspacePerf = await page.evaluate(async () => {
+      const a = window.__atlas, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+      a.camera.stop(); a.camera.setView(0, 0, 4.5); await a.debug.frame();
+      await wait(120);
+      const before = a.renderer.stats.frames; await wait(300);
+      const idle = a.renderer.stats.frames - before;
+      const p0 = a.renderer.stats.pickPasses;
+      await a.renderer.pick(120, 140);
+      const first = a.renderer.stats.pickPasses - p0;
+      a.renderer.setHover(0);
+      await a.renderer.pick(124, 142);
+      const reused = a.renderer.stats.pickPasses - p0;
+      a.camera.setView(5, 0, 4.5);
+      await a.renderer.pick(124, 142);
+      const moved = a.renderer.stats.pickPasses - p0;
+      const h0 = a.renderer.stats.hullRebuilds;
+      a.camera.setView(10, 0, 4.5); await a.debug.frame();
+      const hulls = a.renderer.stats.hullRebuilds - h0;
+      const candidates = a.debug.labelMs().candidates;
+      a.renderer.setHover(-1); await a.debug.fit(); await a.debug.frame();
+      return { idle, first, reused, moved, hulls, candidates, N: a.atlas.N };
+    });
+    check('stationary close-up renders no idle frames', workspacePerf.idle === 0, JSON.stringify(workspacePerf));
+    check('hover reuses the pick buffer; camera movement rebuilds it', workspacePerf.first === 1 && workspacePerf.reused === 1 && workspacePerf.moved === 2, JSON.stringify(workspacePerf));
+    check('close-up skips invisible density hulls and narrows label candidates', workspacePerf.hulls === 0 && workspacePerf.candidates < workspacePerf.N, JSON.stringify(workspacePerf), manifest.counts.decls < 100);
+    if (!WORKSPACE_ONLY) {
+    await page.click('#atlas-settings > summary');
+    await page.click('#atlas-btn-drawing');
+    await page.evaluate(() => window.__atlas.debug.frame());
+
     // Warm the label pass before quoting a budget: the first pass pays for font
     // load, the first measureText of every string, and a cold curved-text
     // advance cache. A one-sample p50 is a cold-start number, not a budget.
@@ -342,7 +381,7 @@ console.log('using flag set: ' + chosen.name);
     check('title block: DWG + SCALE + REV are live, non-empty',
       /^DWG PP-[0-9a-f]{4,}/.test(bp.dwg) && /\d/.test(bp.scale) && /\S/.test(bp.rev) && bp.rowsNonEmpty >= 6,
       `dwg=${JSON.stringify(bp.dwg)} scale=${JSON.stringify(bp.scale)} rev=${JSON.stringify(bp.rev)} rows=${bp.rowsNonEmpty}`);
-    check('legend is on the sheet without interaction', bp.legendVisible && bp.legendText > 200, `visible=${bp.legendVisible} chars=${bp.legendText}`);
+    check('technical drawing keeps its legend on the sheet', bp.legendVisible && bp.legendText > 200, `visible=${bp.legendVisible} chars=${bp.legendText}`);
     check('general notes are on the sheet', bp.notesVisible && bp.notesText > 200, `visible=${bp.notesVisible} chars=${bp.notesText}`);
     check('frontier count > 0', bp.frontier > 0, `${bp.frontier} statements closable today`, manifest.counts.decls < 100);
     check('at least one dimension figure drawn', (bp.kinds.dim || 0) >= 1, JSON.stringify(bp.kinds));
@@ -492,6 +531,7 @@ console.log('using flag set: ' + chosen.name);
       return { frames: n, ms: performance.now() - t0, stats: a.debug.stats() };
     });
     console.log(`  scripted pan: ${perf.frames} rAF ticks in ${perf.ms.toFixed(0)} ms (~${(perf.frames / perf.ms * 1000).toFixed(1)} fps), renderer p50 ${perf.stats.p50.toFixed(1)} ms p95 ${perf.stats.p95.toFixed(1)} ms`);
+    }
   } else if (hasData && !isGL) {
     const fb = await page.evaluate(() => { const f = document.getElementById('atlas-fallback'); return { hidden: f.hidden, len: (f.textContent || '').length }; });
     check('no-GL fallback rendered (data present)', !fb.hidden && fb.len > 200, JSON.stringify(fb));
@@ -509,7 +549,7 @@ console.log('using flag set: ' + chosen.name);
 // 4b. the blueprint stage: same data, different ground. The check is a PIXEL
 // one — a stage that only changed a CSS variable but never reached the GL clear
 // colour would still look like the galaxy where it matters.
-if (hasData) {
+if (hasData && !WORKSPACE_ONLY) {
   const { browser, page, errors } = await launch(chosen.args);
   await page.goto(ORIGIN + '/atlas?stage=blueprint', { waitUntil: 'domcontentloaded', timeout: 60000 });
   let ok = false;
@@ -569,7 +609,7 @@ if (hasData) {
 // chapters must build lazily from the bin + manifest, landmark statements must
 // arrive from the region's detail shard, a route must draw on the drawing and
 // clear again, and the two sync directions must both move something real.
-if (hasData) {
+if (hasData && !WORKSPACE_ONLY) {
   const { browser, page, errors } = await launch(chosen.args);
   // The sync LOGIC is the subject here, not the easing: under SwiftShader the
   // browser's rAF ticks at ~2.7 fps, so smooth scrollIntoView and eased camera
@@ -732,7 +772,7 @@ if (hasData) {
 // 4d. guided tours: a pathway played one stop at a time. The card must narrate
 // from manifest `stops`, the active badge must grow (kind route-here), arrows
 // must advance, the URL must carry ?tour&stop, and Esc must put it all back.
-if (hasData && Array.isArray(manifest.pathways) && manifest.pathways.length) {
+if (hasData && !WORKSPACE_ONLY && Array.isArray(manifest.pathways) && manifest.pathways.length) {
   const { browser, page, errors } = await launch(chosen.args);
   await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
   const pw0 = manifest.pathways[0];
@@ -806,7 +846,7 @@ if (hasData && Array.isArray(manifest.pathways) && manifest.pathways.length) {
 // 4e. the empirical lens (s888): colour is accuracy and verdict. Present <=> manifest.validation;
 //     on the EMP-free fixture ?lens=empirical coerces to honesty with a status line. Motion stays ON
 //     here (the later flood / settle checks need it).
-{
+if (!WORKSPACE_ONLY) {
   const { browser, page, errors } = await launch(chosen.args);
   await page.goto(ORIGIN + '/atlas?lens=empirical', { waitUntil: 'domcontentloaded', timeout: 60000 });
   let ok = false;
@@ -876,6 +916,88 @@ if (hasData && Array.isArray(manifest.pathways) && manifest.pathways.length) {
   const realE = filterErrors(errors);
   check('no console errors under the empirical lens', realE.length === 0, realE.slice(0, 3).join(' | '));
   await browser.close();
+}
+
+// Workspace navigation exercises real controls, including a phone viewport.
+if (hasData) {
+  const { browser, page, errors } = await launch(chosen.args);
+  await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+  try {
+    await page.goto(ORIGIN + '/atlas', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => !!window.__atlas?.camera, { timeout: 20000 });
+    await page.evaluate(() => window.__atlas.ready);
+    const region = await page.evaluate(() => ({ name: window.__atlas.atlas.regionName(0), slug: window.__atlas.atlas.regionSlug(0) }));
+    await page.type('#atlas-search', region.name, { delay: 0 });
+    await page.keyboard.press('ArrowDown');
+    const active = await page.$eval('#atlas-search', (el) => ({ expanded: el.getAttribute('aria-expanded'), active: el.getAttribute('aria-activedescendant') }));
+    check('search arrows expose an active option to assistive technology', active.expanded === 'true' && !!active.active, JSON.stringify(active));
+    await page.keyboard.press('Enter');
+    const selected = await page.evaluate(() => ({ focus: window.__atlas.state.get().focus, title: document.title, heading: document.querySelector('#atlas-context strong').textContent }));
+    check('search selects a region and updates the visible and browser titles', selected.focus === 'r:' + region.slug && selected.title.includes(region.name) && selected.heading === region.name, JSON.stringify(selected));
+    // With focus still selected, dismissing search must not clear the map.
+    await page.click('#atlas-search', { clickCount: 3 });
+    await page.type('#atlas-search', 'zzzz_atlas_missing_zzzz', { delay: 0 });
+    await page.keyboard.press('ArrowDown');
+    const empty = await page.$eval('#atlas-search-results', (el) => !el.hidden && /No matches/.test(el.textContent));
+    await page.keyboard.press('Escape');
+    const kept = await page.evaluate(() => window.__atlas.state.get().focus);
+    check('empty search is explained and Escape preserves the selection', empty && kept === selected.focus);
+    await page.focus('#atlas-search');
+    await page.keyboard.press('Tab');
+    const tabbed = await page.evaluate(() => document.activeElement.id);
+    check('Tab leaves search for the next native control', tabbed === 'atlas-btn-explore', tabbed);
+    await page.click('#atlas-fit');
+    const view = await page.evaluate(() => window.__atlas.camera.toV());
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => !!window.__atlas?.camera);
+    await page.evaluate(() => window.__atlas.ready);
+    const restored = await page.evaluate(() => window.__atlas.camera.toV());
+    check('reloading a fitted camera restores its view instead of chasing its zone', view === restored, `${view} -> ${restored}`);
+    await page.click('#atlas-settings > summary');
+    const reduced = await page.$eval('#atlas-btn-motion', (el) => el.disabled);
+    check('ambient motion respects the reduced-motion preference', reduced);
+    await page.click('#atlas-btn-drawing');
+    const drawing = await page.$eval('#atlas-margin', (el) => getComputedStyle(el).display !== 'none');
+    await page.click('#atlas-settings > summary');
+    await page.click('#atlas-btn-drawing');
+    const ordinary = await page.$eval('#atlas-margin', (el) => getComputedStyle(el).display === 'none');
+    check('technical drawing is optional and reversible', drawing && ordinary);
+
+    await page.setViewport({ width: 390, height: 844 });
+    await page.goto(ORIGIN + '/atlas', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => !!window.__atlas?.camera);
+    await page.evaluate(() => window.__atlas.ready);
+    const bounds = async (selector) => page.$eval(selector, (el) => { const r = el.getBoundingClientRect(); return { left: r.left, right: r.right, bottom: r.bottom, top: r.top, width: innerWidth, height: innerHeight }; });
+    const inside = (r) => r.left >= 0 && r.right <= r.width + 1 && r.top >= 0 && r.bottom <= r.height + 1;
+    await page.click('#atlas-btn-lens');
+    const lens = await bounds('.a-menu');
+    check('phone colour menu stays inside the viewport', inside(lens), JSON.stringify(lens));
+    await page.keyboard.press('Escape');
+    await page.click('#atlas-settings > summary');
+    const options = await bounds('.a-settings-pop');
+    check('phone View menu stays inside the viewport', inside(options), JSON.stringify(options));
+    await page.click('#atlas-settings > summary');
+    await page.screenshot({ path: path.join(OUT, 'atlas-workspace-phone.png') });
+    await page.click('#atlas-btn-explore');
+    await page.click('.a-ex-region');
+    const phoneSelected = await page.evaluate(() => ({ closed: document.getElementById('atlas-explorer').hidden, focus: window.__atlas.state.get().focus }));
+    check('choosing a phone region closes the explorer and opens its inspector', phoneSelected.closed && phoneSelected.focus === 'r:' + region.slug, JSON.stringify(phoneSelected));
+    const framing = await page.evaluate(() => {
+      const a = window.__atlas, i = 0;
+      a.debug.focusNode(i);
+      const [x, y] = a.camera.worldToScreen(...a.atlas.sunXY(i));
+      const stage = document.getElementById('atlas-stage').getBoundingClientRect();
+      const panel = document.getElementById('atlas-inspect').getBoundingClientRect();
+      return { x, y, panelTop: panel.top - stage.top, width: stage.width };
+    });
+    check('phone selection is framed above the bottom inspector', framing.x > 0 && framing.x < framing.width && framing.y > 0 && framing.y < framing.panelTop, JSON.stringify(framing));
+    await page.screenshot({ path: path.join(OUT, 'atlas-workspace-phone-selection.png') });
+    await page.setViewport({ width: 844, height: 390 });
+    await page.click('#atlas-settings > summary');
+    const landscape = await bounds('.a-settings-pop');
+    check('landscape View options remain reachable within the screen', inside(landscape), JSON.stringify(landscape));
+    check('workspace controls produce no console errors', filterErrors(errors).length === 0, filterErrors(errors).join(' | '));
+  } finally { await browser.close(); }
 }
 
 // 5. forced fallback: no WebGL

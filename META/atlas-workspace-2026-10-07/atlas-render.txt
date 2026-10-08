@@ -1,0 +1,133 @@
+data dir: /home/mischa/projects/PhysProof/.proof-atlas
+out dir:  /tmp/atlas-release
+atlas-gloss-gen: 36 entries -> dashboard/src/atlas/data/gloss.gen.js (15345 bytes)
+npm notice run physproof-dash@0.2.0 npx
+npm notice run 'esbuild' /home/mischa/projects/PhysProof/dashboard/src/atlas/main.js --bundle --format=iife --minify --charset=ascii --target=es2022 --outfile=/tmp/atlas-release/atlas.dev.js
+
+  ../../../../../tmp/atlas-release/atlas.dev.js  248.0kb
+
+⚡ Done in 10ms
+npm notice run physproof-dash@0.2.0 npx
+npm notice run 'esbuild' /tmp/atlas-release/_entry.mjs --bundle --platform=node --outfile=/tmp/atlas-release/_emit.cjs
+
+  ../../../../../tmp/atlas-release/_emit.cjs  110.2kb
+
+⚡ Done in 3ms
+npm notice run physproof-dash@0.2.0 npx
+npm notice run 'esbuild' /tmp/atlas-release/_emit2.mjs --bundle --platform=node --outfile=/tmp/atlas-release/_emit2.cjs
+
+  ../../../../../tmp/atlas-release/_emit2.cjs  19.1kb
+
+⚡ Done in 3ms
+bundled in 685 ms: 253968 chars js, 94627 chars html
+  PASS  html has doctype + script tag
+  PASS  html preloads the boot chain (script + manifest + bin)  — 4 preload links
+manifest hash 446603b12e5c: 15351 nodes, 47934 edges, 87018 star edges, 13 regions
+scrubbed from the browser env: VK_LOADER_DRIVERS_SELECT=*nvidia*
+  GL tier under angle-swiftshader: webgl2:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  GL tier under smoke-flags: webgl2:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+using flag set: angle-swiftshader
+  PASS  window.__atlas.ready resolved  — TTI 1076 ms
+  PASS  debug.gl === webgl2  — webgl2
+  status text: ""
+  PASS  sample().lit > 0  — lit=10178
+  stats: {"fps":1,"p50":0.3999999985098839,"p95":24.5,"draws":4,"band":0,"scale":0.28,"labels":17,"N":15351,"E":47934,"SE":87018,"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"}
+  PASS  labels() >= 8 (band 0)  — 17 labels
+  PASS  workspace starts with the region index and a clear overview title  — {"regions":13,"heading":"The landscape of a proof","technical":"none","title":"Proof Atlas — PhysProof"}
+  PASS  stationary close-up renders no idle frames  — {"idle":0,"first":1,"reused":1,"moved":2,"hulls":0,"candidates":1506,"N":15351}
+  PASS  hover reuses the pick buffer; camera movement rebuilds it  — {"idle":0,"first":1,"reused":1,"moved":2,"hulls":0,"candidates":1506,"N":15351}
+  PASS  close-up skips invisible density hulls and narrows label candidates  — {"idle":0,"first":1,"reused":1,"moved":2,"hulls":0,"candidates":1506,"N":15351}
+  PASS  inspect header carries the node’s map glyph (hollow ring for a permanent gap)  — {"ink":402,"word":"Map glyph: hollow ring"}
+  PASS  inspect glyph follows the shared shape table (star for an axiom)  — {"ink":324,"word":"Map glyph: four-pointed star"}
+  PASS  load waterfall is attributed by performance marks  — {"manifestMs":33,"binMs":56,"parseMs":22,"gpuBuildMs":42,"firstFrameAt":343}
+  PASS  a glossable term opens the PLAIN popover on focus and Esc closes it  — {"open":true,"chars":397,"id":"bedrock","closed":true} of 21 terms
+  PASS  kind lens swaps the legend to the shapes group  — {"firstGroup":"What each shape means (kind)","rows":33}
+  PASS  title block: DWG + SCALE + REV are live, non-empty  — dwg="DWG PP-446603b1" scale="1 STEP = 4.8 PX" rev="923" rows=9
+  PASS  technical drawing keeps its legend on the sheet  — visible=true chars=2119
+  PASS  general notes are on the sheet  — visible=true chars=699
+  PASS  frontier count > 0  — 118 statements closable today
+  PASS  at least one dimension figure drawn  — {"callout":9,"zone":13,"band":6,"cut":1,"dim":3,"region":4,"region-stat":4,"tower":2}
+  PASS  zone grid names the bedrock core  — BEDROCK/0
+  PASS  callouts + detail plates render from the manifest  — resolved=9 plates=9 circled=9
+  PASS  revision table renders from the manifest  — rows=10
+  label pass (band 0): last 2.10 ms  p50 3.10 ms  p95 4.80 ms over 12 passes
+  PASS  empirical layer is on exactly when the manifest carries validation  — {"on":true,"manifest":true}
+  PASS  legend carries the touches-the-world group without interaction (counts = manifest roles)  — {"rows":[345,566,138,90],"markable":1139}
+  PASS  title block appends MARGIN after REV with a live figure  — {"dts":["BUILT","REV","MARGIN"],"dd":"MEDIAN 0.6 DEC"}
+  PASS  general note 7 is on the sheet  — 7 notes
+  PASS  the marks group names its glossary term (band-dot)  — 1 glossable terms
+  PASS  hover tooltip carries the empirical line on a prediction  — "inst Testable Prediction Toy Experiment · an instance\ndiamond · instance · 3 steps up\na prediction · inside its band · tight test"
+  PASS  band-0 continent stat lines carry the empirical tallies  — ["1822 · 100% of theorems kernel-pure","1070 · 95% of theorems kernel-pure","780 · 92% of theorems kernel-pure"]
+  PASS  band 1 renders  — {"band":1,"labels":36,"lit":64545}
+  label pass (band 1): p50 3.70 ms  p95 8.10 ms
+  PASS  band 2 renders with a selection  — {"band":2,"labels":7,"lit":56083,"inspect":1110}
+  label pass (band 2): p50 0.90 ms  p95 0.90 ms
+  PASS  selection draws a radial dimension to the bedrock  — {"sel":1,"seldim":1,"module":5}
+  PASS  inspect(i) over 300 random decls never throws, non-empty  — ok=300 empty=0 threw=0 | universal cloning matches derivedstatementproved from the bedrock alonetheorem×Atlas › Validation against Experiment › Q
+  PASS  inspect: hensen2015 says how it touches the world  — {"mark":"Map mark: reticle — a cited datum record — value ± σ, source","bd":false,"missing":[]}
+  PASS  inspect: hensen_consistent_with_qm says how it touches the world  — {"mark":"Map mark: band-dot — a prediction proved inside its declared","bd":true,"missing":[]}
+  PASS  inspect: chsh_tsirelson_matches_derived says how it touches the world  — {"mark":"Map mark: lock — named as a derived cross-reference — the bo","bd":true,"missing":[]}
+  PASS  inspect: bbn_lithium7_not_consistent_with_sbbn_band says how it touches the world  — {"mark":"Map mark: bead outside the band — a claim proved outside a b","bd":true,"missing":[]}
+  PASS  inspect: z_mass_mutant_rejected says how it touches the world  — {"mark":"Map mark: bead outside the band — a claim proved outside a b","bd":true,"missing":[]}
+  PASS  inspect: gr_prediction_not_mem_hulse_taylor_1sigma says how it touches the world  — {"mark":"Map mark: bead outside the band — a claim proved outside a b","bd":false,"missing":[]}
+  PASS  time-lapse + strata layouts render  — {"l1":55865,"l2":14436}
+  scripted pan: 4 rAF ticks in 1552 ms (~2.6 fps), renderer p50 3.4 ms p95 24.5 ms
+  PASS  no console errors / pageerrors
+  PASS  ?stage=blueprint boots on the blueprint stage  — {"stage":"blueprint","dataStage":"blueprint"}
+  PASS  blueprint title block says STAGE: BLUEPRINT  — Proof AtlasDWG PP-446603b1SCALE1 STEP = 4.5 PXSHEETHONESTYBAND0 CONTINENTSSTAGEBLUEPRINTZO
+  PASS  blueprint stage paints a different ground than the galaxy  — blueprint rgb(23,54,84) vs galaxy rgb(13,13,13)
+  PASS  blueprint stage still renders the drawing  — {"lit":19111,"labels":17}
+  PASS  no console errors on the blueprint stage
+  PASS  ?book=1 opens the book as a real split view  — {"vis":true,"split":true,"stageW":1000}
+  PASS  the book has one chapter per continent  — 13 chapters vs 13 regions
+  PASS  authored chapter paragraphs are counted  — 13 vs 13 in the manifest
+  PASS  the routes section lists every named pathway  — 9 vs 9
+  PASS  a chapter opens with its schedule table and module sections  — {"rows":59,"mods":59,"lms":6,"filled":6}
+  PASS  landmark statements arrive from the detail shard  — 6/6 filled
+  PASS  a route draws numbered steps on the drawing and clears again  — {"on":{"badges":11,"active":0},"offBadges":0}
+  PASS  scrolling the book flies the camera without touching history  — {"moved":true,"scrollTop":13867,"focusInURL":false}
+  PASS  selecting a continent on the map turns the book to its chapter  — {"before":0,"after":13855,"open":true}
+  PASS  the validation chapter carries the ledger (per-file rows with tightest margins from the shard)  — {"ledgers":1,"rows":88,"tightest":73}
+  PASS  the ledger lists every proved miss and rejected mutant, quoting the source  — {"fails":9,"expected":9,"quoted":9}
+  PASS  the per-domain table has one row per domain, and the how-to-read carries its analogy confidence  — {"doms":7,"conf":true,"breaks":true}
+  PASS  the empirical-anchor route ships in the manifest with its stops resolved  — {"present":true,"stops":11,"last":"PhysProof/Validation/AwarenessTest.lean"}
+  PASS  at most nine callouts, one of them in the validation continent  — {"total":9,"inV":["H"]}
+  PASS  no console errors with the book open
+  PASS  ?tour=<id> boots into the tour with the card narrating  — {"count":"stop 1 of 10","title":"BF Syntax & Semantics"}
+  PASS  one progress dot per stop  — 10 vs 10
+  PASS  the active stop badge reads as here  — {"here":1,"route":4}
+  PASS  stops carry narration from the manifest  — 140 chars
+  PASS  next advances the stop and frames its module  — {"stop":1,"moved":true}
+  PASS  the URL carries the tour address  — ?zone=COMPUTATION%2F1&v=-481.4%2C73.4%2C1.507&tour=critical-path&stop=
+  PASS  Escape leaves the tour and clears the route  — {"vis":false,"url":"?zone=COMPUTATION%2F1&v=-481.4%2C73.4%2C1.507"}
+  PASS  the Book starts a tour from its route row  — ["Show route","Tour"]
+  PASS  no console errors across the tour
+  PASS  ?lens=empirical boots on the empirical lens  — {"lens":"empirical","gl":5}
+  PASS  title block SHEET reads EMPIRICAL  — Proof AtlasDWG PP-446603b1SCALE1 STEP = 4.5 PXSHEETEMPIRICALBAND0 CONTINENTSSTAG
+  PASS  legend swaps to the accuracy group under the lens  — {"firstGroup":"What each colour means (accuracy)","rows":32}
+  PASS  guide copy names where the lens breaks  — 1246 chars
+  PASS  the empirical lens renders  — lit=10178
+  PASS  selecting a cited datum floods outward (pulseDir -1, mask lit, pulse on)  — {"pulseDir":-1,"pulseOn":true,"maskCount":55,"sel":9480}
+  SOFT  the flood is drawn (lit changes between frames)  — {"lit0":10178,"lit1":10178}
+  PASS  status says what the datum reaches; the title block shows REACH  — {"status":"PhysProof.electron_mass_mev reaches 54 statements in 9 files","reach":true}
+  PASS  band 2 renders a selected prediction under the lens  — {"name":"PhysProof.hensen_consistent_with_qm","band":2,"lit":40462}
+  PASS  no console errors under the empirical lens
+  PASS  search arrows expose an active option to assistive technology  — {"expanded":"true","active":"atlas-hit-0"}
+  PASS  search selects a region and updates the visible and browser titles  — {"focus":"r:operators","title":"Unbounded Operators — Proof Atlas · PhysProof","heading":"Unbounded Operators"}
+  PASS  empty search is explained and Escape preserves the selection
+  PASS  Tab leaves search for the next native control  — atlas-btn-explore
+  PASS  reloading a fitted camera restores its view instead of chasing its zone  — -471.4,-39.3,0.280 -> -471.4,-39.3,0.280
+  PASS  ambient motion respects the reduced-motion preference
+  PASS  technical drawing is optional and reversible
+  PASS  phone colour menu stays inside the viewport  — {"left":72.65625,"right":362.65625,"bottom":437,"top":155,"width":390,"height":844}
+  PASS  phone View menu stays inside the viewport  — {"left":16.875,"right":266.875,"bottom":683,"top":159,"width":390,"height":844}
+  PASS  choosing a phone region closes the explorer and opens its inspector  — {"closed":true,"focus":"r:operators"}
+  PASS  phone selection is framed above the bottom inspector  — {"x":195,"y":164.7265625,"panelTop":261.453125,"width":390}
+  PASS  landscape View options remain reachable within the screen  — {"left":38.875,"right":288.875,"bottom":375,"top":105,"width":844,"height":390}
+  PASS  workspace controls produce no console errors
+  PASS  #atlas-fallback visible with > 200 chars when WebGL is disabled  — gl=none len=101183
+  PASS  no errors in fallback mode
+
+GL tiers: {"angle-swiftshader":"webgl2:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","smoke-flags":"webgl2:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"}
+95/96 checks passed (1 soft)
+screenshots in /tmp/atlas-release
