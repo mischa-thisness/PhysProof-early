@@ -27,7 +27,8 @@ if (capsuleOnly) {
   report.sessions['914'] = { ...tooling, records: [geometry, tooling], conflict: false };
 }
 // Test the existing rich source viewer using an actual source file.
-report.sessions['914'].evidence.push({ label: 'Formal source (test link)', path: 'PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean' });
+const sourceAccounts = report.sessions['914'].records?.length ? report.sessions['914'].records : [report.sessions['914']];
+for (const account of sourceAccounts) account.evidence = account.evidence.concat({ label: 'Formal source (test link)', path: 'PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean' });
 const allHeartbeats = JSON.parse(execFileSync('python3', ['scripts/extract-heartbeats.py', '--json'], { cwd: root, maxBuffer: 20 * 1024 * 1024 }));
 const heartbeats = { ...allHeartbeats, entries: allHeartbeats.entries.filter(e => ['913', '914', '915'].includes(e.session)) };
 const sessions = ['913', '914', '915'].map(id => ({ id, goal: 'Original session ' + id, timestamp: '2026-10-04T12:00:00Z',
