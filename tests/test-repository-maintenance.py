@@ -114,7 +114,9 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(commands["dashboard-smoke"], ["node", "tests/dashboard-smoke.js"])
         self.assertIn("integrity", commands)
         self.assertEqual(commands["catalogue-scan"], ["bash", "scripts/sorry-scan.sh"])
-        self.assertLess(list(commands).index("catalogue-scan"), list(commands).index("integrity"))
+        self.assertEqual(commands["catalogue-classification"], ["python3", "scripts/classify-proof-kind.py"])
+        self.assertLess(list(commands).index("catalogue-scan"), list(commands).index("catalogue-classification"))
+        self.assertLess(list(commands).index("catalogue-classification"), list(commands).index("integrity"))
 
 
 

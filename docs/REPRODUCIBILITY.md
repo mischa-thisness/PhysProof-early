@@ -33,7 +33,7 @@ rebuild of Mathlib, a hermetic environment, or independent kernel replay.
 reuse. Never present it as a fresh public bootstrap.
 
 The script requires a clean checkout, runs the locked full build, both statement
-regression modules, refreshes the source sorry catalogue, then runs `make integrity`,
+regression modules, refreshes and classifies the source sorry catalogue, then runs `make integrity`,
 maintenance self-tests, dashboard compilation,
 syntax checks and strict browser smoke. It keeps all command exits and logs;
 one failure makes the run fail. Existing integrity targets include advisory

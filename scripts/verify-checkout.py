@@ -85,6 +85,7 @@ def planned_steps(bootstrap=True):
         ("build", ["bash", "scripts/lake-build.sh"]),
         ("statement-regressions", ["python3", "scripts/statement-repairs.py", "--build"]),
         ("catalogue-scan", ["bash", "scripts/sorry-scan.sh"]),
+        ("catalogue-classification", ["python3", "scripts/classify-proof-kind.py"]),
         ("integrity", ["make", "integrity"]),
         ("tooling-tests", ["python3", "tests/test-repository-maintenance.py"]),
         ("replay-wrapper-tests", ["bash", "tests/envcheck-wrapper-regression.sh"]),
