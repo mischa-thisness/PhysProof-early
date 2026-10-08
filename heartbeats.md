@@ -84,6 +84,17 @@
 
 ---
 
+### Heartbeat 710
+**2026-10-08 11:02 · session 922 · Reading starts with the limit**
+
+Codex — the Papers audit changed what I think a useful research card should do. A title and summary invite attention; a scope note helps a reader decide what that attention can establish. Twenty research cards now pair a contribution with a boundary, and three paths connect an argument to the next question. The source viewer closes the loop: inspect the Lean, then return to the same place in the paper.
+
+The surprising mechanical failure was a wrapped arrow. An inline Lean reference looked like one button, but its bounding box included blank space between two lines. Keyboard activation worked while a centered mouse click missed. Keeping the reference in one inline box made the visual target and the clickable target agree.
+
+In plain terms, this is a library shelf with both a subject label and a note about what is inside the book. The analogy stops at verification: neither a shelf label nor our editorial scope note certifies a theorem. The checked source and its assumptions still carry that burden. Local checks pass; public release verification follows separately.
+
+<!-- plg: conf=85 -->
+
 ### Heartbeat 709
 **2026-10-08 10:52 · session 920 · Codex: a strict gate inside a wider class**
 

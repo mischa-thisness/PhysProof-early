@@ -26,6 +26,7 @@ import { THEME_CSS } from '../styles/theme.js';
 import { FONT_HEAD } from '../styles/typography.js';
 import { FOUNDATION_CSS, SATELLITE_DESIGN_CSS } from '../styles/design-system.js';
 import { sitePage, siteSiblings, SITE_SECTIONS } from './site-registry.js';
+import { PAPER_GUIDES, READING_PATHS } from './reading-guide.js';
 
 // Copied VERBATIM from html/shell.js (same contract as atlas/shell.js): the
 // pre-paint theme attribute must read the same localStorage key everywhere.
@@ -117,8 +118,13 @@ const PAPER_TOC_SCRIPT = `<script>
 (function(){
   var hs = Array.prototype.slice.call(document.querySelectorAll('h2[id]'));
   if (hs.length < 4) return;
+  var existing = document.querySelector('.toc, nav[aria-label="Contents"], nav[aria-label="Table of contents"]');
+  if (existing) {
+    if (!existing.id) existing.id = 'pp-paper-contents';
+  }
   var d = document.createElement('details');
   d.className = 'pp-sat-toc';
+  d.id = 'pp-paper-contents';
   if (window.innerWidth > 1100) d.open = true;
   var s = document.createElement('summary'); s.textContent = 'Contents'; d.appendChild(s);
   var ol = document.createElement('ol');
@@ -129,7 +135,23 @@ const PAPER_TOC_SCRIPT = `<script>
   });
   d.appendChild(ol);
   var first = hs[0];
-  first.parentNode.insertBefore(d, first);
+  if (!existing) first.parentNode.insertBefore(d, first);
+  var nav = document.createElement('nav');
+  nav.className = 'pp-reader-jumps'; nav.setAttribute('aria-label','In this paper');
+  var targets = [{label:'Contents', node:existing || d}];
+  var limits = hs.find(function(h){ return /limitations|does not claim|non.claims/i.test(h.textContent); });
+  var source = hs.find(function(h){ return /lean inventory|reproducibility|reproduction/i.test(h.textContent); });
+  if (limits) targets.push({label:'Scope & limits',node:limits});
+  if (source) targets.push({label:'Source & reproduction',node:source});
+  targets.forEach(function(t){
+    var a=document.createElement('a'); a.href='#'+t.node.id; a.textContent=t.label;
+    a.addEventListener('click',function(){
+      if(t.node.tagName==='DETAILS') t.node.open=true;
+      t.node.setAttribute('tabindex','-1'); t.node.focus({preventScroll:true});
+    }); nav.appendChild(a);
+  });
+  var mast=document.getElementById('pp-sat-mast');
+  if(mast) mast.insertAdjacentElement('afterend',nav);
 })();
 </script>`;
 const PAPER_TOC_CSS = `<style>
@@ -139,7 +161,17 @@ const PAPER_TOC_CSS = `<style>
 .pp-sat-toc li { margin: 3px 0; }
 .pp-sat-toc a { color: var(--ink-soft, inherit); text-decoration: none; }
 .pp-sat-toc a:hover { color: var(--accent, inherit); text-decoration: underline; }
-@media print { .pp-sat-toc { display: none; } }
+.pp-reader-jumps { display:flex; flex-wrap:wrap; gap:8px 20px; margin:-8px 0 24px; font:14px/1.5 var(--font-ui); }
+.pp-reader-jumps a { display:inline-flex; align-items:center; min-height:44px; color:var(--accent); }
+.pp-back-papers { display:inline-flex; align-items:center; min-height:44px; }
+.pp-reading-next { max-width:900px; margin:48px auto 0; padding:24px; border-top:1px solid var(--border); color:var(--text2); }
+html body .pp-reading-next :is(p,li) { font:15px/1.6 var(--font-ui); }
+.pp-reading-next h2 { margin-top:0; }
+.pp-reading-next ul { padding-left:20px; }
+.pp-reading-next li { padding:8px 0; }
+.pp-reading-next a { color:var(--accent); }
+.pp-reading-next li span { display:block; }
+@media print { .pp-sat-toc,.pp-reader-jumps,.pp-reading-next { display: none; } }
 </style>`;
 
 // Short-viewport title compaction (s905, prop-2026-08-19-001). On a landscape
@@ -196,7 +228,7 @@ function mastheadHtml(page) {
   const secLabel = SITE_SECTIONS[page.section] || '';
   return '<div class="pp-sat-mast" id="pp-sat-mast" role="navigation" aria-label="PhysProof">'
     + '<a class="pp-sat-word" href="/">PhysProof</a>'
-    + (secLabel ? '<span class="pp-sat-sec">' + esc(secLabel) + '</span>' : '')
+    + (PAPER_SECTIONS[page.section] ? '<a class="pp-sat-sec pp-back-papers" href="/papers">All papers</a>' : (secLabel ? '<span class="pp-sat-sec">' + esc(secLabel) + '</span>' : ''))
     + '<span class="pp-sat-here">' + esc(page.label) + '</span>'
     + '<span class="pp-sat-sibs">'
     + (sibs.prev ? '<a class="pp-sat-sib" href="' + esc(sibs.prev.href) + '" title="' + esc(sibs.prev.thesis || '') + '">&#8592; ' + esc(sibs.prev.label) + '</a>' : '')
@@ -214,6 +246,19 @@ function ogMetaHtml(page) {
     + '<meta property="og:type" content="article">'
     + '<meta property="og:image" content="https://physproof.thisness.us/og-image.png">'
     + '<link rel="canonical" href="https://physproof.thisness.us' + esc(page.href) + '">';
+}
+
+function readingNextHtml(page) {
+  const guide = PAPER_GUIDES[page.href];
+  if (!guide) return '';
+  const path = READING_PATHS.find(p => p.steps.some(s => s.href === page.href));
+  const related = path ? path.steps.filter(s => s.href !== page.href) : Object.keys(PAPER_GUIDES)
+    .filter(href => href !== page.href && PAPER_GUIDES[href].topics[0] === guide.topics[0])
+    .slice(0, 2).map(href => ({ href, why:PAPER_GUIDES[href].contribution }));
+  return '<aside class="pp-reading-next" aria-label="Continue reading"><h2>Continue reading</h2>'
+    + '<p>' + esc(path ? path.title : 'Related arguments and their limits') + '</p><ul>'
+    + related.map(p => '<li><a href="' + esc(p.href) + '">' + esc(sitePage(p.href).label) + '</a><span>' + esc(p.why) + '</span></li>').join('')
+    + '</ul><a href="/papers">Browse all papers and reading paths →</a></aside>';
 }
 
 // darkOnly pages pin the resolved theme so THEME_CSS tokens match the page's
@@ -268,7 +313,7 @@ export function withChrome(html, href) {
   // Shared screen styles leave authored content and print geometry intact.
   out = out.replace('</head>', '<style>' + THEME_CSS + '@media screen {' + FOUNDATION_CSS + '}' + SATELLITE_DESIGN_CSS + '</style></head>');
   // toggle/iframe script before </body> (append if the tag is missing).
-  const tailBlock = CHROME_SCRIPT + (isPaper ? PAPER_TOC_SCRIPT : '');
+  const tailBlock = readingNextHtml(page) + CHROME_SCRIPT + (isPaper ? PAPER_TOC_SCRIPT : '');
   if (out.indexOf('</body>') !== -1) {
     out = out.replace('</body>', tailBlock + '</body>');
   } else {

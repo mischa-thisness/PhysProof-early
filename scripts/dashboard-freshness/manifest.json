@@ -203,10 +203,10 @@
      "inputs": {"sources": ["PhysProof/**/*.lean"], "files": [".session-number"], "sorry_db_statuses": true}},
     {"stat": "emission tooltip", "pill_labels": [], "part_of": "latest session",
      "fields": [
-       {"name": "trend", "live": "intelligence:emission_analytics.compliance.trend", "fresh": {"store": ".emission-analytics.json", "path": "compliance.trend"}},
-       {"name": "max_session", "live": "intelligence:emission_analytics.compliance.max_session", "fresh": {"store": ".emission-analytics.json", "path": "compliance.max_session"}}
+       {"name": "max_session", "live": "intelligence:emission_analytics.trends.max_session", "fresh": {"store": ".emission-analytics.json", "path": "trends.max_session"}},
+       {"name": "sessions_analyzed", "live": "intelligence:emission_analytics.trends.sessions_analyzed", "fresh": {"store": ".emission-analytics.json", "path": "trends.sessions_analyzed"}}
      ],
-     "contracts": [{"name": "emission_current", "verdict": "STALE", "reason": "max_session behind the session odometer"}],
+     "contracts": [{"name": "emission_current", "source_label": "activity.max_session", "verdict": "STALE", "reason": "max_session behind the session odometer"}],
      "inputs": {"sources": ["JOURNAL/activity.log", "JOURNAL/activity-archive/**", "JOURNAL/session-*.md", "scripts/emission-analytics.py"], "stores": [".emission-compliance.json"]}},
     {"stat": "Progress line", "pill_labels": ["Progress"],
      "fields": [

@@ -1320,6 +1320,7 @@ class Checker:
                 add("OK", f"synced_at {synced} ≥ response {resp}")
 
     def contract_emission_current(self, row, c, values, add, ref_side, ref_resp):
+        source_label = c.get("source_label", "compliance.max_session")
         e = values.get("max_session")
         if not e:
             return
@@ -1337,10 +1338,10 @@ class Checker:
         if not isinstance(v, int) or isinstance(v, bool):
             # present but null (or not a number): the trend names no analysed
             # session at all, so it cannot satisfy max_session >= session - 1
-            add(c.get("verdict", "STALE"), f"{c.get('reason', 'contract')}: compliance.max_session is {v!r}, "
+            add(c.get("verdict", "STALE"), f"{c.get('reason', 'contract')}: {source_label} is {v!r}, "
                                            f"not a session number (published session {session})")
         elif v < session - 1:
-            add(c.get("verdict", "STALE"), f"{c.get('reason', 'contract')}: compliance.max_session {v} < "
+            add(c.get("verdict", "STALE"), f"{c.get('reason', 'contract')}: {source_label} {v} < "
                                            f"published session {session} − 1")
 
     def contract_progress_revision(self, row, c, values, add, ref_side, ref_resp):

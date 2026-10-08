@@ -216,12 +216,14 @@ export const LEAN_REFS_JS = String.raw`
   }
 
   var overlay = null, overlayBody = null, overlayTitle = null, overlayRaw = '';
+  var overlayTrigger = null, overlayRequest = 0, overlayAbort = null, overlayOverflow = '', overlayInert = [];
 
   function buildOverlay() {
     overlay = document.createElement('div');
     overlay.className = 'lrv-overlay';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
+    overlay.setAttribute('aria-labelledby', 'lrv-title');
     overlay.innerHTML =
       '<div class="lrv-panel">'
     +   '<div class="lrv-bar">'
@@ -231,7 +233,7 @@ export const LEAN_REFS_JS = String.raw`
     +     '<button class="lrv-btn lrv-copy" type="button">copy</button>'
     +     '<button class="lrv-btn lrv-close" type="button" aria-label="Close">&times;</button>'
     +   '</div>'
-    +   '<div class="lrv-body" id="lrv-body"></div>'
+    +   '<div class="lrv-body" id="lrv-body" tabindex="0" role="region" aria-label="Lean source"></div>'
     + '</div>';
     document.body.appendChild(overlay);
     overlayBody = overlay.querySelector('#lrv-body');
@@ -246,11 +248,26 @@ export const LEAN_REFS_JS = String.raw`
       });
     });
     document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && overlay && overlay.classList.contains('lrv-on')) close();
+      if (!overlay || !overlay.classList.contains('lrv-on')) return;
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key === 'Tab') {
+        var items = Array.prototype.slice.call(overlay.querySelectorAll('a[href],button:not([disabled]),[tabindex="0"]'));
+        var first = items[0], last = items[items.length-1];
+        if (e.shiftKey && (document.activeElement === first || !overlay.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && (document.activeElement === last || !overlay.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+      }
     });
   }
 
-  function close() { if (overlay) overlay.classList.remove('lrv-on'); }
+  function close() {
+    if (!overlay || !overlay.classList.contains('lrv-on')) return;
+    overlay.classList.remove('lrv-on');
+    overlayRequest++;
+    if (overlayAbort) overlayAbort.abort();
+    document.body.style.overflow = overlayOverflow;
+    overlayInert.forEach(function(item) { item.node.inert = item.value; }); overlayInert=[];
+    if (overlayTrigger && overlayTrigger.isConnected) overlayTrigger.focus({preventScroll:true});
+  }
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -316,17 +333,36 @@ export const LEAN_REFS_JS = String.raw`
 
   function openOverlay(file, line) {
     if (!overlay) buildOverlay();
+    if (!overlay.classList.contains('lrv-on')) {
+      overlayTrigger = document.activeElement;
+      overlayOverflow = document.body.style.overflow;
+      overlayInert = Array.prototype.slice.call(document.body.children).filter(function(node) { return node !== overlay && !['SCRIPT','STYLE','LINK'].includes(node.tagName); }).map(function(node) { var value=node.inert; node.inert=true; return {node:node,value:value}; });
+      document.body.style.overflow = 'hidden';
+    }
+    if (overlayAbort) overlayAbort.abort();
+    overlayAbort = new AbortController();
+    var request = ++overlayRequest;
+    overlayRaw = '';
+    overlay.querySelector('.lrv-copy').disabled = true;
     overlay.classList.add('lrv-on');
+    overlay.querySelector('.lrv-close').focus();
     overlayTitle.textContent = file + (line ? ':' + line : '');
     overlay.querySelector('.lrv-open').href = '/?file=' + encodeURIComponent(file) + (line ? '#L' + line : '');
-    overlayBody.innerHTML = '<div class="lrv-msg">Loading ' + esc(file) + '...</div>';
-    fetch('/api/file?path=' + encodeURIComponent(file)).then(function (r) {
+    overlayBody.setAttribute('aria-busy','true');
+    overlayBody.innerHTML = '<div class="lrv-msg" role="status">Loading ' + esc(file) + '...</div>';
+    fetch('/api/file?path=' + encodeURIComponent(file), {signal:overlayAbort.signal}).then(function (r) {
       if (!r.ok) throw new Error(r.status === 404 ? 'Not synced to the dashboard yet' : 'Could not load this file');
       return r.text();
     }).then(function (code) {
+      if (request !== overlayRequest) return;
+      overlayBody.setAttribute('aria-busy','false');
+      overlay.querySelector('.lrv-copy').disabled = false;
       render(code, file, line);
     }).catch(function (err) {
-      overlayBody.innerHTML = '<div class="lrv-msg lrv-err">' + esc(err.message) + '</div>';
+      if (request !== overlayRequest || err.name === 'AbortError') return;
+      overlayBody.setAttribute('aria-busy','false');
+      overlayBody.innerHTML = '<div class="lrv-msg lrv-err" role="alert">' + esc(err.message) + '<p><button type="button" class="lrv-btn lrv-retry">Retry source</button></p></div>';
+      overlay.querySelector('.lrv-retry').addEventListener('click',function() { openOverlay(file,line); });
     });
   }
 
@@ -416,6 +452,7 @@ export const LEAN_REFS_JS = String.raw`
 
 export const LEAN_REFS_CSS = String.raw`
 .lean-ref { cursor: pointer; border-bottom: 1px dotted currentColor; }
+code.lean-ref { display:inline-block; max-width:100%; overflow-wrap:anywhere; vertical-align:baseline; }
 .lean-ref:hover { filter: brightness(1.25); text-decoration: none; }
 .lean-ref:focus-visible { outline: 2px solid #e3b341; outline-offset: 2px; }
 code.lean-ref::after { content: " \2197"; font-size: 0.8em; opacity: 0.55; }
@@ -431,10 +468,12 @@ code.lean-ref::after { content: " \2197"; font-size: 0.8em; opacity: 0.55; }
   border-bottom: 1px solid #30363d; background: #161b22; flex-wrap: wrap; }
 .lrv-title { font-size: 12px; color: #e3b341; word-break: break-all; }
 .lrv-spacer { flex: 1 1 auto; }
-.lrv-btn { font: inherit; font-size: 11px; background: #21262d; color: #c9d1d9;
+.lrv-btn { font: inherit; font-size: 13px; min-height:44px; display:inline-flex; align-items:center; background: #21262d; color: #c9d1d9;
   border: 1px solid #30363d; border-radius: 4px; padding: 3px 9px;
   cursor: pointer; text-decoration: none; }
 .lrv-btn:hover { background: #30363d; }
+.lrv-btn:disabled { opacity:.45; cursor:default; }
+.lrv-btn:focus-visible { outline:2px solid #e3b341; outline-offset:2px; }
 .lrv-close { font-size: 15px; line-height: 1; padding: 2px 8px; }
 .lrv-body { overflow: auto; padding: 8px 0 16px; font-size: 12px; line-height: 1.55; }
 .lrv-line { display: flex; }

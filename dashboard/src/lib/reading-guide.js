@@ -1,0 +1,49 @@
+// Editorial reading aids, grounded in the published papers and papers-index.
+// These describe scope, not live proof counts or machine-certified verdicts.
+export const PAPER_TOPICS = {
+  information: 'Information & learning',
+  cognition: 'Awareness & cognition',
+  physics: 'Physics & geometry',
+  verification: 'Proof & evidence',
+};
+
+export const PAPER_GUIDES = {
+  '/awareness': { topics:['cognition','verification'], contribution:'Four structural conditions for awareness, exhibited at two witness grades.', limit:'Entails no consciousness, sentience or moral status.' },
+  '/in-verse': { topics:['verification','cognition'], contribution:'A taxonomy of formalization failures, with partial bridges to AWARENESS.', limit:'The correspondence is constructed; three philosophical gaps remain admitted.' },
+  '/validation-as-proof': { topics:['verification','physics'], contribution:'How measured benchmarks constrain a formal theory through explicit comparisons and falsifiers.', limit:'Agreement with a benchmark does not establish a theory of the world.' },
+  '/chiang-reply': { topics:['cognition','verification'], contribution:'Eight charges from Ted Chiang become a structured audit of AWARENESS.', limit:'First-person voice and structural weightiness remain open tensions.' },
+  '/cyclic-universe': { topics:['physics'], contribution:'Exact recurrence, entropy excursions and time symmetry in a quantum cyclic model.', limit:'The results concern the stated model, not evidence that our universe cycles.' },
+  '/compression-intelligence': { topics:['information'], contribution:'Entropy, coding bounds and cross-entropy become explicit theorems.', limit:'Compression does not establish understanding or agency.' },
+  '/aware-sun': { topics:['physics','cognition'], contribution:'Computational budgets for modelling Gaia, distinguishing sunlight from rest energy.', limit:'The bare Sun fails the awareness predicate; simulation costs retain open assumptions.' },
+  '/proof-indigestion': { topics:['verification','information'], contribution:'Proof production, reading and acceptance modelled as a capacity-limited pipeline.', limit:'Checked proofs do not by themselves establish community acceptance or value.' },
+  '/language-of-thought': { topics:['cognition','information'], contribution:'Faithful relabelling preserves closure; interpretation can change whether A1 holds.', limit:'No claim about what human thought positively is, or that a machine thinks.' },
+  '/common-model': { topics:['cognition'], contribution:'Cognitive architecture claims formalized alongside corrections to the published arithmetic.', limit:'An architectural correspondence is not verification of human cognition.' },
+  '/objectivity-geometry': { topics:['physics','information'], contribution:'A capacity bound on independently accessible records, with a sharp quantum/classical distinction.', limit:'Named entropy and capacity premises remain; the gravity chain is a composition.' },
+  '/einselection-coarse-grained': { topics:['physics','information'], contribution:'Pointer states, redundant records and synergy connected through explicit models.', limit:'The interactive curves are simulations with checked endpoints, not checked JavaScript.' },
+  '/extractable-fraction': { topics:['verification','information'], contribution:'Interpretability claims compiled into theorems and an audit of specification failure.', limit:'A proof checker certifies a proof against a specification, not the specification itself.' },
+  '/p-vs-np': { topics:['information','verification'], contribution:'The verification/search asymmetry, certificate counts and finite search budgets.', limit:'P versus NP remains open; the SAT experiment does not settle it.' },
+  '/learning-curve': { topics:['information','cognition'], contribution:'Compression progress examined through specific coding, Bayesian and reward models.', limit:'The results are model-specific; curiosity as an acting learner is not formalized here.' },
+  '/yang-mills': { topics:['physics'], contribution:'The constructive dependency chain and supporting mathematics for the mass-gap problem.', limit:'A dependency graph and supporting results, not a proof of the Clay problem.' },
+  '/bootstrap': { topics:['information','physics'], contribution:'The computational bridge from a gap detector to the It from Bit capstone.', limit:'The tractable formal bridge does not prove Wheeler’s thesis about reality.' },
+  '/gup': { topics:['physics'], contribution:'The algebraic dependency graph connecting SU(5), Spin(10) and unification.', limit:'Grand unification remains an empirical conjecture; named assumptions stay visible.' },
+  '/riemann': { topics:['physics','verification'], contribution:'A spectral approach to the Riemann Hypothesis organized as a formal dependency graph.', limit:'The Riemann Hypothesis and the conjectural spectral bridge remain open.' },
+  '/signed-riesz': { topics:['verification'], contribution:'Constructing a signed measure from a bounded linear functional.', limit:'The reported uniqueness theorem uses compact pseudo-metrizable Hausdorff spaces.' },
+};
+
+export const READING_PATHS = [
+  { id:'evidence', title:'What does a checked proof establish?', description:'Start with empirical anchoring, then inspect the specification and the human work around a proof.', steps:[
+    { href:'/validation-as-proof', why:'Connect a theorem to a measurement.' },
+    { href:'/extractable-fraction', why:'Ask whether the specification says enough.' },
+    { href:'/proof-indigestion', why:'Follow the proof into reading and acceptance.' },
+  ] },
+  { id:'learning', title:'From compression to learning', description:'Build the information-theory foundation, examine progress as reward, then meet the limits of search.', steps:[
+    { href:'/compression-intelligence', why:'Begin with entropy and coding.' },
+    { href:'/learning-curve', why:'Separate compression progress from an acting learner.' },
+    { href:'/p-vs-np', why:'Distinguish checking a solution from finding one.' },
+  ] },
+  { id:'records', title:'How does a fact become shared?', description:'Follow quantum records into a geometric bound, then vary the model yourself.', steps:[
+    { href:'/einselection-coarse-grained', why:'See redundant records and synergy side by side.' },
+    { href:'/objectivity-geometry', why:'Ask how many records fit in a bounded region.' },
+    { href:'/darwinism', why:'Explore the simulator and its stated trust limits.' },
+  ] },
+];

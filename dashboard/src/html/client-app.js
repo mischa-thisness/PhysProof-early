@@ -30,6 +30,7 @@ import { ICON_MASS_GAP, ICON_NONLOCALITY, ICON_BEKENSTEIN, ICON_SPECTRAL, ICON_G
 import { PROGRESS_JS } from './progress.js';
 import { ROADMAP_JS } from './roadmap.js';
 import { SESSION_CONTINUITY_JS } from './session-continuity.js';
+import { PAPERS_JS } from './papers.js';
 import { GRAPH_RUNTIME_JS } from './graph-runtime.js';
 
 export const CLIENT_APP_JS = `// =====================================================// Focus trap and modal management (accessibility)
@@ -37,6 +38,7 @@ export const CLIENT_APP_JS = `// ===============================================
 ${PROGRESS_JS}
 ${ROADMAP_JS}
 ${SESSION_CONTINUITY_JS}
+${PAPERS_JS}
 ${GRAPH_RUNTIME_JS}
 
 function trapFocus(modalEl, triggerEl) {
@@ -8358,8 +8360,7 @@ function renderStats() {
   // surfacing as its own pill. Hoisted here because the merged pill lives in extraHtml.
   var emAnalytics = (intelData && intelData.emission_analytics) || null;
   var _emSess = (emAnalytics && emAnalytics.trends) ? (emAnalytics.trends.sessions_analyzed || 0) : 0;
-  var _emTrend = (emAnalytics && emAnalytics.compliance) ? (emAnalytics.compliance.trend || 'stable') : 'stable';
-  var _emColor = _emTrend === 'declining' ? 'var(--red)' : (_emTrend === 'improving' ? 'var(--green)' : 'var(--cyan)');
+  var _emThrough = emAnalytics && emAnalytics.trends && emAnalytics.trends.max_session;
 
   html += '</div>';
   // Stats toggle button (visible on phone only via CSS)
@@ -8489,7 +8490,7 @@ function renderStats() {
   // Session identifier + recent direction from the tracked-closure history.
   // Gaps and variant journal IDs make the identifier unsuitable as a journal count.
   var _ptr = recentProofTrend();
-  extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;sessions-total&apos;)" title="latest session #' + sessionCount + ' (session identifier, not journal count; identifiers may have gaps)' + (_ptr.arrow ? '; recent tracked-closure trend ' + _ptr.arrow + (_ptr.delta ? ' ' + (_ptr.delta > 0 ? '+' : '') + _ptr.delta : ' flat') : '') + (_emSess ? '; ' + _emSess + ' analyzed (' + _emTrend + ')' : '') + ' — click for the journal index" style="cursor:pointer">'
+  extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;sessions-total&apos;)" title="latest session #' + sessionCount + ' (session identifier, not journal count; identifiers may have gaps)' + (_ptr.arrow ? '; recent tracked-closure trend ' + _ptr.arrow + (_ptr.delta ? ' ' + (_ptr.delta > 0 ? '+' : '') + _ptr.delta : ' flat') : '') + (_emSess ? '; activity from ' + _emSess + ' sessions' + (_emThrough != null ? ', through s' + _emThrough : ', coverage unknown') : '') + ' — click for the journal index" style="cursor:pointer">'
     + '<div class="pp-stat-value" style="color:var(--text2)">' + sessionCount
     + (_ptr.arrow ? '<span style="color:' + _ptr.color + ';font-size:12px;margin-left:1px">' + _ptr.arrow + '</span>' : '')
     + '</div>'
@@ -18675,64 +18676,6 @@ function renderAxiomSimulatorView() {
       else if (PPLeanRefs.load) { PPLeanRefs.load(function(ok) { if (ok) go(); }); }
     });
   });
-}
-
-// ---- Papers gallery (s873, MORE-audit P3) ---------------------------------
-// The papers' front door. Every PP_PAPERS companion paper as a card (newest first),
-// the five pillar papers, and the four first-person essays — the last two
-// groups had been near-orphans reachable only from deep inside the
-// node-inspect panel or the Claude.Nature modal. Static content, no data
-// dependencies: this page can never ghost.
-function renderPapersView() {
-  function card(p, kind) {
-    return '<a href="' + p.href + '" class="pp-paper-card">'
-      + (p.date ? '<div class="pp-paper-date">' + p.date + '</div>' : '')
-      + '<div class="pp-paper-name">' + esc(p.label) + '</div>'
-      + (p.tip ? '<div class="pp-paper-thesis">' + esc(p.tip) + '</div>' : '')
-      + '<div class="pp-paper-kind">' + kind + '</div>'
-      + '</a>';
-  }
-  function collection(id, title, items, kind) {
-    return '<section class="pp-paper-collection" aria-labelledby="' + id + '"><h2 id="' + id + '" tabindex="-1" class="pp-surface-section">' + title + '</h2>'
-      + '<div class="pp-paper-grid">' + items.map(function(p) { return card(p, kind); }).join('') + '</div></section>';
-  }
-  // Reuse the navigation catalogs so new stories and corrected descriptions
-  // appear here too. These are reading aids, not additional companion papers.
-  var readingHrefs = ['/paper-manifests', '/glossary', '/atlas', '/chsh', '/darwinism', '/explain/spectral-gap'];
-  var readingTools = readingHrefs.map(function(href) { return PP_MORE_ROUTES.find(function(p) { return p.href === href; }); }).filter(Boolean);
-  var proofStories = PP_ESSAYS.filter(function(p) { return !PP_FIRST_PERSON.some(function(essay) { return essay.href === p.href; }); });
-  var companions = PP_PAPERS.slice().reverse();
-  var body =
-    '<nav class="pp-collection-nav" aria-label="Paper collections">'
-    + [['companion-papers', 'Companion papers', PP_PAPERS.length], ['pillar-papers', 'Pillar papers', PP_PILLARS.length], ['first-person-essays', 'First-person essays', PP_FIRST_PERSON.length], ['proof-stories', 'Proof stories', proofStories.length], ['reading-tools', 'Reading tools', readingTools.length]].map(function(c) {
-      return '<a href="#' + c[0] + '">' + c[1] + '<span>' + c[2] + '</span></a>';
-    }).join('') + '</nav>'
-    + collection('companion-papers', 'Companion papers <span>Newest first</span>', companions, 'companion paper')
-    + collection('pillar-papers', 'Pillar papers', PP_PILLARS, 'pillar paper')
-    + collection('first-person-essays', 'First-person essays', PP_FIRST_PERSON, 'essay')
-    + collection('proof-stories', 'Proof stories', proofStories.map(function(p) { return { href:p.href, label:p.label, tip:p.desc }; }), 'research narrative')
-    + '<section class="pp-paper-collection" aria-labelledby="reading-tools"><h2 id="reading-tools" tabindex="-1" class="pp-surface-section">Reading tools</h2>'
-    + '<p class="pp-reading-note">Paper manifests collect the declared proof debt. Trace a declaration, check a term, or explore a model alongside the papers; each explorer describes what its calculations establish.</p>'
-    + '<div class="pp-reading-tools">' + readingTools.map(function(p) {
-      return '<a href="' + p.href + '" class="pp-reading-tool"><strong>' + esc(p.label) + '<span aria-hidden="true">↗</span></strong><span>' + esc(p.desc) + '</span></a>';
-    }).join('') + '</div></section>'
-    + '<div class="pp-paper-subscribe">Follow the research: <a href="/feed.xml">Session journals RSS</a><a href="/atom.xml">Proved theorems Atom</a><a href="/heartbeats.xml">Heartbeats RSS</a></div>';
-  _surfaceShell('Papers', 'Read the arguments, follow their Lean anchors, and inspect what remains open.', body, 'min(96vw,1400px)');
-  var collectionNav = document.querySelector('.pp-collection-nav');
-  if (collectionNav) collectionNav.addEventListener('click', function(e) {
-    var link = e.target.closest('a[href^="#"]');
-    if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    var heading = document.getElementById(link.hash.slice(1));
-    if (!heading) return;
-    e.preventDefault();
-    history.pushState(history.state, '', link.hash);
-    heading.scrollIntoView({ block:'start' });
-    heading.focus({ preventScroll:true });
-  });
-  if (location.hash) {
-    var heading = document.getElementById(location.hash.slice(1));
-    if (heading && heading.closest('.pp-paper-collection')) requestAnimationFrame(function() { heading.scrollIntoView({ block:'start' }); });
-  }
 }
 
 // ---- F3: Living Lighthouse rotating hero (graph view top) ----------------
