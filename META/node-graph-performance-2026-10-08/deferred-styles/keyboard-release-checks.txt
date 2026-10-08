@@ -1,0 +1,12 @@
+  ✅ Layer 2 (JS syntax): 1971862 bytes, no errors
+  ✅ Layer 3 (Puppeteer): 16 passed, 0 failed (core checks OK)
+  ✅ Verified: session 924 present on dashboard
+  ✅ Layer 4 (API): /api/atlas/bin/84f8bea8e628 → 200 gzip 491964 bytes (budget 614400)
+  ✅ Layer 4 (API routes): 11 routes OK
+      STALE: max_session behind the session odometer: activity.max_session 921 < published session 924 − 1
+exit 1 — 1 STALE, 0 FIDELITY, 0 REGRESSED, 0 INCONCLUSIVE, 0 instrument failure(s) (fidelity window 1.09 s)
+-> ❌ POST-DEPLOY VERIFICATION FAILED
+
+Remedy: preserved the canonical activity history and ran the complete data refresh funnel.
+Journal upload was omitted on this data-only retry because the same journals had just been uploaded successfully.
+The subsequent full-tier check passed; see final-freshness.txt and final-freshness.json.

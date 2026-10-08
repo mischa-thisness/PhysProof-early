@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+"""Commit-bound build telemetry. Called under lake-build.sh's project lock."""
+import argparse,datetime,hashlib,json,os,pathlib,subprocess,tempfile
+import psutil
+ROOT=pathlib.Path(__file__).resolve().parent.parent
+p=argparse.ArgumentParser();p.add_argument('action',choices=['start','finish']);p.add_argument('--pid',type=int);p.add_argument('--log');p.add_argument('--target',default='');p.add_argument('--exit-code',type=int)
+a=p.parse_args()
+def fingerprint():
+    h=hashlib.sha256()
+    for path in sorted([*ROOT.glob('PhysProof/**/*.lean'),ROOT/'PhysProof.lean',ROOT/'lean-toolchain',ROOT/'lake-manifest.json']):
+        if path.exists():h.update(str(path.relative_to(ROOT)).encode());h.update(path.read_bytes())
+    return h.hexdigest()
+def write(path,data):
+    fd,tmp=tempfile.mkstemp(dir=ROOT,prefix='.build-status-')
+    with os.fdopen(fd,'w') as stream:json.dump(data,stream)
+    os.replace(tmp,path)
+path=ROOT/'.build-status.json'
+if a.action=='start':
+    revision=subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip()
+    dirty=bool(subprocess.check_output(['git','status','--porcelain','--','PhysProof','PhysProof.lean','lean-toolchain','lake-manifest.json'],cwd=ROOT,text=True).strip())
+    write(path,{'state':'running','pid':a.pid,'process_started_at':psutil.Process(a.pid).create_time(),'log':a.log,'target':a.target,'started_at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'revision':revision,'source_fingerprint':fingerprint(),'sources_clean':not dirty})
+else:
+    record=json.loads(path.read_text())
+    if record['pid']!=a.pid:raise SystemExit('Build status owner mismatch')
+    record.update(state='passed' if a.exit_code==0 else 'failed',exit_code=a.exit_code,finished_at=datetime.datetime.now(datetime.timezone.utc).isoformat())
+    record['inputs_unchanged']=record['source_fingerprint']==fingerprint()
+    write(path,record)
+    if a.exit_code==0 and not record['target'] and record['inputs_unchanged'] and record['sources_clean']:
+        write(ROOT/'.verified-build-status.json',{k:record[k] for k in ['revision','finished_at','source_fingerprint']})

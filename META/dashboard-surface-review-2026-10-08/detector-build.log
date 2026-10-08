@@ -1,0 +1,1602 @@
+⚠ [619/868] Replayed PhysProof.Foundations.ItFromBit.Brainfuck
+warning: PhysProof/Foundations/ItFromBit/Brainfuck.lean:116:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/Brainfuck.lean:120:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/Brainfuck.lean:121:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/Brainfuck.lean:127:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/Brainfuck.lean:261:7: extra space in the source
+
+This part of the code
+  'tape      : Int'
+should be written as
+  'tape : Int'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/ItFromBit/Brainfuck.lean:347:6: 'simp [h] at h'' is a flexible tactic modifying 'h''. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/Brainfuck.lean:347:6: Try this:
+  [apply] simp only [Prod.mk.injEq, BFState.mk.injEq, true_and] at h'
+info: PhysProof/Foundations/ItFromBit/Brainfuck.lean:348:6: 'obtain ⟨rfl, rfl⟩ := h'' uses 'h''!
+warning: PhysProof/Foundations/ItFromBit/Brainfuck.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/Brainfuck.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/Brainfuck.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/Brainfuck.lean:67:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/Brainfuck.lean:69:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/Brainfuck.lean:70:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [621/868] Replayed PhysProof.Foundations.ItFromBit.Interpreter
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:220:4: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/Interpreter.lean:221:4: 'obtain ⟨h1, h2⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:220:4: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/Interpreter.lean:223:4: 'exact BFStep.moveRight rest s' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:225:4: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/Interpreter.lean:226:4: 'obtain ⟨h1, h2⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:225:4: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/Interpreter.lean:228:4: 'exact BFStep.moveLeft rest s' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:230:4: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/Interpreter.lean:231:4: 'obtain ⟨h1, h2⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:230:4: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/Interpreter.lean:233:4: 'exact BFStep.increment rest s' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:235:4: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/Interpreter.lean:236:4: 'obtain ⟨h1, h2⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:235:4: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/Interpreter.lean:238:4: 'exact BFStep.decrement rest s' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:240:4: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/Interpreter.lean:241:4: 'obtain ⟨h1, h2⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:240:4: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/Interpreter.lean:243:4: 'exact BFStep.output rest s' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:245:4: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/Interpreter.lean:246:4: 'match hib : s.inputBuf with
+| b :: bs =>
+  rw [hib] at h
+  simp at h
+  obtain ⟨h1, h2⟩ := h
+  subst h1; subst h2
+  exact BFStep.input_nonempty rest s b bs hib
+| [] =>
+  rw [hib] at h
+  simp at h
+  obtain ⟨h1, h2⟩ := h
+  subst h1; subst h2
+  exact BFStep.input_empty rest s hib' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:249:6: 'simp at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/Interpreter.lean:250:6: 'obtain ⟨h1, h2⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:249:6: 'simp at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/Interpreter.lean:252:6: 'exact BFStep.input_nonempty rest s b bs hib' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:255:6: 'simp at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/Interpreter.lean:256:6: 'obtain ⟨h1, h2⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:255:6: 'simp at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/Interpreter.lean:258:6: 'exact BFStep.input_empty rest s hib' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:263:6: 'simp at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/Interpreter.lean:264:6: 'obtain ⟨h1, h2⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:263:6: 'simp at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/Interpreter.lean:268:6: 'exact BFStep.loop_zero body rest s hcurr_prop' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:280:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:395:8: extra space in the source
+
+This part of the code
+  'cells     : ByteArray'
+should be written as
+  'cells : ByteArray'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+info: PhysProof/Foundations/ItFromBit/Interpreter.lean:553:0: some 3
+info: PhysProof/Foundations/ItFromBit/Interpreter.lean:558:0: some [42]
+info: PhysProof/Foundations/ItFromBit/Interpreter.lean:561:0: some [3, 2, 1]
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:66:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:68:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:69:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:95:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:99:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/Interpreter.lean:100:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [622/868] Replayed PhysProof.Foundations.ItFromBit.GapDetector
+warning: PhysProof/Foundations/ItFromBit/GapDetector.lean:125:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapDetector.lean:126:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapDetector.lean:131:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapDetector.lean:137:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapDetector.lean:454:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                  ↓
+  ⏎  [ .input ] ++⏎⏎  -- Phase 2: Divmod2 on cell 0 → remainder in cell 1 (bit 0), quotient in cell 2⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Foundations/ItFromBit/GapDetector.lean:484:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+           ↓
+  ⏎  ] ] ++⏎⏎  -- Move cell 1 (bit 0) → cell 8 (flag_A): cell1[cell8+ cell1-]⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Foundations/ItFromBit/GapDetector.lean:493:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+             ↓
+  ⏎    ] ] ++⏎⏎  -- Phase 3: Move cell 2 → cell 0 for second divmod2⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Foundations/ItFromBit/GapDetector.lean:503:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+         ↓
+  ⏎  ] ++⏎⏎  -- Divmod2 on cell 0 (= byte0/2): remainder → cell 1 (bit 1), quotient → cell 2 (byte0/4)⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Foundations/ItFromBit/GapDetector.lean:526:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+           ↓
+  ⏎  ] ] ++⏎⏎  -- Compute flag_B = NOT bit1 in cell 9⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Foundations/ItFromBit/GapDetector.lean:542:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+             ↓
+  ⏎    ] ] ++⏎⏎  -- Move cell 2 (byte0/4) → cell 5: cell2[cell5+ cell2-]⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Foundations/ItFromBit/GapDetector.lean:551:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+             ↓
+  ⏎    ] ] ++⏎⏎  -- Phase 4: If byte0/4 > 0, set cell 10 (flag_C)⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Foundations/ItFromBit/GapDetector.lean:561:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+             ↓
+  ⏎    ] ] ++⏎⏎  -- Phase 5: Read remaining 31 bytes; any nonzero → set cell 10⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Foundations/ItFromBit/GapDetector.lean:568:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                    ↓
+  ⏎  List.replicate 31 .increment ++⏎⏎  -- Loop: while counter > 0, read byte into cell 12⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Foundations/ItFromBit/GapDetector.lean:583:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+           ↓
+  ⏎  ] ] ++⏎⏎  -- Phase 6: Result = flag_A AND flag_B AND flag_C → cell 11⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+info: PhysProof/Foundations/ItFromBit/GapDetector.lean:632:0: true
+info: PhysProof/Foundations/ItFromBit/GapDetector.lean:633:0: false
+info: PhysProof/Foundations/ItFromBit/GapDetector.lean:634:0: false
+info: PhysProof/Foundations/ItFromBit/GapDetector.lean:635:0: true
+info: PhysProof/Foundations/ItFromBit/GapDetector.lean:638:0: [2, 1, 1, 1, 1, 2, 2]
+info: PhysProof/Foundations/ItFromBit/GapDetector.lean:639:0: [2, 2, 2]
+info: PhysProof/Foundations/ItFromBit/GapDetector.lean:640:0: [2]
+info: PhysProof/Foundations/ItFromBit/GapDetector.lean:643:0: ",-[[-]>>>>>+<<<<<]>,>>>>>+<<<<<-[[-]>>>>>-<<<<<]>,[-[[-]>>>>>[-]+<<<<<],]>>>[>[>[>+<[-]]<[-]]<[-]]>>>."
+info: PhysProof/Foundations/ItFromBit/GapDetector.lean:646:0: some [1]
+info: PhysProof/Foundations/ItFromBit/GapDetector.lean:649:0: some [0]
+info: PhysProof/Foundations/ItFromBit/GapDetector.lean:652:0: some [0]
+info: PhysProof/Foundations/ItFromBit/GapDetector.lean:655:0: some [1]
+info: PhysProof/Foundations/ItFromBit/GapDetector.lean:659:0: ["spec=[0, 5, 6]: hasGap=true, BF=true, match=true", "spec=[0, 1, 2]: hasGap=false, BF=false, match=true",
+  "spec=[0]: hasGap=false, BF=false, match=true", "spec=[0, 100]: hasGap=true, BF=true, match=true"]
+warning: PhysProof/Foundations/ItFromBit/GapDetector.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapDetector.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapDetector.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapDetector.lean:73:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapDetector.lean:75:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapDetector.lean:76:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [860/868] Replayed PhysProof.Foundations.ItFromBit.GapCorrectnessComputation
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:175:24: This simp argument is unused:
+  Option.some.injEq
+
+Hint: Omit it from the simp argument list.
+  simp only [hexec, O̵p̵t̵i̵o̵n̵.̵s̵o̵m̵e̵.̵i̵n̵j̵E̵q̵,̵ ̵Prod.mk.injEq] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:175:43: This simp argument is unused:
+  Prod.mk.injEq
+
+Hint: Omit it from the simp argument list.
+  simp only [hexec, Option.some.injEq,̵ ̵P̵r̵o̵d̵.̵m̵k̵.̵i̵n̵j̵E̵q̵] at h
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:176:17: This simp argument is unused:
+  hexec
+
+Hint: Omit it from the simp argument list.
+  simp only ̵[̵h̵e̵x̵e̵c̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:404:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 800000000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:408:2: 'simp [bfRun, bfExecOne, BFState.current, BFState.write, mkScanBFState, scanBody, phase4]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:408:2: Try this:
+  [apply] simp only [List.cons_append, List.nil_append]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:409:20: 'funext i' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:406:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:411:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 800000000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:415:2: 'simp [bfRun, bfExecOne, BFState.current, BFState.write, mkScanBFState, scanBody, phase4]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:415:2: Try this:
+  [apply] simp only [List.cons_append, List.nil_append]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:416:20: 'funext i' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:418:2: 'all_goals (by_cases h5 : i = 5 <;> by_cases h6 : i = 6 <;> simp [h5, h6])' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:413:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:418:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:420:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 800000000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:424:2: 'simp [bfRun, bfExecOne, BFState.current, BFState.write, mkScanBFState, scanBody, phase4]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:424:2: Try this:
+  [apply] simp only [List.cons_append, List.nil_append]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:425:20: 'funext i' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:427:2: 'all_goals (by_cases h5 : i = 5 <;> by_cases h6 : i = 6 <;> simp [h5, h6])' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:422:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:427:12: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:476:10: This simp argument is unused:
+  Bool.false_or
+
+Hint: Omit it from the simp argument list.
+  simp only [show ((0 : UInt8) != 0) = false from by decide,
+            show ((1 : UInt8) != 0) = true from by decide, B̵o̵o̵l̵.̵f̵a̵l̵s̵e̵_̵o̵r̵,̵ ̵Bool.true_or, Bool.or_true,
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲ ̲Bool.and_true] at hIH ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:429:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 1600000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:573:41: This simp argument is unused:
+  beq_iff_eq
+
+Hint: Omit it from the simp argument list.
+  simp_all ̵[̵b̵e̵q̵_̵i̵f̵f̵_̵e̵q̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:564:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 800000000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:570:2: 'simp [gapDetectorUnaryAST, BFState.initial, bfRun, bfExecOne, BFState.current,
+    BFState.write, scanBody, phase4, mkScanBFState]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:570:2: Try this:
+  [apply] simp only [List.cons_append, List.nil_append]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:572:6: '(congr 1; congr 1; funext i;
+  by_cases h0 : i = 0 <;> by_cases h1 : i = 1 <;> by_cases h2 : i = 2 <;> simp_all [beq_iff_eq] <;>
+    (by_cases h5 : i = 5 <;> by_cases h6 : i = 6 <;> by_cases h7 : i = 7 <;> simp_all [beq_iff_eq]))' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:574:7: '(by_cases h5 : i = 5 <;> by_cases h6 : i = 6 <;> by_cases h7 : i = 7 <;> simp_all [beq_iff_eq])' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:574:7: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:572:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:586:41: This simp argument is unused:
+  beq_iff_eq
+
+Hint: Omit it from the simp argument list.
+  simp_all ̵[̵b̵e̵q̵_̵i̵f̵f̵_̵e̵q̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:577:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 800000000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:583:2: 'simp [gapDetectorUnaryAST, BFState.initial, bfRun, bfExecOne, BFState.current,
+    BFState.write, scanBody, phase4, mkScanBFState]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:583:2: Try this:
+  [apply] simp only [List.cons_append, List.nil_append]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:585:6: '(congr 1; congr 1; funext i;
+  by_cases h0 : i = 0 <;> by_cases h1 : i = 1 <;> by_cases h2 : i = 2 <;> simp_all [beq_iff_eq] <;>
+    (by_cases h5 : i = 5 <;> by_cases h6 : i = 6 <;> by_cases h7 : i = 7 <;> simp_all [beq_iff_eq]))' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:587:7: '(by_cases h5 : i = 5 <;> by_cases h6 : i = 6 <;> by_cases h7 : i = 7 <;> simp_all [beq_iff_eq])' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:587:7: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:585:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:599:41: This simp argument is unused:
+  beq_iff_eq
+
+Hint: Omit it from the simp argument list.
+  simp_all ̵[̵b̵e̵q̵_̵i̵f̵f̵_̵e̵q̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:601:18: This simp argument is unused:
+  beq_iff_eq
+
+Hint: Omit it from the simp argument list.
+  simp_all ̵[̵b̵e̵q̵_̵i̵f̵f̵_̵e̵q̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:590:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 800000000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:596:2: 'simp [gapDetectorUnaryAST, BFState.initial, bfRun, bfExecOne, BFState.current,
+    BFState.write, scanBody, phase4, mkScanBFState]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:596:2: Try this:
+  [apply] simp only [List.cons_append, List.nil_append]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:598:6: '(congr 1; congr 1; funext i;
+  by_cases h0 : i = 0 <;> by_cases h1 : i = 1 <;> by_cases h2 : i = 2 <;> simp_all [beq_iff_eq] <;>
+    (by_cases h5 : i = 5 <;> by_cases h6 : i = 6 <;> by_cases h7 : i = 7 <;> simp_all [beq_iff_eq]))' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:599:31: 'simp_all [beq_iff_eq]' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:600:7: '(by_cases h5 : i = 5 <;> by_cases h6 : i = 6 <;> by_cases h7 : i = 7 <;> simp_all [beq_iff_eq])' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:598:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:599:53: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:612:41: This simp argument is unused:
+  beq_iff_eq
+
+Hint: Omit it from the simp argument list.
+  simp_all ̵[̵b̵e̵q̵_̵i̵f̵f̵_̵e̵q̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:603:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 800000000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:609:2: 'simp [gapDetectorUnaryAST, BFState.initial, bfRun, bfExecOne, BFState.current,
+    BFState.write, scanBody, phase4, mkScanBFState]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:609:2: Try this:
+  [apply] simp only [List.cons_append, List.nil_append]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:611:6: '(congr 1; congr 1; funext i;
+  by_cases h0 : i = 0 <;> by_cases h1 : i = 1 <;> by_cases h2 : i = 2 <;> simp_all [beq_iff_eq] <;>
+    (by_cases h5 : i = 5 <;> by_cases h6 : i = 6 <;> by_cases h7 : i = 7 <;> simp_all [beq_iff_eq]))' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:613:7: '(by_cases h5 : i = 5 <;> by_cases h6 : i = 6 <;> by_cases h7 : i = 7 <;> simp_all [beq_iff_eq])' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:613:7: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:611:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:630:4: 'simp
+    -- 4 cases for (b0, b1)' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:630:4: Try this:
+  [apply] simp only [List.any_nil, Bool.and_false, Bool.false_eq_true, ↓reduceIte]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:633:4: 'rcases hb0 with rfl | rfl' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:630:4: 'simp
+    -- 4 cases for (b0, b1)' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:630:4: Try this:
+  [apply] simp only [List.any_nil, Bool.and_false, Bool.false_eq_true, ↓reduceIte]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:633:34: 'rcases hb1 with rfl | rfl' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:630:4: 'simp
+    -- 4 cases for (b0, b1)' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:630:4: Try this:
+  [apply] simp only [List.any_nil, Bool.and_false, Bool.false_eq_true, ↓reduceIte]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:633:34: 'rcases hb1 with rfl | rfl' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:630:4: 'simp
+    -- 4 cases for (b0, b1)' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:630:4: Try this:
+  [apply] simp only [List.any_nil, Bool.and_false, Bool.false_eq_true, ↓reduceIte]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:634:4: 'exact bfRunOnInput_fuel_ge _ _ 1250 fuel _ hmin (by decide)' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:630:4: 'simp
+    -- 4 cases for (b0, b1)' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:630:4: Try this:
+  [apply] simp only [List.any_nil, Bool.and_false, Bool.false_eq_true, ↓reduceIte]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:634:4: 'exact bfRunOnInput_fuel_ge _ _ 1250 fuel _ hmin (by decide)' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:630:4: 'simp
+    -- 4 cases for (b0, b1)' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:630:4: Try this:
+  [apply] simp only [List.any_nil, Bool.and_false, Bool.false_eq_true, ↓reduceIte]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:634:4: 'exact bfRunOnInput_fuel_ge _ _ 1250 fuel _ hmin (by decide)' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:630:4: 'simp
+    -- 4 cases for (b0, b1)' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:630:4: Try this:
+  [apply] simp only [List.any_nil, Bool.and_false, Bool.false_eq_true, ↓reduceIte]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:634:4: 'exact bfRunOnInput_fuel_ge _ _ 1250 fuel _ hmin (by decide)' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:783:41: This simp argument is unused:
+  beq_iff_eq
+
+Hint: Omit it from the simp argument list.
+  simp_all ̵[̵b̵e̵q̵_̵i̵f̵f̵_̵e̵q̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:773:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 800000000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:781:2: 'simp [bitmapDm2Body, bfRun, bfExecOne, BFState.current, BFState.write, mkDm2St]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:781:2: Try this:
+  [apply] simp only [List.append_assoc, List.cons_append, List.nil_append]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:782:6: '(congr 1; congr 1; funext i;
+  by_cases h0 : i = 0 <;> by_cases h1 : i = 1 <;> by_cases h7 : i = 7 <;> simp_all [beq_iff_eq] <;>
+    (by_cases h2 : i = 2 <;> simp_all [beq_iff_eq]))' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:784:7: '(by_cases h2 : i = 2 <;> simp_all [beq_iff_eq])' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:784:7: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:782:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:798:41: This simp argument is unused:
+  beq_iff_eq
+
+Hint: Omit it from the simp argument list.
+  simp_all ̵[̵b̵e̵q̵_̵i̵f̵f̵_̵e̵q̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:788:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 800000000 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:796:2: 'simp [bitmapDm2Body, bfRun, bfExecOne, BFState.current, BFState.write, mkDm2St]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:796:2: Try this:
+  [apply] simp only [List.append_assoc, List.cons_append, List.nil_append]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:797:6: '(congr 1; congr 1; funext i;
+  by_cases h0 : i = 0 <;> by_cases h1 : i = 1 <;> by_cases h7 : i = 7 <;> simp_all [beq_iff_eq] <;>
+    (by_cases h2 : i = 2 <;> simp_all [beq_iff_eq]))' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:799:7: '(by_cases h2 : i = 2 <;> simp_all [beq_iff_eq])' tactic does nothing
+
+Note: This linter can be disabled with `set_option linter.unusedTactic false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:799:7: this tactic is never executed
+
+Note: This linter can be disabled with `set_option linter.unreachableTactic false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:797:2: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:873:10: This simp argument is unused:
+  h0
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵h̵0̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:884:17: This simp argument is unused:
+  show 1 % 2 = 1 from by omega
+
+Hint: Omit it from the simp argument list.
+  simp only [show 1 %̵ ̵2̵ ̵=̵ ̵1̵ ̵f̵r̵o̵m̵ ̵b̵y̵ ̵o̵m̵e̵g̵a̵,̵ ̵s̵h̵o̵w̵ ̵1̵ ̵/ 2 = 0 from by omega]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:971:23: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:971:23: Try this:
+  [apply] simp_all only [Nat.toUInt8_eq, UInt8.reduceOfNat, UInt8.shiftLeft_zero]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:971:36: 'decide +kernel' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:971:23: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:971:23: Try this:
+  [apply] simp_all only [Nat.toUInt8_eq, UInt8.reduceOfNat]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:971:36: 'decide +kernel' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:971:23: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:971:23: Try this:
+  [apply] simp_all only [Nat.toUInt8_eq, UInt8.reduceOfNat]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:971:36: 'decide +kernel' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:971:23: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:971:23: Try this:
+  [apply] simp_all only [Nat.toUInt8_eq, UInt8.reduceOfNat]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:971:36: 'decide +kernel' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:971:23: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:971:23: Try this:
+  [apply] simp_all only [Nat.toUInt8_eq, UInt8.reduceOfNat]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:971:36: 'decide +kernel' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:971:23: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:971:23: Try this:
+  [apply] simp_all only [Nat.toUInt8_eq, UInt8.reduceOfNat]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:971:36: 'decide +kernel' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:971:23: 'simp_all' is a flexible tactic modifying '⊢'. Try 'simp_all?' and use the suggested 'simp_all only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:971:23: Try this:
+  [apply] simp_all only [Nat.toUInt8_eq, UInt8.reduceOfNat]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:971:36: 'decide +kernel' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:1028:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:1267:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:1287:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:1358:27: This simp argument is unused:
+  decide_eq_true_eq
+
+Hint: Omit it from the simp argument list.
+  simp only [beq_iff_eq,̵ ̵d̵e̵c̵i̵d̵e̵_̵e̵q̵_̵t̵r̵u̵e̵_̵e̵q̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:1375:4: This simp argument is unused:
+  Bool.true_or
+
+Hint: Omit it from the simp argument list.
+  simp only [show ((1 : UInt8) :: List.replicate 30 (0 : UInt8)).any
+  ̵  ̵ ̵ ̵(fun x => x != 0) = true from
+  ̲  ̲ ̲ ̲ ̲ ̲ ̲ ̲by decide +kernel,
+      Bool.t̵r̵u̵e̵_̵or,̵ ̵B̵o̵o̵l̵.̵o̵r̵_true] at hcheck ⊢
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:1380:27: This simp argument is unused:
+  decide_eq_true_eq
+
+Hint: Omit it from the simp argument list.
+  simp only [beq_iff_eq,̵ ̵d̵e̵c̵i̵d̵e̵_̵e̵q̵_̵t̵r̵u̵e̵_̵e̵q̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:37:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:39:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessComputation.lean:40:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [861/868] Replayed PhysProof.Foundations.ItFromBit.GapCorrectnessFrames
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:136:6: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:136:29: 'obtain ⟨rfl, rfl⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:138:6: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:138:29: 'obtain ⟨rfl, rfl⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:140:6: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:140:29: 'obtain ⟨rfl, rfl⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:140:6: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:141:28: 'intro heq' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:140:6: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:141:39: 'exact absurd heq hi' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:143:6: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:143:29: 'obtain ⟨rfl, rfl⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:143:6: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:144:28: 'intro heq' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:143:6: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:144:39: 'exact absurd heq hi' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:146:6: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:146:29: 'obtain ⟨rfl, rfl⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:151:22: 'simp at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:151:33: 'obtain ⟨rfl, rfl⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:151:22: 'simp at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:152:30: 'intro heq' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:151:22: 'simp at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:152:41: 'exact absurd heq hi' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:154:22: 'simp at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:154:33: 'obtain ⟨rfl, rfl⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:154:22: 'simp at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:155:30: 'intro heq' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:154:22: 'simp at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:155:41: 'exact absurd heq hi' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:159:8: 'simp at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:159:19: 'obtain ⟨rfl, rfl⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:160:8: 'simp at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:160:19: 'obtain ⟨rfl, rfl⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:221:66: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:235:74: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:249:68: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:263:68: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:277:68: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:34:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:36:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean:37:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [862/868] Replayed PhysProof.Foundations.ItFromBit.GapCorrectnessStructureNative
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:153:57: unused variable `hk`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:166:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:202:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:211:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:497:60: This simp argument is unused:
+  ↓reduceIte
+
+Hint: Omit it from the simp argument list.
+  simp only [bfExecOne, BFState.current, hzero, hzero2,̵ ̵↓̵r̵e̵d̵u̵c̵e̵I̵t̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:487:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:543:36: This simp argument is unused:
+  List.mem_append
+
+Hint: Omit it from the simp argument list.
+  simp only [List.mem_cons,̵ ̵L̵i̵s̵t̵.̵m̵e̵m̵_̵a̵p̵p̵e̵n̵d̵] at hloop_rest
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:526:19: 'simp [bfExecOne] at hexec' is a flexible tactic modifying 'hexec'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:526:46: 'exact hexec.1 ▸ hRest' uses 'hexec'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:527:18: 'simp [bfExecOne] at hexec' is a flexible tactic modifying 'hexec'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:527:45: 'exact hexec.1 ▸ hRest' uses 'hexec'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:528:19: 'simp [bfExecOne] at hexec' is a flexible tactic modifying 'hexec'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:528:46: 'exact hexec.1 ▸ hRest' uses 'hexec'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:529:19: 'simp [bfExecOne] at hexec' is a flexible tactic modifying 'hexec'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:529:46: 'exact hexec.1 ▸ hRest' uses 'hexec'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:530:16: 'simp [bfExecOne] at hexec' is a flexible tactic modifying 'hexec'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:530:43: 'exact hexec.1 ▸ hRest' uses 'hexec'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:536:8: 'simp at hexec' is a flexible tactic modifying 'hexec'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:536:23: 'exact hexec.1 ▸ hRest' uses 'hexec'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:537:8: 'simp at hexec' is a flexible tactic modifying 'hexec'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:538:8: 'rw [← hexec.1]' uses 'hexec'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:596:6: 'simp [bfRun] at hr1' is a flexible tactic modifying 'hr1'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:597:6: 'exact ⟨s2, by simp [bfRun], by subst hr1; exact hagree⟩' uses 'hr1'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:605:6: 'simp [Option.some.injEq] at hr1' is a flexible tactic modifying 'hr1'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:605:39: 'subst hr1' uses 'hr1'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:605:6: 'simp [Option.some.injEq] at hr1' is a flexible tactic modifying 'hr1'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:606:6: 'exact ⟨s2, bfRun_succ_nil s2 n, hagree⟩' uses 'hr1'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:646:31: This simp argument is unused:
+  beq_iff_eq
+
+Hint: Omit it from the simp argument list.
+  simp only [cell10Update, b̵e̵q̵_̵i̵f̵f̵_̵e̵q̵,̵ ̵show (v == 0) = false from by simp [hv_ne], ite_false]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:646:87: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  simp only [cell10Update, beq_iff_eq, show (v == 0) = false from by simp [hv_ne],̵ ̵i̵t̵e̵_̵f̵a̵l̵s̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:656:39: This simp argument is unused:
+  ite_false
+
+Hint: Omit it from the simp argument list.
+  simp only [cell10Update, hw,̵ ̵i̵t̵e̵_̵f̵a̵l̵s̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:825:2: 'simp [BFProg.noInputBool] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:826:2: 'exact noInputBool_go_imp prog h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:857:50: This simp argument is unused:
+  BFState.current
+
+Hint: Omit it from the simp argument list.
+  simp [bfRun, bfExecOne, hinp1, BFState.write,̵ ̵B̵F̵S̵t̵a̵t̵e̵.̵c̵u̵r̵r̵e̵n̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:861:50: This simp argument is unused:
+  BFState.current
+
+Hint: Omit it from the simp argument list.
+  simp [bfRun, bfExecOne, hinp2, BFState.write,̵ ̵B̵F̵S̵t̵a̵t̵e̵.̵c̵u̵r̵r̵e̵n̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:863:18: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:863:18: Try this:
+  [apply] simp only [beq_iff_eq]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:863:24: 'rw [htape, hptr]' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:907:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:927:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:972:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:986:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:1003:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:34:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:36:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean:37:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [863/868] Replayed PhysProof.Foundations.ItFromBit.GapCorrectnessStructureScanChecks
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:155:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:158:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:161:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:164:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:213:76: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:214:76: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:215:76: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:216:76: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:257:76: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:258:76: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:259:76: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:260:76: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:297:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:299:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:301:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:303:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:452:22: 'simp at *' is a flexible tactic modifying '*'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:452:22: Try this:
+  [apply] simp only [mk.injEq] at *
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:452:33: 'exact ⟨htape, hptr, hinp, hout⟩' uses '*'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:452:22: 'simp at *' is a flexible tactic modifying '*'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:452:22: Try this:
+  [apply] simp only [mk.injEq] at *
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:452:33: 'exact ⟨htape, hptr, hinp, hout⟩' uses '*'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:452:22: 'simp at *' is a flexible tactic modifying '*'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:452:22: Try this:
+  [apply] simp only [mk.injEq] at *
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:452:33: 'exact ⟨htape, hptr, hinp, hout⟩' uses '*'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:452:22: 'simp at *' is a flexible tactic modifying '*'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:452:22: Try this:
+  [apply] simp only [mk.injEq] at *
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:452:33: 'exact ⟨htape, hptr, hinp, hout⟩' uses '*'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:452:22: 'simp at *' is a flexible tactic modifying '*'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:452:22: Try this:
+  [apply] simp only [mk.injEq] at *
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:452:33: 'exact ⟨htape, hptr, hinp, hout⟩' uses '*'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:519:10: This simp argument is unused:
+  beq_iff_eq
+
+Hint: Omit it from the simp argument list.
+  simp ̵[̵b̵e̵q̵_̵i̵f̵f̵_̵e̵q̵]̵
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:519:4: 'simp [beq_iff_eq]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:519:4: Try this:
+  [apply] simp only [beq_eq_false_iff_ne, ne_eq]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:519:23: 'exact hcur' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:546:17: 'simp [bfExecOne] at hexec' is a flexible tactic modifying 'hexec'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:546:44: 'rw [← hexec.2]' uses 'hexec'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:547:16: 'simp [bfExecOne] at hexec' is a flexible tactic modifying 'hexec'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:547:43: 'rw [← hexec.2]' uses 'hexec'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:548:17: 'simp [bfExecOne] at hexec' is a flexible tactic modifying 'hexec'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:548:44: 'rw [← hexec.2]' uses 'hexec'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:549:17: 'simp [bfExecOne] at hexec' is a flexible tactic modifying 'hexec'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:549:44: 'rw [← hexec.2]' uses 'hexec'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:550:14: 'simp [bfExecOne] at hexec' is a flexible tactic modifying 'hexec'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:550:41: 'rw [← hexec.2]' uses 'hexec'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:554:23: 'simp at hexec' is a flexible tactic modifying 'hexec'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:554:41: 'rw [← hexec.2]' uses 'hexec'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:554:23: 'simp at hexec' is a flexible tactic modifying 'hexec'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:554:41: 'rw [← hexec.2]' uses 'hexec'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:565:12: 'simp [bfRun] at hrun' is a flexible tactic modifying 'hrun'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:565:34: 'subst hrun' uses 'hrun'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:571:6: 'simp at hrun' is a flexible tactic modifying 'hrun'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:571:20: 'subst hrun' uses 'hrun'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:609:25: unused variable `hctr`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:642:10: This simp argument is unused:
+  BFState.write
+
+Hint: Omit it from the simp argument list.
+  simp [B̵F̵S̵t̵a̵t̵e̵.̵w̵r̵i̵t̵e̵,̵ ̵mkBitmapScanState]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:642:25: This simp argument is unused:
+  mkBitmapScanState
+
+Hint: Omit it from the simp argument list.
+  simp [BFState.write,̵ ̵m̵k̵B̵i̵t̵m̵a̵p̵S̵c̵a̵n̵S̵t̵a̵t̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:656:6: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:656:29: 'obtain ⟨_, rfl⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:658:6: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:658:29: 'obtain ⟨_, rfl⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:658:6: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:660:6: 'rw [h]' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:658:6: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:660:14: 'decide' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:662:6: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:662:29: 'obtain ⟨_, rfl⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:665:6: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:665:29: 'obtain ⟨_, rfl⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:668:6: 'simp [bfExecOne] at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:668:29: 'obtain ⟨_, rfl⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:672:29: 'simp at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:672:40: 'obtain ⟨_, rfl⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:674:35: 'simp at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:674:46: 'obtain ⟨_, rfl⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:679:8: 'simp at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:679:19: 'obtain ⟨_, rfl⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:680:8: 'simp at h' is a flexible tactic modifying 'h'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:680:19: 'obtain ⟨_, rfl⟩ := h' uses 'h'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:802:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:881:6: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:894:10: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:903:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:895:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:907:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:937:53: This simp argument is unused:
+  BFState.current
+
+Hint: Omit it from the simp argument list.
+  simp [bfExecOne, BFState.initial, BFState.write,̵ ̵B̵F̵S̵t̵a̵t̵e̵.̵c̵u̵r̵r̵e̵n̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:943:53: This simp argument is unused:
+  BFState.current
+
+Hint: Omit it from the simp argument list.
+  simp [bfExecOne, BFState.initial, BFState.write,̵ ̵B̵F̵S̵t̵a̵t̵e̵.̵c̵u̵r̵r̵e̵n̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:1010:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:1064:2: Using `native_decide` is not allowed in mathlib: because it trusts the entire Lean compiler (not just the Lean kernel), it could quite possibly be used to prove false.
+
+Note: This linter can be disabled with `set_option linter.style.nativeDecide false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:1069:5: unused variable `hc8`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:1069:29: unused variable `hc9`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:1069:53: unused variable `hc10`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:36:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:38:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean:39:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [864/868] Replayed PhysProof.Foundations.ItFromBit.GapCorrectnessStructure
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:171:12: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:155:19: 'simp [mkBitmapScanState]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:155:19: Try this:
+  [apply] simp only [gt_iff_lt]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:155:45: 'exact hj' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:222:5: unused variable `hctr`
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:255:10: This simp argument is unused:
+  BFState.write
+
+Hint: Omit it from the simp argument list.
+  simp [B̵F̵S̵t̵a̵t̵e̵.̵w̵r̵i̵t̵e̵,̵ ̵mkBitmapScanState]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:255:25: This simp argument is unused:
+  mkBitmapScanState
+
+Hint: Omit it from the simp argument list.
+  simp [BFState.write,̵ ̵m̵k̵B̵i̵t̵m̵a̵p̵S̵c̵a̵n̵S̵t̵a̵t̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:338:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:421:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:615:43: 'simp at htlen' is a flexible tactic modifying 'htlen'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:615:58: 'exact htlen' uses 'htlen'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:638:6: 'simp [mkBitmapScanState]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:638:6: Try this:
+  [apply] simp only [ne_eq]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:638:32: 'exact hctr_ne' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:630:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:692:43: 'simp at htlen' is a flexible tactic modifying 'htlen'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:692:58: 'exact htlen' uses 'htlen'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:710:6: 'simp [mkBitmapScanState]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:710:6: Try this:
+  [apply] simp only [ne_eq]
+info: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:710:32: 'exact hctr_ne' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:704:6: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:797:55: This simp argument is unused:
+  BFState.current
+
+Hint: Omit it from the simp argument list.
+  simp [bfExecOne, BFState.initial, BFState.write,̵ ̵B̵F̵S̵t̵a̵t̵e̵.̵c̵u̵r̵r̵e̵n̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:803:55: This simp argument is unused:
+  BFState.current
+
+Hint: Omit it from the simp argument list.
+  simp [bfExecOne, BFState.initial, BFState.write,̵ ̵B̵F̵S̵t̵a̵t̵e̵.̵c̵u̵r̵r̵e̵n̵t̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:37:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:39:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectnessStructure.lean:40:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [865/868] Replayed PhysProof.Foundations.ItFromBit.GapCorrectness
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:140:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:144:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:145:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:156:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:256:48: 'simp at this' is a flexible tactic modifying 'this'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:256:48: Try this:
+  [apply] simp only [gt_iff_lt] at this
+info: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:256:62: 'exact this' uses 'this'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:292:19: 'simp
+        -- Forward: min > 1 → ∃ x ∈ spec, x ≥ 2' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:292:19: Try this:
+  [apply] simp only [Bool.not_false, ge_iff_le, Bool.true_and, List.any_eq_true, decide_eq_true_eq]
+info: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:294:8: 'refine ⟨p, hp_spec, ?_⟩' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:350:16: 'simp [gapDetectorDirect]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:351:4: 'exact bfGap_empty fuel (by omega)' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:369:23: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:369:23: Try this:
+  [apply] simp only [Bool.false_eq_true, ↓reduceIte]
+info: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:371:6: 'exact bfGap_single b0 hb0 fuel (by omega)' uses '⊢'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:385:6: 'simp [henc] at hb0_enc hb1_enc
+      -- hb0_enc : b0 = if 0 ∈ spec then 2 else 1
+      -- hb1_enc : b1 = if 1 ∈ spec then 2 else 1
+      -- Relate encoding bytes to flags' is a flexible tactic modifying 'hb0_enc'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:389:6: 'have hflag_b0 : (b0 == 2) = spec.contains 0 := by
+  rw [hb0_enc]
+  rcases Decidable.em (0 ∈ spec) with hmem | hmem
+  · simp only [hmem, ite_true]
+    exact (List.contains_iff_mem.mpr hmem).symm
+  · simp only [hmem, ite_false]
+    have : spec.contains 0 = false := by rw [Bool.eq_false_iff]; intro h; exact hmem (List.contains_iff_mem.mp h)
+    rw [this]; decide' uses 'hb0_enc'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:385:6: 'simp [henc] at hb0_enc hb1_enc
+      -- hb0_enc : b0 = if 0 ∈ spec then 2 else 1
+      -- hb1_enc : b1 = if 1 ∈ spec then 2 else 1
+      -- Relate encoding bytes to flags' is a flexible tactic modifying 'hb1_enc'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:398:6: 'have hflag_b1 : (b1 == 2) = spec.contains 1 := by
+  rw [hb1_enc]
+  rcases Decidable.em (1 ∈ spec) with hmem | hmem
+  · simp only [hmem, ite_true]
+    exact (List.contains_iff_mem.mpr hmem).symm
+  · simp only [hmem, ite_false]
+    have : spec.contains 1 = false := by rw [Bool.eq_false_iff]; intro h; exact hmem (List.contains_iff_mem.mp h)
+    rw [this]; decide' uses 'hb1_enc'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:416:10: 'simp [henc] at henc_j' is a flexible tactic modifying 'henc_j'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:416:10: Try this:
+  [apply] simp only [ge_iff_le, decide_eq_true_eq] at henc_j
+info: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:418:10: 'rw [hval] at henc_j' uses 'henc_j'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:428:10: 'simp [henc] at henc_x' is a flexible tactic modifying 'henc_x'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:428:10: Try this:
+  [apply] simp only [beq_iff_eq, exists_eq_right] at henc_x
+info: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:431:10: 'have hget : rest1[x - 2] = 2 :=
+  by
+  have key : (b0 :: b1 :: rest1)[x]'(by simp; omega) = rest1[x - 2] := by
+    match x, hx_ge2 with
+    | x + 2, _ => simp only [Nat.add_sub_cancel, List.getElem_cons_succ]
+  rw [key] at henc_x; exact henc_x' uses 'henc_x'!
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:375:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:544:21: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:584:8: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:560:50: This simp argument is unused:
+  Bool.false_or
+
+Hint: Omit it from the simp argument list.
+  simp only [bitmapExpected, gapDetectorDirect,̵ ̵B̵o̵o̵l̵.̵f̵a̵l̵s̵e̵_̵o̵r̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:620:50: This simp argument is unused:
+  Bool.true_or
+
+Hint: Omit it from the simp argument list.
+  simp only [bitmapExpected, gapDetectorDirect, B̵o̵o̵l̵.̵t̵r̵u̵e̵_̵o̵r̵,̵Bool.or_true, hany_ge2]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:549:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:588:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:98:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:100:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/GapCorrectness.lean:101:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [866/868] Replayed PhysProof.Foundations.ItFromBit.ItFromBit
+warning: PhysProof/Foundations/ItFromBit/ItFromBit.lean:212:29: 'simp at heq1' is a flexible tactic modifying 'heq1'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/ItFromBit.lean:212:43: 'exact heq1' uses 'heq1'!
+warning: PhysProof/Foundations/ItFromBit/ItFromBit.lean:216:23: 'simp [listMinNat] at heq3' is a flexible tactic modifying 'heq3'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/ItFromBit.lean:216:23: Try this:
+  [apply] simp only [gt_iff_lt, exists_and_left] at heq3
+info: PhysProof/Foundations/ItFromBit/ItFromBit.lean:216:50: 'subst heq3' uses 'heq3'!
+warning: PhysProof/Foundations/ItFromBit/ItFromBit.lean:216:23: 'simp [listMinNat] at heq3' is a flexible tactic modifying 'heq3'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/ItFromBit.lean:216:23: Try this:
+  [apply] simp only [gt_iff_lt, exists_and_left] at heq3
+info: PhysProof/Foundations/ItFromBit/ItFromBit.lean:217:6: 'exact ⟨p, ps, h0, hf, hgap⟩' uses 'heq3'!
+warning: PhysProof/Foundations/ItFromBit/ItFromBit.lean:263:44: 'simp' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/ItFromBit/ItFromBit.lean:263:44: Try this:
+  [apply] simp only [List.contains_eq_mem, decide_eq_true_eq]
+info: PhysProof/Foundations/ItFromBit/ItFromBit.lean:263:50: 'exact h0' uses '⊢'!
+info: PhysProof/Foundations/ItFromBit/ItFromBit.lean:286:0: hasGap_iff_finiteSpectrumHasGap : ∀ (spec : FiniteSpectrum), hasGap spec = true ↔ ∃ Δ, FiniteSpectrumHasGap spec Δ
+info: PhysProof/Foundations/ItFromBit/ItFromBit.lean:287:0: FiniteSpectrumHasGap : FiniteSpectrum → ℕ → Prop
+info: PhysProof/Foundations/ItFromBit/ItFromBit.lean:288:0: hasGap : FiniteSpectrum → Bool
+info: PhysProof/Foundations/ItFromBit/ItFromBit.lean:349:0: 'PhysProof.it_from_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+warning: PhysProof/Foundations/ItFromBit/ItFromBit.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/ItFromBit.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/ItFromBit.lean:11:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/ItFromBit.lean:71:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/ItFromBit.lean:96:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/ItFromBit.lean:97:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/ItFromBit.lean:102:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/ItFromBit.lean:107:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/ItFromBit.lean:109:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/ItFromBit.lean:117:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/ItFromBit.lean:121:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/ItFromBit.lean:123:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/ItFromBit/ItFromBit.lean:124:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+ℹ [867/868] Replayed PhysProof.Foundations.Interpretability.FuelBoundedAgreeBF
+info: PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean:605:0: bfFuelBoundedAgree_zero_of_ne_nil : ∀ (S : Finset (List UInt8)) {p p' : List BFInstruction},
+  p ≠ [] → p' ≠ [] → BFFuelBoundedAgree S 0 p p'
+info: PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean:606:0: bfRun_add_of_eq_some : ∀ (k : ℕ) (p : List BFInstruction) (s t : BFState),
+  bfRun p s k = some t → ∀ (n : ℕ), bfRun p s (k + n) = some t
+info: PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean:607:0: gapDetector_meets_gapOracle : ∀ (T : Finset FiniteSpectrum) (fuel : ℕ),
+  (∀ spec ∈ T, (encodeUnary spec).length * 25 + 1200 ≤ fuel) →
+    BFFuelBoundedMeets T encodeUnary fuel gapDetectorUnaryAST gapOracle
+info: PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean:608:0: it_from_bit_of_meets : BFFuelBoundedMeets ?m.1 encodeUnary ?m.2 ?m.3 gapOracle →
+  ∀ spec ∈ ?m.1, (∃ Δ, FiniteSpectrumHasGap spec Δ) ↔ bfRunOnInput ?m.3 (encodeUnary spec) ?m.2 = some [1]
+info: PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean:609:0: it_from_bit_via_meets : ∀ (spec : FiniteSpectrum) (fuel : ℕ),
+  (encodeUnary spec).length * 25 + 1200 ≤ fuel →
+    ((∃ Δ, FiniteSpectrumHasGap spec Δ) ↔ bfRunOnInput gapDetectorUnaryAST (encodeUnary spec) fuel = some [1])
+info: PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean:610:0: bfRunOnInput_eq_iff_forall_bfFuelBoundedAgree : ∀ (p p' : List BFInstruction),
+  (∀ (S : Finset (List UInt8)) (fuel : ℕ), BFFuelBoundedAgree S fuel p p') ↔ bfRunOnInput p = bfRunOnInput p'
+info: PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean:611:0: it_from_bit_of_meets' : BFFuelBoundedMeets ?m.1 ?m.2 ?m.3 ?m.4 gapOracle →
+  ∀ spec ∈ ?m.1, (∃ Δ, FiniteSpectrumHasGap spec Δ) ↔ bfRunOnInput ?m.4 (?m.2 spec) ?m.3 = some [1]
+info: PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean:612:0: gapDetectorBitmap_meets_gapOracle : ∀ (T : Finset FiniteSpectrum),
+  (∀ spec ∈ T, ∀ e ∈ spec, e < 256) →
+    ∀ (fuel : ℕ), 40000 ≤ fuel → BFFuelBoundedMeets T encodeBitmap fuel gapDetectorBitmapAST gapOracle
+info: PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean:613:0: it_from_bit_bitmap_on_finset : ∀ (T : Finset FiniteSpectrum),
+  (∀ spec ∈ T, ∀ e ∈ spec, e < 256) →
+    ∀ (fuel : ℕ),
+      40000 ≤ fuel →
+        ∀ spec ∈ T,
+          (∃ Δ, FiniteSpectrumHasGap spec Δ) ↔ bfRunOnInput gapDetectorBitmapAST (encodeBitmap spec) fuel = some [1]
+info: PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean:614:0: it_from_bit_via_meets_bitmap : ∀ (spec : FiniteSpectrum),
+  (∀ e ∈ spec, e < 256) →
+    ∀ (fuel : ℕ),
+      40000 ≤ fuel →
+        ((∃ Δ, FiniteSpectrumHasGap spec Δ) ↔ bfRunOnInput gapDetectorBitmapAST (encodeBitmap spec) fuel = some [1])
+info: PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean:615:0: gapDetectorBitmap_meets_gapOracle_of_le : ∀ (T : Finset FiniteSpectrum) {fuel fuel' : ℕ},
+  BFFuelBoundedMeets T encodeBitmap fuel gapDetectorBitmapAST gapOracle →
+    fuel ≤ fuel' → BFFuelBoundedMeets T encodeBitmap fuel' gapDetectorBitmapAST gapOracle
+ℹ [868/868] Replayed PhysProof.Foundations.ItFromBit.ShortGapDetector
+info: PhysProof/Foundations/ItFromBit/ShortGapDetector.lean:748:0: bfRun_addTail : ∀ (t : List UInt8) (n : ℕ) (prog : List BFInstruction) (s s' : BFState),
+  bfRun prog s n = some s' → s'.inputBuf ≠ [] → bfRun prog (addTail s t) n = some (addTail s' t)
+info: PhysProof/Foundations/ItFromBit/ShortGapDetector.lean:749:0: hasGap_eq_gapFromPrefix2 : ∀ (spec : FiniteSpectrum), hasGap spec = gapFromPrefix2 (encodeUnary spec)
+info: PhysProof/Foundations/ItFromBit/ShortGapDetector.lean:750:0: tinyGapDetector_correct_of_vals_fuel : ∀ (enc : List UInt8),
+  (∀ v ∈ enc, v = 1 ∨ v = 2) →
+    ∀ (fuel : ℕ), 19 ≤ fuel → bfRunOnInput tinyGapDetector enc fuel = some [if gapFromPrefix2 enc = true then 1 else 0]
+info: PhysProof/Foundations/ItFromBit/ShortGapDetector.lean:751:0: it_from_bit_tiny : ∀ (spec : FiniteSpectrum),
+  (∃ Δ, FiniteSpectrumHasGap spec Δ) ↔ bfRunOnInput tinyGapDetector (encodeUnary spec) 100 = some [1]
+info: PhysProof/Foundations/ItFromBit/ShortGapDetector.lean:752:0: it_from_bit_tiny_fuel_sharp : ∀ (fuel : ℕ),
+  (∀ (spec : FiniteSpectrum),
+      (∃ Δ, FiniteSpectrumHasGap spec Δ) ↔ bfRunOnInput tinyGapDetector (encodeUnary spec) fuel = some [1]) ↔
+    19 ≤ fuel
+info: PhysProof/Foundations/ItFromBit/ShortGapDetector.lean:753:0: tinyGapDetector_differs_off_image : bfRunOnInput tinyGapDetector [2, 1] 100 = some [1] ∧
+  bfRunOnInput gapDetectorUnaryAST [2, 1] 1250 = some [0]
+Build completed successfully (868 jobs).

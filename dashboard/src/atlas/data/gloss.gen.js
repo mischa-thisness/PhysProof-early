@@ -13,11 +13,11 @@ export const GLOSS = {
  },
  "honest-count": {
   "t": "honest-count framework",
-  "p": "Imagine a factory that boasts about how many products it ships, but an auditor stands at the loading dock pulling apart boxes to check that each one actually contains the product and not packing foam. The honest-count framework is that auditor for proofs: a theorem can typecheck with no sorry yet still be hollow inside. Rather than trust the raw count, the…"
+  "p": "An auditor opens the boxes before counting a shipment. The checks classify recorded proof forms; they cannot guarantee every mathematical specification is correct. Fidelity: 94/100."
  },
  "proof-kind": {
   "t": "proof kind",
-  "p": "Picture a coin sorter that drops each coin into one of four bins by what it really is, not by what is stamped on it. A finished theorem gets sorted the same way: genuine (a real proof of the claim), conditional-form (it assumed its own conclusion and handed it back as a reduction lemma), axiom-discharged (its body is just one project axiom invoked), or…"
+  "p": "A sorter labels receipts by what they establish. Unlike a coin sorter, this audit uses several checks and cannot settle every semantic issue. Fidelity: 93/100."
  },
  "conditional-form": {
   "t": "conditional form",
@@ -81,7 +81,7 @@ export const GLOSS = {
  },
  "sorry-db": {
   "t": "sorry-db",
-  "p": "Think of a workshop's job-ticket board: every unfinished repair gets a card pinned up, stamped with what's broken, how hard the fix looks, and how many times someone has already tried. The sorry-db is that board for proofs. Each card is one theorem whose proof is still a placeholder (Lean's sorry keyword), tagged with a status like open, ready, blocked, or…"
+  "p": "Think of a repair ledger: completed jobs keep their receipts beside the original request. The analogy does not certify the specification or capture every theorem. Fidelity: 97/100."
  },
  "witness-depth": {
   "t": "witness depth",
@@ -125,7 +125,7 @@ export const GLOSS = {
  },
  "a4-empirical-coupling": {
   "t": "A4 empirical coupling / anchoring",
-  "p": "Imagine a brilliant theorist who can spin out beautiful, self-consistent stories all day  A4 is the lab bench that checks whether any of it is actually true. The system's computed numbers must land within a tolerance band of real measured constants from PDG 2024 and CODATA 2022, the way a dart must land inside the scoring ring. Most of the nine checks are…"
+  "p": "Imagine a brilliant theorist who can spin out beautiful, self-consistent stories all day — A4 is the lab bench that checks whether any of it is actually true. The system's computed numbers must land within a tolerance band of real measured constants from PDG 2024 and CODATA 2022, the way a dart must land inside the scoring ring. Most of the nine checks are…"
  },
  "mutation-testing": {
   "t": "mutation testing",

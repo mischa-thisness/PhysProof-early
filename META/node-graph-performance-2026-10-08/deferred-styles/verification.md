@@ -49,3 +49,16 @@ current. The added regression fails on the published shell in
 `keyboard-checks.json` (23 checks). The followup also passes emitted JavaScript
 validation and all hard dashboard smoke assertions. Its timing samples ran
 during deployment and are not a replacement matched performance comparison.
+
+Final source: `23f55276473459cb8f6e254bb9e7b3355ff48bdf`. The separate release
+checkout passed 23 graph checks, smoke, emitted-JavaScript validation, and the
+8,926-job local wrapper build (`isolated-*` receipts). `isolated-source.json`
+records the concurrent-edit correction and cache reuse explicitly. Public bytes
+and Home/End behavior match the source (`isolated-live.json`).
+
+The keyboard release passed 16 production browser checks and 11 API routes.
+Its initial final gate found the isolated activity history stale at session 921.
+After preserving the already-published canonical activity log and running the
+complete data refresh funnel, the full-tier check passed with zero findings
+(`final-freshness.txt` and `.json`). `activity-snapshot.json` records the input;
+`keyboard-release-checks.txt` preserves the first failure and its remedy.

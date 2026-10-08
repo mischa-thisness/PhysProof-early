@@ -1,0 +1,8 @@
+(node:3854059) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/projects/PhysProof/dashboard/src/api/analytics.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/projects/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+reach {"http":200,"views":150,"buckets":30,"sampling":10,"prior":"available"}
+experience {"http":200,"status":"available","metrics":[{"name":"LCP","unit":"ms","value":1880,"eligible":53},{"name":"INP","unit":"ms","value":392,"eligible":14},{"name":"CLS","unit":"score","value":0.245,"eligible":51}]}
+service {"http":200,"status":"available","rows":[{"quantiles":{"cpuTimeP50":5194,"cpuTimeP99":103582},"sum":{"errors":0,"requests":16757,"responseBodySize":5521233366}}]}
+Zone access 200 true []

@@ -997,3 +997,42 @@ accessibility and publication checks once an implementation is undertaken.
 In plain language: the exhibits advanced while several labels stayed behind.
 This audit checks the labels against the objects and puts the evidence within
 reach. Analogy confidence: 97/100.
+
+### Codex: five dashboard proposals implemented and locally checked
+
+Mischa approved the five proposals. The logo and It from Bit dialogs now lead
+with bounded claims and source links. A matching source-hash receipt controls
+the detector trust label; a fresh scoped build passed 868 jobs and the existing
+axiom guards. This is a scoped build, not independent kernel replay.
+
+The live header has a compact telemetry row, with details for real Linux
+pressure, swap traffic, process observations and explicit expiring agent phase
+reports. The restarted collector was read back through the public metrics API.
+Missing data remains unavailable, zero stays zero, and old readings remain
+historical. Build telemetry hooks passed a real scoped build.
+
+Cloudflare Reach now uses exactly 7/30/90 complete UTC days, prior-period
+comparisons, all-view denominators, separate internal/external referrals,
+sampling labels, an accessible daily table and CSV. Capability and live-query
+checks found usable Web Vitals and Worker data with the existing token.
+LCP/INP microseconds are converted to milliseconds; eligible sample counts are
+separate for each metric. No zone was accessible, so zone HTTP/cache data is
+explicitly unavailable. No permissions changed.
+
+All 539 glossary entries now generate the page, command palette and a new
+documentation mirror from one source. Definitions precede collapsed analogies.
+Five core project definitions were reviewed; other entries retain explicit
+legacy-review labels. All 50 UI anchors resolve. The semantic-link heuristic
+falls from 115 legacy findings to 111; these remaining findings are not a
+claimed clean scientific audit. Four viewport widths, keyboard dialogs and
+focus return, deep links, ranked search, smoke, header polling and both math
+sidequest browser suites pass. A polling bug and a missing stylesheet
+assembly were caught and repaired before release.
+
+Receipts: `META/dashboard-surface-review-2026-10-08/implementation.json` and
+neighboring implementation/Cloudflare files. Publication is still pending at
+this checkpoint. The next observation is public-byte and live-route readback.
+
+In plain language: the new labels have dates and receipts, and the instrument
+panel distinguishes a missing reading from zero. A bright gauge still cannot
+certify a theorem. Analogy confidence: 97/100.
