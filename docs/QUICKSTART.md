@@ -57,7 +57,7 @@ with additional task manuals selected by the shared manifest ·
 
 ```bash
 # Lean toolchain pinned in lean-toolchain (elan reads it automatically)
-bash scripts/lake-build.sh               # full build (first run: ~20 min; incremental: seconds)
+bash scripts/lake-build.sh               # full build (cold builds include expensive native checks)
 bash scripts/lake-build.sh PhysProof.Foundations.Awareness.Core   # targeted
 ```
 
