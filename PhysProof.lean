@@ -225,6 +225,7 @@ import PhysProof.Foundations.Complexity.CookLevin.PortChecks
 import PhysProof.Foundations.Complexity.CookLevin.FiniteAlphabetBridge
 import PhysProof.Foundations.Complexity.CookLevin.Encoding
 import PhysProof.Foundations.Complexity.CookLevin.FramingMachine
+import PhysProof.Foundations.Complexity.CookLevin.PolynomialMachine
 import PhysProof.Foundations.Computability.CounterUniversality.PortChecks
 import PhysProof.Physics.Quantum.HarmonicOscillator
 import PhysProof.Physics.Quantum.BellTheorem

@@ -1,0 +1,35 @@
+test_settle_waits_for_sync_stamp_after_nonce_lands (__main__.TierAndContracts.test_settle_waits_for_sync_stamp_after_nonce_lands) ... FAIL
+
+======================================================================
+FAIL: test_settle_waits_for_sync_stamp_after_nonce_lands (__main__.TierAndContracts.test_settle_waits_for_sync_stamp_after_nonce_lands)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/projects/PhysProof/tests/dashboard-freshness-check.py", line 951, in test_settle_waits_for_sync_stamp_after_nonce_lands
+    self.assertEqual(code, 0, self.explain(code, rep))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 1 != 0 : exit 1
+stat                      live                                shipped                             fresh                               verdict      
+publish nonce                                                                                     —                                   OK           
+closed (trust-weighted)   raw=5 weighted=4.5 census_current…  raw=5 weighted=4.5 census_current…  —                                   OK           
+closed (tracked)          done=5 open=2 total=2               done=5 open=2 total=2               —                                   OK           
+the work                  total_attackable=1 total_open=2     total_attackable=1 total_open=2     —                                   OK           
+pillars                   [6]#00a4e5a4                        [6]#00a4e5a4                        —                                   OK           
+K/decl                    800                                 800                                 —                                   OK           
+rigor                     actionable=3 detector_count=9       actionable=3 detector_count=9       —                                   OK           
+sources                   12                                  12                                  —                                   OK           
+latest session            session=7 pill=—                    session=7                           —                                   OK           
+emission tooltip          trend=flat max_session=7            trend=flat max_session=7            —                                   OK           
+revision                  git_hash=10013cc6a history_tail=1…  git_hash=10013cc6a history_tail=1…  —                                   OK           
+⧖ sync                    synced_at=2026-10-08T02… last_syn…                                      —                                   FIDELITY     
+      FIDELITY: lastSync 2020-01-01T00:00:00.000Z ≠ state.synced_at 2026-10-08T02:50:48.159Z (two syncs interleaved)
+      synced_at 2026-10-08T02:50:48.159Z ≥ response 2026-10-08T02:50:48.159Z
+Progress line             rendered=Progress· Lat… source_re…  rendered=Progress· Lat… source_re…  —                                   OK           
+heartbeats                3                                   3                                   —                                   OK           
+Roadmap link                                                                                      —                                   OK           
+exit 1 — 0 STALE, 1 FIDELITY, 0 REGRESSED, 0 INCONCLUSIVE, 0 instrument failure(s) (fidelity window 0.01 s)
+[]
+
+----------------------------------------------------------------------
+Ran 1 test in 1.252s
+
+FAILED (failures=1)

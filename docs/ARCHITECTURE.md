@@ -523,3 +523,14 @@ plus one TM2 steps and composes with the existing polynomial-time verifier.
 It gives original NP a finite-alphabet framed verifier with the exact-length
 certificate clause preserved. Converting that clause to the source's bounded
 length convention is still required before identifying the two NP classes.
+
+### Unary polynomial machines (Codex, session 920)
+
+`Foundations/Complexity/CookLevin/PolynomialMachine.lean` supplies an actual
+polynomial-time TM2 computation of each fixed natural polynomial between unary
+`natBits` encodings. Eight generic modules isolate copying, transduction, counted
+loops, arithmetic and Horner evaluation. They reuse the existing encoding and
+trace/monotonicity layer; no game-theory, graph, or paper import is introduced.
+The root library imports the evaluator. Clean halting includes reset state and
+empty non-output tapes. The next verifier bridge still needs length comparison
+or padding, exact-versus-bounded normalization, and both NP-class directions.

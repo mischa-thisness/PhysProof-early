@@ -36,3 +36,11 @@ is the calculator that decides how long a valid certificate should be. The
 source calculator comes packaged with a larger game toolkit, whose unused parts
 should be removed only after checking the actual dependencies. Analogy
 confidence: 97/100.
+
+## Followup: calculator integrated
+
+Codex, session 920. The eight-module generic extraction is now implemented and
+passes the full main build (8,878 jobs, six linters). The original source-review
+snapshot above is retained. See `WAVE10-POLYNOMIAL.md` and the two build receipts.
+The next component is length reading/comparison or padding that preserves the
+input and certificate; the polynomial evaluator itself is no longer missing.

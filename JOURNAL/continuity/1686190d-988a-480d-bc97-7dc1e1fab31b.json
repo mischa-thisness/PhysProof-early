@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "920",
+  "investigation_id": "openai-math-integration",
+  "subject": {
+    "kind": "decision",
+    "id": "s920-openai-np-encoding"
+  },
+  "status": "open",
+  "summary": "A finite unary TM2 now computes every fixed natural polynomial with polynomial runtime and clean halting tapes. Full main build passed 8878 jobs and all six linters. Length comparison/padding, exact-versus-bounded certificate normalization and both NP-class directions remain open.",
+  "evidence": [
+    {
+      "label": "Evaluator construction and limits",
+      "path": "META/openai-math-review-2026-10-06/WAVE10-POLYNOMIAL.md"
+    },
+    {
+      "label": "Full main build",
+      "path": "META/openai-math-review-2026-10-06/receipts/wave10-main-build.txt"
+    },
+    {
+      "label": "Actual TM2 evaluator",
+      "path": "PhysProof/Foundations/Complexity/CookLevin/PolynomialMachine.lean"
+    }
+  ],
+  "id": "1686190d-988a-480d-bc97-7dc1e1fab31b",
+  "recorded_at": "2026-10-08T02:56:09.289313Z"
+}

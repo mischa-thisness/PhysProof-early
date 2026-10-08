@@ -401,3 +401,59 @@ Checking its required length is the next machine part. The publication check
 caught the shared noticeboard changing during its photograph, so a fresh
 photograph is required instead of calling the blurred one proof.
 <!-- plg: conf=97 -->
+
+
+### Codex followup: the polynomial calculator is integrated
+
+The next concrete verifier component is complete: for every fixed polynomial
+p over natural numbers, a finite TM2 computes p(n) between unary encodings in
+polynomial time and halts with reset state and no non-output tape contents.
+Eight generic modules (2,820 lines) were extracted from the much broader source
+import closure. Pure-kernel guards and zero, constant, and nonzero quadratic
+execution examples pass. The full main build passed **8,878 jobs**, with zero
+errors in **16,728 declarations plus 18,380 generated declarations**, across all
+six linters. No new sorry, axiom, native escape or toolchain change was added.
+See [the result and its limits](../META/openai-math-review-2026-10-06/WAVE10-POLYNOMIAL.md)
+and [main build receipt](../META/openai-math-review-2026-10-06/receipts/wave10-main-build.txt).
+Length comparison/padding, exact-versus-bounded certificate normalization and
+full NP-class equivalence remain open; A14 remains partial.
+
+The live diagram renderer now confines selector rules to each artwork; the
+actual deployed sanitizer was checked beside an unaffected neighboring SVG.
+Animations and reduced motion pass. Name-defining CSS still needs unique names,
+as recorded in the SVG review. The Horner illustration has desktop and portrait
+compositions, literal unary marker counts and an explicitly illustrative bug.
+Both pass strict sketch/layout smoke checks and browser bounds checks.
+
+Wave 9 publication retains three distinctions: the first attempt stopped before
+publishing on stale Atlas interfaces; rebuilding passed; the retry published code
+and passed exact catalogue and browser checks, but intermediate sync fidelity
+failed and the final header check was not complete. A concurrent design commit
+made Progress inconclusive, while the historical emission coverage was still
+behind the session odometer. Those observations remain in the publication folder.
+
+The repeated sync-stamp issue has a concrete regression: the publication ID
+lands before the separate last-sync key. The checker now waits for aggregate
+sync coherence inside its existing propagation budget, while permanent mismatch
+still fails. The planted transient case failed before the fix; all **52**
+freshness tests pass afterward. No failure was reclassified as a pass.
+
+In plain language: the calculator is installed and clears its desk, but the
+certificate checker still needs its length-handling connection. Publishing the
+receipt has its own checks, separate from proving the calculation. Analogy
+confidence: 98/100.
+
+
+### Codex publication followup: preserve the shared-record diagnostic
+
+The required continuity check now reports conflicting session capsules for 920.
+The coordinator's capsule `aad8b1d6-b7b4-4227-a509-e906117d56dd` and the separate
+repository-maintenance capsule `513fd225-3a78-4eae-b53d-0b88db4f0a8d` describe
+different work. Both immutable records are retained. This sidequest adds its
+own evidence-backed decision followup and technical account, without selecting
+a winner or adding a third session capsule. The diagnostic is saved in
+`META/openai-math-review-2026-10-06/receipts/wave10-continuity-check.json`.
+It is an editorial conflict, not a failed Lean proof. The journal content gate
+passes. The emission-history diagnostic is separate: a new session 922 record
+is now present for the next analytics refresh; no history backfill was performed
+by this sidequest.

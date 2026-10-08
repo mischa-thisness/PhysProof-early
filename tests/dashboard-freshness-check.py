@@ -942,6 +942,18 @@ class TierAndContracts(Base):
         self.assertEqual(not_ok(rep), {"⧖ sync": "FIDELITY"}, self.explain(code, rep))
         self.assertIn("two syncs interleaved", reasons(rep, "⧖ sync"))
 
+    def test_settle_waits_for_sync_stamp_after_nonce_lands(self):
+        f = self.fixture()
+        # The current-state nonce has landed, but its aggregate endpoint reads
+        # a separate last-sync KV key that is still serving the previous value.
+        f.shim.ctl(op="stage", key="last-sync", value="2020-01-01T00:00:00.000Z", count=2)
+        code, rep = f.run(tier="fidelity")
+        self.assertEqual(code, 0, self.explain(code, rep))
+        self.assertTrue(rep["poll"]["landed"])
+        self.assertIn("state", rep["poll"]["settle"][0]["differing"])
+        self.assertEqual(rep["poll"]["settle"][-1]["differing"], [])
+        self.assertEqual(not_ok(rep), {}, self.explain(code, rep))
+
     # ── ship record and polling ──
     def test_ship_record_nonce_must_match_the_payload(self):
         f = self.fixture()
