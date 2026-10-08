@@ -1,0 +1,33 @@
+⚠ [8263/8268] Replayed PhysProof.Foundations.Complexity.QuantumEncoding
+warning: PhysProof/Foundations/Complexity/QuantumEncoding.lean:129:15: This simp argument is unused:
+  List.length_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [List.l̵e̵n̵g̵t̵h̵_̵c̵o̵n̵s̵,̵ ̵L̵i̵s̵t̵.̵flatMap_cons, List.append_assoc, readCount, a.read_encode, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [8265/8268] Replayed PhysProof.Foundations.Complexity.PolyTime
+info: PhysProof/Foundations/Complexity/PolyTime.lean:510:0: 'PhysProof.Complexity.p_subset_np' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Complexity/PolyTime.lean:512:0: 'PhysProof.Complexity.p_eq_np_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Complexity/PolyTime.lean:514:0: 'PhysProof.Complexity.pNeNP_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Complexity/PolyTime.lean:516:0: 'PhysProof.Complexity.inP_const_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Complexity/PolyTime.lean:518:0: 'PhysProof.Complexity.inNP_const_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Complexity/PolyTime.lean:522:0: InP : DecisionProblem → Prop
+info: PhysProof/Foundations/Complexity/PolyTime.lean:523:0: InNP : DecisionProblem → Prop
+info: PhysProof/Foundations/Complexity/PolyTime.lean:524:0: InP.toInNP : InP ?m.1 → InNP ?m.1
+info: PhysProof/Foundations/Complexity/PolyTime.lean:525:0: p_subset_np : ∀ (L : DecisionProblem), InP L → InNP L
+info: PhysProof/Foundations/Complexity/PolyTime.lean:526:0: p_eq_np_iff : (∀ (L : DecisionProblem), InNP L → InP L) ↔ ∀ (L : DecisionProblem), InP L ↔ InNP L
+info: PhysProof/Foundations/Complexity/PolyTime.lean:527:0: PNeNP : Prop
+info: PhysProof/Foundations/Complexity/PolyTime.lean:528:0: pNeNP_iff : PNeNP ↔ ¬∀ (L : DecisionProblem), InNP L → InP L
+info: PhysProof/Foundations/Complexity/PolyTime.lean:529:0: constTrueMachine : Turing.FinTM2
+info: PhysProof/Foundations/Complexity/PolyTime.lean:530:0: constTrueComputable : Turing.TM2ComputableInPolyTime (fun x ↦ x) (fun b ↦ [b]) fun x ↦ true
+info: PhysProof/Foundations/Complexity/PolyTime.lean:531:0: inP_const_true : InP fun x ↦ true
+info: PhysProof/Foundations/Complexity/PolyTime.lean:532:0: inNP_const_true : InNP fun x ↦ true
+ℹ [8268/8268] Built PhysProof.Foundations.Complexity.QMAUnitary (2.6s)
+info: PhysProof/Foundations/Complexity/QMAUnitary.lean:264:0: PhysProof.Complexity.Quantum.gate_unitary (work : ℕ) (g : QMAGate) (hg : QMAGate.WellFormed (work + 1) g) :
+  qmaGateMatrix work g ∈ unitaryGroup (SourceSpinBasis (work + 1)) ℂ
+info: PhysProof/Foundations/Complexity/QMAUnitary.lean:265:0: PhysProof.Complexity.Quantum.circuit_unitary (c : QMACircuit) (hc : c.WellFormed) :
+  qmaCircuitMatrix c ∈ unitaryGroup (SourceSpinBasis (c.work + 1)) ℂ
+info: PhysProof/Foundations/Complexity/QMAUnitary.lean:266:0: PhysProof.Complexity.Quantum.acceptance_mem_unitInterval (c : QMACircuit) (hc : c.WellFormed)
+  (ψ : EuclideanSpace ℂ (SourceSpinBasis c.witness)) (hψ : ‖ψ‖ = 1) : qmaAcceptance c hc ψ ∈ Set.Icc 0 1
+Build completed successfully (8268 jobs).

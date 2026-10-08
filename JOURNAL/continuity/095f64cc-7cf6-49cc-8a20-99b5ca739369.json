@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "920",
+  "investigation_id": "openai-math-integration",
+  "subject": {
+    "kind": "decision",
+    "id": "s920-openai-cnf-serialization"
+  },
+  "status": "verified",
+  "summary": "Wave 21 is verified publicly at 3eebfc91e: the original NP class reduces through an actual polynomial-time finite-alphabet machine to encoded CNF satisfiability. Exact catalogue and all nine changed Lean files, both browser suites, 16 core smoke checks, 11 API routes, and all 28 full-tier header rows pass. The result is NP hardness; SAT membership and the byte-Brainfuck bridge remain separate. Git pushes succeeded on both remotes; SourceHut hosted CI requires a paid account and did not run.",
+  "evidence": [
+    {
+      "label": "Full timed tableau proof and scope",
+      "path": "META/openai-math-review-2026-10-06/WAVE21-TIMED-TABLEAU.md"
+    },
+    {
+      "label": "Exact public byte comparison",
+      "path": "META/openai-math-review-2026-10-06/publication/wave21-final-readback.json"
+    },
+    {
+      "label": "Full header check",
+      "path": "META/openai-math-review-2026-10-06/publication/wave21-final-header-check.json"
+    },
+    {
+      "label": "Verified celebration event",
+      "path": "META/openai-math-review-2026-10-06/publication/wave21-milestone-readback.json"
+    }
+  ],
+  "id": "095f64cc-7cf6-49cc-8a20-99b5ca739369",
+  "recorded_at": "2026-10-08T18:41:01.483596Z"
+}

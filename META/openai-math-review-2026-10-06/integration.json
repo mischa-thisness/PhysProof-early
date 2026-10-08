@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-08T18:26:22.610103+00:00",
+  "updated_at": "2026-10-08T18:43:58.903588+00:00",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -136,16 +136,20 @@
       "id": "A08",
       "rank": 8,
       "title": "QMA definitions and NP inclusion",
-      "description": "Add QMA to the complexity layer, then prove NP ⊆ QMA. This completes the spectral‑gap ladder: the gap is undecidable in the thermodynamic limit (Cubitt, axiomatized), QMA‑hard in finite volume (certified here), and solved for specific models (269). The QMA definitions are about 300 lines, on the same Turing.TM2ComputableInPolyTime base PhysProof's P and NP use. The 940‑file history‑state clock library could later support work toward the three Cubitt–Perez‑Garcia–Wolf encoding axioms.",
+      "description": "Integrate the actual complex-witness quantum verifier and construct a uniform reversible simulation proving NP ⊆ QMA. The source includes a finite-volume QMA-hardness certificate; importing that theorem and its hypotheses is a separate task. The history-state clock library may later support the Cubitt–Perez–Garcia–Wolf encoding road.",
       "sources": "275 ContinuumCoulombHardness LEAN-CERTIFIED checked",
       "targets": "Foundations/Complexity/ (new QMA.lean); Targets/SpectralGapUndecidability.lean",
       "audit_level": "L1",
       "status": "partial",
-      "note": "The circuit codec and actual complex-witness H/T/CNOT verifier now compile; decision problems connect to the existing P/NP carrier. Hadamard involution, nonnegative Born acceptance and codec round-trip are kernel guarded. NP ⊆ QMA and a circuit-generation simulation remain open; no QMA-hardness theorem has been imported.",
+      "note": "The circuit codec and actual complex-witness H/T/CNOT verifier now compile; decision problems connect to the existing P/NP carrier. Hadamard involution, nonnegative Born acceptance and codec round-trip are kernel guarded. NP ⊆ QMA and a circuit-generation simulation remain open; no QMA-hardness theorem has been imported. Wave 22 proves the actual H/T/CNOT matrices and their circuit product unitary, the zero-ancilla witness embedding isometric, and acceptance in [0,1] for every normalized witness. Empty circuits accept with probability zero; a checked counterexample demonstrates why CNOT wires must differ. The 8922-job main build and all six linters pass. Uniform NP simulation and NP inclusion remain open.",
       "evidence": [
         "PhysProof/Foundations/Complexity/QMA.lean",
         "receipts/qma-build.log",
-        "receipts/wave5-main-build.txt"
+        "receipts/wave5-main-build.txt",
+        "PhysProof/Foundations/Complexity/QMAUnitary.lean",
+        "WAVE22-QMA-PROBABILITY.md",
+        "receipts/wave22-main-summary.txt",
+        "receipts/wave22-source-manifest.json"
       ]
     },
     {
@@ -1063,9 +1067,29 @@
         "receipts/wave21-main-summary.txt",
         "receipts/wave21-source-files.json"
       ]
+    },
+    {
+      "label": "Quantum verifier preserves probability",
+      "status": "done",
+      "detail": "8922-job main build, 17709 declarations plus 19620 generated, all six linters. Existing gates and circuits are unitary; zero ancillas preserve witness norm; existing acceptance lies in [0,1] for unit witnesses. Same-wire CNOT is provably not injective. No new sorry, axiom, native_decide, QMA redefinition or NP inclusion claim.",
+      "evidence": [
+        "PhysProof/Foundations/Complexity/QMAUnitary.lean",
+        "WAVE22-QMA-PROBABILITY.md",
+        "receipts/wave22-local-summary.txt",
+        "receipts/wave22-main-summary.txt",
+        "receipts/wave22-source-manifest.json",
+        "receipts/wave22-source-files.json",
+        "receipts/wave22-art-check.json"
+      ]
     }
   ],
   "updates": [
+    {
+      "date": "2026-10-08",
+      "author": "Codex",
+      "title": "The quantum checker stays inside its probability dial",
+      "text": "Every well-formed H/T/CNOT circuit preserves total squared amplitude, and its acceptance is between 0 and 1 for normalized witnesses. The new animated diagram shows why the distinct-wire guard matters. NP ⊆ QMA still needs a uniform reversible simulation. The prior timed NP-to-CNF release is fully verified live at 3eebfc91e."
+    },
     {
       "date": "2026-10-08",
       "author": "Codex",
@@ -1206,6 +1230,11 @@
       "id": "s920-openai-cnf-serialization",
       "question": "Can the checked tableau constraints be numbered and serialized as CNF by an actual polynomial-time TM2?",
       "next_step": "Answered by TimedTableau.originalNP_reduces and its actual finite-alphabet computation: full 8921-job build, all six linters. The timed construction has its own acceptance-equivalent formula enumeration in the existing serialization format. This proves encoded-CNF NP hardness; SAT membership/3-CNF conversion and the byte-Brainfuck bridge remain separate."
+    },
+    {
+      "id": "s920-openai-np-qma",
+      "question": "Can the original NP verifier be simulated by a uniform polynomial-size H/T/CNOT circuit with soundness for every complex witness?",
+      "next_step": "The probability semantics are now proved. Build and check reversible classical gate gadgets, then an actual polynomial-time circuit generator and its action on arbitrary superpositions. Keep machine uniformity, workspace cleanup, and all-witness soundness explicit."
     }
   ]
 }

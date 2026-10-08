@@ -221,6 +221,7 @@ import PhysProof.Physics.Quantum.SchrodingerEquation
 import PhysProof.Physics.Quantum.HydrogenForm
 import PhysProof.Targets.GridAreaLaw
 import PhysProof.Foundations.Complexity.QMA
+import PhysProof.Foundations.Complexity.QMAUnitary
 import PhysProof.Foundations.Complexity.PolyTimeClosure
 import PhysProof.Foundations.Complexity.CookLevin.PortChecks
 import PhysProof.Foundations.Complexity.CookLevin.FiniteAlphabetBridge

@@ -64,6 +64,7 @@ PhysProof/
 │   │   │   ├── FiniteComposition.lean           # Sum-stack machine and polynomial transfer bound
 │   │   │   ├── FiniteMachineTrace.lean          # Exact-length operational traces
 │   │   │   ├── QMA.lean                         # Complex witnesses, H/T/CNOT gates, Born acceptance
+│   │   │   ├── QMAUnitary.lean                  # Unitary circuits, isometric witnesses, acceptance in [0,1]
 │   │   │   ├── QuantumEncoding.lean             # Prefix-free circuit codecs
 │   │   │   ├── PolyTime.lean                    # P and NP over Mathlib's TM2 model; P ⊆ NP; PNeNP typed
 │   │   │   ├── BoundedVerificationAsymmetry.lean # the 2^k haystack, exhaustive search finite, every

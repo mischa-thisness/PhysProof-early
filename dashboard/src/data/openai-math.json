@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-08T18:26:22.610103+00:00",
+  "updated_at": "2026-10-08T18:43:58.903588+00:00",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -136,16 +136,20 @@
       "id": "A08",
       "rank": 8,
       "title": "QMA definitions and NP inclusion",
-      "description": "Add QMA to the complexity layer, then prove NP ⊆ QMA. This completes the spectral‑gap ladder: the gap is undecidable in the thermodynamic limit (Cubitt, axiomatized), QMA‑hard in finite volume (certified here), and solved for specific models (269). The QMA definitions are about 300 lines, on the same Turing.TM2ComputableInPolyTime base PhysProof's P and NP use. The 940‑file history‑state clock library could later support work toward the three Cubitt–Perez‑Garcia–Wolf encoding axioms.",
+      "description": "Integrate the actual complex-witness quantum verifier and construct a uniform reversible simulation proving NP ⊆ QMA. The source includes a finite-volume QMA-hardness certificate; importing that theorem and its hypotheses is a separate task. The history-state clock library may later support the Cubitt–Perez–Garcia–Wolf encoding road.",
       "sources": "275 ContinuumCoulombHardness LEAN-CERTIFIED checked",
       "targets": "Foundations/Complexity/ (new QMA.lean); Targets/SpectralGapUndecidability.lean",
       "audit_level": "L1",
       "status": "partial",
-      "note": "The circuit codec and actual complex-witness H/T/CNOT verifier now compile; decision problems connect to the existing P/NP carrier. Hadamard involution, nonnegative Born acceptance and codec round-trip are kernel guarded. NP ⊆ QMA and a circuit-generation simulation remain open; no QMA-hardness theorem has been imported.",
+      "note": "The circuit codec and actual complex-witness H/T/CNOT verifier now compile; decision problems connect to the existing P/NP carrier. Hadamard involution, nonnegative Born acceptance and codec round-trip are kernel guarded. NP ⊆ QMA and a circuit-generation simulation remain open; no QMA-hardness theorem has been imported. Wave 22 proves the actual H/T/CNOT matrices and their circuit product unitary, the zero-ancilla witness embedding isometric, and acceptance in [0,1] for every normalized witness. Empty circuits accept with probability zero; a checked counterexample demonstrates why CNOT wires must differ. The 8922-job main build and all six linters pass. Uniform NP simulation and NP inclusion remain open.",
       "evidence": [
         "PhysProof/Foundations/Complexity/QMA.lean",
         "receipts/qma-build.log",
-        "receipts/wave5-main-build.txt"
+        "receipts/wave5-main-build.txt",
+        "PhysProof/Foundations/Complexity/QMAUnitary.lean",
+        "WAVE22-QMA-PROBABILITY.md",
+        "receipts/wave22-main-summary.txt",
+        "receipts/wave22-source-manifest.json"
       ]
     },
     {
@@ -1063,9 +1067,29 @@
         "receipts/wave21-main-summary.txt",
         "receipts/wave21-source-files.json"
       ]
+    },
+    {
+      "label": "Quantum verifier preserves probability",
+      "status": "done",
+      "detail": "8922-job main build, 17709 declarations plus 19620 generated, all six linters. Existing gates and circuits are unitary; zero ancillas preserve witness norm; existing acceptance lies in [0,1] for unit witnesses. Same-wire CNOT is provably not injective. No new sorry, axiom, native_decide, QMA redefinition or NP inclusion claim.",
+      "evidence": [
+        "PhysProof/Foundations/Complexity/QMAUnitary.lean",
+        "WAVE22-QMA-PROBABILITY.md",
+        "receipts/wave22-local-summary.txt",
+        "receipts/wave22-main-summary.txt",
+        "receipts/wave22-source-manifest.json",
+        "receipts/wave22-source-files.json",
+        "receipts/wave22-art-check.json"
+      ]
     }
   ],
   "updates": [
+    {
+      "date": "2026-10-08",
+      "author": "Codex",
+      "title": "The quantum checker stays inside its probability dial",
+      "text": "Every well-formed H/T/CNOT circuit preserves total squared amplitude, and its acceptance is between 0 and 1 for normalized witnesses. The new animated diagram shows why the distinct-wire guard matters. NP ⊆ QMA still needs a uniform reversible simulation. The prior timed NP-to-CNF release is fully verified live at 3eebfc91e."
+    },
     {
       "date": "2026-10-08",
       "author": "Codex",
@@ -1206,6 +1230,11 @@
       "id": "s920-openai-cnf-serialization",
       "question": "Can the checked tableau constraints be numbered and serialized as CNF by an actual polynomial-time TM2?",
       "next_step": "Answered by TimedTableau.originalNP_reduces and its actual finite-alphabet computation: full 8921-job build, all six linters. The timed construction has its own acceptance-equivalent formula enumeration in the existing serialization format. This proves encoded-CNF NP hardness; SAT membership/3-CNF conversion and the byte-Brainfuck bridge remain separate."
+    },
+    {
+      "id": "s920-openai-np-qma",
+      "question": "Can the original NP verifier be simulated by a uniform polynomial-size H/T/CNOT circuit with soundness for every complex witness?",
+      "next_step": "The probability semantics are now proved. Build and check reversible classical gate gadgets, then an actual polynomial-time circuit generator and its action on arbitrary superpositions. Keep machine uniformity, workspace cleanup, and all-witness soundness explicit."
     }
   ],
   "families": [
@@ -10108,6 +10137,31 @@
       "name": "wave21-source-files.json",
       "text": "{\n  \"recorded_at\": \"2026-10-08T18:24:10.917474+00:00\",\n  \"isolated_commit\": \"d47ae0934\",\n  \"files\": [\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/CSPWriter.lean\",\n      \"sha256\": \"45192fcf977077191d25447873dc6e4216d3e21999a25488005eea5c57b64d90\",\n      \"lines\": 151\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/ListDefinability.lean\",\n      \"sha256\": \"240efa9ca91719f645a72f797b6a7dbe85c1a03dbf9972b5789c12fdd4d8fcd4\",\n      \"lines\": 73\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/TableauIndexing.lean\",\n      \"sha256\": \"bc0a856e7648f45c0248e2a8f197163c586a82f5234110c6880588dd73da24a7\",\n      \"lines\": 126\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/StepDefinability.lean\",\n      \"sha256\": \"be6ae5edec8c98edc150f7a811d4cc29aa641f56a6182b5eae65465f8eba0c46\",\n      \"lines\": 262\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/TableauQueries.lean\",\n      \"sha256\": \"42e2faf572dafc28e73c266f1567eaa809e62cd0b0d6026c78d985f4abe3d6c3\",\n      \"lines\": 182\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/TableauAcceptance.lean\",\n      \"sha256\": \"dbe304479baa5e0177a12d9f0b4630d8622694dfbe17d68f7ec5556355b935ed\",\n      \"lines\": 62\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/TimedTableau.lean\",\n      \"sha256\": \"33d6dba676896ffc78c45409394aba56e0a9a2d530e2abebc5d387324f7e8f3c\",\n      \"lines\": 105\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/Model.lean\",\n      \"sha256\": \"03359204d6187e2888d894dc40309ebc40d765ce0b3626ad7e595779871585f9\",\n      \"lines\": 42\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/PortChecks.lean\",\n      \"sha256\": \"bd7c23f3487a0d08e6ff50ccee5093bcbb3ffdde5d7dbfb287536b446c99f7af\",\n      \"lines\": 25\n    }\n  ]\n}\n",
       "sha256": "faf5b4a56a82e147ce6a2dc8fed36a1c83547ca3b2ec39585a709a4d3ab25b2b"
+    },
+    {
+      "name": "wave22-art-check.json",
+      "text": "[\n  {\n    \"name\": \"qma-wires\",\n    \"textCount\": 21,\n    \"overflow\": [],\n    \"collisions\": [],\n    \"animation\": \"ppQmaFlow920\",\n    \"reducedMotion\": \"none\"\n  },\n  {\n    \"name\": \"qma-wires.mobile\",\n    \"textCount\": 21,\n    \"overflow\": [],\n    \"collisions\": [],\n    \"animation\": \"ppQmaFlow920\",\n    \"reducedMotion\": \"none\"\n  }\n]\n",
+      "sha256": "b3ee96afdac8081d5f13488878facbb2cd08f9e7411276c079d8311f35d9d465"
+    },
+    {
+      "name": "wave22-local-summary.txt",
+      "text": "Build completed successfully (8268 jobs).\nFull log: META/openai-math-review-2026-10-06/build-logs/wave22-local-build.txt\nSHA256: 2da08e0f79ea8c083661c3479c06960cc55068e7d363f46c1e2532adcbdd4118\n",
+      "sha256": "24d9a58a1098d9b03d15bea68181230bc58db8316ce2f47ea2129ae5939b3a2a"
+    },
+    {
+      "name": "wave22-main-summary.txt",
+      "text": "info: PhysProof.lean:1254:0: -- Found 0 errors in 17709 declarations (plus 19620 automatically generated ones) in PhysProof with 6 linters\n-- All linting checks passed!\nBuild completed successfully (8922 jobs).\nFull log: META/openai-math-review-2026-10-06/build-logs/wave22-main-build.txt\nSHA256: d6a6e559b13b849ba52a9f3a332525aef0f35870cedd6f9ef939b121d88c6110\n",
+      "sha256": "3556ec0e83cc5413fc8bec04b3163517ca98c637d5b76092b8b20a1dcd2f6c98"
+    },
+    {
+      "name": "wave22-source-files.json",
+      "text": "{\n  \"checked_at\": \"2026-10-08T18:42:57.770091+00:00\",\n  \"files\": [\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/QMAUnitary.lean\",\n      \"sha256\": \"4559d92b3300deb715253247e53354eab0c3ef2e11992734fbb63c8fd4e42be1\",\n      \"lines\": 281\n    }\n  ]\n}\n",
+      "sha256": "deec57d0005ceb47e47c3ff07b0aea7007cf3e3bd2bad01e75f5bac6604bc941"
+    },
+    {
+      "name": "wave22-source-manifest.json",
+      "text": "{\n  \"pin\": \"adc7f1241b42e322a6451854ab7e4b4c146bf78a\",\n  \"license\": \"Apache-2.0\",\n  \"source_path\": \"lean/OAI/MathematicalPhysics/ContinuumCoulomb/Reduction/SourcePauli.lean\",\n  \"source_url\": \"https://raw.githubusercontent.com/openai/math/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/OAI/MathematicalPhysics/ContinuumCoulomb/Reduction/SourcePauli.lean\",\n  \"source_sha256\": \"9ef2bdabf31923f4ba2aac76c54361bd0ad0abdbcf6763130683831293d05c06\",\n  \"selection_lines\": [\n    16,\n    30\n  ],\n  \"source_theorems\": [\n    \"sourceTensor_one\",\n    \"sourceTensor_mul\"\n  ],\n  \"local_path\": \"PhysProof/Foundations/Complexity/QMAUnitary.lean\",\n  \"changes\": \"Namespace/imports and source ite_eq_right renamed to the available if_neg. The remaining unitarity, witness embedding, acceptance bounds and counterexample proofs are new PhysProof integration code.\"\n}\n",
+      "sha256": "4afa5fc06b0102324e633dfbac03a87cf1ebbeb129095fa960850801bc97a295"
     },
     {
       "name": "wave3-main-build.txt",

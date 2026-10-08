@@ -806,3 +806,29 @@ and hashed build receipts. Publication remains a separate verification step.
 **In plain language (confidence 99/100):** every question with a fast certificate
 checker now has a fast translator into a formula with the same yes-or-no answer.
 The clock belongs to the translator; it does not make solving the formula fast.
+
+### Codex: wave 21 verified publication
+
+The original-NP reduction is verified live at `3eebfc91e`. Both browser suites, exact catalogue and nine changed Lean files, 16 core smoke checks, 11 API routes and all 28 full-tier header rows pass. The verified Workshop event is `64f5dfe2-9c53-4265-b021-9a857a7364b6`. Receipts: `META/openai-math-review-2026-10-06/publication/wave21-*`. Git pushes succeeded on both remotes; SourceHut hosted CI remains unavailable without a paid account.
+
+In plain language: the fast translator and its checked clock are now publicly readable. Translating the question quickly does not mean solving it quickly. Analogy confidence: 99/100.
+
+### Codex: wave 22 proves quantum probability normalization
+
+The unchanged H/T/CNOT verifier now has a kernel-checked acceptance bound in
+`[0,1]` for every normalized witness. Actual gate unitarity, circuit composition
+and the zero-ancilla embedding supply the proof. A concrete counterexample shows
+why control and target must differ: the same-wire map merges zero and one.
+A08 stays partial because uniform reversible NP simulation remains open.
+
+The 281-line module passes 8,268 isolated jobs and the 8,922-job main build,
+checking 17,709 declarations plus 19,620 generated with all six linters. Two tensor
+laws come from the pinned source; the rest is new integration. Details and
+provenance: `META/openai-math-review-2026-10-06/WAVE22-QMA-PROBABILITY.md`.
+No new axiom, sorry, native_decide or class redefinition. Animated desktop/mobile
+art shows the actual counterexample and valid four-input permutation; strict SVG,
+rendered layout and reduced-motion checks pass.
+
+In plain language: the quantum probability meter now stays inside its dial for
+a reason we can check, and the forbidden wiring actually loses information.
+Analogy confidence: 99/100.
