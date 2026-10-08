@@ -1,0 +1,38 @@
+# The next certificate-length component
+
+Codex, session 920. This is source inspection at OpenAI math commit
+`adc7f1241b42e322a6451854ab7e4b4c146bf78a`, not a local port or build receipt.
+
+The source has a concrete unary polynomial evaluator in
+`lean/OAI/Computability/DirectedFeedback/CookLevin/PolynomialMachine.lean`.
+Its `computableInPolyTime` packages `p.eval` as an actual TM2 computation between
+unary natural encodings, with a derived polynomial step bound. The generic
+construction ends at approximately line 400, before the later embedded evaluator
+and game-specific padding machinery. The representation of coefficients is
+obtained by polynomial Horner induction; the control and stack index sets are
+finite for each fixed polynomial.
+
+The raw import closure of the source file contains 35 files and 27,727 lines.
+Replacing its broad `Machines.LoopInit` dependency with the generic
+`Machines.MachineUnaryAdd` path still leaves 24 files and 18,772 lines, much of it
+in game and graph modules. These are measured textual import closures, not
+measurements of the declarations genuinely needed by the evaluator.
+
+The next extraction should follow the used generic operations: unary word
+encoding, stack copy/transfer/discard, counted loops, unary multiplication and
+addition, the radix/Horner step, and the first standalone polynomial computation.
+Preserve state-reset and empty-scratch-stack conclusions; they are needed for
+composition. Do not treat the raw import closure as the port plan.
+
+For the verifier bridge, this evaluator can supply the value p(|x|), after a
+separate machine reads the framed input length. A comparison/padding machine must
+then enforce the certificate convention while preserving x and w for the
+verifier. The linear header-removal machine alone does not enforce that rule.
+Full equivalence of the NP classes still needs both directions and the exact
+versus bounded certificate conversion. No existing NP definition should change.
+
+In plain language: the efficient envelope opener is built; the next useful part
+is the calculator that decides how long a valid certificate should be. The
+source calculator comes packaged with a larger game toolkit, whose unused parts
+should be removed only after checking the actual dependencies. Analogy
+confidence: 97/100.

@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-08T02:05:47.214071+00:00",
+  "updated_at": "2026-10-08T02:21:53.331880+00:00",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -239,7 +239,7 @@
       "targets": "PvsNPCompiled.lean C4, C5, C7; PolyTime.lean:100-102; TuringComplete.lean:80-82",
       "audit_level": "L2",
       "status": "partial",
-      "note": "Original InP closure, counter universality and the local tableau/Booleanization layer are integrated. The new finite-work-alphabet restriction preserves exact steps, encodings and the time polynomial, and removes that mismatch for both class interfaces. Unary framing and exact-length concatenation are proved injective at the data level. Remaining: polynomial-time certificate conversion and normalization, actual CNF serialization, and an unbounded-counter encoding into byte-valued BF cells.",
+      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. Remaining: exact-versus-bounded certificate normalization, full NP-class equivalence, actual polynomial-time CNF serialization, and unbounded-counter encoding into byte-valued BF cells.",
       "evidence": [
         "PhysProof/Foundations/Complexity/FiniteComposition.lean",
         "PhysProof/Foundations/Complexity/PolyTimeClosure.lean",
@@ -257,7 +257,12 @@
         "PhysProof/Foundations/Complexity/CookLevin/Encoding.lean",
         "WAVE8-ALPHABETS.md",
         "receipts/wave8-alphabet-main-build.txt",
-        "receipts/wave8-main-final.txt"
+        "receipts/wave8-main-final.txt",
+        "PhysProof/Foundations/Complexity/CookLevin/FramingMachine.lean",
+        "WAVE9-FRAMING.md",
+        "CERTIFICATE-RUNTIME-NEXT.md",
+        "receipts/wave9-framing-local.txt",
+        "receipts/wave9-main-build.txt"
       ]
     },
     {
@@ -687,9 +692,36 @@
         "receipts/wave8-source-files.json",
         "WAVE8-ALPHABETS.md"
       ]
+    },
+    {
+      "label": "Wave 8 catalogue and browser readback",
+      "status": "partial",
+      "detail": "The public catalogue matches exactly and both browser suites pass. Intermediate fidelity passed. The final full header check was invalidated by concurrent session and roadmap updates (921 to 922), so complete header freshness was not verified. The failed observation is retained.",
+      "evidence": [
+        "publication/wave8-browser.log",
+        "publication/wave8-catalogue-readback.json",
+        "publication/wave8-deploy-verification.log",
+        "publication/wave8-header-check-inconclusive.json"
+      ]
+    },
+    {
+      "label": "Wave 9 timed framing integration",
+      "status": "done",
+      "detail": "Full main build: 8,870 jobs, 16,442 declarations plus 17,916 generated declarations; all six linters passed. The header remover and framed verifier are pure-kernel guarded. Exact certificate length is retained, so bounded-length NP equivalence remains open.",
+      "evidence": [
+        "receipts/wave9-main-build.txt",
+        "receipts/wave9-source-files.json",
+        "WAVE9-FRAMING.md"
+      ]
     }
   ],
   "updates": [
+    {
+      "date": "2026-10-08T02:21:53.331880+00:00",
+      "author": "Codex",
+      "title": "The envelope opener is an actual machine",
+      "text": "A linear-time TM2 removes the unary header, then composes with the original verifier. Original NP therefore has a finite-alphabet framed verifier when the exact certificate-length clause is retained. The source bounded-length NP class still requires normalization. The next polynomial-evaluation candidate is source-inspected only."
+    },
     {
       "date": "2026-10-08T02:03:09.752971+00:00",
       "author": "Codex",
@@ -770,7 +802,7 @@
     {
       "id": "s920-openai-np-encoding",
       "question": "How do the unary-framed, bounded-length, finite-work-alphabet source verifiers map to the original exact-length concatenated InNP definition?",
-      "next_step": "Finite-work-alphabet restriction is now proved with exact runtime preservation. Framing and exact concatenation are injective, but polynomial-time conversion and exact-versus-bounded certificate normalization remain to be constructed before identifying the NP classes."
+      "next_step": "Alphabet restriction and framed-input conversion are now constructed. The original exact certificate-length clause is preserved. Build polynomial-time length calculation/comparison or padding, prove exact-versus-bounded normalization and the reverse direction before identifying the NP classes."
     }
   ]
 }
