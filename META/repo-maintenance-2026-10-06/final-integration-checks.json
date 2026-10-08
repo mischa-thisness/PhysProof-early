@@ -1,0 +1,85 @@
+{
+  "commit": "606d7a10c9a69fe079a4b54431b37cf1acd13718",
+  "scope": "Delta integration checks; full suite and fresh complete project replay are independently recorded at b7de61a71. Module replay starts from imported environments.",
+  "started_at": "2026-10-08T02:24:39.806493+00:00",
+  "steps": [
+    {
+      "name": "framing-build",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Foundations.Complexity.CookLevin.FramingMachine"
+      ],
+      "exit_code": 0,
+      "log": "framing-build.log",
+      "sha256": "2e021ea3f42c3b0e2130dec72f9fa83c26f8cc23d30826dc4432842c0db59af2"
+    },
+    {
+      "name": "delta-kernel-replay",
+      "command": [
+        "lake",
+        "env",
+        ".lake/lean4checker/.lake/build/bin/lean4checker",
+        "--num-workers=2",
+        "PhysProof.Foundations.Complexity.CookLevin.Encoding",
+        "PhysProof.Foundations.Complexity.CookLevin.FramingMachine",
+        "PhysProof.Foundations.Complexity.PolyTime"
+      ],
+      "exit_code": 0,
+      "log": "delta-kernel-replay.log",
+      "sha256": "768c6aa55115265bdc3f8e7fd878f25051003bb7146d4cc6c84722994cebe026"
+    },
+    {
+      "name": "imports",
+      "command": [
+        "bash",
+        "scripts/check-imports.sh",
+        "--gate"
+      ],
+      "exit_code": 0,
+      "log": "imports.log",
+      "sha256": "8fa94b113e3d61f81b359899ebf4a6cfd750bcb7a42ddbab4eb692624f729137"
+    },
+    {
+      "name": "dashboard-build",
+      "command": [
+        "npm",
+        "run",
+        "build",
+        "--prefix",
+        "dashboard"
+      ],
+      "exit_code": 0,
+      "log": "dashboard-build.log",
+      "sha256": "7867facee5cb8ca2b150f3efb1fd397591af49da693f80ac7a9f416f9c7f8e6f"
+    },
+    {
+      "name": "dashboard-syntax",
+      "command": [
+        "node",
+        "scripts/validate-dashboard-js.js"
+      ],
+      "exit_code": 0,
+      "log": "dashboard-syntax.log",
+      "sha256": "e867154e3b679b8351146b2196d7757e289bc5f5892a6f18dbc1eea0284e0e1a"
+    },
+    {
+      "name": "dashboard-smoke",
+      "command": [
+        "node",
+        "tests/dashboard-smoke.js"
+      ],
+      "exit_code": 0,
+      "log": "dashboard-smoke.log",
+      "sha256": "220dee40500b96e2c56ccdf119000d796bdfb9c7bb837587db2d1a637d32e46a"
+    }
+  ],
+  "passed": true,
+  "finished_at": "2026-10-08T02:25:46.517118+00:00",
+  "preceding_full_build": {
+    "commit": "30521bc9a",
+    "exit_code": 0,
+    "jobs": 8869,
+    "sha256": "65a093df7f3db9159eeacfe62ff24e7ce931db2fedd02d083f53c4350e049f5b"
+  }
+}
