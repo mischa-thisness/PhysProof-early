@@ -8,8 +8,8 @@ import Mathlib.Computability.TuringMachine.Computable
 import Mathlib.Tactic
 
 /-! This source verifier uses unary-framed input/certificate pairs, bounded
-certificate length and finite work alphabets. Equivalence with PhysProof's
-concatenated exact-length NP definition is a separate unproved bridge. -/
+certificate length and finite work alphabets. The proved bridge to PhysProof's
+concatenated exact-length NP definition is `ReverseVerifier.inNP_iff_framed`. -/
 namespace PhysProof.CookLevin
 /-- Unary self-delimiting natural numbers. Outputs are explicit, not succinct. -/
 def natBits (n : ℕ) : List Bool := List.replicate n true ++ [false]

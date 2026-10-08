@@ -1,0 +1,59 @@
+{
+  "pin": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+  "license": "Apache-2.0",
+  "sources": [
+    {
+      "path": "lean/OAI/Computability/DirectedFeedback/Main.lean",
+      "sha256": "e01424edbdcdb65a92fdda8c9f11326ff4a9b34f6d6d428496eda8c2ae63e267"
+    },
+    {
+      "path": "lean/OAI/Computability/DirectedFeedback/RankGraph/SumBox.lean",
+      "sha256": "914d27bdf48a8a202cdd7ed251dbcf14e384f0b11e9f2158c8fe404127681e64"
+    }
+  ],
+  "selections": {
+    "ListDefinability": [
+      [
+        130,
+        191
+      ]
+    ],
+    "TableauIndexing": [
+      [
+        64,
+        76
+      ],
+      [
+        98,
+        192
+      ]
+    ],
+    "StepDefinability": [
+      [
+        213,
+        321
+      ],
+      [
+        330,
+        470
+      ]
+    ],
+    "TableauQueries": [
+      [
+        479,
+        649
+      ]
+    ],
+    "TableauAcceptance": [
+      [
+        658,
+        707
+      ]
+    ]
+  },
+  "adaptations": [
+    "Scoped extraction, namespace and dependency changes.",
+    "Source finite verifier interface replaced with NumberedCSP; no 3-CNF gadgets imported.",
+    "Local Mathlib dif_pos/dif_neg names."
+  ]
+}

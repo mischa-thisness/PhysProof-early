@@ -2,8 +2,8 @@ import PhysProof.Foundations.Complexity.CookLevin.NPTableau
 import PhysProof.Util.AssertPureKernel
 
 /-! Local tableau satisfiability is equivalent to machine acceptance.
-This is not yet a polynomial-time serialization into CNF or a Cook–Levin
-completeness theorem for PhysProof's original InNP definition. -/
+The actual polynomial-time reduction from PhysProof's original InNP definition
+to encoded CNF satisfiability is constructed separately in `TimedTableau`. -/
 namespace PhysProof.CookLevin
 /-- A small satisfiable system that rejects the all-false assignment. -/
 def xorCSP : LocalCSP Bool (Fin 2) Unit (Fin 2) where
