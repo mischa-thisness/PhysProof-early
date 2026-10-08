@@ -1036,3 +1036,18 @@ this checkpoint. The next observation is public-byte and live-route readback.
 In plain language: the new labels have dates and receipts, and the instrument
 panel distinguishes a missing reading from zero. A bright gauge still cannot
 certify a theorem. Analogy confidence: 97/100.
+
+### Codex: integration verification after the concurrent proof merge
+
+The five-surface release passed production browser/API checks. A later merge
+changed the source census inputs and exposed missing main-tree build artifacts.
+The deployment gates refused to call those inputs current. After including the
+command-palette focus-wrap repair, the merged main build passed **8,927 jobs
+and six linters**, with clean, unchanged source inputs at `07ae4e696`. The
+scoped detector guards also passed again against the merged tree. Receipts are
+in `META/dashboard-surface-review-2026-10-08/merged-full-build.json` and its
+log tail. The final deployment still needs its independent freshness gate.
+
+In plain language: new parts arrived while the labels were being printed. The
+whole assembled machine now passes its build check; the published labels must
+be compared with that assembly once more. Analogy confidence: 97/100.

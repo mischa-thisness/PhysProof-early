@@ -22,6 +22,7 @@ const out=process.env.SURFACE_READBACK_DIR||'/tmp/surface-public-readback';
     await page.waitForFunction(()=>document.querySelector('.host-status-row')?.textContent.includes('CPU'));
     assert.equal(await page.$('.sysmetrics-widget'),null);
     await page.screenshot({path:out+'/live-header.png'});report.checks.push('real header sample rendered');
+    await page.evaluate(()=>openCommandPalette(document.getElementById('logo-wrap')));await page.waitForSelector('#cmdk-input');await page.focus('#cmdk-input');await page.keyboard.down('Shift');await page.keyboard.press('Tab');await page.keyboard.up('Shift');assert.notEqual(await page.evaluate(()=>document.activeElement.id),'cmdk-input');await page.keyboard.press('Tab');assert.equal(await page.evaluate(()=>document.activeElement.id),'cmdk-input');await page.keyboard.press('Escape');report.checks.push('command palette focus wraps');
     await page.click('#logo-wrap');assert.match(await page.$eval('#logo-content',e=>e.textContent),/neither consciousness nor/);await page.keyboard.press('Escape');
     await page.click('#itfrombit-trigger');assert.match(await page.$eval('#itfrombit-content',e=>e.textContent),/Build checked/);await page.screenshot({path:out+'/it-from-bit.png'});await page.keyboard.press('Escape');
     await page.click('#host-status-slot button');assert.match(await page.$eval('#host-details-body',e=>e.textContent),/Swap in \/ out/);await page.keyboard.press('Escape');

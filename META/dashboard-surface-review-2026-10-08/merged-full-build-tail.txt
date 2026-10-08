@@ -1,0 +1,12 @@
+info: PhysProof/Foundations/Complexity/CookLevin/TimedTableau.lean:97:0: PhysProof.CookLevin.TimedTableau.computation (V : NPVerifier) : Turing.TM2ComputableInPolyTime id id (bits V)
+info: PhysProof/Foundations/Complexity/CookLevin/TimedTableau.lean:98:0: PhysProof.CookLevin.TimedTableau.originalNP_reduces (L : Complexity.DecisionProblem) (hL : Complexity.InNP L) :
+  Nonempty (Reduction (fun input ↦ L input = true) EncodedSAT)
+⚠ [8926/8927] Built PhysProof (27s)
+warning: PhysProof.lean:1165:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1259:0: -- Found 0 errors in 17826 declarations (plus 19724 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+Build completed successfully (8927 jobs).
