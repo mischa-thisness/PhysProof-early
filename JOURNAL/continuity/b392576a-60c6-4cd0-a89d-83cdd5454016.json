@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "920",
+  "investigation_id": "openai-math-integration",
+  "subject": {
+    "kind": "investigation",
+    "id": "openai-math-integration"
+  },
+  "status": "verified",
+  "summary": "The original wave-23 release is verified live at cf9ca005d, including exact catalogue/source, both browser suites, 16 smoke checks, 11 API routes and all 28 full-tier header rows. Subsequent audit clarification 82cfc1fd5 changes no mathematics: the full build and full-tree detectors pass, and publication of that follow-up is separately pending. NP inclusion remains open; the precise next route records reversible gate gadgets and the unary-versus-marked-binary codec boundary.",
+  "evidence": [
+    {
+      "label": "Verified source readback",
+      "path": "META/openai-math-review-2026-10-06/publication/wave23-final-readback.json"
+    },
+    {
+      "label": "Verified full header",
+      "path": "META/openai-math-review-2026-10-06/publication/wave23-final-header-check.json"
+    },
+    {
+      "label": "Audit clarification scanner results",
+      "path": "META/openai-math-review-2026-10-06/receipts/wave23-audit-full-scanners.json"
+    },
+    {
+      "label": "Scoped next construction",
+      "path": "META/openai-math-review-2026-10-06/NP-QMA-CONSTRUCTION-NEXT.md"
+    }
+  ],
+  "id": "b392576a-60c6-4cd0-a89d-83cdd5454016",
+  "recorded_at": "2026-10-08T19:16:07.176844Z"
+}

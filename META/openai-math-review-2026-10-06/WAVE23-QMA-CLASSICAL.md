@@ -51,3 +51,21 @@ In plain language: when a reversible classical checker keeps every certificate
 on its own distinct output, a quantum mixture cannot create an accepted branch
 where none exists. The weights are squared amplitudes; the claim is restricted
 to the proved permutation semantics. Analogy confidence: 98/100.
+
+## Subsequent audit clarification
+
+After verified publication at `cf9ca005d`, the integrity scan identified an
+undisclosed standard unit-vector construction and missed the existing CNOT
+producer written in receiver notation. A declaration docstring now names
+Mathlib's `PiLp.norm_single`; the same CNOT return type is spelled with its
+qualified predicate head. Neither theorem meaning nor proof body changes.
+The clarified module is 215 lines, isolated commit `cd92e8b8c`, integrated as
+`82cfc1fd5`. The full 8,923-job build and all six linters pass again.
+
+Full-tree detectors now show no orphan-premise or undisclosed-construction
+findings in this module. The standard basis norm is explicitly informational.
+No detector or suppression list was changed. Before/after and full-tree receipts
+are under `receipts/wave23-audit-*`; the original wave-23 source and publication
+receipts remain immutable. The exact-codec boundary and next construction are
+specified in `NP-QMA-CONSTRUCTION-NEXT.md`. This annotation adds no NP-inclusion
+claim and no new independent mathematical result.

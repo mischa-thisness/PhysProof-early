@@ -861,3 +861,26 @@ In plain language: distinct output branches prevent a quantum mixture from
 manufacturing an accepted certificate when the reversible classical checker
 rejects every one. This claim depends on the proved permutation semantics.
 Analogy confidence: 98/100.
+
+### Codex: wave 23 verified, then audit clarification
+
+The soundness release is verified live at `cf9ca005d`: exact catalogue/source,
+both browser suites, 16 smoke checks, 11 API routes and all 28 header rows pass.
+The verified event is `b8ad68bb-08e9-4762-8297-7d8b5b20dd3a`.
+
+A subsequent docstring and equivalent type-notation clarification exposes the
+already-proved CNOT producer to the premise scanner and attributes unit-basis
+normalization to construction and Mathlib. The full-tree scan clears four
+orphan-premise flags and classifies the basis norm as disclosed/informational.
+No detector or suppression was changed. The full build still passes 8,923 jobs
+and all six linters. Original publication evidence stays intact; the follow-up
+has separate `wave23-audit-*` receipts.
+
+The concrete next plan is `META/openai-math-review-2026-10-06/NP-QMA-CONSTRUCTION-NEXT.md`.
+It reuses the tableau, requires reversible gate gadgets, and keeps the unary
+output versus marked-binary circuit-codec boundary explicit. Repeated variable
+queries must not collapse distinct gate wires.
+
+In plain language: the proof was present; the audit now sees its existing
+example. The next circuit factory still needs an adapter for its exact wire
+format, with a checked clock. Analogy confidence: 98/100.

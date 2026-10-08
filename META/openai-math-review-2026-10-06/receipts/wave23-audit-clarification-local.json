@@ -1,0 +1,225 @@
+{
+  "checked_at": "2026-10-08T19:09:10.354535+00:00",
+  "scope": "Before: canonical full-tree scanner. After: isolated Complexity subtree using the same detector scripts. Full-tree confirmation follows integration.",
+  "change": "A declaration docstring attributes basis normalization to its construction and Mathlib PiLp.norm_single. Existing cnot_implements return type is spelled with qualified predicate head instead of receiver notation. No theorem statement meaning or proof body changed.",
+  "orphan_before": [
+    {
+      "name": "PhysProof.Complexity.Quantum.permutation_acceptance",
+      "file": "PhysProof/Foundations/Complexity/QMAClassical.lean",
+      "line": 55,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.Complexity.Quantum.QMACircuit.ImplementsPermutation"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.Complexity.Quantum.QMACircuit",
+          "base": "QMACircuit",
+          "bracket": "(",
+          "binder": "c : QMACircuit",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Foundations/Complexity/QMA.lean:59",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.Complexity.Quantum.QMACircuit.ImplementsPermutation",
+          "base": "ImplementsPermutation",
+          "bracket": "(",
+          "binder": "hr : c.ImplementsPermutation r",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Foundations/Complexity/QMAClassical.lean:21",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(c : QMACircuit) (hc : c.WellFormed) (r : Equiv.Perm (SourceSpinBasis (c.work + 1))) (hr : c.ImplementsPermutation r) (\u03c8 : EuclideanSpace \u2102 (SourceSpinBasis c.witness)) : qmaAcceptance c hc \u03c8 = \u2211 w, if r (qmaBasisPad c w"
+    },
+    {
+      "name": "PhysProof.Complexity.Quantum.basisWitness_acceptance",
+      "file": "PhysProof/Foundations/Complexity/QMAClassical.lean",
+      "line": 81,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.Complexity.Quantum.QMACircuit.ImplementsPermutation"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.Complexity.Quantum.QMACircuit",
+          "base": "QMACircuit",
+          "bracket": "(",
+          "binder": "c : QMACircuit",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Foundations/Complexity/QMA.lean:59",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.Complexity.Quantum.QMACircuit.ImplementsPermutation",
+          "base": "ImplementsPermutation",
+          "bracket": "(",
+          "binder": "hr : c.ImplementsPermutation r",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Foundations/Complexity/QMAClassical.lean:21",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(c : QMACircuit) (hc : c.WellFormed) (r : Equiv.Perm (SourceSpinBasis (c.work + 1))) (hr : c.ImplementsPermutation r) (w : SourceSpinBasis c.witness) : qmaAcceptance c hc (qmaBasisWitness c.witness w) = if r (qmaBasisPad"
+    },
+    {
+      "name": "PhysProof.Complexity.Quantum.permutation_soundness",
+      "file": "PhysProof/Foundations/Complexity/QMAClassical.lean",
+      "line": 97,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.Complexity.Quantum.QMACircuit.ImplementsPermutation"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.Complexity.Quantum.QMACircuit",
+          "base": "QMACircuit",
+          "bracket": "(",
+          "binder": "c : QMACircuit",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Foundations/Complexity/QMA.lean:59",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.Complexity.Quantum.QMACircuit.ImplementsPermutation",
+          "base": "ImplementsPermutation",
+          "bracket": "(",
+          "binder": "hr : c.ImplementsPermutation r",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Foundations/Complexity/QMAClassical.lean:21",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(c : QMACircuit) (hc : c.WellFormed) (r : Equiv.Perm (SourceSpinBasis (c.work + 1))) (hr : c.ImplementsPermutation r) (hreject : \u2200 w, r (qmaBasisPad c w) (Fin.last c.work) \u2260 1) (\u03c8 : EuclideanSpace \u2102 (SourceSpinBasis c.wi"
+    },
+    {
+      "name": "PhysProof.Complexity.Quantum.permutation_completeness",
+      "file": "PhysProof/Foundations/Complexity/QMAClassical.lean",
+      "line": 106,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.Complexity.Quantum.QMACircuit.ImplementsPermutation"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.Complexity.Quantum.QMACircuit",
+          "base": "QMACircuit",
+          "bracket": "(",
+          "binder": "c : QMACircuit",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Foundations/Complexity/QMA.lean:59",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.Complexity.Quantum.QMACircuit.ImplementsPermutation",
+          "base": "ImplementsPermutation",
+          "bracket": "(",
+          "binder": "hr : c.ImplementsPermutation r",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Foundations/Complexity/QMAClassical.lean:21",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(c : QMACircuit) (hc : c.WellFormed) (r : Equiv.Perm (SourceSpinBasis (c.work + 1))) (hr : c.ImplementsPermutation r) (w : SourceSpinBasis c.witness) (haccept : r (qmaBasisPad c w) (Fin.last c.work) = 1) : \u2203 \u03c8 : Euclidea"
+    }
+  ],
+  "orphan_after": [],
+  "construction_before": [
+    {
+      "name": "basisWitness_norm",
+      "kind": "theorem",
+      "file": "PhysProof/Foundations/Complexity/QMAClassical.lean",
+      "line": 77,
+      "closer": "simp-local",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "qmaBasisWitness"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 3,
+      "stipulation_symbol": "PhysProof.Complexity.Quantum.qmaBasisWitness",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "high",
+      "opaque_computation": false,
+      "note": null,
+      "statement_preview": "\u2016qmaBasisWitness n w\u2016 = 1",
+      "proof_preview": "by simp [qmaBasisWitness]",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    }
+  ],
+  "construction_after_undisclosed": [],
+  "construction_after_disclosed": [
+    {
+      "name": "basisWitness_norm",
+      "kind": "theorem",
+      "file": "PhysProof/Foundations/Complexity/QMAClassical.lean",
+      "line": 79,
+      "closer": "simp-local",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "qmaBasisWitness"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 5,
+      "stipulation_symbol": "PhysProof.Complexity.Quantum.qmaBasisWitness",
+      "disclosed": true,
+      "disclosure_scope": "decl",
+      "disclosure_terms": [
+        "by construction"
+      ],
+      "severity": "informational",
+      "opaque_computation": false,
+      "note": null,
+      "statement_preview": "\u2016qmaBasisWitness n w\u2016 = 1",
+      "proof_preview": "by simp [qmaBasisWitness]",
+      "recommendation": "informational \u2014 disclosure already present"
+    }
+  ]
+}

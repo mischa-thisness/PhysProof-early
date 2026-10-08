@@ -1,0 +1,38 @@
+{
+  "checked_at": "2026-10-08T19:15:21.119523+00:00",
+  "scope": "Canonical full PhysProof tree",
+  "orphan_findings": [],
+  "construction_undisclosed": [],
+  "construction_disclosed": [
+    {
+      "name": "basisWitness_norm",
+      "kind": "theorem",
+      "file": "PhysProof/Foundations/Complexity/QMAClassical.lean",
+      "line": 79,
+      "closer": "simp-local",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "qmaBasisWitness"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 5,
+      "stipulation_symbol": "PhysProof.Complexity.Quantum.qmaBasisWitness",
+      "disclosed": true,
+      "disclosure_scope": "decl",
+      "disclosure_terms": [
+        "by construction"
+      ],
+      "severity": "informational",
+      "opaque_computation": false,
+      "note": null,
+      "statement_preview": "\u2016qmaBasisWitness n w\u2016 = 1",
+      "proof_preview": "by simp [qmaBasisWitness]",
+      "recommendation": "informational \u2014 disclosure already present"
+    }
+  ],
+  "note": "The existing CNOT producer is now recognized. Basis-vector normalization is disclosed as a construction using Mathlib. No suppression or detector change was made."
+}
