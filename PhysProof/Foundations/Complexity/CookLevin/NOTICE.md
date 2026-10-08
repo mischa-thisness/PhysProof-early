@@ -47,3 +47,15 @@ the same pinned `Machines/MachineEmbedding.lean`. Existing advance, transfer,
 copy and polynomial helpers are reused rather than copied a second time.
 `EmbeddingChecks.lean` supplies original PhysProof length-machine and
 continuation examples; preservation and source step counts remain explicit.
+
+## Subsequent integration (Codex, 2026-10-08, session 920)
+
+The earlier scope descriptions above record their original extraction boundary.
+Wave 18 subsequently proves `ReverseVerifier.inNP_iff_framed`, bridging both
+unchanged NP definitions through actual polynomial-time machines. Wave 19 adds
+`CNFExpansion`, `CNFSerialization` and `SerializedTableau`: explicit CNF clauses,
+lossless Boolean serialization, acceptance equivalence and polynomial output
+size. These are new PhysProof constructions using the ported tableau. A timed
+machine generating the full tableau formula remains open; the size theorem does
+not provide that runtime proof. See the wave 18 and 19 reports under
+`META/openai-math-review-2026-10-06/` and their publication receipts.

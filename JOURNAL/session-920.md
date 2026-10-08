@@ -731,3 +731,18 @@ Publication of the preceding NP equivalence is now fully verified: the refreshed
 source boundary `ac2461a63` passes all 28 full freshness rows, the final catalogue
 and four Lean file readbacks, both sidequest browser suites, 16 smoke checks and
 11 API routes. The earlier moved snapshots remain in the publication directory.
+
+### Codex: wave 19 publication verified (2026-10-08)
+
+At source boundary `fa004903a`, the acceptance-preserving CNF construction and
+polynomial output-size theorem are live. Both browser suites pass; the catalogue
+and three new Lean sources match exact public bytes; all 28 full-tier header rows
+are OK. Deployment also passes 16 smoke checks and 11 API probes. Immutable
+receipts are under `META/openai-math-review-2026-10-06/publication/wave19-*`.
+The SourceHut Git push succeeds; its hosted CI submission requires a paid account
+and is not claimed as a passed check. Actual tableau generation time stays open.
+The next source-guided attempt extracts the bounded-expression compiler and
+checks a concrete writer against our CNF encoding before any full runtime claim.
+
+**In plain language (confidence 98/100):** the printed formula is faithful and
+its paper bill is bounded. The next proof must put a clock on the printing press.

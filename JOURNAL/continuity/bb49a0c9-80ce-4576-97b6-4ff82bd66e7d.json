@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "920",
+  "investigation_id": "openai-math-integration",
+  "subject": {
+    "kind": "decision",
+    "id": "s920-openai-cnf-serialization"
+  },
+  "status": "open",
+  "summary": "Wave 19 is published and verified at source boundary fa004903a: acceptance-preserving explicit CNF, lossless serialization, and polynomial output size. Both browser suites, exact catalogue and all three source byte readbacks, deployment API checks and all 28 full-tier header rows pass. Runtime remains open. Source inspection identified a reusable bounded-expression compiler with a real finite-alphabet TM2 execution theorem; a scoped local port is now being checked, not yet claimed as integrated runtime evidence.",
+  "evidence": [
+    {
+      "label": "CNF proof report",
+      "path": "META/openai-math-review-2026-10-06/WAVE19-CNF-SERIALIZATION.md"
+    },
+    {
+      "label": "Exact public byte readback",
+      "path": "META/openai-math-review-2026-10-06/publication/wave19-final-readback.json"
+    },
+    {
+      "label": "All 28 header checks",
+      "path": "META/openai-math-review-2026-10-06/publication/wave19-final-header-check.json"
+    },
+    {
+      "label": "Browser checks",
+      "path": "META/openai-math-review-2026-10-06/publication/wave19-browser.log"
+    }
+  ],
+  "id": "bb49a0c9-80ce-4576-97b6-4ff82bd66e7d",
+  "recorded_at": "2026-10-08T17:58:01.359270Z"
+}
