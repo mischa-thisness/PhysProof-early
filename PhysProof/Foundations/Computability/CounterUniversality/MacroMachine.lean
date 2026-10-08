@@ -7,6 +7,11 @@ The Diophantine encoding dependency is omitted; the counter simulation is retain
 See LICENSES/Apache-2.0.txt.
 -/
 import PhysProof.Foundations.Computability.CounterUniversality.CounterMachine
+import Mathlib.Data.Fintype.Sum
+import Mathlib.Data.Fintype.Sigma
+import Mathlib.Algebra.Order.Sub.Basic
+import Mathlib.Data.Nat.SuccPred
+import Mathlib.Computability.StateTransition
 
 namespace PhysProof.CounterUniversality
 

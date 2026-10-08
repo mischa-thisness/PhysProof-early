@@ -1,14 +1,14 @@
 /- @dashboard
 id: bf_turing_complete
-label: Turing Completeness
+label: Bounded BF Simulation
 phase: 0
 difficulty: hard
 blocks:
 blockedBy: bf_compiler
-desc: Simulation infrastructure and proofs establishing BF as a \
-  universal model of computation via register machine compilation
-relevance: Turing completeness means BF can simulate any computation -- \
-  including, in principle, the full Yang-Mills mass gap calculation.
+desc: Compiler simulation of register-machine runs with at most 256 \
+  instructions and byte-valued registers along the trace
+relevance: Checked compiler steps support computation-to-physics work; \
+  unrestricted universality still needs a separate encoding bridge.
 diffRationale: Hard. The simulation theorem requires detailed tape-region \
   encoding proofs. \
   0 real sorrys: all frame conditions proved (session 153). \
@@ -36,11 +36,15 @@ findings: 0
 contagion: 0
 auditDate: 2026-03-17
 ---
-# Brainfuck is Turing Complete -- Simulation Proofs
+# Bounded Brainfuck Compiler -- Simulation Proofs
 
-This file contains the simulation infrastructure and correctness proofs
-establishing that [Brainfuck](https://en.wikipedia.org/wiki/Brainfuck) can
-simulate any [register machine](https://en.wikipedia.org/wiki/Register_machine).
+This file proves simulation of terminating register-machine runs under explicit
+program-size and byte-value bounds. The program has at most 256 instructions;
+every register value remains below 256 along the simulated trace. The number
+of registers is arbitrary. These are compiler-correctness results, not an
+unrestricted universality theorem. Codex s920: a separate general finite-counter
+universality proof is now in `Foundations/Computability/CounterUniversality/`;
+connecting its natural counters to byte-valued tape cells remains open.
 The register machine model and compiler are defined in `RegisterMachine.lean`
 and `Compiler.lean` respectively.
 
@@ -70,26 +74,25 @@ into lattice Hamiltonians relies on computational universality.
 -/
 
 /- NARRATIVE
-This file proves that Brainfuck is Turing complete by establishing a faithful simulation of
-register machines via the compiler defined in Compiler.lean. The central results are
-singleStepSimulation (one register machine step corresponds to one BF dispatch-loop iteration,
-preserving the tape encoding invariant) and multiStepSimulation (composing single steps by
-induction on fuel, with the register-bound invariant propagated through the entire execution
-trace). The capstone brainfuck_simulates_register_machine_from_zero shows that any register
-machine computation starting from the zero state is faithfully reproduced by the compiled BF
-program. Since register machines are a standard model of computation equivalent to Turing
-machines, this establishes BF as a universal computational model -- capable, in principle, of
-computing the Yang-Mills mass gap or any other computable function. All frame conditions were
-proved in session 153 with zero real sorrys remaining. The file connects to the undecidability
-landscape: Turing completeness is what makes the Cubitt-Perez-Garcia-Wolf spectral gap
-undecidability result (arXiv:1502.04573) possible, since their encoding of the halting problem
-into lattice Hamiltonians relies on computational universality.
+This file proves compiler simulation under explicit bounds: at most 256 instructions,
+well-formed register references, byte-valued registers along the trace, and a final
+halting instruction in range. singleStepSimulation checks one dispatch-loop step;
+multiStepSimulation composes steps; brainfuck_simulates_register_machine_from_zero
+starts from zero registers. The separate CounterUniversality port constructs finite
+counter machines for recursively enumerable predicates, but those machines use
+unbounded natural counter values. Their encoding into this bounded compiler has
+not been proved. These distinctions matter for the computation-to-physics bridge:
+checked compiler correctness alone does not establish unrestricted universality.
 -/
 
 /- PLAIN
-Imagine proving that a vending machine built from nothing but a row of slots and a single coin chute can, with the right sequence of nudges, do everything a full office computer can. This file checks, line by line, that a **toy programming language** with only a handful of moves really does carry out each step of a more familiar little computer exactly right — one loop pass per step — including the fussy guarantee that dropping a token into one slot never disturbs any of the other slots.
+A small interpreter follows each step of a register program, provided the program
+fits its address space and every counter stays within a byte. The proof checks that
+one step does not disturb neighboring cells, then composes those steps. A machine
+with arbitrarily large counters needs another encoding argument before this result
+applies.
 confidence: 84
-breaks: The drawing shows one slot, one loop-pass and the don't-disturb-the-neighbors guarantee, but not the fuel induction composing many steps or why a register machine captures ALL computation.
+breaks: The drawing shows one slot and the neighbor-preservation condition; it does not depict the program-length and trace-value bounds or prove unrestricted universality.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <rect x="8" y="50" width="12" height="16" stroke="var(--text2)"/>
   <rect x="21.5" y="50" width="12" height="16" stroke="var(--text2)"/>

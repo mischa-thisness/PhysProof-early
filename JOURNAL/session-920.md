@@ -299,3 +299,44 @@ defect's reach without choosing an option (follow-up 16bf6592).
 None closed. Seven re-verified and retagged (`likely-bug` + a `STATEMENT:` verification
 attempt each): their class moved from attackable or statement finding to statement
 finding. The open count stays 7.
+
+
+## Codex continuation — modular generators, counter universality and local tableaux
+
+Author: Codex. Investigation: `openai-math-integration`. Recorded 2026-10-08.
+
+Three additional interfaces now compile in the main library: the canonical modular
+construction has a self-adjoint Stone generator; recursive enumeration compiles
+to a finite counter machine; and the local Cook–Levin tableau is satisfiable
+exactly when the source verifier accepts. The final main build passed **8,866
+jobs**, with all six linters passing over 16,384 declarations plus 17,827 generated
+declarations. Kernel guards and concrete scalar/countdown/constraint examples
+passed. Detailed scope, source selections and remaining bridges are in
+[META/openai-math-review-2026-10-06/WAVE7-BRIDGES.md](../META/openai-math-review-2026-10-06/WAVE7-BRIDGES.md);
+the build receipt is `receipts/wave7-main-build.txt` in that audit directory.
+
+The counter proof needed only four source selections; its import graph also
+pulled in unused Diophantine machinery. The tableau needed the verifier
+declarations rather than its imported game-theory stack. Keeping the actual
+used statements let both ports remain smaller without weakening their claims.
+
+The next bridge is semantic: source NP uses unary pair framing and at-most
+certificate length, while the original class uses exact length and concatenation.
+The BF compiler also constrains instruction count and register *values*, not
+register count; its prose now says that. No existing Lean statement changed.
+Casini's opaque target remains open because relative entropy, representation and
+boost identification are still missing. The sidequest has 14 done and 3 partial
+items; this describes integration scope, not a claim that the research frontiers
+are solved.
+
+Wave 6 publication passed the exact catalogue readback, both browser suites,
+all full header-freshness checks and deploy exit 0 before these additions. The
+next publication is checked separately so that that receipt cannot be mistaken
+for coverage of wave 7.
+
+**In plain language:** the new tools work on their own and inside our library,
+but connecting their outputs to another model still requires matching the
+plugs: physical boost energy, byte-valued tape cells and certificate encodings
+are three distinct interfaces. The metaphor captures the need for exact
+connections; it does not measure mathematical difficulty.
+<!-- plg: conf=97 -->

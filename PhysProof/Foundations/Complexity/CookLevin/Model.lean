@@ -4,7 +4,8 @@ Adapted from OpenAI math adc7f1241b42e322a6451854ab7e4b4c146bf78a.
 Source: lean/ComparatorChallenges/DirectedFeedback.lean, verifier declarations only.
 PhysProof changes: namespace and import. See LICENSES/Apache-2.0.txt.
 -/
-import Mathlib
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Tactic
 
 /-! This source verifier uses unary-framed input/certificate pairs, bounded
 certificate length and finite work alphabets. Equivalence with PhysProof's

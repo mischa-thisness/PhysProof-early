@@ -6,6 +6,10 @@ PhysProof changes: namespace/imports and compatibility with the local Mathlib pi
 See LICENSES/Apache-2.0.txt.
 -/
 import PhysProof.Analysis.ModularTheory.PolarCutoff
+import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Range
+import Mathlib.Analysis.VonNeumannAlgebra.Basic
+import Mathlib.Analysis.CStarAlgebra.Module.Constructions
+import Mathlib.Analysis.InnerProductSpace.StarOrder
 
 -- Compatibility: the older elaborator needs reducible scalar-tower instances.
 set_option backward.isDefEq.respectTransparency false

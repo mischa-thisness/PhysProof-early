@@ -5,7 +5,9 @@ lean/OAI/Analysis/ModularRecovery/Model.lean.
 PhysProof changes: namespace/imports and compatibility with the local Mathlib pin.
 See LICENSES/Apache-2.0.txt.
 -/
-import Mathlib
+import Mathlib.Analysis.VonNeumannAlgebra.Basic
+import Mathlib.Analysis.CStarAlgebra.Module.Constructions
+import Mathlib.Tactic
 
 namespace PhysProof.ModularTheory
 

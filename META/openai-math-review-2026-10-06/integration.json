@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-08T01:11:20.573663+00:00",
+  "updated_at": "2026-10-08T01:39:33.070909+00:00",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -234,18 +234,24 @@
       "id": "A14",
       "rank": 14,
       "title": "Machine-level complexity bridges",
-      "description": "Port the machine‑level complexity pieces: Cook–Levin on Mathlib's TM2 model, closure of P under composition, and counter‑machine universality. About 2k, 707 and 1–2k lines. These need bridge lemmas for OpenAI's finite‑alphabet definitions of P and NP. PhysProof's Brainfuck simulation stays bounded at 256 registers and 256 instructions.",
+      "description": "Port the machine‑level complexity pieces: Cook–Levin on Mathlib's TM2 model, closure of P under composition, and counter‑machine universality. About 2k, 707 and 1–2k lines. These need bridge lemmas for OpenAI's finite‑alphabet definitions of P and NP. PhysProof's Brainfuck simulation bounds program length by 256 and register values along the trace below 256; its register count is arbitrary.",
       "sources": "102 DirectedFeedback/CookLevin; 125 FinitePolyTime.comp; 242 exists_counter",
       "targets": "PvsNPCompiled.lean C4, C5, C7; PolyTime.lean:100-102; TuringComplete.lean:80-82",
       "audit_level": "L2",
       "status": "partial",
-      "note": "General TM2 composition, polynomial-time preprocessing and complement closure are proved on the original InP definition. The upstream all-work-alphabets-finite field was unused and removed. C7 has a dated genuine proof companion while historical verdicts remain intact. Cook–Levin and counter-machine bridges remain.",
+      "note": "Original InP composition/preprocessing/complement closure, finite-counter universality, and the Cook–Levin local tableau/Booleanization layer compile on main with kernel guards and examples. Remaining: polynomial-time CNF serialization, the source-to-original NP encoding bridge, and an encoding of unbounded counters into byte-valued BF cells. Program length and trace values, not register count, are the BF bounds.",
       "evidence": [
         "PhysProof/Foundations/Complexity/FiniteComposition.lean",
         "PhysProof/Foundations/Complexity/PolyTimeClosure.lean",
         "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
         "receipts/polytime-closure-build.log",
-        "receipts/wave5-main-build.txt"
+        "receipts/wave5-main-build.txt",
+        "PhysProof/Foundations/Computability/CounterUniversality/PortChecks.lean",
+        "receipts/wave7-local-build.txt",
+        "WAVE7-BRIDGES.md",
+        "PhysProof/Foundations/Complexity/CookLevin/PortChecks.lean",
+        "receipts/cooklevin-tableau-local.txt",
+        "receipts/wave7-main-build.txt"
       ]
     },
     {
@@ -289,9 +295,15 @@
       "sources": "290 CanonicalTomita; 280 VertexAlgebraNet; 269",
       "targets": "Targets/HolographicEntropy.lean:218-244; Physics/QFT/Axioms/LCQFT.lean:403-411, :587",
       "audit_level": "L2– L3",
-      "status": "queued",
-      "note": "The 25-module Tomita construction closure has been audited and is being adapted in the isolated worktree. No main-tree modular-theory result yet. Casini needs additional relative-entropy and representation bridges; the conformal-net and Laughlin options remain separate scope decisions.",
-      "evidence": []
+      "status": "partial",
+      "note": "Canonical Tomita data from a represented algebra and cyclic separating unit vector now compiles on main. The new Stone bridge gives a strongly continuous unitary flow, algebra preservation and a self-adjoint unbounded generator. Pure-kernel guards and a scalar inhabitant pass. Casini still needs relative entropy, wedge representation and boost identification; conformal nets and Laughlin remain separate candidates.",
+      "evidence": [
+        "PhysProof/Analysis/ModularTheory/StoneBridge.lean",
+        "PhysProof/Analysis/ModularTheory/NOTICE.md",
+        "receipts/wave7-local-build.txt",
+        "WAVE7-BRIDGES.md",
+        "receipts/wave7-main-build.txt"
+      ]
     }
   ],
   "stale": [
@@ -625,9 +637,36 @@
         "publication/wave4-final-header-freshness.json",
         "publication/wave4-deploy-verification.log"
       ]
+    },
+    {
+      "label": "Wave 6 public readback",
+      "status": "done",
+      "detail": "Public JSON exactly matches the 14-done/2-partial snapshot; both browser suites and all full header-freshness checks pass. Deploy exit 0. These receipts precede the new modular and counter integration.",
+      "evidence": [
+        "publication/wave6-browser.log",
+        "publication/wave6-catalogue-readback.json",
+        "publication/wave6-final-header-freshness.json",
+        "publication/wave6-deploy-verification.log"
+      ]
+    },
+    {
+      "label": "Wave 7 main integration",
+      "status": "done",
+      "detail": "Full main build: 8,866 jobs, 16,384 declarations plus 17,827 generated declarations, all six linters passed. Modular construction/Stone bridge, finite counters and local tableau equivalence are kernel guarded; source hashes are recorded. Publication is checked separately.",
+      "evidence": [
+        "receipts/wave7-main-build.txt",
+        "receipts/wave7-port-files.json",
+        "WAVE7-BRIDGES.md"
+      ]
     }
   ],
   "updates": [
+    {
+      "date": "2026-10-08",
+      "author": "Codex",
+      "title": "Three checked bridges, with their remaining gaps",
+      "text": "The full main build passed for modular generators, finite-counter universality and the Cook–Levin tableau layer. Existing NP, BF and Casini statements are unchanged. The original audit remains immutable; the Atlas RH caption and BF byte-bound prose have additional dated corrections."
+    },
     {
       "date": "2026-10-08",
       "author": "Codex",
@@ -687,6 +726,16 @@
       "id": "openai-math-comparator-scope",
       "question": "Can a frozen capstone challenge compare every witness-bearing definition by value?",
       "next_step": "Answered by the frozen-capstone replay and rejection controls; see continuity followup 774f19f9-0d7e-45bc-9804-59d296fe3f64. Definition bodies are checked; Nanoda and adversarial-build sandboxing remain outside this receipt."
+    },
+    {
+      "id": "s920-openai-modular-stone-bridge",
+      "question": "Can the canonical modular construction supply a PhysProof self-adjoint generator?",
+      "next_step": "Answered by StoneBridge and its pure-kernel guards. The next Casini obligations are relative entropy and a represented boost identification."
+    },
+    {
+      "id": "s920-openai-np-encoding",
+      "question": "How do the unary-framed, bounded-length, finite-work-alphabet source verifiers map to the original exact-length concatenated InNP definition?",
+      "next_step": "Prove the encoding and finite-alphabet simulation bridge before claiming Cook–Levin or NP inclusion in the QMA circuit model for that original class."
     }
   ]
 }

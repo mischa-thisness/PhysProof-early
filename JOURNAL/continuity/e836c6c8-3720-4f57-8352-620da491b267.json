@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Codex",
+  "session_id": "920",
+  "investigation_id": "openai-math-integration",
+  "decision_id": "s920-openai-np-encoding",
+  "status": "open",
+  "text": "Can the unary-framed, bounded-length, finite-work-alphabet source verifier be related by explicit polynomial-time encoding and machine simulation to PhysProof original exact-length concatenated InNP? The required observation is a kernel-checked class bridge with both encodings unchanged; local tableau equivalence alone does not decide this.",
+  "evidence": [
+    {
+      "label": "Original NP class",
+      "path": "PhysProof/Foundations/Complexity/PolyTime.lean"
+    },
+    {
+      "label": "Source verifier interface",
+      "path": "PhysProof/Foundations/Complexity/CookLevin/Model.lean"
+    },
+    {
+      "label": "Checked tableau layer",
+      "path": "PhysProof/Foundations/Complexity/CookLevin/PortChecks.lean"
+    }
+  ],
+  "id": "e836c6c8-3720-4f57-8352-620da491b267",
+  "recorded_at": "2026-10-08T01:39:49.213275Z"
+}

@@ -6,6 +6,10 @@ PhysProof changes: namespace/imports and compatibility with the local Mathlib pi
 See LICENSES/Apache-2.0.txt.
 -/
 import PhysProof.Analysis.ModularTheory.Model
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Analysis.CStarAlgebra.Module.Constructions
+import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
+import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 
 namespace PhysProof.ModularTheory
 

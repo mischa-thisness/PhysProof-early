@@ -6,7 +6,9 @@ PhysProof changes: namespace/imports and local Mathlib compatibility.
 The unrelated game-theory import is replaced by the selected verifier declarations.
 See LICENSES/Apache-2.0.txt.
 -/
-import Mathlib
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Data.Nat.SuccPred
+import Mathlib.Tactic
 import PhysProof.Foundations.Complexity.CookLevin.Model
 
 namespace PhysProof

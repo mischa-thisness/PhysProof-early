@@ -6,6 +6,7 @@ PhysProof changes: namespace/imports and compatibility with the local Mathlib pi
 See LICENSES/Apache-2.0.txt.
 -/
 import PhysProof.Analysis.ModularTheory.FourierOperators
+import Mathlib.Analysis.VonNeumannAlgebra.Basic
 
 namespace PhysProof.ModularTheory
 

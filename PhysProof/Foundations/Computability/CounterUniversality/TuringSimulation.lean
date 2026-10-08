@@ -7,6 +7,10 @@ The Diophantine encoding dependency is omitted; the counter simulation is retain
 See LICENSES/Apache-2.0.txt.
 -/
 import PhysProof.Foundations.Computability.CounterUniversality.MacroMachine
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Data.Nat.SuccPred
+import Mathlib.Data.Nat.Cast.Order.Ring
+import Mathlib.Computability.TuringMachine.ToPartrec
 
 namespace PhysProof.CounterUniversality
 

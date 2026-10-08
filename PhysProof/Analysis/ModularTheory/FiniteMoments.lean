@@ -6,6 +6,9 @@ PhysProof changes: namespace/imports and compatibility with the local Mathlib pi
 See LICENSES/Apache-2.0.txt.
 -/
 import PhysProof.Analysis.ModularTheory.ErgodicAverages
+import Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap
+import Mathlib.Analysis.VonNeumannAlgebra.Basic
+import Mathlib.Analysis.CStarAlgebra.Module.Constructions
 
 set_option backward.isDefEq.respectTransparency false
 

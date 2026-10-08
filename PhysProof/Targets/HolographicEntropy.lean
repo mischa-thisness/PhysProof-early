@@ -218,8 +218,12 @@ theorem bousso_covariant_entropy_bound : BoussoBoundHolds :=
 -- ============================================================
 
 /-- Opaque placeholder for Casini's relative-entropy derivation of the
-    Bekenstein bound. Unfolds to `S(ρ||σ) ≥ 0 → ΔS ≤ 2πRE` once modular
-    theory of von Neumann algebras is available. -/
+    Bekenstein bound. The intended replacement needs relative-entropy positivity
+    and a represented wedge algebra with modular energy identified as boost energy.
+    Codex s920: `Analysis/ModularTheory/StoneBridge.lean` now constructs the modular
+    flow and a self-adjoint generator from cyclic-separating data. It supplies
+    neither Araki relative entropy nor Bisognano–Wichmann, so this opaque target
+    and its axiom remain unchanged. -/
 opaque CasiniBoundHolds : Prop
 axiom CasiniBoundHolds.placeholder : CasiniBoundHolds
 

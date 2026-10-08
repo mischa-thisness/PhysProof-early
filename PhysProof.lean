@@ -221,6 +221,8 @@ import PhysProof.Physics.Quantum.HydrogenForm
 import PhysProof.Targets.GridAreaLaw
 import PhysProof.Foundations.Complexity.QMA
 import PhysProof.Foundations.Complexity.PolyTimeClosure
+import PhysProof.Foundations.Complexity.CookLevin.PortChecks
+import PhysProof.Foundations.Computability.CounterUniversality.PortChecks
 import PhysProof.Physics.Quantum.HarmonicOscillator
 import PhysProof.Physics.Quantum.BellTheorem
 import PhysProof.Physics.Quantum.Pauli
@@ -544,6 +546,7 @@ import PhysProof.Analysis.UnboundedOperator.DiagonalCPTInstance
 import PhysProof.Analysis.UnboundedOperator.MomentumOperatorSpectrum
 import PhysProof.Validation.QuantumInfo.IdentityCapacityBenchmark
 import PhysProof.Analysis.ComplexAnalysis.PortChecks
+import PhysProof.Analysis.ModularTheory.StoneBridge
 -- Foundations: Cognition + Metatheory (Phase 10 — The Common Model, Compiled,
 -- Papers/common-model/; the Common Model of Cognition Bulletin corpus, Carleton
 -- OJS, three issues reprinting the 2013/2017/2018 AAAI-BICA symposia)

@@ -1,4 +1,6 @@
 import PhysProof.Analysis.ModularTheory.CanonicalTomita
+import Mathlib.Analysis.VonNeumannAlgebra.Basic
+import Mathlib.Analysis.CStarAlgebra.Module.Constructions
 import PhysProof.Analysis.UnboundedOperator.StonesTheorem
 import PhysProof.Util.AssertPureKernel
 
