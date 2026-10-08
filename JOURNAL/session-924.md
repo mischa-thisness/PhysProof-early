@@ -81,3 +81,31 @@ rendering still dominates, simplify per-card decoration at low zoom. If detail
 rendering dominates, cache the inspector separately. The current measurements
 do not justify claiming either is the remaining dominant cost. Publication
 receipts will be appended after live verification.
+
+## Publication followup — 2026-10-08 17:12 UTC
+
+Author: Codex. The live HTML contains the checked graph runtime byte for byte.
+In the browser, all 478 card records were present, 458 distant cards were hidden,
+and the SVG carried its static/suspended classes. Hide proved toggled and
+restored correctly; selecting BF Syntax & Semantics opened its inspector.
+`live-graph.json` preserves the runtime hash and these observations.
+
+The graph commit shipped with the already-running dashboard release. No second
+code deployment was started over it. The common production pipeline's emitted
+JavaScript syntax gate passed; its remaining site-wide synchronization and
+freshness checks were still running at this checkpoint. This record establishes
+the graph's publication, not a final verdict on that separate full pipeline.
+
+The later isolated release-checkout build completed 8,898 jobs and all six
+linters successfully using the repository wrapper; `release-build-tail.txt`
+preserves the local integration result. Heartbeat 711's public label, session,
+title, and body matched the authored entry. Physical phone profiling remains
+the next measurement, rather than an unearned FPS claim.
+
+### Additional publication checks — 2026-10-08 17:14 UTC
+
+The production browser gate subsequently passed **16 core checks with zero
+failures**. Live-versus-shipped header fidelity also passed with no stale,
+fidelity, regressed, inconclusive, or instrument findings. These checkpoints
+are preserved in `production-checks.txt`; the final full-tier pipeline status
+remains separate. The temporary graph verification checkout has been archived.
