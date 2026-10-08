@@ -317,3 +317,11 @@ entire function from its zeros and measure residues inside a contour. The coding
 theorem is a different result: in a noiseless, unassisted channel, one qubit can
 reliably carry one ordinary bit, and joint decoding cannot raise that asymptotic
 rate. Neither result settles the open physics bridges it may later support.
+
+
+**Freshness followup:** identical source restored by checkout had newer timestamps
+than cached `.ilean` files, and the unused Hadamard barrel had no compiler artifact.
+The barrel is now imported. Deleting only the stale local Lake trace metadata
+forced actual recompilation; no evidence timestamps were fabricated. The new
+full build passed **8832 jobs**, six linters, **15286 + 16547** declarations, with
+no stale port/root timestamps. Receipt: `receipts/wave6-recompiled.txt`.

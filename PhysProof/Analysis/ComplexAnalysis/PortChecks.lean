@@ -1,4 +1,4 @@
-import PhysProof.Analysis.ComplexAnalysis.Hadamard.Growth
+import PhysProof.Analysis.ComplexAnalysis.Hadamard.HadamardSupport
 import PhysProof.Analysis.ComplexAnalysis.Residues.ResidueCalcOnRectangles
 import PhysProof.Util.AssertPureKernel
 

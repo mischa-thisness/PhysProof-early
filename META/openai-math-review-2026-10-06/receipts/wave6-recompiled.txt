@@ -1,0 +1,16 @@
+Forced real recompilation of timestamp-stale port modules after checkout; barrel import included. No ilean timestamps were fabricated.
+Log: /tmp/openai-math-wave6-recompiled.log
+SHA256: 2527c227b95984a72b4a1b3aa4c199ac744f57382a13e69eeeb2d5e962f9b79e
+
+  (f_simple_poles : RectangleResidues.HasSimplePolesOn f (z.Rectangle w)) :
+  RectangleResidues.RectangleIntegral' f z w =
+    RectangleResidues.sumResiduesIn f (z.Rectangle w ∩ {z | meromorphicOrderAt f z < 0})
+⚠ [8831/8832] Built PhysProof (36s)
+warning: PhysProof.lean:1132:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1226:0: -- Found 0 errors in 15286 declarations (plus 16547 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+Build completed successfully (8832 jobs).
