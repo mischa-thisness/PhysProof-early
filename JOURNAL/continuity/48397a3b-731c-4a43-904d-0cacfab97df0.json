@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "922",
+  "investigation_id": "design-overhaul-2026-10-07",
+  "subject": {
+    "kind": "event",
+    "session_id": "922",
+    "target": "papers-reading-journey",
+    "type": "strategy"
+  },
+  "status": "verified",
+  "summary": "Published search/topic filters, three reading paths, scope notes for all twenty research papers, reader navigation and source-dialog accessibility/retry. Eight public layout cases, sixteen production smoke checks and eleven API probes pass. The independent full freshness audit now passes with zero stale, fidelity, regressed, inconclusive or instrument failures. The first full audit detected two concurrent new heartbeats; updating the immutable ledger snapshot resolved the comparison without altering scores or weakening gates.",
+  "evidence": [
+    {
+      "label": "Technical journal",
+      "path": "JOURNAL/session-922-reading-journey.md"
+    },
+    {
+      "label": "Final full freshness receipt",
+      "path": "META/design-overhaul-2026-10-07/reading-journey/freshness-final.json"
+    },
+    {
+      "label": "Public interface cases",
+      "path": "META/design-overhaul-2026-10-07/reading-journey/published-layout.json"
+    },
+    {
+      "label": "Public reading interaction checks",
+      "path": "META/design-overhaul-2026-10-07/reading-journey/published-interactions.json"
+    }
+  ],
+  "id": "48397a3b-731c-4a43-904d-0cacfab97df0",
+  "recorded_at": "2026-10-08T17:29:22.496286Z"
+}
