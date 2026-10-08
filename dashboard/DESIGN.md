@@ -143,3 +143,25 @@ and evidence exercises. `tests/atlas-spatial.mjs` compares candidate buckets
 against a brute-force oracle; `tests/atlas-camera.mjs` checks drag displacement
 and inertia. Headless SwiftShader timings are diagnostic, not hardware FPS.
 `tests/atlas-state.mjs` checks immediate camera saving and silent history restore.
+
+For the dashboard node graph, run `node tests/node-graph-performance.cjs`.
+It uses the actual SPA with local data and exercises selection, filters,
+keyboard navigation, scrolling, all layout lenses, reduced motion, route
+cleanup, and phone pinch gestures. `--state FILE --intel FILE` pins the input
+snapshot; `--html FILE --measure-only` measures an older saved shell against
+that same input. Timings include layout under 4× CPU throttling and are local
+diagnostics, not a device FPS promise.
+
+The graph keeps its SVG and touch viewport when selection, filters, or motion
+change. A disposable index binds the current cards and edges; only changed
+attributes are written. Distant card groups are omitted from layout/painting
+with one viewport of overscan, while the explicit viewBox retains scroll
+extent. All nodes remain indexed for search and arrow navigation; keyboard
+targets are revealed before focus scrolls to them. Accessible position and
+set-size attributes describe the complete node list. Scroll and touch work
+are coalesced per animation frame. Rebuilds and route changes dispose the
+index, observers, scroll listeners, and spinner timers.
+
+Motion off stops both CSS animation and the SMIL timeline. Reduced motion
+and hidden tabs take precedence over the saved motion preference. With motion
+enabled, offscreen card and edge CSS animation pauses until visible again.
