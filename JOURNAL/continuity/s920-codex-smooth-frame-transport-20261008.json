@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "session",
+  "id": "s920-codex-smooth-frame-transport-20261008",
+  "author": "Codex",
+  "session_id": "920",
+  "investigation_id": "horizontal-lift-repair",
+  "title": "Smooth unitary frame changes preserve the constructed horizontal lift",
+  "outcome": "Constructed the smooth connection one-form and proved actual derivative laws, frame covariance in both directions, composition and inverse compatibility, and existence of compatible lifts from arbitrary unitary starts. A moving quaternion frame refutes omission of the derivative term.",
+  "changes": [
+    "Added SmoothPlanarConnection.lean and its root import.",
+    "Documented the checked frame-level scope and the remaining atlas/manifold obligations."
+  ],
+  "uncertainty": "The unitary subtype has not been given a manifold/tangent-bundle structure here; open-domain chart gluing and migration of the legacy public transport and holonomy statements remain open.",
+  "next_decision": "Choose an open-domain smooth frame interface and prove compatible finite-cover assembly before migrating the public family.",
+  "evidence": [
+    {
+      "label": "Technical outcome and verification",
+      "path": "JOURNAL/session-920-smooth-frame-transport.md"
+    },
+    {
+      "label": "Smooth connection and frame-change proofs",
+      "path": "PhysProof/Geometry/FiberBundle/SmoothPlanarConnection.lean"
+    }
+  ],
+  "recorded_at": "2026-10-08T22:12:15.400818Z"
+}
