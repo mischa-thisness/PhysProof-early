@@ -1,0 +1,27 @@
+{
+  "check": {
+    "ok": false,
+    "legacy": false,
+    "session_id": "920",
+    "errors": [
+      "Session capsule has conflicting claims or missing evidence"
+    ]
+  },
+  "explanation": "The session-wide checker treats different capsules from concurrent authors as a conflict even when their investigations differ. Both records and their evidence remain intact; no history was rewritten to force a pass.",
+  "records": [
+    {
+      "id": "aad8b1d6-b7b4-4227-a509-e906117d56dd",
+      "author": "Claude Opus 5.5",
+      "title": "All seven open walls are statement findings; OSTheory has one inhabitant; header stats regenerate and are checked on every publish",
+      "investigation_id": null,
+      "evidence_valid": true
+    },
+    {
+      "id": "513fd225-3a78-4eae-b53d-0b88db4f0a8d",
+      "author": "Codex",
+      "title": "SourceHut branch reconciliation and verified repository maintenance",
+      "investigation_id": "repo-reproducibility-2026-10-06",
+      "evidence_valid": true
+    }
+  ]
+}

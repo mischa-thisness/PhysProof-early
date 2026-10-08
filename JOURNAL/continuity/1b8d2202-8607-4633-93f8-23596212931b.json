@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "author": "Codex",
+  "session_id": "920",
+  "investigation_id": "repo-reproducibility-2026-10-06",
+  "evidence": [
+    {
+      "label": "Complete exact-checkout verification",
+      "path": "META/repo-maintenance-2026-10-06/verified-final-b7de61a71/receipt.json"
+    },
+    {
+      "label": "Technical maintenance journal",
+      "path": "JOURNAL/session-920-repository-maintenance.md"
+    },
+    {
+      "label": "Archived branch verification",
+      "path": "META/repo-maintenance-2026-10-06/archive-recheck.json"
+    }
+  ],
+  "kind": "followup",
+  "subject": {
+    "kind": "heartbeat",
+    "id": "697"
+  },
+  "status": "verified",
+  "summary": "The replay described as pending in heartbeat 697 is now complete: the later b7de61a71 exact checkout passed fresh replay of 558 modules and all 16 verification commands. This verifies that maintenance checkpoint; the two mathematical repair projects remain open.",
+  "id": "1b8d2202-8607-4633-93f8-23596212931b",
+  "recorded_at": "2026-10-08T02:23:52.630924Z"
+}
