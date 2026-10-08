@@ -7,12 +7,13 @@ difficulty: easy
 witness_level: constraint
 blocks:
 blockedBy: testable_prediction
-desc: Two further laboratory/observational channels onto quantum gravity. (A) Massive-graviton GW dispersion — a massive graviton modifies the gravitational-wave dispersion to v(E)/c ≈ 1 - m_g^2/(2E^2); LIGO-Virgo's multi-event analysis caps the graviton mass at m_g ≲ 1.3×10^-23 eV/c^2, consistent with the general-relativistic massless graviton. (B) Analog Hawking radiation — Steinhauer 2016 observed thermal Hawking-like radiation from a sonic horizon in a Bose-Einstein condensate, confirming the kinematic Hawking mechanism in a fluid analog. This file encodes the graviton-dispersion bound (subluminal velocity, GR massless limit, falsifier) and the analog-Hawking agreement, with the honesty caveat that the analog result validates the kinematic mechanism in a laboratory fluid, NOT radiation from a gravitational event horizon — the bridge to spacetime is an explicit, unestablished premise.
-relevance: A nonzero graviton mass is one of the cleanest deviations from general relativity; LIGO-Virgo constrains it through the frequency-dependent dispersion of gravitational waves accumulated over the source distance, currently bounding m_g ≲ 1.3×10^-23 eV/c^2 (Compton wavelength ≳ 10^13 km). This complements the GW170817 speed-of-gravity bound (c_g = c) already in the library — together they pin the graviton's dispersion to the massless GR form. The analog-gravity channel is different in kind: it cannot probe Planck-scale gravity, but it tests the universality of the Hawking mechanism (thermal emission from a horizon is a kinematic consequence of the dispersion relation near the horizon, independent of the Einstein equations). Steinhauer's BEC sonic-horizon experiment is the leading realisation. This file states both honestly — the graviton bound as a real constraint, the analog result as an analog (with the spacetime bridge named as an unestablished premise).
-ref: Abbott et al. (LIGO-Virgo), PRD 103, 122002 (2021); Steinhauer, Nature Physics 12, 959 (2016)
+desc: Two further laboratory/observational channels onto quantum gravity. (A) Massive-graviton GW dispersion — a massive graviton modifies the gravitational-wave dispersion to v(E)/c ≈ 1 - m_g^2/(2E^2); LIGO-Virgo's multi-event analysis caps the graviton mass at m_g ≲ 1.3×10^-23 eV/c^2 as encoded (s921 value defect, owner decision pending — the cited GWTC-2 paper reads 3.09×10^-23 after its 2025 erratum and GWTC-3 reads 2.42×10^-23), consistent with the general-relativistic massless graviton. (B) Analog Hawking radiation — Steinhauer 2016 observed thermal Hawking-like radiation from a sonic horizon in a Bose-Einstein condensate, confirming the kinematic Hawking mechanism in a fluid analog. This file encodes the graviton-dispersion bound (subluminal velocity, GR massless limit, falsifier) and the analog-Hawking agreement, with the honesty caveat that the analog result validates the kinematic mechanism in a laboratory fluid, NOT radiation from a gravitational event horizon — the bridge to spacetime is an explicit, unestablished premise.
+relevance: A nonzero graviton mass is one of the cleanest deviations from general relativity; LIGO-Virgo constrains it through the frequency-dependent dispersion of gravitational waves accumulated over the source distance, currently bounding m_g ≲ 1.3×10^-23 eV/c^2 as encoded (Compton wavelength ≳ 10^13 km; see the s921 value-defect note on the graviton_mass_upper_limit row). This complements the GW170817 speed-of-gravity bound (c_g = c) already in the library — together they pin the graviton's dispersion to the massless GR form. The analog-gravity channel is different in kind: it cannot probe Planck-scale gravity, but it tests the universality of the Hawking mechanism (thermal emission from a horizon is a kinematic consequence of the dispersion relation near the horizon, independent of the Einstein equations). Steinhauer's BEC sonic-horizon experiment is the leading realisation. This file states both honestly — the graviton bound as a real constraint, the analog result as an analog (with the spacetime bridge named as an unestablished premise).
+ref: Abbott et al. (LIGO-Virgo), PRD 103, 122002 (2021) [GWTC-2 tests of GR; Erratum PRD 112, 049902 (2025)]; Steinhauer, Nature Physics 12, 959 (2016)
 url: https://doi.org/10.1103/PhysRevD.103.122002
 links:
-  - Abbott et al. (LIGO-Virgo) 2021: Tests of General Relativity with GWTC-3 (graviton mass bound) | https://doi.org/10.1103/PhysRevD.103.122002 | paper
+  - Abbott et al. (LIGO-Virgo) 2021: Tests of general relativity with binary black holes from the second LIGO-Virgo gravitational-wave transient catalog (GWTC-2; graviton mass bound, 3.09×10^-23 eV/c^2 after the 2025 erratum) | https://doi.org/10.1103/PhysRevD.103.122002 | paper
+  - Abbott et al. (LVK) 2025: Tests of General Relativity with GWTC-3 (PRD 112, 084080; graviton mass bound 2.42×10^-23 eV/c^2) | https://arxiv.org/abs/2112.06861 | paper
   - Steinhauer 2016: Observation of quantum Hawking radiation and its entanglement in an analogue black hole | https://doi.org/10.1038/nphys3863 | paper
 integrity: 100
 findings: 0
@@ -46,12 +47,13 @@ breaks: The drain conveys the sonic-horizon analogy but loses the entangled quan
   uncertainty: 0.65
   unit: "10^-23 eV/c^2 (one-sided limit encoded as interval [0, 1.3])"
   theory_bound: "[0, 2]"
-  theory_bound_name: "GR predicts m_g = 0; LIGO-Virgo caps m_g ≤ 1.3×10^-23 eV/c^2"
+  theory_bound_name: "GR predicts m_g = 0; encoded cap m_g ≤ 1.3×10^-23 eV/c^2 (s921 value defect — see note)"
   pass: true
-  reference: "Abbott et al. (LIGO-Virgo), PRD 103, 122002 (2021)"
+  reference: "Abbott et al. (LIGO-Virgo), PRD 103, 122002 (2021); Erratum PRD 112, 049902 (2025)"
   doi: "10.1103/PhysRevD.103.122002"
   year: 2021
   lab: "LIGO/Virgo"
+  note: "VALUE DEFECT (s921, owner decision pending) — the encoded 1.3×10^-23 eV/c^2 is not the cited paper's figure. PRD 103, 122002 (GWTC-2 tests of GR, DOI 10.1103/PhysRevD.103.122002, arXiv 2010.14529) reads m_g ≤ 3.09×10^-23 eV/c^2 at 90 % credibility after its 2025 erratum (PRD 112, 049902); GWTC-3 (arXiv 2112.06861, PRD 112, 084080 (2025); DOI not resolved by the ledger) reads 2.42×10^-23. A faithful allowed region [0, 3.09] or [0, 2.42] does not fit the pre-registered band [0, 2], so the numbers are kept pending the owner decision. Ledger: META/experimental-validation-2026-10-07/ledger-gravity_cosmology.jsonl (gravitonDispersion_massless and graviton_massless_consistent_with_bound rows)."
 - name: bec_analog_hawking_agreement_ratio
   display_name: "BEC analog Hawking temperature agreement ratio (Steinhauer 2016) — ANALOG"
   lean_def: bec_analog_hawking_agreement_ratio
@@ -65,6 +67,7 @@ breaks: The drain conveys the sonic-horizon analogy but loses the entangled quan
   doi: "10.1038/nphys3863"
   year: 2016
   lab: "Technion (BEC sonic-horizon analog)"
+  note: "VALUE DEFECT (s921, owner decision pending) — the ratio 1.0 ± 0.4 is not printed in Steinhauer 2016; the paper's text reads k_B T_H = 0.36 m c_out^2, slightly above the range of predicted approximate maximum values 0.25–0.32 m c_out^2 (implied ratio 1.1–1.4; no 1σ printed; the abstract contains no number). Numbers kept. Ledger: META/experimental-validation-2026-10-07/ledger-gravity_cosmology.jsonl (analogHawkingTest_consistent row)."
 -/
 /-
 # Graviton dispersion bound + analog Hawking radiation
@@ -76,9 +79,11 @@ Two further channels onto quantum gravity, each honestly scoped.
 If the graviton has a small mass `m_g`, gravitational waves acquire a
 frequency-dependent dispersion, `v(E)/c ≈ 1 - m_g^2 / (2 E^2)`, so different
 frequencies arrive at slightly different times. LIGO-Virgo's tests of general
-relativity bound the graviton mass at `m_g ≲ 1.3×10^-23 eV/c^2` (Compton
-wavelength `≳ 10^13 km`), fully consistent with the massless graviton of
-general relativity. This complements the GW170817 speed-of-gravity result
+relativity bound the graviton mass at `m_g ≲ 1.3×10^-23 eV/c^2` as encoded
+(Compton wavelength `≳ 10^13 km`), fully consistent with the massless graviton
+of general relativity — s921 value defect, owner decision pending: the cited
+GWTC-2 paper reads `3.09×10^-23` after its 2025 erratum and GWTC-3 reads
+`2.42×10^-23` (see `graviton_mass_upper_limit`). This complements the GW170817 speed-of-gravity result
 (`c_g = c`) already in the library.
 
 ## (B) Analog Hawking radiation
@@ -87,8 +92,9 @@ Hawking's prediction that a horizon emits thermal radiation is *kinematic* — i
 follows from the behaviour of waves near a horizon, not from the Einstein
 equations. This is why it can be tested in a laboratory **analog**: Steinhauer
 (2016) observed thermal, entangled Hawking-like radiation from a sonic horizon
-in a Bose-Einstein condensate, with a temperature consistent with the predicted
-analog Hawking temperature.
+in a Bose-Einstein condensate, with a best-fit `k_B T_H = 0.36 m c_out²`,
+"slightly above" the predicted `0.25–0.32 m c_out²` (s921: the paper prints no
+agreement ratio — see `bec_analog_hawking_agreement_ratio`).
 
 ### The honesty caveat (encoded in the types)
 
@@ -103,8 +109,11 @@ invalid.
 
 ## References
 
-- Abbott et al. (LIGO-Virgo), "Tests of General Relativity with GWTC-3",
-  PRD 103, 122002 (2021).
+- Abbott et al. (LIGO-Virgo), "Tests of general relativity with binary black
+  holes from the second LIGO-Virgo gravitational-wave transient catalog"
+  (GWTC-2), PRD 103, 122002 (2021); Erratum PRD 112, 049902 (2025).
+- Abbott et al. (LVK), "Tests of General Relativity with GWTC-3",
+  arXiv:2112.06861; PRD 112, 084080 (2025).
 - Steinhauer, "Observation of quantum Hawking radiation and its entanglement in
   an analogue black hole", Nature Physics 12, 959 (2016).
 -/
@@ -114,11 +123,13 @@ This file adds two quantum-gravity channels with careful scoping. The massive-
 graviton channel defines the GW dispersion gravitonDispersion E m_g =
 1 - m_g^2/(2E^2), proves it subluminal (gravitonDispersion_le_one) and recovers
 the general-relativistic massless limit exactly (gravitonDispersion_massless),
-encodes the LIGO-Virgo graviton-mass upper limit m_g ≲ 1.3×10^-23 eV/c^2 as a
-Measurement consistent with m_g = 0, and provides a Popper falsifier plus a
+encodes the LIGO-Virgo graviton-mass upper limit m_g ≲ 1.3×10^-23 eV/c^2 (as
+encoded; s921 value defect, see the docstring) as a Measurement consistent with
+m_g = 0, and provides a Popper falsifier plus a
 cross-reference to the GW170817 speed_of_gravity anchor. The analog-Hawking
 channel encodes Steinhauer's 2016 BEC sonic-horizon result as a dimensionless
-agreement ratio (measured/predicted ≈ 1), with the honesty caveat encoded in two
+agreement ratio (encoded as 1.0 ± 0.4; s921 value defect, see the docstring),
+with the honesty caveat encoded in two
 general theorems: analog_hawking_requires_bridge_to_spacetime makes the
 analog→spacetime bridge an explicit premise, and analog_does_not_prove_spacetime
 _hawking shows the unbridged inference is invalid. The graviton-mass upper limit
@@ -129,17 +140,17 @@ in session 647. Zero sorrys, zero axioms.
 -/
 
 /- REFERENCES
-PAPER: Abbott et al. (LIGO-Virgo-KAGRA), "Tests of General Relativity with GWTC-3", Phys. Rev. D 103, 122002 (2021)
+PAPER: Abbott et al. (LIGO-Virgo), "Tests of general relativity with binary black holes from the second LIGO-Virgo gravitational-wave transient catalog", Phys. Rev. D 103, 122002 (2021); Erratum: Phys. Rev. D 112, 049902 (2025)
   url: https://doi.org/10.1103/PhysRevD.103.122002
   doi: 10.1103/PhysRevD.103.122002
   cited_by: 600
-  "Multi-event tests of GR including the graviton-mass dispersion bound m_g ≲ 1.3×10^-23 eV/c^2 (Compton wavelength ≳ 10^13 km), consistent with the massless graviton."
+  "GWTC-2 multi-event tests of GR. The graviton-mass dispersion bound in the current (post-erratum) abstract is m_g ≤ 3.09×10^-23 eV/c^2 at 90 % credibility — NOT the 1.3×10^-23 encoded in graviton_mass_upper_limit (s921 value defect, owner decision pending; GWTC-3, arXiv 2112.06861 / PRD 112, 084080 (2025), reads 2.42×10^-23). The title previously attached to this DOI in this file, Tests of General Relativity with GWTC-3, belongs to the GWTC-3 paper, not to PRD 103, 122002 (s921 ledger resolved_title)."
 
 PAPER: Steinhauer, "Observation of quantum Hawking radiation and its entanglement in an analogue black hole", Nature Physics 12, 959 (2016)
   url: https://doi.org/10.1038/nphys3863
   doi: 10.1038/nphys3863
   cited_by: 1100
-  "Thermal, entangled Hawking-like radiation observed from a sonic (acoustic) horizon in a Bose-Einstein condensate, with temperature consistent with the predicted analog Hawking temperature. Validates the kinematic Hawking mechanism in a laboratory analog, not a gravitational horizon."
+  "Thermal, entangled Hawking-like radiation observed from a sonic (acoustic) horizon in a Bose-Einstein condensate; best-fit k_B T_H = 0.36 m c_out^2, slightly above the range of predicted approximate maximum values 0.25–0.32 m c_out^2 (paper text; no agreement ratio or 1σ is printed — s921 value defect on bec_analog_hawking_agreement_ratio). Validates the kinematic Hawking mechanism in a laboratory analog, not a gravitational horizon."
 -/
 
 import PhysProof.Validation.TestablePrediction
@@ -192,11 +203,24 @@ theorem gravitonDispersion_massless (E : ℝ) :
     the GR value `m_g = 0`. (Session 647 audit: a prior encoding stored
     `1.3 ± 0`, a singleton {1.3} that EXCLUDED `m_g = 0` — the very value
     the experiment is fully consistent with.)
+    **VALUE DEFECT (s921, owner decision pending):** the encoded `1.3×10^-23`
+    is not the cited paper's figure. PRD 103, 122002 (GWTC-2 tests of GR,
+    DOI `10.1103/PhysRevD.103.122002`, arXiv 2010.14529) reads
+    `m_g ≤ 3.09×10^-23 eV/c^2` at 90 % credibility after its 2025 erratum
+    (PRD 112, 049902); GWTC-3 (arXiv 2112.06861, PRD 112, 084080 (2025); DOI
+    not resolved by the ledger) reads `2.42×10^-23`. A faithful allowed region
+    `[0, 3.09]` or `[0, 2.42]` does not fit the pre-registered band `[0, 2]`
+    (the bound-widening ratchet would trip), so value, uncertainty and band
+    are kept unchanged pending the owner decision. Ledger:
+    `META/experimental-validation-2026-10-07/ledger-gravity_cosmology.jsonl`
+    (`gravitonDispersion_massless` and `graviton_massless_consistent_with_bound`
+    rows).
+
     Units: `10^-23 eV/c^2`. hygiene-ok: the one-sided-limit idiom above is the
     deliberate encoding, so `uncertainty ≥ |value|` is by design. -/
 def graviton_mass_upper_limit : Measurement where
   experimentName := "Graviton mass 90% CL upper limit (LIGO-Virgo)"
-  source := "Abbott et al. (LIGO-Virgo), PRD 103, 122002 (2021)"
+  source := "Abbott et al. (LIGO-Virgo), PRD 103, 122002 (2021); Erratum PRD 112, 049902 (2025)"
   doi := "10.1103/PhysRevD.103.122002"
   year := 2021
   value := 65 / 100 -- midpoint of the allowed region [0, 1.3] × 10^-23 eV/c²
@@ -285,7 +309,17 @@ theorem graviton_massless_companion_to_speed_of_gravity :
     measured analog Hawking temperature divided by the predicted analog Hawking
     temperature, `≈ 1.0 ± 0.4` (order-unity agreement). This is an **analog**
     measurement — thermal radiation from a sonic horizon in a Bose-Einstein
-    condensate, not from a gravitational event horizon. -/
+    condensate, not from a gravitational event horizon.
+
+    **VALUE DEFECT (s921, owner decision pending):** the ratio `1.0 ± 0.4` is
+    not printed in Steinhauer 2016. The paper's text reads
+    `k_B T_H = 0.36 m c_out²`, "slightly above the range of predicted
+    approximate maximum values 0.25–0.32 m c_out²" (implied ratio 1.1–1.4; no
+    1σ printed; the abstract contains no number). The encoded interval
+    `[0.6, 1.4]` overlaps that range, so `analogHawkingTest_consistent` is not
+    false, but the literal is unsourced. Numbers kept. Ledger:
+    `META/experimental-validation-2026-10-07/ledger-gravity_cosmology.jsonl`
+    (`analogHawkingTest_consistent` row). -/
 def bec_analog_hawking_agreement_ratio : Measurement where
   experimentName := "BEC analog Hawking temperature agreement ratio (Steinhauer 2016) — ANALOG"
   source := "Steinhauer, Nature Physics 12, 959 (2016)"

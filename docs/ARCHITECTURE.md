@@ -60,6 +60,11 @@ PhysProof/
 │   │   │                                        #   cross-entropy, friction worth D_KL, flattening
 │   │   │                                        #   carries no signal, misleading worse than silence
 │   │   ├── Complexity/                          # P versus NP, compiled (Phase 10, s904m)
+│   │   │   ├── PolyTimeClosure.lean             # Actual TM2 composition + complement closure
+│   │   │   ├── FiniteComposition.lean           # Sum-stack machine and polynomial transfer bound
+│   │   │   ├── FiniteMachineTrace.lean          # Exact-length operational traces
+│   │   │   ├── QMA.lean                         # Complex witnesses, H/T/CNOT gates, Born acceptance
+│   │   │   ├── QuantumEncoding.lean             # Prefix-free circuit codecs
 │   │   │   ├── PolyTime.lean                    # P and NP over Mathlib's TM2 model; P ⊆ NP; PNeNP typed
 │   │   │   ├── BoundedVerificationAsymmetry.lean # the 2^k haystack, exhaustive search finite, every
 │   │   │   │                                    #   polynomial below 2^n, finite data fixes no growth law
@@ -119,6 +124,7 @@ PhysProof/
 │   │       └── DimensionalEmergence.lean       # Graph dimension, Wheeler's law without law (Phase 6K)
 │   │
 │   ├── Analysis/
+│   │   ├── CoulombForm/                        # Nonempty weak-derivative form domain, Hardy and energy bounds
 │   │   ├── UnboundedOperator/
 │   │   │   ├── Basic.lean                      # Core definitions
 │   │   │   ├── Adjoint.lean                    # Adjoint operator, self-adjointness
@@ -154,6 +160,10 @@ PhysProof/
 │   │   └── Riemannian/
 │   │       └── HodgeStar.lean                  # Hodge star operator and differential forms
 │   │
+│   ├── Topology/
+│   │   ├── PresentationVanKampen.lean         # Open-cover simple connectivity
+│   │   └── SphereCover.lean                   # Spheres S^k, k ≥ 2; SU(2) bridge remains open
+│   │
 │   ├── Algebra/
 │   │   └── LieGroup/
 │   │       ├── MatrixLieGroup.lean             # SU(n) as Lie groups + dimension helpers
@@ -177,6 +187,8 @@ PhysProof/
 │   │   │   └── Maxwell.lean                    # U(1) gauge theory
 │   │   ├── Quantum/
 │   │   │   ├── HilbertSpaceQM.lean             # States, observables, Born rule
+│   │   │   ├── HydrogenForm.lean               # Energy ≥ −1/2; concrete operator realization stays open
+│   │   │   ├── GridState.lean                  # Local square-grid Hamiltonians and matrix entropy
 │   │   │   ├── SchrodingerEquation.lean        # iℏ∂ψ/∂t = Hψ
 │   │   │   ├── HarmonicOscillator.lean         # Fock space, creation/annihilation
 │   │   │   ├── BekensteinBound.lean            # S ≤ 2πRE information bound (Phase 6A)

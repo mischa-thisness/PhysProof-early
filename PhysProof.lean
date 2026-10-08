@@ -217,6 +217,10 @@ import PhysProof.Physics.Classical.Maxwell
 -- Physics: Quantum Mechanics
 import PhysProof.Physics.Quantum.HilbertSpaceQM
 import PhysProof.Physics.Quantum.SchrodingerEquation
+import PhysProof.Physics.Quantum.HydrogenForm
+import PhysProof.Targets.GridAreaLaw
+import PhysProof.Foundations.Complexity.QMA
+import PhysProof.Foundations.Complexity.PolyTimeClosure
 import PhysProof.Physics.Quantum.HarmonicOscillator
 import PhysProof.Physics.Quantum.BellTheorem
 import PhysProof.Physics.Quantum.Pauli

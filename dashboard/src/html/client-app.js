@@ -1314,6 +1314,7 @@ var SEMANTIC_PATH_RULES = [
   { match: new RegExp("^(PhysProof/)?Analysis/FunctionalIntegral/"), sub_phase: null, track: "A", layer: 3, pillar: "yang_mills", cluster: "functional-integral" },
   { match: new RegExp("^(PhysProof/)?Analysis/"), sub_phase: "1A", track: "A", layer: 3, pillar: "yang_mills", cluster: "analysis" },
   // Track B — Geometry
+  { match: new RegExp("^(PhysProof/)?Topology/"), sub_phase: "2A", track: "B", layer: 3, pillar: "yang_mills", cluster: "geometry" },
   { match: new RegExp("^(PhysProof/)?Geometry/FiberBundle/"), sub_phase: "2A", track: "B", layer: 3, pillar: "yang_mills", cluster: "fiber-bundles" },
   { match: new RegExp("^(PhysProof/)?Geometry/Riemannian/"), sub_phase: "2C", track: "B", layer: 3, pillar: "yang_mills", cluster: "riemannian" },
   { match: new RegExp("^(PhysProof/)?Geometry/"), sub_phase: "2A", track: "B", layer: 3, pillar: "yang_mills", cluster: "geometry" },

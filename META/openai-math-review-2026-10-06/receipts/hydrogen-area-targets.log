@@ -1,0 +1,186 @@
+lake-build.sh: another build is running (lock held). Waiting up to 600s...
+lake-build.sh: lock acquired after 13s wait.
+lake-build.sh: reusing output from build that just finished (0s ago, target='PhysProof.Physics.Quantum.HydrogenForm PhysProof.Targets.GridAreaLaw').
+⚠ [8263/8281] Replayed PhysProof.Analysis.UnboundedOperator.Basic
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:167:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:168:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:265:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:68:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:70:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:71:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:95:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Basic.lean:108:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8264/8281] Replayed PhysProof.Analysis.UnboundedOperator.Adjoint
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:215:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                    ↓
+  ⏎dense domain). -/⏎⏎-- gemini-suggest: exercise extreme caution when proving equalities involving `adjointDomain` (D(T*)); subtle differences in how the domain is specified can lead to difficult-to-resolve type mismatches in downstream spectral proofs.⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:218:0: Please, write a comment here or remove this line, but do not place empty lines within commands!
+Context:
+                                                             ↓
+  ⏎-- STATUS: ACCEPTED — good warning, keep as documentation.⏎⏎def adjoint (hclosable : T.IsClosable) : UnboundedOperator H where⏎
+
+Note: This linter can be disabled with `set_option linter.style.emptyLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:216:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:338:0: @IsSymmetric : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → Prop
+info: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:339:0: @IsSelfAdjoint : {H : Type u_2} →
+  [inst : NormedAddCommGroup H] →
+    [inst_1 : InnerProductSpace ℂ H] → [inst_2 : CompleteSpace H] → UnboundedOperator H → Prop
+info: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:627:0: @UnboundedOperator.hellinger_toeplitz : ∀ {H : Type u_2} [inst : NormedAddCommGroup H] [inst_1 : InnerProductSpace ℂ H]
+  [CompleteSpace H] (f : H →ₗ[ℂ] H), (∀ (x y : H), ⟪f x, y⟫_ℂ = ⟪x, f y⟫_ℂ) → ∃ C, ∀ (x : H), ‖f x‖ ≤ C * ‖x‖
+info: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:628:0: @UnboundedOperator.IsSelfAdjoint.isClosed : ∀ {H : Type u_2} [inst : NormedAddCommGroup H]
+  [inst_1 : InnerProductSpace ℂ H] [inst_2 : CompleteSpace H] {T : UnboundedOperator H}, T.IsSelfAdjoint → T.IsClosed
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:74:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:76:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:77:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:104:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:114:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/UnboundedOperator/Adjoint.lean:116:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8267/8281] Replayed PhysProof.Targets.HolographicEntropyCone
+warning: PhysProof/Targets/HolographicEntropyCone.lean:278:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Targets/HolographicEntropyCone.lean:319:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Targets/HolographicEntropyCone.lean:326:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+info: PhysProof/Targets/HolographicEntropyCone.lean:584:0: cardModel_isHolographic (Fin 3) : IsHolographic (cardModel (Fin 3))
+warning: PhysProof/Targets/HolographicEntropyCone.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Targets/HolographicEntropyCone.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Targets/HolographicEntropyCone.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Targets/HolographicEntropyCone.lean:11:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Targets/HolographicEntropyCone.lean:48:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Targets/HolographicEntropyCone.lean:50:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Targets/HolographicEntropyCone.lean:51:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Targets/HolographicEntropyCone.lean:65:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Targets/HolographicEntropyCone.lean:72:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Targets/HolographicEntropyCone.lean:77:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Targets/HolographicEntropyCone.lean:79:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+✔ [8271/8281] Built PhysProof.Physics.Quantum.GridState (2.8s)
+✔ [8272/8281] Built PhysProof.Analysis.CoulombForm.Model (2.0s)
+⚠ [8273/8281] Built PhysProof.Targets.GridAreaLaw (3.2s)
+warning: PhysProof/Targets/GridAreaLaw.lean:60:8: declaration uses `sorry`
+info: PhysProof/Targets/GridAreaLaw.lean:64:0: PhysProof.GridAreaLaw.uniform_area_law_unconditional : UniformAreaLaw
+✔ [8274/8281] Built PhysProof.Analysis.CoulombForm.Variational.Electrostatic (5.3s)
+⚠ [8275/8281] Built PhysProof.Analysis.CoulombForm.FormDomain.TrialSmoothTest (5.4s)
+warning: PhysProof/Analysis/CoulombForm/FormDomain/TrialSmoothTest.lean:111:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8276/8281] Built PhysProof.Analysis.CoulombForm.RadialBounds.SquareCompletion (6.0s)
+warning: PhysProof/Analysis/CoulombForm/RadialBounds/SquareCompletion.lean:65:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/CoulombForm/RadialBounds/SquareCompletion.lean:144:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/CoulombForm/RadialBounds/SquareCompletion.lean:339:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+✔ [8277/8281] Built PhysProof.Analysis.CoulombForm.Variational.WeightedVariance (5.4s)
+✔ [8278/8281] Built PhysProof.Analysis.CoulombForm.Variational.HardySquare (3.4s)
+⚠ [8279/8281] Built PhysProof.Analysis.CoulombForm.FieldAnalysis.HardyField (3.9s)
+warning: PhysProof/Analysis/CoulombForm/FieldAnalysis/HardyField.lean:52:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8280/8281] Built PhysProof.Analysis.CoulombForm.Ionization.IntegratedStability (4.4s)
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean:112:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8281/8281] Built PhysProof.Physics.Quantum.HydrogenForm (2.0s)
+warning: PhysProof/Physics/Quantum/HydrogenForm.lean:38:67: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Physics/Quantum/HydrogenForm.lean:65:8: declaration uses `sorry`
+info: PhysProof/Physics/Quantum/HydrogenForm.lean:71:0: PhysProof.HydrogenForm.hydrogen_energy_lower_bound {ψ : FormVector 1} (hψ : FormAdmissible ψ) :
+  -(1 / 2) ≤ formEnergy 1 ψ
+info: PhysProof/Physics/Quantum/HydrogenForm.lean:72:0: PhysProof.HydrogenForm.coulomb_selfadjoint_realization_unconditional (Z : ℝ) (hZ : 0 < Z) :
+  ∃! T, T.IsSelfAdjoint ∧ RealizesCoulomb Z T
+Build completed successfully (8281 jobs).

@@ -385,7 +385,13 @@ noncomputable def coulombPotential (e_sq : ℝ) (x : EuclideanSpace ℝ (Fin 3))
     rule 5, so we leave it as a direct sorry and mark it as a statement
     obligation rather than a proof obligation.
 
-    **Correct signature** (future refactor): the theorem should reference
+    **Concrete successor (s920):** `HydrogenForm.lean` proves the physical
+    form lower bound and states `coulomb_selfadjoint_realization_unconditional`
+    for the unique self-adjoint realization of −½Δ−Z/|x| on L²(ℝ³), agreeing
+    with that action on every Schwartz function. That operator target remains
+    openly admitted; the legacy statement below is preserved.
+
+    **Original signature diagnosis:** the theorem should reference
     concrete objects like `L²(ℝ³, volume)`, a specific `hydrogenHamiltonian`
     definition built from the Laplacian on `H²(ℝ³)` plus multiplication by
     `−e²/|x|`, and assert `IsSelfAdjoint` of that specific operator. This

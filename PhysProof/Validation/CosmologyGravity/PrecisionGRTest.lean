@@ -45,6 +45,7 @@ contagion: 0
   doi: "10.1088/0264-9381/29/18/184004"
   year: 2012
   lab: "APOLLO / Lunar Laser Ranging"
+  note: "CITATION DEFECT (s921, owner decision pending) — the cited Williams–Turyshev–Boggs 2012 paper (abstract and text read by the s921 research agent) reports the LLR equivalence-principle ratio difference (−0.8 ± 1.3)×10^-13 and mentions β only inside a β–γ combination; it does not print β − 1 = (4.1 ± 7.8)×10^-5. The secondary attribution Hofmann et al. (2010) was not read; the value's source is unidentified and the sign of β − 1 is unverified. Numbers kept; no replacement source asserted. Ledger: META/experimental-validation-2026-10-07/ledger-gravity_cosmology.jsonl (gr_prediction_mem_ppn_beta_interval row)."
 - name: hulse_taylor_ratio
   display_name: "Hulse-Taylor orbital decay P_dot ratio"
   lean_def: hulse_taylor_ratio
@@ -164,7 +165,7 @@ PAPER: Williams, Turyshev, Boggs, "Lunar laser ranging tests of the equivalence 
   url: https://doi.org/10.1088/0264-9381/29/18/184004
   doi: 10.1088/0264-9381/29/18/184004
   cited_by: 450
-  "LLR constraints on PPN β and Nordtvedt parameter η."
+  "Reports the LLR equivalence-principle ratio difference (−0.8 ± 1.3)×10^-13; β appears only inside a β–γ combination — the paper does NOT print the β − 1 = (4.1 ± 7.8)×10^-5 encoded in ppn_beta (s921 citation defect, owner decision pending)."
 
 PAPER: Weisberg & Huang, "Relativistic measurements from timing the binary pulsar PSR B1913+16", ApJ 829, 55 (2016)
   url: https://doi.org/10.3847/0004-637X/829/1/55
@@ -210,7 +211,19 @@ def ppn_gamma : Measurement where
 /-- Parametrized Post-Newtonian parameter β from Lunar Laser Ranging:
     `β − 1 = (4.1 ± 7.8) × 10⁻⁵`. GR predicts `β = 1` exactly.
     Reference: Williams, Turyshev, Boggs, Class. Quantum Grav. 29, 184004
-    (2012); Hofmann et al. (2010). -/
+    (2012); Hofmann et al. (2010).
+
+    **CITATION DEFECT (s921, owner decision pending):** the cited 2012 paper
+    (abstract and text read by the s921 research agent) reports the LLR
+    equivalence-principle ratio difference `(−0.8 ± 1.3) × 10⁻¹³` and mentions
+    β only inside a β–γ combination; it does not print
+    `β − 1 = (4.1 ± 7.8) × 10⁻⁵`. The secondary attribution "Hofmann et al.
+    (2010)" was not read; the value's source is unidentified and the sign of
+    `β − 1` is unverified. Numbers kept; no replacement source asserted (the
+    open decision `s917-mercury-gr-term-offset`, option (b) — Park et al.
+    2017's fitted `β − 1 = (−2.7 ± 3.9) × 10⁻⁵` — would resolve it). Ledger:
+    `META/experimental-validation-2026-10-07/ledger-gravity_cosmology.jsonl`
+    (`gr_prediction_mem_ppn_beta_interval` row). -/
 def ppn_beta : Measurement where
   experimentName := "PPN parameter β (Lunar Laser Ranging)"
   source := "Williams, Turyshev, Boggs, Class. Quantum Grav. 29, 184004 (2012)"

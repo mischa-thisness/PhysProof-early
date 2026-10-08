@@ -1,0 +1,15 @@
+Author: Codex
+Checked: 2026-10-08T00:40:06.986054+00:00
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh
+Full local log: /tmp/openai-math-wave5-main-build-final.log
+Full log SHA256: 0bc5ce1e9754ea986096029a15358d89b9dd7731dc753c33186999ed917fe115
+
+⚠ [8809/8810] Built PhysProof (27s)
+warning: PhysProof.lean:1130:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1224:0: -- Found 0 errors in 14685 declarations (plus 16011 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+Build completed successfully (8810 jobs).

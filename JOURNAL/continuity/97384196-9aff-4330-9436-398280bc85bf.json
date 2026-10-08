@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Fable",
+  "session_id": "921",
+  "decision_id": "s921-axiom-matrix-phantom-edges",
+  "text": "The published axiom-experiment coverage (37.6 % of 133 axioms, `make axiom-matrix`, the dashboard's 'N % empirical' and the briefing's coverage line) is computed from sorry-db dashboard-DAG `blocks`/`blockedBy` topology, not from any Lean import or kernel-closure path. Research agent F (session 921) opened every one of the 50 'covered' axioms and found that no Validation module carrying a listed experiment imports a module that declares or uses the axiom: `ParticleZooTest.lean` imports only `TestablePrediction` and `HiggsTest`, yet the matrix lists it above `ym_mass_gap`'s axioms because `particle_zoo_test` *blocks* `ym_mass_gap` in the DAG. At the kernel level the coverage is 0 of 133. The s270 scanner fix removed 51 phantom edges of one kind; these are the remaining kind. Should the coverage statistic be recomputed from the kernel closure census (`.axiom-closure-census.json`: an experiment covers an axiom when a theorem that mentions the experiment's Measurement carries the axiom in its closure), which would move a published honest-count instrument to a different and much smaller number, or retired from the header until it can be? Same family as `s918-node-trust-kernel-census`. The deciding observation is the owner's approval of a change to how a published instrument computes; afterwards, a regenerated matrix whose every edge is a kernel-closure edge, with the new figure beside the old one in the journal that lands it.",
+  "status": "open",
+  "falsifier": "A Validation module that imports a module declaring one of the 50 axioms, found by `grep -rn '^import' PhysProof/Validation` against `.axiom-stratification.json` file paths, would show at least one non-phantom edge.",
+  "evidence": [
+    {
+      "label": "Agent F ledger (deliverable 1, the per-axiom census)",
+      "path": "META/experimental-validation-2026-10-07/ledger-axiom_coverage.jsonl"
+    },
+    {
+      "label": "Agent F narrative with the 'looks wrong' section",
+      "path": "META/experimental-validation-2026-10-07/ledger-axiom_coverage.md"
+    },
+    {
+      "label": "The matrix as published",
+      "path": "scripts/axiom-dependency-matrix.py"
+    }
+  ],
+  "id": "97384196-9aff-4330-9436-398280bc85bf",
+  "recorded_at": "2026-10-08T00:26:13.722530Z"
+}

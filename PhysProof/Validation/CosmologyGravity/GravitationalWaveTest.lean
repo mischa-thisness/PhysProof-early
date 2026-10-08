@@ -110,8 +110,8 @@ contagion: 0
   theory_bound: "[100000, 500000]"
   theory_bound_name: "Stellar-mass BBH inspiral horizon-area range"
   pass: true
-  reference: "LIGO-Virgo-KAGRA, Phys. Rev. Lett. (2025), arXiv:2509.08054"
-  doi: "10.1103/PhysRevLett.kw5g-d732"
+  reference: "LIGO-Virgo-KAGRA, Phys. Rev. Lett. 135, 111403 (2025); arXiv:2509.08054"
+  doi: "10.1103/kw5g-d732"
   year: 2025
   lab: "LIGO"
 - name: gw250114_final_area
@@ -123,8 +123,8 @@ contagion: 0
   theory_bound: "[216000, 800000]"
   theory_bound_name: "Hawking 1971 area-theorem floor at the initial-area 1σ-lower corner: A_final >= A_initial − σ = 216000 km²"
   pass: true
-  reference: "LIGO-Virgo-KAGRA, Phys. Rev. Lett. (2025), arXiv:2509.08054"
-  doi: "10.1103/PhysRevLett.kw5g-d732"
+  reference: "LIGO-Virgo-KAGRA, Phys. Rev. Lett. 135, 111403 (2025); arXiv:2509.08054"
+  doi: "10.1103/kw5g-d732"
   year: 2025
   lab: "LIGO"
 -/
@@ -155,6 +155,8 @@ of light and black hole area theorem — validating Poincaré invariance.
 - LIGO & Virgo, PRL 116, 061102 (2016) — first detection
 - Abbott et al., PRL 119, 161101 (2017) — neutron star merger GW170817
 - Abbott et al., ApJL 848, L13 (2017) — speed of gravity measurement
+- LIGO-Virgo-KAGRA, PRL 135, 111403 (2025), DOI 10.1103/kw5g-d732 — GW250114
+  horizon areas (area theorem; DOI string repaired s921)
 -/
 
 /- NARRATIVE
@@ -192,9 +194,9 @@ PAPER: Abbott et al., "GWTC-3: Compact Binary Coalescences Observed by LIGO and 
   cited_by: 1100
   "~90 confident BBH detections in O1+O2+O3"
 
-PAPER: LIGO-Virgo-KAGRA Collaborations, "GW250114: Testing Hawking's Area Law and the Kerr Nature of Black Holes", Phys. Rev. Lett. (2025), arXiv:2509.08054
-  url: https://arxiv.org/abs/2509.08054
-  doi: 10.1103/PhysRevLett.kw5g-d732
+PAPER: LIGO-Virgo-KAGRA Collaborations, "GW250114: Testing Hawking's Area Law and the Kerr Nature of Black Holes", Phys. Rev. Lett. 135, 111403 (2025), arXiv:2509.08054
+  url: https://doi.org/10.1103/kw5g-d732
+  doi: 10.1103/kw5g-d732
   cited_by: 50
   "January 14, 2025: clearest gravitational-wave signal ever detected (SNR ~80). Pre-merger total horizon area ~240,000 km^2; remnant horizon area ~400,000 km^2 — direct verification of Hawking's 1971 area theorem at high credibility. First confident black-hole spectroscopy: two independent QNM frequencies extracted from the ringdown, both consistent with Kerr (mass, spin) prediction."
 -/
@@ -317,11 +319,15 @@ def ligo_bbh_count : Measurement where
     The two inspiraling black holes had a combined event-horizon area
     of ≈ 240,000 km² before the merger. Used by the GW250114 area-law
     witness in `Foundations/Holography/AreaTheoremGW250114.lean`.
-    Reference: LIGO-Virgo-KAGRA, arXiv:2509.08054 (2025). -/
+    Reference: LIGO-Virgo-KAGRA, Phys. Rev. Lett. 135, 111403 (2025),
+    DOI 10.1103/kw5g-d732; arXiv:2509.08054. (s921 citation repair: the DOI
+    string this row carried before s921 had a spurious journal segment and
+    returned 404; the registered DOI is `10.1103/kw5g-d732` — see
+    `META/experimental-validation-2026-10-07/ledger-gravity_cosmology.jsonl`.) -/
 def gw250114_initial_total_area : Measurement where
   experimentName := "GW250114 pre-merger total horizon area"
-  source := "LIGO-Virgo-KAGRA, Phys. Rev. Lett. (2025), arXiv:2509.08054"
-  doi := "10.1103/PhysRevLett.kw5g-d732"
+  source := "LIGO-Virgo-KAGRA, Phys. Rev. Lett. 135, 111403 (2025); arXiv:2509.08054"
+  doi := "10.1103/kw5g-d732"
   year := 2025
   value := 240000
   uncertainty := 24000 -- ± 10%: conservative encoding of the LVK paper's "< 10%" credible interval (the paper reports no tighter published half-width; session 647 replaced an invented ± 5% figure)
@@ -343,11 +349,15 @@ def gw250114_initial_total_area : Measurement where
     `gw250114_area_increase_1sigma`'s honest-scope note, the ±24000/±40000
     half-widths are conservative encodings of the LVK "< 10%" credible
     language, not published Gaussian 1σ).
-    Reference: LIGO-Virgo-KAGRA, arXiv:2509.08054 (2025). -/
+    Reference: LIGO-Virgo-KAGRA, Phys. Rev. Lett. 135, 111403 (2025),
+    DOI 10.1103/kw5g-d732; arXiv:2509.08054. (s921 citation repair: the DOI
+    string this row carried before s921 had a spurious journal segment and
+    returned 404; the registered DOI is `10.1103/kw5g-d732` — see
+    `META/experimental-validation-2026-10-07/ledger-gravity_cosmology.jsonl`.) -/
 def gw250114_final_area : Measurement where
   experimentName := "GW250114 remnant horizon area"
-  source := "LIGO-Virgo-KAGRA, Phys. Rev. Lett. (2025), arXiv:2509.08054"
-  doi := "10.1103/PhysRevLett.kw5g-d732"
+  source := "LIGO-Virgo-KAGRA, Phys. Rev. Lett. 135, 111403 (2025); arXiv:2509.08054"
+  doi := "10.1103/kw5g-d732"
   year := 2025
   value := 400000
   uncertainty := 40000 -- ± 10%: conservative encoding of the LVK paper's "< 10%" credible interval (the paper reports no tighter published half-width; session 647 replaced an invented ± 5% figure)
