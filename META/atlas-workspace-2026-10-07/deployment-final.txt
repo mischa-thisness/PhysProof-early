@@ -1,0 +1,42 @@
+Session 923 — final deployment verification output
+Source: /tmp/atlas-deploy.log
+The make deploy command exited with status 2; its final checker exited with status 3 (inconclusive only).
+
+-> Layer 5: header freshness (live vs shipped vs fresh)...
+Dashboard freshness (full tier) against https://physproof.thisness.us
+stat                      live                                shipped                             fresh                               verdict      
+publish nonce                                                                                                                         OK           
+closed (trust-weighted)   raw=650 weighted=599.8 ratio=0.92…  raw=650 weighted=599.8 ratio=0.92…  raw=650 weighted=599.8 ratio=0.92…  OK           
+closed (tracked)          done=650 open=9 total=10            done=650 open=9 total=10            done=650 open=9 total=10            OK           
+the work                  attackable=2 open=9 red=2 yellow=0  attackable=2 open=9 red=2 yellow=0  attackable=2 open=9 red=2 yellow=0  OK           
+blocked / in progress     blocked=0 in_progress=0             blocked=0 in_progress=0             blocked=0 in_progress=0             OK           
+pillars                   [6]#4e082ea4                        [6]#4e082ea4                        [6]#4e082ea4                        OK           
+empirical                 total=351 pass=346 fail=5 domains…  total=351 pass=346 fail=5 domains…  total=351 pass=346 fail=5 domains…  OK           
+derived                   count=88 files_with=43 files_tota…  count=88 files_with=43 files_tota…  count=88 files_with=43 files_tota…  OK           
+axioms                    [2]#de783882                        [2]#de783882                        [2]#de783882                        OK           
+spectral gap              0.017928                            0.017928                            0.017928                            OK           
+S_vN                      7.975                               7.975                               7.975                               OK           
+classical                 classical=38 decoherent=115 quant…  classical=38 decoherent=115 quant…  classical=38 decoherent=115 quant…  OK           
+K/decl                    698.9                               698.9                               698.9                               OK           
+energy                    690120                              690120                              690120                              OK           
+honesty                   passed=10 total=10 all_pass=True    passed=10 total=10 all_pass=True    passed=10 total=10 all_pass=True    OK           
+rigor                     actionable=42 detectors=9 total_f…  actionable=42 detectors=9 total_f…  actionable=42 detectors=9 total_f…  OK           
+build                     clean                               clean                               clean                               OK           
+revision                  git_hash=552a9ebca history_tail=5…  git_hash=552a9ebca history_tail=5…                                      OK           
+⧖ sync                    synced_at=2026-10-08T04… last_syn…                                                                          OK           
+sources                   distinct=471 citations=716          distinct=471 citations=716          distinct=471 citations=716          OK           
+heartbeats                count=705 svg_count=164 latest_la…  count=705 svg_count=164 latest_la…  count=705 svg_count=164 latest_la…  OK           
+plain-lang                mean=79.435644 n=606                mean=79.435644 n=606                mean=79.435644 n=606                OK           
+latest session            session=923 pill=923 trend_tail_s…  session=923 trend_tail_session=92…  session=923 pill=923 trend_tail_s…  OK           
+emission tooltip          trend=declining max_session=922     trend=declining max_session=922     trend=declining max_session=922     OK           
+Progress line             rendered=Progress· Lat… source_re…  rendered=Progress· Lat… source_re…  rendered=Progress· Lat…             INCONCLUSIVE 
+      INCONCLUSIVE: rendered: shipped Progress· Latest review… ≠ fresh Progress· Latest review…, but the tree moved since the ship (tree_fingerprint differs from the ship record; HEAD moved since the ship (552a9ebc… -> c1387c16e))
+Roadmap page              markdown_sha256=6cb77d14b6e58… de…  markdown_sha256=6cb77d14b6e58… de…  markdown_sha256=6cb77d14b6e58… de…  OK           
+header coverage                                                                                                                       OK           
+regeneration funnel                                                                                                                   OK           
+exit 3 — 0 STALE, 0 FIDELITY, 0 REGRESSED, 1 INCONCLUSIVE, 0 instrument failure(s) (fidelity window 1.05 s)
+  ❌ Layer 5 (header freshness): inconclusive only (exit 3: the tree moved since the push, or a build is running). Re-run: make dashboard-freshness
+-> ❌ POST-DEPLOY VERIFICATION FAILED
+   The site may be broken. Check https://physproof.thisness.us/ immediately.
+   To rollback: git stash dashboard changes, rebuild, redeploy.
+make: *** [Makefile:887: deploy] Error 2

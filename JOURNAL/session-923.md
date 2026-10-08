@@ -113,3 +113,19 @@ matched the authored entry. Receipts are `live-asset.json`,
 directory. The deployment command's final shared-data synchronization was still
 running at this checkpoint; these observations establish the Atlas publication
 and heartbeat readback, rather than claiming that entire command had exited.
+
+## Deployment gate followup — 2026-10-08
+
+Author: Codex. The deployment command has now exited with status 2 because its
+last, site-wide header freshness check was inconclusive. Its only inconclusive
+row was the Progress line: the shipped revision was `552a9ebca`, while HEAD
+had advanced to `c1387c16e` during verification. The checker reported zero
+STALE, FIDELITY, REGRESSED, or instrument failures. This is not a claim that the
+entire deployment pipeline passed.
+
+The preceding production browser check passed all 16 assertions, live-versus-
+shipped data fidelity passed, all 11 API route checks passed, and session 923
+was present on the dashboard. The Atlas binary returned HTTP 200 at 469,202
+gzip bytes, below its 614,400-byte budget. The independently verified Atlas
+asset and live interactions remain the publication evidence. The final gate
+output is preserved in `META/atlas-workspace-2026-10-07/deployment-final.txt`.
