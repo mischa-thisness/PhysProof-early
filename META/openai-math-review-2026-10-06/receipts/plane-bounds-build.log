@@ -1,0 +1,112 @@
+⚠ [8264/8274] Replayed PhysProof.Combinatorics.MoserSpindle
+warning: PhysProof/Combinatorics/MoserSpindle.lean:145:0: Unscoped option maxHeartbeats is not allowed:
+Please scope this to individual declarations, as in
+```
+set_option maxHeartbeats in
+-- comment explaining why this is necessary
+example : ... := ...
+```
+
+Note: This linter can be disabled with `set_option linter.style.setOption false`
+info: PhysProof/Combinatorics/MoserSpindle.lean:354:0: moser_spindle_not_3_colorable : ¬∃ c, IsProperColoring c
+info: PhysProof/Combinatorics/MoserSpindle.lean:355:0: moser_edges_are_unit_distance : ∀ e ∈ moserEdges, sqDist (moserPoints e.1) (moserPoints e.2) = 1
+info: PhysProof/Combinatorics/MoserSpindle.lean:356:0: chromatic_number_of_plane_ge_four : (∀ e ∈ moserEdges, sqDist (moserPoints e.1) (moserPoints e.2) = 1) ∧
+  ¬∃ c, IsProperColoring c
+⚠ [8269/8274] Replayed PhysProof.Combinatorics.PlaneColoring.Metric
+warning: PhysProof/Combinatorics/PlaneColoring/Metric.lean:48:15: missing space in the source
+
+This part of the code
+  '(a-c)^2'
+should be written as
+  '(a - c)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Combinatorics/PlaneColoring/Metric.lean:48:18: missing space in the source
+
+This part of the code
+  '(a-c)^2 + (a-c)*(b-d)'
+should be written as
+  'c) ^ 2'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Combinatorics/PlaneColoring/Metric.lean:48:25: missing space in the source
+
+This part of the code
+  '(a-c)*(b-d)'
+should be written as
+  '(a - c)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Combinatorics/PlaneColoring/Metric.lean:48:28: missing space in the source
+
+This part of the code
+  '(a-c)*(b-d)'
+should be written as
+  'c) * (b'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Combinatorics/PlaneColoring/Metric.lean:48:31: missing space in the source
+
+This part of the code
+  '(a-c)*(b-d) +'
+should be written as
+  '(b - d)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Combinatorics/PlaneColoring/Metric.lean:48:39: missing space in the source
+
+This part of the code
+  '(b-d)^2)'
+should be written as
+  '(b - d)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Combinatorics/PlaneColoring/Metric.lean:48:42: missing space in the source
+
+This part of the code
+  '(b-d)^2) :'
+should be written as
+  'd) ^ 2)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Combinatorics/PlaneColoring/Metric.lean:68:48: missing space in the source
+
+This part of the code
+  'ℝ)/2))^2'
+should be written as
+  'ℝ) / 2))'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Combinatorics/PlaneColoring/Metric.lean:68:52: missing space in the source
+
+This part of the code
+  'ℝ)/2))^2 +
+'
+should be written as
+  '2)) ^ 2'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Combinatorics/PlaneColoring/Metric.lean:69:50: missing space in the source
+
+This part of the code
+  '2)^2 ≤ (1'
+should be written as
+  '2) ^ 2'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+ℹ [8273/8274] Replayed PhysProof.Combinatorics.PlaneColoring.Seven
+info: PhysProof/Combinatorics/PlaneColoring/Seven.lean:74:0: PhysProof.PlaneColoring.properColoring_seven : ProperColoring 7
+info: PhysProof/Combinatorics/PlaneColoring/Seven.lean:75:0: PhysProof.PlaneColoring.exists_measurable_proper_seven : ∃ c, Measurable c ∧ ∀ (x y : Plane), dist x y = 1 → c x ≠ c y
+ℹ [8274/8274] Built PhysProof.Combinatorics.PlaneColoring.Bounds (4.0s)
+info: PhysProof/Combinatorics/PlaneColoring/Bounds.lean:45:0: PhysProof.PlaneColoring.local_plane_coloring_bounds : ¬ProperColoring 3 ∧ ProperColoring 7
+Build completed successfully (8274 jobs).
