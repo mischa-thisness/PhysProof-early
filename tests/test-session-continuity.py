@@ -92,6 +92,68 @@ class ContinuityTests(unittest.TestCase):
         self.assertEqual(len(report['sessions']['916']['records']),2)
         self.assertTrue(any(w['code']=='session_conflict' for w in report['warnings']))
 
+    def test_distinct_investigations_share_a_session_and_preserve_every_account(self):
+        for author in ('codex','Claude Fable'):
+            with self.subTest(author=author):
+                # Exercise both same-author and cross-author concurrent work.
+                other=Path(self.tmp.name)/author;other.mkdir()
+                (other/'JOURNAL').mkdir();(other/'JOURNAL/evidence.md').write_text('Evidence')
+                a=self.record(investigation_id='geometry')
+                b=dict(self.record(investigation_ids=['tooling']),id='other',author=author,outcome='Tooling passed')
+                paths=[self.m.add_record(other,r) for r in (a,b)]
+                before=[p.read_bytes() for p in paths]
+                report=self.m.build_report(other)
+                self.assertFalse(report['sessions']['916']['conflict'])
+                self.assertEqual(len(report['sessions']['916']['records']),2)
+                self.assertTrue(self.m.check_session(other,'916')['ok'])
+                self.assertEqual([p.read_bytes() for p in paths],before)
+
+    def test_legacy_capsule_and_explicit_investigation_are_not_conflated(self):
+        a=self.record()
+        b=dict(self.record(investigation_id='maintenance'),id='other',author='Claude Fable',outcome='Maintenance passed')
+        for r in (a,b):self.m.add_record(self.root,r)
+        self.assertTrue(self.m.check_session(self.root,'916')['ok'])
+
+    def test_shared_investigation_disagreement_is_flagged_across_authors(self):
+        a=self.record(investigation_id='geometry')
+        b=dict(self.record(investigation_id='geometry'),id='other',author='Claude Fable',outcome='Counterexample found')
+        for r in (a,b):self.m.add_record(self.root,r)
+        self.assertFalse(self.m.check_session(self.root,'916')['ok'])
+        self.assertIn('investigation geometry',self.m.build_report(self.root)['warnings'][0]['message'])
+
+    def test_overlapping_plural_scopes_cannot_hide_disagreement(self):
+        a=self.record(investigation_ids=['geometry','tooling'])
+        b=dict(self.record(investigation_ids=['qft','geometry']),id='other',outcome='Counterexample found')
+        c=dict(self.record(investigation_id='independent'),id='latest',outcome='A separate result')
+        for r in (a,b,c):self.m.add_record(self.root,r)
+        report=self.m.build_report(self.root)
+        self.assertTrue(report['sessions']['916']['conflict'])
+        conflict=next(w for w in report['warnings'] if w['code']=='session_conflict')
+        self.assertEqual(set(conflict['record_ids']),{'record-one','other'})
+        self.assertFalse(self.m.check_session(self.root,'916')['ok'])
+
+    def test_scope_order_and_singular_plural_alias_do_not_create_disagreement(self):
+        a=self.record(investigation_id='geometry',investigation_ids=['tooling'])
+        b=dict(self.record(investigation_ids=['tooling','geometry','geometry']),id='other',author='Claude Fable')
+        for r in (a,b):self.m.add_record(self.root,r)
+        self.assertTrue(self.m.check_session(self.root,'916')['ok'])
+
+    def test_unscoped_disagreement_stays_flagged_across_authors(self):
+        a=self.record();b=dict(self.record(),id='other',author='Claude Fable',outcome='Unchecked')
+        for r in (a,b):self.m.add_record(self.root,r)
+        self.assertFalse(self.m.check_session(self.root,'916')['ok'])
+
+    def test_valid_later_account_cannot_hide_missing_evidence_in_another_scope(self):
+        (self.root/'JOURNAL/earlier.md').write_text('First observation')
+        a=self.record(investigation_id='geometry');a['evidence'][0]['path']='JOURNAL/earlier.md'
+        b=dict(self.record(investigation_id='tooling'),id='other',recorded_at='2026-10-05T21:00:00Z')
+        for r in (a,b):self.m.add_record(self.root,r)
+        (self.root/'JOURNAL/earlier.md').unlink()
+        report=self.m.build_report(self.root)
+        self.assertFalse(report['sessions']['916']['conflict'])
+        self.assertFalse(report['sessions']['916']['evidence_valid'])
+        self.assertFalse(self.m.check_session(self.root,'916')['ok'])
+
     def test_affirmative_followup_requires_evidence(self):
         r={k:v for k,v in self.record().items() if k in ('schema_version','id','recorded_at','author','session_id')}
         r.update(kind='followup',subject=dict(kind='decision',id='decision'),status='resolved',summary='Closed',evidence=[])

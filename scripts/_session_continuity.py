@@ -228,6 +228,18 @@ def subject_key(subject):
     return json.dumps(subject,sort_keys=True,separators=(',',':'))
 
 
+def capsule_scopes(record):
+    """Explicit investigations are subjects, not authors or timestamps.
+
+    Unscoped legacy capsules share one conservative session-wide bucket.
+    A plural capsule participates in every named investigation, so adding an
+    extra ID cannot hide disagreement on a shared subject.
+    """
+    scopes=set(record.get('investigation_ids',[]))
+    if record.get('investigation_id'):scopes.add(record['investigation_id'])
+    return sorted(scopes) or [None]
+
+
 def build_report(root):
     root=Path(root).resolve();warnings=[];records=[];events=[]
     def warn(code,message,ids=None,sid=None):
@@ -278,10 +290,21 @@ def build_report(root):
         elif r['kind']=='followup':followups.append(r)
         elif r['kind']=='decision':decisions.append(r)
     for sid,rows in groups.items():
-        semantic=lambda r:json.dumps({k:r.get(k) for k in ('title','outcome','changes','uncertainty','next_decision','evidence','investigation_ids')},sort_keys=True)
-        conflict=len({semantic(r) for r in rows})>1
-        sessions[sid]=dict(rows[-1],records=rows,conflict=conflict)
-        if conflict:warn('session_conflict','Multiple authored capsules disagree; all versions remain visible.',[r['id'] for r in rows],sid)
+        semantic=lambda r:json.dumps({k:r.get(k) for k in ('title','outcome','changes','uncertainty','next_decision','evidence')},sort_keys=True)
+        subjects=defaultdict(list)
+        for r in rows:
+            for scope in capsule_scopes(r):subjects[scope].append(r)
+        conflicts=set()
+        for scope,accounts in subjects.items():
+            if len({semantic(r) for r in accounts})>1:
+                ids=[r['id'] for r in accounts];conflicts.update(ids)
+                subject='investigation '+scope if scope is not None else 'unscoped session account'
+                warn('session_conflict','Capsules disagree on '+subject+'; all versions remain visible.',ids,sid)
+        # Keep the v1 envelope for existing consumers, but no last writer can
+        # hide an earlier conflict or missing evidence. Readers show all rows.
+        for r in rows:r['conflict']=r['id'] in conflicts
+        sessions[sid]=dict(rows[-1],records=rows,conflict=bool(conflicts),
+                           evidence_valid=all(r['evidence_valid'] for r in rows))
     for f in followups:
         subject=f['subject'];kind=subject['kind'];matches=[]
         if kind=='event':

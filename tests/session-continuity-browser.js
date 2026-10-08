@@ -15,6 +15,17 @@ const reportFile = path.join(root, '.session-continuity.json');
 const fallbackReport = path.join(shots, 'continuity-report.json');
 if (!fs.existsSync(reportFile)) execFileSync('python3', ['scripts/build-session-continuity.py', '--output', fallbackReport], { cwd: root });
 const report = JSON.parse(fs.readFileSync(fs.existsSync(reportFile) ? reportFile : fallbackReport, 'utf8'));
+const capsuleOnly = process.env.CONTINUITY_CAPSULE_ONLY === '1';
+if (capsuleOnly) {
+  const original = report.sessions['914'];
+  const geometry = { ...original, id: 'fixture-geometry', author: 'Geometry author',
+    investigation_id: 'fixture-geometry', investigation_ids: [], title: 'Derivative account',
+    outcome: 'The derivative is verified.', conflict: false, evidence_valid: true };
+  const tooling = { ...original, id: 'fixture-tooling', author: 'Tooling author',
+    investigation_id: 'fixture-tooling', investigation_ids: [], title: 'Tooling account',
+    outcome: 'The independent tooling check passed.', conflict: false, evidence_valid: true };
+  report.sessions['914'] = { ...tooling, records: [geometry, tooling], conflict: false };
+}
 // Test the existing rich source viewer using an actual source file.
 report.sessions['914'].evidence.push({ label: 'Formal source (test link)', path: 'PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean' });
 const allHeartbeats = JSON.parse(execFileSync('python3', ['scripts/extract-heartbeats.py', '--json'], { cwd: root, maxBuffer: 20 * 1024 * 1024 }));
@@ -89,6 +100,23 @@ async function main() {
     });
     await page.goto(base + '/live?session=914&panel=journals', { waitUntil: 'domcontentloaded' });
     await settled();
+    if (capsuleOnly) {
+      assert.equal(await page.$$eval('.sc-authored-account', es => es.length), 2);
+      const accounts = await page.$eval('.sc-session-capsule', e => e.innerText);
+      for (const text of ['Geometry author', 'Tooling author', 'The derivative is verified.',
+        'The independent tooling check passed.', 'fixture-geometry', 'fixture-tooling']) assert.ok(accounts.includes(text), text);
+      assert.ok(!accounts.includes('Conflicting capsule records'));
+      assert.ok(!await page.$eval('#sc-current', e => e.innerText.includes('independent tooling check')), 'context must not choose the latest capsule author');
+      await page.select('#sc-investigation-select', 'fixture-geometry'); await settled();
+      assert.match(await page.$eval('#sc-current', e => e.innerText), /The derivative is verified/);
+      assert.ok(!await page.$eval('#sc-current', e => e.innerText.includes('independent tooling check')));
+      await page.select('#sc-investigation-select', 'fixture-tooling'); await settled();
+      assert.match(await page.$eval('#sc-current', e => e.innerText), /The independent tooling check passed/);
+      assert.deepEqual(errors, [], 'shared accounts have no uncaught browser errors');
+      await page.screenshot({ path: path.join(shots, 'shared-capsules.png') });
+      console.log('PASS shared capsule browser: both authored accounts visible, no latest-author winner, each scope selects its finding');
+      return;
+    }
     assert.equal(new URL(page.url()).searchParams.get('session'), '914', 'startup preserves the deep link');
     assert.deepEqual(await page.$$eval('.journal-entry', es => es.map(e => e.id)), ['je-914']);
     assert.ok((await page.$$eval('#event-list [data-sc-event-session]', es => es.map(e => e.dataset.scEventSession))).every(s => s === '914'));

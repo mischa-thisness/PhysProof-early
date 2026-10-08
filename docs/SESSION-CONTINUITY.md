@@ -58,6 +58,14 @@ event_id survives retry; new events are archived in `JOURNAL/events/SESSION/`.
 An investigation groups related nonconsecutive events; a shared target name
 alone does not merge unrelated work.
 
+Capsules for distinct explicit investigations may share a session without
+conflicting. Supply `investigation_id` (or `investigation_ids` for an account
+covering several investigations). Accounts sharing any investigation are compared
+across authors; different claims stay flagged for review, regardless of date.
+Unscoped legacy capsules share a conservative session-wide comparison group;
+authorship alone does not establish that their subjects differ. Readers show
+every account, and missing evidence in any account still fails closeout.
+
 ## Author a capsule
 
 Write and review an input JSON file, then submit it:

@@ -189,6 +189,7 @@ function scInvestigationFor(e) {
 }
 function scInvestigationSessions() {
   var ids=[];scInvestigations().filter(function(r){return r.investigation_id===SC.investigation;}).forEach(function(r){scArray(r.session_ids).forEach(function(id){if(scId(id)&&ids.indexOf(String(id))<0)ids.push(String(id));});});
+  Object.keys(SC.data&&SC.data.sessions||{}).forEach(function(id){if(scCapsuleRows(SC.data.sessions[id]).some(function(c){return scCapsuleScopes(c).indexOf(SC.investigation)>=0;})&&ids.indexOf(id)<0)ids.push(id);});
   SC.allEvents.forEach(function(e){var inv=scInvestigationFor(e);if(inv&&inv.id===SC.investigation&&e._scSession&&ids.indexOf(e._scSession)<0)ids.push(e._scSession);});return ids;
 }
 function scSessionAllowed(id) { return (!SC.session||String(id)===SC.session) && (!SC.investigation||scInvestigationSessions().indexOf(String(id))>=0); }
@@ -269,17 +270,25 @@ function scJournalParts(markdown) {
   return {title:title,body:body.trim()};
 }
 function scCapsuleHTML(c) {
-  return '<p class="sc-byline">Authored reader capsule · '+scEsc(c.author||'author unrecorded')+' · '+scEsc(scDate(c.recorded_at))+'</p><p class="sc-capsule-outcome">'+scEsc(c.outcome||'Outcome not recorded.')+'</p>'+(scArray(c.changes).length?'<h3>What changed</h3><ul>'+c.changes.map(function(s){return '<li>'+scEsc(s)+'</li>';}).join('')+'</ul>':'')+'<dl class="sc-capsule-facts"><dt>What remains uncertain</dt><dd>'+scEsc(c.uncertainty||'Uncertainty not recorded.')+'</dd><dt>Next decision</dt><dd>'+scEsc(c.next_decision||'No next decision recorded.')+'</dd></dl>'+scEvidence(c.evidence);
+  var scopes=scCapsuleScopes(c);
+  return '<section class="sc-authored-account"><h3>'+scEsc(c.title||'Authored account')+'</h3><p class="sc-byline">Authored reader capsule · '+scEsc(c.author||'author unrecorded')+' · '+scEsc(scDate(c.recorded_at))+' · '+(scopes.length?'Investigation: '+scopes.map(scEsc).join(', '):'Session account; investigation not specified')+'</p>'+(c.evidence_valid===false?'<p class="sc-warning">Recorded evidence is missing.</p>':'')+'<p class="sc-capsule-outcome">'+scEsc(c.outcome||'Outcome not recorded.')+'</p>'+(scArray(c.changes).length?'<h3>What changed</h3><ul>'+c.changes.map(function(s){return '<li>'+scEsc(s)+'</li>';}).join('')+'</ul>':'')+'<dl class="sc-capsule-facts"><dt>What remains uncertain</dt><dd>'+scEsc(c.uncertainty||'Uncertainty not recorded.')+'</dd><dt>Next decision</dt><dd>'+scEsc(c.next_decision||'No next decision recorded.')+'</dd></dl>'+scEvidence(c.evidence)+'</section>';
+}
+function scCapsuleRows(c) { return c?(scArray(c.records).length?c.records:[c]):[]; }
+function scCapsuleScopes(c) { return Array.from(new Set(scArray(c.investigation_ids).concat(c.investigation_id?[c.investigation_id]:[]))); }
+function scContextCapsule(c) {
+  var rows=scCapsuleRows(c).filter(function(r){return !SC.investigation||scCapsuleScopes(r).indexOf(SC.investigation)>=0;});
+  return rows.length===1&&!rows[0].conflict&&rows[0].evidence_valid!==false?rows[0]:null;
 }
 function scRenderJournal(session) {
   var sid=scSid(session),c=scCapsuleFor(sid),parts=scJournalParts(session.markdown),title=scJournalTitle(session);
   var missing=!SC.data||SC.error?'Continuity records are unavailable; capsule presence is unknown.':parseInt(sid,10)>=916?'Required reader capsule missing from the available report.':/^\d+/.test(sid)?'No authored reader capsule is available for this legacy record.':'No authored reader capsule is recorded in the available report.';
-  var capsule=c?scCapsuleHTML(c):'<p class="sc-notice">'+missing+' The original journal remains below.</p>';
-  if(c&&c.conflict) capsule='<p class="sc-warning">Conflicting capsule records. No single outcome is selected.</p>'+scArray(c.records).map(scCapsuleHTML).join('');
+  var capsule=c?scCapsuleRows(c).map(scCapsuleHTML).join(''):'<p class="sc-notice">'+missing+' The original journal remains below.</p>';
+  if(c&&c.conflict) capsule='<p class="sc-warning">Conflicting capsule records. Accounts sharing a subject need review; no single outcome is selected.</p>'+capsule;
+  else if(scCapsuleRows(c).length>1) capsule='<p class="sc-notice">Multiple authored accounts share this session. Each is shown below.</p>'+capsule;
   var svg=typeof ppSvgSlotsHtml==='function'?ppSvgSlotsHtml(session):'';
   return '<article class="sc-journal-reader" data-sc-session="'+scEsc(sid)+'"><h2>'+scEsc(title)+'</h2><div class="sc-session-capsule">'+capsule+'</div><details class="sc-journal-technical" data-sc-detail="journal-'+scEsc(sid)+'"'+(!c?' open data-sc-auto-open="true"':'')+'><summary>Full technical record</summary>'+(svg?'<div class="journal-svg">'+svg+'</div>':'')+'<div class="sc-technical-body">'+(parts.body?renderMd(parts.body):'<p>'+scEsc(session.summary||'Journal content is not available.')+'</p>')+'</div></details></article>';
 }
-function scJournalTitle(session) { var c=scCapsuleFor(scSid(session)),parts=scJournalParts(session.markdown);return c&&c.title||parts.title||session.title||session.goal||session.summary||'Session '+scSid(session); }
+function scJournalTitle(session) { var c=scCapsuleFor(scSid(session)),parts=scJournalParts(session.markdown);return c&&scCapsuleRows(c).length===1&&c.title||parts.title||session.title||session.goal||session.summary||'Session '+scSid(session); }
 function scFreshness(value) {
   var stamp=Date.parse(value),age=Date.now()-stamp;
   if(!value||!Number.isFinite(stamp)||age<-300000)return {status:'unknown',label:'Update time unknown; worker state unknown.'};
@@ -298,8 +307,10 @@ function scDecisionTrail() {
 }
 function scLatestFinding(events) {
   var cognitive=events.filter(function(e){return ['strategy','discovery','pivot','stuck','insight','proved','milestone','counterexample','calibration','note'].indexOf(e.type)>=0&&e.message&&e.message.indexOf('<svg')<0;});
-  var latest=cognitive[cognitive.length-1],c=SC.session&&scCapsuleFor(SC.session);
-  return {latest:latest,capsule:c,finding:latest?scEventMessage(latest):c&&!c.conflict?c.outcome:'No finding is recorded in the available selection.'};
+  var aggregate=SC.session&&scCapsuleFor(SC.session);
+  if(!aggregate&&SC.investigation)aggregate={records:Object.keys(SC.data&&SC.data.sessions||{}).reduce(function(rows,id){return rows.concat(scCapsuleRows(SC.data.sessions[id]).filter(function(c){return scCapsuleScopes(c).indexOf(SC.investigation)>=0;}));},[])};
+  var latest=cognitive[cognitive.length-1],c=scContextCapsule(aggregate);
+  return {latest:latest,capsule:c,finding:latest?scEventMessage(latest):c?c.outcome:scCapsuleRows(aggregate).length>1?'Multiple authored accounts are available in the journal; no single finding is selected.':'No finding is recorded in the available selection.'};
 }
 function scContextHTML(events) {
   var lf=scLatestFinding(events),latest=lf.latest,c=lf.capsule,finding=lf.finding,pending=scPendingDecisions();
@@ -311,13 +322,14 @@ function scContextHTML(events) {
 }
 function scSessionOptions(sessions) {
   var map=Object.create(null);scArray(sessions).concat(typeof _fullSessionIndex!=='undefined'?scArray(_fullSessionIndex):[]).forEach(function(s){var id=scSid(s);if(id)map[id]=s;});
-  Object.keys(SC.data&&SC.data.sessions||{}).forEach(function(id){if(scId(id))map[id]=Object.assign({},map[id]||{},SC.data.sessions[id],{id:id});});
+  Object.keys(SC.data&&SC.data.sessions||{}).forEach(function(id){if(scId(id)){var c=SC.data.sessions[id],rows=scCapsuleRows(c);map[id]=Object.assign({},map[id]||{},c,{id:id,title:rows.length>1?rows.length+' authored accounts':c.title});}});
   SC.allEvents.forEach(function(e){if(e._scSession&&!map[e._scSession])map[e._scSession]={id:e._scSession};});
   if(SC.session&&!map[SC.session])map[SC.session]={id:SC.session};
   return Object.keys(map).sort(function(a,b){return b.localeCompare(a,undefined,{numeric:true});}).map(function(id){var s=map[id];return '<option value="'+scEsc(id)+'"'+(SC.session===id?' selected':'')+'>Session '+scEsc(id)+(s.title||s.goal?' — '+scEsc(s.title||s.goal):'')+'</option>';}).join('');
 }
 function scControls(sessions,events) {
   var invs=Object.create(null),notice='';scInvestigations().forEach(function(r){if(scId(r.investigation_id))invs[r.investigation_id]=r.title||r.investigation_id;});
+  Object.values(SC.data&&SC.data.sessions||{}).forEach(function(c){scCapsuleRows(c).forEach(function(r){scCapsuleScopes(r).forEach(function(id){if(scId(id)&&!invs[id])invs[id]=id;});});});
   SC.allEvents.forEach(function(e){if(scId(e.investigation_id)&&!invs[e.investigation_id])invs[e.investigation_id]=e.investigation_id;});
   if(SC.investigation&&!invs[SC.investigation])invs[SC.investigation]=SC.investigation+' (record unavailable)';
   if(SC.error)notice='Continuity records unavailable: '+SC.error+(SC.data?' The previous snapshot remains; its links are not a fresh verification.':' Original journals, heartbeats and available activity remain readable.');
