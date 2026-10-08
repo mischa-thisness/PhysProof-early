@@ -1,0 +1,28 @@
+{
+  "recorded_at": "2026-10-08T01:55:03.920484+00:00",
+  "author": "Codex",
+  "cause": "An overly broad conflict-marker regex consumed trailing document content in the isolated branch. Canonical files were untouched. Reconstructed from both merge parents with line-bounded markers.",
+  "affected_commit": "167e36c84",
+  "heartbeat_matches_intact_canonical_bytes": true,
+  "readme_and_roadmap_match_complete_incoming_commit": "03c7e3309",
+  "files": [
+    {
+      "path": "README.md",
+      "truncated_bytes": 22067,
+      "restored_bytes": 65174,
+      "restored_sha256": "fd53f55a071283a2cc6de99b521faac986af3072bf5a6ea55f834f70c94f2cb1"
+    },
+    {
+      "path": "ROADMAP.md",
+      "truncated_bytes": 2315,
+      "restored_bytes": 20660,
+      "restored_sha256": "7f8b4ec6350696a72af8330e23ee9b745fcdec899372cb4c7d284450d7f0cdcb"
+    },
+    {
+      "path": "heartbeats.md",
+      "truncated_bytes": 8872,
+      "restored_bytes": 2606082,
+      "restored_sha256": "6822f0942460d053aa229e334a1e542c1f2e83fdf9e42e138b154ba6d6d44718"
+    }
+  ]
+}
