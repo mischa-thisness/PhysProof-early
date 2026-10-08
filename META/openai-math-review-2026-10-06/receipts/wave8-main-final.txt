@@ -1,0 +1,19 @@
+Codex s920 final alphabet + encoding full main build.
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh
+Full log SHA256: e773defd925fe9b2f8bf1e6b21bf5e4c23475737918c29cb462b14a97cfd81ad
+
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:904:0: 'PhysProof.Metatheory.PvsNPCompiled.first_moment_threshold_bracketed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:905:0: 'PhysProof.Metatheory.PvsNPCompiled.brute_force_leaves_the_universe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+⚠ [8868/8869] Built PhysProof (43s)
+warning: PhysProof.lean:1142:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1236:0: -- Found 0 errors in 16429 declarations (plus 17892 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+Build completed successfully (8869 jobs).

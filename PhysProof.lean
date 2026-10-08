@@ -222,6 +222,8 @@ import PhysProof.Targets.GridAreaLaw
 import PhysProof.Foundations.Complexity.QMA
 import PhysProof.Foundations.Complexity.PolyTimeClosure
 import PhysProof.Foundations.Complexity.CookLevin.PortChecks
+import PhysProof.Foundations.Complexity.CookLevin.FiniteAlphabetBridge
+import PhysProof.Foundations.Complexity.CookLevin.Encoding
 import PhysProof.Foundations.Computability.CounterUniversality.PortChecks
 import PhysProof.Physics.Quantum.HarmonicOscillator
 import PhysProof.Physics.Quantum.BellTheorem

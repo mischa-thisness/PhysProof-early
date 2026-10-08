@@ -509,3 +509,11 @@ counter machine for every recursively enumerable predicate on a finite tuple of
 naturals, through Mathlib's TM2 representation. It does not consume the bounded
 byte-cell Brainfuck compiler. That compiler constrains instruction count and
 register values along the trace, not the number of registers.
+
+`Foundations/Complexity/FiniteAlphabet.lean` restricts any TM2 polynomial-time
+computation with finite output alphabet to finite work alphabets, preserving
+input/output encodings and the exact time polynomial. The construction proves
+step-by-step simulation and includes a machine with a natural-number work stack.
+`CookLevin/FiniteAlphabetBridge.lean` uses it for both the original `InP` and the
+source's framed verifier class. Its imports stay within Foundations plus Mathlib;
+certificate framing and exact-versus-bounded length remain separate obligations.
