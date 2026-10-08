@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "923",
+  "investigation_id": "atlas-workspace",
+  "subject": {
+    "kind": "investigation",
+    "id": "atlas-workspace"
+  },
+  "status": "verified",
+  "summary": "The redesigned Atlas is published. The live client matches the built JavaScript byte for byte; live region selection updated the title and inspector. Production smoke passed 16 core checks, the shared-data fidelity check reported zero stale or mismatched inputs, and heartbeat 705 matched the authored public entry.",
+  "evidence": [
+    {
+      "label": "Live Atlas asset identity",
+      "path": "META/atlas-workspace-2026-10-07/live-asset.json"
+    },
+    {
+      "label": "Heartbeat publication comparison",
+      "path": "META/atlas-workspace-2026-10-07/heartbeat-publication.json"
+    },
+    {
+      "label": "Dated publication followup",
+      "path": "JOURNAL/session-923.md"
+    }
+  ],
+  "id": "bc2f77fc-89a7-4acc-ae71-316fb907dc8b",
+  "recorded_at": "2026-10-08T04:03:39.077590Z"
+}

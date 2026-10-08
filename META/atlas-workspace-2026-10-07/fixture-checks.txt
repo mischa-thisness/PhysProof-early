@@ -1,0 +1,59 @@
+data dir: /home/mischa/projects/PhysProof/tests/fixtures/atlas
+out dir:  /tmp/atlas-fixture-workspace
+atlas-gloss-gen: 36 entries -> dashboard/src/atlas/data/gloss.gen.js (15345 bytes)
+npm notice run physproof-dash@0.2.0 npx
+npm notice run 'esbuild' /home/mischa/projects/PhysProof/dashboard/src/atlas/main.js --bundle --format=iife --minify --charset=ascii --target=es2022 --outfile=/tmp/atlas-fixture-workspace/atlas.dev.js
+
+  ../../../../../tmp/atlas-fixture-workspace/atlas.dev.js  248.0kb
+
+⚡ Done in 10ms
+npm notice run physproof-dash@0.2.0 npx
+npm notice run 'esbuild' /tmp/atlas-fixture-workspace/_entry.mjs --bundle --platform=node --outfile=/tmp/atlas-fixture-workspace/_emit.cjs
+
+  ../../../../../tmp/atlas-fixture-workspace/_emit.cjs  110.2kb
+
+⚡ Done in 3ms
+npm notice run physproof-dash@0.2.0 npx
+npm notice run 'esbuild' /tmp/atlas-fixture-workspace/_emit2.mjs --bundle --platform=node --outfile=/tmp/atlas-fixture-workspace/_emit2.cjs
+
+  ../../../../../tmp/atlas-fixture-workspace/_emit2.cjs  19.1kb
+
+⚡ Done in 2ms
+bundled in 638 ms: 253968 chars js, 94627 chars html
+  PASS  html has doctype + script tag
+  PASS  html preloads the boot chain (script + manifest + bin)  — 4 preload links
+manifest hash 58a9dfa82d7d: 11 nodes, 8 edges, 7 star edges, 2 regions
+scrubbed from the browser env: VK_LOADER_DRIVERS_SELECT=*nvidia*
+  GL tier under angle-swiftshader: webgl2:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  GL tier under smoke-flags: webgl2:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+using flag set: angle-swiftshader
+  PASS  window.__atlas.ready resolved  — TTI 444 ms
+  PASS  debug.gl === webgl2  — webgl2
+  status text: ""
+  PASS  sample().lit > 0  — lit=323
+  stats: {"fps":2,"p50":24.299999997019768,"p95":24.299999997019768,"draws":4,"band":0,"scale":0.28,"labels":3,"N":11,"E":8,"SE":7,"renderer":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"}
+  PASS  labels() >= 2 (band 0)  — 3 labels
+  PASS  workspace starts with the region index and a clear overview title  — {"regions":2,"heading":"The landscape of a proof","technical":"none","title":"Proof Atlas — PhysProof"}
+  PASS  stationary close-up renders no idle frames  — {"idle":0,"first":1,"reused":1,"moved":2,"hulls":0,"candidates":4,"N":11}
+  PASS  hover reuses the pick buffer; camera movement rebuilds it  — {"idle":0,"first":1,"reused":1,"moved":2,"hulls":0,"candidates":4,"N":11}
+  PASS  close-up skips invisible density hulls and narrows label candidates  — {"idle":0,"first":1,"reused":1,"moved":2,"hulls":0,"candidates":4,"N":11}
+  PASS  no console errors / pageerrors
+  PASS  search arrows expose an active option to assistive technology  — {"expanded":"true","active":"atlas-hit-0"}
+  PASS  search selects a region and updates the visible and browser titles  — {"focus":"r:toy-analysis","title":"Toy Analysis — Proof Atlas · PhysProof","heading":"Toy Analysis"}
+  PASS  empty search is explained and Escape preserves the selection
+  PASS  Tab leaves search for the next native control  — atlas-btn-explore
+  PASS  reloading a fitted camera restores its view instead of chasing its zone  — -471.4,-39.3,0.280 -> -471.4,-39.3,0.280
+  PASS  ambient motion respects the reduced-motion preference
+  PASS  technical drawing is optional and reversible
+  PASS  phone colour menu stays inside the viewport  — {"left":72.65625,"right":362.65625,"bottom":385,"top":155,"width":390,"height":844}
+  PASS  phone View menu stays inside the viewport  — {"left":16.875,"right":266.875,"bottom":683,"top":159,"width":390,"height":844}
+  PASS  choosing a phone region closes the explorer and opens its inspector  — {"closed":true,"focus":"r:toy-analysis"}
+  PASS  phone selection is framed above the bottom inspector  — {"x":195,"y":164.7265625,"panelTop":261.453125,"width":390}
+  PASS  landscape View options remain reachable within the screen  — {"left":38.875,"right":288.875,"bottom":375,"top":105,"width":844,"height":390}
+  PASS  workspace controls produce no console errors
+  PASS  #atlas-fallback visible with > 200 chars when WebGL is disabled  — gl=none len=1389
+  PASS  no errors in fallback mode
+
+GL tiers: {"angle-swiftshader":"webgl2:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","smoke-flags":"webgl2:ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"}
+26/26 checks passed
+screenshots in /tmp/atlas-fixture-workspace
