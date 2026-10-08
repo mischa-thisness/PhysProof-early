@@ -338,10 +338,14 @@ constructing each one in-house under the Yang-Mills charter
 every proof assistant. The October 2026 OpenAI audit identifies external
 pieces worth porting; exact scope and build evidence determine reuse.
 
-1. **General residue calculus** — required for analytic
-   number theory and the Riemann pillar. Build target:
-   `Analysis/ComplexAnalysis/Residue.lean` (new). Charter Layer 2
-   adjacency.
+1. **Complex analysis for the Riemann pillar** — the s920 integration now
+   provides Hadamard factorization for nonzero entire functions with controlled
+   growth and a rectangle residue theorem for finitely many simple poles,
+   under `Analysis/ComplexAnalysis/`. `PortChecks.lean` guards both headline
+   theorems against project axioms and instantiates the identity function and
+   the integral of `1/z` around a square. Arbitrary-order poles, zeta-specific
+   growth and zero locations remain separate work. No RH or spectral-bridge
+   claim follows from this port. Charter Layer 2 adjacency.
 2. **Lorentzian geometry** — required for Wightman covariance and
    eventually GR / quantum gravity. Build target:
    `Geometry/Lorentzian/` (new directory). Charter Layer 7 adjacency.

@@ -87,6 +87,7 @@ links:
   doi: "10.1103/RevModPhys.97.025002"
   year: 2025
   lab: "CODATA"
+  note: "VALUE DEFECT (s921, owner decision pending) — dimension tag: the Lean record carries Dimension.dimensionless for an inverse length (m^-1); correct tag -Dimension.length_ = ⟨-1,0,0,0,0,0,0⟩. Tag unchanged pending owner retag approval; numbers unaffected. Ledger: META/experimental-validation-2026-10-07/ledger-spectral_atomic.jsonl (rydberg_constant row)."
 - name: gravitational_constant
   display_name: "Newtonian gravitational constant G (CODATA 2022)"
   lean_def: gravitational_constant_scaled
@@ -100,6 +101,7 @@ links:
   doi: "10.1103/RevModPhys.97.025002"
   year: 2025
   lab: "CODATA"
+  note: "VALUE DEFECT (s921, owner decision pending) — dimension tag: the Lean record carries Dimension.dimensionless for G (L^3 M^-1 T^-2; the 10^-11 prefactor is a scale, not a dimension); correct tag PhysConst.G_dim = ⟨3,-1,-2,0,0,0,0⟩ (Foundations/PhysicalConstants.lean). Tag unchanged pending owner retag approval; numbers unaffected. Ledger: META/experimental-validation-2026-10-07/ledger-spectral_atomic.jsonl (rydberg_constant row, same-defect note)."
 - name: proton_charge_radius
   display_name: "Proton charge radius (CODATA 2022)"
   lean_def: proton_charge_radius
@@ -113,6 +115,7 @@ links:
   doi: "10.1103/RevModPhys.97.025002"
   year: 2025
   lab: "CODATA"
+  note: "VALUE DEFECT (s921, owner decision pending) — dimension tag: the Lean record carries Dimension.dimensionless for a length (fm); correct tag Dimension.length_. Tag unchanged pending owner retag approval; numbers unaffected. Ledger: META/experimental-validation-2026-10-07/ledger-spectral_atomic.jsonl (proton_charge_radius row)."
 -/
 
 /- PLAIN
@@ -268,7 +271,16 @@ def proton_electron_mass_ratio : Measurement where
 
 /-- Rydberg constant R_infinity = 10973731.568157 +- 0.000012 m^{-1} (CODATA 2022).
     The most precisely measured dimensional constant (1.1 ppt). Determines
-    hydrogen energy levels via E_n = -R_infinity * hc / n^2. -/
+    hydrogen energy levels via E_n = -R_infinity * hc / n^2.
+
+    **VALUE DEFECT (s921, owner decision pending) — dimension tag:** the record
+    is tagged `Dimension.dimensionless` ("encoded as pure number in m^{-1}") but
+    the quantity is an inverse length. The correct tag is `-Dimension.length_`
+    (= ⟨-1, 0, 0, 0, 0, 0, 0⟩; `Units.lean` provides `Neg Dimension`), which no
+    `Validation/` record uses yet. The tag is left unchanged here because a
+    retag is a declaration change; the value, uncertainty and band are
+    unaffected. Ledger: `META/experimental-validation-2026-10-07/ledger-spectral_atomic.jsonl`
+    (`rydberg_constant` row). -/
 def rydberg_constant : Measurement where
   experimentName := "Rydberg constant R_infinity (CODATA 2022)"
   source := "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)"
@@ -284,7 +296,18 @@ def rydberg_constant : Measurement where
 /-- Newtonian gravitational constant G = 6.67430 +- 0.00015 (x 10^{-11}).
     The worst-known fundamental constant at 22 ppm. Unchanged between CODATA
     2018 and 2022. Encoded as the scaled coefficient (multiply by 10^{-11}
-    for SI value). -/
+    for SI value).
+
+    **VALUE DEFECT (s921, owner decision pending) — dimension tag:** tagged
+    `Dimension.dimensionless` ("scaled coefficient") but G has dimension
+    L³ M⁻¹ T⁻²; the 10^{-11} prefactor rescales the number and does not change
+    the dimension. The correct tag is `PhysConst.G_dim`
+    (`Foundations/PhysicalConstants.lean`, = ⟨3, -1, -2, 0, 0, 0, 0⟩), or the
+    composite `Dimension.volume - Dimension.mass_ - (2 : ℕ) • Dimension.time_`
+    if that import is unwanted here. Tag left unchanged pending the owner's
+    retag approval; no number affected. Ledger:
+    `META/experimental-validation-2026-10-07/ledger-spectral_atomic.jsonl`
+    (`rydberg_constant` row, same-defect note). -/
 def gravitational_constant_scaled : Measurement where
   experimentName := "Gravitational constant G (CODATA 2022)"
   source := "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)"
@@ -300,7 +323,15 @@ def gravitational_constant_scaled : Measurement where
     s739 flagged it; NIST's CODATA-2022 table reads 8.4075(64) x 10^-16 m.
     The "proton radius puzzle" is resolved: the 2022 value confirms the
     muonic hydrogen result (0.841 fm) with 3x improved precision over
-    CODATA 2018 (0.8414 +- 0.0019 fm). -/
+    CODATA 2018 (0.8414 +- 0.0019 fm).
+
+    **VALUE DEFECT (s921, owner decision pending) — dimension tag:** tagged
+    `Dimension.dimensionless` ("encoded as pure number in fm") but r_p is a
+    length; the correct tag is `Dimension.length_` (the fm unit is a scale, not
+    a dimension). Tag left unchanged pending the owner's retag approval; the
+    value, uncertainty and band are unaffected. Ledger:
+    `META/experimental-validation-2026-10-07/ledger-spectral_atomic.jsonl`
+    (`proton_charge_radius` row). -/
 def proton_charge_radius : Measurement where
   experimentName := "Proton charge radius (CODATA 2022)"
   source := "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)"
@@ -514,13 +545,30 @@ the SI-exact `e/h` since pass 22 (`rydbergFrequency_matches_derived`,
 it is *derived*: the Rydberg **energy** `Ry = α²·(m_e c²)/2` is computed from two
 *independently measured* inputs — the fine-structure constant `α = 1/α⁻¹`
 (`alpha_inverse_codata2022`, CODATA 2022) and the electron rest energy `m_e c²`
-(`electron_mass_mev`, PDG 2024) — and shown to reproduce the CODATA Rydberg energy
+(`electron_mass_mev`, CODATA 2022 — the `ParticleZooTest` record refreshed in s738;
+this paragraph said "PDG 2024" until s921) — and shown to reproduce the CODATA Rydberg energy
 `13.6057 eV`. Neither input is a Rydberg quantity, so the agreement is a genuine,
 non-circular derivation: the atomic energy scale *emerges* from `α` and `m_e`. -/
 
 /-- The Rydberg **energy** `Ry = α²·(m_e c²)/2`, DERIVED (exact ℚ) from the measured
     inverse fine-structure constant and the electron rest energy. `α = 1/α⁻¹`, and
-    `m_e c²` is converted MeV→eV (`× 10⁶`). -/
+    `m_e c²` is converted MeV→eV (`× 10⁶`).
+
+    **Attribution note (s921, ledger-verified).** The electron-mass input is the
+    CODATA-2022 record `0.510 998 950 69(16) MeV` (`electron_mass_mev`,
+    `ParticleZooTest`, s738 refresh), not "PDG 2024" as this section said until
+    s921. Its 2018→2022 move from `0.510 998 950 00(15) MeV` (CODATA 2018, read
+    from the PDG-2024 constants table) is **3.1σ** against the published
+    uncertainties — the 1σ intervals are disjoint. The s738 remark in
+    `ParticleZooTest` that the value "agreed to 0.07 sigma" measured that move
+    against the old `1×10⁻⁸ MeV` bar (62× too wide), and the `electron_mass_mev`
+    docstring header there still quotes `0.51099895 ± 0.00000001 MeV (CODATA 2018
+    via PDG 2024)`; both lines sit outside this repair's file scope and are flagged
+    for a follow-up. The shift is exactly what this formula predicts from the α
+    shift at fixed `R∞`: `m_e(2022) = m_e(2018)·(α⁻¹₂₀₁₈/α⁻¹₂₀₂₂)⁻² =
+    0.510 998 950 693 58 MeV`, `3.6×10⁻¹² MeV` (0.02σ) from the recommended value.
+    Ledger: `META/experimental-validation-2026-10-07/ledger-spectral_atomic.jsonl`
+    (`electron_mass_mev` and `rydbergEnergy_derived_eV` rows). -/
 noncomputable def rydbergEnergy_derived_eV : ℚ :=
   (electron_mass_mev.value * 1000000) / (alpha_inverse_codata2022.value) ^ 2 / 2
 
@@ -540,8 +588,8 @@ theorem rydbergEnergy_derived_consistent :
 /-! ### Pass 23: the proton-mass CODATA chain, locked exactly across two files
 
 `proton_electron_mass_ratio` (this file, CODATA 2022) and the
-`electron_mass_mev` / `proton_mass_mev` literals (`ParticleZooTest`, PDG
-2024) encode one constraint of the CODATA joint adjustment in three
+`electron_mass_mev` / `proton_mass_mev` literals (`ParticleZooTest`, CODATA
+2022 since the s738 refresh; this paragraph said PDG 2024 until s921) encode one constraint of the CODATA joint adjustment in three
 literals across two files — until now with no kernel link. The residual
 `ratio × m_e − m_p` is an exact rational; locking it as an equality makes
 any single-literal drift (a PDG-2026 refresh touching one file but not

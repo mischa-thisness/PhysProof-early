@@ -1,0 +1,284 @@
+{
+  "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+  "checked_at": "2026-10-08T01:05:50.652455+00:00",
+  "files": [
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean",
+      "sha256": "0546b77e795b4eed903c9fa48757e2c71a46c2c811f7b804a0e40a32ae6b2f67",
+      "lines": 850
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Counting.lean",
+      "sha256": "d490d13efd16a93af7d4689fe349f59494951f66666b9fd78a1ac4ebef637d26",
+      "lines": 696
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean",
+      "sha256": "b3ca6173f9595d98cd214909f9499cc662a60c85ba86bf429c049cc96f854b1b",
+      "lines": 597
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorLimits.lean",
+      "sha256": "350991fef0c8b97bce4882aaa618868443e408eedb3e4d30ad547ea4df837f4c",
+      "lines": 429
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean",
+      "sha256": "d244ebd0ecb9b8e9f73be613e63d241dadc9d5601fa096b50a60ffc0d05d3b13",
+      "lines": 919
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Exponential.lean",
+      "sha256": "0951f9497ea438af2961ed5b4123205bed09bb4993643546533f269c3ff641cd",
+      "lines": 729
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.lean",
+      "sha256": "a3f14a50fe32c83aa416ae6e0cd3eb1a41df6d956b7374b9bc5eff98b9ad7885",
+      "lines": 422
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Growth.lean",
+      "sha256": "6d3893cfea93c4e43084b89e0f7f79db23d2b2ae40b318dc7dc586c3f29352eb",
+      "lines": 446
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/HadamardSupport.lean",
+      "sha256": "416e69ee8cd4af4de0c5d8ff42d68533de1549053b5e84ec259a0fe645fb13d8",
+      "lines": 8
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean",
+      "sha256": "0e83ccdaaba8a95e8b1274bd7e0b98f5a8b33eeb49d12dc3b6e027405e1a4436",
+      "lines": 731
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean",
+      "sha256": "ee378b42799fa5cd93143ebb50f304a62c4679cf24e524f155300e155e6fd5f0",
+      "lines": 503
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Summability.lean",
+      "sha256": "0b9da8f9c6bb9432b1da32264a4ac77db93aad1094f1fad4c98e32ab7c788f48",
+      "lines": 508
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/PortChecks.lean",
+      "sha256": "99c7ebeea76ca77342268988a2257e3a5ef91748332a3155ccc89524840ddc3e",
+      "lines": 44
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean",
+      "sha256": "382cb2897c7b5c65b46b7b106feb6519ffdd0b9062f53b79d2443375be55322a",
+      "lines": 271
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Residues/ResidueCalcOnRectangles.lean",
+      "sha256": "73db4b794761496bb92ccf8a115d731048225a190b13cafe78041f6103558911",
+      "lines": 1082
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/IdentityChannelCapacity.lean",
+      "sha256": "165dc56f59e1b2371f2e3cdbe115686ae7984f83beecbf94bc171905c2d14feb",
+      "lines": 221
+    },
+    {
+      "path": "PhysProof/Validation/QuantumInfo/IdentityCapacityBenchmark.lean",
+      "sha256": "b1108c7bd7604209ea51ad149e4596ed1bdecb564a018bb8b4d6f1c8dbd18c80",
+      "lines": 29
+    }
+  ],
+  "pnt_source_patch": {
+    "patch_sha256": "0890432340c0025973bcfe070b634355fa366cc831595f68526e4c73c8903d82",
+    "files": {
+      "PrimeNumberTheoremAnd/Catalan.lean": {
+        "lines": 1,
+        "sha256": "f802a93312fa749619c67b2fb65f5e76b2ccc3edba874a22260f4b21192ff044"
+      },
+      "PrimeNumberTheoremAnd/Catalan/Consequences.lean": {
+        "lines": 68,
+        "sha256": "329ef6ec0409039d5bea829eafdb4990b7d514084480d171fde1d69b155244b9"
+      },
+      "PrimeNumberTheoremAnd/Catalan/OrdinaryZetaContinuation.lean": {
+        "lines": 92,
+        "sha256": "a4cdb4c4da5e511e6fa195d2f6e6c7c64fd710b6922bf4c0c4860358b039ef76"
+      },
+      "PrimeNumberTheoremAnd/Catalan/OrdinaryZetaZeroFree.lean": {
+        "lines": 175,
+        "sha256": "a7f2eb0f488ecb48488a9b3d7a68abd677d223e74474b3bba078cc8889ec0284"
+      },
+      "PrimeNumberTheoremAnd/Catalan/Wiener.lean": {
+        "lines": 582,
+        "sha256": "02cb6784ac598b99db13f759cee46287db914c831c61146a9b03e04ff94bce27"
+      },
+      "PrimeNumberTheoremAnd/Catalan/WienerBounds.lean": {
+        "lines": 582,
+        "sha256": "d3e4cca15d61fbc802fa82a937bfce2d4732b4193e27a65f121c79402572c95d"
+      },
+      "PrimeNumberTheoremAnd/Catalan/WienerFourier.lean": {
+        "lines": 332,
+        "sha256": "6f02b85bf6ecec997fb6aa6605361a7749d4635b95cfdc71a8288ae2a5cb3b22"
+      },
+      "PrimeNumberTheoremAnd/Catalan/WienerLimits.lean": {
+        "lines": 620,
+        "sha256": "1e41177cc9f85f99d80f4b6e98da594d46e9d7c59a5c6a90abc0c0ec2aed4f55"
+      },
+      "PrimeNumberTheoremAnd/Erdos970.lean": {
+        "lines": 19,
+        "sha256": "768577401f1ddb0c2b3aa81713b362da71b59a7d8ff164583d39427d79845268"
+      },
+      "PrimeNumberTheoremAnd/Erdos970/Auxiliary.lean": {
+        "lines": 71,
+        "sha256": "e22d13e51a1c5c9b6b7e8649469b95d81e54edd1afc126152061242e60423b5a"
+      },
+      "PrimeNumberTheoremAnd/Erdos970/Consequences.lean": {
+        "lines": 2293,
+        "sha256": "98ee935f8b00b09fa1535b448679444dbbcf621f496e0a46ff4bdadc02f7986e"
+      },
+      "PrimeNumberTheoremAnd/Erdos970/Defs.lean": {
+        "lines": 201,
+        "sha256": "eee486ed4274d4b35446dc149f871ef7e5492d0c4b7ae5412b37b8f9b44b4975"
+      },
+      "PrimeNumberTheoremAnd/Erdos970/EulerMaclaurin.lean": {
+        "lines": 75,
+        "sha256": "a7df60d3653cb8660b82aeae4d2aaa7145dc824ee643b4741e315bcc674ec4cc"
+      },
+      "PrimeNumberTheoremAnd/Erdos970/Fourier.lean": {
+        "lines": 181,
+        "sha256": "a21d6432f41a3cada598dba1ad9ceae6a48819be7cb99b06de65ab15c7b66fda"
+      },
+      "PrimeNumberTheoremAnd/Erdos970/HadamardSupport.lean": {
+        "lines": 6805,
+        "sha256": "a0f61289b82b68afc3b06080bf01c94f4460f3c95d27fe447a0dde427960d2e4"
+      },
+      "PrimeNumberTheoremAnd/Erdos970/Mathlib/Algebra/Notation/Support.lean": {
+        "lines": 17,
+        "sha256": "cae01d85a685b04574a3e7e973493583bdbde5d3fabd2b4dab07f88df49a00f1"
+      },
+      "PrimeNumberTheoremAnd/Erdos970/Mathlib/Analysis/Asymptotics/Asymptotics.lean": {
+        "lines": 42,
+        "sha256": "ed6a6f94e8ffa4e044348a1c42962ebb929955c9082643139205ce369141d321"
+      },
+      "PrimeNumberTheoremAnd/Erdos970/Mathlib/Analysis/SpecialFunctions/Log/Basic.lean": {
+        "lines": 20,
+        "sha256": "7a92a2aebfed9eaedaabdb4089cde4af4f85137d816790d68cc46b5cad56fbb1"
+      },
+      "PrimeNumberTheoremAnd/Erdos970/MellinCalculus.lean": {
+        "lines": 1024,
+        "sha256": "7930ab19123821aff6a6192cca50b43182282cb69484b0753bc7992735973912"
+      },
+      "PrimeNumberTheoremAnd/Erdos970/MertensClassical.lean": {
+        "lines": 1982,
+        "sha256": "37b0afe031bec4dea9fe77843b63ba2274c1718510c3e7b52678380bcbb9ae01"
+      },
+      "PrimeNumberTheoremAnd/Erdos970/Rectangle.lean": {
+        "lines": 264,
+        "sha256": "c1ac1588f8aa36ca6cce8a224f03f9293d6aa86add4bcef856b6fbbb7d684a62"
+      },
+      "PrimeNumberTheoremAnd/Erdos970/ResidueCalcOnRectangles.lean": {
+        "lines": 1074,
+        "sha256": "85d3dbda748e0068a094261d833f20fa3e924867778ed0772b647bbd64ebf3a6"
+      },
+      "PrimeNumberTheoremAnd/Erdos970/SmoothExistence.lean": {
+        "lines": 94,
+        "sha256": "358de0d82ac0575776c34dd6e66092f16580f8844f1843c6521e4e30a107a93b"
+      },
+      "PrimeNumberTheoremAnd/Erdos970/Sobolev.lean": {
+        "lines": 360,
+        "sha256": "7eb6ec9ffffd0bfd8447e38b56dbeede8e7c5e2cefd71c0b47210c02d8223165"
+      },
+      "PrimeNumberTheoremAnd/Erdos970/Tactic/AdditiveCombination.lean": {
+        "lines": 90,
+        "sha256": "80bc9e124e078093078d3d425e3099fcada4017ed590f09aae78873d0298eef9"
+      },
+      "PrimeNumberTheoremAnd/Erdos970/Wiener.lean": {
+        "lines": 3571,
+        "sha256": "f2fe424c422598a1ca2c63ac1035472115bfc749440c2a90d019ededf033c2fc"
+      },
+      "PrimeNumberTheoremAnd/Erdos970/ZetaBounds.lean": {
+        "lines": 2982,
+        "sha256": "9ef231a799661c1427f23283f97705934edcf3edfd9fdc931c9b517dea2cf676"
+      },
+      "PrimeNumberTheoremAnd/Erdos970/ZetaConj.lean": {
+        "lines": 32,
+        "sha256": "a8fb9c968edce35203fd8af8202d958b9dc54e86303dfdddc149c3ad33b79397"
+      },
+      "PrimeNumberTheoremAnd/SiegelZeros/CartanBounds.lean": {
+        "lines": 843,
+        "sha256": "914619b42f2d408d5a6dcb082a3a0bf40be7dc90664bd041335ae3cfe4ace11a"
+      },
+      "PrimeNumberTheoremAnd/SiegelZeros/Counting.lean": {
+        "lines": 689,
+        "sha256": "8a4baf358e02792fc9353abf86a99f8e2981aca45e075b2b240abce6057c038b"
+      },
+      "PrimeNumberTheoremAnd/SiegelZeros/DivisorBasics.lean": {
+        "lines": 590,
+        "sha256": "b876999e5337224b5680fa7f7da9769e2f4e48f30f40ee5d7f2d473aa17574b9"
+      },
+      "PrimeNumberTheoremAnd/SiegelZeros/DivisorLimits.lean": {
+        "lines": 422,
+        "sha256": "1f6c1fde75de0b2ca22384db91dc0d4bd9199f81483293181191acee0b0f5a7f"
+      },
+      "PrimeNumberTheoremAnd/SiegelZeros/DivisorProducts.lean": {
+        "lines": 912,
+        "sha256": "c588e788d6d7218b7faffb54c0770cf33503238529802cb8cba526e0dcca6d0c"
+      },
+      "PrimeNumberTheoremAnd/SiegelZeros/Exponential.lean": {
+        "lines": 722,
+        "sha256": "fc5275b5bb345d4a9b496e2f6f69f3bd4674893727552031584de67dddcdf9c9"
+      },
+      "PrimeNumberTheoremAnd/SiegelZeros/Factorization.lean": {
+        "lines": 415,
+        "sha256": "e4569bce8a761f4dca00d2fee525e58083729b7fa109a59cb35ba344cf83cdf8"
+      },
+      "PrimeNumberTheoremAnd/SiegelZeros/Growth.lean": {
+        "lines": 439,
+        "sha256": "a5b0f5651308176e72d2166ea626ed1121c6575438582a4f3d962c69cc93a42b"
+      },
+      "PrimeNumberTheoremAnd/SiegelZeros/HadamardSupport.lean": {
+        "lines": 1,
+        "sha256": "18cc872b37afa250e674a9069c3ff21872975cba4d6235bd613edfa9919ac720"
+      },
+      "PrimeNumberTheoremAnd/SiegelZeros/NOTICE.md": {
+        "lines": 15,
+        "sha256": "e5694c7f17e7ae32b47caa40151160883f396df908fc0af8fc6038c92cec1833"
+      },
+      "PrimeNumberTheoremAnd/SiegelZeros/ProductBounds.lean": {
+        "lines": 724,
+        "sha256": "969770fb4bb3cfe708fcf612a6f222645696a3d4a4193e0ea251ed04aae4b735"
+      },
+      "PrimeNumberTheoremAnd/SiegelZeros/Products.lean": {
+        "lines": 496,
+        "sha256": "542f14e2a572a28b6b93ccbf6d046493b5692745ba31635728a2bd4271f0026a"
+      },
+      "PrimeNumberTheoremAnd/SiegelZeros/Summability.lean": {
+        "lines": 501,
+        "sha256": "c9958f6fbf5c10738310fda29acd5716f38a69feb0d2ddaf4c9f32b724f55c30"
+      },
+      "PrimeNumberTheoremAnd/ZetaFive.lean": {
+        "lines": 5,
+        "sha256": "ba8a0597a806e147e0d3c4f10be69a3299a456687624e7a87ce9604add508051"
+      },
+      "PrimeNumberTheoremAnd/ZetaFive/Consequences.lean": {
+        "lines": 66,
+        "sha256": "710d46d025836a04fda90446bf9f5106f4a9cd74e1794b53b2433999114967c3"
+      },
+      "PrimeNumberTheoremAnd/ZetaFive/Fourier.lean": {
+        "lines": 42,
+        "sha256": "3cd55283eee80e442445b7c40d17a64aad3202e4da9fa18f147e101d896015b7"
+      },
+      "PrimeNumberTheoremAnd/ZetaFive/SmoothExistence.lean": {
+        "lines": 43,
+        "sha256": "a89bad992677d4b52da9a98641501e5b7b31f1adcddc288a03f565e2dc51791f"
+      },
+      "PrimeNumberTheoremAnd/ZetaFive/Sobolev.lean": {
+        "lines": 401,
+        "sha256": "3f134aff16357219284ffd5ba6cb891d4a16382f0f7115ebac5fae8c77d7695e"
+      },
+      "PrimeNumberTheoremAnd/ZetaFive/Wiener.lean": {
+        "lines": 2358,
+        "sha256": "3c5de31f6b4df2072cacd77928c6fccff69a76493cc7ba5a8a76ea7bb97ecda0"
+      }
+    }
+  }
+}

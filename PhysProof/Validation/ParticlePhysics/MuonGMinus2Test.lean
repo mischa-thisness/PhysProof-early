@@ -6,20 +6,22 @@ phase: 10
 difficulty: easy
 blocks: digital_physics
 blockedBy: measurement, consistency, testable_prediction, falsifiability
-desc: Muon anomalous magnetic moment -- 5σ tension between Fermilab measurement and SM prediction
-relevance: The muon g-2 anomaly (Fermilab 2023) shows a 5σ discrepancy with the Standard Model prediction, potentially indicating new physics beyond the SM. The measurement tests loop-level QFT predictions at the ~0.4 ppm level, probing virtual contributions from all SM particles and possibly undiscovered ones.
-ref: Fermilab Muon g-2 Collaboration (2023), Aoyama et al. (2020)
+desc: Muon anomalous magnetic moment -- the 5σ tension between the 2023 experimental world average (BNL+FNAL, reported in the Fermilab 2023 PRL) and the 2020 SM White Paper, locked as encoded; historical after FNAL 2025 + WP2025 (0.6σ) — s921 owner decision pending
+relevance: The muon g-2 anomaly as of 2023 -- the experimental world average (BNL E821 + Fermilab Run-1–3, reported with the Fermilab result in PRL 131, 161802) against the 2020 Theory White Paper SM prediction -- showed a 5σ discrepancy, potentially indicating new physics beyond the SM. In 2025 the Fermilab final result (127 ppb, PRL 135, 101802) and the lattice-HVP WP2025 SM value reduced the gap to 0.6σ; the literals and locks in this file are a kernel-checked record of the 2020/2023 numbers (s921 note). The measurement tests loop-level QFT predictions at the ~0.2 ppm level, probing virtual contributions from all SM particles and possibly undiscovered ones.
+ref: Aguillard et al. (Muon g-2 Collaboration), PRL 131, 161802 (2023) [2023 world average]; Aoyama et al. (2020); FNAL 2025 final and WP2025 noted (s921)
 url: https://doi.org/10.1103/PhysRevLett.131.161802
 links:
   - Fermilab Muon g-2 2023: Measurement of muon magnetic anomaly a_μ in g-2 experiment at Fermilab | https://arxiv.org/abs/2311.12730 | paper
   - Fermilab Muon g-2 2025: Run 2/3 measurement of muon anomalous magnetic moment | https://arxiv.org/abs/2506.21219 | paper
+  - Aguillard et al. 2025 (Fermilab final, Runs 1–6): Measurement of the Positive Muon Anomalous Magnetic Moment to 127 ppb, PRL 135, 101802 | https://doi.org/10.1103/7clf-sm2v | paper
+  - Aliberti et al. 2025 (Muon g-2 Theory Initiative, WP2025): a_mu^SM = 116592033(62) x 10^-11, Phys. Rep. 1143, 1 | https://doi.org/10.1016/j.physrep.2025.08.002 | paper
 integrity: 100
 findings: 0
 contagion: 0
 ---
 /- @experiment
 - name: muon_amu_fnal
-  display_name: "Muon anomalous magnetic moment (Fermilab 2023)"
+  display_name: "Muon anomalous magnetic moment (2023 world average BNL+FNAL, Fermilab PRL 2023)"
   lean_def: muon_amu_fnal
   value: 0.00116592059
   uncertainty: 0.00000000022
@@ -27,10 +29,11 @@ contagion: 0
   theory_bound: "[0.00116, 0.00117]"
   theory_bound_name: "SM QED scale"
   pass: true
-  reference: "Fermilab Muon g-2 Collaboration, PRL 131, 161802 (2023)"
+  reference: "Aguillard et al. (Muon g-2 Collaboration), Phys. Rev. Lett. 131, 161802 (2023)"
   doi: "10.1103/PhysRevLett.131.161802"
   year: 2023
-  lab: "Fermilab"
+  lab: "Fermilab Muon g-2 Collaboration (BNL E821 + FNAL Run-1–3 world average)"
+  note: "VALUE DEFECT (s921, owner decision pending) — LABEL REPAIRED: 116592059(22) x 10^-11 is the 2023 experimental WORLD AVERAGE (BNL + FNAL Run-1–3) printed in the cited PRL, not the Fermilab-only value 116592055(24) x 10^-11 from the same paper; the row said 'Fermilab 2023' until s921. STALE PHYSICS: the file's disjointness and 5σ locks (muon_gminus2_tension, muon_gminus2_five_sigma_derived) are true of the encoded 2020/2023 literals and historical after 2025 — FNAL final (Runs 1–6) 116592070.5(14.8) x 10^-11 (PRL 135, 101802, DOI 10.1103/7clf-sm2v) vs WP2025 116592033(62) x 10^-11 (Phys. Rep. 1143, 1, DOI 10.1016/j.physrep.2025.08.002) is 0.6σ, while the 2025 world average vs WP2020 stays 5.8σ. Numbers kept; owner decision whether to add the 2025 rows. Ledger: META/experimental-validation-2026-10-07/ledger-spectral_atomic.jsonl (muon_amu_fnal and muon_gminus2_tension rows)."
 - name: muon_amu_sm
   display_name: "Muon a_mu SM prediction (Aoyama et al. 2020)"
   lean_def: muon_amu_sm
@@ -44,6 +47,7 @@ contagion: 0
   doi: "10.1016/j.physrep.2020.07.006"
   year: 2020
   lab: "Theory (White Paper)"
+  note: "Superseded (s921 note, owner decision pending): WP2025 (Aliberti et al., Phys. Rep. 1143, 1 (2025), DOI 10.1016/j.physrep.2025.08.002) gives a_mu^SM = 116592033(62) x 10^-11 with lattice HVP — a +223 x 10^-11 move, about 3.0σ in quadrature with this row's 2020 error bar. The literal is kept as the WP2020 record."
 -/
 
 /- PLAIN
@@ -77,15 +81,24 @@ intervals are DISJOINT, and the significance is proved to lie in [5.1, 5.2)
 combined-sigma (`muon_gminus2_five_sigma_derived`) — a >5 sigma tension and
 possible new physics.
 
+**Status after 2025 (s921).** The Fermilab final result over Runs 1–6 is
+a_mu = 116592070.5(14.8) x 10^{-11} (127 ppb; PRL 135, 101802, DOI
+10.1103/7clf-sm2v; new world average 116592071.5(14.5) x 10^{-11}) and the
+2025 Theory White Paper, with lattice HVP, gives a_mu^SM = 116592033(62) x
+10^{-11} (Phys. Rep. 1143, 1, DOI 10.1016/j.physrep.2025.08.002): 0.6σ apart.
+The locks in this file are kernel-checked facts about the 2020/2023 literals
+encoded below and are now a historical record; whether to add the 2025 rows is
+an owner decision (ledger: META/experimental-validation-2026-10-07/ledger-spectral_atomic.jsonl).
+
 ## Main definitions
 
-- `muon_amu_fnal`  : a_mu = 116592059 x 10^{-11} +- 22 x 10^{-11} (Fermilab 2023)
+- `muon_amu_fnal`  : a_mu = 116592059 x 10^{-11} +- 22 x 10^{-11} (2023 world average BNL+FNAL, Fermilab PRL 2023; labelled "Fermilab 2023" until s921)
 - `muon_amu_sm`    : a_mu = 116591810 x 10^{-11} +- 43 x 10^{-11} (SM prediction)
 
 ## Main results
 
 - `muon_amu_positive`                 : the measured a_mu is positive
-- `muon_gminus2_tension`              : FNAL and SM intervals are disjoint
+- `muon_gminus2_tension`              : 2023-WA and WP2020-SM intervals are disjoint (historical after 2025, see above)
 - `muon_amu_consistent_with_qed_scale` : a_mu lies in the QED order-of-magnitude range
 - `classical_amu_zero_falsified`       : any theory predicting a_mu in [0, 0.001] is falsified
 - `muonGMinus2Test_consistent`        : testable prediction consistency
@@ -111,14 +124,30 @@ name has a formula-side witness rather than a free literal.
 Classical electrodynamics (predicting a_mu = 0) is formally falsified. If the anomaly
 persists, it would be evidence for new physics beyond the Standard Model -- possibly
 supersymmetric particles or dark photons contributing to virtual loops.
+Status (s921): the record named muon_amu_fnal is the 2023 experimental world average
+(labelled 'Fermilab 2023' until s921; the Fermilab-only value in the same paper is
+116592055(24) x 10^{-11}), and the Fermilab 2025 final result 116592070.5(14.8) x 10^{-11}
+(PRL 135, 101802) against the WP2025 SM value 116592033(62) x 10^{-11} (Phys. Rep. 1143, 1)
+leaves 0.6σ -- the disjointness and 5σ locks are true of the encoded 2020/2023 literals and
+are now a historical record; adding the 2025 rows is an owner decision.
 -/
 
 /- REFERENCES
-PAPER: Fermilab Muon g-2 Collaboration, "Measurement of the Positive Muon Anomalous Magnetic Moment to 0.20 ppm", PRL 131, 161802 (2023)
+PAPER: Aguillard et al. (Muon g-2 Collaboration), "Measurement of the Positive Muon Anomalous Magnetic Moment to 0.20 ppm", PRL 131, 161802 (2023)
   url: https://doi.org/10.1103/PhysRevLett.131.161802
   doi: 10.1103/PhysRevLett.131.161802
   cited_by: 850
-  "a_mu = 116592059(22) x 10^{-11}, combining Run-1 through Run-3 data"
+  "FNAL Run-1 through Run-3: a_mu = 116592055(24) x 10^{-11} (0.20 ppm); experimental world average (BNL + FNAL) a_mu = 116592059(22) x 10^{-11} (0.19 ppm) — the encoded record (arXiv:2308.06230)"
+
+PAPER: Aguillard et al. (Muon g-2 Collaboration), "Measurement of the Positive Muon Anomalous Magnetic Moment to 127 ppb", PRL 135, 101802 (2025)
+  url: https://doi.org/10.1103/7clf-sm2v
+  doi: 10.1103/7clf-sm2v
+  "Fermilab final result, Runs 1–6: a_mu = 116592070.5(14.8) x 10^{-11}; new world average 116592071.5(14.5) x 10^{-11} (arXiv:2506.03069) — not encoded; s921 owner decision"
+
+PAPER: Aliberti et al. (Muon g-2 Theory Initiative), "The anomalous magnetic moment of the muon in the Standard Model: an update", Phys. Rep. 1143, 1 (2025)
+  url: https://doi.org/10.1016/j.physrep.2025.08.002
+  doi: 10.1016/j.physrep.2025.08.002
+  "WP2025 with lattice HVP: a_mu^SM = 116592033(62) x 10^{-11}; a_mu^exp - a_mu^SM = 38(63) x 10^{-11} (arXiv:2505.21476) — not encoded; s921 owner decision"
 
 PAPER: Aoyama et al., "The anomalous magnetic moment of the muon in the Standard Model", Phys. Rep. 887, 1 (2020)
   url: https://doi.org/10.1016/j.physrep.2020.07.006
@@ -142,12 +171,37 @@ namespace PhysProof
 
 /-! ## Experimental data -/
 
-/-- Muon anomalous magnetic moment from Fermilab Muon g-2 experiment.
-    a_mu = 116592059(22) x 10^{-11}.
-    Reference: Fermilab Muon g-2 Collaboration, PRL 131, 161802 (2023). -/
+/-- Muon anomalous magnetic moment — the 2023 experimental WORLD AVERAGE
+    (BNL E821 + Fermilab Run-1–3), as reported in the Fermilab 2023 PRL:
+    a_mu = 116592059(22) x 10^{-11} (0.19 ppm). The Fermilab-only Run-1–3
+    value printed in the same paper is 116592055(24) x 10^{-11} (0.20 ppm).
+    Reference: Aguillard et al. (Muon g-2 Collaboration), PRL 131, 161802
+    (2023), arXiv:2308.06230.
+
+    **LABEL REPAIRED (s921):** until s921 this record was labelled
+    "Fermilab 2023" and its docstring said "from Fermilab Muon g-2
+    experiment" while carrying the world-average pair; the name
+    `muon_amu_fnal` is kept so that every consumer and the YAML `lean_def`
+    stay valid — read it as "the 2023 record reported by FNAL". No number
+    changed.
+
+    **VALUE DEFECT (s921, owner decision pending):** the physics this file
+    locks is historical. The Fermilab final result over Runs 1–6 is
+    a_mu = 116592070.5(14.8) x 10^{-11} (127 ppb; Aguillard et al., PRL 135,
+    101802 (2025), DOI 10.1103/7clf-sm2v, arXiv:2506.03069; new world average
+    116592071.5(14.5) x 10^{-11}), and the 2025 Theory White Paper with
+    lattice HVP gives a_mu^SM = 116592033(62) x 10^{-11} (Aliberti et al.,
+    Phys. Rep. 1143, 1 (2025), DOI 10.1016/j.physrep.2025.08.002,
+    arXiv:2505.21476). Experiment and theory are then 0.6σ apart (the 2025
+    world average vs WP2020 remains 5.8σ): `muon_gminus2_tension` and
+    `muon_gminus2_five_sigma_derived` are kernel-checked facts about the
+    encoded 2020/2023 literals, not about nature. Numbers kept; whether to
+    add the 2025 rows (and a non-disjointness lock) is an owner decision.
+    Ledger: `META/experimental-validation-2026-10-07/ledger-spectral_atomic.jsonl`
+    (`muon_amu_fnal`, `muon_amu_sm`, `muon_gminus2_tension` rows). -/
 def muon_amu_fnal : Measurement where
-  experimentName := "Muon anomalous magnetic moment (Fermilab 2023)"
-  source := "Fermilab Muon g-2 Collaboration, PRL 131, 161802 (2023)"
+  experimentName := "Muon anomalous magnetic moment (2023 world average BNL+FNAL, Fermilab PRL 2023)"
+  source := "Aguillard et al. (Muon g-2 Collaboration), Phys. Rev. Lett. 131, 161802 (2023)"
   doi := "10.1103/PhysRevLett.131.161802"
   year := 2023
   value := 116592059 / 100000000000 -- 1.16592059 x 10^{-3}
@@ -157,7 +211,14 @@ def muon_amu_fnal : Measurement where
 
 /-- Muon anomalous magnetic moment Standard Model prediction.
     a_mu = 116591810(43) x 10^{-11}.
-    Reference: Aoyama et al., Phys. Rep. 887, 1 (2020). -/
+    Reference: Aoyama et al., Phys. Rep. 887, 1 (2020).
+
+    **Superseded (s921 note, owner decision pending):** WP2025 (Aliberti et
+    al., Phys. Rep. 1143, 1 (2025), DOI 10.1016/j.physrep.2025.08.002) gives
+    a_mu^SM = 116592033(62) x 10^{-11} with lattice HVP — a +223 x 10^{-11}
+    move (≈ 3.0σ in quadrature with this record's 2020 error bar). The
+    literal is kept as the WP2020 record; the disjointness lock below is
+    about this literal. -/
 def muon_amu_sm : Measurement where
   experimentName := "Muon a_mu SM prediction (Theory White Paper)"
   source := "Aoyama et al., Phys. Rep. 887, 1 (2020)"
@@ -179,14 +240,23 @@ theorem muon_amu_positive :
 
 /-! ## Tension between experiment and SM prediction -/
 
-/-- The Fermilab measurement and SM prediction intervals are DISJOINT.
+/-- The 2023 world-average record (`muon_amu_fnal`) and the WP2020 SM
+    prediction intervals are DISJOINT.
 
-    FNAL interval: [116592037, 116592081] x 10^{-11}
+    FNAL interval: [116592037, 116592081] x 10^{-11} (`muon_amu_fnal` = the
+    2023 BNL+FNAL world average, s921 label repair)
     SM interval:   [116591767, 116591853] x 10^{-11}
 
     The SM upper bound (116591853) is strictly below the FNAL lower bound
     (116592037), so the 1-sigma intervals do not overlap. This is the formal
-    statement of the muon g-2 anomaly.
+    statement of the muon g-2 anomaly as it stood in 2023.
+
+    **Historical record (s921):** with the Fermilab 2025 final result
+    (116592070.5(14.8) x 10^{-11}, DOI 10.1103/7clf-sm2v) and WP2025
+    (116592033(62) x 10^{-11}, DOI 10.1016/j.physrep.2025.08.002) the
+    experiment–theory gap is 0.6σ; this theorem remains true of the encoded
+    2020/2023 literals and no longer describes nature. Owner decision pending
+    on adding the 2025 rows (see `muon_amu_fnal`).
 
     Proof: SM.value + SM.uncertainty = 116591853/100000000000
            FNAL.value - FNAL.uncertainty = 116592037/100000000000
@@ -217,7 +287,9 @@ theorem muon_gminus2_tension : muon_amu_sm.disjointFrom muon_amu_fnal :=
     quadrature combination assumes independent (uncorrelated) Gaussian
     uncertainties — the standard convention, named here explicitly. The
     experiment/theory tension itself (and the 2025 lattice-HVP debate around
-    the SM value) stays with the cited literature. -/
+    the SM value) stays with the cited literature. s921: after FNAL 2025 +
+    WP2025 the live tension is 0.6σ (see `muon_amu_fnal`); this bracket is
+    a historical record of the 2020/2023 literals. -/
 theorem muon_gminus2_five_sigma_derived :
     ((51 : ℝ)/10)^2 * ((muon_amu_fnal.uncertainty : ℝ)^2 +
         (muon_amu_sm.uncertainty : ℝ)^2) ≤
@@ -384,7 +456,8 @@ theorem muonGMinus2_band_contains_schwinger_derived :
 /-- **The one-loop Schwinger term alone is EXCLUDED by the FNAL interval — an
     honest-negation lock (pass 28), the muon dual of the electron's
     `schwinger_one_loop_overshoots`.** At the encoded CODATA-2022 `α`,
-    `α/(2π)` lies strictly BELOW the Fermilab 1σ lower edge
+    `α/(2π)` lies strictly BELOW the `muon_amu_fnal` 1σ lower edge (the
+    2023 world average, s921)
     `116592037×10⁻¹¹` — by more than `2×10⁴` measurement sigmas
     (`2.1×10⁴σ` fails from the pass-22 bracket, so `2×10⁴` is the honest
     round factor) — and the kernel brackets the residual:

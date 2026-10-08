@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "author": "Codex",
+  "recorded_at": "2026-10-08T01:18:15.974127+00:00",
+  "integrated_commit": "a8af33b25ae19731ce86a6eb08c4a59c515aed1c",
+  "reason": "Additional research landed during verification; retain the unchanged whole-Mathlib import ceiling of 50.",
+  "targeted_build_exit": 0,
+  "lake_jobs": 8286,
+  "log_sha256": "478b0b45832f17561fa421e53a2f2e799b53f93718e33ee0a21d6b2fc78ee29f",
+  "log": "import-narrowing-wave6-build.txt",
+  "entrypoint": "PortChecks imports the HadamardSupport facade so the default build reaches it.",
+  "modules": [
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean",
+      "before_sha256": "0546b77e795b4eed903c9fa48757e2c71a46c2c811f7b804a0e40a32ae6b2f67",
+      "after_sha256": "b4805f63429bda1409305a526a7a37cfb2fa9b386c169a1d4c33c72cb42acfe1",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Counting.lean",
+      "before_sha256": "d490d13efd16a93af7d4689fe349f59494951f66666b9fd78a1ac4ebef637d26",
+      "after_sha256": "c47ee2351612d3295f1135ca4d6a2ffde45fc9f648e21f87ae395957da2bbecd",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean",
+      "before_sha256": "b3ca6173f9595d98cd214909f9499cc662a60c85ba86bf429c049cc96f854b1b",
+      "after_sha256": "fcff4f20e6472a546f336726f347e2a84674efecb2eca54ff32065e635315381",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorLimits.lean",
+      "before_sha256": "350991fef0c8b97bce4882aaa618868443e408eedb3e4d30ad547ea4df837f4c",
+      "after_sha256": "9e21970c04c04f3161771d1107fac5366e9d2c4425bbbeec818c152553171014",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorProducts.lean",
+      "before_sha256": "d244ebd0ecb9b8e9f73be613e63d241dadc9d5601fa096b50a60ffc0d05d3b13",
+      "after_sha256": "7b3f3b602ded0c6de73c02851bf87f5d0bed275ab1b2d612154464b26de66d62",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Exponential.lean",
+      "before_sha256": "0951f9497ea438af2961ed5b4123205bed09bb4993643546533f269c3ff641cd",
+      "after_sha256": "e8f6293f89efaf6f692527c26c6e714759536bd63718c351fede3ecb6f3c87c7",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Factorization.lean",
+      "before_sha256": "a3f14a50fe32c83aa416ae6e0cd3eb1a41df6d956b7374b9bc5eff98b9ad7885",
+      "after_sha256": "68db4358343ea4dc4a675f0e51cd0f7ddd16c2d87a128c40ccefcc55b35653fc",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Growth.lean",
+      "before_sha256": "6d3893cfea93c4e43084b89e0f7f79db23d2b2ae40b318dc7dc586c3f29352eb",
+      "after_sha256": "310ff36f80d3b639afd9cd087eb8d5614b0c974b9c2a6e2ac472dd5056e79b20",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean",
+      "before_sha256": "0e83ccdaaba8a95e8b1274bd7e0b98f5a8b33eeb49d12dc3b6e027405e1a4436",
+      "after_sha256": "1e7097537cb6d4998867755fe49f5f8779d0c9ff93f400ac1598fba3230b79ac",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean",
+      "before_sha256": "ee378b42799fa5cd93143ebb50f304a62c4679cf24e524f155300e155e6fd5f0",
+      "after_sha256": "5179a35e3c1b1317a5053ae17e4583b25ad4d5f9c036e078bc39a7ea6ace3450",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Summability.lean",
+      "before_sha256": "0b9da8f9c6bb9432b1da32264a4ac77db93aad1094f1fad4c98e32ab7c788f48",
+      "after_sha256": "8836dc5bc90adf656376fc4c4892df98c4d9eae61b11db9091fc2ac7f666ac55",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/IdentityChannelCapacity.lean",
+      "before_sha256": "165dc56f59e1b2371f2e3cdbe115686ae7984f83beecbf94bc171905c2d14feb",
+      "after_sha256": "14386157120f34bbea503b2ddf7fc0ef1fe3faf4530114e465f811ce08384ccd",
+      "non_import_lines_identical": true
+    }
+  ]
+}

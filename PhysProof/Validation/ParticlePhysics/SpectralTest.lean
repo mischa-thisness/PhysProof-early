@@ -13,7 +13,7 @@ ref: Matveev et al. (2013), CODATA 2018
 url: https://en.wikipedia.org/wiki/Rydberg_formula
 links:
   - Matveev et al. 2013: Precision Measurement of the Hydrogen 1S-2S Frequency via a 920-km Fiber Link | https://doi.org/10.1103/PhysRevLett.110.230801 | paper
-  - Parthey et al. 2011: Improved Measurement of the Hydrogen 1S-2S Transition Frequency | https://arxiv.org/abs/1107.3101 | paper
+  - Parthey et al. 2011 (earlier MPQ record 2466061413187035(10) Hz — superseded, NOT the encoded datum; cited for it until s797): Improved Measurement of the Hydrogen 1S-2S Transition Frequency | https://doi.org/10.1103/PhysRevLett.107.203001 | paper
 integrity: 100
 findings: 0
 contagion: 0
@@ -131,11 +131,15 @@ falsification chains.
 
 /- REFERENCES
 PAPER: Matveev et al., "Precision Measurement of the Hydrogen 1S-2S Frequency via a 920-km Fiber Link", PRL 110, 230801 (2013)
+  url: https://doi.org/10.1103/PhysRevLett.110.230801
+  doi: 10.1103/PhysRevLett.110.230801
+  "Hydrogen 1S-2S: 2466061413187018 +- 11 Hz, fractional uncertainty 4.5 x 10^{-15} — the encoded datum (CODATA-2022 input A7; attribution corrected s797, this references block repaired s921)"
+
 PAPER: Parthey et al., "Improved Measurement of the Hydrogen 1S-2S Transition Frequency", PRL 107, 203001 (2011)
   url: https://doi.org/10.1103/PhysRevLett.107.203001
   doi: 10.1103/PhysRevLett.107.203001
   cited_by: 580
-  "Hydrogen 1S-2S: 2466061413187018 +- 11 Hz, fractional uncertainty 4.5 x 10^{-15}"
+  "Earlier MPQ record 2466061413187035 +- 10 Hz — superseded; this entry carried Matveev's number until s921 (the two agree at 1.1 sigma)"
 
 PAPER: Tiesinga et al., "CODATA recommended values of the fundamental physical constants: 2018", Rev. Mod. Phys. 93, 025010 (2021)
   url: https://doi.org/10.1103/RevModPhys.93.025010
@@ -385,7 +389,8 @@ theorem wrong_ratio_falsified (T : Prop)
   exact absurd energy_ratio_1s_2s (hT h)
 
 /-- Any theory predicting the 1S-2S frequency is outside the Rydberg-consistent
-    interval [2465 THz, 2468 THz] is falsified by the Parthey 2011 measurement.
+    interval [2465 THz, 2468 THz] is falsified by the Matveev 2013 measurement
+    (this docstring said Parthey 2011 until s921; the datum is Matveev's since s797).
 
     s711 RESTATEMENT (name-claim lint catch, first live run): the previous
     statement took `hT : T → consistentWith …` and concluded
@@ -400,12 +405,13 @@ theorem rydberg_inconsistent_theory_falsified (T : Prop)
   intro h
   exact absurd hydrogen_1s_2s_consistent_with_rydberg (hT h)
 
-/-- The Parthey 2011 measurement is consistent with the interval [0, 2470 THz]:
+/-- The Matveev 2013 measurement is consistent with the interval [0, 2470 THz]:
     value − uncertainty = 2466061413187007 ≥ 0 and
     value + uncertainty = 2466061413187029 ≤ 2470000000000000
     (headroom ≈ 3.94×10¹² Hz).
     Derived: both endpoint inequalities, exact ℚ arithmetic (norm_num).
-    Cited: value 2466061413187018 ± 11 Hz from Parthey et al. 2011. -/
+    Cited: value 2466061413187018 ± 11 Hz from Matveev et al. 2013 (PRL 110,
+    230801; this docstring said Parthey et al. 2011 until s921). -/
 theorem hydrogen_1s_2s_consistent_below_2470THz :
     hydrogen_1s_2s.consistentWith (Set.Icc (0 : ℝ) 2470000000000000) :=
   Measurement.consistentWith_Icc _ _ _
@@ -456,8 +462,9 @@ theorem high_frequency_theory_falsified (T : Prop)
 /-- Phantom type identifying the hydrogen 1S-2S transition as a testable prediction. -/
 inductive Hydrogen1S2STest : Type
 
-/-- The hydrogen 1S-2S transition as a testable prediction: the Parthey 2011
-    measurement (2466061413187018 +- 11 Hz) is compared against the Rydberg
+/-- The hydrogen 1S-2S transition as a testable prediction: the Matveev 2013
+    measurement (2466061413187018 +- 11 Hz; PRL 110, 230801 — this docstring
+    said Parthey 2011 until s921) is compared against the Rydberg
     prediction interval [2465 THz, 2468 THz]. -/
 noncomputable instance : TestablePrediction Hydrogen1S2STest where
   theoreticalBound := Set.Icc 2465000000000000 2468000000000000

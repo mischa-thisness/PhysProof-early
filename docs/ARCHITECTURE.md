@@ -124,6 +124,7 @@ PhysProof/
 │   │       └── DimensionalEmergence.lean       # Graph dimension, Wheeler's law without law (Phase 6K)
 │   │
 │   ├── Analysis/
+│   │   ├── ComplexAnalysis/                    # Hadamard factorization + rectangular simple-pole residues
 │   │   ├── CoulombForm/                        # Nonempty weak-derivative form domain, Hardy and energy bounds
 │   │   ├── UnboundedOperator/
 │   │   │   ├── Basic.lean                      # Core definitions

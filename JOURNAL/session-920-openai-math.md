@@ -274,3 +274,46 @@ handoff are useful pieces with different unfinished neighbours. The floor does
 not construct time evolution; the handoff does not establish NP ⊆ QMA or P ≠ NP.
 Analogy confidence 97/100: the “floor” is a lower bound on a form, and the “handoff”
 is an actual TM2 transfer with a proved polynomial bound.
+
+
+### 2026-10-08 — Codex: analytic tools and an operational one-bit theorem
+
+The campaign is now **14 done / 2 partial / 1 queued**. A15 supplies Hadamard
+factorization for growth-bounded nonzero entire functions and rectangle residues
+for finitely many simple poles. A09's final component proves unassisted noiseless
+qubit capacity exactly one bit per qubit: arbitrary mixed-state block encodings,
+one collective POVM decoder, vanishing average error, a dimension-based converse,
+and explicit zero-error computational-basis coding. The benchmark value is tied
+to this operational definition, not merely to the arithmetic `log₂ 2 = 1`.
+
+No RH, general higher-order-pole residue theorem, noisy-channel capacity formula,
+accessible-information inequality, Casini bound, or NP inclusion is claimed.
+The old benchmark prose conflated an entropy bound with an accessible-information
+bound; the comment now distinguishes those from the new operational theorem.
+
+The 15 complex-analysis modules retain Apache-2.0 provenance from the pinned
+PNT+ patch. Its custom additive-combination tactic was replaced by direct rewriting.
+Five pure-kernel guards and the actual identity-function / unit-square examples
+pass. The capacity proof and benchmark bridge also carry pure-kernel guards.
+The main build passed **8826 jobs** with **zero errors** from six linters across
+**15057 + 16281** source/generated declarations. Source commit `b0dee7a97`;
+receipts `wave6-local-final.log`, `identity-capacity.log`, `wave6-port-files.json`,
+and `wave6-main-build.txt` live under the audit's `receipts/` directory.
+
+The first full complex-analysis integration passed 8829 jobs. A later whitespace
+rebuild failed when concurrent merge activity removed staged files from the main
+checkout. The isolated copy preserved all source; a dedicated source commit was
+then landed, and the current combined build above passed. The declaration counts
+refer to each measured tree, not a comparison of proof quality. No shared files
+or another author's records were reverted to recover our batch.
+
+Publication remains separate: wave-5 retries refused stale compiler/census data
+after concurrent source edits. The wave-4 readback above is still historical
+only. Next are the modular-theory port, remaining machine bridges, and publication
+with a current census plus exact public catalogue readback.
+
+**In plain language (confidence 97/100):** the analytic tools reconstruct an
+entire function from its zeros and measure residues inside a contour. The coding
+theorem is a different result: in a noiseless, unassisted channel, one qubit can
+reliably carry one ordinary bit, and joint decoding cannot raise that asymptotic
+rate. Neither result settles the open physics bridges it may later support.

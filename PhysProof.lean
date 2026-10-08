@@ -542,6 +542,8 @@ import PhysProof.Analysis.UnboundedOperator.DiagonalMassGap
 import PhysProof.Analysis.UnboundedOperator.DiagonalRepresents
 import PhysProof.Analysis.UnboundedOperator.DiagonalCPTInstance
 import PhysProof.Analysis.UnboundedOperator.MomentumOperatorSpectrum
+import PhysProof.Validation.QuantumInfo.IdentityCapacityBenchmark
+import PhysProof.Analysis.ComplexAnalysis.PortChecks
 -- Foundations: Cognition + Metatheory (Phase 10 — The Common Model, Compiled,
 -- Papers/common-model/; the Common Model of Cognition Bulletin corpus, Carleton
 -- OJS, three issues reprinting the 2013/2017/2018 AAAI-BICA symposia)

@@ -12,6 +12,7 @@ ref: Lundeen & Pipkin (1981), Eides et al. (2001)
 url: https://doi.org/10.1103/PhysRevLett.46.232
 links:
   - Pachucki 1994: The Lamb Shift of Hydrogen and Low-Energy Tests of QED | https://arxiv.org/abs/hep-ph/9411356 | paper
+  - Bezginov et al. 2019: A measurement of the atomic hydrogen Lamb shift and the proton charge radius (Science 365, 1007) | https://doi.org/10.1126/science.aau7807 | paper
 integrity: 100
 findings: 0
 contagion: 0
@@ -30,6 +31,7 @@ contagion: 0
   doi: "10.1103/PhysRevLett.46.232"
   year: 1981
   lab: "Harvard"
+  note: "VALUE DEFECT (s921, owner decision pending) — superseded datum: the modern 2S1/2–2P1/2 Lamb shift is Bezginov et al., Science 365, 1007 (2019), DOI 10.1126/science.aau7807: 1057.8298(32) MHz (CODATA-2022 input A29), whose 1σ interval [1057.8266, 1057.8330] is DISJOINT from this row's [1057.836, 1057.854] (1.6σ in quadrature; the 1981 abstract itself says the result is not in good agreement with theory). lamb_shift_consistent_with_qed rests on the 1 kHz overlap sliver [1057.836, 1057.837] with Eides 2001, which the 2019 datum does not share (Bezginov vs Eides: 0.6σ, overlapping). Numbers kept; owner decision whether to add the 2019 row with a 1981→2019 disjointness lock. Ledger: META/experimental-validation-2026-10-07/ledger-spectral_atomic.jsonl (lamb_shift_2s_2p rows)."
 - name: lamb_shift_qed_prediction
   display_name: "Lamb shift QED prediction (Eides et al. 2001)"
   lean_def: lamb_shift_qed_prediction
@@ -81,7 +83,7 @@ radiative corrections and motivated the development of renormalization.
 ## Main results
 
 - `lamb_shift_positive`            : the shift is positive (2S above 2P)
-- `lamb_shift_consistent_with_qed` : measured and predicted 1-sigma intervals overlap
+- `lamb_shift_consistent_with_qed` : measured and predicted 1-sigma intervals overlap (a 1 kHz sliver; the 2019 datum is 1σ-disjoint from the 1981 one — s921 note)
 - `lamb_shift_falsifies_dirac`     : Dirac theory (zero shift) is falsified
 - `lambShiftTest_consistent`       : TestablePrediction instance is consistent
 
@@ -136,6 +138,11 @@ PAPER: Eides, Grotch & Shelyuto, "Theory of Light Hydrogenlike Atoms", Phys. Rep
   cited_by: 650
   "State-of-the-art QED prediction: 1057.833 +- 0.004 MHz"
 
+PAPER: Bezginov et al., "A measurement of the atomic hydrogen Lamb shift and the proton charge radius", Science 365, 1007 (2019)
+  url: https://doi.org/10.1126/science.aau7807
+  doi: 10.1126/science.aau7807
+  "2S1/2-2P1/2 Lamb shift 1057.8298(32) MHz (CODATA-2022 input A29), r_p = 0.833(10) fm — modern datum, 1-sigma disjoint from Lundeen-Pipkin 1981; not encoded (s921 owner decision)"
+
 PAPER: Lamb & Retherford, "Fine Structure of the Hydrogen Atom by a Microwave Method", Phys. Rev. 72, 241 (1947)
   url: https://doi.org/10.1103/PhysRev.72.241
   doi: 10.1103/PhysRev.72.241
@@ -162,7 +169,12 @@ namespace PhysProof
 /-- Lundeen & Pipkin (PRL 46, 232, 1981) measure the hydrogen Lamb shift
     E(2S_{1/2}) - E(2P_{1/2}) = 1057.845 +- 0.009 MHz using the separated
     oscillatory field method. This is one of the most precise determinations
-    of the classic QED radiative correction. -/
+    of the classic QED radiative correction.
+
+    s921 note: the 1981 abstract itself reports that the result "is not in good
+    agreement with theory"; the modern datum is Bezginov et al. 2019,
+    1057.8298(32) MHz, 1σ-disjoint from this one — see
+    `lamb_shift_consistent_with_qed`. -/
 def lamb_shift_2s_2p : Measurement where
   experimentName := "Hydrogen 2S-2P Lamb shift (Lundeen & Pipkin 1981)"
   source := "Lundeen & Pipkin, PRL 46, 232 (1981)"
@@ -202,7 +214,21 @@ theorem lamb_shift_positive :
     QED interval is [1057.829, 1057.837] MHz. The overlap is [1057.836, 1057.837],
     a narrow but nonzero region confirming agreement.
 
-    Formally: QED upper (1057837/1000) > measured lower (1057836/1000). -/
+    Formally: QED upper (1057837/1000) > measured lower (1057836/1000).
+
+    **VALUE DEFECT (s921, owner decision pending) — superseded datum:** this
+    overlap is a 1 kHz sliver, and the modern measurement does not share it.
+    Bezginov et al., Science 365, 1007 (2019), DOI 10.1126/science.aau7807,
+    give 1057.8298(32) MHz (CODATA-2022 input A29): its 1σ interval
+    [1057.8266, 1057.8330] MHz is DISJOINT from Lundeen–Pipkin's
+    [1057.836, 1057.854] (1.6σ in quadrature), while it overlaps the Eides 2001
+    value (0.6σ). So "measured agrees with QED" holds for the encoded 1981
+    literal only through the sliver [1057.836, 1057.837]; against the 2019 datum
+    the 1981 value is the outlier. The theorem and both literals are kept
+    unchanged; the honest refresh (a 2019 row plus a 1981→2019 disjointness
+    lock, idiom of `alpha_codata_shift_detected`) is an owner decision.
+    Ledger: `META/experimental-validation-2026-10-07/ledger-spectral_atomic.jsonl`
+    (`lamb_shift_2s_2p` rows). -/
 theorem lamb_shift_consistent_with_qed :
     ¬ (lamb_shift_2s_2p.disjointFrom lamb_shift_qed_prediction) := by
   intro hd

@@ -1,6 +1,6 @@
 # OpenAI math integration ledger
 
-Author: Codex. 2026-10-08T00:40:06.986054+00:00
+Author: Codex. 2026-10-08T01:05:50.657900+00:00
 
 This is generated from `integration.json`. The original audit remains unchanged.
 
@@ -16,15 +16,15 @@ Source inspection, local builds, independent replay and publication are distinct
 | A06 | A measure-based entropy-to-variance bound | done | PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean; receipts/entropy-build.log; receipts/wave2-full-build.txt |
 | A07 | Frozen capstone statements and Comparator | done | comparator/manifest.json; comparator/README.md; receipts/capstones-replay.log; receipts/capstone-rejection-controls.log; receipts/frozen-reference-rejection.log |
 | A08 | QMA definitions and NP inclusion | partial | PhysProof/Foundations/Complexity/QMA.lean; receipts/qma-build.log; receipts/wave5-main-build.txt |
-| A09 | Derive the quantum benchmark statements | partial | PhysProof/Validation/QuantumInfo/DerivedQuantumBenchmarks.lean; receipts/wave4-main-build.txt |
+| A09 | Derive the quantum benchmark statements | done | PhysProof/Validation/QuantumInfo/DerivedQuantumBenchmarks.lean; PhysProof/Validation/QuantumInfo/IdentityCapacityBenchmark.lean; PhysProof/Physics/Quantum/IdentityChannelCapacity.lean; receipts/identity-capacity.log; receipts/wave6-main-build.txt |
 | A10 | State the two-dimensional area-law target | done | PhysProof/Targets/GridAreaLaw.lean; PhysProof/Physics/Quantum/GridState.lean; receipts/wave5-main-build.txt |
 | A11 | Simply connected spheres toward SU(N) | done | PhysProof/Topology/SphereCover.lean; PhysProof/Topology/PresentationVanKampen.lean; PhysProof/Algebra/LieGroup/MatrixLieGroup.lean; receipts/wave3-main-build.txt |
 | A12 | GW150914 radiated-energy validation | done | PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean; receipts/wave3-main-build.txt |
 | A13 | A lower bound for the hydrogen energy form | done | PhysProof/Physics/Quantum/HydrogenForm.lean; receipts/hydrogen-area-targets.log; receipts/wave5-main-build.txt |
 | A14 | Machine-level complexity bridges | partial | PhysProof/Foundations/Complexity/FiniteComposition.lean; PhysProof/Foundations/Complexity/PolyTimeClosure.lean; PhysProof/Foundations/Metatheory/PvsNPCompiled.lean; receipts/polytime-closure-build.log; receipts/wave5-main-build.txt |
-| A15 | Hadamard and rectangle-residue ports | queued | Integration candidate from the source audit; no local verification yet. |
+| A15 | Hadamard and rectangle-residue ports | done | PhysProof/Analysis/ComplexAnalysis/PortChecks.lean; receipts/wave6-local-final.log; receipts/wave6-port-files.json; receipts/wave6-main-build.txt |
 | A16 | Cite forced-flow universal computation | done | PhysProof/Targets/DigitalPhysicsBootstrap.lean; PhysProof/Targets/SpectralGapUndecidability.lean; receipts/wave3-main-build.txt |
-| A17 | Longer-term operator algebra and quantum matter | queued | Integration candidate from the source audit; no local verification yet. |
+| A17 | Longer-term operator algebra and quantum matter | queued | The 25-module Tomita construction closure has been audited and is being adapted in the isolated worktree. No main-tree modular-theory result yet. Casini needs additional relative-entropy and representation bridges; the conformal-net and Laughlin options remain separate scope decisions. |
 | S01 | docs/FRONTIER-RESEARCH.md:80-86 checked | done | docs/FRONTIER-RESEARCH.md |
 | S02 | FRONTIER-RESEARCH.md:78, :280; docs/STRATEGY.md:157 | done | docs/FRONTIER-RESEARCH.md; docs/STRATEGY.md |
 | S03 | FRONTIER-RESEARCH.md:30 (also :31-33, :42-47, :216, :279); docs/QUANTUM-GRAVITY-ROADMAP.md:43-45 checked | done | docs/FRONTIER-RESEARCH.md; docs/QUANTUM-GRAVITY-ROADMAP.md |
