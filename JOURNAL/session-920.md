@@ -511,3 +511,31 @@ In plain language: the sorter keeps both pages intact, and the envelope rule
 keeps a short certificate recoverable inside a fixed-size packet. The complete
 fast checker still needs its envelope machinery and verifier connections.
 Analogy confidence: 98/100.
+
+### Codex continuation: placement preserves neighboring storage
+
+The generic embedding now places a checked phase in a larger machine without
+changing its successful step count or touching extra tapes/registers. A concrete
+reader takes five steps on 010 while preserving neighboring 101; its separately
+checked sixth step executes the continuation and prepends 0. Saturated unary
+subtraction and a clean linear-time zero writer provide two further padding
+primitives. Three modules, 470 lines, no new sorry or axiom. The full main build
+passes **8,887 jobs**, **16,867 declarations plus 18,462 generated**, all six
+linters. Scope, source hashes and receipts: `META/openai-math-review-2026-10-06/WAVE13-HANDOFF.md`.
+
+Wave 12's public catalogue matches exactly and both browser suites pass, including
+More-menu access, the stick-bug link, verified-only celebrations and reduced
+motion. Final release verification retained one inconclusive Progress-line row
+because the shared tree moved. Its receipts remain separate from a fully
+verified publication. The new handoff artwork teaches the phase boundary with
+desktop/portrait layouts; moving arrows illustrate timing rather than every state.
+
+The next decision is machine assembly: preserve the certificate while computing
+its envelope, prove malformed-frame rejection where required, and connect that
+normalizer to both directions of the original NP definitions. A14 remains partial.
+The embedding alone does not guarantee finite types or clean output for arbitrary
+extra storage; those obligations belong to each assembled finite machine.
+
+In plain language: moving a tool onto a larger bench preserves its neighbors.
+Passing control to another tool has a checked boundary; it does not silently
+claim that the next tool has already run. Analogy confidence: 98/100.

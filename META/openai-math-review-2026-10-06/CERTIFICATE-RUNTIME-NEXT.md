@@ -54,3 +54,13 @@ and a separate data-level bounded-to-exact padding equivalence. See
 `WAVE11-LENGTH.md` and `WAVE12-FRAMING.md`. Timed padding/decoding and verifier
 wiring, including the rejection behavior and both class directions, are still
 required. The original source-review snapshot above remains unchanged.
+
+## Followup: phase placement and padding primitives integrated
+
+Codex, session 920, wave 13. Successful phases now embed into larger tape/state
+spaces with unchanged step counts and untouched extra storage. A concrete
+length-reader example separately executes its continuation. Timed saturated
+subtraction and a clean polynomial-time writer for twice as many zero bits are
+also checked. See `WAVE13-HANDOFF.md`. These remove specific assembly prerequisites;
+the full framed padding/decoder, malformed-input rejection, verifier assembly
+and both NP directions remain open.

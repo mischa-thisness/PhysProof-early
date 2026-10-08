@@ -1,0 +1,33 @@
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh
+Full log SHA256: 4b2efba1b7e2a437f3dbaca20af8a048804cbbe24f39b6e10375ab7bed66e897
+
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean:220:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean:230:0: PhysProof.CookLevin.Machines.MachineComposition.embeddedExecution {K E Λ Λextra σ τ : Type} {Γ : K → Type}
+  {Δ : E → Type} [DecidableEq K] [DecidableEq E] (haltTarget : Option (Λ ⊕ Λextra)) (extraState : τ)
+  (extraTapes : (e : E) → List (Δ e)) (source : Λ → Turing.TM2.Stmt Γ Λ σ)
+  (extra : Λextra → Turing.TM2.Stmt (MachineEmbedding.Alphabet Γ Δ) (Λ ⊕ Λextra) (σ × τ))
+  {start finish : Turing.TM2.Cfg Γ Λ σ} {budget : ℕ}
+  (execution : StateTransition.EvalsToInTime (Turing.TM2.step source) start (some finish) budget) :
+  StateTransition.EvalsToInTime (Turing.TM2.step (MachineEmbedding.program haltTarget source extra))
+    (MachineEmbedding.configuration haltTarget extraState extraTapes start)
+    (some (MachineEmbedding.configuration haltTarget extraState extraTapes finish)) budget
+ℹ [8885/8887] Built PhysProof.Foundations.Complexity.CookLevin.EmbeddingChecks (1.3s)
+info: PhysProof/Foundations/Complexity/CookLevin/EmbeddingChecks.lean:66:0: PhysProof.CookLevin.Machines.EmbeddingChecks.lengthTrace (bits marker : List Bool) :
+  Trace (TM2.step program) (bits.length + 2) (placed (initList WordLengthMachine.machine bits) marker)
+    (placed (haltList WordLengthMachine.machine (natBits bits.length)) marker)
+info: PhysProof/Foundations/Complexity/CookLevin/EmbeddingChecks.lean:67:0: PhysProof.CookLevin.Machines.EmbeddingChecks.continuedLengthTrace (bits marker : List Bool) :
+  Trace (TM2.step program) (bits.length + 3) (placed (initList WordLengthMachine.machine bits) marker)
+    (finished (haltList WordLengthMachine.machine (natBits bits.length)) (false :: marker))
+⚠ [8886/8887] Built PhysProof (23s)
+warning: PhysProof.lean:1151:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1245:0: -- Found 0 errors in 16867 declarations (plus 18462 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+Build completed successfully (8887 jobs).

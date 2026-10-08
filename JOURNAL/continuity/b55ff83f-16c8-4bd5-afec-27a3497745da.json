@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "920",
+  "investigation_id": "openai-math-integration",
+  "subject": {
+    "kind": "decision",
+    "id": "s920-openai-np-encoding"
+  },
+  "status": "open",
+  "summary": "Wave 13 integrates exact-step phase embedding with preserved neighboring storage, a separately executed continuation, saturated unary subtraction and clean linear-time zero generation. Full main build passes 8887 jobs and six linters. Complete padding/decoding with rejection, verifier assembly and both NP directions remain open.",
+  "evidence": [
+    {
+      "label": "Wave 13 report",
+      "path": "META/openai-math-review-2026-10-06/WAVE13-HANDOFF.md"
+    },
+    {
+      "label": "Integrated build",
+      "path": "META/openai-math-review-2026-10-06/receipts/wave13-main-build.txt"
+    }
+  ],
+  "id": "b55ff83f-16c8-4bd5-afec-27a3497745da",
+  "recorded_at": "2026-10-08T04:14:46.799168Z"
+}

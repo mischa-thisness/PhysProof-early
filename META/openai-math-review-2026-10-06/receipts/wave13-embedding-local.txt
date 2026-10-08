@@ -1,0 +1,48 @@
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.EmbeddingChecks
+Full log SHA256: 468236bfd50458264b3d4ee951ee1856332828f9b709326d09d6f35f6dd678cb
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:5:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+ℹ [8278/8281] Replayed PhysProof.Foundations.Complexity.PolyTimeClosure
+info: PhysProof/Foundations/Complexity/PolyTimeClosure.lean:66:0: PhysProof.Complexity.InP.precompose {L : DecisionProblem} (hL : InP L) {f : List Bool → List Bool}
+  (hf : Turing.TM2ComputableInPolyTime id id f) : InP (L ∘ f)
+info: PhysProof/Foundations/Complexity/PolyTimeClosure.lean:67:0: PhysProof.Complexity.InP.complement {L : DecisionProblem} (hL : InP L) : InP fun x ↦ !L x
+ℹ [8279/8281] Replayed PhysProof.Foundations.Complexity.CookLevin.WordLengthMachine
+info: PhysProof/Foundations/Complexity/CookLevin/WordLengthMachine.lean:172:0: PhysProof.CookLevin.Machines.WordLengthMachine.preservingUnary {K : Type} [DecidableEq K]
+  (source scratch destination : K) (hs : source ≠ scratch) (hd : source ≠ destination) (ht : scratch ≠ destination)
+  (base : K → List Bool) (empty : base scratch = []) (suffix : List Bool)
+  (delimiter : base destination = false :: suffix) :
+  (MachineComposition.advance (TM2.step (preservingProgram source scratch destination)))^[3 * (base source).length + 2]
+      (some { l := some 0, var := (((), ()), none), stk := base }) =
+    some
+      { l := none, var := (((), ()), none),
+        stk := Function.update base destination (natBits (base source).length ++ suffix) }
+info: PhysProof/Foundations/Complexity/CookLevin/WordLengthMachine.lean:173:0: PhysProof.CookLevin.Machines.WordLengthMachine.polynomialBound (p : Polynomial ℕ) :
+  TM2ComputableInPolyTime id natBits fun bits ↦ Polynomial.eval bits.length p
+⚠ [8280/8281] Built PhysProof.Foundations.Complexity.CookLevin.MachineEmbedding (18s)
+warning: PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean:200:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean:220:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean:230:0: PhysProof.CookLevin.Machines.MachineComposition.embeddedExecution {K E Λ Λextra σ τ : Type} {Γ : K → Type}
+  {Δ : E → Type} [DecidableEq K] [DecidableEq E] (haltTarget : Option (Λ ⊕ Λextra)) (extraState : τ)
+  (extraTapes : (e : E) → List (Δ e)) (source : Λ → Turing.TM2.Stmt Γ Λ σ)
+  (extra : Λextra → Turing.TM2.Stmt (MachineEmbedding.Alphabet Γ Δ) (Λ ⊕ Λextra) (σ × τ))
+  {start finish : Turing.TM2.Cfg Γ Λ σ} {budget : ℕ}
+  (execution : StateTransition.EvalsToInTime (Turing.TM2.step source) start (some finish) budget) :
+  StateTransition.EvalsToInTime (Turing.TM2.step (MachineEmbedding.program haltTarget source extra))
+    (MachineEmbedding.configuration haltTarget extraState extraTapes start)
+    (some (MachineEmbedding.configuration haltTarget extraState extraTapes finish)) budget
+ℹ [8281/8281] Built PhysProof.Foundations.Complexity.CookLevin.EmbeddingChecks (3.7s)
+info: PhysProof/Foundations/Complexity/CookLevin/EmbeddingChecks.lean:66:0: PhysProof.CookLevin.Machines.EmbeddingChecks.lengthTrace (bits marker : List Bool) :
+  Trace (TM2.step program) (bits.length + 2) (placed (initList WordLengthMachine.machine bits) marker)
+    (placed (haltList WordLengthMachine.machine (natBits bits.length)) marker)
+info: PhysProof/Foundations/Complexity/CookLevin/EmbeddingChecks.lean:67:0: PhysProof.CookLevin.Machines.EmbeddingChecks.continuedLengthTrace (bits marker : List Bool) :
+  Trace (TM2.step program) (bits.length + 3) (placed (initList WordLengthMachine.machine bits) marker)
+    (finished (haltList WordLengthMachine.machine (natBits bits.length)) (false :: marker))
+Build completed successfully (8281 jobs).

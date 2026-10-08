@@ -230,6 +230,8 @@ import PhysProof.Foundations.Complexity.CookLevin.PolynomialMachine
 import PhysProof.Foundations.Complexity.CookLevin.UnaryCompare
 import PhysProof.Foundations.Complexity.CookLevin.PairSplitMachine
 import PhysProof.Foundations.Complexity.CookLevin.CertificatePadding
+import PhysProof.Foundations.Complexity.CookLevin.EmbeddingChecks
+import PhysProof.Foundations.Complexity.CookLevin.UnaryPadding
 import PhysProof.Foundations.Computability.CounterUniversality.PortChecks
 import PhysProof.Physics.Quantum.HarmonicOscillator
 import PhysProof.Physics.Quantum.BellTheorem

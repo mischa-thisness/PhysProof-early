@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-07 · Codex · session 920",
+  "updated_at": "2026-10-08T04:14:21.176448+00:00",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -239,7 +239,7 @@
       "targets": "PvsNPCompiled.lean C4, C5, C7; PolyTime.lean:100-102; TuringComplete.lean:80-82",
       "audit_level": "L2",
       "status": "partial",
-      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. A finite TM2 now evaluates each fixed natural polynomial on unary inputs within a proved polynomial bound, with clean halting tapes. Actual word-length machines and polynomial-bound composition now pass, as do equality/upper-bound comparators with exact residual tapes. A finite splitter preserves both framed words in 3|x|+4 steps. Data-level padding proves bounded certificates are recoverable from exact 2B+1-bit envelopes. Remaining: timed padding/decoding, verifier wiring, machine-level certificate normalization, full NP-class equivalence, actual polynomial-time CNF serialization, and unbounded-counter encoding into byte-valued BF cells.",
+      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. A finite TM2 now evaluates each fixed natural polynomial on unary inputs within a proved polynomial bound, with clean halting tapes. Actual word-length machines and polynomial-bound composition now pass, as do equality/upper-bound comparators with exact residual tapes. A finite splitter preserves both framed words in 3|x|+4 steps. Data-level padding proves bounded certificates are recoverable from exact 2B+1-bit envelopes. Generic phase embedding now preserves successful step counts and neighboring storage; a continuation example runs its own next step. Timed saturated subtraction and clean zero generation supply padding primitives. Remaining: assembled padding/decoding with rejection, verifier wiring, machine-level certificate normalization, full NP-class equivalence, actual polynomial-time CNF serialization, and unbounded-counter encoding into byte-valued BF cells.",
       "evidence": [
         "PhysProof/Foundations/Complexity/FiniteComposition.lean",
         "PhysProof/Foundations/Complexity/PolyTimeClosure.lean",
@@ -281,7 +281,15 @@
         "receipts/wave12-split-local.txt",
         "receipts/wave12-padding-local.txt",
         "receipts/wave12-main-build.txt",
-        "receipts/wave12-source-files.json"
+        "receipts/wave12-source-files.json",
+        "PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/EmbeddingChecks.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/UnaryPadding.lean",
+        "WAVE13-HANDOFF.md",
+        "receipts/wave13-embedding-local.txt",
+        "receipts/wave13-padding-local.txt",
+        "receipts/wave13-main-build.txt",
+        "receipts/wave13-source-files.json"
       ]
     },
     {
@@ -800,6 +808,32 @@
         "receipts/wave12-main-build.txt",
         "receipts/wave12-source-files.json"
       ]
+    },
+    {
+      "label": "Wave 12 public content passes; final snapshot inconclusive",
+      "status": "partial",
+      "detail": "Catalogue matches exactly and both browser suites pass. The final full freshness check has one inconclusive Progress-line comparison because the shared tree moved; no stale, fidelity, regressed or instrument-failure rows. This remains a limited publication result.",
+      "evidence": [
+        "publication/wave12-catalogue-readback.json",
+        "publication/wave12-browser.log",
+        "publication/wave12-final-header-check.json",
+        "publication/wave12-verification.log"
+      ]
+    },
+    {
+      "label": "Wave 13 phase placement and padding primitives integrated",
+      "status": "done",
+      "detail": "Full main build: 8887 jobs, 16867 declarations plus 18462 generated, six linters passed. Successful machine phases preserve step counts and neighboring storage. The continuation executes in a separately checked step. Saturated subtraction and a clean linear-time zero writer are checked; the complete normalizer and NP equivalence remain open.",
+      "evidence": [
+        "PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/EmbeddingChecks.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/UnaryPadding.lean",
+        "WAVE13-HANDOFF.md",
+        "receipts/wave13-embedding-local.txt",
+        "receipts/wave13-padding-local.txt",
+        "receipts/wave13-main-build.txt",
+        "receipts/wave13-source-files.json"
+      ]
     }
   ],
   "updates": [
@@ -907,7 +941,7 @@
     {
       "id": "s920-openai-np-encoding",
       "question": "How do the unary-framed, bounded-length, finite-work-alphabet source verifiers map to the original exact-length concatenated InNP definition?",
-      "next_step": "Timed framed-pair splitting, length readers, p(length) and comparisons are integrated; bounded-to-exact padding is proved at the data level. Implement timed padding/decoding and machine placement with preserved tapes, assemble the verifier, and prove both NP-class directions without changing the original definition."
+      "next_step": "Machine placement preserves neighboring tapes; timed subtraction and zero generation are integrated alongside split, length, polynomial-bound and comparison machines. Assemble timed padding/decoding with the required rejection behavior and preserved inputs, connect the verifier, and prove both NP-class directions without changing the original definition."
     }
   ],
   "families": [
@@ -9635,6 +9669,31 @@
       "name": "wave12-split-local.txt",
       "text": "Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.PairSplitMachine\nWorktree: /home/mischa/.codex/worktrees/openai-math-integration/PhysProof\nFull log SHA256: bddcd785a2fc21659007b9f6d527c654d03d152be15311d8bf9cd0e4e7f3ec3a\n\n  (atFirst : program firstLabel = MachineTransfer.loopAt source scratch id fallback firstLabel (some secondLabel))\n  (atSecond : program secondLabel = MachineCopy.forkLoop scratch source destination fallback secondLabel exit)\n  (base : K → List β) (scratchEmpty : base scratch = []) (ambient : σ) (register : Option β) :\n  StateTransition.EvalsToInTime (TM2.step program) { l := some firstLabel, var := (ambient, register), stk := base }\n    (some\n      { l := exit, var := (ambient, none), stk := Function.update base destination (base source ++ base destination) })\n    (2 * ((base source).length + 1))\n⚠ [8270/8270] Built PhysProof.Foundations.Complexity.CookLevin.PairSplitMachine (71s)\nwarning: PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.lean:156:73: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice\n\nNote: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`\ninfo: PhysProof/Foundations/Complexity/CookLevin/PairSplitMachine.lean:173:0: PhysProof.CookLevin.Machines.PairSplitMachine.splitTrace (word certificate : List Bool) :\n  Trace (TM2.step program) (3 * word.length + 4) (initList machine (pairBits (word, certificate)))\n    (cfg none certificate [] word [])\nBuild completed successfully (8270 jobs).\n",
       "sha256": "814743c5b6a7be5f9b8264ba92b724ccd1e7120fda023816f83849ba08881165"
+    },
+    {
+      "name": "wave13-continuity-check.json",
+      "text": "{\"ok\": true, \"legacy\": false, \"session_id\": \"920\", \"errors\": []}\n",
+      "sha256": "624bcf0f688237d66ed541a70f4587c0e6eedc1197c1556865321c39fbcbeab6"
+    },
+    {
+      "name": "wave13-embedding-local.txt",
+      "text": "Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.EmbeddingChecks\nFull log SHA256: 468236bfd50458264b3d4ee951ee1856332828f9b709326d09d6f35f6dd678cb\n\n\nNote: This linter can be disabled with `set_option linter.style.whitespace false`\nwarning: PhysProof/Foundations/Complexity/FiniteComposition.lean:5:100: This line exceeds the 100 character limit, please shorten it!\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\nℹ [8278/8281] Replayed PhysProof.Foundations.Complexity.PolyTimeClosure\ninfo: PhysProof/Foundations/Complexity/PolyTimeClosure.lean:66:0: PhysProof.Complexity.InP.precompose {L : DecisionProblem} (hL : InP L) {f : List Bool → List Bool}\n  (hf : Turing.TM2ComputableInPolyTime id id f) : InP (L ∘ f)\ninfo: PhysProof/Foundations/Complexity/PolyTimeClosure.lean:67:0: PhysProof.Complexity.InP.complement {L : DecisionProblem} (hL : InP L) : InP fun x ↦ !L x\nℹ [8279/8281] Replayed PhysProof.Foundations.Complexity.CookLevin.WordLengthMachine\ninfo: PhysProof/Foundations/Complexity/CookLevin/WordLengthMachine.lean:172:0: PhysProof.CookLevin.Machines.WordLengthMachine.preservingUnary {K : Type} [DecidableEq K]\n  (source scratch destination : K) (hs : source ≠ scratch) (hd : source ≠ destination) (ht : scratch ≠ destination)\n  (base : K → List Bool) (empty : base scratch = []) (suffix : List Bool)\n  (delimiter : base destination = false :: suffix) :\n  (MachineComposition.advance (TM2.step (preservingProgram source scratch destination)))^[3 * (base source).length + 2]\n      (some { l := some 0, var := (((), ()), none), stk := base }) =\n    some\n      { l := none, var := (((), ()), none),\n        stk := Function.update base destination (natBits (base source).length ++ suffix) }\ninfo: PhysProof/Foundations/Complexity/CookLevin/WordLengthMachine.lean:173:0: PhysProof.CookLevin.Machines.WordLengthMachine.polynomialBound (p : Polynomial ℕ) :\n  TM2ComputableInPolyTime id natBits fun bits ↦ Polynomial.eval bits.length p\n⚠ [8280/8281] Built PhysProof.Foundations.Complexity.CookLevin.MachineEmbedding (18s)\nwarning: PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean:200:100: This line exceeds the 100 character limit, please shorten it!\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\nwarning: PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean:220:100: This line exceeds the 100 character limit, please shorten it!\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\ninfo: PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean:230:0: PhysProof.CookLevin.Machines.MachineComposition.embeddedExecution {K E Λ Λextra σ τ : Type} {Γ : K → Type}\n  {Δ : E → Type} [DecidableEq K] [DecidableEq E] (haltTarget : Option (Λ ⊕ Λextra)) (extraState : τ)\n  (extraTapes : (e : E) → List (Δ e)) (source : Λ → Turing.TM2.Stmt Γ Λ σ)\n  (extra : Λextra → Turing.TM2.Stmt (MachineEmbedding.Alphabet Γ Δ) (Λ ⊕ Λextra) (σ × τ))\n  {start finish : Turing.TM2.Cfg Γ Λ σ} {budget : ℕ}\n  (execution : StateTransition.EvalsToInTime (Turing.TM2.step source) start (some finish) budget) :\n  StateTransition.EvalsToInTime (Turing.TM2.step (MachineEmbedding.program haltTarget source extra))\n    (MachineEmbedding.configuration haltTarget extraState extraTapes start)\n    (some (MachineEmbedding.configuration haltTarget extraState extraTapes finish)) budget\nℹ [8281/8281] Built PhysProof.Foundations.Complexity.CookLevin.EmbeddingChecks (3.7s)\ninfo: PhysProof/Foundations/Complexity/CookLevin/EmbeddingChecks.lean:66:0: PhysProof.CookLevin.Machines.EmbeddingChecks.lengthTrace (bits marker : List Bool) :\n  Trace (TM2.step program) (bits.length + 2) (placed (initList WordLengthMachine.machine bits) marker)\n    (placed (haltList WordLengthMachine.machine (natBits bits.length)) marker)\ninfo: PhysProof/Foundations/Complexity/CookLevin/EmbeddingChecks.lean:67:0: PhysProof.CookLevin.Machines.EmbeddingChecks.continuedLengthTrace (bits marker : List Bool) :\n  Trace (TM2.step program) (bits.length + 3) (placed (initList WordLengthMachine.machine bits) marker)\n    (finished (haltList WordLengthMachine.machine (natBits bits.length)) (false :: marker))\nBuild completed successfully (8281 jobs).\n",
+      "sha256": "44a804b93b77645351359693a5156779ff56b557c62b3d6c33e2da8add5258f9"
+    },
+    {
+      "name": "wave13-main-build.txt",
+      "text": "Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh\nFull log SHA256: 4b2efba1b7e2a437f3dbaca20af8a048804cbbe24f39b6e10375ab7bed66e897\n\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\nwarning: PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean:220:100: This line exceeds the 100 character limit, please shorten it!\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\ninfo: PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean:230:0: PhysProof.CookLevin.Machines.MachineComposition.embeddedExecution {K E Λ Λextra σ τ : Type} {Γ : K → Type}\n  {Δ : E → Type} [DecidableEq K] [DecidableEq E] (haltTarget : Option (Λ ⊕ Λextra)) (extraState : τ)\n  (extraTapes : (e : E) → List (Δ e)) (source : Λ → Turing.TM2.Stmt Γ Λ σ)\n  (extra : Λextra → Turing.TM2.Stmt (MachineEmbedding.Alphabet Γ Δ) (Λ ⊕ Λextra) (σ × τ))\n  {start finish : Turing.TM2.Cfg Γ Λ σ} {budget : ℕ}\n  (execution : StateTransition.EvalsToInTime (Turing.TM2.step source) start (some finish) budget) :\n  StateTransition.EvalsToInTime (Turing.TM2.step (MachineEmbedding.program haltTarget source extra))\n    (MachineEmbedding.configuration haltTarget extraState extraTapes start)\n    (some (MachineEmbedding.configuration haltTarget extraState extraTapes finish)) budget\nℹ [8885/8887] Built PhysProof.Foundations.Complexity.CookLevin.EmbeddingChecks (1.3s)\ninfo: PhysProof/Foundations/Complexity/CookLevin/EmbeddingChecks.lean:66:0: PhysProof.CookLevin.Machines.EmbeddingChecks.lengthTrace (bits marker : List Bool) :\n  Trace (TM2.step program) (bits.length + 2) (placed (initList WordLengthMachine.machine bits) marker)\n    (placed (haltList WordLengthMachine.machine (natBits bits.length)) marker)\ninfo: PhysProof/Foundations/Complexity/CookLevin/EmbeddingChecks.lean:67:0: PhysProof.CookLevin.Machines.EmbeddingChecks.continuedLengthTrace (bits marker : List Bool) :\n  Trace (TM2.step program) (bits.length + 3) (placed (initList WordLengthMachine.machine bits) marker)\n    (finished (haltList WordLengthMachine.machine (natBits bits.length)) (false :: marker))\n⚠ [8886/8887] Built PhysProof (23s)\nwarning: PhysProof.lean:1151:100: This line exceeds the 100 character limit, please shorten it!\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\ninfo: PhysProof.lean:1245:0: -- Found 0 errors in 16867 declarations (plus 18462 automatically generated ones) in PhysProof with 6 linters\n\n\n-- All linting checks passed!\nBuild completed successfully (8887 jobs).\n",
+      "sha256": "fc4106ae369259aacb14d6cb4d31a0f63d16cd494ed5d07a80166846353e8577"
+    },
+    {
+      "name": "wave13-padding-local.txt",
+      "text": "Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.UnaryPadding\nFull log SHA256: 930aae43700218fd6785ad7c8ffec9f3d121d11aa0c1ea62f0cc4976dff1f2c8\n\n        (Nat.pow_le_pow_left h n)' starts on column 1, but all commands should start at the beginning of the line.\n\nNote: This linter can be disabled with `set_option linter.style.whitespace false`\nℹ [8267/8269] Replayed PhysProof.Foundations.Complexity.CookLevin.Encoding\ninfo: PhysProof/Foundations/Complexity/CookLevin/Encoding.lean:74:0: PhysProof.CookLevin.pairBits_injective : Function.Injective pairBits\ninfo: PhysProof/Foundations/Complexity/CookLevin/Encoding.lean:75:0: PhysProof.CookLevin.exactConcatenation_injective (p : Polynomial ℕ) {x y u v : List Bool}\n  (hu : u.length = Polynomial.eval x.length p) (hv : v.length = Polynomial.eval y.length p) (he : x ++ u = y ++ v) :\n  x = y ∧ u = v\nℹ [8269/8269] Built PhysProof.Foundations.Complexity.CookLevin.UnaryPadding (2.3s)\ninfo: PhysProof/Foundations/Complexity/CookLevin/UnaryPadding.lean:163:0: PhysProof.CookLevin.Machines.UnaryPadding.subtractTrace (a b : ℕ) (leftSuffix rightSuffix : List Bool) :\n  Trace (TM2.step subtractProgram) (b + 1) (cfg (some ()) (natBits a ++ leftSuffix) (natBits b ++ rightSuffix))\n    (cfg none (natBits (a - b) ++ leftSuffix) rightSuffix)\ninfo: PhysProof/Foundations/Complexity/CookLevin/UnaryPadding.lean:164:0: PhysProof.CookLevin.Machines.UnaryPadding.zeroComputable :\n  TM2ComputableInPolyTime natBits id fun n ↦ List.replicate (2 * n) false\nBuild completed successfully (8269 jobs).\n",
+      "sha256": "08c933a98c637fa655edf59c6da118a86d0578f66b520ca0d62d114741befe27"
+    },
+    {
+      "name": "wave13-source-files.json",
+      "text": "[\n  {\n    \"path\": \"PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean\",\n    \"lines\": 233,\n    \"sha256\": \"9e85bdd066aac327f996764e4f51f7f49a9c0ce40cf7445b30e15fa3d3fd0482\"\n  },\n  {\n    \"path\": \"PhysProof/Foundations/Complexity/CookLevin/EmbeddingChecks.lean\",\n    \"lines\": 70,\n    \"sha256\": \"7ee358ce67e175a78753fc12f87d2eec0ecf8427f715e724d6c3a3d7bd54d290\"\n  },\n  {\n    \"path\": \"PhysProof/Foundations/Complexity/CookLevin/UnaryPadding.lean\",\n    \"lines\": 167,\n    \"sha256\": \"6c01fe32e484d6f0d463b97d05e2130ddb057c6afe3dfa67481fe4857c150649\"\n  }\n]\n",
+      "sha256": "dadd2459553eab363959faf09aca233a2bd2050bb2359d11ff0b80c2db883929"
     },
     {
       "name": "wave2-browser.log",

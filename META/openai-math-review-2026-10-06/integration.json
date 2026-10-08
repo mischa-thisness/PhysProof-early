@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-07 · Codex · session 920",
+  "updated_at": "2026-10-08T04:14:21.176448+00:00",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -239,7 +239,7 @@
       "targets": "PvsNPCompiled.lean C4, C5, C7; PolyTime.lean:100-102; TuringComplete.lean:80-82",
       "audit_level": "L2",
       "status": "partial",
-      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. A finite TM2 now evaluates each fixed natural polynomial on unary inputs within a proved polynomial bound, with clean halting tapes. Actual word-length machines and polynomial-bound composition now pass, as do equality/upper-bound comparators with exact residual tapes. A finite splitter preserves both framed words in 3|x|+4 steps. Data-level padding proves bounded certificates are recoverable from exact 2B+1-bit envelopes. Remaining: timed padding/decoding, verifier wiring, machine-level certificate normalization, full NP-class equivalence, actual polynomial-time CNF serialization, and unbounded-counter encoding into byte-valued BF cells.",
+      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. A finite TM2 now evaluates each fixed natural polynomial on unary inputs within a proved polynomial bound, with clean halting tapes. Actual word-length machines and polynomial-bound composition now pass, as do equality/upper-bound comparators with exact residual tapes. A finite splitter preserves both framed words in 3|x|+4 steps. Data-level padding proves bounded certificates are recoverable from exact 2B+1-bit envelopes. Generic phase embedding now preserves successful step counts and neighboring storage; a continuation example runs its own next step. Timed saturated subtraction and clean zero generation supply padding primitives. Remaining: assembled padding/decoding with rejection, verifier wiring, machine-level certificate normalization, full NP-class equivalence, actual polynomial-time CNF serialization, and unbounded-counter encoding into byte-valued BF cells.",
       "evidence": [
         "PhysProof/Foundations/Complexity/FiniteComposition.lean",
         "PhysProof/Foundations/Complexity/PolyTimeClosure.lean",
@@ -281,7 +281,15 @@
         "receipts/wave12-split-local.txt",
         "receipts/wave12-padding-local.txt",
         "receipts/wave12-main-build.txt",
-        "receipts/wave12-source-files.json"
+        "receipts/wave12-source-files.json",
+        "PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/EmbeddingChecks.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/UnaryPadding.lean",
+        "WAVE13-HANDOFF.md",
+        "receipts/wave13-embedding-local.txt",
+        "receipts/wave13-padding-local.txt",
+        "receipts/wave13-main-build.txt",
+        "receipts/wave13-source-files.json"
       ]
     },
     {
@@ -800,6 +808,32 @@
         "receipts/wave12-main-build.txt",
         "receipts/wave12-source-files.json"
       ]
+    },
+    {
+      "label": "Wave 12 public content passes; final snapshot inconclusive",
+      "status": "partial",
+      "detail": "Catalogue matches exactly and both browser suites pass. The final full freshness check has one inconclusive Progress-line comparison because the shared tree moved; no stale, fidelity, regressed or instrument-failure rows. This remains a limited publication result.",
+      "evidence": [
+        "publication/wave12-catalogue-readback.json",
+        "publication/wave12-browser.log",
+        "publication/wave12-final-header-check.json",
+        "publication/wave12-verification.log"
+      ]
+    },
+    {
+      "label": "Wave 13 phase placement and padding primitives integrated",
+      "status": "done",
+      "detail": "Full main build: 8887 jobs, 16867 declarations plus 18462 generated, six linters passed. Successful machine phases preserve step counts and neighboring storage. The continuation executes in a separately checked step. Saturated subtraction and a clean linear-time zero writer are checked; the complete normalizer and NP equivalence remain open.",
+      "evidence": [
+        "PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/EmbeddingChecks.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/UnaryPadding.lean",
+        "WAVE13-HANDOFF.md",
+        "receipts/wave13-embedding-local.txt",
+        "receipts/wave13-padding-local.txt",
+        "receipts/wave13-main-build.txt",
+        "receipts/wave13-source-files.json"
+      ]
     }
   ],
   "updates": [
@@ -907,7 +941,7 @@
     {
       "id": "s920-openai-np-encoding",
       "question": "How do the unary-framed, bounded-length, finite-work-alphabet source verifiers map to the original exact-length concatenated InNP definition?",
-      "next_step": "Timed framed-pair splitting, length readers, p(length) and comparisons are integrated; bounded-to-exact padding is proved at the data level. Implement timed padding/decoding and machine placement with preserved tapes, assemble the verifier, and prove both NP-class directions without changing the original definition."
+      "next_step": "Machine placement preserves neighboring tapes; timed subtraction and zero generation are integrated alongside split, length, polynomial-bound and comparison machines. Assemble timed padding/decoding with the required rejection behavior and preserved inputs, connect the verifier, and prove both NP-class directions without changing the original definition."
     }
   ]
 }

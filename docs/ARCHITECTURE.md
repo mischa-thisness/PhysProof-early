@@ -549,3 +549,10 @@ fixed-length envelopes for bounded certificates at the data level; it does
 not claim a runtime for padding, decoding or an arbitrary acceptance predicate.
 Both are root-imported. Machine placement, timed normalization and the full
 verifier conversion remain distinct follow-on obligations.
+
+`MachineEmbedding.lean` places successful machine phases into larger tape/state
+spaces with no extra transitions and with neighboring storage preserved. The
+root-imported `EmbeddingChecks.lean` demonstrates a real subsequent continuation
+step; reaching its label is distinct from executing it. `UnaryPadding.lean`
+adds suffix-preserving saturated subtraction and a clean linear-time zero writer.
+These are phase-assembly primitives, not a completed certificate normalizer.
