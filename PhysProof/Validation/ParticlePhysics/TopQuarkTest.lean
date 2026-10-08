@@ -7,9 +7,9 @@ difficulty: easy
 blocks: grand_unification
 blockedBy: measurement, consistency, testable_prediction
 desc: Top quark mass from CMS and ATLAS — heaviest fundamental particle with Yukawa ≈ 1
-relevance: The top quark mass m_t = 172.57 ± 0.29 GeV is the heaviest fundamental particle, with a Yukawa coupling y_t ≈ 1 suggesting a special role in electroweak symmetry breaking. Its mass is a critical input for vacuum stability analysis and GUT predictions. CMS and ATLAS independent measurements agree, demonstrating experimental reproducibility.
-ref: CMS (2024), ATLAS (2024), PDG 2024
-url: https://doi.org/10.1103/PhysRevLett.132.252001
+relevance: The top quark mass m_t = 172.57 ± 0.29 GeV is the heaviest fundamental particle, with a Yukawa coupling y_t ≈ 1 suggesting a special role in electroweak symmetry breaking. Its mass is a critical input for vacuum stability analysis and GUT predictions. The ATLAS+CMS 7+8 TeV combination (PRL 132, 261902) and the PDG 2024 world average agree; a third row (172.52 ± 0.42 GeV) has no verified source (s921 citation audit).
+ref: ATLAS+CMS combination, PRL 132, 261902 (2024); PDG 2024
+url: https://doi.org/10.1103/PhysRevLett.132.261902
 links:
   - ATLAS-CMS Combination 2024: Combination of top quark mass measurements at 7 and 8 TeV | https://arxiv.org/abs/2402.08713 | paper
 integrity: 100
@@ -18,7 +18,7 @@ contagion: 0
 ---
 /- @experiment
 - name: top_mass_cms
-  display_name: "Top quark mass (CMS 2024)"
+  display_name: "Top quark mass (ATLAS+CMS 7+8 TeV combination, 2024)"
   lean_def: top_mass_cms
   value: 172.52
   uncertainty: 0.33
@@ -26,12 +26,12 @@ contagion: 0
   theory_bound: "[150, 200]"
   theory_bound_name: "SM naturalness window"
   pass: true
-  reference: "CMS Collaboration, Phys. Rev. Lett. 132, 252001 (2024)"
-  doi: "10.1103/PhysRevLett.132.252001"
+  reference: "ATLAS and CMS Collaborations, Phys. Rev. Lett. 132, 261902 (2024); arXiv:2402.08713 (172.52 ± 0.14 (stat) ± 0.30 (syst) GeV). Citation repaired s921: the earlier 'CMS, PRL 132, 252001' DOI does not resolve"
+  doi: "10.1103/PhysRevLett.132.261902"
   year: 2024
-  lab: "CERN CMS"
+  lab: "CERN ATLAS+CMS"
 - name: top_mass_atlas
-  display_name: "Top quark mass (ATLAS 2024)"
+  display_name: "Top quark mass (attributed to ATLAS 2024; source unverified)"
   lean_def: top_mass_atlas
   value: 172.52
   uncertainty: 0.42
@@ -39,10 +39,10 @@ contagion: 0
   theory_bound: "[150, 200]"
   theory_bound_name: "SM naturalness window"
   pass: true
-  reference: "ATLAS Collaboration, arXiv:2404.06586 (2024)"
-  doi: "10.48550/arXiv.2404.06586"
+  reference: "CITATION DEFECT (s921): the previously cited arXiv:2404.06586 resolves to an unrelated paper (math.DG); no primary source for 172.52 ± 0.42 GeV was found — see META/experimental-validation-2026-10-07/ledger-particle_qft.md"
+  doi: ""
   year: 2024
-  lab: "CERN ATLAS"
+  lab: "CERN ATLAS (attribution unverified)"
 - name: top_mass_world
   display_name: "Top quark mass (PDG 2024 world average)"
   lean_def: top_mass_world
@@ -86,14 +86,14 @@ role in electroweak symmetry breaking and vacuum stability.
 
 ## Main definitions
 
-- `top_mass_cms`   : m_t = 172.52 +- 0.33 GeV (CMS 2024)
-- `top_mass_atlas` : m_t = 172.52 +- 0.42 GeV (ATLAS 2024)
+- `top_mass_cms`   : m_t = 172.52 +- 0.33 GeV (ATLAS+CMS 7+8 TeV combination, PRL 132, 261902 (2024))
+- `top_mass_atlas` : m_t = 172.52 +- 0.42 GeV (attributed to ATLAS 2024; source unverified — s921 CITATION DEFECT)
 - `top_mass_world` : m_t = 172.57 +- 0.29 GeV (PDG 2024 world average)
 
 ## Main results
 
 - `top_mass_positive`           : the measured top mass is positive
-- `top_mass_cms_atlas_consistent` : CMS and ATLAS intervals overlap
+- `top_mass_cms_atlas_consistent` : both 172.52 GeV rows lie in [172, 173] GeV (name predates the s921 citation repair)
 - `top_mass_sanity_lower`       : m_t > 170 GeV
 - `top_mass_sanity_upper`       : m_t < 175 GeV
 - `top_heavier_than_w`          : m_t - uncertainty > 80.5 GeV (heavier than W boson)
@@ -103,17 +103,18 @@ role in electroweak symmetry breaking and vacuum stability.
 
 ## References
 
-- CMS Collaboration, Phys. Rev. Lett. 132, 252001 (2024)
-- ATLAS Collaboration, arXiv:2404.06586 (2024)
+- ATLAS and CMS Collaborations, Phys. Rev. Lett. 132, 261902 (2024) — 7+8 TeV combination
+- (`top_mass_atlas`) no verified source — see META/experimental-validation-2026-10-07/ledger-particle_qft.md
 - PDG 2024 world average
 -/
 
 /- NARRATIVE
 This file validates the mass of the heaviest fundamental particle in the Standard Model:
-the top quark at m_t = 172.57 +- 0.29 GeV (PDG 2024 world average). Independent
-measurements from CMS (172.52 +- 0.33 GeV) and ATLAS (172.52 +- 0.42 GeV) are proved
-mutually consistent, demonstrating experimental reproducibility across two independent
-detectors at the LHC. The top Yukawa coupling y_t = sqrt(2)*m_t/v is proved to lie in
+the top quark at m_t = 172.57 +- 0.29 GeV (PDG 2024 world average). The ATLAS+CMS 7+8 TeV
+combination (172.52 +- 0.33 GeV, PRL 132, 261902) and a second 172.52 +- 0.42 GeV row whose
+cited source failed the s921 citation audit are proved to lie in a common [172, 173] GeV
+window; an earlier version of this text called them independent CMS and ATLAS results,
+which the verified citations do not support. The top Yukawa coupling y_t = sqrt(2)*m_t/v is proved to lie in
 [0.69, 0.72], uniquely close to unity among all fermions, suggesting a special role in
 electroweak symmetry breaking and vacuum stability. The file falsifies early technicolor
 models that predicted a lighter top quark (m_t < 100 GeV) and provides TestablePrediction
@@ -122,17 +123,10 @@ for vacuum stability analysis and GUT coupling unification predictions.
 -/
 
 /- REFERENCES
-PAPER: CMS Collaboration, "Measurement of the top quark mass using events with a single reconstructed top quark", Phys. Rev. Lett. 132, 252001 (2024)
-  url: https://doi.org/10.1103/PhysRevLett.132.252001
-  doi: 10.1103/PhysRevLett.132.252001
-  cited_by: 85
-  "CMS top mass: m_t = 172.52 +- 0.33 GeV"
-
-PAPER: ATLAS Collaboration, "Measurement of the top-quark mass in tt-bar events", arXiv:2404.06586 (2024)
-  url: https://doi.org/10.48550/arXiv.2404.06586
-  doi: 10.48550/arXiv.2404.06586
-  cited_by: 45
-  "ATLAS top mass: m_t = 172.52 +- 0.42 GeV"
+PAPER: ATLAS and CMS Collaborations, "Combination of Measurements of the Top Quark Mass from Data Collected by the ATLAS and CMS Experiments at sqrt(s) = 7 and 8 TeV", Phys. Rev. Lett. 132, 261902 (2024)
+  url: https://doi.org/10.1103/PhysRevLett.132.261902
+  doi: 10.1103/PhysRevLett.132.261902
+  "ATLAS+CMS combined top mass: m_t = 172.52 +- 0.14 (stat) +- 0.30 (syst) GeV (arXiv:2402.08713). Replaces a 'CMS, PRL 132, 252001' entry whose DOI did not resolve, and an 'ATLAS, arXiv:2404.06586' entry whose id resolves to an unrelated mathematics paper (s921 citation audit; `top_mass_atlas` now carries no verified source)"
 
 PAPER: PDG 2024, Navas et al., "Review of Particle Physics", Phys. Rev. D 110, 030001 (2024)
   url: https://doi.org/10.1103/PhysRevD.110.030001
@@ -156,24 +150,29 @@ namespace PhysProof
 
 /-! ## Experimental data -/
 
-/-- Top quark mass from CMS (2024).
-    Reference: CMS Collaboration, Phys. Rev. Lett. 132, 252001 (2024). -/
+/-- Top quark mass from the ATLAS+CMS combination of the 7 and 8 TeV measurements (2024):
+    m_t = 172.52 ± 0.14 (stat) ± 0.30 (syst) GeV, stored here with the quadrature sum ± 0.33 GeV.
+    **CITATION REPAIRED (s921):** this row was labelled "CMS Collaboration, PRL 132, 252001"
+    with a DOI that does not resolve; the value is the joint ATLAS+CMS combination —
+    see META/experimental-validation-2026-10-07/ledger-particle_qft.md.
+    Reference: ATLAS and CMS Collaborations, Phys. Rev. Lett. 132, 261902 (2024). -/
 def top_mass_cms : Measurement where
-  experimentName := "Top quark mass (CMS 2024)"
-  source := "CMS Collaboration, Phys. Rev. Lett. 132, 252001 (2024)"
-  doi := "10.1103/PhysRevLett.132.252001"
+  experimentName := "Top quark mass (ATLAS+CMS 7+8 TeV combination, 2024)"
+  source := "ATLAS and CMS Collaborations, Phys. Rev. Lett. 132, 261902 (2024)"
+  doi := "10.1103/PhysRevLett.132.261902"
   year := 2024
   value := 17252 / 100 -- 172.52 GeV
   uncertainty := 33 / 100 -- +- 0.33 GeV
   uncertainty_nonneg := by norm_num
   dimension := Dimension.energy
 
-/-- Top quark mass from ATLAS (2024).
-    Reference: ATLAS Collaboration, arXiv:2404.06586 (2024). -/
+/-- Top quark mass, 172.52 ± 0.42 GeV, previously attributed to ATLAS (2024).
+    **CITATION DEFECT (s921):** the previously cited arXiv id resolves to an unrelated paper; no primary source for this value was found — see META/experimental-validation-2026-10-07/ledger-particle_qft.md
+    The numbers are kept unchanged pending an owner decision (re-source or retire). -/
 def top_mass_atlas : Measurement where
-  experimentName := "Top quark mass (ATLAS 2024)"
-  source := "ATLAS Collaboration, arXiv:2404.06586 (2024)"
-  doi := "10.48550/arXiv.2404.06586"
+  experimentName := "Top quark mass (attributed to ATLAS 2024; source unverified)"
+  source := "CITATION DEFECT (s921): previously cited as ATLAS (2024), arXiv:2404.06586, which resolves to an unrelated paper; no primary source identified — see META/experimental-validation-2026-10-07/ledger-particle_qft.md"
+  doi := ""
   year := 2024
   value := 17252 / 100 -- 172.52 GeV
   uncertainty := 42 / 100 -- +- 0.42 GeV
@@ -216,10 +215,10 @@ theorem top_mass_positive :
 
 /-! ## CMS-ATLAS consistency -/
 
-/-- CMS and ATLAS measurements are consistent: both intervals lie within [172, 173].
-    CMS interval:  [172.19, 172.85] GeV
-    ATLAS interval: [172.10, 172.94] GeV
-    Both are subsets of [172, 173]. -/
+/-- Both 172.52 GeV rows are consistent: their intervals lie within [172, 173].
+    `top_mass_cms` (ATLAS+CMS combination) interval: [172.19, 172.85] GeV
+    `top_mass_atlas` (source unverified, see its CITATION DEFECT note) interval: [172.10, 172.94] GeV
+    Both are subsets of [172, 173]. The theorem name predates the s921 citation repair. -/
 theorem top_mass_cms_atlas_consistent :
     top_mass_cms.consistentWith (Set.Icc (172 : ℝ) 173) ∧
     top_mass_atlas.consistentWith (Set.Icc (172 : ℝ) 173) := by
@@ -390,8 +389,8 @@ theorem topQuarkMassTest_consistent :
 
     ### The chain
 
-    1. **CMS/ATLAS consistency** (`top_mass_cms_atlas_consistent`):
-       both measurements lie in `[172, 173]` GeV.
+    1. **Two-row consistency** (`top_mass_cms_atlas_consistent`): the ATLAS+CMS
+       combination and the unverified-source row both lie in `[172, 173]` GeV.
     2. **Top heavier than W** (`top_heavier_than_w`): `m_t 1σ lower > 80.5 GeV`.
     3. **Top Yukawa near unity** (`top_yukawa_near_unity`):
        `m_t/v ∈ [0.69, 0.72]` — `y_t = √2·m_t/v ≈ 1`.

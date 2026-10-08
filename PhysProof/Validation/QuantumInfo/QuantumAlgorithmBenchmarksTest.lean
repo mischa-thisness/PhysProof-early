@@ -7,7 +7,7 @@ difficulty: easy
 blocks:
 blockedBy: testable_prediction
 desc: Three canonical quantum-algorithm bounds confronted with experimental data — Grover's (pi/4) sqrt(N/M) iteration count vs the IBM/IonQ 3-qubit Grover realization (Figgatt et al. 2017), Heisenberg-limited phase estimation vs Higgs-Wiseman multipass NOON-state scaling exponent (Higgins et al. 2007), and the Bravyi-Kitaev 15-to-1 magic-state distillation input-fidelity threshold confronted with a superconducting-qubit protocol-validation experiment (Ye et al. 2023).
-relevance: Quantum algorithms provide three of the cleanest structural predictions in quantum information. Grover's 1996 algorithm proves a quadratic speedup for unstructured search: the optimal number of oracle queries is (pi/4) sqrt(N/M) for M marked items in a database of size N, and Bennett-Bernstein-Brassard-Vazirani (1997) showed this is tight. Experimentally Figgatt et al. (Nature Comms 8 (2017)) demonstrated 3-qubit (N=8, M=1) Grover search on a trapped-ion processor with the theoretical optimum of 2 iterations. Heisenberg-limited phase estimation (Giovannetti-Lloyd-Maccone 2006) predicts phase uncertainty delta-phi ~ 1/N rather than the classical shot-noise 1/sqrt(N); Higgins et al. (Nature 450 (2007)) observed a measured scaling exponent close to unity on a photonic multipass interferometer. The Bravyi-Kitaev (PRA 71 (2005)) 15-to-1 protocol distills magic T states iff input fidelity exceeds the numerical threshold F_thr approximately 0.8585 (input error-rate threshold approximately 0.1415); Ye et al. (Nature 616 (2023)) realized T-state preparation on a superconducting processor with input fidelity well above threshold. Domain quantum_info expands from 10 to 13 benchmarks.
+relevance: Quantum algorithms provide three of the cleanest structural predictions in quantum information. Grover's 1996 algorithm proves a quadratic speedup for unstructured search: the optimal number of oracle queries is (pi/4) sqrt(N/M) for M marked items in a database of size N, and Bennett-Bernstein-Brassard-Vazirani (1997) showed this is tight. Experimentally Figgatt et al. (Nature Comms 8 (2017)) demonstrated 3-qubit (N=8, M=1) Grover search on a trapped-ion processor with the theoretical optimum of 2 iterations. Heisenberg-limited phase estimation (Giovannetti-Lloyd-Maccone 2006) predicts phase uncertainty delta-phi ~ 1/N rather than the classical shot-noise 1/sqrt(N); Higgins et al. (Nature 450 (2007)) demonstrated Heisenberg-scaling phase estimation (delta-phi ~ 1.56 pi/N at N = 378) on a photonic multipass interferometer; the 0.85 exponent recorded here is not in that paper (s921 citation audit). The Bravyi-Kitaev (PRA 71 (2005)) 15-to-1 protocol distills magic T states iff input fidelity exceeds the numerical threshold F_thr approximately 0.8585 (input error-rate threshold approximately 0.1415); Ye et al. (Nature 616 (2023)) realized T-state preparation on a superconducting processor with input fidelity well above threshold. Domain quantum_info expands from 10 to 13 benchmarks.
 diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems + one falsifier (iteration count strictly below optimum is inconsistent with Grover). All numeric facts are rational inequalities closed by norm_num after simp unfolding. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout since iteration count, scaling exponent, and fidelity are all dimensionless.
 ref: Grover STOC 1996; Bennett-Bernstein-Brassard-Vazirani SIAM J. Comput. 26 (1997); Figgatt et al. Nature Comms 8 (2017); Higgins et al. Nature 450 (2007); Bravyi-Kitaev PRA 71 (2005); Ye et al. Nature 616 (2023)
 url: https://doi.org/10.1038/s41467-017-01904-7
@@ -63,7 +63,7 @@ breaks: The window-versus-reading image captures the interval-membership arithme
   theory_bound: "[0.5, 1.0]"
   theory_bound_name: "Classical 1/sqrt(N) (eta=0.5) up to Heisenberg 1/N (eta=1)"
   pass: true
-  reference: "Higgins et al., Nature 450, 393-396 (2007); Giovannetti-Lloyd-Maccone PRL 96 (2006)"
+  reference: "Higgins et al., Nature 450, 393-396 (2007); Giovannetti-Lloyd-Maccone PRL 96 (2006). CITATION DEFECT (s921): the 0.85 ± 0.04 exponent is not in Higgins 2007, which reports delta-phi ≈ 1.56π/N at N = 378 resources (Heisenberg scaling with a prefactor, no fitted exponent); numbers kept unchanged pending owner decision — see META/experimental-validation-2026-10-07/ledger-quantum_info.md"
   doi: "10.1038/nature06257"
   year: 2007
   lab: "Griffith University / U. Queensland"
@@ -93,7 +93,8 @@ and fault-tolerance (magic-state distillation).
 - `grover_3qubit_iterations`     : optimal Grover iteration count on N=8
   unsorted database with M=1 marked item — floor((pi/4) sqrt(8)) = 2
 - `heisenberg_phase_scaling`     : scaling exponent of phase uncertainty
-  delta-phi ~ 1/N^eta in multipass phase estimation (Higgins et al. 2007)
+  delta-phi ~ 1/N^eta in multipass phase estimation (Higgins et al. 2007) —
+  the stored 0.85 ± 0.04 is not in the paper (s921 CITATION DEFECT)
 - `magic_state_input_fidelity`   : input T-state fidelity for the
   Bravyi-Kitaev 15-to-1 distillation protocol (Ye et al. 2023)
 
@@ -179,8 +180,10 @@ Vazirani 1997); Figgatt et al. (2017) realized the N=8 single-marked-item case
 on an IonQ trapped-ion processor, hitting the optimum of 2 iterations. The
 Heisenberg-limited phase-estimation scaling (Giovannetti-Lloyd-Maccone 2006)
 gives delta-phi ~ 1/N^eta with eta in [1/2, 1], and the Higgins et al. (2007)
-photonic multipass experiment achieved eta approximately 0.85, well into the
-quantum-enhanced regime above the 1/sqrt(N) shot-noise scaling. Bravyi-Kitaev's
+photonic multipass experiment is recorded here as eta approximately 0.85 — a figure
+the paper does not report (it gives delta-phi ~ 1.56 pi/N at N = 378; s921 CITATION
+DEFECT, numbers unchanged) — in the quantum-enhanced regime above the 1/sqrt(N)
+shot-noise scaling. Bravyi-Kitaev's
 15-to-1 magic-state distillation converges iff input fidelity exceeds
 the numerical threshold approximately 0.8585; Ye et al. (2023) demonstrated
 logical T-state preparation on a superconducting processor with input fidelity
@@ -219,7 +222,7 @@ PAPER: Higgins et al., "Entanglement-free Heisenberg-limited phase estimation", 
   url: https://doi.org/10.1038/nature06257
   doi: 10.1038/nature06257
   cited_by: 1000
-  "Multipass photonic implementation reaching scaling exponent eta approx 0.85 without entanglement."
+  "Multipass photonic implementation without entanglement; reports delta-phi ≈ 1.56π/N at N = 378 resources (>10 dB below the SQL). It does NOT report a fitted exponent 0.85 ± 0.04 — s921 CITATION DEFECT on `heisenberg_phase_scaling`, numbers unchanged."
 
 PAPER: Bravyi & Kitaev, "Universal quantum computation with ideal Clifford gates and noisy ancillas", PRA 71, 022316 (2005)
   url: https://doi.org/10.1103/PhysRevA.71.022316
@@ -272,10 +275,15 @@ def grover_3qubit_iterations : Measurement where
     phase estimation. Theoretical range is `[1/2, 1]`: classical
     shot-noise (`η = 1/2`) up to the Heisenberg limit (`η = 1`).
 
-    Higgins et al. (Nature 450, 393 (2007)) measured `η ≈ 0.85 ± 0.04`
-    using an entanglement-free multipass photonic protocol, confirming
-    the quantum-enhanced scaling predicted by Giovannetti-Lloyd-Maccone
-    (PRL 96 (2006)).
+    This record attributes `η ≈ 0.85 ± 0.04` to Higgins et al. (Nature 450,
+    393 (2007)), an entanglement-free multipass photonic protocol in the
+    quantum-enhanced regime predicted by Giovannetti-Lloyd-Maccone (PRL 96 (2006)).
+
+    **CITATION DEFECT (s921):** the value 0.85 ± 0.04 cannot be reproduced from
+    Higgins 2007 — the paper reports Δφ ≈ 1.56π/N at N = 378 resources (Heisenberg
+    scaling with a prefactor of 1.56), never a fitted exponent. Numbers kept
+    unchanged pending an owner decision (re-source to a paper that fits an
+    exponent, or restate the row as the 1.56π/N datum) — see META/experimental-validation-2026-10-07/ledger-quantum_info.md.
 
     Reference: Higgins et al. Nature 450 (2007). -/
 def heisenberg_phase_scaling : Measurement where
@@ -386,8 +394,9 @@ theorem heisenbergScalingTest_consistent :
     inside `[1/2, 1]`, a band that CONTAINS the classical point.
 
     Honest scope: excludes `η = 1/2` at the committed 1σ literals (value and
-    uncertainty ASSERTED from Higgins et al., Nature 450, 393 (2007), not
-    derived); does NOT derive the Heisenberg limit, the GLM bound, or the
+    uncertainty ASSERTED as attributed to Higgins et al., Nature 450, 393 (2007), not
+    derived — and not reproducible from that paper, see the CITATION DEFECT note on
+    `heisenberg_phase_scaling`); does NOT derive the Heisenberg limit, the GLM bound, or the
     `1/N^η` model itself. Flip test: an uncertainty inflation to `≥ 0.35` or a
     value revision below `0.54` breaks this theorem while the `[1/2, 1]`
     consistency band can still hold — the strictness is load-bearing.

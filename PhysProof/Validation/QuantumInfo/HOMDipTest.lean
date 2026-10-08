@@ -8,7 +8,7 @@ blocks: digital_physics
 blockedBy: measurement, consistency, testable_prediction, falsifiability
 desc: Hong-Ou-Mandel dip visibility — the canonical two-photon bunching experiment that witnesses bosonic indistinguishability
 relevance: Two indistinguishable photons entering opposite ports of a 50:50 beam splitter always exit the same port — a pure quantum interference effect with no classical analogue. The coincidence dip visibility V = 1 minus 2 P(coincidence)/P(classical) satisfies V = 1 for perfectly indistinguishable photons (quantum), V ≤ 1/2 for any classical (distinguishable) light. The 1987 HOM experiment first observed V ≥ 0.83; modern on-chip silicon photonics reach V > 0.995. This file formalizes both endpoints plus the classical falsifier, bridging PhysProof's quantum-information benchmark to the photon-interferometry physics that underpins linear-optics quantum computing.
-ref: Hong, Ou & Mandel (1987), Fearn & Loudon (1989), Lang et al. (2022)
+ref: Hong, Ou & Mandel (1987), Fearn & Loudon (1989), Lang et al. (2022, citation unverified)
 url: https://en.wikipedia.org/wiki/Hong%E2%80%93Ou%E2%80%93Mandel_effect
 links:
   - Hong, Ou & Mandel 1987: Measurement of subpicosecond time intervals between two photons by interference | https://doi.org/10.1103/PhysRevLett.59.2044 | paper
@@ -40,10 +40,10 @@ contagion: 0
   theory_bound: "[0.98, 1.00]"
   theory_bound_name: "near-ideal quantum indistinguishability"
   pass: true
-  reference: "Lang et al., Optics Express 30, 26 (2022)"
-  doi: "10.1364/OE.462442"
+  reference: "Lang et al., Optics Express 30, 26 (2022) (as previously cited). CITATION DEFECT (s921): the DOI 10.1364/OE.462442 does not resolve and no matching 2022 Optics Express on-chip HOM paper by Lang was found; numbers kept unchanged pending owner decision — see META/experimental-validation-2026-10-07/ledger-quantum_info.md"
+  doi: ""
   year: 2022
-  lab: "NIST/NTU"
+  lab: "NIST/NTU (as recorded; unverified)"
 - name: hom_classical_ceiling
   display_name: "Classical (distinguishable-photon) ceiling on HOM visibility"
   lean_def: hom_classical_ceiling
@@ -95,7 +95,7 @@ give V = 1; classical (distinguishable) light is bounded by V ≤ 1/2.
 ## Main definitions
 
 - `hom_dip_hom_1987`       : V = 0.83 ± 0.05 (original 1987 measurement)
-- `hom_dip_on_chip_modern` : V = 0.99 ± 0.01 (Lang 2022 on-chip)
+- `hom_dip_on_chip_modern` : V = 0.99 ± 0.01 (attributed to Lang 2022 on-chip; source unverified — s921 CITATION DEFECT)
 - `hom_classical_ceiling`  : V = 0.5 ± 0 (Fearn-Loudon classical bound)
 
 ## Main results
@@ -148,11 +148,10 @@ PAPER: Fearn & Loudon, "Theory of two-photon interference", JOSA B 6, 917 (1989)
   cited_by: 700
   "Classical limit for beam-splitter coincidence visibility: V ≤ 1/2"
 
-PAPER: Lang et al., "High-visibility photon interference in integrated silicon photonics", Optics Express 30, 26 (2022)
-  url: https://doi.org/10.1364/OE.462442
-  doi: 10.1364/OE.462442
-  cited_by: 45
-  "Modern on-chip HOM visibility V > 0.995, approaching quantum ideal"
+PAPER: Lang et al., "High-visibility photon interference in integrated silicon photonics", Optics Express 30, 26 (2022) — CITATION DEFECT (s921)
+  url: ""
+  doi: ""
+  "As previously cited for V = 0.99 ± 0.01. The DOI 10.1364/OE.462442 does not resolve (Crossref and doi.org 404) and a Crossref search found no matching 2022 Optics Express on-chip HOM paper by Lang; the citation is unverified — see META/experimental-validation-2026-10-07/ledger-quantum_info.md"
 -/
 
 import PhysProof.Validation.TestablePrediction
@@ -185,15 +184,22 @@ def hom_dip_hom_1987 : Measurement where
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
 
-/-- HOM dip visibility in a modern on-chip silicon-photonics source.
+/-- HOM dip visibility in a modern on-chip silicon-photonics source, as recorded:
     V = 0.99 ± 0.01. The measurement interval [0.98, 1.00] is near-ideal
     quantum indistinguishability — linear-optics quantum computing
     sources have converged to within 1% of the single-photon ideal.
-    Reference: Lang et al., Optics Express 30, 26 (2022). -/
+    **CITATION DEFECT (s921):** the DOI 10.1364/OE.462442 previously carried by this
+    record does not resolve, and no matching 2022 Optics Express on-chip HOM paper by
+    Lang was found; the citation text is kept only as the record's provenance claim.
+    Numbers unchanged pending an owner decision. A verified datum exists (Somaschi et
+    al. 2016, Nature Photonics 10, 340, DOI 10.1038/nphoton.2016.23: 0.9956 ± 0.0045)
+    but was NOT swapped in — it is a different value and its 1σ box crosses the hard
+    ceiling 1, a scaffold question for the owner — see META/experimental-validation-2026-10-07/ledger-quantum_info.md.
+    Reference (unverified): Lang et al., Optics Express 30, 26 (2022). -/
 def hom_dip_on_chip_modern : Measurement where
   experimentName := "HOM dip visibility (modern on-chip silicon photonics)"
-  source := "Lang et al., Optics Express 30, 26 (2022)"
-  doi := "10.1364/OE.462442"
+  source := "Lang et al., Optics Express 30, 26 (2022) — unverified; DOI unresolved (s921 CITATION DEFECT)"
+  doi := ""
   year := 2022
   value := 99 / 100 -- 0.99
   uncertainty := 1 / 100 -- ± 0.01
@@ -328,7 +334,8 @@ noncomputable instance : TestablePrediction HOMDipModernTest where
 /-- The modern measurement 0.99 ± 0.01 is consistent with its declared window
     [0.98, 1.00] — equality at BOTH edges, so the check has zero slack.
     Kernel-checks the @experiment `pass: true` for `hom_dip_on_chip_modern`.
-    Value and band are asserted from Lang et al. 2022 (10.1364/OE.462442); only
+    Value and band are asserted from the recorded Lang et al. 2022 citation (DOI
+    unresolved — see the CITATION DEFECT note on `hom_dip_on_chip_modern`); only
     the interval membership is derived. Flip: any uncertainty inflation
     (0.01 → 0.02) pushes the 1σ lower edge to 0.97 and breaks consistency.
     (pass 28, s724 — closes the `blockedBy: testable_prediction` scaffold gap.) -/

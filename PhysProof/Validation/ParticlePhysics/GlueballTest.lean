@@ -70,7 +70,7 @@ contagion: 0
   theory_bound: "(0, 1)"
   theory_bound_name: "Confinement scale"
   pass: true
-  reference: "Bali et al., Phys. Rev. D 62, 054503 (2000)"
+  reference: "Bali et al., Phys. Rev. D 62, 054503 (2000). CITATION DEFECT (s921): the paper never states 0.440 ± 0.010 GeV — it gives sqrt(sigma) r0 = 1.133(+11-8) for n_f = 2 (~445 MeV with r0 ~ 0.5 fm), ~460 MeV quenched (no error quoted), and quotes a Regge estimate (429 ± 2) MeV; 0.440 ± 0.010 looks like the conventional scale-setting value. Number kept pending owner decision; the modern continuum ratio m(0++)/sqrt(sigma) = 3.405(21) (Athenodorou-Teper 2020) lies outside the [3.5, 4.3] band of glueball_string_ratio_consistent — see META/experimental-validation-2026-10-07/ledger-particle_qft.md"
   doi: "10.1103/PhysRevD.62.054503"
   year: 2000
   lab: "Lattice QCD"
@@ -121,15 +121,17 @@ scalar glueball at 1.71 GeV IS the mass gap — the central target of the entire
 - `glueball_0pp` : lightest scalar glueball 0++ = 1.710 ± 0.094 GeV (stat ⊕ syst, s797)
 - `glueball_2pp` : tensor glueball 2++ = 2.390 ± 0.124 GeV (stat ⊕ syst, s797)
 - `glueball_0mp` : pseudoscalar glueball 0-+ = 2.560 ± 0.125 GeV (stat ⊕ syst, s797)
-- `string_tension` : √σ = 0.440 ± 0.010 GeV
+- `string_tension` : √σ = 0.440 ± 0.010 GeV (value not stated by the cited Bali 2000 paper — s921 CITATION DEFECT)
 - `pion_mass_pdg`  : m_π± = 139.57039 ± 0.00018 MeV (pseudo-Goldstone boson)
 
 ## Physics context
 
 In pure SU(3) Yang-Mills theory (no quarks), the lightest state is the scalar
 glueball. Its mass IS the mass gap: Δ = m(0++) ≈ 1.71 GeV. The ratio
-m(0++)/√σ ≈ 3.89 is a universal prediction of pure gauge theory, confirmed
-across multiple lattice collaborations.
+m(0++)/√σ ≈ 3.89 is the ratio this file commits to; owner note (s921): the modern
+single-source continuum ratio is 3.405(21) (Athenodorou & Teper 2020), outside the
+[3.5, 4.3] band of `glueball_string_ratio_consistent`, and the 3.89 here divides a
+Chen-2006 mass by a √σ its cited source does not state.
 
 The experimental candidate is f₀(1710), observed at CERN and other facilities.
 
@@ -139,8 +141,11 @@ The experimental candidate is f₀(1710), observed at CERN and other facilities.
   anisotropic lattice study." Phys. Rev. D 60, 034509. arXiv:hep-lat/9901004
 - Chen, Y. et al. (2006). "Glueball spectrum and matrix elements on anisotropic
   lattices." Phys. Rev. D 73, 014516.
-- Bali, G.S. (2000). "QCD forces and heavy quark bound states."
-  Phys. Rev. D 62, 054503.
+- Bali, G.S. et al. (2000). "Static potentials and glueball masses from QCD
+  simulations with Wilson sea quarks." Phys. Rev. D 62, 054503 (title corrected
+  to the Crossref-resolved one, s921; the paper does not state √σ = 440(10) MeV).
+- Athenodorou, A. & Teper, M. (2020). "The glueball spectrum of SU(3) gauge theory
+  in 3 + 1 dimensions." JHEP 11 (2020) 172 — continuum m(0++)/√σ = 3.405(21).
 -/
 
 /- NARRATIVE
@@ -148,8 +153,10 @@ This file encodes the lattice QCD glueball mass spectrum -- the most direct nume
 evidence for the Yang-Mills mass gap. The lightest scalar glueball at 1.71 +- 0.05 GeV
 (Morningstar & Peardon 1999) IS the mass gap: the energy of the lightest pure-glue bound
 state in SU(3) Yang-Mills. The file proves the mass gap is strictly positive, establishes
-the mass hierarchy 0++ < 2++ < 0-+ with disjoint measurement intervals, verifies that
-the ratio m(0++)/sqrt(sigma) ~ 3.89 is consistent with the universal lattice prediction,
+the mass hierarchy 0++ < 2++ < 0-+ with disjoint measurement intervals, checks that
+the ratio m(0++)/sqrt(sigma) ~ 3.89 lies in the committed [3.5, 4.3] band (s921 owner note:
+the modern continuum ratio 3.405(21) lies outside it, and the 0.440 GeV denominator is
+not stated by its cited source),
 and falsifies both massless spectrum theories (no confinement) and overly heavy glueball
 predictions (>3 GeV). The pion mass m_pi = 139.57 MeV is also encoded as the pseudo-
 Goldstone boson of chiral symmetry breaking, whose smallness relative to the proton mass
@@ -172,11 +179,15 @@ PAPER: Chen et al., "Glueball spectrum and matrix elements on anisotropic lattic
   cited_by: 520
   "Pseudoscalar glueball 0-+ = 2.560(35) GeV on improved lattices"
 
-PAPER: Bali, "QCD forces and heavy quark bound states", Phys. Rev. D 62, 054503 (2000)
+PAPER: Bali et al. (SESAM/TchiL), "Static potentials and glueball masses from QCD simulations with Wilson sea quarks", Phys. Rev. D 62, 054503 (2000)
   url: https://doi.org/10.1103/PhysRevD.62.054503
   doi: 10.1103/PhysRevD.62.054503
-  cited_by: 680
-  "QCD string tension sqrt(sigma) = 440(10) MeV from lattice simulations"
+  "States sqrt(sigma) r0 = 1.133(+11-8) for n_f = 2 (~445 MeV with r0 ~ 0.5 fm; ~460 MeV quenched; no error quoted) and quotes a Regge estimate sqrt(sigma) = (429 +- 2) MeV. It does NOT state 440(10) MeV — s921 CITATION DEFECT on `string_tension`; title corrected to the Crossref-resolved one"
+
+PAPER: Athenodorou & Teper, "The glueball spectrum of SU(3) gauge theory in 3 + 1 dimensions", JHEP 11 (2020) 172
+  url: https://doi.org/10.1007/JHEP11(2020)172
+  doi: 10.1007/JHEP11(2020)172
+  "Continuum SU(3) ratio m(0++)/sqrt(sigma) = 3.405(21) (Table 17) — outside the [3.5, 4.3] band of `glueball_string_ratio_consistent`; recorded for the owner, not changed (s921)"
 
 PAPER: PDG 2022, Workman et al., "Review of Particle Physics", PTEP 2022, 083C01
   url: https://pdg.lbl.gov/
@@ -246,7 +257,16 @@ def glueball_0mp : Measurement where
   uncertainty_nonneg := by norm_num
   dimension := Dimension.energy
 
-/-- QCD string tension from lattice simulations.
+/-- QCD string tension √σ, stored as 0.440 ± 0.010 GeV.
+    **CITATION DEFECT (s921):** the cited paper never states 440 ± 10 MeV. Bali et al. 2000
+    give √σ r₀ = 1.133(+11−8) for n_f = 2 — about 445 MeV with r₀ ≈ 0.5 fm — about 460 MeV
+    quenched (no error quoted), and quote a Regge-trajectory estimate √σ = (429 ± 2) MeV; the
+    stored value looks like the conventional scale-setting number, not a measurement from this
+    source. The number is kept unchanged pending an owner decision. Also recorded for the owner:
+    the modern single-source continuum ratio m(0⁺⁺)/√σ = 3.405(21) (Athenodorou & Teper 2020,
+    JHEP 11 (2020) 172, DOI 10.1007/JHEP11(2020)172) lies OUTSIDE the [3.5, 4.3] band of
+    `glueball_string_ratio_consistent`, whose 3.89 mixes a Chen-2006 (r₀-scale) mass with this
+    unsourced √σ — see META/experimental-validation-2026-10-07/ledger-particle_qft.md.
     Reference: Bali et al., Phys. Rev. D 62, 054503 (2000). -/
 def string_tension : Measurement where
   experimentName := "QCD string tension √σ (lattice)"
@@ -295,8 +315,11 @@ theorem glueball_mass_hierarchy :
   · simp [glueball_0pp, glueball_2pp]; norm_num
   · simp [glueball_2pp, glueball_0mp]; norm_num
 
-/-- The ratio m(0++)/√σ ≈ 3.89 is consistent with the theoretical prediction.
-    The expected range is [3.5, 4.3] across lattice studies. -/
+/-- The ratio m(0++)/√σ ≈ 3.89 lies in the band [3.5, 4.3] this file committed to.
+    Owner note (s921, statement unchanged): the band excludes the modern continuum
+    ratio 3.405(21) (Athenodorou & Teper 2020, Table 17), and the 3.89 here divides a
+    Chen-2006 mass by a √σ whose cited source does not state it — see the
+    `string_tension` CITATION DEFECT note. -/
 theorem glueball_string_ratio_consistent :
     (glueball_0pp.value : ℝ) / string_tension.value ∈ Set.Icc (35/10 : ℝ) (43/10) := by
   simp [glueball_0pp, string_tension]
