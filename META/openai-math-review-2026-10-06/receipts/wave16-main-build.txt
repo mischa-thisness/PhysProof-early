@@ -1,0 +1,27 @@
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh
+Full log SHA256: 6cada0be9ffb65e20ae9bccceb22a1fde9ccae3381651e9dff51c04ae7f1856f
+
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Interactive/Explore.lean:86:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+ℹ [8888/8891] Built PhysProof.Foundations.Complexity.CookLevin.PaddingMachine (1.6s)
+info: PhysProof/Foundations/Complexity/CookLevin/PaddingMachine.lean:291:0: PhysProof.CookLevin.Machines.PaddingMachine.paddingTrace (bound : ℕ) (certificate : List Bool) :
+  Trace machine.step (bound + 3 * certificate.length + (bound - certificate.length) + 5)
+    (initList machine (inputBits (bound, certificate))) (haltList machine (CertificatePadding.pad bound certificate))
+info: PhysProof/Foundations/Complexity/CookLevin/PaddingMachine.lean:292:0: PhysProof.CookLevin.Machines.PaddingMachine.computableInPolyTime :
+  TM2ComputableInPolyTime inputBits id fun p ↦ CertificatePadding.pad p.1 p.2
+ℹ [8889/8891] Built PhysProof.Foundations.Complexity.CookLevin.EnvelopeRoundTrip (1.3s)
+info: PhysProof/Foundations/Complexity/CookLevin/EnvelopeRoundTrip.lean:32:0: PhysProof.CookLevin.Machines.EnvelopeRoundTrip.computableInPolyTime :
+  TM2ComputableInPolyTime PaddingMachine.inputBits FrameDecoderMachine.outputBits fun p ↦ some p.2
+⚠ [8890/8891] Built PhysProof (22s)
+warning: PhysProof.lean:1154:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1248:0: -- Found 0 errors in 16964 declarations (plus 18519 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+Build completed successfully (8891 jobs).

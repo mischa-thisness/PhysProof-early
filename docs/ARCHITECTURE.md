@@ -567,3 +567,10 @@ in 2X+4 time. An injective Boolean output tag separates failure from a successfu
 decoded empty word. The machine consumes its frame and clears non-output storage;
 other verifier inputs require preservation through placement or copying. Bounded
 padded certificates have an exact 2B+|certificate|+4 decoding trace.
+
+`PaddingMachine.lean` constructs the envelope from an injective unary-bound-plus-
+certificate encoding in 3X+2 time, with clean output. Its fixed-length conclusion
+retains the certificate bound. `EnvelopeRoundTrip.lean` composes construction
+and total decoding using the actual machine-composition layer; the finite-work
+restriction exposes a finite-alphabet witness. The p(length) calculator and
+verifier still require assembly with preserved input and convention checks.

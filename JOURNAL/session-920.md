@@ -592,3 +592,32 @@ In plain language: the opener gives an intact letter its own success marker,
 even when the letter is empty. A broken envelope has a different marker. The
 full checker still needs to keep the question while opening its certificate.
 Analogy confidence: 98/100.
+
+### Codex continuation: the complete envelope round trip is a machine
+
+A five-tape constructor now builds `pad B certificate` from the injective input
+`natBits B ++ certificate` within **3X+2** transitions. Its exact count is
+**B+3|certificate|+(B−|certificate|)+5**, or **2B+2|certificate|+5** under the
+certificate bound. It preserves the certificate's bits inside the output and
+clears every other tape and its register. Actual composition with the total
+decoder computes `some certificate`; the exact-step alphabet restriction
+supplies a finite-work-alphabet witness. Composition includes its own transfer
+overhead, so no unsupported sum of standalone runtimes is asserted.
+
+Full main build: **8,891 jobs**, **16,964 declarations plus 18,519 generated**,
+all six linters. The two new original modules total 331 lines and add no sorry
+or axiom. Examples include the empty envelope, false data bits and an over-bound
+certificate. The constructor implements saturating padding on that last case;
+it does not assert the fixed-length conclusion when the bound is false. See
+`META/openai-math-review-2026-10-06/WAVE16-ENVELOPE.md` and its build/source receipts.
+
+Wave 15 publication is fully verified, with exact catalogue and heartbeat 708
+readbacks, both browser suites and zero failing or inconclusive full freshness
+rows. The remaining NP work is assembly with the existing p(length) calculator,
+preserved question, convention checks and verifier; the reverse direction also
+needs timed inverse-length splitting of original plain concatenation. A14 stays
+partial. No existing NP definition or permanent admission was changed.
+
+In plain language: the envelope maker and opener now work together and return
+the same letter. The complete checking desk still needs to keep the question
+beside that letter and run its verifier. Analogy confidence: 98/100.

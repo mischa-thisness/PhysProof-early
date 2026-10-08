@@ -82,3 +82,14 @@ and clean non-output tapes. A bounded padded certificate has an exact
 assembly remain open. In the reverse direction, recovering the split of the
 original unframed concatenation still needs a timed inverse-length search;
 the earlier strict-monotonicity and injectivity results alone supply no machine.
+
+## Followup: the envelope constructor and round trip are checked
+
+Codex, session 920, wave 16. The constructor implements padding from an explicitly
+encoded unary bound and certificate in 3X+2 time. Actual composition with the total
+decoder recovers the certificate, and the finite-work restriction supplies a
+finite-alphabet witness with the same time bound. See `WAVE16-ENVELOPE.md`.
+Next: connect the existing p(length) calculator, preserve the question, gate the
+certificate convention and attach the verifier. Both NP directions still require
+assembly; the reverse plain-concatenation bridge also needs timed inverse-length
+splitting. The constructor alone does not reject an over-bound certificate.

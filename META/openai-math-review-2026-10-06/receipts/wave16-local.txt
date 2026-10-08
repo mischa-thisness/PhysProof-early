@@ -1,0 +1,27 @@
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.EnvelopeRoundTrip
+Full log SHA256: af0ed264c7ad2b8618270f577378cdf4bb3d3c944b409d8676c1d777fa674640
+
+        _)' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:673:1: 'def congr (P : PolyProgram ea eb f) (f' : α → β) (h : ∀ a, f a = f' a) : PolyProgram ea eb f'
+    where
+  machine := P.machine
+  time := P.time
+  outputs
+    a := by rw [← h a];
+    exact P.outputs a' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteComposition.lean:5:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+ℹ [8273/8274] Replayed PhysProof.Foundations.Complexity.FiniteAlphabet
+info: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:116:0: PhysProof.TM2FiniteAlphabet.exists_finite_reachable_alphabet (tm : FinTM2) :
+  ∃ A, A.Finite ∧ ∀ (input : List (tm.Γ tm.k₀)) (c : tm.Cfg), Reaches tm.step (initList tm input) c → Within A c.stk
+info: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:363:0: PhysProof.TM2FiniteAlphabet.restrictPolyTime {α β αΓ βΓ : Type} [Finite βΓ] {ea : α → List αΓ} {eb : β → List βΓ}
+  {f : α → β} (h : TM2ComputableInPolyTime ea eb f) : TM2ComputableInPolyTime ea eb f
+ℹ [8274/8274] Built PhysProof.Foundations.Complexity.CookLevin.EnvelopeRoundTrip (2.1s)
+info: PhysProof/Foundations/Complexity/CookLevin/EnvelopeRoundTrip.lean:32:0: PhysProof.CookLevin.Machines.EnvelopeRoundTrip.computableInPolyTime :
+  TM2ComputableInPolyTime PaddingMachine.inputBits FrameDecoderMachine.outputBits fun p ↦ some p.2
+Build completed successfully (8274 jobs).
