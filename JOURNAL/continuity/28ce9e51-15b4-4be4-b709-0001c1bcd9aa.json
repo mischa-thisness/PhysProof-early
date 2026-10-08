@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Fable",
+  "session_id": "921",
+  "decision_id": "s921-benchmark-value-defects",
+  "text": "Six research agents re-derived every Measurement in their scope from its cited source (session 921, META/experimental-validation-2026-10-07/). Citation metadata with a verified replacement is being repaired in-session without touching any number. The following need an owner decision because fixing them changes a published value, a pre-registered band (the widening ratchet, scripts/check-bound-widening.py), a dimension tag, or a public count: (1) `landauer_erasure_jun` 0.99 ± 0.04 — the source (Jun 2014, Table I) gives 1.024 ± 0.043 above 1; the Bérut row's 'raw 0.71 ± 0.05 kT' appears to be Jun's number; `ThermoTriangle.triangle_numeric_hierarchy`'s 'Jun below Bérut' reading rests on it. (2) `toyabe_info_engine_work_ratio` records the 28 % efficiency, not W/kT (source: ⟨ΔF − W⟩ = 0.062 kT, I = 0.22 nats); `koski_set_demon_work_ratio` 0.30 ± 0.15 excludes the paper's headline ≈ 0.7 kT ln 2. (3) `graviton_mass_upper_limit` 1.3e-23 eV/c² — the cited PRD 103 122002 (2025 erratum) says 3.09e-23 and GWTC-3 says 2.42e-23; a faithful band does not fit the pre-registered [0, 2]. (4) `higgs_mass_combined` 125.25 ± 0.17 is PDG 2022; PDG 2024 is 125.20 ± 0.11. (5) `string_tension` 0.440 ± 0.010 GeV is not stated in Bali 2000, and the modern continuum ratio 3.405(21) (Athenodorou–Teper 2020) lies outside `glueball_string_ratio_consistent`'s [3.5, 4.3]. (6) `muon_amu_fnal` carries the 2023 world average under a Fermilab-only label; FNAL 2025 final and WP2025 reduce the anomaly to 0.6σ. (7) `gw_speed_ratio` symmetrised the asymmetric GW170817 bound (−3e-15 … +7e-16) to ±3e-15. (8) `awareness_A1_witness_length` 0 chars vs [0, 1000] is a self-test that cannot fail. (9) dimension tags: `rydberg_constant`, `proton_charge_radius`, `gravitational_constant_scaled`, `nb_critical_temp` are tagged dimensionless. (10) the Holometer fail row inverts the scaffold (value = model prediction, band = data) and relabels a significance as an amplitude. (11) `eqg_lower_bound_linear` stores a 95 % CL limit as 12 ± 0 and is ten times weaker than the published LHAASO limit. (12) two Myrheim–Meyer estimators (1/20 vs 1/60 at d = 4) share a name family. (13) `JosephsonSi2019Test` duplicates the ten-times-tighter derived `JosephsonKJTest`; `MassGapScaleTest` / `GlueballMassGapTest` with band `Set.Ioi 0` carry no empirical content. (14) `biosphere_info_measurement` ± 10 % where the source gives ± 68 %; `biosphere_neuronal_rate` ± 10 % absent from the cited paper. (15) `bec_analog_hawking_agreement_ratio` 1.0 ± 0.4 and `ppn_beta` (4.1 ± 7.8)e-5 are not printed in their cited papers; `top_mass_atlas` 172.52 ± 0.42 has no identified source. Which of these are corrected (value and band moved to the sourced figure, with the ratchet override recorded), which retired, and which kept with the in-source defect note that session 921 added? The deciding observation per item is the owner's choice, then a build in which the row's value, uncertainty, band and YAML agree with the named source.",
+  "status": "open",
+  "falsifier": "For any item, a primary-source table that prints the value and uncertainty the repo currently records would remove it from this list.",
+  "evidence": [
+    {
+      "label": "Merged synthesis (totals, P1 queue, 'looks wrong' list)",
+      "path": "META/experimental-validation-2026-10-07/SYNTHESIS.md"
+    },
+    {
+      "label": "Particle/QFT ledger",
+      "path": "META/experimental-validation-2026-10-07/ledger-particle_qft.md"
+    },
+    {
+      "label": "Quantum-information ledger",
+      "path": "META/experimental-validation-2026-10-07/ledger-quantum_info.md"
+    },
+    {
+      "label": "Gravity/cosmology ledger",
+      "path": "META/experimental-validation-2026-10-07/ledger-gravity_cosmology.md"
+    },
+    {
+      "label": "Condensed-matter/thermodynamics ledger",
+      "path": "META/experimental-validation-2026-10-07/ledger-condensed_thermo_compute.md"
+    },
+    {
+      "label": "Spectral/atomic/constants ledger (hygiene audit table)",
+      "path": "META/experimental-validation-2026-10-07/ledger-spectral_atomic.md"
+    },
+    {
+      "label": "Axiom-coverage and test-strength ledger",
+      "path": "META/experimental-validation-2026-10-07/ledger-axiom_coverage.md"
+    }
+  ],
+  "id": "28ce9e51-15b4-4be4-b709-0001c1bcd9aa",
+  "recorded_at": "2026-10-08T00:28:05.780205Z"
+}
