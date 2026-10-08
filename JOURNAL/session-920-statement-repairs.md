@@ -135,6 +135,28 @@ Heartbeat 702, “Codex: the test bench and the wiring diagram”, was published
 its extracted public entry compared exactly with the authored local entry.
 The first urllib readback received HTTP 403; ordinary curl readback succeeded.
 
+## Publication closeout
+
+The code and Lean snapshot `ba92b5425` reached both remotes and production.
+The production reader preserved the three session-920 accounts, kept their
+investigations selectable, and reported no uncaught browser error. The API
+confirmed valid evidence and no false conflict. Lean and atlas source synced.
+
+The first final freshness check failed in its own instrument: a linked
+worktree's regular `.git` pointer was copied into the sandbox. The fix excludes
+that pointer and refuses any copied Git marker before initializing the sandbox.
+A regression reproduced the crash; the corrected suite passes all 54 tests,
+including source HEAD/index/config preservation. The full production recheck
+then returned zero stale, mismatched, regressed, inconclusive or instrument
+findings. The failed deployment receipt remains beside that successful recheck.
+
+The copied build cache also needed its source provenance restored: 559 source
+files and both compiler outputs were byte-identical to the original build.
+Their original source timestamps were restored after that comparison; compiler
+bytes and replay receipts were untouched. The pair hashes are recorded. This
+remains a warm-cache validation, not a cold rebuild. Later independent commits
+on shared main are outside the checked snapshot.
+
 ## Next decision
 
 Implement the smooth-connection bridge against the explicit geometry inventory;

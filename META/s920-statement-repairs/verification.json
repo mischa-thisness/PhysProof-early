@@ -67,7 +67,38 @@
     "Builds used an existing dependency cache; this is not a cold bootstrap."
   ],
   "publication": {
-    "status": "pending",
-    "note": "Code and authored outcome records will be landed, pushed and deployed after this verification commit; a separate publication receipt will record observed results."
+    "status": "verified_after_checker_repair",
+    "code_and_lean_revision": "ba92b5425b9179d37ff51abcc28fafeb6e9600cf",
+    "recorded_at": "2026-10-08T04:00:30.335004+00:00",
+    "initial_deploy_exit_code": 2,
+    "initial_failure": "Final freshness instrument copied a linked-worktree .git pointer; Worker deployment, Lean/atlas sync, production smoke, API and fidelity checks had passed.",
+    "initial_log": "verification/deploy-with-sandbox-failure.log.gz",
+    "checker_repair": {
+      "files": [
+        "scripts/dashboard-freshness/sandbox.py",
+        "tests/dashboard-freshness-check.py"
+      ],
+      "tests": 54,
+      "test_exit_code": 0,
+      "regression_reproduced_before_fix": true,
+      "source_index_head_config_preserved": true,
+      "log": "verification/freshness-tests.log.gz"
+    },
+    "full_freshness_recheck": {
+      "exit_code": 0,
+      "stale": 0,
+      "fidelity": 0,
+      "regressed": 0,
+      "inconclusive": 0,
+      "instrument_failures": 0,
+      "receipt": "verification/final-freshness.json.gz"
+    },
+    "production_reader": "verification/live-reader-final-readback.json",
+    "production_continuity_api": "verification/live-continuity-api.json",
+    "atlas_hash": "b61014446448",
+    "worker_sha256": "6c0108f939d9e5db367c19ef57470e66285a320bb2d6a45154375863bbafd5dc",
+    "payload_sha256": "6872864fa22ba8c46a2c598cac71963c4cc8c1fa58fde523e2ec98b9e5166a3e",
+    "cache_source_provenance": "verification/cache-source-provenance.json.gz",
+    "limits": "Publication is an observation of this checked snapshot. Subsequent independent commits on shared main are not covered by its build or replay claims. The checker-only repair needs no Worker code change."
   }
 }

@@ -116,6 +116,10 @@ def _root_files(root: Path, spec: dict) -> list[Path]:
     max_bytes = int(rf.get("max_bytes", 16 * 1024 * 1024))
     out = []
     for p in sorted(root.iterdir()):
+        # A linked worktree uses a regular .git pointer. Copying it would
+        # make sandbox Git commands operate on the source worktree's index.
+        if p.name == ".git":
+            continue
         if p.is_symlink() or not p.is_file():
             continue
         if any(fnmatch.fnmatch(p.name, pat) for pat in exclude):
@@ -275,6 +279,10 @@ class Sandbox:
         common = Path(real.stdout.strip())
         if not common.is_absolute():
             common = (self.root / common).resolve()
+        marker = self.dir / ".git"
+        if marker.exists() or marker.is_symlink():
+            raise SandboxError("sandbox must create a private Git directory; "
+                               "a copied .git marker is not allowed")
         self._git("init", "-q")
         alt = self.dir / ".git" / "objects" / "info" / "alternates"
         alt.write_text(str(common / "objects") + "\n")

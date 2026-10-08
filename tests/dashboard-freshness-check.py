@@ -1083,6 +1083,41 @@ class MovedAndGuards(Base):
         self.assertTrue(rep["fresh"]["sandbox"]["copy_mode"].startswith("python copy"), rep["fresh"]["sandbox"])
         self.assertEqual(not_ok(rep), {})
 
+    def worktree_fixture(self):
+        f = self.fixture()
+        original = f.root
+        linked = self.tmp / "linked"
+        git(original, "worktree", "add", "--detach", str(linked), "HEAD")
+        for source in original.iterdir():
+            if source.name == ".git":
+                continue
+            if source.is_dir():
+                shutil.copytree(source, linked / source.name, dirs_exist_ok=True)
+            else:
+                shutil.copy2(source, linked / source.name)
+        gitdir = Path(git(linked, "rev-parse", "--absolute-git-dir"))
+        protected = [linked / ".git", gitdir / "HEAD", gitdir / "index", original / ".git/config"]
+        before = {p: p.read_bytes() for p in protected}
+        f.root = linked
+        return f, before
+
+    def test_linked_worktree_gets_private_sandbox_git(self):
+        f, before = self.worktree_fixture()
+        code, rep = f.run()
+        self.assertEqual(code, 0, self.explain(code, rep))
+        self.assertEqual(not_ok(rep), {})
+        self.assertEqual({p: p.read_bytes() for p in before}, before)
+
+    def test_explicit_git_pointer_copy_fails_before_git_init(self):
+        f, before = self.worktree_fixture()
+        manifest = json.loads((f.root / "manifest.json").read_text())
+        manifest["sandbox"]["globs"] = [".git"]
+        (f.root / "manifest.json").write_text(json.dumps(manifest))
+        code, rep = f.run()
+        self.assertEqual(code, 2, self.explain(code, rep))
+        self.assertIn("private Git directory", str(rep.get("instrument_failures")))
+        self.assertEqual({p: p.read_bytes() for p in before}, before)
+
 
 class CoverageMarkup(Base):
     """MAJOR 2: the coverage cross-check must not fail open when the pill markup
