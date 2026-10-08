@@ -167,18 +167,198 @@ def _pid_alive(pid):
         return False
 
 
+def _parse_iso(value):
+    """ISO-8601 string -> POSIX seconds, or None."""
+    if not isinstance(value, str) or not value.strip():
+        return None
+    try:
+        from datetime import timezone
+        parsed = datetime.fromisoformat(value.strip().replace('Z', '+00:00'))
+        if parsed.tzinfo is None:
+            parsed = parsed.replace(tzinfo=timezone.utc)
+        return parsed.timestamp()
+    except ValueError:
+        return None
+
+
+def _freshness_failed(report):
+    """(failed, inconclusive, detail) from .dashboard-freshness.json.
+
+    Tolerant of the checker's layout: an explicit exit code wins, then an
+    overall verdict/ok field, then per-row verdicts.
+    """
+    code = report.get('exit_code', report.get('exit'))
+    if isinstance(code, int) and not isinstance(code, bool):
+        if code in (1, 2):
+            return True, False, f'exit {code}'
+        if code == 3:
+            return False, True, 'exit 3'
+        if code == 0:
+            return False, False, 'exit 0'
+    overall = str(report.get('verdict') or report.get('overall') or '').upper()
+    if report.get('ok') is False or overall.split(' ')[0] in (
+            'FAIL', 'FAILED', 'STALE', 'FIDELITY', 'REGRESSED', 'INSTRUMENT'):
+        return True, False, overall.lower() or 'not ok'
+    rows = report.get('rows') or report.get('stats') or report.get('results') or []
+    if isinstance(rows, dict):
+        rows = [dict(v, stat=k) if isinstance(v, dict) else {'stat': k, 'verdict': v}
+                for k, v in rows.items()]
+    bad, inconclusive = [], False
+    for row in rows if isinstance(rows, list) else []:
+        if not isinstance(row, dict):
+            continue
+        verdict = str(row.get('verdict', '')).upper().split(' ')[0]
+        if verdict in ('STALE', 'FIDELITY', 'REGRESSED'):
+            bad.append(str(row.get('stat') or row.get('name') or '?'))
+        elif verdict == 'INCONCLUSIVE':
+            inconclusive = True
+    if bad:
+        return True, False, 'failing: ' + ', '.join(bad[:6])
+    return False, inconclusive, 'rows ok'
+
+
+def _file_open_by_any(path):
+    """True when some process has PATH open, False when none, None when this
+    system cannot tell (no /proc). Takes no lock."""
+    if not os.path.isdir('/proc/self/fd'):
+        return None
+    target = os.path.realpath(path)
+    me = str(os.getpid())
+    for pid in os.listdir('/proc'):
+        if not pid.isdigit() or pid == me:
+            continue
+        try:
+            fds = os.listdir(f'/proc/{pid}/fd')
+        except OSError:
+            continue
+        for fd in fds:
+            try:
+                if os.readlink(f'/proc/{pid}/fd/{fd}') == target:
+                    return True
+            except OSError:
+                continue
+    return False
+
+
+def _autosync_pending():
+    """(detail, repair) for an autosync pending mark that no waiter holds.
+
+    scripts/dashboard-autosync.sh leaves .dashboard-sync.pending when its
+    waiter gives up (busy for PHYSPROOF_AUTOSYNC_MAX_WAIT_S, or three failed
+    pushes in a row). Until the next commit nothing retried it; this is the
+    backstop: --repair starts a --wait waiter, which re-checks the guards, the
+    trigger and the pacing itself. None when there is no mark or a waiter
+    holds .dashboard-autosync.lock.
+    """
+    pending = PROJECT_ROOT / '.dashboard-sync.pending'
+    if not pending.is_file():
+        return None
+    age_min = max(0.0, (time.time() - pending.stat().st_mtime) / 60)
+    if (PROJECT_ROOT / '.dashboard-autosync.disabled').exists():
+        return (f'an autosync publish has been pending {age_min:.0f} min, '
+                'but autosync is paused (.dashboard-autosync.disabled)'), None
+    if _file_open_by_any(PROJECT_ROOT / '.dashboard-autosync.lock'):
+        return None
+    return (f'an autosync publish has been pending {age_min:.0f} min with no waiter '
+            '(gave up busy or after failed pushes; see .dashboard-autosync.log)'), 'autosync-wait'
+
+
 def check_dashboard_sync():
-    """Check last dashboard sync time."""
-    stamp = PROJECT_ROOT / '.emit-stats-done'
-    if not stamp.is_file():
-        return 'YELLOW', 'No dashboard sync stamp found', None
+    """Dashboard publish verdict (below) plus the autosync backstop: an
+    abandoned pending mark turns GREEN into YELLOW and asks for the
+    'autosync-wait' repair."""
+    status, detail, repair = _check_dashboard_publish()
+    pending = _autosync_pending()
+    if pending:
+        pending_detail, pending_repair = pending
+        if status == 'GREEN':
+            status = 'YELLOW'
+        detail = f'{detail}; {pending_detail}'
+        repair = repair or pending_repair
+    return status, detail, repair
 
-    age_s = time.time() - stamp.stat().st_mtime
-    age_h = age_s / 3600
 
+def _check_dashboard_publish():
+    """Check the last dashboard publish and its verification (s920 L5).
+
+    Reads the publish record push-dashboard.sh writes after HTTP 200
+    (.dashboard-last-sync.json) and the post-publish freshness verdict
+    (.dashboard-freshness.json). It used to read .emit-stats-done, a telemetry
+    stamp the metrics daemon refreshes every minute, so it printed "synced
+    0.0h ago" against a 25.7-minute-old sync and could never fire while the
+    daemon ran (verify-publish-paths L7).
+
+    RED     the freshness verdict for the publish now on record failed
+            (FIDELITY / STALE / REGRESSED or an instrument failure);
+    YELLOW  no record, the last verified sync's PhysProof tree differs from
+            HEAD:PhysProof, the last sync is more than 6 h old, or the last
+            sync has no verdict / an inconclusive one;
+    GREEN   otherwise.
+    """
+    record_path = PROJECT_ROOT / '.dashboard-last-sync.json'
+    verdict_path = PROJECT_ROOT / '.dashboard-freshness.json'
+    if not record_path.is_file():
+        return 'YELLOW', 'No dashboard publish record (.dashboard-last-sync.json) on this seat', None
+    try:
+        record = json.loads(record_path.read_text())
+    except (OSError, ValueError) as exc:
+        return 'RED', f'Dashboard publish record unreadable: {exc}', None
+
+    synced = (_parse_iso(record.get('response_timestamp'))
+              or _parse_iso(record.get('synced_at_local'))
+              or record_path.stat().st_mtime)
+    age_h = max(0.0, (time.time() - synced) / 3600)
+    when = f'{age_h:.1f}h ago'
+
+    verdict_note = 'not verified by the freshness check'
+    inconclusive = False
+    if verdict_path.is_file():
+        try:
+            report = json.loads(verdict_path.read_text())
+        except (OSError, ValueError) as exc:
+            return 'RED', f'Dashboard freshness verdict unreadable: {exc}', None
+        if not isinstance(report, dict):
+            return 'RED', 'Dashboard freshness verdict is not a JSON object', None
+        failed, inconclusive, detail = _freshness_failed(report)
+        # A verdict about an earlier publish says nothing about this one, in
+        # either direction. check-dashboard-freshness.py records the publish
+        # it judged under shipped_record (the .dashboard-last-sync.json it
+        # read); without a nonce, fall back to file order.
+        report_nonce = None
+        for holder in (report, report.get('shipped_record'), report.get('publish')):
+            if isinstance(holder, dict) and isinstance(holder.get('nonce'), str) and holder['nonce']:
+                report_nonce = holder['nonce']
+                break
+        if report_nonce:
+            verified_this_sync = report_nonce == record.get('nonce')
+        else:
+            verified_this_sync = verdict_path.stat().st_mtime >= record_path.stat().st_mtime
+        if failed and verified_this_sync:
+            return 'RED', (f'Dashboard freshness check FAILED ({detail}); last sync {when}. '
+                           'See .dashboard-freshness.json; run make dashboard-freshness'), None
+        if failed:
+            verdict_note = f'not verified (the last freshness check failed, {detail}, but it judged an earlier publish)'
+        elif verified_this_sync:
+            verdict_note = 'inconclusive' if inconclusive else 'verified'
+
+    head_tree = None
+    try:
+        out = subprocess.run(['git', 'rev-parse', 'HEAD:PhysProof'], cwd=PROJECT_ROOT,
+                             capture_output=True, text=True, timeout=10)
+        head_tree = out.stdout.strip() if out.returncode == 0 else None
+    except (OSError, subprocess.SubprocessError):
+        head_tree = None
+    shipped_tree = record.get('physproof_tree')
+    if head_tree and shipped_tree != head_tree:
+        return 'YELLOW', (f'Dashboard is behind HEAD: last sync {when} shipped PhysProof tree '
+                          f'{str(shipped_tree)[:10]}, HEAD has {head_tree[:10]}'), None
     if age_h > 6:
-        return 'YELLOW', f'Dashboard last synced {age_h:.1f}h ago', None
-    return 'GREEN', f'Dashboard synced {age_h:.1f}h ago', None
+        return 'YELLOW', f'Dashboard last synced {when} ({verdict_note})', None
+    if verdict_note == 'inconclusive':
+        return 'YELLOW', f'Dashboard synced {when}; the freshness check was inconclusive', None
+    if verdict_note != 'verified':
+        return 'YELLOW', f'Dashboard synced {when}; {verdict_note}', None
+    return 'GREEN', f'Dashboard synced {when}, verified (revision {record.get("git_hash") or "?"})', None
 
 
 def check_sorry_db():
@@ -280,6 +460,32 @@ def run_repair(check_name, repair_action):
         except Exception as e:
             print(f"    Failed: {e}")
             return False
+
+    elif repair_action == 'autosync-wait' and check_name == 'dashboard_sync':
+        print("  Repairing: starting the dashboard autosync waiter for the pending publish...")
+        script = PROJECT_ROOT / 'scripts' / 'dashboard-autosync.sh'
+        if not script.is_file():
+            print("    Failed: scripts/dashboard-autosync.sh is missing")
+            return False
+        # Detached, every inherited descriptor closed (a waiter that kept a
+        # caller's lock fd would pin it), repository-locating GIT_* dropped.
+        env = {k: v for k, v in os.environ.items()
+               if not k.startswith('GIT_')}
+        try:
+            with open(os.devnull, 'rb') as devnull, \
+                    open(PROJECT_ROOT / '.dashboard-autosync.log', 'ab') as out:
+                subprocess.Popen(['bash', str(script), '--wait', '--reason', 'watchdog-backstop'],
+                                 cwd=str(PROJECT_ROOT), stdin=devnull, stdout=out, stderr=out,
+                                 env=env, close_fds=True, start_new_session=True)
+        except OSError as e:
+            print(f"    Failed: {e}")
+            return False
+        # Give the waiter a moment to take its lock, so the re-check sees it.
+        for _ in range(20):
+            if _file_open_by_any(PROJECT_ROOT / '.dashboard-autosync.lock') is not False:
+                break
+            time.sleep(0.1)
+        return True
 
     elif repair_action == 'rebuild-analytics':
         print(f"  Repairing: rebuilding analytics DB...")

@@ -242,7 +242,10 @@ function renderMetricReport(modalId, spec) {
     if (h.title) html += '<div class="mreport-title" style="color:' + accent + '">' + h.title + '</div>';
     if (h.valueHtml) html += '<div class="mreport-value" style="color:' + accent + '">' + h.valueHtml + '</div>';
     if (h.subtitle) html += '<div class="mreport-subtitle">' + h.subtitle + '</div>';
-    if (h.updatedLabel) html += '<div class="mreport-updated">Updated ' + h.updatedLabel + '</div>';
+    // ageLabel (s920): a complete age sentence for reports whose own stamp is
+    // not the age of their data; it replaces the "Updated <time>" line.
+    if (h.ageLabel) html += '<div class="mreport-updated">' + h.ageLabel + '</div>';
+    else if (h.updatedLabel) html += '<div class="mreport-updated">Updated ' + h.updatedLabel + '</div>';
     html += '</div>';
   }
   // Hook — one-sentence plain-English lead rendered BEFORE any formalism or jargon.
@@ -2564,7 +2567,22 @@ function renderValidationModal() {
   if (yearMin && yearMax) html += '<div class="vz-fact"><div class="vz-fact-val">' + (yearMax - yearMin) + ' yr</div><div class="vz-fact-label">' + yearMin + '&ndash;' + yearMax + '</div></div>';
   if (withDoi && ebTotal) html += '<div class="vz-fact"><div class="vz-fact-val">' + pct(withDoi / ebTotal) + '</div><div class="vz-fact-label">with DOI</div></div>';
   if (ebTotal) html += '<div class="vz-fact"><div class="vz-fact-val" style="color:var(--green)">' + sorryFreeExp + '/' + ebTotal + '</div><div class="vz-fact-label">sorry-free</div></div>';
+  // Validation omnibus (session 921): the one generated theorem that registers
+  // every closed isConsistent theorem in Validation/. Counts come from
+  // stats.omnibus (data/validation-omnibus.json via the extractor); when the
+  // key is absent the tile and the note are omitted rather than rendered as 0.
+  var omn = (ebS && ebS.omnibus) || null;
+  if (omn && typeof omn.registered_predictions === 'number' && ebTotal) {
+    html += '<div class="vz-fact"><div class="vz-fact-val" style="color:var(--cyan)">' + omn.experiments_covered + '/' + ebTotal + '</div><div class="vz-fact-label">in one theorem</div></div>';
+  }
   html += '</div>';
+  if (omn && typeof omn.registered_predictions === 'number') {
+    html += '<div class="vz-foot">One generated theorem, <code>validation_omnibus_conj</code> (<code>PhysProof/Validation/Omnibus.lean</code>), lists '
+      + omn.registered_predictions + ' closed consistency theorems in its type and is proved by their tuple; a second registry carries '
+      + omn.registered_refutations + ' proved refutations (a datum outside a rival band). Both are kernel-checked with only the three standard axioms. '
+      + 'It covers ' + omn.experiments_covered + ' of ' + omn.experiments_total + ' rows; the rest are validated by bespoke theorem shapes, listed with reasons in <code>data/validation-omnibus.json</code>. '
+      + 'It is an aggregation of the rows above, not a derivation: it proves nothing a row did not, and it is what "one theorem for all registered experimental validation" means at the declared witness level.</div>';
+  }
 
   // ── precision ladder ──
   var exclCount = 0;
@@ -4452,20 +4470,20 @@ function showStatTip(which) {
     }
     var definitions = {
       'unblocked': '<p><code>status: ready</code> in <code>.sorry-db</code>: no unproved dependencies, not done, not manually marked stuck. These are the proof frontier &mdash; targets any agent can productively attack without waiting for another sorry to fall first.</p><p>Empty unblocked queue = graph architecturally bottlenecked; every remaining sorry is transitively blocked. Non-empty queue = parallel agents can pick independent targets.</p>',
-      'blocked': '<p>Has at least one unproved upstream sorry in <code>blocked_by</code> &mdash; a dependency inside this repository, never a wait on Mathlib or any outside library (the session-397 charter routes missing mathematics to the in-house build queue instead). Unblocking is mechanical (not judgment): when the upstream is proved, <code>scripts/reclassify-unblocked.py</code> flips this sorry&apos;s status to <code>ready</code>.</p><p>High blocked / low unblocked means the proof graph is dam-bottlenecked. Proving high-cascade blockers has the largest unlock ROI.</p>',
+      'blocked': '<p><code>status: blocked</code> in <code>.sorry-db</code>: the entry was marked blocked by hand (<code>scripts/update-sorry.py --status blocked</code>, or <code>--blocked-by</code> on an open entry), naming its upstream dependencies in <code>blocked_by</code> &mdash; dependencies inside this repository, never a wait on Mathlib or any outside library (the session-397 charter routes missing mathematics to the in-house build queue instead).</p><p>The mark is not derived from the dependency graph. Each <code>scripts/sorry-scan.sh</code> run carries it forward unchanged, so it does not clear by itself when the upstream is proved: <code>scripts/reclassify-unblocked.py</code> only prunes proved names from <code>blocked_by</code> (and the session lifecycle runs it as a report), and returning the entry to open is a manual <code>update-sorry.py</code> step. A sorry whose recorded dependencies are unproved but which was never marked is counted as ready, not here.</p><p>High blocked / low unblocked means the proof graph is dam-bottlenecked. Proving high-cascade blockers has the largest unlock ROI.</p>',
       'stuck': '<p><code>status: stuck</code> &mdash; session(s) ran the full Effort Protocol ladder (&ge;5 attempts, &ge;3 strategy families, post-mortem written) without success. Each post-mortem names one of the six blocker classes from PROTOCOLS.md &mdash; architectural, circular, conditional-form, axiom-discharged, false, or build-queue &mdash; never a bare &ldquo;too hard&rdquo;.</p><p>Permanent-by-design admissions (the paper &sect;8 gaps and kin) are a separate class and never appear here &mdash; there, the sorry itself is the content. Zero stuck after protocol adoption would be suspicious &mdash; a healthy long-term project has a small stuck queue acknowledging hard problems honestly.</p>',
       'in-progress': '<p><code>status: in_progress</code> &mdash; an attempt is currently logged or an agent session claimed the target. These are actively being worked on; expect their status to transition to <code>done</code>, <code>blocked</code>, or <code>stuck</code> soon.</p>'
     };
     var significances = {
       'unblocked': '<p>The unblocked count is the dashboard&apos;s single most actionable number. Every one of these is a ready-to-go proof target. The Effort Protocol (<code>docs/EFFORT-PROTOCOL.md</code>) requires &ge;5 attempts before falling back; the unblocked list is the input to that protocol.</p>',
-      'blocked': '<p>Blocked &ne; stuck. Blocked is mechanical graph state; stuck is a documented human/agent judgment. Blocked-by-1 sorrys become ready the moment their single blocker is proved &mdash; those are the highest leverage targets after unblocked.</p>',
+      'blocked': '<p>Blocked &ne; stuck. Blocked is a recorded dependency (a hand-set mark naming its upstream sorrys); stuck is a documented human/agent judgment that the Effort Protocol ran dry. Blocked-by-1 sorrys can be returned to ready once their single blocker is proved &mdash; those are the highest leverage targets after unblocked. Until the mark is re-derived from the graph, a proved upstream leaves the mark in place until someone clears it.</p>',
       'stuck': '<p>The stuck queue is the project&apos;s &ldquo;here is what we currently cannot prove, honestly&rdquo; ledger. It is the raw material for in-house build-queue items (docs/YANG-MILLS-CONSTRUCTION.md), restatements, and architectural pivots. PROTOCOLS.md &sect; Blocker Classification defines the taxonomy.</p>',
       'in-progress': '<p>Cross-reference with live sysmetrics agents count (bottom of dashboard): in-progress count should roughly track active agent sessions. Divergence either way is a state-cleanup flag.</p>'
     };
     var titles = { unblocked: 'Unblocked &mdash; Ready to Attempt', blocked: 'Blocked &mdash; Behind Unproved Dependencies', stuck: 'Stuck &mdash; Effort Exhausted', 'in-progress': 'In Progress &mdash; Live Attempts' };
     var subtitles = {
       'unblocked': 'Open sorrys with all upstream dependencies proved &mdash; the actionable proof frontier.',
-      'blocked': 'Open sorrys waiting on at least one upstream sorry. Proving a 1-blocker cascades the most.',
+      'blocked': 'Open sorrys marked blocked on at least one upstream sorry (a hand-set mark, not re-derived from the graph). Proving a 1-blocker cascades the most.',
       'stuck': 'Open sorrys that exhausted the Effort Protocol without success. Candidates for external work.',
       'in-progress': 'Open sorrys actively being attacked this session (or claimed by a live agent).'
     };
@@ -4498,13 +4516,13 @@ function showStatTip(which) {
     });
     var _stateHooks = {
       'unblocked': '<strong>Unblocked</strong> means every dependency of this target is already proved, so any session or agent can attempt it right now. If this number hits zero, the frontier is closed &mdash; everything still open is waiting on an upstream chain inside the project.',
-      'blocked': '<strong>Blocked</strong> means this target sits behind at least one unproved sorry of the project&apos;s own &mdash; a mechanical fact recorded in <code>blocked_by</code>, not a judgment and never a wait on outside software. Prove the right upstream target and whole chains flip to unblocked in one step.',
+      'blocked': '<strong>Blocked</strong> means this target was marked as sitting behind at least one unproved sorry of the project&apos;s own &mdash; the dependency is named in <code>blocked_by</code>, never a wait on outside software. The mark is set and cleared by hand; a scan does not yet re-derive it from the graph, so proving the upstream does not by itself flip the entry back to ready.',
       'stuck': '<strong>Stuck</strong> means the full <a href="/glossary#effort-protocol" target="_blank">Effort Protocol</a> ran dry &mdash; at least 5 attempts across 3 strategy families, closed by a written post-mortem naming the blocker class (architectural, circular, conditional-form, axiom-discharged, false, or build-queue). A small stuck queue is healthy honesty; a permanently empty one would mean the hard problems are being dodged.',
       'in-progress': '<strong>In progress</strong> means an agent has claimed this target and is attempting it right now &mdash; usually a handful, since parallel proof search saturates around 6 agents. Each should resolve to done, blocked, or stuck within a session; anything lingering here is stale state to clean up.'
     };
     var _stateMissionNotes = {
       'unblocked': 'The ready queue is the live attack surface for the blocked pillars &mdash; each entry is a typed claim, and a typed sorry is a documented scientific statement, not a failure.',
-      'blocked': 'Blocked is bookkeeping done the honest way: every dependency is named in blocked_by rather than hidden behind a softened statement.',
+      'blocked': 'Blocked is bookkeeping: every recorded dependency is named in blocked_by rather than hidden behind a softened statement; the mark itself is set by hand, not derived.',
       'stuck': 'A stuck entry with its post-mortem IS the honest count at work &mdash; the project publishes what it cannot yet prove instead of quietly weakening the claim.',
       'in-progress': 'Claims in flight sit in the same ledger as claims proved &mdash; nothing is assumed done before the kernel checks it.'
     };
@@ -4534,7 +4552,8 @@ function showStatTip(which) {
       ],
       refs: [
         { label: '.sorry-db', fileHint: 'sorrys[].status field' },
-        { label: 'scripts/reclassify-unblocked.py', fileHint: 'blocked -> ready cascade' },
+        { label: 'scripts/update-sorry.py', fileHint: 'sets and clears the blocked mark (--status, --blocked-by)' },
+        { label: 'scripts/reclassify-unblocked.py', fileHint: 'prunes proved names from blocked_by; does not change status' },
         { label: 'scripts/sorry-scan.sh', fileHint: 'populator' },
         { label: 'Dashboard Glossary', href: '/glossary#sorry-db' },
         { label: 'docs/EFFORT-PROTOCOL.md', fileHint: 'Attempt ladder' },
@@ -4868,6 +4887,14 @@ function showStatTip(which) {
     var rgSelf = rg.selftests || null;
     var rgSelfPass = rg.selftests_passed || 0, rgSelfTot = rg.selftests_total || 0;
     var rgNative = (rg.native_scale_detectors || []).length;
+    var rgIn = rg.inputs || null;
+    var rgStaleList = (rgIn && Array.isArray(rgIn.stale_detectors)) ? rgIn.stale_detectors : null;
+    var rgRel = function(t) { return (t && typeof relTime === 'function') ? relTime(t) : (t || 'unknown'); };
+    var rgAgeLabel = rgIn
+      ? 'Detector reports from ' + rgRel(rgIn.oldest_generated) + (rgIn.newest_generated && rgIn.newest_generated !== rgIn.oldest_generated ? ' to ' + rgRel(rgIn.newest_generated) : '')
+        + (rgStaleList === null ? '' : (rgStaleList.length ? ' &middot; <span style="color:var(--amber)">' + rgStaleList.length + ' of ' + (rg.detector_count || rgDets.length) + ' flagged stale against the current Lean tree: ' + rgStaleList.map(function(k) { return esc(String(k)); }).join(', ') + '</span>' : ' &middot; none flagged stale against the current Lean tree'))
+        + (rg.generated ? ' &middot; summed ' + rgRel(rg.generated) : '')
+      : 'Report ages were not published with this aggregate' + (rg.generated ? ' &middot; summed ' + rgRel(rg.generated) : '');
     var rgSevScaled = rgDets.filter(function(d) { return d.scale !== 'native'; }).length;
     // Widest denominator any detector reports — the corpus it was run over.
     var rgScope = 0;
@@ -4896,7 +4923,9 @@ function showStatTip(which) {
         title: 'Rigor Suite',
         valueHtml: rgAct + '<span class="mreport-unit">actionable / ' + (rg.detector_count || 0) + ' detectors</span>',
         subtitle: 'What the honest-count framework cannot see: units, metrology, empirical discrimination, falsifiability, compiler trust, arity, premise reachability, and type-level claims. <strong>' + rgTotal + '</strong> findings over <strong>' + (rgScope || '?') + '</strong> files &mdash; of which ' + rgAct + ' are actionable and the rest are a reading list.',
-        updatedLabel: (rg.generated && typeof relTime === 'function') ? relTime(rg.generated) : ''
+        // s920 (C11): rg.generated is when the nine reports were added up, not
+        // when the detectors ran; show the inputs' age instead.
+        ageLabel: rgAgeLabel
       },
       hook: 'The honest-count detectors ask <em>is this &ldquo;done&rdquo; declaration really a proof?</em> &mdash; a question about logical <strong>form</strong>. None of them can see a theorem comparing a temperature to an energy (both are <code>&#8477;</code>), a measurement quoting more digits than its error bar supports, a consistency proof whose bound is eleven orders of magnitude too wide to ever fail, or a result closed by <code>native_decide</code>, which never reaches the kernel at all. These nine detectors cover those axes, each with its own planted-fraud fixture' + (rgSelfTot ? (' (<strong>' + rgSelfPass + '/' + rgSelfTot + '</strong> passing)') : '') + '. <strong>' + rgAct + '</strong> findings are currently actionable &mdash; and this panel is as interested in where the detectors are wrong as in what they found.',
       mission: { chips: [{ label: 'Honest count', color: 'var(--red)' }, { label: 'Validation-as-proof', color: 'var(--cyan)' }, { label: 'AWARENESS A3', color: 'var(--green)' }], note: 'Every one of these is a way a declaration can typecheck and still not carry the physics it claims &mdash; the operational content of <a href="/glossary#a3-honest-self-accounting" target="_blank" style="color:var(--green)">condition A3</a> applied to units and data rather than to sorrys.' },
@@ -4965,7 +4994,8 @@ function showStatTip(which) {
       ]
     });
   } else if (which === 'heartbeats') {
-    if (!intelData || !intelData.heartbeats_summary) {
+    var hbS = (typeof ppHeartbeatsSummary === 'function') ? ppHeartbeatsSummary() : (intelData && intelData.heartbeats_summary);
+    if (!hbS) {
       ensureReportModal('heartbeats-stat-modal');
       var _hsz = document.getElementById('heartbeats-stat-modal-body');
       if (_hsz) _hsz.innerHTML = '<div style="padding:24px;color:var(--text3);font-size:11px">Loading reflections…</div>';
@@ -4974,7 +5004,6 @@ function showStatTip(which) {
       return;
     }
     ensureReportModal('heartbeats-stat-modal');
-    var hbS = intelData.heartbeats_summary;
     var hbCount = hbS.count || 0, hbSvg = hbS.svg_count || 0;
     var hbSvgPct = hbCount > 0 ? Math.round(hbSvg / hbCount * 100) : 0;
     renderMetricReport('heartbeats-stat-modal', {
@@ -5031,26 +5060,44 @@ function showStatTip(which) {
       }
     } catch (e) {}
     ensureReportModal('plain-lang-modal');
-    if (!plgVals.length) {
+    // s920 (C9): the published aggregate (same rule, computed by the push)
+    // drives the headline and counts; the distribution below needs the
+    // individual scores, so it uses whatever this browser has loaded and says
+    // how many that is when it differs from the published count.
+    var plgSum = (intelData && intelData.plg_summary && typeof intelData.plg_summary.mean === 'number' && intelData.plg_summary.n > 0) ? intelData.plg_summary : null;
+    var plgLoadedN = plgVals.length;
+    if (!plgSum && !plgLoadedN) {
       var plgEmptyB = document.getElementById('plain-lang-modal-body');
       if (plgEmptyB) plgEmptyB.innerHTML = '<div style="padding:18px;font-size:11px;color:var(--text2)">No plain-language glosses are loaded in this browser session yet &mdash; they arrive with the node-card and heartbeats data. Reopen this modal in a moment.</div>';
       openModal('plain-lang-modal');
       return;
     }
-    var plgMeanM = Math.round(plgVals.reduce(function(a, b) { return a + b; }, 0) / plgVals.length);
+    var plgTotalN = plgSum ? plgSum.n : plgLoadedN;
+    if (plgSum) {
+      plgRefN = typeof plgSum.n_ref === 'number' ? plgSum.n_ref : plgRefN;
+      plgNarN = typeof plgSum.n_narr === 'number' ? plgSum.n_narr : plgNarN;
+      plgHbN = typeof plgSum.n_hb === 'number' ? plgSum.n_hb : plgHbN;
+      var plgHbSum = (typeof ppHeartbeatsSummary === 'function') ? ppHeartbeatsSummary() : null;
+      if (plgHbSum && typeof plgHbSum.count === 'number') plgHbTotal = plgHbSum.count;
+    }
+    var plgMeanM = plgSum ? Math.round(plgSum.mean) : Math.round(plgVals.reduce(function(a, b) { return a + b; }, 0) / plgVals.length);
     var plgColorM = plgMeanM >= 90 ? 'var(--green)' : plgMeanM >= 60 ? 'var(--cyan)' : plgMeanM >= 30 ? 'var(--amber)' : 'var(--red)';
     var plgBand = plgMeanM >= 90 ? 'faithful' : plgMeanM >= 60 ? 'good' : plgMeanM >= 30 ? 'lossy' : 'mnemonic';
     var plgF = 0, plgG = 0, plgL = 0, plgM = 0;
     plgVals.forEach(function(v) { if (v >= 90) plgF++; else if (v >= 60) plgG++; else if (v >= 30) plgL++; else plgM++; });
-    var plgPct = function(n) { return Math.round(n * 100 / plgVals.length) + '%'; };
+    var plgPct = function(n) { return plgLoadedN ? Math.round(n * 100 / plgLoadedN) + '%' : '&mdash;'; };
+    var plgDistTitle = !plgLoadedN ? 'Fidelity distribution'
+      : (plgLoadedN === plgTotalN ? 'Fidelity distribution (' + plgTotalN + ' glosses)'
+        : 'Fidelity distribution of the ' + plgLoadedN + ' glosses loaded in this browser (the published mean covers ' + plgTotalN + ')');
     renderMetricReport('plain-lang-modal', {
       accentColor: plgColorM,
       header: {
         title: 'Plain-Language Gloss &mdash; Analogy Fidelity',
         valueHtml: plgMeanM + '<span class="mreport-unit">/100 mean</span>',
-        subtitle: 'Self-rated fidelity across ' + plgVals.length + ' glosses the dashboard currently surfaces.'
+        subtitle: 'Self-rated fidelity across ' + plgTotalN + ' glosses the dashboard currently surfaces' + (plgSum ? '' : ' (computed in this browser from the glosses loaded so far)') + '.',
+        updatedLabel: (plgSum && plgSum.generated && typeof relTime === 'function') ? relTime(plgSum.generated) : ''
       },
-      hook: 'Every generated explanation on this site &mdash; node cards, narratives, heartbeats &mdash; must carry an everyday-objects analogy <strong>plus a self-rated 0&ndash;100 score</strong> of how faithfully the analogy preserves the real structure. The score is the honesty valve that lets a 100%-coverage gate coexist with never-fabricate: the <strong>' + plgVals.length + '</strong> glosses loaded right now average <strong>' + plgMeanM + '/100</strong> (' + plgBand + ' band), and a low score honestly means the idea resists analogy &mdash; not that the work is weak.',
+      hook: 'Every generated explanation on this site &mdash; node cards, narratives, heartbeats &mdash; must carry an everyday-objects analogy <strong>plus a self-rated 0&ndash;100 score</strong> of how faithfully the analogy preserves the real structure. The score is the honesty valve that lets a 100%-coverage gate coexist with never-fabricate: the <strong>' + plgTotalN + '</strong> glosses ' + (plgSum ? 'the dashboard surfaces' : 'loaded right now') + ' average <strong>' + plgMeanM + '/100</strong> (' + plgBand + ' band), and a low score honestly means the idea resists analogy &mdash; not that the work is weak.',
       mission: {
         chips: [
           { label: 'Honest count', color: 'var(--red)' },
@@ -5060,14 +5107,15 @@ function showStatTip(which) {
       },
       glance: [
         { valueHtml: plgMeanM + '<span style="font-size:10px;color:var(--text3)">/100</span>', label: 'Mean fidelity', sub: plgBand + ' band', color: plgColorM },
-        { valueHtml: plgVals.length, label: 'Glosses scored', sub: plgRefN + ' nodes &middot; ' + plgNarN + ' narratives &middot; ' + plgHbN + ' heartbeats', color: 'var(--purple)' },
+        { valueHtml: plgTotalN, label: 'Glosses scored', sub: plgRefN + ' nodes &middot; ' + plgNarN + ' narratives &middot; ' + plgHbN + ' heartbeats', color: 'var(--purple)' },
         { valueHtml: '90 &middot; 60 &middot; 30', label: 'Band cutoffs', sub: 'faithful / good / lossy / mnemonic', color: 'var(--cyan)' }
       ],
       definition: '<p>Each gloss pairs an analogy with a confidence: how much of the real mathematical structure survives translation into everyday objects. The mean merges three surfaces &mdash; <strong>' + plgRefN + '</strong> node reference glosses, <strong>' + plgNarN + '</strong> generated narratives (counted only where no reference gloss covers the same file, so nothing is double-counted), and <strong>' + plgHbN + '</strong>' + (plgHbTotal ? ' of ' + plgHbTotal : '') + ' heartbeat reflections. The 100%-coverage gate applies to new emissions; most historical heartbeats predate it, which is why their share is small. The rubric lives in one place: <code>scripts/plg_lib.py</code>.</p>',
       significance: '<p>Condition <a href="/glossary#a3-honest-self-accounting" target="_blank">A3</a> of the <a href="/glossary#awareness" target="_blank">AWARENESS</a> predicate is honest self-accounting, and this stat is that condition applied to the project&apos;s explanations of itself. The direction that matters is <strong>coverage</strong>, not the mean: every new emission must carry a scored gloss. The mean is a gauge, not a score to maximize &mdash; raising it by inventing prettier metaphors is exactly the failure the number exists to prevent. A dip when genuinely analogy-resistant material lands (unbounded operators, sheaf cohomology) is the system working.</p>',
       drilldown: {
-        title: 'Fidelity distribution (' + plgVals.length + ' glosses)',
-        rows: [
+        title: plgDistTitle,
+        emptyMsg: 'The distribution needs the individual scores, which load with the node cards and the heartbeats; reopen this panel once they have loaded.',
+        rows: !plgLoadedN ? [] : [
           { tag: '90-100', tagColor: 'var(--green)', primary: 'Faithful &mdash; the analogy preserves the structure', secondary: plgF + ' (' + plgPct(plgF) + ')' },
           { tag: '60-89', tagColor: 'var(--cyan)', primary: 'Good &mdash; right shape, with named leaks', secondary: plgG + ' (' + plgPct(plgG) + ')' },
           { tag: '30-59', tagColor: 'var(--amber)', primary: 'Lossy &mdash; orients you, breaks under weight', secondary: plgL + ' (' + plgPct(plgL) + ')' },
@@ -5138,7 +5186,7 @@ function showStatTip(which) {
       related: [
         { key: 'emission-analytics', label: 'Analyzed sessions' },
         { key: 'proof-kind', label: 'Honest proofs' },
-        { key: 'last-activity', label: 'Last activity' }
+        { key: 'last-activity', label: 'Last data sync' }
       ],
       refs: [
         { label: 'JOURNAL/session-*.md', fileHint: 'per-session journals' },
@@ -5148,40 +5196,61 @@ function showStatTip(which) {
       ]
     });
   } else if (which === 'last-activity') {
+    // s920 (C4): the staleness band is the age of the last DATA sync, the value
+    // the pill shows. lastActivity is bumped by every event POST, including the
+    // stats daemon's ~60 s telemetry, so folding it into the headline made the
+    // report read "fresh" during any session however old the pushed data was.
+    // Telemetry and feed events are shown separately and never colour the band.
     var syncT = (appData && appData.lastSync) || (appData && appData.state && appData.state.synced_at) || '';
     var actT = (appData && appData.lastActivity) || '';
-    // Display fix: take the true max of sync and activity, matching the pill.
-    // The old short-circuit OR could headline an older timestamp than the pill it explains.
-    var latestRaw = syncT;
-    if (actT && (!latestRaw || new Date(actT) > new Date(latestRaw))) { latestRaw = actT; }
-    var laUpd = (latestRaw && typeof relTime === 'function') ? relTime(latestRaw) : '';
-    var abs = (typeof absTime === 'function' && latestRaw) ? absTime(latestRaw) : (latestRaw || '');
-    var minutesStale = latestRaw ? Math.round((Date.now() - new Date(latestRaw).getTime()) / 60000) : 0;
-    var freshColor = minutesStale < 30 ? 'var(--green)' : (minutesStale < 360 ? 'var(--amber)' : 'var(--red)');
+    var laEvs = (appData && appData.events) || [];
+    var evT = '';
+    laEvs.forEach(function(e) {
+      var t = e && (e.received_at || e.timestamp);
+      if (t && (!evT || new Date(t) > new Date(evT))) evT = t;
+    });
+    var laRel = function(t) { return (t && typeof relTime === 'function') ? relTime(t) : ''; };
+    var laUpd = laRel(syncT);
+    // A missing or unreadable stamp has no age: it is never banded "fresh"
+    // (the old default of 0 minutes read "fresh" in red).
+    var laSyncMs = syncT ? new Date(syncT).getTime() : NaN;
+    var laHaveSync = isFinite(laSyncMs);
+    var minutesStale = laHaveSync ? Math.round((Date.now() - laSyncMs) / 60000) : null;
+    var freshColor = !laHaveSync ? 'var(--red)' : (minutesStale < 30 ? 'var(--green)' : (minutesStale < 360 ? 'var(--amber)' : 'var(--red)'));
+    var laBand = !syncT ? 'never synced' : (!laHaveSync ? 'unreadable sync stamp' : (minutesStale < 30 ? 'fresh' : (minutesStale < 360 ? 'aging' : 'stale')));
+    var laSt = (appData && appData.state) || {};
+    var laPub = (laSt.sorry_db && laSt.sorry_db.publish) || null;
+    var laRev = laSt.git_hash || ((laPub && laPub.git_hash_full) ? String(laPub.git_hash_full).slice(0, 9) : '');
+    var laDirty = laPub ? laPub.tree_dirty : null;
+    var laEsc = (typeof esc === 'function') ? esc : function(x) { return String(x || ''); };
+    var laRevHtml = laRev ? '<code>' + laEsc(laRev) + '</code>' : '&mdash;';
+    var laDirtySub = laDirty === true ? 'uncommitted changes under PhysProof/' : (laDirty === false ? 'no uncommitted changes under PhysProof/' : 'dirty flag not published');
+    var laSeat = (laPub && laPub.seat) ? laEsc(String(laPub.seat)) : '';
     renderMetricReport('last-activity-modal', {
       accentColor: 'var(--text2)',
       header: {
-        title: 'Last Dashboard Activity',
+        title: 'Last Data Sync',
         valueHtml: laUpd || 'never',
-        subtitle: 'Most recent <code>push-dashboard.sh</code> sync or live-feed event timestamp.',
-        updatedLabel: laUpd
+        subtitle: 'When the dashboard worker last received a <code>push-dashboard.sh</code> sync, and which tree it carried'
+          + (laRev ? ': commit ' + laRevHtml + (laDirty === true ? ', with uncommitted changes under <code>PhysProof/</code>' : '') : '') + '.',
+        updatedLabel: syncT ? ((typeof absTime === 'function') ? absTime(syncT) : syncT) : ''
       },
-      hook: 'When the lab last published. This is the newer of the last data push and the last live-feed event from the working machine. <strong>Stale means the public site is lagging the local working tree</strong> &mdash; a missed close-out or a failed push &mdash; not that the work has stopped. Every count in this header is a snapshot from that moment, so this pill is the disclosure date for all the others.',
+      hook: 'When the lab last published data. <strong>Stale means the public site is lagging the local working tree</strong> &mdash; a missed close-out or a failed push &mdash; not that the work has stopped. Every count in this header is a snapshot from that sync, so this pill is the disclosure date for all the others. Live-feed events and telemetry arrive between syncs, but they do not refresh any header count, so they are listed separately and never make this report look fresh.',
       mission: {
         chips: [{ label: 'Honest count', color: 'var(--red)' }],
-        note: 'Header counts are quoted as of the last close-out; this pill discloses how old that snapshot is.'
+        note: 'Header counts are quoted as of the last data sync; this pill discloses how old that snapshot is and which revision it came from.'
       },
       glance: [
-        { valueHtml: laUpd || '&mdash;', label: 'Latest', sub: 'sync or event', color: freshColor },
-        { valueHtml: (typeof relTime === 'function' && syncT) ? relTime(syncT) : '&mdash;', label: 'Last sync', sub: 'push-dashboard.sh', color: 'var(--text2)' },
-        { valueHtml: (typeof relTime === 'function' && actT) ? relTime(actT) : '&mdash;', label: 'Last event', sub: 'live feed', color: 'var(--text2)' },
-        { valueHtml: minutesStale + 'm', label: 'Staleness', sub: minutesStale < 30 ? 'fresh' : (minutesStale < 360 ? 'aging' : 'stale'), color: freshColor }
+        { valueHtml: laUpd || '&mdash;', label: 'Last data sync', sub: laBand, color: freshColor },
+        { valueHtml: laRevHtml, label: 'Revision', sub: laDirtySub + (laSeat ? ' &middot; ' + laSeat : ''), color: 'var(--text2)' },
+        { valueHtml: laRel(evT) || '&mdash;', label: 'Last feed event', sub: 'live feed; not a data sync', color: 'var(--text2)' },
+        { valueHtml: laRel(actT) || '&mdash;', label: 'Last telemetry', sub: 'events + daemon heartbeat; not a data sync', color: 'var(--text2)' }
       ],
-      definition: '<p><code>push-dashboard.sh</code> bundles the latest <code>.sorry-db</code>, intelligence JSON, universe-metrics, and session journals, then POSTs them to Cloudflare KV. The timestamp is stamped into <code>state.synced_at</code>. The live feed (<code>scripts/emit.sh</code> events) independently updates <code>state.lastActivity</code>. The pill shows the most recent of the two.</p>',
-      significance: '<p>PhysProof pitches itself as a living project &mdash; hundreds of working sessions since March 2026 &mdash; and this is the one stat built to expose a silence. Bands: <strong>fresh</strong> (&lt;30 min, green) &mdash; the site reflects the working tree; <strong>aging</strong> (&lt;6 h, amber) &mdash; usually a session mid-flight; <strong>stale</strong> (&ge;6 h, red) &mdash; the published counts lag reality until the next push. Recent is good. The failure mode this pill exists to catch is a dashboard quietly drifting out of date while still looking authoritative. Paired with the adjacent BUILD pill, fresh sync + clean build is the minimum heartbeat for calling the project healthy.</p>',
+      definition: '<p><code>push-dashboard.sh</code> regenerates the stores the header reads, bundles <code>.sorry-db</code>, the intelligence JSON, universe metrics, progress and roadmap reports and session journals, and POSTs them to the worker&apos;s <code>/api/sync</code>. The <strong>worker</strong> stamps <code>state.synced_at</code> (and the <code>last-sync</code> key) when it receives that POST, and stores the revision the pusher reports as <code>state.git_hash</code>. The pill shows the age of that stamp.</p><p>Live-feed events (<code>scripts/emit.sh</code>) and the stats daemon&apos;s telemetry independently update <code>lastActivity</code>. That time says the machine is busy, not that the published numbers are current, so it is shown here as its own row.</p>',
+      significance: '<p>PhysProof pitches itself as a living project &mdash; hundreds of working sessions since March 2026 &mdash; and this is the one stat built to expose a silence. Bands, on the data sync alone: <strong>fresh</strong> (&lt;30 min, green) &mdash; the site reflects a recent publish; <strong>aging</strong> (&lt;6 h, amber) &mdash; usually a session mid-flight; <strong>stale</strong> (&ge;6 h, red) &mdash; the published counts lag reality until the next push. The pill itself turns amber and red at the same thresholds and keeps ticking while the tab is open. The failure mode this pill exists to catch is a dashboard quietly drifting out of date while still looking authoritative. Paired with the adjacent BUILD pill, fresh sync + clean build is the minimum heartbeat for calling the project healthy.</p>',
       formula: {
-        display: 'latest = max(state.synced_at, state.lastActivity)',
-        code: '# scripts/push-dashboard.sh\\n\\nSYNC_AT=$(date -u +%Y-%m-%dT%H:%M:%SZ)\\ncurl -X POST "$PHYSPROOF_DASH_URL/api/sync" -d @payload.json\\n# payload.json contains state.synced_at = $SYNC_AT'
+        display: 'staleness = now &minus; state.synced_at (stamped by the worker when POST /api/sync arrives)',
+        code: '// dashboard/src/api/routes.js, POST /api/sync\\nconst syncedAt = new Date().toISOString();\\nstate.synced_at = syncedAt;             // current-state\\nput("last-sync", syncedAt);             // what the pill ages\\nstate.git_hash = body.git_hash;         // the revision the pusher reports'
       },
       related: [
         { key: 'build', label: 'Build status' },
@@ -5189,9 +5258,10 @@ function showStatTip(which) {
         { key: 'emission-analytics', label: 'Analyzed' }
       ],
       refs: [
-        { label: 'scripts/push-dashboard.sh', fileHint: 'bundles + POSTs payload' },
+        { label: 'scripts/push-dashboard.sh', fileHint: 'regenerates, bundles + POSTs the payload' },
+        { label: 'dashboard worker /api/sync', fileHint: 'stamps synced_at on receipt' },
+        { label: 'scripts/check-dashboard-freshness.py', fileHint: 'post-publish live / shipped / fresh comparison' },
         { label: 'scripts/freshness-watchdog.py', fileHint: 'stale-data alerter' },
-        { label: 'dashboard worker /api/sync', fileHint: 'receives payload' },
         { label: 'OPERATIONS.md', fileHint: 'Dashboard Sync section' }
       ]
     });
@@ -5241,7 +5311,7 @@ function showStatTip(which) {
       },
       drilldown: eventRows.length > 0 ? { title: 'Recent build/error events', rows: eventRows } : { title: 'Recent build events', rows: [], emptyMsg: 'No build events in the recent activity log.' },
       related: [
-        { key: 'last-activity', label: 'Last activity' },
+        { key: 'last-activity', label: 'Last data sync' },
         { key: 'proof-kind', label: 'Honest proofs' },
         { key: 'unblocked', label: 'Unblocked' }
       ],
@@ -5957,14 +6027,22 @@ function loadIntelData(force) {
       if (currentView === 'graph') {
         try { renderGraph(); renderDetail(); renderLegend(); } catch (_) {}
       }
-      // Refresh the header's hardest-target chip so it upgrades from the local
-      // difficulty/attempt heuristic to real priority scores — and, on a forced
-      // post-push refetch, so its ranking stays current with the just-pushed
-      // .priority-ranking.json. A TARGETED chip rewrite (not renderStats(), not
-      // renderLiveView) so neither the stats row nor the event feed's open
-      // reasoning threads and scroll position are disturbed. Route-independent
-      // since s739: the chip lives in the header, which renders everywhere.
-      refreshHardNowChip();
+      _intelRetryUsed = false;
+      // s920 (header freshness, C1): repaint the whole stats row when intel
+      // lands. Most header pills read intelData (closed trust-weighted, the
+      // work, pillars, empirical, axioms, honesty, rigor, sources, heartbeats,
+      // plain-lang, the trend arrow), and the head-preloaded /api/state usually
+      // renders first, so a chip-only rewrite here left those pills on their
+      // fallback or absent until an unrelated re-render (observed live at 4x,
+      // 6x and 20x CPU throttle). renderStats writes only #stats-inline or
+      // #stats-row and rebuilds the hard-now chip itself, so the event feed,
+      // its open reasoning threads and its scroll position are not touched.
+      // Before the first state render there is no stats row yet: only the chip.
+      if (appData) {
+        try { ppRerenderStatsRow(); } catch (_) { refreshHardNowChip(); }
+      } else {
+        refreshHardNowChip();
+      }
       return data;
     }
     // Empty/{} response (the intelligence KV is not written yet — e.g. the page
@@ -5973,12 +6051,45 @@ function loadIntelData(force) {
     // otherwise the resolved-null promise latches the "priority data loading…"
     // footer forever.
     _intelDataPromise = null;
+    _intelRetryOnce();
     return null;
   }).catch(function() {
     _intelDataPromise = null;
+    _intelRetryOnce();
     return null;
   });
   return _intelDataPromise;
+}
+// s920 (C2): one retry, 5 s after a failed or empty /api/intelligence fetch,
+// so a transient error does not leave every intel-backed pill on its fallback
+// until the next push. Re-armed only by a successful load, so a persistent
+// outage costs one extra request, not a loop.
+var _intelRetryUsed = false;
+function _intelRetryOnce() {
+  if (_intelRetryUsed) return;
+  _intelRetryUsed = true;
+  setTimeout(function() { try { loadIntelData(true); } catch (_) {} }, 5000);
+}
+// Re-render the header stats row in place, keeping an open phone "more" panel
+// open and keyboard focus on the pill that had it.
+function ppRerenderStatsRow() {
+  var row = document.getElementById('stats-inline') || document.getElementById('stats-row');
+  var wasExpanded = !!document.querySelector('.pp-stats-extra.expanded');
+  var act = document.activeElement;
+  var focusKey = (row && act && act !== row && row.contains(act) && act.getAttribute) ? act.getAttribute('onclick') : null;
+  renderStats();
+  if (wasExpanded) {
+    var extra = document.querySelector('.pp-stats-extra');
+    var btn = document.getElementById('stats-toggle-btn');
+    if (extra) extra.classList.add('expanded');
+    if (btn) { btn.textContent = 'less'; btn.setAttribute('aria-expanded', 'true'); }
+  }
+  if (focusKey && row) {
+    var pills = row.querySelectorAll('[onclick]');
+    for (var fi = 0; fi < pills.length; fi++) {
+      if (pills[fi].getAttribute('onclick') === focusKey) { try { pills[fi].focus({ preventScroll: true }); } catch (_) {} break; }
+    }
+  }
 }
 
 // Session 308: merge /api/intelligence.trust[id].trust_level (0-6) into node.trust_max (0-3).
@@ -7137,9 +7248,10 @@ function renderHeader() {
     syncHtml = '&#9675; loading...';
   }
 
-  var liveDot = isRecent
-    ? '<span id="claude-spinner" style="font-size:13px;margin-right:2px;margin-left:-2px;vertical-align:middle" class="claude-spinner">\u00b7</span>'
-    : '<span style="color:var(--text-muted);font-size:10px;margin-right:2px;margin-left:-2px;vertical-align:middle">&bull;</span>';
+  // s920 (C3): the dot sits in a .pp-live-dot holder so refreshLiveDot (30 s
+  // ticker, idle lite polls) can recompute it in place; isRecent above is the
+  // same rule as ppLiveRecent.
+  var liveDot = '<span class="pp-live-dot">' + ppLiveDotHtml(isRecent) + '</span>';
   var navHtml = navLinks.map(function(n) {
     var label = n.label;
     if (n.id === 'live') label = liveDot + label;
@@ -7960,6 +8072,19 @@ function renderStats() {
     var sid = parseInt(s.session_id || s.id || '0', 10);
     if (sid > sessionCount) sessionCount = sid;
   });
+  // s920 (C5): a session announces itself in the live feed ("session_start",
+  // target session_N or N) minutes before its first data push, and every
+  // session read N-1 until that push (28 s to 12 min per session). Take the
+  // newest announced id, capped at the pushed odometer + 2 so a mistyped or
+  // ghost id cannot latch the pill.
+  var _sessCap = sessionCount + 2;
+  (appData.events || []).forEach(function(e) {
+    if (!e || e.type !== 'session_start') return;
+    var m = String(e.target || '').trim().match(/^(?:session[_-]?)?0*(\\d+)$/i);
+    if (!m) return;
+    var n = parseInt(m[1], 10);
+    if (n > sessionCount && n <= _sessCap) sessionCount = n;
+  });
 
   // Milestones counted from NODES (curated designation, not in sorry-db)
   var milestones = 0, milestoneDone = 0;
@@ -8029,10 +8154,16 @@ function renderStats() {
     var twHdrRatio = twHdr.trust_ratio || 0;
     var twHdrPct = (twHdrRatio * 100).toFixed(0);
     var twHdrCol = twHdrRatio >= 0.85 ? 'var(--green)' : (twHdrRatio >= 0.7 ? 'var(--cyan)' : 'var(--amber)');
+    // s920 (C13): the sorry-transitive and warrant-empty buckets come from the
+    // kernel axiom census. When the publish could not measure the census
+    // against the current tree (unbuilt edit, build running), say so.
+    var twCensusStale = twHdr.census_current === false;
     html += '<div class="pp-stat-value" style="color:var(--green)">' + (twHdr.raw_headline_done || provenCount) + '</div>'
       + '<div class="pp-stat-value" style="color:var(--text3);font-size:13px">&rarr;</div>'
       + '<div class="pp-stat-value" style="color:' + twHdrCol + '">' + twHdr.trust_weighted_done + '</div>'
-      + '<div class="pp-stat-label">closed <span style="font-size:8px;opacity:0.75">(trust-weighted)</span></div>'
+      + '<div class="pp-stat-label">closed <span style="font-size:8px;opacity:0.75">(trust-weighted)</span>'
+      + (twCensusStale ? ' <span style="font-size:8px;color:var(--amber)" title="' + esc('The kernel axiom census was not current with the Lean tree when this was published' + (twHdr.census_generated ? ' (census generated ' + twHdr.census_generated + ')' : '') + ', so the sorry-transitive and warrant-empty buckets may lag the source.') + '">(census stale)</span>' : '')
+      + '</div>'
       + '<div class="pp-progress">'
       + '<div class="pp-progress-bar" style="overflow:hidden;padding:0">' + pkTrustBar(twHdr, 8, 'h') + '</div>'
       + '<div class="pp-progress-pct" style="color:' + twHdrCol + '">' + twHdrPct + '%</div>'
@@ -8079,7 +8210,11 @@ function renderStats() {
     + '<div class="pp-stat-label">the work</div>'
     + '<span class="hardnow-chip" id="hardnow-chip">' + ppHardChipInner() + '</span>'
     + '</div>';
-  if (blockedCount > 0) { html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;blocked&apos;)" title="Open sorrys blocked by an unproved dependency inside this repo — click to see which upstream proofs unlock the most" style="cursor:pointer"><div class="pp-stat-value" style="color:var(--gray)">' + blockedCount + '</div><div class="pp-stat-label">blocked</div></div>'; }
+  // s920 (R9 interim): stats.blocked counts entries whose .sorry-db status is
+  // "blocked", a mark set by hand (update-sorry.py) and carried forward by
+  // every scan; nothing re-derives it from the dependency graph yet, so the
+  // tooltip says what is counted rather than promising graph state.
+  if (blockedCount > 0) { html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;blocked&apos;)" title="Open sorrys marked blocked in .sorry-db: a status set by hand with update-sorry.py and carried forward by each scan, not yet re-derived from the dependency graph. Click for their recorded upstream blockers." style="cursor:pointer"><div class="pp-stat-value" style="color:var(--gray)">' + blockedCount + '</div><div class="pp-stat-label">blocked</div></div>'; }
   if (inProgressCount > 0) { html += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;in-progress&apos;)" title="Open sorrys an agent is attempting right now — click for the live target list" style="cursor:pointer"><div class="pp-stat-value" style="color:var(--blue)">' + inProgressCount + '</div><div class="pp-stat-label">in progress</div></div>'; }
 
   // 2b. Live validation pass count
@@ -8140,7 +8275,10 @@ function renderStats() {
     var ebFlagText = ebFlags.length === ebFailN ? experimentFlagSummary(ebFlags) : '';
     var ttl = [];
     if (hasExp) ttl.push(ebTotal + ' benchmark rows across ' + ebDomains + ' domains — ' + ebPass + ' pass' + (ebFailN > 0 ? ', ' + ebFailN + ' flagged' + (ebFlagText ? ' (' + ebFlagText + ')' : '') : '') + (ebVerdicts.unscored > 0 ? ', ' + ebVerdicts.unscored + ' unscored' : ''));
-    if (hasBounds) ttl.push(valPassCount + '/' + valTotalCount + ' strict bounds cleared by measurement at 1σ');
+    // s920 (C12, interim for R11): this clause is computed in the browser from
+    // the dataset bundled with the deployed code (bundled-data.js x
+    // FORMAL_BOUNDS), not from the Lean benchmark rows the first clause counts.
+    if (hasBounds) ttl.push(valPassCount + '/' + valTotalCount + ' strict bounds cleared by measurement at 1σ (code-bundled dataset, not the Lean benchmark rows)');
     ttl.push('Spans 15 orders of magnitude in precision. Click for the instrument panel.');
     var vPillVal = '';
     if (hasExp) {
@@ -8260,7 +8398,14 @@ function renderStats() {
     var _rgAct = _rg.actionable || 0;
     var _rgCrit = (_rg.by_severity && _rg.by_severity.critical) || 0;
     var _rgCol = _rgCrit > 0 ? 'var(--red)' : (_rgAct > 0 ? 'var(--amber)' : 'var(--green)');
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;rigor&quot;)" title="Rigor suite: ' + _rgAct + ' actionable findings (critical + high) across ' + _rg.detector_count + ' detectors that check what typechecking cannot — units, measurement hygiene, empirical discrimination, falsifiability, compiler trust. Click for the per-detector table."><div class="pp-stat-value" style="color:' + _rgCol + ';font-size:13px">' + _rgAct + '<span style="font-size:10px;color:var(--text3)">/' + _rg.detector_count + '</span></div><div class="pp-stat-label">rigor</div></div>';
+    // s920 (C11): the aggregate's own stamp is when nine reports were ADDED UP;
+    // the age that matters is that of its inputs, which the payload carries.
+    var _rgIn = _rg.inputs || null;
+    var _rgStaleN = (_rgIn && Array.isArray(_rgIn.stale_detectors)) ? _rgIn.stale_detectors.length : null;
+    var _rgAge = _rgIn
+      ? ' Oldest detector report: ' + (_rgIn.oldest_generated ? relTime(_rgIn.oldest_generated) : 'unknown') + (_rgStaleN === null ? '' : (_rgStaleN > 0 ? '; ' + _rgStaleN + ' of ' + _rg.detector_count + ' reports flagged stale against the current Lean tree.' : '; no report flagged stale against the current Lean tree.'))
+      : ' Report ages were not published with this aggregate.';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;rigor&quot;)" title="' + esc('Rigor suite: ' + _rgAct + ' actionable findings (critical + high) across ' + _rg.detector_count + ' detectors that check what typechecking cannot — units, measurement hygiene, empirical discrimination, falsifiability, compiler trust.' + _rgAge + ' Click for the per-detector table.') + '"><div class="pp-stat-value" style="color:' + _rgCol + ';font-size:13px">' + _rgAct + '<span style="font-size:10px;color:var(--text3)">/' + _rg.detector_count + '</span></div><div class="pp-stat-label">rigor</div></div>';
   }
   var syncTime = appData.lastSync || (appData.state && appData.state.synced_at);
   var latestTime = syncTime;
@@ -8271,7 +8416,18 @@ function renderStats() {
     extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;build&apos;)" title="Lean lake build verdict: ' + esc(buildStatus) + ' &mdash; did the whole library machine-check last time anyone looked? Click for the full build report." style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px">build <span style="color:' + bsColor + ';font-weight:700">' + bsGlyph + '</span></div></div>';
   }
   if (latestTime) {
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;last-activity&apos;)" title="Last state synchronization. Individual analysis reports carry their own generation times; live events do not refresh those reports. Click for the report." style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px;color:var(--text2)">⧖ ' + relTime(latestTime) + '</div></div>';
+    // s920 (C3, C4): the age is a data-reltime span, so the 30 s ticker keeps it
+    // current between renders (it froze at "just now" for 17.9 h in one quiet
+    // window), amber past 30 min and red past 6 h; the title names the tree
+    // the sync carried (revision and, from push provenance, the dirty flag).
+    var _pubSt = appData.state || {};
+    var _pubRec = (_pubSt.sorry_db && _pubSt.sorry_db.publish) || null;
+    var _pubRev = _pubSt.git_hash || ((_pubRec && _pubRec.git_hash_full) ? String(_pubRec.git_hash_full).slice(0, 9) : '');
+    var _pubTree = _pubRev
+      ? ' It carried the tree at commit ' + _pubRev + ((_pubRec && _pubRec.tree_dirty === true) ? ', with uncommitted changes under PhysProof/' : ((_pubRec && _pubRec.tree_dirty === false) ? ', with no uncommitted changes under PhysProof/' : '')) + '.'
+      : '';
+    var _ageCol = (typeof ppAgeBandColor === 'function') ? ppAgeBandColor(latestTime) : '';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;last-activity&apos;)" title="' + esc('Last state synchronization.' + _pubTree + ' Individual analysis reports carry their own generation times; live events do not refresh those reports. Click for the report.') + '" style="cursor:pointer"><div class="pp-stat-label" style="font-size:10px;color:var(--text2)">⧖ <span data-reltime="' + esc(latestTime) + '" data-age-band="1"' + (_ageCol ? ' style="color:' + _ageCol + '"' : '') + '>' + relTime(latestTime) + '</span></div></div>';
   }
 
   // ── NARRATIVE group (s581): the project's written + reflective record ──
@@ -8279,9 +8435,13 @@ function renderStats() {
   if (intelData && intelData.literature && intelData.literature.total_distinct) {
     extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;literature&quot;)" title="Distinct papers, textbooks, and references cited in session journals &mdash; click for the most-cited sources and how they are counted"><div class="pp-stat-value" style="color:var(--cyan)">' + intelData.literature.total_distinct + '</div><div class="pp-stat-label">sources</div></div>';
   }
-  if (intelData && intelData.heartbeats_summary && intelData.heartbeats_summary.count) {
-    var _hbs = intelData.heartbeats_summary;
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&quot;heartbeats&quot;)" title="' + _hbs.count + ' hourly written reflections (' + (_hbs.svg_count || 0) + ' with original SVG art): the project&apos;s first-person lab notebook. Click for what a heartbeat is and how it serves AWARENESS condition A3."><div class="pp-stat-value" style="color:var(--coral)">' + _hbs.count + '<span style="font-size:10px;color:var(--text3)"> ♥</span></div><div class="pp-stat-label">heartbeats</div></div>';
+  // s920 (C8): the newer of two copies of the same summary, by its generated
+  // stamp: intel (with the worker's heartbeats-summary overlay, W2) and the
+  // heartbeats payload when this tab has loaded it.
+  var _hbs = (typeof ppHeartbeatsSummary === 'function') ? ppHeartbeatsSummary() : ((intelData && intelData.heartbeats_summary) || null);
+  if (_hbs && _hbs.count) {
+    var _hbKey = _hbs.count + '|' + (_hbs.svg_count || 0) + '|' + (_hbs.latest_label == null ? '' : _hbs.latest_label) + '|' + (_hbs.generated || '');
+    extraHtml += '<div class="pp-stat pp-stat-clickable" id="pp-hb-pill" data-hb-key="' + esc(_hbKey) + '" onclick="showStatTip(&quot;heartbeats&quot;)" title="' + _hbs.count + ' hourly written reflections (' + (_hbs.svg_count || 0) + ' with original SVG art): the project&apos;s first-person lab notebook. Click for what a heartbeat is and how it serves AWARENESS condition A3."><div class="pp-stat-value" style="color:var(--coral)">' + _hbs.count + '<span style="font-size:10px;color:var(--text3)"> ♥</span></div><div class="pp-stat-label">heartbeats</div></div>';
   }
   // Plain-Language Gloss: mean analogy confidence across the glosses the dashboard
   // surfaces (node /- PLAIN -/ + generated narratives + heartbeats). The honesty
@@ -8304,10 +8464,17 @@ function renderStats() {
       });
     }
   } catch (e) {}
-  if (_plgVals.length) {
-    var _plgMean = Math.round(_plgVals.reduce(function(a, b) { return a + b; }, 0) / _plgVals.length);
+  // s920 (C9): prefer the aggregate the push computes with the same rule over
+  // the same three stores (intelData.plg_summary), so every route shows one
+  // number without downloading 2.7 MB of heartbeats. The in-browser mean above
+  // is the fallback for payloads that predate it, and it says so.
+  var _plgS = (intelData && intelData.plg_summary && typeof intelData.plg_summary.mean === 'number' && intelData.plg_summary.n > 0) ? intelData.plg_summary : null;
+  var _plgN = _plgS ? _plgS.n : _plgVals.length;
+  if (_plgN) {
+    var _plgMean = _plgS ? Math.round(_plgS.mean) : Math.round(_plgVals.reduce(function(a, b) { return a + b; }, 0) / _plgVals.length);
     var _plgColor = _plgMean >= 90 ? 'var(--green)' : _plgMean >= 60 ? 'var(--cyan)' : _plgMean >= 30 ? 'var(--amber)' : 'var(--red)';
-    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;plain-lang&apos;)" style="cursor:pointer" title="Mean self-rated fidelity of ' + _plgVals.length + ' plain-language analogies across the dashboard (90-100 faithful, 60-89 good, 30-59 lossy, 0-29 mnemonic). A low mean means the ideas resist analogy, not weak work &mdash; click for the distribution."><div class="pp-stat-value" style="color:' + _plgColor + '">' + _plgMean + '<span style="font-size:10px;color:var(--text3)">/100</span></div><div class="pp-stat-label">plain-lang</div></div>';
+    var _plgScope = _plgS ? '' : ' (computed in this browser from the glosses loaded so far)';
+    extraHtml += '<div class="pp-stat pp-stat-clickable" onclick="showStatTip(&apos;plain-lang&apos;)" style="cursor:pointer" title="Mean self-rated fidelity of ' + _plgN + ' plain-language analogies across the dashboard' + _plgScope + ' (90-100 faithful, 60-89 good, 30-59 lossy, 0-29 mnemonic). A low mean means the ideas resist analogy, not weak work &mdash; click for the distribution."><div class="pp-stat-value" style="color:' + _plgColor + '">' + _plgMean + '<span style="font-size:10px;color:var(--text3)">/100</span></div><div class="pp-stat-label">plain-lang</div></div>';
   }
   // Session identifier + recent direction from the tracked-closure history.
   // Gaps and variant journal IDs make the identifier unsuitable as a journal count.
@@ -8815,9 +8982,10 @@ function renderGraphView() {
 
   // Lazy-fetch intelligence data for decision-support overlays in inspect panel
   // (also used by the proof-kind and effort stat-bar modals, which can open from any view).
-  // Deferred to idle: nothing on the first screen reads it, but it is ~164 KB that
-  // used to compete with the graph's own first paint. Every reader either awaits
-  // this promise (loadIntelData is memoised) or re-renders when it resolves.
+  // Deferred to idle: it is ~164 KB that used to compete with the graph's own
+  // first paint. Readers either await this promise (loadIntelData is memoised)
+  // or are repainted when it resolves: loadIntelData re-renders the graph (on
+  // this view) and the header stats row, whose pills read it (s920 C1).
   if (window.requestIdleCallback) window.requestIdleCallback(function() { loadIntelData(); }, { timeout: 3000 });
   else setTimeout(loadIntelData, 400);
 
@@ -16317,6 +16485,59 @@ function renderHeartbeatCardHTML(e, isFirst) {
   return '<article class="hb-card' + (isFirst ? ' hb-card-latest' : '') + '" data-sc-heartbeat-session="' + scEsc(e.session_id || e.session) + '">' + head + title + haiku + svg + body + scHeartbeatFollowups(e) + '</article>';
 }
 
+// s920 (C8): the heartbeats summary the header shows is the NEWER of:
+// intelData.heartbeats_summary (written by full pushes; GET /api/intelligence
+// overlays the worker's heartbeats-summary key when that is newer, W2) and a
+// summary derived from heartbeatsData when this tab has loaded the payload.
+// Preferring either copy outright can show an older count than the other copy
+// already in memory. "Newer" orders by content first: heartbeats are only ever
+// added, so the higher count wins, and the generated stamp breaks a tie (an
+// SVG added to an existing entry). The stamp alone is the extraction time, so
+// a POST from a checkout that is behind would carry a newer stamp and a lower
+// count. The worker overlay uses the same rule. Shape: {count, svg_count,
+// latest_label, generated}, the shape scripts/push-dashboard.sh builds.
+function ppHbStamp(s) {
+  var t = s && s.generated ? Date.parse(s.generated) : NaN;
+  return isFinite(t) ? t : -Infinity;
+}
+function ppHbNewer(a, b) {
+  if (!a || typeof a.count !== 'number' || !isFinite(a.count)) return false;
+  if (!b || typeof b.count !== 'number' || !isFinite(b.count)) return true;
+  if (a.count !== b.count) return a.count > b.count;
+  return ppHbStamp(a) > ppHbStamp(b);
+}
+function ppHeartbeatsSummary() {
+  var best = (typeof intelData !== 'undefined' && intelData && intelData.heartbeats_summary) || null;
+  var cands = [];
+  if (typeof heartbeatsData !== 'undefined' && heartbeatsData && Array.isArray(heartbeatsData.entries) && heartbeatsData.entries.length) {
+    var hbe = heartbeatsData.entries;
+    cands.push({
+      count: typeof heartbeatsData.count === 'number' ? heartbeatsData.count : hbe.length,
+      svg_count: hbe.filter(function(e) { return e && String(e.svg || '').trim(); }).length,
+      latest_label: heartbeatsData.latest_label,
+      generated: heartbeatsData.generated
+    });
+  }
+  cands.forEach(function(c) {
+    if (ppHbNewer(c, best)) best = c;
+  });
+  return best;
+}
+// Repaint the header stats row when the summary it would show differs from
+// the one the heartbeats pill was drawn from (data-hb-key). Hourly at most, so
+// a stats-row re-render is cheaper than a second copy of the pill template.
+function refreshHeartbeatsPill() {
+  try {
+    if (!appData) return;
+    if (!document.getElementById('stats-inline') && !document.getElementById('stats-row')) return;
+    var s = ppHeartbeatsSummary();
+    var key = (s && s.count) ? (s.count + '|' + (s.svg_count || 0) + '|' + (s.latest_label == null ? '' : s.latest_label) + '|' + (s.generated || '')) : '';
+    var pill = document.getElementById('pp-hb-pill');
+    var cur = pill ? (pill.getAttribute('data-hb-key') || '') : '';
+    if (key !== cur) ppRerenderStatsRow();
+  } catch (_) {}
+}
+
 function fetchHeartbeats(cb) {
   // Serve the cache only while fresh; after HEARTBEATS_TTL_MS, re-fetch so
   // newly-generated heartbeats appear on an open dashboard without a reload.
@@ -16333,6 +16554,10 @@ function fetchHeartbeats(cb) {
     heartbeatsData = d || { entries: [], count: 0 };
     heartbeatsFetchedAt = Date.now();
     heartbeatsLoading = false;
+    // s920 (C8): a fresher payload than the header's copy repaints the pill
+    // (before the panel callback, so a throwing callback cannot skip it;
+    // refreshHeartbeatsPill never throws).
+    refreshHeartbeatsPill();
     cb(heartbeatsData);
   }).catch(function(){
     heartbeatsLoading = false;
@@ -16762,6 +16987,60 @@ function updateRelativeTimes() {
     var ts = el.getAttribute('title');
     if (ts) el.textContent = relTime(ts);
   });
+  // s920 (C3): header ages carry their ISO stamp in data-reltime (never in
+  // title, which is the hover text), so the 30 s ticker keeps them current
+  // between full renders; data-age-band re-applies the staleness colour.
+  document.querySelectorAll('[data-reltime]').forEach(function(el) {
+    var iso = el.getAttribute('data-reltime');
+    if (!iso) return;
+    el.textContent = relTime(iso);
+    if (el.hasAttribute('data-age-band')) el.style.color = ppAgeBandColor(iso);
+  });
+  refreshLiveDot();
+}
+
+// Sync-age band, the thresholds of the last-sync report: under 30 min plain,
+// under 6 h amber, older red.
+function ppAgeBandColor(iso) {
+  var t = iso ? new Date(iso).getTime() : NaN;
+  if (!isFinite(t)) return '';
+  var min = (Date.now() - t) / 60000;
+  return min >= 360 ? 'var(--red)' : (min >= 30 ? 'var(--amber)' : '');
+}
+
+// Nav live dot: lit while the newer of the last data sync and the last
+// activity (any event POST, the stats daemon's telemetry included) is under
+// two minutes old. renderHeader draws it; refreshLiveDot (30 s ticker, lite
+// polls) recomputes it in place, so a quiet tab does not stay lit.
+function ppLiveRecent() {
+  if (!appData) return false;
+  var latest = appData.lastSync || (appData.state && appData.state.synced_at) || '';
+  var act = appData.lastActivity;
+  if (act && (!latest || new Date(act) > new Date(latest))) latest = act;
+  return !!latest && (Date.now() - new Date(latest).getTime()) < 120000;
+}
+function ppLiveDotHtml(on) {
+  return on
+    ? '<span id="claude-spinner" style="font-size:13px;margin-right:2px;margin-left:-2px;vertical-align:middle" class="claude-spinner">·</span>'
+    : '<span style="color:var(--text-muted);font-size:10px;margin-right:2px;margin-left:-2px;vertical-align:middle">&bull;</span>';
+}
+function refreshLiveDot() {
+  try {
+    if (!appData) return;
+    var on = ppLiveRecent();
+    if (on === isSessionLive) return;
+    isSessionLive = on;
+    var holder = document.querySelector('#header .pp-live-dot');
+    if (!holder) return;
+    holder.innerHTML = ppLiveDotHtml(on);
+    if (on) {
+      if (document.hidden) window._claudeSpinnerPaused = true; // resumed by the visibilitychange handler
+      else initSpinner();
+    } else {
+      if (window._claudeSpinnerTimer) { clearInterval(window._claudeSpinnerTimer); window._claudeSpinnerTimer = null; }
+      window._claudeSpinnerPaused = false;
+    }
+  } catch (_) {}
 }
 
 function renderSelfRefFooter() {
@@ -16906,10 +17185,11 @@ function renderLiveView() {
     return scRenderEventGroups(list, ppRenderOneEvent, ppThreadKey);
   }
 
-  // Item 15: warm the intelligence payload so the hard-targets card can upgrade
-  // from the local heuristic to real priority scores. loadIntelData re-renders
-  // /live exactly once when the fetch resolves (intelData then caches, so this
-  // is a no-op on subsequent renders — no loop).
+  // Item 15: warm the intelligence payload so the header pills and the
+  // hard-targets chip can upgrade from their local fallbacks. When the fetch
+  // resolves, loadIntelData repaints the header stats row (s920 C1); it does
+  // NOT re-render the /live body. intelData then caches, so this is a no-op on
+  // later renders (no loop).
   try { if (typeof intelData === 'undefined' || !intelData) loadIntelData(); } catch (_) {}
 
   var content = document.getElementById('content');
@@ -21554,6 +21834,11 @@ async function fetchData(retries) {
             loadIntelData(true).finally(function() { window._intelForceInflight = false; });
           } catch (_) { window._intelForceInflight = false; }
         }
+        // s920 (C6 i): the Progress status line is fetched once per tab and was
+        // pinned to that copy across every later push. The same sync rewrote
+        // the progress report, so refetch it now (poLoad deduplicates an
+        // in-flight request; a failure keeps the previous snapshot, labelled).
+        try { if (typeof poLoad === "function") poLoad(true); } catch (_) {}
       }
     } else {
       // Full fetch landed — the heavy blobs are fresh; switch polls to lite.
@@ -21678,6 +21963,9 @@ async function fetchData(retries) {
       appData.lastActivity = newData.lastActivity;
       appData.sysmetrics = newSm || oldSm;
       updateGaugeAgeLabels();
+      // s920 (C3): keep the header ages and the live dot current on idle ticks
+      // too (a resumed tab corrects on its first poll).
+      updateRelativeTimes();
       if (currentView === 'live') scEnsureContinuity();
       return;
     }
@@ -22670,11 +22958,15 @@ fetchData();
 loadClaudeMd();
 loadClaudeNatureMeta();
 // Intelligence data (~142KB gz) enriches the Trust/Frontier graph lenses + the
-// priority "hard right now" card and backs the stat-bar modals, but it is not
-// needed for first paint. Defer it off the critical boot path so it doesn't
-// compete with the initial state fetch on mobile/cellular; every modal already
-// lazy-loads it on demand via loadIntelData().then(...). (mobile-audit P1)
-(window.requestIdleCallback || function(f) { return setTimeout(f, 1200); })(function() { loadIntelData(); });
+// priority "hard right now" card and backs most header pills and the stat-bar
+// modals. It stays off the critical boot path so it doesn't compete with the
+// initial state fetch on mobile/cellular (mobile-audit P1); modals lazy-load it
+// on demand via loadIntelData().then(...), and when it lands loadIntelData
+// repaints the header stats row (s920 C1). The idle callback has a 1.5 s
+// timeout (s920 C2): with no timeout a busy main thread (graph build, slow
+// CPU) starved it for 8-34 s, and the header showed fallback numbers meanwhile.
+if (window.requestIdleCallback) window.requestIdleCallback(function() { loadIntelData(); }, { timeout: 1500 });
+else setTimeout(function() { loadIntelData(); }, 1200);
 
 // Update self-referential footer after first data load
 var _footerTimer = setInterval(function() {

@@ -56,8 +56,7 @@
 #   Phase H: Emit
 #     - session_end recap (auto-generated from journal)
 #     - individual proved events
-#     - universe metrics
-#     - usage stats
+#     - usage stats (universe metrics ship with the Phase G push since s920)
 #
 #   Phase I: Final checklist
 #     - Print pass/fail for every phase
@@ -90,7 +89,12 @@ cleanup_on_exit() {
         echo ""
         echo "!! Pipeline failed (exit $exit_code) — emitting session_end anyway"
         local SID
-        SID=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 | grep -oE '[0-9]+' | tail -1 || echo "?")
+        # s920 R10 (same idiom fix as end-session.sh): under pipefail the old
+        # `ls -t | head -1 | ... || echo "?"` parse took SIGPIPE on ls and
+        # appended "?", giving a two-line session id. .session-number is the
+        # session being closed.
+        SID=$(grep -E '^[0-9]+$' .session-number 2>/dev/null | head -1 || true)
+        SID=${SID:-?}
         bash scripts/emit.sh session_end "$SID" "superend failed (exit $exit_code): $MSG" 2>/dev/null || true
     fi
     rm -rf "$TMPDIR_END"
@@ -902,14 +906,55 @@ mark_phase "F_regen" "PASS" "narratives + diagrams + search + research"
 echo "-> Phase G: Deploy + verify..."
 
 # Data sync to KV
+#
+# s920 L6 note. This push is redundant with the one deploy-dashboard.sh makes
+# below (its push-dashboard.sh step), but it is kept on purpose: it is the
+# only data push when the deploy fails before that step. Since s920 it is
+# cheap to keep: .dashboard-publish.lock (P1) serialises the two pushes and the
+# slow producers skip unchanged inputs (design §1.3). The build status is no
+# longer asserted here (BUILD_STATUS=clean is not honoured since P3; the push
+# derives it from disk with scripts/_build_status.py), and pipefail makes the
+# loop see push-dashboard.sh's own exit status instead of tee's, so a refused
+# or "pushed but not live" push (P2/P7) counts as a failure. A failed push is
+# retried (MAX_RETRIES) only when it published nothing: when this push wrote
+# its nonce (DASHBOARD_RECORD_NONCE_OUT, after HTTP 200 and its record), the
+# failure is the post-publish check, and re-sending the same data cannot fix
+# it. A P2 refusal is refused by the pre-check before the refresh, so its
+# retries cost a history read each.
+# Known close-out gap, outside the header (design L6): superend never runs the
+# honesty fraud-corpus gate that make end runs (end-session.sh, the
+# test-honesty-detectors.py --quiet step and its red-verdict block), although
+# docs/SESSION-PROTOCOL.md says superend does "everything make end does". The
+# header's honesty pill is still regenerated on this path, by
+# refresh-dashboard-metrics.sh (design §1.4 step 17). Either port that gate
+# into Phase B here or correct the protocol doc; that choice is the owner's.
 DASH_SYNC_OK=false
-if retry_cmd "dashboard-sync" "$MAX_RETRIES" bash -c "SKIP_BUILD=1 SKIP_BRIDGE=1 BUILD_STATUS=clean bash scripts/push-dashboard.sh 2>&1 | tee $TMPDIR_END/dashboard-sync"; then
-    PAYLOAD_SIZE=$(wc -c < "$TMPDIR_END/dashboard-sync" 2>/dev/null || echo "0")
-    echo "  Dashboard data: synced"
-    DASH_SYNC_OK=true
-else
-    echo "  Dashboard data: sync failed"
-fi
+DASH_NONCE_FILE="$TMPDIR_END/dashboard-sync.nonce"
+DASH_ATTEMPT=1
+while :; do
+    rm -f "$DASH_NONCE_FILE"
+    DASH_RC=0
+    DASHBOARD_RECORD_NONCE_OUT="$DASH_NONCE_FILE" \
+        bash -c 'set -o pipefail; SKIP_BUILD=1 SKIP_BRIDGE=1 bash scripts/push-dashboard.sh 2>&1 | tee "$1"' _ "$TMPDIR_END/dashboard-sync" \
+        || DASH_RC=$?
+    if [ "$DASH_RC" -eq 0 ]; then
+        echo "  Dashboard data: synced"
+        DASH_SYNC_OK=true
+        break
+    fi
+    if [ -s "$DASH_NONCE_FILE" ]; then
+        echo "  Dashboard data: ❌ published (HTTP 200, recorded) but NOT verified live (push-dashboard.sh exit $DASH_RC); not retried, see .dashboard-freshness.json"
+        DASH_SYNC_OK=true
+        break
+    fi
+    if [ "$DASH_ATTEMPT" -gt "$MAX_RETRIES" ]; then
+        echo "  [dashboard-sync] Failed after $MAX_RETRIES retries"
+        echo "  Dashboard data: sync failed (push-dashboard.sh exit $DASH_RC)"
+        break
+    fi
+    echo "  [dashboard-sync] Attempt $DASH_ATTEMPT failed (exit $DASH_RC), retrying ($DASH_ATTEMPT/$MAX_RETRIES)..."
+    DASH_ATTEMPT=$((DASH_ATTEMPT + 1))
+done
 
 # Deploy Cloudflare Worker
 DEPLOY_OK=false
@@ -1011,10 +1056,10 @@ print(''.join(parts)[:500])
 bash scripts/emit.sh session_end "$SID" "$SESSION_RECAP" 2>/dev/null &
 PID_EMIT_END=$!
 
-(
-    python3 scripts/compute-universe-metrics.py 2>&1
-) > "$TMPDIR_END/universe-metrics" &
-PID_UNIV=$!
+# Universe metrics ship with the Phase G push (refresh-dashboard-metrics.sh
+# computes them with --local). The standalone POST that ran here was a second,
+# unordered writer of KV universe-metrics that also wrote when the push had
+# aborted (s920 L1), so it is gone.
 
 bash scripts/emit.sh --stats &
 PID_EMIT_STATS=$!
@@ -1055,7 +1100,6 @@ for line in m.group(1).split('\n'):
 fi
 
 wait $PID_EMIT_END   || true
-wait $PID_UNIV       || true
 wait $PID_EMIT_STATS || true
 [ -n "${PID_EMIT_PROOFS:-}" ] && wait $PID_EMIT_PROOFS 2>/dev/null || true
 

@@ -229,6 +229,11 @@ def main():
 
     summary = {
         "generated": datetime.now(timezone.utc).isoformat(),
+        # s920 R2: carried from .proof-kind-summary.json so the header can
+        # disclose "(census stale)". Absent upstream ⇒ not current (a label
+        # that cannot be established is never shown as current).
+        "census_current": pk.get("census_current") is True,
+        "census_generated": pk.get("census_generated"),
         "raw_headline_done": raw_done,
         "trust_weighted_done": trust_weighted,
         "trust_ratio": trust_ratio,

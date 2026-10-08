@@ -51,6 +51,24 @@ VALID_DOMAINS = {
 }
 
 
+def _omnibus_stats():
+    """Counts from data/validation-omnibus.json, under the single key "omnibus".
+
+    The omnibus module is generated separately (it must be rebuilt by Lean to
+    be true), so this only transcribes its sidecar; a missing or unreadable
+    sidecar yields no key rather than zeros the dashboard would render as a
+    measurement."""
+    path = os.path.join(PROJECT_DIR, "data", "validation-omnibus.json")
+    try:
+        with open(path) as fh:
+            d = json.load(fh)
+    except (OSError, ValueError):
+        return {}
+    keys = ("registered_predictions", "registered_refutations", "experiments_total",
+            "experiments_covered", "experiments_uncovered", "coverage_pct", "generated", "module")
+    return {"omnibus": {k: d[k] for k in keys if k in d}}
+
+
 def classify_domain(filename, dashboard_override=None):
     """Classify a validation file into a physics domain.
 
@@ -362,6 +380,11 @@ def extract_benchmark():
         "project": "PhysProof (https://git.sr.ht/~thisness/PhysProof)",
         "generated": now,
         "stats": {
+            # Validation omnibus (session 921): the single generated theorem that
+            # registers every closed isConsistent theorem in Validation/. Read
+            # from data/validation-omnibus.json (scripts/generate-validation-omnibus.py);
+            # absent file -> absent key, never a fabricated zero.
+            **_omnibus_stats(),
             "total_experiments": total_exp,
             "total_files": file_count,
             "domains": dict(sorted(domain_counts.items())),

@@ -23,8 +23,8 @@ the s919 Lean axiom-cache defect for its pending owner decision.
 mathematics as typed. All seven verdicts are kernel-checked, and fourteen skeptic
 re-runs refuted none. Two decisive results are landed as kernel records. No sorry
 was closed and no degenerate proof was landed. The cache defect hides no project
-axiom in the current build, and this was independently verified. HEADER-STATS
-OUTCOME: see the section below.
+axiom in the current build, and this was independently verified. The header stats are wired to
+regenerate and be checked on every publish; see the section below.
 
 ## What we proved / What we advanced
 
@@ -127,7 +127,77 @@ the owner's to choose.
 
 ### Header stats (the owner's directive)
 
-HEADER-STATS RESULT TO BE WRITTEN WHEN THE IMPLEMENTATION AND REVIEW LAND.
+The work ran in four phases.
+
+- **Audit.** Seven mappers traced every header pill, plus the Progress and Roadmap
+  summaries, to its producer and to every publish path. Each gap was verified
+  adversarially.
+- **Design.** The fix design is in `META/s920-header-freshness/DESIGN.md`.
+- **Implementation.** Four file-disjoint agents implemented it. The first run was
+  stopped at a usage limit; a second run audited the partial diff, finished it,
+  survived an adversarial review per area (4 blockers and 10 majors found), and fixed
+  every blocker and major.
+- **Gated items.** Five corrections that change a public number's definition are
+  filed as `prop-2026-10-07-001`, not implemented.
+
+What now holds:
+
+- **One regeneration funnel.** `refresh-dashboard-metrics.sh` runs 26 steps, fail-closed,
+  on every publish path. It now also regenerates the census, pillars, the nine rigor
+  detectors, honesty, literature, the axiom matrix, emission analytics and ROADMAP's
+  AUTO-STATE.
+- **Producer correctness:**
+  - the census refuses stale ileans, a held build lock and olean drift, and
+    `census_current` is disclosed;
+  - the rigor inputs are refreshed;
+  - pillar-progress fails closed;
+  - universe metrics carry a UTC stamp and provenance;
+  - the observatory reports its review lag.
+- **The publish path:**
+  - a publish lock;
+  - a revision-ordering guard;
+  - one shared build-status function;
+  - provenance and a nonce in every payload;
+  - a record of what shipped;
+  - a payload-only mode;
+  - a fidelity check after every push.
+- **The client:** the stats row repaints when intel lands, the sync-age pill ticks,
+  and the Progress and Roadmap views reload after a sync. The heartbeats and
+  plain-language pills use the server summaries.
+- **The worker:** compare-and-swap is enforced only for pushes that send
+  `expected_git_hash`, and there is a `heartbeats-summary` key.
+- **Autosync** on tree movement, with guards.
+- **The checker:** `scripts/check-dashboard-freshness.py` compares, per stat, the live
+  value, the shipped value and a value re-derived independently in a sandbox. Its fast
+  suite passes 51 of 51, and all 33 planted one-line mutants are caught.
+
+Validation, local: `bash -n` and `py_compile` clean on every edited script;
+`push-dashboard-prerequisites` OK; `dashboard-freshness-check` OK; header-stats,
+progress and roadmap rendering, and the W2 suites pass.
+
+**Two unplanned publications happened, and both were checked.**
+
+1. My heartbeat commit at 02:13Z fired the autosync hook the stopped run had already
+   installed. It published data for that commit; the ordering guard passed and the
+   live numbers matched local.
+2. Another local session (Codex, openai-math) ran a real `make deploy` at 22:20 local.
+   It shipped the working tree, including these uncommitted edits.
+
+After both, the production smoke test passed every hard assertion.
+
+**The live check after the deploy** (`META/s920-header-freshness/post-deploy-check.txt`)
+exits 1, and every flagged row is honest:
+
+- one STALE: the published census predates this session's Lean edits, and the payload
+  says so (`census_current=False`);
+- four INCONCLUSIVE: the tree moved after the ship;
+- one instrument failure: `data/experiment-benchmark.json` changed during the run, and
+  the checker failed closed. The cause, a fresh producer escaping its sandbox or the
+  concurrent session, is not identified.
+
+Autosync is paused with `.dashboard-autosync.disabled` until that is understood;
+deleting the file turns it on. The closeout push regenerates the census, and the
+checker is re-run after it.
 
 ## What worked / what didn't
 

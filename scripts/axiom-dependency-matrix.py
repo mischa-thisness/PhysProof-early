@@ -20,6 +20,19 @@ Usage:
   python3 scripts/axiom-dependency-matrix.py              # full run
   python3 scripts/axiom-dependency-matrix.py --summary    # one-line stats
   python3 scripts/axiom-dependency-matrix.py --json       # JSON to stdout
+  python3 scripts/axiom-dependency-matrix.py --if-stale   # skip if inputs unchanged
+
+Input fingerprint (s920, R5 of META/s920-header-freshness/DESIGN.md): every
+written matrix records `inputs_fingerprint` (scripts/_input_fingerprint.py)
+over exactly what this script reads: PhysProof/**/*.lean by (path, size,
+mtime_ns), this script and the two modules it imports
+(`_lean_decl_re.py`, `detect-kernel-trust-extension.py`), the
+`nodes[].{id, file, blocks, blockedBy}` projection of `.sorry-db` and the
+`chains[].{name, direct_user_names}` projection of `.contagion-db`.
+`--if-stale` exits 0 without writing when the recorded fingerprint equals
+the current one, so the dashboard refresh helper can run it on every
+publish (a full run costs ~38 s) and an unchanged matrix stays
+byte-identical.
 """
 
 import argparse
@@ -35,6 +48,7 @@ from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from _lean_decl_re import AXIOM_RE, MODIFIERS  # noqa: E402
+from _input_fingerprint import fingerprint  # noqa: E402
 
 # Use the same code/prose lexer as axiom-stratification.py. Unlike raw
 # delimiter counting, it handles nested comments and multiline diagnostic
@@ -48,6 +62,36 @@ split_code_and_prose = _dkte.split_code_and_prose
 
 PROJECT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MATHLIBDEBT_FILE = "PhysProof/Axioms/MathLibDebt.lean"
+MATRIX_PATH = os.path.join(PROJECT_DIR, ".axiom-dependency-matrix.json")
+
+
+def _sorry_db_edges(db):
+    """The part of `.sorry-db` load_dependency_graph reads."""
+    nodes = db.get("nodes", []) if isinstance(db, dict) else []
+    return sorted(([n.get("id"), n.get("file"), sorted(n.get("blocks") or []),
+                    sorted(n.get("blockedBy") or [])]
+                   for n in nodes if isinstance(n, dict)), key=json.dumps)
+
+
+def _contagion_chains(db):
+    """The part of `.contagion-db` load_contagion_chains reads."""
+    chains = db.get("chains", []) if isinstance(db, dict) else []
+    return sorted(([c.get("name"), c.get("direct_user_names")]
+                   for c in chains if isinstance(c, dict)), key=json.dumps)
+
+
+INPUT_SPEC = {
+    "tag": "axiom-dependency-matrix:v1",
+    "globs": ["PhysProof/**/*.lean"],
+    "files": ["scripts/axiom-dependency-matrix.py", "scripts/_lean_decl_re.py",
+              "scripts/detect-kernel-trust-extension.py"],
+    "stores": [{"path": ".sorry-db", "project": _sorry_db_edges},
+               {"path": ".contagion-db", "project": _contagion_chains}],
+}
+
+
+def inputs_fingerprint():
+    return fingerprint(INPUT_SPEC, PROJECT_DIR)
 
 # Lean kernel axioms (built into the type theory, not physics)
 LEAN_KERNEL_AXIOM_NAMES = {
@@ -73,6 +117,10 @@ def parse_args():
     parser.add_argument("--self-test", action="store_true",
                         help="Run inline experiment-parser and axiom-scanner "
                              "regression tests and exit.")
+    parser.add_argument("--if-stale", action="store_true",
+                        help="Exit 0 without writing when the recorded "
+                             "inputs_fingerprint of .axiom-dependency-matrix.json "
+                             "equals the current inputs' fingerprint")
     return parser.parse_args()
 
 
@@ -1147,6 +1195,20 @@ def main():
     if args.self_test:
         sys.exit(_run_self_test())
 
+    # Taken BEFORE the scan: an input that changes mid-run leaves a
+    # mismatch, so the next --if-stale run re-measures it.
+    fp = inputs_fingerprint()
+    if args.if_stale and not (args.summary or args.json):
+        try:
+            with open(MATRIX_PATH) as fh:
+                recorded = json.load(fh).get("inputs_fingerprint")
+        except (OSError, ValueError, AttributeError):
+            recorded = None
+        if recorded == fp:
+            print(f"axiom-matrix: inputs unchanged (fingerprint {fp[:12]}); "
+                  f"{os.path.basename(MATRIX_PATH)} left as is", file=sys.stderr)
+            return
+
     if verbose:
         print("Scanning axiom declarations...", file=sys.stderr)
     axioms = find_axiom_declarations(verbose)
@@ -1176,6 +1238,7 @@ def main():
         print("Computing reachable-coverage stats...", file=sys.stderr)
     usage_map = find_axiom_usage(axioms, verbose=verbose)
     output = build_output(axioms, experiments, matrix, reverse_map, usage=usage_map)
+    output["inputs_fingerprint"] = fp
 
     if args.summary:
         stats = output["stats"]
@@ -1188,7 +1251,7 @@ def main():
         json.dump(output, sys.stdout, indent=2)
         print()
     else:
-        outpath = os.path.join(PROJECT_DIR, ".axiom-dependency-matrix.json")
+        outpath = MATRIX_PATH
         with open(outpath, "w") as f:
             json.dump(output, f, indent=2)
             f.write("\n")

@@ -878,7 +878,8 @@ PROBE_BODY=$(umask 077 && mktemp /tmp/deploy-api-probe-XXXXXX)
 trap 'rm -f "$CF_HEADERS_FILE" "$PROBE_BODY"' EXIT
 
 probe_route() {
-    # $1 = path, $2 = json|xml
+    # $1 = path, $2 = json|jsonobj|xml (jsonobj: a JSON object with at least
+    # one key; /api/intelligence answers {} when its KV key was never written)
     local route="$1" kind="$2" attempt code
     for attempt in 1 2; do
         : > "$PROBE_BODY"  # truncate so a failed curl can't pass on stale bytes
@@ -888,6 +889,7 @@ probe_route() {
         if [ "$code" = "200" ] && [ -s "$PROBE_BODY" ]; then
             case "$kind" in
                 json) python3 -c "import json,sys; json.load(open(sys.argv[1]))" "$PROBE_BODY" 2>/dev/null && return 0 ;;
+                jsonobj) python3 -c "import json,sys; d=json.load(open(sys.argv[1])); sys.exit(0 if isinstance(d, dict) and d else 1)" "$PROBE_BODY" 2>/dev/null && return 0 ;;
                 xml)  [ "$(head -c 5 "$PROBE_BODY")" = "<?xml" ] && return 0 ;;
             esac
         fi
@@ -898,7 +900,12 @@ probe_route() {
 }
 
 PROBE_COUNT=0
-for spec in "/api/state?include=:json" "/api/heartbeats:json" "/heartbeats.xml:xml" "/api/atlas/manifest:json"; do
+# s920 (header freshness, design L2): the header also reads intelligence,
+# progress, roadmap, session continuity and universe metrics, each from its own
+# route; a dispatch or shape regression on any of them blanks header pills.
+for spec in "/api/state?include=:json" "/api/heartbeats:json" "/heartbeats.xml:xml" "/api/atlas/manifest:json" \
+            "/api/intelligence:jsonobj" "/api/progress:jsonobj" "/api/roadmap:jsonobj" \
+            "/api/session-continuity:jsonobj" "/api/universe-metrics:jsonobj"; do
     probe_route "${spec%:*}" "${spec##*:}" || LAYER4_OK=false
     PROBE_COUNT=$((PROBE_COUNT + 1))
 done
@@ -978,6 +985,55 @@ if [ "$LAYER4_OK" = true ]; then
 else
     PROD_OK=false
 fi
+
+# Layer 5 (s920, design L2 + §3): header freshness, full tier. For every
+# header stat it compares the LIVE value with what the push above SHIPPED and
+# with a value RE-DERIVED in a sandbox independently of the refresh helper.
+# "Verified live" includes "the numbers it shows are the current ones", so any
+# non-zero exit fails the deploy verdict: 1 = a FIDELITY / STALE / REGRESSED
+# row, 2 = instrument failure (never a pass), 3 = inconclusive only (the tree
+# moved since the ship, or a build is running), which is not a verification.
+# BEGIN HEADER FRESHNESS GATE
+FRESHNESS_CHECK="$PROJECT_DIR/scripts/check-dashboard-freshness.py"
+if [ -f "$FRESHNESS_CHECK" ]; then
+    echo "-> Layer 5: header freshness (live vs shipped vs fresh)..."
+    # The check's sandbox copies with GNU cp's --reflink option, which BSD cp
+    # (the macOS default) rejects; the check would then exit 2 on every deploy
+    # from such a seat. When the cp on PATH lacks it and GNU cp is installed as
+    # gcp (Homebrew coreutils), run the check with gcp as its cp. Otherwise
+    # name the cause up front. Neither branch changes the verdict below.
+    FRESHNESS_PATH="$PATH"
+    FRESHNESS_CP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/deploy-freshness-cp-XXXXXX" 2>/dev/null) || FRESHNESS_CP_DIR=""
+    if [ -n "$FRESHNESS_CP_DIR" ] && : > "$FRESHNESS_CP_DIR/probe" \
+       && ! cp -a --reflink=auto -- "$FRESHNESS_CP_DIR/probe" "$FRESHNESS_CP_DIR/probe.copy" >/dev/null 2>&1; then
+        FRESHNESS_GCP=$(command -v gcp 2>/dev/null || true)
+        if [ -n "$FRESHNESS_GCP" ] && mkdir -p "$FRESHNESS_CP_DIR/bin" && ln -s "$FRESHNESS_GCP" "$FRESHNESS_CP_DIR/bin/cp"; then
+            FRESHNESS_PATH="$FRESHNESS_CP_DIR/bin:$PATH"
+            echo "  (cp on this seat has no --reflink option; running the check with GNU cp from $FRESHNESS_GCP)"
+        else
+            echo "  ⚠ cp on this seat has no GNU --reflink option and gcp is not installed; the check's sandbox copy will fail (exit 2). Install GNU coreutils (brew install coreutils)."
+        fi
+    fi
+    FRESHNESS_RC=0
+    PATH="$FRESHNESS_PATH" python3 "$FRESHNESS_CHECK" --tier full --url "https://${DOMAIN}" --root "$PROJECT_DIR" \
+        --json "$PROJECT_DIR/.dashboard-freshness.json" || FRESHNESS_RC=$?
+    if [ -n "$FRESHNESS_CP_DIR" ]; then rm -rf "$FRESHNESS_CP_DIR"; fi
+    case "$FRESHNESS_RC" in
+        0) echo "  ✅ Layer 5 (header freshness): every header stat is current" ;;
+        1) echo "  ❌ Layer 5 (header freshness): stale, overwritten or rolled-back header stats (exit 1; table above, .dashboard-freshness.json)"
+           PROD_OK=false ;;
+        2) echo "  ❌ Layer 5 (header freshness): the check itself failed (exit 2, instrument failure; not a pass)"
+           PROD_OK=false ;;
+        3) echo "  ❌ Layer 5 (header freshness): inconclusive only (exit 3: the tree moved since the push, or a build is running). Re-run: make dashboard-freshness"
+           PROD_OK=false ;;
+        *) echo "  ❌ Layer 5 (header freshness): unexpected exit $FRESHNESS_RC"
+           PROD_OK=false ;;
+    esac
+else
+    echo "  ❌ Layer 5 (header freshness): scripts/check-dashboard-freshness.py is missing, so header freshness is unverified"
+    PROD_OK=false
+fi
+# END HEADER FRESHNESS GATE
 
 # ── Final verdict — gates the exit code ──
 if [ "$PROD_OK" = true ]; then

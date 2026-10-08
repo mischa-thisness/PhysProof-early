@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "about": "Freshness contracts for every dashboard header pill (s920 DESIGN §3.2, §3.4). Read by scripts/check-dashboard-freshness.py. The fresh derivations below are this file's own commands, deliberately NOT scripts/refresh-dashboard-metrics.sh: a store that helper forgot would otherwise be forgotten again and compare equal. Two cross-checks keep the three in agreement: coverage (every pill the shipped renderStats draws has a row here) and order (every producer here is called by the helper, in an order that respects depends_on).",
+  "helper": "scripts/refresh-dashboard-metrics.sh",
+  "endpoints": {
+    "state": "/api/state?include=",
+    "intelligence": "/api/intelligence",
+    "history": "/api/history",
+    "progress": "/api/progress",
+    "roadmap": "/api/roadmap",
+    "continuity": "/api/session-continuity",
+    "universe": "/api/universe-metrics",
+    "heartbeats": "/api/heartbeats",
+    "state_render": "/api/state?include=sessions,events"
+  },
+  "render_state_endpoint": "state_render",
+  "fidelity_endpoints": ["state", "intelligence", "history", "progress", "roadmap", "continuity", "universe", "heartbeats"],
+  "nonce_paths": {"state": "state.sorry_db.publish.nonce", "intelligence": "publish.nonce"},
+  "sandbox": {
+    "dirs": ["PhysProof", "scripts", "data", "docs", "JOURNAL", "Papers", "tests/honesty-fraud-corpus"],
+    "globs": ["META/*/publication-receipt.json"],
+    "collectors": ["continuity_evidence"],
+    "root_files": {
+      "max_bytes": 16777216,
+      "exclude": ["*.log", ".build-*", ".env", ".env.*", "*.tmp", "*.lock", "*.pid",
+                  ".dashboard-last-payload.json.gz", ".dashboard-freshness.json", ".dashboard-last-sync.json"]
+    },
+    "link_readonly": [".lake"]
+  },
+  "isolation": {
+    "about": "Real-tree files hashed before and after the run; any change is an instrument failure (exit 2). Every producer output and also_writes path is added automatically.",
+    "extra": [".sorry-db", "ROADMAP.md", "heartbeats.json", "data/experiment-benchmark.json", ".references-db", ".narratives-db"]
+  },
+  "producers": {
+    "sorry-scan": {"cmd": ["bash", "scripts/sorry-scan.sh"], "outputs": [".sorry-db"], "also_writes": [".sorry-db.lock"], "helper_step": "sorry-scan.sh", "depends_on": []},
+    "census": {"contract": "census", "about": "No Lean in the sandbox: the census is checked as a contract on the real tree (lean_max_mtime equals the newest .lean mtime; generated is at or after the newest .olean), and its store is copied as an input.", "helper_step": "axiom-closure-census.py", "depends_on": []},
+    "conditional-form": {"cmd": ["python3", "scripts/detect-conditional-form.py", "--summary"], "outputs": [".conditional-form-report.json"], "helper_step": "detect-conditional-form.py", "depends_on": ["sorry-scan"]},
+    "axiom-discharge": {"cmd": ["python3", "scripts/detect-axiom-discharge.py", "--summary"], "outputs": [".axiom-discharge-report.json"], "helper_step": "detect-axiom-discharge.py", "depends_on": ["sorry-scan"]},
+    "exfalso-vacuous": {"cmd": ["python3", "scripts/detect-exfalso-vacuous.py", "--summary"], "outputs": [".exfalso-vacuous-report.json"], "helper_step": "detect-exfalso-vacuous.py", "depends_on": ["sorry-scan"]},
+    "conclusion-defeq": {"cmd": ["python3", "scripts/detect-conclusion-defeq-axiom.py", "--summary"], "outputs": [".conclusion-defeq-report.json"], "helper_step": "detect-conclusion-defeq-axiom.py", "depends_on": ["sorry-scan"]},
+    "classify": {"cmd": ["python3", "scripts/classify-proof-kind.py", "--summary"], "outputs": [".proof-kind-summary.json"], "also_writes": [".sorry-db"], "helper_step": "classify-proof-kind.py", "depends_on": ["sorry-scan", "census", "conditional-form", "axiom-discharge", "exfalso-vacuous", "conclusion-defeq"]},
+    "effort": {"cmd": ["python3", "scripts/effort-check.py", "--write-json", ".effort-summary.json"], "outputs": [".effort-summary.json"], "helper_step": "effort-check.py", "depends_on": ["sorry-scan", "classify"]},
+    "experiment-benchmark": {"cmd": ["python3", "scripts/extract-experiment-benchmark.py"], "outputs": ["data/experiment-benchmark.json"], "helper_step": "extract-experiment-benchmark.py", "depends_on": []},
+    "stratification": {"cmd": ["python3", "scripts/axiom-stratification.py"], "outputs": [".axiom-stratification.json"], "helper_step": "axiom-stratification.py", "depends_on": ["sorry-scan"]},
+    "pillars": {"cmd": ["python3", "scripts/pillar-progress.py"], "outputs": [".pillar-progress.json"], "helper_step": "pillar-progress.py", "depends_on": ["sorry-scan", "stratification"]},
+    "trust-weighted": {"cmd": ["python3", "scripts/compute-trust-weighted.py", "--summary"], "outputs": [".trust-weighted.json"], "helper_step": "compute-trust-weighted.py", "depends_on": ["classify", "stratification"]},
+    "references": {"cmd": ["python3", "scripts/scan-references.py"], "outputs": [".references-db"], "helper_step": "scan-references.py", "depends_on": []},
+    "rigor-dimensional": {"cmd": ["python3", "scripts/detect-dimensional-inconsistency.py", "--summary"], "outputs": [".dimensional-consistency-report.json"], "helper_step": "rigor-summary.py", "parallel": true, "depends_on": []},
+    "rigor-hygiene": {"cmd": ["python3", "scripts/detect-measurement-hygiene.py", "--summary"], "outputs": [".measurement-hygiene-report.json"], "helper_step": "rigor-summary.py", "parallel": true, "depends_on": []},
+    "rigor-slack": {"cmd": ["python3", "scripts/detect-empirical-slack.py", "--summary"], "outputs": [".empirical-slack-report.json"], "helper_step": "rigor-summary.py", "parallel": true, "depends_on": []},
+    "rigor-unfalsifiable": {"cmd": ["python3", "scripts/detect-unfalsifiable-prediction.py", "--summary"], "outputs": [".unfalsifiable-prediction-report.json"], "helper_step": "rigor-summary.py", "parallel": true, "depends_on": []},
+    "rigor-tautology": {"cmd": ["python3", "scripts/detect-construction-tautology.py", "--summary"], "outputs": [".construction-tautology-report.json"], "helper_step": "rigor-summary.py", "parallel": true, "depends_on": []},
+    "rigor-kernel-trust": {"cmd": ["python3", "scripts/detect-kernel-trust-extension.py", "--summary"], "outputs": [".kernel-trust-report.json"], "helper_step": "rigor-summary.py", "parallel": true, "depends_on": []},
+    "rigor-conjunct": {"cmd": ["python3", "scripts/detect-conjunct-dependence.py", "--summary"], "outputs": [".conjunct-independence-report.json"], "helper_step": "rigor-summary.py", "parallel": true, "depends_on": []},
+    "rigor-orphan": {"cmd": ["python3", "scripts/detect-orphan-premise.py", "--summary"], "outputs": [".orphan-premise-report.json"], "helper_step": "rigor-summary.py", "parallel": true, "depends_on": ["sorry-scan", "classify"]},
+    "rigor-phantom": {"cmd": ["python3", "scripts/detect-phantom-enforcement.py", "--summary"], "outputs": [".phantom-enforcement-report.json"], "helper_step": "rigor-summary.py", "parallel": true, "depends_on": []},
+    "rigor-summary": {"cmd": ["python3", "scripts/rigor-summary.py", "--summary"], "outputs": [".rigor-suite.json"], "helper_step": "rigor-summary.py", "depends_on": ["rigor-dimensional", "rigor-hygiene", "rigor-slack", "rigor-unfalsifiable", "rigor-tautology", "rigor-kernel-trust", "rigor-conjunct", "rigor-orphan", "rigor-phantom"]},
+    "honesty": {"cmd": ["python3", "scripts/test-honesty-detectors.py", "--quiet"], "ok_rc": [0, 1], "outputs": [".honesty-self-test.json"], "helper_step": "test-honesty-detectors.py", "depends_on": []},
+    "literature": {"cmd": ["python3", "scripts/extract-literature.py", "--quiet"], "outputs": [".literature-index.json"], "helper_step": "extract-literature.py", "depends_on": []},
+    "universe": {"cmd": ["python3", "scripts/compute-universe-metrics.py", "--local"], "stdout_json": true, "outputs": [], "helper_step": "compute-universe-metrics.py", "depends_on": ["sorry-scan", "classify"]},
+    "matrix": {"cmd": ["python3", "scripts/axiom-dependency-matrix.py"], "outputs": [".axiom-dependency-matrix.json"], "helper_step": "axiom-dependency-matrix.py", "depends_on": ["sorry-scan"]},
+    "progress": {"cmd": ["python3", "scripts/build-progress-observatory.py", "--output", ".progress-observatory.json"], "outputs": [".progress-observatory.json"], "helper_step": "build-progress-observatory.py", "depends_on": []},
+    "continuity": {"cmd": ["python3", "scripts/build-session-continuity.py", "--output", ".session-continuity.json"], "outputs": [".session-continuity.json"], "helper_step": "build-session-continuity.py", "depends_on": []},
+    "heartbeats": {"cmd": ["python3", "scripts/extract-heartbeats.py"], "outputs": ["heartbeats.json"], "helper_step": "extract-heartbeats.py", "depends_on": []},
+    "emission": {"cmd": ["python3", "scripts/emission-analytics.py", "--summary", "--rebuild", "--no-backfill"], "outputs": [".emission-analytics.json"], "helper_step": "emission-analytics.py", "depends_on": []},
+    "roadmap": {"cmd": ["python3", "scripts/update-doc-state.py", "ROADMAP.md"], "outputs": [], "also_writes": ["ROADMAP.md"], "helper_step": "update-doc-state.py", "depends_on": ["sorry-scan", "classify", "experiment-benchmark", "stratification", "matrix", "heartbeats"]}
+  },
+  "rows": [
+    {"stat": "closed (trust-weighted)", "pill_labels": ["closed (trust-weighted)"],
+     "fields": [
+       {"name": "raw", "live": "intelligence:trust_weighted.raw_headline_done", "fresh": {"store": ".trust-weighted.json", "path": "raw_headline_done"}},
+       {"name": "weighted", "live": "intelligence:trust_weighted.trust_weighted_done", "fresh": {"store": ".trust-weighted.json", "path": "trust_weighted_done"}, "compare": {"round": 1}},
+       {"name": "ratio", "live": "intelligence:trust_weighted.trust_ratio", "fresh": {"store": ".trust-weighted.json", "path": "trust_ratio"}, "compare": {"round": 4}},
+       {"name": "census_current", "live": "intelligence:trust_weighted.census_current", "fresh": {"derive": "census_contract"}, "since_publish": true, "inconclusive_while_building": true}
+     ],
+     "contracts": [{"name": "true", "field": "census_current", "verdict": "STALE", "reason": "census"}],
+     "inputs": {"sources": ["PhysProof/**/*.lean", "scripts/sorry-scan.sh", "scripts/detect-*.py", "scripts/classify-proof-kind.py", "scripts/compute-trust-weighted.py", "scripts/axiom-stratification.py", "scripts/axiom-closure-census.py", "data/axiom-trust-weights*.json"], "files": [".lake/build/lib/lean/PhysProof/**/*.olean"], "stores": [".axiom-closure-census.json"], "sorry_db_statuses": true}},
+    {"stat": "closed (tracked)", "pill_labels": ["closed (tracked)"],
+     "fields": [
+       {"name": "done", "live": "state:state.sorry_db.stats.done", "fresh": {"store": ".sorry-db", "path": "stats.done"}},
+       {"name": "open", "live": "state:state.sorry_db.stats.open", "fresh": {"store": ".sorry-db", "path": "stats.open"}},
+       {"name": "total", "live": "state:state.sorry_db.stats.total", "fresh": {"store": ".sorry-db", "path": "stats.total"}}
+     ],
+     "inputs": {"sources": ["PhysProof/**/*.lean", "scripts/sorry-scan.sh", "scripts/_sorry_stats.py", "scripts/classify-proof-kind.py"], "stores": [".axiom-closure-census.json"], "sorry_db_statuses": true}},
+    {"stat": "the work", "pill_labels": ["the work"],
+     "fields": [
+       {"name": "attackable", "live": "intelligence:effort.counts.total_attackable", "fresh": {"store": ".effort-summary.json", "path": "counts.total_attackable"}},
+       {"name": "open", "live": "intelligence:effort.counts.total_open", "fresh": {"store": ".effort-summary.json", "path": "counts.total_open"}},
+       {"name": "red", "live": "intelligence:effort.counts.red", "fresh": {"store": ".effort-summary.json", "path": "counts.red"}},
+       {"name": "yellow", "live": "intelligence:effort.counts.yellow", "fresh": {"store": ".effort-summary.json", "path": "counts.yellow"}}
+     ],
+     "inputs": {"sources": ["PhysProof/**/*.lean", "scripts/effort-check.py", "scripts/sorry-scan.sh", "JOURNAL/session-*.md"], "sorry_db_statuses": true}},
+    {"stat": "blocked / in progress", "pill_labels": ["blocked", "in progress"],
+     "fields": [
+       {"name": "blocked", "live": "state:state.sorry_db.stats.blocked", "fresh": {"store": ".sorry-db", "path": "stats.blocked"}},
+       {"name": "in_progress", "live": "state:state.sorry_db.stats.in_progress", "fresh": {"store": ".sorry-db", "path": "stats.in_progress"}}
+     ],
+     "inputs": {"sources": ["PhysProof/**/*.lean", "scripts/sorry-scan.sh"], "sorry_db_statuses": true}},
+    {"stat": "pillars", "pill_labels": ["pillars shaped"],
+     "about": "SHAPED set and the tracked keys; percentages excluded (seat-local sticky max_blockers, .gitignore).",
+     "fields": [
+       {"name": "verdicts", "live": "intelligence:pillars.pillars", "fresh": {"store": ".pillar-progress.json", "path": "pillars"}, "transform": "verdict_map"}
+     ],
+     "inputs": {"sources": ["PhysProof/**/*.lean", "docs/pillar-criteria.json", "scripts/pillar-progress.py", "scripts/release-audit.py", "scripts/axiom-stratification.py", "scripts/sorry-scan.sh"], "sorry_db_statuses": true}},
+    {"stat": "empirical", "pill_labels": ["empirical"],
+     "fields": [
+       {"name": "total", "live": "intelligence:experiment_benchmark.stats.total_experiments", "fresh": {"store": "data/experiment-benchmark.json", "path": "stats.total_experiments"}},
+       {"name": "pass", "live": "intelligence:experiment_benchmark.stats.pass_count", "fresh": {"store": "data/experiment-benchmark.json", "path": "stats.pass_count"}},
+       {"name": "fail", "live": "intelligence:experiment_benchmark.stats.fail_count", "fresh": {"store": "data/experiment-benchmark.json", "path": "stats.fail_count"}},
+       {"name": "domains", "live": "intelligence:experiment_benchmark.stats.domains", "fresh": {"store": "data/experiment-benchmark.json", "path": "stats.domains"}},
+       {"name": "rows", "live": "intelligence:experiment_benchmark.experiments", "fresh": {"store": "data/experiment-benchmark.json", "path": "experiments"}, "transform": "pass_list"}
+     ],
+     "inputs": {"sources": ["PhysProof/Validation/**/*.lean", "scripts/extract-experiment-benchmark.py"]}},
+    {"stat": "derived", "pill_labels": ["derived"],
+     "about": "The fresh count re-reads the Validation sources with the push's own pattern (^\\s*theorem\\s+(\\w*_matches_derived\\w*)\\b); DESIGN §3.4 moves that regex into a shared module, which has not happened yet, so this is a second copy and a drift would read STALE, loudly.",
+     "fields": [
+       {"name": "count", "live": "state:state.sorry_db.derived_bounds.count", "fresh": {"derive": "derived_bounds", "path": "count"}},
+       {"name": "files_with", "live": "state:state.sorry_db.derived_bounds.files_with", "fresh": {"derive": "derived_bounds", "path": "files_with"}},
+       {"name": "files_total", "live": "state:state.sorry_db.derived_bounds.files_total", "fresh": {"derive": "derived_bounds", "path": "files_total"}}
+     ],
+     "inputs": {"sources": ["PhysProof/Validation/**/*.lean"]}},
+    {"stat": "axioms", "pill_labels": ["axioms"],
+     "fields": [
+       {"name": "levels", "live": ["intelligence:axiom_stratification.axioms", "intelligence:axioms"], "fresh": {"store": ".axiom-stratification.json", "path": "axioms"}, "transform": "axiom_levels"}
+     ],
+     "inputs": {"sources": ["PhysProof/**/*.lean", "scripts/axiom-stratification.py"]}},
+    {"stat": "spectral gap", "pill_labels": ["spectral gap"],
+     "fields": [{"name": "lambda2", "live": "universe:spectral.spectral_gap", "fresh": {"stdout": "universe", "path": "spectral.spectral_gap"}, "compare": {"abs": 1e-6}}],
+     "inputs": {"sources": ["PhysProof/**/*.lean", "scripts/compute-universe-metrics.py", "scripts/sorry-scan.sh"], "sorry_db_statuses": true}},
+    {"stat": "S_vN", "pill_labels": ["SvN bits"],
+     "fields": [{"name": "entropy", "live": "universe:spectral.von_neumann_entropy", "fresh": {"stdout": "universe", "path": "spectral.von_neumann_entropy"}, "compare": {"abs": 1e-3}}],
+     "inputs": {"sources": ["PhysProof/**/*.lean", "scripts/compute-universe-metrics.py", "scripts/sorry-scan.sh"], "sorry_db_statuses": true}},
+    {"stat": "classical", "pill_labels": ["classical"],
+     "fields": [
+       {"name": "classical", "live": "universe:darwinism.classical_count", "fresh": {"stdout": "universe", "path": "darwinism.classical_count"}},
+       {"name": "decoherent", "live": "universe:darwinism.decoherent_count", "fresh": {"stdout": "universe", "path": "darwinism.decoherent_count"}},
+       {"name": "quantum", "live": "universe:darwinism.quantum_count", "fresh": {"stdout": "universe", "path": "darwinism.quantum_count"}}
+     ],
+     "inputs": {"sources": ["PhysProof/**/*.lean", "scripts/compute-universe-metrics.py", "scripts/sorry-scan.sh"], "sorry_db_statuses": true}},
+    {"stat": "K/decl", "pill_labels": ["K / decl"],
+     "fields": [{"name": "avg_density", "live": "universe:kolmogorov.avg_density", "fresh": {"stdout": "universe", "path": "kolmogorov.avg_density"}, "compare": {"abs": 0.05},
+                 "seat_dependent": {"live": "universe:provenance.deflate", "local": "zlib_runtime", "about": "gzip output depends on the deflate library (795.1 under zlib-ng vs 793.9 under classic zlib for one tree)"}}],
+     "inputs": {"sources": ["PhysProof/**/*.lean", "scripts/compute-universe-metrics.py"]}},
+    {"stat": "energy", "pill_labels": ["energy / proof"],
+     "fields": [{"name": "joules_per_proof", "live": "universe:energy.est_joules_per_proof", "fresh": {"stdout": "universe", "path": "energy.est_joules_per_proof"}}],
+     "inputs": {"sources": ["scripts/compute-universe-metrics.py", "PhysProof/**/*.lean"], "files": [".session-number"], "sorry_db_statuses": true}},
+    {"stat": "honesty", "pill_labels": ["honesty"],
+     "fields": [
+       {"name": "passed", "live": "intelligence:honesty_self_test.detectors_passed", "fresh": {"store": ".honesty-self-test.json", "path": "detectors_passed"}},
+       {"name": "total", "live": "intelligence:honesty_self_test.detectors_total", "fresh": {"store": ".honesty-self-test.json", "path": "detectors_total"}},
+       {"name": "all_pass", "live": "intelligence:honesty_self_test.all_pass", "fresh": {"store": ".honesty-self-test.json", "path": "all_pass"}}
+     ],
+     "inputs": {"sources": ["tests/honesty-fraud-corpus/**", "scripts/test-honesty-detectors.py", "scripts/detect-*.py", "scripts/_lean_*.py"]}},
+    {"stat": "rigor", "pill_labels": ["rigor"],
+     "fields": [
+       {"name": "actionable", "live": "intelligence:rigor_suite.actionable", "fresh": {"store": ".rigor-suite.json", "path": "actionable"}},
+       {"name": "detectors", "live": "intelligence:rigor_suite.detector_count", "fresh": {"store": ".rigor-suite.json", "path": "detector_count"}},
+       {"name": "total_findings", "live": "intelligence:rigor_suite.total_findings", "fresh": {"store": ".rigor-suite.json", "path": "total_findings"}}
+     ],
+     "contracts": [{"name": "rigor_inputs_current", "verdict": "STALE", "reason": "input"}],
+     "inputs": {"sources": ["PhysProof/**/*.lean", "scripts/detect-*.py", "scripts/rigor-summary.py", "scripts/_lean_*.py", "data/*.json"], "sorry_db_statuses": true}},
+    {"stat": "build", "pill_labels": ["build"],
+     "fields": [{"name": "status", "live": "state:state.build_status", "fresh": {"derive": "build_status"}, "inconclusive_while_building": true}],
+     "inputs": {"sources": ["PhysProof/**/*.lean", "PhysProof.lean", "lakefile.*", "lake-manifest.json", "lean-toolchain"], "files": [".build-clean-stamp", ".last-build-output.exit", ".last-build-output.target"]}},
+    {"stat": "revision", "pill_labels": [],
+     "about": "The tree the sync carried (the sync pill's title): equal to what was shipped, and not behind or diverged from it (or, without a ship record, from HEAD).",
+     "fields": [{"name": "git_hash", "live": "state:state.git_hash"}, {"name": "history_tail", "live": "history:-1.git_hash"}],
+     "contracts": [{"name": "revision"}]},
+    {"stat": "⧖ sync", "pill_labels": ["⧖"],
+     "about": "synced_at and lastSync are stamped by the Worker at write time, so they are checked against the push's recorded response_timestamp (contract), not against a re-materialized copy.",
+     "fields": [{"name": "synced_at", "live": "state:state.synced_at", "fidelity": false}, {"name": "last_sync", "live": "state:lastSync", "fidelity": false}],
+     "contracts": [{"name": "sync_stamp"}]},
+    {"stat": "sources", "pill_labels": ["sources"],
+     "fields": [
+       {"name": "distinct", "live": "intelligence:literature.total_distinct", "fresh": {"store": ".literature-index.json", "path": "total_distinct"}},
+       {"name": "citations", "live": "intelligence:literature.total_citations", "fresh": {"store": ".literature-index.json", "path": "total_citations"}}
+     ],
+     "inputs": {"sources": ["JOURNAL/session-*.md", "scripts/extract-literature.py"]}},
+    {"stat": "heartbeats", "pill_labels": ["heartbeats"],
+     "fields": [
+       {"name": "count", "live": "intelligence:heartbeats_summary.count", "fresh": {"store": "heartbeats.json", "path": "count"}, "supersede": {"count": "intelligence:heartbeats_summary.count", "stamp": "intelligence:heartbeats_summary.generated"}},
+       {"name": "svg_count", "live": "intelligence:heartbeats_summary.svg_count", "fresh": {"store": "heartbeats.json", "path": "entries"}, "fresh_transform": "svg_count", "supersede": {"count": "intelligence:heartbeats_summary.count", "stamp": "intelligence:heartbeats_summary.generated"}},
+       {"name": "latest_label", "live": "intelligence:heartbeats_summary.latest_label", "fresh": {"store": "heartbeats.json", "path": "latest_label"}, "supersede": {"count": "intelligence:heartbeats_summary.count", "stamp": "intelligence:heartbeats_summary.generated"}},
+       {"name": "api_count", "live": "heartbeats:count", "fresh": {"store": "heartbeats.json", "path": "count"}, "supersede": {"count": "heartbeats:count", "stamp": "heartbeats:generated"}}
+     ],
+     "inputs": {"sources": ["heartbeats.md", "scripts/extract-heartbeats.py"]}},
+    {"stat": "plain-lang", "pill_labels": ["plain-lang"],
+     "about": "Fresh is the client's own rule (renderStats _plgVals: every numeric ref PLAIN confidence, a narrative's plain_confidence only where its file has no ref gloss, every heartbeat plg) over the sandbox's regenerated .references-db and heartbeats.json and the copied .narratives-db, which no publish step regenerates.",
+     "fields": [
+       {"name": "mean", "live": "intelligence:plg_summary.mean", "fresh": {"derive": "plg_summary", "path": "mean"}, "compare": {"round": 0}, "since_publish": true},
+       {"name": "n", "live": "intelligence:plg_summary.n", "fresh": {"derive": "plg_summary", "path": "n"}, "since_publish": true}
+     ],
+     "inputs": {"sources": ["PhysProof/**/*.lean", "heartbeats.md", "scripts/scan-references.py", "scripts/extract-heartbeats.py"], "stores": [".narratives-db"]}},
+    {"stat": "latest session", "pill_labels": ["latest session"],
+     "fields": [
+       {"name": "session", "live": "state:state.sorry_db.session", "fresh": {"derive": "session_number"}},
+       {"name": "pill", "live": "render:latest session", "transform": "leading_int", "fresh": {"derive": "session_number"}, "fresh_transform": "identity",
+        "ahead": "INCONCLUSIVE", "ahead_reason": "the pill names a session this tree's .session-number has not reached: another seat's session_start, or a ghost id within the client's +2 cap",
+        "about": "What the pill draws (renderStats over /api/state with sessions and events): the largest of sorry_db.session, the session ids and the session_start events. Full tier only."},
+       {"name": "trend_tail_session", "live": "intelligence:proof_kind.history.-1.session", "fresh": {"derive": "session_number"}},
+       {"name": "trend_tail_raw", "live": "intelligence:proof_kind.history.-1.raw", "fresh": {"store": ".proof-kind-summary.json", "path": "headline_done"}}
+     ],
+     "inputs": {"sources": ["PhysProof/**/*.lean"], "files": [".session-number"], "sorry_db_statuses": true}},
+    {"stat": "emission tooltip", "pill_labels": [], "part_of": "latest session",
+     "fields": [
+       {"name": "trend", "live": "intelligence:emission_analytics.compliance.trend", "fresh": {"store": ".emission-analytics.json", "path": "compliance.trend"}},
+       {"name": "max_session", "live": "intelligence:emission_analytics.compliance.max_session", "fresh": {"store": ".emission-analytics.json", "path": "compliance.max_session"}}
+     ],
+     "contracts": [{"name": "emission_current", "verdict": "STALE", "reason": "max_session behind the session odometer"}],
+     "inputs": {"sources": ["JOURNAL/activity.log", "JOURNAL/activity-archive/**", "JOURNAL/session-*.md", "scripts/emission-analytics.py"], "stores": [".emission-compliance.json"]}},
+    {"stat": "Progress line", "pill_labels": ["Progress"],
+     "fields": [
+       {"name": "rendered", "live": "progress:", "fresh": {"store": ".progress-observatory.json", "path": ""}, "transform": "progress_text"},
+       {"name": "source_revision", "live": "progress:source_revision"}
+     ],
+     "contracts": [{"name": "progress_revision"}],
+     "inputs": {"sources": ["PhysProof/**/*.lean", "data/progress-evidence.json", "scripts/build-progress-observatory.py", "META/*/publication-receipt.json"], "files": [".envcheck-result", ".last-build-output.exit"], "head": true}},
+    {"stat": "Roadmap page", "pill_labels": ["Roadmap"],
+     "fields": [
+       {"name": "markdown_sha256", "live": "roadmap:markdown", "fresh": {"file": "ROADMAP.md"}, "transform": "sha256"},
+       {"name": "decisions", "live": "continuity:decisions", "fresh": {"store": ".session-continuity.json", "path": "decisions"}, "transform": "decision_status"},
+       {"name": "tally", "live": {"roadmap": "roadmap:", "continuity": "continuity:"}, "fresh": {"derive": "roadmap_inputs"}, "transform": "roadmap_tally"}
+     ],
+     "contracts": [{"name": "roadmap_summary_static"}],
+     "inputs": {"sources": ["ROADMAP.md", "JOURNAL/continuity/*.json", "PhysProof/**/*.lean", "heartbeats.md", "scripts/update-doc-state.py", "scripts/build-session-continuity.py", "data/*.json"], "sorry_db_statuses": true, "head": true}}
+  ]
+}

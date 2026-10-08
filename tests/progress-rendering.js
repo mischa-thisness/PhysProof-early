@@ -75,6 +75,30 @@ async function main() {
   assert.ok(latestSummary.includes('2 declarations made kernel-pure'));
   assert.ok(!latestSummary.includes('Older milestone'), 'summary selects one latest named record rather than summing overlaps');
 
+  // s920 C6 (iii): the status line discloses review lag from methodology.
+  const lagged = fixture();
+  lagged.methodology.annotation_status = 'stale';
+  lagged.methodology.review_lag_commits = 63;
+  const laggedSummary = context.renderProgressSummary(lagged);
+  assert.ok(laggedSummary.includes('Latest reviewed: Stone correspondence'), 'the reviewed record is still named');
+  assert.ok(laggedSummary.includes('source changed since this review · 63 commits since review'), 'stale review with its commit lag');
+  lagged.methodology.review_lag_commits = 1;
+  assert.ok(context.renderProgressSummary(lagged).includes('· 1 commit since review'), 'singular commit');
+  lagged.methodology.review_lag_commits = null;
+  const noLag = context.renderProgressSummary(lagged);
+  assert.ok(noLag.includes('source changed since this review') && !noLag.includes('since review<') && !noLag.includes('commits since review'), 'lag omitted when not measured');
+  lagged.dividends.status = 'partial';
+  const partialLag = context.renderProgressSummary(lagged);
+  assert.ok(partialLag.includes('· partial') && partialLag.includes('source changed since this review'), 'a partial panel does not hide the review lag');
+  const unreviewed = fixture();
+  unreviewed.methodology.annotation_status = 'unavailable';
+  assert.ok(context.renderProgressSummary(unreviewed).includes('· review status unknown'));
+  const current = fixture();
+  current.methodology.annotation_status = 'available';
+  current.methodology.review_lag_commits = 4;
+  const currentSummary = context.renderProgressSummary(current);
+  assert.ok(!currentSummary.includes('since this review') && !currentSummary.includes('review status unknown'), 'a current review adds no suffix');
+
   const unknown = fixture();
   unknown.reuse = { status: 'unavailable', items: [], limits: ['Compiler evidence missing.'] };
   unknown.landmarks.items = [{ label: 'Uncensused', declaration: reference, status: 'unknown', assumption_count: null, assumptions: [], kernel_pure: null }];
@@ -183,6 +207,18 @@ async function main() {
   context.fetch = async () => ({ ok: true, json: async () => fixture() });
   await context.poLoad(true);
   assert.equal(context.PP_PROGRESS.error, null, 'retry can recover');
-  console.log('PASS: Progress rendering, missing evidence, safe references, distinct revisions, and fetch lifecycle');
+  // s920 C6 (ii): a failed load is retried by the next stats render (which
+  // calls initProgressView), instead of pinning the failure for the tab.
+  let failedFetches = 0;
+  context.fetch = async () => { failedFetches++; return { ok: false, status: 503 }; };
+  await context.poLoad(true);
+  assert.equal(context.PP_PROGRESS.phase, 'failed');
+  context.fetch = async () => { failedFetches++; return { ok: true, json: async () => fixture() }; };
+  await context.initProgressView();
+  assert.equal(failedFetches, 2, 'a stats redraw after a failure refetches');
+  assert.equal(context.PP_PROGRESS.phase, 'ready');
+  await context.initProgressView();
+  assert.equal(failedFetches, 2, 'and a redraw after recovery does not');
+  console.log('PASS: Progress rendering, missing evidence, safe references, distinct revisions, review-lag summary, and fetch lifecycle (failed-load retry)');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

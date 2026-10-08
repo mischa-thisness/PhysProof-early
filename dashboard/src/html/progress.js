@@ -111,6 +111,14 @@ export const PROGRESS_CSS = String.raw`
 @media(max-width:599px) { .pp-observatory p,.pp-observatory span,.pp-observatory small,.pp-observatory code,.pp-observatory li,.pp-observatory a,.pp-observatory summary,.pp-observatory dt,.pp-observatory dd { font-size:14px; } .pp-observatory .po-jump { min-height:140px; } .pp-observatory-summary { font-size:14px; min-height:44px; } }
 `;
 
+// s920 (header freshness, C6): the Progress status line names the latest
+// REVIEWED comparison. When the producer reports that the Lean source changed
+// since that review (methodology.annotation_status "stale", with
+// review_lag_commits when present) the line says so, whatever the panel
+// status; "unavailable" reads "review status unknown". A failed load is
+// retried by the next stats render instead of pinning "evidence unavailable"
+// for the life of the tab, and the SPA poll forces a refetch whenever a push
+// rotates lastSync (client-app.js).
 export const PROGRESS_JS = String.raw`
 var PP_PROGRESS = { data:null, phase:'idle', error:null, promise:null, events:false };
 var PP_PROGRESS_CSS = ${JSON.stringify(PROGRESS_CSS)};
@@ -263,6 +271,9 @@ function renderProgressSummary(data) {
   var text=latest ? 'Latest reviewed: '+poText(latest.label||latest.id||'comparison')+' · '+latest.retired_axioms.length+' assumption'+(latest.retired_axioms.length===1?'':'s')+' retired · '+latest.newly_pure.length+' declaration'+(latest.newly_pure.length===1?'':'s')+' made kernel-pure' : known ? p.items.length+' comparison record'+(p.items.length===1?'':'s')+' · no verified comparison summary' : PP_PROGRESS.phase==='loading'?'loading evidence':'evidence unavailable';
   if(PP_PROGRESS.error && data) text+=' · refresh failed';
   else if(p.status==='stale'||p.status==='partial') text+=' · '+poStatus(p.status).toLowerCase();
+  var review=data && data.methodology ? data.methodology : null;
+  if(review && review.annotation_status==='stale') { var lag=poCount(review.review_lag_commits); text+=' · source changed since this review'+(lag?' · '+lag+' commit'+(lag===1?'':'s')+' since review':''); }
+  else if(review && review.annotation_status==='unavailable') text+=' · review status unknown';
   return '<a class="pp-observatory-summary" href="/progress" data-progress-route="true"><strong>Progress</strong><span>· '+poEsc(text)+'</span></a>';
 }
 function renderProgress(data) {
@@ -321,7 +332,7 @@ function poBindEvents() {
 }
 function poLoad(force) {
   if(PP_PROGRESS.promise) return PP_PROGRESS.promise;
-  if(!force && PP_PROGRESS.phase!=='idle') return Promise.resolve(PP_PROGRESS.data);
+  if(!force && PP_PROGRESS.phase!=='idle' && PP_PROGRESS.phase!=='failed') return Promise.resolve(PP_PROGRESS.data);
   PP_PROGRESS.phase='loading'; PP_PROGRESS.error=null; poUpdateMounted();
   PP_PROGRESS.promise=(async function(){
     var controller=typeof AbortController!=='undefined'?new AbortController():null;

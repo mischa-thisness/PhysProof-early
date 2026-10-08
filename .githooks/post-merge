@@ -1,0 +1,22 @@
+#!/bin/bash
+# post-merge hook: dashboard autosync (s920 header-freshness design §2.7).
+#
+# A merge commit lists no files in post-commit's `git diff-tree` (and a
+# fast-forward pull makes no commit at all), so seat merges such as 998a1ea5b
+# moved the tree without any hook noticing. This one asks the same coalescing
+# autosync as post-commit; it checks its guards (primary worktree, branch
+# main, .env, not disabled) and returns at once. Argument $1 is git's squash
+# flag and is not needed. Opt out: PHYSPROOF_AUTOSYNC=0 or
+# touch .dashboard-autosync.disabled.
+
+set -u
+
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"
+[ -z "$REPO_ROOT" ] && exit 0
+
+if [ -f "$REPO_ROOT/scripts/dashboard-autosync.sh" ]; then
+    ( cd "$REPO_ROOT" && bash scripts/dashboard-autosync.sh --detach --reason post-merge ) \
+        </dev/null >/dev/null 2>&1 8>&- 9>&- || true
+fi
+
+exit 0
