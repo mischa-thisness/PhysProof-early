@@ -74,6 +74,8 @@ theorem permutation_acceptance (c : QMACircuit) (hc : c.WellFormed)
 def qmaBasisWitness (n : ℕ) (w : SourceSpinBasis n) : EuclideanSpace ℂ (SourceSpinBasis n) :=
   PiLp.single 2 w 1
 
+/-- By construction this is the standard unit basis vector. Its norm is
+Mathlib’s `PiLp.norm_single`; circuit and ancilla normalization are separate proofs. -/
 @[simp] theorem basisWitness_norm (n : ℕ) (w : SourceSpinBasis n) :
     ‖qmaBasisWitness n w‖ = 1 := by
   simp [qmaBasisWitness]
@@ -145,7 +147,8 @@ def qmaCNOTPermutation (work : ℕ) (control target : Fin (work + 1))
 
 theorem cnot_implements (work witness : ℕ) (control target : Fin (work + 1))
     (hct : control ≠ target) :
-    (⟨work, witness, [.controlledNot control.val target.val]⟩ : QMACircuit).ImplementsPermutation
+    QMACircuit.ImplementsPermutation
+      ⟨work, witness, [.controlledNot control.val target.val]⟩
       (qmaCNOTPermutation work control target hct) := by
   have hc : qmaQubit work control.val = control := by
     apply Fin.ext
