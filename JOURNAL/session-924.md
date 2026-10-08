@@ -109,3 +109,40 @@ failures**. Live-versus-shipped header fidelity also passed with no stale,
 fidelity, regressed, inconclusive, or instrument findings. These checkpoints
 are preserved in `production-checks.txt`; the final full-tier pipeline status
 remains separate. The temporary graph verification checkout has been archived.
+
+## Continued profiling — 2026-10-08
+
+Author: Codex. The resumed investigation found that changing styles on cards
+already hidden with `display:none` still invalidated the parent SVG's layout.
+The filter's JavaScript loop was inexpensive; layout dominated the measured
+operation. Controlled experiments with containment, explicit SVG sizing, and
+removing SVG filters did not give a comparable improvement.
+
+Commit `dab6b90ed` stores pending filter styles and selection opacity on each
+card record. Only visible cards receive those visual writes. Both scrolling
+and keyboard navigation apply the latest pending state before revealing a
+card; accessibility selection attributes remain current. The graph's appearance,
+full search model, and navigation order stay intact.
+
+[The continuation receipt](../META/node-graph-performance-2026-10-08/deferred-styles/verification.md)
+preserves a matched five-sample comparison against the already optimized source
+at `7f3d51d65`. With the same 478-node fixture and fourfold CPU slowdown, warm
+filter median fell from **180.7 to 18.5 ms**, another **89.8%** reduction.
+Selection was 3.3 to 2.1 ms; full render was essentially unchanged at 764.3 to
+751.0 ms. These local forced-layout measurements are not physical-phone FPS.
+
+All **22 focused interaction checks** pass, including deferred styles after
+multiple filter changes, keyboard reveal, hidden selection, and scrolling after
+clearing filters. Desktop and phone screenshots were reviewed. Build and emitted
+JavaScript syntax pass; dashboard smoke passes every hard assertion with its
+existing soft D3 fallback warning. The local wrapper build completed **8,926
+jobs and six linters**. No Lean statements changed. The prior metadata coverage
+findings remain outside this performance change.
+
+The previous publication pipelines have now finished: both returned post-deploy
+failure because their full-tier comparisons found newer public heartbeats than
+their frozen release checkout. One also found that HEAD had advanced during its
+Progress comparison. The earlier graph-byte, production-browser, and header
+checks remain valid, but neither previous pipeline earned an overall green
+release verdict. Their terminal findings are preserved with this continuation.
+The new source's publication will be recorded separately after verification.
