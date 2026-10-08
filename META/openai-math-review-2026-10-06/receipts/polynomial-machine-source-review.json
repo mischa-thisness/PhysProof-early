@@ -1,0 +1,184 @@
+{
+  "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
+  "evidence_level": "source inspection only; none of this new closure was ported or executed",
+  "root": "OAI.Computability.DirectedFeedback.CookLevin.PolynomialMachine",
+  "files": 35,
+  "lines": 27727,
+  "manifest": {
+    "OAI.Computability.DirectedFeedback.CookLevin.PolynomialMachine": {
+      "path": "lean/OAI/Computability/DirectedFeedback/CookLevin/PolynomialMachine.lean",
+      "sha256": "cd7d5f46404d2018d8c1026cd74b624cea3fe7f4f04d80a0b269ec2599bb77f2",
+      "lines": 1045
+    },
+    "OAI.Computability.DirectedFeedback.Machines.LoopInit": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Machines/LoopInit.lean",
+      "sha256": "3735f607827dcc7aaba2ffee9c5c994f2b3568b09b88501616dd9894e9a36b70",
+      "lines": 766
+    },
+    "OAI.Computability.DirectedFeedback.Games.TestEmit": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Games/TestEmit.lean",
+      "sha256": "ee7f02dc3e82fdf1b60a8fc51f89765b28fb7a0f418c70b043817c4871da4ea6",
+      "lines": 826
+    },
+    "OAI.Computability.DirectedFeedback.Machines.MachineUnaryAdd": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Machines/MachineUnaryAdd.lean",
+      "sha256": "5477fc22f578d1df75d01484f5b9ce202ae0e7dd35e24e47f77e77cdeff897fd",
+      "lines": 965
+    },
+    "OAI.Computability.DirectedFeedback.Machines.MachineAffineLookup": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Machines/MachineAffineLookup.lean",
+      "sha256": "bd388455e322818f9a9152e73f120e2a61463c4b07339c74c63ad85e7ab48543",
+      "lines": 782
+    },
+    "OAI.Computability.DirectedFeedback.Machines.MachineLookupSpec": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Machines/MachineLookupSpec.lean",
+      "sha256": "b6a4896b75388c2a049b61615736e78c5d7a24bfc4fbe7fa225ceaadaafebc74",
+      "lines": 870
+    },
+    "OAI.Computability.DirectedFeedback.Games.Product": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Games/Product.lean",
+      "sha256": "d305442a134cd72aa91ee8ca40d9d1ea5875e75662ad60f0167bc4e434753aea",
+      "lines": 772
+    },
+    "OAI.Computability.DirectedFeedback.Encoding.ProductTarget": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Encoding/ProductTarget.lean",
+      "sha256": "33ee6155e124e8906e44a3f363b478454078565334706f5672b2106543f2841b",
+      "lines": 753
+    },
+    "OAI.Computability.DirectedFeedback.Machines.MachineBinaryNameMachine": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Machines/MachineBinaryNameMachine.lean",
+      "sha256": "5939f5437e116482293c03edb23c4091a6deec5ee5a1ddc5362674fbf14bb7ec",
+      "lines": 870
+    },
+    "OAI.Computability.DirectedFeedback.Encoding.NameCompaction": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Encoding/NameCompaction.lean",
+      "sha256": "7decb23acb8d9739b3a1e12e6c46fb0d24fc1fe7554122ef95da6ccd1fa661c1",
+      "lines": 705
+    },
+    "OAI.Computability.DirectedFeedback.Machines.MachineSubdivisionLoop": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Machines/MachineSubdivisionLoop.lean",
+      "sha256": "d500e7605f87e1399b533e833646e20cc6dfd2e3e40dbfbbb6ea60f817da16b7",
+      "lines": 767
+    },
+    "OAI.Computability.DirectedFeedback.Machines.RuntimeSpace": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Machines/RuntimeSpace.lean",
+      "sha256": "295a04fa5e2d1f833b7896943cbc7210cc53572eb14e9dbfcab2dbcb507aa3a1",
+      "lines": 850
+    },
+    "OAI.Computability.DirectedFeedback.Encoding.FormulaEncoding": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Encoding/FormulaEncoding.lean",
+      "sha256": "e8fde65e934d204345555e488f4731b4a4d29a48c54ba506d454ca0bb47dbe05",
+      "lines": 813
+    },
+    "OAI.Computability.DirectedFeedback.Encoding.InstanceEquivalences": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Encoding/InstanceEquivalences.lean",
+      "sha256": "a1229c5101de74e34f4e5fc3030b97faa82d87cca1aa78d3ef7c0085fe576824",
+      "lines": 813
+    },
+    "OAI.Computability.DirectedFeedback.Machines.RuntimeFinish": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Machines/RuntimeFinish.lean",
+      "sha256": "fd629c46641f218403e01fcc948084241931fe2ca5eeaf045ab0490708d774f0",
+      "lines": 809
+    },
+    "OAI.Computability.DirectedFeedback.Machines.MachineSubstitution": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Machines/MachineSubstitution.lean",
+      "sha256": "e3abeec26046e5e449885606e4c847cc73b7efc6129d684dda61b642dc6c386a",
+      "lines": 940
+    },
+    "OAI.Computability.DirectedFeedback.RankGraph.SumBox": {
+      "path": "lean/OAI/Computability/DirectedFeedback/RankGraph/SumBox.lean",
+      "sha256": "914d27bdf48a8a202cdd7ed251dbcf14e384f0b11e9f2158c8fe404127681e64",
+      "lines": 818
+    },
+    "OAI.Computability.DirectedFeedback.RankGraph.StackFinite": {
+      "path": "lean/OAI/Computability/DirectedFeedback/RankGraph/StackFinite.lean",
+      "sha256": "981885c7663587bc5b1ccd9d0c8cb689ccfbfad902bc189b05756b4220a90f76",
+      "lines": 803
+    },
+    "OAI.Computability.DirectedFeedback.RankGraph.ExprLayout": {
+      "path": "lean/OAI/Computability/DirectedFeedback/RankGraph/ExprLayout.lean",
+      "sha256": "601a4cdb2015456085c7d9708ddb837a4e0a34820a445699b96a4242cf8f8064",
+      "lines": 731
+    },
+    "OAI.Computability.DirectedFeedback.RankGraph.Store": {
+      "path": "lean/OAI/Computability/DirectedFeedback/RankGraph/Store.lean",
+      "sha256": "343374aff04fa518f3ec79067ded5274dcb585a0e6981cb9a922eb7c5d477d6b",
+      "lines": 727
+    },
+    "OAI.Computability.DirectedFeedback.Model": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Model.lean",
+      "sha256": "c9e616df708a4807afe83d6e2758bb8c2d9e1359a39945dc04403c1d1821b5c2",
+      "lines": 98
+    },
+    "OAI.Computability.DirectedFeedback.Machines.MachineEmbedding": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Machines/MachineEmbedding.lean",
+      "sha256": "09368a75a7daf058fa1d56672bd2c84fdff1e5441c1ccfc820a559626d655b7a",
+      "lines": 813
+    },
+    "OAI.Computability.DirectedFeedback.Machines.MachineTransducer": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Machines/MachineTransducer.lean",
+      "sha256": "1547200a99aefa4f6f3548a466db1051e5a92366f986b7876fc3d5729503496c",
+      "lines": 829
+    },
+    "OAI.Computability.DirectedFeedback.Games.Target": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Games/Target.lean",
+      "sha256": "0681d8405201b83f0be7847b865d6ffc8a7b88df6a66074082d35a9f2915a85d",
+      "lines": 891
+    },
+    "OAI.Computability.DirectedFeedback.Machines.MachineSubdivisionInit": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Machines/MachineSubdivisionInit.lean",
+      "sha256": "439f72316b63d93f4ac2987f8060ca9dbf50fe3e8bfed15e0ae0fed84405f201",
+      "lines": 879
+    },
+    "OAI.Computability.DirectedFeedback.Machines.MachineSubdivisionRows": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Machines/MachineSubdivisionRows.lean",
+      "sha256": "cb9806829baa6dd40eebae4aaa13462bcef598a23b4fb2d7b48bccea8cf9ea49",
+      "lines": 764
+    },
+    "OAI.Computability.DirectedFeedback.Probability.Basic": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Probability/Basic.lean",
+      "sha256": "f768142c3fcae4f1fcec42677c99c576a1b395e4aa0d1b37930d2fef6d3e8732",
+      "lines": 710
+    },
+    "OAI.Computability.DirectedFeedback.Games.LocalEquation": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Games/LocalEquation.lean",
+      "sha256": "c08a9d9ab1347defacde1e43405b82926e086e759f379651f3ec536d6e78264b",
+      "lines": 824
+    },
+    "OAI.Computability.DirectedFeedback.Encoding.Occurrences": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Encoding/Occurrences.lean",
+      "sha256": "7c990f9b3ecdc9f250fe6a03cd64c4fde19ca9c16002c75dbb9383d8879029b8",
+      "lines": 799
+    },
+    "OAI.Computability.DirectedFeedback.Machines.Tape": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Machines/Tape.lean",
+      "sha256": "3b4116d3b3369895d6cabd3b7e488e570ee09f57010b437c126b67f628117f7e",
+      "lines": 596
+    },
+    "OAI.Computability.DirectedFeedback.RankGraph.CloneGap": {
+      "path": "lean/OAI/Computability/DirectedFeedback/RankGraph/CloneGap.lean",
+      "sha256": "f34d241014b62e81a4d95b5fc831d15a93a92388937972ab180af8b6c24b8e76",
+      "lines": 857
+    },
+    "OAI.Computability.DirectedFeedback.Machines.ContextLoad": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Machines/ContextLoad.lean",
+      "sha256": "ae173f5a764b2f666319cf7880655ca8f9e3c63f4678e5e119b6353dd385fdcc",
+      "lines": 937
+    },
+    "OAI.Computability.DirectedFeedback.Games.FieldArray": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Games/FieldArray.lean",
+      "sha256": "6cfaf0b0bedea26455d0e2e389b0e86c0909c1b43ee19f51118d2388b2b9e0d2",
+      "lines": 806
+    },
+    "OAI.Computability.DirectedFeedback.Games.SignaturePrepare": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Games/SignaturePrepare.lean",
+      "sha256": "8c4428a54604feb0e4c612ac3d6a8b66972fc8fff9849e28a8765f7cd91a1bd7",
+      "lines": 726
+    },
+    "OAI.Computability.DirectedFeedback.Encoding.Bounds": {
+      "path": "lean/OAI/Computability/DirectedFeedback/Encoding/Bounds.lean",
+      "sha256": "2b03ca255b0f6d67f5da4136111b9a3a1ef96c19e0db7a667ade7a89f0d41e5c",
+      "lines": 773
+    }
+  }
+}

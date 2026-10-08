@@ -1,0 +1,16 @@
+Codex s920 full main build with timed framing machine.
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh
+Full log SHA256: e0c2fe61bc0e8bfdd0072b8a738a250df70bcda33f5e295a6403bdd50da852d4
+
+info: PhysProof/Foundations/Complexity/CookLevin/FramingMachine.lean:130:0: PhysProof.CookLevin.framedOriginalVerifier (V : Complexity.DecisionProblem)
+  (h : TM2ComputableInPolyTime id (fun b ↦ [b]) V) :
+  TM2ComputableInPolyTime pairBits (fun b ↦ [b]) fun p ↦ V (p.1 ++ p.2)
+⚠ [8869/8870] Built PhysProof (47s)
+warning: PhysProof.lean:1143:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1237:0: -- Found 0 errors in 16442 declarations (plus 17916 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+Build completed successfully (8870 jobs).

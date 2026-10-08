@@ -517,3 +517,9 @@ step-by-step simulation and includes a machine with a natural-number work stack.
 `CookLevin/FiniteAlphabetBridge.lean` uses it for both the original `InP` and the
 source's framed verifier class. Its imports stay within Foundations plus Mathlib;
 certificate framing and exact-versus-bounded length remain separate obligations.
+
+`CookLevin/FramingMachine.lean` removes the unary header in at most input length
+plus one TM2 steps and composes with the existing polynomial-time verifier.
+It gives original NP a finite-alphabet framed verifier with the exact-length
+certificate clause preserved. Converting that clause to the source's bounded
+length convention is still required before identifying the two NP classes.

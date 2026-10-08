@@ -1,0 +1,13 @@
+Codex s920 linear framing machine and exact-certificate bridge.
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.FramingMachine
+Full log SHA256: 029c15a5f326628c72f947652427e34962ddb3396e19476249be7e35341d4933
+
+ℹ [8272/8273] Replayed PhysProof.Foundations.Complexity.PolyTimeClosure
+info: PhysProof/Foundations/Complexity/PolyTimeClosure.lean:66:0: PhysProof.Complexity.InP.precompose {L : DecisionProblem} (hL : InP L) {f : List Bool → List Bool}
+  (hf : Turing.TM2ComputableInPolyTime id id f) : InP (L ∘ f)
+info: PhysProof/Foundations/Complexity/PolyTimeClosure.lean:67:0: PhysProof.Complexity.InP.complement {L : DecisionProblem} (hL : InP L) : InP fun x ↦ !L x
+ℹ [8273/8273] Built PhysProof.Foundations.Complexity.CookLevin.FramingMachine (20s)
+info: PhysProof/Foundations/Complexity/CookLevin/FramingMachine.lean:130:0: PhysProof.CookLevin.framedOriginalVerifier (V : Complexity.DecisionProblem)
+  (h : TM2ComputableInPolyTime id (fun b ↦ [b]) V) :
+  TM2ComputableInPolyTime pairBits (fun b ↦ [b]) fun p ↦ V (p.1 ++ p.2)
+Build completed successfully (8273 jobs).

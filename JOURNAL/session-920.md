@@ -377,3 +377,27 @@ The analogy does not equate data-level parsing with polynomial-time computation.
 The final combined main build also passed: 8,869 jobs, 16,429 declarations
 plus 17,892 generated declarations, all six linters. The receipt is
 `META/openai-math-review-2026-10-06/receipts/wave8-main-final.txt`.
+
+### Codex continuation: the framed-input conversion is timed
+
+`CookLevin/FramingMachine.lean` now removes the unary header with an actual TM2
+in at most input length plus one steps and composes with the original verifier.
+Combining it with the finite-alphabet construction gives every original NP
+witness a finite-alphabet framed verifier while retaining the exact certificate
+length. The full main build passed 8,870 jobs and all six linters. The proof and
+remaining normalization obligation are recorded in
+`META/openai-math-review-2026-10-06/WAVE9-FRAMING.md`; the next unary polynomial
+calculator has only been source-inspected, with a hashed dependency manifest.
+
+Wave 8's public catalogue, both browser suites and intermediate fidelity check
+passed. Its final full freshness check could not establish a stable snapshot:
+another session advanced the canonical session number from 921 to 922 and changed
+the roadmap during the check. The exit-2 receipt is retained; it is not called a
+pass. Codex continues to attribute this sidequest to its assigned session 920
+and leaves the other coordinator's lifecycle records alone.
+
+**In plain language:** opening the certificate envelope is now a timed machine.
+Checking its required length is the next machine part. The publication check
+caught the shared noticeboard changing during its photograph, so a fresh
+photograph is required instead of calling the blurred one proof.
+<!-- plg: conf=97 -->
