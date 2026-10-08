@@ -13011,8 +13011,8 @@ function openCommandPalette(trigger) {
     if (e.key !== 'Tab') return;
     var fields = Array.from(overlay.querySelectorAll('input,button,a[href],[tabindex="0"]')).filter(function(el) { return el.getClientRects().length; });
     var first = fields[0], last = fields[fields.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); focusEdge(last, true); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); focusEdge(first, false); }
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
   var cmdkClose = document.getElementById('cmdk-close');
   if (cmdkClose) cmdkClose.addEventListener('click', function() { closeCommandPalette(); });

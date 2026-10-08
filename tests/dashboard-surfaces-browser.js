@@ -12,6 +12,15 @@ await page.focus('#logo-wrap');await page.keyboard.press('Enter');await page.wai
 await page.click('#itfrombit-trigger');await page.waitForSelector('#itfrombit-tooltip',{visible:true});assert.ok(!(await page.$eval('#itfrombit-content',e=>e.textContent)).includes('102-instruction'));await page.keyboard.press('Escape');assert.equal(await page.evaluate(()=>document.activeElement.id),'itfrombit-trigger');
 await page.click('#host-status-slot button');await page.waitForSelector('#host-details-modal',{visible:true});assert.match(await page.$eval('#host-details-body',e=>e.textContent),/0.0 %/);assert.match(await page.$eval('#host-details-body',e=>e.textContent),/Unavailable/);assert.equal(await page.$eval('.host-metrics',e=>getComputedStyle(e).display),'grid');await page.focus('#host-toggle-units');await page.keyboard.press('Enter');assert.equal(await page.evaluate(()=>document.activeElement.id),'host-toggle-units');await page.screenshot({path:'/tmp/surface-telemetry-'+width+'.png'});await page.keyboard.press('Escape');
 }
+await page.evaluate(()=>openCommandPalette(document.getElementById('logo-wrap')));
+await page.waitForSelector('#cmdk-overlay');
+await page.focus('#cmdk-input');
+await page.keyboard.down('Shift');await page.keyboard.press('Tab');await page.keyboard.up('Shift');
+assert.ok(await page.evaluate(()=>{const fields=Array.from(document.querySelectorAll('#cmdk-overlay input,#cmdk-overlay button,#cmdk-overlay a[href],#cmdk-overlay [tabindex="0"]')).filter(el=>el.getClientRects().length);return document.activeElement===fields[fields.length-1];}),'command palette Shift-Tab wraps to last control');
+await page.keyboard.press('Tab');
+assert.equal(await page.evaluate(()=>document.activeElement.id),'cmdk-input','command palette Tab wraps to first control');
+await page.keyboard.press('Escape');
+assert.equal(await page.evaluate(()=>document.activeElement.id),'logo-wrap','command palette restores trigger focus');
 await page.evaluate(()=>showAnalytics());await page.waitForSelector('#analytics-canvas');
 assert.match(await page.$eval('#analytics-content',e=>e.textContent),/30 complete UTC days/);assert.equal(await page.$eval('.analytics-summary',e=>getComputedStyle(e).display),'grid');
 await page.click('[data-analytics-view=experience]');await page.waitForFunction(()=>document.getElementById('analytics-content').textContent.includes('LCP p75'));
