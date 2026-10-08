@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "920",
+  "investigation_id": "openai-math-integration",
+  "subject": {
+    "kind": "heartbeat",
+    "id": "714"
+  },
+  "status": "answered",
+  "summary": "The complete tableau recipe discussed in heartbeat 714 is now compiled. TimedTableau constructs a real polynomial-time finite-alphabet reduction for the original NP class, checked by the 8921-job main build and all six linters. Its own padded formula enumeration has proved acceptance equivalence; it is not asserted byte-identical to wave 19. SAT membership, 3-CNF and byte BF remain separate, and publication is still pending at this followup.",
+  "evidence": [
+    {
+      "label": "Full timed tableau result",
+      "path": "META/openai-math-review-2026-10-06/WAVE21-TIMED-TABLEAU.md"
+    },
+    {
+      "label": "Original heartbeat publication",
+      "path": "META/openai-math-review-2026-10-06/publication/heartbeat-714-readback.json"
+    }
+  ],
+  "id": "5153cb5a-5542-4d00-af46-653ccc2a737e",
+  "recorded_at": "2026-10-08T18:27:18.512255Z"
+}

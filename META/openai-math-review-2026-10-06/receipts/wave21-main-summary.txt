@@ -1,0 +1,15 @@
+Full main build, Codex s920, proof integration e1f864738 plus TimedTableau root import.
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh
+Full log: build-logs/wave21-main-build.txt
+SHA-256: 65ee439b9182f2d8e47b274b80741d022a98688cd1616e97c29f21289a16f2e1
+
+  Nonempty (Reduction (fun input ↦ L input = true) EncodedSAT)
+⚠ [8920/8921] Built PhysProof (23s)
+warning: PhysProof.lean:1159:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1253:0: -- Found 0 errors in 17685 declarations (plus 19608 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+Build completed successfully (8921 jobs).

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "920",
+  "investigation_id": "openai-math-integration",
+  "subject": {
+    "kind": "decision",
+    "id": "s920-openai-cnf-serialization"
+  },
+  "status": "answered",
+  "summary": "TimedTableau.originalNP_reduces answers the runtime question: every original NP language now has a constructed polynomial-time finite-alphabet reduction to the specified encoded CNF satisfiability language. The full main build passes 8921 jobs and six linters. The timed formula has its own proved slot enumeration and padding, using the existing serializer; it is not identified with the earlier SerializedTableau byte string. This establishes NP hardness, not SAT membership, 3-CNF conversion or byte-BF simulation. Publication is separately pending.",
+  "evidence": [
+    {
+      "label": "Constructed original-NP reduction",
+      "path": "PhysProof/Foundations/Complexity/CookLevin/TimedTableau.lean"
+    },
+    {
+      "label": "Runtime route and exact scope",
+      "path": "META/openai-math-review-2026-10-06/WAVE21-TIMED-TABLEAU.md"
+    },
+    {
+      "label": "Full build result and log hash",
+      "path": "META/openai-math-review-2026-10-06/receipts/wave21-main-summary.txt"
+    }
+  ],
+  "id": "a05f692d-a3c7-4683-8e28-dc24fd0e20b1",
+  "recorded_at": "2026-10-08T18:27:18.459775Z"
+}

@@ -613,3 +613,14 @@ including output transfer and scratch cleanup. `ExprDefinability` and
 which uses this compiler for our exact CNF serialization and two concrete input
 families. These modules stay within Foundations. Instantiating the full NP
 tableau's query and acceptance enumeration is the remaining runtime obligation.
+
+`TimedTableau.lean` now constructs the full polynomial-time reduction from the
+original exact-concatenation NP class to encoded CNF satisfiability.
+`TableauIndexing`, `ListDefinability`, `StepDefinability`, `TableauQueries` and
+`TableauAcceptance` supply the arithmetic/finite-table expression witnesses;
+`CSPWriter` compiles rejected patterns and exact clause headers through the
+bounded-expression runtime. The root imports the final reduction. This timed
+formula retains the source's three padding slots and its own slot enumeration;
+its bit string is not identified with `SerializedTableau.bits`. Both have proved
+acceptance equivalence. SAT membership, 3-CNF conversion and the byte-BF bridge
+remain separate; no existing NP definition or permanent admission changes.

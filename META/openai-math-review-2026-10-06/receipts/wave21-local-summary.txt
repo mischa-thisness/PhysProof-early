@@ -1,0 +1,15 @@
+Isolated target: PhysProof.Foundations.Complexity.CookLevin.TimedTableau
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.TimedTableau
+Full log: build-logs/wave21-local.txt
+SHA-256: 45e715ddfbd0b6249379c646df84f599e1c26a854747429307410bae592e1808
+
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/TableauAcceptance.lean:26:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+ℹ [8317/8317] Built PhysProof.Foundations.Complexity.CookLevin.TimedTableau (2.3s)
+info: PhysProof/Foundations/Complexity/CookLevin/TimedTableau.lean:97:0: PhysProof.CookLevin.TimedTableau.computation (V : NPVerifier) : Turing.TM2ComputableInPolyTime id id (bits V)
+info: PhysProof/Foundations/Complexity/CookLevin/TimedTableau.lean:98:0: PhysProof.CookLevin.TimedTableau.originalNP_reduces (L : Complexity.DecisionProblem) (hL : Complexity.InNP L) :
+  Nonempty (Reduction (fun input ↦ L input = true) EncodedSAT)
+Build completed successfully (8317 jobs).

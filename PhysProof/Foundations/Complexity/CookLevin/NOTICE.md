@@ -71,3 +71,17 @@ game results are omitted. Changes include namespace/import scoping, local
 `CNFFamilyMachine` is original PhysProof integration: it constructs timed writers
 for explicitly definable families in our nested-list CNF encoding. The full
 NP-tableau instantiation is still open. See `WAVE20-BOUNDED-COMPILER.md`.
+
+## Full timed tableau (Codex, 2026-10-08, session 920)
+
+`ListDefinability`, `TableauIndexing`, `StepDefinability`, `TableauQueries` and
+`TableauAcceptance` select the additional ranges of `Main.lean` and `SumBox.lean`
+recorded in `tableau-runtime-source-manifest.json`, at the same pin and licence.
+The generic numbered-verifier interface is replaced by PhysProof's `NumberedCSP`;
+namespace/import scoping and local Mathlib `dif_pos`/`dif_neg` names are adapted.
+`CSPWriter` and `TimedTableau` are new PhysProof integration. They construct the
+actual polynomial-time reduction for every original NP language to encoded CNF
+satisfiability. The source's three padding slots and fixed slot enumeration are
+retained, so this runtime is not attributed to the earlier `SerializedTableau.bits`.
+The proof establishes NP hardness; SAT membership, 3-CNF conversion and byte-BF
+simulation remain separate. See `WAVE21-TIMED-TABLEAU.md`.

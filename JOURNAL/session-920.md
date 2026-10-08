@@ -770,3 +770,39 @@ desktop/phone layout, motion and reduced-motion checks pass, with visual review.
 **In plain language (confidence 98/100):** the printing press now comes with a
 clock, and it prints our formula format exactly. We must still teach it the
 complete tableau recipe. Heartbeat 714 records this change in approach.
+
+Wave 20 is verified live at `10403d9e2`: exact catalogue and all nine compiler/
+writer source readbacks, both sidequest browser suites, 16 smoke checks, 11 API
+routes and all 28 full-tier header rows pass. Heartbeat 714, including both SVGs,
+also matches its authored public entry exactly. These receipts are preserved
+under `publication/wave20-*` and `publication/heartbeat-714-readback.json`.
+The next full-tableau runtime result is separately checked in the isolated
+worktree; it is not silently substituted into this publication receipt.
+
+### Codex: the original NP class has a timed CNF reduction (2026-10-08)
+
+The generator-runtime decision is answered. `TimedTableau.originalNP_reduces`
+constructs a polynomial-time, finite-alphabet many-one reduction from every
+original NP language to the specified encoded CNF satisfiability language.
+The full main build passes 8,921 jobs and all six linters: 17,685 declarations
+plus 19,608 generated. Seven new modules total 961 lines; isolated `d47ae0934`
+is integrated as `e1f864738`. No permanent admission or NP definition changes.
+The result establishes NP hardness; it does not establish SAT membership in NP,
+3-CNF conversion, P versus NP, or unbounded-counter encoding in byte BF.
+
+Expression witnesses now cover event/query arithmetic, real finite-state
+transition tests, and input/certificate initial conditions. The CSP printer
+emits the exact rejected-pattern clauses and their actual count header; the
+compiler accounts for execution and cleanup. Its formula has its own source
+slot enumeration and three dummy slots. It shares the wave-19 serializer but
+is not claimed byte-identical to `SerializedTableau.bits`. Its runtime proof
+and acceptance equivalence belong to this construction, avoiding a mismatch
+between a size proof for one enumeration and a clock for another.
+
+See [WAVE21-TIMED-TABLEAU.md](../META/openai-math-review-2026-10-06/WAVE21-TIMED-TABLEAU.md)
+for the route, provenance, zero-slot and malformed-input checks, limitations,
+and hashed build receipts. Publication remains a separate verification step.
+
+**In plain language (confidence 99/100):** every question with a fast certificate
+checker now has a fast translator into a formula with the same yes-or-no answer.
+The clock belongs to the translator; it does not make solving the formula fast.

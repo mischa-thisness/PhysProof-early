@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-08T18:06:12.093912+00:00",
+  "updated_at": "2026-10-08T18:26:22.610103+00:00",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -239,7 +239,7 @@
       "targets": "PvsNPCompiled.lean C4, C5, C7; PolyTime.lean:100-102; TuringComplete.lean:80-82",
       "audit_level": "L2",
       "status": "partial",
-      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. A finite TM2 now evaluates each fixed natural polynomial on unary inputs within a proved polynomial bound, with clean halting tapes. Actual word-length machines and polynomial-bound composition now pass, as do equality/upper-bound comparators with exact residual tapes. A finite splitter preserves both framed words in 3|x|+4 steps. Data-level padding proves bounded certificates are recoverable from exact 2B+1-bit envelopes. Generic phase embedding now preserves successful step counts and neighboring storage; a continuation example runs its own next step. Timed saturated subtraction and clean zero generation supply padding primitives. A total finite-alphabet validator now decides frame validity in 2X+3 time and rejects malformed input with clean output; it consumes its input. The total Option-valued envelope decoder now has a 2X+4-time clean computation, with explicit failure and a 2B+certificate-length+4 trace on bounded envelopes. The constructor now builds envelopes from a unary bound and certificate in 3X+2 time, and actual construction/decoding composition recovers the certificate with a finite-work-alphabet witness. The forward class inclusion is now constructed: original exact-length NP maps to framed bounded NP through a real polynomial-length equality gate and conjunction with the original verifier. Generic context-preserving computation, swapping, duplication and clean unary comparison account for their own runtime and reset all scratch storage. Correctness is on framed pairs; arbitrary malformed raw frames are outside this new theorem. The reverse inclusion and full equivalence are now proved by actual polynomial-time verifier machines. New exact witnesses use an escaped envelope with an 11 boundary marker and length 4p+4; a total right-reading parser runs in 4X+8 time. Reconstruction plus the exact-length gate forces the recovered question to be the original question. No definition of NP changes. Explicit CNF expansion and lossless bit serialization now preserve tableau acceptance and have an explicit polynomial output-size bound. Variable numbering, empty clauses, repeated queries and framing are checked. This is a data construction, not a TM2 runtime theorem. Remaining: the actual polynomial-time generator of the serialized CNF and unbounded-counter encoding into byte-valued BF cells. A bounded-expression compiler now constructs actual polynomial-time finite-alphabet writers for our exact CNF encoding. Two concrete families, counted execution traces, finite scratch support and cleanup are kernel checked. The full NP tableau still needs query/acceptance expression witnesses; this is a reusable runtime layer, not the completed reduction.",
+      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. A finite TM2 now evaluates each fixed natural polynomial on unary inputs within a proved polynomial bound, with clean halting tapes. Actual word-length machines and polynomial-bound composition now pass, as do equality/upper-bound comparators with exact residual tapes. A finite splitter preserves both framed words in 3|x|+4 steps. Data-level padding proves bounded certificates are recoverable from exact 2B+1-bit envelopes. Generic phase embedding now preserves successful step counts and neighboring storage; a continuation example runs its own next step. Timed saturated subtraction and clean zero generation supply padding primitives. A total finite-alphabet validator now decides frame validity in 2X+3 time and rejects malformed input with clean output; it consumes its input. The total Option-valued envelope decoder now has a 2X+4-time clean computation, with explicit failure and a 2B+certificate-length+4 trace on bounded envelopes. The constructor now builds envelopes from a unary bound and certificate in 3X+2 time, and actual construction/decoding composition recovers the certificate with a finite-work-alphabet witness. The forward class inclusion is now constructed: original exact-length NP maps to framed bounded NP through a real polynomial-length equality gate and conjunction with the original verifier. Generic context-preserving computation, swapping, duplication and clean unary comparison account for their own runtime and reset all scratch storage. Correctness is on framed pairs; arbitrary malformed raw frames are outside this new theorem. The reverse inclusion and full equivalence are now proved by actual polynomial-time verifier machines. New exact witnesses use an escaped envelope with an 11 boundary marker and length 4p+4; a total right-reading parser runs in 4X+8 time. Reconstruction plus the exact-length gate forces the recovered question to be the original question. No definition of NP changes. Explicit CNF expansion and lossless bit serialization now preserve tableau acceptance and have an explicit polynomial output-size bound. Variable numbering, empty clauses, repeated queries and framing are checked. This is a data construction, not a TM2 runtime theorem. Remaining: the actual polynomial-time generator of the serialized CNF and unbounded-counter encoding into byte-valued BF cells. A bounded-expression compiler now constructs actual polynomial-time finite-alphabet writers for our exact CNF encoding. Two concrete families, counted execution traces, finite scratch support and cleanup are kernel checked. The full NP tableau still needs query/acceptance expression witnesses; this is a reusable runtime layer, not the completed reduction. The full tableau generator runtime is now proved in TimedTableau: every original NP language has an actual polynomial-time finite-alphabet reduction to the specified encoded CNF satisfiability language. It uses its own proved formula enumeration and the same lossless serialization; it is not identified with the earlier SerializedTableau bit string. This establishes NP hardness, not SAT membership or 3-CNF conversion. The unbounded-counter to byte-BF bridge remains open.",
       "evidence": [
         "PhysProof/Foundations/Complexity/FiniteComposition.lean",
         "PhysProof/Foundations/Complexity/PolyTimeClosure.lean",
@@ -333,7 +333,14 @@
         "WAVE20-BOUNDED-COMPILER.md",
         "receipts/wave20-local.txt",
         "receipts/wave20-main-summary.txt",
-        "receipts/wave20-source-files.json"
+        "receipts/wave20-source-files.json",
+        "PhysProof/Foundations/Complexity/CookLevin/TimedTableau.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/CSPWriter.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/tableau-runtime-source-manifest.json",
+        "WAVE21-TIMED-TABLEAU.md",
+        "receipts/wave21-local-summary.txt",
+        "receipts/wave21-main-summary.txt",
+        "receipts/wave21-source-files.json"
       ]
     },
     {
@@ -1042,9 +1049,29 @@
         "receipts/wave20-main-summary.txt",
         "receipts/wave20-source-files.json"
       ]
+    },
+    {
+      "label": "Full tableau runtime and original-NP reduction integrated",
+      "status": "done",
+      "detail": "8921-job main build, 17685 declarations plus 19608 generated, all six linters. Bounded expressions implement real event/query arithmetic and local tests; the compiler constructs a polynomial-time finite-alphabet TM2. Its generated CNF is satisfiable exactly on accepted inputs. Original NP definitions and permanent admissions remain unchanged. This establishes encoded-CNF NP hardness, not SAT membership, 3-CNF conversion or P versus NP.",
+      "evidence": [
+        "PhysProof/Foundations/Complexity/CookLevin/TimedTableau.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/CSPWriter.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/tableau-runtime-source-manifest.json",
+        "WAVE21-TIMED-TABLEAU.md",
+        "receipts/wave21-local-summary.txt",
+        "receipts/wave21-main-summary.txt",
+        "receipts/wave21-source-files.json"
+      ]
     }
   ],
   "updates": [
+    {
+      "date": "2026-10-08",
+      "author": "Codex",
+      "title": "The full NP-to-CNF translator has a checked clock",
+      "text": "Every original NP language now has a constructed polynomial-time, finite-alphabet reduction to our encoded CNF satisfiability language. The full 8921-job build and six linters pass. This closes the generator-runtime gap; SAT membership and the byte-Brainfuck bridge remain separate."
+    },
     {
       "date": "2026-10-08",
       "author": "Codex",
@@ -1178,7 +1205,7 @@
     {
       "id": "s920-openai-cnf-serialization",
       "question": "Can the checked tableau constraints be numbered and serialized as CNF by an actual polynomial-time TM2?",
-      "next_step": "CNF semantics and size are checked; the bounded-expression compiler now constructs actual timed writers for definable families (8914-job full build). Instantiate event/query arithmetic and input-dependent initial/transition tests for the full NP tableau, then join its generated formula to acceptance equivalence. Source Main.lean contains candidate raw definitions, not yet locally ported."
+      "next_step": "Answered by TimedTableau.originalNP_reduces and its actual finite-alphabet computation: full 8921-job build, all six linters. The timed construction has its own acceptance-equivalent formula enumeration in the existing serialization format. This proves encoded-CNF NP hardness; SAT membership/3-CNF conversion and the byte-Brainfuck bridge remain separate."
     }
   ],
   "families": [
@@ -10066,6 +10093,21 @@
       "name": "wave20-source-files.json",
       "text": "{\n  \"recorded_at\": \"2026-10-08T18:04:43.218896+00:00\",\n  \"isolated_commit\": \"1357d6a1f42d3e5d7406ca4fd30e7913a28a7f84\",\n  \"integrated_commit\": \"86d2fde60\",\n  \"files\": [\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/StackDSL.lean\",\n      \"sha256\": \"8e97adeb64adb592303b4536dcc7e473e097dd5460963122f30a8cbf34230bec\",\n      \"lines\": 256\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean\",\n      \"sha256\": \"ab677b81576bb0b875358e633c4622bb925028151a72ce25584c7cf8c4be192d\",\n      \"lines\": 286\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/BoundedExpr.lean\",\n      \"sha256\": \"c7bfe1e3e2ae358566ce0bfc9b20453a1943b2a3f21fc3ad3770951418d5e966\",\n      \"lines\": 216\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/ExprCompiler.lean\",\n      \"sha256\": \"42f7b5e3d8c7bf970f5695e206234b2017fe5dc502345d62ef925a69f04bf3a0\",\n      \"lines\": 438\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/OutputCompiler.lean\",\n      \"sha256\": \"a4e4e92816dc5d570a4d750d38b74315d1ab91470da0d4291d77d5d9bdc6d5c8\",\n      \"lines\": 309\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/BoundedMachine.lean\",\n      \"sha256\": \"2d9bb822fb1074154a96ea4766a8ea957c8ea25c201b9c10c3c604986bff7fa0\",\n      \"lines\": 222\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/ExprDefinability.lean\",\n      \"sha256\": \"f0a34358b2fcb323aa9b86e6873ee39ff8c0367068e26d8f8023be23fffa4111\",\n      \"lines\": 446\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/OutputDefinability.lean\",\n      \"sha256\": \"866fef92e2e6a15e2e08527c159b2ecdb031f4e530c79728f980f09c5237d09c\",\n      \"lines\": 139\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/CNFFamilyMachine.lean\",\n      \"sha256\": \"a3d12f4201b62b6dc7f869a1f9b2bef2f66ebf0c001772b89bf687d816e2c021\",\n      \"lines\": 120\n    }\n  ]\n}\n",
       "sha256": "68942e2aac2d6bfde36936767e94e6b846afb692bf9c2b7285522970bcdeffc6"
+    },
+    {
+      "name": "wave21-local-summary.txt",
+      "text": "Isolated target: PhysProof.Foundations.Complexity.CookLevin.TimedTableau\nCommand: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.TimedTableau\nFull log: build-logs/wave21-local.txt\nSHA-256: 45e715ddfbd0b6249379c646df84f599e1c26a854747429307410bae592e1808\n\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\nwarning: PhysProof/Foundations/Complexity/CookLevin/TableauAcceptance.lean:26:100: This line exceeds the 100 character limit, please shorten it!\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\nℹ [8317/8317] Built PhysProof.Foundations.Complexity.CookLevin.TimedTableau (2.3s)\ninfo: PhysProof/Foundations/Complexity/CookLevin/TimedTableau.lean:97:0: PhysProof.CookLevin.TimedTableau.computation (V : NPVerifier) : Turing.TM2ComputableInPolyTime id id (bits V)\ninfo: PhysProof/Foundations/Complexity/CookLevin/TimedTableau.lean:98:0: PhysProof.CookLevin.TimedTableau.originalNP_reduces (L : Complexity.DecisionProblem) (hL : Complexity.InNP L) :\n  Nonempty (Reduction (fun input ↦ L input = true) EncodedSAT)\nBuild completed successfully (8317 jobs).\n",
+      "sha256": "2b6e675143b57da62adbccd7d2fab0d6723191a185d260e3233598ffc99e15df"
+    },
+    {
+      "name": "wave21-main-summary.txt",
+      "text": "Full main build, Codex s920, proof integration e1f864738 plus TimedTableau root import.\nCommand: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh\nFull log: build-logs/wave21-main-build.txt\nSHA-256: 65ee439b9182f2d8e47b274b80741d022a98688cd1616e97c29f21289a16f2e1\n\n  Nonempty (Reduction (fun input ↦ L input = true) EncodedSAT)\n⚠ [8920/8921] Built PhysProof (23s)\nwarning: PhysProof.lean:1159:100: This line exceeds the 100 character limit, please shorten it!\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\ninfo: PhysProof.lean:1253:0: -- Found 0 errors in 17685 declarations (plus 19608 automatically generated ones) in PhysProof with 6 linters\n\n\n-- All linting checks passed!\nBuild completed successfully (8921 jobs).\n",
+      "sha256": "5ddf434dad633c7de00d0d7c150c399de432e9985c746340ef2e07452c5c1f79"
+    },
+    {
+      "name": "wave21-source-files.json",
+      "text": "{\n  \"recorded_at\": \"2026-10-08T18:24:10.917474+00:00\",\n  \"isolated_commit\": \"d47ae0934\",\n  \"files\": [\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/CSPWriter.lean\",\n      \"sha256\": \"45192fcf977077191d25447873dc6e4216d3e21999a25488005eea5c57b64d90\",\n      \"lines\": 151\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/ListDefinability.lean\",\n      \"sha256\": \"240efa9ca91719f645a72f797b6a7dbe85c1a03dbf9972b5789c12fdd4d8fcd4\",\n      \"lines\": 73\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/TableauIndexing.lean\",\n      \"sha256\": \"bc0a856e7648f45c0248e2a8f197163c586a82f5234110c6880588dd73da24a7\",\n      \"lines\": 126\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/StepDefinability.lean\",\n      \"sha256\": \"be6ae5edec8c98edc150f7a811d4cc29aa641f56a6182b5eae65465f8eba0c46\",\n      \"lines\": 262\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/TableauQueries.lean\",\n      \"sha256\": \"42e2faf572dafc28e73c266f1567eaa809e62cd0b0d6026c78d985f4abe3d6c3\",\n      \"lines\": 182\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/TableauAcceptance.lean\",\n      \"sha256\": \"dbe304479baa5e0177a12d9f0b4630d8622694dfbe17d68f7ec5556355b935ed\",\n      \"lines\": 62\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/TimedTableau.lean\",\n      \"sha256\": \"33d6dba676896ffc78c45409394aba56e0a9a2d530e2abebc5d387324f7e8f3c\",\n      \"lines\": 105\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/Model.lean\",\n      \"sha256\": \"03359204d6187e2888d894dc40309ebc40d765ce0b3626ad7e595779871585f9\",\n      \"lines\": 42\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/PortChecks.lean\",\n      \"sha256\": \"bd7c23f3487a0d08e6ff50ccee5093bcbb3ffdde5d7dbfb287536b446c99f7af\",\n      \"lines\": 25\n    }\n  ]\n}\n",
+      "sha256": "faf5b4a56a82e147ce6a2dc8fed36a1c83547ca3b2ec39585a709a4d3ab25b2b"
     },
     {
       "name": "wave3-main-build.txt",
