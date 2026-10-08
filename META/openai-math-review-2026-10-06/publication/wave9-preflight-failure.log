@@ -1,0 +1,17 @@
+Outcome: make deploy exit 2 before publication. Atlas rejected 71 stale compiled interfaces in the shared tree. Prior full Lean build remains a historical receipt.
+Log sha256: c812f68e7c3fdae4a7d5f4f60d63477e51a19e431dfa0d0cbd549183ee6d431a
+
+Progress observatory: dividends=1 (available), landmarks=7 (stale), scope_gains=5 (stale), reuse=5 (stale), frontier=1 (stale), dead_ends=6 (stale)
+Session continuity: 9 capsules, 294 archived events, 5 explicit warnings
+No AUTO-STATE markers needed updating.
+-> Checking source-backed Proof Atlas...
+  ❌ Atlas preflight failed — build current Lean source before deploying.
+[atlas] STALE ilean: PhysProof/Physics/Quantum/GridState.lean
+[atlas] STALE ilean: PhysProof/Physics/Quantum/GroverThreeQubit.lean
+[atlas] STALE ilean: PhysProof/Physics/Quantum/HydrogenForm.lean
+[atlas] STALE ilean: PhysProof/Physics/Quantum/IdentityChannelCapacity.lean
+[atlas] STALE ilean: PhysProof/Targets/GridAreaLaw.lean
+[atlas] STALE ilean: PhysProof/Topology/PresentationVanKampen.lean
+[atlas] STALE ilean: PhysProof/Topology/SphereCover.lean
+[atlas] 71 stale / 0 missing ileans — run scripts/lake-build.sh, or pass --allow-stale
+make: *** [Makefile:887: deploy] Error 1

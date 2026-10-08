@@ -16406,22 +16406,59 @@ var HEARTBEATS_TTL_MS = 60000;
 // CSS (@media) — no re-render. (The 2026-06 tri-level toggle was
 // removed; entries still carrying a legacy svg_variants map render
 // their canonical variant via the fallback in ppResolveDesktop/Mobile.)
+// Keep selector rules in their own artwork, including styles originally inside
+// <defs>. Parse rules before wrapping so malformed CSS cannot close the scope.
+// Name-defining rules (e.g. keyframes) still require unique authored names.
+function ppScopeSvgStyles(svg) {
+  if (svg.indexOf('<style') === -1) return svg;
+  var parsed = new DOMParser().parseFromString(svg, 'image/svg+xml');
+  if (parsed.querySelector('parsererror')) return '';
+  var root = parsed.documentElement;
+  Array.from(root.querySelectorAll('style')).forEach(function(style) {
+    if (typeof CSSScopeRule === 'undefined' || typeof CSSStyleSheet === 'undefined') {
+      style.remove(); // Older engines retain SVG attributes and inline styles.
+      return;
+    }
+    try {
+      var original = new CSSStyleSheet();
+      original.replaceSync(style.textContent);
+      var scoped = new CSSStyleSheet();
+      scoped.replaceSync('@scope {}');
+      var scope = scoped.cssRules[0];
+      function insert(rule) {
+        // A second sanitization must not nest two implicit scope roots.
+        if (rule instanceof CSSScopeRule && rule.start === null && rule.end === null) {
+          Array.from(rule.cssRules).forEach(insert);
+          return;
+        }
+        try { scope.insertRule(rule.cssText, scope.cssRules.length); } catch (_) {}
+      }
+      Array.from(original.cssRules).forEach(insert);
+      style.textContent = scope.cssText;
+      // Implicit @scope uses the style element's parent as the scope root.
+      var artwork = style.closest('svg');
+      if (artwork) artwork.appendChild(style);
+      else style.remove();
+    } catch (_) { style.remove(); }
+  });
+  return new XMLSerializer().serializeToString(root);
+}
 function ppSanitizeSvg(svg) {
   if (!svg) return '';
   if (typeof DOMPurify !== 'undefined') {
-    return DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true, svgFilters: true }, ADD_ATTR: ['style'] });
+    return ppScopeSvgStyles(DOMPurify.sanitize(svg, { USE_PROFILES: { svg: true, svgFilters: true }, ADD_ATTR: ['style'] }));
   }
   // Fail-closed fallback when DOMPurify is unavailable (CDN blocked, or the
   // deferred script hasn't executed yet): strip active-content elements and
   // neuter non-local hrefs, not just on*= handlers. Backslash-free regexes
   // only — escapes like \s cook away inside the HTML_BODY template literal.
-  return svg
+  return ppScopeSvgStyles(svg
     .replace(/<script[^]*?(<[/]script *>|$)/gi, '')
     .replace(/<foreignobject[^]*?(<[/]foreignobject *>|$)/gi, '')
     .replace(/<iframe[^]*?(<[/]iframe *>|$)/gi, '')
     .replace(/<(embed|object)[^>]*>/gi, '')
     .replace(/on[a-z]+ *=/gi, 'data-blocked=')
-    .replace(/(xlink:href|href)( *= *["']? *)(?!#|https?:)/gi, 'data-blocked-$1$2');
+    .replace(/(xlink:href|href)( *= *["']? *)(?!#|https?:)/gi, 'data-blocked-$1$2'));
 }
 function ppSvgResponsive(svg) {
   if (!svg) return '';

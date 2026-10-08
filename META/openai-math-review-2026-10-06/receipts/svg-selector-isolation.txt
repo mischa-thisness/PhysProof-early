@@ -1,0 +1,5 @@
+Before: node tests/dashboard-smoke.js — all hard assertions passed (one soft warning).
+After: node tests/dashboard-smoke.js — all hard assertions passed (one soft warning).
+node tests/svg-style-isolation.js — PASS: diagram selector isolation, styles in defs, CSS animation, reduced motion, repeated rendering, malformed CSS/XML and unsupported-browser fallback.
+
+The regression caught nested implicit scopes on repeated sanitization; flattened them before the final passing run. Tests cover the actual sanitizer helper in Chromium. Name-defining CSS rules still require authored unique names.
