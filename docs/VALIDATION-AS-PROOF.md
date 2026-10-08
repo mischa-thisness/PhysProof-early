@@ -87,6 +87,36 @@ across 7 domains — live count in `data/experiment-benchmark.json`
 (`stats.total_files`). Many now live under domain subdirectories of
 `Validation/`, e.g. `Validation/QuantumGravity/BekensteinTest.lean`.
 
+## The omnibus: one theorem over every registered experiment (session 921)
+
+`PhysProof/Validation/Omnibus.lean` is **generated** by
+`scripts/generate-validation-omnibus.py` (`make omnibus`) from every closed
+theorem in `Validation/` of four exact shapes — `TestablePrediction.isConsistent
+(alpha := T)`, `¬ m.consistentWith B`, `m.consistentWith B` and
+`m.interval ⊆ B` — and carries three registries: `validationRegistry`
+(a phantom experiment type, its instance, its consistency theorem),
+`refutationRegistry` (a cited datum proved to lie outside a rival band: the
+modus-tollens half) and `bandRegistry` (bespoke positive band claims not tied
+to an instance). `validation_omnibus_conj` lists every registered consistency
+statement in its type and is proved by the tuple of the registered theorems;
+registry lengths close by `simp`; every omnibus theorem is pinned
+`assert_pure_kernel`. The live counts (registered predictions, refutations,
+band claims, benchmark rows covered and the per-row reasons for the rest) are
+in `data/validation-omnibus.json`, and they ship to the dashboard as
+`stats.omnibus` inside `data/experiment-benchmark.json`.
+
+Two things the omnibus is not. It is not a derivation: it proves nothing a
+constituent theorem did not, and its docstrings say so. And it is not "all of
+known physics": the registry is the library's *declared* witness
+(`docs/WITNESS-DEPTH.md`); the intended witness — every quantitative law with a
+published measurement — is named as open. What it adds is one kernel-checked
+object the owner can point at, and a completeness contract:
+`make omnibus-check` fails whenever a closed consistency theorem exists that
+the registry omits, so the object cannot silently fall behind the files. Keep
+new consistency theorems in one of the four shapes (no `∧` bundles, no
+hypotheses) or they will not register — the generator's `--self-test` carries
+the decoy fixture that pins this.
+
 ## Why the `_bound` matters
 
 Every consistency proof carries an explicit `ε` (or `σ`). This is not

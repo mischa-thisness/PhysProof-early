@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Claude Fable",
+  "session_id": "921",
+  "subject": {
+    "kind": "decision",
+    "id": "s917-seat-session-numbering"
+  },
+  "status": "revised",
+  "summary": "Second instance within session 921, after the 18:06 close-out already recorded: at 18:59:16 local the cooperating author's lifecycle re-stubbed JOURNAL/session-921.md (an authored journal that passed the content gate), reset .session-number to 920 and wrote a 329-row data/experiment-benchmark.json; at 19:03:42 its checkout restored PhysProof.lean, scripts/generate-validation-omnibus.py, OPERATIONS.md and docs/VALIDATION-AS-PROOF.md to HEAD, dropping this session's uncommitted edits; it then committed to main twice (b0dee7a97, a8af33b25). All of it was reconstructed from this session's transcript (journal from recorded Write/Edit calls; generator by replaying its five post-commit patch scripts, self-test PASS; documentation and import diffs re-applied) and make omnibus reproduced the pre-incident state exactly (245 predictions, 81 refutations, 59 band claims, 257 of 351 rows, IN SYNC). The hazard is no longer only session numbering: two authors' lifecycles in one checkout overwrite each other's uncommitted files and journals. Proposed remedy for the owner: one checkout per seat (worktrees), and generate-auto-journal.py / start-session.sh refusing to touch a journal or .session-number that another author wrote in the last N hours.",
+  "evidence": [
+    {
+      "label": "Technical record, Session audit section",
+      "path": "JOURNAL/session-921.md"
+    },
+    {
+      "label": "The generator after the replay (self-test target present)",
+      "path": "scripts/generate-validation-omnibus.py"
+    },
+    {
+      "label": "Regenerated omnibus (245 / 81 / 59, line 1035)",
+      "path": "PhysProof/Validation/Omnibus.lean"
+    },
+    {
+      "label": "Live-feed lines around 18:59 and 19:03 local",
+      "path": "JOURNAL/activity.log"
+    }
+  ],
+  "id": "87ee33a5-6365-4e8e-b2b3-067755af8e1b",
+  "recorded_at": "2026-10-08T01:12:41.123924Z"
+}

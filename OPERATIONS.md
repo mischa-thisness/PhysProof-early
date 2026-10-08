@@ -163,7 +163,7 @@ Surfaces in the AWARENESS briefing section as a gap signal. Outputs: `.papers-co
 
 ## Empirical Grounding (Session 214, expanded through 294)
 
-Benchmark: a per-domain experiment corpus across the `PhysProof/Validation/*.lean` files in 7 domains, every physics domain ≥ 20 experiments. Live counts (experiments · files · per-domain breakdown) come from `make benchmark` → `data/experiment-benchmark.json`: currently <!-- AUTO-STATE:experiments -->329<!-- /AUTO-STATE:experiments --> experiments across <!-- AUTO-STATE:validation-files -->78<!-- /AUTO-STATE:validation-files --> Validation files (<!-- AUTO-STATE:experiments-passfail -->324 pass / 5 fail<!-- /AUTO-STATE:experiments-passfail -->).
+Benchmark: a per-domain experiment corpus across the `PhysProof/Validation/*.lean` files in 7 domains, every physics domain ≥ 20 experiments. Live counts (experiments · files · per-domain breakdown) come from `make benchmark` → `data/experiment-benchmark.json`: currently <!-- AUTO-STATE:experiments -->351<!-- /AUTO-STATE:experiments --> experiments across <!-- AUTO-STATE:validation-files -->83<!-- /AUTO-STATE:validation-files --> Validation files (<!-- AUTO-STATE:experiments-passfail -->346 pass / 5 fail<!-- /AUTO-STATE:experiments-passfail -->).
 
 Anchor modules: `Validation/ParticleZooTest.lean` (13 PDG 2024 masses + Z width + lifetimes), `Validation/FundamentalConstantsTest.lean` (8 CODATA 2022 constants, proves 3.1σ shift in α between 2018 and 2022), `Validation/MutationTest.lean` (deliberate-error testing), `Interactive/Explore.lean` (guided REPL), `Computable/HydrogenSpectrum.lean` (bridges computable/noncomputable gap).
 
@@ -179,6 +179,7 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 | `make stratification` | `axiom-stratification.py` | Classify all axioms by epistemic level (kernel/mathlib-debt/physics/placeholder). Per-node trust scores. |
 | `make conditional-form` | `detect-conditional-form.py` | Find tautological theorems (P->P with existential wrapping) inflating done count. |
 | `make benchmark` | `extract-experiment-benchmark.py` | Extract the full experiment corpus to `data/experiment-benchmark.json`. "PDG for proof assistants." |
+| `make omnibus` / `make omnibus-check` | `generate-validation-omnibus.py` | Regenerate `Validation/Omnibus.lean` + `data/validation-omnibus.json` (one kernel-checked theorem over every registered consistency theorem, plus the refutation and band registries) / fail when a closed consistency theorem exists that the registry omits. Run `make benchmark` afterwards so `stats.omnibus` matches. (s921; not in `INTEGRITY_CHECKS` until three clean runs.) |
 
 **Live counts — source of truth, regenerate via `make honesty` + `make axiom-matrix`.** Do not hardcode these here; they drift every session. Per-session closure history lives in `JOURNAL/`, not in this manual.
 - **Headline done** = genuine + specified (conditional-form) + axiom-discharged + vacuous, tracked in `.proof-kind-summary.json` and mirrored into CLAUDE.md § Current Project State. The attackable pool is routed live by `scripts/_sorry_classify.py`; the permanent paper-§8 admissions stay out of it.

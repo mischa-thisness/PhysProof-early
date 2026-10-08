@@ -956,6 +956,8 @@ instance : TopologicalSpace CexP where
     obtain ⟨U, hUS, hxU⟩ := hx
     exact ⟨U, hUS, hS U hUS x hxU h hh⟩
 
+/-- A tautology of construction: the topology on `CexP` defines openness by
+    invariance under integer translations; this lemma only unfolds that definition. -/
 theorem isOpen_cexP {U : Set CexP} :
     IsOpen U ↔ ∀ x ∈ U, ∀ h ∈ intTranslations, rmul x h ∈ U := Iff.rfl
 

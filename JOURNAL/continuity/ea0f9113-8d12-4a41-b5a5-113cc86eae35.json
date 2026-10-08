@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "kind": "decision",
+  "author": "Claude Fable",
+  "session_id": "921",
+  "decision_id": "s921-omnibus-gate-wiring",
+  "text": "Should `make omnibus-check` (scripts/generate-validation-omnibus.py --check: fail when a closed consistency, refutation or band-claim theorem exists in Validation/ that PhysProof/Validation/Omnibus.lean does not register) join INTEGRITY_CHECKS? The house rule is three clean runs on independent trees before a new gate is wired (docs/ARC-289-299-RETROSPECTIVE.md). Session 921 recorded two clean runs on the s921 tree (the generation run and `make omnibus-check` after it) plus one clean run after the first merge wave regenerated the module (236 predictions / 75 refutations / 59 band claims), and one deliberate drift detection (the check exited 1 after new Validation files landed and before regeneration, which is the behaviour the gate exists for). The deciding observation is a clean `make omnibus-check` at the start of a later session on a tree where someone else added a Validation/ file; if it stays clean, wire it; if it fires on a shape the generator should have registered, fix the generator first. Related: the generator's `--self-test` (planted-fixture, mutation-controlled) is the instrument's own check and could join `make test` independently of the gate.",
+  "status": "open",
+  "falsifier": "A closed consistency theorem in one of the four registered shapes that the generator fails to register, or a registered entry that does not typecheck, on a tree the gate reported IN SYNC.",
+  "evidence": [
+    {
+      "label": "The generator and its self-test",
+      "path": "scripts/generate-validation-omnibus.py"
+    },
+    {
+      "label": "The generated module",
+      "path": "PhysProof/Validation/Omnibus.lean"
+    },
+    {
+      "label": "The sidecar the dashboard reads",
+      "path": "data/validation-omnibus.json"
+    }
+  ],
+  "id": "ea0f9113-8d12-4a41-b5a5-113cc86eae35",
+  "recorded_at": "2026-10-08T00:47:13.622607Z"
+}

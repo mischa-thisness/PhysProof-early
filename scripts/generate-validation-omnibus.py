@@ -185,12 +185,16 @@ def _balanced_bound(src: str, start: int) -> str:
 
 
 def _namespace_at(src: str, pos: int) -> list[str]:
+    """The open namespace stack at `pos`, one component per element: a dotted
+    `namespace PhysProof.Holography` opens two components and the matching
+    `end PhysProof.Holography` closes both."""
     stack: list[str] = []
     for m in re.finditer(r"^\s*(namespace|end)\s+([\w.]+)", src[:pos], re.M):
+        parts = m.group(2).split(".")
         if m.group(1) == "namespace":
-            stack.append(m.group(2))
-        elif stack and stack[-1] == m.group(2):
-            stack.pop()
+            stack.extend(parts)
+        elif stack[-len(parts):] == parts:
+            del stack[-len(parts):]
     return stack
 
 
@@ -199,23 +203,30 @@ def _module_of(path: Path) -> str:
     return ".".join(rel.parts)
 
 
-def scan() -> dict:
+def scan(validation_dir: Path = VALIDATION_DIR, root: Path = ROOT) -> dict:
     predictions = []
     refutations = []
     bespoke = []
-    instances = {}  # phantom type -> (measurement, bound_raw, module)
-    files = sorted(VALIDATION_DIR.rglob("*.lean"))
+    instances = {}
+    phantom_ns = {}  # bare phantom-type name -> namespace components below PhysProof  # phantom type -> (measurement, bound_raw, module)
+    files = sorted(validation_dir.rglob("*.lean"))
     for f in files:
         if f.name == "Omnibus.lean":
             continue
         raw = f.read_text(encoding="utf-8")
         src = _strip_comments(raw)
-        module = _module_of(f)
+        module = ".".join(f.relative_to(root).with_suffix("").parts)
+        for m in re.finditer(r"^\s*inductive\s+([\w']+)\s*:\s*Type", src, re.M):
+            ind_ns = _namespace_at(src, m.start())
+            if ind_ns[:1] == ["PhysProof"]:
+                phantom_ns[m.group(1)] = ind_ns[1:]
         for m in INSTANCE_RE.finditer(src):
             body = m.group(2)
             mm = re.search(r"measurement\s*:=\s*([\w.]+)", body)
             tb = re.search(r"theoreticalBound\s*:=\s*(.+)", body)
-            instances[m.group(1)] = {
+            decl_ns = phantom_ns.get(m.group(1), [])
+            ins_prefix = ".".join(decl_ns) + "." if decl_ns else ""
+            instances[ins_prefix + m.group(1)] = {
                 "measurement": mm.group(1) if mm else None,
                 "bound_raw": tb.group(1).strip() if tb else None,
                 "module": module,
@@ -226,18 +237,31 @@ def scan() -> dict:
             line = src[: m.start()].count("\n") + 1
             cm = CONSISTENT_SHAPE.match(stmt)
             if cm:
+                # A theorem in `namespace PhysProof.Sub` is reachable from the
+                # omnibus (itself in `namespace PhysProof`) as `Sub.name`, and its
+                # phantom type as `Sub.T` when the type is declared in the same
+                # namespace. Anything outside `PhysProof.*` is skipped.
                 rec = {"theorem": name, "alpha": cm.group(1), "module": module,
-                       "file": str(f.relative_to(ROOT)), "line": line,
+                       "file": str(f.relative_to(root)), "line": line,
                        "namespace": ".".join(ns), "skipped": None}
-                if ns != ["PhysProof"]:
-                    rec["skipped"] = "nested-namespace"
+                if ns[:1] != ["PhysProof"]:
+                    rec["skipped"] = "outside-PhysProof-namespace"
+                elif len(ns) > 1:
+                    rec["theorem"] = ".".join(ns[1:]) + "." + name
+                    bare = cm.group(1)
+                    if "." not in bare:
+                        decl_ns = phantom_ns.get(bare)
+                        if decl_ns is None:
+                            rec["skipped"] = "phantom-type-declaration-not-found"
+                        elif decl_ns:
+                            rec["alpha"] = ".".join(decl_ns) + "." + bare
                 predictions.append(rec)
                 continue
             bm = CONSISTENTWITH_SHAPE.match(stmt) or INTERVAL_SUBSET_SHAPE.match(stmt)
             if bm and ns == ["PhysProof"] and "∧" not in stmt and "∨" not in stmt:
                 bespoke.append({"theorem": name, "measurement": bm.group(1),
                                 "bound": bm.group(2).strip(), "module": module,
-                                "file": str(f.relative_to(ROOT)), "line": line})
+                                "file": str(f.relative_to(root)), "line": line})
                 continue
             rm = REFUTE_SHAPE.match(stmt)
             if rm:
@@ -248,7 +272,7 @@ def scan() -> dict:
                     continue
                 refutations.append({
                     "theorem": name, "measurement": rm.group(2), "bound": bound,
-                    "module": module, "file": str(f.relative_to(ROOT)), "line": line,
+                    "module": module, "file": str(f.relative_to(root)), "line": line,
                 })
     # Bespoke shapes: attach to the instance with the same measurement and the
     # same (normalised) bound. A theorem for a different band is NOT the
@@ -294,7 +318,7 @@ def coverage(scanned: dict) -> dict:
     for alpha in registered_alpha:
         inst = scanned["instances"].get(alpha)
         if inst and inst["measurement"]:
-            covered_meas.add(inst["measurement"])
+            covered_meas.add(inst["measurement"].split(".")[-1])
     band_meas = {b["measurement"] for b in scanned.get("bands", [])}
     covered_meas |= band_meas
     refuted_meas = {r["measurement"] for r in scanned["refutations"]}
@@ -574,11 +598,98 @@ def _count_by(rows, key):
     return out
 
 
+FIXTURE = r"""
+/- @dashboard
+id: fixture
+-/
+import PhysProof.Validation.TestablePrediction
+namespace PhysProof
+-- a line comment mentioning theorem decoy_in_comment : TestablePrediction.isConsistent (alpha := Decoy)
+/-- docstring decoy: theorem doc_decoy : ¬ foo.consistentWith (Set.Icc 0 1) -/
+def m1 : Measurement := sorry
+inductive T1 : Type
+noncomputable instance : TestablePrediction T1 where
+  theoreticalBound := Set.Icc (3 : ℝ) 4
+  measurement := m1
+inductive T2 : Type
+noncomputable instance : TestablePrediction T2 where
+  theoreticalBound := Set.Icc 0 10
+  measurement := m2
+theorem t1_consistent :
+    TestablePrediction.isConsistent (alpha := T1) := by
+  sorry
+theorem bundle_decoy :
+    TestablePrediction.isConsistent (alpha := T2) ∧ ¬ m2.consistentWith (Set.Icc 0 1) := by
+  sorry
+theorem hyp_decoy (h : 0 < (1 : ℝ)) :
+    TestablePrediction.isConsistent (alpha := T2) := by
+  sorry
+theorem t2_bespoke : m2.consistentWith (Set.Icc (0 : ℝ) 10) := by
+  sorry
+theorem m1_band_other : m1.interval ⊆ Set.Icc (0 : ℝ) 100 := by
+  sorry
+theorem m1_refuted : ¬ (m1.consistentWith (Set.Icc 0 2)) := by
+  sorry
+theorem refute_bundle_decoy : ¬ m1.consistentWith (Set.Icc 0 2) ∧ True := by
+  sorry
+end PhysProof
+namespace PhysProof.Nested
+theorem nested_consistent :
+    TestablePrediction.isConsistent (alpha := T1) := by
+  sorry
+end PhysProof.Nested
+"""
+
+
+def self_test() -> int:
+    """Scan a planted fixture and require exact counts. Decoys: a conjunction
+    'bundle' (never registered), a theorem with a hypothesis (never registered),
+    comment/docstring decoys (invisible), a nested-namespace theorem registered
+    under its qualified name with its root-declared phantom type,
+    a refutation inside a conjunction (never registered). Positives: one closed
+    isConsistent, one bespoke consistentWith matched to its instance (T2), one
+    interval-subset band claim NOT matched (m1 under a different band), one
+    closed refutation."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        vdir = root / "PhysProof" / "Validation"
+        vdir.mkdir(parents=True)
+        (vdir / "FixtureTest.lean").write_text(FIXTURE, encoding="utf-8")
+        got = scan(vdir, root)
+    preds = [p for p in got["predictions"] if not p["skipped"]]
+    skipped = [p for p in got["predictions"] if p["skipped"]]
+    checks = [
+        ("closed isConsistent + nested + instance-matched bespoke = 3 predictions",
+         sorted(p["theorem"] for p in preds) == ["Nested.nested_consistent", "t1_consistent", "t2_bespoke"]),
+        ("the nested theorem keeps its root-declared phantom type unqualified",
+         any(p["theorem"] == "Nested.nested_consistent" and p["alpha"] == "T1" for p in preds)),
+        ("the bespoke one is attached to T2", any(p["alpha"] == "T2" and p["theorem"] == "t2_bespoke" for p in preds)),
+        ("nothing is skipped in the fixture", skipped == []),
+        ("band claim under a non-instance band is a BandClaim",
+         [b["theorem"] for b in got["bands"]] == ["m1_band_other"]),
+        ("exactly one closed refutation, bound = Set.Icc 0 2 up to parens/spaces",
+         [(r["theorem"], _norm_bound(r["bound"])) for r in got["refutations"]] == [("m1_refuted", "Set.Icc02")]),
+        ("bundle / hypothesis / comment / docstring decoys never appear",
+         not any("decoy" in p["theorem"] for p in preds + got["bands"] + got["refutations"])),
+    ]
+    ok = True
+    for label, passed in checks:
+        print(f"  {'PASS' if passed else 'FAIL'}: {label}")
+        ok = ok and passed
+    print("omnibus self-test:", "PASS" if ok else "FAIL")
+    return 0 if ok else 1
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="exit 1 if Omnibus.lean is out of sync with Validation/")
     ap.add_argument("--stats", action="store_true", help="print the sidecar JSON to stdout, write nothing")
+    ap.add_argument("--self-test", action="store_true", help="scan a planted fixture; exit 1 on any miss")
     args = ap.parse_args()
+
+    if args.self_test:
+        return self_test()
 
     scanned = scan()
     cov = coverage(scanned)
