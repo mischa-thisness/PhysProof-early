@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-08T01:39:33.070909+00:00",
+  "updated_at": "2026-10-08T02:05:47.214071+00:00",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -239,7 +239,7 @@
       "targets": "PvsNPCompiled.lean C4, C5, C7; PolyTime.lean:100-102; TuringComplete.lean:80-82",
       "audit_level": "L2",
       "status": "partial",
-      "note": "Original InP composition/preprocessing/complement closure, finite-counter universality, and the Cook–Levin local tableau/Booleanization layer compile on main with kernel guards and examples. Remaining: polynomial-time CNF serialization, the source-to-original NP encoding bridge, and an encoding of unbounded counters into byte-valued BF cells. Program length and trace values, not register count, are the BF bounds.",
+      "note": "Original InP closure, counter universality and the local tableau/Booleanization layer are integrated. The new finite-work-alphabet restriction preserves exact steps, encodings and the time polynomial, and removes that mismatch for both class interfaces. Unary framing and exact-length concatenation are proved injective at the data level. Remaining: polynomial-time certificate conversion and normalization, actual CNF serialization, and an unbounded-counter encoding into byte-valued BF cells.",
       "evidence": [
         "PhysProof/Foundations/Complexity/FiniteComposition.lean",
         "PhysProof/Foundations/Complexity/PolyTimeClosure.lean",
@@ -251,7 +251,13 @@
         "WAVE7-BRIDGES.md",
         "PhysProof/Foundations/Complexity/CookLevin/PortChecks.lean",
         "receipts/cooklevin-tableau-local.txt",
-        "receipts/wave7-main-build.txt"
+        "receipts/wave7-main-build.txt",
+        "PhysProof/Foundations/Complexity/FiniteAlphabet.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/FiniteAlphabetBridge.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/Encoding.lean",
+        "WAVE8-ALPHABETS.md",
+        "receipts/wave8-alphabet-main-build.txt",
+        "receipts/wave8-main-final.txt"
       ]
     },
     {
@@ -658,9 +664,38 @@
         "receipts/wave7-port-files.json",
         "WAVE7-BRIDGES.md"
       ]
+    },
+    {
+      "label": "Wave 7 public readback and sync recovery",
+      "status": "done",
+      "detail": "The public 14-done/3-partial catalogue matches exactly; both browser suites pass. The initial deploy exited 2 on an intermediate sync-timestamp mismatch, then its full freshness check passed. A separate data-sync retry exited 0 with all fidelity rows passing. Both observations are retained.",
+      "evidence": [
+        "publication/wave7-browser.log",
+        "publication/wave7-catalogue-readback.json",
+        "publication/wave7-deploy-verification.log",
+        "publication/wave7-final-header-freshness.json",
+        "publication/wave7-sync-recovery.log",
+        "publication/wave7-recovery-fidelity.json"
+      ]
+    },
+    {
+      "label": "Wave 8 alphabet and encoding integration",
+      "status": "done",
+      "detail": "Full main build: 8,869 jobs, 16,429 declarations plus 17,892 generated declarations, all six linters passed. Finite-alphabet restriction preserves exact steps and polynomial time; both encoding formats are injective at data level. Polynomial-time conversion remains open.",
+      "evidence": [
+        "receipts/wave8-main-final.txt",
+        "receipts/wave8-source-files.json",
+        "WAVE8-ALPHABETS.md"
+      ]
     }
   ],
   "updates": [
+    {
+      "date": "2026-10-08T02:03:09.752971+00:00",
+      "author": "Codex",
+      "title": "The alphabet adapter preserves every step",
+      "text": "A constructed finite-alphabet TM2 preserves function, input/output encodings and the exact time polynomial. Both verifier interfaces now have checked finite-alphabet witnesses. Certificate formats have data-level injectivity proofs; polynomial-time conversion and normalization remain open. A14 stays partial."
+    },
     {
       "date": "2026-10-08",
       "author": "Codex",
@@ -735,7 +770,7 @@
     {
       "id": "s920-openai-np-encoding",
       "question": "How do the unary-framed, bounded-length, finite-work-alphabet source verifiers map to the original exact-length concatenated InNP definition?",
-      "next_step": "Prove the encoding and finite-alphabet simulation bridge before claiming Cook–Levin or NP inclusion in the QMA circuit model for that original class."
+      "next_step": "Finite-work-alphabet restriction is now proved with exact runtime preservation. Framing and exact concatenation are injective, but polynomial-time conversion and exact-versus-bounded certificate normalization remain to be constructed before identifying the NP classes."
     }
   ]
 }

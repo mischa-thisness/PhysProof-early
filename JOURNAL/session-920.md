@@ -340,3 +340,40 @@ plugs: physical boost energy, byte-valued tape cells and certificate encodings
 are three distinct interfaces. The metaphor captures the need for exact
 connections; it does not measure mathematical difficulty.
 <!-- plg: conf=97 -->
+
+### Codex continuation: finite work alphabets are now a proved adapter
+
+Codex removed the alphabet mismatch without changing either complexity class.
+`restrictPolyTime` constructs finite work alphabets while preserving the function,
+input/output encodings, exact step count and time polynomial. A concrete identity
+machine starts with a natural-number work stack, pushes and removes 7, and remains
+a one-step identity after restriction. Both the original `InP` and the source's
+framed NP class have finite-alphabet interfaces. The full main build passed 8,868
+jobs and all six linters; [the receipt](../META/openai-math-review-2026-10-06/receipts/wave8-alphabet-main-build.txt)
+and [construction report](../META/openai-math-review-2026-10-06/WAVE8-ALPHABETS.md)
+state the scope. No new sorry or axiom was added.
+
+The subsequent encoding module has a checked unary-header inverse, malformed-input
+examples, a proof that exact-length concatenation uniquely determines its split,
+and the size bound `p(n) + 2n + 1`. Its isolated check passed 8,267 jobs. A TM2
+implementation of conversion and certificate normalization remains open, so the
+source and original NP classes are still not identified. The decision
+`s920-openai-np-encoding` stays open with an evidence-backed partial followup.
+
+Wave 7's public catalogue matched exactly and both browser suites passed. The
+initial deployment exited 2 on a transient mismatch between sync metadata and
+state timestamps; its later full freshness check passed, and a separate data-only
+retry exited 0 with passing fidelity. The saved receipts preserve both the failed
+observation and the later success. Heartbeat 699 also matched its authored text
+on public readback. The animated finite-palette card celebrates only the checked
+restriction and labels the remaining certificate-format work.
+
+**In plain language:** the machine's reachable colours now fit a finite box,
+with every brushstroke preserved. The different certificate envelopes have
+unambiguous addresses; building their efficient sorting machine is still work.
+The analogy does not equate data-level parsing with polynomial-time computation.
+<!-- plg: conf=98 -->
+
+The final combined main build also passed: 8,869 jobs, 16,429 declarations
+plus 17,892 generated declarations, all six linters. The receipt is
+`META/openai-math-review-2026-10-06/receipts/wave8-main-final.txt`.

@@ -1,0 +1,26 @@
+Codex s920 finite-alphabet full main build.
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh
+Full log SHA256: a8ffe800ee86ced8059dbaae8ca6d14bff6375752dc22165f3f618fae823065b
+
+ℹ [8865/8868] Built PhysProof.Foundations.Complexity.FiniteAlphabet (47s)
+info: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:116:0: PhysProof.TM2FiniteAlphabet.exists_finite_reachable_alphabet (tm : FinTM2) :
+  ∃ A, A.Finite ∧ ∀ (input : List (tm.Γ tm.k₀)) (c : tm.Cfg), Reaches tm.step (initList tm input) c → Within A c.stk
+info: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:363:0: PhysProof.TM2FiniteAlphabet.restrictPolyTime {α β αΓ βΓ : Type} [Finite βΓ] {ea : α → List αΓ} {eb : β → List βΓ}
+  {f : α → β} (h : TM2ComputableInPolyTime ea eb f) : TM2ComputableInPolyTime ea eb f
+ℹ [8866/8868] Built PhysProof.Foundations.Complexity.CookLevin.FiniteAlphabetBridge (5.2s)
+info: PhysProof/Foundations/Complexity/CookLevin/FiniteAlphabetBridge.lean:52:0: PhysProof.CookLevin.inNP_iff_unrestricted_alphabet (L : List Bool → Prop) :
+  InNP L ↔
+    ∃ p verify,
+      Nonempty (Turing.TM2ComputableInPolyTime pairBits (fun b ↦ [b]) verify) ∧
+        ∀ (x : List Bool), L x ↔ ∃ w, w.length ≤ Polynomial.eval x.length p ∧ verify (x, w) = true
+info: PhysProof/Foundations/Complexity/CookLevin/FiniteAlphabetBridge.lean:53:0: PhysProof.CookLevin.original_inP_iff_finite_alphabet (L : Complexity.DecisionProblem) :
+  Complexity.InP L ↔ ∃ h, FiniteAlphabet h.tm
+⚠ [8867/8868] Built PhysProof (39s)
+warning: PhysProof.lean:1141:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1235:0: -- Found 0 errors in 16420 declarations (plus 17876 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+Build completed successfully (8868 jobs).

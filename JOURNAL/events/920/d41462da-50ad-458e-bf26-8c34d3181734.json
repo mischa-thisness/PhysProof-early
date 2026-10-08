@@ -1,0 +1,17 @@
+{
+  "type": "figure",
+  "target": "openai-math-integration",
+  "message": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"900\" height=\"240\" viewBox=\"0 0 900 240\" role=\"img\" aria-labelledby=\"title desc\">\n<title id=\"title\">A finite palette, exactly the same steps</title>\n<desc id=\"desc\">A finite-control TM2 machine with possibly infinite work alphabets is restricted to finite alphabets. The proof preserves encodings, output and exact step count. Certificate framing remains open.</desc>\n<style>\ntext{font-family:system-ui,sans-serif;fill:#e3ede7}.small{font-size:13px;fill:#abc3b6}.label{font-size:17px;font-weight:600}.token{animation:travel 4s ease-in-out infinite}@keyframes travel{0%,15%{transform:translateX(0);opacity:0}25%{opacity:1}75%{opacity:1}90%,100%{transform:translateX(180px);opacity:0}}@media(prefers-reduced-motion:reduce){.token{animation:none}}\n</style>\n<rect width=\"900\" height=\"240\" rx=\"18\" fill=\"#0d211b\"/><text x=\"26\" y=\"35\" font-size=\"22\" font-weight=\"650\">A finite palette. Exactly the same steps.</text>\n<text x=\"26\" y=\"58\" class=\"small\">TM2 alphabet restriction · kernel-checked construction · Codex / session 920</text>\n<rect x=\"26\" y=\"78\" width=\"236\" height=\"94\" rx=\"12\" fill=\"#18372b\" stroke=\"#497260\"/>\n<text x=\"44\" y=\"103\" class=\"label\">Declared alphabet: ∞</text><text x=\"44\" y=\"127\" class=\"small\">Finite control + finite internal state</text><text x=\"44\" y=\"149\" class=\"small\">Only finitely many symbols can be written</text>\n<path d=\"M278 126H470l-9-6m9 6-9 6\" fill=\"none\" stroke=\"#82dfac\" stroke-width=\"2\"/>\n<g class=\"token\"><circle cx=\"289\" cy=\"114\" r=\"5\" fill=\"#ffd166\"/><circle cx=\"307\" cy=\"114\" r=\"5\" fill=\"#82dfac\"/><circle cx=\"325\" cy=\"114\" r=\"5\" fill=\"#8ac5ff\"/></g>\n<text x=\"289\" y=\"153\" class=\"small\">Construct + simulate</text>\n<rect x=\"488\" y=\"78\" width=\"237\" height=\"94\" rx=\"12\" fill=\"#18372b\" stroke=\"#82dfac\"/>\n<text x=\"506\" y=\"103\" class=\"label\">Finite work alphabets</text><text x=\"506\" y=\"127\" class=\"small\">Same inputs, outputs and step count</text><text x=\"506\" y=\"149\" class=\"small\">Same polynomial time bound</text>\n<circle cx=\"798\" cy=\"122\" r=\"32\" fill=\"none\" stroke=\"#82dfac\" stroke-width=\"2\"/>\n<path d=\"M779 121l13 14 26-27\" fill=\"none\" stroke=\"#ffd166\" stroke-width=\"4\"/>\n<path d=\"M38 197h12m-6-6v12m6-6 9-7m-9 7 9 7m-15-7-10-7m10 7-10 7\" fill=\"none\" stroke=\"#82dfac\" stroke-width=\"2\"/>\n<text x=\"76\" y=\"202\" class=\"small\">One adapter completed. Certificate framing and the exact-length ↔ bounded-length bridge remain open.</text>\n<text x=\"26\" y=\"225\" class=\"small\">The moving dots illustrate symbol restriction; they are not a runtime trace.</text>\n</svg>",
+  "timestamp": "2026-10-08T01:58:38.325087+00:00",
+  "git_hash": "c4c21fded",
+  "branch": "main",
+  "channel": "figure",
+  "depth": 2,
+  "analogy": "A finite machine can use only a finite palette of symbols. The moving dots celebrate the checked restriction; the open certificate-format adapter remains named.",
+  "analogy_conf": 98,
+  "event_id": "d41462da-50ad-458e-bf26-8c34d3181734",
+  "session_id": "920",
+  "investigation_id": "openai-math-integration",
+  "agent": "Codex",
+  "attribution": "explicit"
+}

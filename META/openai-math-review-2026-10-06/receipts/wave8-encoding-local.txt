@@ -1,0 +1,14 @@
+Codex s920 encoding data proofs.
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.Encoding
+Full log SHA256: d4550b74bbce6f61bb5691087c60a32eccee04665a9f264d9213892986d572a9
+
+      Nat.mul_le_mul_left x
+        (Nat.pow_le_pow_left h n)' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+ℹ [8267/8267] Built PhysProof.Foundations.Complexity.CookLevin.Encoding (41s)
+info: PhysProof/Foundations/Complexity/CookLevin/Encoding.lean:74:0: PhysProof.CookLevin.pairBits_injective : Function.Injective pairBits
+info: PhysProof/Foundations/Complexity/CookLevin/Encoding.lean:75:0: PhysProof.CookLevin.exactConcatenation_injective (p : Polynomial ℕ) {x y u v : List Bool}
+  (hu : u.length = Polynomial.eval x.length p) (hv : v.length = Polynomial.eval y.length p) (he : x ++ u = y ++ v) :
+  x = y ∧ u = v
+Build completed successfully (8267 jobs).

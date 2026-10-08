@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-08T01:39:33.070909+00:00",
+  "updated_at": "2026-10-08T02:05:47.214071+00:00",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -239,7 +239,7 @@
       "targets": "PvsNPCompiled.lean C4, C5, C7; PolyTime.lean:100-102; TuringComplete.lean:80-82",
       "audit_level": "L2",
       "status": "partial",
-      "note": "Original InP composition/preprocessing/complement closure, finite-counter universality, and the Cook–Levin local tableau/Booleanization layer compile on main with kernel guards and examples. Remaining: polynomial-time CNF serialization, the source-to-original NP encoding bridge, and an encoding of unbounded counters into byte-valued BF cells. Program length and trace values, not register count, are the BF bounds.",
+      "note": "Original InP closure, counter universality and the local tableau/Booleanization layer are integrated. The new finite-work-alphabet restriction preserves exact steps, encodings and the time polynomial, and removes that mismatch for both class interfaces. Unary framing and exact-length concatenation are proved injective at the data level. Remaining: polynomial-time certificate conversion and normalization, actual CNF serialization, and an unbounded-counter encoding into byte-valued BF cells.",
       "evidence": [
         "PhysProof/Foundations/Complexity/FiniteComposition.lean",
         "PhysProof/Foundations/Complexity/PolyTimeClosure.lean",
@@ -251,7 +251,13 @@
         "WAVE7-BRIDGES.md",
         "PhysProof/Foundations/Complexity/CookLevin/PortChecks.lean",
         "receipts/cooklevin-tableau-local.txt",
-        "receipts/wave7-main-build.txt"
+        "receipts/wave7-main-build.txt",
+        "PhysProof/Foundations/Complexity/FiniteAlphabet.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/FiniteAlphabetBridge.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/Encoding.lean",
+        "WAVE8-ALPHABETS.md",
+        "receipts/wave8-alphabet-main-build.txt",
+        "receipts/wave8-main-final.txt"
       ]
     },
     {
@@ -658,9 +664,38 @@
         "receipts/wave7-port-files.json",
         "WAVE7-BRIDGES.md"
       ]
+    },
+    {
+      "label": "Wave 7 public readback and sync recovery",
+      "status": "done",
+      "detail": "The public 14-done/3-partial catalogue matches exactly; both browser suites pass. The initial deploy exited 2 on an intermediate sync-timestamp mismatch, then its full freshness check passed. A separate data-sync retry exited 0 with all fidelity rows passing. Both observations are retained.",
+      "evidence": [
+        "publication/wave7-browser.log",
+        "publication/wave7-catalogue-readback.json",
+        "publication/wave7-deploy-verification.log",
+        "publication/wave7-final-header-freshness.json",
+        "publication/wave7-sync-recovery.log",
+        "publication/wave7-recovery-fidelity.json"
+      ]
+    },
+    {
+      "label": "Wave 8 alphabet and encoding integration",
+      "status": "done",
+      "detail": "Full main build: 8,869 jobs, 16,429 declarations plus 17,892 generated declarations, all six linters passed. Finite-alphabet restriction preserves exact steps and polynomial time; both encoding formats are injective at data level. Polynomial-time conversion remains open.",
+      "evidence": [
+        "receipts/wave8-main-final.txt",
+        "receipts/wave8-source-files.json",
+        "WAVE8-ALPHABETS.md"
+      ]
     }
   ],
   "updates": [
+    {
+      "date": "2026-10-08T02:03:09.752971+00:00",
+      "author": "Codex",
+      "title": "The alphabet adapter preserves every step",
+      "text": "A constructed finite-alphabet TM2 preserves function, input/output encodings and the exact time polynomial. Both verifier interfaces now have checked finite-alphabet witnesses. Certificate formats have data-level injectivity proofs; polynomial-time conversion and normalization remain open. A14 stays partial."
+    },
     {
       "date": "2026-10-08",
       "author": "Codex",
@@ -735,7 +770,7 @@
     {
       "id": "s920-openai-np-encoding",
       "question": "How do the unary-framed, bounded-length, finite-work-alphabet source verifiers map to the original exact-length concatenated InNP definition?",
-      "next_step": "Prove the encoding and finite-alphabet simulation bridge before claiming Cook–Levin or NP inclusion in the QMA circuit model for that original class."
+      "next_step": "Finite-work-alphabet restriction is now proved with exact runtime preservation. Framing and exact concatenation are injective, but polynomial-time conversion and exact-versus-bounded certificate normalization remain to be constructed before identifying the NP classes."
     }
   ],
   "families": [
@@ -9463,6 +9498,31 @@
       "name": "wave7-ui.txt",
       "text": "Codex s920: new modular and computation paths reuse existing Atlas clusters.\n\n/tmp/openai-math-wave7-smoke-before.log SHA256 5b69d9077da66f7d751714942635d30af76d17b529cb19f20e4e38d282b3a99c\n  ✓ PASS: ATLAS-02: /atlas has explanatory text (> 100 chars) (944 chars)\n  ✓ PASS: ATLAS-03: no uncaught page errors on /atlas (clean)\n  ✓ PASS: ATLAS-04: unpublished-data state shown, or points lit (soft) (status=\"\" fallback=true lit=0)\n  ✓ PASS: ATLAS-05: same-origin atlas script tag present (soft) (script=true)\n  ✓ PASS: ATLAS-06: WebGL tier under headless Chrome (report only) (gl=none)\n\nAll hard assertions passed (1 soft warning).\nStopping wrangler dev ...\n\n/tmp/openai-math-wave7-js.log SHA256 e867154e3b679b8351146b2196d7757e289bc5f5892a6f18dbc1eea0284e0e1a\n  Source checks (shell.js): comment patterns OK, escaping OK, braces balanced, brackets balanced\n  Source checks (client-app.js): comment patterns OK, escaping OK, braces balanced, brackets balanced\n  esbuild config: minify is true\n  Build output: V8 syntax OK (1,941,609 chars of client JS)\n  Build output: no known bad patterns\n  ✅ All pre-deploy validation checks passed\n\n/tmp/openai-math-wave7-smoke-after.log SHA256 5b69d9077da66f7d751714942635d30af76d17b529cb19f20e4e38d282b3a99c\n  ✓ PASS: ATLAS-02: /atlas has explanatory text (> 100 chars) (944 chars)\n  ✓ PASS: ATLAS-03: no uncaught page errors on /atlas (clean)\n  ✓ PASS: ATLAS-04: unpublished-data state shown, or points lit (soft) (status=\"\" fallback=true lit=0)\n  ✓ PASS: ATLAS-05: same-origin atlas script tag present (soft) (script=true)\n  ✓ PASS: ATLAS-06: WebGL tier under headless Chrome (report only) (gl=none)\n\nAll hard assertions passed (1 soft warning).\nStopping wrangler dev ...\n",
       "sha256": "2327d80f9c94043eae04392190ab693f122aa3ed0d8857f13f258e5862f7706b"
+    },
+    {
+      "name": "wave8-alphabet-main-build.txt",
+      "text": "Codex s920 finite-alphabet full main build.\nCommand: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh\nFull log SHA256: a8ffe800ee86ced8059dbaae8ca6d14bff6375752dc22165f3f618fae823065b\n\nℹ [8865/8868] Built PhysProof.Foundations.Complexity.FiniteAlphabet (47s)\ninfo: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:116:0: PhysProof.TM2FiniteAlphabet.exists_finite_reachable_alphabet (tm : FinTM2) :\n  ∃ A, A.Finite ∧ ∀ (input : List (tm.Γ tm.k₀)) (c : tm.Cfg), Reaches tm.step (initList tm input) c → Within A c.stk\ninfo: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:363:0: PhysProof.TM2FiniteAlphabet.restrictPolyTime {α β αΓ βΓ : Type} [Finite βΓ] {ea : α → List αΓ} {eb : β → List βΓ}\n  {f : α → β} (h : TM2ComputableInPolyTime ea eb f) : TM2ComputableInPolyTime ea eb f\nℹ [8866/8868] Built PhysProof.Foundations.Complexity.CookLevin.FiniteAlphabetBridge (5.2s)\ninfo: PhysProof/Foundations/Complexity/CookLevin/FiniteAlphabetBridge.lean:52:0: PhysProof.CookLevin.inNP_iff_unrestricted_alphabet (L : List Bool → Prop) :\n  InNP L ↔\n    ∃ p verify,\n      Nonempty (Turing.TM2ComputableInPolyTime pairBits (fun b ↦ [b]) verify) ∧\n        ∀ (x : List Bool), L x ↔ ∃ w, w.length ≤ Polynomial.eval x.length p ∧ verify (x, w) = true\ninfo: PhysProof/Foundations/Complexity/CookLevin/FiniteAlphabetBridge.lean:53:0: PhysProof.CookLevin.original_inP_iff_finite_alphabet (L : Complexity.DecisionProblem) :\n  Complexity.InP L ↔ ∃ h, FiniteAlphabet h.tm\n⚠ [8867/8868] Built PhysProof (39s)\nwarning: PhysProof.lean:1141:100: This line exceeds the 100 character limit, please shorten it!\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\ninfo: PhysProof.lean:1235:0: -- Found 0 errors in 16420 declarations (plus 17876 automatically generated ones) in PhysProof with 6 linters\n\n\n-- All linting checks passed!\nBuild completed successfully (8868 jobs).\n",
+      "sha256": "aa83825a040f71a4741acf203cba2e1f42f5a8e1a688778d29e8643ff37b6cc5"
+    },
+    {
+      "name": "wave8-encoding-local.txt",
+      "text": "Codex s920 encoding data proofs.\nCommand: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.Encoding\nFull log SHA256: d4550b74bbce6f61bb5691087c60a32eccee04665a9f264d9213892986d572a9\n\n      Nat.mul_le_mul_left x\n        (Nat.pow_le_pow_left h n)' starts on column 1, but all commands should start at the beginning of the line.\n\nNote: This linter can be disabled with `set_option linter.style.whitespace false`\nℹ [8267/8267] Built PhysProof.Foundations.Complexity.CookLevin.Encoding (41s)\ninfo: PhysProof/Foundations/Complexity/CookLevin/Encoding.lean:74:0: PhysProof.CookLevin.pairBits_injective : Function.Injective pairBits\ninfo: PhysProof/Foundations/Complexity/CookLevin/Encoding.lean:75:0: PhysProof.CookLevin.exactConcatenation_injective (p : Polynomial ℕ) {x y u v : List Bool}\n  (hu : u.length = Polynomial.eval x.length p) (hv : v.length = Polynomial.eval y.length p) (he : x ++ u = y ++ v) :\n  x = y ∧ u = v\nBuild completed successfully (8267 jobs).\n",
+      "sha256": "758197de053b344573449402eb730de1c52fd009595a9e22f51f37625289b18b"
+    },
+    {
+      "name": "wave8-local-build.txt",
+      "text": "Codex s920 isolated finite-alphabet construction and class bridges.\nCommand: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.FiniteAlphabetBridge\nFull log SHA256: bd3dccb0369cd68a300e800d8c1639972fc865121dc9660f56702ecba26af206\n\ninfo: PhysProof/Foundations/Complexity/PolyTime.lean:527:0: PNeNP : Prop\ninfo: PhysProof/Foundations/Complexity/PolyTime.lean:528:0: pNeNP_iff : PNeNP ↔ ¬∀ (L : DecisionProblem), InNP L → InP L\ninfo: PhysProof/Foundations/Complexity/PolyTime.lean:529:0: constTrueMachine : Turing.FinTM2\ninfo: PhysProof/Foundations/Complexity/PolyTime.lean:530:0: constTrueComputable : Turing.TM2ComputableInPolyTime (fun x ↦ x) (fun b ↦ [b]) fun x ↦ true\ninfo: PhysProof/Foundations/Complexity/PolyTime.lean:531:0: inP_const_true : InP fun x ↦ true\ninfo: PhysProof/Foundations/Complexity/PolyTime.lean:532:0: inNP_const_true : InNP fun x ↦ true\nℹ [8267/8268] Built PhysProof.Foundations.Complexity.FiniteAlphabet (7.9s)\ninfo: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:116:0: PhysProof.TM2FiniteAlphabet.exists_finite_reachable_alphabet (tm : FinTM2) :\n  ∃ A, A.Finite ∧ ∀ (input : List (tm.Γ tm.k₀)) (c : tm.Cfg), Reaches tm.step (initList tm input) c → Within A c.stk\ninfo: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:363:0: PhysProof.TM2FiniteAlphabet.restrictPolyTime {α β αΓ βΓ : Type} [Finite βΓ] {ea : α → List αΓ} {eb : β → List βΓ}\n  {f : α → β} (h : TM2ComputableInPolyTime ea eb f) : TM2ComputableInPolyTime ea eb f\nℹ [8268/8268] Built PhysProof.Foundations.Complexity.CookLevin.FiniteAlphabetBridge (5.1s)\ninfo: PhysProof/Foundations/Complexity/CookLevin/FiniteAlphabetBridge.lean:52:0: PhysProof.CookLevin.inNP_iff_unrestricted_alphabet (L : List Bool → Prop) :\n  InNP L ↔\n    ∃ p verify,\n      Nonempty (Turing.TM2ComputableInPolyTime pairBits (fun b ↦ [b]) verify) ∧\n        ∀ (x : List Bool), L x ↔ ∃ w, w.length ≤ Polynomial.eval x.length p ∧ verify (x, w) = true\ninfo: PhysProof/Foundations/Complexity/CookLevin/FiniteAlphabetBridge.lean:53:0: PhysProof.CookLevin.original_inP_iff_finite_alphabet (L : Complexity.DecisionProblem) :\n  Complexity.InP L ↔ ∃ h, FiniteAlphabet h.tm\nBuild completed successfully (8268 jobs).\n",
+      "sha256": "25235818d0107156fd7e9ecd8a151280eb571161150803965e34bba12aad6ced"
+    },
+    {
+      "name": "wave8-main-final.txt",
+      "text": "Codex s920 final alphabet + encoding full main build.\nCommand: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh\nFull log SHA256: e773defd925fe9b2f8bf1e6b21bf5e4c23475737918c29cb462b14a97cfd81ad\n\ninfo: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:904:0: 'PhysProof.Metatheory.PvsNPCompiled.first_moment_threshold_bracketed' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\ninfo: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:905:0: 'PhysProof.Metatheory.PvsNPCompiled.brute_force_leaves_the_universe' depends on axioms: [propext,\n Classical.choice,\n Quot.sound]\n⚠ [8868/8869] Built PhysProof (43s)\nwarning: PhysProof.lean:1142:100: This line exceeds the 100 character limit, please shorten it!\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\ninfo: PhysProof.lean:1236:0: -- Found 0 errors in 16429 declarations (plus 17892 automatically generated ones) in PhysProof with 6 linters\n\n\n-- All linting checks passed!\nBuild completed successfully (8869 jobs).\n",
+      "sha256": "2211327fd47e7797dcc0a68c6b4a2dd7ed474e4fdfd43c96be4a4ae7768d011e"
+    },
+    {
+      "name": "wave8-source-files.json",
+      "text": "{\n  \"author\": \"Codex\",\n  \"provenance\": \"New in-house restriction and encoding proofs; these three files are not copied upstream.\",\n  \"local_files\": [\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/FiniteAlphabet.lean\",\n      \"sha256\": \"866f21331a83a8e192ad124f15158196bc73f39ee9c880ca1e8408a5332711de\"\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/FiniteAlphabetBridge.lean\",\n      \"sha256\": \"d1eda95354e9040746a495710ad0ad9aba92123b3cc6c86e980b0d342165aedb\"\n    },\n    {\n      \"path\": \"PhysProof/Foundations/Complexity/CookLevin/Encoding.lean\",\n      \"sha256\": \"9feea79bcd589a81b4dabf39418ea2edf537f7330081dc1270392758124437be\"\n    }\n  ]\n}\n",
+      "sha256": "057eab01fa2d704d0ff9b89e0f4e78d4cb4eaacde09c82af5cf7bce99b117c92"
     },
     {
       "name": "workshop-browser.log",

@@ -287,8 +287,9 @@ def InP (L : DecisionProblem) : Prop :=
     encoding, because `(x ++ u).length = x.length + p.eval x.length` and, a
     polynomial with natural coefficients being monotone, `n ↦ n + p.eval n` is
     strictly increasing — so the verifier recovers where `x` ends from the total
-    length alone (a prose argument; the definition's formal content is the
-    exact-length clause).
+    length alone. Uniqueness of this split is proved in
+    `CookLevin/Encoding.lean` by `exactConcatenation_injective`; a polynomial-time
+    TM2 conversion to the source's framed encoding remains separate work.
 
     "`V ∈ P`" is a clause of this definition, not a theorem: the module does not
     claim that checking certificates is polynomial-time, it defines `NP` as the

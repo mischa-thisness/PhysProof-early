@@ -1,0 +1,24 @@
+Codex s920 isolated finite-alphabet construction and class bridges.
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.FiniteAlphabetBridge
+Full log SHA256: bd3dccb0369cd68a300e800d8c1639972fc865121dc9660f56702ecba26af206
+
+info: PhysProof/Foundations/Complexity/PolyTime.lean:527:0: PNeNP : Prop
+info: PhysProof/Foundations/Complexity/PolyTime.lean:528:0: pNeNP_iff : PNeNP ↔ ¬∀ (L : DecisionProblem), InNP L → InP L
+info: PhysProof/Foundations/Complexity/PolyTime.lean:529:0: constTrueMachine : Turing.FinTM2
+info: PhysProof/Foundations/Complexity/PolyTime.lean:530:0: constTrueComputable : Turing.TM2ComputableInPolyTime (fun x ↦ x) (fun b ↦ [b]) fun x ↦ true
+info: PhysProof/Foundations/Complexity/PolyTime.lean:531:0: inP_const_true : InP fun x ↦ true
+info: PhysProof/Foundations/Complexity/PolyTime.lean:532:0: inNP_const_true : InNP fun x ↦ true
+ℹ [8267/8268] Built PhysProof.Foundations.Complexity.FiniteAlphabet (7.9s)
+info: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:116:0: PhysProof.TM2FiniteAlphabet.exists_finite_reachable_alphabet (tm : FinTM2) :
+  ∃ A, A.Finite ∧ ∀ (input : List (tm.Γ tm.k₀)) (c : tm.Cfg), Reaches tm.step (initList tm input) c → Within A c.stk
+info: PhysProof/Foundations/Complexity/FiniteAlphabet.lean:363:0: PhysProof.TM2FiniteAlphabet.restrictPolyTime {α β αΓ βΓ : Type} [Finite βΓ] {ea : α → List αΓ} {eb : β → List βΓ}
+  {f : α → β} (h : TM2ComputableInPolyTime ea eb f) : TM2ComputableInPolyTime ea eb f
+ℹ [8268/8268] Built PhysProof.Foundations.Complexity.CookLevin.FiniteAlphabetBridge (5.1s)
+info: PhysProof/Foundations/Complexity/CookLevin/FiniteAlphabetBridge.lean:52:0: PhysProof.CookLevin.inNP_iff_unrestricted_alphabet (L : List Bool → Prop) :
+  InNP L ↔
+    ∃ p verify,
+      Nonempty (Turing.TM2ComputableInPolyTime pairBits (fun b ↦ [b]) verify) ∧
+        ∀ (x : List Bool), L x ↔ ∃ w, w.length ≤ Polynomial.eval x.length p ∧ verify (x, w) = true
+info: PhysProof/Foundations/Complexity/CookLevin/FiniteAlphabetBridge.lean:53:0: PhysProof.CookLevin.original_inP_iff_finite_alphabet (L : Complexity.DecisionProblem) :
+  Complexity.InP L ↔ ∃ h, FiniteAlphabet h.tm
+Build completed successfully (8268 jobs).
