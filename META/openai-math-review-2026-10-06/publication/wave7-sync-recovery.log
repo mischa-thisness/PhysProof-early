@@ -1,0 +1,48 @@
+Data-only recovery push: exit 0. All fidelity rows passed; 853 journals uploaded and session 921 read back.
+Full log SHA256: 7bf2038117899b73337c12ea6ac0090e906ab5d1718bb12dd1ea825057f7d96a
+
+decl-index: 14387 declarations across 556 files (688 KB raw, 174 KB gzipped) -> /home/mischa/projects/PhysProof/.decl-index.json
+axiom-matrix: inputs unchanged (fingerprint 56e8af3e4025); .axiom-dependency-matrix.json left as is
+Progress observatory: dividends=1 (available), landmarks=7 (stale), scope_gains=5 (stale), reuse=5 (stale), frontier=1 (stale), dead_ends=6 (stale)
+Session continuity: 9 capsules, 268 archived events, 4 explicit warnings
+No AUTO-STATE markers needed updating.
+  lessons index: 5514 journal insights
+  empirical slack: 455 claims shipped
+  axiom retirement plans joined: 82/99 registry entries
+  Ordering guard: live revision 03c7e3309 is HEAD.
+  ✅ Dashboard synced (https://physproof.thisness.us)
+-> Verifying publication (freshness check, fidelity tier)...
+Dashboard freshness (fidelity tier) against https://physproof.thisness.us
+stat                      live                                shipped                             fresh                               verdict      
+publish nonce                                                                                     —                                   OK           
+closed (trust-weighted)   raw=650 weighted=599.8 ratio=0.92…  raw=650 weighted=599.8 ratio=0.92…  —                                   OK           
+closed (tracked)          done=650 open=9 total=10            done=650 open=9 total=10            —                                   OK           
+the work                  attackable=2 open=9 red=2 yellow=0  attackable=2 open=9 red=2 yellow=0  —                                   OK           
+blocked / in progress     blocked=0 in_progress=0             blocked=0 in_progress=0             —                                   OK           
+pillars                   [6]#4e082ea4                        [6]#4e082ea4                        —                                   OK           
+empirical                 total=351 pass=346 fail=5 domains…  total=351 pass=346 fail=5 domains…  —                                   OK           
+derived                   count=88 files_with=43 files_tota…  count=88 files_with=43 files_tota…  —                                   OK           
+axioms                    [2]#de783882                        [2]#de783882                        —                                   OK           
+spectral gap              0.017928                            0.017928                            —                                   OK           
+S_vN                      7.975                               7.975                               —                                   OK           
+classical                 classical=38 decoherent=115 quant…  classical=38 decoherent=115 quant…  —                                   OK           
+K/decl                    714.7                               714.7                               —                                   OK           
+energy                    688625                              688625                              —                                   OK           
+honesty                   passed=10 total=10 all_pass=True    passed=10 total=10 all_pass=True    —                                   OK           
+rigor                     actionable=41 detectors=9 total_f…  actionable=41 detectors=9 total_f…  —                                   OK           
+build                     clean                               clean                               —                                   OK           
+revision                  git_hash=03c7e3309 history_tail=0…  git_hash=03c7e3309 history_tail=0…  —                                   OK           
+⧖ sync                    synced_at=2026-10-08T01… last_syn…                                      —                                   OK           
+sources                   distinct=471 citations=716          distinct=471 citations=716          —                                   OK           
+heartbeats                count=697 svg_count=162 latest_la…  count=697 svg_count=162 latest_la…  —                                   OK           
+plain-lang                mean=79.214047 n=598                mean=79.214047 n=598                —                                   OK           
+latest session            session=921 pill=— trend_tail_ses…  session=921 trend_tail_session=92…  —                                   OK           
+emission tooltip          trend=declining max_session=920     trend=declining max_session=920     —                                   OK           
+Progress line             rendered=Progress· Lat… source_re…  rendered=Progress· Lat… source_re…  —                                   OK           
+Roadmap page              markdown_sha256=7f8b4ec635069… de…  markdown_sha256=7f8b4ec635069… de…  —                                   OK           
+exit 0 — 0 STALE, 0 FIDELITY, 0 REGRESSED, 0 INCONCLUSIVE, 0 instrument failure(s) (fidelity window 1.24 s)
+  ✅ Fidelity: the live header inputs are the ones just shipped.
+  All sessions already in JOURNAL/
+-> Pushing session journals...
+  ✅ Pushed 853 session journals (57 chunks, 1-way parallel)
+  ✅ Verified: session 921 present on dashboard
