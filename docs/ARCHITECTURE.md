@@ -574,3 +574,13 @@ retains the certificate bound. `EnvelopeRoundTrip.lean` composes construction
 and total decoding using the actual machine-composition layer; the finite-work
 restriction exposes a finite-alphabet witness. The p(length) calculator and
 verifier still require assembly with preserved input and convention checks.
+
+`VerifierAssembly.lean` now constructs the original-to-framed NP inclusion:
+the certificate-length equality machine is conjoined with the original verifier
+on actual copies of the framed input. `ContextClosure.lean` supplies product
+maps and conjunction through the new context-preserving, swapping and duplicating
+machines; `UnaryDecision.lean` supplies clean comparison with mismatch cleanup.
+All imports remain within Foundations. Both NP definitions are unchanged.
+The reverse plain-concatenation conversion still requires a timed inverse split
+and the bounded-to-exact certificate assembly. The forward computation's
+correctness domain is encoded pairs, not arbitrary malformed frames.

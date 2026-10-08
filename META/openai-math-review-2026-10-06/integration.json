@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-08T04:56:40.625566+00:00",
+  "updated_at": "2026-10-08T16:53:26.128541+00:00",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -239,7 +239,7 @@
       "targets": "PvsNPCompiled.lean C4, C5, C7; PolyTime.lean:100-102; TuringComplete.lean:80-82",
       "audit_level": "L2",
       "status": "partial",
-      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. A finite TM2 now evaluates each fixed natural polynomial on unary inputs within a proved polynomial bound, with clean halting tapes. Actual word-length machines and polynomial-bound composition now pass, as do equality/upper-bound comparators with exact residual tapes. A finite splitter preserves both framed words in 3|x|+4 steps. Data-level padding proves bounded certificates are recoverable from exact 2B+1-bit envelopes. Generic phase embedding now preserves successful step counts and neighboring storage; a continuation example runs its own next step. Timed saturated subtraction and clean zero generation supply padding primitives. A total finite-alphabet validator now decides frame validity in 2X+3 time and rejects malformed input with clean output; it consumes its input. The total Option-valued envelope decoder now has a 2X+4-time clean computation, with explicit failure and a 2B+certificate-length+4 trace on bounded envelopes. The constructor now builds envelopes from a unary bound and certificate in 3X+2 time, and actual construction/decoding composition recovers the certificate with a finite-work-alphabet witness. Remaining: assembly with the existing p(length) calculator, preserved question, certificate-convention gating, verifier wiring and timed inverse-length splitting of original concatenations, machine-level certificate normalization, full NP-class equivalence, actual polynomial-time CNF serialization, and unbounded-counter encoding into byte-valued BF cells.",
+      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. A finite TM2 now evaluates each fixed natural polynomial on unary inputs within a proved polynomial bound, with clean halting tapes. Actual word-length machines and polynomial-bound composition now pass, as do equality/upper-bound comparators with exact residual tapes. A finite splitter preserves both framed words in 3|x|+4 steps. Data-level padding proves bounded certificates are recoverable from exact 2B+1-bit envelopes. Generic phase embedding now preserves successful step counts and neighboring storage; a continuation example runs its own next step. Timed saturated subtraction and clean zero generation supply padding primitives. A total finite-alphabet validator now decides frame validity in 2X+3 time and rejects malformed input with clean output; it consumes its input. The total Option-valued envelope decoder now has a 2X+4-time clean computation, with explicit failure and a 2B+certificate-length+4 trace on bounded envelopes. The constructor now builds envelopes from a unary bound and certificate in 3X+2 time, and actual construction/decoding composition recovers the certificate with a finite-work-alphabet witness. The forward class inclusion is now constructed: original exact-length NP maps to framed bounded NP through a real polynomial-length equality gate and conjunction with the original verifier. Generic context-preserving computation, swapping, duplication and clean unary comparison account for their own runtime and reset all scratch storage. Correctness is on framed pairs; arbitrary malformed raw frames are outside this new theorem. Remaining: timed inverse-length splitting of original concatenations, reverse bounded-to-exact envelope/verifier assembly, actual polynomial-time CNF serialization, and unbounded-counter encoding into byte-valued BF cells.",
       "evidence": [
         "PhysProof/Foundations/Complexity/FiniteComposition.lean",
         "PhysProof/Foundations/Complexity/PolyTimeClosure.lean",
@@ -305,7 +305,13 @@
         "WAVE16-ENVELOPE.md",
         "receipts/wave16-local.txt",
         "receipts/wave16-main-build.txt",
-        "receipts/wave16-source-files.json"
+        "receipts/wave16-source-files.json",
+        "PhysProof/Foundations/Complexity/CookLevin/VerifierAssembly.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/ContextClosure.lean",
+        "WAVE17-VERIFIER.md",
+        "receipts/wave17-local.txt",
+        "receipts/wave17-main-build.txt",
+        "receipts/wave17-source-files.json"
       ]
     },
     {
@@ -922,9 +928,40 @@
         "receipts/wave16-main-build.txt",
         "receipts/wave16-source-files.json"
       ]
+    },
+    {
+      "label": "Wave 16 publication fully verified",
+      "status": "done",
+      "detail": "All 28 full freshness rows OK; exact catalogue and seven Lean source readbacks; both sidequest browser suites, 16 smoke checks and 11 API routes passed. Source revision 5000ceb97.",
+      "evidence": [
+        "publication/wave16-final-header-check.json",
+        "publication/wave16-catalogue-readback.json",
+        "publication/wave16-lean-source-readback.json",
+        "publication/wave16-browser.log",
+        "publication/wave16-verification.log"
+      ]
+    },
+    {
+      "label": "Forward NP-class bridge integrated",
+      "status": "done",
+      "detail": "Full main build: 8898 jobs, 17082 declarations plus 18601 generated, six linters passed. original_inNP_to_framed constructs the finite-alphabet verifier with a polynomial-time equality gate and original-verifier conjunction. Both original definitions remain unchanged; reverse inclusion and raw malformed-frame behavior remain separate obligations.",
+      "evidence": [
+        "PhysProof/Foundations/Complexity/CookLevin/VerifierAssembly.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/ContextClosure.lean",
+        "WAVE17-VERIFIER.md",
+        "receipts/wave17-local.txt",
+        "receipts/wave17-main-build.txt",
+        "receipts/wave17-source-files.json"
+      ]
     }
   ],
   "updates": [
+    {
+      "date": "2026-10-08",
+      "author": "Codex",
+      "title": "First NP-class direction constructed",
+      "text": "The exact-length original verifier now inhabits the framed bounded class through an actual equality gate. Copying and retained context make the length test and verifier compose in polynomial time. Full main build passes 8898 jobs and six linters. The reverse plain-concatenation splitter remains open."
+    },
     {
       "date": "2026-10-07",
       "author": "Codex",
@@ -1029,7 +1066,7 @@
     {
       "id": "s920-openai-np-encoding",
       "question": "How do the unary-framed, bounded-length, finite-work-alphabet source verifiers map to the original exact-length concatenated InNP definition?",
-      "next_step": "Construction, total decoding and their finite-alphabet machine round trip are integrated. Connect the existing p(length) calculator, preserve the question, gate the certificate convention and attach the verifier. Implement timed inverse-length splitting for original plain concatenation and prove both NP-class directions without changing the definitions."
+      "next_step": "The forward original-to-framed inclusion is proved by VerifierAssembly with a real length gate and verifier conjunction. Implement the timed inverse-length splitter for original plain concatenations, then assemble bounded-to-exact envelopes and the source verifier for the reverse inclusion. Keep both definitions unchanged; data-level inversion alone is insufficient."
     }
   ]
 }
