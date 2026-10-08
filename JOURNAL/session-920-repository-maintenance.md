@@ -43,6 +43,12 @@ full-suite maintenance receipt, stored in `verified-final-b7de61a71/` below.
 Subsequent concurrent certificate-encoding and framing-machine proofs are
 preserved in the merge. Their additional build checks are recorded separately in
 `final-integration-checks.json`; they are not attributed to the earlier replay.
+The final merged root at `6350244e188eec7a86f572b3bdb42bba35ca1cea` then
+completed 8,870 build jobs with all linting checks passing. Its default root
+reaches all 559 project modules. Three changed/new modules passed additional
+kernel replay, and the integration browser smoke passed all hard assertions.
+`final-root-build.json` and its compressed log preserve the last build; only
+document statistics and evidence changed afterward.
 
 The first anonymous public checkout had no existing `.lake` and fetched all
 pinned dependencies and Mathlib cache artifacts. Its full 8,774-job build and
