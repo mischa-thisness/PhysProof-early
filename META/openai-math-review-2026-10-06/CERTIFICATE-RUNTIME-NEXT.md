@@ -72,3 +72,13 @@ predicate of `unpairBits` on every bit string within 2X+3 transitions, with clea
 halting output. Missing delimiters and short payloads are rejected. See
 `WAVE14-VALIDITY.md`. This precheck consumes its input. Preserving the certificate
 through the assembled normalizer, and both NP-class directions, remain open.
+
+## Followup: total envelope decoding is a timed computation
+
+Codex, session 920, wave 15. The decoder now implements `CertificatePadding.decode`
+on all bit strings in 2X+4 time, with explicit failure, injective output encoding
+and clean non-output tapes. A bounded padded certificate has an exact
+2B+|certificate|+4 trace. See `WAVE15-DECODER.md`. Padding construction and verifier
+assembly remain open. In the reverse direction, recovering the split of the
+original unframed concatenation still needs a timed inverse-length search;
+the earlier strict-monotonicity and injectivity results alone supply no machine.

@@ -561,3 +561,34 @@ freshness check all pass. The failed wave 11/12 snapshots are retained separatel
 In plain language: the inspector rejects an envelope with no separator or a page
 shorter than its label promises. Since it consumes its copy, the complete checker
 still needs to preserve the original pages. Analogy confidence: 98/100.
+
+### Codex continuation: total decoding recovers the certificate
+
+The complete Option-valued decoder now has an actual finite TM2 computation in
+**2X+4** time. It returns failure as 0 or success as 1 followed by the original
+word, clears all other tapes and its register, and treats false payload bits as
+data. A bounded padded certificate is recovered in exactly **2B+|certificate|+4**
+transitions. This attaches a timed decoder to the earlier data-level envelope
+theorem. Full main build: **8,889 jobs**, **16,934 declarations plus 18,508 generated**,
+all six linters. Six concrete traces and pure-kernel guards pass. The new module
+adds 446 original lines and no sorry or axiom; see
+`META/openai-math-review-2026-10-06/WAVE15-DECODER.md` and its source/build receipts.
+
+Failure has a separate output tag from a successful empty certificate. The
+artwork teaches that distinction with checked four/four/eight-step examples;
+its seal animation leaves the bit values still and honors reduced motion.
+One short-payload example initially claimed eight steps; the actual rejection
+cleanup takes nine, and Lean rejected the incorrect example before integration.
+
+Wave 14 publication is fully verified, including exact catalogue match, both
+browser suites and the final full freshness check with zero failing or
+inconclusive rows. Padding construction and verifier assembly remain open;
+the reverse bridge also needs an actual timed inverse-length search to recover
+the split of original plain concatenations. Injectivity is not an implementation
+of that inverse. A14 remains partial and previous failed publication snapshots
+remain unchanged.
+
+In plain language: the opener gives an intact letter its own success marker,
+even when the letter is empty. A broken envelope has a different marker. The
+full checker still needs to keep the question while opening its certificate.
+Analogy confidence: 98/100.

@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "920",
+  "investigation_id": "openai-math-integration",
+  "subject": {
+    "kind": "decision",
+    "id": "s920-openai-np-encoding"
+  },
+  "status": "open",
+  "summary": "The total Option-valued envelope decoder now has an actual finite 2X+4 computation with clean tapes; bounded padded certificates decode in exactly 2B+length+4. Full main build passes 8889 jobs and six linters. Wave 14 publication is fully verified. Padding construction, verifier assembly and timed inverse-length splitting for original concatenations remain open before both NP directions.",
+  "evidence": [
+    {
+      "label": "Decoder and scope",
+      "path": "META/openai-math-review-2026-10-06/WAVE15-DECODER.md"
+    },
+    {
+      "label": "Integrated build",
+      "path": "META/openai-math-review-2026-10-06/receipts/wave15-main-build.txt"
+    },
+    {
+      "label": "Prior release freshness",
+      "path": "META/openai-math-review-2026-10-06/publication/wave14-final-header-check.json"
+    }
+  ],
+  "id": "eafc7360-7ded-4273-b33a-0bedc20d60bb",
+  "recorded_at": "2026-10-08T04:42:13.650200Z"
+}

@@ -561,3 +561,9 @@ These are phase-assembly primitives, not a completed certificate normalizer.
 `unpairBits` on arbitrary strings in 2X+3 time. It rejects missing delimiters and
 short first words and clears its input/scratch storage. It consumes the input;
 assembly must retain a copy or combine rejection with the preserving parser.
+
+`FrameDecoderMachine.lean` implements the total Option-valued certificate decoder
+in 2X+4 time. An injective Boolean output tag separates failure from a successfully
+decoded empty word. The machine consumes its frame and clears non-output storage;
+other verifier inputs require preservation through placement or copying. Bounded
+padded certificates have an exact 2B+|certificate|+4 decoding trace.

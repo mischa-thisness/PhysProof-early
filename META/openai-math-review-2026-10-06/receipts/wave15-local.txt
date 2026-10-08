@@ -1,0 +1,18 @@
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.FrameDecoderMachine
+Full log SHA256: 111351d04bca3f7ab80cf6cfe6d61bd6b4b4f98b6b20d43003e8ecad742b88fe
+
+info: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:303:0: PhysProof.CookLevin.Machines.FrameValidityMachine.allTrace (bits : List Bool) :
+  ∃ steps ≤ 2 * bits.length + 3,
+    Trace machine.step steps (initList machine bits) (haltList machine [(unpairBits bits).isSome])
+info: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:304:0: PhysProof.CookLevin.Machines.FrameValidityMachine.computableInPolyTime :
+  TM2ComputableInPolyTime id (fun b ↦ [b]) fun bits ↦ (unpairBits bits).isSome
+ℹ [8270/8270] Built PhysProof.Foundations.Complexity.CookLevin.FrameDecoderMachine (2.9s)
+info: PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean:437:0: PhysProof.CookLevin.Machines.FrameDecoderMachine.validTrace (word rest : List Bool) :
+  Trace machine.step (3 * word.length + rest.length + 4) (initList machine (pairBits (word, rest)))
+    (haltList machine (outputBits (some word)))
+info: PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean:438:0: PhysProof.CookLevin.Machines.FrameDecoderMachine.allTrace (bits : List Bool) :
+  ∃ steps ≤ 2 * bits.length + 4,
+    Trace machine.step steps (initList machine bits) (haltList machine (outputBits (CertificatePadding.decode bits)))
+info: PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean:439:0: PhysProof.CookLevin.Machines.FrameDecoderMachine.computableInPolyTime :
+  TM2ComputableInPolyTime id outputBits CertificatePadding.decode
+Build completed successfully (8270 jobs).

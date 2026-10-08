@@ -1,0 +1,27 @@
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh
+Full log SHA256: 69d45dfa9b5fc7610ebe11f0ac659e3c23d6b18d2a309091c341386adf5c1ba6
+
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Interactive/Explore.lean:86:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+ℹ [8887/8889] Built PhysProof.Foundations.Complexity.CookLevin.FrameDecoderMachine (1.7s)
+info: PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean:437:0: PhysProof.CookLevin.Machines.FrameDecoderMachine.validTrace (word rest : List Bool) :
+  Trace machine.step (3 * word.length + rest.length + 4) (initList machine (pairBits (word, rest)))
+    (haltList machine (outputBits (some word)))
+info: PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean:438:0: PhysProof.CookLevin.Machines.FrameDecoderMachine.allTrace (bits : List Bool) :
+  ∃ steps ≤ 2 * bits.length + 4,
+    Trace machine.step steps (initList machine bits) (haltList machine (outputBits (CertificatePadding.decode bits)))
+info: PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean:439:0: PhysProof.CookLevin.Machines.FrameDecoderMachine.computableInPolyTime :
+  TM2ComputableInPolyTime id outputBits CertificatePadding.decode
+⚠ [8888/8889] Built PhysProof (23s)
+warning: PhysProof.lean:1153:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1247:0: -- Found 0 errors in 16934 declarations (plus 18508 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+Build completed successfully (8889 jobs).

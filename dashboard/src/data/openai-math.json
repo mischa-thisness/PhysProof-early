@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-08T04:28:29.328547+00:00",
+  "updated_at": "2026-10-08T04:41:51.948205+00:00",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -239,7 +239,7 @@
       "targets": "PvsNPCompiled.lean C4, C5, C7; PolyTime.lean:100-102; TuringComplete.lean:80-82",
       "audit_level": "L2",
       "status": "partial",
-      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. A finite TM2 now evaluates each fixed natural polynomial on unary inputs within a proved polynomial bound, with clean halting tapes. Actual word-length machines and polynomial-bound composition now pass, as do equality/upper-bound comparators with exact residual tapes. A finite splitter preserves both framed words in 3|x|+4 steps. Data-level padding proves bounded certificates are recoverable from exact 2B+1-bit envelopes. Generic phase embedding now preserves successful step counts and neighboring storage; a continuation example runs its own next step. Timed saturated subtraction and clean zero generation supply padding primitives. A total finite-alphabet validator now decides frame validity in 2X+3 time and rejects malformed input with clean output; it consumes its input. Remaining: assembled padding/decoding with preserved inputs, verifier wiring, machine-level certificate normalization, full NP-class equivalence, actual polynomial-time CNF serialization, and unbounded-counter encoding into byte-valued BF cells.",
+      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. A finite TM2 now evaluates each fixed natural polynomial on unary inputs within a proved polynomial bound, with clean halting tapes. Actual word-length machines and polynomial-bound composition now pass, as do equality/upper-bound comparators with exact residual tapes. A finite splitter preserves both framed words in 3|x|+4 steps. Data-level padding proves bounded certificates are recoverable from exact 2B+1-bit envelopes. Generic phase embedding now preserves successful step counts and neighboring storage; a continuation example runs its own next step. Timed saturated subtraction and clean zero generation supply padding primitives. A total finite-alphabet validator now decides frame validity in 2X+3 time and rejects malformed input with clean output; it consumes its input. The total Option-valued envelope decoder now has a 2X+4-time clean computation, with explicit failure and a 2B+certificate-length+4 trace on bounded envelopes. Remaining: padding construction with preserved inputs, verifier wiring and timed inverse-length splitting of original concatenations, machine-level certificate normalization, full NP-class equivalence, actual polynomial-time CNF serialization, and unbounded-counter encoding into byte-valued BF cells.",
       "evidence": [
         "PhysProof/Foundations/Complexity/FiniteComposition.lean",
         "PhysProof/Foundations/Complexity/PolyTimeClosure.lean",
@@ -294,7 +294,12 @@
         "WAVE14-VALIDITY.md",
         "receipts/wave14-local.txt",
         "receipts/wave14-main-build.txt",
-        "receipts/wave14-source-files.json"
+        "receipts/wave14-source-files.json",
+        "PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean",
+        "WAVE15-DECODER.md",
+        "receipts/wave15-local.txt",
+        "receipts/wave15-main-build.txt",
+        "receipts/wave15-source-files.json"
       ]
     },
     {
@@ -863,6 +868,29 @@
         "receipts/wave14-main-build.txt",
         "receipts/wave14-source-files.json"
       ]
+    },
+    {
+      "label": "Wave 14 publication fully verified",
+      "status": "done",
+      "detail": "Exact catalogue match, both sidequest browser suites, 16 core smoke checks, 11 API routes and final full freshness all passed. Zero stale, fidelity, regressed, inconclusive or instrument-failure rows. Atlas 4eb25036e139 shipped at 471782 gzip bytes.",
+      "evidence": [
+        "publication/wave14-final-header-check.json",
+        "publication/wave14-verification.log",
+        "publication/wave14-catalogue-readback.json",
+        "publication/wave14-browser.log"
+      ]
+    },
+    {
+      "label": "Wave 15 total decoder integrated",
+      "status": "done",
+      "detail": "Full main build: 8889 jobs, 16934 declarations plus 18508 generated, six linters passed. The actual finite TM2 computes CertificatePadding.decode on every bit string in 2X+4 time, with injective success/failure output tags and clean storage. Bounded padded certificates decode in exactly 2B+length+4. Padding construction, verifier assembly and timed original-concatenation splitting remain open.",
+      "evidence": [
+        "PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean",
+        "WAVE15-DECODER.md",
+        "receipts/wave15-local.txt",
+        "receipts/wave15-main-build.txt",
+        "receipts/wave15-source-files.json"
+      ]
     }
   ],
   "updates": [
@@ -970,7 +998,7 @@
     {
       "id": "s920-openai-np-encoding",
       "question": "How do the unary-framed, bounded-length, finite-work-alphabet source verifiers map to the original exact-length concatenated InNP definition?",
-      "next_step": "Total frame validity now has a finite 2X+3-time decider, which consumes its input. Retain a copy or combine this rejection logic with the preserving parser; assemble timed padding/decoding, connect the verifier, and prove both NP-class directions without changing the original definition."
+      "next_step": "Total frame validity and actual envelope decoding now have finite linear-time machines. Construct padding while preserving the certificate and question; assemble the verifier and timed inverse-length splitting for the original plain concatenation, then prove both NP-class directions without changing the original definition."
     }
   ],
   "families": [
@@ -9743,6 +9771,26 @@
       "name": "wave14-source-files.json",
       "text": "[\n  {\n    \"path\": \"PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean\",\n    \"lines\": 309,\n    \"sha256\": \"33b68bf1a79953ea7fd322189caa0b3db239e76d1f768c1b82d6b43377f15f8c\"\n  }\n]\n",
       "sha256": "11eec5393bc36c2bcf500ca629b945263455fbd245c94ab93305447f0f67cca9"
+    },
+    {
+      "name": "wave15-continuity-check.json",
+      "text": "{\"ok\": true, \"legacy\": false, \"session_id\": \"920\", \"errors\": []}\n",
+      "sha256": "624bcf0f688237d66ed541a70f4587c0e6eedc1197c1556865321c39fbcbeab6"
+    },
+    {
+      "name": "wave15-local.txt",
+      "text": "Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.FrameDecoderMachine\nFull log SHA256: 111351d04bca3f7ab80cf6cfe6d61bd6b4b4f98b6b20d43003e8ecad742b88fe\n\ninfo: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:303:0: PhysProof.CookLevin.Machines.FrameValidityMachine.allTrace (bits : List Bool) :\n  ∃ steps ≤ 2 * bits.length + 3,\n    Trace machine.step steps (initList machine bits) (haltList machine [(unpairBits bits).isSome])\ninfo: PhysProof/Foundations/Complexity/CookLevin/FrameValidityMachine.lean:304:0: PhysProof.CookLevin.Machines.FrameValidityMachine.computableInPolyTime :\n  TM2ComputableInPolyTime id (fun b ↦ [b]) fun bits ↦ (unpairBits bits).isSome\nℹ [8270/8270] Built PhysProof.Foundations.Complexity.CookLevin.FrameDecoderMachine (2.9s)\ninfo: PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean:437:0: PhysProof.CookLevin.Machines.FrameDecoderMachine.validTrace (word rest : List Bool) :\n  Trace machine.step (3 * word.length + rest.length + 4) (initList machine (pairBits (word, rest)))\n    (haltList machine (outputBits (some word)))\ninfo: PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean:438:0: PhysProof.CookLevin.Machines.FrameDecoderMachine.allTrace (bits : List Bool) :\n  ∃ steps ≤ 2 * bits.length + 4,\n    Trace machine.step steps (initList machine bits) (haltList machine (outputBits (CertificatePadding.decode bits)))\ninfo: PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean:439:0: PhysProof.CookLevin.Machines.FrameDecoderMachine.computableInPolyTime :\n  TM2ComputableInPolyTime id outputBits CertificatePadding.decode\nBuild completed successfully (8270 jobs).\n",
+      "sha256": "0daab12955ca8268f655219881c1d854265e521a1acfed6950812e8d45431c7f"
+    },
+    {
+      "name": "wave15-main-build.txt",
+      "text": "Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh\nFull log SHA256: 69d45dfa9b5fc7610ebe11f0ac659e3c23d6b18d2a309091c341386adf5c1ba6\n\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\nwarning: PhysProof/Interactive/Explore.lean:86:100: This line exceeds the 100 character limit, please shorten it!\nYou can use \"string gaps\" to format long strings: within a string quotation, using a '\\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\nℹ [8887/8889] Built PhysProof.Foundations.Complexity.CookLevin.FrameDecoderMachine (1.7s)\ninfo: PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean:437:0: PhysProof.CookLevin.Machines.FrameDecoderMachine.validTrace (word rest : List Bool) :\n  Trace machine.step (3 * word.length + rest.length + 4) (initList machine (pairBits (word, rest)))\n    (haltList machine (outputBits (some word)))\ninfo: PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean:438:0: PhysProof.CookLevin.Machines.FrameDecoderMachine.allTrace (bits : List Bool) :\n  ∃ steps ≤ 2 * bits.length + 4,\n    Trace machine.step steps (initList machine bits) (haltList machine (outputBits (CertificatePadding.decode bits)))\ninfo: PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean:439:0: PhysProof.CookLevin.Machines.FrameDecoderMachine.computableInPolyTime :\n  TM2ComputableInPolyTime id outputBits CertificatePadding.decode\n⚠ [8888/8889] Built PhysProof (23s)\nwarning: PhysProof.lean:1153:100: This line exceeds the 100 character limit, please shorten it!\n\nNote: This linter can be disabled with `set_option linter.style.longLine false`\ninfo: PhysProof.lean:1247:0: -- Found 0 errors in 16934 declarations (plus 18508 automatically generated ones) in PhysProof with 6 linters\n\n\n-- All linting checks passed!\nBuild completed successfully (8889 jobs).\n",
+      "sha256": "d959e9d3f9b02575988b0ecfbade4f5e8fb6e941c40c21ac75b44086dd12c0db"
+    },
+    {
+      "name": "wave15-source-files.json",
+      "text": "[\n  {\n    \"path\": \"PhysProof/Foundations/Complexity/CookLevin/FrameDecoderMachine.lean\",\n    \"lines\": 446,\n    \"sha256\": \"b73c985b83b1db43f9da6b2760dace43fcf35875e84eb19f0bd521a71276de58\"\n  }\n]\n",
+      "sha256": "a950eabb8b7be6e6ad96aa9469e5efd121de5616b3e8ccee894cc0255d6ec647"
     },
     {
       "name": "wave2-browser.log",
