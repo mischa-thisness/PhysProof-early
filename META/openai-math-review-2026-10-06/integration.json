@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-08T02:54:19.242340+00:00",
+  "updated_at": "2026-10-07 · Codex · session 920",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -239,7 +239,7 @@
       "targets": "PvsNPCompiled.lean C4, C5, C7; PolyTime.lean:100-102; TuringComplete.lean:80-82",
       "audit_level": "L2",
       "status": "partial",
-      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. A finite TM2 now evaluates each fixed natural polynomial on unary inputs within a proved polynomial bound, with clean halting tapes. Remaining: exact-versus-bounded certificate normalization, full NP-class equivalence, actual polynomial-time CNF serialization, and unbounded-counter encoding into byte-valued BF cells.",
+      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. A finite TM2 now evaluates each fixed natural polynomial on unary inputs within a proved polynomial bound, with clean halting tapes. Actual word-length machines and polynomial-bound composition now pass, as do equality/upper-bound comparators with exact residual tapes. Remaining: timed framed-pair splitting, verifier wiring, exact-versus-bounded certificate normalization, full NP-class equivalence, actual polynomial-time CNF serialization, and unbounded-counter encoding into byte-valued BF cells.",
       "evidence": [
         "PhysProof/Foundations/Complexity/FiniteComposition.lean",
         "PhysProof/Foundations/Complexity/PolyTimeClosure.lean",
@@ -268,7 +268,13 @@
         "WAVE10-POLYNOMIAL.md",
         "receipts/wave10-polynomial-local.txt",
         "receipts/wave10-main-build.txt",
-        "receipts/wave10-source-files.json"
+        "receipts/wave10-source-files.json",
+        "PhysProof/Foundations/Complexity/CookLevin/WordLengthMachine.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/UnaryCompare.lean",
+        "WAVE11-LENGTH.md",
+        "receipts/wave11-local.txt",
+        "receipts/wave11-main-build.txt",
+        "receipts/wave11-source-files.json"
       ]
     },
     {
@@ -742,9 +748,37 @@
         "receipts/wave10-main-build.txt",
         "receipts/wave10-source-files.json"
       ]
+    },
+    {
+      "label": "Wave 10 verified publication",
+      "status": "done",
+      "detail": "Code and 11 API routes passed. Exact public catalogue SHA matches, dashboard and Workshop browser suites pass, and the final full header check reports zero stale, fidelity, regressed, inconclusive or instrument failures. Previous failed attempts are retained.",
+      "evidence": [
+        "publication/wave10-deploy-verification.log",
+        "publication/wave10-final-header-check.json",
+        "publication/wave10-catalogue-readback.json",
+        "publication/wave10-browser.log"
+      ]
+    },
+    {
+      "label": "Wave 11 length and comparator integration",
+      "status": "done",
+      "detail": "Full main build: 8880 jobs, 16751 declarations plus 18396 generated declarations, all six linters passed. Actual linear-time length readers, polynomial-bound composition, equality and upper-bound scanners pass pure-kernel guards and concrete execution examples. The full verifier bridge remains open.",
+      "evidence": [
+        "WAVE11-LENGTH.md",
+        "receipts/wave11-main-build.txt",
+        "receipts/wave11-local.txt",
+        "receipts/wave11-source-files.json"
+      ]
     }
   ],
   "updates": [
+    {
+      "date": "2026-10-07",
+      "author": "Codex",
+      "title": "A ruler and comparison dial join the calculator",
+      "text": "Input-length measurement, p(length), unary equality and upper-bound comparisons are now checked machines. A14 stays partial: framed-pair splitting, certificate normalization and full verifier wiring are still open. The prior calculator release passed all publication checks."
+    },
     {
       "date": "2026-10-08T02:54:19.242340+00:00",
       "author": "Codex",
@@ -837,7 +871,7 @@
     {
       "id": "s920-openai-np-encoding",
       "question": "How do the unary-framed, bounded-length, finite-work-alphabet source verifiers map to the original exact-length concatenated InNP definition?",
-      "next_step": "Finite-alphabet restriction, framed-input conversion, and a clean fixed-polynomial unary evaluator are constructed. Build length reading/comparison or padding while preserving input and certificate, then prove exact-versus-bounded normalization and both NP-class directions."
+      "next_step": "Length readers, p(length) and both unary comparison relations are integrated. Build a timed framed-pair splitter and compose initialized machines while preserving x and w; then prove exact-versus-bounded normalization and both NP-class directions. Keep the original NP definition."
     }
   ]
 }

@@ -457,3 +457,27 @@ It is an editorial conflict, not a failed Lean proof. The journal content gate
 passes. The emission-history diagnostic is separate: a new session 922 record
 is now present for the next analytics refresh; no history backfill was performed
 by this sidequest.
+
+
+### Codex continuation: length and comparison are actual machines
+
+The polynomial calculator now has input-length readers and equality/upper-bound
+comparators. The preserving length reader takes exactly 3n+2 transitions and
+restores source and scratch; the clean reader takes n+2 and composes with the
+calculator to compute p(input length). One finite unary scanner supplies both
+a=b and a≤b in min(a,b)+1 transitions, with exact residual operands and untouched
+suffixes. Mixed false/true word data, empty input, unrelated tapes and both
+orders of unequal unary operands have concrete execution examples. The full
+main build passed **8,880 jobs** and all six linters. These are original PhysProof
+constructions over the imported generic machinery. The 316-line result and
+remaining wiring obligations are in `META/openai-math-review-2026-10-06/WAVE11-LENGTH.md`.
+
+Wave 10 publication is now fully verified: catalogue bytes match the public API,
+both sidequest browser suites pass, and the final full header check exits zero
+with no stale, fidelity, regressed, inconclusive or instrument results. Failed
+wave 9 observations remain unchanged. The shared session-920 capsule conflict
+remains an editorial diagnostic; no immutable author record was changed.
+
+In plain language: the ruler, calculator and comparison dial work, with the
+loose tape ends accounted for. Connecting them into one certificate checker is
+still unfinished. Analogy confidence: 98/100.
