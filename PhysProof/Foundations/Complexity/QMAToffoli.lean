@@ -108,6 +108,8 @@ theorem circuit_cons_action (work witness : ℕ) (g : QMAGate) (gs : List QMAGat
     simp [qmaCircuitMatrix]
   rw [hg, ← Matrix.mulVec_mulVec]
 
+/-- By construction the empty word folds to the identity matrix; Mathlib's
+identity action supplies the vector equality. -/
 theorem circuit_nil_action (work witness : ℕ) (v : SourceSpinBasis (work + 1) → ℂ) :
     qmaCircuitMatrix ⟨work, witness, []⟩ *ᵥ v = v := by
   simp [qmaCircuitMatrix]
@@ -115,7 +117,7 @@ theorem circuit_nil_action (work witness : ℕ) (v : SourceSpinBasis (work + 1) 
 /-- Standard exact CCX word, with each T-dagger expanded into seven T gates.
 Gate order selected from Qiskit d6ec0bac4dd354a26cda24794d7ac68123bebdb6,
 crates/circuit/src/standard_gate/mod.rs:1316-1331 (Apache-2.0).
-The Lean semantics must be proved independently below. -/
+The word is proved below against the unchanged Lean matrices. -/
 def qmaToffoliGates (a b c : ℕ) : List QMAGate :=
   [.hadamard c, .controlledNot b c] ++ List.replicate 7 (.phaseT c) ++
   [.controlledNot a c, .phaseT c, .controlledNot b c] ++
@@ -270,7 +272,11 @@ theorem toffoli_wellFormed (work witness : ℕ) (hwitness : witness ≤ work)
 example : QMACircuit.ImplementsPermutation ⟨2, 2, qmaToffoliGates 0 1 2⟩
     (qmaToffoliPermutation 2 id Function.injective_id) :=
   toffoli_implements 2 2 id Function.injective_id
+/-- By construction this truth table flips 110 to 111; the kernel evaluates
+the finite computation. The full circuit equality is a separate theorem above. -/
 example : qmaToffoliBits ![1, 1, 0] = ![1, 1, 1] := by decide
+/-- By construction a zero control preserves 101; the kernel evaluates this
+finite truth-table example. -/
 example : qmaToffoliBits ![1, 0, 1] = ![1, 0, 1] := by decide
 #check hadamard_paintThree
 #check phaseT_paintThree
