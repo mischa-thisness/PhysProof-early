@@ -1,4 +1,5 @@
-import Mathlib
+import Mathlib.Analysis.RCLike.Basic
+import Mathlib.Tactic
 import PhysProof.Util.AssertPureKernel
 
 /-!

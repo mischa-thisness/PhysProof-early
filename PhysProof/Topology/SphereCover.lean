@@ -6,7 +6,15 @@ PhysProof changes: omitted unrelated cell-attachment and local-path-connectivity
 added concrete sphere instances and pure-kernel guards.
 See LICENSES/Apache-2.0.txt.
 -/
-import Mathlib
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
+import Mathlib.Analysis.Normed.Module.Connected
+import Mathlib.Data.Real.StarOrdered
+import Mathlib.Geometry.Manifold.Instances.Sphere
+import Mathlib.Order.BourbakiWitt
+import Mathlib.Tactic
+import Mathlib.Topology.GDelta.MetrizableSpace
 import PhysProof.Topology.PresentationVanKampen
 import PhysProof.Util.AssertPureKernel
 

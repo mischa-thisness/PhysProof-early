@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "author": "Codex",
+  "recorded_at": "2026-10-08T00:55:32.559719+00:00",
+  "before_commit": "0d0ce8e92b2ae6b66a1e06ca8730c7f95161782b",
+  "reason": "Clean-checkout integrity exposed 22 whole-Mathlib imports added beyond the unchanged baseline of 50.",
+  "whole_mathlib_imports_before": 72,
+  "whole_mathlib_imports_after": 50,
+  "baseline_changed": false,
+  "validation": {
+    "command": [
+      "bash",
+      "scripts/lake-build.sh",
+      "PhysProof.Analysis.CoulombForm.FieldAnalysis.HardyField",
+      "PhysProof.Analysis.CoulombForm.FormDomain.TrialSmoothTest",
+      "PhysProof.Analysis.CoulombForm.FormDomain.WeakDerivative",
+      "PhysProof.Analysis.CoulombForm.Ionization.IntegratedStability",
+      "PhysProof.Analysis.CoulombForm.Model",
+      "PhysProof.Analysis.CoulombForm.RadialBounds.SquareCompletion",
+      "PhysProof.Analysis.CoulombForm.Variational.Electrostatic",
+      "PhysProof.Analysis.CoulombForm.Variational.FatouIntegrable",
+      "PhysProof.Analysis.CoulombForm.Variational.HardySquare",
+      "PhysProof.Analysis.CoulombForm.Variational.WeightedVariance",
+      "PhysProof.Combinatorics.PlaneColoring.Assembly",
+      "PhysProof.Combinatorics.PlaneColoring.Basic",
+      "PhysProof.Combinatorics.PlaneColoring.Covering",
+      "PhysProof.Combinatorics.PlaneColoring.Lattice",
+      "PhysProof.Combinatorics.PlaneColoring.MeasurableAssembly",
+      "PhysProof.Foundations.Complexity.FiniteMachineTrace",
+      "PhysProof.Foundations.Complexity.QMA",
+      "PhysProof.Physics.Quantum.EntangledGames",
+      "PhysProof.Physics.Quantum.GridState",
+      "PhysProof.Physics.Quantum.GroverThreeQubit",
+      "PhysProof.Topology.PresentationVanKampen",
+      "PhysProof.Topology.SphereCover"
+    ],
+    "exit_code": 0,
+    "lake_jobs": 3591,
+    "log_sha256": "39851067ab3189ce4215e788c0ee2812ae668fdb9a84f3d77b10522135ad8048",
+    "log": "import-narrowing-build.txt"
+  },
+  "modules": [
+    {
+      "path": "PhysProof/Analysis/CoulombForm/FieldAnalysis/HardyField.lean",
+      "before_sha256": "d5838d4e9de8dfca4368b9cec57c0a9742797a3e39a42e7cfb68947505cee0a7",
+      "after_sha256": "5504c1c7e8d2d27cd994b9c5c19b3c5f53d4b24fd5fd5b8f94d63707bfe77b2b",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Analysis/CoulombForm/FormDomain/TrialSmoothTest.lean",
+      "before_sha256": "b02d788ac8ed75da9f8c80708cfc06e24efa8dcfbc109e4c1e6b13a5dc6f6ed1",
+      "after_sha256": "d8618724641a5dc376ae64cd4a5a1ad5d22cdb543860634ee5a1f1cd1e552d5a",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Analysis/CoulombForm/FormDomain/WeakDerivative.lean",
+      "before_sha256": "746944ab7b916812466489cb78dc63ab5541b417b171fca37911a37c205f14ff",
+      "after_sha256": "d099363ec0066231c27e96335ed73ebc257f9080daaabbbccb044a1eaaf41840",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean",
+      "before_sha256": "82360abd9eb24945aab28ea949e1da2cba9bd7dc67e5df2f39355353c34d0ccf",
+      "after_sha256": "5b6a927e2d70c170692f2b062152a77cde5f68b13ddd64b9d8fd3da322af2f6b",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Analysis/CoulombForm/Model.lean",
+      "before_sha256": "2701f240562f2a358e7a888112e780a7b253b9ed41e34b1a97f3775493fbb080",
+      "after_sha256": "0f96529c25bba1371976a1ea7be38624ffad4c66e43ba540dfa9fd8ed89a4599",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Analysis/CoulombForm/RadialBounds/SquareCompletion.lean",
+      "before_sha256": "9da06d1576e0adde4c74896caf2581a25be3b2e17fd3ed2277c7dfc8d9160ebb",
+      "after_sha256": "d5e3bbd6c0aea41cda3b20885096ff30b383ed1c33cfd1bf488eb8cea9ce1391",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Analysis/CoulombForm/Variational/Electrostatic.lean",
+      "before_sha256": "d9c0a8ac93633a4272f36d1bdfba7dff9467df39ffebd6db178e4e4af58d5e6b",
+      "after_sha256": "e50b19d6c5ef305d7ee6aae21619f5709aaac355ec130a379692a4dfc215af2d",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Analysis/CoulombForm/Variational/FatouIntegrable.lean",
+      "before_sha256": "e306d1a5af41f86162d14aa6dfceb61601c44739524f6a4f9508912677145748",
+      "after_sha256": "1abd5147e606233abd35f6fd1f3fc61d49ae8caf3a825e1b63e749efc6c24af2",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Analysis/CoulombForm/Variational/HardySquare.lean",
+      "before_sha256": "531e5ee93b089fcfc267fccda4c990ecb73c81d7a61d9bb3bb9469309713bf1c",
+      "after_sha256": "f03e84b67ca3e7d373e9801f7a09904662ef48e90c12262acba80d3200749301",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Analysis/CoulombForm/Variational/WeightedVariance.lean",
+      "before_sha256": "618cf794a5cba443a79a7846ce6a3f41d4965edbc69392b9b20d3c11fe08e219",
+      "after_sha256": "d10be1ad9d8274ee71b7d02757af38448b29042992e94c7859f01e1e5d4181cb",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Combinatorics/PlaneColoring/Assembly.lean",
+      "before_sha256": "1014ac48cbbdb54b9b1dfd3282d4130b48052d7b096e955d395775bf765134b2",
+      "after_sha256": "630aaf731b4095bfaedc110ae87f64ef4f4971b987b190438dbd6a19c41a9db5",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Combinatorics/PlaneColoring/Basic.lean",
+      "before_sha256": "382a1c84cc5e5603cc3a3e97f78bcf0c90e1505c96cb28d168e8ac84feb216b7",
+      "after_sha256": "67504c5e0d03ccdf79fc350135833310dbdc0a1c79331be13aaa4174d3d7b52f",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Combinatorics/PlaneColoring/Covering.lean",
+      "before_sha256": "2f1a34ebaf4e5219a7f9a0ad2ca16c119b8ae12ed98e469c6d8347ff4b189c6b",
+      "after_sha256": "02e044dffa7f66687837d5f42eb89b7fb6ba51e345ae6ca94a75d1d2cf90242a",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Combinatorics/PlaneColoring/Lattice.lean",
+      "before_sha256": "e0cc6fa9e038675c13fba99c395c576587f981d245b1c36db1037e9ada5dd3a1",
+      "after_sha256": "f25deac2c12057bc8708336fa949f7c1f1bb3595262ee48640480123877d7cd3",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Combinatorics/PlaneColoring/MeasurableAssembly.lean",
+      "before_sha256": "cb688047eccab625a3ad0054c19a0f93a01ae750b44d6b944fd83dd9b27908c8",
+      "after_sha256": "5dc52f1b67c6de98e6d37c1f658babb106123a50a888b506831c7ac55c536ba3",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Foundations/Complexity/FiniteMachineTrace.lean",
+      "before_sha256": "b6f5c7f0d1e4294f4989a727079792fce331512cf622bdc895f08d90b5b3984f",
+      "after_sha256": "23b29c8fb1cf87589345bbbbe0de8f40a4c04cec089a2b434fcc2173e883af61",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Foundations/Complexity/QMA.lean",
+      "before_sha256": "226e1a5ba23534260027cfc79f74e68d3917544977c65d92e0c236a103943ed4",
+      "after_sha256": "4fb53969735853813698bc16358240dd3d708d9c1acd634efe03a530557d6f2a",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/EntangledGames.lean",
+      "before_sha256": "7357fb36b936d6fcc4f980f2ab04d0ea9fb3cd5c8cb252bd95d4eafc9701eca6",
+      "after_sha256": "08cbf37fd36719a5bbe58aaf12fcabcb92991fe29511bd052c264826a1a112c7",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GridState.lean",
+      "before_sha256": "0c8aa8f529d47a907bd0ed299c88a748a7a9c03b243d62c00d9a9c3d890caaf9",
+      "after_sha256": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/GroverThreeQubit.lean",
+      "before_sha256": "9fd5bc80b4ef2630605cae8c1b311fb75c01e111506c9f60c7872bc8890e8245",
+      "after_sha256": "e1e205fe628a8cc42d14773d143dcbe4532b6b2e65f70a4696e22b22bf93d866",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Topology/PresentationVanKampen.lean",
+      "before_sha256": "5e416c4862614725ef47b791c25d2509713d1594a043120deadb7171e2d42c58",
+      "after_sha256": "4ea6f1279e6574580862e491ec6b9e1857c5c7f43787ecba6f26abd44630fc74",
+      "non_import_lines_identical": true
+    },
+    {
+      "path": "PhysProof/Topology/SphereCover.lean",
+      "before_sha256": "79f07595d48cd3b5eaa60ffae43deeb891748a60ec80085c9a953e6c9470f4b3",
+      "after_sha256": "849c346631dfddc3587170cc3af2ce7ff955c2e3a2590b0da0a0c247ac61df88",
+      "non_import_lines_identical": true
+    }
+  ]
+}

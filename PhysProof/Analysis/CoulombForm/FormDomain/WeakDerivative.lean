@@ -5,7 +5,12 @@ Source: lean/OAI/Analysis/CoulombIonization/FormDomain/WeakDerivative.lean
 PhysProof changes: namespace/imports; IntegratedStability retains only the
 Hardy and energy-lower-bound section. See LICENSES/Apache-2.0.txt.
 -/
-import Mathlib
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts
+import Mathlib.Analysis.Convolution
+import Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.Tactic
 
 namespace PhysProof
 

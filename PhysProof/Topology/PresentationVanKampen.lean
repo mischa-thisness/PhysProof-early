@@ -5,7 +5,14 @@ Source: lean/OAI/GroupTheory/FiniteType/PresentationVanKampen.lean
 PhysProof changes: namespace, import paths and Lean 4.30 compatibility.
 See LICENSES/Apache-2.0.txt.
 -/
-import Mathlib
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
+import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import Mathlib.Analysis.Convex.Contractible
+import Mathlib.Analysis.InnerProductSpace.Basic
+import Mathlib.Data.Real.StarOrdered
+import Mathlib.Order.BourbakiWitt
+import Mathlib.Tactic
+import Mathlib.Topology.Algebra.Module.ModuleTopology
 
 namespace PhysProof
 

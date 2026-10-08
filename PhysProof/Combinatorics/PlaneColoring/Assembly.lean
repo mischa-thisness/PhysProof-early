@@ -5,7 +5,8 @@ Source: lean/OAI/Geometry/PlaneColoring/Assembly.lean
 PhysProof changes: namespace and import paths; Lean 4.30 compatibility.
 See LICENSES/Apache-2.0.txt.
 -/
-import Mathlib
+import Mathlib.Tactic
+import Mathlib.Topology.MetricSpace.Pseudo.Defs
 
 namespace PhysProof
 

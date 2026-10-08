@@ -5,7 +5,11 @@ Source: lean/OAI/Analysis/CoulombIonization/Variational/Electrostatic.lean
 PhysProof changes: namespace/imports; IntegratedStability retains only the
 Hardy and energy-lower-bound section. See LICENSES/Apache-2.0.txt.
 -/
-import Mathlib
+import Mathlib.Analysis.Convolution
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Data.Fin.Tuple.Sort
+import Mathlib.Data.Real.StarOrdered
+import Mathlib.Tactic
 import PhysProof.Analysis.CoulombForm.Model
 
 namespace PhysProof

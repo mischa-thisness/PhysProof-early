@@ -5,7 +5,13 @@ Source: lean/OAI/Analysis/CoulombIonization/Model.lean
 PhysProof changes: namespace/imports; omitted unrelated Thomas–Fermi and
 ionization-asymptotic definitions. See LICENSES/Apache-2.0.txt.
 -/
-import Mathlib
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.Calculus.ContDiff.Defs
+import Mathlib.Analysis.Calculus.LineDeriv.Basic
+import Mathlib.Analysis.Normed.Lp.MeasurableSpace
+import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import Mathlib.MeasureTheory.Measure.Haar.OfBasis
+import Mathlib.Tactic
 
 namespace PhysProof
 

@@ -5,7 +5,12 @@ Source: lean/OAI/Geometry/PlaneColoring/Lattice.lean
 PhysProof changes: namespace and import paths; Lean 4.30 compatibility.
 See LICENSES/Apache-2.0.txt.
 -/
-import Mathlib
+import Mathlib.Algebra.Order.Ring.Star
+import Mathlib.Analysis.Normed.Ring.Lemmas
+import Mathlib.Data.Int.Star
+import Mathlib.Data.ZMod.Basic
+import Mathlib.Tactic
+import Mathlib.Tactic.LinearCombination.Lemmas
 
 namespace PhysProof
 

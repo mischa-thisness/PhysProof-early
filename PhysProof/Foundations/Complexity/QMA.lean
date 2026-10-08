@@ -5,7 +5,11 @@ Source: lean/OAI/MathematicalPhysics/ContinuumCoulomb/Quantum/QuantumVerifier.le
 PhysProof changes: namespace/imports; extracted only circuit prerequisites.
 See LICENSES/Apache-2.0.txt.
 -/
-import Mathlib
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.InnerProductSpace.PiL2
+import Mathlib.Computability.TuringMachine.Computable
+import Mathlib.Order.BourbakiWitt
+import Mathlib.Tactic
 import PhysProof.Foundations.Complexity.QuantumEncoding
 import PhysProof.Util.AssertPureKernel
 import PhysProof.Foundations.Complexity.PolyTime

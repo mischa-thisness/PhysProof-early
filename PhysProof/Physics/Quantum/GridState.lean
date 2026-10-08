@@ -6,7 +6,11 @@ PhysProof changes: namespace, extracted grid Hamiltonian/state/entropy definitio
 omitted PEPS and filter machinery. No area-law proof is claimed.
 See LICENSES/Apache-2.0.txt.
 -/
-import Mathlib
+import Mathlib.Analysis.CStarAlgebra.Matrix
+import Mathlib.Analysis.CStarAlgebra.Module.Constructions
+import Mathlib.Analysis.Matrix.Spectrum
+import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
+import Mathlib.Tactic
 
 namespace PhysProof
 

@@ -1,0 +1,131 @@
+⚠ [3360/3432] Replayed PhysProof.Analysis.CoulombForm.RadialBounds.SquareCompletion
+warning: PhysProof/Analysis/CoulombForm/RadialBounds/SquareCompletion.lean:73:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/CoulombForm/RadialBounds/SquareCompletion.lean:152:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Analysis/CoulombForm/RadialBounds/SquareCompletion.lean:347:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [3363/3432] Replayed PhysProof.Analysis.CoulombForm.FieldAnalysis.HardyField
+warning: PhysProof/Analysis/CoulombForm/FieldAnalysis/HardyField.lean:59:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [3408/3432] Replayed PhysProof.Analysis.CoulombForm.FormDomain.TrialSmoothTest
+warning: PhysProof/Analysis/CoulombForm/FormDomain/TrialSmoothTest.lean:117:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [3411/3432] Replayed PhysProof.Analysis.CoulombForm.Ionization.IntegratedStability
+warning: PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean:120:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [3442/3591] Replayed PhysProof.Foundations.Complexity.QuantumEncoding
+warning: PhysProof/Foundations/Complexity/QuantumEncoding.lean:129:15: This simp argument is unused:
+  List.length_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [List.l̵e̵n̵g̵t̵h̵_̵c̵o̵n̵s̵,̵ ̵L̵i̵s̵t̵.̵flatMap_cons, List.append_assoc, readCount, a.read_encode, ih]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+ℹ [3445/3591] Replayed PhysProof.Foundations.Complexity.PolyTime
+info: PhysProof/Foundations/Complexity/PolyTime.lean:510:0: 'PhysProof.Complexity.p_subset_np' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Complexity/PolyTime.lean:512:0: 'PhysProof.Complexity.p_eq_np_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Complexity/PolyTime.lean:514:0: 'PhysProof.Complexity.pNeNP_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Complexity/PolyTime.lean:516:0: 'PhysProof.Complexity.inP_const_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Complexity/PolyTime.lean:518:0: 'PhysProof.Complexity.inNP_const_true' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Complexity/PolyTime.lean:522:0: InP : DecisionProblem → Prop
+info: PhysProof/Foundations/Complexity/PolyTime.lean:523:0: InNP : DecisionProblem → Prop
+info: PhysProof/Foundations/Complexity/PolyTime.lean:524:0: InP.toInNP : InP ?m.1 → InNP ?m.1
+info: PhysProof/Foundations/Complexity/PolyTime.lean:525:0: p_subset_np : ∀ (L : DecisionProblem), InP L → InNP L
+info: PhysProof/Foundations/Complexity/PolyTime.lean:526:0: p_eq_np_iff : (∀ (L : DecisionProblem), InNP L → InP L) ↔ ∀ (L : DecisionProblem), InP L ↔ InNP L
+info: PhysProof/Foundations/Complexity/PolyTime.lean:527:0: PNeNP : Prop
+info: PhysProof/Foundations/Complexity/PolyTime.lean:528:0: pNeNP_iff : PNeNP ↔ ¬∀ (L : DecisionProblem), InNP L → InP L
+info: PhysProof/Foundations/Complexity/PolyTime.lean:529:0: constTrueMachine : Turing.FinTM2
+info: PhysProof/Foundations/Complexity/PolyTime.lean:530:0: constTrueComputable : Turing.TM2ComputableInPolyTime (fun x ↦ x) (fun b ↦ [b]) fun x ↦ true
+info: PhysProof/Foundations/Complexity/PolyTime.lean:531:0: inP_const_true : InP fun x ↦ true
+info: PhysProof/Foundations/Complexity/PolyTime.lean:532:0: inNP_const_true : InNP fun x ↦ true
+ℹ [3544/3591] Replayed PhysProof.Physics.Quantum.GroverThreeQubit
+info: PhysProof/Physics/Quantum/GroverThreeQubit.lean:46:0: PhysProof.GroverThreeQubit.afterTwo_amplitude (i : Fin 8) : afterTwo i = if i = 0 then 11 / (4 * √8) else -1 / (4 * √8)
+info: PhysProof/Physics/Quantum/GroverThreeQubit.lean:47:0: PhysProof.GroverThreeQubit.successProbability_eq : successProbability = 121 / 128
+⚠ [3590/3591] Replayed PhysProof.Topology.SphereCover
+warning: PhysProof/Topology/SphereCover.lean:110:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Topology/SphereCover.lean:96:32: missing space in the source
+
+This part of the code
+  'n+3) (v'
+should be written as
+  'n + 3)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Topology/SphereCover.lean:121:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Topology/SphereCover.lean:130:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Topology/SphereCover.lean:116:32: missing space in the source
+
+This part of the code
+  'n+3) :'
+should be written as
+  'n + 3)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Topology/SphereCover.lean:158:32: missing space in the source
+
+This part of the code
+  'n+3) :'
+should be written as
+  'n + 3)'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+info: PhysProof/Topology/SphereCover.lean:176:0: @simplyConnected : ∀ {E : Type} [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  (n : ℕ), Module.finrank ℝ E = n + 3 → SimplyConnectedSpace ↑(Sphere E)
+info: PhysProof/Topology/SphereCover.lean:177:0: PhysProof.SphereCover.sphere_three_simplyConnected : SimplyConnectedSpace ↑(Sphere (EuclideanSpace ℝ (Fin 4)))
+warning: PhysProof/Topology/SphereCover.lean:5:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [3591/3591] Built PhysProof.Foundations.Complexity.FiniteMachineTrace (1.8s)
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:28:20: missing space in the source
+
+This part of the code
+  'a=some'
+should be written as
+  'a = some'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:28:37: missing space in the source
+
+This part of the code
+  'a)=some'
+should be written as
+  'a) = some'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:43:35: missing space in the source
+
+This part of the code
+  'a)=some'
+should be written as
+  'a) = some'
+
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+warning: PhysProof/Foundations/Complexity/FiniteMachineTrace.lean:76:1: 'theorem polynomial_eval_mono (p : Polynomial ℕ) {a b : ℕ} (h : a ≤ b) : p.eval a ≤ p.eval b := by
+  induction p using Polynomial.induction_on' with
+  | add p q hp hq => simpa only [Polynomial.eval_add] using Nat.add_le_add hp hq
+  | monomial n x =>
+    simpa only [Polynomial.eval_monomial] using
+      Nat.mul_le_mul_left x
+        (Nat.pow_le_pow_left h n)' starts on column 1, but all commands should start at the beginning of the line.
+
+Note: This linter can be disabled with `set_option linter.style.whitespace false`
+Build completed successfully (3591 jobs).

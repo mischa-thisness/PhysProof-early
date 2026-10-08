@@ -5,7 +5,14 @@ Source: lean/OAI/Analysis/CoulombIonization/FieldAnalysis/HardyField.lean
 PhysProof changes: namespace/imports; IntegratedStability retains only the
 Hardy and energy-lower-bound section. See LICENSES/Apache-2.0.txt.
 -/
-import Mathlib
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.Analysis.Calculus.Deriv.Inv
+import Mathlib.Analysis.Calculus.LineDeriv.Basic
+import Mathlib.Analysis.Convolution
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import Mathlib.Data.Real.StarOrdered
+import Mathlib.MeasureTheory.Function.L2Space
+import Mathlib.Tactic
 import PhysProof.Analysis.CoulombForm.Variational.FatouIntegrable
 import PhysProof.Analysis.CoulombForm.Variational.HardySquare
 

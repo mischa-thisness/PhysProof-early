@@ -5,7 +5,9 @@ lean/OAI/Probability/EntangledGames/Model.lean.
 PhysProof changes: namespace only. This file supplies definitions, not the
 upstream parallel-repetition theorem. See LICENSES/Apache-2.0.txt.
 -/
-import Mathlib
+import Mathlib.Analysis.CStarAlgebra.Classes
+import Mathlib.LinearAlgebra.Matrix.PosDef
+import Mathlib.Tactic
 
 namespace PhysProof
 
