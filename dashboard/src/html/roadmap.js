@@ -53,6 +53,7 @@ export const ROADMAP_CSS = String.raw`
 .pp-roadmap .rm-badge-conflict { color:var(--red); }
 .pp-roadmap .rm-badge-none { color:var(--red); border-style:dashed; }
 .pp-roadmap .rm-badge-unknown { color:var(--text2); border-style:dotted; }
+.pp-roadmap .rm-badge-unverified { color:var(--amber); border-style:dashed; }
 .pp-roadmap details { margin-top:18px; }
 .pp-roadmap summary { min-height:44px; padding:10px 0; cursor:pointer; color:var(--text-bright); font-size:13px; }
 .pp-roadmap .rm-unnamed { list-style:none; margin:0; padding:0; }
@@ -73,8 +74,19 @@ export const ROADMAP_CSS = String.raw`
 //   - renderMd numbers every ordered list from 1. rmListStarts recovers each
 //     list's first number by replaying renderMd's list state machine over the
 //     same lines, and rmRenderBody sets <ol start>.
+// s920 (header freshness, C7):
+//   - The page fetches its two reports once, and the SPA poll re-renders it on
+//     every new sync. initRoadmapView therefore compares the sync the copy was
+//     fetched under (PP_ROADMAP.loadedSync, captured when the fetch STARTS)
+//     with appData.lastSync and soft-reloads when they differ. A soft reload
+//     keeps the previous copies on failure and says the refresh failed; only
+//     the Refresh button's explicit reload clears records it cannot re-read.
+//   - "unverified" (claimed outcome, evidence not verified on the publishing
+//     seat) has its own badge instead of reading "records are not available".
+//   - The text receipt also names the tree the latest data sync published
+//     (appData.state), and says "the same sync" only when the stamps match.
 export const ROADMAP_JS = String.raw`
-var PP_ROADMAP = { roadmap:null, continuity:null, phase:'idle', error:null, continuityError:null, promise:null, events:false };
+var PP_ROADMAP = { roadmap:null, continuity:null, phase:'idle', error:null, continuityError:null, promise:null, events:false, loadedSync:null };
 var PP_ROADMAP_CSS = ${JSON.stringify(ROADMAP_CSS)};
 var RM_REPO = 'https://git.sr.ht/~thisness-us/PhysProof-alpha';
 var RM_AFFIRMATIVE = ['answered','resolved','verified'];
@@ -156,7 +168,7 @@ function rmDecisionIndex(report) {
   });
   return index;
 }
-var RM_LABELS = { open:'open', answered:'answered', resolved:'resolved', revised:'revised', verified:'verified', conflict:'conflicting records', none:'no record', unknown:'status unknown' };
+var RM_LABELS = { open:'open', answered:'answered', resolved:'resolved', revised:'revised', verified:'verified', unverified:'unverified', conflict:'conflicting records', none:'no record', unknown:'status unknown' };
 function rmBadgeStatus(id,index,available) {
   if(!available) return 'unknown';
   var d=index[id]; if(!d) return 'none';
@@ -164,8 +176,9 @@ function rmBadgeStatus(id,index,available) {
 }
 function rmBadge(id,index,available) {
   var status=rmBadgeStatus(id,index,available), d=index[id];
-  var title=status==='unknown' ? 'Decision records are not available, so the status of '+id+' is unknown.'
+  var title=status==='unknown' ? (available ? 'The published records give '+id+' a status this page does not recognise ('+rmText(d && d.status)+').' : 'Decision records are not available, so the status of '+id+' is unknown.')
     : status==='none' ? 'No decision record named '+id+' is in the published session records.'
+    : status==='unverified' ? 'Decision '+id+' · the records claim an outcome, but its evidence could not be verified on the publishing seat (missing evidence file, or no valid follow-up).'+(d && d.text ? ' · '+d.text : '')
     : 'Decision '+id+' · current recorded status: '+RM_LABELS[status]+(d && d.followups ? ' · '+d.followups+' follow-up'+(d.followups===1?'':'s') : '')+(d && d.text ? ' · '+d.text : '');
   return '<span class="rm-badge rm-badge-'+status+'" data-roadmap-decision="'+rmEsc(id)+'" data-roadmap-status="'+status+'" title="'+rmEsc(title)+'">'+rmEsc(RM_LABELS[status])+'</span>';
 }
@@ -173,16 +186,16 @@ function rmReceipts(r,c,cErr) {
   var source;
   if(!r) source='<p>'+(PP_ROADMAP.phase==='loading'?'Loading…':'Not available.')+'</p>';
   else if(r.source==='bundled') source='<p data-roadmap-source="bundled"><strong>Not yet synced from the repository.</strong> This is the copy bundled with the deployed code: '+rmFileLink(r.revision)+' as of commit '+rmCommitLink(r.revision)+(r.uncommitted===true?', with edits not yet committed when the code was built':'')+'.</p>';
-  else source='<p data-roadmap-source="sync">Synced '+rmEsc(rmDate(r.synced_at)||'at an unrecorded time')+'. '+rmFileLink(r.revision)+' as of commit '+rmCommitLink(r.revision)+(r.uncommitted===true?', with edits not yet committed at sync time':'')+'.</p>';
+  else source='<p data-roadmap-source="sync">Synced '+rmEsc(rmDate(r.synced_at)||'at an unrecorded time')+'. '+rmFileLink(r.revision)+' as of commit '+rmCommitLink(r.revision)+(r.uncommitted===true?', with edits not yet committed at sync time':'')+'.'+rmPublishedTree(r)+'</p>';
   var records;
-  if(c) records='<p data-roadmap-records="available">Connected session records, report generated '+rmEsc(rmDate(c.generated_at)||'at an unrecorded time')+' from commit '+rmCommitLink(c.source_revision)+'.</p>';
+  if(c) records='<p data-roadmap-records="available">Connected session records, report generated '+rmEsc(rmDate(c.generated_at)||'at an unrecorded time')+' from commit '+rmCommitLink(c.source_revision)+'.'+(cErr?' <span data-roadmap-records-refresh="failed">The latest refresh of these records failed ('+rmEsc(cErr)+'); this is the previous report.</span>':'')+'</p>';
   else if(cErr) records='<p data-roadmap-records="unavailable">Unavailable ('+rmEsc(cErr)+'). Decision statuses are shown as unknown, not as missing.</p>';
   else records='<p>'+(PP_ROADMAP.phase==='loading'?'Loading…':'Not loaded.')+'</p>';
   return '<div class="rm-receipts"><article class="rm-receipt"><h2>Roadmap text</h2>'+source+'</article><article class="rm-receipt"><h2>Decision statuses</h2>'+records+'</article></div>';
 }
 function rmTally(ids,index,available) {
   if(!ids.length) return '';
-  var seen={}, counts={}, order=['open','revised','answered','resolved','verified','conflict','none','unknown'];
+  var seen={}, counts={}, order=['open','revised','answered','resolved','verified','unverified','conflict','none','unknown'];
   ids.forEach(function(id){ if(seen[id]) return; seen[id]=true; var s=rmBadgeStatus(id,index,available); counts[s]=(counts[s]||0)+1; });
   var total=Object.keys(seen).length;
   return '<p class="rm-muted">'+total+' decision'+(total===1?'':'s')+' named in this roadmap:</p><ul class="rm-tally">'+order.filter(function(s){return counts[s];}).map(function(s){return '<li><span class="rm-badge rm-badge-'+s+'">'+rmEsc(RM_LABELS[s])+'</span> '+counts[s]+'</li>';}).join('')+'</ul>';
@@ -267,9 +280,21 @@ async function rmFetchJson(url) {
     throw new Error(error && error.name==='AbortError' ? 'The request timed out.' : rmText(error && error.message)||'Request failed.');
   } finally { clearTimeout(timer); }
 }
-function rmLoad(force) {
+function rmCurrentSync() { return typeof appData!=='undefined' && appData && appData.lastSync ? appData.lastSync : null; }
+function rmPublishedTree(r) {
+  var st=typeof appData!=='undefined' && appData && appData.state ? appData.state : null;
+  if(!st) return '';
+  var pub=st.sorry_db && typeof st.sorry_db==='object' ? st.sorry_db.publish : null;
+  var head=rmRevision(pub && pub.git_hash_full) || rmRevision(st.git_hash);
+  if(!head) return '';
+  var same=r && r.synced_at && st.synced_at && r.synced_at===st.synced_at;
+  var dirty=pub && pub.tree_dirty===true ? ', with uncommitted changes under PhysProof/' : '';
+  return ' '+(same ? 'The same sync published the tree at commit ' : 'The latest data sync ('+rmEsc(rmDate(st.synced_at)||'at an unrecorded time')+') published the tree at commit ')+rmCommitLink(head)+dirty+'.';
+}
+function rmLoad(force,soft) {
   if(PP_ROADMAP.promise) return PP_ROADMAP.promise;
-  if(!force && PP_ROADMAP.phase!=='idle') return Promise.resolve(PP_ROADMAP.roadmap);
+  if(!force && !soft && PP_ROADMAP.phase!=='idle') return Promise.resolve(PP_ROADMAP.roadmap);
+  var startSync=rmCurrentSync();
   PP_ROADMAP.phase='loading'; PP_ROADMAP.error=null; rmUpdateMounted();
   PP_ROADMAP.promise=(async function(){
     var results=await Promise.allSettled([rmFetchJson('/api/roadmap'),rmFetchJson('/api/session-continuity')]);
@@ -277,12 +302,18 @@ function rmLoad(force) {
     if(r.status==='fulfilled' && r.value && r.value.schema_version===1 && typeof r.value.markdown==='string') PP_ROADMAP.roadmap=r.value;
     else PP_ROADMAP.error=r.status==='rejected' ? r.reason.message : 'Unsupported roadmap format.';
     if(c.status==='fulfilled' && c.value && c.value.schema_version===1 && Array.isArray(c.value.decisions)) { PP_ROADMAP.continuity=c.value; PP_ROADMAP.continuityError=null; }
-    else { PP_ROADMAP.continuityError=c.status==='rejected' ? c.reason.message : 'Unsupported continuity report.'; if(force) PP_ROADMAP.continuity=null; }
+    else { PP_ROADMAP.continuityError=c.status==='rejected' ? c.reason.message : 'Unsupported continuity report.'; if(force && !soft) PP_ROADMAP.continuity=null; }
+    PP_ROADMAP.loadedSync=startSync;
     PP_ROADMAP.phase=PP_ROADMAP.error?'failed':'ready';
     PP_ROADMAP.promise=null; rmUpdateMounted();
     return PP_ROADMAP.roadmap;
   })();
   return PP_ROADMAP.promise;
 }
-function initRoadmapView() { rmInstallStyles(); rmBindEvents(); return rmLoad(false); }
+function initRoadmapView() {
+  rmInstallStyles(); rmBindEvents();
+  var now=rmCurrentSync();
+  if(PP_ROADMAP.phase!=='idle' && !PP_ROADMAP.promise && now && now!==PP_ROADMAP.loadedSync) return rmLoad(false,true);
+  return rmLoad(false);
+}
 `;

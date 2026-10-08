@@ -244,3 +244,21 @@ docs/papers/*.pdf
 /.sorry-db.prev-briefing
 /.sysmetrics.lock
 /.trust-factors.prev.json
+
+# Dashboard publish records and locks (s920 header-freshness design L8,
+# META/s920-header-freshness/DESIGN.md). Seat-local: what this checkout last
+# shipped, its verification verdict, and the publish/autosync serialisation.
+.dashboard-last-sync.json
+.dashboard-last-payload.json.gz
+.dashboard-freshness.json
+.dashboard-publish.lock
+.dashboard-sync.pending
+.publication-receipt.json
+.dashboard-autosync.log
+.dashboard-autosync.log.1
+.dashboard-autosync.lock
+.dashboard-autosync.disabled
+.dashboard-autosync.enabled
+# atomic-write temporaries of the records above (name.<pid>.tmp)
+.dashboard-*.tmp
+META/s920-header-freshness/scratch/

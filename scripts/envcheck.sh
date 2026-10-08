@@ -40,11 +40,19 @@ set -euo pipefail
 SUMMARY_MODE=false
 ASYNC_MODE=false
 FORCE=false
+# --fingerprint (s920, R7 ii of META/s920-header-freshness/DESIGN.md): print
+# the current artifact fingerprint (compute_fingerprint below, the same value
+# a completed replay writes to line 1 of .envcheck-result) and exit. It runs
+# no replay, installs nothing and writes nothing (~0.5 s); exit non-zero when
+# the artifacts cannot be fingerprinted. build-progress-observatory.py
+# compares it with the receipt to tell a current replay from a stale one.
+FINGERPRINT_MODE=false
 for arg in "$@"; do
     case "$arg" in
         --summary) SUMMARY_MODE=true ;;
         --async)   ASYNC_MODE=true ;;
         --force)   FORCE=true ;;
+        --fingerprint) FINGERPRINT_MODE=true ;;
     esac
 done
 
@@ -175,6 +183,11 @@ for root, content in [(Path(".lake/build/lib/lean"), True), (Path(".lake/package
 print(digest.hexdigest())
 PY
 }
+
+if $FINGERPRINT_MODE; then
+    compute_fingerprint
+    exit $?
+fi
 
 cached_fingerprint() { sed -n '1p' "$RESULT_FILE" 2>/dev/null || true; }
 cached_timestamp()   { sed -n '2p' "$RESULT_FILE" 2>/dev/null || true; }

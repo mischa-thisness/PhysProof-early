@@ -90,50 +90,30 @@ def get_sorry_counts():
         return 0, 0
 
 
+def _load_build_status_module():
+    """Load scripts/_build_status.py by path (works from tests/ and scripts/)."""
+    import importlib.util
+    path = Path(__file__).resolve().parent / '_build_status.py'
+    spec = importlib.util.spec_from_file_location('_physproof_build_status', path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+_BUILD_STATUS = _load_build_status_module()
+
+
 def get_build_status():
     """Report verified whole-tree evidence, never infer success from a trace.
 
-    The wrapper removes its exit sidecar when starting and refreshes the clean
+    The derivation lives in scripts/_build_status.py (s920 design R12) so the
+    dashboard's build pill (push-dashboard.sh) and these vitals agree. The
+    wrapper removes its exit sidecar when starting and refreshes the clean
     stamp only after a successful full build. A targeted success cannot renew
-    that certificate; a newer failure or incomplete attempt overrides it.
+    that certificate; a newer failure or incomplete attempt overrides it; a
+    build input edited after a failure turns that failure into 'unknown'.
     """
-    try:
-        stamp = PROJECT_ROOT / '.build-clean-stamp'
-        verified = stamp.stat().st_mtime if stamp.is_file() else None
-        log = PROJECT_ROOT / '.last-build-output'
-        target = PROJECT_ROOT / '.last-build-output.target'
-        result = PROJECT_ROOT / '.last-build-output.exit'
-        attempts = [p.stat().st_mtime for p in (log, target, result) if p.is_file()]
-        latest = max(attempts, default=0)
-        age = max(0, int(time.time() - latest)) if latest else 0
-        if attempts:
-            if not result.is_file():
-                return 'unknown', age  # running or interrupted: not a success
-            completed = result.stat().st_mtime
-            code = result.read_text().strip()
-            if completed < latest or not re.fullmatch(r'[0-9]+', code) or int(code) > 255:
-                return 'unknown', age
-            if int(code) != 0 and (verified is None or completed >= verified):
-                return 'broken', max(0, int(time.time() - completed))
-        if verified is None:
-            return 'unknown', age
-        age = max(0, int(time.time() - verified))
-        required = [PROJECT_ROOT / name for name in
-                    ('PhysProof.lean', 'lake-manifest.json', 'lean-toolchain')]
-        if (not (PROJECT_ROOT / 'PhysProof').is_dir()
-                or not all(p.is_file() for p in required)
-                or not any((PROJECT_ROOT / name).is_file() for name in
-                           ('lakefile.lean', 'lakefile.toml'))):
-            return 'unknown', age
-        sources = list((PROJECT_ROOT / 'PhysProof').rglob('*.lean'))
-        sources += [PROJECT_ROOT / name for name in
-                    ('PhysProof.lean', 'lakefile.lean', 'lakefile.toml',
-                     'lake-manifest.json', 'lean-toolchain')]
-        if any(p.is_file() and p.stat().st_mtime > verified for p in sources):
-            return 'unknown', age
-        return 'clean', age
-    except (OSError, ValueError):
-        return 'unknown', 0
+    return _BUILD_STATUS.get_build_status(PROJECT_ROOT, now=time.time())
 
 
 def sum_output_tokens(session_id, main_jsonl):

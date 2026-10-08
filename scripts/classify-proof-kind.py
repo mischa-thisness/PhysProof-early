@@ -48,6 +48,7 @@ Usage:
 """
 
 import argparse
+import importlib.util
 import json
 import os
 import re
@@ -234,6 +235,46 @@ def _sorry_transitive_names():
     return {(rec.get("module") or "", decl.split(".")[-1])
             for decl, rec in impure.items()
             if "sorryAx" in (rec.get("axioms") or [])}
+
+
+def _census_disclosure():
+    """(census_current, census_generated, reasons) for the census the
+    sorry_transitive and warrant_empty buckets just read (s920, R2).
+
+    Those buckets fail open on a stale census (see `_sorry_transitive_names`),
+    and the dashboard refresh helper deliberately continues when the census
+    cannot be re-measured (an unbuilt edit at close-out: make end never
+    builds). This label is how that degradation is disclosed instead of
+    hidden: compute-trust-weighted.py carries it into `.trust-weighted.json`,
+    push-dashboard.sh ships it, and the header appends "(census stale)".
+
+    The predicate is the census script's own `census_status()` (same .lean
+    key, measured from the oleans now on disk, no .lean newer than its
+    .ilean), imported rather than re-implemented so the label and the
+    helper's `--publish-mode` exit code cannot disagree. Any failure to
+    evaluate it reads as NOT current: the label is never optimistic.
+    """
+    generated = None
+    try:
+        census = load_json(AXIOM_CENSUS_PATH, {})
+        if isinstance(census, dict):
+            generated = census.get("generated")
+    except (OSError, ValueError):
+        pass
+    try:
+        spec = importlib.util.spec_from_file_location(
+            "axiom_closure_census",
+            os.path.join(PROJECT_DIR, "scripts", "axiom-closure-census.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        status = mod.census_status()
+    except Exception as exc:  # noqa: BLE001 — cannot tell ⇒ not current
+        return False, generated, [f"census status could not be evaluated: {exc}"]
+    if not isinstance(status, dict):
+        return False, generated, ["census status was not a dict"]
+    # `is True`, not truthiness: only an explicit True reads as current.
+    return (status.get("current") is True, status.get("generated", generated),
+            list(status.get("reasons") or []))
 
 
 def _module_of_file(path):
@@ -580,8 +621,16 @@ def main():
         })
     vacuous_undisclosed = [v["name"] for v in vacuous_detail if not v["disclosed"]]
 
+    census_current, census_generated, census_reasons = _census_disclosure()
     summary = {
         "generated": datetime.now(timezone.utc).isoformat(),
+        # s920 R2: whether the kernel census behind sorry_transitive and
+        # warrant_empty describes this source tree and build. A label, not a
+        # count: false means those two buckets read the last census that
+        # could be measured (see `_census_disclosure`).
+        "census_current": census_current,
+        "census_generated": census_generated,
+        "census_reasons": census_reasons,
         "counts": counts,
         "total_declarations": sum(counts.values()),
         "honest_genuine_count": counts["genuine"],
@@ -628,6 +677,12 @@ def main():
             "genuine": "default: proof does actual work (or at least typechecks without the above red flags)",
         },
     }
+    if not census_current:
+        print("WARNING: axiom census is not current for this tree "
+              f"(census generated {census_generated}): "
+              + "; ".join(census_reasons)
+              + " — sorry_transitive / warrant_empty read the last measurable "
+              "census; recorded as census_current=false", file=sys.stderr)
     if detector_failures:
         # Surface non-fatal detector crashes (stale-but-present reports) so
         # the briefing can flag that this classification may be stale.

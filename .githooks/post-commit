@@ -46,4 +46,17 @@ if echo "$CHANGED" | grep -q '^heartbeats\.md$' && [ -f "$REPO_ROOT/heartbeats.m
     fi
 fi
 
+# --- dashboard autosync (s920 header-freshness design §2.7) ---
+# Publish the dashboard when the tree moved. dashboard-autosync.sh checks its
+# guards (primary worktree, branch main, .env, not disabled) and the trigger in
+# well under a second, then detaches one coalescing waiter that publishes
+# after a 90 s debounce and at most once per 600 s; it never blocks a commit.
+# Opt out: PHYSPROOF_AUTOSYNC=0 or touch .dashboard-autosync.disabled.
+# Inherited lock descriptors are closed (8/9 may be .session-loop.lock or a
+# build/publish lock held by the process that committed).
+if [ -f "$REPO_ROOT/scripts/dashboard-autosync.sh" ]; then
+    ( cd "$REPO_ROOT" && bash scripts/dashboard-autosync.sh --detach --reason post-commit ) \
+        </dev/null >/dev/null 2>&1 8>&- 9>&- || true
+fi
+
 exit 0

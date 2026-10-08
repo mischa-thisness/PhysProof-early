@@ -178,6 +178,63 @@ async function main() {
   context.fetch = async url => url === '/api/roadmap' ? respond(200, synced) : respond(200, continuity);
   await context.rmLoad(true);
   assert.equal(context.PP_ROADMAP.error, null, 'retry recovers');
-  console.log('PASS roadmap rendering: shared markdown renderer, sections, list numbering, decision badges, unknown vs missing records, bundled and unsynced states, real ROADMAP.md coverage, fetch lifecycle');
+
+  // s920 C7: "unverified" has its own badge; an unrecognised status with
+  // records available is not described as "records are not available".
+  const withUnverified = { ...continuity, decisions: [...continuity.decisions,
+    { decision_id: 'rx-open-item', status: 'open', effective_status: 'unverified', session_id: '999', text: 'Claimed, evidence missing.' }] };
+  withUnverified.decisions = withUnverified.decisions.filter(d => !(d.decision_id === 'rx-open-item' && !d.effective_status));
+  const uvHTML = context.renderRoadmap(synced, withUnverified, null);
+  assert.deepEqual(badges(uvHTML)['rx-open-item'], ['unverified'], 'unverified keeps its own status');
+  assert.ok(uvHTML.includes('class="rm-badge rm-badge-unverified"') && uvHTML.includes('>unverified<'), 'unverified badge and label');
+  assert.ok(uvHTML.includes('could not be verified on the publishing seat'), 'the unverified tooltip says what it means');
+  assert.ok(!/rx-open-item[^>]*title="Decision records are not available/.test(uvHTML), 'unverified is not described as missing records');
+  assert.match(uvHTML, /<li><span class="rm-badge rm-badge-unverified">unverified<\/span> 1<\/li>/, 'the tally counts unverified');
+  assert.ok(mod.ROADMAP_CSS.includes('.rm-badge-unverified'), 'unverified has a style');
+  const oddStatus = { ...continuity, decisions: [{ decision_id: 'rx-open-item', status: 'mystery', session_id: '999', text: 'x' }] };
+  const oddHTML = context.renderRoadmap(synced, oddStatus, null);
+  assert.deepEqual(badges(oddHTML)['rx-open-item'], ['unknown']);
+  assert.ok(oddHTML.includes('a status this page does not recognise (mystery)'), 'records available, status unrecognised');
+
+  // s920 C7: the text receipt names the tree the latest data sync published.
+  const fullHead = '50f5f1589674f48ff9809d2718bbdab00e9d2a68';
+  context.appData = { lastSync: synced.synced_at, state: { git_hash: '50f5f1589', synced_at: synced.synced_at, sorry_db: { publish: { git_hash_full: fullHead, tree_dirty: true } } } };
+  const pubHTML = context.renderRoadmap(synced, continuity, null);
+  assert.ok(pubHTML.includes('The same sync published the tree at commit'), 'same sync stamp says so');
+  assert.ok(pubHTML.includes('/commit/' + fullHead) && pubHTML.includes(', with uncommitted changes under PhysProof/'), 'full revision and dirty flag');
+  context.appData = { lastSync: '2026-10-06T05:00:00Z', state: { git_hash: '50f5f1589', synced_at: '2026-10-06T05:00:00Z', sorry_db: { stats: {} } } };
+  const laterHTML = context.renderRoadmap(synced, continuity, null);
+  assert.ok(laterHTML.includes('The latest data sync (2026-10-06 05:00 UTC) published the tree at commit') && laterHTML.includes('/commit/50f5f1589'), 'a later sync is named with its own stamp');
+  assert.ok(!laterHTML.includes('uncommitted changes under PhysProof/'), 'no dirty claim without provenance');
+  context.appData = { lastSync: null, state: { git_hash: 'not-a-hash' } };
+  assert.ok(!context.renderRoadmap(synced, continuity, null).includes('published the tree'), 'an invalid revision is not shown');
+
+  // s920 C7: an open tab soft-reloads when a new sync lands; a failed soft
+  // reload keeps the previous copies and says so.
+  calls = [];
+  context.fetch = async url => { calls.push(url); return url === '/api/roadmap' ? respond(200, synced) : respond(200, continuity); };
+  context.appData = { lastSync: 'S1' };
+  await context.rmLoad(true);
+  assert.equal(context.PP_ROADMAP.loadedSync, 'S1', 'the copy records the sync it was fetched under');
+  calls = [];
+  await context.initRoadmapView();
+  assert.equal(calls.length, 0, 'same sync: a redraw does not refetch');
+  context.appData.lastSync = 'S2';
+  context.fetch = async url => { calls.push(url); return respond(503, { status: 'unavailable', error: 'Edge hiccup.' }); };
+  await context.initRoadmapView();
+  assert.equal(calls.length, 2, 'a new sync triggers one soft reload of both reports');
+  assert.ok(context.PP_ROADMAP.roadmap && context.PP_ROADMAP.continuity, 'a failed soft reload keeps both previous copies');
+  const softFail = context.renderRoadmap();
+  assert.ok(softFail.includes('The previous copy remains below.'), 'the roadmap failure is disclosed');
+  assert.ok(softFail.includes('data-roadmap-records-refresh="failed"') && softFail.includes('this is the previous report'), 'the records failure is disclosed');
+  assert.ok(Object.values(badges(softFail)).flat().every(st => st !== 'unknown'), 'statuses stay on the previous records');
+  calls = [];
+  await context.initRoadmapView();
+  assert.equal(calls.length, 0, 'a failed soft reload is not retried until the next sync or a click');
+  context.fetch = async url => { calls.push(url); return url === '/api/roadmap' ? respond(200, synced) : respond(503, { error: 'still down' }); };
+  await context.rmLoad(true);
+  assert.equal(context.PP_ROADMAP.continuity, null, 'the explicit Refresh still clears records it cannot re-read');
+  delete context.appData;
+  console.log('PASS roadmap rendering: shared markdown renderer, sections, list numbering, decision badges, unknown vs missing records, bundled and unsynced states, real ROADMAP.md coverage, fetch lifecycle, unverified badge, published-tree receipt, soft reload on a new sync');
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

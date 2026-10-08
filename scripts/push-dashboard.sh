@@ -9,6 +9,22 @@
 #   PHYSPROOF_SYNC_KEY=<sync key>
 #
 # To deploy code changes to the dashboard itself, use: make deploy
+#
+# Environment (s920 header-freshness design, META/s920-header-freshness/DESIGN.md):
+#   DASHBOARD_PAYLOAD_OUT=<path>  payload-only mode (P8): refresh the stores,
+#                                 write the exact payload to <path>, exit 0.
+#                                 No credentials, no Lean build, no network.
+#   PUBLISH_LOCK_WAIT=<s>         wait for .dashboard-publish.lock (P1, 900).
+#   ALLOW_REVISION_REGRESS=1      publish although the live revision is not an
+#                                 ancestor of HEAD (P2 ordering guard).
+#   DASHBOARD_RECORD_NONCE_OUT=<path>
+#                                 after HTTP 200 and the publish record, write
+#                                 this push's nonce to <path>, so a caller can
+#                                 tell its own publish from a concurrent one.
+# Exit codes: 0 synced (or skipped by configuration); 1 refused or failed,
+# including "pushed but not live" from the fidelity check (P7); 64
+# PUBLISH_LOCK_WAIT is not a non-negative integer; 75 another publish held
+# .dashboard-publish.lock for PUBLISH_LOCK_WAIT seconds.
 
 set -euo pipefail
 
@@ -22,6 +38,17 @@ fi
 DASH_URL="${PHYSPROOF_DASH_URL:-}"
 SYNC_KEY="${PHYSPROOF_SYNC_KEY:-}"
 
+# P8 (s920): payload-only mode. Builds what a sync would send and stops before
+# the credential checks, the ordering guard and the POST. The freshness
+# self-test and the checker's fresh tier use it.
+PAYLOAD_OUT="${DASHBOARD_PAYLOAD_OUT:-}"
+if [ -n "$PAYLOAD_OUT" ]; then
+    case "$PAYLOAD_OUT" in
+        /*) ;;
+        *) PAYLOAD_OUT="$PWD/$PAYLOAD_OUT" ;;
+    esac
+fi
+
 # Standalone lifecycle callers may omit dashboard configuration. Deployment
 # sets REQUIRE_DASHBOARD_SYNC=1: an optional skip cannot certify publication.
 skip_dashboard_sync() {
@@ -32,36 +59,234 @@ skip_dashboard_sync() {
     exit 0
 }
 
-if [ -z "$DASH_URL" ]; then
-    echo "⚠ PHYSPROOF_DASH_URL not set. Skipping dashboard sync."
-    echo "  Set it in .env or your shell profile."
-    skip_dashboard_sync
-fi
-
-if [ -z "$SYNC_KEY" ]; then
-    echo "⚠ PHYSPROOF_SYNC_KEY not set. Skipping dashboard sync."
-    skip_dashboard_sync
-fi
-
-# Reject non-HTTPS URLs to avoid sending SYNC_KEY in plaintext
-case "$DASH_URL" in
-    https://*) ;;
-    *)
-        echo "⚠ PHYSPROOF_DASH_URL must use https://. Skipping."
+if [ -z "$PAYLOAD_OUT" ]; then
+    if [ -z "$DASH_URL" ]; then
+        echo "⚠ PHYSPROOF_DASH_URL not set. Skipping dashboard sync."
+        echo "  Set it in .env or your shell profile."
         skip_dashboard_sync
-        ;;
-esac
-
-echo "-> Syncing to dashboard..."
-
-# Gather state (skip lake build if SKIP_BUILD is set — used by post-commit hook)
-BUILD_STATUS="${BUILD_STATUS:-unknown}"
-if [ -z "${SKIP_BUILD:-}" ]; then
-    if bash scripts/lake-build.sh; then
-        BUILD_STATUS="clean"
-    else
-        BUILD_STATUS="broken"
     fi
+
+    if [ -z "$SYNC_KEY" ]; then
+        echo "⚠ PHYSPROOF_SYNC_KEY not set. Skipping dashboard sync."
+        skip_dashboard_sync
+    fi
+
+    # Reject non-HTTPS URLs to avoid sending SYNC_KEY in plaintext
+    case "$DASH_URL" in
+        https://*) ;;
+        *)
+            echo "⚠ PHYSPROOF_DASH_URL must use https://. Skipping."
+            skip_dashboard_sync
+            ;;
+    esac
+fi
+
+# P1 (s920): one publish at a time on this checkout. The refresh helper below
+# rewrites ~25 tracked stores; two concurrent pushes (autosync, make end
+# Phase E, a manual sync) would interleave those writes and could ship a
+# half-written store, the same race class as the s873 empty-payload incident.
+# The lock lives on fd 9 of this shell only. Every long-running child (the
+# Lean build, the refresh helper, the payload builder, the journal push, the
+# freshness check, git fetch over ssh with ControlPersist) is started with
+# 9>&-, so a daemon one of them leaves behind can never pin the lock and
+# wedge every later publish for PUBLISH_LOCK_WAIT seconds (the s786 class).
+PUBLISH_LOCK_WAIT="${PUBLISH_LOCK_WAIT:-900}"
+if ! [[ "$PUBLISH_LOCK_WAIT" =~ ^[0-9]+$ ]]; then
+    echo "push-dashboard.sh: PUBLISH_LOCK_WAIT must be a non-negative integer (got '$PUBLISH_LOCK_WAIT')." >&2
+    exit 64
+fi
+if command -v flock >/dev/null 2>&1; then
+    exec 9>.dashboard-publish.lock
+    if ! flock -n 9; then
+        echo "-> Another dashboard publish holds .dashboard-publish.lock; waiting up to ${PUBLISH_LOCK_WAIT}s..."
+        if ! flock -w "$PUBLISH_LOCK_WAIT" 9; then
+            echo "  ❌ .dashboard-publish.lock still held after ${PUBLISH_LOCK_WAIT}s; nothing was refreshed or sent." >&2
+            exit 75
+        fi
+    fi
+else
+    echo "  ⚠ flock(1) not found: dashboard publishes on this seat are NOT serialised (P1 lock skipped)." >&2
+fi
+
+# BEGIN revision-guard (s920 P2)
+# /api/sync is last-writer-wins: a push from an older checkout, a linked
+# worktree or the other seat silently rolls every header stat back while the
+# sync pill reads "just now" (10 of 500 syncs did, verify-publish-paths L8).
+# Refuse to overwrite a live revision that is not HEAD or an ancestor of HEAD.
+# The live hash is sent back as expected_git_hash, which the worker's
+# compare-and-swap (design W1) checks to close the window between this read
+# and the POST; old workers ignore the key.
+
+# _guard_timeout SECONDS CMD... : run CMD, killed after SECONDS (portable).
+_guard_timeout() {
+    local secs="$1"; shift
+    if command -v timeout >/dev/null 2>&1; then
+        timeout "$secs" "$@"
+        return $?
+    fi
+    "$@" &
+    local pid=$!
+    ( sleep "$secs"; kill "$pid" 2>/dev/null ) &
+    local watcher=$!
+    local rc=0
+    wait "$pid" || rc=$?
+    kill "$watcher" 2>/dev/null || true
+    wait "$watcher" 2>/dev/null || true
+    return $rc
+}
+
+# _guard_fetch: learn commits the other seat pushed. Never prompts; never
+# inherits the publish lock (9>&-), since an ssh ControlPersist master would
+# otherwise hold .dashboard-publish.lock for minutes.
+GUARD_FETCHED=""
+_guard_fetch() {
+    local remote
+    GUARD_FETCHED=""
+    for remote in sourcehut origin; do
+        git remote get-url "$remote" >/dev/null 2>&1 || continue
+        GUARD_FETCHED="${GUARD_FETCHED:+$GUARD_FETCHED and }$remote"
+        if ! _guard_timeout 20 env GIT_TERMINAL_PROMPT=0 git fetch -q --no-tags "$remote" </dev/null >/dev/null 2>&1 9>&-; then
+            echo "  (ordering guard: git fetch $remote failed or timed out)" >&2
+        fi
+    done
+}
+
+# read_live_revision: sets LIVE_REVISION to the git_hash of the newest live
+# sync ('' when the live history is empty) and LIVE_SYNCED_AT to that row's
+# worker timestamp. Returns 1 when the history cannot be read.
+read_live_revision() {
+    LIVE_REVISION=""
+    LIVE_SYNCED_AT=""
+    local out code body parsed
+    out=$(curl -s --connect-timeout 10 --max-time 10 -w $'\n%{http_code}' "${DASH_URL}/api/history" 2>/dev/null 9>&-) || out=$'\n000'
+    code=${out##*$'\n'}
+    body=${out%$'\n'*}
+    if [ "$code" != "200" ]; then
+        echo "  ordering guard: GET ${DASH_URL}/api/history answered HTTP $code" >&2
+        return 1
+    fi
+    parsed=$(printf '%s' "$body" | python3 -c '
+import json, sys
+history = json.load(sys.stdin)
+if not isinstance(history, list):
+    raise SystemExit("history is not a list")
+last = (history[-1] if history else {}) or {}
+print(str(last.get("git_hash") or "").replace("\n", " "))
+print(str(last.get("timestamp") or "").replace("\n", " "))
+') || { echo "  ordering guard: /api/history did not parse" >&2; return 1; }
+    { IFS= read -r LIVE_REVISION || true; IFS= read -r LIVE_SYNCED_AT || true; } <<< "$parsed"
+    return 0
+}
+
+# _guard_own_rewrite LIVE: 0 when LIVE is this checkout's own last publish and
+# was since rewritten away here (amend, rebase, reset). All must hold:
+#   - .dashboard-last-sync.json (written only after HTTP 200 on this checkout)
+#     names LIVE and carries the worker timestamp of the newest live history
+#     row, so nobody has published after this checkout did;
+#   - its seat is this host;
+#   - LIVE is on no local branch, so it was rewritten, not merely checked out
+#     away from (a commit still on main while HEAD is elsewhere is refused).
+# Publishing over such a revision rolls back no one else's work.
+_guard_own_rewrite() {
+    local live="$1" full holders
+    [ -n "${LIVE_SYNCED_AT:-}" ] && [ -f .dashboard-last-sync.json ] || return 1
+    full=$(git rev-parse --verify -q "${live}^{commit}" 2>/dev/null) || return 1
+    python3 - .dashboard-last-sync.json "$live" "$full" "$LIVE_SYNCED_AT" <<'OWNPY' 2>/dev/null || return 1
+import json, socket, sys
+path, live, full, synced_at = sys.argv[1:5]
+with open(path) as f:
+    rec = json.load(f)
+ok = (isinstance(rec, dict)
+      and rec.get('response_timestamp') == synced_at
+      and (rec.get('git_hash_full') == full or rec.get('git_hash') == live)
+      and rec.get('seat') == socket.gethostname())
+raise SystemExit(0 if ok else 1)
+OWNPY
+    holders=$(git for-each-ref --contains "$full" --format='%(refname:short)' refs/heads 2>/dev/null) || return 1
+    [ -z "$holders" ]
+}
+
+# revision_guard LIVE [LABEL]: 0 when publishing HEAD over LIVE is ordered,
+# else 1 (the reason is printed). LABEL prefixes the OK messages.
+revision_guard() {
+    local live="$1" tag="${2:-Ordering guard}" head why
+    head=$(git rev-parse --verify -q HEAD 2>/dev/null) || {
+        echo "  ❌ ordering guard: cannot resolve HEAD here" >&2
+        return 1
+    }
+    if [ -z "$live" ]; then
+        echo "  $tag: no live revision recorded yet; nothing to protect."
+        return 0
+    fi
+    if ! [[ "$live" =~ ^[0-9a-f]{7,40}$ ]]; then
+        echo "  ⚠ Ordering guard: live revision '$live' is not a commit id; ancestry not checked." >&2
+        return 0
+    fi
+    case "$head" in
+        "$live"*)
+            echo "  $tag: live revision $live is HEAD."
+            return 0 ;;
+    esac
+    # Fetch only when the commit is unknown here: fetching cannot change the
+    # ancestry of a commit this checkout already has.
+    git cat-file -e "${live}^{commit}" 2>/dev/null || _guard_fetch
+    local remedy="pull first"
+    if ! git cat-file -e "${live}^{commit}" 2>/dev/null; then
+        why="unknown here even after fetching ${GUARD_FETCHED:-(no sourcehut or origin remote configured)}"
+        remedy="fetch and merge the commits of whoever published it, then push again"
+    elif git merge-base --is-ancestor "$live" HEAD 2>/dev/null; then
+        echo "  $tag: live revision $live is an ancestor of HEAD ${head:0:9}."
+        return 0
+    elif git merge-base --is-ancestor HEAD "$live" 2>/dev/null; then
+        why="behind: HEAD is an ancestor of the live revision, so this push would roll it back"
+        remedy="check out or fast-forward to a branch that contains it, then push again"
+    else
+        why="diverged from HEAD"
+        remedy="merge or rebase onto it, then push again"
+    fi
+    # The live revision may be this checkout's own publish, rewritten since
+    # (git commit --amend or a rebase after an autosync publish). Without this
+    # every later push, autosync, make end and make deploy alike, would be
+    # refused until someone set the override by hand.
+    if _guard_own_rewrite "$live"; then
+        echo "  ⚠ $tag: live revision $live is this checkout's own last publish (seat $(uname -n 2>/dev/null || echo '?'), synced ${LIVE_SYNCED_AT}) and is on no local branch any more ($why: rewritten here by an amend, rebase or reset); publishing HEAD ${head:0:9} over it." >&2
+        return 0
+    fi
+    if [ "${ALLOW_REVISION_REGRESS:-0}" = "1" ]; then
+        echo "  ⚠ Ordering guard OVERRIDDEN (ALLOW_REVISION_REGRESS=1): live revision $live is $why; publishing HEAD ${head:0:9} anyway." >&2
+        return 0
+    fi
+    echo "  ❌ live revision $live is not an ancestor of HEAD ${head:0:9} ($why); $remedy, or set ALLOW_REVISION_REGRESS=1 to publish HEAD over it" >&2
+    return 1
+}
+# END revision-guard
+
+# Fail fast: a push the ordering guard would refuse is refused before the
+# refresh rewrites ~25 stores. The authoritative check runs again right before
+# the POST; a read failure here is left to that check.
+if [ -z "$PAYLOAD_OUT" ] && read_live_revision; then
+    revision_guard "$LIVE_REVISION" "Ordering pre-check" || exit 1
+fi
+
+if [ -n "$PAYLOAD_OUT" ]; then
+    echo "-> Building dashboard payload only (DASHBOARD_PAYLOAD_OUT); nothing will be sent."
+else
+    echo "-> Syncing to dashboard..."
+fi
+
+# Build the tree unless SKIP_BUILD is set (post-commit hook, close-out paths)
+# or this is payload-only mode, which never runs Lean. The published
+# build_status is NOT this result and NOT a BUILD_STATUS environment variable
+# (s920 P3): scripts/_build_status.py derives it from the evidence
+# lake-build.sh leaves on disk, so no caller can assert a status.
+if [ -z "${SKIP_BUILD:-}" ] && [ -z "$PAYLOAD_OUT" ]; then
+    LAKE_RC=0
+    bash scripts/lake-build.sh 9>&- || LAKE_RC=$?
+    case "$LAKE_RC" in
+        0)  echo "  Build: clean" ;;
+        75) echo "  Build: not run (lake-build lock timeout, exit 75; nothing built). The build pill shows what the disk evidence supports, usually unknown." ;;
+        *)  echo "  Build: failed (exit $LAKE_RC)" ;;
+    esac
 fi
 
 GIT_HASH=$(git rev-parse --short HEAD 2>/dev/null || echo "unknown")
@@ -71,22 +296,36 @@ PAYLOAD_FILE=$(umask 077 && mktemp /tmp/physproof-sync-XXXXXX)
 CLEANUP_FILES="$PAYLOAD_FILE"
 trap 'rm -f $CLEANUP_FILES' EXIT
 
+# Provenance of this publish (P5/P6): nonce, revisions, refresh window and the
+# input fingerprint, written by the payload builder for the post-200 record.
+PUBLISH_META_FILE=$(umask 077 && mktemp /tmp/physproof-publish-XXXXXX)
+CLEANUP_FILES="$CLEANUP_FILES $PUBLISH_META_FILE"
+
+_utc_now() {
+    python3 -c 'import datetime; print(datetime.datetime.now(datetime.timezone.utc).isoformat())'
+}
+
 # Deployment invokes this same helper before constructing the atlas snapshot.
+# The helper also regenerates heartbeats.json from heartbeats.md (s920 design
+# §1.4 step 24, moved out of this script and made fail-closed there).
 UNIVERSE_FILE=$(umask 077 && mktemp /tmp/physproof-universe-XXXXXX)
 CLEANUP_FILES="$CLEANUP_FILES $UNIVERSE_FILE"
-bash scripts/refresh-dashboard-metrics.sh "$UNIVERSE_FILE"
-export UNIVERSE_FILE
+REFRESH_STARTED_AT=$(_utc_now)
+bash scripts/refresh-dashboard-metrics.sh "$UNIVERSE_FILE" 9>&-
+REFRESH_FINISHED_AT=$(_utc_now)
+export UNIVERSE_FILE REFRESH_STARTED_AT REFRESH_FINISHED_AT
 
-# Regenerate heartbeats.json from heartbeats.md so the synced payload is fresh
-# (single source of truth; cheap). Non-fatal if the source is absent.
-if [ -f scripts/extract-heartbeats.py ] && [ -f heartbeats.md ]; then
-    python3 scripts/extract-heartbeats.py >/dev/null 2>&1 || true
+# Detect, do not repair: if heartbeats.md is newer than heartbeats.json after
+# the refresh, the helper did not regenerate it and the heartbeats pill ships
+# behind its source.
+if [ -f heartbeats.md ] && { [ ! -f heartbeats.json ] || [ heartbeats.md -nt heartbeats.json ]; }; then
+    echo "  ⚠⚠ heartbeats.json is older than heartbeats.md after the refresh: the helper did not regenerate it (expected refresh-dashboard-metrics.sh to run extract-heartbeats.py)." >&2
 fi
 
-export PAYLOAD_FILE BUILD_STATUS GIT_HASH
-python3 <<'PYSCRIPT'
+export PAYLOAD_FILE GIT_HASH PUBLISH_META_FILE
+python3 9>&- <<'PYSCRIPT'
 import json, sys, os, subprocess, re
-from datetime import datetime
+from datetime import datetime, timezone
 
 sorry_db = {'stats': {}, 'sorrys': []}
 if os.path.isfile('.sorry-db'):
@@ -849,6 +1088,12 @@ if os.path.isfile('.trust-weighted.json'):
         'per_bucket': tw.get('per_bucket', {}),
         'weights_used': tw.get('weights_used', {}),
         'unknown_axioms_count': tw.get('unknown_axioms_count', 0),
+        # s920 R2: whether the kernel-closure census these buckets were
+        # classified against measured the current tree. The producer chain
+        # (classify-proof-kind -> compute-trust-weighted) records it; None
+        # means the producer predates R2, never "current".
+        'census_current': tw.get('census_current'),
+        'census_generated': tw.get('census_generated'),
     }
 
 # Effort summary — per-target investment verdicts (session 248)
@@ -1092,6 +1337,52 @@ try:
 except Exception:
     pass
 
+# Plain-language summary (s920 P4): the header pill's mean gloss confidence,
+# computed once at publish time so every route and tab shows the same number
+# without downloading heartbeats. Same rule and scope as the client fallback
+# (client-app.js renderStats "_plgVals" and the plain-lang modal): every
+# numeric node PLAIN confidence, a narrative's plain_confidence only where the
+# file has no ref gloss (the client's _hasRef test), and every heartbeat plg.
+def _plg_number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+def _js_truthy(value):
+    # JavaScript truthiness: {} and [] are truthy there, falsy in Python.
+    if value is None or value is False or value == '':
+        return False
+    if _plg_number(value):
+        return value != 0 and value == value
+    return True
+
+try:
+    _plg_vals = []
+    _plg_ref = _plg_narr = _plg_hb = 0
+    _ref_files = (references or {}).get('files') or {}
+    for _rk, _rv in _ref_files.items():
+        _rp = _rv.get('plain') if isinstance(_rv, dict) else None
+        if isinstance(_rp, dict) and _plg_number(_rp.get('confidence')):
+            _plg_vals.append(_rp['confidence']); _plg_ref += 1
+    for _nk, _nv in ((narratives or {}).get('files') or {}).items():
+        _ref_entry = _ref_files.get(_nk)
+        _has_ref = _js_truthy(_ref_entry.get('plain')) if isinstance(_ref_entry, dict) else False
+        _nc = _nv.get('plain_confidence') if isinstance(_nv, dict) else None
+        if not _has_ref and _plg_number(_nc):
+            _plg_vals.append(_nc); _plg_narr += 1
+    for _he in ((heartbeats or {}).get('entries') or []):
+        _hp = _he.get('plg') if isinstance(_he, dict) else None
+        if isinstance(_hp, dict) and _plg_number(_hp.get('confidence')):
+            _plg_vals.append(_hp['confidence']); _plg_hb += 1
+    intelligence['plg_summary'] = {
+        'mean': (sum(_plg_vals) / len(_plg_vals)) if _plg_vals else None,
+        'n': len(_plg_vals),
+        'n_ref': _plg_ref,
+        'n_narr': _plg_narr,
+        'n_hb': _plg_hb,
+        'generated': datetime.now(timezone.utc).isoformat(),
+    }
+except Exception as _plge:
+    print(f"  WARNING: plain-language summary failed: {_plge}", file=sys.stderr)
+
 # Build lean file index: basename → full PhysProof/ path for ALL .lean files
 lean_file_index = {}
 for lf in _glob.glob('PhysProof/**/*.lean', recursive=True):
@@ -1116,42 +1407,26 @@ if os.path.isfile('.session-briefing.md'):
     except Exception:
         briefing = ''
 
-# build_status / git_hash: fall back to what is ON DISK rather than to the
-# string 'unknown' (s903). These were read only from the environment, which
-# start-session.sh sets and the deploy path does not, so every `make deploy`
-# published build_status='unknown' no matter how the build had actually gone --
-# the publish path re-measuring nothing, again. `.last-build-output.exit` is
-# written by scripts/lake-build.sh and `.build-clean-stamp` only exists after a
-# clean build, so between them the answer is already recorded.
+# build_status / git_hash: what is ON DISK, never what a caller asserts.
+# s903 moved this off the environment (every `make deploy` had published
+# 'unknown'); s920 P3 finishes the job. The derivation is the shared
+# scripts/_build_status.py (design R12), the same function session-vitals.py
+# uses, and the BUILD_STATUS environment variable is no longer honoured: a
+# caller that exported BUILD_STATUS=clean could otherwise certify an unbuilt
+# tree. It answers only clean / broken / unknown, the client's documented set
+# (the old 'errors' value made the pill vanish), and an old failed sidecar no
+# longer overrides a newer clean stamp (superend's private-log build).
 def _build_status_from_disk():
-    env = os.environ.get('BUILD_STATUS', '').strip()
-    # The shell's default 'unknown' is not evidence. Preserve explicit error
-    # or in-progress states, but even an explicit 'clean' needs a current stamp.
-    if env not in ('', 'unknown', 'clean'):
-        return env
+    import importlib.util as _ilu
     try:
-        with open('.last-build-output.exit') as result:
-            code = result.read().strip()
-    except OSError:
+        _spec = _ilu.spec_from_file_location('_physproof_build_status',
+                                             os.path.join('scripts', '_build_status.py'))
+        _mod = _ilu.module_from_spec(_spec)
+        _spec.loader.exec_module(_mod)
+        return _mod.build_status('.')
+    except Exception as _bse:
+        print(f"  WARNING: build status unavailable ({_bse}); publishing 'unknown'", file=sys.stderr)
         return 'unknown'
-    if code != '0':
-        return 'errors'
-    try:
-        stamp = os.stat('.build-clean-stamp').st_mtime_ns
-        if not os.path.isdir('PhysProof'):
-            return 'unknown'
-        inputs = [name for name in os.listdir('.')
-                  if name.endswith('.lean') or name.startswith('lakefile.')
-                  or name in ('lean-toolchain', 'lake-manifest.json')]
-        def unreadable(error):
-            raise error
-        for directory, _, names in os.walk('PhysProof', onerror=unreadable):
-            inputs.extend(os.path.join(directory, name) for name in names if name.endswith('.lean'))
-        if any(os.stat(name).st_mtime_ns > stamp for name in inputs):
-            return 'unknown'
-    except OSError:
-        return 'unknown'
-    return 'clean'
 
 def _git_hash_from_disk():
     env = os.environ.get('GIT_HASH')
@@ -1218,9 +1493,55 @@ with open('.progress-observatory.json') as progress_file:
 if progress_report.get('schema_version') != 1:
     raise ValueError('Unsupported progress evidence schema; refresh before publishing')
 
+# Provenance of this publish (s920 P5). Nested in sorry_db and intelligence,
+# the two channels /api/sync round-trips verbatim (a top-level key would be
+# dropped by the worker, see the `session` note above). The nonce lets the
+# post-publish check tell "this push landed" from "an older copy is live".
+def _git_out(*args):
+    try:
+        _r = subprocess.run(['git', *args], capture_output=True, text=True, timeout=20)
+        return _r.stdout.strip() if _r.returncode == 0 else None
+    except Exception:
+        return None
+
+def _tree_dirty():
+    try:
+        _r = subprocess.run(['git', 'status', '--porcelain', '--', 'PhysProof'],
+                            capture_output=True, text=True, timeout=60)
+        return bool(_r.stdout.strip()) if _r.returncode == 0 else None
+    except Exception:
+        return None  # unknown, never reported as clean
+
+import uuid as _uuid, socket as _socket
+publish = {
+    'nonce': _uuid.uuid4().hex,
+    'git_hash_full': _git_out('rev-parse', 'HEAD'),
+    'physproof_tree': _git_out('rev-parse', 'HEAD:PhysProof'),
+    'tree_dirty': _tree_dirty(),
+    'seat': _socket.gethostname(),
+    'refresh_started_at': os.environ.get('REFRESH_STARTED_AT'),
+    'refresh_finished_at': os.environ.get('REFRESH_FINISHED_AT'),
+}
+sorry_db['publish'] = dict(publish)
+intelligence['publish'] = dict(publish)
+
+# Input fingerprint of the tree these stores were derived from (P6). The
+# checker recomputes it with the same function; a difference means the tree
+# moved after the ship and its verdict is INCONCLUSIVE, not STALE.
+try:
+    from _input_fingerprint import tree_fingerprint as _tree_fingerprint
+    _fingerprint = _tree_fingerprint('.')
+except Exception as _fpe:
+    _fingerprint = None
+    print(f"  WARNING: tree fingerprint unavailable ({_fpe}); the freshness check cannot tell whether the tree moved after this publish", file=sys.stderr)
+
+_universe = json.load(open(os.environ['UNIVERSE_FILE']))
+if not isinstance(_universe, dict) or 'provenance' not in _universe:
+    print("  WARNING: universe metrics carry no provenance block (design R6); K/decl cannot be attributed to a seat or deflate library", file=sys.stderr)
+
 payload = {
     'sorry_db': sorry_db,
-    'universe_metrics': json.load(open(os.environ['UNIVERSE_FILE'])),
+    'universe_metrics': _universe,
     'audit': audit_db,
     'build_status': _build_status_from_disk(),
     'git_hash': _git_hash_from_disk(),
@@ -1255,6 +1576,9 @@ if roadmap is not None:
     payload['roadmap'] = roadmap
 with open(os.environ['PAYLOAD_FILE'], 'w') as f:
     json.dump(payload, f)
+with open(os.environ['PUBLISH_META_FILE'], 'w') as f:
+    json.dump(dict(publish, git_hash=payload['git_hash'],
+                   tree_fingerprint=_fingerprint), f)
 
 # Validate: warn about nodes without labels
 blank_nodes = [n for n in sorry_db.get('nodes', []) if not n.get('label', '').strip()]
@@ -1265,6 +1589,21 @@ PYSCRIPT
 if [ ! -s "$PAYLOAD_FILE" ]; then
     echo "  Failed to build payload. Skipping."
     exit 1
+fi
+
+# P8: payload-only mode stops here, before the size gate, the ordering guard
+# and the POST. The copy is written owner-only and moved into place whole.
+if [ -n "$PAYLOAD_OUT" ]; then
+    mkdir -p "$(dirname "$PAYLOAD_OUT")"
+    PAYLOAD_OUT_TMP="$PAYLOAD_OUT.$$.tmp"
+    (umask 077 && cp "$PAYLOAD_FILE" "$PAYLOAD_OUT_TMP")
+    mv -f "$PAYLOAD_OUT_TMP" "$PAYLOAD_OUT"
+    PAYLOAD_OUT_SIZE=$(stat -c%s "$PAYLOAD_OUT" 2>/dev/null || stat -f%z "$PAYLOAD_OUT" 2>/dev/null || echo 0)
+    echo "  ✅ Payload written to $PAYLOAD_OUT (${PAYLOAD_OUT_SIZE} bytes); nothing was sent."
+    if [ "$PAYLOAD_OUT_SIZE" -gt 16777216 ]; then
+        echo "  ⚠ This payload is over the 16MB sync limit; a real push would refuse it." >&2
+    fi
+    exit 0
 fi
 
 # Cloudflare KV values have a 25MB limit. Fail below it as a safety net.
@@ -1289,6 +1628,30 @@ if [ "$PAYLOAD_SIZE" -gt 16777216 ]; then
     exit 1
 fi
 
+
+if ! read_live_revision; then
+    if [ "${ALLOW_REVISION_REGRESS:-0}" = "1" ]; then
+        echo "  ⚠ Ordering guard could not read the live revision; publishing anyway (ALLOW_REVISION_REGRESS=1)." >&2
+    else
+        echo "  ❌ Not syncing: the ordering guard could not read the live revision, so it cannot tell whether this push would roll the dashboard back. Retry, or set ALLOW_REVISION_REGRESS=1." >&2
+        exit 1
+    fi
+fi
+if ! revision_guard "$LIVE_REVISION"; then
+    exit 1
+fi
+if [ -n "$LIVE_REVISION" ]; then
+    python3 - "$PAYLOAD_FILE" "$LIVE_REVISION" <<'EXPECTPY'
+import json, sys
+path, live = sys.argv[1], sys.argv[2]
+with open(path) as f:
+    payload = json.load(f)
+payload['expected_git_hash'] = live
+with open(path, 'w') as f:
+    json.dump(payload, f)
+EXPECTPY
+fi
+
 # Push to worker. The sync key goes via stdin (`-H @-`), never as a literal
 # -H argument — a CLI arg is readable in /proc/*/cmdline for the duration of
 # the request (same pattern as emit.sh; deploy-dashboard.sh uses a 0600
@@ -1304,21 +1667,116 @@ BODY=$(echo "$RESPONSE" | head -1)
 
 if [ "$HTTP_CODE" = "200" ]; then
     echo "  ✅ Dashboard synced (${DASH_URL})"
+elif [ "$HTTP_CODE" = "409" ]; then
+    echo "  ❌ Sync refused (HTTP 409): the live revision changed between the ordering check (${LIVE_REVISION:-none}) and the POST. Nothing was overwritten; re-run to check again. $BODY"
+    exit 1
 else
     echo "  ❌ Sync failed (HTTP $HTTP_CODE): $BODY"
     exit 1
 fi
 
+# P6 (s920): record what shipped. .dashboard-last-sync.json names the publish
+# (nonce, the worker's synced_at, revisions, input fingerprint) and
+# .dashboard-last-payload.json.gz is the exact body sent (owner-only; it holds
+# only data already public on the site, the sync key travels in a header).
+# The freshness check and the watchdog read both. Gitignored.
+export SYNC_RESPONSE_BODY="$BODY"
+if python3 - "$PUBLISH_META_FILE" "$PAYLOAD_FILE" <<'RECORDPY'
+import datetime, gzip, json, os, shutil, sys
+meta_path, payload_path = sys.argv[1], sys.argv[2]
+with open(meta_path) as f:
+    meta = json.load(f)
+try:
+    response = json.loads(os.environ.get('SYNC_RESPONSE_BODY') or '{}')
+except ValueError:
+    response = {}
+record = {
+    'nonce': meta.get('nonce'),
+    'response_timestamp': response.get('timestamp') if isinstance(response, dict) else None,
+    'git_hash': meta.get('git_hash'),
+    'physproof_tree': meta.get('physproof_tree'),
+    'tree_fingerprint': meta.get('tree_fingerprint'),
+    'synced_at_local': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    # Context beyond the agreed keys, for humans and the watchdog.
+    'git_hash_full': meta.get('git_hash_full'),
+    'tree_dirty': meta.get('tree_dirty'),
+    'seat': meta.get('seat'),
+    'refresh_started_at': meta.get('refresh_started_at'),
+    'refresh_finished_at': meta.get('refresh_finished_at'),
+}
+# The payload copy goes first: a record is never left pointing at the previous
+# publish's payload. A failure between the two leaves a new payload beside the
+# old record, which the checker's nonce cross-check reports (exit 2).
+tmp = '.dashboard-last-payload.json.gz.%d.tmp' % os.getpid()
+fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+with os.fdopen(fd, 'wb') as raw, gzip.GzipFile(fileobj=raw, mode='wb', mtime=0) as gz, \
+        open(payload_path, 'rb') as src:
+    shutil.copyfileobj(src, gz)
+os.chmod(tmp, 0o600)
+os.replace(tmp, '.dashboard-last-payload.json.gz')
+tmp = '.dashboard-last-sync.json.%d.tmp' % os.getpid()
+try:
+    with open(tmp, 'w') as f:
+        json.dump(record, f, indent=1)
+        f.write('\n')
+    os.replace(tmp, '.dashboard-last-sync.json')
+except BaseException:
+    try:
+        os.unlink(tmp)
+    except OSError:
+        pass
+    raise
+RECORDPY
+then
+    RECORD_OK=true
+else
+    RECORD_OK=false
+    echo "  ⚠⚠ Could not record this publish (.dashboard-last-sync.json / .dashboard-last-payload.json.gz): HTTP 200 landed, but this publication cannot be verified." >&2
+fi
+# DASHBOARD_RECORD_NONCE_OUT: tell the caller which publish is this one, so a
+# record written meanwhile by a concurrent push (autosync) is not taken for it.
+if [ "$RECORD_OK" = true ] && [ -n "${DASHBOARD_RECORD_NONCE_OUT:-}" ]; then
+    python3 -c 'import json, sys; print(json.load(open(sys.argv[1])).get("nonce") or "")' "$PUBLISH_META_FILE" \
+        > "$DASHBOARD_RECORD_NONCE_OUT" 2>/dev/null \
+        || echo "  ⚠ could not write the publish nonce to DASHBOARD_RECORD_NONCE_OUT=$DASHBOARD_RECORD_NONCE_OUT" >&2
+fi
+
+# P7 (s920): prove it landed. The fidelity tier polls the live endpoints until
+# this publish's nonce is visible and compares live with shipped. Exit 1
+# (FIDELITY / REGRESSED / STALE) makes this push exit 1, "pushed but not
+# live"; 2 (the instrument failed) and 3 (inconclusive) are loud but leave the
+# exit status alone. The journals below are still pushed either way.
+PUSH_RC=0
+if [ "$RECORD_OK" != true ]; then
+    # Without a record of this publish the check would poll for the previous
+    # publish's nonce and report "pushed but not live", the wrong diagnosis.
+    echo "  ⚠⚠ Fidelity check skipped: this publish was not recorded, so it is NOT verified." >&2
+elif [ -f scripts/check-dashboard-freshness.py ]; then
+    echo "-> Verifying publication (freshness check, fidelity tier)..."
+    FRESHNESS_RC=0
+    python3 scripts/check-dashboard-freshness.py --tier fidelity --url "$DASH_URL" --root "$PWD" 9>&- || FRESHNESS_RC=$?
+    case "$FRESHNESS_RC" in
+        0) echo "  ✅ Fidelity: the live header inputs are the ones just shipped." ;;
+        1) echo "  ❌ PUSHED BUT NOT LIVE: the fidelity check found live values that differ from what was shipped (see the table above and .dashboard-freshness.json)." >&2
+           PUSH_RC=1 ;;
+        2) echo "  ⚠⚠ Fidelity check could not measure (instrument failure, exit 2): this publication is NOT verified. See .dashboard-freshness.json." >&2 ;;
+        3) echo "  ⚠⚠ Fidelity check inconclusive (exit 3): the tree moved or a build is running; this publication is NOT verified." >&2 ;;
+        *) echo "  ⚠⚠ Fidelity check exited $FRESHNESS_RC (not a documented code): this publication is NOT verified." >&2 ;;
+    esac
+else
+    echo "  ⚠⚠ scripts/check-dashboard-freshness.py is not installed: this publication was NOT verified against the live site." >&2
+fi
+
 # Bridge .claude/sessions/ → JOURNAL/ (skip if already done by caller)
 if [ -z "${SKIP_BRIDGE:-}" ]; then
-    python3 scripts/bridge-journals.py 2>/dev/null || true
+    python3 scripts/bridge-journals.py 2>/dev/null 9>&- || true
 fi
 
 # Push ALL session journals with full markdown content (single bulk request)
 # Skip if SKIP_JOURNALS is set (used by start-session.sh — journals haven't changed)
 if [ -n "${SKIP_JOURNALS:-}" ]; then
     echo "-> Skipping journal push (SKIP_JOURNALS set)"
-    exit 0
+    exit "$PUSH_RC"
 fi
 echo "-> Pushing session journals..."
 # Use a temp file for the Python script to avoid bash double-quote escaping
@@ -1535,7 +1993,7 @@ if total_failed == 0:
 else:
     print(f'  ⚠ Pushed {total_pushed}/{total_pushed+total_failed} journals ({total_failed} failed)')
 PUSH_PY
-python3 "$PUSH_SCRIPT" || echo "  Session journal push failed"
+python3 "$PUSH_SCRIPT" 9>&- || echo "  Session journal push failed"
 
 # Verify: check that the latest session journal made it to the dashboard
 # `grep -oP` is GNU-only: BSD grep rejects -P, so on macOS this returned
@@ -1565,3 +2023,6 @@ if [ -n "$LATEST_SESSION" ]; then
         fi
     fi
 fi
+
+# P7: a push whose data did not land is not a success, even after the journals.
+exit "$PUSH_RC"

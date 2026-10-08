@@ -54,6 +54,66 @@ var BUILD_API_TYPES = new Set(["build", "lakebuild", "error", "pipeline_step"]);
 
 var apiHeaders = { ...corsHeaders, "Cache-Control": "no-cache, no-store" };
 
+// s920 (W2): the header pill's heartbeats summary, {count, svg_count,
+// latest_label, generated}: the same shape and rule as the
+// intelligence.heartbeats_summary that scripts/push-dashboard.sh builds
+// (count defaults to the entry count; svg_count counts entries whose svg is
+// non-blank). Kept under its own small KV key, "heartbeats-summary", written
+// by POST /api/heartbeats and by /api/sync.
+function heartbeatsSummaryFrom(hb) {
+  if (!hb || typeof hb !== "object" || Array.isArray(hb)) return null;
+  const entries = Array.isArray(hb.entries) ? hb.entries : [];
+  const count = (typeof hb.count === "number" && Number.isFinite(hb.count)) ? hb.count : entries.length;
+  const svgCount = entries.filter(e => e && typeof e === "object" && String(e.svg || "").trim()).length;
+  return {
+    count,
+    svg_count: svgCount,
+    latest_label: hb.latest_label === undefined ? null : hb.latest_label,
+    generated: typeof hb.generated === "string" ? hb.generated : null,
+  };
+}
+function validHeartbeatsSummary(s) {
+  return !!s && typeof s === "object" && !Array.isArray(s) && typeof s.count === "number"
+    && (s.generated === null || s.generated === undefined || (typeof s.generated === "string" && s.generated.length <= 64));
+}
+function summaryStamp(s) {
+  const t = s && typeof s.generated === "string" ? Date.parse(s.generated) : NaN;
+  return Number.isFinite(t) ? t : -Infinity;
+}
+// Whether summary a is newer content than summary b. Heartbeats are only ever
+// added, so the higher count wins; the generated stamp breaks a tie (an SVG
+// added to an existing entry). The stamp alone is not a content version: it is
+// the extraction time, and sync-heartbeats.sh re-extracts just before every
+// POST, so a POST from a checkout that is behind carries a newer stamp with a
+// lower count. The client's ppHbNewer (client-app.js) uses the same rule.
+function heartbeatsSummaryNewer(a, b) {
+  if (!validHeartbeatsSummary(a) || !Number.isFinite(a.count)) return false;
+  if (!b || typeof b !== "object" || typeof b.count !== "number" || !Number.isFinite(b.count)) return true;
+  if (a.count !== b.count) return a.count > b.count;
+  return summaryStamp(a) > summaryStamp(b);
+}
+async function readHeartbeatsSummary(env) {
+  try {
+    const s = await env.PHYSPROOF.get("heartbeats-summary", "json");
+    return validHeartbeatsSummary(s) ? s : null;
+  } catch { return null; }
+}
+// Two revision ids name the same commit when they are equal, or when both are
+// abbreviations of at least 7 hex digits and one is a prefix of the other
+// (seats can abbreviate to different lengths).
+function sameRevision(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || !a || !b) return false;
+  if (a === b) return true;
+  const x = a.toLowerCase(), y = b.toLowerCase();
+  return x.length >= 7 && y.length >= 7 && /^[0-9a-f]+$/.test(x) && /^[0-9a-f]+$/.test(y) && (x.startsWith(y) || y.startsWith(x));
+}
+async function readSyncMeta(env) {
+  try {
+    const m = await env.PHYSPROOF.get("sync-meta", "json");
+    return m && typeof m === "object" && !Array.isArray(m) ? m : null;
+  } catch { return null; }
+}
+
 function supportedProgress(report) {
   return report && report.schema_version === 1
     && typeof report.source_revision === "string"
@@ -546,7 +606,19 @@ export async function handleApiRequest(request, env, path, url) {
       }
 
       if (path === "/api/intelligence") {
-        const data = await env.PHYSPROOF.get("intelligence", "json") || null;
+        // s920 (W2): a heartbeat POST cannot patch the ~1.4 MB intelligence blob
+        // safely (a read-modify-write would race /api/sync and could roll every
+        // other stat back), so it writes the small "heartbeats-summary" key and
+        // the response overlays it here when it is newer content (higher
+        // count; on equal counts, the newer stamp). KV is not changed.
+        const [data, hbSummary] = await Promise.all([
+          env.PHYSPROOF.get("intelligence", "json"),
+          readHeartbeatsSummary(env),
+        ]);
+        if (data && typeof data === "object" && !Array.isArray(data) && Object.keys(data).length > 0 && hbSummary
+            && heartbeatsSummaryNewer(hbSummary, data.heartbeats_summary)) {
+          data.heartbeats_summary = hbSummary;
+        }
         return Response.json(data || {}, { headers: apiHeaders });
       }
 
@@ -563,8 +635,18 @@ export async function handleApiRequest(request, env, path, url) {
         if (rawBody.length > 4 * 1024 * 1024) {
           return new Response(JSON.stringify({ error: "Request too large" }), { status: 413, headers: apiHeaders });
         }
-        await env.PHYSPROOF.put("heartbeats", rawBody);
-        return Response.json({ ok: true, bytes: rawBody.length }, { headers: apiHeaders });
+        // s920 (W2): derive the header's heartbeats summary from the same body,
+        // parsed once, so the pill and /api/heartbeats move together on the
+        // fast paths (emit-heartbeat.sh, .githooks/post-commit) instead of the
+        // pill lagging until the next full push. A body that does not parse is
+        // still stored verbatim, as before; it just yields no summary.
+        let hbParsed = null;
+        try { hbParsed = JSON.parse(rawBody); } catch { hbParsed = null; }
+        const hbSummary = heartbeatsSummaryFrom(hbParsed);
+        const hbWrites = [env.PHYSPROOF.put("heartbeats", rawBody)];
+        if (hbSummary) hbWrites.push(env.PHYSPROOF.put("heartbeats-summary", JSON.stringify(hbSummary)));
+        await Promise.all(hbWrites);
+        return Response.json({ ok: true, bytes: rawBody.length, summary: hbSummary }, { headers: apiHeaders });
       }
 
       if (path === "/api/heartbeats") {
@@ -707,13 +789,53 @@ export async function handleApiRequest(request, env, path, url) {
         if (Object.prototype.hasOwnProperty.call(body, "roadmap") && !supportedRoadmapInput(body.roadmap)) {
           return Response.json({ error: "Unsupported roadmap payload (schema_version 1; markdown 1.." + ROADMAP_MAX_CHARS + " chars; revision a hex commit or null; uncommitted a boolean or null)" }, { status: 400, headers: apiHeaders });
         }
+        // s920 (W1): compare-and-swap on the published revision. /api/sync was
+        // last-writer-wins, and 10 of 500 syncs had rolled the site back to an
+        // ancestor or overwritten it from a diverged tree. A pusher that
+        // checked the live revision (scripts/push-dashboard.sh, P2) sends what
+        // it saw as expected_git_hash; if the stored revision has moved since,
+        // the write is refused with 409 and nothing is stored. Enforced only
+        // when the body carries expected_git_hash as a string, so a pusher that
+        // predates the field (the other seat's older script) is unaffected;
+        // force: true bypasses. Re-pushing the stored revision always passes.
+        // KV has no atomic CAS, so two syncs inside about a second can still
+        // interleave; at this write rate that window is accepted.
+        if (typeof body.expected_git_hash === "string" && body.force !== true) {
+          let storedHash = "";
+          const meta = await readSyncMeta(env);
+          if (meta && typeof meta.git_hash === "string") {
+            storedHash = meta.git_hash;
+          } else {
+            // No sync-meta yet (the first sync after this check deployed):
+            // the newest history row carries the same git_hash.
+            try {
+              const h = await env.PHYSPROOF.get("history", "json");
+              if (Array.isArray(h) && h.length && h[h.length - 1] && typeof h[h.length - 1].git_hash === "string") storedHash = h[h.length - 1].git_hash;
+            } catch { storedHash = ""; }
+          }
+          const incoming = typeof body.git_hash === "string" ? body.git_hash : "";
+          if (storedHash && !sameRevision(body.expected_git_hash, storedHash) && !sameRevision(incoming, storedHash)) {
+            return Response.json({
+              error: "Revision conflict: the live dashboard is at " + storedHash + ", not the expected " + (body.expected_git_hash || "(none)")
+                + ". Another publisher wrote after this push checked; pull and merge, then push again (or send force: true).",
+              code: "revision_conflict",
+              live_git_hash: storedHash,
+              expected_git_hash: body.expected_git_hash,
+              git_hash: incoming,
+            }, { status: 409, headers: apiHeaders });
+          }
+        }
+        // One stamp per sync: state.synced_at, last-sync, sync-meta, the roadmap
+        // copy and the history row all carry the same instant, so a reader can
+        // tell that two keys came from the same POST.
+        const syncedAt = new Date().toISOString();
         const state = {
           sorry_db: body.sorry_db,
           audit: body.audit || {},
           build_status: body.build_status || "unknown",
           git_hash: body.git_hash || "",
           lessons: body.lessons || "",
-          synced_at: new Date().toISOString(),
+          synced_at: syncedAt,
         };
         var kvWrites = [env.PHYSPROOF.put("current-state", JSON.stringify(state))];
         if (body.audit) kvWrites.push(env.PHYSPROOF.put("audit-db", JSON.stringify(body.audit)));
@@ -746,7 +868,17 @@ export async function handleApiRequest(request, env, path, url) {
         if (body.session_continuity) kvWrites.push(env.PHYSPROOF.put("session-continuity", JSON.stringify(body.session_continuity)));
         if (body.roadmap) kvWrites.push(env.PHYSPROOF.put("roadmap", JSON.stringify({ schema_version: 1, markdown: body.roadmap.markdown,
           revision: body.roadmap.revision || null, uncommitted: typeof body.roadmap.uncommitted === "boolean" ? body.roadmap.uncommitted : null,
-          synced_at: new Date().toISOString() })));
+          synced_at: syncedAt })));
+        // s920 (W2): keep the small heartbeats-summary key in step with the
+        // heartbeats this sync carries (the push's own summary when present,
+        // else derived from body.heartbeats), so the overlay in GET
+        // /api/intelligence agrees with /api/heartbeats after a full push too.
+        const syncHb = (body.intelligence && validHeartbeatsSummary(body.intelligence.heartbeats_summary))
+          ? body.intelligence.heartbeats_summary : heartbeatsSummaryFrom(body.heartbeats);
+        if (syncHb) kvWrites.push(env.PHYSPROOF.put("heartbeats-summary", JSON.stringify({
+          count: syncHb.count, svg_count: typeof syncHb.svg_count === "number" ? syncHb.svg_count : 0,
+          latest_label: syncHb.latest_label === undefined ? null : syncHb.latest_label,
+          generated: typeof syncHb.generated === "string" ? syncHb.generated : null })));
         if (body.universe_metrics) kvWrites.push(env.PHYSPROOF.put("universe-metrics", JSON.stringify(body.universe_metrics)));
         // s873 (MORE-audit H): durable lessons store — journal insights from
         // .strategy-index.json, its own key so /api/intelligence stays lean.
@@ -755,16 +887,25 @@ export async function handleApiRequest(request, env, path, url) {
           kvWrites.push(env.PHYSPROOF.put("session-briefing", body.briefing));
           kvWrites.push(env.PHYSPROOF.put("session-briefing-meta", JSON.stringify({
             session_id: body.briefing_session_id || "",
-            synced_at: new Date().toISOString(),
+            synced_at: syncedAt,
             size_bytes: body.briefing.length,
           })));
         }
-        kvWrites.push(env.PHYSPROOF.put("last-sync", new Date().toISOString()));
+        kvWrites.push(env.PHYSPROOF.put("last-sync", syncedAt));
+        // s920 (W1): the revision this sync published, in a ~100-byte key the
+        // compare-and-swap above can read without parsing the ~2 MB
+        // current-state. nonce is the push's own provenance nonce
+        // (sorry_db.publish.nonce) when it sends one.
+        const publishRec = body.sorry_db && typeof body.sorry_db === "object" ? body.sorry_db.publish : null;
+        kvWrites.push(env.PHYSPROOF.put("sync-meta", JSON.stringify({
+          git_hash: body.git_hash || "", synced_at: syncedAt,
+          nonce: publishRec && typeof publishRec.nonce === "string" ? publishRec.nonce.slice(0, 64) : null,
+        })));
         await Promise.all(kvWrites);
         const history = await env.PHYSPROOF.get("history", "json") || [];
         const stats = body.sorry_db?.stats || {};
         history.push({
-          timestamp: new Date().toISOString(),
+          timestamp: syncedAt,
           total: stats.total || 0, done: stats.done || 0,
           ready: stats.ready || 0, blocked: stats.blocked || 0,
           stuck: stats.stuck || 0, git_hash: body.git_hash || "",

@@ -294,8 +294,7 @@ supersession:
 	@python3 scripts/generate-papers.py 2>&1 | tail -3 | sed 's/^/  /'
 	@echo "  Exporting papers to Papers/..."
 	@python3 scripts/export-papers-html.py --clean 2>&1 | sed 's/^/  /'
-	@echo "  Computing universe metrics..."
-	@python3 scripts/compute-universe-metrics.py > /dev/null 2>&1
+	@echo "  Universe metrics ship with the push below (s920 L1: no standalone POST)."
 	@bash scripts/push-diagrams.sh 2>/dev/null | sed 's/^/  /' || true
 	@bash scripts/push-dashboard.sh 2>&1 | sed 's/^/  /'
 	@echo ""
@@ -531,6 +530,7 @@ test: test-bound-widening honesty-self-test
 	@python3 tests/session-vitals-regression.py
 	@bash tests/envcheck-wrapper-regression.sh
 	@python3 tests/push-dashboard-prerequisites.py
+	@python3 tests/dashboard-freshness-check.py
 	@node tests/sync-universe-metrics.mjs
 	@node tests/progress-api.mjs
 	@node tests/progress-rendering.js
@@ -874,10 +874,8 @@ regenerate:
 	@python3 scripts/generate-papers.py
 	@echo "Exporting papers to Papers/..."
 	@python3 scripts/export-papers-html.py --clean
-	@echo "Computing universe metrics..."
-	@python3 scripts/compute-universe-metrics.py
 	@bash scripts/push-diagrams.sh 2>/dev/null || true
-	@echo "Syncing to dashboard..."
+	@echo "Syncing to dashboard (universe metrics ship with it; s920 L1)..."
 	@bash scripts/push-dashboard.sh
 	@echo ""
 	@echo "Dashboard regenerated (references + narratives + metrics + diagrams + sync)."
@@ -894,6 +892,23 @@ deploy:
 .PHONY: sync
 sync:
 	@bash scripts/push-dashboard.sh
+
+# Post-publish freshness check (s920 design §3, META/s920-header-freshness/).
+# Compares every header stat live vs shipped vs freshly re-derived in a
+# sandbox; exit 0 OK, 1 FIDELITY/STALE/REGRESSED, 2 instrument failure,
+# 3 inconclusive only. Writes .dashboard-freshness.json.
+.PHONY: dashboard-freshness dashboard-freshness-selftest
+dashboard-freshness:
+	@python3 scripts/check-dashboard-freshness.py --tier full
+
+# Planted-stale drill (design §4.2): slow, real-shape, needs a quiet window
+# (no concurrent build or publish; memory integrity_needs_a_quiet_window).
+dashboard-freshness-selftest:
+	@if [ -f tests/dashboard-freshness-drill.py ]; then \
+		python3 tests/dashboard-freshness-drill.py; \
+	else \
+		echo "dashboard-freshness-selftest: tests/dashboard-freshness-drill.py is not installed (design §4.2)" >&2; exit 2; \
+	fi
 
 docs:
 	@python3 scripts/fetch-hypothesis-docs.py
@@ -1586,12 +1601,21 @@ rigor-selftest:
 
 # Opt-in gate. Reports red today by design — see docs/RIGOR-DETECTORS.md
 # for the triage state of each family.
+#
+# s920 (design L7 side fix): every gate runs even when an earlier one is red.
+# As five separate recipe lines, the dimensional gate's 16 pre-existing highs
+# aborted the recipe, so measurement-hygiene, unfalsifiable, kernel-trust and
+# phantom-enforcement never ran (or refreshed their reports) from
+# rigor-gate-advisory. A `-` prefix on each line would run them all but make
+# this strict gate always exit 0; collecting the status keeps it strict.
 rigor-gate:
-	@python3 scripts/detect-dimensional-inconsistency.py --gate --summary
-	@python3 scripts/detect-measurement-hygiene.py --gate --summary
-	@python3 scripts/detect-unfalsifiable-prediction.py --gate --summary
-	@python3 scripts/detect-kernel-trust-extension.py --gate --summary
-	@python3 scripts/detect-phantom-enforcement.py --gate --summary
+	@fail=0; \
+	python3 scripts/detect-dimensional-inconsistency.py --gate --summary || fail=1; \
+	python3 scripts/detect-measurement-hygiene.py --gate --summary || fail=1; \
+	python3 scripts/detect-unfalsifiable-prediction.py --gate --summary || fail=1; \
+	python3 scripts/detect-kernel-trust-extension.py --gate --summary || fail=1; \
+	python3 scripts/detect-phantom-enforcement.py --gate --summary || fail=1; \
+	exit $$fail
 
 # Advisory form for INTEGRITY_CHECKS (prop-2026-08-04-002, approved): the
 # rigor gates must be RUN by the lifecycle — "measured only when a human

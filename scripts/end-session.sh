@@ -966,8 +966,13 @@ PID_JOURNAL_QUALITY=$!
 
 # 10b. Emission compliance recording
 (
-    SID_NUM=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 | grep -oE '[0-9]+' | tail -1 || echo "0")
-    python3 scripts/emission-compliance.py --record "$SID_NUM" --summary 2>/dev/null || echo "(compliance recording failed)"
+    # s920 R10: the session id is CURRENT_SID (parsed from .session-number at
+    # the top of this script). The old `ls -t | head -1 | ... || echo "0"`
+    # parse, under pipefail, took SIGPIPE on ls and appended "0", giving
+    # $'919\n0'; argparse rejected it, stderr went to /dev/null, and no
+    # compliance row was recorded from s913 on (verify-publish-paths S7).
+    SID_NUM="$CURRENT_SID"
+    python3 scripts/emission-compliance.py --record "$SID_NUM" --summary 2>&1 || echo "(compliance recording failed)"
 ) > "$TMPDIR_END/compliance" &
 PID_COMPLIANCE=$!
 
@@ -1192,7 +1197,10 @@ except Exception:
         SHOULD_ARCHIVE=true
     fi
     if [ "$SHOULD_ARCHIVE" = true ]; then
-        SID=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 | grep -oE '[0-9]+' | tail -1 || echo 0)
+        # s920 R10: same idiom as the compliance parse; under pipefail the old
+        # `ls -t | head -1 | ... || echo 0` could yield $'919\n0' and a
+        # directory name with a newline in it.
+        SID="$CURRENT_SID"
         ARCHIVE_DIR=".proof-agents/archive/session-${SID}"
         mkdir -p "$ARCHIVE_DIR"
         mv .proof-agents/agent-*.md "$ARCHIVE_DIR/" 2>/dev/null || true
@@ -1737,11 +1745,19 @@ SESSION_RECAP=$(python3 scripts/session_helpers.py session-recap \
     --new-proofs "$NEW_PROOFS" --done "$DONE" --total "$TOTAL" 2>/dev/null || echo "$MSG")
 
 # Parallel: dashboard sync, SourceHut sync, session recap emit, usage stats
-# BUILD_STATUS is re-derived here (not asserted "clean" — audit 2026-06-10):
-# Phase B's generate-guards.py may have touched .lean files since the
-# Phase B derivation, so check the stamp again right before publishing.
+# The build status is not passed in: push-dashboard.sh derives it from disk
+# evidence at payload time with scripts/_build_status.py (s920 P3), which is
+# also after Phase B's generate-guards.py may have touched .lean files.
+# Phase E tells "this push shipped" from its own record, not from a scan of
+# its output (memory output_scan_fails_open): push-dashboard.sh rewrites
+# .dashboard-last-sync.json only after HTTP 200 and writes that publish's nonce
+# to DASHBOARD_RECORD_NONCE_OUT. Comparing the two nonces (not file times)
+# keeps a record written meanwhile by an autosync push, which this push may
+# have waited for on .dashboard-publish.lock, from being taken for this one.
+rm -f "$TMPDIR_END/dashboard-sync.nonce"
 (
-    SKIP_BUILD=1 SKIP_BRIDGE=1 BUILD_STATUS="$(derive_build_status)" bash scripts/push-dashboard.sh 2>&1  # SKIP_BRIDGE: already bridged in Phase A
+    DASHBOARD_RECORD_NONCE_OUT="$TMPDIR_END/dashboard-sync.nonce" \
+        SKIP_BUILD=1 SKIP_BRIDGE=1 bash scripts/push-dashboard.sh 2>&1  # SKIP_BRIDGE: already bridged in Phase A
 ) > "$TMPDIR_END/dashboard-sync" &
 PID_DASH=$!
 
@@ -1757,11 +1773,10 @@ DURABILITY_TAG=$([ "${PUSH_OK:-0}" -eq 1 ] && echo "" || echo " · ⚠ UNPUSHED 
 bash scripts/emit.sh session_end "$SID" "${SESSION_RECAP}${DURABILITY_TAG}" 2>/dev/null &
 PID_EMIT_END=$!
 
-# Universe metrics (Kolmogorov density, bootstrap chain, etc.)
-(
-    python3 scripts/compute-universe-metrics.py 2>&1
-) > "$TMPDIR_END/universe-metrics" &
-PID_UNIV=$!
+# Universe metrics ship inside the push above (refresh-dashboard-metrics.sh
+# computes them with --local). The standalone POST that used to run here was a
+# second, unordered writer of KV universe-metrics that also wrote when the
+# push aborted (s920 L1), so it is gone.
 
 bash scripts/emit.sh --stats &
 PID_EMIT_STATS=$!
@@ -1796,20 +1811,108 @@ PID_EMIT_PROOFS=$!
 fi
 
 # Wait for network operations
-wait $PID_DASH       || echo "  (dashboard sync failed)"
+DASH_RC=0
+wait $PID_DASH || DASH_RC=$?
+DASH_SHIPPED=false
+DASH_SUPERSEDED=false
+DASH_NONCE=$(head -1 "$TMPDIR_END/dashboard-sync.nonce" 2>/dev/null | tr -d '[:space:]' || true)
+if [ -n "$DASH_NONCE" ]; then
+    if python3 -c '
+import json, sys
+sys.exit(0 if json.load(open(".dashboard-last-sync.json")).get("nonce") == sys.argv[1] else 1)
+' "$DASH_NONCE" 2>/dev/null; then
+        DASH_SHIPPED=true
+    else
+        # This push got HTTP 200 and wrote its nonce, but another publish has
+        # replaced the record since; the full check would judge that one.
+        DASH_SUPERSEDED=true
+    fi
+fi
+
 wait $PID_SRHT       || echo "  (SourceHut sync failed)"
-wait $PID_UNIV       || echo "  (universe metrics failed)"
 wait $PID_EMIT_END   || true
 wait $PID_EMIT_STATS || true
 [ -n "${PID_EMIT_PROOFS:-}" ] && wait $PID_EMIT_PROOFS 2>/dev/null || true
+
+# s920 L3: full-tier freshness check of what this push shipped. It starts only
+# after the jobs above have finished, because the checker fails closed (exit 2)
+# when a tracked store changes under it, and `emit.sh --stats` writes one.
+# Loud, never fatal: make end has already committed. No --url: the checker
+# reads PHYSPROOF_DASH_URL from .env itself (env_file_url). When .env sets it,
+# the push used that value (it sources .env over the environment), so the
+# variable is dropped here and a different value in this shell cannot point
+# the check at another site. This script never loads .env, so the sync key is
+# never in its environment.
+PID_FRESH=""
+if [ "$DASH_SHIPPED" = true ] && [ -f scripts/check-dashboard-freshness.py ]; then
+    FRESH_ENV=(env)
+    if grep -Eq '^[[:space:]]*(export[[:space:]]+)?PHYSPROOF_DASH_URL[[:space:]]*=' .env 2>/dev/null; then
+        FRESH_ENV=(env -u PHYSPROOF_DASH_URL)
+    fi
+    (
+        "${FRESH_ENV[@]}" python3 scripts/check-dashboard-freshness.py --tier full --root "$PWD" 2>&1
+    ) > "$TMPDIR_END/dashboard-freshness" &
+    PID_FRESH=$!
+fi
 [ -n "${PID_RETRO:-}" ] && wait $PID_RETRO 2>/dev/null || true
 
 # Report Phase E
 DASH_OUTPUT=$(cat "$TMPDIR_END/dashboard-sync" 2>/dev/null || echo "")
-if grep -q "Dashboard synced" <<< "$DASH_OUTPUT"; then
+# s920 L3: the verdict comes from the push's exit status and its own record,
+# not from grepping its output.
+if [ "$DASH_SHIPPED" = true ] && [ "$DASH_RC" -eq 0 ]; then
     echo "  Dashboard: synced"
+elif [ "$DASH_SHIPPED" = true ]; then
+    echo "  Dashboard: ❌ synced but NOT verified live (push-dashboard.sh exit $DASH_RC):"
+    echo "$DASH_OUTPUT" | grep -E '❌|⚠⚠' | head -5 | sed 's/^/     /' || true
+elif [ "$DASH_SUPERSEDED" = true ]; then
+    echo "  Dashboard: ⚠ synced (push-dashboard.sh exit $DASH_RC), but a later publish has replaced its record; this push was not checked here (run make dashboard-freshness)"
+elif [ "$DASH_RC" -eq 0 ]; then
+    echo "  Dashboard: ⚠ not synced, or not recorded (push-dashboard.sh exit 0 but no record of this push in .dashboard-last-sync.json):"
+    echo "$DASH_OUTPUT" | grep -E '⚠|Skipping' | head -3 | sed 's/^/     /' || true
 else
-    echo "  Dashboard: $(echo "$DASH_OUTPUT" | grep -E '✅|❌' | head -1 || echo 'check failed')"
+    echo "  Dashboard: ❌ NOT synced (push-dashboard.sh exit $DASH_RC):"
+    echo "$DASH_OUTPUT" | grep -E '❌|ERROR|⚠' | head -5 | sed 's/^/     /' || true
+fi
+
+# s920 L3: the full-tier freshness verdict. On failure print the table, emit
+# one pipeline_step naming the failing stats, keep .dashboard-freshness.json.
+if [ -n "$PID_FRESH" ]; then
+    FRESH_RC=0
+    wait "$PID_FRESH" || FRESH_RC=$?
+    FRESH_OUTPUT=$(cat "$TMPDIR_END/dashboard-freshness" 2>/dev/null || echo "")
+    case "$FRESH_RC" in
+        0) echo "  Dashboard freshness: OK (live = shipped = fresh for every header stat)" ;;
+        3) echo "  Dashboard freshness: ⚠ INCONCLUSIVE (the tree moved or a build is running; see .dashboard-freshness.json)" ;;
+        *)
+            if [ "$FRESH_RC" -eq 2 ]; then
+                echo "  Dashboard freshness: ❌ INSTRUMENT FAILURE (exit 2); the header was not verified:"
+            else
+                echo "  Dashboard freshness: ❌ FAILED (exit $FRESH_RC); the live header differs from a fresh derivation:"
+            fi
+            echo "$FRESH_OUTPUT" | sed 's/^/     /'
+            FRESH_FAILING=$(python3 -c '
+import json, sys
+try:
+    report = json.load(open(".dashboard-freshness.json"))
+except Exception:
+    sys.exit(0)
+rows = report.get("rows") or report.get("stats") or report.get("results") or []
+if isinstance(rows, dict):
+    rows = [dict(v, stat=k) if isinstance(v, dict) else {"stat": k, "verdict": v} for k, v in rows.items()]
+bad = []
+for row in rows if isinstance(rows, list) else []:
+    if isinstance(row, dict) and str(row.get("verdict", "OK")).split()[0].upper() not in ("OK", "INCONCLUSIVE"):
+        bad.append("%s=%s" % (row.get("stat") or row.get("name") or "?", str(row.get("verdict")).split()[0]))
+print(", ".join(bad)[:400])
+' 2>/dev/null || true)
+            echo "     (kept .dashboard-freshness.json)"
+            bash scripts/emit.sh pipeline_step "dashboard_freshness_fail" \
+                "session ${CURRENT_SID}: post-publish freshness check exit ${FRESH_RC}: ${FRESH_FAILING:-see .dashboard-freshness.json}" 2>/dev/null || true
+            ;;
+    esac
+elif [ "$DASH_SHIPPED" = true ]; then
+    echo "  Dashboard freshness: ⚠ NOT CHECKED (scripts/check-dashboard-freshness.py is not installed)"
 fi
 # Report journal push status separately (journals are critical — don't silently swallow failures)
 if grep -q "Pushed.*session journals" <<< "$DASH_OUTPUT"; then

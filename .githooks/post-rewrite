@@ -1,0 +1,24 @@
+#!/bin/bash
+# post-rewrite hook: dashboard autosync (s920 header-freshness design §2.7).
+#
+# `git commit --amend` and `git rebase` rewrite HEAD; post-rewrite runs once
+# after either ($1 = amend | rebase; the rewritten pairs arrive on stdin and
+# are not needed). It asks the same coalescing autosync as post-commit, which
+# checks its guards (primary worktree, branch main, .env, not disabled) and
+# returns at once. Opt out: PHYSPROOF_AUTOSYNC=0 or
+# touch .dashboard-autosync.disabled.
+
+set -u
+
+REPO_ROOT="$(git rev-parse --show-toplevel 2>/dev/null)"
+[ -z "$REPO_ROOT" ] && exit 0
+
+# Drain stdin so git never sees a broken pipe from this hook.
+cat >/dev/null 2>&1 || true
+
+if [ -f "$REPO_ROOT/scripts/dashboard-autosync.sh" ]; then
+    ( cd "$REPO_ROOT" && bash scripts/dashboard-autosync.sh --detach --reason "post-rewrite ${1:-}" ) \
+        </dev/null >/dev/null 2>&1 8>&- 9>&- || true
+fi
+
+exit 0

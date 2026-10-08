@@ -371,12 +371,51 @@ def publication_evidence(receipts, head):
                 detail="Last separately recorded live verification; generating this payload does not verify its publication.")
 
 
-def replay_evidence(text, head):
+_NOT_COMPARED=object()
+
+
+def current_artifact_fingerprint(root):
+    """`envcheck.sh --fingerprint` for `root`'s compiled artifacts, or None.
+
+    The replay receipt binds compiled artifacts, not a Git revision, so the
+    right currency test is this fingerprint (s920 R7 ii); about 0.5 s.
+    """
+    script=ROOT/"scripts/envcheck.sh"
+    try:
+        r=subprocess.run(["bash",str(script),"--fingerprint"],cwd=str(root),capture_output=True,text=True,timeout=120)
+    except (OSError,subprocess.SubprocessError):
+        return None
+    out=r.stdout.strip()
+    return out if r.returncode==0 and re.fullmatch(r"[0-9a-f]{64}",out) else None
+
+
+def replay_evidence(text, head, current_fingerprint=_NOT_COMPARED):
+    """Replay receipt status. build() passes the current artifact
+    fingerprint (None when it cannot be computed): a CLEAN receipt about
+    other artifacts is `stale`, a receipt that was not clean stays
+    `unavailable` whatever it is about, and an uncomputable fingerprint is
+    `unavailable`, never the `partial` badge a current CLEAN replay gets."""
     lines=text.splitlines()
     if len(lines)<3 or not lines[2].startswith("Environment replay:"):
         return dict(status="unavailable",revision=None,recorded_at=None,detail="No completed replay receipt found. A checker installation or build is not a replay verdict.")
-    return dict(status="partial" if "CLEAN (" in lines[2] else "unavailable",revision=None,
+    result=dict(status="partial" if "CLEAN (" in lines[2] else "unavailable",revision=None,
                 recorded_at=lines[1],detail=lines[2]+"; cache binds compiled artifacts, not a recorded Git revision.",fingerprint=lines[0])
+    if current_fingerprint is _NOT_COMPARED:
+        return result
+    if current_fingerprint is None:
+        return dict(result,status="unavailable",current_fingerprint=None,
+                    detail=lines[2]+"; review status unknown: the current artifact fingerprint could not be computed, so this receipt cannot be bound to the artifacts on disk.")
+    result["current_fingerprint"]=current_fingerprint
+    if current_fingerprint!=lines[0]:
+        moved=" (receipt fingerprint "+lines[0][:12]+", current "+current_fingerprint[:12]+")."
+        # s920 review D3: only a CLEAN receipt verified anything, so only a
+        # CLEAN one about other artifacts becomes `stale`. A receipt that
+        # was not clean stays `unavailable` and must not read as verified.
+        if result["status"]!="partial":
+            return dict(result,detail=lines[2]+"; not a clean replay, and about artifacts since rebuilt"+moved)
+        return dict(result,status="stale",
+                    detail=lines[2]+"; replay verified artifacts since rebuilt"+moved)
+    return result
 
 
 def panel(items, status="available", limits=None):
@@ -417,6 +456,14 @@ def build(root):
             annotation_status="available" if reviewed_hash==source_hash else "stale"
         except (OSError,ValueError,subprocess.SubprocessError):
             pass
+    # s920 R7 i: how far HEAD has moved past the hand-reviewed revision
+    # (`git rev-list --count <reviewed>..HEAD`); None when not measurable.
+    review_lag_commits=None
+    if annotation.get("reviewed_revision"):
+        try:
+            review_lag_commits=int(git(root,"rev-list","--count",annotation["reviewed_revision"]+"..HEAD").decode().strip())
+        except (OSError,ValueError,subprocess.SubprocessError):
+            review_lag_commits=None
     census=read_json(root/".axiom-closure-census.json",{})
     snapshots={}
     def snapshot(rev):
@@ -546,15 +593,25 @@ def build(root):
         receipt=read_json(p,{})
         if isinstance(receipt,dict):
             receipts.append(dict(receipt,reference={"file":str(p.relative_to(root)),"line":1,"name":"Publication receipt"}))
+    # s920 R7 iii: the untracked, gitignored receipt push-dashboard.sh writes
+    # after it has checked a publish live. Untracked on purpose: committing a
+    # receipt moves HEAD past the commit it names.
+    live_receipt=root/".publication-receipt.json"
+    for receipt in limits_list(read_json(live_receipt,None)):
+        if isinstance(receipt,dict):
+            receipts.append(dict(receipt,reference={"file":live_receipt.name,"line":1,"name":"Publication receipt"}))
     try:
         clean_source=source_hash==source_fingerprint(source_files(root,head))
     except subprocess.SubprocessError:
         clean_source=False
     dirty=not clean_source or bool(git(root,"status","--porcelain","--untracked-files=no").strip())
+    replay_text=(root/".envcheck-result").read_text() if (root/".envcheck-result").exists() else ""
+    _rl=replay_text.splitlines()
+    replay_receipt_shape=len(_rl)>=3 and _rl[2].startswith("Environment replay:")
     evidence=dict(source=dict(status="dirty" if dirty else "available",revision=head,recorded_at=None,
                              detail="Working tree differs from this commit." if dirty else "Committed source revision.",
                              lean_source_unchanged=clean_source,fingerprint=source_hash),
-                  replay=replay_evidence((root/".envcheck-result").read_text() if (root/".envcheck-result").exists() else "",head),
+                  replay=replay_evidence(replay_text,head,current_artifact_fingerprint(root) if replay_receipt_shape else None),
                   publication=publication_evidence(receipts,head))
     exit_path=root/".last-build-output.exit"
     build_exit=exit_path.read_text().strip() if exit_path.exists() else None
@@ -580,6 +637,7 @@ def build(root):
                                  frontier="Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
                                  coverage=coverage,census_status=census_status,census_binding=census_binding,
                                  annotation_status=annotation_status,annotation_revision=annotation.get("reviewed_revision"),
+                                 review_lag_commits=review_lag_commits,
                                  fingerprints=dict(lean_sources=source_hash,census=digest(json.dumps(census,sort_keys=True)),annotations=digest(json.dumps(annotation,sort_keys=True)))))
     movement_bases={e.get("from_revision") for e in movement if e.get("from_revision")}
     result["frontier"]["movement"]=dict(status="available" if movement and all(e["status"]=="available" for e in movement) else "partial" if movement else "unavailable",

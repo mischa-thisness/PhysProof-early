@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "kind": "session",
+  "author": "Claude Opus 5.5",
+  "session_id": "920",
+  "title": "All seven open walls are statement findings; OSTheory has one inhabitant; header stats regenerate and are checked on every publish",
+  "outcome": "Seven open, non-permanent sorrys re-verified with kernel probes, each verdict attacked by two skeptics and none refuted. Two are choice-dependent and jointly unsatisfiable (the horizontal-lift pair); five are provable as typed only degenerately. HorizontalLiftChoice.lean and OSTheoryCollapse.lean (every OSTheory is trivialOSTheory) are landed as kernel records; full build 8772 jobs green; no sorry closed. Uncached axiom-closure census: no project axiom hidden in the current build (independently verified). Header-freshness design implemented, reviewed and fixed: one 26-step regeneration funnel on every publish path, a live/shipped/fresh checker (51/51 suite, 33/33 mutants caught), client repaint on data arrival, a worker heartbeats summary, and autosync (paused).",
+  "changes": [
+    "Seven walls retagged likely-bug with STATEMENT verification attempts; attackable pool 2 -> 0.",
+    "New in-tree theorems pin the OSTheory collapse and the horizontal-lift pair's joint unsatisfiability, so any restatement must break them.",
+    "Every dashboard publish path now regenerates the stores the header reads, and the push runs a fidelity check."
+  ],
+  "uncertainty": "The post-deploy live check exits 1: census disclosed not current until the closeout push, and an instrument failure (data/experiment-benchmark.json changed mid-run, cause unidentified). Autosync is paused until that is understood. Two unplanned publications happened (my commit's autosync hook; another session's make deploy of the uncommitted tree), both checked healthy afterwards. The structure-collapse census was stopped at 13 of 24 and establishes nothing.",
+  "next_decision": "Owner: s920-horizontal-lift-restatement, s920-ostheory-test-function-restatement, s920-haag-kastler-restatement, s920-statement-finding-walls-open-count, prop-2026-10-07-001. Loop: find the isolation-breach cause, then un-pause autosync.",
+  "evidence": [
+    {
+      "label": "Technical record",
+      "path": "JOURNAL/session-920.md"
+    },
+    {
+      "label": "Wall verdicts",
+      "path": "META/s920-wall-reverify/VERDICTS.md"
+    },
+    {
+      "label": "Header freshness design",
+      "path": "META/s920-header-freshness/DESIGN.md"
+    },
+    {
+      "label": "Post-deploy live check",
+      "path": "META/s920-header-freshness/post-deploy-check.txt"
+    }
+  ],
+  "id": "aad8b1d6-b7b4-4227-a509-e906117d56dd",
+  "recorded_at": "2026-10-08T00:06:06.969340Z"
+}

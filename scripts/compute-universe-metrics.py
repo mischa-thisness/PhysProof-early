@@ -875,6 +875,37 @@ def push_to_dashboard(metrics):
     return False
 
 
+def _git(*args):
+    try:
+        r = subprocess.run(["git", "-C", PROJECT_ROOT, *args], capture_output=True,
+                           text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return r.stdout.strip() if r.returncode == 0 else None
+
+
+def compute_provenance():
+    """What these numbers were measured from (s920 R6).
+
+    source_revision: full HEAD; physproof_tree: `git rev-parse HEAD:PhysProof`;
+    tree_dirty: `git status --porcelain -- PhysProof` is non-empty (the
+    working tree, not HEAD, is what was measured); deflate: the zlib runtime
+    behind gzip.compress, because K/decl differs between zlib-ng and classic
+    zlib for the same tree (795.1 vs 793.9, s920 verify-physics-signature);
+    seat: the hostname. A field git cannot answer is null, never guessed.
+    """
+    import socket
+    import zlib
+    status = _git("status", "--porcelain", "--", "PhysProof")
+    return {
+        "source_revision": _git("rev-parse", "HEAD"),
+        "physproof_tree": _git("rev-parse", "HEAD:PhysProof"),
+        "tree_dirty": None if status is None else bool(status),
+        "deflate": getattr(zlib, "ZLIB_RUNTIME_VERSION", None) or zlib.ZLIB_VERSION,
+        "seat": socket.gethostname(),
+    }
+
+
 def main():
     import datetime
     entries = load_sorry_db()
@@ -905,7 +936,10 @@ def main():
           file=sys.stderr)
 
     metrics = {
-        "computed_at": datetime.datetime.now().isoformat(),
+        # UTC, offset-aware (s920 R6): a naive local stamp read as UTC by the
+        # client skewed the modal's age by the seat's UTC offset.
+        "computed_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "provenance": compute_provenance(),
         "bootstrap": bootstrap,
         "kolmogorov": kolmogorov,
         "constructor": constructor,
