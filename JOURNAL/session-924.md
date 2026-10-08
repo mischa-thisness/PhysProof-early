@@ -146,3 +146,22 @@ Progress comparison. The earlier graph-byte, production-browser, and header
 checks remain valid, but neither previous pipeline earned an overall green
 release verdict. Their terminal findings are preserved with this continuation.
 The new source's publication will be recorded separately after verification.
+
+### Live filter release and keyboard followup — 2026-10-08
+
+The deferred-style runtime and its filter/selection callers match public HTML.
+Live filtering preserved all 478 cards, with only nearby cards rendered, and
+End revealed the final card with the active filter applied. The release pipeline
+completed successfully: 16 production browser checks, 11 API routes, and full
+header freshness with no stale, fidelity, regression, inconclusive, or instrument
+findings. Heartbeat 719's public label, session, title, and body matched its source.
+
+The live check also exposed a pre-existing keyboard boundary case after a graph
+refresh: the new SVG reset its active tab stop to the first card while retaining
+the lower scroll position. Home then compared equal indices and skipped focus,
+leaving that first card hidden. The followup lets a navigation key focus its
+destination when focus is still on the graph container, even when the index is
+unchanged. The new regression fails against the just-published shell and passes
+with the correction. All **23 focused checks**, emitted JavaScript validation,
+and hard dashboard smoke assertions pass; the existing D3 soft warning remains.
+The keyboard correction is locally verified and awaits its own publication.

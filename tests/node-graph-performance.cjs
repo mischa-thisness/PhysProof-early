@@ -165,6 +165,17 @@ async function main() {
       await check('Home returns to the first node without losing the graph', () => {
         const r = currentGraphRuntime(); return document.activeElement === r.nodes[0].el && r.nodes[0].el.style.display !== 'none';
       });
+      await page.keyboard.press('End');
+      await wait(100);
+      // A data refresh rebuilds the SVG while retaining the lower scroll position.
+      await page.evaluate(() => { renderGraph(); currentGraphRuntime().svg.focus(); });
+      await page.keyboard.press('Home');
+      await wait(100);
+      await check('Home reveals the first card after a graph refresh at the bottom', () => {
+        const r = currentGraphRuntime(), n = r.nodes[0], box = n.el.getBoundingClientRect();
+        return document.activeElement === n.el && n.el.style.display !== 'none' && selectedNode.id === n.id
+          && box.bottom > 0 && box.top < innerHeight;
+      });
       await check('Scroll reveals lower cards and culls the old viewport', async () => {
         const r = currentGraphRuntime(), wrap = r.root.closest('.graph-wrap');
         const firstVisible = r.nodes.filter(n => n.el.style.display !== 'none').map(n => n.id);

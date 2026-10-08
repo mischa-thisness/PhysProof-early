@@ -34,3 +34,18 @@ parent directory's `state.json.gz` and `intelligence.json.gz`; the commands in
 the parent verification record apply unchanged. Raw timing samples are in
 `before.json` and `after.json`. `checks.json` is a separate complete behavior
 run. `experiments.json` contains exploratory variants, not extra shipped modes.
+
+## Live verification and keyboard correction
+
+The performance release passed the complete deployment pipeline; see
+`performance-release-checks.txt` and `live-graph.json`. Public runtime bytes
+match the source and the live filter/End interaction applied the deferred style.
+
+Live navigation exposed an existing Home-key boundary case after a data refresh
+at the bottom of the graph. A rebuilt SVG resets the active tab stop to the
+first card; Home must reveal and focus that card even when its index is already
+current. The added regression fails on the published shell in
+`keyboard-regression-before.txt` and passes with the correction in
+`keyboard-checks.json` (23 checks). The followup also passes emitted JavaScript
+validation and all hard dashboard smoke assertions. Its timing samples ran
+during deployment and are not a replacement matched performance comparison.

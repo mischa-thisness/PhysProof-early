@@ -1,0 +1,27 @@
+(node:3751331) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/projects/PhysProof/dashboard/src/html/shell.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/projects/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS: Offscreen cards are culled; positions and accessible list size remain complete
+PASS: Static mode stops SMIL and spinner timers
+PASS: All filters keep SVG identity and viewport; filtering still matches data
+PASS: Filters defer all style writes on culled cards
+PASS: Keyboard reveal applies the latest deferred filter before painting
+PASS: Selection defers hidden opacity writes without losing selected state
+PASS: Repeated selection makes no graph DOM writes
+PASS: Colour-mode selection styles the card and preserves its corner chip
+PASS: End reveals, scrolls to, and focuses the final node
+PASS: Home returns to the first node without losing the graph
+AssertionError [ERR_ASSERTION]: Home reveals the first card after a graph refresh at the bottom: false
+
+false !== true
+
+    at check (/home/mischa/projects/PhysProof/tests/node-graph-performance.cjs:78:14)
+    at async main (/home/mischa/projects/PhysProof/tests/node-graph-performance.cjs:174:7) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: 'strictEqual',
+  diff: 'simple'
+}

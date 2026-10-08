@@ -10924,7 +10924,7 @@ function _renderGraphInner(graphEl) {
       }
 
       // Move roving tabindex
-      if (next !== current) {
+      if (items[next] && (next !== current || document.activeElement !== items[next])) {
         items[current].setAttribute('tabindex', '-1');
         items[current].setAttribute('aria-selected', 'false');
         items[next].setAttribute('tabindex', '0');
