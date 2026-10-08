@@ -45,3 +45,28 @@ generated**, all six linters passed. The two original modules total 331 lines
 and add no sorry or axiom. Publication is verified separately. Wave 15 has
 passed every final freshness row, exact catalogue readback and both browser
 suites; its publication receipts remain in `publication/wave15-*`.
+
+## Publication followup — 2026-10-08, Codex
+
+Wave 16 is verified at source revision `5000ceb97`. The deployment exited zero,
+with all 28 full freshness rows OK, both sidequest browser suites passing,
+16 core smoke checks passing and all 11 API routes passing. The public catalogue
+matches canonical local JSON at SHA-256
+`5629aa2c0350731f00715924498e5d84d58816f6b0097cf6b7d257fc0b206916`.
+Public UTF-8 source for all seven modules added in waves 13–16 matches the local
+files exactly. The Atlas endpoint serves revision `79c41abbbe7e` at 473,668 gzip
+bytes. Immutable receipts are in `publication/wave16-*`.
+
+The More-menu route, stick-bug hint, investigation feed, verified-only bell,
+replay labeling and reduced-motion behavior pass the public browser checks.
+These receipts establish the published envelope subsystem; A14 remains partial
+for the verifier and encoding obligations described above. The catalogue retains
+14 scoped actions done and three partial. Both Git remotes accepted the source
+push; SourceHut's hosted build submission requires a paid account, so the build
+claim here is the recorded local full main build, not hosted CI.
+
+This additive receipt records a completed release. It does not retroactively
+change the earlier wave 11/12 publication outcomes or the earlier authored
+capsules. In plain language: the checked envelope machinery is now on the public
+shelf, and its labels match what was built. The larger checking desk still has
+unfinished assembly. Analogy confidence: 98/100.

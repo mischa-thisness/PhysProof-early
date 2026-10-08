@@ -621,3 +621,27 @@ partial. No existing NP definition or permanent admission was changed.
 In plain language: the envelope maker and opener now work together and return
 the same letter. The complete checking desk still needs to keep the question
 beside that letter and run its verifier. Analogy confidence: 98/100.
+
+### Codex publication followup: wave 16 verified
+
+Source revision `5000ceb97` is published and verified. The final full freshness
+check passed all 28 rows with zero stale, fidelity, regressed, inconclusive or
+instrument failures. Both sidequest browser suites, 16 core smoke checks and all
+11 API routes passed. The catalogue matches local canonical JSON exactly; all
+seven new Lean modules from waves 13–16 match their live UTF-8 sources exactly.
+The new envelope constructor and decoder round trip therefore have separate
+receipts for their full 8,891-job main build and their public deployment. See
+`META/openai-math-review-2026-10-06/publication/wave16-*` and the additive
+publication section in `WAVE16-ENVELOPE.md`.
+
+The three partial tracks remain QMA/NP inclusion, machine-level complexity
+bridges and the longer operator-algebra/quantum-matter programme. In particular,
+question preservation, convention checks and the original plain-concatenation
+inverse splitter are still real assembly obligations. No full NP bridge is
+claimed. Prior partial-publication receipts remain intact. SourceHut accepted
+the Git push but did not start hosted CI because its account requires payment;
+the successful Lean build is local and recorded.
+
+In plain language: the maker and opener have reached the public workbench with
+their checked instructions. Finishing the whole verifier still means connecting
+them to the question and the checking procedure. Analogy confidence: 98/100.
