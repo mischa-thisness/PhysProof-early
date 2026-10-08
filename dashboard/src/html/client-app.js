@@ -2578,8 +2578,10 @@ function renderValidationModal() {
   html += '</div>';
   if (omn && typeof omn.registered_predictions === 'number') {
     html += '<div class="vz-foot">One generated theorem, <code>validation_omnibus_conj</code> (<code>PhysProof/Validation/Omnibus.lean</code>), lists '
-      + omn.registered_predictions + ' closed consistency theorems in its type and is proved by their tuple; a second registry carries '
-      + omn.registered_refutations + ' proved refutations (a datum outside a rival band). Both are kernel-checked with only the three standard axioms. '
+      + omn.registered_predictions + ' closed consistency theorems in its type and is proved by their tuple; sibling registries carry '
+      + omn.registered_refutations + ' proved refutations (a datum outside a rival band)'
+      + (typeof omn.registered_band_claims === 'number' ? ' and ' + omn.registered_band_claims + ' bespoke band claims (a datum inside a band stated outside the instance scaffold)' : '')
+      + '. All are kernel-checked with only the three standard axioms. '
       + 'It covers ' + omn.experiments_covered + ' of ' + omn.experiments_total + ' rows; the rest are validated by bespoke theorem shapes, listed with reasons in <code>data/validation-omnibus.json</code>. '
       + 'It is an aggregation of the rows above, not a derivation: it proves nothing a row did not, and it is what "one theorem for all registered experimental validation" means at the declared witness level.</div>';
   }

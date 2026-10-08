@@ -946,6 +946,17 @@ endif
 benchmark:
 	@python3 scripts/extract-experiment-benchmark.py
 
+# Validation omnibus (session 921): regenerate PhysProof/Validation/Omnibus.lean +
+# data/validation-omnibus.json from every closed isConsistent / refutation theorem
+# in Validation/, and the sync gate that fails when a theorem exists that the
+# registry omits. The gate is NOT in INTEGRITY_CHECKS yet (three-clean-run rule,
+# docs/ARC-289-299-RETROSPECTIVE.md); run `make benchmark` after `make omnibus`
+# so stats.omnibus in the benchmark JSON matches the module.
+omnibus:
+	@python3 scripts/generate-validation-omnibus.py
+omnibus-check:
+	@python3 scripts/generate-validation-omnibus.py --check
+
 axiom-debt:
 	@python3 scripts/axiom-debt.py
 

@@ -268,6 +268,12 @@ def scan() -> dict:
                                 "skipped": None, "shape": "bespoke"})
         else:
             near_misses.append({**b, "candidates": [a for a, _ in hits]})
+    # Positive band claims: every closed `m.consistentWith B` / `m.interval ⊆ B`
+    # theorem that is not an instance's own consistency claim. Registered as
+    # `BandClaim`s so a measurement validated only by a bespoke band still counts.
+    bands = [{"theorem": b["theorem"], "measurement": b["measurement"], "bound": b["bound"],
+              "module": b["module"], "file": b["file"], "line": b["line"]}
+             for b in near_misses]
     # One entry per theorem name (a name can only exist once in a namespace).
     seen = set()
     uniq = []
@@ -278,7 +284,7 @@ def scan() -> dict:
         seen.add(key)
         uniq.append(p)
     return {"predictions": uniq, "refutations": refutations, "instances": instances,
-            "near_misses": near_misses}
+            "near_misses": near_misses, "bands": bands}
 
 
 def coverage(scanned: dict) -> dict:
@@ -289,6 +295,8 @@ def coverage(scanned: dict) -> dict:
         inst = scanned["instances"].get(alpha)
         if inst and inst["measurement"]:
             covered_meas.add(inst["measurement"])
+    band_meas = {b["measurement"] for b in scanned.get("bands", [])}
+    covered_meas |= band_meas
     refuted_meas = {r["measurement"] for r in scanned["refutations"]}
     covered_rows = []
     uncovered_rows = []
@@ -455,6 +463,28 @@ def render_lean(scanned: dict, cov: dict) -> str:
         lines.append(f"    {{ datum := {r['measurement']}, rivalBand := {r['bound']}, refuted := {r['theorem']} }}{comma}")
     lines.append("  ]")
     lines.append("")
+    bands = scanned.get("bands", [])
+    lines.append("/-- One registered positive band claim that is not an instance's own consistency")
+    lines.append("    theorem: a cited measurement kernel-checked to lie INSIDE a stated band (the")
+    lines.append("    bespoke shapes `m.consistentWith B` and `m.interval ⊆ B`, definitionally equal). -/")
+    lines.append("structure BandClaim where")
+    lines.append("  /-- The cited datum. -/")
+    lines.append("  datum : Measurement")
+    lines.append("  /-- The band the file proves it inside. -/")
+    lines.append("  band : Set ℝ")
+    lines.append("  /-- The closed theorem from the datum's own `Validation/` file. -/")
+    lines.append("  holds : datum.consistentWith band")
+    lines.append("")
+    lines.append("/-- **The band registry.** Every closed positive band claim in `Validation/` not")
+    lines.append(f"    already registered through an instance, {len(bands)} entries. -/")
+    lines.append("noncomputable def bandRegistry : List BandClaim :=")
+    lines.append("  [")
+    for i, b in enumerate(bands):
+        comma = "," if i < len(bands) - 1 else ""
+        lines.append(f"    -- {b['file']}:{b['line']}")
+        lines.append(f"    {{ datum := {b['measurement']}, band := {b['bound']}, holds := {b['theorem']} }}{comma}")
+    lines.append("  ]")
+    lines.append("")
     lines.append("/-- Nonvacuity, kernel-checked: the registry has exactly this many entries. -/")
     chunk_names = ", ".join(f"validationChunk{ci}" for ci in range(len(pred_chunks)))
     lines.append(f"theorem validationRegistry_length : validationRegistry.length = {len(preds)} := by")
@@ -463,6 +493,9 @@ def render_lean(scanned: dict, cov: dict) -> str:
     lines.append("")
     lines.append(f"theorem refutationRegistry_length : refutationRegistry.length = {len(refs)} := by")
     lines.append("  simp only [refutationRegistry, List.length_cons, List.length_nil]")
+    lines.append("")
+    lines.append(f"theorem bandRegistry_length : bandRegistry.length = {len(bands)} := by")
+    lines.append("  simp only [bandRegistry, List.length_cons, List.length_nil]")
     lines.append("")
     lines.append("/-- **THE OMNIBUS (explicit form).** The conjunction of every registered")
     lines.append("    consistency statement, written out so the type itself names each claim; the")
@@ -484,6 +517,12 @@ def render_lean(scanned: dict, cov: dict) -> str:
     lines.append("    ∀ r ∈ refutationRegistry, ¬ r.datum.consistentWith r.rivalBand :=")
     lines.append("  fun r _ => r.refuted")
     lines.append("")
+    lines.append("/-- **The band omnibus.** Every registered bespoke band claim holds. -/")
+    lines.append("theorem band_omnibus :")
+    lines.append("    ∀ b ∈ bandRegistry, b.datum.consistentWith b.band :=")
+    lines.append("  fun b _ => b.holds")
+    lines.append("")
+    lines.append("assert_no_sorry band_omnibus")
     lines.append("assert_no_sorry validation_omnibus_conj")
     lines.append("assert_no_sorry validation_omnibus")
     lines.append("assert_no_sorry refutation_omnibus")
@@ -497,6 +536,8 @@ def render_lean(scanned: dict, cov: dict) -> str:
     lines.append("assert_pure_kernel refutation_omnibus")
     lines.append("assert_pure_kernel validationRegistry_length")
     lines.append("assert_pure_kernel refutationRegistry_length")
+    lines.append("assert_pure_kernel band_omnibus")
+    lines.append("assert_pure_kernel bandRegistry_length")
     lines.append("")
     lines.append("end PhysProof")
     lines.append("")
@@ -510,6 +551,7 @@ def build_stats(scanned: dict, cov: dict) -> dict:
         ("module", "PhysProof/Validation/Omnibus.lean"),
         ("registered_predictions", len(preds)),
         ("registered_refutations", len(scanned["refutations"])),
+        ("registered_band_claims", len(scanned.get("bands", []))),
         ("skipped_predictions", [p for p in scanned["predictions"] if p["skipped"]]),
         ("experiments_total", cov["experiments_total"]),
         ("experiments_covered", cov["experiments_covered"]),
@@ -521,7 +563,7 @@ def build_stats(scanned: dict, cov: dict) -> dict:
         ("predictions", [{"theorem": p["theorem"], "alpha": p["alpha"], "file": p["file"], "line": p["line"],
                           "measurement": scanned["instances"].get(p["alpha"], {}).get("measurement")} for p in preds]),
         ("refutations", scanned["refutations"]),
-        ("near_misses", scanned.get("near_misses", [])),
+        ("band_claims", scanned.get("bands", [])),
     ])
 
 

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Claude Fable",
+  "session_id": "921",
+  "subject": {
+    "kind": "decision",
+    "id": "s917-seat-session-numbering"
+  },
+  "status": "revised",
+  "summary": "A second instance of the hazard this decision names, now within one machine rather than across seats. Session 921 was opened by Claude Fable with `make session` at 17:44 local (briefing composed, `.session-number` = 921, live strategy event emitted). At 18:06-18:10 local a cooperating author in the same checkout ran `bash scripts/session-loop.sh end \"session 920: ...\"`, which committed 74e3dfbb3 and fff24e912 (259 files: its own Lean edits, the uncommitted s920 header-freshness work, and session 921's in-progress generated files PhysProof/Validation/Omnibus.lean, scripts/generate-validation-omnibus.py and the regenerated benchmark), auto-generated and committed JOURNAL/session-921.md as an unreviewed stub, pushed to Forgejo, and emitted `session_end | 920 | (Edit with the session's actual objective.)` to the live feed. `.session-number` then read 920 while session 921 was open. No file was lost (the swept files were complete and HEAD fff24e912 builds: 8788 jobs, local check in session 921), but the lifecycle commit message, the published session_end text and the session number are wrong, and a sweep of another author's half-finished work would not in general be harmless. The mechanism asked for here must cover two authors in one checkout as well as two seats: a lifecycle command should refuse to run while a different session id is open, and `make end` should stage only the closing session's declared file set.",
+  "evidence": [
+    {
+      "label": "Live-feed lines (pipeline_step phase_d push, session_end 920 with placeholder text)",
+      "path": "JOURNAL/activity.log"
+    },
+    {
+      "label": "Working-tree snapshot taken by session 921 during the overlap",
+      "path": "META/experimental-validation-2026-10-07/git-status-0009Z.txt"
+    },
+    {
+      "label": "The committed stub journal for session 921",
+      "path": "JOURNAL/session-921.md"
+    }
+  ],
+  "id": "846af175-90dc-49bf-a520-1f0000413ce2",
+  "recorded_at": "2026-10-08T00:13:14.496635Z"
+}
