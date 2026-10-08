@@ -7,12 +7,13 @@ difficulty: easy
 witness_level: constraint
 blocks:
 blockedBy: testable_prediction
-desc: Lorentz-invariance violation (LIV) is a generic low-energy signature of quantum gravity — many QG models modify the photon dispersion relation to v(E) = c(1 - E/E_QG), giving an energy-dependent arrival-time delay over cosmological distances. The exceptional gamma-ray burst GRB 221009A (redshift z = 0.151; LHAASO detected photons from ~0.2 to ~13 TeV, with a contested ~251 TeV / Carpet ~300 TeV event) shows no resolved energy-dependent time lag, placing a LOWER BOUND on the linear QG energy scale of order the Planck mass, E_QG ≳ 1.2×10^19 GeV. This file encodes the modified dispersion relation, the subluminal-velocity bound, the Lorentz-invariance-recovery limit (E_QG → ∞ ⟹ v → c), and the E_QG lower-bound Measurement as a CONSTRAINT — not a detection of LIV (any claimed LIV "evidence" from GRB photons is contested). A Popper falsifier targets the subluminal dispersion form: a measured superluminal time-advance beyond the bound would refute it.
+desc: Lorentz-invariance violation (LIV) is a generic low-energy signature of quantum gravity — many QG models modify the photon dispersion relation to v(E) = c(1 - E/E_QG), giving an energy-dependent arrival-time delay over cosmological distances. The exceptional gamma-ray burst GRB 221009A (redshift z = 0.151; LHAASO detected photons from ~0.2 to ~13 TeV, with a contested ~251 TeV / Carpet ~300 TeV event) shows no resolved energy-dependent time lag, placing a LOWER BOUND on the linear QG energy scale of order the Planck mass, E_QG ≳ 1.2×10^19 GeV as encoded (s921 value defect, owner decision pending — LHAASO's published linear limit, PRL 133, 071501, is E_QG,1 > 10 E_Pl ≈ 1.2×10^20 GeV at 95 % CL, ten times the encoded figure). This file encodes the modified dispersion relation, the subluminal-velocity bound, the Lorentz-invariance-recovery limit (E_QG → ∞ ⟹ v → c), and the E_QG lower-bound Measurement as a CONSTRAINT — not a detection of LIV (any claimed LIV "evidence" from GRB photons is contested). A Popper falsifier targets the subluminal dispersion form: a measured superluminal time-advance beyond the bound would refute it.
 relevance: Lorentz invariance violation has long been recognized as one of the few experimentally accessible windows on Planck-scale physics. Modified dispersion v(E) = c(1 - (E/E_QG)^n) produces energy-dependent photon time-of-flight delays Δt ≈ (E/E_QG)^n (L/c) accumulated over the source distance L; the non-observation of such delays in the highest-energy photons of distant transients (GRBs, AGN flares, pulsars) bounds E_QG from below. GRB 221009A — the "brightest of all time" (BOAT) — is the current frontier source: its high-redshift, high-energy photons give among the strongest astrophysical LIV constraints, of order the Planck scale for the linear (n=1) case. This file states that bound as a one-sided constraint with a literal-endpoint window (honest about the instrumental upper edge), tying the photon-sector Lorentz test to the gravity-sector test (GW170817 speed of gravity) as companion probes of the same causal structure.
-ref: LHAASO Collaboration, GRB 221009A observations (2023); Amelino-Camelia et al., Nature 393, 763 (1998); GRB 221009A LIV constraints (2023-2025)
-url: https://doi.org/10.1126/science.adg9328
+ref: LHAASO Collaboration, PRL 133, 071501 (2024) (LIV limits); LHAASO Collaboration, Sci. Adv. 9, eadj2778 (2023); Amelino-Camelia et al., Nature 393, 763 (1998)
+url: https://doi.org/10.1103/PhysRevLett.133.071501
 links:
-  - LHAASO Collaboration 2023: A tera-electron-volt afterglow from a narrow jet in GRB 221009A (Science) | https://doi.org/10.1126/science.adg9328 | paper
+  - LHAASO Collaboration 2024: Stringent tests of Lorentz invariance violation from LHAASO observations of GRB 221009A (PRL 133, 071501 — E_QG,1 > 10 E_Pl, E_QG,2 > 6×10^-8 E_Pl at 95 % CL) | https://doi.org/10.1103/PhysRevLett.133.071501 | paper
+  - LHAASO Collaboration 2023: A tera-electron-volt afterglow from a narrow jet in GRB 221009A (Science; afterglow context — carries no LIV bound) | https://doi.org/10.1126/science.adg9328 | paper
   - LHAASO Collaboration 2023: Very high-energy gamma-ray emission beyond 10 TeV from GRB 221009A (Sci. Adv., KM2A ~13 TeV maximum) | https://doi.org/10.1126/sciadv.adj2778 | paper
   - Amelino-Camelia et al. 1998: Tests of quantum gravity from observations of gamma-ray bursts | https://doi.org/10.1038/31647 | paper
 integrity: 100
@@ -61,10 +62,11 @@ breaks: The drawn sliver-gap between the two waves can be misread as an observed
   theory_bound: "[10, 400]"
   theory_bound_name: "Contested ultra-high-energy GRB 221009A photon (Carpet-2/LHAASO)"
   pass: true
-  reference: "Carpet-2 / LHAASO GRB 221009A reports (2022-2023), contested"
-  doi: "10.1126/science.adg9328"
-  year: 2023
+  reference: "Carpet-2 Collaboration, ATel 15669 (2022), contested"
+  doi: ""
+  year: 2022
   lab: "Carpet-2 (contested)"
+  note: "CITATION DEFECT (s921, owner decision pending) — the DOI this row carried until s921, 10.1126/science.adg9328 (LHAASO Science afterglow paper), contains no 251 TeV photon; the claim originates in Carpet-2 Astronomer's Telegram 15669 (Oct 2022), which has no DOI and was not itself read by the s921 research agent; the event is contested. Number kept; doi left empty rather than pointed at a paper that does not carry the claim. Ledger: META/experimental-validation-2026-10-07/ledger-gravity_cosmology.jsonl (livDispersion_deviation row, caveat 2)."
 - name: grb221009a_time_lag_bound
   display_name: "GRB 221009A energy-dependent time-lag bound"
   lean_def: grb221009a_time_lag_bound
@@ -74,10 +76,11 @@ breaks: The drawn sliver-gap between the two waves can be misread as an observed
   theory_bound: "[-2, 2]"
   theory_bound_name: "No resolved energy-dependent arrival-time delay"
   pass: true
-  reference: "GRB 221009A LIV analyses (2023-2025)"
-  doi: "10.1126/science.adg9328"
-  year: 2023
+  reference: "LHAASO Collaboration, Phys. Rev. Lett. 133, 071501 (2024)"
+  doi: "10.1103/PhysRevLett.133.071501"
+  year: 2024
   lab: "LHAASO (derived)"
+  note: "CITATION DEFECT (s921, owner decision pending) — re-pointed from Science adg9328 (which carries no time-lag statement) to LHAASO's LIV paper, the analysis that actually bounds the energy-dependent lag; the 0 ± 1 s literal is this file's encoding of no resolved lag at the ~1 s level, not a number printed in that paper's abstract (the s921 research agent read the abstract only — E_QG limits transcribed, lag level not). Numbers kept. Ledger: META/experimental-validation-2026-10-07/ledger-gravity_cosmology.jsonl (livDispersion_deviation row, caveat 1)."
 - name: eqg_lower_bound_linear
   display_name: "Linear QG energy scale lower bound E_QG (GRB 221009A)"
   lean_def: eqg_lower_bound_linear
@@ -87,10 +90,11 @@ breaks: The drawn sliver-gap between the two waves can be misread as an observed
   theory_bound: "[1, 1000]"
   theory_bound_name: "Subluminal linear-LIV lower bound: E_QG at or above the Planck scale (instrumental upper edge)"
   pass: true
-  reference: "GRB 221009A linear-LIV constraint (2023-2025)"
-  doi: "10.1126/science.adg9328"
-  year: 2023
+  reference: "LHAASO Collaboration, Phys. Rev. Lett. 133, 071501 (2024)"
+  doi: "10.1103/PhysRevLett.133.071501"
+  year: 2024
   lab: "LHAASO (derived bound)"
+  note: "VALUE DEFECT (s921, owner decision pending) — the resolved paper's 95 % CL linear limit is E_QG,1 > 10 E_Pl ≈ 1.22×10^20 GeV (122 in this row's 10^18 GeV unit); the encoded 12 (1.2×10^19 GeV) is ten times weaker — true as a lower bound but printed in no paper the ledger resolved. A faithful re-encoding also moves the liv_deviation_at_grb_bound_exact lock, so the number is kept pending the owner decision. Ledger: META/experimental-validation-2026-10-07/ledger-gravity_cosmology.jsonl (livDispersion_deviation and liv_deviation_at_grb_bound_exact rows)."
 -/
 /-
 # Lorentz-Invariance Violation bound from GRB 221009A
@@ -109,7 +113,8 @@ from below.
 GRB 221009A — the "brightest of all time" — sits at redshift `z = 0.151` and
 was seen by LHAASO from ~0.2 to ~13 TeV (with a contested ~251 TeV event). The
 absence of a resolved energy-dependent lag yields a linear-LIV lower bound of
-order the Planck mass, `E_QG ≳ 1.2×10^19 GeV`.
+order the Planck mass, `E_QG ≳ 1.2×10^19 GeV` as encoded (LHAASO's published
+figure is `E_QG,1 > 10 E_Pl` — s921 value defect, owner decision pending).
 
 ## What this file claims
 
@@ -132,8 +137,12 @@ The photon-sector Lorentz test is cross-referenced to the gravity-sector test
 
 ## References
 
+- LHAASO Collaboration, "Stringent Tests of Lorentz Invariance Violation from
+  LHAASO Observations of GRB 221009A", Phys. Rev. Lett. 133, 071501 (2024) —
+  the LIV limits (E_QG,1 > 10 E_Pl, E_QG,2 > 6×10⁻⁸ E_Pl at 95 % CL).
 - LHAASO Collaboration, "A tera-electron-volt afterglow from a narrow jet in
-  GRB 221009A", Science 380, 1390 (2023).
+  GRB 221009A", Science 380, 1390 (2023) — afterglow context only; carries
+  no LIV bound (s921 ledger).
 - Amelino-Camelia, Ellis, Mavromatos, Nanopoulos & Sarkar, "Tests of quantum
   gravity from observations of gamma-ray bursts", Nature 393, 763 (1998).
 -/
@@ -148,8 +157,9 @@ Lorentz-invariance-recovery behaviour: velocity equals c exactly at zero energy
 and the deviation is antitone in the QG scale E_QG (so E_QG → ∞ recovers c).
 Four rational-literal Measurements encode the LHAASO photon energies, the
 energy-dependent time-lag bound, and the derived linear-LIV lower bound
-E_QG ≳ 1.2×10^19 GeV (~Planck mass), the last as a one-sided constraint with a
-literal-endpoint window. A Popper falsifier targets the subluminal form (a
+E_QG ≳ 1.2×10^19 GeV (~Planck mass; s921 value defect — LHAASO's published
+figure is 10 E_Pl, see the eqg_lower_bound_linear docstring), the last as a
+one-sided constraint with a literal-endpoint window. A Popper falsifier targets the subluminal form (a
 superluminal advance would refute it), and a cross-reference ties the photon
 Lorentz test to the gravity-sector speed_of_gravity anchor (GW170817). The LIV
 "evidence" is treated as a constraint, not a detection. Zero sorrys, zero axioms.
@@ -160,13 +170,18 @@ PAPER: LHAASO Collaboration, "A tera-electron-volt afterglow from a narrow jet i
   url: https://doi.org/10.1126/science.adg9328
   doi: 10.1126/science.adg9328
   cited_by: 400
-  "LHAASO WCDA detection of the TeV afterglow of GRB 221009A (the BOAT) at z = 0.151: more than 64,000 photons above 0.2 TeV, with the afterglow spectrum measured to ~7 TeV. The highest-redshift bright TeV GRB available, giving among the strongest astrophysical Lorentz-invariance-violation constraints."
+  "LHAASO WCDA detection of the TeV afterglow of GRB 221009A (the BOAT) at z = 0.151: more than 64,000 photons above 0.2 TeV, with the afterglow spectrum measured to ~7 TeV. Afterglow context only — this paper carries no LIV bound, no time-lag statement and no 251 TeV photon (s921 ledger); the LIV limits are in PRL 133, 071501 below."
 
 PAPER: LHAASO Collaboration, "Very high-energy gamma-ray emission beyond 10 TeV from GRB 221009A", Science Advances 9, eadj2778 (2023)
   url: https://doi.org/10.1126/sciadv.adj2778
   doi: 10.1126/sciadv.adj2778
   cited_by: 100
   "LHAASO KM2A companion paper reporting the highest-energy GRB 221009A afterglow photons, with the refined calibrated maximum at ~13 TeV. Supersedes the preliminary ~18 TeV estimate of GCN Circular 32677 (Oct 2022). Source of the grb221009a_photon_energy value."
+
+PAPER: LHAASO Collaboration, "Stringent Tests of Lorentz Invariance Violation from LHAASO Observations of GRB 221009A", Phys. Rev. Lett. 133, 071501 (2024)
+  url: https://doi.org/10.1103/PhysRevLett.133.071501
+  doi: 10.1103/PhysRevLett.133.071501
+  "95 % CL lower limits on the quantum-gravity energy scale from the energy-dependent arrival times of GRB 221009A photons: E_QG,1 > 10 E_Pl (linear) and E_QG,2 > 6×10^-8 E_Pl (quadratic). Source paper for the eqg_lower_bound_linear and grb221009a_time_lag_bound rows since s921; the encoded linear value 1.2×10^19 GeV is ten times weaker than this paper's figure (value defect, owner decision pending)."
 
 PAPER: Amelino-Camelia, Ellis, Mavromatos, Nanopoulos & Sarkar, "Tests of quantum gravity from observations of gamma-ray bursts", Nature 393, 763 (1998)
   url: https://doi.org/10.1038/31647
@@ -253,12 +268,22 @@ def grb221009a_photon_energy : Measurement where
 /-- **GRB 221009A claimed highest-energy photon** (~251 TeV; Carpet-2 / LHAASO
     reports, contested). The ultra-high-energy event whose tension with
     conventional gamma-ray propagation has itself been read as possible LIV
-    evidence — we treat it as contested, encoding only the energy. -/
+    evidence — we treat it as contested, encoding only the energy.
+
+    **CITATION DEFECT (s921, owner decision pending):** the DOI this row
+    carried until s921 (`10.1126/science.adg9328`, LHAASO's Science afterglow
+    paper) contains no 251 TeV photon. The claim originates in Carpet-2's
+    Astronomer's Telegram 15669 (Oct 2022), which has no DOI and was not
+    itself read by the s921 research agent; the event is contested. Number
+    kept; `doi` left empty rather than pointed at a paper that does not carry
+    the claim. Ledger:
+    `META/experimental-validation-2026-10-07/ledger-gravity_cosmology.jsonl`
+    (`livDispersion_deviation` row, caveat 2). -/
 def grb221009a_photon_energy_high : Measurement where
   experimentName := "GRB 221009A claimed ~251 TeV photon (contested)"
-  source := "Carpet-2 / LHAASO GRB 221009A reports (2022-2023), contested"
-  doi := "10.1126/science.adg9328"
-  year := 2023
+  source := "Carpet-2 Collaboration, ATel 15669 (2022), contested"
+  doi := ""
+  year := 2022
   value := 251 -- TeV
   uncertainty := 10
   uncertainty_nonneg := by norm_num
@@ -266,12 +291,22 @@ def grb221009a_photon_energy_high : Measurement where
 
 /-- **GRB 221009A energy-dependent time-lag bound**: no resolved energy-dependent
     arrival-time delay at the ~1 s level, encoded as `0 ± 1 s`. The non-detection
-    of a lag is what converts into a lower bound on `E_QG`. -/
+    of a lag is what converts into a lower bound on `E_QG`.
+
+    **CITATION DEFECT (s921, owner decision pending):** re-pointed from
+    Science adg9328 (the afterglow paper, which carries no time-lag statement)
+    to LHAASO's LIV paper, PRL 133, 071501 (2024) — the analysis that actually
+    bounds the energy-dependent lag. The `0 ± 1 s` literal is this file's
+    encoding of "no resolved lag at the ~1 s level", not a number printed in
+    that paper's abstract (the s921 research agent read the abstract only:
+    E_QG limits transcribed, lag level not). Numbers kept. Ledger:
+    `META/experimental-validation-2026-10-07/ledger-gravity_cosmology.jsonl`
+    (`livDispersion_deviation` row, caveat 1). -/
 def grb221009a_time_lag_bound : Measurement where
   experimentName := "GRB 221009A energy-dependent time-lag bound"
-  source := "GRB 221009A LIV analyses (2023-2025)"
-  doi := "10.1126/science.adg9328"
-  year := 2023
+  source := "LHAASO Collaboration, Phys. Rev. Lett. 133, 071501 (2024)"
+  doi := "10.1103/PhysRevLett.133.071501"
+  year := 2024
   value := 0 -- s (no resolved lag)
   uncertainty := 1
   uncertainty_nonneg := by norm_num
@@ -281,12 +316,23 @@ def grb221009a_time_lag_bound : Measurement where
     `E_QG ≳ 1.2×10^19 GeV`, i.e. at or above the Planck mass. Encoded in units
     of `10^18 GeV`, so the central value `12` corresponds to `1.2×10^19 GeV`.
     This is a one-sided constraint; the encoded `uncertainty = 0` records the
-    bound value itself (the physical statement is `E_QG ≥` this). -/
+    bound value itself (the physical statement is `E_QG ≥` this).
+
+    **VALUE DEFECT (s921, owner decision pending):** the row is re-sourced
+    (from Science adg9328, which carries no LIV bound) to LHAASO's LIV paper,
+    PRL 133, 071501 (2024), whose 95 % CL linear limit is
+    `E_QG,1 > 10 E_Pl ≈ 1.22×10^20 GeV` (`122` in this row's `10^18 GeV`
+    unit). The encoded `12` (`1.2×10^19 GeV`) is ten times weaker — true as a
+    lower bound, but printed in no paper the ledger resolved. A faithful
+    re-encoding also moves the `liv_deviation_at_grb_bound_exact` lock, so the
+    number is kept pending the owner decision. Ledger:
+    `META/experimental-validation-2026-10-07/ledger-gravity_cosmology.jsonl`
+    (`livDispersion_deviation` and `liv_deviation_at_grb_bound_exact` rows). -/
 def eqg_lower_bound_linear : Measurement where
   experimentName := "Linear QG energy scale lower bound E_QG (GRB 221009A)"
-  source := "GRB 221009A linear-LIV constraint (2023-2025)"
-  doi := "10.1126/science.adg9328"
-  year := 2023
+  source := "LHAASO Collaboration, Phys. Rev. Lett. 133, 071501 (2024)"
+  doi := "10.1103/PhysRevLett.133.071501"
+  year := 2024
   value := 12 -- × 10^18 GeV ≈ Planck mass
   uncertainty := 0
   uncertainty_nonneg := le_refl 0
@@ -320,7 +366,10 @@ theorem grb_photon_energies_positive :
     `livDispersion_deviation`) and the exact rational arithmetic.
     ASSERTED: the two unit-conversion powers of ten.
     CITED: the photon energy to LHAASO KM2A (Sci. Adv. 9, eadj2778) and the
-    E_QG bound to the GRB 221009A linear-LIV constraint, via the two nodes.
+    E_QG bound to LHAASO's LIV paper (PRL 133, 071501), via the two nodes —
+    noting (s921) that the encoded E_QG literal is ten times weaker than that
+    paper's 10 E_Pl; the lock is deliberately left at the encoded literal
+    pending the owner decision (see `eqg_lower_bound_linear`).
     This quantifies the photon-sector constraint (it does NOT touch the
     gravity-sector companion theorem). NOTE (spec deviation, documented): the
     pass-28 verifier computed the lock RHS as `15/10^16` at the then-encoded

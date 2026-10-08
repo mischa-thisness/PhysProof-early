@@ -104,7 +104,7 @@ PAPER: Hawking, "Gravitational radiation from colliding black holes", Phys. Rev.
 
 PAPER: LIGO-Virgo-KAGRA Collaborations, "GW250114: Testing Hawking's Area Law and the Kerr Nature of Black Holes", Phys. Rev. Lett. (2025), arXiv:2509.08054
   url: https://arxiv.org/abs/2509.08054
-  doi: 10.1103/PhysRevLett.kw5g-d732
+  doi: 10.1103/kw5g-d732
   cited_by: 50
   "January 14, 2025: clearest gravitational-wave signal ever detected (SNR ~80). Pre-merger total horizon area ~240,000 km^2; remnant horizon area ~400,000 km^2 — direct verification of Hawking's 1971 area theorem at high credibility. First confident black-hole spectroscopy: two independent QNM frequencies extracted from the ringdown, both consistent with Kerr (mass, spin) prediction."
 -/
