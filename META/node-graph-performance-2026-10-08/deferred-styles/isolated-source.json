@@ -1,0 +1,6 @@
+{
+  "source_commit": "23f55276473459cb8f6e254bb9e7b3355ff48bdf",
+  "keyboard_commit": "f09eb913b55afaa5312a8e436c6ad14a59e6e396",
+  "isolation_correction": "The keyboard commit briefly staged concurrent surface-refactor changes in client-app.js. The following commit restored the release index to the parent source plus the single keyboard fix, without changing that other task's working files. The first deployment attempt was stopped during preflight before upload. A separate checkout then passed all 23 graph checks, smoke, emitted JS validation, and a full 8926-job build.",
+  "cache_note": "The isolated checkout received a copy-on-write copy of the existing build cache and identical Lean sources with preserved metadata, then ran the repository build wrapper. This is local integration evidence, not independent kernel replay."
+}

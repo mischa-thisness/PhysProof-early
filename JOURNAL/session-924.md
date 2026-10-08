@@ -165,3 +165,28 @@ unchanged. The new regression fails against the just-published shell and passes
 with the correction. All **23 focused checks**, emitted JavaScript validation,
 and hard dashboard smoke assertions pass; the existing D3 soft warning remains.
 The keyboard correction is locally verified and awaits its own publication.
+
+### Final publication — 2026-10-08 21:58 UTC
+
+The final source is `23f552764`. A concurrent UI extraction briefly entered the
+keyboard commit through the shared file; the next commit restored the release
+index to the parent plus the one-line keyboard correction, preserving the other
+task's working files. That deployment attempt was stopped during preflight.
+A separate checkout then passed 23 graph checks, hard dashboard smoke, emitted
+JavaScript validation, and the 8,926-job wrapper build before publication.
+
+The live runtime matches the isolated source. Home from the graph container
+focuses and reveals card 1; End reaches card 478; Home returns to card 1 in the
+viewport. Browser errors were empty. The ordinary base URL also serves both
+the deferred styling and keyboard correction. Production verification passed
+16 browser checks and 11 API routes.
+
+The isolated checkout's tracked activity log initially ended at session 921,
+causing the full freshness gate to fail on the emission summary. The canonical
+activity history already published by the preceding release was copied intact
+into the isolated snapshot, with its hash recorded. A complete data-only refresh
+then restored the summary through session 924. The journals had just uploaded
+successfully and were unchanged, so that retry omitted their duplicate upload.
+The subsequent independent **full-tier freshness check passed with zero stale,
+fidelity, regression, inconclusive, or instrument findings**. The first failed
+check and the final success remain separate receipts in the continuation folder.

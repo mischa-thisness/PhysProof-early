@@ -1,0 +1,18 @@
+warning: PhysProof/Interactive/Explore.lean:77:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Interactive/Explore.lean:86:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8925/8926] Replayed PhysProof
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof/PhysProof.lean -o /home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof.olean -i /home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof.ilean -c /home/mischa/projects/PhysProof/.lake/build/ir/PhysProof.c --setup /home/mischa/projects/PhysProof/.lake/build/ir/PhysProof.setup.json --json
+warning: PhysProof.lean:1164:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1258:0: -- Found 0 errors in 17772 declarations (plus 19658 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+✔ [8926/8926] Ran PhysProof/PhysProof:default
+Build completed successfully (8926 jobs).
