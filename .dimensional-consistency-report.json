@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-05T16:02:01.822415+00:00",
+  "generated": "2026-10-07T23:55:28.482913+00:00",
   "root": "PhysProof",
   "base_table_findings": [],
   "measurement_findings": [
@@ -237,7 +237,7 @@
     {
       "decl": "gw170817_chirp_mass",
       "file": "PhysProof/Validation/CosmologyGravity/ClassicalAndPTATest.lean",
-      "line": 210,
+      "line": 263,
       "check": "mistagged-dimensionless-ambiguous",
       "severity": "medium",
       "detail": "tagged dimensionless; prose carries a dimensionful cue (a mass) AND a dimensionless cue (an index / density parameter) \u2014 the tag may be right, but nothing in-source says which",
@@ -1257,19 +1257,19 @@
     "dimensionless_count": 270,
     "dimensionless_fraction": 0.7521,
     "dimensionless_breakdown": {
-      "allowlisted": 155,
+      "allowlisted": 154,
       "flagged": 48,
-      "unclassified": 41,
+      "unclassified": 42,
       "suppressed": 26
     },
     "suppressed": 26
   },
   "stats": {
-    "files_scanned": 449,
+    "files_scanned": 464,
     "named_dimensions_parsed": 21,
     "si_table_entries": 21,
     "measurements_parsed": 359,
-    "statements_scanned": 8829,
+    "statements_scanned": 9589,
     "testable_prediction_instances": 224,
     "ambiguous_measurement_names": [],
     "findings_total": 117,

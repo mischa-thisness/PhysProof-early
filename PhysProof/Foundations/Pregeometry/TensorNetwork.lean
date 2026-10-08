@@ -272,19 +272,22 @@ assert_no_sorry haPPYCode_nonempty
 -- KEY THEOREMS
 -- ============================================================
 
-/-- Opaque placeholder for MERA area law `S(A) ~ |∂A|`. -/
+/-- Legacy opaque MERA placeholder. No dimension or entropy is encoded here.
+For ordinary one-dimensional critical MERA the cut bound grows logarithmically
+with interval length; a blanket boundary-only law would be incorrect. -/
 opaque MeraEntanglementAreaLawHolds : Prop
 axiom MeraEntanglementAreaLawHolds.placeholder : MeraEntanglementAreaLawHolds
 
-/-- **MERA entanglement area law**: in a MERA network, the
-entanglement entropy of a connected boundary region A scales
-with the size of its boundary |∂A|, not its volume |A|.
+/-- **Legacy MERA entropy placeholder, not an area-law theorem.**
+For ordinary one-dimensional MERA, a cut crosses O(log |A|) layers, giving
+an O(log |A|) entropy bound at fixed bond dimension. Critical states can
+saturate logarithmic scaling although the interval has only two endpoints.
+Higher-dimensional boundary-law statements require their own hypotheses.
 
-This is exactly the area law behavior seen in holographic theories:
-S(A) ~ |∂A|, which is the discrete version of the Ryu-Takayanagi
-formula S(A) = Area(γ_A) / (4G).
-
-Upgraded (session 244) to opaque `MeraEntanglementAreaLawHolds`. -/
+The opaque proposition and its existing axiom are retained; they encode no
+entropy, region or dimension, and prove none of these scaling statements.
+Reference: Evenbly & Vidal, Phys. Rev. B 89 (2014), 235113,
+https://doi.org/10.1103/PhysRevB.89.235113. -/
 theorem mera_entanglement_area_law : MeraEntanglementAreaLawHolds :=
   MeraEntanglementAreaLawHolds.placeholder
   -- SORRY STATUS: MERA area law

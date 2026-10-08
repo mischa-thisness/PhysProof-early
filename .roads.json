@@ -451,6 +451,62 @@
         }
       ],
       "reverified_at": "2026-09-19T00:00:00Z"
+    },
+    {
+      "id": "road-2026-10-07-001",
+      "title": "M2: small-beta Wilson correlations via activated plaquettes",
+      "target_claim": "For the actual finite-lattice Wilson–Gibbs measure and separated bounded gauge-invariant local observables, prove a volume-uniform covariance bound C ||F||∞ ||G||∞ exp(-m distance(support F,support G)) at a positive interval of small beta, with C and m derived from a verified plaquette adjacency degree. See docs/M2-PERCOLATION-COMPARISON.md for the exact construction boundary.",
+      "rung": 2,
+      "consumer": "The M2 Osterwalder–Seiler strong-coupling summit after WilsonGibbsMeasure M1; this does not assert a Hamiltonian gap or continuum limit.",
+      "authority": "Mischa explicitly authorized the full OpenAI math integration campaign autonomously in session 920; in-house Yang–Mills charter.",
+      "status": "active",
+      "created_session": 920,
+      "reverified_session": 920,
+      "non_degeneracy": [
+        "Use the constructed Wilson–Gibbs measure, not a freely chosen covariance or independent surrogate.",
+        "Show a nonzero separated-observable instance and constants uniform in volume.",
+        "The adjacency degree must be proved for the actual plaquette graph; the audit heuristic 2D is not evidence for its degree."
+      ],
+      "ingredients": [
+        {
+          "id": "U1-scalar-activation",
+          "what": "Prove the scalar weight split and activation bound for s in [0,2].",
+          "verify": "ActivatedPlaquette.weight_split, activationProbability_le_uniform, degree_weight_lt_one pass pure-kernel guards.",
+          "status": "landed",
+          "landed_session": 920,
+          "notes": "Local target build passed; main integration build tracked in OpenAI math ledger."
+        },
+        {
+          "id": "U2-trace-and-graph",
+          "what": "Bound the normalized SU(N) plaquette action in [0,2], and construct the actual plaquette adjacency graph with a degree bound.",
+          "verify": "Kernel proofs from the concrete trace and lattice definitions; no assumed degree.",
+          "status": "open"
+        },
+        {
+          "id": "U3-joint-measure",
+          "what": "Construct a finite link/activation joint measure and identify its marginal with the Wilson–Gibbs measure.",
+          "verify": "Normalized measure and exact marginal equality, using the positive M1 partition function.",
+          "status": "open"
+        },
+        {
+          "id": "U4-swap-comparison",
+          "what": "Prove conditional activation domination and the duplicated-system swap covariance comparison for separated gauge-invariant observables.",
+          "verify": "Covariance bounded by an actual connection probability; no FKG/BK application without its premises.",
+          "status": "open"
+        },
+        {
+          "id": "U5-path-tail",
+          "what": "Port verified path enumeration and sum the geometric tail at the proved graph degree.",
+          "verify": "Explicit positive beta interval and a volume-uniform exponential bound.",
+          "status": "open"
+        },
+        {
+          "id": "U6-M2-consumer",
+          "what": "Combine the joint measure, swap inequality and path tail on a concrete gauge lattice.",
+          "verify": "The M2 statement uses genuine expectations and a nontrivial separated-observable witness.",
+          "status": "open"
+        }
+      ]
     }
   ]
 }

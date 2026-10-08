@@ -1,0 +1,18 @@
+{
+  "type": "milestone",
+  "target": "validation_omnibus",
+  "message": "Local check: PhysProof/Validation/Omnibus.lean builds. One explicit conjunction (validation_omnibus_conj) now lists all 216 closed TestablePrediction.isConsistent theorems in Validation/ and is proved by their tuple; refutationRegistry carries the 62 closed refutations; registry lengths close by simp; #print axioms on every omnibus theorem returns exactly the kernel three, so the whole registered benchmark is axiom-free. Covers 215 of 329 benchmark rows; the 114 others are validated by bespoke theorem shapes and are listed with reasons in data/validation-omnibus.json. Integrated root build pen",
+  "timestamp": "2026-10-08T00:04:21.740176+00:00",
+  "git_hash": "6bbe58385",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "A bound ledger: 216 receipts each already stamped by the kernel, now sewn into one volume whose cover states the page count, with the count itself checked by the same stamp. A thin second volume holds the 62 receipts that say a number fell OUTSIDE a rival theory's window.",
+  "analogy_conf": 82,
+  "analogy_breaks": "The binding also enforces completeness (the generator fails when a stamped page is missing from the volume), and the stamp is interval containment, narrower than a notary's certificate.",
+  "event_id": "ffb72ba9-a0f6-4b72-a53e-b06642f02a4d",
+  "session_id": "921",
+  "investigation_id": "experimental-validation-2026-10-07",
+  "agent": "Claude Fable",
+  "attribution": "explicit"
+}

@@ -6,7 +6,7 @@ difficulty: very_hard
 blocks: lattice_gap, clustering
 blockedBy: wilson
 desc: Cluster (Mayer) expansion for lattice gauge theory — exponential decay of connected correlations
-relevance: The cluster expansion is the primary tool for proving a mass gap in constructive QFT. It establishes exponential decay of connected correlation functions, which by the spectral gap ↔ correlation decay equivalence (CorrelationDecay.lean) implies a positive mass gap. The expansion converges at weak coupling (large β), providing the first rigorous evidence that the lattice theory has a mass gap. Glimm-Jaffe-Spencer (1975) pioneered this approach for φ⁴ and P(φ)₂ theories; the extension to lattice gauge theory uses polymer expansion techniques.
+relevance: The cluster expansion is the primary tool for proving a mass gap in constructive QFT. It establishes exponential decay of connected correlation functions, which by the spectral gap ↔ correlation decay equivalence (CorrelationDecay.lean) implies a positive mass gap. The intended Wilson lattice-gauge expansion is a strong-coupling, small-β construction. This file proves abstract polymer-activity estimates; it does not construct a Wilson correlation-decay or Hamiltonian gap theorem. Glimm-Jaffe-Spencer (1975) pioneered this approach for φ⁴ and P(φ)₂ theories; the extension to lattice gauge theory uses polymer expansion techniques.
 diffRationale: Requires polymer algebra, convergence estimates, and exponential clustering. ~500 lines. The combinatorics of connected components is the main challenge.
 ref: Brydges (1984), Kotecký-Preiss (1986)
 url: https://en.wikipedia.org/wiki/Cluster_expansion
@@ -14,11 +14,11 @@ links:
   - Cluster expansion (Wikipedia) | https://en.wikipedia.org/wiki/Cluster_expansion | wiki
   - Polymer expansion (Wikipedia) | https://en.wikipedia.org/wiki/Polymer_expansion | wiki
   - Mayer cluster expansion (Wikipedia) | https://en.wikipedia.org/wiki/Cluster_expansion_(statistical_mechanics) | wiki
-  - Glimm, Jaffe & Spencer (1975) | https://doi.org/10.1007/BF01609397 | paper
-  - Brydges, A Short Course on Cluster Expansions (1984) | https://doi.org/10.1007/3-540-16777-3_74 | paper
-  - Kotecký & Preiss (1986) | https://doi.org/10.1007/BF01596529 | paper
+  - Glimm, Jaffe & Spencer (1975) | https://doi.org/10.1007/BF01608328 | paper
+  - Brydges, A Short Course on Cluster Expansions (Les Houches 1984, North-Holland 1986, pp. 129–183)
+  - Kotecký & Preiss (1986) | https://doi.org/10.1007/BF01211762 | paper
   - Glimm & Jaffe, Quantum Physics | https://doi.org/10.1007/978-1-4612-4728-9 | paper
-  - Seiler, Gauge Theories as a Problem of Constructive QFT (1982) | https://doi.org/10.1007/BFb0012234 | paper
+  - Seiler, Gauge Theories as a Problem of Constructive QFT (1982) | https://doi.org/10.1007/3-540-11559-5 | paper
   - Finset (Mathlib) | https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Basic.html | mathlib
 ---
 # Cluster Expansion for Lattice Gauge Theory
@@ -39,7 +39,7 @@ exponentially with its size. When this expansion converges, it immediately impli
 2. **Mass gap**: the decay rate m > 0 is the mass gap Δ
 3. **Thermodynamic limit**: free energy density exists and is analytic in β
 
-The expansion converges at weak coupling (large β for lattice gauge theory),
+The intended Wilson lattice-gauge expansion converges at strong coupling (small β),
 which by asymptotic freedom corresponds to small lattice spacing a → 0.
 
 ## Strategy
@@ -57,7 +57,7 @@ We follow Brydges' presentation using polymer models:
 * `KoteckyPreissCondition` — the sufficient condition for convergence
 * `cluster_expansion_convergence` — convergence under KP condition
 * `cluster_expansion_exponentialDecay` — exponential decay of connected correlations
-* `weakCoupling_massGap` — existence of mass gap at weak coupling
+* `weakCoupling_massGap` — legacy name for an abstract pressure bound, not a spectral gap
 
 ## References
 
@@ -69,7 +69,7 @@ We follow Brydges' presentation using polymer models:
 -/
 
 /- PLAIN
-Imagine tracking the total racket in a crowded room by grouping people into small chattering clusters and showing each cluster's contribution fades fast as the cluster grows, so the grand total stays under a fixed budget. This file sets up exactly that bookkeeping for a lattice field theory: connected clumps called **polymers**, each with a size and a weight, plus a budget rule (the Kotecky-Preiss condition) guaranteeing that when the weights shrink fast enough the running total — the **pressure** — stays bounded and shrinks further as the coupling weakens. It proves the ledger balances, but deliberately stops at the ledger: it uses a stand-in unit distance and never reaches an actual measured particle mass.
+Imagine tracking the total racket in a crowded room by grouping people into small chattering clusters and showing each cluster's contribution fades fast as the cluster grows, so the grand total stays under a fixed budget. This file sets up exactly that bookkeeping for a lattice field theory: connected clumps called **polymers**, each with a size and a weight, plus a budget rule (the Kotecky-Preiss condition) guaranteeing that when the weights shrink fast enough the running total — the **pressure** — stays bounded and shrinks as an abstract activity-decay parameter grows. It proves the ledger balances, but deliberately stops at the ledger: it uses a stand-in unit distance and never reaches an actual measured particle mass.
 confidence: 66
 breaks: the bars-under-a-budget picture shows the bounded, decaying pressure sum but omits the incompatibility-graph/connected-cluster combinatorics and, like the prose, hides that the bound is only on the activity sum (not log Z or true large-separation decay) with a placeholder unit distance, so it never reaches a real spectral mass gap.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -91,40 +91,33 @@ breaks: the bars-under-a-budget picture shows the bounded, decaying pressure sum
 -/
 
 /- REFERENCES
-PAPER: Glimm, Jaffe & Spencer 1975
-  url: https://doi.org/10.1007/BF01609397
-  doi: 10.1016/s0252-9602(10)60054-9
-  "Phase transitions for φ⁴₂ quantum fields — foundational use of cluster expansion"
+PAPER: Glimm, Jaffe & Spencer, "Phase transitions for φ⁴₂ quantum fields" (1975)
+  url: https://doi.org/10.1007/BF01608328
+  doi: 10.1007/BF01608328
+  "Commun. Math. Phys. 45, 203–216. Historical constructive-field context."
 
-PAPER: Brydges 1984
-  url: https://doi.org/10.1007/3-540-16777-3_74
-  doi: 10.4324/9780203709184-45
-  "A Short Course on Cluster Expansions — Les Houches lecture introducing polymer model framework"
+PAPER: Brydges, "A Short Course on Cluster Expansions" (Les Houches 1984, published 1986)
+  "In Phénomènes critiques, systèmes aléatoires, théories de jauge, North-Holland, pp. 129–183."
 
-PAPER: Kotecký & Preiss 1986
-  url: https://doi.org/10.1007/BF01596529
-  doi: 10.1007/bf01211762
-  cited_by: 219
-  "Cluster expansion for abstract polymer models — the KP condition for absolute convergence"
+PAPER: Kotecký & Preiss, "Cluster expansion for abstract polymer models" (1986)
+  url: https://doi.org/10.1007/BF01211762
+  doi: 10.1007/BF01211762
+  "Commun. Math. Phys. 103, 491–498. Abstract polymer convergence criterion."
 
 TEXTBOOK: Glimm & Jaffe, Quantum Physics: A Functional Integral Point of View
   url: https://doi.org/10.1007/978-1-4612-4728-9
-  doi: 10.1063/1.2914804
-  cited_by: 1
-  "Ch. 18: cluster expansions and polymer models for constructive QFT"
+  doi: 10.1007/978-1-4612-4728-9
+  "Constructive QFT and cluster expansions."
 
-PAPER: Brydges, Les Houches (1984), Thm 2.1
+TEXTBOOK: Seiler, Gauge Theories as a Problem of Constructive Quantum Field Theory and Statistical Mechanics (1982)
+  url: https://doi.org/10.1007/3-540-11559-5
+  doi: 10.1007/3-540-11559-5
+  "Lecture Notes in Physics 159. Lattice gauge theory and strong-coupling constructions."
 
-PAPER: Glimm, Jaffe & Spencer (1975), Thm 4.1
-  url: https://doi.org/10.1016/s0252-9602(10)60054-9
-  doi: 10.1016/s0252-9602(10)60054-9
-
-PAPER: Seiler (1982), Ch. 4; Osterwalder & Seiler (1978)
-  url: https://doi.org/10.33196/9783704679406
-  doi: 10.33196/9783704679406
-  arxiv: 1811.00682v1
-  abstract: The observation of the non-Keplerian behavior of propeller structures in Saturn's outer A ring (Tiscareno et al. 2010, Seiler et al. 2017, Spahn et al. 2018) raises the question, how the propeller responds to the wandering of the central embedded ...
-  open_access: https://doi.org/10.3847/1538-4365/ab26b0
+PAPER: Osterwalder & Seiler, "Gauge field theories on a lattice" (1978)
+  url: https://doi.org/10.1016/0003-4916(78)90039-8
+  doi: 10.1016/0003-4916(78)90039-8
+  "Annals of Physics 110, 440–471."
 -/
 
 /- NARRATIVE
@@ -136,15 +129,13 @@ lectures (1984), the formalization defines an abstract polymer model consisting 
 of polymers with sizes, a symmetric incompatibility relation, and complex-valued
 activities (weights), then establishes the Kotecky-Preiss convergence criterion: when the
 weighted sum of activities over incompatible polymers is controlled by a size function,
-the cluster expansion converges absolutely. Three theorems form the logical chain toward
-a mass gap: cluster_expansion_convergence bounds the pressure by an exponentially
-weighted sum of activities, cluster_expansion_exponentialDecay establishes that connected
-correlations decay exponentially with separation distance, and weakCoupling_massGap
-proves that for sufficiently large coupling parameter beta (weak coupling), the lattice
-theory exhibits a positive mass gap Delta = beta/2. This chain mirrors the strategy
-pioneered by Glimm, Jaffe, and Spencer (1975) for phi-four theory: in lattice gauge
-theory, large beta corresponds via asymptotic freedom to small lattice spacing, precisely
-the physically relevant continuum regime probed by experiments at facilities like CERN.
+the cluster expansion converges absolutely. The existing theorems bound abstract activity sums. The legacy name
+weakCoupling_massGap denotes a pressure estimate with decay parameter beta/2;
+no Wilson Hamiltonian or spectral gap appears in its conclusion. The parameter
+beta there controls assumed activity decay, and has not been identified with
+the Wilson inverse coupling. For the actual Wilson–Gibbs measure the intended
+M2 road is strong coupling (small Wilson beta), using activated plaquettes and
+a percolation comparison. A continuum limit is a separate construction.
 All three main theorems and four supporting lemmas are fully proved with no open sorries,
 though the formalization makes a deliberate simplification -- polymer distance is set to
 a unit constant rather than derived from a lattice metric embedding -- flagged in the
@@ -296,9 +287,10 @@ structure KoteckyPreissCondition {γ : Type*} [PolymerType γ] (model : PolymerM
   /-- The KP bound: for each polymer γ, the weighted sum of activities of
   all incompatible polymers is controlled by the size function of γ.
 
-  In practice, for lattice gauge theory at weak coupling (large β),
-  z(γ) ~ exp(-β·|γ|) decays fast enough that this sum converges and
-  is bounded by sizeFunction(γ) ~ |γ| (the number of plaquettes). -/
+  For an abstract activity parameter t, a bound exp(-t·|γ|) may make
+  this sum small. Identifying such a parameter with a lattice-gauge model
+  requires a separate construction; the Wilson strong-coupling road uses
+  small Wilson β, not an assumed large-β continuum argument. -/
   kp_bound : ∀ (p : γ) (S : Finset γ),
     (∀ q ∈ S, model.incompatible p q) →
     ∑ q ∈ S, |model.activity q| * Real.exp (sizeFunction q) ≤ sizeFunction p
@@ -399,12 +391,12 @@ converges absolutely, and the bound on each truncated function φ^T combined
 with the KP condition gives the stated estimate.
 
 This is the foundational convergence result for constructive QFT. When
-applied to lattice gauge theory at weak coupling, it establishes that
+applied with verified small-activity hypotheses to lattice gauge theory at strong coupling, it establishes that
 the partition function exists and the free energy density is analytic.
 
 ## Physics implications
 - **Analyticity**: free energy is analytic in the coupling → no phase transition
-  in the weak coupling regime
+  in the verified convergence regime
 - **Exponential decay**: convergence of the cluster expansion implies exponential
   decay of connected correlations (see `cluster_expansion_exponentialDecay`)
 - **Mass gap**: exponential decay of correlations implies a positive mass gap
@@ -566,29 +558,15 @@ evidence suggests β_c ≈ 2N² / g²_c for N = 2, 3.
 
 /-- **Existence of mass gap at weak coupling.**
 
-For a lattice gauge theory with compact gauge group G, there exists a
-critical coupling β_c > 0 such that for all β > β_c (weak coupling regime),
-the theory has a positive mass gap Δ(β) > 0.
+The historical name is retained for API compatibility. Its parameter β is an
+abstract activity-decay parameter in the hypothesis, not a constructed Wilson
+inverse coupling. The type below proves a finite pressure bound. It supplies no
+operator, no spectral gap and no continuum-limit statement.
 
-The proof strategy:
-1. At coupling β, polymer activities satisfy |z(γ)| ≤ C·exp(-β·|γ|)
-2. For β > β_c (chosen large enough), the KP condition holds with
-   m = β - c for some constant c
-3. The cluster expansion converges and gives exponential decay at rate m
-4. Exponential decay of correlations implies spectral gap Δ ≥ m/v where
-   v is the Lieb-Robinson velocity (v = 1 in natural lattice units)
-
-## Physics meaning
-- Establishes that the lattice theory at weak coupling is in a "massive" phase
-- By asymptotic freedom, weak coupling (large β) corresponds to small lattice
-  spacing a → 0, so this is the physically relevant regime
-- The mass gap Δ(β) → Δ_continuum as β → ∞ (a → 0), giving the continuum
-  mass gap — this is the Clay Millennium Prize target
-
-## Key caveat
-This theorem says the lattice theory has a gap. The hard part (not addressed
-here) is showing the gap survives the continuum limit a → 0. That requires
-uniform bounds on Δ(β) as β → ∞, which is Balaban's programme.
+For the actual Wilson–Gibbs measure, the intended M2 road is strong coupling:
+small Wilson β makes activated plaquettes sparse. One must still construct the
+joint coupling, derive a gauge-invariant covariance comparison, and count paths
+in the actual plaquette interaction graph. None follows from this estimate.
 
 ## What this theorem proves vs. claims
 The Lean conclusion bounds the *pressure* (the Finset sum `∑ |z(γ)|`) by

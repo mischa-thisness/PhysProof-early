@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-06T22:24:34.656915+00:00",
-  "source_revision": "f3b6e4ff3a8e09f131f667e4c6ee91adffb54a17",
+  "generated_at": "2026-10-07T23:57:33.533156+00:00",
+  "source_revision": "6bbe58385d6804141cfc9691a6fdca1ff94c84d9",
   "dividends": {
     "status": "available",
     "items": [
@@ -611,7 +611,7 @@
         "declaration": {
           "name": "PhysProof.freeScalarField_isWightman",
           "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
-          "line": 1379,
+          "line": 1498,
           "kind": "theorem"
         },
         "summary": "The constructed free-field package satisfies the formal Wightman interface under its explicit project axioms.",
@@ -898,7 +898,7 @@
             ]
           }
         ],
-        "status": "available",
+        "status": "partial",
         "limits": [
           "Direct compiler constant-use references; deduplicated authored consumers, not imports or a transitive impact estimate."
         ]
@@ -942,13 +942,13 @@
               {
                 "name": "PhysProof.grand_unified_bootstrap",
                 "file": "PhysProof/Targets/GrandUnification.lean",
-                "line": 538,
+                "line": 542,
                 "kind": "theorem"
               },
               {
                 "name": "PhysProof.grand_unified_bootstrap_unconditional",
                 "file": "PhysProof/Targets/GrandUnification.lean",
-                "line": 795,
+                "line": 799,
                 "kind": "theorem"
               },
               {
@@ -960,7 +960,7 @@
             ]
           }
         ],
-        "status": "available",
+        "status": "partial",
         "limits": [
           "Direct compiler constant-use references; deduplicated authored consumers, not imports or a transitive impact estimate."
         ]
@@ -988,7 +988,7 @@
             ]
           }
         ],
-        "status": "available",
+        "status": "partial",
         "limits": [
           "Direct compiler constant-use references; deduplicated authored consumers, not imports or a transitive impact estimate."
         ]
@@ -1028,7 +1028,7 @@
             ]
           }
         ],
-        "status": "available",
+        "status": "partial",
         "limits": [
           "Direct compiler constant-use references; deduplicated authored consumers, not imports or a transitive impact estimate."
         ]
@@ -1074,7 +1074,7 @@
             ]
           }
         ],
-        "status": "available",
+        "status": "partial",
         "limits": [
           "Direct compiler constant-use references; deduplicated authored consumers, not imports or a transitive impact estimate."
         ]
@@ -1135,7 +1135,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "f3b6e4ff3a8e09f131f667e4c6ee91adffb54a17",
+      "to_revision": "6bbe58385d6804141cfc9691a6fdca1ff94c84d9",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1147,7 +1147,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "f3b6e4ff3a8e09f131f667e4c6ee91adffb54a17",
+          "to_revision": "6bbe58385d6804141cfc9691a6fdca1ff94c84d9",
           "cleared": [],
           "became_blocked": [],
           "unknown": [
@@ -1316,18 +1316,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "f3b6e4ff3a8e09f131f667e4c6ee91adffb54a17",
+      "revision": "6bbe58385d6804141cfc9691a6fdca1ff94c84d9",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
-      "lean_source_unchanged": true,
-      "fingerprint": "90d0e77893a201d741bec5d1bd026a8125332b6489d22377058fb9d601dee7c1"
+      "lean_source_unchanged": false,
+      "fingerprint": "4ac088927c7405d16c4dcdadb724ad8f912c308517d69f376053ede20bc015ae"
     },
     "replay": {
-      "status": "partial",
+      "status": "stale",
       "revision": null,
-      "recorded_at": "2026-10-06T21:59:07Z",
-      "detail": "Environment replay: CLEAN (458 modules verified); cache binds compiled artifacts, not a recorded Git revision.",
-      "fingerprint": "0e9508b08525fbee9d516bee7444a96cdfe9238325e3f81b46ec9f9bcf28bcd8"
+      "recorded_at": "2026-10-07T00:42:38Z",
+      "detail": "Environment replay: CLEAN (460 modules verified); replay verified artifacts since rebuilt (receipt fingerprint a12ed120de68, current b9f5e5b4738b).",
+      "fingerprint": "a12ed120de68b22db81f8b21a5f76710d11576efb6d4e69a434ecbfddcabca97",
+      "current_fingerprint": "b9f5e5b4738b14b69a153e4862a54892b07ad5b8ca66d2ca7835da7fce875b9f"
     },
     "publication": {
       "status": "stale",
@@ -1341,10 +1342,10 @@
       "detail": "Last separately recorded live verification; generating this payload does not verify its publication."
     },
     "build": {
-      "status": "partial",
+      "status": "unavailable",
       "revision": null,
-      "recorded_at": "2026-10-06T22:05:08.212977+00:00",
-      "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
+      "recorded_at": "2026-10-07T23:54:04.624242+00:00",
+      "detail": "No successful local build receipt available."
     }
   },
   "methodology": {
@@ -1353,19 +1354,22 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 458,
-      "missing_modules": [],
+      "modules_measured": 464,
+      "missing_modules": [
+        "PhysProof/Validation/Omnibus.lean"
+      ],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 6614
+      "excluded_unresolved_consumers": 6660
     },
     "census_status": "stale",
     "census_binding": null,
     "annotation_status": "stale",
     "annotation_revision": "f9793841f73b70ed30dc529de6ba71920225d125",
+    "review_lag_commits": 68,
     "fingerprints": {
-      "lean_sources": "90d0e77893a201d741bec5d1bd026a8125332b6489d22377058fb9d601dee7c1",
-      "census": "40a987f15060b44f7effa8a9a4ac8951bf040ff79a2b972b885b012554929d3f",
+      "lean_sources": "4ac088927c7405d16c4dcdadb724ad8f912c308517d69f376053ede20bc015ae",
+      "census": "ea56b6e573804c1395fe7d41a37c2a78aecbd546c741ff2373776e4d7b899645",
       "annotations": "129855112b345067bb11d977d8f873af2e8d56d47be0a669cd77fa42c6259ac8"
     }
   }

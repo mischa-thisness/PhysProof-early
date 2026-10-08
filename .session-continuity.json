@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-06T22:24:34.722536Z",
-  "source_revision": "f3b6e4ff3a8e09f131f667e4c6ee91adffb54a17",
+  "generated_at": "2026-10-07T23:57:33.714201Z",
+  "source_revision": "6bbe58385d6804141cfc9691a6fdca1ff94c84d9",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -582,6 +582,125 @@
         }
       ],
       "conflict": false
+    },
+    "919": {
+      "schema_version": 1,
+      "kind": "session",
+      "author": "Claude Opus 5.5",
+      "session_id": "919",
+      "title": "An axiom soundness sweep: ten axioms proved, two refutations repaired, Berry-Keating named as RH, nine degenerate statements labelled",
+      "outcome": "The project's declared axioms were swept by kernel-checked probe: a scout per group tried to prove, refute or show each statement degenerate, and an independent verifier tried to break each verdict (86 verdicts, 10 groups). Two axioms were false, and both defects sat in what the axiom quantified over. gaugeElement_inv_continuous_axiom failed because PrincipalBundle lacked a continuous division map; it is deleted, the bundle gains division_continuous, and the counter-model stays as a frozen-record refutation. The free-scalar family was jointly inconsistent because def massShellRestrictionFn used the forward transform on the forward shell; the definition is fixed, the refutation replays to exactly one failing step, and a frozen record module keeps it. Ten axioms became theorems with the same names and statements, all pure kernel: the FockSpace Laplace expansion and fermion dual-map quartet (FockSpace has no axiom left), strong subadditivity, Weyl eigenvalue continuity, shallow-ReLU universal approximation, the ReLU discriminatory property, and the Wilson transfer contraction after an approved Haar normalisation. Two T2 instances became projections of their sibling axioms. Berry-Keating operator existence was proved equivalent to the Riemann Hypothesis and is restated as riemann_hypothesis_axiom; Cameron-Martin gained separability; the Margolus-Levitin constant is exactly h/4. Nine degenerate axioms are kept and labelled in a new register. Every statement change was owner-approved in-session. Stratification went from 146 to 133 axioms (L2 54->45, L3 22->19, L4 69->68, L5 1), exactly the predicted per-level moves. A Lean v4.30.0-rc1 axiom-cache defect was reproduced in the integrated build and caught by a positive pin; the census shows nothing hidden today.",
+      "changes": [
+        "e844da3bc: ten retirements by proof, two repairs (PrincipalBundle.division_continuous; inverse transform in massShellRestrictionFn), three restatements, nine degenerate banners plus PhysProof/Axioms/DegenerateStatements.lean, root pins, ledger 53->44 debt items, .refuted-axioms.json retired[] +2, negative control re-pointed to minlos_extension_axiom.",
+        "5ae63f88b: gaugeElement_inv_continuous_axiom kernel-refuted (hypothesis form pure kernel); aef777dde: explainer strip and the option (C) homeomorphism probe.",
+        "f3b6e4ff3: dashboard /live frames as grid cells (owner question about the reconfigured live view).",
+        "279f6d45f: prose made false by the sweep repaired across Lean docstrings, the dashboard glossary, docs and the stratifier, each pass adversarially verified; ScalarField and the record module upgraded to assert_pure_kernel once FockSpace was axiom-free (in e844da3bc, measured post-build).",
+        "Heartbeat 688; process metrics pexp-904-02 (6, with the caveat that the remedy was never enacted) and pexp-904m-01 (0)."
+      ],
+      "uncertainty": "Kernel replay (envcheck) was not run this session. The census only checks that each inductive's cached closure contains its constructors'; it would not see a defect masked on both sides. Consistency of the repaired free-scalar family is a paper-level model only. The Riemann ledger placement and the axiom's rename are provisional pending the owner. About 17 generated module pages still describe retired or restated axioms and were not regenerated. Published papers that the findings contradict were not edited. Husemoller's section number, Solovay 1971 and the Marczewski-Sikorski theorem were not checked at source.",
+      "next_decision": "The six decisions opened this session: s919-free-scalar-gap-normalisation, s919-published-paper-revisions, s919-lean-axiom-cache-defect, s919-ssa-subadditivity-misnomer, s919-degenerate-restatement-queue, s919-rh-ledger-placement. s918-node-trust-kernel-census remains open.",
+      "investigation_ids": [
+        "s919-axiom-soundness-sweep"
+      ],
+      "evidence": [
+        {
+          "label": "Technical record",
+          "path": "JOURNAL/session-919.md"
+        },
+        {
+          "label": "Sweep digest (86 verdicts)",
+          "path": "META/s919-scope/axiom-sweep/DIGEST.md"
+        },
+        {
+          "label": "Landing digest",
+          "path": "META/s919-scope/landing/DIGEST.md"
+        },
+        {
+          "label": "Gauge repair follow-ups",
+          "path": "META/s919-scope/repair/gauge-division/FOLLOWUPS.md"
+        },
+        {
+          "label": "Free-scalar repair follow-ups",
+          "path": "META/s919-scope/repair/freescalar-sign/FOLLOWUPS.md"
+        },
+        {
+          "label": "Post-build closures and cache census",
+          "path": "META/s919-scope/postbuild/InductiveCacheCensus.out"
+        },
+        {
+          "label": "Degenerate register",
+          "path": "PhysProof/Axioms/DegenerateStatements.lean"
+        },
+        {
+          "label": "Heartbeat 688",
+          "path": "heartbeats.md"
+        }
+      ],
+      "id": "e03dc47a-2e94-47da-91de-89a352953e2e",
+      "recorded_at": "2026-10-07T00:13:02.065020Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/e03dc47a-2e94-47da-91de-89a352953e2e.json",
+      "records": [
+        {
+          "schema_version": 1,
+          "kind": "session",
+          "author": "Claude Opus 5.5",
+          "session_id": "919",
+          "title": "An axiom soundness sweep: ten axioms proved, two refutations repaired, Berry-Keating named as RH, nine degenerate statements labelled",
+          "outcome": "The project's declared axioms were swept by kernel-checked probe: a scout per group tried to prove, refute or show each statement degenerate, and an independent verifier tried to break each verdict (86 verdicts, 10 groups). Two axioms were false, and both defects sat in what the axiom quantified over. gaugeElement_inv_continuous_axiom failed because PrincipalBundle lacked a continuous division map; it is deleted, the bundle gains division_continuous, and the counter-model stays as a frozen-record refutation. The free-scalar family was jointly inconsistent because def massShellRestrictionFn used the forward transform on the forward shell; the definition is fixed, the refutation replays to exactly one failing step, and a frozen record module keeps it. Ten axioms became theorems with the same names and statements, all pure kernel: the FockSpace Laplace expansion and fermion dual-map quartet (FockSpace has no axiom left), strong subadditivity, Weyl eigenvalue continuity, shallow-ReLU universal approximation, the ReLU discriminatory property, and the Wilson transfer contraction after an approved Haar normalisation. Two T2 instances became projections of their sibling axioms. Berry-Keating operator existence was proved equivalent to the Riemann Hypothesis and is restated as riemann_hypothesis_axiom; Cameron-Martin gained separability; the Margolus-Levitin constant is exactly h/4. Nine degenerate axioms are kept and labelled in a new register. Every statement change was owner-approved in-session. Stratification went from 146 to 133 axioms (L2 54->45, L3 22->19, L4 69->68, L5 1), exactly the predicted per-level moves. A Lean v4.30.0-rc1 axiom-cache defect was reproduced in the integrated build and caught by a positive pin; the census shows nothing hidden today.",
+          "changes": [
+            "e844da3bc: ten retirements by proof, two repairs (PrincipalBundle.division_continuous; inverse transform in massShellRestrictionFn), three restatements, nine degenerate banners plus PhysProof/Axioms/DegenerateStatements.lean, root pins, ledger 53->44 debt items, .refuted-axioms.json retired[] +2, negative control re-pointed to minlos_extension_axiom.",
+            "5ae63f88b: gaugeElement_inv_continuous_axiom kernel-refuted (hypothesis form pure kernel); aef777dde: explainer strip and the option (C) homeomorphism probe.",
+            "f3b6e4ff3: dashboard /live frames as grid cells (owner question about the reconfigured live view).",
+            "279f6d45f: prose made false by the sweep repaired across Lean docstrings, the dashboard glossary, docs and the stratifier, each pass adversarially verified; ScalarField and the record module upgraded to assert_pure_kernel once FockSpace was axiom-free (in e844da3bc, measured post-build).",
+            "Heartbeat 688; process metrics pexp-904-02 (6, with the caveat that the remedy was never enacted) and pexp-904m-01 (0)."
+          ],
+          "uncertainty": "Kernel replay (envcheck) was not run this session. The census only checks that each inductive's cached closure contains its constructors'; it would not see a defect masked on both sides. Consistency of the repaired free-scalar family is a paper-level model only. The Riemann ledger placement and the axiom's rename are provisional pending the owner. About 17 generated module pages still describe retired or restated axioms and were not regenerated. Published papers that the findings contradict were not edited. Husemoller's section number, Solovay 1971 and the Marczewski-Sikorski theorem were not checked at source.",
+          "next_decision": "The six decisions opened this session: s919-free-scalar-gap-normalisation, s919-published-paper-revisions, s919-lean-axiom-cache-defect, s919-ssa-subadditivity-misnomer, s919-degenerate-restatement-queue, s919-rh-ledger-placement. s918-node-trust-kernel-census remains open.",
+          "investigation_ids": [
+            "s919-axiom-soundness-sweep"
+          ],
+          "evidence": [
+            {
+              "label": "Technical record",
+              "path": "JOURNAL/session-919.md"
+            },
+            {
+              "label": "Sweep digest (86 verdicts)",
+              "path": "META/s919-scope/axiom-sweep/DIGEST.md"
+            },
+            {
+              "label": "Landing digest",
+              "path": "META/s919-scope/landing/DIGEST.md"
+            },
+            {
+              "label": "Gauge repair follow-ups",
+              "path": "META/s919-scope/repair/gauge-division/FOLLOWUPS.md"
+            },
+            {
+              "label": "Free-scalar repair follow-ups",
+              "path": "META/s919-scope/repair/freescalar-sign/FOLLOWUPS.md"
+            },
+            {
+              "label": "Post-build closures and cache census",
+              "path": "META/s919-scope/postbuild/InductiveCacheCensus.out"
+            },
+            {
+              "label": "Degenerate register",
+              "path": "PhysProof/Axioms/DegenerateStatements.lean"
+            },
+            {
+              "label": "Heartbeat 688",
+              "path": "heartbeats.md"
+            }
+          ],
+          "id": "e03dc47a-2e94-47da-91de-89a352953e2e",
+          "recorded_at": "2026-10-07T00:13:02.065020Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/e03dc47a-2e94-47da-91de-89a352953e2e.json"
+        }
+      ],
+      "conflict": false
     }
   },
   "investigations": [
@@ -701,6 +820,73 @@
       "conflict": false,
       "followup_ids": [
         "two-seat-merge-numbering-map-s917"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "investigation",
+      "author": "Codex",
+      "session_id": "920",
+      "investigation_id": "sourcehut-branch-reconciliation-2026-10-06",
+      "title": "SourceHut branch cleanup preserves history and reduces 37 branches to 3",
+      "question": "Which SourceHut branches need merging, and which can be retired without losing their original histories?",
+      "session_ids": [
+        "920"
+      ],
+      "targets": [
+        "SourceHut PhysProof-alpha branch inventory",
+        "archive/sourcehut-2026-10-06/"
+      ],
+      "status": "resolved",
+      "evidence": [
+        {
+          "label": "Exact remote refs, archive targets, recovery bundle and validation receipt",
+          "path": "META/sourcehut-branch-cleanup-2026-10-06.json"
+        }
+      ],
+      "id": "83edadb7-457f-4c65-b75c-95f820957c9f",
+      "recorded_at": "2026-10-07T04:16:37.120435Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/83edadb7-457f-4c65-b75c-95f820957c9f.json",
+      "effective_status": "resolved",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "author": "Codex",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "evidence": [
+        {
+          "label": "First integration and limits",
+          "path": "JOURNAL/session-920-openai-math.md"
+        },
+        {
+          "label": "Authored integration ledger",
+          "path": "META/openai-math-review-2026-10-06/integration.json"
+        }
+      ],
+      "kind": "investigation",
+      "title": "OpenAI math: first integration and complete audit dashboard",
+      "question": "Which released mathematics can improve PhysProof while preserving its statements and evidence standards?",
+      "session_ids": [
+        "920"
+      ],
+      "targets": [
+        "PhysProof/Analysis/Measure/Kolmogorov.lean",
+        "dashboard/src/html/openai-math.html",
+        "META/openai-math-review-2026-10-06/"
+      ],
+      "status": "open",
+      "id": "cda52b91-5d4e-4d25-8455-9d1507f2fc28",
+      "recorded_at": "2026-10-07T04:23:01.117479Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/cda52b91-5d4e-4d25-8455-9d1507f2fc28.json",
+      "effective_status": "verified",
+      "conflict": false,
+      "followup_ids": [
+        "7c16028c-8dc7-44fa-986a-0697d704389c"
       ]
     }
   ],
@@ -1398,6 +1584,240 @@
         "fc1b16dd-a47b-4588-8fa2-98b494cc04d4"
       ],
       "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "author": "Claude Opus 5.5",
+      "session_id": "919",
+      "investigation_id": "s919-axiom-soundness-sweep",
+      "subject": {
+        "kind": "decision",
+        "id": "s918-compact-simple-classification"
+      },
+      "status": "answered",
+      "summary": "Answered by the owner in s919 as part of the degenerate-axiom policy (decision s919-degenerate-axioms-policy): option (b), keep compact_simple_classification as the named axiom and correct its label to say the statement is degenerate (HasDynkinType never mentions G); file making HasDynkinType depend on G as a build-queue restatement. The s919 sweep re-confirmed the degeneracy (adversarially verified, META/s919-scope/axiom-sweep/lie-gut-verify/).",
+      "evidence": [
+        {
+          "label": "s919 axiom soundness sweep digest",
+          "path": "META/s919-scope/axiom-sweep/DIGEST.md"
+        }
+      ],
+      "id": "4eed244d-8de3-4ce5-b097-650c941d5625",
+      "recorded_at": "2026-10-06T22:51:52.463464Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/4eed244d-8de3-4ce5-b097-650c941d5625.json",
+      "subject_key": "{\"id\":\"s918-compact-simple-classification\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "ac6b21cc-c34a-4630-b935-7233a8851b06"
+      ],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "author": "Claude Opus 5.5",
+      "session_id": "919",
+      "subject": {
+        "kind": "decision",
+        "id": "s919-gauge-division-continuity"
+      },
+      "status": "resolved",
+      "summary": "Implemented in e844da3bc as approved. PrincipalBundle gains division_continuous : HasContinuousDivision G proj; gaugeElement_inv_continuous_axiom is deleted and its conclusion is the pure-kernel theorem GaugeTransformation.continuous_gaugeElement_inv_smul; the group instance on gauge transformations is axiom-free. The counter-model is kept over a verbatim frozen copy of the s918 field set (GaugeInvRefutation.PrincipalBundleWithoutDivision; principalBundleEquiv relates the two), and division_hypothesis_is_necessary proves the new field cannot be dropped. Root pin assert_axiom_retired holds; .refuted-axioms.json retired[] carries the record.",
+      "evidence": [
+        {
+          "label": "Repair follow-ups",
+          "path": "META/s919-scope/repair/gauge-division/FOLLOWUPS.md"
+        },
+        {
+          "label": "Session 919 journal",
+          "path": "JOURNAL/session-919.md"
+        }
+      ],
+      "id": "aebd758f-1631-4202-bc38-45842f1b33d7",
+      "recorded_at": "2026-10-07T00:01:48.515752Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/aebd758f-1631-4202-bc38-45842f1b33d7.json",
+      "subject_key": "{\"id\":\"s919-gauge-division-continuity\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "6227f5b4-74f7-497a-af7a-40644421e5e3"
+      ],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "author": "Claude Opus 5.5",
+      "session_id": "919",
+      "subject": {
+        "kind": "decision",
+        "id": "s919-free-scalar-sign"
+      },
+      "status": "resolved",
+      "summary": "Implemented in e844da3bc as approved. def massShellRestrictionFn evaluates the inverse transform on the forward shell; massShellRestrictionFn_timeTranslation (phase exp(+2 pi i t omega_p)) is pure kernel. The refutation replays on the repaired file to exactly one failing step, the old phase law, which massShellRestrictionFn_not_forwardPhase now proves false. The record module ScalarFieldSignDefect.lean keeps the pre-s919 inconsistency as a frozen hypothesis-form theorem, pure kernel after the FockSpace retirement. No axiom text changed. The 2 pi m gap question came back to the owner as s919-free-scalar-gap-normalisation.",
+      "evidence": [
+        {
+          "label": "Repair follow-ups",
+          "path": "META/s919-scope/repair/freescalar-sign/FOLLOWUPS.md"
+        },
+        {
+          "label": "Session 919 journal",
+          "path": "JOURNAL/session-919.md"
+        }
+      ],
+      "id": "9883117f-e84c-4796-a9fa-9b56194c1c29",
+      "recorded_at": "2026-10-07T00:01:48.562384Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/9883117f-e84c-4796-a9fa-9b56194c1c29.json",
+      "subject_key": "{\"id\":\"s919-free-scalar-sign\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "bc181234-4db9-454e-be88-edbf19d37a00"
+      ],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "author": "Claude Opus 5.5",
+      "session_id": "919",
+      "subject": {
+        "kind": "decision",
+        "id": "s919-degenerate-axioms-policy"
+      },
+      "status": "resolved",
+      "summary": "Implemented in e844da3bc as approved: the nine degenerate axioms are kept, each docstring opens with a DEGENERATE STATEMENT (s919) banner, PhysProof/Axioms/DegenerateStatements.lean registers them, and the stratifier adds a degenerate_statement flag with no level change (by_level moves came only from the retirements). Restatement items RQ-1..RQ-7 are filed as s919-degenerate-restatement-queue. The register is a separate module because placing it in MathLibDebt.lean tripped the Lean axiom-cache defect (s919-lean-axiom-cache-defect).",
+      "evidence": [
+        {
+          "label": "Repair follow-ups",
+          "path": "META/s919-scope/repair/degenerate-relabel/FOLLOWUPS.md"
+        },
+        {
+          "label": "Session 919 journal",
+          "path": "JOURNAL/session-919.md"
+        }
+      ],
+      "id": "9733795e-f1fc-4c3a-83f5-14718f3b7962",
+      "recorded_at": "2026-10-07T00:01:48.601076Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/9733795e-f1fc-4c3a-83f5-14718f3b7962.json",
+      "subject_key": "{\"id\":\"s919-degenerate-axioms-policy\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "90fc6a71-712d-45e4-a096-156e66e3a15b"
+      ],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "author": "Claude Opus 5.5",
+      "session_id": "919",
+      "subject": {
+        "kind": "decision",
+        "id": "s919-small-statement-repairs"
+      },
+      "status": "resolved",
+      "summary": "Implemented in e844da3bc as approved. Haar: timeslice measures use normalizedHaar G = haarMeasure top and transferMatrix_contraction_axiom is a theorem (same name and statement text). Cameron-Martin: [SecondCountableTopology H] added to the axiom and both theorems. Margolus-Levitin: piHbarHalfJouleSeconds is exactly h/4 with eq and le guards. Berry-Keating: restated as riemann_hypothesis_axiom : RiemannHypothesis with the old name a deprecated theorem; berryKeatingConjecture_unconditional is pure kernel; ledger placement provisional (s919-rh-ledger-placement).",
+      "evidence": [
+        {
+          "label": "Repair follow-ups",
+          "path": "META/s919-scope/repair/berry-keating/FOLLOWUPS.md"
+        },
+        {
+          "label": "Session 919 journal",
+          "path": "JOURNAL/session-919.md"
+        }
+      ],
+      "id": "cc1eefca-a09d-4d2d-894b-e823cbedf894",
+      "recorded_at": "2026-10-07T00:01:48.642472Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/cc1eefca-a09d-4d2d-894b-e823cbedf894.json",
+      "subject_key": "{\"id\":\"s919-small-statement-repairs\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "6ef78a72-ce6a-4728-9b75-5d33db8c5907"
+      ],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "author": "Claude Opus 5.5",
+      "session_id": "920",
+      "investigation_id": "s920-cache-defect-reach",
+      "subject": {
+        "kind": "decision",
+        "id": "s919-lean-axiom-cache-defect"
+      },
+      "status": "open",
+      "summary": "Evidence for the owner's choice, not an answer to it. An uncached, cycle-correct axiom-closure walk (iterative Tarjan SCC over the kernel environment's dependency graph, never reading exportedAxiomsExt; cross-checked by two memo-free BFS walks) was run over the whole `import PhysProof` environment of the HEAD 50f5f1589 build: 780,782 constants and all 6,711 closure-based guard lines. In the current build no project axiom and no sorryAx is missing from any cached closure, and no guard verdict flips; 1,322 constants under-report, each losing only kernel-three axioms (15 in PhysProof; the defect also appears inside Lean core's own oleans). A planted control compiled to a real olean reproduces the defect, and the REAL assert_pure_kernel / assert_not_axiom PASS on 28 of 122 downstream theorems that carry the planted axiom, so the hazard is real. An independent verifier with its own instrument SUPPORTED this and refined the exposure: 36 constants (16 theorems, all through OrthogonalizingEvolution and the LCQFT LocCovQFT/LocCovQFTTheory structures) can lose a project axiom if a rebuild re-rolls the export order; their 11 current guard lines are assert_no_sorry or assert_uses_axiom_matching, which cannot be fooled silently, but a future negative guard on them, or the collectAxioms-based reporters (Util/AxiomCarriers.lean, AxiomCooccurrence.lean), could be. The census takes about 3.5 minutes, is valid only for the oleans it ran against, and would have to re-run after every rebuild to keep this guarantee; that observation bears on option (b).",
+      "evidence": [
+        {
+          "label": "Measurement notes",
+          "path": "META/s920-cache-defect-reach/NOTES.md"
+        },
+        {
+          "label": "Independent verification",
+          "path": "META/s920-cache-defect-reach/VERIFY.md"
+        }
+      ],
+      "id": "16bf6592-c277-4f5b-a34b-d3b8f2c9e5da",
+      "recorded_at": "2026-10-07T01:58:30.413063Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/16bf6592-c277-4f5b-a34b-d3b8f2c9e5da.json",
+      "subject_key": "{\"id\":\"s919-lean-axiom-cache-defect\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "92c0fe4c-cd99-48ae-9e0c-d467d3e595a9"
+      ],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "author": "Codex",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "subject": {
+        "kind": "investigation",
+        "id": "openai-math-integration"
+      },
+      "status": "verified",
+      "summary": "The first integration is published: Kolmogorov real-coordinate existence/uniqueness and the 372-family dashboard. Public browser behavior and complete catalogue equality pass. An old emission-tooltip report caused the initial general deploy check to fail; after refreshing from the actual session log, the data sync and all 28 independent header-freshness checks pass. This verifies the first landing, not all fifteen queued actions or independent mathematical replay.",
+      "evidence": [
+        {
+          "label": "Publication recovery and scope",
+          "path": "META/openai-math-review-2026-10-06/publication/deployment-followup.json"
+        },
+        {
+          "label": "Public catalogue",
+          "url": "https://physproof.thisness.us/openai-math"
+        },
+        {
+          "label": "Local proof and limits",
+          "path": "JOURNAL/session-920-openai-math.md"
+        }
+      ],
+      "id": "7c16028c-8dc7-44fa-986a-0697d704389c",
+      "recorded_at": "2026-10-07T04:35:17.271731Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/7c16028c-8dc7-44fa-986a-0697d704389c.json",
+      "subject_key": "{\"id\":\"openai-math-integration\",\"kind\":\"investigation\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "cda52b91-5d4e-4d25-8455-9d1507f2fc28"
+      ],
+      "conflict": false
     }
   ],
   "decisions": [
@@ -2027,9 +2447,11 @@
       "recorded_at": "2026-10-06T03:28:07.516144Z",
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/ac6b21cc-c34a-4630-b935-7233a8851b06.json",
-      "effective_status": "open",
+      "effective_status": "answered",
       "conflict": false,
-      "followup_ids": []
+      "followup_ids": [
+        "4eed244d-8de3-4ce5-b097-650c941d5625"
+      ]
     },
     {
       "schema_version": 1,
@@ -2057,6 +2479,444 @@
       "recorded_at": "2026-10-06T03:28:07.567068Z",
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/500f4476-e401-497a-a27d-9eda14e9ecbd.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus 5.5 (owner decision by Mischa, asked in-session)",
+      "session_id": "919",
+      "investigation_id": "s919-axiom-soundness-sweep",
+      "decision_id": "s919-degenerate-axioms-policy",
+      "text": "Nine axioms are provable only because their statements are degenerate (compact_simple_classification, inclSU5_Spin10, inclPS_Spin10, typeCheck_sound, transferMatrix_spectral_square_root_exists, wightman_forward_tube_analyticity_axiom, OSHamiltonian_axiom, mathlib_debt_limit_cluster_decomposition, mathlib_debt_limit_temperedness). Owner answer (s919): keep them as axioms, relabel docstrings and ledger entries to say the statement is degenerate with the kernel-checked witness, and file restatements as build-queue items. No count moves.",
+      "status": "answered",
+      "falsifier": "A relabel that moves the axiom count or the done count.",
+      "evidence": [
+        {
+          "label": "s919 axiom soundness sweep digest",
+          "path": "META/s919-scope/axiom-sweep/DIGEST.md"
+        }
+      ],
+      "id": "90fc6a71-712d-45e4-a096-156e66e3a15b",
+      "recorded_at": "2026-10-06T22:51:52.259119Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/90fc6a71-712d-45e4-a096-156e66e3a15b.json",
+      "effective_status": "resolved",
+      "conflict": false,
+      "followup_ids": [
+        "9733795e-f1fc-4c3a-83f5-14718f3b7962"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus 5.5 (owner decision by Mischa, asked in-session)",
+      "session_id": "919",
+      "investigation_id": "s919-axiom-soundness-sweep",
+      "decision_id": "s919-free-scalar-sign",
+      "text": "The free-scalar axioms vacuum_invariant, covariance, translations_generated, jointSpectralMeasure and spectralCondition are jointly inconsistent because def massShellRestrictionFn evaluates the e^{-2 pi i <x,xi>} transform on the forward mass shell. Owner answer (s919): fix the sign in the definition, re-run the refutation to confirm it no longer goes through, and land the refutation module as the record. Any gap statement that must change (Mathlib's 2 pi normalisation gives 2 pi m) comes back for approval.",
+      "status": "answered",
+      "falsifier": "The refutation still goes through after the sign fix, or the fixed covariance statement is false for the Gamma(u) model.",
+      "evidence": [
+        {
+          "label": "s919 axiom soundness sweep digest",
+          "path": "META/s919-scope/axiom-sweep/DIGEST.md"
+        }
+      ],
+      "id": "bc181234-4db9-454e-be88-edbf19d37a00",
+      "recorded_at": "2026-10-06T22:51:52.312361Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/bc181234-4db9-454e-be88-edbf19d37a00.json",
+      "effective_status": "resolved",
+      "conflict": false,
+      "followup_ids": [
+        "9883117f-e84c-4796-a9fa-9b56194c1c29"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus 5.5 (owner decision by Mischa, asked in-session)",
+      "session_id": "919",
+      "investigation_id": "s919-axiom-soundness-sweep",
+      "decision_id": "s919-gauge-division-continuity",
+      "text": "How should the kernel-refuted gaugeElement_inv_continuous_axiom be repaired? Owner answer (s919): add a division-continuity field to PrincipalBundle (the textbook definition), prove the inverse's continuity from it, delete the axiom, and keep the s919 counter-model as a frozen-record refutation of the old structure.",
+      "status": "answered",
+      "falsifier": "A PrincipalBundle constructor in the tree that cannot supply division continuity, or a gauge-theoretic consumer that needs the old, weaker structure.",
+      "evidence": [
+        {
+          "label": "s919 axiom soundness sweep digest",
+          "path": "META/s919-scope/axiom-sweep/DIGEST.md"
+        },
+        {
+          "label": "Refutation commit evidence",
+          "path": "META/s919-scope/gauge-refute/GaugeInvRefute.lean"
+        }
+      ],
+      "id": "6227f5b4-74f7-497a-af7a-40644421e5e3",
+      "recorded_at": "2026-10-06T22:51:52.364295Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/6227f5b4-74f7-497a-af7a-40644421e5e3.json",
+      "effective_status": "resolved",
+      "conflict": false,
+      "followup_ids": [
+        "aebd758f-1631-4202-bc38-45842f1b33d7"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus 5.5 (owner decision by Mischa, asked in-session)",
+      "session_id": "919",
+      "investigation_id": "s919-axiom-soundness-sweep",
+      "decision_id": "s919-small-statement-repairs",
+      "text": "Owner answer (s919), all four approved: (1) build the lattice transfer-matrix measures from haarMeasure top and prove transferMatrix_contraction_axiom; (2) add [SecondCountableTopology H] to cameron_martin_withDensity_axiom and its two theorems; (3) truncate piHbarHalfJouleSeconds down to at most h/4; (4) restate berry_keating_operator_existence_axiom as Mathlib's RiemannHypothesis and re-prove berryKeatingConjecture_unconditional from the diagonal witness.",
+      "status": "answered",
+      "falsifier": "A Validation bound widened by the constant change, or an importer broken by the added instance.",
+      "evidence": [
+        {
+          "label": "s919 axiom soundness sweep digest",
+          "path": "META/s919-scope/axiom-sweep/DIGEST.md"
+        }
+      ],
+      "id": "6ef78a72-ce6a-4728-9b75-5d33db8c5907",
+      "recorded_at": "2026-10-06T22:51:52.414427Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/6ef78a72-ce6a-4728-9b75-5d33db8c5907.json",
+      "effective_status": "resolved",
+      "conflict": false,
+      "followup_ids": [
+        "cc1eefca-a09d-4d2d-894b-e823cbedf894"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus 5.5",
+      "session_id": "919",
+      "investigation_id": "s919-axiom-soundness-sweep",
+      "decision_id": "s919-free-scalar-gap-normalisation",
+      "status": "open",
+      "text": "After the s919 sign repair of massShellRestrictionFn, the free scalar field's one-particle energy satisfies Re<P0 psi, psi> >= 2 pi m ||f||^2 (kernel-checked, FreeScalarSignDefect.repaired_oneParticle_energy_ge). Under Mathlib's 2 pi-normalised Fourier kernel the intended spectrum is {0} union [2 pi m, inf) (paper-level), so freeScalarField_massGap's conclusion hasMassGap m is true but not sharp. Options, each a statement change needing owner approval: (a) add a sharp companion hasMassGap (2*pi*m); (b) add a sharpness clause (E((0, Delta)) != 0 for Delta > 2 pi m); (c) rescale the mass shell to omega/(2 pi) so the gap reads m; (d) leave as is with the prose notes the patch added.",
+      "falsifier": "A kernel-checked spectral computation shows the one-particle threshold of the repaired family is not 2 pi m.",
+      "evidence": [
+        {
+          "label": "Free-scalar repair follow-ups, section 1",
+          "path": "META/s919-scope/repair/freescalar-sign/FOLLOWUPS.md"
+        },
+        {
+          "label": "Frozen record module",
+          "path": "PhysProof/Physics/QFT/FreeField/ScalarFieldSignDefect.lean"
+        }
+      ],
+      "id": "57ba0b3e-f768-4dc2-9621-446d5eb15368",
+      "recorded_at": "2026-10-06T23:50:47.608077Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/57ba0b3e-f768-4dc2-9621-446d5eb15368.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus 5.5",
+      "session_id": "919",
+      "investigation_id": "s919-axiom-soundness-sweep",
+      "decision_id": "s919-published-paper-revisions",
+      "status": "open",
+      "text": "Several PUBLISHED companion papers now state things s919 showed false or out of date; each needs a dated revision or erratum, which is an owner decision. (1) The Riemann paper (Papers/riemann: 08-bk-axiom.tex whole chapter, 06-stack.tex, 07-gaps.tex, 02/03/04, index.html, Figure 1) presents berry_keating_operator_existence_axiom as operator existence; it was RH (now riemann_hypothesis_axiom; berryKeatingConjecture_unconditional is pure kernel). (2) The Yang-Mills paper's axiom-use tables (Papers/yang-mills index.html, drafts/07-axioms.tex, predrafting/03-axiom-use-counts.md) list retired axioms (shallow-ReLU UAT, relu_discriminatory, transferMatrix_contraction, gaugeElement_inv_continuous) and present the degenerate forward-tube and transfer-matrix square-root axioms with textbook referents as their content. (3) The signed-Riesz theorem short says the ReLU discriminatory property is open and that signed Riesz is the UAT retirement's prerequisite; both are now false. (4) The objectivity-geometry paper's routing sentence (avoiding the axiom-discharged strong subadditivity keeps the chain kernel-pure) lost its reason: strongSubadditivity is pure kernel. (5) The GUP paper's capstone conjunct 1 (two embedding routes into Spin(10)) is satisfied by trivial homs (degenerate inclusions).",
+      "falsifier": "A re-read of each cited passage against the s919 kernel evidence finds it still accurate.",
+      "evidence": [
+        {
+          "label": "Berry-Keating follow-ups (paper line list)",
+          "path": "META/s919-scope/repair/berry-keating/FOLLOWUPS.md"
+        },
+        {
+          "label": "Degenerate relabel follow-ups, section 6",
+          "path": "META/s919-scope/repair/degenerate-relabel/FOLLOWUPS.md"
+        },
+        {
+          "label": "UAT landing follow-ups, section 3",
+          "path": "META/s919-scope/landing/uat/FOLLOWUPS.md"
+        },
+        {
+          "label": "SSA landing follow-ups, section 3",
+          "path": "META/s919-scope/landing/ssa/FOLLOWUPS.md"
+        }
+      ],
+      "id": "8efb3579-c761-4dda-a1af-140d3bf991de",
+      "recorded_at": "2026-10-06T23:50:47.688445Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/8efb3579-c761-4dda-a1af-140d3bf991de.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus 5.5",
+      "session_id": "919",
+      "investigation_id": "s919-axiom-soundness-sweep",
+      "decision_id": "s919-lean-axiom-cache-defect",
+      "status": "open",
+      "text": "Lean v4.30.0-rc1's exported axiom cache (Lean/Util/CollectAxioms.lean, exportedAxiomsExt) memoizes an in-progress constant as #[]; if a constructor is visited before its inductive, the inductive's exported closure loses every axiom that enters only through the constructor, and constants computed through it inherit the loss. Which order occurs depends on the module's constant set. s919 reproduced it twice: in the Margolus-Levitin repair scratch build, and in the integrated s919 build, where adding two ledger declarations to MathLibDebt.lean made QuantumSpeedLimitDatumTest's positive pin fail (ml_axiom_predicts_action_datum_in_Ici lost ArisesFromOrthogonalizingEvolution). s919 moved the register into its own module (PhysProof/Axioms/DegenerateStatements.lean, no inductives), which cleared the failure, and ran the census on the integrated build: 530 PhysProof inductives, 4 cached entries missing only the kernel three, none hiding a project axiom (META/s919-scope/postbuild/InductiveCacheCensus.out). Consequence: assert_pure_kernel, assert_not_axiom and #print axioms can PASS when they should fail, for any project axiom that reaches a declaration only through such an inductive. Options: (a) a project-side uncached, SCC-correct axiom walk inside the assert commands; (b) a census gate (every PhysProof inductive's exported closure contains its constructors'); (c) report upstream (not yet checked whether fixed upstream); any combination.",
+      "falsifier": "The census over the full library and Mathlib-free re-derivation show no exported closure ever misses a non-kernel axiom, across rebuilds with perturbed constant sets.",
+      "evidence": [
+        {
+          "label": "Margolus-Levitin repair follow-ups, section 6",
+          "path": "META/s919-scope/repair/margolus-levitin/FOLLOWUPS.md"
+        },
+        {
+          "label": "Inductive cache census probe",
+          "path": "META/s919-scope/repair/margolus-levitin/evidence/InductiveCacheCensus.lean"
+        },
+        {
+          "label": "Post-build census",
+          "path": "META/s919-scope/postbuild/InductiveCacheCensus.out"
+        }
+      ],
+      "id": "92c0fe4c-cd99-48ae-9e0c-d467d3e595a9",
+      "recorded_at": "2026-10-06T23:50:47.756481Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/92c0fe4c-cd99-48ae-9e0c-d467d3e595a9.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": [
+        "16bf6592-c277-4f5b-a34b-d3b8f2c9e5da"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus 5.5",
+      "session_id": "919",
+      "investigation_id": "s919-axiom-soundness-sweep",
+      "decision_id": "s919-ssa-subadditivity-misnomer",
+      "status": "open",
+      "text": "DensityOperator.lean's subadditivity_from_strongSubadditivity is named and was documented as subadditivity S(AB) <= S(A)+S(B), but its statement is strong subadditivity rearranged from a hypothesis hSSA (conditional form; flagged by the 2026-09-03 audit, U34__audit-003). s919 fixed its docstring and added the genuine corollaries vonNeumannEntropy_subadditivity and vonNeumannEntropy_triangle_ineq_one_way (pure kernel, via the new toMState bridge). The public rename (e.g. to ssa_rearranged or strongSubadditivity_conditional_form) is an owner decision; it has no Lean consumers.",
+      "falsifier": "A consumer of the old name exists, or the rename breaks a published citation.",
+      "evidence": [
+        {
+          "label": "SSA landing follow-ups, section 6",
+          "path": "META/s919-scope/landing/ssa/FOLLOWUPS.md"
+        }
+      ],
+      "id": "4784ee72-945b-46f5-8af0-188e618ade89",
+      "recorded_at": "2026-10-06T23:50:47.827437Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/4784ee72-945b-46f5-8af0-188e618ade89.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus 5.5",
+      "session_id": "919",
+      "investigation_id": "s919-axiom-soundness-sweep",
+      "decision_id": "s919-degenerate-restatement-queue",
+      "status": "open",
+      "text": "Per the owner's s919 answer (keep the nine degenerate axioms, relabel honestly, file restatements as build-queue items), seven restatement items are filed: RQ-1 compact_simple_classification (G-dependent HasDynkinType by Cartan matrix; needs a Lie-algebra datum on CompactSimpleLieGroup; 2-4k LOC), RQ-2 GUT inclusions (injective SU5 map; Pati-Salam with kernel {1,(-1,-1,-1)}; joint-model probe first), RQ-3 typeCheck_sound (real checker; IsDefEq.* must gain WF hypotheses first, since closedN' with T-CONST derives False over unrestricted VEnv), RQ-4 transfer-matrix square root (bounded positive self-adjoint T on L2 of normalised Haar; positivity needs reflection positivity), RQ-5 forward tube (tie F's boundary values to the smeared 2-point function), RQ-6 OS Hamiltonian (self-adjoint non-negative generator of the OS semigroup), RQ-7 thermodynamic-limit hdec (move the constant inside, weight by a norm of f). Owner to approve and prioritise; also whether to land the nine META witnesses as in-tree pinned theorems (count-moving).",
+      "falsifier": "A restated axiom is again provable as typed (re-run the scout probe) or false.",
+      "evidence": [
+        {
+          "label": "Degenerate relabel follow-ups, section 5",
+          "path": "META/s919-scope/repair/degenerate-relabel/FOLLOWUPS.md"
+        },
+        {
+          "label": "Sweep digest",
+          "path": "META/s919-scope/axiom-sweep/DIGEST.md"
+        }
+      ],
+      "id": "97d8d920-3dd5-4d50-acb9-94a030043a1a",
+      "recorded_at": "2026-10-06T23:50:47.901095Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/97d8d920-3dd5-4d50-acb9-94a030043a1a.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus 5.5",
+      "session_id": "919",
+      "investigation_id": "s919-axiom-soundness-sweep",
+      "decision_id": "s919-rh-ledger-placement",
+      "status": "open",
+      "text": "Under the approved Berry-Keating relabel, the orchestrator applied the repair's Option B provisionally: the axiom is renamed riemann_hypothesis_axiom (statement Mathlib's RiemannHypothesis; old name kept as a deprecated theorem) and its ledger entry moved from mathlibDebtItems (level 2, defined as known math) to frontierResearchItems (level 4). This moves one axiom L2 -> L4 in the stratification. Owner to confirm the rename and the placement, or choose Option A (keep at level 2 with a classification note) or keeping the old name with statement RH; each reverts mechanically.",
+      "falsifier": "The owner prefers the old name or level 2.",
+      "evidence": [
+        {
+          "label": "Berry-Keating repair follow-ups",
+          "path": "META/s919-scope/repair/berry-keating/FOLLOWUPS.md"
+        }
+      ],
+      "id": "a9a84176-3b28-4836-afa2-01d7f5e72952",
+      "recorded_at": "2026-10-06T23:50:47.969834Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/a9a84176-3b28-4836-afa2-01d7f5e72952.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus 5.5",
+      "session_id": "920",
+      "decision_id": "s920-horizontal-lift-restatement",
+      "investigation_id": "s920-wall-reverify",
+      "text": "horizontalLift_unique and horizontalLift_exists_unconditional (Connection.lean) are choice-dependent as typed and jointly unsatisfiable: for every velocity assignment satisfying PathVelocityCoordsProperty, at most one holds (HorizontalLiftChoice.pair_unsat / live_pair_unsat, kernel-checked s920). So neither 'charter Layer 7 closes the two sorrys' nor further proof effort on them as typed can succeed, and parallelTransport_const_loop / holonomyGroup_one_mem rest on a jointly unsatisfiable pair. Which restatement should replace them together: (A) an explicit velocity parameter with a genuine-derivative hypothesis (cheap interim), or (B) charter Layer 7 proper: mfderivWithin under a smooth structure on P (or the s797 HorizontalVelocity chart-local interface) over a normed/matrix structure group, with a continuity/C^1 field on HorizontalPath.lift, so uniqueness follows from horizontalLift_Icc_unique_of_linear patched chart by chart? Each is a statement change.",
+      "status": "open",
+      "falsifier": "A legitimate velocity assignment under which both live markers hold would refute pair_unsat; none exists if the s920 proof is right.",
+      "evidence": [
+        {
+          "label": "In-tree kernel record",
+          "path": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean"
+        },
+        {
+          "label": "Probes and skeptic re-runs",
+          "path": "META/s920-wall-reverify/horizontalLift_unique/NOTES.md"
+        }
+      ],
+      "id": "40289007-cc21-414d-a10f-99193ac9b092",
+      "recorded_at": "2026-10-07T01:13:08.191968Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/40289007-cc21-414d-a10f-99193ac9b092.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus 5.5",
+      "session_id": "920",
+      "decision_id": "s920-ostheory-test-function-restatement",
+      "investigation_id": "s920-wall-reverify",
+      "text": "OSTheory (OsterwalderSchrader.lean) has exactly one inhabitant: schwinger_linear over every function R^{4n} -> R plus invariance under one fixed time translation force S_n = 0 for n >= 1, and S_0 is evaluation (OSTheoryCollapse.OSTheory_eq_trivial, pure kernel, s920). Every declaration that quantifies over OSTheory therefore speaks about trivialOSTheory, including os_reconstruction_with_mass_gap_and_nontriviality_axiom, the thermodynamic-limit and lattice-to-Wightman chains and Wightman_massGap_implies_OS_massGap (whose conclusion is exactly 0 < Delta). No axiom becomes inconsistent. Should OSTheory be restated with Schwinger functions as tempered distributions (SchwartzMap (EuclideanSpace R (Fin (4n))) R ->L[R] R, linearity/covariance/positivity on Schwartz test functions only), hasMassGap moved to the connected two-point function with an integrable, polynomially bounded kernel, and the Wick-rotation statements tied to the Wightman theory? This is a statement change across the OS layer; the sibling consumers listed above need re-auditing either way.",
+      "status": "open",
+      "falsifier": "A restated OSTheory under which OSTheory_eq_trivial still elaborates would show the restatement did not remove the collapse.",
+      "evidence": [
+        {
+          "label": "In-tree kernel record",
+          "path": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean"
+        },
+        {
+          "label": "Probes and skeptic re-runs",
+          "path": "META/s920-wall-reverify/Wightman_massGap_implies_OS_massGap/NOTES.md"
+        }
+      ],
+      "id": "19e19ad1-8f5d-4a8b-92d5-893fbd83f0a0",
+      "recorded_at": "2026-10-07T01:13:08.257796Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/19e19ad1-8f5d-4a8b-92d5-893fbd83f0a0.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus 5.5",
+      "session_id": "920",
+      "decision_id": "s920-haag-kastler-restatement",
+      "investigation_id": "s920-wall-reverify",
+      "text": "haagKastler_is_lcqft_on_minkowski_unconditional (LCQFT.lean:587) is equivalent to True for every theory and spacetime (the empty Sigma witness; the shape holds for arbitrary types with no axioms), and its subalg is pinned to Type 0 while LocCovQFT.algebra lives in Type u. The in-file TODO plans an Einstein-causality field keyed on range disjointness (LCQFT.SpacelikeSeparated), which s920 found physically too strong: {0} and {(1,0,0,0)} are range-disjoint but causally related, so it would force timelike-related observables to commute. Should the wall (A) be retired as degenerate and re-pointed at the s799 causal companion plus a new locality theorem, or (B) be replaced by an honest version over a LocCovAlgQFT layer (mul, push_mul, causality keyed on CausalOrderOn spacelike separation), where probe P3 shows Haag-Kastler locality of the canonical net is a short corollary and a mutant control shows the causality field carries the weight?",
+      "status": "open",
+      "evidence": [
+        {
+          "label": "Probes and skeptic re-runs",
+          "path": "META/s920-wall-reverify/haagKastler_is_lcqft_on_minkowski_unconditional/NOTES.md"
+        }
+      ],
+      "id": "6ac926b6-f126-426b-b9eb-518998adc6f3",
+      "recorded_at": "2026-10-07T01:13:08.392565Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/6ac926b6-f126-426b-b9eb-518998adc6f3.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "kind": "decision",
+      "author": "Claude Opus 5.5",
+      "session_id": "920",
+      "decision_id": "s920-statement-finding-walls-open-count",
+      "investigation_id": "s920-wall-reverify",
+      "text": "All seven open (non-permanent) sorrys are statement findings as of s920: two are choice-dependent and jointly unsatisfiable (the horizontal-lift pair), five are provable as typed only by a degenerate reading (Wightman_massGap_implies_OS_massGap, haagKastler_is_lcqft_on_minkowski_unconditional, self_verification_chain, latticeGapSurvivesContinuumLimit_unconditional, uv_stability). None is open mathematics as typed. The published count says 'Open: 7', which a reader takes to mean seven open problems. Should the public open count (a) stay as is with a 'statement findings' qualifier on the dashboard and in CLAUDE.md, (b) move these seven to a separate published bucket, or (c) wait for each restatement? This changes how a public count is presented, so it is the owner's decision; no degenerate proof is to be landed in any option.",
+      "status": "open",
+      "evidence": [
+        {
+          "label": "Wall verdicts",
+          "path": "META/s920-wall-reverify/VERDICTS.md"
+        }
+      ],
+      "id": "d2671882-b852-493a-9557-9cd1deafe4d0",
+      "recorded_at": "2026-10-07T01:13:25.244401Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/d2671882-b852-493a-9557-9cd1deafe4d0.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "author": "Codex",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "evidence": [
+        {
+          "label": "First integration and limits",
+          "path": "JOURNAL/session-920-openai-math.md"
+        },
+        {
+          "label": "Authored integration ledger",
+          "path": "META/openai-math-review-2026-10-06/integration.json"
+        }
+      ],
+      "kind": "decision",
+      "decision_id": "openai-math-minlos-next",
+      "text": "Does the new real-coordinate product measure concentrate on the continuous dual under the nuclear hypotheses? Build the nuclear concentration and measurable projection steps before attempting to retire minlos_extension_axiom.",
+      "status": "open",
+      "id": "6e862587-3ec6-474e-bade-5508b6fbed60",
+      "recorded_at": "2026-10-07T04:23:01.177360Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/6e862587-3ec6-474e-bade-5508b6fbed60.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "author": "Codex",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "evidence": [
+        {
+          "label": "First integration and limits",
+          "path": "JOURNAL/session-920-openai-math.md"
+        },
+        {
+          "label": "Authored integration ledger",
+          "path": "META/openai-math-review-2026-10-06/integration.json"
+        }
+      ],
+      "kind": "decision",
+      "decision_id": "openai-math-comparator-scope",
+      "text": "Can a frozen capstone challenge compare every witness-bearing definition by value? Inspect Comparator at the matching toolchain tag and design the trusted definition boundary before running it.",
+      "status": "open",
+      "id": "b75d2d4c-93e7-448b-a9b7-b781906cc6d2",
+      "recorded_at": "2026-10-07T04:23:01.224374Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/b75d2d4c-93e7-448b-a9b7-b781906cc6d2.json",
       "effective_status": "open",
       "conflict": false,
       "followup_ids": []
@@ -3249,6 +4109,1566 @@
       "depth": 2,
       "event_id": "cd8c0e30-df08-42f0-b790-6823165d53a7",
       "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "dashboard_live_frames",
+      "message": "Published (deploy verified, 4 layers): /live's four frames are now grid cells. The Context panel used to be a banner that grew with its records and scroll-trapped the page at 1280x720, 1366x768 and 1440x1000; production now reads scroll=none at all five desktop viewports audited. The edits had sat uncommitted since 2026-10-05 22:33 (author unrecorded) and landed unchanged as f3b6e4ff3 after the continuity browser test, smoke test and responsive audit passed.",
+      "timestamp": "2026-10-06T22:27:54.600229+00:00",
+      "git_hash": "f3b6e4ff3",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "A noticeboard that kept growing pushed the other three noticeboards off the wall; now each board has its own fixed slot and the long one scrolls inside its frame.",
+      "analogy_conf": 78,
+      "event_id": "d3f69cb4-aea5-411d-a2b1-beeae984f0b7",
+      "session_id": "919",
+      "agent": "Claude Opus 5.5",
+      "attribution": "explicit"
+    },
+    {
+      "type": "figure",
+      "target": "gaugeElement_inv_continuous_axiom",
+      "message": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 70\" font-family=\"system-ui,sans-serif\">\n<!-- LAYOUT viewport=desktop canvas=900x70 est_width=chars*fs*0.55; s=sigma t=tau; rows dy 13.6 over 1.5*9, title dy 15.5 over 1.5*10\n  (12, 11, 473, 10, \"PrincipalBundle has no local triviality, so a gauge map's inverse can be discontinuous\")\n  (12, 26.5, 693, 9, \"Over a point, G = Perm Q (discrete) acts on P = Perm Q on the left; U in P open iff U.T in U, T = {x to x+n : n in Z}; ...\")\n  (80, 40.1, 619, 9, \"sts^-1 = (x to x+2) in T, so the gauge map f p = ps^-1 (it commutes with the action) is continuous; g(p) := ...\")\n  (80, 53.7, 614, 9, \"s^-1ts = (x to x+1/2) not in T, so the axiom's map g(p)^-1.p = (psp^-1)p = ps is not: ...\")\n  (12, 67.3, 589, 9, \"Conjugating by s doubles a step (still an integer), by s^-1 halves it (not one), ...\")\n  (748, 12.9, 119, 9, \"REFUTED . KERNEL-CHECKED\")\n  (728, 26.5, 144, 9, \"axiom still in tree: False is\")\n  (728, 40.1, 144, 9, \"derivable until it is removed\")\n  (728, 53.7, 158, 9, \"refutation: Lean's 3 base axioms\")\n  (728, 67.3, 132, 8, \"GaugeTransformation.lean:965 ^\")\n-->\n<rect width=\"900\" height=\"70\" rx=\"6\" fill=\"#0d1117\"/>\n<path d=\"M12 37h60M12 51h60\" stroke=\"#6e7681\"/>\n<path d=\"M16 34.5v5M34 34.5v5M52 34.5v5M70 34.5v5M16 48.5v5M34 48.5v5M52 48.5v5M70 48.5v5\" stroke=\"#8b949e\"/>\n<path d=\"M16 37Q25 29 34 37Q43 29 52 37Q61 29 70 37M16 51Q25 43 34 51Q43 43 52 51Q61 43 70 51\" fill=\"none\" stroke=\"#8b949e\" stroke-dasharray=\"2 2\"/>\n<path d=\"M16 37Q34 25 52 37\" fill=\"none\" stroke=\"#3fb950\" stroke-width=\"1.8\"/>\n<circle cx=\"52\" cy=\"37\" r=\"2.6\" fill=\"#3fb950\"/>\n<path d=\"M16 51Q20.5 40 25 51\" fill=\"none\" stroke=\"#ff7b72\" stroke-width=\"1.8\"/>\n<circle cx=\"25\" cy=\"51\" r=\"2.1\" fill=\"none\" stroke=\"#ff7b72\" stroke-width=\"1.5\"><animate attributeName=\"opacity\" values=\"1;.25;1\" dur=\"2.4s\" repeatCount=\"indefinite\"/></circle>\n<path d=\"M718 4v62\" stroke=\"#30363d\"/>\n<text x=\"12\" y=\"11\" font-size=\"10\" font-weight=\"700\" fill=\"#e6edf3\">PrincipalBundle has no local triviality, so a gauge map's inverse can be discontinuous</text>\n<g font-size=\"9\" fill=\"#c9d1d9\">\n<text x=\"12\" y=\"26.5\">Over a point, G = Perm ℚ (discrete) acts on P = Perm ℚ on the left; U ⊆ P open ⇔ U·T ⊆ U, T = {x ↦ x+n : n ∈ ℤ}; σx = 2x, τx = x+1 (dashed).</text>\n<text x=\"80\" y=\"40.1\"><tspan fill=\"#56d364\">στσ⁻¹ = (x ↦ x+2) ∈ T</tspan>, so the gauge map f p = pσ⁻¹ (it commutes with the action) is continuous; g(p) := the g with g•p = f p.</text>\n<text x=\"80\" y=\"53.7\"><tspan fill=\"#ff7b72\">σ⁻¹τσ = (x ↦ x+½) ∉ T</tspan>, so the axiom's map g(p)⁻¹•p = (pσp⁻¹)p = pσ is not: open T pulls back to a set with σ⁻¹ but not σ⁻¹τ.</text>\n<text x=\"12\" y=\"67.3\" font-style=\"italic\" fill=\"#a5d6ff\">Conjugating by σ doubles a step (still an integer), by σ⁻¹ halves it (not one), so f's continuity does not pass to f⁻¹.</text>\n</g>\n<rect x=\"726\" y=\"2.5\" width=\"162\" height=\"14\" rx=\"7\" fill=\"#0f2e1c\" stroke=\"#3fb950\"/>\n<text x=\"807\" y=\"12.9\" font-size=\"9\" font-weight=\"700\" text-anchor=\"middle\" fill=\"#56d364\">REFUTED · KERNEL-CHECKED</text>\n<g font-size=\"9\">\n<text x=\"728\" y=\"26.5\" fill=\"#e3b341\">axiom still in tree: False is</text>\n<text x=\"728\" y=\"40.1\" fill=\"#e3b341\">derivable until it is removed</text>\n<text x=\"728\" y=\"53.7\" fill=\"#8b949e\">refutation: Lean's 3 base axioms</text>\n<text x=\"728\" y=\"67.3\" font-size=\"8\" fill=\"#8fb4ff\" text-decoration=\"underline\" style=\"cursor:pointer\" data-lean-file=\"PhysProof/Geometry/FiberBundle/GaugeTransformation.lean\" data-lean-line=\"965\">GaugeTransformation.lean:965 ↗</text>\n</g>\n</svg>",
+      "timestamp": "2026-10-06T22:36:56.700205+00:00",
+      "git_hash": "f3b6e4ff3",
+      "branch": "main",
+      "channel": "figure",
+      "depth": 2,
+      "event_id": "66d49a9f-e49e-48a3-bcde-79da3544cb69",
+      "session_id": "919",
+      "investigation_id": "s919-axiom-soundness-sweep",
+      "agent": "Claude Opus 5.5",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "s919-axiom-soundness-sweep",
+      "message": "Sweep of all 84 non-placeholder axioms is in (38 agents, every strong verdict adversarially recompiled). Two soundness defects: the gauge-inverse axiom (single, refuted) and a JOINT inconsistency of five free-scalar axioms traced to a sign convention in def massShellRestrictionFn. Ten axioms are provable as stated with real content (boson permanent Laplace, the fermion conjugate-linear lift x4, strong subadditivity, Weyl eigenvalue continuity, ReLU discriminatory, multivariate ReLU UAT, two redundant T2 instances); nine are provable only because the statement is degenerate. Mischa approved: di",
+      "timestamp": "2026-10-06T22:51:58.454548+00:00",
+      "git_hash": "aef777dde",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "5aa6e22c-8422-450f-b106-b4a9ec2f1762",
+      "session_id": "919",
+      "investigation_id": "s919-axiom-soundness-sweep",
+      "agent": "Claude Opus 5.5",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Geometry.FiberBundle.GaugeQuotient",
+      "message": "PASS 5s · 10292 lines · 190 warn · 0 sorry",
+      "timestamp": "2026-10-06T22:55:52.120837+00:00",
+      "git_hash": "aef777dde",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "84031f3b-4629-4ee4-bdb5-e1d8af259f8c",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Geometry.FiberBundle.PrincipalBundle",
+      "message": "PASS 6s · 9122 lines · 11 warn · 0 sorry",
+      "timestamp": "2026-10-06T22:59:44.897106+00:00",
+      "git_hash": "aef777dde",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "0e8d01f5-2b98-437f-930d-22bfe8438ded",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Geometry.FiberBundle.GaugeQuotient",
+      "message": "PASS 70s · 10295 lines · 190 warn · 0 sorry",
+      "timestamp": "2026-10-06T23:04:43.678909+00:00",
+      "git_hash": "aef777dde",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "ac33d103-d1e0-4748-a8fc-f61f18de610f",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Geometry.FiberBundle.CrossChartLift",
+      "message": "PASS 10s · 9481 lines · 46 warn · 0 sorry",
+      "timestamp": "2026-10-06T23:05:38.312771+00:00",
+      "git_hash": "aef777dde",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "34157478-eac7-41a8-ba44-7a0a174e517b",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "PhysProof",
+      "message": "FAIL 161s · 3 errors · error: PhysProof.lean:1047:16: Unknown constant `PhysProof.gaugeElement_inv_continuous_axiom_yields_false` error: Lean exited with code 1 ",
+      "timestamp": "2026-10-06T23:09:16.955529+00:00",
+      "git_hash": "aef777dde",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "acad9a44-68dc-4827-80b0-15b70dd76b9f",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Geometry.FiberBundle.GaugeQuotient",
+      "message": "PASS 8s · 10295 lines · 190 warn · 0 sorry",
+      "timestamp": "2026-10-06T23:09:53.746050+00:00",
+      "git_hash": "aef777dde",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "2a542699-011c-44e6-bf4f-61acbb951180",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "retro:Geometry.FiberBundle.GaugeQuotient",
+      "message": "[auto] 17m of build/attempt activity, no reasoning event on Geometry.FiberBundle.GaugeQuotient — build error: FAIL 161s · 3 errors · error: PhysProof.lean:1047:16: Unknown constant `PhysProof.gaugeElement_inv_continuous_axiom_yields_false` error: Lea",
+      "timestamp": "2026-10-06T23:20:34.070506+00:00",
+      "git_hash": "aef777dde",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "a23c1c3e-8dc0-47f5-aea6-9c59a287774c",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "FAIL 345s · 3 errors · error: QuantumSpeedLimitDatumTest.lean:152:0: assert_uses_axiom_matching failed: 'PhysProof.ml_axiom_predicts_action_datum_in_Ici' does NOT depend on any axiom matching 'PhysProof.Axioms.ArisesFromOrthogonalizingEvolution' — if that axiom was renamed or retired, update the paired assert_not_axiom_matching pins (they may now be vacuous) error: Lean exited w",
+      "timestamp": "2026-10-06T23:45:52.675671+00:00",
+      "git_hash": "aef777dde",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "e3494b51-877d-4877-bbc3-39af2d842034",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Axioms.DegenerateStatements",
+      "message": "PASS 7s · 9362 lines · 59 warn · 0 sorry",
+      "timestamp": "2026-10-06T23:46:38.577772+00:00",
+      "git_hash": "aef777dde",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "9d773ef1-da53-4739-b943-58684d687e02",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 85s · 40763 lines · 4565 warn · 0 sorry",
+      "timestamp": "2026-10-06T23:48:08.719922+00:00",
+      "git_hash": "aef777dde",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "e46abaf7-cf7f-4d44-9cee-f7492d7cb606",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "retro:full",
+      "message": "[auto] 56m of build/attempt activity, no reasoning event on full — build error: FAIL 345s · 3 errors · error: QuantumSpeedLimitDatumTest.lean:152:0: assert_uses_axiom_matching failed: 'PhysProof.ml_axiom_predicts_action_",
+      "timestamp": "2026-10-06T23:53:33.855345+00:00",
+      "git_hash": "aef777dde",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "b4ec0a3e-6d96-41a6-b916-b9cb0225a936",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 84s · 40766 lines · 4566 warn · 0 sorry",
+      "timestamp": "2026-10-07T00:11:28.024960+00:00",
+      "git_hash": "e844da3bc",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "c9d2899f-c270-4ad8-bfb0-2f8157dd3678",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "proved",
+      "target": "FockSpace",
+      "message": "FockSpace has no axiom left: bosonGramPerm_cons_laplace (20-line permanent Laplace expansion) and the fermionDualMapExt quartet (conjugate module + linear universal property) are theorems/defs with the same names; 250 of 262 carriers became pure kernel (e844da3bc)",
+      "timestamp": "2026-10-07T00:12:27.157396+00:00",
+      "git_hash": "279f6d45f",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Two parts of an engine had been bolted on with a note saying 'trust us'; it turns out both could be machined from stock in an afternoon, and now nothing in the Fock space engine is bolted on",
+      "analogy_conf": 70,
+      "analogy_breaks": "machining is construction; here one part was a proof of an identity and the other a definition plus three lemmas, and 'nothing bolted on' means no project axiom, not no assumption at all (classical logic remains)",
+      "event_id": "27425045-5538-4612-8ffd-d94c5f17a852",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "figure",
+      "target": "celebration_FockSpace",
+      "message": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 122\" font-family=\"ui-monospace,Menlo,monospace\" role=\"img\" aria-label=\"PROVED: BoseFockSpace. a field is infinitely many coupled oscillators; particles are its modes\"><defs><linearGradient id=\"pn7dc5fc\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#16203f\"/><stop offset=\"1\" stop-color=\"#0a0f1f\"/></linearGradient><linearGradient id=\"br7dc5fc\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#7dc5fc\"/><stop offset=\"1\" stop-color=\"#fc7d98\"/></linearGradient><radialGradient id=\"gl7dc5fc\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#fc7d98\" stop-opacity=\"0.32\"/><stop offset=\"1\" stop-color=\"#fc7d98\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"900\" height=\"122\" rx=\"4\" fill=\"url(#pn7dc5fc)\"/><ellipse cx=\"745\" cy=\"58\" rx=\"154\" ry=\"54\" fill=\"url(#gl7dc5fc)\"/><rect width=\"900\" height=\"4\" rx=\"2\" fill=\"url(#br7dc5fc)\"/><g opacity=\"0.95\"><line x1=\"614\" y1=\"26\" x2=\"703\" y2=\"61\" stroke=\"#7dc5fc\" stroke-width=\"1.3\" opacity=\"0.7\"/><line x1=\"614\" y1=\"96\" x2=\"703\" y2=\"61\" stroke=\"#7dc5fc\" stroke-width=\"1.3\" opacity=\"0.7\"/><line x1=\"783\" y1=\"61\" x2=\"872\" y2=\"26\" stroke=\"#7dc5fc\" stroke-width=\"1.3\" opacity=\"0.7\"/><line x1=\"783\" y1=\"61\" x2=\"872\" y2=\"96\" stroke=\"#7dc5fc\" stroke-width=\"1.3\" opacity=\"0.7\"/><polyline points=\"661,47 659,43 662,42\" fill=\"none\" stroke=\"#7dc5fc\" stroke-width=\"1.1\" opacity=\"0.7\"/><polyline points=\"662,80 659,79 661,75\" fill=\"none\" stroke=\"#7dc5fc\" stroke-width=\"1.1\" opacity=\"0.7\"/><path d=\"M703 61 q6 -7 11 0 q6 7 11 0 q6 -7 11 0 q6 7 11 0 q6 -7 11 0 q6 7 11 0 q6 -7 11 0\" fill=\"none\" stroke=\"#fc7d98\" stroke-width=\"1.8\" opacity=\"0.9\"/><circle cx=\"703\" cy=\"61\" r=\"3\" fill=\"#7dc5fc\" opacity=\"0.95\"/><circle cx=\"783\" cy=\"61\" r=\"3\" fill=\"#7dc5fc\" opacity=\"0.95\"/><text x=\"606\" y=\"23\" fill=\"#7dc5fc\" font-size=\"8\" opacity=\"0.7\">e⁻</text><text x=\"606\" y=\"106\" fill=\"#7dc5fc\" font-size=\"8\" opacity=\"0.7\">e⁺</text><text x=\"737\" y=\"46\" fill=\"#fc7d98\" font-size=\"9\" opacity=\"0.95\">γ</text></g><g><rect x=\"14\" y=\"9\" width=\"47\" height=\"17\" rx=\"8\" fill=\"#5ad6a0\" opacity=\"0.16\"/><text x=\"21\" y=\"19\" fill=\"#5ad6a0\" font-size=\"9\" font-weight=\"700\" letter-spacing=\"0.04em\">PROVED</text></g><text x=\"69\" y=\"19\" fill=\"#5b6aa0\" font-size=\"8.5\">opaque</text><text x=\"14\" y=\"40\" fill=\"#e8edff\" font-size=\"14\" font-weight=\"600\">BoseFockSpace</text><text x=\"14\" y=\"60\" fill=\"#8b9bd4\" font-size=\"10.5\">The bosonic Fock space over one-particle space h.  F_+(h) = C + h + h^{tensor_s 2} + h^{tensor_s…</text><text x=\"14\" y=\"79\" fill=\"#f4faff\" font-size=\"10\" font-style=\"italic\" opacity=\"0.95\">a field is infinitely many coupled oscillators; particles are its modes</text><text x=\"14\" y=\"101\" font-size=\"9\" data-lean-file=\"PhysProof/Physics/QFT/FreeField/FockSpace.lean\" data-lean-line=\"2406\" style=\"cursor:pointer\" text-decoration=\"underline\" fill=\"#8fb4ff\">FockSpace.lean:2406 ↗</text></svg>\n[EXPLAIN]BoseFockSpace — FockSpace.lean:2406||BoseFockSpace  (FockSpace.lean:2406 · genuine · medium)[/EXPLAIN]",
+      "timestamp": "2026-10-07T00:12:28.269471+00:00",
+      "git_hash": "279f6d45f",
+      "branch": "main",
+      "channel": "figure",
+      "depth": 2,
+      "analogy": "BoseFockSpace  (FockSpace.lean:2406 · genuine · medium)[/EXPLAIN]",
+      "event_id": "96076e9d-4bb5-4ccd-af17-1986096542a0",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "proved",
+      "target": "strongSubadditivity_axiom",
+      "message": "strong subadditivity, Weyl eigenvalue continuity, shallow-ReLU universal approximation and the ReLU discriminatory property are now theorems, same names and statements, pure kernel (e844da3bc)",
+      "timestamp": "2026-10-07T00:12:29.149299+00:00",
+      "git_hash": "279f6d45f",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Four IOUs in the ledger were paid in full: each promise was a true statement someone could have proved, and now someone has",
+      "analogy_conf": 72,
+      "analogy_breaks": "an IOU is paid once and gone; here the names stay on as theorems, and the payment is a kernel-checked proof rather than a transfer",
+      "event_id": "d2c65d7b-c827-4b8e-88e5-12dc90ea1d0d",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "figure",
+      "target": "celebration_strongSubadditivity_axiom",
+      "message": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 122\" font-family=\"ui-monospace,Menlo,monospace\" role=\"img\" aria-label=\"RECORDED: strongSubadditivity_axiom. this pushes the boundary of what has been rigorously proved\"><defs><linearGradient id=\"pn93cefd\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#16203f\"/><stop offset=\"1\" stop-color=\"#0a0f1f\"/></linearGradient><linearGradient id=\"br93cefd\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#93cefd\"/><stop offset=\"1\" stop-color=\"#fd939f\"/></linearGradient><radialGradient id=\"gl93cefd\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#fd939f\" stop-opacity=\"0.32\"/><stop offset=\"1\" stop-color=\"#fd939f\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"900\" height=\"122\" rx=\"4\" fill=\"url(#pn93cefd)\"/><ellipse cx=\"745\" cy=\"58\" rx=\"154\" ry=\"54\" fill=\"url(#gl93cefd)\"/><rect width=\"900\" height=\"4\" rx=\"2\" fill=\"url(#br93cefd)\"/><g opacity=\"0.95\"><circle cx=\"634\" cy=\"61\" r=\"5.0\" fill=\"#ffffff\" opacity=\"0.3\"/><circle cx=\"634\" cy=\"61\" r=\"2.6\" fill=\"#93cefd\" opacity=\"0.9\"/><path d=\"M634 38 A23 23 0 0 1 634 84\" fill=\"none\" stroke=\"#93cefd\" stroke-width=\"1\" opacity=\"0.55\"/><path d=\"M634 23 A38 38 0 0 1 634 99\" fill=\"none\" stroke=\"#93cefd\" stroke-width=\"1\" opacity=\"0.43\"/><path d=\"M634 8 A53 53 0 0 1 634 114\" fill=\"none\" stroke=\"#93cefd\" stroke-width=\"1\" opacity=\"0.31\"/><path d=\"M634 -4 A65 65 0 0 1 634 126\" fill=\"none\" stroke=\"#fd939f\" stroke-width=\"2\" opacity=\"0.85\"><animate attributeName=\"opacity\" values=\"0.4;0.9;0.4\" dur=\"3.5s\" repeatCount=\"indefinite\"/></path><line x1=\"634\" y1=\"61\" x2=\"864\" y2=\"61\" stroke=\"#93cefd\" stroke-width=\"0.8\" opacity=\"0.35\" stroke-dasharray=\"2 3\"/><text x=\"622\" y=\"55\" fill=\"#93cefd\" font-size=\"8\" opacity=\"0.7\">S</text><text x=\"868\" y=\"64\" fill=\"#93cefd\" font-size=\"8\" opacity=\"0.6\">r</text></g><g><rect x=\"14\" y=\"9\" width=\"58\" height=\"17\" rx=\"8\" fill=\"#7f93c8\" opacity=\"0.16\"/><text x=\"21\" y=\"19\" fill=\"#7f93c8\" font-size=\"9\" font-weight=\"700\" letter-spacing=\"0.04em\">RECORDED</text></g><text x=\"80\" y=\"19\" fill=\"#5b6aa0\" font-size=\"8.5\">result</text><text x=\"14\" y=\"40\" fill=\"#e8edff\" font-size=\"14\" font-weight=\"600\">strongSubadditivity_axiom</text><text x=\"14\" y=\"79\" fill=\"#ffffff\" font-size=\"10\" font-style=\"italic\" opacity=\"0.95\">this pushes the boundary of what has been rigorously proved</text><text x=\"14\" y=\"101\" font-size=\"9\" fill=\"#8b9bd4\">Lean source</text></svg>\n[EXPLAIN]strongSubadditivity_axiom — Lean source||strongSubadditivity_axiom  (Lean declaration)[/EXPLAIN]",
+      "timestamp": "2026-10-07T00:12:30.226147+00:00",
+      "git_hash": "279f6d45f",
+      "branch": "main",
+      "channel": "figure",
+      "depth": 2,
+      "analogy": "strongSubadditivity_axiom  (Lean declaration)[/EXPLAIN]",
+      "event_id": "0fb8fc66-f3d2-4c05-b61e-188af98a8359",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "freeScalarField",
+      "message": "the free-scalar axioms were jointly inconsistent because one definition used the forward transform on the forward mass shell; the sign is fixed and a frozen record keeps the refutation (e844da3bc)",
+      "timestamp": "2026-10-07T00:12:31.061719+00:00",
+      "git_hash": "279f6d45f",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Five witnesses each told a reasonable story, but together they contradicted each other; the cause was a map in the evidence room printed mirror-reversed, which made every story about direction come out backwards",
+      "analogy_conf": 64,
+      "analogy_breaks": "the axioms are not witnesses with intent; the contradiction is a derivation of False, and fixing the map changes what one axiom means without changing its words",
+      "event_id": "b33b5e5d-d782-427b-a010-a450b3c3a1fc",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "berry_keating_operator_existence_axiom",
+      "message": "Berry-Keating operator existence was exactly the Riemann Hypothesis: the operator half has an axiom-free witness and the critical-line half never mentions the operator; restated as riemann_hypothesis_axiom, berryKeatingConjecture_unconditional now pure kernel",
+      "timestamp": "2026-10-07T00:12:32.100298+00:00",
+      "git_hash": "279f6d45f",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "A door labelled 'service corridor' turned out to open straight into the vault; the corridor behind it was a painted backdrop",
+      "analogy_conf": 68,
+      "analogy_breaks": "the 'corridor' (an operator with the zero ordinates in its spectrum) does exist; it just carries no information about where the zeros lie",
+      "event_id": "4f79c25e-1b98-440b-8b9e-62e28c3d7ade",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "insight",
+      "target": "assert_pure_kernel",
+      "message": "Lean v4.30.0-rc1's exported axiom cache can drop an axiom from an inductive's closure depending on constant order; absence pins (assert_pure_kernel, assert_not_axiom) then pass falsely, and only presence pins can fail. A presence pin in the Datum test caught it; census: 530 inductives, nothing hidden today",
+      "timestamp": "2026-10-07T00:12:33.068074+00:00",
+      "git_hash": "279f6d45f",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "An inspectors' logbook sometimes forgets a lock exists; an inspector checking that no lock is there will happily sign off, and only one checking that a lock IS there notices the page is missing",
+      "analogy_conf": 70,
+      "analogy_breaks": "the axiom is still in the proof term; only the cache that the check reads has lost it, so the building is unchanged and only the record is wrong",
+      "event_id": "ce6d5c58-c602-448f-bbe0-9f15efcb3b79",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "axiom-stratification",
+      "message": "s919 sweep landed: 146 -> 133 axioms (L2 54->45, L3 22->19, L4 69->68, L5 1), mathlibDebtItems 53 -> 44, nine degenerate statements labelled, every change owner-approved or name-and-statement preserving",
+      "timestamp": "2026-10-07T00:12:33.940965+00:00",
+      "git_hash": "279f6d45f",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "An audit of every promissory note in the vault: some were paid off, two were forgeries now replaced, one turned out to be the vault itself, and nine blank ones got a sticker saying so",
+      "analogy_conf": 62,
+      "analogy_breaks": "notes are not provable or degenerate; the counts are axioms by level, and 'blank' means provable as typed, not empty",
+      "event_id": "aa6b2ec6-6048-4ae1-812b-92cdaf559d7d",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 559g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-07T00:16:23.104576+00:00",
+      "git_hash": "279f6d45f",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "8877949b-564a-4c07-967e-229f76c015a8",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "insight",
+      "target": "honest_count_shift",
+      "message": "genuine proofs: 555 -> 559 (+4 this session)",
+      "timestamp": "2026-10-07T00:16:23.898117+00:00",
+      "git_hash": "279f6d45f",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "1fa255b8-84db-4da3-8490-25b8268c997d",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_a",
+      "message": "end: scan complete — 8 open, 650 done honest (+1), 664 raw, 7 ready",
+      "timestamp": "2026-10-07T00:16:28.051544+00:00",
+      "git_hash": "279f6d45f",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "2934a287-7c83-4342-a182-4d0b725468d8",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "effort_audit_fail",
+      "message": "session 919: make end blocked — touched-but-unlogged targets",
+      "timestamp": "2026-10-07T00:16:29.108980+00:00",
+      "git_hash": "279f6d45f",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "8037a9a4-6db4-47d1-9263-a6571552da59",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 559g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-07T00:19:21.345395+00:00",
+      "git_hash": "279f6d45f",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "9a5ea080-3e41-4f26-a454-12d3bf1db3fa",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_a",
+      "message": "end: scan complete — 8 open, 650 done honest (+0), 664 raw, 7 ready",
+      "timestamp": "2026-10-07T00:19:25.488478+00:00",
+      "git_hash": "279f6d45f",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "59dc54ed-b483-424e-a72b-c4ef0fecaf09",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_d",
+      "message": "end: pushed 50f5f1589 to Forgejo",
+      "timestamp": "2026-10-07T00:19:43.050290+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "e8958eae-c575-4601-9446-fe006a2c2e17",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_end",
+      "target": "919",
+      "message": "Session 918 left two owner questions open, `s918-compact-simple-classification` and. 8 open, 650 done",
+      "timestamp": "2026-10-07T00:19:43.108320+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "688c0600-051f-4640-af05-1e6a0f22a003",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "complete",
+      "message": "session 919 complete: +0 proofs, 650 done, 276s",
+      "timestamp": "2026-10-07T00:22:39.847889+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "d46df71d-05e4-4b0b-a2cf-258e1e361c16",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "loop",
+      "message": "autonomous proof loop starting (cold start, iteration 1)",
+      "timestamp": "2026-10-07T00:28:18.505036+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "a1c10fbd-3d21-4da9-ad0e-2881585dae16",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "axle:loop",
+      "message": "AXLE advisory oracle active for this loop — disprove pre-flight + sorry2lemma available",
+      "timestamp": "2026-10-07T00:28:18.558613+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "841b2797-f49f-47fb-bd4c-382c8ed85f93",
+      "session_id": "919",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_start",
+      "target": "session_920",
+      "message": "session 920 starting",
+      "timestamp": "2026-10-07T00:28:18.753222+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "6a85ed29-9533-42f2-bc0d-988e38b6e505",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "axle:session/920",
+      "message": "AXLE advisory oracle ACTIVE — disprove pre-flight + sorry2lemma available (local build stays the gate)",
+      "timestamp": "2026-10-07T00:28:19.706578+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "346e6256-0e85-4924-9f01-13fc8e5a1ebe",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "build",
+      "message": "session 920: build clean",
+      "timestamp": "2026-10-07T00:28:22.646625+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "15df0010-b8df-4369-b6ea-45467a4126b3",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 559g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-07T00:29:23.856674+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "7de8df51-9bb6-4098-b031-445ca5849e77",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "integrity",
+      "message": "session 920: all checks complete (0 failures)",
+      "timestamp": "2026-10-07T00:29:36.715342+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "9a3e41d6-365b-4f3d-adad-3f1108711933",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_920",
+      "message": "warming helpers in parallel (QW-12)",
+      "timestamp": "2026-10-07T00:29:36.999697+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "b5e05fc5-4599-498e-9861-58a54ee274db",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_920",
+      "message": "compose start",
+      "timestamp": "2026-10-07T00:29:37.000364+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "3e9ef47e-468f-4811-b983-5728f800ed3e",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_920",
+      "message": "tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)",
+      "timestamp": "2026-10-07T00:29:39.177498+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "c9700a05-21f6-4b25-a00c-aff34a676f17",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_920",
+      "message": "tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)",
+      "timestamp": "2026-10-07T00:31:02.729051+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "ce76968d-5af2-4ee2-a45a-dc3f69c60acd",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_920",
+      "message": "tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)",
+      "timestamp": "2026-10-07T00:31:03.242822+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "5bea54db-8902-4172-800f-a18757805c08",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_920",
+      "message": "tier: REFERENCE (koans · docs · intelligence · history · git · index)",
+      "timestamp": "2026-10-07T00:31:03.577402+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "fd491918-0eaa-45ec-84a0-72ab0b2053dc",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_920",
+      "message": "REFERENCE tier → .session-briefing.reference.md (77KB, lazy)",
+      "timestamp": "2026-10-07T00:31:13.322608+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "21aedafc-74e4-423e-bee9-4f3de731abd3",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_920",
+      "message": "SELF-AUDIT tier → .session-briefing.self-audit.md (1KB, lazy)",
+      "timestamp": "2026-10-07T00:31:13.328794+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "c6d8a0b6-0f35-4cdf-9050-e29ec9bc9aa1",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_920",
+      "message": "tier: SELF-AUDIT (blind spots · instructions)",
+      "timestamp": "2026-10-07T00:31:13.330878+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "ad726ad0-d959-4c54-86f2-ee8fa386e741",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_920",
+      "message": "compose complete · 149KB · 46 sections",
+      "timestamp": "2026-10-07T00:31:13.338702+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "2fb0df81-a923-4ebd-89f2-8962c6f989e4",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "briefing",
+      "message": "session 920: briefing written (149KB)",
+      "timestamp": "2026-10-07T00:31:13.448567+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "1041f03f-dc5d-49df-b323-9f4a9eb30278",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "build",
+      "target": "920",
+      "message": "session start: build clean (40766 lines, 0 sorry)",
+      "timestamp": "2026-10-07T00:32:51.029053+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "e62ff344-a23f-4460-9c50-8639f8c4fafd",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "session_920",
+      "message": "session 920: briefing ingested; specific strategy events to follow as work begins",
+      "timestamp": "2026-10-07T00:33:08.672047+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "b1be6b85-dfe9-43a5-9aac-42aa2ff661f0",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_start",
+      "target": "session_920",
+      "message": "briefing ingested — session 920 active",
+      "timestamp": "2026-10-07T00:33:09.835455+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "d945f3e8-92cd-4611-a6fa-f9a5b5bea9bf",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "figure",
+      "target": "session_920_briefing",
+      "message": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 122\" font-family=\"ui-monospace,Menlo,monospace\" role=\"img\" aria-label=\"NEXT GAP: horizontalLift_unique. carrying a frame around a loop rotates it — that twist is the field\"><defs><linearGradient id=\"pnb18bfa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#16203f\"/><stop offset=\"1\" stop-color=\"#0a0f1f\"/></linearGradient><linearGradient id=\"brb18bfa\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#b18bfa\"/><stop offset=\"1\" stop-color=\"#fae78b\"/></linearGradient><radialGradient id=\"glb18bfa\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#fae78b\" stop-opacity=\"0.32\"/><stop offset=\"1\" stop-color=\"#fae78b\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"900\" height=\"122\" rx=\"4\" fill=\"url(#pnb18bfa)\"/><ellipse cx=\"745\" cy=\"58\" rx=\"154\" ry=\"54\" fill=\"url(#glb18bfa)\"/><rect width=\"900\" height=\"4\" rx=\"2\" fill=\"url(#brb18bfa)\"/><g opacity=\"0.95\"><circle cx=\"743\" cy=\"64\" r=\"32.2\" fill=\"#ffffff\" opacity=\"0.16\"/><circle cx=\"743\" cy=\"64\" r=\"36\" fill=\"none\" stroke=\"#b18bfa\" stroke-width=\"2\" opacity=\"0.7\"/><polyline points=\"749,25 754,29 749,32\" fill=\"none\" stroke=\"#b18bfa\" stroke-width=\"1.1\" opacity=\"0.7\"/><circle cx=\"779\" cy=\"64\" r=\"2.4\" fill=\"#b18bfa\" opacity=\"0.9\"/><line x1=\"779\" y1=\"64\" x2=\"805\" y2=\"64\" stroke=\"#b18bfa\" stroke-width=\"1.5\" opacity=\"0.85\"/><polyline points=\"801,67 805,64 801,61\" fill=\"none\" stroke=\"#b18bfa\" stroke-width=\"1.5\" opacity=\"0.85\"/><line x1=\"779\" y1=\"64\" x2=\"799\" y2=\"47\" stroke=\"#fae78b\" stroke-width=\"1.7\" opacity=\"0.95\"/><polyline points=\"798,51 799,47 794,47\" fill=\"none\" stroke=\"#fae78b\" stroke-width=\"1.7\" opacity=\"0.95\"/><path d=\"M805 64 A26 26 0 0 0 799 47\" fill=\"none\" stroke=\"#fae78b\" stroke-width=\"1\" opacity=\"0.6\"/><text x=\"711\" y=\"69\" fill=\"#b18bfa\" font-size=\"8\" opacity=\"0.7\">C</text><text x=\"807\" y=\"54\" fill=\"#fae78b\" font-size=\"9\" opacity=\"0.95\">θ</text></g><g><rect x=\"14\" y=\"9\" width=\"58\" height=\"17\" rx=\"8\" fill=\"#7f93c8\" opacity=\"0.16\"/><text x=\"21\" y=\"19\" fill=\"#7f93c8\" font-size=\"9\" font-weight=\"700\" letter-spacing=\"0.04em\">NEXT GAP</text></g><text x=\"80\" y=\"19\" fill=\"#5b6aa0\" font-size=\"8.5\">session 920 · build CLEAN · 99% proved</text><text x=\"14\" y=\"40\" fill=\"#e8edff\" font-size=\"14\" font-weight=\"600\">horizontalLift_unique</text><text x=\"14\" y=\"60\" fill=\"#8b9bd4\" font-size=\"10.5\">Uniqueness of horizontal lifts: if two horizontal paths lift the same base path and start at the…</text><text x=\"14\" y=\"79\" fill=\"#ffffff\" font-size=\"10\" font-style=\"italic\" opacity=\"0.95\">carrying a frame around a loop rotates it — that twist is the field</text><text x=\"14\" y=\"101\" font-size=\"9\" data-lean-file=\"PhysProof/Geometry/FiberBundle/Connection.lean\" data-lean-line=\"1608\" style=\"cursor:pointer\" text-decoration=\"underline\" fill=\"#8fb4ff\">Connection.lean:1608 ↗</text></svg>",
+      "timestamp": "2026-10-07T00:33:10.983232+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "figure",
+      "depth": 2,
+      "event_id": "b669ada4-ef20-44aa-8222-d27f7541e0eb",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_start",
+      "target": "920",
+      "message": "autonomous loop s920: (1) user directive — make every dashboard header stat, incl. Progress + Roadmap, always current; (2) then charter/cache-defect work per the briefing (all ranked sorry targets are fatigued walls)",
+      "timestamp": "2026-10-07T00:33:24.942046+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "b556b8b0-4b45-467e-b95b-a9d1e123714a",
+      "session_id": "920",
+      "investigation_id": "s920-header-stats-freshness",
+      "agent": "Claude Opus 5.5",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "920",
+      "message": "Objective: user directive first — audit each header stat's path source->producer->sync->KV->pill and close every gap where a lifecycle step publishes without re-measuring; regime PROOF, pillar riemann, primary null (all walls fatigued). || Like checking every gauge on a car dashboard is wired to a live sensor, not a sticker someone printed last week",
+      "timestamp": "2026-10-07T00:33:25.860744+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Like checking every gauge on a car dashboard is wired to a live sensor, not a sticker someone printed last week",
+      "analogy_conf": 72,
+      "event_id": "2fff2ba9-1744-4e1e-a394-f80cdb2b7ab0",
+      "session_id": "920",
+      "investigation_id": "s920-header-stats-freshness",
+      "agent": "Claude Opus 5.5",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "horizontalLift_unique",
+      "message": "Wall re-verification, not another swing: the s919 sweep showed ConnectionForm is a subsingleton, so is_horizontal collapses to 'the Classical.choose velocity vanishes' — a witness pinned only on constant paths. Hypothesis: uniqueness is false under the zero velocity assignment and true under one that is nonzero off constant paths, so the statement's truth is the identity of a choice witness. Seven walls dispatched for kernel-checked statement checks, each verdict attacked by two skeptics. || Like arguing whether two hikers took the same trail when the GPS that would record their routes was nev",
+      "timestamp": "2026-10-07T00:38:37.670763+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Like arguing whether two hikers took the same trail when the GPS that would record their routes was never switched on — the answer depends on what the blank log is assumed to say, not on the terrain",
+      "analogy_conf": 70,
+      "analogy_breaks": "a GPS log is empirical; Classical.choose is not unknown data but an unspecified one that no axiom pins",
+      "event_id": "c814eb01-8852-4a44-86b5-2727a178aa3e",
+      "session_id": "920",
+      "investigation_id": "s920-wall-reverify",
+      "agent": "Claude Opus 5.5",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "s919-lean-axiom-cache-defect",
+      "message": "Measuring before deciding: the s919 census checked each inductive against its constructors with the same cached collectAxioms it was auditing, so a defect one level deeper is invisible to it. Building an uncached, cycle-correct closure walk (no exportedAxiomsExt) and diffing it against the cached closure for every assert_pure_kernel / assert_not_axiom target and every s913-s919 retirement — read-only evidence for the owner's choice. || Auditing a ledger by re-adding its subtotals proves nothing if the subtotals are where the error lives; you have to re-add from the receipts",
+      "timestamp": "2026-10-07T00:40:11.105171+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Auditing a ledger by re-adding its subtotals proves nothing if the subtotals are where the error lives; you have to re-add from the receipts",
+      "analogy_conf": 82,
+      "event_id": "c9c382ea-9b8f-4464-8a06-a3c8d03a87fc",
+      "session_id": "920",
+      "investigation_id": "s920-cache-defect-reach",
+      "agent": "Claude Opus 5.5",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "rigor-pill",
+      "message": "Header audit, first verified-pending finding: the rigor pill's own stamp is today (generated 2026-10-07T00:19Z) but rigor-summary.py only adds up nine detector reports and no publish path re-runs the detectors — three of the nine were last written 2026-07-30, so the headline 'N actionable' sums ten-week-old scans. A fresh stamp on an aggregate is not a fresh measurement. || A restaurant's 'inspected today' sign is worthless if the inspector only re-read last summer's reports",
+      "timestamp": "2026-10-07T00:40:54.476256+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "A restaurant's 'inspected today' sign is worthless if the inspector only re-read last summer's reports",
+      "analogy_conf": 85,
+      "event_id": "23e36780-3588-448a-9656-c3d9c965cede",
+      "session_id": "920",
+      "investigation_id": "s920-header-stats-freshness",
+      "agent": "Claude Opus 5.5",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "envcheck",
+      "message": "Environment replay CLEAN: a fresh lean4checker kernel re-accepted all 460 PhysProof modules (2026-10-07T00:42Z, oleans hash a12ed120). Probe fleets released — 48 GB free.",
+      "timestamp": "2026-10-07T00:42:51.602132+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "11bf720b-1ad4-4830-9be4-ba835b709183",
+      "session_id": "920",
+      "agent": "Claude Opus 5.5",
+      "attribution": "explicit"
+    },
+    {
+      "type": "build",
+      "target": "PhysProof",
+      "message": "clean",
+      "timestamp": "2026-10-07T00:43:46.017349+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "1c5e9a53-8036-4780-9820-01cb8c240d63",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "retro:s919-lean-axiom-cache-defect",
+      "message": "[auto] 3 attempts on s919-lean-axiom-cache-defect without a proof",
+      "timestamp": "2026-10-07T00:55:45.311902+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "04b2a709-2e7e-4710-b364-3bedc8c7f067",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "counterexample",
+      "target": "horizontalLift_unique",
+      "message": "Kernel-checked (META/s920-wall-reverify/horizontalLift_unique/HLUChoice.lean, HLUPair.lean; both skeptics failed to refute): as typed, horizontalLift_unique is FALSE under the all-zero velocity assignment (two lifts of a constant base path over a Z/2 bundle, one jumping in the fibre) and TRUE under an assignment that is nonzero off constant paths — both satisfy the only constraint on the Classical.choose witness. Its sibling horizontalLift_exists_unconditional flips the other way, and live_pair_unsat proves the two cannot both hold. The NOTE calling it 'true classical mathematics (K&N I II.3.2",
+      "timestamp": "2026-10-07T01:05:22.051517+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Two contracts that each look fine but together promise the same car to two buyers — whichever way the dealer's unwritten coin lands, one contract must be broken",
+      "analogy_conf": 74,
+      "analogy_breaks": "the coin is not random: Classical.choose is a fixed but unspecified witness, so 'whichever way it lands' means no axiom decides it",
+      "event_id": "60c7856f-0946-4663-aec8-1bbf77c8b025",
+      "session_id": "920",
+      "investigation_id": "s920-wall-reverify",
+      "agent": "Claude Opus 5.5",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "OSTheory",
+      "message": "Kernel-checked (META/s920-wall-reverify/Wightman_massGap_implies_OS_massGap/SingletonProbe.lean, two skeptics failed to refute): OSTheory has exactly one inhabitant. schwinger_linear over EVERY function plus invariance under one fixed time translation makes every g a coboundary F - F∘τ, so S_n ≡ 0 for n ≥ 1, and S_0 is forced to evaluation — OSTheory_eq_trivial. The s919 'gapped => S2 = 0' lemma holds without the gap. Wightman_massGap_implies_OS_massGap is therefore provable from 0 < Δ alone; the fix is Schwinger functions as tempered distributions on Schwartz test functions. No axiom becomes ",
+      "timestamp": "2026-10-07T01:05:23.225980+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "A rule that every reading must be unchanged when the ruler slides one notch, applied to every conceivable function rather than to smooth bumps, leaves only the meter that always reads zero",
+      "analogy_conf": 66,
+      "analogy_breaks": "a meter reading zero is a measurement; here the zero comes from the type admitting pathological test functions, which the analogy hides",
+      "event_id": "ba416de4-2bc9-4c18-8efa-d0aba217e30c",
+      "session_id": "920",
+      "investigation_id": "s920-wall-reverify",
+      "agent": "Claude Opus 5.5",
+      "attribution": "explicit"
+    },
+    {
+      "type": "insight",
+      "target": "open-sorry-pool",
+      "message": "All seven open, non-permanent sorrys are statement findings, not open mathematics (META/s920-wall-reverify/VERDICTS.md; 7 verdicts, 14 skeptic re-runs, none refuted): two choice-dependent and jointly unsatisfiable, five provable as typed only by a degenerate reading. Recorded as STATEMENT verification attempts with the likely-bug tag, attackable pool 2 -> 0. No degenerate proof landed; two kernel records landed instead (HorizontalLiftChoice.lean, OSTheoryCollapse.lean) so a future restatement must break them. Four owner decisions filed. || Every locked door on the floor plan turned out to be p",
+      "timestamp": "2026-10-07T01:13:35.960970+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Every locked door on the floor plan turned out to be painted on the wall: the work is redrawing the plan, not picking locks",
+      "analogy_conf": 77,
+      "event_id": "22cfd20c-2980-4302-9efe-4a39990ba198",
+      "session_id": "920",
+      "investigation_id": "s920-wall-reverify",
+      "agent": "Claude Opus 5.5",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "s919-lean-axiom-cache-defect",
+      "message": "Measured (local check, independent verify pending): an uncached, SCC-correct closure walk over all 780,782 constants of the build finds NO project axiom and no sorryAx hidden from any cached closure — 0 of 6,711 guard lines flip, 0 of 20 retired theorems. The defect is live only for kernel-3 axioms (1,322 constants, 15 in PhysProof). Latent exposure is exactly three structures whose project axioms enter only via a constructor (OrthogonalizingEvolution, LCQFT.LocCovQFT/LocCovQFTTheory); a scratch control shows assert_pure_kernel passing when it should fail in that shape. Hash order re-rolls on ",
+      "timestamp": "2026-10-07T01:41:45.390003+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "The till balances today, and we found the three drawers where a misplaced coin could go uncounted — which is a reason to count those drawers every night, not a reason to stop counting",
+      "analogy_conf": 76,
+      "event_id": "9dfc9649-222b-4eb6-abcf-311a0858d76b",
+      "session_id": "920",
+      "investigation_id": "s920-cache-defect-reach",
+      "agent": "Claude Opus 5.5",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "header-stats",
+      "message": "Header freshness, implementation launched from a verified design (META/s920-header-freshness/DESIGN.md; 7 mapping slices, every gap adversarially verified): one regeneration funnel that every publish path already calls (refresh-dashboard-metrics.sh) gains the 8 stores it was missing (census, pillars, the nine rigor detectors, honesty, literature, axiom matrix, emission analytics, ROADMAP AUTO-STATE); a post-publish checker compares live vs shipped vs an independently re-derived value per pill; the stats row repaints when data lands; autosync publishes when the tree moves. Gated count-definitio",
+      "timestamp": "2026-10-07T01:45:55.450869+00:00",
+      "git_hash": "50f5f1589",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Instead of re-painting the scoreboard by hand each inning, wire every scoreboard digit to the official scorer's sheet, and send an umpire to compare board and sheet after every update",
+      "analogy_conf": 80,
+      "event_id": "b1e9a396-4428-4868-beeb-e84c3b2e37d0",
+      "session_id": "920",
+      "investigation_id": "s920-header-stats-freshness",
+      "agent": "Claude Opus 5.5",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "retro:header-stats",
+      "message": "[auto] 4 attempts on header-stats without a proof",
+      "timestamp": "2026-10-07T02:01:36.019130+00:00",
+      "git_hash": "f4c7143b4",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "06ce401c-0e42-4f59-9bdc-a52eeab51a33",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "structure-census",
+      "message": "Following hb 688's question (how many true theorems are true about the wrong object?): today OSTheory, ConnectionForm and the horizontal-lift velocity all turned out degenerate as typed. Launching a census of 24 high-use physics structures — WightmanTheory, PrincipalBundle, CompactSimpleLieGroup, CausalSet, Observable, DensityOperator, LocalHiddenVariableModel, GaussianMeasure, ReflectionPositive and others — each kernel-checked for collapse (subsingleton, uninhabited, content-free fields), every collapse claim attacked by a skeptic. || Before trusting the building inspection, check whether th",
+      "timestamp": "2026-10-07T02:06:24.548098+00:00",
+      "git_hash": "f4c7143b4",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Before trusting the building inspection, check whether the rulers in the inspector's kit are real or painted on cardboard",
+      "analogy_conf": 72,
+      "event_id": "c5c7336a-3935-4602-92cd-bea7fab6798f",
+      "session_id": "920",
+      "investigation_id": "s920-structure-census",
+      "agent": "Claude Opus 5.5",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "retro:structure-census",
+      "message": "[auto] 5 attempts on structure-census without a proof",
+      "timestamp": "2026-10-07T02:18:02.675146+00:00",
+      "git_hash": "64d2113ec",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "9b93f43f-2261-4c07-b697-a673e64f6fb8",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "openai-math-integration",
+      "message": "Codex is ingesting the 372-family audit, rechecking the pinned source, and building a sidequest dashboard with separate source-review and local-build evidence. The first candidate is the real-valued Kolmogorov extension; no axiom discharge is claimed.",
+      "timestamp": "2026-10-07T04:01:32.244872+00:00",
+      "git_hash": "64d2113ec",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "A catalogue tells us which spare parts might fit; each part still has to be measured and tested in our own machine.",
+      "analogy_conf": 88,
+      "event_id": "372748ce-b05f-4ee4-91f5-1816327bb631",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "sourcehut-branch-reconciliation",
+      "message": "Codex: approved SourceHut cleanup is preserving all 37 audited branch tips in a recovery bundle. Next: verify the bundle, publish exact-tip archive tags for 34 retired branches, then remove only those branch names. Main and both Lean-QuantumInfo branches remain retained.",
+      "timestamp": "2026-10-07T04:12:12.687239+00:00",
+      "git_hash": "64d2113ec",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "57f6bbe9-3740-4593-9f4e-57ac6a09e4f6",
+      "session_id": "920",
+      "investigation_id": "sourcehut-branch-reconciliation-2026-10-06",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "retro:sourcehut-branch-reconciliation",
+      "message": "[auto] 7 attempts on sourcehut-branch-reconciliation without a proof",
+      "timestamp": "2026-10-07T04:13:02.968003+00:00",
+      "git_hash": "64d2113ec",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "d298758e-db81-4745-9a9b-b7ec5f677d49",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "sourcehut-branch-reconciliation",
+      "message": "Codex: the 536.6 MiB recovery bundle restored all 37 original branch tips into an empty repository and passed git fsck --full. SourceHut readback verified all 34 annotated archive tags and their exact original commit targets. The lease-guarded atomic branch deletion is pending.",
+      "timestamp": "2026-10-07T04:15:06.731114+00:00",
+      "git_hash": "64d2113ec",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "We have moved the old bookmarks into a labeled archive and checked every page before removing the bookmarks from the active list.",
+      "analogy_conf": 95,
+      "event_id": "f292ccfc-ea6e-4516-b2fd-b52dc92b52c4",
+      "session_id": "920",
+      "investigation_id": "sourcehut-branch-reconciliation-2026-10-06",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "openai-math-integration",
+      "message": "The Kolmogorov port passes its target build and pure-kernel guards; the full PhysProof build passes at 8773 jobs. The 372-family dashboard separates inherited source judgments from these local receipts. Ten stale-text findings have been reconciled or checked against current evidence.",
+      "timestamp": "2026-10-07T04:16:22.772438+00:00",
+      "git_hash": "64d2113ec",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "One measured part now works in our machine. The catalogue of other parts remains useful, but is not a certificate that they already fit.",
+      "analogy_conf": 90,
+      "event_id": "532dd274-b29f-49f7-b781-c7dca95e6595",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "sourcehut-branch-reconciliation",
+      "message": "Codex: SourceHut cleanup is verified complete: 37 branches reduced to 3, with 34 annotated archive tags preserving the exact original tips. Main and both Lean-QuantumInfo branches retain their original commits. The complete recovery bundle restored all 37 histories and passed full Git object verification. Receipt: META/sourcehut-branch-cleanup-2026-10-06.json.",
+      "timestamp": "2026-10-07T04:16:52.239741+00:00",
+      "git_hash": "64d2113ec",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "The active bookmark list is shorter, and every retired bookmark is preserved in a labeled archive pointing to the same page.",
+      "analogy_conf": 95,
+      "event_id": "f4b377ff-bf6a-4349-ba66-3570a7f9f19f",
+      "session_id": "920",
+      "investigation_id": "sourcehut-branch-reconciliation-2026-10-06",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 2s · 40784 lines · 4567 warn · 0 sorry",
+      "timestamp": "2026-10-07T04:30:56.410556+00:00",
+      "git_hash": "c2a85bb7f",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "d253704a-f01a-4aaf-9741-0d94c0b4c537",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "openai-math-integration",
+      "message": "Codex: first OpenAI math integration published at /openai-math. The Kolmogorov port passes the full 8773-job build; the 372-family catalogue, both More menus and stick-bug hint pass public browser checks. Two of 17 actions are complete. Recovery data sync and all 28 independent header-freshness checks now pass. Comparator replay is still unrun.",
+      "timestamp": "2026-10-07T04:35:35.903858+00:00",
+      "git_hash": "c2a85bb7f",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "One useful component is now fitted and checked; the catalogue records which remaining parts still need a fit test.",
+      "analogy_conf": 90,
+      "event_id": "94e55e62-28a8-405d-9087-40d12165bb90",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 3s · 40784 lines · 4567 warn · 0 sorry",
+      "timestamp": "2026-10-07T04:36:09.966397+00:00",
+      "git_hash": "8de269dcd",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "9de4eac3-1b8f-4ee2-8596-f1a3fb7c4315",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "repo-reproducibility",
+      "message": "Codex: public dependency fork now serves the unchanged pin over anonymous HTTPS. Shared documentation core, explicit local-state allowlist, exact-commit verification runner and two statement-repair plans are implemented in an isolated worktree. Maintenance controls pass; full Lean build and integration checks are still running.",
+      "timestamp": "2026-10-07T04:40:30.615799+00:00",
+      "git_hash": "8de269dcd",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "The build is getting a receipt with a precise edition number, while the research notebooks remain on the shelf. The receipt will distinguish checks that ran from claims still awaiting evidence.",
+      "analogy_conf": 92,
+      "event_id": "fe41a4c1-42a6-4cf0-9bf4-c33b9c646219",
+      "session_id": "920",
+      "investigation_id": "repo-reproducibility-2026-10-06",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "retro:repo-reproducibility",
+      "message": "[auto] 8 attempts on repo-reproducibility without a proof",
+      "timestamp": "2026-10-07T04:46:27.939150+00:00",
+      "git_hash": "8de269dcd",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "32673610-86f6-41d5-b492-eefb44a33408",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "openai-math-integration",
+      "message": "Codex: resuming the whole 17-action OpenAI math campaign under the owner’s autonomous instruction. First: finish source-grounded corrections, then build the smaller bridges and inspect the larger ports. The dashboard will gain dated activity checkpoints and celebrations for verified milestones; queued work will not be presented as running.",
+      "timestamp": "2026-10-07T04:46:47.719997+00:00",
+      "git_hash": "8de269dcd",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "We are opening the workshop again: inspect each part, fit it, test it, and ring the bell only when the fit holds.",
+      "analogy_conf": 90,
+      "event_id": "de4ca813-527b-46cb-9d09-5ee0cab7da02",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "openai-math-verified:A06",
+      "message": "Codex: the measure-based entropy-to-variance bridge now builds at the PhysProof Lean pin (2786 jobs). All three pure-kernel guards pass. It proves the variance bound for nonnegative random variables, handles signed finite functions by a constant shift, and supplies the existing Poincare interface. This is a local worktree build; main integration is next. Haar and Wilson-Gibbs log-Sobolev inequalities remain assumptions.",
+      "timestamp": "2026-10-07T04:54:42.889749+00:00",
+      "git_hash": "8de269dcd",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "The missing adapter now fits and passes the bench test. It connects two interfaces; it does not manufacture the energy source feeding them.",
+      "analogy_conf": 90,
+      "event_id": "e85ac844-3ec7-4afb-8d46-0301d0a21fe1",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pivot",
+      "target": "repo-reproducibility",
+      "message": "Codex: SourceHut accepted the verification branch but rejected CI submission because the account is not paid. The manifest remains in the branch; verification is continuing locally. Public dependency refs and archived predecessor tags were verified, and the two obsolete dependency branch names were retired with expected-tip leases. Dashboard smoke passes after invoking the pinned local Wrangler binary directly.",
+      "timestamp": "2026-10-07T04:57:48.433465+00:00",
+      "git_hash": "8de269dcd",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "The inspection checklist is installed at the remote workshop, but that workshop will not run it under the current account. A local inspection can still produce a receipt; it cannot honestly stand in for a remote job.",
+      "analogy_conf": 94,
+      "event_id": "2ef86eca-ba2e-4cef-9b7c-820aa7248b57",
+      "session_id": "920",
+      "investigation_id": "repo-reproducibility-2026-10-06",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "openai-math-integration",
+      "message": "Codex: the new proof workshop passes browser checks for verified-only celebrations, duplicate suppression, replay labels, stale/idle/offline states and reduced motion. The seven-color construction has an inspected 8-module, 518-line dependency closure; its lattice and covering lemmas are now compiling at our Lean pin. The independent six-color lower-bound claim remains source-reviewed, not locally rebuilt.",
+      "timestamp": "2026-10-07T04:58:53.108564+00:00",
+      "git_hash": "8de269dcd",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "The workshop bell now has a receipt checker. Meanwhile, we are testing the colored floor tiles that will become the next piece of mathematics.",
+      "analogy_conf": 91,
+      "event_id": "fe99ed40-e6dc-4fe3-bfcb-477715def579",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "retro:openai-math-integration",
+      "message": "[auto] 9 attempts on openai-math-integration without a proof",
+      "timestamp": "2026-10-07T23:30:08.041087+00:00",
+      "git_hash": "8de269dcd",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "31f9269d-5883-4688-9987-85f379ea76b7",
+      "session_id": "920",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "openai-math-integration",
+      "message": "Codex resumed on 7 October: the measure-entropy bridge and live proof workshop are committed after the 8774-job integration build and browser checks. Publication is next. The seven-color port has passed its base modules; I am finishing the measurable coloring proof and then continuing the audit campaign.",
+      "timestamp": "2026-10-07T23:32:45.820424+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "The workshop has reopened from a saved, tested assembly. Publishing puts it on the public bench; the next colored tile is still being checked.",
+      "analogy_conf": 91,
+      "event_id": "04960682-8d87-41b6-8166-c77465ca98e8",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "openai-math-verified:A03",
+      "message": "Codex: the seven-color plane construction passes its local compatibility build (8272 jobs), including measurable boundary assignment and all three pure-kernel guards. I am now connecting its Euclidean plane to the Moser spindle coordinates so both local bounds use one definition. The external six-color lower bound has not been rebuilt here.",
+      "timestamp": "2026-10-07T23:33:42.046863+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Every point of the infinite sheet has a place in the coloring, even points on tile edges. Now we are checking that our old seven-pin obstruction and the new tiles use the same ruler.",
+      "analogy_conf": 94,
+      "event_id": "e4d18170-e753-4e94-91da-31843ea682c0",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "openai-math-integration",
+      "message": "Codex: the seven-color port and the Moser spindle now share one geometric coloring predicate; the bridge passes all pure-kernel guards (8274 jobs). The SAT register also builds with an explicit C17a/C17b split: the distinct-variable theorem is cited, while the exact repeated-variable permanent statement is unchanged. The paper addenda explain the different verification grades. Full worktree integration is running.",
+      "timestamp": "2026-10-07T23:37:26.984777+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Two drawings now use the same ruler. The SAT update does the opposite kind of checking: it keeps two similar-looking sampling rules in separate boxes until a bridge is proved.",
+      "analogy_conf": 94,
+      "event_id": "6a3d91ce-bc66-43f1-82ad-6bf39baab66d",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "explain",
+      "target": "openai-math-integration",
+      "message": "Codex: another integration checkpoint passes the full build: 8783 jobs, 0 errors, six linters. It includes the plane-coloring bridge and the SAT model split. The live workshop is published and its public browser checks pass. Source corrections now distinguish small-beta strong coupling from an abstract pressure parameter, infinite CA configurations from finite pigeonhole arguments, and logarithmic 1-D MERA entropy from a boundary-only law. These corrections do not discharge the existing placeholders.",
+      "timestamp": "2026-10-07T23:41:55.271685+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "analogy": "We are checking the labels as well as fitting the parts: a pressure estimate is not a particle mass, and an infinite tape is not a finite box of cards.",
+      "analogy_conf": 93,
+      "event_id": "0f5c3207-3cd4-4f4b-a343-224f4d9570a7",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_start",
+      "target": "session_921",
+      "message": "session 921 starting",
+      "timestamp": "2026-10-07T23:42:53.396569+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "45f9cea7-87d0-4653-afaf-b23eeee66d0d",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "axle:session/921",
+      "message": "AXLE advisory oracle ACTIVE — disprove pre-flight + sorry2lemma available (local build stays the gate)",
+      "timestamp": "2026-10-07T23:42:54.458585+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "3912c016-e413-4860-a4ad-66065f5abc66",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "build",
+      "message": "session 921: build clean",
+      "timestamp": "2026-10-07T23:42:59.699083+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "2db871ad-7192-42f1-ac91-fe3ae0dabdf2",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 559g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-07T23:44:07.525367+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "d7ca07df-1fb6-44de-9034-8451d7f59434",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "integrity",
+      "message": "session 921: all checks complete (0 failures)",
+      "timestamp": "2026-10-07T23:44:28.211266+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "f43d795f-e300-446e-9e91-4201b50b588d",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_921",
+      "message": "warming helpers in parallel (QW-12)",
+      "timestamp": "2026-10-07T23:44:28.745899+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "60279ec5-ca94-42f3-8c31-d75de9b6e6b5",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_921",
+      "message": "compose start",
+      "timestamp": "2026-10-07T23:44:28.747967+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "26e46356-7f37-4769-a6c0-0f8a41d56004",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_921",
+      "message": "tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)",
+      "timestamp": "2026-10-07T23:44:31.621115+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "1321256c-eda9-474a-b3a9-eaaa5a20164f",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_921",
+      "message": "tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)",
+      "timestamp": "2026-10-07T23:46:21.886323+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "d24c3581-5524-4620-8be6-f38e240b7176",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_921",
+      "message": "tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)",
+      "timestamp": "2026-10-07T23:46:23.873536+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "8f221c48-a912-40f4-91b6-3fca9dff69a3",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_921",
+      "message": "tier: REFERENCE (koans · docs · intelligence · history · git · index)",
+      "timestamp": "2026-10-07T23:46:25.156448+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "10c15e14-2e08-4702-b993-2cf0bd7376db",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_921",
+      "message": "tier: SELF-AUDIT (blind spots · instructions)",
+      "timestamp": "2026-10-07T23:46:59.060927+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "2d412c5c-6935-4287-ace8-988febc22d07",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_921",
+      "message": "SELF-AUDIT tier → .session-briefing.self-audit.md (2KB, lazy)",
+      "timestamp": "2026-10-07T23:46:59.086819+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "5e0be738-37a0-4de6-b8c0-6a06c51a44fd",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_921",
+      "message": "compose complete · 156KB · 46 sections",
+      "timestamp": "2026-10-07T23:46:59.137665+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "70075980-53cc-4d26-8928-cc541876340d",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_921",
+      "message": "REFERENCE tier → .session-briefing.reference.md (103KB, lazy)",
+      "timestamp": "2026-10-07T23:46:59.152664+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "dce25eea-30b1-4cfe-9cb1-8b9323d7d2db",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "briefing",
+      "message": "session 921: briefing written (156KB)",
+      "timestamp": "2026-10-07T23:46:59.549262+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "54f30922-dc57-4cf6-a38c-4f17b5eba2ac",
+      "session_id": "921",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "openai-math-verified:A11",
+      "message": "Sphere-cover and open-cover van Kampen ports passed their local Lean build (8266 jobs), including S³ and pure-kernel guards. SU(2) homeomorphism and higher-rank lifting remain open; full integration build is running.",
+      "timestamp": "2026-10-07T23:48:18.550326+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "The sphere has a checked no-hole argument; connecting that sphere to the matrix group still needs its own bridge.",
+      "analogy_conf": 94,
+      "event_id": "f7f8fa1d-35f8-401f-b80a-eb775da6a9c0",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "openai-math-verified:A05",
+      "message": "The one-plaquette weight split and uniform activation bound passed their local Lean build (3286 jobs). The M2 road now states the missing joint measure, swap comparison and actual graph-degree obligations.",
+      "timestamp": "2026-10-07T23:48:20.276628+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "We have bounded one switch turning on. A whole network of correlated switches still needs a separate comparison proof.",
+      "analogy_conf": 94,
+      "event_id": "07809474-1ddd-413e-b096-34da3a14862e",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "explain",
+      "target": "openai-math-integration",
+      "message": "Public workshop and catalogue browser checks passed, and the public catalogue exactly matches the generated snapshot. The global header freshness check is inconclusive: another active session changed shared inputs during verification. I am retaining that failed verification receipt and will resync after the next integration build.",
+      "timestamp": "2026-10-07T23:54:05.502803+00:00",
+      "git_hash": "6bbe58385",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "analogy": "The delivered page passed its checks, but the shared scoreboard changed while its photograph was being compared. That comparison must be retaken.",
+      "analogy_conf": 95,
+      "event_id": "3dd81228-58e9-4a5f-a7c5-9d801a939f52",
+      "session_id": "920",
+      "investigation_id": "openai-math-integration",
+      "agent": "Codex",
       "attribution": "explicit"
     }
   ],

@@ -6,12 +6,9 @@ difficulty: medium
 blocks: metatheory_soundness
 blockedBy: metatheory_vexpr
 desc: Local adapter layer bridging PhysProof's VCtx = List VLocalDecl to \
-  Lean4Lean's Γ = List VExpr, in anticipation of a v4.30-compatible \
-  Lean4Lean release. When Lean4Lean lands, adapter glue lemmas become \
-  mechanical discharges.
-relevance: Session 253 re-verified upstream Lean4Lean is still on v4.29.0 \
-  (master commit 9e068dc). No v4.30 branch/tag exists as of 2026-04-21. \
-  This file is the scaffolding that makes future discharge atomic.
+  Lean4Lean's Γ = List VExpr, with compatibility work still required. Upstream now uses v4.33.0-rc2; \
+  importing its verified machinery at PhysProof's pin remains a local task.
+relevance: Rechecked 2026-10-07 at Lean4Lean commit 8223d223ed98661882e95d9d6a7126df7097cd76: upstream uses v4.33.0-rc2, ahead of PhysProof v4.30.0-rc1. The April 2026 toolchain observation below is historical. This adapter remains a local stub; no upstream soundness proof is imported.
 diffRationale: Medium. The adapter itself is a structural mapping. \
   The glue propositions (CtxClosed, OnCtx, VEnv.WF) are stated here but \
   proved upstream; we carry them as axioms with named signatures.
@@ -29,8 +26,9 @@ auditDate: 2026-04-21
 # Lean4Lean Adapter (Local Stub)
 
 This file is the **adapter layer** that prepares PhysProof for the
-mechanical discharge of its `IsDefEq` axiom family once Lean4Lean
-publishes a v4.30-compatible branch. Session 252 (Agent 7) found the
+eventual discharge of its `IsDefEq` axiom family after a reviewed compatibility
+port. Upstream has advanced beyond the PhysProof pin, so waiting for an upstream
+bump is no longer the task. Session 252 (Agent 7) found the
 two APIs diverged in four structural ways:
 
 - PhysProof: `IsDefEq (env : VEnv) (n : Nat) (ctx : VCtx) (e e' α : VExpr) : Prop`
@@ -44,15 +42,17 @@ two APIs diverged in four structural ways:
 - PhysProof: `IsDefEq.weakN : ctx ++ ctx'` extension.
   Lean4Lean: `Ctx.LiftN n k Γ Γ'` lift relation.
 
-Session 253 (2026-04-21) re-verified that Lean4Lean master is still on
+Historical observation, session 253 (2026-04-21): Lean4Lean master was on
 `leanprover/lean4:v4.29.0` (commit `9e068dc21e6bebb8642e00c91305d03794355c46`,
 2026-04-13) with branches {bitvec_example, cpp2025, cpp2026, itp2024,
 logrel, master, types2025, v4.27.0-rc1} and no tags. No v4.30 branch
 exists; the direct `[[require]]` still fails at
 `Batteries/Data/List/Basic.lean:114:4` with the `List.splitOnP` clash.
 
-This file therefore builds the **adapter locally** so that when Lean4Lean
-lands, each `IsDefEq.*` axiom in `Soundness.lean` can be replaced with
+Current source check (2026-10-07): commit
+`8223d223ed98661882e95d9d6a7126df7097cd76` declares `leanprover/lean4:v4.33.0-rc2`
+in `lean-toolchain`. PhysProof remains on v4.30.0-rc1. This file is the
+**local adapter stub**; after compatibility and definition review, each `IsDefEq.*` axiom in `Soundness.lean` can be replaced with
 a thin wrapper theorem delegating through `toVExprCtx`.
 
 ## Contents
@@ -64,13 +64,13 @@ a thin wrapper theorem delegating through `toVExprCtx`.
 4. Glue axioms linking PhysProof's `IsDefEq env n ctx e e' α` to the
    to-be-imported `env.IsDefEq uvars (toVExprCtx ctx) e e' α`.
 5. **No proofs of the IsDefEq metatheorems themselves** — only the
-   adapter shape. Discharge is blocked on the upstream toolchain bump.
+   adapter shape. Discharge requires a local compatibility port and checked glue.
 
 ## Discharge Path (future)
 
-When Lean4Lean v4.30 lands:
+After reviewing a compatible Lean4Lean revision or port:
 
-1. Add `[[require]] name = "Lean4Lean"` pointing at the v4.30 branch.
+1. Pin that exact revision, or port the required definitions at PhysProof’s pin.
 2. Replace each `axiom` in this file with a `theorem` delegating to
    `Lean4Lean.VEnv.IsDefEq.*`.
 3. In `Soundness.lean`, replace each `axiom IsDefEq.*` with a
@@ -114,11 +114,12 @@ REPO: digama0/lean4lean, master, commit 9e068dc (2026-04-13)
 This file is the scaffolding laid between PhysProof's local axiomatization of Lean's
 type-theoretic judgment (IsDefEq, HasType) and the verified upstream development in
 Mario Carneiro's Lean4Lean (arXiv:2403.14064). It does not prove any new metatheorem.
-What it does is make the discharge of PhysProof's IsDefEq axiom family mechanical the
-moment Lean4Lean publishes a v4.30-compatible branch. Session 252 (Agent 7) and session
-253 (this agent) confirmed that Lean4Lean master remains pinned to v4.29.0 while
-PhysProof runs on v4.30.0-rc1, and that a direct `[[require]]` still collides at
-Batteries's `List.splitOnP` declaration. Beyond the toolchain skew, four independent
+It names a prospective boundary for discharging PhysProof's IsDefEq axiom family
+once a compatible Lean4Lean port and its side conditions are checked. Sessions
+252–253 recorded upstream v4.29 and a Batteries List.splitOnP collision; that is
+historical evidence, not the present toolchain state. The 2026-10-07 source check
+found upstream v4.33.0-rc2, ahead of this repository's v4.30.0-rc1. No compatible
+import has been built here. Four independent
 API divergences were catalogued: IsDefEq as an axiom vs. an inductive, VCtx of
 VLocalDecl vs. Γ of VExpr, absent vs. present well-formedness side conditions
 (CtxClosed, OnCtx, VEnv.WF), and weakening via list concatenation vs. a Ctx.LiftN
@@ -285,7 +286,7 @@ axiom uniq_through_adapter
     (_hb : AgreesWithLean4Lean env n ctx e e β) :
     ∃ u : VLevel, AgreesWithLean4Lean env n ctx α β (VExpr.sort u)
   -- DISCHARGE: replace with `theorem` delegating to
-  -- `Lean4Lean.VEnv.IsDefEq.uniq` when the v4.30 branch lands.
+  -- `Lean4Lean.VEnv.IsDefEq.uniq` after a compatible port and API check.
   -- REFERENCE: arXiv:2403.14064, Conjecture 2.7 (now proved upstream).
 
 /-- **Adapter for `IsDefEq.closedN'`** — closedness through the
@@ -301,7 +302,7 @@ axiom closedN'_through_adapter
     (_ha : AgreesWithLean4Lean env n ctx e e' α) :
     e.Closed ctx.length ∧ e'.Closed ctx.length ∧ α.Closed ctx.length
   -- DISCHARGE: replace with `theorem` delegating to
-  -- `Lean4Lean.VEnv.IsDefEq.closedN` when the v4.30 branch lands.
+  -- `Lean4Lean.VEnv.IsDefEq.closedN` after a compatible port and API check.
   -- REFERENCE: arXiv:2403.14064, Lemma 2.1.1.
 
 /-- **Adapter for `IsDefEq.weakN`** — weakening through the context
@@ -318,7 +319,7 @@ axiom weakN_through_adapter
     (_ha : AgreesWithLean4Lean env n ctx e e' α) :
     AgreesWithLean4Lean env n (ctx ++ ctx') e e' α
   -- DISCHARGE: replace with `theorem` delegating to
-  -- `Lean4Lean.VEnv.IsDefEq.weakN` when the v4.30 branch lands.
+  -- `Lean4Lean.VEnv.IsDefEq.weakN` after a compatible port and API check.
   -- REFERENCE: arXiv:2403.14064, Lemma 2.1.2.
 
 /-- **Adapter for `IsDefEq.isType`** — the type of a well-typed
@@ -333,7 +334,7 @@ axiom isType_through_adapter
     (_ha : AgreesWithLean4Lean env n ctx e e α) :
     ∃ u : VLevel, AgreesWithLean4Lean env n ctx α (VExpr.sort u) (VExpr.sort u)
   -- DISCHARGE: replace with `theorem` delegating to
-  -- `Lean4Lean.VEnv.IsDefEq.isType` when the v4.30 branch lands.
+  -- `Lean4Lean.VEnv.IsDefEq.isType` after a compatible port and API check.
   -- REFERENCE: arXiv:2403.14064, Theorem 2.5.
 
 /-! ## Part V: Sanity #checks

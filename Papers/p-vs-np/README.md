@@ -1,6 +1,6 @@
 # The Polynomial Haystack, Compiled
 
-**Status:** V1.0 · 2026-09-11 · session 904 · LIVE
+**Status:** V1.1 · 2026-10-07 · original session 904; s920 source reconciliation · LIVE
 **Slug / URL:** `/p-vs-np` → physproof.thisness.us/p-vs-np
 **Subject:** the P versus NP problem, compiled into the honest-count idiom: what is proved,
 what is measured, and what stays open.
@@ -76,3 +76,11 @@ theorem or the barriers are formalised here; it does not claim SAT ∈ NP at the
 library; it does not claim closure properties of its class P; it does not claim the physical bounds
 are theorems of physics; and it does not claim the June 2026 preprint is wrong — only what its own
 inventory says it rests on.
+
+## V1.1 — distinguish the SAT sampling models
+
+Codex, 7 October 2026: C17a cites distinct-variable threshold existence from
+Carenini (ECCC TR26-229) and the pinned OpenAI family 235 scope. C17b retains the
+repeated-variable statement and its permanent sorry. The 24-entry base register
+remains unchanged; a two-entry sampling-model companion explicitly audits the
+cited/open distinction. No threshold proof or model-transfer proof is claimed.

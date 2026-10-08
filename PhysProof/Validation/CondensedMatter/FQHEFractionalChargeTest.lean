@@ -545,7 +545,13 @@ theorem laughlin_third_quasiparticle_charge (e h : ℝ) (he : e ≠ 0) (hh : h �
     **Honest scope:** (1) this derives the pumped-charge VALUE from the
     kinematic pumping identity — it does NOT prove plateau quantization
     `σ_xy = ν e²/h` from microscopics (topological/Chern layer: OPEN,
-    XL-tier), nor the existence of Laughlin quasiparticles; (2)
+    XL-tier), nor the existence of Laughlin quasiparticles. Source update
+    (2026-10-07): OpenAI family 269 at adc7f124 reports a uniform gap for the
+    spherical fermionic V₁ model at filling 1/3. That externally checked model
+    gap has not been rebuilt here, does not give the Coulomb gap, and does not
+    derive plateau quantization or the e/3 charge. Scope:
+    https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/docs/269.md
+    (2)
     pumped-charge = quasiparticle-charge holds for `ν = 1/q` Laughlin
     states (one quasiparticle per flux quantum) — false at e.g.
     `ν = 2/5`; (3) the naive Laughlin `ν e` rule does NOT apply at the

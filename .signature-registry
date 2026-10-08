@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-06T18:18:04.127625",
+  "generated": "2026-10-07T18:07:42.591531",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -817,7 +817,7 @@
     },
     "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean::simply_connected": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1248,
+      "line": 1239,
       "name": "simply_connected",
       "kind": "theorem",
       "signature": "theorem simply_connected (n : \u2115) (_hn : 2 \u2264 n) : SimplyConnectedSpace (SpecialUnitaryGroup n)",
@@ -828,7 +828,7 @@
     },
     "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean::T\u2081": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1260,
+      "line": 1251,
       "name": "T\u2081",
       "kind": "def",
       "signature": "def T\u2081 : LieAlg 2",
@@ -839,7 +839,7 @@
     },
     "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean::T\u2082": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1273,
+      "line": 1264,
       "name": "T\u2082",
       "kind": "def",
       "signature": "def T\u2082 : LieAlg 2",
@@ -850,7 +850,7 @@
     },
     "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean::T\u2083": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1285,
+      "line": 1276,
       "name": "T\u2083",
       "kind": "def",
       "signature": "def T\u2083 : LieAlg 2",
@@ -861,7 +861,7 @@
     },
     "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean::pauli_comm_T1_T2": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1303,
+      "line": 1294,
       "name": "pauli_comm_T1_T2",
       "kind": "theorem",
       "signature": "theorem pauli_comm_T1_T2 : (T\u2081.val * T\u2082.val - T\u2082.val * T\u2081.val : Matrix (Fin 2) (Fin 2) \u2102) = T\u2083.val",
@@ -872,7 +872,7 @@
     },
     "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean::pauli_comm_T2_T3": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1309,
+      "line": 1300,
       "name": "pauli_comm_T2_T3",
       "kind": "theorem",
       "signature": "theorem pauli_comm_T2_T3 : (T\u2082.val * T\u2083.val - T\u2083.val * T\u2082.val : Matrix (Fin 2) (Fin 2) \u2102) = T\u2081.val",
@@ -883,7 +883,7 @@
     },
     "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean::pauli_comm_T3_T1": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1315,
+      "line": 1306,
       "name": "pauli_comm_T3_T1",
       "kind": "theorem",
       "signature": "theorem pauli_comm_T3_T1 : (T\u2083.val * T\u2081.val - T\u2081.val * T\u2083.val : Matrix (Fin 2) (Fin 2) \u2102) = T\u2082.val",
@@ -894,7 +894,7 @@
     },
     "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean::killingForm": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1326,
+      "line": 1317,
       "name": "killingForm",
       "kind": "def",
       "signature": "noncomputable def killingForm (n : \u2115) (X Y : LieAlg n) : \u211d",
@@ -905,7 +905,7 @@
     },
     "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean::killingForm_negative_definite": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1330,
+      "line": 1321,
       "name": "killingForm_negative_definite",
       "kind": "theorem",
       "signature": "theorem killingForm_negative_definite (n : \u2115) (hn : 2 \u2264 n) : \u2200 X : LieAlg n, X.val \u2260 0 \u2192 killingForm n X X < 0",
@@ -916,7 +916,7 @@
     },
     "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean::UnitaryGroup": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1389,
+      "line": 1380,
       "name": "UnitaryGroup",
       "kind": "def",
       "signature": "def UnitaryGroup (n : \u2115) : Type",
@@ -927,7 +927,7 @@
     },
     "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean::det_surjective_onto_U1": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1399,
+      "line": 1390,
       "name": "det_surjective_onto_U1",
       "kind": "theorem",
       "signature": "theorem det_surjective_onto_U1 (n : \u2115) (hn : 1 \u2264 n) : \u2200 z : \u2102, \u2016z\u2016 = 1 \u2192 \u2203 A : UnitaryGroup n, (A.val).det = z",
@@ -938,7 +938,7 @@
     },
     "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean::SU_into_U": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1431,
+      "line": 1422,
       "name": "SU_into_U",
       "kind": "def",
       "signature": "def SU_into_U (n : \u2115) (A : SpecialUnitaryGroup n) : UnitaryGroup n",
@@ -949,7 +949,7 @@
     },
     "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean::SU_into_SL": {
       "file": "PhysProof/Algebra/LieGroup/MatrixLieGroup.lean",
-      "line": 1436,
+      "line": 1427,
       "name": "SU_into_SL",
       "kind": "def",
       "signature": "def SU_into_SL (n : \u2115) (A : SpecialUnitaryGroup n) : Matrix.SpecialLinearGroup (Fin n) \u2102",
@@ -5523,6 +5523,259 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::binary_cylinder_isClosed": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 46,
+      "name": "binary_cylinder_isClosed",
+      "kind": "theorem",
+      "signature": "theorem binary_cylinder_isClosed {I : Type u_1} {s : Set (I \u2192 Bool)} (hs : s \u2208 measurableCylinders (fun _ : I => Bool)) : IsClosed s",
+      "hash": "46174ff395002997",
+      "length": 132,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::binary_cylinders_eventually_empty": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 52,
+      "name": "binary_cylinders_eventually_empty",
+      "kind": "theorem",
+      "signature": "theorem binary_cylinders_eventually_empty {I : Type u_2} {s : \u2115 \u2192 Set (I \u2192 Bool)} (hs : \u2200 n, s n \u2208 measurableCylinders (fun _ : I => Bool)) (hanti : Antitone s) (hempty : (\u22c2 n, s n) = \u2205) : \u2203 n, s n = \u2205",
+      "hash": "8d208a4b0b36ed84",
+      "length": 201,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::binary_projective_exists": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 66,
+      "name": "binary_projective_exists",
+      "kind": "theorem",
+      "signature": "theorem binary_projective_exists {I : Type u_3} (P : (S : Finset I) \u2192 Measure (S \u2192 Bool)) [\u2200 S, IsProbabilityMeasure (P S)] (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => Bool) P) : \u2203 \u03bc : ProbabilityMeasure (I \u2192 Bool), IsProjectiveLimit (\u03b1 := fun _ : I => Bool) (\u03bc : Measure (I \u2192 Bool)) P",
+      "hash": "c1c4ae8b135ddaba",
+      "length": 292,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::binary_projective_exists_unique": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 106,
+      "name": "binary_projective_exists_unique",
+      "kind": "theorem",
+      "signature": "theorem binary_projective_exists_unique {I : Type u_4} (P : (S : Finset I) \u2192 Measure (S \u2192 Bool)) [\u2200 S, IsProbabilityMeasure (P S)] (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => Bool) P) : \u2203! \u03bc : ProbabilityMeasure (I \u2192 Bool), IsProjectiveLimit (\u03b1 := fun _ : I => Bool) (\u03bc : Measure (I \u2192 Bool)) P",
+      "hash": "2093a7233d331978",
+      "length": 300,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::sites": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 134,
+      "name": "sites",
+      "kind": "def",
+      "signature": "def sites (A : Finset (I \u00d7 \u2115)) : Finset I",
+      "hash": "6fb673362304a4b0",
+      "length": 41,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::mem_sites": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 139,
+      "name": "mem_sites",
+      "kind": "lemma",
+      "signature": "lemma mem_sites {A : Finset (I \u00d7 \u2115)} (a : A) : a.1.1 \u2208 sites A",
+      "hash": "d55550a47d5e1d00",
+      "length": 62,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::sites_mono": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 144,
+      "name": "sites_mono",
+      "kind": "lemma",
+      "signature": "lemma sites_mono {A B : Finset (I \u00d7 \u2115)} (h : B \u2286 A) : sites B \u2286 sites A",
+      "hash": "e8e638896ea4e916",
+      "length": 71,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::extract": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 149,
+      "name": "extract",
+      "kind": "def",
+      "signature": "def extract (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (A : Finset (I \u00d7 \u2115)) (x : sites A \u2192 E) : A \u2192 Bool",
+      "hash": "c695c6e7ef6e51f0",
+      "length": 83,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::measurable_extract": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 154,
+      "name": "measurable_extract",
+      "kind": "lemma",
+      "signature": "lemma measurable_extract (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (A : Finset (I \u00d7 \u2115)) : Measurable (extract e A)",
+      "hash": "707cd56dcad61ceb",
+      "length": 94,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::bitFamily": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 162,
+      "name": "bitFamily",
+      "kind": "def",
+      "signature": "def bitFamily (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (P : (S : Finset I) \u2192 Measure (S \u2192 E)) (A : Finset (I \u00d7 \u2115)) : Measure (A \u2192 Bool)",
+      "hash": "571c11e425262a02",
+      "length": 116,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::bitFamily_isProbabilityMeasure": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 167,
+      "name": "bitFamily_isProbabilityMeasure",
+      "kind": "instance",
+      "signature": "instance bitFamily_isProbabilityMeasure (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (P : (S : Finset I) \u2192 Measure (S \u2192 E)) [\u2200 S, IsProbabilityMeasure (P S)] (A : Finset (I \u00d7 \u2115)) : IsProbabilityMeasure (bitFamily e P A)",
+      "hash": "3c53c470daebd8d6",
+      "length": 196,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::bitFamily_projective": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 175,
+      "name": "bitFamily_projective",
+      "kind": "lemma",
+      "signature": "lemma bitFamily_projective (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (P : (S : Finset I) \u2192 Measure (S \u2192 E)) (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => E) P) : IsProjectiveMeasureFamily (\u03b1 := fun _ : I \u00d7 \u2115 => Bool) (bitFamily e P)",
+      "hash": "beeaf8b504e2c6d3",
+      "length": 217,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::exists_bit_limit": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 188,
+      "name": "exists_bit_limit",
+      "kind": "theorem",
+      "signature": "theorem exists_bit_limit (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (P : (S : Finset I) \u2192 Measure (S \u2192 E)) [\u2200 S, IsProbabilityMeasure (P S)] (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => E) P) : \u2203 \u03bc : ProbabilityMeasure ((I \u00d7 \u2115) \u2192 Bool), IsProjectiveLimit (\u03b1 := fun _ : I \u00d7 \u2115 => Bool) (\u03bc : Measure ((I \u00d7 \u2115) \u2192 Bool)) (bitFamily e P)",
+      "hash": "05f642eba9b3e50d",
+      "length": 315,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::extractFrom": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 197,
+      "name": "extractFrom",
+      "kind": "def",
+      "signature": "def extractFrom (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (A : Finset (I \u00d7 \u2115)) (S : Finset I) (hAS : sites A \u2286 S) (x : S \u2192 E) : A \u2192 Bool",
+      "hash": "9489b8c1ba676635",
+      "length": 116,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::measurable_extractFrom": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 202,
+      "name": "measurable_extractFrom",
+      "kind": "lemma",
+      "signature": "lemma measurable_extractFrom (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (A : Finset (I \u00d7 \u2115)) (S : Finset I) (hAS : sites A \u2286 S) : Measurable (extractFrom e A S hAS)",
+      "hash": "04c6eee6f61e29bd",
+      "length": 143,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::bitFamily_eq_map_of_sites_subset": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 210,
+      "name": "bitFamily_eq_map_of_sites_subset",
+      "kind": "lemma",
+      "signature": "lemma bitFamily_eq_map_of_sites_subset (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (P : (S : Finset I) \u2192 Measure (S \u2192 E)) (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => E) P) (A : Finset (I \u00d7 \u2115)) (S : Finset I) (hAS : sites A \u2286 S) : bitFamily e P A = (P S).map (extractFrom e A S hAS)",
+      "hash": "cf476cc394df55fb",
+      "length": 266,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::map_finite_observations": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 221,
+      "name": "map_finite_observations",
+      "kind": "theorem",
+      "signature": "theorem map_finite_observations (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (P : (S : Finset I) \u2192 Measure (S \u2192 E)) (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => E) P) (\u03bc : Measure ((I \u00d7 \u2115) \u2192 Bool)) (h\u03bc : IsProjectiveLimit (\u03b1 := fun _ : I \u00d7 \u2115 => Bool) \u03bc (bitFamily e P)) {F : Type u_3} [Finite F] (f : F \u2192 I \u00d7 \u2115) (S : Finset I) (hf : \u2200 a, (f a).1 \u2208 S) : \u03bc.map (fun b a => b (f a)) = (P S).map (fun x a => e (x \u27e8(f a).1, hf a\u27e9) (f a).2)",
+      "hash": "5bc1756e5a354b40",
+      "length": 417,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::encodeEquiv": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 253,
+      "name": "encodeEquiv",
+      "kind": "def",
+      "signature": "def encodeEquiv (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (J : Type u_4) : (J \u2192 E) \u2243\u1d50 ((J \u00d7 \u2115) \u2192 Bool)",
+      "hash": "3010db2e078e4613",
+      "length": 82,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::encoded_marginal": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 267,
+      "name": "encoded_marginal",
+      "kind": "theorem",
+      "signature": "theorem encoded_marginal (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (P : (S : Finset I) \u2192 Measure (S \u2192 E)) [\u2200 S, IsProbabilityMeasure (P S)] (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => E) P) (\u03bc : Measure ((I \u00d7 \u2115) \u2192 Bool)) (h\u03bc : IsProjectiveLimit (\u03b1 := fun _ : I \u00d7 \u2115 => Bool) \u03bc (bitFamily e P)) (S : Finset I) : \u03bc.map (fun b (p : S \u00d7 \u2115) => b (p.1.1, p.2)) = (P S).map (encodeEquiv e S)",
+      "hash": "cf76e563b5b1cece",
+      "length": 370,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::decoded_isProjectiveLimit": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 289,
+      "name": "decoded_isProjectiveLimit",
+      "kind": "theorem",
+      "signature": "theorem decoded_isProjectiveLimit (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (P : (S : Finset I) \u2192 Measure (S \u2192 E)) [\u2200 S, IsProbabilityMeasure (P S)] (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => E) P) (\u03bc : Measure ((I \u00d7 \u2115) \u2192 Bool)) (h\u03bc : IsProjectiveLimit (\u03b1 := fun _ : I \u00d7 \u2115 => Bool) \u03bc (bitFamily e P)) : IsProjectiveLimit (\u03b1 := fun _ : I => E) (\u03bc.map (encodeEquiv e I).symm) P",
+      "hash": "9a45281f717bd4de",
+      "length": 363,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::projective_exists_of_cantor_equiv": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 309,
+      "name": "projective_exists_of_cantor_equiv",
+      "kind": "theorem",
+      "signature": "theorem projective_exists_of_cantor_equiv (e : E \u2243\u1d50 (\u2115 \u2192 Bool)) (P : (S : Finset I) \u2192 Measure (S \u2192 E)) [\u2200 S, IsProbabilityMeasure (P S)] (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => E) P) : \u2203 \u03bc : ProbabilityMeasure (I \u2192 E), IsProjectiveLimit (\u03b1 := fun _ : I => E) (\u03bc : Measure (I \u2192 E)) P",
+      "hash": "a051fe5df1b174b5",
+      "length": 293,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::real_projective_exists": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 319,
+      "name": "real_projective_exists",
+      "kind": "theorem",
+      "signature": "theorem real_projective_exists (P : (S : Finset I) \u2192 Measure (S \u2192 \u211d)) [\u2200 S, IsProbabilityMeasure (P S)] (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => \u211d) P) : \u2203 \u03bc : ProbabilityMeasure (I \u2192 \u211d), IsProjectiveLimit (\u03b1 := fun _ : I => \u211d) (\u03bc : Measure (I \u2192 \u211d)) P",
+      "hash": "c38cf0ec0973de50",
+      "length": 260,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/Measure/Kolmogorov.lean::real_projective_exists_unique": {
+      "file": "PhysProof/Analysis/Measure/Kolmogorov.lean",
+      "line": 338,
+      "name": "real_projective_exists_unique",
+      "kind": "theorem",
+      "signature": "theorem real_projective_exists_unique {I : Type*} (P : (S : Finset I) \u2192 Measure (S \u2192 \u211d)) [\u2200 S, IsProbabilityMeasure (P S)] (hP : IsProjectiveMeasureFamily (\u03b1 := fun _ : I => \u211d) P) : \u2203! \u03bc : ProbabilityMeasure (I \u2192 \u211d), IsProjectiveLimit (\u03b1 := fun _ : I => \u211d) (\u03bc : Measure (I \u2192 \u211d)) P",
+      "hash": "6508a63b1a7700ad",
+      "length": 280,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Analysis/Measure/SignedRiesz.lean::bddPosPartSet": {
       "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
       "line": 155,
@@ -6724,7 +6977,7 @@
     },
     "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean::lsi_implies_poincare": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 1350,
+      "line": 1354,
       "name": "lsi_implies_poincare",
       "kind": "theorem",
       "signature": "theorem lsi_implies_poincare {X : Type*} (\u03b1 : \u211d) (hLSI : LogSobInequality X \u03b1) (variance : X \u2192 \u211d) (hvar : \u2200 f, variance f \u2264 hLSI.entropy f) : \u2200 f, variance f \u2264 2 / \u03b1 * hLSI.dirichlet f",
@@ -6735,7 +6988,7 @@
     },
     "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean::DirichletFormLink": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 1376,
+      "line": 1380,
       "name": "DirichletFormLink",
       "kind": "def",
       "signature": "def DirichletFormLink {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (\u03b1 : \u211d) : Prop",
@@ -6746,7 +6999,7 @@
     },
     "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean::hasMassGap_of_dirichletFormLink": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 1398,
+      "line": 1402,
       "name": "hasMassGap_of_dirichletFormLink",
       "kind": "theorem",
       "signature": "theorem hasMassGap_of_dirichletFormLink {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (\u03b1 : \u211d) (h\u03b1 : 0 < \u03b1) (hlink : DirichletFormLink Ham hsa E \u03b1) : HasMassGap Ham hsa E (\u03b1 / 2)",
@@ -6757,13 +7010,112 @@
     },
     "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean::logSobolev_implies_spectral_gap": {
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 1446,
+      "line": 1450,
       "name": "logSobolev_implies_spectral_gap",
       "kind": "theorem",
       "signature": "theorem logSobolev_implies_spectral_gap {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (Ham : UnboundedOperator H) (hsa : Ham.IsSelfAdjoint) (E : SpectralMeasure Ham hsa) (\u03b1 : \u211d) (hLSI : LogSobInequality H \u03b1) (Omega : H) (_hOmega : Ham.IsGroundState Omega) (hexcited : E.pvm.proj (Set.Ici (\u03b1 / 2)) \u2260 OrthogonalProjection.zero) (hvar : \u2200 f : H, \u2016f\u2016 ^ 2 - \u2016@inner \u2102 H _ Omega f\u2016 ^ 2 \u2264 hLSI.entropy f) (hform : \u2200 f : H, \u2200 hf : f \u2208 Ham.domain, hLSI.dirichlet f \u2264 (@inner \u2102 H",
       "hash": "f0ee3f9504ffdb85",
       "length": 771,
       "truncated": true,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean::entropy": {
+      "file": "PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean",
+      "line": 35,
+      "name": "entropy",
+      "kind": "def",
+      "signature": "def entropy (g : \u03a9 \u2192 \u211d) : \u211d",
+      "hash": "7d997d60f3668892",
+      "length": 27,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean::scalar_entropy_lower": {
+      "file": "PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean",
+      "line": 39,
+      "name": "scalar_entropy_lower",
+      "kind": "theorem",
+      "signature": "theorem scalar_entropy_lower {z b : \u211d} (hz : 0 \u2264 z) (hb : 0 < b) : 2 * z ^ 2 - 2 * z * b \u2264 z ^ 2 * (Real.log (z ^ 2) - Real.log (b ^ 2))",
+      "hash": "4f62f424c11ec16d",
+      "length": 136,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean::variance_le_entropy_square": {
+      "file": "PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean",
+      "line": 56,
+      "name": "variance_le_entropy_square",
+      "kind": "theorem",
+      "signature": "theorem variance_le_entropy_square {f : \u03a9 \u2192 \u211d} (hf : MemLp f 2 \u03bc) (hnonneg : \u2200\u1d50 x \u2202\u03bc, 0 \u2264 f x) (hlog : Integrable (fun x => f x ^ 2 * Real.log (f x ^ 2)) \u03bc) : variance f \u03bc \u2264 entropy \u03bc (fun x => f x ^ 2)",
+      "hash": "b68d80f4c85eaaf2",
+      "length": 202,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean::positiveShift": {
+      "file": "PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean",
+      "line": 96,
+      "name": "positiveShift",
+      "kind": "def",
+      "signature": "def positiveShift (f : \u03a9 \u2192 \u211d) : \u211d",
+      "hash": "5fe9a8b4a0abba0c",
+      "length": 33,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean::shifted_nonneg": {
+      "file": "PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean",
+      "line": 100,
+      "name": "shifted_nonneg",
+      "kind": "theorem",
+      "signature": "theorem shifted_nonneg (f : \u03a9 \u2192 \u211d) (x : \u03a9) : 0 \u2264 f x + positiveShift f",
+      "hash": "a38c449980615c48",
+      "length": 70,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean::variance_le_shifted_entropy": {
+      "file": "PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean",
+      "line": 106,
+      "name": "variance_le_shifted_entropy",
+      "kind": "theorem",
+      "signature": "theorem variance_le_shifted_entropy (f : \u03a9 \u2192 \u211d) : variance f \u03bc \u2264 entropy \u03bc (fun x => (f x + positiveShift f) ^ 2)",
+      "hash": "c18ff7df9e74d283",
+      "length": 113,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean::FiniteLSI": {
+      "file": "PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean",
+      "line": 118,
+      "name": "FiniteLSI",
+      "kind": "structure",
+      "signature": "structure FiniteLSI (\u03b1 : \u211d) where constant_pos : 0 < \u03b1 dirichlet : (\u03a9 \u2192 \u211d) \u2192 \u211d dirichlet_nonneg : \u2200 f, 0 \u2264 dirichlet f shift_invariant : \u2200 f c, dirichlet (fun x => f x + c) = dirichlet f lsi_bound : \u2200 f, (\u2200 x, 0 \u2264 f x) \u2192 entropy \u03bc (fun x => f x ^ 2) \u2264 2 / \u03b1 * dirichlet f",
+      "hash": "d643f29e67ae3111",
+      "length": 271,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean::FiniteLSI.toLogSobInequality": {
+      "file": "PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean",
+      "line": 127,
+      "name": "FiniteLSI.toLogSobInequality",
+      "kind": "def",
+      "signature": "def FiniteLSI.toLogSobInequality {\u03b1 : \u211d} (h : FiniteLSI \u03bc \u03b1) : PhysProof.LogSobInequality (\u03a9 \u2192 \u211d) \u03b1",
+      "hash": "af052d918f4c6845",
+      "length": 99,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean::FiniteLSI.poincare": {
+      "file": "PhysProof/Analysis/SpectralGap/MeasureLogSobolev.lean",
+      "line": 139,
+      "name": "FiniteLSI.poincare",
+      "kind": "theorem",
+      "signature": "theorem FiniteLSI.poincare {\u03b1 : \u211d} (h : FiniteLSI \u03bc \u03b1) (f : \u03a9 \u2192 \u211d) : variance f \u03bc \u2264 2 / \u03b1 * h.dirichlet f",
+      "hash": "9fee0b4cf6072ca6",
+      "length": 105,
+      "truncated": false,
       "reached_body": true
     },
     "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean::BorelPVM.HasGap": {
@@ -33751,7 +34103,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::moserEdges": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 193,
+      "line": 195,
       "name": "moserEdges",
       "kind": "def",
       "signature": "def moserEdges : List (Fin 7 \u00d7 Fin 7)",
@@ -33762,7 +34114,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::IsProperColoring": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 199,
+      "line": 201,
       "name": "IsProperColoring",
       "kind": "def",
       "signature": "def IsProperColoring {n : \u2115} (c : Fin 7 \u2192 Fin n) : Prop",
@@ -33773,7 +34125,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::moser_spindle_not_3_colorable": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 207,
+      "line": 209,
       "name": "moser_spindle_not_3_colorable",
       "kind": "theorem",
       "signature": "theorem moser_spindle_not_3_colorable : \u00ac \u2203 c : Fin 7 \u2192 Fin 3, IsProperColoring c",
@@ -33784,7 +34136,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::moser_spindle_4_colorable": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 211,
+      "line": 213,
       "name": "moser_spindle_4_colorable",
       "kind": "theorem",
       "signature": "theorem moser_spindle_4_colorable : \u2203 c : Fin 7 \u2192 Fin 4, IsProperColoring c",
@@ -33795,7 +34147,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::moser_spindle_chromatic_number_eq_four": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 216,
+      "line": 218,
       "name": "moser_spindle_chromatic_number_eq_four",
       "kind": "theorem",
       "signature": "theorem moser_spindle_chromatic_number_eq_four : (\u00ac \u2203 c : Fin 7 \u2192 Fin 3, IsProperColoring c) \u2227 (\u2203 c : Fin 7 \u2192 Fin 4, IsProperColoring c)",
@@ -33806,7 +34158,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::moserEdges_length": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 222,
+      "line": 224,
       "name": "moserEdges_length",
       "kind": "theorem",
       "signature": "theorem moserEdges_length : moserEdges.length = 11",
@@ -33817,7 +34169,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::moserPoints": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 232,
+      "line": 234,
       "name": "moserPoints",
       "kind": "def",
       "signature": "noncomputable def moserPoints : Fin 7 \u2192 \u211d \u00d7 \u211d",
@@ -33828,7 +34180,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::sqDist": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 242,
+      "line": 244,
       "name": "sqDist",
       "kind": "def",
       "signature": "def sqDist (p q : \u211d \u00d7 \u211d) : \u211d",
@@ -33839,7 +34191,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::sq_sqrt3": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 246,
+      "line": 248,
       "name": "sq_sqrt3",
       "kind": "lemma",
       "signature": "private lemma sq_sqrt3 : Real.sqrt 3 ^ 2 = 3",
@@ -33850,7 +34202,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::sq_sqrt11": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 247,
+      "line": 249,
       "name": "sq_sqrt11",
       "kind": "lemma",
       "signature": "private lemma sq_sqrt11 : Real.sqrt 11 ^ 2 = 11",
@@ -33861,7 +34213,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::sq_sqrt33": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 248,
+      "line": 250,
       "name": "sq_sqrt33",
       "kind": "lemma",
       "signature": "private lemma sq_sqrt33 : Real.sqrt 33 ^ 2 = 33",
@@ -33872,7 +34224,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::sqrt33_eq": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 251,
+      "line": 253,
       "name": "sqrt33_eq",
       "kind": "lemma",
       "signature": "private lemma sqrt33_eq : Real.sqrt 33 = Real.sqrt 3 * Real.sqrt 11",
@@ -33883,7 +34235,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::sq_dist_01": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 257,
+      "line": 259,
       "name": "sq_dist_01",
       "kind": "theorem",
       "signature": "theorem sq_dist_01 : sqDist (moserPoints 0) (moserPoints 1) = 1",
@@ -33894,7 +34246,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::sq_dist_02": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 260,
+      "line": 262,
       "name": "sq_dist_02",
       "kind": "theorem",
       "signature": "theorem sq_dist_02 : sqDist (moserPoints 0) (moserPoints 2) = 1",
@@ -33905,7 +34257,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::sq_dist_12": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 265,
+      "line": 267,
       "name": "sq_dist_12",
       "kind": "theorem",
       "signature": "theorem sq_dist_12 : sqDist (moserPoints 1) (moserPoints 2) = 1",
@@ -33916,7 +34268,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::sq_dist_13": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 270,
+      "line": 272,
       "name": "sq_dist_13",
       "kind": "theorem",
       "signature": "theorem sq_dist_13 : sqDist (moserPoints 1) (moserPoints 3) = 1",
@@ -33927,7 +34279,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::sq_dist_23": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 275,
+      "line": 277,
       "name": "sq_dist_23",
       "kind": "theorem",
       "signature": "theorem sq_dist_23 : sqDist (moserPoints 2) (moserPoints 3) = 1",
@@ -33938,7 +34290,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::sq_dist_04": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 278,
+      "line": 280,
       "name": "sq_dist_04",
       "kind": "theorem",
       "signature": "theorem sq_dist_04 : sqDist (moserPoints 0) (moserPoints 4) = 1",
@@ -33949,7 +34301,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::sq_dist_05": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 283,
+      "line": 285,
       "name": "sq_dist_05",
       "kind": "theorem",
       "signature": "theorem sq_dist_05 : sqDist (moserPoints 0) (moserPoints 5) = 1",
@@ -33960,7 +34312,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::sq_dist_45": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 289,
+      "line": 291,
       "name": "sq_dist_45",
       "kind": "theorem",
       "signature": "theorem sq_dist_45 : sqDist (moserPoints 4) (moserPoints 5) = 1",
@@ -33971,7 +34323,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::sq_dist_46": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 295,
+      "line": 297,
       "name": "sq_dist_46",
       "kind": "theorem",
       "signature": "theorem sq_dist_46 : sqDist (moserPoints 4) (moserPoints 6) = 1",
@@ -33982,7 +34334,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::sq_dist_56": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 301,
+      "line": 303,
       "name": "sq_dist_56",
       "kind": "theorem",
       "signature": "theorem sq_dist_56 : sqDist (moserPoints 5) (moserPoints 6) = 1",
@@ -33993,7 +34345,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::sq_dist_36": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 310,
+      "line": 312,
       "name": "sq_dist_36",
       "kind": "theorem",
       "signature": "theorem sq_dist_36 : sqDist (moserPoints 3) (moserPoints 6) = 1",
@@ -34004,7 +34356,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::moser_edges_are_unit_distance": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 317,
+      "line": 319,
       "name": "moser_edges_are_unit_distance",
       "kind": "theorem",
       "signature": "theorem moser_edges_are_unit_distance : \u2200 e \u2208 moserEdges, sqDist (moserPoints e.1) (moserPoints e.2) = 1",
@@ -34015,7 +34367,7 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::chromatic_number_of_plane_ge_four": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 338,
+      "line": 340,
       "name": "chromatic_number_of_plane_ge_four",
       "kind": "theorem",
       "signature": "theorem chromatic_number_of_plane_ge_four : (\u2200 e \u2208 moserEdges, sqDist (moserPoints e.1) (moserPoints e.2) = 1) \u2227 (\u00ac \u2203 c : Fin 7 \u2192 Fin 3, IsProperColoring c)",
@@ -34026,12 +34378,540 @@
     },
     "PhysProof/Combinatorics/MoserSpindle.lean::recorded_bounds_are_not_tight": {
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 349,
+      "line": 350,
       "name": "recorded_bounds_are_not_tight",
       "kind": "theorem",
       "signature": "theorem recorded_bounds_are_not_tight : (4 : \u2115) < 5 \u2227 (5 : \u2115) < 7",
       "hash": "324837c8c6a891b3",
       "length": 65,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Assembly.lean::exists_unit_distance_coloring_of_center_cover": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Assembly.lean",
+      "line": 19,
+      "name": "exists_unit_distance_coloring_of_center_cover",
+      "kind": "theorem",
+      "signature": "theorem exists_unit_distance_coloring_of_center_cover {X I : Type*} [PseudoMetricSpace X] {k : \u2115} (center : I \u2192 X) (color : I \u2192 Fin k) (r : \u211d) (hcover : \u2200 x : X, \u2203 i : I, dist x (center i) \u2264 r) (hdiam : 2 * r < 1) (hsep : \u2200 i j : I, i \u2260 j \u2192 color i = color j \u2192 1 + 2 * r < dist (center i) (center j)) : \u2203 c : X \u2192 Fin k, \u2200 x y : X, dist x y = 1 \u2192 c x \u2260 c y",
+      "hash": "91e293f9e02fb98b",
+      "length": 355,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Basic.lean::Plane": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Basic.lean",
+      "line": 18,
+      "name": "Plane",
+      "kind": "abbrev",
+      "signature": "abbrev Plane",
+      "hash": "e06b8596a564f08f",
+      "length": 12,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Basic.lean::circleDir": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Basic.lean",
+      "line": 20,
+      "name": "circleDir",
+      "kind": "def",
+      "signature": "def circleDir (t : \u211d) : Plane",
+      "hash": "d92f74f776b12ed8",
+      "length": 29,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Basic.lean::normalizedAngleMeasure": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Basic.lean",
+      "line": 23,
+      "name": "normalizedAngleMeasure",
+      "kind": "def",
+      "signature": "def normalizedAngleMeasure : Measure \u211d",
+      "hash": "364c83415ef35866",
+      "length": 38,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Basic.lean::circleMeasure": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Basic.lean",
+      "line": 27,
+      "name": "circleMeasure",
+      "kind": "def",
+      "signature": "def circleMeasure : Measure Plane",
+      "hash": "2f7de1e008766b30",
+      "length": 33,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Basic.lean::weakPairMeasure": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Basic.lean",
+      "line": 30,
+      "name": "weakPairMeasure",
+      "kind": "def",
+      "signature": "def weakPairMeasure (R : \u211d) : Measure (Plane \u00d7 Plane)",
+      "hash": "a9bc75f64b572066",
+      "length": 53,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Basic.lean::ProperColoring": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Basic.lean",
+      "line": 33,
+      "name": "ProperColoring",
+      "kind": "def",
+      "signature": "def ProperColoring (k : \u2115) : Prop",
+      "hash": "02947fd5645626fe",
+      "length": 33,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Basic.lean::WeakMeasurableColoring": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Basic.lean",
+      "line": 37,
+      "name": "WeakMeasurableColoring",
+      "kind": "def",
+      "signature": "def WeakMeasurableColoring (k : \u2115) : Prop",
+      "hash": "e723e2925fc7f8c3",
+      "length": 41,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Basic.lean::planeChromaticNumber": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Basic.lean",
+      "line": 47,
+      "name": "planeChromaticNumber",
+      "kind": "def",
+      "signature": "def planeChromaticNumber : \u2115",
+      "hash": "cdcb360811b52d76",
+      "length": 28,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Bounds.lean::cartesianToPlane": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Bounds.lean",
+      "line": 22,
+      "name": "cartesianToPlane",
+      "kind": "def",
+      "signature": "def cartesianToPlane (p : \u211d \u00d7 \u211d) : Plane",
+      "hash": "ddd2545c62c6dbbb",
+      "length": 40,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Bounds.lean::cartesianToPlane_dist_sq": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Bounds.lean",
+      "line": 24,
+      "name": "cartesianToPlane_dist_sq",
+      "kind": "theorem",
+      "signature": "theorem cartesianToPlane_dist_sq (p q : \u211d \u00d7 \u211d) : dist (cartesianToPlane p) (cartesianToPlane q) ^ 2 = sqDist p q",
+      "hash": "5effab7b18280313",
+      "length": 112,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Bounds.lean::not_properColoring_three": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Bounds.lean",
+      "line": 30,
+      "name": "not_properColoring_three",
+      "kind": "theorem",
+      "signature": "theorem not_properColoring_three : \u00ac ProperColoring 3",
+      "hash": "309bfaddd6f4613a",
+      "length": 53,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Bounds.lean::local_plane_coloring_bounds": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Bounds.lean",
+      "line": 42,
+      "name": "local_plane_coloring_bounds",
+      "kind": "theorem",
+      "signature": "theorem local_plane_coloring_bounds : \u00ac ProperColoring 3 \u2227 ProperColoring 7",
+      "hash": "961b19ded39861d2",
+      "length": 75,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Covering.lean::triangular_wedge_bound": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Covering.lean",
+      "line": 16,
+      "name": "triangular_wedge_bound",
+      "kind": "theorem",
+      "signature": "private theorem triangular_wedge_bound (s x y : \u211d) (hs : 0 < s) (hsq : s ^ 2 = 3) (hx0 : 0 \u2264 x) (hx1 : x \u2264 1 / 2) (hy0 : 0 \u2264 y) (hxy : s * y \u2264 1 - x) : x ^ 2 + y ^ 2 \u2264 1 / 3",
+      "hash": "e733df9f5007de98",
+      "length": 173,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Covering.lean::triangular_rectangle_cover": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Covering.lean",
+      "line": 28,
+      "name": "triangular_rectangle_cover",
+      "kind": "theorem",
+      "signature": "private theorem triangular_rectangle_cover (s x y : \u211d) (hs : 0 < s) (hsq : s ^ 2 = 3) (hx0 : 0 \u2264 x) (hx1 : x \u2264 1) (hy0 : 0 \u2264 y) (hy1 : y \u2264 s / 2) : x ^ 2 + y ^ 2 \u2264 1 / 3 \u2228 (x - 1) ^ 2 + y ^ 2 \u2264 1 / 3 \u2228 (x - 1 / 2) ^ 2 + (y - s / 2) ^ 2 \u2264 1 / 3",
+      "hash": "8c882267bd727dad",
+      "length": 243,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Covering.lean::triangular_lattice_cover": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Covering.lean",
+      "line": 54,
+      "name": "triangular_lattice_cover",
+      "kind": "theorem",
+      "signature": "theorem triangular_lattice_cover (x y : \u211d) : \u2203 m n : \u2124, (x - ((m : \u211d) + (n : \u211d) / 2)) ^ 2 + (y - Real.sqrt 3 * (n : \u211d) / 2) ^ 2 \u2264 1 / 3",
+      "hash": "38d4cef4d5c614f0",
+      "length": 135,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Lattice.lean::normSq": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Lattice.lean",
+      "line": 18,
+      "name": "normSq",
+      "kind": "def",
+      "signature": "def normSq (a b : \u2124) : \u2124",
+      "hash": "992576930d689f1a",
+      "length": 24,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Lattice.lean::color": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Lattice.lean",
+      "line": 21,
+      "name": "color",
+      "kind": "def",
+      "signature": "def color (a b : \u2124) : ZMod 7",
+      "hash": "2bf4415103a7b0ac",
+      "length": 28,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Lattice.lean::normSq_nonneg": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Lattice.lean",
+      "line": 23,
+      "name": "normSq_nonneg",
+      "kind": "lemma",
+      "signature": "lemma normSq_nonneg (a b : \u2124) : 0 \u2264 normSq a b",
+      "hash": "951c468f3f087e2a",
+      "length": 46,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Lattice.lean::normSq_pos": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Lattice.lean",
+      "line": 27,
+      "name": "normSq_pos",
+      "kind": "lemma",
+      "signature": "lemma normSq_pos {a b : \u2124} (h : a \u2260 0 \u2228 b \u2260 0) : 0 < normSq a b",
+      "hash": "22905789a4636229",
+      "length": 63,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Lattice.lean::seven_dvd_normSq": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Lattice.lean",
+      "line": 35,
+      "name": "seven_dvd_normSq",
+      "kind": "lemma",
+      "signature": "lemma seven_dvd_normSq {a b : \u2124} (h : 7 \u2223 a + 3 * b) : 7 \u2223 normSq a b",
+      "hash": "c2bae51264bd66cb",
+      "length": 69,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Lattice.lean::normSq_ge_seven": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Lattice.lean",
+      "line": 42,
+      "name": "normSq_ge_seven",
+      "kind": "lemma",
+      "signature": "lemma normSq_ge_seven {a b : \u2124} (h : 7 \u2223 a + 3 * b) (hn : a \u2260 0 \u2228 b \u2260 0) : 7 \u2264 normSq a b",
+      "hash": "97343d90957768cd",
+      "length": 89,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Lattice.lean::color_eq_iff_dvd": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Lattice.lean",
+      "line": 46,
+      "name": "color_eq_iff_dvd",
+      "kind": "lemma",
+      "signature": "lemma color_eq_iff_dvd {a b c d : \u2124} : color a b = color c d \u2194 7 \u2223 (a - c) + 3 * (b - d)",
+      "hash": "eb533bbc30245e69",
+      "length": 88,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Lattice.lean::same_color_separation": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Lattice.lean",
+      "line": 56,
+      "name": "same_color_separation",
+      "kind": "lemma",
+      "signature": "lemma same_color_separation {a b c d : \u2124} (hc : color a b = color c d) (hne : (a, b) \u2260 (c, d)) : 7 \u2264 normSq (a - c) (b - d)",
+      "hash": "28b84ee7e0d4616b",
+      "length": 123,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Lattice.lean::colorFin": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Lattice.lean",
+      "line": 65,
+      "name": "colorFin",
+      "kind": "def",
+      "signature": "def colorFin (a b : \u2124) : Fin 7",
+      "hash": "7e981cdf820fa57d",
+      "length": 30,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Lattice.lean::colorFin_injective_value": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Lattice.lean",
+      "line": 67,
+      "name": "colorFin_injective_value",
+      "kind": "lemma",
+      "signature": "lemma colorFin_injective_value {a b c d : \u2124} (h : colorFin a b = colorFin c d) : color a b = color c d",
+      "hash": "ac853b3d8f202b09",
+      "length": 102,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/MeasurableAssembly.lean::exists_measurable_unit_distance_coloring_of_center_cover": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/MeasurableAssembly.lean",
+      "line": 18,
+      "name": "exists_measurable_unit_distance_coloring_of_center_cover",
+      "kind": "theorem",
+      "signature": "theorem exists_measurable_unit_distance_coloring_of_center_cover {X I : Type*} [PseudoMetricSpace X] [MeasurableSpace X] [BorelSpace X] [Countable I] [Nonempty I] {k : \u2115} (center : I \u2192 X) (color : I \u2192 Fin k) (r : \u211d) (hcover : \u2200 x : X, \u2203 i : I, dist x (center i) \u2264 r) (hdiam : 2 * r < 1) (hsep : \u2200 i j : I, i \u2260 j \u2192 color i = color j \u2192 1 + 2 * r < dist (center i) (center j)) : \u2203 c : X \u2192 Fin k, Measurable c \u2227 \u2200 x y : X, dist x y = 1 \u2192 c x \u2260 c y",
+      "hash": "de0813eaf2e596fd",
+      "length": 443,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean::continuous_circleDir": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean",
+      "line": 19,
+      "name": "continuous_circleDir",
+      "kind": "theorem",
+      "signature": "theorem continuous_circleDir : Continuous circleDir",
+      "hash": "c41f62e6fe62f510",
+      "length": 51,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean::measurable_circleDir": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean",
+      "line": 24,
+      "name": "measurable_circleDir",
+      "kind": "theorem",
+      "signature": "theorem measurable_circleDir : Measurable circleDir",
+      "hash": "0e38451ae92f2941",
+      "length": 51,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean::normalizedAngleMeasure_isProbabilityMeasure": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean",
+      "line": 27,
+      "name": "normalizedAngleMeasure_isProbabilityMeasure",
+      "kind": "instance",
+      "signature": "instance normalizedAngleMeasure_isProbabilityMeasure : IsProbabilityMeasure normalizedAngleMeasure",
+      "hash": "7fc09282a57954da",
+      "length": 98,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean::circleMeasure_isProbabilityMeasure": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean",
+      "line": 36,
+      "name": "circleMeasure_isProbabilityMeasure",
+      "kind": "instance",
+      "signature": "instance circleMeasure_isProbabilityMeasure : IsProbabilityMeasure circleMeasure",
+      "hash": "73cbf24275cf2ce2",
+      "length": 80,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean::norm_circleDir": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean",
+      "line": 42,
+      "name": "norm_circleDir",
+      "kind": "theorem",
+      "signature": "theorem norm_circleDir (t : \u211d) : \u2016circleDir t\u2016 = 1",
+      "hash": "e923b2ed7e976ebc",
+      "length": 50,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean::ae_circleMeasure_norm": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean",
+      "line": 48,
+      "name": "ae_circleMeasure_norm",
+      "kind": "theorem",
+      "signature": "theorem ae_circleMeasure_norm : \u2200\u1d50 u \u2202circleMeasure, \u2016u\u2016 = 1",
+      "hash": "af102787c2e207e3",
+      "length": 60,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean::ae_weakPairMeasure_unit": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean",
+      "line": 54,
+      "name": "ae_weakPairMeasure_unit",
+      "kind": "theorem",
+      "signature": "theorem ae_weakPairMeasure_unit (R : \u211d) : \u2200\u1d50 p \u2202weakPairMeasure R, \u2016p.2\u2016 = 1",
+      "hash": "d9a36fdfab36fd4a",
+      "length": 76,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean::weakMeasurableColoring_of_aemeasurable_proper": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/MeasurableProper.lean",
+      "line": 58,
+      "name": "weakMeasurableColoring_of_aemeasurable_proper",
+      "kind": "theorem",
+      "signature": "theorem weakMeasurableColoring_of_aemeasurable_proper {k : \u2115} (c : Plane \u2192 Fin k) (hc : AEMeasurable c volume) (hproper : \u2200 x y : Plane, dist x y = 1 \u2192 c x \u2260 c y) : WeakMeasurableColoring k",
+      "hash": "05903b82118b62e5",
+      "length": 189,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Metric.lean::triangularLattice": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Metric.lean",
+      "line": 17,
+      "name": "triangularLattice",
+      "kind": "def",
+      "signature": "def triangularLattice (a b : \u2124) : Plane",
+      "hash": "35f63206c3992c1e",
+      "length": 39,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Metric.lean::triangularLattice_zero": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Metric.lean",
+      "line": 21,
+      "name": "triangularLattice_zero",
+      "kind": "theorem",
+      "signature": "@[simp] theorem triangularLattice_zero (a b : \u2124) : triangularLattice a b 0 = (4 / 5 : \u211d) * ((a : \u211d) + (b : \u211d)/2)",
+      "hash": "fef5ea14f25ca84b",
+      "length": 112,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Metric.lean::triangularLattice_one": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Metric.lean",
+      "line": 24,
+      "name": "triangularLattice_one",
+      "kind": "theorem",
+      "signature": "@[simp] theorem triangularLattice_one (a b : \u2124) : triangularLattice a b 1 = (2 * Real.sqrt 3 / 5 : \u211d) * b",
+      "hash": "829e730832130953",
+      "length": 105,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Metric.lean::triangularLattice_norm_sq": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Metric.lean",
+      "line": 27,
+      "name": "triangularLattice_norm_sq",
+      "kind": "theorem",
+      "signature": "theorem triangularLattice_norm_sq (a b : \u2124) : \u2016triangularLattice a b\u2016 ^ 2 = (16 / 25 : \u211d) * ((a : \u211d)^2 + (a : \u211d)*b + (b : \u211d)^2)",
+      "hash": "6ab766fba2d5c338",
+      "length": 127,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Metric.lean::triangularLattice_sub": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Metric.lean",
+      "line": 36,
+      "name": "triangularLattice_sub",
+      "kind": "theorem",
+      "signature": "theorem triangularLattice_sub (a b c d : \u2124) : triangularLattice a b - triangularLattice c d = triangularLattice (a-c) (b-d)",
+      "hash": "0f4fb83954dafb92",
+      "length": 123,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Metric.lean::triangularLattice_dist_sq": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Metric.lean",
+      "line": 41,
+      "name": "triangularLattice_dist_sq",
+      "kind": "theorem",
+      "signature": "theorem triangularLattice_dist_sq (a b c d : \u2124) : dist (triangularLattice a b) (triangularLattice c d) ^ 2 = (16 / 25 : \u211d) * (((a-c : \u2124) : \u211d)^2 + ((a-c : \u2124) : \u211d)*(b-d : \u2124) + ((b-d : \u2124) : \u211d)^2)",
+      "hash": "ac1243e60e0be7cf",
+      "length": 192,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Metric.lean::triangularLattice_dist_gt_two": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Metric.lean",
+      "line": 47,
+      "name": "triangularLattice_dist_gt_two",
+      "kind": "theorem",
+      "signature": "theorem triangularLattice_dist_gt_two (a b c d : \u2124) (h : 7 \u2264 (a-c)^2 + (a-c)*(b-d) + (b-d)^2) : (2 : \u211d) < dist (triangularLattice a b) (triangularLattice c d)",
+      "hash": "9fc07eb31776c271",
+      "length": 158,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Metric.lean::dist_triangularLattice_sq": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Metric.lean",
+      "line": 57,
+      "name": "dist_triangularLattice_sq",
+      "kind": "theorem",
+      "signature": "theorem dist_triangularLattice_sq (x : Plane) (a b : \u2124) : dist x (triangularLattice a b)^2 = (16 / 25 : \u211d) * (((5 / 4 : \u211d) * x 0 - ((a : \u211d) + (b : \u211d)/2))^2 + ((5 / 4 : \u211d) * x 1 - Real.sqrt 3 * b / 2)^2)",
+      "hash": "82f32076f618ff88",
+      "length": 202,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Metric.lean::dist_triangularLattice_le_of_coordinates": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Metric.lean",
+      "line": 67,
+      "name": "dist_triangularLattice_le_of_coordinates",
+      "kind": "theorem",
+      "signature": "theorem dist_triangularLattice_le_of_coordinates (x : Plane) (a b : \u2124) (h : ((5 / 4 : \u211d) * x 0 - ((a : \u211d) + (b : \u211d)/2))^2 + ((5 / 4 : \u211d) * x 1 - Real.sqrt 3 * b / 2)^2 \u2264 (1 / 3 : \u211d)) : dist x (triangularLattice a b) \u2264 (7 / 15 : \u211d)",
+      "hash": "268dfaf38f84a400",
+      "length": 230,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Seven.lean::properColoring_seven_of_normalized_cover": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Seven.lean",
+      "line": 25,
+      "name": "properColoring_seven_of_normalized_cover",
+      "kind": "theorem",
+      "signature": "theorem properColoring_seven_of_normalized_cover (hcover : \u2200 x y : \u211d, \u2203 a b : \u2124, (x - ((a : \u211d) + (b : \u211d) / 2)) ^ 2 + (y - Real.sqrt 3 * b / 2) ^ 2 \u2264 (1 / 3 : \u211d)) : ProperColoring 7",
+      "hash": "1e6c2d94ddffd944",
+      "length": 180,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Seven.lean::properColoring_seven": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Seven.lean",
+      "line": 45,
+      "name": "properColoring_seven",
+      "kind": "theorem",
+      "signature": "theorem properColoring_seven : ProperColoring 7",
+      "hash": "ce3946a7384ae1c0",
+      "length": 47,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Seven.lean::exists_measurable_proper_seven": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Seven.lean",
+      "line": 50,
+      "name": "exists_measurable_proper_seven",
+      "kind": "theorem",
+      "signature": "theorem exists_measurable_proper_seven : \u2203 c : Plane \u2192 Fin 7, Measurable c \u2227 \u2200 x y : Plane, dist x y = 1 \u2192 c x \u2260 c y",
+      "hash": "99d845dc430e7804",
+      "length": 116,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Combinatorics/PlaneColoring/Seven.lean::weakMeasurableColoring_seven": {
+      "file": "PhysProof/Combinatorics/PlaneColoring/Seven.lean",
+      "line": 69,
+      "name": "weakMeasurableColoring_seven",
+      "kind": "theorem",
+      "signature": "theorem weakMeasurableColoring_seven : WeakMeasurableColoring 7",
+      "hash": "f58f24d92f8d00a9",
+      "length": 63,
       "truncated": false,
       "reached_body": true
     },
@@ -37942,7 +38822,7 @@
     },
     "PhysProof/Foundations/CellularAutomata.lean::CellularAutomaton.IsReversible": {
       "file": "PhysProof/Foundations/CellularAutomata.lean",
-      "line": 224,
+      "line": 227,
       "name": "CellularAutomaton.IsReversible",
       "kind": "def",
       "signature": "def CellularAutomaton.IsReversible {S : Type*} [Fintype S] [DecidableEq S] (ca : CellularAutomaton S) : Prop",
@@ -37953,7 +38833,7 @@
     },
     "PhysProof/Foundations/CellularAutomata.lean::reversible_CA_information_conservation": {
       "file": "PhysProof/Foundations/CellularAutomata.lean",
-      "line": 248,
+      "line": 251,
       "name": "reversible_CA_information_conservation",
       "kind": "theorem",
       "signature": "theorem reversible_CA_information_conservation {S : Type*} [Fintype S] [DecidableEq S] (ca : CellularAutomaton S) (hrev : ca.IsReversible) (n : \u2115) : Function.Injective (ca.evolve \u00b7 n)",
@@ -37964,7 +38844,7 @@
     },
     "PhysProof/Foundations/CellularAutomata.lean::bf_tape_is_CA_configuration": {
       "file": "PhysProof/Foundations/CellularAutomata.lean",
-      "line": 282,
+      "line": 285,
       "name": "bf_tape_is_CA_configuration",
       "kind": "theorem",
       "signature": "theorem bf_tape_is_CA_configuration : \u2200 (st : BFState), (st.tape : \u2124 \u2192 UInt8) = (st.tape : Configuration UInt8)",
@@ -40153,7 +41033,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::Literal": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 291,
+      "line": 293,
       "name": "Literal",
       "kind": "abbrev",
       "signature": "abbrev Literal (n : \u2115)",
@@ -40164,7 +41044,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::Clause3": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 297,
+      "line": 299,
       "name": "Clause3",
       "kind": "abbrev",
       "signature": "abbrev Clause3 (n : \u2115)",
@@ -40175,7 +41055,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::Formula": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 302,
+      "line": 304,
       "name": "Formula",
       "kind": "abbrev",
       "signature": "abbrev Formula (n m : \u2115)",
@@ -40186,7 +41066,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::litTrue": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 306,
+      "line": 308,
       "name": "litTrue",
       "kind": "def",
       "signature": "def litTrue {n : \u2115} (\u03c3 : Fin n \u2192 Bool) (l : Literal n) : Bool",
@@ -40197,7 +41077,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::satisfies": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 310,
+      "line": 312,
       "name": "satisfies",
       "kind": "def",
       "signature": "def satisfies {n : \u2115} (\u03c3 : Fin n \u2192 Bool) (c : Clause3 n) : Bool",
@@ -40208,7 +41088,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::Formula.Sat": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 315,
+      "line": 317,
       "name": "Formula.Sat",
       "kind": "def",
       "signature": "def Formula.Sat {n m : \u2115} (F : Formula n m) (\u03c3 : Fin n \u2192 Bool) : Prop",
@@ -40219,7 +41099,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::instDecidableFormulaSat": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 321,
+      "line": 323,
       "name": "instDecidableFormulaSat",
       "kind": "instance",
       "signature": "instance instDecidableFormulaSat {n m : \u2115} (F : Formula n m) (\u03c3 : Fin n \u2192 Bool) : Decidable (F.Sat \u03c3)",
@@ -40230,7 +41110,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::satisfiable": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 330,
+      "line": 332,
       "name": "satisfiable",
       "kind": "def",
       "signature": "def satisfiable (n m : \u2115) : Finset (Formula n m)",
@@ -40241,7 +41121,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::satProb": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 346,
+      "line": 348,
       "name": "satProb",
       "kind": "def",
       "signature": "def satProb (n m : \u2115) : \u211a",
@@ -40252,7 +41132,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::card_Clause3": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 352,
+      "line": 354,
       "name": "card_Clause3",
       "kind": "theorem",
       "signature": "theorem card_Clause3 (n : \u2115) : Fintype.card (Clause3 n) = (2 * n) ^ 3",
@@ -40263,7 +41143,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::litFalse_card": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 360,
+      "line": 362,
       "name": "litFalse_card",
       "kind": "theorem",
       "signature": "theorem litFalse_card {n : \u2115} (\u03c3 : Fin n \u2192 Bool) : (Finset.univ.filter (fun l : Literal n => litTrue \u03c3 l = false)).card = n",
@@ -40274,7 +41154,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::card_filter_and3": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 380,
+      "line": 382,
       "name": "card_filter_and3",
       "kind": "theorem",
       "signature": "theorem card_filter_and3 {\u03b1 \u03b2 \u03b3 : Type*} [Fintype \u03b1] [Fintype \u03b2] [Fintype \u03b3] (p : \u03b1 \u2192 Prop) (q : \u03b2 \u2192 Prop) (r : \u03b3 \u2192 Prop) [DecidablePred p] [DecidablePred q] [DecidablePred r] : (Finset.univ.filter (fun x : \u03b1 \u00d7 \u03b2 \u00d7 \u03b3 => p x.1 \u2227 q x.2.1 \u2227 r x.2.2)).card = (Finset.univ.filter p).card * ((Finset.univ.filter q).card * (Finset.univ.filter r).card)",
@@ -40285,7 +41165,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::falsified_card": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 394,
+      "line": 396,
       "name": "falsified_card",
       "kind": "theorem",
       "signature": "theorem falsified_card {n : \u2115} (\u03c3 : Fin n \u2192 Bool) : (Finset.univ.filter (fun c : Clause3 n => satisfies \u03c3 c = false)).card = n ^ 3",
@@ -40296,7 +41176,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::satisfied_card": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 410,
+      "line": 412,
       "name": "satisfied_card",
       "kind": "theorem",
       "signature": "theorem satisfied_card {n : \u2115} (\u03c3 : Fin n \u2192 Bool) : (Finset.univ.filter (fun c : Clause3 n => satisfies \u03c3 c = true)).card = 7 * n ^ 3",
@@ -40307,7 +41187,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::card_formula": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 423,
+      "line": 425,
       "name": "card_formula",
       "kind": "theorem",
       "signature": "theorem card_formula (n m : \u2115) : Fintype.card (Formula n m) = ((2 * n) ^ 3) ^ m",
@@ -40318,7 +41198,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::sat_by_card": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 432,
+      "line": 434,
       "name": "sat_by_card",
       "kind": "theorem",
       "signature": "theorem sat_by_card {n m : \u2115} (\u03c3 : Fin n \u2192 Bool) : (Finset.univ.filter (fun F : Formula n m => F.Sat \u03c3)).card = (7 * n ^ 3) ^ m",
@@ -40329,7 +41209,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::satisfiable_card_le": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 448,
+      "line": 450,
       "name": "satisfiable_card_le",
       "kind": "theorem",
       "signature": "theorem satisfiable_card_le (n m : \u2115) : (satisfiable n m).card \u2264 2 ^ n * (7 * n ^ 3) ^ m",
@@ -40340,7 +41220,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::satProb_le": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 473,
+      "line": 475,
       "name": "satProb_le",
       "kind": "theorem",
       "signature": "theorem satProb_le (n m : \u2115) (hn : 0 < n) : satProb n m \u2264 2 ^ n * (7 / 8 : \u211a) ^ m",
@@ -40351,7 +41231,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::first_moment_n60_alpha55": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 498,
+      "line": 500,
       "name": "first_moment_n60_alpha55",
       "kind": "theorem",
       "signature": "theorem first_moment_n60_alpha55 : (2 : \u211a) ^ 60 * (7 / 8 : \u211a) ^ 330 < 85 / 1000",
@@ -40362,7 +41242,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::first_moment_n60_alpha6": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 502,
+      "line": 504,
       "name": "first_moment_n60_alpha6",
       "kind": "theorem",
       "signature": "theorem first_moment_n60_alpha6 : (2 : \u211a) ^ 60 * (7 / 8 : \u211a) ^ 360 < 2 / 1000",
@@ -40373,7 +41253,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::first_moment_n60_alpha7": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 511,
+      "line": 513,
       "name": "first_moment_n60_alpha7",
       "kind": "theorem",
       "signature": "theorem first_moment_n60_alpha7 : 200 * ((2 : \u211a) ^ 60 * (7 / 8 : \u211a) ^ 420) < 1 / 1000",
@@ -40384,7 +41264,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::kkl_lower": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 526,
+      "line": 528,
       "name": "kkl_lower",
       "kind": "def",
       "signature": "def kkl_lower : \u211a",
@@ -40395,7 +41275,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::dkmp_upper": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 532,
+      "line": 534,
       "name": "dkmp_upper",
       "kind": "def",
       "signature": "def dkmp_upper : \u211a",
@@ -40406,7 +41286,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::mmz_cavity": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 537,
+      "line": 539,
       "name": "mmz_cavity",
       "kind": "def",
       "signature": "def mmz_cavity : \u211a",
@@ -40417,7 +41297,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::first_moment_alpha": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 544,
+      "line": 546,
       "name": "first_moment_alpha",
       "kind": "def",
       "signature": "def first_moment_alpha : \u211a",
@@ -40428,7 +41308,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::bracket_consistent": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 550,
+      "line": 552,
       "name": "bracket_consistent",
       "kind": "theorem",
       "signature": "theorem bracket_consistent : kkl_lower < mmz_cavity \u2227 mmz_cavity < dkmp_upper \u2227 dkmp_upper < first_moment_alpha",
@@ -40439,7 +41319,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::first_moment_tendsto_zero": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 564,
+      "line": 566,
       "name": "first_moment_tendsto_zero",
       "kind": "theorem",
       "signature": "theorem first_moment_tendsto_zero (\u03b1 : \u211d) (h\u03b1 : Real.log 2 / Real.log (8 / 7) < \u03b1) : Tendsto (fun n : \u2115 => (2 : \u211d) ^ n * (7 / 8 : \u211d) ^ (\u03b1 * n)) atTop (\ud835\udcdd 0)",
@@ -40450,7 +41330,7 @@
     },
     "PhysProof/Foundations/Complexity/RandomSAT.lean::first_moment_constant_bracket": {
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 590,
+      "line": 592,
       "name": "first_moment_constant_bracket",
       "kind": "theorem",
       "signature": "theorem first_moment_constant_bracket : (519 / 100 : \u211d) < Real.log 2 / Real.log (8 / 7) \u2227 Real.log 2 / Real.log (8 / 7) < 52 / 10",
@@ -61174,7 +62054,7 @@
     },
     "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean::toVExpr": {
       "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
-      "line": 155,
+      "line": 156,
       "name": "toVExpr",
       "kind": "def",
       "signature": "def toVExpr : VLocalDecl \u2192 VExpr",
@@ -61185,7 +62065,7 @@
     },
     "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean::toVExprCtx": {
       "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
-      "line": 161,
+      "line": 162,
       "name": "toVExprCtx",
       "kind": "def",
       "signature": "def toVExprCtx (ctx : VCtx) : List VExpr",
@@ -61196,7 +62076,7 @@
     },
     "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean::toVExprCtx_nil": {
       "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
-      "line": 164,
+      "line": 165,
       "name": "toVExprCtx_nil",
       "kind": "theorem",
       "signature": "@[simp] theorem toVExprCtx_nil : toVExprCtx [] = []",
@@ -61207,7 +62087,7 @@
     },
     "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean::toVExprCtx_cons": {
       "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
-      "line": 166,
+      "line": 167,
       "name": "toVExprCtx_cons",
       "kind": "theorem",
       "signature": "@[simp] theorem toVExprCtx_cons (d : VLocalDecl) (ctx : VCtx) : toVExprCtx (d :: ctx) = toVExpr d :: toVExprCtx ctx",
@@ -61218,7 +62098,7 @@
     },
     "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean::toVExprCtx_length": {
       "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
-      "line": 169,
+      "line": 170,
       "name": "toVExprCtx_length",
       "kind": "theorem",
       "signature": "@[simp] theorem toVExprCtx_length (ctx : VCtx) : (toVExprCtx ctx).length = ctx.length",
@@ -61229,7 +62109,7 @@
     },
     "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean::toVExprCtx_append": {
       "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
-      "line": 176,
+      "line": 177,
       "name": "toVExprCtx_append",
       "kind": "theorem",
       "signature": "theorem toVExprCtx_append (ctx ctx' : VCtx) : toVExprCtx (ctx ++ ctx') = toVExprCtx ctx ++ toVExprCtx ctx'",
@@ -61240,7 +62120,7 @@
     },
     "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean::CtxClosed_cons_iff": {
       "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
-      "line": 206,
+      "line": 207,
       "name": "CtxClosed_cons_iff",
       "kind": "theorem",
       "signature": "@[simp] theorem CtxClosed_cons_iff (A : VExpr) (\u0393 : List VExpr) : CtxClosed (A :: \u0393) \u2194 A.Closed \u0393.length \u2227 CtxClosed \u0393",
@@ -61559,7 +62439,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::classifyPvsNPClaim": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 378,
+      "line": 383,
       "name": "classifyPvsNPClaim",
       "kind": "def",
       "signature": "def classifyPvsNPClaim : PvsNPClaim \u2192 PvsNPVerdict",
@@ -61568,9 +62448,31 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::classifyThresholdSampling": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 426,
+      "name": "classifyThresholdSampling",
+      "kind": "def",
+      "signature": "def classifyThresholdSampling : ThresholdSampling \u2192 PvsNPVerdict",
+      "hash": "a28c630adbf07859",
+      "length": 64,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::threshold_models_audit": {
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 432,
+      "name": "threshold_models_audit",
+      "kind": "theorem",
+      "signature": "theorem threshold_models_audit : classifyThresholdSampling .distinctVariables = .citedTheorem \u2227 classifyThresholdSampling .repeatedVariables = .openProblem",
+      "hash": "8de7b8cca002332b",
+      "length": 155,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::p_within_np": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 408,
+      "line": 444,
       "name": "p_within_np",
       "kind": "theorem",
       "signature": "theorem p_within_np : \u2200 L : DecisionProblem, InP L \u2192 InNP L",
@@ -61581,7 +62483,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::p_eq_np_iff_np_within_p": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 411,
+      "line": 447,
       "name": "p_eq_np_iff_np_within_p",
       "kind": "theorem",
       "signature": "theorem p_eq_np_iff_np_within_p : (\u2200 L : DecisionProblem, InNP L \u2192 InP L) \u2194 (\u2200 L : DecisionProblem, InP L \u2194 InNP L)",
@@ -61592,7 +62494,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::unbounded_needle_and_haystack": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 418,
+      "line": 454,
       "name": "unbounded_needle_and_haystack",
       "kind": "theorem",
       "signature": "theorem unbounded_needle_and_haystack : Computable (fun p : (\u2115 \u00d7 Nat.Partrec.Code) \u00d7 \u2115 => Nat.Partrec.Code.evaln p.1.1 p.1.2 p.2) \u2227 \u2200 n, \u00ac ComputablePred (fun c : Nat.Partrec.Code => (Nat.Partrec.Code.eval c n).Dom)",
@@ -61603,7 +62505,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::polynomial_haystack_is_finite": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 426,
+      "line": 462,
       "name": "polynomial_haystack_is_finite",
       "kind": "theorem",
       "signature": "theorem polynomial_haystack_is_finite (V : List Bool \u2192 Bool) (k : \u2115) (x : List Bool) : ((\u2203 u : List Bool, u.length = k \u2227 V (x ++ u) = true) \u2194 \u2203 u : List.Vector Bool k, V (x ++ u.1) = true) \u2227 Fintype.card (List.Vector Bool k) = 2 ^ k",
@@ -61614,7 +62516,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::finite_table_does_not_fix_growth": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 437,
+      "line": 473,
       "name": "finite_table_does_not_fix_growth",
       "kind": "theorem",
       "signature": "theorem finite_table_does_not_fix_growth (N : \u2115) : \u2203 f g : \u2115 \u2192 \u2115, (\u2200 n \u2264 N, f n = g n) \u2227 (\u2203 p : Polynomial \u2115, \u2200 n, f n \u2264 p.eval n) \u2227 \u2200 p : Polynomial \u2115, \u2203 n, p.eval n < g n",
@@ -61625,7 +62527,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::every_polynomial_falls_below_two_pow": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 445,
+      "line": 481,
       "name": "every_polynomial_falls_below_two_pow",
       "kind": "theorem",
       "signature": "theorem every_polynomial_falls_below_two_pow (p : Polynomial \u2115) (M : \u2115) : \u2203 n, M < n \u2227 p.eval n < 2 ^ n",
@@ -61636,7 +62538,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::one_clause_in_eight_is_falsified": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 453,
+      "line": 489,
       "name": "one_clause_in_eight_is_falsified",
       "kind": "theorem",
       "signature": "theorem one_clause_in_eight_is_falsified (n : \u2115) (\u03c3 : Fin n \u2192 Bool) : 8 * (Finset.univ.filter (fun c : Clause3 n => satisfies \u03c3 c = false)).card = Fintype.card (Clause3 n)",
@@ -61647,7 +62549,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::first_moment_bound_holds": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 460,
+      "line": 496,
       "name": "first_moment_bound_holds",
       "kind": "theorem",
       "signature": "theorem first_moment_bound_holds (n m : \u2115) (hn : 0 < n) : satProb n m \u2264 2 ^ n * (7 / 8 : \u211a) ^ m",
@@ -61658,7 +62560,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::first_moment_threshold_bracketed": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 468,
+      "line": 504,
       "name": "first_moment_threshold_bracketed",
       "kind": "theorem",
       "signature": "theorem first_moment_threshold_bracketed : (\u2200 \u03b1 : \u211d, Real.log 2 / Real.log (8 / 7) < \u03b1 \u2192 Tendsto (fun n : \u2115 => (2 : \u211d) ^ n * (7 / 8 : \u211d) ^ (\u03b1 * n)) atTop (\ud835\udcdd 0)) \u2227 ((519 / 100 : \u211d) < Real.log 2 / Real.log (8 / 7) \u2227 Real.log 2 / Real.log (8 / 7) < 52 / 10)",
@@ -61669,7 +62571,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::brute_force_leaves_the_universe": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 477,
+      "line": 513,
       "name": "brute_force_leaves_the_universe",
       "kind": "theorem",
       "signature": "theorem brute_force_leaves_the_universe (n : \u2115) (hn : 399 \u2264 n) : universeOps_lloyd2002 < 2 ^ n",
@@ -61680,7 +62582,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::brute_force_leaves_the_laptop": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 484,
+      "line": 520,
       "name": "brute_force_leaves_the_laptop",
       "kind": "theorem",
       "signature": "theorem brute_force_leaves_the_laptop (n : \u2115) (hn : 228 \u2264 n) : laptopLifetimeOps < 2 ^ n",
@@ -61691,7 +62593,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::pSubsetNP_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 492,
+      "line": 528,
       "name": "pSubsetNP_verdict",
       "kind": "theorem",
       "signature": "theorem pSubsetNP_verdict : classifyPvsNPClaim .pSubsetNP = .provenInHouse",
@@ -61702,7 +62604,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::pEqNPIffNPSubsetP_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 496,
+      "line": 532,
       "name": "pEqNPIffNPSubsetP_verdict",
       "kind": "theorem",
       "signature": "theorem pEqNPIffNPSubsetP_verdict : classifyPvsNPClaim .pEqNPIffNPSubsetP = .provenInHouse",
@@ -61713,7 +62615,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::pNeNP_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 502,
+      "line": 538,
       "name": "pNeNP_verdict",
       "kind": "theorem",
       "signature": "theorem pNeNP_verdict : classifyPvsNPClaim .pNeNP = .openProblem",
@@ -61724,7 +62626,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::cookLevin_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 509,
+      "line": 545,
       "name": "cookLevin_verdict",
       "kind": "theorem",
       "signature": "theorem cookLevin_verdict : classifyPvsNPClaim .cookLevin = .citedTheorem",
@@ -61735,7 +62637,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::karpThreeSat_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 514,
+      "line": 550,
       "name": "karpThreeSat_verdict",
       "kind": "theorem",
       "signature": "theorem karpThreeSat_verdict : classifyPvsNPClaim .karpThreeSat = .citedTheorem",
@@ -61746,7 +62648,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::modelRobustness_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 520,
+      "line": 556,
       "name": "modelRobustness_verdict",
       "kind": "theorem",
       "signature": "theorem modelRobustness_verdict : classifyPvsNPClaim .modelRobustness = .citedTheorem",
@@ -61757,7 +62659,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::closureProperties_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 527,
+      "line": 563,
       "name": "closureProperties_verdict",
       "kind": "theorem",
       "signature": "theorem closureProperties_verdict : classifyPvsNPClaim .closureProperties = .outOfScope",
@@ -61768,7 +62670,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::unboundedAsymmetry_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 533,
+      "line": 569,
       "name": "unboundedAsymmetry_verdict",
       "kind": "theorem",
       "signature": "theorem unboundedAsymmetry_verdict : classifyPvsNPClaim .unboundedAsymmetry = .provenInHouse",
@@ -61779,7 +62681,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::boundedSearchIsFinite_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 538,
+      "line": 574,
       "name": "boundedSearchIsFinite_verdict",
       "kind": "theorem",
       "signature": "theorem boundedSearchIsFinite_verdict : classifyPvsNPClaim .boundedSearchIsFinite = .provenInHouse",
@@ -61790,7 +62692,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::finiteDataDoesNotFixGrowth_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 544,
+      "line": 580,
       "name": "finiteDataDoesNotFixGrowth_verdict",
       "kind": "theorem",
       "signature": "theorem finiteDataDoesNotFixGrowth_verdict : classifyPvsNPClaim .finiteDataDoesNotFixGrowth = .provenInHouse",
@@ -61801,7 +62703,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::polynomialBelowExponential_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 549,
+      "line": 585,
       "name": "polynomialBelowExponential_verdict",
       "kind": "theorem",
       "signature": "theorem polynomialBelowExponential_verdict : classifyPvsNPClaim .polynomialBelowExponential = .provenInHouse",
@@ -61812,7 +62714,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::clauseFalsifiedOneEighth_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 554,
+      "line": 590,
       "name": "clauseFalsifiedOneEighth_verdict",
       "kind": "theorem",
       "signature": "theorem clauseFalsifiedOneEighth_verdict : classifyPvsNPClaim .clauseFalsifiedOneEighth = .provenInHouse",
@@ -61823,7 +62725,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::firstMomentBound_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 559,
+      "line": 595,
       "name": "firstMomentBound_verdict",
       "kind": "theorem",
       "signature": "theorem firstMomentBound_verdict : classifyPvsNPClaim .firstMomentBound = .provenInHouse",
@@ -61834,7 +62736,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::firstMomentThreshold_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 564,
+      "line": 600,
       "name": "firstMomentThreshold_verdict",
       "kind": "theorem",
       "signature": "theorem firstMomentThreshold_verdict : classifyPvsNPClaim .firstMomentThreshold = .provenInHouse",
@@ -61845,7 +62747,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::rigorousBracket_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 573,
+      "line": 609,
       "name": "rigorousBracket_verdict",
       "kind": "theorem",
       "signature": "theorem rigorousBracket_verdict : classifyPvsNPClaim .rigorousBracket = .citedTheorem",
@@ -61856,7 +62758,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::cavityPrediction_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 579,
+      "line": 615,
       "name": "cavityPrediction_verdict",
       "kind": "theorem",
       "signature": "theorem cavityPrediction_verdict : classifyPvsNPClaim .cavityPrediction = .outOfScope",
@@ -61867,7 +62769,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::thresholdConstantExists_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 586,
+      "line": 623,
       "name": "thresholdConstantExists_verdict",
       "kind": "theorem",
       "signature": "theorem thresholdConstantExists_verdict : classifyPvsNPClaim .thresholdConstantExists = .openProblem",
@@ -61878,7 +62780,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::easyHardEasy_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 593,
+      "line": 630,
       "name": "easyHardEasy_verdict",
       "kind": "theorem",
       "signature": "theorem easyHardEasy_verdict : classifyPvsNPClaim .easyHardEasy = .empiricallyAnchored",
@@ -61889,7 +62791,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::firstMomentCellN60_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 600,
+      "line": 637,
       "name": "firstMomentCellN60_verdict",
       "kind": "theorem",
       "signature": "theorem firstMomentCellN60_verdict : classifyPvsNPClaim .firstMomentCellN60 = .selfMeasured",
@@ -61900,7 +62802,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::searchVerifyRatio_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 608,
+      "line": 645,
       "name": "searchVerifyRatio_verdict",
       "kind": "theorem",
       "signature": "theorem searchVerifyRatio_verdict : classifyPvsNPClaim .searchVerifyRatio = .selfMeasured",
@@ -61911,7 +62813,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::bruteForceExceedsUniverse_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 613,
+      "line": 650,
       "name": "bruteForceExceedsUniverse_verdict",
       "kind": "theorem",
       "signature": "theorem bruteForceExceedsUniverse_verdict : classifyPvsNPClaim .bruteForceExceedsUniverse = .provenInHouse",
@@ -61922,7 +62824,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::bruteForceExceedsLaptop_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 619,
+      "line": 656,
       "name": "bruteForceExceedsLaptop_verdict",
       "kind": "theorem",
       "signature": "theorem bruteForceExceedsLaptop_verdict : classifyPvsNPClaim .bruteForceExceedsLaptop = .provenInHouse",
@@ -61933,7 +62835,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::groverOptimal_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 626,
+      "line": 663,
       "name": "groverOptimal_verdict",
       "kind": "theorem",
       "signature": "theorem groverOptimal_verdict : classifyPvsNPClaim .groverOptimal = .citedTheorem",
@@ -61944,7 +62846,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::physicalNPHardness_verdict": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 631,
+      "line": 668,
       "name": "physicalNPHardness_verdict",
       "kind": "theorem",
       "signature": "theorem physicalNPHardness_verdict : classifyPvsNPClaim .physicalNPHardness = .permanentGap",
@@ -61955,7 +62857,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::allPvsNPClaims": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 637,
+      "line": 674,
       "name": "allPvsNPClaims",
       "kind": "def",
       "signature": "def allPvsNPClaims : List PvsNPClaim",
@@ -61966,7 +62868,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::pvsnp_claims_audit": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 666,
+      "line": 703,
       "name": "pvsnp_claims_audit",
       "kind": "theorem",
       "signature": "theorem pvsnp_claims_audit : (allPvsNPClaims.filter (fun c => classifyPvsNPClaim c == .provenInHouse)).length = 11 \u2227 (allPvsNPClaims.filter (fun c => classifyPvsNPClaim c == .citedTheorem)).length = 5 \u2227 (allPvsNPClaims.filter (fun c => classifyPvsNPClaim c == .empiricallyAnchored)).length = 1 \u2227 (allPvsNPClaims.filter (fun c => classifyPvsNPClaim c == .selfMeasured)).length = 2 \u2227 (allPvsNPClaims.filter (fun c => classifyPvsNPClaim c == .openProblem)).length = 2 \u2227 (allPvsNPClaims.filter (fun c => ",
@@ -61977,7 +62879,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::p_ne_np_open": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 709,
+      "line": 746,
       "name": "p_ne_np_open",
       "kind": "theorem",
       "signature": "theorem p_ne_np_open : PNeNP",
@@ -61988,7 +62890,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::three_sat_threshold_constant_open": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 738,
+      "line": 777,
       "name": "three_sat_threshold_constant_open",
       "kind": "theorem",
       "signature": "theorem three_sat_threshold_constant_open : \u2203 \u03b1c : \u211d, 0 < \u03b1c \u2227 \u2200 \u03b5 > 0, Tendsto (fun n : \u2115 => (satProb n \u230a(\u03b1c - \u03b5) * n\u230b\u208a : \u211d)) atTop (\ud835\udcdd 1) \u2227 Tendsto (fun n : \u2115 => (satProb n \u230a(\u03b1c + \u03b5) * n\u230b\u208a : \u211d)) atTop (\ud835\udcdd 0)",
@@ -61999,7 +62901,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::PhysicalModel": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 752,
+      "line": 791,
       "name": "PhysicalModel",
       "kind": "structure",
       "signature": "structure PhysicalModel where solvesPoly : DecisionProblem \u2192 Prop extendsP : \u2200 L, InP L \u2192 solvesPoly L",
@@ -62010,7 +62912,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::physical_np_hardness_open": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 777,
+      "line": 816,
       "name": "physical_np_hardness_open",
       "kind": "theorem",
       "signature": "theorem physical_np_hardness_open : \u2203 (Realizable : PhysicalModel \u2192 Prop), (\u2203 M, Realizable M) \u2227 \u2200 M, Realizable M \u2192 \u2200 L, InNP L \u2192 M.solvesPoly L \u2192 InP L",
@@ -62021,7 +62923,7 @@
     },
     "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean::pvsnpPermanentGaps": {
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 791,
+      "line": 830,
       "name": "pvsnpPermanentGaps",
       "kind": "def",
       "signature": "def pvsnpPermanentGaps : List String",
@@ -66311,7 +67213,7 @@
     },
     "PhysProof/Foundations/Pregeometry/TensorNetwork.lean::mera_entanglement_area_law": {
       "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
-      "line": 288,
+      "line": 291,
       "name": "mera_entanglement_area_law",
       "kind": "theorem",
       "signature": "theorem mera_entanglement_area_law : MeraEntanglementAreaLawHolds",
@@ -66322,7 +67224,7 @@
     },
     "PhysProof/Foundations/Pregeometry/TensorNetwork.lean::happy_ryu_takayanagi": {
       "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
-      "line": 310,
+      "line": 313,
       "name": "happy_ryu_takayanagi",
       "kind": "theorem",
       "signature": "theorem happy_ryu_takayanagi (code : HaPPYCode) (minCut : \u2115) : code.holographicEntropy minCut = minCut * Real.log code.bondDim",
@@ -66333,7 +67235,7 @@
     },
     "PhysProof/Foundations/Pregeometry/TensorNetwork.lean::bond_dimension_is_bekenstein": {
       "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
-      "line": 334,
+      "line": 337,
       "name": "bond_dimension_is_bekenstein",
       "kind": "theorem",
       "signature": "theorem bond_dimension_is_bekenstein (code : HaPPYCode) : BondIsBekenstein code.bondDim",
@@ -66344,7 +67246,7 @@
     },
     "PhysProof/Foundations/Pregeometry/TensorNetwork.lean::bondDim_symm_apply": {
       "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
-      "line": 344,
+      "line": 347,
       "name": "bondDim_symm_apply",
       "kind": "theorem",
       "signature": "theorem bondDim_symm_apply {V : Type*} [Fintype V] [DecidableEq V] (tn : TensorNetwork V) (v w : V) : tn.bondDim v w = tn.bondDim w v",
@@ -66355,7 +67257,7 @@
     },
     "PhysProof/Foundations/Pregeometry/TensorNetwork.lean::bondDim_of_not_adj": {
       "file": "PhysProof/Foundations/Pregeometry/TensorNetwork.lean",
-      "line": 350,
+      "line": 353,
       "name": "bondDim_of_not_adj",
       "kind": "theorem",
       "signature": "theorem bondDim_of_not_adj {V : Type*} [Fintype V] [DecidableEq V] (tn : TensorNetwork V) {v w : V} (h : \u00actn.graph.Adj v w) : tn.bondDim v w = 0",
@@ -73692,7 +74594,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::horizontalLift_exists_unconditional": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1586,
+      "line": 1599,
       "name": "horizontalLift_exists_unconditional",
       "kind": "theorem",
       "signature": "theorem horizontalLift_exists_unconditional {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (p\u2080 : P) (hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9) : \u2203 (hp : HorizontalPath \u03c9 \u03b3), hp.lift \u27e80, by norm_num\u27e9 = p\u2080",
@@ -73703,7 +74605,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::horizontalLift_unique": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1608,
+      "line": 1621,
       "name": "horizontalLift_unique",
       "kind": "theorem",
       "signature": "theorem horizontalLift_unique {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (hp\u2081 hp\u2082 : HorizontalPath \u03c9 \u03b3) (h_start : hp\u2081.lift \u27e80, by norm_num\u27e9 = hp\u2082.lift \u27e80, by norm_num\u27e9) : \u2200 t, hp\u2081.lift t = hp\u2082.lift t",
@@ -73714,7 +74616,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::parallelTransport": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1652,
+      "line": 1673,
       "name": "parallelTransport",
       "kind": "def",
       "signature": "noncomputable def parallelTransport {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (p\u2080 : P) (hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9) : P",
@@ -73725,7 +74627,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::parallelTransport_fiber": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1662,
+      "line": 1683,
       "name": "parallelTransport_fiber",
       "kind": "theorem",
       "signature": "theorem parallelTransport_fiber {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (p\u2080 : P) (hp\u2080 : PB.proj p\u2080 = \u03b3 \u27e80, by norm_num\u27e9) : PB.proj (parallelTransport \u03c9 \u03b3 p\u2080 hp\u2080) = \u03b3 \u27e81, by norm_num\u27e9",
@@ -73736,7 +74638,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::parallelTransport_same_fiber": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1676,
+      "line": 1697,
       "name": "parallelTransport_same_fiber",
       "kind": "theorem",
       "signature": "theorem parallelTransport_same_fiber {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (hloop : \u03b3 \u27e80, by norm_num\u27e9 = \u03b3 \u27e81, by norm_num\u27e9) (p : P) (hp : PB.proj p = \u03b3 \u27e80, by norm_num\u27e9) : PB.proj p = PB.proj (parallelTransport \u03c9 \u03b3 p hp)",
@@ -73747,7 +74649,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::holonomy": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1706,
+      "line": 1727,
       "name": "holonomy",
       "kind": "def",
       "signature": "noncomputable def holonomy {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (hloop : \u03b3 \u27e80, by norm_num\u27e9 = \u03b3 \u27e81, by norm_num\u27e9) (p : P) (hp : PB.proj p = \u03b3 \u27e80, by norm_num\u27e9) : G",
@@ -73758,7 +74660,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::holonomy_spec": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1718,
+      "line": 1739,
       "name": "holonomy_spec",
       "kind": "theorem",
       "signature": "theorem holonomy_spec {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (\u03b3 : Set.Icc (0 : \u211d) 1 \u2192 M) (hloop : \u03b3 \u27e80, by norm_num\u27e9 = \u03b3 \u27e81, by norm_num\u27e9) (p : P) (hp : PB.proj p = \u03b3 \u27e80, by norm_num\u27e9) : (holonomy \u03c9 \u03b3 hloop p hp) \u2022 p = parallelTransport \u03c9 \u03b3 p hp",
@@ -73769,7 +74671,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::holonomyGroup": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1734,
+      "line": 1755,
       "name": "holonomyGroup",
       "kind": "def",
       "signature": "def holonomyGroup {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (p : P) : Set G",
@@ -73780,7 +74682,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::parallelTransport_const_loop": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1771,
+      "line": 1798,
       "name": "parallelTransport_const_loop",
       "kind": "theorem",
       "signature": "theorem parallelTransport_const_loop {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (p : P) : parallelTransport \u03c9 (fun _ => PB.proj p) p rfl = p",
@@ -73791,7 +74693,7 @@
     },
     "PhysProof/Geometry/FiberBundle/Connection.lean::holonomyGroup_one_mem": {
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
-      "line": 1818,
+      "line": 1845,
       "name": "holonomyGroup_one_mem",
       "kind": "theorem",
       "signature": "theorem holonomyGroup_one_mem {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) (p : P) : (1 : G) \u2208 holonomyGroup \u03c9 p",
@@ -77361,6 +78263,534 @@
       "signature": "theorem rectHolonomy_quat_eq_one_iff (S T : \u211d) : rectHolonomy quatI quatJ S T = 1 \u2194 Real.sin S = 0 \u2228 Real.sin T = 0",
       "hash": "27bdf207e4e46036",
       "length": 115,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::VelAssign": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 63,
+      "name": "VelAssign",
+      "kind": "abbrev",
+      "signature": "abbrev VelAssign (P : Type v) : Type v",
+      "hash": "cbb0cdbaaad0da90",
+      "length": 38,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::VelFamily": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 67,
+      "name": "VelFamily",
+      "kind": "abbrev",
+      "signature": "abbrev VelFamily : Type (v + 1)",
+      "hash": "7f77ec703c091aeb",
+      "length": 31,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::IsVelWitness": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 70,
+      "name": "IsVelWitness",
+      "kind": "def",
+      "signature": "def IsVelWitness (V : VelFamily.{v}) : Prop",
+      "hash": "0e619e1ab5dd495e",
+      "length": 43,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::liveV": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 75,
+      "name": "liveV",
+      "kind": "def",
+      "signature": "noncomputable def liveV : VelFamily.{v}",
+      "hash": "65c786cc5030a36d",
+      "length": 39,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::liveV_isWitness": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 81,
+      "name": "liveV_isWitness",
+      "kind": "theorem",
+      "signature": "theorem liveV_isWitness : IsVelWitness liveV.{v}",
+      "hash": "b65d99bac6c86510",
+      "length": 48,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::UniqSchema": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 88,
+      "name": "UniqSchema",
+      "kind": "def",
+      "signature": "def UniqSchema (V : VelFamily.{v}) : Prop",
+      "hash": "3733862a8923df32",
+      "length": 41,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::live_iff_schema": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 100,
+      "name": "live_iff_schema",
+      "kind": "theorem",
+      "signature": "theorem live_iff_schema : (type_of% @horizontalLift_unique.{u, v, w}) \u2194 UniqSchema.{u, v, w} liveV.{v}",
+      "hash": "312467a91fd961b6",
+      "length": 102,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::form_apply_self": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 116,
+      "name": "form_apply_self",
+      "kind": "theorem",
+      "signature": "theorem form_apply_self (\u03c9 : ConnectionForm G P M PB) (q : P) (c : \u2115 \u2192 \u211d) : \u03c9.form.apply q \u27e8q, c\u27e9 = \u27e8c\u27e9",
+      "hash": "e28c386664bebc80",
+      "length": 103,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::horizontal_iff": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 120,
+      "name": "horizontal_iff",
+      "kind": "theorem",
+      "signature": "theorem horizontal_iff (\u03c9 : ConnectionForm G P M PB) (q : P) (c : \u2115 \u2192 \u211d) : \u03c9.form.apply q \u27e8q, c\u27e9 = LieAlgebraOf.zero G \u2194 c = fun _ => 0",
+      "hash": "2cf219711268d78b",
+      "length": 135,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::ZUniq": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 133,
+      "name": "ZUniq",
+      "kind": "def",
+      "signature": "def ZUniq (V : VelFamily.{v}) : Prop",
+      "hash": "6fb704e9fe49dd23",
+      "length": 36,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::schema_iff_zuniq": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 144,
+      "name": "schema_iff_zuniq",
+      "kind": "theorem",
+      "signature": "theorem schema_iff_zuniq (V : VelFamily.{v}) : UniqSchema.{u, v, w} V \u2194 ZUniq.{u, v, w} V",
+      "hash": "4f1a80706b4ce806",
+      "length": 89,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::live_iff_zuniq": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 158,
+      "name": "live_iff_zuniq",
+      "kind": "theorem",
+      "signature": "theorem live_iff_zuniq : (type_of% @horizontalLift_unique.{u, v, w}) \u2194 ZUniq.{u, v, w} liveV.{v}",
+      "hash": "b48ce347ce8af21f",
+      "length": 96,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::schema_of_kernel_const": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 165,
+      "name": "schema_of_kernel_const",
+      "kind": "theorem",
+      "signature": "theorem schema_of_kernel_const (V : VelFamily.{v}) (hV : \u2200 (P : Type v) [TopologicalSpace P] (\u03c3 : Set.Icc (0 : \u211d) 1 \u2192 P), (\u2200 t, V P \u03c3 t = fun _ => 0) \u2192 \u2203 p, \u03c3 = fun _ => p) : UniqSchema.{u, v, w} V",
+      "hash": "341acac76110408f",
+      "length": 197,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::unitBundle": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 175,
+      "name": "unitBundle",
+      "kind": "def",
+      "signature": "def unitBundle (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] : PrincipalBundle G G PUnit.{w + 1}",
+      "hash": "9d33a099cb265492",
+      "length": 117,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::kernel_const_of_schema": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 192,
+      "name": "kernel_const_of_schema",
+      "kind": "theorem",
+      "signature": "theorem kernel_const_of_schema (V : VelFamily.{u}) (hW : IsVelWitness V) (h : UniqSchema.{u, u, w} V) (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (\u03c3 : Set.Icc (0 : \u211d) 1 \u2192 G) (h\u03c3 : \u2200 t, V G \u03c3 t = fun _ => 0) : \u2203 p, \u03c3 = fun _ => p",
+      "hash": "1f24709ca7ab159a",
+      "length": 251,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::live_forces_nonzero_velocity": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 203,
+      "name": "live_forces_nonzero_velocity",
+      "kind": "theorem",
+      "signature": "theorem live_forces_nonzero_velocity (hlive : type_of% @horizontalLift_unique.{u, u, w}) (G : Type u) [Group G] [TopologicalSpace G] [IsTopologicalGroup G] (\u03c3 : Set.Icc (0 : \u211d) 1 \u2192 G) (h\u03c3 : \u00ac \u2203 p, \u03c3 = fun _ => p) : \u2203 t, pathVelocity_coords \u03c3 t \u2260 fun _ => 0",
+      "hash": "ffd776b40cdd53be",
+      "length": 256,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::live_of_kernel_const": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 214,
+      "name": "live_of_kernel_const",
+      "kind": "theorem",
+      "signature": "theorem live_of_kernel_const (hV : \u2200 (P : Type v) [TopologicalSpace P] (\u03c3 : Set.Icc (0 : \u211d) 1 \u2192 P), (\u2200 t, pathVelocity_coords \u03c3 t = fun _ => 0) \u2192 \u2203 p, \u03c3 = fun _ => p) : type_of% @horizontalLift_unique.{u, v, w}",
+      "hash": "202bdd5052261e69",
+      "length": 210,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::V0": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 223,
+      "name": "V0",
+      "kind": "def",
+      "signature": "def V0 : VelFamily.{v}",
+      "hash": "bf327405109187e7",
+      "length": 22,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::V0_isWitness": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 225,
+      "name": "V0_isWitness",
+      "kind": "theorem",
+      "signature": "theorem V0_isWitness : IsVelWitness V0.{v}",
+      "hash": "7c17745f6c7dea3f",
+      "length": 42,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::V0_mem_property": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 229,
+      "name": "V0_mem_property",
+      "kind": "theorem",
+      "signature": "theorem V0_mem_property (P : Type v) [TopologicalSpace P] : PathVelocityCoordsProperty P",
+      "hash": "b5d7f6871f2327df",
+      "length": 88,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::Z2": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 233,
+      "name": "Z2",
+      "kind": "abbrev",
+      "signature": "abbrev Z2 : Type",
+      "hash": "c27e7934b645af97",
+      "length": 16,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::x2": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 235,
+      "name": "x2",
+      "kind": "def",
+      "signature": "def x2 : Z2",
+      "hash": "e5b26d1ae9733d20",
+      "length": 11,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::x2_ne_one": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 237,
+      "name": "x2_ne_one",
+      "kind": "theorem",
+      "signature": "theorem x2_ne_one : x2 \u2260 1",
+      "hash": "01a4330dfff215e0",
+      "length": 26,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::lA": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 243,
+      "name": "lA",
+      "kind": "def",
+      "signature": "def lA : Set.Icc (0 : \u211d) 1 \u2192 Z2",
+      "hash": "8f31cf85a2639392",
+      "length": 31,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::lB": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 245,
+      "name": "lB",
+      "kind": "def",
+      "signature": "noncomputable def lB : Set.Icc (0 : \u211d) 1 \u2192 Z2",
+      "hash": "05cd41a14b29d855",
+      "length": 45,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::\u03b3\u2080": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 248,
+      "name": "\u03b3\u2080",
+      "kind": "def",
+      "signature": "def \u03b3\u2080 : Set.Icc (0 : \u211d) 1 \u2192 Unit",
+      "hash": "560ef202f40cda78",
+      "length": 33,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::zero_counterexample_data": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 253,
+      "name": "zero_counterexample_data",
+      "kind": "theorem",
+      "signature": "theorem zero_counterexample_data (\u03c9 : ConnectionForm Z2 Z2 Unit probeUnitBundle) : (\u2200 t, (probeUnitBundle (G := Z2)).proj (lA t) = \u03b3\u2080 t) \u2227 (\u2200 t, (probeUnitBundle (G := Z2)).proj (lB t) = \u03b3\u2080 t) \u2227 (\u2200 t, \u03c9.form.apply (lA t) \u27e8lA t, V0 Z2 lA t\u27e9 = LieAlgebraOf.zero Z2) \u2227 (\u2200 t, \u03c9.form.apply (lB t) \u27e8lB t, V0 Z2 lB t\u27e9 = LieAlgebraOf.zero Z2) \u2227 lA \u27e80, by norm_num\u27e9 = lB \u27e80, by norm_num\u27e9 \u2227 lA \u27e81, by norm_num\u27e9 \u2260 lB \u27e81, by norm_num\u27e9",
+      "hash": "48e8b19b87f24705",
+      "length": 422,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::schema_false_at_zero_of": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 271,
+      "name": "schema_false_at_zero_of",
+      "kind": "theorem",
+      "signature": "theorem schema_false_at_zero_of (\u03c9 : ConnectionForm Z2 Z2 Unit probeUnitBundle) : \u00ac UniqSchema.{0, 0, 0} V0.{0}",
+      "hash": "5524120769c9842b",
+      "length": 111,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::\u03c9\u2080": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 278,
+      "name": "\u03c9\u2080",
+      "kind": "def",
+      "signature": "noncomputable def \u03c9\u2080 : ConnectionForm Z2 Z2 Unit probeUnitBundle",
+      "hash": "0e25fbca4d08fbcb",
+      "length": 64,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::schema_false_at_zero": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 282,
+      "name": "schema_false_at_zero",
+      "kind": "theorem",
+      "signature": "theorem schema_false_at_zero : \u00ac UniqSchema.{0, 0, 0} V0.{0}",
+      "hash": "a4d22594387a06d7",
+      "length": 60,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::Vstar": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 289,
+      "name": "Vstar",
+      "kind": "def",
+      "signature": "noncomputable def Vstar : VelFamily.{v}",
+      "hash": "8d9896045c0e5db6",
+      "length": 39,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::Vstar_isWitness": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 292,
+      "name": "Vstar_isWitness",
+      "kind": "theorem",
+      "signature": "theorem Vstar_isWitness : IsVelWitness Vstar.{v}",
+      "hash": "dfd8a2c3128bcee1",
+      "length": 48,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::Vstar_mem_property": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 297,
+      "name": "Vstar_mem_property",
+      "kind": "theorem",
+      "signature": "theorem Vstar_mem_property (P : Type v) [TopologicalSpace P] : PathVelocityCoordsProperty P",
+      "hash": "d725937a937a52d7",
+      "length": 91,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::Vstar_kernel_const": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 300,
+      "name": "Vstar_kernel_const",
+      "kind": "theorem",
+      "signature": "theorem Vstar_kernel_const (P : Type v) [TopologicalSpace P] (\u03c3 : Set.Icc (0 : \u211d) 1 \u2192 P) (h\u03c3 : \u2200 t, Vstar P \u03c3 t = fun _ => 0) : \u2203 p, \u03c3 = fun _ => p",
+      "hash": "8eb06054f75e0ae1",
+      "length": 147,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::schema_true_at_Vstar": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 310,
+      "name": "schema_true_at_Vstar",
+      "kind": "theorem",
+      "signature": "theorem schema_true_at_Vstar : UniqSchema.{u, v, w} Vstar.{v}",
+      "hash": "81bf1a3db4c8b7ea",
+      "length": 61,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::live_choice_dependent": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 319,
+      "name": "live_choice_dependent",
+      "kind": "theorem",
+      "signature": "theorem live_choice_dependent : ((type_of% @horizontalLift_unique.{0, 0, 0}) \u2194 UniqSchema.{0, 0, 0} liveV.{0}) \u2227 IsVelWitness liveV.{0} \u2227 IsVelWitness V0.{0} \u2227 IsVelWitness Vstar.{0} \u2227 \u00ac UniqSchema.{0, 0, 0} V0.{0} \u2227 UniqSchema.{0, 0, 0} Vstar.{0}",
+      "hash": "bc846b613466dc6f",
+      "length": 247,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::ExistsSchema": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 334,
+      "name": "ExistsSchema",
+      "kind": "def",
+      "signature": "def ExistsSchema (V : VelFamily.{v}) : Prop",
+      "hash": "95e61b37faaaf6c3",
+      "length": 43,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::live_exists_iff_schema": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 343,
+      "name": "live_exists_iff_schema",
+      "kind": "theorem",
+      "signature": "theorem live_exists_iff_schema : (type_of% @horizontalLift_exists_unconditional.{u, v, w}) \u2194 ExistsSchema.{u, v, w} liveV.{v}",
+      "hash": "620b378904a0f932",
+      "length": 125,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::exists_true_at_zero": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 357,
+      "name": "exists_true_at_zero",
+      "kind": "theorem",
+      "signature": "theorem exists_true_at_zero : ExistsSchema.{u, v, w} V0.{v}",
+      "hash": "cb8773631dfe1cf5",
+      "length": 59,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::punitAct": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 372,
+      "name": "punitAct",
+      "kind": "def",
+      "signature": "@[reducible] def punitAct {P : Type} : MulAction PUnit.{1} P",
+      "hash": "54d54c38df55c6d8",
+      "length": 60,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::idBundle": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 381,
+      "name": "idBundle",
+      "kind": "def",
+      "signature": "def idBundle (P : Type) [TopologicalSpace P] : PrincipalBundle PUnit.{1} P P",
+      "hash": "f9dda15c4128d0d2",
+      "length": 76,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::lB_not_const": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 392,
+      "name": "lB_not_const",
+      "kind": "theorem",
+      "signature": "theorem lB_not_const : \u00ac \u2203 p, lB = fun _ => p",
+      "hash": "423149e4676402d9",
+      "length": 45,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::exists_false_at_Vstar": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 402,
+      "name": "exists_false_at_Vstar",
+      "kind": "theorem",
+      "signature": "theorem exists_false_at_Vstar : \u00ac ExistsSchema.{0, 0, 0} Vstar.{0}",
+      "hash": "ca1ea88834e7534d",
+      "length": 66,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::pair_unsat": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 412,
+      "name": "pair_unsat",
+      "kind": "theorem",
+      "signature": "theorem pair_unsat (V : VelFamily.{0}) (hW : IsVelWitness V) (hex : ExistsSchema.{0, 0, 0} V) (huq : UniqSchema.{0, 0, 0} V) : False",
+      "hash": "7729946615586cb0",
+      "length": 132,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::live_pair_unsat": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 424,
+      "name": "live_pair_unsat",
+      "kind": "theorem",
+      "signature": "theorem live_pair_unsat (hex : type_of% @horizontalLift_exists_unconditional.{0, 0, 0}) (huq : type_of% @horizontalLift_unique.{0, 0, 0}) : False",
+      "hash": "e66eeb275b5c8ecf",
+      "length": 145,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::live_unique_refutes_exists": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 431,
+      "name": "live_unique_refutes_exists",
+      "kind": "theorem",
+      "signature": "theorem live_unique_refutes_exists (huq : type_of% @horizontalLift_unique.{0, 0, 0}) : \u00ac type_of% @horizontalLift_exists_unconditional.{0, 0, 0}",
+      "hash": "94ff4a4d0960141d",
+      "length": 144,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::Vstar_hyps_inhabited": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 439,
+      "name": "Vstar_hyps_inhabited",
+      "kind": "theorem",
+      "signature": "theorem Vstar_hyps_inhabited : (\u2200 t, (probeUnitBundle (G := Z2)).proj (lA t) = \u03b3\u2080 t) \u2227 (\u2200 t, \u03c9\u2080.form.apply (lA t) \u27e8lA t, Vstar Z2 lA t\u27e9 = LieAlgebraOf.zero Z2) \u2227 lA \u27e80, by norm_num\u27e9 = lA \u27e80, by norm_num\u27e9",
+      "hash": "c00fe634eb131b59",
+      "length": 203,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean::lB_not_horizontal_at_Vstar": {
+      "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftChoice.lean",
+      "line": 447,
+      "name": "lB_not_horizontal_at_Vstar",
+      "kind": "theorem",
+      "signature": "theorem lB_not_horizontal_at_Vstar : \u00ac \u2200 t, \u03c9\u2080.form.apply (lB t) \u27e8lB t, Vstar Z2 lB t\u27e9 = LieAlgebraOf.zero Z2",
+      "hash": "d0ba86306967c1d2",
+      "length": 109,
       "truncated": false,
       "reached_body": true
     },
@@ -89365,6 +90795,182 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean::antiDeriv": {
+      "file": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "line": 61,
+      "name": "antiDeriv",
+      "kind": "def",
+      "signature": "noncomputable def antiDeriv (G : \u2124 \u2192 \u211d) (m : \u2124) : \u211d",
+      "hash": "fd0c466dce12a10b",
+      "length": 51,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean::antiDeriv_step": {
+      "file": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "line": 65,
+      "name": "antiDeriv_step",
+      "kind": "theorem",
+      "signature": "theorem antiDeriv_step (G : \u2124 \u2192 \u211d) (m : \u2124) : antiDeriv G m - antiDeriv G (m - 1) = G m",
+      "hash": "a83d6b398983eabf",
+      "length": 86,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean::linear_invariant_zero": {
+      "file": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "line": 90,
+      "name": "linear_invariant_zero",
+      "kind": "theorem",
+      "signature": "theorem linear_invariant_zero {X : Type*} (S : (X \u2192 \u211d) \u2192 \u211d) (hlin : \u2200 (a b : \u211d) (f g : X \u2192 \u211d), S (a \u2022 f + b \u2022 g) = a * S f + b * S g) (\u03c3 : X \u2192 X) (hinv : \u2200 f : X \u2192 \u211d, S (fun x => f (\u03c3 x)) = S f) (k : X \u2192 \u2124) (hk : \u2200 x, k (\u03c3 x) = k x - 1) (base : X \u2192 X) (hbase : \u2200 x, base (\u03c3 x) = base x) (shift : X \u2192 \u2124 \u2192 X) (hrecon : \u2200 x, shift (base x) (k x) = x) (g : X \u2192 \u211d) : S g = 0",
+      "hash": "30c922ff52947ee3",
+      "length": 369,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean::cPat": {
+      "file": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "line": 109,
+      "name": "cPat",
+      "kind": "def",
+      "signature": "def cPat (n : \u2115) : Fin (4 * n) \u2192 \u211d",
+      "hash": "5a8f3b1f6cdea8d5",
+      "length": 34,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean::aVec": {
+      "file": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "line": 112,
+      "name": "aVec",
+      "kind": "def",
+      "signature": "noncomputable def aVec : EuclideanSpace4",
+      "hash": "b11eb4a10a60cd88",
+      "length": 40,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean::shiftVec": {
+      "file": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "line": 116,
+      "name": "shiftVec",
+      "kind": "def",
+      "signature": "noncomputable def shiftVec (n : \u2115) (x : EuclideanSpace \u211d (Fin (4 * n))) (m : \u2124) : EuclideanSpace \u211d (Fin (4 * n))",
+      "hash": "33ece7c1d169dd35",
+      "length": 112,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean::shiftVec_coord": {
+      "file": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "line": 121,
+      "name": "shiftVec_coord",
+      "kind": "theorem",
+      "signature": "theorem shiftVec_coord (n : \u2115) (x : EuclideanSpace \u211d (Fin (4 * n))) (m : \u2124) (i : Fin (4 * n)) : WithLp.equiv 2 (Fin (4 * n) \u2192 \u211d) (shiftVec n x m) i = WithLp.equiv 2 (Fin (4 * n) \u2192 \u211d) x i + (m : \u211d) * cPat n i",
+      "hash": "56eeaff48a39121c",
+      "length": 207,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean::transl_coord": {
+      "file": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "line": 128,
+      "name": "transl_coord",
+      "kind": "theorem",
+      "signature": "theorem transl_coord (n : \u2115) (x : EuclideanSpace \u211d (Fin (4 * n))) (i : Fin (4 * n)) : (\u2211 j : Fin 4, (1 : Matrix (Fin 4) (Fin 4) \u211d) j \u27e8(i : \u2115) % 4, by omega\u27e9 * (WithLp.equiv 2 (\u2200 _ : Fin (4 * n), \u211d) x \u27e8(i : \u2115) / 4 * 4 + j, by omega\u27e9 - WithLp.equiv 2 (\u2200 _ : Fin 4, \u211d) aVec j)) = WithLp.equiv 2 (Fin (4 * n) \u2192 \u211d) x i + ((-1 : \u2124) : \u211d) * cPat n i",
+      "hash": "e617a266d9043663",
+      "length": 341,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean::transl_eq": {
+      "file": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "line": 148,
+      "name": "transl_eq",
+      "kind": "theorem",
+      "signature": "theorem transl_eq (n : \u2115) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d) : euclideanTransformTestFn n 1 aVec f = fun x => f (shiftVec n x (-1))",
+      "hash": "6cebee2510912405",
+      "length": 137,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean::OSTheory_schwinger_eq_zero": {
+      "file": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "line": 161,
+      "name": "OSTheory_schwinger_eq_zero",
+      "kind": "theorem",
+      "signature": "theorem OSTheory_schwinger_eq_zero (os : OSTheory) (n : \u2115) (hn : 0 < n) (g : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d) : os.schwingerFn n g = 0",
+      "hash": "3f19950d089f7c65",
+      "length": 137,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean::pt_eq_zero": {
+      "file": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "line": 198,
+      "name": "pt_eq_zero",
+      "kind": "theorem",
+      "signature": "theorem pt_eq_zero (x : EuclideanSpace \u211d (Fin (4 * 0))) : x = 0",
+      "hash": "816ede59c0f20c99",
+      "length": 63,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean::OSTheory_schwingerFn_eq": {
+      "file": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "line": 204,
+      "name": "OSTheory_schwingerFn_eq",
+      "kind": "theorem",
+      "signature": "theorem OSTheory_schwingerFn_eq (os : OSTheory) : os.schwingerFn = trivialSchwingerFunction",
+      "hash": "ef89bbee897338e7",
+      "length": 91,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean::OSTheory_eq_trivial": {
+      "file": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "line": 219,
+      "name": "OSTheory_eq_trivial",
+      "kind": "theorem",
+      "signature": "theorem OSTheory_eq_trivial (os : OSTheory) : os = trivialOSTheory",
+      "hash": "ac20a3f378ce2abc",
+      "length": 66,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean::OSTheory_subsingleton": {
+      "file": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "line": 229,
+      "name": "OSTheory_subsingleton",
+      "kind": "theorem",
+      "signature": "theorem OSTheory_subsingleton : Subsingleton OSTheory",
+      "hash": "a4c7a950451f23f4",
+      "length": 53,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean::hasMassGap_iff": {
+      "file": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "line": 234,
+      "name": "hasMassGap_iff",
+      "kind": "theorem",
+      "signature": "theorem hasMassGap_iff (os : OSTheory) (\u0394 : \u211d) : os.hasMassGap \u0394 \u2194 0 < \u0394",
+      "hash": "ed38c46a8d54d0b3",
+      "length": 72,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean::exists_hasMassGap_iff": {
+      "file": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "line": 243,
+      "name": "exists_hasMassGap_iff",
+      "kind": "theorem",
+      "signature": "theorem exists_hasMassGap_iff (\u0394 : \u211d) : (\u2203 os : OSTheory, os.hasMassGap \u0394) \u2194 0 < \u0394",
+      "hash": "25adc35e6b059f5d",
+      "length": 82,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean::EuclideanSpace4": {
       "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
       "line": 178,
@@ -89620,7 +91226,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean::linear_functional_ne_junk_totalised_integral": {
       "file": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
-      "line": 884,
+      "line": 891,
       "name": "linear_functional_ne_junk_totalised_integral",
       "kind": "theorem",
       "signature": "theorem linear_functional_ne_junk_totalised_integral (S : (EuclideanSpace \u211d (Fin 8) \u2192 \u211d) \u2192 \u211d) (K : EuclideanSpace \u211d (Fin 8) \u2192 \u211d) (hlin : \u2200 (a b : \u211d) (f g : EuclideanSpace \u211d (Fin 8) \u2192 \u211d), S (a \u2022 f + b \u2022 g) = a * S f + b * S g) (hrep : \u2200 f, S f = \u222b p, K p * f p) (f g : EuclideanSpace \u211d (Fin 8) \u2192 \u211d) (hf : (\u222b p, K p * f p) \u2260 0) (hg : \u00ac MeasureTheory.Integrable (fun p => K p * g p)) (hfg : \u00ac MeasureTheory.Integrable (fun p => K p * (f + g) p)) : False",
@@ -90951,7 +92557,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::Wightman_massGap_implies_OS_massGap": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 2062,
+      "line": 2072,
       "name": "Wightman_massGap_implies_OS_massGap",
       "kind": "theorem",
       "signature": "theorem Wightman_massGap_implies_OS_massGap {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (_qft : WightmanTheory FI H) (\u0394 : \u211d) (_h\u0394 : 0 < \u0394) (_hqft : _qft.hasMassGap \u0394) : \u2203 os : OSTheory, os.hasMassGap \u0394",
@@ -90962,7 +92568,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::OS_massGap_existential_is_hypothesis_free": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 2110,
+      "line": 2127,
       "name": "OS_massGap_existential_is_hypothesis_free",
       "kind": "theorem",
       "signature": "theorem OS_massGap_existential_is_hypothesis_free {\u0394 : \u211d} (h\u0394 : 0 < \u0394) : \u2203 os : OSTheory, os.hasMassGap \u0394",
@@ -90973,7 +92579,7 @@
     },
     "PhysProof/Physics/QFT/Axioms/Reconstruction.lean::Wightman_to_OS": {
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 2132,
+      "line": 2149,
       "name": "Wightman_to_OS",
       "kind": "theorem",
       "signature": "theorem Wightman_to_OS {FI : Type*} [Fintype FI] [DecidableEq FI] {H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (_qft : WightmanTheory FI H) : \u2203 os : OSTheory, \u2200 (n : \u2115) (R : Matrix (Fin 4) (Fin 4) \u211d), R * R.transpose = 1 \u2192 \u2200 (a : EuclideanSpace4) (f : EuclideanSpace \u211d (Fin (4 * n)) \u2192 \u211d), os.schwingerFn n (euclideanTransformTestFn n R a f) = os.schwingerFn n f",
@@ -91268,9 +92874,108 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean::activity": {
+      "file": "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean",
+      "line": 21,
+      "name": "activity",
+      "kind": "def",
+      "signature": "def activity (\u03b2 s : \u211d) : \u211d",
+      "hash": "6d7b748c9f1f9a3c",
+      "length": 26,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean::activationProbability": {
+      "file": "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean",
+      "line": 24,
+      "name": "activationProbability",
+      "kind": "def",
+      "signature": "def activationProbability (\u03b2 s : \u211d) : \u211d",
+      "hash": "0cbfc8e637c68fc9",
+      "length": 39,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean::weight_split": {
+      "file": "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean",
+      "line": 26,
+      "name": "weight_split",
+      "kind": "theorem",
+      "signature": "theorem weight_split (\u03b2 s : \u211d) : Real.exp (-\u03b2 * s) = Real.exp (-2 * \u03b2) * (1 + activity \u03b2 s)",
+      "hash": "2a494bb822a99260",
+      "length": 91,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean::activity_nonneg": {
+      "file": "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean",
+      "line": 33,
+      "name": "activity_nonneg",
+      "kind": "theorem",
+      "signature": "theorem activity_nonneg {\u03b2 s : \u211d} (h\u03b2 : 0 \u2264 \u03b2) (hs : s \u2264 2) : 0 \u2264 activity \u03b2 s",
+      "hash": "c8ef1fd33b45b634",
+      "length": 78,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean::activationProbability_eq_ratio": {
+      "file": "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean",
+      "line": 37,
+      "name": "activationProbability_eq_ratio",
+      "kind": "theorem",
+      "signature": "theorem activationProbability_eq_ratio (\u03b2 s : \u211d) : activationProbability \u03b2 s = activity \u03b2 s / (1 + activity \u03b2 s)",
+      "hash": "ec7f16077d8ca507",
+      "length": 112,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean::activationProbability_nonneg": {
+      "file": "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean",
+      "line": 44,
+      "name": "activationProbability_nonneg",
+      "kind": "theorem",
+      "signature": "theorem activationProbability_nonneg {\u03b2 s : \u211d} (h\u03b2 : 0 \u2264 \u03b2) (hs : s \u2264 2) : 0 \u2264 activationProbability \u03b2 s",
+      "hash": "950093af8fa0c67c",
+      "length": 104,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean::activationProbability_le_uniform": {
+      "file": "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean",
+      "line": 50,
+      "name": "activationProbability_le_uniform",
+      "kind": "theorem",
+      "signature": "theorem activationProbability_le_uniform {\u03b2 s : \u211d} (h\u03b2 : 0 \u2264 \u03b2) (hs : 0 \u2264 s) : activationProbability \u03b2 s \u2264 1 - Real.exp (-2 * \u03b2)",
+      "hash": "d7ec0bc67d1a685c",
+      "length": 128,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean::uniformActivation_le_two_mul": {
+      "file": "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean",
+      "line": 56,
+      "name": "uniformActivation_le_two_mul",
+      "kind": "theorem",
+      "signature": "theorem uniformActivation_le_two_mul (\u03b2 : \u211d) : 1 - Real.exp (-2 * \u03b2) \u2264 2 * \u03b2",
+      "hash": "94167c4906cc93a7",
+      "length": 76,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean::degree_weight_lt_one": {
+      "file": "PhysProof/Physics/QFT/Constructive/ActivatedPlaquette.lean",
+      "line": 61,
+      "name": "degree_weight_lt_one",
+      "kind": "theorem",
+      "signature": "theorem degree_weight_lt_one {\u03b2 degree : \u211d} (hd : 0 < degree) (h\u03b2 : \u03b2 < 1 / (2 * degree)) : degree * (1 - Real.exp (-2 * \u03b2)) < 1",
+      "hash": "191c94bbed37f2e8",
+      "length": 128,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::PolymerType": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 200,
+      "line": 191,
       "name": "PolymerType",
       "kind": "class",
       "signature": "class PolymerType (\u03b3 : Type*) where size : \u03b3 \u2192 \u2115 size_pos : \u2200 (p : \u03b3), 0 < size p",
@@ -91281,7 +92986,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::trivialPolymerType": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 215,
+      "line": 206,
       "name": "trivialPolymerType",
       "kind": "instance",
       "signature": "instance trivialPolymerType : PolymerType (Fin 2)",
@@ -91292,7 +92997,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::polymerType_nonempty": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 219,
+      "line": 210,
       "name": "polymerType_nonempty",
       "kind": "theorem",
       "signature": "theorem polymerType_nonempty : Nonempty (PolymerType (Fin 2))",
@@ -91303,7 +93008,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::PolymerModel": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 238,
+      "line": 229,
       "name": "PolymerModel",
       "kind": "structure",
       "signature": "structure PolymerModel (\u03b3 : Type*) [PolymerType \u03b3] where incompatible : \u03b3 \u2192 \u03b3 \u2192 Prop incomp_symm : \u2200 (p q : \u03b3), incompatible p q \u2192 incompatible q p incomp_irrefl : \u2200 (p : \u03b3), \u00ac incompatible p p activity : \u03b3 \u2192 \u211d",
@@ -91314,7 +93019,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::trivialPolymerModel": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 262,
+      "line": 253,
       "name": "trivialPolymerModel",
       "kind": "def",
       "signature": "noncomputable def trivialPolymerModel : PolymerModel (Fin 2)",
@@ -91325,7 +93030,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::polymerModel_nonempty": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 268,
+      "line": 259,
       "name": "polymerModel_nonempty",
       "kind": "theorem",
       "signature": "theorem polymerModel_nonempty : Nonempty (PolymerModel (Fin 2))",
@@ -91336,7 +93041,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::KoteckyPreissCondition": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 290,
+      "line": 281,
       "name": "KoteckyPreissCondition",
       "kind": "structure",
       "signature": "structure KoteckyPreissCondition {\u03b3 : Type*} [PolymerType \u03b3] (model : PolymerModel \u03b3) where sizeFunction : \u03b3 \u2192 \u211d sizeFunction_nonneg : \u2200 (p : \u03b3), 0 \u2264 sizeFunction p kp_bound : \u2200 (p : \u03b3) (S : Finset \u03b3), (\u2200 q \u2208 S, model.incompatible p q) \u2192 \u2211 q \u2208 S, |model.activity q| * Real.exp (sizeFunction q) \u2264 sizeFunction p",
@@ -91347,7 +93052,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::trivialKoteckyPreissCondition": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 317,
+      "line": 309,
       "name": "trivialKoteckyPreissCondition",
       "kind": "def",
       "signature": "noncomputable def trivialKoteckyPreissCondition : KoteckyPreissCondition trivialPolymerModel",
@@ -91358,7 +93063,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::koteckyPreissCondition_nonempty": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 344,
+      "line": 336,
       "name": "koteckyPreissCondition_nonempty",
       "kind": "theorem",
       "signature": "theorem koteckyPreissCondition_nonempty : Nonempty (KoteckyPreissCondition trivialPolymerModel)",
@@ -91369,7 +93074,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::pressure": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 364,
+      "line": 356,
       "name": "pressure",
       "kind": "def",
       "signature": "noncomputable def pressure {\u03b3 : Type*} [PolymerType \u03b3] (model : PolymerModel \u03b3) (polymers : Finset \u03b3) : \u211d",
@@ -91380,7 +93085,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::cluster_expansion_convergence": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 415,
+      "line": 407,
       "name": "cluster_expansion_convergence",
       "kind": "theorem",
       "signature": "theorem cluster_expansion_convergence {\u03b3 : Type*} [PolymerType \u03b3] (model : PolymerModel \u03b3) (kp : KoteckyPreissCondition model) (polymers : Finset \u03b3) : pressure model polymers \u2264 \u2211 p \u2208 polymers,",
@@ -91391,7 +93096,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::polymerDistance": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 457,
+      "line": 449,
       "name": "polymerDistance",
       "kind": "def",
       "signature": "noncomputable def polymerDistance {\u03b3 : Type*} [PolymerType \u03b3] (_X _Y : Finset \u03b3) : \u211d",
@@ -91402,7 +93107,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::cluster_expansion_exponentialDecay": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 498,
+      "line": 490,
       "name": "cluster_expansion_exponentialDecay",
       "kind": "theorem",
       "signature": "theorem cluster_expansion_exponentialDecay {\u03b3 : Type*} [DecidableEq \u03b3] [PolymerType \u03b3] (model : PolymerModel \u03b3) (_kp : KoteckyPreissCondition model) (m : \u211d) (hm : 0 < m) (hactivities : \u2200 (p : \u03b3), |model.activity p| \u2264 Real.exp (-m * \u2191(PolymerType.size p))) (X Y : Finset \u03b3) (d : \u211d) (_hd : 0 < d) (_hdist : d \u2264 polymerDistance X Y) : \u2203 (C : \u211d), 0 < C \u2227 pressure model (X \u222a Y) \u2264 C * Real.exp (-m * d)",
@@ -91413,7 +93118,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::weakCoupling_massGap": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 605,
+      "line": 583,
       "name": "weakCoupling_massGap",
       "kind": "theorem",
       "signature": "theorem weakCoupling_massGap {\u03b3 : Type*} [PolymerType \u03b3] (\u03b2_activity : \u211d \u2192 PolymerModel \u03b3) (h\u03b2_decay : \u2200 (\u03b2 : \u211d) (p : \u03b3), |((\u03b2_activity \u03b2).activity p)| \u2264 Real.exp (-\u03b2 * \u2191(PolymerType.size p))) (polymers : Finset \u03b3) : \u2203 (\u03b2_c : \u211d), 0 < \u03b2_c \u2227 \u2200 (\u03b2 : \u211d), \u03b2_c < \u03b2 \u2192 \u2203 (\u0394 : \u211d), 0 < \u0394 \u2227 pressure (\u03b2_activity \u03b2) polymers \u2264 \u2191polymers.card * Real.exp (-\u0394)",
@@ -91424,7 +93129,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::activity_sum_finite": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 652,
+      "line": 630,
       "name": "activity_sum_finite",
       "kind": "theorem",
       "signature": "theorem activity_sum_finite {\u03b3 : Type*} [PolymerType \u03b3] (model : PolymerModel \u03b3) (polymers : Finset \u03b3) : \u2211 p \u2208 polymers, |model.activity p| = pressure model polymers",
@@ -91435,7 +93140,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::pressure_nonneg": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 660,
+      "line": 638,
       "name": "pressure_nonneg",
       "kind": "theorem",
       "signature": "theorem pressure_nonneg {\u03b3 : Type*} [PolymerType \u03b3] (model : PolymerModel \u03b3) (polymers : Finset \u03b3) : 0 \u2264 pressure model polymers",
@@ -91446,7 +93151,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::pressure_mono": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 668,
+      "line": 646,
       "name": "pressure_mono",
       "kind": "theorem",
       "signature": "theorem pressure_mono {\u03b3 : Type*} [PolymerType \u03b3] (model : PolymerModel \u03b3) (S T : Finset \u03b3) (h : S \u2286 T) : pressure model S \u2264 pressure model T",
@@ -91457,7 +93162,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::pressure_empty": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 675,
+      "line": 653,
       "name": "pressure_empty",
       "kind": "theorem",
       "signature": "theorem pressure_empty {\u03b3 : Type*} [PolymerType \u03b3] (model : PolymerModel \u03b3) : pressure model \u2205 = 0",
@@ -91468,7 +93173,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::pressure_singleton": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 682,
+      "line": 660,
       "name": "pressure_singleton",
       "kind": "theorem",
       "signature": "theorem pressure_singleton {\u03b3 : Type*} [PolymerType \u03b3] (model : PolymerModel \u03b3) (p : \u03b3) : pressure model {p} = |model.activity p|",
@@ -91479,7 +93184,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::pressure_union": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 690,
+      "line": 668,
       "name": "pressure_union",
       "kind": "theorem",
       "signature": "theorem pressure_union {\u03b3 : Type*} [DecidableEq \u03b3] [PolymerType \u03b3] (model : PolymerModel \u03b3) (S T : Finset \u03b3) : pressure model (S \u222a T) \u2264 pressure model S + pressure model T",
@@ -91490,7 +93195,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::pressure_exp_bound": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 713,
+      "line": 691,
       "name": "pressure_exp_bound",
       "kind": "theorem",
       "signature": "theorem pressure_exp_bound {\u03b3 : Type*} [PolymerType \u03b3] (model : PolymerModel \u03b3) (polymers : Finset \u03b3) (m : \u211d) (hbound : \u2200 p \u2208 polymers, |model.activity p| \u2264 Real.exp (-m * \u2191(PolymerType.size p))) : pressure model polymers \u2264 \u2211 p \u2208 polymers, Real.exp (-m * \u2191(PolymerType.size p))",
@@ -91501,7 +93206,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::exp_activity_le_exp_neg": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 725,
+      "line": 703,
       "name": "exp_activity_le_exp_neg",
       "kind": "theorem",
       "signature": "theorem exp_activity_le_exp_neg {m : \u211d} (hm : 0 < m) (n : \u2115) (hn : 0 < n) : Real.exp (-m * \u2191n) \u2264 Real.exp (-m)",
@@ -91512,7 +93217,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::kp_implies_local_bound": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 736,
+      "line": 714,
       "name": "kp_implies_local_bound",
       "kind": "theorem",
       "signature": "theorem kp_implies_local_bound {\u03b3 : Type*} [PolymerType \u03b3] (model : PolymerModel \u03b3) (kp : KoteckyPreissCondition model) (p : \u03b3) (S : Finset \u03b3) (hS : \u2200 q \u2208 S, model.incompatible p q) : \u2211 q \u2208 S, |model.activity q| * Real.exp (kp.sizeFunction q) \u2264 kp.sizeFunction p",
@@ -91523,7 +93228,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::kpGeometricParameter": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 776,
+      "line": 754,
       "name": "kpGeometricParameter",
       "kind": "def",
       "signature": "noncomputable def kpGeometricParameter (C\u2080 : \u211d) (a_p : \u211d) (\u03ba : \u211d) (\u03b2 : \u211d) : \u211d",
@@ -91534,7 +93239,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::kpGeometricParameter_nonneg": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 780,
+      "line": 758,
       "name": "kpGeometricParameter_nonneg",
       "kind": "theorem",
       "signature": "theorem kpGeometricParameter_nonneg {C\u2080 a_p \u03ba \u03b2 : \u211d} (hC\u2080 : 0 \u2264 C\u2080) : 0 \u2264 kpGeometricParameter C\u2080 a_p \u03ba \u03b2",
@@ -91545,7 +93250,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::kpGeometricParameter_lt_one": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 798,
+      "line": 776,
       "name": "kpGeometricParameter_lt_one",
       "kind": "theorem",
       "signature": "theorem kpGeometricParameter_lt_one {C\u2080 a_p \u03ba \u03b2 : \u211d} (hC\u2080 : 0 < C\u2080) (_h\u03ba : 0 < \u03ba) (_h\u03b2 : 0 < \u03b2) (hbound : Real.log (C\u2080 * Real.exp a_p) < \u03ba + \u03b2) : kpGeometricParameter C\u2080 a_p \u03ba \u03b2 < 1",
@@ -91556,7 +93261,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::kpMargin": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 837,
+      "line": 815,
       "name": "kpMargin",
       "kind": "def",
       "signature": "noncomputable def kpMargin (\u03ba : \u211d) (C_anim : \u211d) : \u211d",
@@ -91567,7 +93272,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::kpMargin_pos": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 845,
+      "line": 823,
       "name": "kpMargin_pos",
       "kind": "theorem",
       "signature": "theorem kpMargin_pos {\u03ba C_anim : \u211d} (_hC : 0 < C_anim) (h : Real.log C_anim < \u03ba) : 0 < kpMargin \u03ba C_anim",
@@ -91578,7 +93283,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::kpMargin_resilient": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 863,
+      "line": 841,
       "name": "kpMargin_resilient",
       "kind": "theorem",
       "signature": "theorem kpMargin_resilient {\u03ba C_anim \u03b5 : \u211d} (_h\u03b5 : 0 < \u03b5) (_hC : 0 < C_anim) (hbound : Real.log C_anim + \u03b5 < \u03ba) : 0 < kpMargin (\u03ba - \u03b5) C_anim",
@@ -91589,7 +93294,7 @@
     },
     "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean::kpMargin_sub": {
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 872,
+      "line": 850,
       "name": "kpMargin_sub",
       "kind": "theorem",
       "signature": "theorem kpMargin_sub {\u03ba C_anim \u03b5 : \u211d} : kpMargin (\u03ba - \u03b5) C_anim = kpMargin \u03ba C_anim - \u03b5",
@@ -108637,6 +110342,556 @@
       "truncated": true,
       "reached_body": true
     },
+    "PhysProof/Topology/PresentationVanKampen.lean::intervalPath": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 18,
+      "name": "intervalPath",
+      "kind": "def",
+      "signature": "def intervalPath (a b : I) : Path a b",
+      "hash": "47c8443058eaf13d",
+      "length": 37,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::intervalPath_self": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 26,
+      "name": "intervalPath_self",
+      "kind": "theorem",
+      "signature": "@[simp] theorem intervalPath_self (a : I) : intervalPath a a = Path.refl a",
+      "hash": "691b5a1dc4fc7abb",
+      "length": 74,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::intervalPath_zero_one": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 31,
+      "name": "intervalPath_zero_one",
+      "kind": "theorem",
+      "signature": "@[simp] theorem intervalPath_zero_one : intervalPath 0 1 = Path.id",
+      "hash": "c22bb14136711527",
+      "length": 66,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::intervalPath_mem": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 35,
+      "name": "intervalPath_mem",
+      "kind": "theorem",
+      "signature": "theorem intervalPath_mem {a b : I} (hab : a \u2264 b) (t : I) : intervalPath a b t \u2208 Icc a b",
+      "hash": "a3a276dfe96b9a67",
+      "length": 87,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::portion": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 47,
+      "name": "portion",
+      "kind": "def",
+      "signature": "def portion (p : Path x y) (a b : I) : Path (p a) (p b)",
+      "hash": "a064b9af7d9ede3d",
+      "length": 55,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::portion_self": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 50,
+      "name": "portion_self",
+      "kind": "theorem",
+      "signature": "@[simp] theorem portion_self (p : Path x y) (a : I) : portion p a a = Path.refl (p a)",
+      "hash": "857696af897fbe37",
+      "length": 85,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::portion_trans": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 55,
+      "name": "portion_trans",
+      "kind": "theorem",
+      "signature": "theorem portion_trans (p : Path x y) (a b c : I) : ((portion p a b).trans (portion p b c)).Homotopic (portion p a c)",
+      "hash": "5d7b518530141168",
+      "length": 116,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::portion_mem": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 62,
+      "name": "portion_mem",
+      "kind": "theorem",
+      "signature": "theorem portion_mem {p : Path x y} {a b : I} (hab : a \u2264 b) {s : Set X} (h : Icc a b \u2286 p \u207b\u00b9' s) : Set.range (portion p a b) \u2286 s",
+      "hash": "c3663d420c28d14c",
+      "length": 126,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::path_induction_open_cover": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 68,
+      "name": "path_induction_open_cover",
+      "kind": "theorem",
+      "signature": "theorem path_induction_open_cover {\u03b9 : Type*} (U : \u03b9 \u2192 Set X) (hU : \u2200 i, IsOpen (U i)) (hcover : univ \u2286 \u22c3 i, U i) (P : \u2200 {a b : X}, Path a b \u2192 Prop) (hrefl : \u2200 a, P (Path.refl a)) (htrans : \u2200 {a b c} (p : Path a b) (q : Path b c), P p \u2192 P q \u2192 P (p.trans q)) (hhom : \u2200 {a b} (p q : Path a b), p.Homotopic q \u2192 P p \u2192 P q) (hlocal : \u2200 {a b} (p : Path a b) i, Set.range p \u2286 U i \u2192 P p) (p : Path x y) : P p",
+      "hash": "a1d129db4db346e1",
+      "length": 400,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::fundamentalGroup_mul_def": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 104,
+      "name": "fundamentalGroup_mul_def",
+      "kind": "theorem",
+      "signature": "theorem fundamentalGroup_mul_def (b : X) (p q : FundamentalGroup X b) : p * q = q.trans p",
+      "hash": "c5e9c8f0cbb0baf6",
+      "length": 89,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::basedPathClass": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 107,
+      "name": "basedPathClass",
+      "kind": "def",
+      "signature": "def basedPathClass (b : X) (s : \u2200 a : X, Path b a) {a c : X} (p : Path a c) : FundamentalGroup X b",
+      "hash": "a0e3e29bc21f8406",
+      "length": 98,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::basedPathClass_refl": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 112,
+      "name": "basedPathClass_refl",
+      "kind": "theorem",
+      "signature": "@[simp] theorem basedPathClass_refl (b : X) (s : \u2200 a : X, Path b a) (a : X) : basedPathClass b s (Path.refl a) = 1",
+      "hash": "62ad3344cabfd93a",
+      "length": 114,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::basedPathClass_trans": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 118,
+      "name": "basedPathClass_trans",
+      "kind": "theorem",
+      "signature": "theorem basedPathClass_trans (b : X) (s : \u2200 a : X, Path b a) {a c d : X} (p : Path a c) (q : Path c d) : basedPathClass b s (p.trans q) = basedPathClass b s q * basedPathClass b s p",
+      "hash": "17b8df8556c35f2e",
+      "length": 181,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::basedPathClass_homotopic": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 126,
+      "name": "basedPathClass_homotopic",
+      "kind": "theorem",
+      "signature": "theorem basedPathClass_homotopic (b : X) (s : \u2200 a : X, Path b a) {a c : X} (p q : Path a c) (h : p.Homotopic q) : basedPathClass b s p = basedPathClass b s q",
+      "hash": "694b8cadf01ca2ec",
+      "length": 157,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::basedPathClass_loop": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 132,
+      "name": "basedPathClass_loop",
+      "kind": "theorem",
+      "signature": "theorem basedPathClass_loop (b : X) (s : \u2200 a : X, Path b a) (hs : (s b).Homotopic (Path.refl b)) (p : Path b b) : basedPathClass b s p = Path.Homotopic.Quotient.mk p",
+      "hash": "1c9337d4b8bec949",
+      "length": 165,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::subgroup_eq_top_of_open_cover": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 141,
+      "name": "subgroup_eq_top_of_open_cover",
+      "kind": "theorem",
+      "signature": "theorem subgroup_eq_top_of_open_cover {\u03b9 : Type*} (U : \u03b9 \u2192 Set X) (hU : \u2200 i, IsOpen (U i)) (hcover : univ \u2286 \u22c3 i, U i) (b : X) (s : \u2200 a : X, Path b a) (hs : (s b).Homotopic (Path.refl b)) (H : Subgroup (FundamentalGroup X b)) (hlocal : \u2200 {a c} (p : Path a c) i, Set.range p \u2286 U i \u2192 basedPathClass b s p \u2208 H) : H = \u22a4",
+      "hash": "38e9d83729a44e16",
+      "length": 314,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::pathIn": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 160,
+      "name": "pathIn",
+      "kind": "def",
+      "signature": "def pathIn {a c : X} (p : Path a c) {U : Set X} (h : Set.range p \u2286 U) : Path (\u27e8a, h p.source_mem_range\u27e9 : U) \u27e8c, h p.target_mem_range\u27e9",
+      "hash": "b81a51c760cd71c8",
+      "length": 134,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::pathIn_map": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 167,
+      "name": "pathIn_map",
+      "kind": "theorem",
+      "signature": "@[simp] theorem pathIn_map {a c : X} (p : Path a c) {U : Set X} (h : Set.range p \u2286 U) : (pathIn p h).map continuous_subtype_val = p",
+      "hash": "7b0330a4677ef65b",
+      "length": 131,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::homotopic_in_simplyConnected": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 171,
+      "name": "homotopic_in_simplyConnected",
+      "kind": "theorem",
+      "signature": "theorem homotopic_in_simplyConnected {U : Set X} [SimplyConnectedSpace U] {a c : X} (p q : Path a c) (hp : Set.range p \u2286 U) (hq : Set.range q \u2286 U) : p.Homotopic q",
+      "hash": "5a49bd039d74ee24",
+      "length": 162,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::Replaceable": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 178,
+      "name": "Replaceable",
+      "kind": "def",
+      "signature": "def Replaceable (U : Set X) (r : X \u2192 U) (spoke : \u2200 a : X, Path (r a : X) a) {a c : X} (p : Path a c) : Prop",
+      "hash": "51e5acfee5345322",
+      "length": 107,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::replaceable_refl": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 183,
+      "name": "replaceable_refl",
+      "kind": "theorem",
+      "signature": "theorem replaceable_refl (U : Set X) (r : X \u2192 U) (spoke : \u2200 a : X, Path (r a : X) a) (a : X) : Replaceable U r spoke (Path.refl a)",
+      "hash": "8301f64068dacedf",
+      "length": 130,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::replaceable_trans": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 189,
+      "name": "replaceable_trans",
+      "kind": "theorem",
+      "signature": "theorem replaceable_trans (U : Set X) (r : X \u2192 U) (spoke : \u2200 a : X, Path (r a : X) a) {a c d : X} {p : Path a c} {q : Path c d} (hp : Replaceable U r spoke p) (hq : Replaceable U r spoke q) : Replaceable U r spoke (p.trans q)",
+      "hash": "cdf4fcf08cc83959",
+      "length": 225,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::replaceable_homotopic": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 203,
+      "name": "replaceable_homotopic",
+      "kind": "theorem",
+      "signature": "theorem replaceable_homotopic (U : Set X) (r : X \u2192 U) (spoke : \u2200 a : X, Path (r a : X) a) {a c : X} {p q : Path a c} (hpq : p.Homotopic q) (hp : Replaceable U r spoke p) : Replaceable U r spoke q",
+      "hash": "3cc707edbc282f6c",
+      "length": 195,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::replaceable_of_range_subset": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 209,
+      "name": "replaceable_of_range_subset",
+      "kind": "theorem",
+      "signature": "theorem replaceable_of_range_subset (U : Set X) (r : X \u2192 U) (spoke : \u2200 a : X, Path (r a : X) a) {a c : X} (p : Path a c) (hp : Set.range p \u2286 U) (ha : Set.range (spoke a) \u2286 U) (hc : Set.range (spoke c) \u2286 U) : Replaceable U r spoke p",
+      "hash": "4fc1e4faf1078146",
+      "length": 231,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::replaceable_of_simplyConnected": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 221,
+      "name": "replaceable_of_simplyConnected",
+      "kind": "theorem",
+      "signature": "theorem replaceable_of_simplyConnected (U V : Set X) [SimplyConnectedSpace V] (hUV : IsPathConnected (U \u2229 V)) (r : X \u2192 U) (spoke : \u2200 a : X, Path (r a : X) a) {a c : X} (p : Path a c) (hp : Set.range p \u2286 V) (ha : Set.range (spoke a) \u2286 V) (hc : Set.range (spoke c) \u2286 V) : Replaceable U r spoke p",
+      "hash": "c9772200d2fd008c",
+      "length": 293,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::replaceable_of_open_cover": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 236,
+      "name": "replaceable_of_open_cover",
+      "kind": "theorem",
+      "signature": "theorem replaceable_of_open_cover {\u03b9 : Type*} (O : \u03b9 \u2192 Set X) (hO : \u2200 i, IsOpen (O i)) (hcover : univ \u2286 \u22c3 i, O i) (U : Set X) (r : X \u2192 U) (spoke : \u2200 a : X, Path (r a : X) a) (hlocal : \u2200 {a c} (p : Path a c) i, Set.range p \u2286 O i \u2192 Replaceable U r spoke p) {a c : X} (p : Path a c) : Replaceable U r spoke p",
+      "hash": "6f51756ac5ecc2cc",
+      "length": 305,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::cancel_spoke": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 245,
+      "name": "cancel_spoke",
+      "kind": "theorem",
+      "signature": "theorem cancel_spoke {a c ra rc : X} (sa : Path ra a) (sc : Path rc c) (p : Path a c) (q : Path ra rc) (h : (sa.trans p).Homotopic (q.trans sc)) : p.Homotopic ((sa.symm.trans q).trans sc)",
+      "hash": "c720d0ac80c78319",
+      "length": 187,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::fundamentalGroupMap_surjective_of_open_cover": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 254,
+      "name": "fundamentalGroupMap_surjective_of_open_cover",
+      "kind": "theorem",
+      "signature": "theorem fundamentalGroupMap_surjective_of_open_cover {\u03b9 : Type*} (U : Set X) (V : \u03b9 \u2192 Set X) (hU : IsOpen U) (hV : \u2200 i, IsOpen (V i)) (hcover : U \u222a \u22c3 i, V i = univ) (hUV : \u2200 i, IsPathConnected (U \u2229 V i)) (hsc : \u2200 i, SimplyConnectedSpace (V i)) (r : X \u2192 U) (spoke : \u2200 a : X, Path (r a : X) a) (hspU : \u2200 a \u2208 U, Set.range (spoke a) \u2286 U) (hspV : \u2200 i a, a \u2208 V i \u2192 Set.range (spoke a) \u2286 V i) (b : U) : Function.Surjective (FundamentalGroup.map (\u27e8Subtype.val, continuous_subtype_val\u27e9 : C(U, X)) b)",
+      "hash": "8ea8e836c717f45e",
+      "length": 490,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::exists_compatible_spokes": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 300,
+      "name": "exists_compatible_spokes",
+      "kind": "theorem",
+      "signature": "theorem exists_compatible_spokes {\u03b9 : Type*} (U : Set X) (V : \u03b9 \u2192 Set X) (hcover : U \u222a \u22c3 i, V i = univ) (hdisj : Pairwise (Disjoint on V)) (hUV : \u2200 i, (U \u2229 V i).Nonempty) (hpc : \u2200 i, IsPathConnected (V i)) : \u2203 (r : X \u2192 U) (spoke : \u2200 a : X, Path (r a : X) a), (\u2200 a \u2208 U, Set.range (spoke a) \u2286 U) \u2227 (\u2200 i a, a \u2208 V i \u2192 Set.range (spoke a) \u2286 V i)",
+      "hash": "019117c19b537d9c",
+      "length": 340,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/PresentationVanKampen.lean::fundamentalGroupMap_surjective_of_disjoint_open_cover": {
+      "file": "PhysProof/Topology/PresentationVanKampen.lean",
+      "line": 332,
+      "name": "fundamentalGroupMap_surjective_of_disjoint_open_cover",
+      "kind": "theorem",
+      "signature": "theorem fundamentalGroupMap_surjective_of_disjoint_open_cover {\u03b9 : Type*} (U : Set X) (V : \u03b9 \u2192 Set X) (hU : IsOpen U) (hV : \u2200 i, IsOpen (V i)) (hcover : U \u222a \u22c3 i, V i = univ) (hdisj : Pairwise (Disjoint on V)) (hUV : \u2200 i, IsPathConnected (U \u2229 V i)) (hsc : \u2200 i, SimplyConnectedSpace (V i)) (b : U) : Function.Surjective (FundamentalGroup.map (\u27e8Subtype.val, continuous_subtype_val\u27e9 : C(U, X)) b)",
+      "hash": "5493d2495b68c88b",
+      "length": 392,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/SphereCover.lean::Sphere": {
+      "file": "PhysProof/Topology/SphereCover.lean",
+      "line": 24,
+      "name": "Sphere",
+      "kind": "abbrev",
+      "signature": "abbrev Sphere (E : Type) [NormedAddCommGroup E]",
+      "hash": "45d6831adf6514ee",
+      "length": 47,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/SphereCover.lean::Cap": {
+      "file": "PhysProof/Topology/SphereCover.lean",
+      "line": 25,
+      "name": "Cap",
+      "kind": "abbrev",
+      "signature": "abbrev Cap (v : Sphere E)",
+      "hash": "8a1348b052448843",
+      "length": 25,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/SphereCover.lean::Orth": {
+      "file": "PhysProof/Topology/SphereCover.lean",
+      "line": 26,
+      "name": "Orth",
+      "kind": "abbrev",
+      "signature": "abbrev Orth (v : Sphere E)",
+      "hash": "d84655947cbc66ce",
+      "length": 26,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/SphereCover.lean::capEquiv": {
+      "file": "PhysProof/Topology/SphereCover.lean",
+      "line": 28,
+      "name": "capEquiv",
+      "kind": "def",
+      "signature": "def capEquiv (v : Sphere E) : Cap v \u2243\u209c Orth v",
+      "hash": "2c51c0dd0b3aac2b",
+      "length": 45,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/SphereCover.lean::cap_contractible": {
+      "file": "PhysProof/Topology/SphereCover.lean",
+      "line": 31,
+      "name": "cap_contractible",
+      "kind": "lemma",
+      "signature": "lemma cap_contractible (v : Sphere E) : ContractibleSpace (Cap v)",
+      "hash": "212f9c3a22c2cca5",
+      "length": 65,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/SphereCover.lean::ne_neg": {
+      "file": "PhysProof/Topology/SphereCover.lean",
+      "line": 33,
+      "name": "ne_neg",
+      "kind": "lemma",
+      "signature": "lemma ne_neg (v : Sphere E) : v \u2260 -v",
+      "hash": "fdde4a2ecd958819",
+      "length": 36,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/SphereCover.lean::cap_cover": {
+      "file": "PhysProof/Topology/SphereCover.lean",
+      "line": 44,
+      "name": "cap_cover",
+      "kind": "lemma",
+      "signature": "lemma cap_cover (v : Sphere E) : interior (Cap v) \u222a interior (Cap (-v)) = univ",
+      "hash": "ce70a5898b063899",
+      "length": 78,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/SphereCover.lean::Overlap": {
+      "file": "PhysProof/Topology/SphereCover.lean",
+      "line": 53,
+      "name": "Overlap",
+      "kind": "abbrev",
+      "signature": "abbrev Overlap (v : Sphere E)",
+      "hash": "3588ba49b0ca2f56",
+      "length": 29,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/SphereCover.lean::antipode": {
+      "file": "PhysProof/Topology/SphereCover.lean",
+      "line": 55,
+      "name": "antipode",
+      "kind": "def",
+      "signature": "def antipode (v : Sphere E) : Cap (-v)",
+      "hash": "0a0f8b673e98bd15",
+      "length": 38,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/SphereCover.lean::capEquiv_antipode": {
+      "file": "PhysProof/Topology/SphereCover.lean",
+      "line": 57,
+      "name": "capEquiv_antipode",
+      "kind": "lemma",
+      "signature": "@[simp] lemma capEquiv_antipode (v : Sphere E) : capEquiv (-v) (antipode v) = 0",
+      "hash": "68e5967cfb5be175",
+      "length": 79,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/SphereCover.lean::overlapEquiv": {
+      "file": "PhysProof/Topology/SphereCover.lean",
+      "line": 60,
+      "name": "overlapEquiv",
+      "kind": "def",
+      "signature": "def overlapEquiv (v : Sphere E) : Overlap v \u2243\u209c ({0}\u1d9c : Set (Orth (-v)))",
+      "hash": "bac666471b66968b",
+      "length": 71,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/SphereCover.lean::puncturedEquiv": {
+      "file": "PhysProof/Topology/SphereCover.lean",
+      "line": 66,
+      "name": "puncturedEquiv",
+      "kind": "def",
+      "signature": "def puncturedEquiv (V : Type) [NormedAddCommGroup V] [NormedSpace \u211d V] : ContinuousMap.HomotopyEquiv ({0}\u1d9c : Set V) (Sphere V)",
+      "hash": "a24814dd34670aac",
+      "length": 126,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/SphereCover.lean::overlapHomotopyEquiv": {
+      "file": "PhysProof/Topology/SphereCover.lean",
+      "line": 74,
+      "name": "overlapHomotopyEquiv",
+      "kind": "def",
+      "signature": "def overlapHomotopyEquiv (v : Sphere E) : ContinuousMap.HomotopyEquiv (Overlap v) (Sphere (Orth (-v)))",
+      "hash": "37ab0b6610064151",
+      "length": 102,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/SphereCover.lean::overlapInterEquiv": {
+      "file": "PhysProof/Topology/SphereCover.lean",
+      "line": 78,
+      "name": "overlapInterEquiv",
+      "kind": "def",
+      "signature": "def overlapInterEquiv (v : Sphere E) : Overlap v \u2243\u209c (Cap v \u2229 Cap (-v) : Set (Sphere E))",
+      "hash": "6a88e529a8fc9b6d",
+      "length": 87,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/SphereCover.lean::overlap_pathConnected": {
+      "file": "PhysProof/Topology/SphereCover.lean",
+      "line": 87,
+      "name": "overlap_pathConnected",
+      "kind": "lemma",
+      "signature": "lemma overlap_pathConnected [FiniteDimensional \u211d E] (n : \u2115) (hd : Module.finrank \u211d E = n+3) (v : Sphere E) : IsPathConnected (Cap v \u2229 Cap (-v))",
+      "hash": "9ff06f512d523646",
+      "length": 143,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/SphereCover.lean::simplyConnected": {
+      "file": "PhysProof/Topology/SphereCover.lean",
+      "line": 107,
+      "name": "simplyConnected",
+      "kind": "theorem",
+      "signature": "theorem simplyConnected [FiniteDimensional \u211d E] (n : \u2115) (hd : Module.finrank \u211d E = n+3) : SimplyConnectedSpace (Sphere E)",
+      "hash": "45fbf3d9fe1613ff",
+      "length": 121,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/SphereCover.lean::puncturedHomeomorph": {
+      "file": "PhysProof/Topology/SphereCover.lean",
+      "line": 140,
+      "name": "puncturedHomeomorph",
+      "kind": "def",
+      "signature": "def puncturedHomeomorph (e : E \u2243L[\u211d] F) : ({0}\u1d9c : Set E) \u2243\u209c ({0}\u1d9c : Set F)",
+      "hash": "d173c333e591df69",
+      "length": 74,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/SphereCover.lean::sphereHomotopyEquiv": {
+      "file": "PhysProof/Topology/SphereCover.lean",
+      "line": 145,
+      "name": "sphereHomotopyEquiv",
+      "kind": "def",
+      "signature": "def sphereHomotopyEquiv (e : E \u2243L[\u211d] F) : ContinuousMap.HomotopyEquiv (Sphere E) (Sphere F)",
+      "hash": "5202defcd5eec1cb",
+      "length": 91,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/SphereCover.lean::normed_simplyConnected": {
+      "file": "PhysProof/Topology/SphereCover.lean",
+      "line": 149,
+      "name": "normed_simplyConnected",
+      "kind": "lemma",
+      "signature": "lemma normed_simplyConnected [FiniteDimensional \u211d E] (n : \u2115) (hd : Module.finrank \u211d E = n+3) : SimplyConnectedSpace (Sphere E)",
+      "hash": "418041805d216a44",
+      "length": 126,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Topology/SphereCover.lean::sphere_three_simplyConnected": {
+      "file": "PhysProof/Topology/SphereCover.lean",
+      "line": 164,
+      "name": "sphere_three_simplyConnected",
+      "kind": "theorem",
+      "signature": "theorem sphere_three_simplyConnected : SimplyConnectedSpace (Sphere (EuclideanSpace \u211d (Fin 4)))",
+      "hash": "599a530f23677511",
+      "length": 95,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Util/AssertNotAxiom.lean::axiomNameMatches": {
       "file": "PhysProof/Util/AssertNotAxiom.lean",
       "line": 98,
@@ -110663,7 +112918,7 @@
     },
     "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean::laughlin_fraction_matches_derived": {
       "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-      "line": 557,
+      "line": 563,
       "name": "laughlin_fraction_matches_derived",
       "kind": "theorem",
       "signature": "theorem laughlin_fraction_matches_derived : (laughlin_1983_fqhe_fractional_charge_third.value : \u211d) = (Int.floor (1000 * ((1 : \u211d) / 3)) : \u211d) / 1000",
@@ -110674,7 +112929,7 @@
     },
     "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean::pumpedChargeHalfFlux": {
       "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-      "line": 598,
+      "line": 604,
       "name": "pumpedChargeHalfFlux",
       "kind": "def",
       "signature": "noncomputable def pumpedChargeHalfFlux (\u03bd e h : \u211d) : \u211d",
@@ -110685,7 +112940,7 @@
     },
     "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean::mooreRead_half_flux_pumped_charge": {
       "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-      "line": 605,
+      "line": 611,
       "name": "mooreRead_half_flux_pumped_charge",
       "kind": "theorem",
       "signature": "theorem mooreRead_half_flux_pumped_charge (\u03bd e h : \u211d) (he : e \u2260 0) (hh : h \u2260 0) : pumpedChargeHalfFlux \u03bd e h = \u03bd * e / 2",
@@ -110696,7 +112951,7 @@
     },
     "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean::mooreRead_quarter_charge": {
       "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-      "line": 616,
+      "line": 622,
       "name": "mooreRead_quarter_charge",
       "kind": "theorem",
       "signature": "theorem mooreRead_quarter_charge (e h : \u211d) (he : e \u2260 0) (hh : h \u2260 0) : pumpedChargeHalfFlux (1 / 2) e h / e = 1 / 4",
@@ -110707,7 +112962,7 @@
     },
     "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean::dolev_fraction_matches_derived": {
       "file": "PhysProof/Validation/CondensedMatter/FQHEFractionalChargeTest.lean",
-      "line": 626,
+      "line": 632,
       "name": "dolev_fraction_matches_derived",
       "kind": "theorem",
       "signature": "theorem dolev_fraction_matches_derived (e h : \u211d) (he : e \u2260 0) (hh : h \u2260 0) : (dolev_2008_fqhe_quasiparticle_charge_quarter.value : \u211d) = pumpedChargeHalfFlux (1 / 2) e h / e",
@@ -113543,6 +115798,61 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean::radiatedEnergyBound": {
+      "file": "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean",
+      "line": 27,
+      "name": "radiatedEnergyBound",
+      "kind": "def",
+      "signature": "def radiatedEnergyBound (m\u2081 m\u2082 : \u211d) : \u211d",
+      "hash": "29f6e7b04eb7e5b7",
+      "length": 39,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean::radiatedEnergy_le_of_mass_area": {
+      "file": "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean",
+      "line": 32,
+      "name": "radiatedEnergy_le_of_mass_area",
+      "kind": "theorem",
+      "signature": "theorem radiatedEnergy_le_of_mass_area {m\u2081 m\u2082 mf E : \u211d} (hf : 0 \u2264 mf) (harea : m\u2081 ^ 2 + m\u2082 ^ 2 \u2264 mf ^ 2) (henergy : E = m\u2081 + m\u2082 - mf) : E \u2264 radiatedEnergyBound m\u2081 m\u2082",
+      "hash": "7e61ccc6b90992d1",
+      "length": 165,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean::gw150914_energy_endpoint_le_bound": {
+      "file": "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean",
+      "line": 42,
+      "name": "gw150914_energy_endpoint_le_bound",
+      "kind": "theorem",
+      "signature": "theorem gw150914_energy_endpoint_le_bound {m\u2081 m\u2082 : \u211d} (h\u2081 : 31 \u2264 m\u2081) (h\u2082 : 25 \u2264 m\u2082) : (7 / 2 : \u211d) \u2264 radiatedEnergyBound m\u2081 m\u2082",
+      "hash": "ed82bfa99956dc3f",
+      "length": 125,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean::hawkingRadiatedEnergyTest_consistent": {
+      "file": "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean",
+      "line": 63,
+      "name": "hawkingRadiatedEnergyTest_consistent",
+      "kind": "theorem",
+      "signature": "theorem hawkingRadiatedEnergyTest_consistent : TestablePrediction.isConsistent (alpha := HawkingRadiatedEnergyTest)",
+      "hash": "1405f2e3b1636934",
+      "length": 115,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean::radiatedEnergy_falsifier": {
+      "file": "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean",
+      "line": 77,
+      "name": "radiatedEnergy_falsifier",
+      "kind": "theorem",
+      "signature": "theorem radiatedEnergy_falsifier {m\u2081 m\u2082 E : \u211d} (h : radiatedEnergyBound m\u2081 m\u2082 < E) : \u00ac E \u2264 radiatedEnergyBound m\u2081 m\u2082",
+      "hash": "17df672fe21401cf",
+      "length": 116,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean::cow_neutron_phase_ratio": {
       "file": "PhysProof/Validation/CosmologyGravity/NeutronInterferometryTest.lean",
       "line": 99,
@@ -116224,6 +118534,171 @@
       "signature": "theorem alpha_s_tighter_band_repair_certificate : alpha_s_mz.consistentWith (Set.Icc (115/1000) (121/1000)) \u2227 \u00ac alpha_s_5sigma_high.consistentWith (Set.Icc (115/1000) (121/1000))",
       "hash": "3febf2c22d9906c3",
       "length": 178,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/Omnibus.lean::ValidatedPrediction": {
+      "file": "PhysProof/Validation/Omnibus.lean",
+      "line": 161,
+      "name": "ValidatedPrediction",
+      "kind": "structure",
+      "signature": "structure ValidatedPrediction where Experiment : Type [inst : TestablePrediction Experiment] consistent : @TestablePrediction.isConsistent Experiment inst",
+      "hash": "832b72afd21bacba",
+      "length": 154,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/Omnibus.lean::RefutedBound": {
+      "file": "PhysProof/Validation/Omnibus.lean",
+      "line": 171,
+      "name": "RefutedBound",
+      "kind": "structure",
+      "signature": "structure RefutedBound where datum : Measurement rivalBand : Set \u211d refuted : \u00ac datum.consistentWith rivalBand",
+      "hash": "6212a8afc3fecd52",
+      "length": 109,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/Omnibus.lean::validationChunk0": {
+      "file": "PhysProof/Validation/Omnibus.lean",
+      "line": 180,
+      "name": "validationChunk0",
+      "kind": "def",
+      "signature": "noncomputable def validationChunk0 : List ValidatedPrediction",
+      "hash": "b286b1e87aaa7fe5",
+      "length": 61,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/Omnibus.lean::validationChunk1": {
+      "file": "PhysProof/Validation/Omnibus.lean",
+      "line": 265,
+      "name": "validationChunk1",
+      "kind": "def",
+      "signature": "noncomputable def validationChunk1 : List ValidatedPrediction",
+      "hash": "70bb712d4b28d8e6",
+      "length": 61,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/Omnibus.lean::validationChunk2": {
+      "file": "PhysProof/Validation/Omnibus.lean",
+      "line": 350,
+      "name": "validationChunk2",
+      "kind": "def",
+      "signature": "noncomputable def validationChunk2 : List ValidatedPrediction",
+      "hash": "8737afb7c3851acb",
+      "length": 61,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/Omnibus.lean::validationChunk3": {
+      "file": "PhysProof/Validation/Omnibus.lean",
+      "line": 435,
+      "name": "validationChunk3",
+      "kind": "def",
+      "signature": "noncomputable def validationChunk3 : List ValidatedPrediction",
+      "hash": "a457de48162d01c4",
+      "length": 61,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/Omnibus.lean::validationChunk4": {
+      "file": "PhysProof/Validation/Omnibus.lean",
+      "line": 520,
+      "name": "validationChunk4",
+      "kind": "def",
+      "signature": "noncomputable def validationChunk4 : List ValidatedPrediction",
+      "hash": "a92a08069df08f34",
+      "length": 61,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/Omnibus.lean::validationChunk5": {
+      "file": "PhysProof/Validation/Omnibus.lean",
+      "line": 605,
+      "name": "validationChunk5",
+      "kind": "def",
+      "signature": "noncomputable def validationChunk5 : List ValidatedPrediction",
+      "hash": "e2cf3bc0c769a934",
+      "length": 61,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/Omnibus.lean::validationRegistry": {
+      "file": "PhysProof/Validation/Omnibus.lean",
+      "line": 643,
+      "name": "validationRegistry",
+      "kind": "def",
+      "signature": "noncomputable def validationRegistry : List ValidatedPrediction",
+      "hash": "d4cffb68bd129266",
+      "length": 63,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/Omnibus.lean::refutationRegistry": {
+      "file": "PhysProof/Validation/Omnibus.lean",
+      "line": 648,
+      "name": "refutationRegistry",
+      "kind": "def",
+      "signature": "noncomputable def refutationRegistry : List RefutedBound",
+      "hash": "9924b670769186dd",
+      "length": 56,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/Omnibus.lean::validationRegistry_length": {
+      "file": "PhysProof/Validation/Omnibus.lean",
+      "line": 778,
+      "name": "validationRegistry_length",
+      "kind": "theorem",
+      "signature": "theorem validationRegistry_length : validationRegistry.length = 216",
+      "hash": "94b0f84da85688a3",
+      "length": 67,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/Omnibus.lean::refutationRegistry_length": {
+      "file": "PhysProof/Validation/Omnibus.lean",
+      "line": 782,
+      "name": "refutationRegistry_length",
+      "kind": "theorem",
+      "signature": "theorem refutationRegistry_length : refutationRegistry.length = 62",
+      "hash": "2dd4aa9eb2e96e86",
+      "length": 66,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/Omnibus.lean::validation_omnibus_conj": {
+      "file": "PhysProof/Validation/Omnibus.lean",
+      "line": 789,
+      "name": "validation_omnibus_conj",
+      "kind": "theorem",
+      "signature": "theorem validation_omnibus_conj : TestablePrediction.isConsistent (alpha := AwarenessA1Test) \u2227 TestablePrediction.isConsistent (alpha := AwarenessA2Test) \u2227 TestablePrediction.isConsistent (alpha := AwarenessA3Test) \u2227 TestablePrediction.isConsistent (alpha := AwarenessA4Test) \u2227 TestablePrediction.isConsistent (alpha := CMCPreferenceExperiment) \u2227 TestablePrediction.isConsistent (alpha := CollectiveSparseCodeTest) \u2227 TestablePrediction.isConsistent (alpha := CasimirEffectTest) \u2227 TestablePrediction.i",
+      "hash": "c96f632b89f14e6a",
+      "length": 3820,
+      "truncated": true,
+      "reached_body": false
+    },
+    "PhysProof/Validation/Omnibus.lean::validation_omnibus": {
+      "file": "PhysProof/Validation/Omnibus.lean",
+      "line": 1009,
+      "name": "validation_omnibus",
+      "kind": "theorem",
+      "signature": "theorem validation_omnibus : \u2200 v \u2208 validationRegistry, @TestablePrediction.isConsistent v.Experiment v.inst",
+      "hash": "3e86e2a576bcbf3d",
+      "length": 107,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Validation/Omnibus.lean::refutation_omnibus": {
+      "file": "PhysProof/Validation/Omnibus.lean",
+      "line": 1014,
+      "name": "refutation_omnibus",
+      "kind": "theorem",
+      "signature": "theorem refutation_omnibus : \u2200 r \u2208 refutationRegistry, \u00ac r.datum.consistentWith r.rivalBand",
+      "hash": "8373514839ae8e3b",
+      "length": 91,
       "truncated": false,
       "reached_body": true
     },

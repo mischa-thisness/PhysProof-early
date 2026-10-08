@@ -1219,29 +1219,20 @@ theorem connected (n : ℕ) (_hn : 1 ≤ n) : ConnectedSpace (SpecialUnitaryGrou
       exact h1.symm.trans h2 }
   exact PathConnectedSpace.connectedSpace
 
--- Session 236: replaced the sorry below with a Mathlib-debt axiom per
--- MATHLIB-BLOCKERS-REPORT Gap 6. The original docstring for simply_connected
--- has been absorbed into the axiom docstring; Mathlib v4.30 lacks the
--- fibration LES, π₁(S^n)=0, Seifert-van Kampen, and SU(2)≅S³ homeomorphism
--- infrastructure needed to prove it directly.
+-- Historical session-236 admission, retained while the in-house construction
+-- proceeds. Session 920 added the sphere ingredient in Topology/SphereCover.lean;
+-- the SU(2) homeomorphism and higher-rank fibration argument remain unproved here.
 
-/-- **Mathlib debt axiom (session 236, Gap 6 per MATHLIB-BLOCKERS-REPORT):**
-    π₁(SU(n)) = 0 for n ≥ 2 (SU(n) is simply connected).
+/-- **Construction axiom:** π₁(SU(n)) = 0 for n ≥ 2.
 
-    This is a standard 19th-century result in Lie theory. The proof
-    (Bröcker-tom Dieck, Representations of Compact Lie Groups, III.8.13;
-    Knapp, Lie Groups Beyond an Introduction, Thm IV.8) uses induction
-    on n via the fibration SU(n-1) → SU(n) → S^(2n-1) and the long
-    exact sequence of homotopy groups, starting from SU(2) ≅ S³ which
-    is simply connected.
-
-    Mathlib v4.30 is missing four infrastructure pieces for a formal
-    proof: (1) fibration LES, (2) π₁(S^n) = 0 for n ≥ 2, (3) the explicit
-    SU(2) ≅ S³ homeomorphism, (4) the smooth principal bundle structure
-    on SU(n+1). All are Mathlib contributions of ~200-1000 lines each.
-
-    When any of the four routes lands in Mathlib, replace this axiom
-    with a proof. Tracked as Gap 6 in `docs/MATHLIB-BLOCKERS-REPORT.md`. -/
+    The standard argument (Bröcker–tom Dieck III.8.13; Knapp IV.8) starts
+    with SU(2) ≅ S³ and continues via SU(n-1) → SU(n) → S^(2n-1).
+    PhysProof now proves simple connectivity of spheres of dimension at least
+    two in `PhysProof.Topology.SphereCover`, adapted from the pinned OpenAI
+    development with pure-kernel guards. This file does not use that result
+    yet: the explicit SU(2) ≅ S³ homeomorphism, higher-rank bundle structure,
+    and homotopy-lifting argument must be constructed in-house. This axiom
+    remains an admission; the sphere theorem alone does not discharge it. -/
 private axiom su_n_simply_connected_axiom (n : ℕ) (_hn : 2 ≤ n) :
     SimplyConnectedSpace (SpecialUnitaryGroup n)
 

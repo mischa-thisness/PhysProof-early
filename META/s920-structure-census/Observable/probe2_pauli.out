@@ -1,0 +1,54 @@
+/home/mischa/projects/PhysProof/META/s920-structure-census/Observable/probe2_pauli.lean:29:72: warning: This simp argument is unused:
+  Complex.star_def
+
+Hint: Omit it from the simp argument list.
+  simp [σy, Matrix.star_apply,̵ ̵C̵o̵m̵p̵l̵e̵x̵.̵s̵t̵a̵r̵_̵d̵e̵f̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/mischa/projects/PhysProof/META/s920-structure-census/Observable/probe2_pauli.lean:44:13: warning: This simp argument is unused:
+  Matrix.mulVec_single_one
+
+Hint: Omit it from the simp argument list.
+  simp [toE,̵ ̵M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵V̵e̵c̵_̵s̵i̵n̵g̵l̵e̵_̵o̵n̵e̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/mischa/projects/PhysProof/META/s920-structure-census/Observable/probe2_pauli.lean:87:16: warning: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  simp [σx, σz, M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵Fin.sum_univ_two] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/mischa/projects/PhysProof/META/s920-structure-census/Observable/probe2_pauli.lean:87:34: warning: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  simp [σx, σz, Matrix.mul_apply,̵ ̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵t̵w̵o̵] at this
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/mischa/projects/PhysProof/META/s920-structure-census/Observable/probe2_pauli.lean:95:22: warning: This simp argument is unused:
+  Matrix.mul_apply
+
+Hint: Omit it from the simp argument list.
+  simp [σx, σy, σz, M̵a̵t̵r̵i̵x̵.̵m̵u̵l̵_̵a̵p̵p̵l̵y̵,̵ ̵Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+/home/mischa/projects/PhysProof/META/s920-structure-census/Observable/probe2_pauli.lean:95:40: warning: This simp argument is unused:
+  Fin.sum_univ_two
+
+Hint: Omit it from the simp argument list.
+  simp [σx, σy, σz, Matrix.mul_apply,̵ ̵F̵i̵n̵.̵s̵u̵m̵_̵u̵n̵i̵v̵_̵t̵w̵o̵]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+'PhysProof.ObservableCensus2.σx_sa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ObservableCensus2.σy_sa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ObservableCensus2.σz_sa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ObservableCensus2.inner_single_toE' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ObservableCensus2.obsZ_exp0' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ObservableCensus2.obsZ_exp1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ObservableCensus2.obsZ_not_scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ObservableCensus2.not_compatible_XZ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ObservableCensus2.comm_XY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ObservableCensus2.uncertainty_rhs_XY' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PhysProof.ObservableCensus2.uncertainty_XY_nondegenerate' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0

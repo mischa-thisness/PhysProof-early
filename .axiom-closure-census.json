@@ -1,10 +1,10 @@
 {
  "query_scope": "declaring-module-v1",
- "generated": "2026-10-07T00:16:14.586908+00:00",
- "lean_max_mtime": 1791331797.3560622,
- "scanned": 21981,
- "pure": 21444,
- "impure_count": 537,
+ "generated": "2026-10-07T23:35:36.563897+00:00",
+ "lean_max_mtime": 1791349091.0707433,
+ "scanned": 22098,
+ "pure": 21548,
+ "impure_count": 550,
  "impure": {
   "PhysProof.Awareness.sun_alphabetization_closure_open": {
    "module": "PhysProof.Foundations.Awareness.Sun",
@@ -429,6 +429,84 @@
    "module": "PhysProof.Targets.HolographicEntropy",
    "axioms": [
     "PhysProof.HolographicEntropy.HolographicPrincipleHolds.placeholder"
+   ]
+  },
+  "PhysProof.HorizontalLiftChoice.Vstar_hyps_inhabited": {
+   "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
+   "axioms": [
+    "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  "PhysProof.HorizontalLiftChoice.exists_false_at_Vstar": {
+   "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
+   "axioms": [
+    "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  "PhysProof.HorizontalLiftChoice.kernel_const_of_schema": {
+   "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
+   "axioms": [
+    "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  "PhysProof.HorizontalLiftChoice.lB_not_horizontal_at_Vstar": {
+   "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
+   "axioms": [
+    "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  "PhysProof.HorizontalLiftChoice.live_choice_dependent": {
+   "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
+   "axioms": [
+    "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  "PhysProof.HorizontalLiftChoice.live_forces_nonzero_velocity": {
+   "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
+   "axioms": [
+    "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  "PhysProof.HorizontalLiftChoice.live_iff_zuniq": {
+   "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
+   "axioms": [
+    "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  "PhysProof.HorizontalLiftChoice.live_pair_unsat": {
+   "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
+   "axioms": [
+    "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  "PhysProof.HorizontalLiftChoice.live_unique_refutes_exists": {
+   "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
+   "axioms": [
+    "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  "PhysProof.HorizontalLiftChoice.pair_unsat": {
+   "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
+   "axioms": [
+    "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  "PhysProof.HorizontalLiftChoice.schema_false_at_zero": {
+   "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
+   "axioms": [
+    "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  "PhysProof.HorizontalLiftChoice.schema_iff_zuniq": {
+   "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
+   "axioms": [
+    "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  "PhysProof.HorizontalLiftChoice.\u03c9\u2080": {
+   "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
+   "axioms": [
+    "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
    ]
   },
   "PhysProof.HorizontalLiftGap.canonicalConnection": {
@@ -3992,6 +4070,49 @@
    "PhysProof.parallelTransport_same_fiber",
    "PhysProof.wick_rotation_wightman_to_schwinger"
   ],
+  "PhysProof.LieAlgValued1FormIsSmooth.placeholder": [
+   "PhysProof.ConnectionForm.localGaugePotential",
+   "PhysProof.ConnectionForm.maurerCartan",
+   "PhysProof.GaugeEquivalent",
+   "PhysProof.GaugeOrbit",
+   "PhysProof.GaugeOrbit.eq_1",
+   "PhysProof.GaugeQuotientSpace",
+   "PhysProof.HorizontalLiftChoice.Vstar_hyps_inhabited",
+   "PhysProof.HorizontalLiftChoice.exists_false_at_Vstar",
+   "PhysProof.HorizontalLiftChoice.kernel_const_of_schema",
+   "PhysProof.HorizontalLiftChoice.lB_not_horizontal_at_Vstar",
+   "PhysProof.HorizontalLiftChoice.live_choice_dependent",
+   "PhysProof.HorizontalLiftChoice.live_forces_nonzero_velocity",
+   "PhysProof.HorizontalLiftChoice.live_iff_zuniq",
+   "PhysProof.HorizontalLiftChoice.live_pair_unsat",
+   "PhysProof.HorizontalLiftChoice.live_unique_refutes_exists",
+   "PhysProof.HorizontalLiftChoice.pair_unsat",
+   "PhysProof.HorizontalLiftChoice.schema_false_at_zero",
+   "PhysProof.HorizontalLiftChoice.schema_iff_zuniq",
+   "PhysProof.HorizontalLiftChoice.\u03c9\u2080",
+   "PhysProof.HorizontalLiftGap.canonicalConnection",
+   "PhysProof.HorizontalLiftGap.canonicalForm",
+   "PhysProof.HorizontalLiftGap.lift_uniqueness_underdetermined",
+   "PhysProof.IsContinuousGaugeSlice",
+   "PhysProof.IsGaugeSlice",
+   "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
+   "PhysProof.gaugeActionOnConnection",
+   "PhysProof.gaugeAction_comp",
+   "PhysProof.gaugeAction_one",
+   "PhysProof.gaugeEquivalent_equiv",
+   "PhysProof.gaugeEquivalent_equiv.match_1_1",
+   "PhysProof.gaugeOrbit_eq_of_gaugeEquivalent",
+   "PhysProof.gaugeOrbit_nonempty",
+   "PhysProof.gaugeSetoid",
+   "PhysProof.gribov_hypothesis_is_necessary",
+   "PhysProof.gribov_no_global_gauge",
+   "PhysProof.localFieldStrength_eq_dA_plus_AwedgeA",
+   "PhysProof.mem_gaugeOrbit_iff",
+   "PhysProof.mem_gaugeOrbit_self",
+   "PhysProof.yangMills_constant_on_orbit",
+   "PhysProof.yangMills_gauge_invariant_bundle",
+   "_private.PhysProof.Geometry.FiberBundle.GaugeTransformation.0.PhysProof.gribov_no_global_gauge_axiom"
+  ],
   "PhysProof.compact_simple_classification": [
    "PhysProof.compact_simple_classification",
    "PhysProof.constructive_yang_mills_existence_axiom",
@@ -4027,36 +4148,6 @@
    "PhysProof.yang_mills_it_from_bit",
    "PhysProof.yang_mills_it_from_bit_of_hasMassGap",
    "PhysProof.ym_wightman_from_os"
-  ],
-  "PhysProof.LieAlgValued1FormIsSmooth.placeholder": [
-   "PhysProof.ConnectionForm.localGaugePotential",
-   "PhysProof.ConnectionForm.maurerCartan",
-   "PhysProof.GaugeEquivalent",
-   "PhysProof.GaugeOrbit",
-   "PhysProof.GaugeOrbit.eq_1",
-   "PhysProof.GaugeQuotientSpace",
-   "PhysProof.HorizontalLiftGap.canonicalConnection",
-   "PhysProof.HorizontalLiftGap.canonicalForm",
-   "PhysProof.HorizontalLiftGap.lift_uniqueness_underdetermined",
-   "PhysProof.IsContinuousGaugeSlice",
-   "PhysProof.IsGaugeSlice",
-   "PhysProof.LieAlgValued1FormIsSmooth.placeholder",
-   "PhysProof.gaugeActionOnConnection",
-   "PhysProof.gaugeAction_comp",
-   "PhysProof.gaugeAction_one",
-   "PhysProof.gaugeEquivalent_equiv",
-   "PhysProof.gaugeEquivalent_equiv.match_1_1",
-   "PhysProof.gaugeOrbit_eq_of_gaugeEquivalent",
-   "PhysProof.gaugeOrbit_nonempty",
-   "PhysProof.gaugeSetoid",
-   "PhysProof.gribov_hypothesis_is_necessary",
-   "PhysProof.gribov_no_global_gauge",
-   "PhysProof.localFieldStrength_eq_dA_plus_AwedgeA",
-   "PhysProof.mem_gaugeOrbit_iff",
-   "PhysProof.mem_gaugeOrbit_self",
-   "PhysProof.yangMills_constant_on_orbit",
-   "PhysProof.yangMills_gauge_invariant_bundle",
-   "_private.PhysProof.Geometry.FiberBundle.GaugeTransformation.0.PhysProof.gribov_no_global_gauge_axiom"
   ],
   "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution": [
    "PhysProof.Axioms.ArisesFromOrthogonalizingEvolution",
@@ -5339,6 +5430,10 @@
    "pure": 47,
    "impure": 1
   },
+  "PhysProof.Analysis.Measure.Kolmogorov": {
+   "pure": 23,
+   "impure": 0
+  },
   "PhysProof.Analysis.Measure.SignedRiesz": {
    "pure": 62,
    "impure": 0
@@ -5349,6 +5444,10 @@
   },
   "PhysProof.Analysis.SpectralGap.CorrelationDecay": {
    "pure": 73,
+   "impure": 0
+  },
+  "PhysProof.Analysis.SpectralGap.MeasureLogSobolev": {
+   "pure": 26,
    "impure": 0
   },
   "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure": {
@@ -6211,6 +6310,10 @@
    "pure": 12,
    "impure": 0
   },
+  "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice": {
+   "pure": 37,
+   "impure": 13
+  },
   "PhysProof.Geometry.FiberBundle.HorizontalLiftGap": {
    "pure": 11,
    "impure": 3
@@ -6437,6 +6540,10 @@
   },
   "PhysProof.Physics.QFT.Axioms.MinkowskiCausal": {
    "pure": 28,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.Axioms.OSTheoryCollapse": {
+   "pure": 18,
    "impure": 0
   },
   "PhysProof.Physics.QFT.Axioms.OsterwalderSchrader": {
@@ -7075,5 +7182,6 @@
    "pure": 0,
    "impure": 2
   }
- }
+ },
+ "olean_max_mtime": 1791349140.0658073
 }

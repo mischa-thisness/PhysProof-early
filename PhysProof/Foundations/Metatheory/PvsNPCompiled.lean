@@ -92,7 +92,10 @@ sorry this repository carried before this session — and together with
 degenerately provable — the literal Prop is the question, up to the cited robustness of the
 machine model. `three_sat_threshold_constant_open` is the satisfiability
 threshold conjecture for this model (Friedgut proved sharpness in 1999; Ding, Sly
-and Sun located the constant for large k in 2022; k = 3 is open).
+and Sun located the constant for large k in 2022). For distinct-variable
+clauses, C17a is now a cited result (Carenini 2026; OpenAI family 235).
+C17b retains the exact repeated-variable statement and its permanent admission;
+a model-transfer proof is not present here.
 `physical_np_hardness_open` is Aaronson's NP Hardness Assumption as a physical
 principle, and there the vocabulary fails: "physically realizable" is not
 expressible here, so the literal Prop closes degenerately and the sorry is a
@@ -182,7 +185,7 @@ PAPER: Friedgut, E. — "Sharp thresholds of graph properties, and the k-SAT pro
 PAPER: Ding, J., Sly, A., Sun, N. — "Proof of the satisfiability conjecture for large k" (2022)
   url: https://doi.org/10.4007/annals.2022.196.1.1
   doi: 10.4007/annals.2022.196.1.1
-  "The threshold constant exists and equals the cavity prediction for k ≥ k₀; k = 3 remains open."
+  "The threshold constant exists and equals the cavity prediction for k ≥ k₀. For k = 3, the distinct-variable existence result is now cited separately as C17a; no exact numerical value is asserted."
 
 PAPER: Mertens, S., Mézard, M., Zecchina, R. — "Threshold values of random K-SAT from the cavity method" (2006)
   url: https://doi.org/10.1002/rsa.20090
@@ -238,7 +241,7 @@ P versus NP compiled into a machine-checkable register-sort. Companion paper:
 | 14 | the first-moment threshold, bracketed | `provenInHouse` | `first_moment_threshold_bracketed` |
 | 15 | the rigorous 3-SAT bracket [3.52, 4.4898] | `citedTheorem` | KKL 2006, DKMP 2009 |
 | 16 | the cavity prediction 4.2667 | `outOfScope` | MMZ 2006 |
-| 17 | a threshold constant exists for k = 3 | `openProblem` | permanent sorry `three_sat_threshold_constant_open` |
+| 17b | a threshold constant exists for the repeated-variable model W | `openProblem` | permanent sorry `three_sat_threshold_constant_open` |
 | 18 | easy–hard–easy | `empiricallyAnchored` | `Validation/SATHardnessTest.lean` |
 | 19 | the theorem-backed cell at n = 60 | `selfMeasured` | `sat3FirstMomentN60Test_consistent` |
 | 20 | search costs more than verification | `selfMeasured` | P4 refuted as registered; like-for-like 215×–323× |
@@ -327,7 +330,8 @@ inductive PvsNPClaim
   | rigorousBracket
   /-- C16 (Mertens–Mézard–Zecchina 2006): the cavity method predicts α_c ≈ 4.2667. -/
   | cavityPrediction
-  /-- C17 (Friedgut 1999; Ding–Sly–Sun 2022): a threshold CONSTANT exists for k = 3. -/
+  /-- C17b: a threshold constant for the repeated-variable model W. The
+      distinct-variable cited companion C17a has a separate scoped register below. -/
   | thresholdConstantExists
   /-- C18 (Mitchell–Selman–Levesque 1992; Kirkpatrick–Selman 1994): search cost peaks at
       the crossover — easy–hard–easy. -/
@@ -361,8 +365,9 @@ inductive PvsNPVerdict
   /-- A number only this repository's own instrument measured, recorded with its
       uncertainty and its pre-registration outcome. -/
   | selfMeasured
-  /-- Genuinely open in the literature; typed here and recorded as a permanent sorry
-      whose literal Prop IS the open question. -/
+  /-- An open mathematical or model-transfer obligation for the exact statement
+      formalized here, recorded as a permanent sorry. A cited result in another
+      sampling model does not discharge this obligation. -/
   | openProblem
   /-- An admission the typed vocabulary cannot express; recorded as a permanent
       sorry that closes degenerately (CANDOR in its docstring). -/
@@ -400,6 +405,37 @@ def classifyPvsNPClaim : PvsNPClaim → PvsNPVerdict
   | .bruteForceExceedsLaptop    => .provenInHouse
   | .groverOptimal              => .citedTheorem
   | .physicalNPHardness         => .permanentGap
+
+/-! ## C17 split by sampling model (2026-10-07)
+
+The original 24-entry register and its audit remain intact; its C17 row is C17b.
+This two-entry companion makes the additional cited C17a explicit. These are
+classification exhibits, not proofs of the threshold theorem. Sources:
+https://eccc.weizmann.ac.il/report/2026/229/ and the pinned OpenAI family 235
+scope and `ComparatorChallenges/FixedClauseThreshold.lean`. Clauses in that
+statement have distinct variables; whole clauses are sampled with replacement.
+No exact value of the limiting threshold is claimed. No local replay was run.
+-/
+
+inductive ThresholdSampling
+  | distinctVariables
+  | repeatedVariables
+  deriving DecidableEq
+
+/-- Each exact sampling model has its own evidence disposition. -/
+def classifyThresholdSampling : ThresholdSampling → PvsNPVerdict
+  | .distinctVariables => .citedTheorem
+  | .repeatedVariables => .openProblem
+
+/-- C17a is cited; C17b is the retained local model-transfer obligation.
+This conjunction audits the classification, not either mathematical claim. -/
+theorem threshold_models_audit :
+    classifyThresholdSampling .distinctVariables = .citedTheorem ∧
+    classifyThresholdSampling .repeatedVariables = .openProblem := by
+  exact ⟨rfl, rfl⟩
+
+#check threshold_models_audit
+assert_pure_kernel threshold_models_audit
 
 /-! ## The bridge theorems — genuine proofs by reuse -/
 
@@ -579,10 +615,11 @@ theorem rigorousBracket_verdict :
 theorem cavityPrediction_verdict :
     classifyPvsNPClaim .cavityPrediction = .outOfScope := rfl
 
-/-- **C17 — a threshold constant for k = 3 → open problem.** Friedgut 1999 gives a
-    sharp threshold sequence; Ding, Sly & Sun 2022 give the constant for k ≥ k₀;
-    k = 3 is open, and the permanent sorry `three_sat_threshold_constant_open`
-    types it for the with-replacement model. -/
+/-- **C17b — the repeated-variable threshold → retained open obligation.**
+    C17a cites a limiting threshold for distinct-variable clauses (Carenini 2026;
+    OpenAI family 235, pinned adc7f124). That is not the sampling type of
+    `RandomSAT.satProb`. The permanent statement remains unchanged pending an
+    explicit transfer argument and a corresponding revision of its admission. -/
 theorem thresholdConstantExists_verdict :
     classifyPvsNPClaim .thresholdConstantExists = .openProblem := rfl
 
@@ -720,8 +757,10 @@ theorem p_ne_np_open : PNeNP := by
 
     Friedgut (J. AMS 12, 1017, 1999) proved that random k-SAT has a sharp threshold
     sequence; Ding, Sly & Sun (Ann. Math. 196, 1, 2022) proved the sequence
-    converges to the cavity constant for all k ≥ k₀; for k = 3 the existence of a
-    constant is open, and 4.2667 is a prediction (claim 16).
+    converges to the cavity constant for all k ≥ k₀. The distinct-variable
+    k = 3 existence result is now cited as C17a (Carenini 2026 and the pinned
+    OpenAI release). This C17b statement uses repeated-variable clauses. The
+    numerical value 4.2667 remains a prediction (claim 16).
 
     The shape: a constant α_c such that below (α_c − ε)n clauses the
     satisfiable probability tends to one and above (α_c + ε)n it tends to zero,
@@ -730,9 +769,9 @@ theorem p_ne_np_open : PNeNP := by
 
     CANDOR: NOT degenerately provable — the two limits for small ε are the sharp
     threshold. The equivalence of this model with the literature's
-    distinct-variable model is standard but not formalized, so even a k = 3
-    result in the literature would need that bridge before this sorry could
-    honestly close.
+    distinct-variable model is not formalized here. The now-cited k = 3
+    distinct-variable result still needs that bridge before it establishes this
+    exact statement. The permanent sorry is preserved, not silently discharged.
 
     DO NOT DISCHARGE — the sorry is the marker of the open problem. -/
 theorem three_sat_threshold_constant_open :

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-07T00:18:12Z",
+  "generated": "2026-10-08T00:07:57Z",
   "pairs": [
     {
       "sorry": "self_verification_chain",
@@ -60,6 +60,44 @@
     {
       "sorry": "horizontalLift_exists_unconditional",
       "tokens": [
+        "horizontalLift",
+        "horizontalLift_exists",
+        "horizontalLift_exists_unconditional",
+        "horizontalLift_unique"
+      ],
+      "proposal": "prop-2026-08-04-004",
+      "title": "Layer-7 endgame: the two horizontalLift ODE axioms CANNOT be retired as stated, and they are NOT consumer-free \u2014 restate over a real derivative, or keep and re-document"
+    },
+    {
+      "sorry": "horizontalLift_exists_unconditional",
+      "tokens": [
+        "horizontalLift_exists",
+        "horizontalLift_unique"
+      ],
+      "proposal": "prop-2026-08-04-006",
+      "title": "SOUNDNESS: horizontalLift_ode_existence and horizontalLift_ode_uniqueness are JOINTLY INCONSISTENT \u2014 False is derivable; at least one must change"
+    },
+    {
+      "sorry": "horizontalLift_exists_unconditional",
+      "tokens": [
+        "horizontalLift_exists",
+        "horizontalLift_unique"
+      ],
+      "proposal": "prop-2026-08-04-007",
+      "title": "Option (1) FAILED: [Nontrivial G] does not contain the ODE inconsistency \u2014 horizontality is bundle-blind, so NO bundle-side hypothesis can. Revert-or-keep, and go to option (2)"
+    },
+    {
+      "sorry": "horizontalLift_exists_unconditional",
+      "tokens": [
+        "horizontalLift_exists",
+        "horizontalLift_unique"
+      ],
+      "proposal": "prop-2026-08-05-001",
+      "title": "CORRECTION to prop-2026-08-04-007: the ODE-pair blast radius is NOT zero \u2014 parallelTransport_const_loop and holonomyGroup_one_mem are vacuous TODAY, and a whole-project guard now enforces the bound"
+    },
+    {
+      "sorry": "horizontalLift_exists_unconditional",
+      "tokens": [
         "sorryAx"
       ],
       "proposal": "prop-2026-08-05-002",
@@ -76,6 +114,16 @@
     {
       "sorry": "horizontalLift_exists_unconditional",
       "tokens": [
+        "horizontalLift",
+        "horizontalLift_exists",
+        "horizontalLift_exists_unconditional"
+      ],
+      "proposal": "prop-2026-08-08-003",
+      "title": "Retire the jointly-inconsistent horizontalLift ODE axiom pair \u2014 both replacement theorems are now PROVED; migration plan costed"
+    },
+    {
+      "sorry": "horizontalLift_exists_unconditional",
+      "tokens": [
         "FiberBundle"
       ],
       "proposal": "prop-2026-08-12-011",
@@ -88,6 +136,15 @@
       ],
       "proposal": "prop-2026-09-09-002",
       "title": "SOUNDNESS: freeScalarField_fieldMap_map_add_axiom is KERNEL-REFUTED (single-hypothesis, no ambiguity) - 9 carriers incl. free_scalar_has_mass_gap, and a published paper states the refuted claim as true"
+    },
+    {
+      "sorry": "horizontalLift_exists_unconditional",
+      "tokens": [
+        "horizontalLift_exists_unconditional",
+        "horizontalLift_unique"
+      ],
+      "proposal": "prop-2026-09-11-001",
+      "title": "Demote the R4 blocker re-derivation gate out of BRIEF tier \u2014 its own falsifier fired (pexp-887-01: 0 corrections in 15 sessions)"
     },
     {
       "sorry": "horizontalLift_unique",
@@ -108,10 +165,7 @@
     {
       "sorry": "horizontalLift_unique",
       "tokens": [
-        "BundleHorizontalLift",
-        "PrincipalBundle",
         "SmoothManifoldWithCorners",
-        "exists_bundle_horizontalLift",
         "horizontalLift",
         "horizontalLift_exists",
         "horizontalLift_exists_unconditional",
@@ -127,7 +181,6 @@
       "sorry": "horizontalLift_unique",
       "tokens": [
         "ConnectionForm",
-        "PrincipalBundle",
         "horizontalLift_exists",
         "horizontalLift_unique",
         "mfderivWithin",
@@ -139,7 +192,6 @@
     {
       "sorry": "horizontalLift_unique",
       "tokens": [
-        "BundleHorizontalLift",
         "horizontalLift_exists",
         "horizontalLift_unique",
         "mfderivWithin",
@@ -151,7 +203,6 @@
     {
       "sorry": "horizontalLift_unique",
       "tokens": [
-        "BundleHorizontalLift",
         "horizontalLift_exists",
         "horizontalLift_unique",
         "mfderivWithin"
@@ -170,8 +221,6 @@
     {
       "sorry": "horizontalLift_unique",
       "tokens": [
-        "LocallyTrivialPrincipalBundle",
-        "PrincipalBundle",
         "horizontalLift",
         "horizontalLift_exists",
         "horizontalLift_exists_unconditional",
@@ -208,14 +257,6 @@
     {
       "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "tokens": [
-        "HaagKastler"
-      ],
-      "proposal": "prop-2026-07-27-001",
-      "title": "Add a `represents` field to SpectralMeasure / JointSpectralMeasure \u2014 the operator parameter is currently decorative (s739 triage finding)"
-    },
-    {
-      "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
-      "tokens": [
         "sorryAx"
       ],
       "proposal": "prop-2026-08-05-002",
@@ -224,35 +265,16 @@
     {
       "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
       "tokens": [
-        "CausalSet",
-        "CausalStructure",
         "GlobHypSpacetime",
-        "HKTheory",
-        "HaagKastler",
         "HasCausalOrder",
-        "IsAntichain",
-        "LocallyFiniteOrder",
-        "MinkowskiSpace",
-        "PartialOrder",
         "SpacelikeSeparated",
         "SpacelikeSeparatedRegions",
-        "causalComplement",
-        "causalFuture",
-        "causalPast",
+        "haagKastler_is_lcqft_on_minkowski_unconditional",
         "localityIsTypeable",
-        "lorentzInner",
-        "spacelikeSeparatedRegions_self_iff"
+        "lorentzInner"
       ],
       "proposal": "prop-2026-08-05-005",
       "title": "Attach HasCausalOrder to GlobHypSpacetime \u2014 the s791 unstateability blocker is an INTERFACE gap, not a missing theory, and CausalStructure.lean now supplies the interface"
-    },
-    {
-      "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
-      "tokens": [
-        "MinkowskiSpace"
-      ],
-      "proposal": "prop-2026-08-08-006",
-      "title": "Move the Clay axiom's admissibility conditions from its conclusion to its hypotheses (it is currently FALSE)"
     },
     {
       "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
@@ -277,6 +299,14 @@
       ],
       "proposal": "prop-2026-09-09-002",
       "title": "SOUNDNESS: freeScalarField_fieldMap_map_add_axiom is KERNEL-REFUTED (single-hypothesis, no ambiguity) - 9 carriers incl. free_scalar_has_mass_gap, and a published paper states the refuted claim as true"
+    },
+    {
+      "sorry": "haagKastler_is_lcqft_on_minkowski_unconditional",
+      "tokens": [
+        "haagKastler_is_lcqft_on_minkowski_unconditional"
+      ],
+      "proposal": "prop-2026-09-11-001",
+      "title": "Demote the R4 blocker re-derivation gate out of BRIEF tier \u2014 its own falsifier fired (pexp-887-01: 0 corrections in 15 sessions)"
     },
     {
       "sorry": "Wightman_massGap_implies_OS_massGap",
@@ -317,6 +347,7 @@
     {
       "sorry": "Wightman_massGap_implies_OS_massGap",
       "tokens": [
+        "Wightman_massGap_implies_OS_massGap",
         "hasMassGap"
       ],
       "proposal": "prop-2026-08-05-005",
@@ -430,9 +461,19 @@
       "title": "SOUNDNESS: freeScalarField_fieldMap_map_add_axiom is KERNEL-REFUTED (single-hypothesis, no ambiguity) - 9 carriers incl. free_scalar_has_mass_gap, and a published paper states the refuted claim as true"
     },
     {
+      "sorry": "Wightman_massGap_implies_OS_massGap",
+      "tokens": [
+        "Wightman_massGap_implies_OS_massGap"
+      ],
+      "proposal": "prop-2026-09-11-001",
+      "title": "Demote the R4 blocker re-derivation gate out of BRIEF tier \u2014 its own falsifier fired (pexp-887-01: 0 corrections in 15 sessions)"
+    },
+    {
       "sorry": "latticeGapSurvivesContinuumLimit_unconditional",
       "tokens": [
-        "LatticeLimit"
+        "ContinuumLimit",
+        "LatticeLimit",
+        "yang_mills_continuum_limit_unconditional"
       ],
       "proposal": "prop-2026-07-12-001",
       "title": "Triage the 8 degenerate-witness mode-b sites (supersedes/extends prop-2026-06-12-001 with s711 detector evidence)"
@@ -443,6 +484,7 @@
         "LatticeLimit",
         "TransferMatrix",
         "cpt_preserves_mass_gap",
+        "latticeGapSurvivesContinuumLimit_unconditional",
         "uv_stability"
       ],
       "proposal": "prop-2026-08-05-006",
@@ -452,7 +494,9 @@
       "sorry": "latticeGapSurvivesContinuumLimit_unconditional",
       "tokens": [
         "latticeGap",
-        "uv_stability"
+        "latticeGapSurvivesContinuumLimit_unconditional",
+        "uv_stability",
+        "yang_mills_continuum_limit_unconditional"
       ],
       "proposal": "prop-2026-08-20-002",
       "title": "Add an inhabitation-only proof-kind: 12 of 24 gate-held weak witnesses are classified genuine, four with docstrings saying they carry no content"
@@ -460,6 +504,15 @@
     {
       "sorry": "latticeGapSurvivesContinuumLimit_unconditional",
       "tokens": [
+        "inhabitation_only"
+      ],
+      "proposal": "prop-2026-08-26-001",
+      "title": "s887 process reform \u2014 consolidated D1-D6 package (one approval session): summit reframe, roads-as-scheduler, two honest-count buckets, external solvers, OSforGFF posture, housekeeping batch"
+    },
+    {
+      "sorry": "latticeGapSurvivesContinuumLimit_unconditional",
+      "tokens": [
+        "latticeGapSurvivesContinuumLimit_unconditional",
         "uv_stability"
       ],
       "proposal": "prop-2026-09-11-001",

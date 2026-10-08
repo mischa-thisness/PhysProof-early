@@ -1,5 +1,5 @@
 {
-  "generated": "2026-07-30T01:22:23.063712+00:00",
+  "generated": "2026-10-07T23:55:32.089624+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -34,7 +34,7 @@
     {
       "name": "PhysProof.hardware_preserves_gap_detection",
       "file": "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean",
-      "line": 126,
+      "line": 127,
       "kind": "theorem",
       "tier": "unreachable_theorem",
       "severity": "high",
@@ -54,11 +54,40 @@
           "binder": "hspec : HardwareSpec execute",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean:119",
+          "defined_at": "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean:120",
           "defined_kind": "def"
         }
       ],
       "signature_preview": "(execute : List BFInstruction \u2192 List UInt8 \u2192 Option (List UInt8)) (hspec : HardwareSpec execute) (prog : List BFInstruction) (input : List UInt8) (fuel : Nat) (hgap : bfRunOnInput prog input fuel = some [1]) : execute pr"
+    },
+    {
+      "name": "PhysProof.gribov_no_global_gauge",
+      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "line": 769,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": "done",
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.GribovAdmissibleTopology"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.GribovAdmissibleTopology",
+          "base": "GribovAdmissibleTopology",
+          "bracket": "(",
+          "binder": "h\u03c4 : GribovAdmissibleTopology \u03c4",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:659",
+          "defined_kind": "opaque"
+        }
+      ],
+      "signature_preview": "(\u03c4 : TopologicalSpace (ConnectionForm G P M PB)) (h\u03c4 : GribovAdmissibleTopology \u03c4) (hG : \u00ac \u2200 (g h : G), g * h = h * g) : \u00ac \u2203 (S : Set (ConnectionForm G P M PB)), IsContinuousGaugeSlice \u03c4 S := gribov_no_global_gauge_axiom"
     },
     {
       "name": "PhysProof.legendreTransform_bddAbove",
@@ -146,6 +175,35 @@
         }
       ],
       "signature_preview": "(m : \u211d) (hm : 0 < m) (V : EuclideanSpace \u211d (Fin 3) \u2192 \u211d) (\u03c8 : \u211d \u2192 EuclideanSpace \u211d (Fin 3) \u2192 \u2102) (_hschrod : schrodingerWavefunction m hm V \u03c8) (hnorm : \u222b x, \u2016\u03c8 0 x\u2016 ^ 2 = 1) (h"
+    },
+    {
+      "name": "PhysProof.Cognition.no_finite_test_certifies_aperiodicity",
+      "file": "PhysProof/Foundations/Cognition/SuperTuring.lean",
+      "line": 326,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.Cognition.Aperiodic"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.Cognition.Aperiodic",
+          "base": "Aperiodic",
+          "bracket": "(",
+          "binder": "hsound : \u2200 s : \u2115 \u2192 \u211d, test (fun i => s (i : \u2115)) = true \u2192 Aperiodic s",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Foundations/Cognition/SuperTuring.lean:309",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(N : \u2115) (test : (Fin (N + 1) \u2192 \u211d) \u2192 Bool) (hsound : \u2200 s : \u2115 \u2192 \u211d, test (fun i => s (i : \u2115)) = true \u2192 Aperiodic s) : \u2200 s : \u2115 \u2192 \u211d, test (fun i => s (i : \u2115)) = false := by intro s by_contra hfire have htrue : test (fun i : F"
     },
     {
       "name": "PhysProof.Metatheory.TaoICM.indigestion_under_WH",
@@ -237,7 +295,7 @@
     {
       "name": "PhysProof.clustering_squared_bound",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1192,
+      "line": 1201,
       "kind": "theorem",
       "tier": "unreachable_theorem",
       "severity": "high",
@@ -266,7 +324,7 @@
     {
       "name": "PhysProof.massGap_implies_clustering_implies_recovery",
       "file": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean",
-      "line": 1253,
+      "line": 1262,
       "kind": "theorem",
       "tier": "unreachable_theorem",
       "severity": "high",
@@ -295,7 +353,7 @@
     {
       "name": "PhysProof.bianchi_identity",
       "file": "PhysProof/Physics/Classical/YangMillsClassical.lean",
-      "line": 660,
+      "line": 715,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -318,7 +376,7 @@
           "binder": "_hla : BracketLeftAdd bracket",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Physics/Classical/YangMillsClassical.lean:619",
+          "defined_at": "PhysProof/Physics/Classical/YangMillsClassical.lean:674",
           "defined_kind": "abbrev"
         },
         {
@@ -328,7 +386,7 @@
           "binder": "_hra : BracketRightAdd bracket",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Physics/Classical/YangMillsClassical.lean:624",
+          "defined_at": "PhysProof/Physics/Classical/YangMillsClassical.lean:679",
           "defined_kind": "abbrev"
         },
         {
@@ -338,7 +396,7 @@
           "binder": "hJ : BracketJacobi bracket",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Physics/Classical/YangMillsClassical.lean:629",
+          "defined_at": "PhysProof/Physics/Classical/YangMillsClassical.lean:684",
           "defined_kind": "abbrev"
         },
         {
@@ -348,7 +406,7 @@
           "binder": "hskew : BracketSkew bracket",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Physics/Classical/YangMillsClassical.lean:635",
+          "defined_at": "PhysProof/Physics/Classical/YangMillsClassical.lean:690",
           "defined_kind": "abbrev"
         },
         {
@@ -358,236 +416,16 @@
           "binder": "A : GaugeField gAlg",
           "state": "supplied",
           "producer_count": 2,
-          "defined_at": "PhysProof/Physics/Classical/YangMillsClassical.lean:249",
+          "defined_at": "PhysProof/Physics/Classical/YangMillsClassical.lean:250",
           "defined_kind": "structure"
         }
       ],
       "signature_preview": "{gAlg : Type*} [NormedAddCommGroup gAlg] [NormedSpace \u211d gAlg] (bracket : gAlg \u2192 gAlg \u2192 gAlg) (_hla : BracketLeftAdd bracket) (_hra : BracketRightAdd bracket) (hJ : BracketJacobi bracket) (hskew : BracketSkew bracket) (br"
     },
     {
-      "name": "PhysProof.it_from_bit_bridge",
-      "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 252,
-      "kind": "theorem",
-      "tier": "premise_currently_unsuppliable",
-      "severity": "medium",
-      "proof_state": "closed",
-      "sorry_db_status": "done",
-      "premises_in_repo": 6,
-      "unsuppliable": [
-        "PhysProof.FiniteSpectrumEmbedsInSpectrum",
-        "PhysProof.SpectralMeasureSupportsSpectrum"
-      ],
-      "placeholder_only": [],
-      "class_without_instance": [],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.UnboundedOperator",
-          "base": "UnboundedOperator",
-          "bracket": "(",
-          "binder": "T : UnboundedOperator H",
-          "state": "supplied",
-          "producer_count": 28,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
-          "defined_kind": "structure"
-        },
-        {
-          "symbol": "PhysProof.UnboundedOperator.IsSelfAdjoint",
-          "base": "IsSelfAdjoint",
-          "bracket": "(",
-          "binder": "hsa : T.IsSelfAdjoint",
-          "state": "supplied",
-          "producer_count": 42,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
-          "defined_kind": "def"
-        },
-        {
-          "symbol": "PhysProof.SpectralMeasure",
-          "base": "SpectralMeasure",
-          "bracket": "(",
-          "binder": "E : SpectralMeasure T hsa",
-          "state": "supplied",
-          "producer_count": 7,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4712",
-          "defined_kind": "structure"
-        },
-        {
-          "symbol": "PhysProof.FiniteSpectrumEmbedsInSpectrum",
-          "base": "FiniteSpectrumEmbedsInSpectrum",
-          "bracket": "(",
-          "binder": "hembed : FiniteSpectrumEmbedsInSpectrum spec T",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:148",
-          "defined_kind": "def"
-        },
-        {
-          "symbol": "PhysProof.HasMassGap",
-          "base": "HasMassGap",
-          "bracket": "(",
-          "binder": "hgap : HasMassGap T hsa E \u0394",
-          "state": "supplied",
-          "producer_count": 15,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4726",
-          "defined_kind": "def"
-        },
-        {
-          "symbol": "PhysProof.SpectralMeasureSupportsSpectrum",
-          "base": "SpectralMeasureSupportsSpectrum",
-          "bracket": "(",
-          "binder": "hE_support : SpectralMeasureSupportsSpectrum E",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:182",
-          "defined_kind": "def"
-        }
-      ],
-      "signature_preview": "(T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (spec : FiniteSpectrum) (hembed : FiniteSpectrumEmbedsInSpectrum spec T) (\u0394 : \u211d) (hgap : HasMassGap T hsa E \u0394) (h0 : (0 : Nat) \u2208 spec) (hexcit"
-    },
-    {
-      "name": "PhysProof.bit_implies_it_unconditional",
-      "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 597,
-      "kind": "theorem",
-      "tier": "premise_currently_unsuppliable",
-      "severity": "medium",
-      "proof_state": "closed",
-      "sorry_db_status": "done",
-      "premises_in_repo": 5,
-      "unsuppliable": [
-        "PhysProof.RationalSpectrumHasGap",
-        "PhysProof.SpectralMeasureSupportsSpectrum"
-      ],
-      "placeholder_only": [],
-      "class_without_instance": [],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.UnboundedOperator",
-          "base": "UnboundedOperator",
-          "bracket": "(",
-          "binder": "T : UnboundedOperator H",
-          "state": "supplied",
-          "producer_count": 28,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
-          "defined_kind": "structure"
-        },
-        {
-          "symbol": "PhysProof.UnboundedOperator.IsSelfAdjoint",
-          "base": "IsSelfAdjoint",
-          "bracket": "(",
-          "binder": "hsa : T.IsSelfAdjoint",
-          "state": "supplied",
-          "producer_count": 42,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
-          "defined_kind": "def"
-        },
-        {
-          "symbol": "PhysProof.SpectralMeasure",
-          "base": "SpectralMeasure",
-          "bracket": "(",
-          "binder": "E : SpectralMeasure T hsa",
-          "state": "supplied",
-          "producer_count": 7,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4712",
-          "defined_kind": "structure"
-        },
-        {
-          "symbol": "PhysProof.RationalSpectrumHasGap",
-          "base": "RationalSpectrumHasGap",
-          "bracket": "(",
-          "binder": "hgap : \u2203 \u0394\u2080 : \u211a, 0 < \u0394\u2080 \u2227 \u2200 (spec : RationalSpectrum), (0 : \u211a) \u2208 spec \u2192 (\u2203 e \u2208 spec, e \u2260 0",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:331",
-          "defined_kind": "def"
-        },
-        {
-          "symbol": "PhysProof.SpectralMeasureSupportsSpectrum",
-          "base": "SpectralMeasureSupportsSpectrum",
-          "bracket": "(",
-          "binder": "hE_support : SpectralMeasureSupportsSpectrum E",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:182",
-          "defined_kind": "def"
-        }
-      ],
-      "signature_preview": "(T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (hgap : \u2203 \u0394\u2080 : \u211a, 0 < \u0394\u2080 \u2227 \u2200 (spec : RationalSpectrum), (0 : \u211a) \u2208 spec \u2192 (\u2203 e \u2208 spec, e \u2260 0) \u2192 RationalSpectrumEmbedsInSpectrum spec T \u2192 Ratio"
-    },
-    {
-      "name": "PhysProof.yang_mills_it_from_bit",
-      "file": "PhysProof/Targets/YangMillsMassGap.lean",
-      "line": 658,
-      "kind": "theorem",
-      "tier": "premise_currently_unsuppliable",
-      "severity": "medium",
-      "proof_state": "closed",
-      "sorry_db_status": "done",
-      "premises_in_repo": 5,
-      "unsuppliable": [
-        "PhysProof.FiniteSpectrumEmbedsInSpectrum",
-        "PhysProof.SpectralMeasureSupportsSpectrum"
-      ],
-      "placeholder_only": [],
-      "class_without_instance": [],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.CompactSimpleLieGroup",
-          "base": "CompactSimpleLieGroup",
-          "bracket": "[",
-          "binder": "CompactSimpleLieGroup G",
-          "state": "supplied",
-          "producer_count": 12,
-          "defined_at": "PhysProof/Algebra/LieGroup/CompactSimple.lean:249",
-          "defined_kind": "class"
-        },
-        {
-          "symbol": "PhysProof.WightmanTheory",
-          "base": "WightmanTheory",
-          "bracket": "(",
-          "binder": "qft : WightmanTheory (yangMillsFieldContent G) H_space",
-          "state": "supplied",
-          "producer_count": 3,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:457",
-          "defined_kind": "structure"
-        },
-        {
-          "symbol": "PhysProof.HKTheory.hasMassGap",
-          "base": "hasMassGap",
-          "bracket": "(",
-          "binder": "hgap : qft.hasMassGap \u0394",
-          "state": "supplied",
-          "producer_count": 49,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:451",
-          "defined_kind": "def"
-        },
-        {
-          "symbol": "PhysProof.FiniteSpectrumEmbedsInSpectrum",
-          "base": "FiniteSpectrumEmbedsInSpectrum",
-          "bracket": "(",
-          "binder": "hembed : FiniteSpectrumEmbedsInSpectrum spec (qft.energyMomentumOp 0)",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:148",
-          "defined_kind": "def"
-        },
-        {
-          "symbol": "PhysProof.SpectralMeasureSupportsSpectrum",
-          "base": "SpectralMeasureSupportsSpectrum",
-          "bracket": "(",
-          "binder": "hE_support : SpectralMeasureSupportsSpectrum qft.spectralMeasureH",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:182",
-          "defined_kind": "def"
-        }
-      ],
-      "signature_preview": "(G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (H_space : Type*) [NormedAddCommGroup H_space] [InnerProductSpace \u2102 H_space] [CompleteSpace H_space] (qft : WightmanTheory (yangMillsFieldContent G) H_"
-    },
-    {
       "name": "PhysProof.spectral_gap_implies_exponential_decay",
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 919,
+      "line": 920,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -608,7 +446,7 @@
           "bracket": "(",
           "binder": "Ham : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 28,
+          "producer_count": 31,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -618,7 +456,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 42,
+          "producer_count": 52,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -628,8 +466,8 @@
           "bracket": "(",
           "binder": "E : SpectralMeasure Ham hsa",
           "state": "supplied",
-          "producer_count": 7,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4712",
+          "producer_count": 8,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:780",
           "defined_kind": "structure"
         },
         {
@@ -638,8 +476,8 @@
           "bracket": "(",
           "binder": "_hgap : HasMassGap Ham hsa E \u0394",
           "state": "supplied",
-          "producer_count": 15,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4726",
+          "producer_count": 13,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:811",
           "defined_kind": "def"
         },
         {
@@ -649,7 +487,7 @@
           "binder": "hOmega : Ham.IsGroundState Omega",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:196",
+          "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:197",
           "defined_kind": "def"
         },
         {
@@ -659,7 +497,7 @@
           "binder": "_sep : SpatialSeparation A B d",
           "state": "class-without-instance",
           "producer_count": 1,
-          "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:264",
+          "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:265",
           "defined_kind": "class"
         },
         {
@@ -669,7 +507,7 @@
           "binder": "hdecay : ExcitedDecayBound A B Omega \u0394 d",
           "state": "supplied",
           "producer_count": 3,
-          "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:696",
+          "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:697",
           "defined_kind": "def"
         }
       ],
@@ -678,7 +516,7 @@
     {
       "name": "PhysProof.exponential_decay_implies_spectral_gap",
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 984,
+      "line": 985,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -697,7 +535,7 @@
           "bracket": "(",
           "binder": "Ham : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 28,
+          "producer_count": 31,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -707,7 +545,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 42,
+          "producer_count": 52,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -717,8 +555,8 @@
           "bracket": "(",
           "binder": "E : SpectralMeasure Ham hsa",
           "state": "supplied",
-          "producer_count": 7,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4712",
+          "producer_count": 8,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:780",
           "defined_kind": "structure"
         },
         {
@@ -728,7 +566,7 @@
           "binder": "hOmega : Ham.IsGroundState Omega",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:196",
+          "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:197",
           "defined_kind": "def"
         }
       ],
@@ -737,7 +575,7 @@
     {
       "name": "PhysProof.logSobolev_implies_spectral_gap",
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 1436,
+      "line": 1450,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -756,7 +594,7 @@
           "bracket": "(",
           "binder": "Ham : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 28,
+          "producer_count": 31,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -766,7 +604,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 42,
+          "producer_count": 52,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -776,8 +614,8 @@
           "bracket": "(",
           "binder": "E : SpectralMeasure Ham hsa",
           "state": "supplied",
-          "producer_count": 7,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4712",
+          "producer_count": 8,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:780",
           "defined_kind": "structure"
         },
         {
@@ -786,8 +624,8 @@
           "bracket": "(",
           "binder": "hLSI : LogSobInequality H \u03b1",
           "state": "supplied",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:1308",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:1318",
           "defined_kind": "structure"
         },
         {
@@ -797,7 +635,7 @@
           "binder": "_hOmega : Ham.IsGroundState Omega",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:196",
+          "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:197",
           "defined_kind": "def"
         }
       ],
@@ -806,7 +644,7 @@
     {
       "name": "PhysProof.invariance_theorem",
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 391,
+      "line": 406,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -825,8 +663,8 @@
           "bracket": "(",
           "binder": "U\u2081 U\u2082 : UniversalInterpreter",
           "state": "supplied",
-          "producer_count": 3,
-          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:159",
+          "producer_count": 5,
+          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:158",
           "defined_kind": "structure"
         },
         {
@@ -836,7 +674,7 @@
           "binder": "hsim\u2081\u2082 : CanSimulate U\u2081 U\u2082 c\u2081\u2082",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:329",
+          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:344",
           "defined_kind": "def"
         }
       ],
@@ -864,7 +702,7 @@
           "bracket": "(",
           "binder": "S : PhysicalAwareSystem",
           "state": "supplied",
-          "producer_count": 13,
+          "producer_count": 15,
           "defined_at": "PhysProof/Foundations/Awareness/Core.lean:152",
           "defined_kind": "structure"
         },
@@ -874,7 +712,7 @@
           "bracket": "(",
           "binder": "B\u2081 B\u2082 : EmpiricalBenchmark",
           "state": "supplied",
-          "producer_count": 7,
+          "producer_count": 8,
           "defined_at": "PhysProof/Foundations/Awareness/Core.lean:145",
           "defined_kind": "structure"
         },
@@ -972,7 +810,7 @@
     {
       "name": "PhysProof.QuantumDarwinism.born_rule_from_envariance",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 1022,
+      "line": 1090,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -991,8 +829,8 @@
           "bracket": "(",
           "binder": "sd : SchmidtDecomposition d H_S H_E",
           "state": "supplied",
-          "producer_count": 2,
-          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:209",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:210",
           "defined_kind": "structure"
         },
         {
@@ -1002,7 +840,7 @@
           "binder": "henv_axiom : EnvarianceAxiom d prob sd",
           "state": "supplied",
           "producer_count": 1,
-          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:923",
+          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:991",
           "defined_kind": "def"
         },
         {
@@ -1012,7 +850,7 @@
           "binder": "hfine : FineGrainingAxiom d prob sd",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:993",
+          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:1061",
           "defined_kind": "def"
         }
       ],
@@ -1021,7 +859,7 @@
     {
       "name": "PhysProof.QuantumDarwinism.quantum_darwinism_implies_born_rule",
       "file": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean",
-      "line": 1065,
+      "line": 1133,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1040,8 +878,8 @@
           "bracket": "(",
           "binder": "model : PureDecoherenceModel d H_S H_E",
           "state": "supplied",
-          "producer_count": 2,
-          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean:215",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Einselection.lean:216",
           "defined_kind": "structure"
         },
         {
@@ -1050,8 +888,8 @@
           "bracket": "(",
           "binder": "sd : SchmidtDecomposition d H_S H_E",
           "state": "supplied",
-          "producer_count": 2,
-          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:209",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:210",
           "defined_kind": "structure"
         },
         {
@@ -1061,7 +899,7 @@
           "binder": "henv_axiom : EnvarianceAxiom d prob sd",
           "state": "supplied",
           "producer_count": 1,
-          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:923",
+          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:991",
           "defined_kind": "def"
         },
         {
@@ -1071,7 +909,7 @@
           "binder": "hfine : FineGrainingAxiom d prob sd",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:993",
+          "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:1061",
           "defined_kind": "def"
         }
       ],
@@ -1099,8 +937,8 @@
           "bracket": "(",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:172",
+          "producer_count": 6,
+          "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:265",
           "defined_kind": "structure"
         },
         {
@@ -1109,7 +947,7 @@
           "bracket": "(",
           "binder": "\u03c9 : ConnectionForm G P M PB",
           "state": "supplied",
-          "producer_count": 2,
+          "producer_count": 4,
           "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:254",
           "defined_kind": "structure"
         },
@@ -1129,7 +967,7 @@
     {
       "name": "PhysProof.LCQFT.relative_cauchy_evolution_unconditional",
       "file": "PhysProof/Physics/QFT/Axioms/LCQFT.lean",
-      "line": 481,
+      "line": 667,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1148,8 +986,8 @@
           "bracket": "(",
           "binder": "A : LocCovQFTTheory",
           "state": "supplied",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFT.lean:315",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFT.lean:394",
           "defined_kind": "structure"
         },
         {
@@ -1158,7 +996,7 @@
           "bracket": "(",
           "binder": "M N : GlobHypSpacetime",
           "state": "supplied",
-          "producer_count": 1,
+          "producer_count": 5,
           "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFT.lean:151",
           "defined_kind": "structure"
         },
@@ -1168,8 +1006,8 @@
           "bracket": "(",
           "binder": "f : LocMorphism M N",
           "state": "supplied",
-          "producer_count": 3,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFT.lean:189",
+          "producer_count": 8,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFT.lean:202",
           "defined_kind": "structure"
         },
         {
@@ -1179,24 +1017,24 @@
           "binder": "hf : IsCauchyMorphism M N f",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFT.lean:304",
+          "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFT.lean:383",
           "defined_kind": "def"
         }
       ],
       "signature_preview": "(A : LocCovQFTTheory) (M N : GlobHypSpacetime) (f : LocMorphism M N) (hf : IsCauchyMorphism M N f) : \u2200 (b : A.algebra N), \u2203 (a : A.algebra M), A.push f a = b := by"
     },
     {
-      "name": "PhysProof.spectrum_avoids_gap",
+      "name": "PhysProof.it_from_bit_bridge",
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 198,
+      "line": 278,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
       "proof_state": "closed",
       "sorry_db_status": "done",
-      "premises_in_repo": 5,
+      "premises_in_repo": 6,
       "unsuppliable": [
-        "PhysProof.SpectralMeasureSupportsSpectrum"
+        "PhysProof.FiniteSpectrumEmbedsInSpectrum"
       ],
       "placeholder_only": [],
       "class_without_instance": [],
@@ -1207,7 +1045,7 @@
           "bracket": "(",
           "binder": "T : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 28,
+          "producer_count": 31,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -1217,7 +1055,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 42,
+          "producer_count": 52,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -1227,9 +1065,19 @@
           "bracket": "(",
           "binder": "E : SpectralMeasure T hsa",
           "state": "supplied",
-          "producer_count": 7,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4712",
+          "producer_count": 8,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:780",
           "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.FiniteSpectrumEmbedsInSpectrum",
+          "base": "FiniteSpectrumEmbedsInSpectrum",
+          "bracket": "(",
+          "binder": "hembed : FiniteSpectrumEmbedsInSpectrum spec T",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:152",
+          "defined_kind": "def"
         },
         {
           "symbol": "PhysProof.HasMassGap",
@@ -1237,8 +1085,8 @@
           "bracket": "(",
           "binder": "hgap : HasMassGap T hsa E \u0394",
           "state": "supplied",
-          "producer_count": 15,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4726",
+          "producer_count": 13,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:811",
           "defined_kind": "def"
         },
         {
@@ -1246,27 +1094,26 @@
           "base": "SpectralMeasureSupportsSpectrum",
           "bracket": "(",
           "binder": "hE_support : SpectralMeasureSupportsSpectrum E",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:182",
+          "state": "supplied",
+          "producer_count": 1,
+          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:188",
           "defined_kind": "def"
         }
       ],
-      "signature_preview": "(T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (\u0394 : \u211d) (hgap : HasMassGap T hsa E \u0394) (r : \u211d) (hr_pos : 0 < r) (hr_lt : r < \u0394) (hr_spec : (r : \u2102) \u2208 T.spectrum) (hE_support : SpectralMeasureS"
+      "signature_preview": "(T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (spec : FiniteSpectrum) (hembed : FiniteSpectrumEmbedsInSpectrum spec T) (\u0394 : \u211d) (hgap : HasMassGap T hsa E \u0394) (h0 : (0 : Nat) \u2208 spec) (hexcit"
     },
     {
-      "name": "<example@987>",
-      "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
-      "line": 987,
-      "kind": "example",
+      "name": "PhysProof.bit_implies_it_unconditional",
+      "file": "PhysProof/Targets/ItFromBitBridge.lean",
+      "line": 764,
+      "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
       "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 6,
+      "sorry_db_status": "done",
+      "premises_in_repo": 5,
       "unsuppliable": [
-        "PhysProof.FiniteSpectrumEmbedsInSpectrum",
-        "PhysProof.SpectralMeasureSupportsSpectrum"
+        "PhysProof.RationalSpectrumHasGap"
       ],
       "placeholder_only": [],
       "class_without_instance": [],
@@ -1275,9 +1122,9 @@
           "symbol": "PhysProof.UnboundedOperator",
           "base": "UnboundedOperator",
           "bracket": "(",
-          "binder": "H_crystal : UnboundedOperator H_space",
+          "binder": "T : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 28,
+          "producer_count": 31,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -1285,9 +1132,9 @@
           "symbol": "PhysProof.UnboundedOperator.IsSelfAdjoint",
           "base": "IsSelfAdjoint",
           "bracket": "(",
-          "binder": "hsa : H_crystal.IsSelfAdjoint",
+          "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 42,
+          "producer_count": 52,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -1295,30 +1142,20 @@
           "symbol": "PhysProof.SpectralMeasure",
           "base": "SpectralMeasure",
           "bracket": "(",
-          "binder": "E : SpectralMeasure H_crystal hsa",
+          "binder": "E : SpectralMeasure T hsa",
           "state": "supplied",
-          "producer_count": 7,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4712",
+          "producer_count": 8,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:780",
           "defined_kind": "structure"
         },
         {
-          "symbol": "PhysProof.HasBandGap",
-          "base": "HasBandGap",
+          "symbol": "PhysProof.RationalSpectrumHasGap",
+          "base": "RationalSpectrumHasGap",
           "bracket": "(",
-          "binder": "hgap : HasBandGap H_crystal hsa E \u0394",
-          "state": "supplied",
-          "producer_count": 2,
-          "defined_at": "PhysProof/Physics/CondensedMatter/BandGap.lean:842",
-          "defined_kind": "abbrev"
-        },
-        {
-          "symbol": "PhysProof.FiniteSpectrumEmbedsInSpectrum",
-          "base": "FiniteSpectrumEmbedsInSpectrum",
-          "bracket": "(",
-          "binder": "hembed : FiniteSpectrumEmbedsInSpectrum spec H_crystal",
+          "binder": "hgap : \u2203 \u0394\u2080 : \u211a, 0 < \u0394\u2080 \u2227 \u2200 (spec : RationalSpectrum), (0 : \u211a) \u2208 spec \u2192 (\u2203 e \u2208 spec, e \u2260 0",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:148",
+          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:448",
           "defined_kind": "def"
         },
         {
@@ -1326,18 +1163,207 @@
           "base": "SpectralMeasureSupportsSpectrum",
           "bracket": "(",
           "binder": "hE_support : SpectralMeasureSupportsSpectrum E",
-          "state": "unsuppliable",
-          "producer_count": 0,
-          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:182",
+          "state": "supplied",
+          "producer_count": 1,
+          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:188",
           "defined_kind": "def"
         }
       ],
-      "signature_preview": "{H_space : Type*} [NormedAddCommGroup H_space] [InnerProductSpace \u2102 H_space] [CompleteSpace H_space] (H_crystal : UnboundedOperator H_space) (hsa : H_crystal.IsSelfAdjoint) (E : SpectralMeasure H_crystal hsa) (\u0394 : \u211d) (hg"
+      "signature_preview": "(T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (hgap : \u2203 \u0394\u2080 : \u211a, 0 < \u0394\u2080 \u2227 \u2200 (spec : RationalSpectrum), (0 : \u211a) \u2208 spec \u2192 (\u2203 e \u2208 spec, e \u2260 0) \u2192 RationalSpectrumEmbedsInSpectrum spec T \u2192 Ratio"
+    },
+    {
+      "name": "PhysProof.yang_mills_it_from_bit",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 876,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": "done",
+      "premises_in_repo": 5,
+      "unsuppliable": [
+        "PhysProof.FiniteSpectrumEmbedsInSpectrum"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.CompactSimpleLieGroup",
+          "base": "CompactSimpleLieGroup",
+          "bracket": "[",
+          "binder": "CompactSimpleLieGroup G",
+          "state": "supplied",
+          "producer_count": 12,
+          "defined_at": "PhysProof/Algebra/LieGroup/CompactSimple.lean:245",
+          "defined_kind": "class"
+        },
+        {
+          "symbol": "PhysProof.WightmanTheory",
+          "base": "WightmanTheory",
+          "bracket": "(",
+          "binder": "qft : WightmanTheory (yangMillsFieldContent G) H_space",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:461",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.HKTheory.hasMassGap",
+          "base": "hasMassGap",
+          "bracket": "(",
+          "binder": "hgap : qft.hasMassGap \u0394",
+          "state": "supplied",
+          "producer_count": 52,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:451",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof.FiniteSpectrumEmbedsInSpectrum",
+          "base": "FiniteSpectrumEmbedsInSpectrum",
+          "bracket": "(",
+          "binder": "hembed : FiniteSpectrumEmbedsInSpectrum spec (qft.energyMomentumOp 0)",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:152",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof.SpectralMeasureSupportsSpectrumB",
+          "base": "SpectralMeasureSupportsSpectrumB",
+          "bracket": "(",
+          "binder": "hE_support : SpectralMeasureSupportsSpectrumB qft.spectralMeasureH",
+          "state": "supplied",
+          "producer_count": 1,
+          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:331",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (H_space : Type*) [NormedAddCommGroup H_space] [InnerProductSpace \u2102 H_space] [CompleteSpace H_space] (qft : WightmanTheory (yangMillsFieldContent G) H_"
+    },
+    {
+      "name": "PhysProof.ode_axiom_pair_unsatisfiable",
+      "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
+      "line": 686,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 4,
+      "unsuppliable": [
+        "PhysProof.HorizontalLiftOdeExistenceProperty",
+        "PhysProof.HorizontalLiftOdeUniquenessProperty"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.PrincipalBundle",
+          "base": "PrincipalBundle",
+          "bracket": "{",
+          "binder": "PB : PrincipalBundle PUnit.{1} P P",
+          "state": "supplied",
+          "producer_count": 6,
+          "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:265",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ConnectionForm",
+          "base": "ConnectionForm",
+          "bracket": "(",
+          "binder": "\u03c9 : ConnectionForm PUnit.{1} P P PB",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:254",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.HorizontalLiftOdeExistenceProperty",
+          "base": "HorizontalLiftOdeExistenceProperty",
+          "bracket": "(",
+          "binder": "hex : \u2200 \u03c3\u2080 : Set.Icc (0:\u211d) 1 \u2192 P, HorizontalLiftOdeExistenceProperty \u03c9 \u03c3\u2080 (\u03c3\u2080 \u27e80, by norm_",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:1030",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof.HorizontalLiftOdeUniquenessProperty",
+          "base": "HorizontalLiftOdeUniquenessProperty",
+          "bracket": "(",
+          "binder": "huniq : HorizontalLiftOdeUniquenessProperty \u03c9' (fun _ => x)",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:1310",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{P : Type} [TopologicalSpace P] [MulAction PUnit.{1} P] {PB : PrincipalBundle PUnit.{1} P P} (hproj : \u2200 p, PB.proj p = p) (\u03c9 : ConnectionForm PUnit.{1} P P PB) (hex : \u2200 \u03c3\u2080 : Set.Icc (0:\u211d) 1 \u2192 P, HorizontalLiftOdeExistenc"
+    },
+    {
+      "name": "PhysProof.HorizontalLiftOdeUniquenessProperty.existsUnique_lift",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1518,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 4,
+      "unsuppliable": [
+        "PhysProof.HorizontalLiftOdeExistenceProperty",
+        "PhysProof.HorizontalLiftOdeUniquenessProperty"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.PrincipalBundle",
+          "base": "PrincipalBundle",
+          "bracket": "{",
+          "binder": "PB : PrincipalBundle G P M",
+          "state": "supplied",
+          "producer_count": 6,
+          "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:265",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ConnectionForm",
+          "base": "ConnectionForm",
+          "bracket": "{",
+          "binder": "\u03c9 : ConnectionForm G P M PB",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:254",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.HorizontalLiftOdeExistenceProperty",
+          "base": "HorizontalLiftOdeExistenceProperty",
+          "bracket": "(",
+          "binder": "hex : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:1030",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof.HorizontalLiftOdeUniquenessProperty",
+          "base": "HorizontalLiftOdeUniquenessProperty",
+          "bracket": "(",
+          "binder": "huniq : HorizontalLiftOdeUniquenessProperty \u03c9 \u03b3",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:1310",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 "
     },
     {
       "name": "PhysProof.UnboundedOperator.IsGroundState.norm_eq",
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 202,
+      "line": 203,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1356,7 +1382,7 @@
           "bracket": "{",
           "binder": "Ham : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 28,
+          "producer_count": 31,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -1367,7 +1393,7 @@
           "binder": "h\u03a9 : Ham.IsGroundState Omega",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:196",
+          "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:197",
           "defined_kind": "def"
         }
       ],
@@ -1376,7 +1402,7 @@
     {
       "name": "PhysProof.hasMassGap_of_dirichletFormLink",
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
-      "line": 1388,
+      "line": 1402,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1395,7 +1421,7 @@
           "bracket": "(",
           "binder": "Ham : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 28,
+          "producer_count": 31,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -1405,7 +1431,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 42,
+          "producer_count": 52,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -1415,8 +1441,8 @@
           "bracket": "(",
           "binder": "E : SpectralMeasure Ham hsa",
           "state": "supplied",
-          "producer_count": 7,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4712",
+          "producer_count": 8,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:780",
           "defined_kind": "structure"
         },
         {
@@ -1426,7 +1452,7 @@
           "binder": "hlink : DirichletFormLink Ham hsa E \u03b1",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:1366",
+          "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:1380",
           "defined_kind": "def"
         }
       ],
@@ -1435,7 +1461,7 @@
     {
       "name": "PhysProof.UnboundedOperator.UniformAnalyticVector.toAnalyticVector",
       "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
-      "line": 615,
+      "line": 613,
       "kind": "lemma",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1454,7 +1480,7 @@
           "bracket": "{",
           "binder": "T : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 28,
+          "producer_count": 31,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -1465,7 +1491,7 @@
           "binder": "hx : UniformAnalyticVector T R x",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:542",
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:540",
           "defined_kind": "def"
         }
       ],
@@ -1474,7 +1500,7 @@
     {
       "name": "PhysProof.kolmogorov_simulate_le",
       "file": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
-      "line": 340,
+      "line": 355,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1493,8 +1519,8 @@
           "bracket": "(",
           "binder": "U V : UniversalInterpreter",
           "state": "supplied",
-          "producer_count": 3,
-          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:159",
+          "producer_count": 5,
+          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:158",
           "defined_kind": "structure"
         },
         {
@@ -1504,7 +1530,7 @@
           "binder": "hsim : CanSimulate U V c",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:329",
+          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:344",
           "defined_kind": "def"
         }
       ],
@@ -1571,7 +1597,7 @@
           "bracket": "[",
           "binder": "CausalSet C",
           "state": "supplied",
-          "producer_count": 2,
+          "producer_count": 3,
           "defined_at": "PhysProof/Foundations/Pregeometry/CausalSet.lean:136",
           "defined_kind": "class"
         },
@@ -1610,7 +1636,7 @@
           "bracket": "[",
           "binder": "CausalSet C",
           "state": "supplied",
-          "producer_count": 2,
+          "producer_count": 3,
           "defined_at": "PhysProof/Foundations/Pregeometry/CausalSet.lean:136",
           "defined_kind": "class"
         },
@@ -1630,7 +1656,7 @@
     {
       "name": "PhysProof.K_bits_injective_of_universal",
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 379,
+      "line": 378,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1649,8 +1675,8 @@
           "bracket": "(",
           "binder": "U : UniversalInterpreter",
           "state": "supplied",
-          "producer_count": 3,
-          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:159",
+          "producer_count": 5,
+          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:158",
           "defined_kind": "structure"
         },
         {
@@ -1660,7 +1686,7 @@
           "binder": "hU : U.IsUniversal",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:371",
+          "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:370",
           "defined_kind": "def"
         }
       ],
@@ -1669,7 +1695,7 @@
     {
       "name": "PhysProof.compressible_at_length_bounded",
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 400,
+      "line": 399,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1688,8 +1714,8 @@
           "bracket": "(",
           "binder": "U : UniversalInterpreter",
           "state": "supplied",
-          "producer_count": 3,
-          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:159",
+          "producer_count": 5,
+          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:158",
           "defined_kind": "structure"
         },
         {
@@ -1699,7 +1725,7 @@
           "binder": "hU : U.IsUniversal",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:371",
+          "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:370",
           "defined_kind": "def"
         }
       ],
@@ -1708,7 +1734,7 @@
     {
       "name": "PhysProof.compressible_at_length_bounded_pow",
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 415,
+      "line": 414,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1727,8 +1753,8 @@
           "bracket": "(",
           "binder": "U : UniversalInterpreter",
           "state": "supplied",
-          "producer_count": 3,
-          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:159",
+          "producer_count": 5,
+          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:158",
           "defined_kind": "structure"
         },
         {
@@ -1738,7 +1764,7 @@
           "binder": "hU : U.IsUniversal",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:371",
+          "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:370",
           "defined_kind": "def"
         }
       ],
@@ -1747,7 +1773,7 @@
     {
       "name": "PhysProof.kraft_counting_restricted",
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 458,
+      "line": 457,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1766,8 +1792,8 @@
           "bracket": "(",
           "binder": "U : UniversalInterpreter",
           "state": "supplied",
-          "producer_count": 3,
-          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:159",
+          "producer_count": 5,
+          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:158",
           "defined_kind": "structure"
         },
         {
@@ -1777,7 +1803,7 @@
           "binder": "hU : U.IsUniversal",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:371",
+          "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:370",
           "defined_kind": "def"
         }
       ],
@@ -1786,7 +1812,7 @@
     {
       "name": "PhysProof.mlrandom_implies_incompressible",
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 587,
+      "line": 586,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1805,8 +1831,8 @@
           "bracket": "(",
           "binder": "U : UniversalInterpreter",
           "state": "supplied",
-          "producer_count": 3,
-          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:159",
+          "producer_count": 5,
+          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:158",
           "defined_kind": "structure"
         },
         {
@@ -1816,7 +1842,7 @@
           "binder": "hrand : MLRandom s",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:260",
+          "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:259",
           "defined_kind": "def"
         }
       ],
@@ -1825,7 +1851,7 @@
     {
       "name": "PhysProof.MLRandom_implies_EffectiveMLRandom",
       "file": "PhysProof/Foundations/Probability/MartinLofRandomness.lean",
-      "line": 641,
+      "line": 640,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1844,8 +1870,8 @@
           "bracket": "(",
           "binder": "U : UniversalInterpreter",
           "state": "supplied",
-          "producer_count": 3,
-          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:159",
+          "producer_count": 5,
+          "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:158",
           "defined_kind": "structure"
         },
         {
@@ -1855,11 +1881,755 @@
           "binder": "h : MLRandom s",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:260",
+          "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:259",
           "defined_kind": "def"
         }
       ],
       "signature_preview": "(U : UniversalInterpreter) (s : InfSequence) (h : MLRandom s) : EffectiveMLRandom U s := fun T => h T.toMLTest"
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.records_in_causalFuture",
+      "file": "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean",
+      "line": 107,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.QuantumDarwinism.HoldsRecordOf"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.Pregeometry.CausalSet",
+          "base": "CausalSet",
+          "bracket": "[",
+          "binder": "CausalSet C",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Foundations/Pregeometry/CausalSet.lean:136",
+          "defined_kind": "class"
+        },
+        {
+          "symbol": "PhysProof.QuantumDarwinism.HoldsRecordOf",
+          "base": "HoldsRecordOf",
+          "bracket": "(",
+          "binder": "h : HoldsRecordOf s e",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean:98",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{C : Type*} [CausalSet C] [Fintype C] [DecidableLE C] {e s : C} (h : HoldsRecordOf s e) : s \u2208 causalFuture e := Finset.mem_filter.mpr \u27e8Finset.mem_univ _, h\u27e9"
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.recordHolders_card_le_causalFuture_card",
+      "file": "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean",
+      "line": 126,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.QuantumDarwinism.HoldsRecordOf"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.Pregeometry.CausalSet",
+          "base": "CausalSet",
+          "bracket": "[",
+          "binder": "CausalSet C",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Foundations/Pregeometry/CausalSet.lean:136",
+          "defined_kind": "class"
+        },
+        {
+          "symbol": "PhysProof.QuantumDarwinism.HoldsRecordOf",
+          "base": "HoldsRecordOf",
+          "bracket": "(",
+          "binder": "hrec : \u2200 s \u2208 S, HoldsRecordOf s e",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean:98",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{C : Type*} [CausalSet C] [Fintype C] [DecidableLE C] (e : C) (S : Finset C) (hrec : \u2200 s \u2208 S, HoldsRecordOf s e) : S.card \u2264 (causalFuture e).card := Finset.card_le_card (fun s hs => records_in_causalFuture (hrec s hs))"
+    },
+    {
+      "name": "PhysProof.QuantumDarwinism.spacelike_records_strict_common_cause",
+      "file": "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean",
+      "line": 145,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.QuantumDarwinism.HoldsRecordOf"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.Pregeometry.CausalSet",
+          "base": "CausalSet",
+          "bracket": "[",
+          "binder": "CausalSet C",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Foundations/Pregeometry/CausalSet.lean:136",
+          "defined_kind": "class"
+        },
+        {
+          "symbol": "PhysProof.QuantumDarwinism.HoldsRecordOf",
+          "base": "HoldsRecordOf",
+          "bracket": "(",
+          "binder": "hs : HoldsRecordOf s e",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean:98",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{C : Type*} [CausalSet C] {e s t : C} (hst : \u00ac s \u2264 t) (hts : \u00ac t \u2264 s) (hs : HoldsRecordOf s e) (ht : HoldsRecordOf t e) : e < s \u2227 e < t := by constructor \u00b7 exact lt_of_le_of_ne hs (fun h => hst (h \u25b8 ht)) \u00b7 exact lt_of_le"
+    },
+    {
+      "name": "PhysProof.uniqueness_property_refutes_zero_witness",
+      "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
+      "line": 434,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.HorizontalLiftOdeUniquenessProperty"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.ConnectionForm",
+          "base": "ConnectionForm",
+          "bracket": "(",
+          "binder": "\u03c9 : ConnectionForm G P M PB",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:254",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.HorizontalLiftOdeUniquenessProperty",
+          "base": "HorizontalLiftOdeUniquenessProperty",
+          "bracket": "(",
+          "binder": "hprop : HorizontalLiftOdeUniquenessProperty \u03c9 (fun _ => x)",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:1310",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(\u03c9 : ConnectionForm G P M PB) {x : M} {p\u2080 : P} (hp\u2080 : PB.proj p\u2080 = x) {g : G} (hfree : g \u2022 p\u2080 \u2260 p\u2080) (hprop : HorizontalLiftOdeUniquenessProperty \u03c9 (fun _ => x)) : \u2203 (s : Set.Icc (0 : \u211d) 1 \u2192 P) (t : Set.Icc (0 : \u211d) 1), pa"
+    },
+    {
+      "name": "PhysProof.existence_property_forces_zero",
+      "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
+      "line": 619,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.HorizontalLiftOdeExistenceProperty"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.PrincipalBundle",
+          "base": "PrincipalBundle",
+          "bracket": "{",
+          "binder": "PB : PrincipalBundle PUnit.{1} P P",
+          "state": "supplied",
+          "producer_count": 6,
+          "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:265",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ConnectionForm",
+          "base": "ConnectionForm",
+          "bracket": "(",
+          "binder": "\u03c9 : ConnectionForm PUnit.{1} P P PB",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:254",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.HorizontalLiftOdeExistenceProperty",
+          "base": "HorizontalLiftOdeExistenceProperty",
+          "bracket": "(",
+          "binder": "hex : HorizontalLiftOdeExistenceProperty \u03c9 \u03c3\u2080 (\u03c3\u2080 \u27e80, by norm_num\u27e9) (hproj _)",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:1030",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{P : Type} [TopologicalSpace P] [MulAction PUnit.{1} P] {PB : PrincipalBundle PUnit.{1} P P} (hproj : \u2200 p, PB.proj p = p) (\u03c9 : ConnectionForm PUnit.{1} P P PB) (\u03c3\u2080 : Set.Icc (0:\u211d) 1 \u2192 P) (t : Set.Icc (0:\u211d) 1) (hex : Hori"
+    },
+    {
+      "name": "PhysProof.horizontal_collapses_to_const_of_subsingleton_base",
+      "file": "PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean",
+      "line": 663,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.HorizontalLiftOdeUniquenessProperty"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.PrincipalBundle",
+          "base": "PrincipalBundle",
+          "bracket": "{",
+          "binder": "PB : PrincipalBundle G P M",
+          "state": "supplied",
+          "producer_count": 6,
+          "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:265",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ConnectionForm",
+          "base": "ConnectionForm",
+          "bracket": "(",
+          "binder": "\u03c9 : ConnectionForm G P M PB",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:254",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.HorizontalLiftOdeUniquenessProperty",
+          "base": "HorizontalLiftOdeUniquenessProperty",
+          "bracket": "(",
+          "binder": "huniq : HorizontalLiftOdeUniquenessProperty \u03c9 (fun _ => x)",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:1310",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] [Subsingleton M] {PB : PrincipalBundle G P M} (\u03c9 : ConnectionForm G P M PB) {x : M"
+    },
+    {
+      "name": "PhysProof.HorizontalLiftOdeExistenceProperty.initial_condition",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1192,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.HorizontalLiftOdeExistenceProperty"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.PrincipalBundle",
+          "base": "PrincipalBundle",
+          "bracket": "{",
+          "binder": "PB : PrincipalBundle G P M",
+          "state": "supplied",
+          "producer_count": 6,
+          "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:265",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ConnectionForm",
+          "base": "ConnectionForm",
+          "bracket": "{",
+          "binder": "\u03c9 : ConnectionForm G P M PB",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:254",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.HorizontalLiftOdeExistenceProperty",
+          "base": "HorizontalLiftOdeExistenceProperty",
+          "bracket": "(",
+          "binder": "h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:1030",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 "
+    },
+    {
+      "name": "PhysProof.HorizontalLiftOdeExistenceProperty.covers",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1205,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.HorizontalLiftOdeExistenceProperty"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.PrincipalBundle",
+          "base": "PrincipalBundle",
+          "bracket": "{",
+          "binder": "PB : PrincipalBundle G P M",
+          "state": "supplied",
+          "producer_count": 6,
+          "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:265",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ConnectionForm",
+          "base": "ConnectionForm",
+          "bracket": "{",
+          "binder": "\u03c9 : ConnectionForm G P M PB",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:254",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.HorizontalLiftOdeExistenceProperty",
+          "base": "HorizontalLiftOdeExistenceProperty",
+          "bracket": "(",
+          "binder": "h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:1030",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 "
+    },
+    {
+      "name": "PhysProof.HorizontalLiftOdeExistenceProperty.horizontal",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1219,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.HorizontalLiftOdeExistenceProperty"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.PrincipalBundle",
+          "base": "PrincipalBundle",
+          "bracket": "{",
+          "binder": "PB : PrincipalBundle G P M",
+          "state": "supplied",
+          "producer_count": 6,
+          "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:265",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ConnectionForm",
+          "base": "ConnectionForm",
+          "bracket": "{",
+          "binder": "\u03c9 : ConnectionForm G P M PB",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:254",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.HorizontalLiftOdeExistenceProperty",
+          "base": "HorizontalLiftOdeExistenceProperty",
+          "bracket": "(",
+          "binder": "h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:1030",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 "
+    },
+    {
+      "name": "PhysProof.HorizontalLiftOdeExistenceProperty.covers_at_zero",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1234,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.HorizontalLiftOdeExistenceProperty"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.PrincipalBundle",
+          "base": "PrincipalBundle",
+          "bracket": "{",
+          "binder": "PB : PrincipalBundle G P M",
+          "state": "supplied",
+          "producer_count": 6,
+          "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:265",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ConnectionForm",
+          "base": "ConnectionForm",
+          "bracket": "{",
+          "binder": "\u03c9 : ConnectionForm G P M PB",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:254",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.HorizontalLiftOdeExistenceProperty",
+          "base": "HorizontalLiftOdeExistenceProperty",
+          "bracket": "(",
+          "binder": "h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:1030",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 "
+    },
+    {
+      "name": "PhysProof.HorizontalLiftOdeExistenceProperty.covers_at_one",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1249,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.HorizontalLiftOdeExistenceProperty"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.PrincipalBundle",
+          "base": "PrincipalBundle",
+          "bracket": "{",
+          "binder": "PB : PrincipalBundle G P M",
+          "state": "supplied",
+          "producer_count": 6,
+          "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:265",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ConnectionForm",
+          "base": "ConnectionForm",
+          "bracket": "{",
+          "binder": "\u03c9 : ConnectionForm G P M PB",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:254",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.HorizontalLiftOdeExistenceProperty",
+          "base": "HorizontalLiftOdeExistenceProperty",
+          "bracket": "(",
+          "binder": "h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:1030",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 "
+    },
+    {
+      "name": "PhysProof.HorizontalLiftOdeExistenceProperty.proj_lift_zero",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1266,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.HorizontalLiftOdeExistenceProperty"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.PrincipalBundle",
+          "base": "PrincipalBundle",
+          "bracket": "{",
+          "binder": "PB : PrincipalBundle G P M",
+          "state": "supplied",
+          "producer_count": 6,
+          "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:265",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ConnectionForm",
+          "base": "ConnectionForm",
+          "bracket": "{",
+          "binder": "\u03c9 : ConnectionForm G P M PB",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:254",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.HorizontalLiftOdeExistenceProperty",
+          "base": "HorizontalLiftOdeExistenceProperty",
+          "bracket": "(",
+          "binder": "h : HorizontalLiftOdeExistenceProperty \u03c9 \u03b3 p\u2080 hp\u2080",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:1030",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 "
+    },
+    {
+      "name": "PhysProof.HorizontalLiftOdeUniquenessProperty.unique_at",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1435,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.HorizontalLiftOdeUniquenessProperty"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.PrincipalBundle",
+          "base": "PrincipalBundle",
+          "bracket": "{",
+          "binder": "PB : PrincipalBundle G P M",
+          "state": "supplied",
+          "producer_count": 6,
+          "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:265",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ConnectionForm",
+          "base": "ConnectionForm",
+          "bracket": "{",
+          "binder": "\u03c9 : ConnectionForm G P M PB",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:254",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.HorizontalLiftOdeUniquenessProperty",
+          "base": "HorizontalLiftOdeUniquenessProperty",
+          "bracket": "(",
+          "binder": "h : HorizontalLiftOdeUniquenessProperty \u03c9 \u03b3",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:1310",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 "
+    },
+    {
+      "name": "PhysProof.HorizontalLiftOdeUniquenessProperty.endpoint_eq",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1455,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.HorizontalLiftOdeUniquenessProperty"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.PrincipalBundle",
+          "base": "PrincipalBundle",
+          "bracket": "{",
+          "binder": "PB : PrincipalBundle G P M",
+          "state": "supplied",
+          "producer_count": 6,
+          "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:265",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ConnectionForm",
+          "base": "ConnectionForm",
+          "bracket": "{",
+          "binder": "\u03c9 : ConnectionForm G P M PB",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:254",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.HorizontalLiftOdeUniquenessProperty",
+          "base": "HorizontalLiftOdeUniquenessProperty",
+          "bracket": "(",
+          "binder": "h : HorizontalLiftOdeUniquenessProperty \u03c9 \u03b3",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:1310",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 "
+    },
+    {
+      "name": "PhysProof.HorizontalLiftOdeUniquenessProperty.lift_eq",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1474,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.HorizontalLiftOdeUniquenessProperty"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.PrincipalBundle",
+          "base": "PrincipalBundle",
+          "bracket": "{",
+          "binder": "PB : PrincipalBundle G P M",
+          "state": "supplied",
+          "producer_count": 6,
+          "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:265",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ConnectionForm",
+          "base": "ConnectionForm",
+          "bracket": "{",
+          "binder": "\u03c9 : ConnectionForm G P M PB",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:254",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.HorizontalLiftOdeUniquenessProperty",
+          "base": "HorizontalLiftOdeUniquenessProperty",
+          "bracket": "(",
+          "binder": "h : HorizontalLiftOdeUniquenessProperty \u03c9 \u03b3",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:1310",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 "
+    },
+    {
+      "name": "PhysProof.HorizontalLiftOdeUniquenessProperty.pointwise_eq",
+      "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
+      "line": 1498,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.HorizontalLiftOdeUniquenessProperty"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.PrincipalBundle",
+          "base": "PrincipalBundle",
+          "bracket": "{",
+          "binder": "PB : PrincipalBundle G P M",
+          "state": "supplied",
+          "producer_count": 6,
+          "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:265",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ConnectionForm",
+          "base": "ConnectionForm",
+          "bracket": "{",
+          "binder": "\u03c9 : ConnectionForm G P M PB",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:254",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.HorizontalLiftOdeUniquenessProperty",
+          "base": "HorizontalLiftOdeUniquenessProperty",
+          "bracket": "(",
+          "binder": "h : HorizontalLiftOdeUniquenessProperty \u03c9 \u03b3",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:1310",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 "
     },
     {
       "name": "PhysProof.antiSelfDual_is_yangMills",
@@ -1883,8 +2653,8 @@
           "bracket": "(",
           "binder": "PB : PrincipalBundle G P M",
           "state": "supplied",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:172",
+          "producer_count": 6,
+          "defined_at": "PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:265",
           "defined_kind": "structure"
         },
         {
@@ -1893,7 +2663,7 @@
           "bracket": "(",
           "binder": "\u03c9 : ConnectionForm G P M PB",
           "state": "supplied",
-          "producer_count": 2,
+          "producer_count": 4,
           "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:254",
           "defined_kind": "structure"
         },
@@ -1911,9 +2681,88 @@
       "signature_preview": "{G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (g_metric : RiemannianM"
     },
     {
+      "name": "<example@1203>",
+      "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
+      "line": 1203,
+      "kind": "example",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 6,
+      "unsuppliable": [
+        "PhysProof.FiniteSpectrumEmbedsInSpectrum"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.UnboundedOperator",
+          "base": "UnboundedOperator",
+          "bracket": "(",
+          "binder": "H_crystal : UnboundedOperator H_space",
+          "state": "supplied",
+          "producer_count": 31,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnboundedOperator.IsSelfAdjoint",
+          "base": "IsSelfAdjoint",
+          "bracket": "(",
+          "binder": "hsa : H_crystal.IsSelfAdjoint",
+          "state": "supplied",
+          "producer_count": 52,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof.SpectralMeasure",
+          "base": "SpectralMeasure",
+          "bracket": "(",
+          "binder": "E : SpectralMeasure H_crystal hsa",
+          "state": "supplied",
+          "producer_count": 8,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:780",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.HasBandGap",
+          "base": "HasBandGap",
+          "bracket": "(",
+          "binder": "hgap : HasBandGap H_crystal hsa E \u0394",
+          "state": "supplied",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Physics/CondensedMatter/BandGap.lean:1058",
+          "defined_kind": "abbrev"
+        },
+        {
+          "symbol": "PhysProof.FiniteSpectrumEmbedsInSpectrum",
+          "base": "FiniteSpectrumEmbedsInSpectrum",
+          "bracket": "(",
+          "binder": "hembed : FiniteSpectrumEmbedsInSpectrum spec H_crystal",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:152",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof.SpectralMeasureSupportsSpectrum",
+          "base": "SpectralMeasureSupportsSpectrum",
+          "bracket": "(",
+          "binder": "hE_support : SpectralMeasureSupportsSpectrum E",
+          "state": "supplied",
+          "producer_count": 1,
+          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:188",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{H_space : Type*} [NormedAddCommGroup H_space] [InnerProductSpace \u2102 H_space] [CompleteSpace H_space] (H_crystal : UnboundedOperator H_space) (hsa : H_crystal.IsSelfAdjoint) (E : SpectralMeasure H_crystal hsa) (\u0394 : \u211d) (hg"
+    },
+    {
       "name": "PhysProof.WightmanTheory.isNonGaussian_implies_field_nonzero",
       "file": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean",
-      "line": 992,
+      "line": 1268,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1933,7 +2782,7 @@
           "binder": "qft : WightmanTheory FI H",
           "state": "supplied",
           "producer_count": 3,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:457",
+          "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:461",
           "defined_kind": "structure"
         },
         {
@@ -1943,7 +2792,7 @@
           "binder": "hng : qft.isNonGaussian",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:896",
+          "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:1172",
           "defined_kind": "def"
         }
       ],
@@ -1971,7 +2820,7 @@
           "bracket": "(",
           "binder": "T : Observable H",
           "state": "supplied",
-          "producer_count": 1,
+          "producer_count": 2,
           "defined_at": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean:154",
           "defined_kind": "structure"
         },
@@ -1989,17 +2838,17 @@
       "signature_preview": "(T : Observable H) (\u03c6\u2081 \u03c6\u2082 : H) (E\u2081 E\u2082 : \u211d) (hE : E\u2081 \u2260 E\u2082) (h\u2081 : isStationaryState T \u03c6\u2081 E\u2081) (h\u2082 : isStationaryState T \u03c6\u2082 E\u2082) : inner (\ud835\udd5c := \u2102) \u03c6\u2081 \u03c6\u2082 = 0 := by have h_adj_eq : ContinuousLinearMap.adjoint T.op = T.op := by r"
     },
     {
-      "name": "PhysProof.mathlib_debt_spectralMeasure_Ici_nonzero_of_excited",
+      "name": "PhysProof.it_from_bit_bridgeB",
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
-      "line": 427,
+      "line": 381,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
       "proof_state": "closed",
       "sorry_db_status": null,
-      "premises_in_repo": 4,
+      "premises_in_repo": 6,
       "unsuppliable": [
-        "PhysProof.SpectralMeasureSupportsSpectrum"
+        "PhysProof.FiniteSpectrumEmbedsInSpectrum"
       ],
       "placeholder_only": [],
       "class_without_instance": [],
@@ -2010,7 +2859,7 @@
           "bracket": "(",
           "binder": "T : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 28,
+          "producer_count": 31,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -2020,7 +2869,86 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 42,
+          "producer_count": 52,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof.SpectralMeasureB",
+          "base": "SpectralMeasureB",
+          "bracket": "(",
+          "binder": "E : SpectralMeasureB T hsa",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean:127",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.FiniteSpectrumEmbedsInSpectrum",
+          "base": "FiniteSpectrumEmbedsInSpectrum",
+          "bracket": "(",
+          "binder": "hembed : FiniteSpectrumEmbedsInSpectrum spec T",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:152",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof.HasMassGapB",
+          "base": "HasMassGapB",
+          "bracket": "(",
+          "binder": "hgap : HasMassGapB T hsa E \u0394",
+          "state": "supplied",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean:144",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof.SpectralMeasureSupportsSpectrumB",
+          "base": "SpectralMeasureSupportsSpectrumB",
+          "bracket": "(",
+          "binder": "hE_support : SpectralMeasureSupportsSpectrumB E",
+          "state": "supplied",
+          "producer_count": 1,
+          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:331",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasureB T hsa) (spec : FiniteSpectrum) (hembed : FiniteSpectrumEmbedsInSpectrum spec T) (\u0394 : \u211d) (hgap : HasMassGapB T hsa E \u0394) (h0 : (0 : Nat) \u2208 spec) (hexc"
+    },
+    {
+      "name": "PhysProof.it_from_bit_bridge_unconditional",
+      "file": "PhysProof/Targets/ItFromBitBridge.lean",
+      "line": 866,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 5,
+      "unsuppliable": [
+        "PhysProof.FiniteSpectrumEmbedsInSpectrum"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.UnboundedOperator",
+          "base": "UnboundedOperator",
+          "bracket": "(",
+          "binder": "T : UnboundedOperator H",
+          "state": "supplied",
+          "producer_count": 31,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnboundedOperator.IsSelfAdjoint",
+          "base": "IsSelfAdjoint",
+          "bracket": "(",
+          "binder": "hsa : T.IsSelfAdjoint",
+          "state": "supplied",
+          "producer_count": 52,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -2030,61 +2958,219 @@
           "bracket": "(",
           "binder": "E : SpectralMeasure T hsa",
           "state": "supplied",
-          "producer_count": 7,
-          "defined_at": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean:4712",
+          "producer_count": 8,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:780",
           "defined_kind": "structure"
         },
         {
-          "symbol": "PhysProof.SpectralMeasureSupportsSpectrum",
-          "base": "SpectralMeasureSupportsSpectrum",
+          "symbol": "PhysProof.FiniteSpectrumEmbedsInSpectrum",
+          "base": "FiniteSpectrumEmbedsInSpectrum",
           "bracket": "(",
-          "binder": "hE_support : SpectralMeasureSupportsSpectrum E",
+          "binder": "hembed : FiniteSpectrumEmbedsInSpectrum spec T",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:182",
+          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:152",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof.HasMassGap",
+          "base": "HasMassGap",
+          "bracket": "(",
+          "binder": "hgap : HasMassGap T hsa E \u0394",
+          "state": "supplied",
+          "producer_count": 13,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:811",
           "defined_kind": "def"
         }
       ],
-      "signature_preview": "{H : Type*} [NormedAddCommGroup H] [InnerProductSpace \u2102 H] [CompleteSpace H] (T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (\u0394 r : \u211d) (h\u0394_pos : 0 < \u0394) (hr_ge : \u0394 \u2264 r) (hr_spec : (\u2191r : \u2102) \u2208 "
+      "signature_preview": "(T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (spec : FiniteSpectrum) (hembed : FiniteSpectrumEmbedsInSpectrum spec T) (\u0394 : \u211d) (hgap : HasMassGap T hsa E \u0394) (h0 : (0 : Nat) \u2208 spec) (hexcit"
     },
     {
-      "name": "PhysProof.ibp_relu_sound",
-      "file": "PhysProof/Targets/NeuralVerification.lean",
-      "line": 849,
+      "name": "PhysProof.it_from_bit_bridgeB_unconditional",
+      "file": "PhysProof/Targets/ItFromBitBridge.lean",
+      "line": 886,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
       "proof_state": "closed",
       "sorry_db_status": null,
-      "premises_in_repo": 2,
+      "premises_in_repo": 5,
       "unsuppliable": [
-        "PhysProof.Interval.contains"
+        "PhysProof.FiniteSpectrumEmbedsInSpectrum"
       ],
       "placeholder_only": [],
       "class_without_instance": [],
       "premise_detail": [
         {
-          "symbol": "PhysProof.Interval",
-          "base": "Interval",
+          "symbol": "PhysProof.UnboundedOperator",
+          "base": "UnboundedOperator",
           "bracket": "(",
-          "binder": "I : Interval",
+          "binder": "T : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Targets/NeuralVerification.lean:833",
+          "producer_count": 31,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
         {
-          "symbol": "PhysProof.Interval.contains",
-          "base": "contains",
+          "symbol": "PhysProof.UnboundedOperator.IsSelfAdjoint",
+          "base": "IsSelfAdjoint",
           "bracket": "(",
-          "binder": "hx : I.contains x",
+          "binder": "hsa : T.IsSelfAdjoint",
+          "state": "supplied",
+          "producer_count": 52,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof.SpectralMeasureB",
+          "base": "SpectralMeasureB",
+          "bracket": "(",
+          "binder": "E : SpectralMeasureB T hsa",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean:127",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.FiniteSpectrumEmbedsInSpectrum",
+          "base": "FiniteSpectrumEmbedsInSpectrum",
+          "bracket": "(",
+          "binder": "hembed : FiniteSpectrumEmbedsInSpectrum spec T",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Targets/NeuralVerification.lean:839",
+          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:152",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof.HasMassGapB",
+          "base": "HasMassGapB",
+          "bracket": "(",
+          "binder": "hgap : HasMassGapB T hsa E \u0394",
+          "state": "supplied",
+          "producer_count": 2,
+          "defined_at": "PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean:144",
           "defined_kind": "def"
         }
       ],
-      "signature_preview": "(I : Interval) (x : \u211d) (hx : I.contains x) : (\u27e8max 0 I.lo, max 0 I.hi, by exact max_le_max_left 0 I.valid\u27e9 : Interval).contains (relu x) := by unfold Interval.contains relu at * exact \u27e8max_le_max_left 0 hx.1, max_le_max_"
+      "signature_preview": "(T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasureB T hsa) (spec : FiniteSpectrum) (hembed : FiniteSpectrumEmbedsInSpectrum spec T) (\u0394 : \u211d) (hgap : HasMassGapB T hsa E \u0394) (h0 : (0 : Nat) \u2208 spec) (hexc"
+    },
+    {
+      "name": "PhysProof.bit_implies_it_of_uniform_gap",
+      "file": "PhysProof/Targets/ItFromBitBridge.lean",
+      "line": 902,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 4,
+      "unsuppliable": [
+        "PhysProof.RationalSpectrumHasGap"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.UnboundedOperator",
+          "base": "UnboundedOperator",
+          "bracket": "(",
+          "binder": "T : UnboundedOperator H",
+          "state": "supplied",
+          "producer_count": 31,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnboundedOperator.IsSelfAdjoint",
+          "base": "IsSelfAdjoint",
+          "bracket": "(",
+          "binder": "hsa : T.IsSelfAdjoint",
+          "state": "supplied",
+          "producer_count": 52,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof.SpectralMeasure",
+          "base": "SpectralMeasure",
+          "bracket": "(",
+          "binder": "E : SpectralMeasure T hsa",
+          "state": "supplied",
+          "producer_count": 8,
+          "defined_at": "PhysProof/Analysis/UnboundedOperator/ClampedIntegral.lean:780",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.RationalSpectrumHasGap",
+          "base": "RationalSpectrumHasGap",
+          "bracket": "(",
+          "binder": "hgap : \u2203 \u0394\u2080 : \u211a, 0 < \u0394\u2080 \u2227 \u2200 (spec : RationalSpectrum), (0 : \u211a) \u2208 spec \u2192 (\u2203 e \u2208 spec, e \u2260 0",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:448",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(T : UnboundedOperator H) (hsa : T.IsSelfAdjoint) (E : SpectralMeasure T hsa) (hgap : \u2203 \u0394\u2080 : \u211a, 0 < \u0394\u2080 \u2227 \u2200 (spec : RationalSpectrum), (0 : \u211a) \u2208 spec \u2192 (\u2203 e \u2208 spec, e \u2260 0) \u2192 RationalSpectrumEmbedsInSpectrum spec T \u2192 Ratio"
+    },
+    {
+      "name": "PhysProof.yang_mills_it_from_bit_of_hasMassGap",
+      "file": "PhysProof/Targets/YangMillsMassGap.lean",
+      "line": 906,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 4,
+      "unsuppliable": [
+        "PhysProof.FiniteSpectrumEmbedsInSpectrum"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.CompactSimpleLieGroup",
+          "base": "CompactSimpleLieGroup",
+          "bracket": "[",
+          "binder": "CompactSimpleLieGroup G",
+          "state": "supplied",
+          "producer_count": 12,
+          "defined_at": "PhysProof/Algebra/LieGroup/CompactSimple.lean:245",
+          "defined_kind": "class"
+        },
+        {
+          "symbol": "PhysProof.WightmanTheory",
+          "base": "WightmanTheory",
+          "bracket": "(",
+          "binder": "qft : WightmanTheory (yangMillsFieldContent G) H_space",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:461",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.HKTheory.hasMassGap",
+          "base": "hasMassGap",
+          "bracket": "(",
+          "binder": "hgap : qft.hasMassGap \u0394",
+          "state": "supplied",
+          "producer_count": 52,
+          "defined_at": "PhysProof/Physics/QFT/Axioms/HaagKastler.lean:451",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof.FiniteSpectrumEmbedsInSpectrum",
+          "base": "FiniteSpectrumEmbedsInSpectrum",
+          "bracket": "(",
+          "binder": "hembed : FiniteSpectrumEmbedsInSpectrum spec (qft.energyMomentumOp 0)",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:152",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(G : Type*) [TopologicalSpace G] [Group G] [CompactSimpleLieGroup G] (H_space : Type*) [NormedAddCommGroup H_space] [InnerProductSpace \u2102 H_space] [CompleteSpace H_space] (qft : WightmanTheory (yangMillsFieldContent G) H_"
     },
     {
       "name": "PhysProof.Wheeler.NetworkMachine.asyncStep_comm",
@@ -2163,485 +3249,36 @@
         }
       ],
       "signature_preview": "{S : Type*} [Fintype S] [DecidableEq S] (ca : CellularAutomaton S) (hrev : ca.IsReversible) (n : \u2115) : Function.Injective (ca.evolve \u00b7 n) := reversible_CA_information_conservation ca hrev n"
-    },
-    {
-      "name": "PhysProof.ClusterExpansion.cluster_expansion_convergence",
-      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 331,
-      "kind": "theorem",
-      "tier": "instance_premise_no_instance",
-      "severity": "low",
-      "proof_state": "closed",
-      "sorry_db_status": "done",
-      "premises_in_repo": 3,
-      "unsuppliable": [],
-      "placeholder_only": [],
-      "class_without_instance": [
-        "PhysProof.ClusterExpansion.PolymerType"
-      ],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerType",
-          "base": "PolymerType",
-          "bracket": "[",
-          "binder": "PolymerType \u03b3",
-          "state": "class-without-instance",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:199",
-          "defined_kind": "class"
-        },
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerModel",
-          "base": "PolymerModel",
-          "bracket": "(",
-          "binder": "model : PolymerModel \u03b3",
-          "state": "supplied",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:219",
-          "defined_kind": "structure"
-        },
-        {
-          "symbol": "PhysProof.ClusterExpansion.KoteckyPreissCondition",
-          "base": "KoteckyPreissCondition",
-          "bracket": "(",
-          "binder": "kp : KoteckyPreissCondition model",
-          "state": "supplied",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:251",
-          "defined_kind": "structure"
-        }
-      ],
-      "signature_preview": "{\u03b3 : Type*} [PolymerType \u03b3] (model : PolymerModel \u03b3) (kp : KoteckyPreissCondition model) (polymers : Finset \u03b3) : pressure model polymers \u2264 \u2211 p \u2208 polymers, |model.activity p| * Real.exp (kp.sizeFunction p) := by unfol"
-    },
-    {
-      "name": "PhysProof.ClusterExpansion.cluster_expansion_exponentialDecay",
-      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 414,
-      "kind": "theorem",
-      "tier": "instance_premise_no_instance",
-      "severity": "low",
-      "proof_state": "closed",
-      "sorry_db_status": "done",
-      "premises_in_repo": 3,
-      "unsuppliable": [],
-      "placeholder_only": [],
-      "class_without_instance": [
-        "PhysProof.ClusterExpansion.PolymerType"
-      ],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerType",
-          "base": "PolymerType",
-          "bracket": "[",
-          "binder": "PolymerType \u03b3",
-          "state": "class-without-instance",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:199",
-          "defined_kind": "class"
-        },
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerModel",
-          "base": "PolymerModel",
-          "bracket": "(",
-          "binder": "model : PolymerModel \u03b3",
-          "state": "supplied",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:219",
-          "defined_kind": "structure"
-        },
-        {
-          "symbol": "PhysProof.ClusterExpansion.KoteckyPreissCondition",
-          "base": "KoteckyPreissCondition",
-          "bracket": "(",
-          "binder": "_kp : KoteckyPreissCondition model",
-          "state": "supplied",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:251",
-          "defined_kind": "structure"
-        }
-      ],
-      "signature_preview": "{\u03b3 : Type*} [DecidableEq \u03b3] [PolymerType \u03b3] (model : PolymerModel \u03b3) (_kp : KoteckyPreissCondition model) (m : \u211d) (hm : 0 < m) (hactivities : \u2200 (p : \u03b3), |model.activity p| \u2264 Real.exp (-m * \u2191(PolymerType.size p))) (X Y : "
-    },
-    {
-      "name": "PhysProof.ClusterExpansion.weakCoupling_massGap",
-      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 521,
-      "kind": "theorem",
-      "tier": "instance_premise_no_instance",
-      "severity": "low",
-      "proof_state": "closed",
-      "sorry_db_status": "done",
-      "premises_in_repo": 2,
-      "unsuppliable": [],
-      "placeholder_only": [],
-      "class_without_instance": [
-        "PhysProof.ClusterExpansion.PolymerType"
-      ],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerType",
-          "base": "PolymerType",
-          "bracket": "[",
-          "binder": "PolymerType \u03b3",
-          "state": "class-without-instance",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:199",
-          "defined_kind": "class"
-        },
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerModel",
-          "base": "PolymerModel",
-          "bracket": "(",
-          "binder": "\u03b2_activity : \u211d \u2192 PolymerModel \u03b3",
-          "state": "supplied",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:219",
-          "defined_kind": "structure"
-        }
-      ],
-      "signature_preview": "{\u03b3 : Type*} [PolymerType \u03b3] (\u03b2_activity : \u211d \u2192 PolymerModel \u03b3) (h\u03b2_decay : \u2200 (\u03b2 : \u211d) (p : \u03b3), |((\u03b2_activity \u03b2).activity p)| \u2264 Real.exp (-\u03b2 * \u2191(PolymerType.size p))) (polymers : Finset \u03b3) : \u2203 (\u03b2_c : \u211d), 0 < \u03b2_c \u2227 \u2200 (\u03b2 : \u211d)"
-    },
-    {
-      "name": "PhysProof.ClusterExpansion.activity_sum_finite",
-      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 568,
-      "kind": "theorem",
-      "tier": "instance_premise_no_instance",
-      "severity": "low",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 2,
-      "unsuppliable": [],
-      "placeholder_only": [],
-      "class_without_instance": [
-        "PhysProof.ClusterExpansion.PolymerType"
-      ],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerType",
-          "base": "PolymerType",
-          "bracket": "[",
-          "binder": "PolymerType \u03b3",
-          "state": "class-without-instance",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:199",
-          "defined_kind": "class"
-        },
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerModel",
-          "base": "PolymerModel",
-          "bracket": "(",
-          "binder": "model : PolymerModel \u03b3",
-          "state": "supplied",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:219",
-          "defined_kind": "structure"
-        }
-      ],
-      "signature_preview": "{\u03b3 : Type*} [PolymerType \u03b3] (model : PolymerModel \u03b3) (polymers : Finset \u03b3) : \u2211 p \u2208 polymers, |model.activity p| = pressure model polymers := by unfold pressure rfl"
-    },
-    {
-      "name": "PhysProof.ClusterExpansion.pressure_nonneg",
-      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 576,
-      "kind": "theorem",
-      "tier": "instance_premise_no_instance",
-      "severity": "low",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 2,
-      "unsuppliable": [],
-      "placeholder_only": [],
-      "class_without_instance": [
-        "PhysProof.ClusterExpansion.PolymerType"
-      ],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerType",
-          "base": "PolymerType",
-          "bracket": "[",
-          "binder": "PolymerType \u03b3",
-          "state": "class-without-instance",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:199",
-          "defined_kind": "class"
-        },
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerModel",
-          "base": "PolymerModel",
-          "bracket": "(",
-          "binder": "model : PolymerModel \u03b3",
-          "state": "supplied",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:219",
-          "defined_kind": "structure"
-        }
-      ],
-      "signature_preview": "{\u03b3 : Type*} [PolymerType \u03b3] (model : PolymerModel \u03b3) (polymers : Finset \u03b3) : 0 \u2264 pressure model polymers := by unfold pressure exact Finset.sum_nonneg (fun p _ => abs_nonneg _)"
-    },
-    {
-      "name": "PhysProof.ClusterExpansion.pressure_mono",
-      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 584,
-      "kind": "theorem",
-      "tier": "instance_premise_no_instance",
-      "severity": "low",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 2,
-      "unsuppliable": [],
-      "placeholder_only": [],
-      "class_without_instance": [
-        "PhysProof.ClusterExpansion.PolymerType"
-      ],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerType",
-          "base": "PolymerType",
-          "bracket": "[",
-          "binder": "PolymerType \u03b3",
-          "state": "class-without-instance",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:199",
-          "defined_kind": "class"
-        },
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerModel",
-          "base": "PolymerModel",
-          "bracket": "(",
-          "binder": "model : PolymerModel \u03b3",
-          "state": "supplied",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:219",
-          "defined_kind": "structure"
-        }
-      ],
-      "signature_preview": "{\u03b3 : Type*} [PolymerType \u03b3] (model : PolymerModel \u03b3) (S T : Finset \u03b3) (h : S \u2286 T) : pressure model S \u2264 pressure model T := by unfold pressure exact Finset.sum_le_sum_of_subset_of_nonneg h (fun p _ _ => abs_nonneg _)"
-    },
-    {
-      "name": "PhysProof.ClusterExpansion.pressure_empty",
-      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 591,
-      "kind": "theorem",
-      "tier": "instance_premise_no_instance",
-      "severity": "low",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 2,
-      "unsuppliable": [],
-      "placeholder_only": [],
-      "class_without_instance": [
-        "PhysProof.ClusterExpansion.PolymerType"
-      ],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerType",
-          "base": "PolymerType",
-          "bracket": "[",
-          "binder": "PolymerType \u03b3",
-          "state": "class-without-instance",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:199",
-          "defined_kind": "class"
-        },
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerModel",
-          "base": "PolymerModel",
-          "bracket": "(",
-          "binder": "model : PolymerModel \u03b3",
-          "state": "supplied",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:219",
-          "defined_kind": "structure"
-        }
-      ],
-      "signature_preview": "{\u03b3 : Type*} [PolymerType \u03b3] (model : PolymerModel \u03b3) : pressure model \u2205 = 0 := by unfold pressure simp"
-    },
-    {
-      "name": "PhysProof.ClusterExpansion.pressure_singleton",
-      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 598,
-      "kind": "theorem",
-      "tier": "instance_premise_no_instance",
-      "severity": "low",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 2,
-      "unsuppliable": [],
-      "placeholder_only": [],
-      "class_without_instance": [
-        "PhysProof.ClusterExpansion.PolymerType"
-      ],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerType",
-          "base": "PolymerType",
-          "bracket": "[",
-          "binder": "PolymerType \u03b3",
-          "state": "class-without-instance",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:199",
-          "defined_kind": "class"
-        },
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerModel",
-          "base": "PolymerModel",
-          "bracket": "(",
-          "binder": "model : PolymerModel \u03b3",
-          "state": "supplied",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:219",
-          "defined_kind": "structure"
-        }
-      ],
-      "signature_preview": "{\u03b3 : Type*} [PolymerType \u03b3] (model : PolymerModel \u03b3) (p : \u03b3) : pressure model {p} = |model.activity p| := by unfold pressure simp"
-    },
-    {
-      "name": "PhysProof.ClusterExpansion.pressure_union",
-      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 606,
-      "kind": "theorem",
-      "tier": "instance_premise_no_instance",
-      "severity": "low",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 2,
-      "unsuppliable": [],
-      "placeholder_only": [],
-      "class_without_instance": [
-        "PhysProof.ClusterExpansion.PolymerType"
-      ],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerType",
-          "base": "PolymerType",
-          "bracket": "[",
-          "binder": "PolymerType \u03b3",
-          "state": "class-without-instance",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:199",
-          "defined_kind": "class"
-        },
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerModel",
-          "base": "PolymerModel",
-          "bracket": "(",
-          "binder": "model : PolymerModel \u03b3",
-          "state": "supplied",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:219",
-          "defined_kind": "structure"
-        }
-      ],
-      "signature_preview": "{\u03b3 : Type*} [DecidableEq \u03b3] [PolymerType \u03b3] (model : PolymerModel \u03b3) (S T : Finset \u03b3) : pressure model (S \u222a T) \u2264 pressure model S + pressure model T := by simp only [pressure] have h1 : S \u222a T = S \u222a (T \\ S) := by ext x si"
-    },
-    {
-      "name": "PhysProof.ClusterExpansion.pressure_exp_bound",
-      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 629,
-      "kind": "theorem",
-      "tier": "instance_premise_no_instance",
-      "severity": "low",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 2,
-      "unsuppliable": [],
-      "placeholder_only": [],
-      "class_without_instance": [
-        "PhysProof.ClusterExpansion.PolymerType"
-      ],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerType",
-          "base": "PolymerType",
-          "bracket": "[",
-          "binder": "PolymerType \u03b3",
-          "state": "class-without-instance",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:199",
-          "defined_kind": "class"
-        },
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerModel",
-          "base": "PolymerModel",
-          "bracket": "(",
-          "binder": "model : PolymerModel \u03b3",
-          "state": "supplied",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:219",
-          "defined_kind": "structure"
-        }
-      ],
-      "signature_preview": "{\u03b3 : Type*} [PolymerType \u03b3] (model : PolymerModel \u03b3) (polymers : Finset \u03b3) (m : \u211d) (hbound : \u2200 p \u2208 polymers, |model.activity p| \u2264 Real.exp (-m * \u2191(PolymerType.size p))) : pressure model polymers \u2264 \u2211 p \u2208 polymers, Real.ex"
-    },
-    {
-      "name": "PhysProof.ClusterExpansion.kp_implies_local_bound",
-      "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 652,
-      "kind": "theorem",
-      "tier": "instance_premise_no_instance",
-      "severity": "low",
-      "proof_state": "closed",
-      "sorry_db_status": null,
-      "premises_in_repo": 3,
-      "unsuppliable": [],
-      "placeholder_only": [],
-      "class_without_instance": [
-        "PhysProof.ClusterExpansion.PolymerType"
-      ],
-      "premise_detail": [
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerType",
-          "base": "PolymerType",
-          "bracket": "[",
-          "binder": "PolymerType \u03b3",
-          "state": "class-without-instance",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:199",
-          "defined_kind": "class"
-        },
-        {
-          "symbol": "PhysProof.ClusterExpansion.PolymerModel",
-          "base": "PolymerModel",
-          "bracket": "(",
-          "binder": "model : PolymerModel \u03b3",
-          "state": "supplied",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:219",
-          "defined_kind": "structure"
-        },
-        {
-          "symbol": "PhysProof.ClusterExpansion.KoteckyPreissCondition",
-          "base": "KoteckyPreissCondition",
-          "bracket": "(",
-          "binder": "kp : KoteckyPreissCondition model",
-          "state": "supplied",
-          "producer_count": 1,
-          "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:251",
-          "defined_kind": "structure"
-        }
-      ],
-      "signature_preview": "{\u03b3 : Type*} [PolymerType \u03b3] (model : PolymerModel \u03b3) (kp : KoteckyPreissCondition model) (p : \u03b3) (S : Finset \u03b3) (hS : \u2200 q \u2208 S, model.incompatible p q) : \u2211 q \u2208 S, |model.activity q| * Real.exp (kp.sizeFunction q) \u2264 kp.siz"
     }
   ],
   "orphan_symbols": [
     {
-      "symbol": "PhysProof.ClusterExpansion.PolymerType",
-      "base": "PolymerType",
-      "state": "class-without-instance",
-      "defined_kind": "class",
-      "defined_at": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean:199",
-      "consumer_count": 11,
-      "producer_count": 1,
+      "symbol": "PhysProof.HorizontalLiftOdeExistenceProperty",
+      "base": "HorizontalLiftOdeExistenceProperty",
+      "state": "unsuppliable",
+      "defined_kind": "def",
+      "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:1030",
+      "consumer_count": 9,
+      "producer_count": 0,
       "is_opaque_prop": false
     },
     {
-      "symbol": "PhysProof.SpectralMeasureSupportsSpectrum",
-      "base": "SpectralMeasureSupportsSpectrum",
+      "symbol": "PhysProof.HorizontalLiftOdeUniquenessProperty",
+      "base": "HorizontalLiftOdeUniquenessProperty",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:182",
-      "consumer_count": 6,
+      "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:1310",
+      "consumer_count": 8,
+      "producer_count": 0,
+      "is_opaque_prop": false
+    },
+    {
+      "symbol": "PhysProof.FiniteSpectrumEmbedsInSpectrum",
+      "base": "FiniteSpectrumEmbedsInSpectrum",
+      "state": "unsuppliable",
+      "defined_kind": "def",
+      "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:152",
+      "consumer_count": 7,
       "producer_count": 0,
       "is_opaque_prop": false
     },
@@ -2650,7 +3287,7 @@
       "base": "IsGroundState",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:196",
+      "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:197",
       "consumer_count": 4,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -2660,17 +3297,17 @@
       "base": "IsUniversal",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:371",
+      "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:370",
       "consumer_count": 4,
       "producer_count": 0,
       "is_opaque_prop": false
     },
     {
-      "symbol": "PhysProof.FiniteSpectrumEmbedsInSpectrum",
-      "base": "FiniteSpectrumEmbedsInSpectrum",
+      "symbol": "PhysProof.QuantumDarwinism.HoldsRecordOf",
+      "base": "HoldsRecordOf",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:148",
+      "defined_at": "PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean:98",
       "consumer_count": 3,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -2680,7 +3317,7 @@
       "base": "CanSimulate",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:329",
+      "defined_at": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean:344",
       "consumer_count": 2,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -2720,7 +3357,7 @@
       "base": "MLRandom",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:260",
+      "defined_at": "PhysProof/Foundations/Probability/MartinLofRandomness.lean:259",
       "consumer_count": 2,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -2750,7 +3387,17 @@
       "base": "FineGrainingAxiom",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:993",
+      "defined_at": "PhysProof/Foundations/QuantumDarwinism/Envariance.lean:1061",
+      "consumer_count": 2,
+      "producer_count": 0,
+      "is_opaque_prop": false
+    },
+    {
+      "symbol": "PhysProof.RationalSpectrumHasGap",
+      "base": "RationalSpectrumHasGap",
+      "state": "unsuppliable",
+      "defined_kind": "def",
+      "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:448",
       "consumer_count": 2,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -2780,7 +3427,7 @@
       "base": "BracketJacobi",
       "state": "unsuppliable",
       "defined_kind": "abbrev",
-      "defined_at": "PhysProof/Physics/Classical/YangMillsClassical.lean:629",
+      "defined_at": "PhysProof/Physics/Classical/YangMillsClassical.lean:684",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -2790,7 +3437,7 @@
       "base": "BracketLeftAdd",
       "state": "unsuppliable",
       "defined_kind": "abbrev",
-      "defined_at": "PhysProof/Physics/Classical/YangMillsClassical.lean:619",
+      "defined_at": "PhysProof/Physics/Classical/YangMillsClassical.lean:674",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -2800,7 +3447,7 @@
       "base": "BracketRightAdd",
       "state": "unsuppliable",
       "defined_kind": "abbrev",
-      "defined_at": "PhysProof/Physics/Classical/YangMillsClassical.lean:624",
+      "defined_at": "PhysProof/Physics/Classical/YangMillsClassical.lean:679",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -2810,7 +3457,7 @@
       "base": "BracketSkew",
       "state": "unsuppliable",
       "defined_kind": "abbrev",
-      "defined_at": "PhysProof/Physics/Classical/YangMillsClassical.lean:635",
+      "defined_at": "PhysProof/Physics/Classical/YangMillsClassical.lean:690",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -2821,6 +3468,16 @@
       "state": "unsuppliable",
       "defined_kind": "def",
       "defined_at": "PhysProof/Foundations/ComputableAnalysis/CertifiedApproximation.lean:264",
+      "consumer_count": 1,
+      "producer_count": 0,
+      "is_opaque_prop": false
+    },
+    {
+      "symbol": "PhysProof.Cognition.Aperiodic",
+      "base": "Aperiodic",
+      "state": "unsuppliable",
+      "defined_kind": "def",
+      "defined_at": "PhysProof/Foundations/Cognition/SuperTuring.lean:309",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -2840,27 +3497,27 @@
       "base": "DirichletFormLink",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:1366",
+      "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:1380",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
+    },
+    {
+      "symbol": "PhysProof.GribovAdmissibleTopology",
+      "base": "GribovAdmissibleTopology",
+      "state": "unsuppliable",
+      "defined_kind": "opaque",
+      "defined_at": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:659",
+      "consumer_count": 1,
+      "producer_count": 0,
+      "is_opaque_prop": true
     },
     {
       "symbol": "PhysProof.HardwareSpec",
       "base": "HardwareSpec",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean:119",
-      "consumer_count": 1,
-      "producer_count": 0,
-      "is_opaque_prop": false
-    },
-    {
-      "symbol": "PhysProof.Interval.contains",
-      "base": "contains",
-      "state": "unsuppliable",
-      "defined_kind": "def",
-      "defined_at": "PhysProof/Targets/NeuralVerification.lean:839",
+      "defined_at": "PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean:120",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -2890,7 +3547,7 @@
       "base": "IsCauchyMorphism",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFT.lean:304",
+      "defined_at": "PhysProof/Physics/QFT/Axioms/LCQFT.lean:383",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -2906,21 +3563,11 @@
       "is_opaque_prop": false
     },
     {
-      "symbol": "PhysProof.RationalSpectrumHasGap",
-      "base": "RationalSpectrumHasGap",
-      "state": "unsuppliable",
-      "defined_kind": "def",
-      "defined_at": "PhysProof/Targets/ItFromBitBridge.lean:331",
-      "consumer_count": 1,
-      "producer_count": 0,
-      "is_opaque_prop": false
-    },
-    {
       "symbol": "PhysProof.SpatialSeparation",
       "base": "SpatialSeparation",
       "state": "class-without-instance",
       "defined_kind": "class",
-      "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:264",
+      "defined_at": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean:265",
       "consumer_count": 1,
       "producer_count": 1,
       "is_opaque_prop": false
@@ -2930,7 +3577,7 @@
       "base": "UniformAnalyticVector",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:542",
+      "defined_at": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:540",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -2950,7 +3597,7 @@
       "base": "isNonGaussian",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:896",
+      "defined_at": "PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:1172",
       "consumer_count": 1,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -2977,160 +3624,176 @@
     }
   ],
   "skipped_external": {
-    "distinct_symbols": 186,
-    "total_occurrences": 3982,
+    "distinct_symbols": 231,
+    "total_occurrences": 6307,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
-        "NormedAddCommGroup",
-        296
-      ],
-      [
-        "InnerProductSpace",
-        287
-      ],
-      [
         "Set",
-        199
+        358
       ],
       [
-        "TopologicalSpace",
-        185
-      ],
-      [
-        "h",
-        184
-      ],
-      [
-        "List",
-        163
-      ],
-      [
-        "CompleteSpace",
-        148
-      ],
-      [
-        "Nat",
-        135
-      ],
-      [
-        "Fintype",
-        123
-      ],
-      [
-        "Matrix",
-        122
-      ],
-      [
-        "Fin",
-        117
+        "NormedAddCommGroup",
+        335
       ],
       [
         "Measurable",
-        108
+        333
       ],
       [
-        "Group",
-        105
+        "InnerProductSpace",
+        316
       ],
       [
-        "UInt8",
-        104
+        "List",
+        237
       ],
       [
-        "DecidableEq",
-        102
+        "Matrix",
+        227
+      ],
+      [
+        "TopologicalSpace",
+        226
+      ],
+      [
+        "h",
+        223
+      ],
+      [
+        "Fin",
+        216
+      ],
+      [
+        "Fintype",
+        182
       ],
       [
         "MeasurableSet",
-        99
+        181
       ],
       [
-        "C",
-        66
+        "CompleteSpace",
+        170
+      ],
+      [
+        "Nat",
+        147
       ],
       [
         "Finset",
-        64
+        145
       ],
       [
-        "Continuous",
-        62
-      ],
-      [
-        "IsTopologicalGroup",
-        59
+        "DecidableEq",
+        134
       ],
       [
         "E",
-        55
+        127
+      ],
+      [
+        "Continuous",
+        125
+      ],
+      [
+        "Group",
+        123
+      ],
+      [
+        "UInt8",
+        105
       ],
       [
         "P",
-        54
+        104
       ],
       [
-        "RCLike",
-        49
+        "\u03b1",
+        98
       ],
       [
-        "Integrable",
-        46
+        "HasDerivWithinAt",
+        89
       ],
       [
-        "HilbertBasis",
-        46
-      ],
-      [
-        "FiniteDimensional",
-        31
-      ],
-      [
-        "MulAction",
-        31
-      ],
-      [
-        "domain",
-        30
-      ],
-      [
-        "Disjoint",
-        27
+        "C",
+        75
       ],
       [
         "Nontrivial",
-        27
+        75
+      ],
+      [
+        "IsTopologicalGroup",
+        72
+      ],
+      [
+        "Measure",
+        70
+      ],
+      [
+        "M",
+        62
+      ],
+      [
+        "Integrable",
+        61
+      ],
+      [
+        "EuclideanSpace",
+        59
+      ],
+      [
+        "\u03b9",
+        54
       ]
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 52,
-    "total_occurrences": 1099,
+    "distinct_symbols": 71,
+    "total_occurrences": 1674,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
         "H",
-        613
+        937
       ],
       [
         "L",
-        123
+        155
+      ],
+      [
+        "G",
+        50
+      ],
+      [
+        "FiniteSpectrum",
+        41
+      ],
+      [
+        "Site",
+        35
       ],
       [
         "QuantumState",
-        34
+        35
+      ],
+      [
+        "SchwartzSpace4",
+        29
+      ],
+      [
+        "BoseFockSpace",
+        28
       ],
       [
         "BosonNParticleSpaceAlg",
         25
       ],
       [
-        "FiniteSpectrum",
+        "MinkowskiSpace",
         24
-      ],
-      [
-        "G",
-        19
       ],
       [
         "SpecialOrthogonalGroup",
@@ -3145,11 +3808,11 @@
         17
       ],
       [
-        "positiveTimeTestFunctions",
-        14
+        "ConfigSpace",
+        17
       ],
       [
-        "MinkowskiSpace",
+        "positiveTimeTestFunctions",
         14
       ],
       [
@@ -3158,11 +3821,15 @@
       ],
       [
         "Module",
-        11
+        12
       ],
       [
         "FermionNParticleSpaceAlg",
         11
+      ],
+      [
+        "A",
+        10
       ],
       [
         "StructureConstants",
@@ -3177,11 +3844,11 @@
         9
       ],
       [
-        "GaugeConfig",
-        8
+        "Edge",
+        9
       ],
       [
-        "BoseFockSpace",
+        "GaugeConfig",
         8
       ],
       [
@@ -3189,7 +3856,7 @@
         8
       ],
       [
-        "SchwartzSpace4",
+        "BosonNParticleSpace",
         7
       ],
       [
@@ -3201,32 +3868,12 @@
         6
       ],
       [
-        "BosonNParticleSpace",
-        6
-      ],
-      [
-        "noInput",
+        "unitaryGroup",
         5
       ],
       [
-        "ElectromagneticPotential",
+        "ADLProgram",
         5
-      ],
-      [
-        "rmTraceSmall",
-        4
-      ],
-      [
-        "FermionNParticleSpace",
-        4
-      ],
-      [
-        "Configuration",
-        3
-      ],
-      [
-        "BFConfig",
-        3
       ]
     ]
   },
@@ -3288,29 +3935,27 @@
     ]
   },
   "stats": {
-    "files_scanned": 342,
-    "declarations_parsed": 8839,
-    "prop_valued_defs": 56,
-    "prop_def_unfoldings": 62,
-    "definition_sites": 2399,
-    "producer_symbols": 1032,
-    "theorems_with_premises": 2863,
+    "files_scanned": 464,
+    "declarations_parsed": 13596,
+    "prop_valued_defs": 88,
+    "prop_def_unfoldings": 102,
+    "definition_sites": 3344,
+    "producer_symbols": 1324,
+    "theorems_with_premises": 4779,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 1099,
+    "data_alias_premises_skipped": 1674,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
-    "findings_total": 58,
+    "findings_total": 69,
     "by_tier": {
-      "unreachable_theorem": 10,
-      "premise_currently_unsuppliable": 37,
-      "instance_premise_no_instance": 11
+      "unreachable_theorem": 12,
+      "premise_currently_unsuppliable": 57
     },
     "by_severity": {
-      "high": 10,
-      "medium": 37,
-      "low": 11
+      "high": 12,
+      "medium": 57
     },
-    "closed_unreachable": 10,
-    "done_and_unreachable": 5
+    "closed_unreachable": 12,
+    "done_and_unreachable": 6
   }
 }

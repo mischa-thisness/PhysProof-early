@@ -1243,3 +1243,18 @@ assert_no_sorry CubittPerezWolfEncodingProperty.toExistential
 -- itself excluded above); the file build still proves them sorry-free.
 end PhysProof
 -- ============================================================
+
+/-! ### External controlled-flow computation (source check, 2026-10-07)
+
+OpenAI family 376, pinned at adc7f1241b42e322a6451854ab7e4b4c146bf78a,
+provides `ComparatorChallenges/ForcedNavierStokesComputation.lean`: an effective
+family of smooth forced Navier–Stokes solutions whose material transport encodes
+halting. Its force is assembled from the velocity's inertial and viscous
+coefficients. This is controlled forced transport, not a proof that an unforced
+autonomous fluid computes universally. The source statement was inspected; its
+proof was not rebuilt or independently replayed in PhysProof. It does not
+retire the Cubitt–Perez-Garcia–Wolf axioms for quantum lattice spectral gaps,
+and the positivity of a Landauer bound does not by itself realize a computation.
+
+Source: https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/lean/ComparatorChallenges/ForcedNavierStokesComputation.lean
+-/

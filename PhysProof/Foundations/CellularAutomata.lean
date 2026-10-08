@@ -38,7 +38,7 @@ increase when the rule is injective).
 
 * `CellularAutomaton` — a CA with finite state set and local transition rule
 * `CellularAutomaton.evolve` — deterministic n-step evolution
-* `CellularAutomaton.IsReversible` — the global rule is injective (bijective on configs)
+* `CellularAutomaton.IsReversible` — the global rule is injective (surjectivity is not proved here)
 * `CA_deterministic` — evolution is a function (deterministic by construction)
 * `reversible_CA_information_conservation` — injective rule → information is preserved
 
@@ -213,9 +213,12 @@ An injective global rule means: distinct configurations always evolve to
 distinct configurations. No information is lost. This is the computational
 analogue of unitarity in quantum mechanics.
 
-For finite configurations, injective ↔ bijective (by pigeonhole), so
-reversible CAs are invertible: you can always reconstruct the past from
-the present.
+The configuration space here is `ℤ → S`, which is infinite even when the
+alphabet is finite. Pigeonhole therefore does not establish surjectivity.
+For cellular automata on the full one-dimensional shift, injectivity implies
+surjectivity by the Moore–Myhill Garden-of-Eden theorem (Hedlund 1969).
+That theorem is not proved or invoked in this file; the result below uses
+injectivity alone. Pigeonhole applies only to finite configuration spaces.
 
 Reference: Toffoli, "Computation and Construction Universality of
 Reversible Cellular Automata" (1977).

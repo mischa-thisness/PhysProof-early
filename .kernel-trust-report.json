@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-06T01:10:22.819938+00:00",
+  "generated": "2026-10-07T23:55:35.735947+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -1571,9 +1571,11 @@
     "PhysProof.Analysis.Matrix.KroneckerMulVec": "kernel-pure",
     "PhysProof.Analysis.Matrix.UnitaryGroupCompact": "kernel-pure",
     "PhysProof.Analysis.Measure.Cylindrical": "kernel-pure",
+    "PhysProof.Analysis.Measure.Kolmogorov": "kernel-pure",
     "PhysProof.Analysis.Measure.SignedRiesz": "kernel-pure",
     "PhysProof.Analysis.PerronFrobenius": "kernel-pure",
     "PhysProof.Analysis.SpectralGap.CorrelationDecay": "kernel-pure",
+    "PhysProof.Analysis.SpectralGap.MeasureLogSobolev": "kernel-pure",
     "PhysProof.Analysis.SpectralTheory.BorelSpectralMeasure": "kernel-pure",
     "PhysProof.Analysis.SpectralTheory.BoundedBorelIntegration": "kernel-pure",
     "PhysProof.Analysis.SpectralTheory.BoundedTransformLift": "kernel-pure",
@@ -1629,6 +1631,7 @@
     "PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSelfAdjoint": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSpectrum": "kernel-pure",
     "PhysProof.Analysis.UnboundedOperator.UnitaryConjugation": "kernel-pure",
+    "PhysProof.Axioms.DegenerateStatements": "kernel-pure",
     "PhysProof.Axioms.MathLibDebt": "kernel-pure",
     "PhysProof.Bridge.QuantumInfoBridge": "kernel-pure",
     "PhysProof.CategoryTheory.CechSetCohomology": "kernel-pure",
@@ -1791,6 +1794,7 @@
     "PhysProof.Geometry.FiberBundle.GeneralC1Assembly": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.HolonomyIdentification": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.HolonomyRateSharp": "kernel-pure",
+    "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.HorizontalLiftGap": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.HorizontalLiftPicard": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.HorizontalVelocity": "kernel-pure",
@@ -1848,6 +1852,7 @@
     "PhysProof.Physics.QFT.Axioms.HaagKastler": "kernel-pure",
     "PhysProof.Physics.QFT.Axioms.LCQFT": "kernel-pure",
     "PhysProof.Physics.QFT.Axioms.MinkowskiCausal": "kernel-pure",
+    "PhysProof.Physics.QFT.Axioms.OSTheoryCollapse": "kernel-pure",
     "PhysProof.Physics.QFT.Axioms.OsterwalderSchrader": "kernel-pure",
     "PhysProof.Physics.QFT.Axioms.PoincareGroup": "kernel-pure",
     "PhysProof.Physics.QFT.Axioms.Reconstruction": "kernel-pure",
@@ -1878,6 +1883,7 @@
     "PhysProof.Physics.QFT.FreeField.FockSpace": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.ScalarField": "kernel-pure",
+    "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect": "kernel-pure",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser": "kernel-pure",
     "PhysProof.Physics.QFT.TwoDimensional.YangMills2D": "kernel-pure",
     "PhysProof.Physics.Quantum.BekensteinBound": "compiler-trusted-transitive",
@@ -1951,6 +1957,7 @@
     "PhysProof.Validation.LanguageOfThoughtTest": "compiler-trusted-transitive",
     "PhysProof.Validation.Measurement": "kernel-pure",
     "PhysProof.Validation.MutationTest": "kernel-pure",
+    "PhysProof.Validation.Omnibus": "compiler-trusted-transitive",
     "PhysProof.Validation.PageWoottersTimeEmergenceTest": "kernel-pure",
     "PhysProof.Validation.ParticlePhysics.AsymptoticFreedomTest": "kernel-pure",
     "PhysProof.Validation.ParticlePhysics.BellTest": "kernel-pure",
@@ -2011,9 +2018,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 457,
-    "modules": 457,
-    "import_edges": 1104,
+    "files_scanned": 464,
+    "modules": 464,
+    "import_edges": 1196,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2032,9 +2039,9 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 388,
+      "kernel-pure": 394,
       "compiler-trusted-direct": 6,
-      "compiler-trusted-transitive": 63
+      "compiler-trusted-transitive": 64
     },
     "module_tier_pct": {
       "kernel-pure": 84.9,

@@ -1,0 +1,57 @@
+info: PhysProof/Physics/Quantum/BellTheorem.lean:417:0: LocalHiddenVariableModel : Type 1
+info: PhysProof/Physics/Quantum/BellTheorem.lean:418:0: trivialLocalHiddenVariableModel : LocalHiddenVariableModel
+info: PhysProof/Physics/Quantum/BellTheorem.lean:419:0: localHiddenVariableModel_nonempty : Nonempty LocalHiddenVariableModel
+info: PhysProof/Physics/Quantum/BellTheorem.lean:420:0: LocalHiddenVariableModel.correlation (model : LocalHiddenVariableModel) (a b : ℕ) : ℝ
+info: PhysProof/Physics/Quantum/BellTheorem.lean:421:0: chsh_inequality (model : LocalHiddenVariableModel) :
+info: PhysProof/Physics/Quantum/BellTheorem.lean:422:0: quantum_violates_chsh :
+info: PhysProof/Physics/Quantum/BellTheorem.lean:423:0: tsirelson_bound : 2 * √2 = √8 ∧ 2 < 2 * √2
+info: PhysProof/Physics/Quantum/BellTheorem.lean:424:0: bells_theorem :
+info: PhysProof/Physics/Quantum/BellTheorem.lean:425:0: quantumCorrelation_singlet (theta_a theta_b : ℝ) : ℝ
+info: PhysProof/Physics/Quantum/SingletBorn.lean:62:0: PhysProof.SingletBorn.expectation_eq_neg_cos (a b : ℝ) : expectation a b = -Real.cos (a - b)
+info: PhysProof/Physics/Quantum/GroverThreeQubit.lean:45:0: PhysProof.GroverThreeQubit.afterTwo_amplitude (i : Fin 8) : afterTwo i = if i = 0 then 11 / (4 * √8) else -1 / (4 * √8)
+info: PhysProof/Physics/Quantum/GroverThreeQubit.lean:46:0: PhysProof.GroverThreeQubit.successProbability_eq : successProbability = 121 / 128
+info: PhysProof/Foundations/Units.lean:519:0: Quantity.ofReal Dimension.energy 1 : Quantity Dimension.energy
+info: PhysProof/Foundations/Units.lean:520:0: @Quantity.mul : {d e : Dimension} → Quantity d → Quantity e → Quantity (d + e)
+info: PhysProof/Foundations/Units.lean:521:0: @Quantity.cast : {d e : Dimension} → d = e → Quantity d → Quantity e
+info: PhysProof/Validation/Measurement.lean:311:0: PhysProof.Measurement : Type
+info: PhysProof/Validation/Measurement.lean:312:0: PhysProof.Measurement.interval (m : Measurement) : Set ℝ
+info: PhysProof/Validation/Measurement.lean:313:0: PhysProof.Measurement.interval_nonempty (m : Measurement) : ↑m.value - ↑m.uncertainty ≤ ↑m.value + ↑m.uncertainty
+info: PhysProof/Validation/Measurement.lean:314:0: PhysProof.Measurement.value_mem_interval (m : Measurement) : ↑m.value ∈ m.interval
+info: PhysProof/Validation/Measurement.lean:315:0: PhysProof.Measurement.addValues (m1 m2 : Measurement) : Measurement
+info: PhysProof/Validation/Measurement.lean:316:0: PhysProof.Measurement.addValues_interval_contains (m1 m2 : Measurement) (x y : ℝ) (hx : x ∈ m1.interval)
+info: PhysProof/Validation/Measurement.lean:317:0: PhysProof.Measurement.scaleValue (q : ℚ) (m : Measurement) : Measurement
+info: PhysProof/Validation/Measurement.lean:318:0: PhysProof.Measurement.scaleValue_interval_contains (q : ℚ) (m : Measurement) (x : ℝ) (hx : x ∈ m.interval) :
+info: PhysProof/Validation/Measurement.lean:319:0: PhysProof.Measurement.subValues (m1 m2 : Measurement) : Measurement
+info: PhysProof/Validation/Measurement.lean:320:0: PhysProof.Measurement.subValues_interval_contains (m1 m2 : Measurement) (x y : ℝ) (hx : x ∈ m1.interval)
+info: PhysProof/Validation/Consistency.lean:207:0: PhysProof.Measurement.consistentWith (m : Measurement) (bound : Set ℝ) : Prop
+info: PhysProof/Validation/Consistency.lean:208:0: PhysProof.Measurement.consistentWith_Icc_iff (m : Measurement) (lo hi : ℝ) :
+info: PhysProof/Validation/Consistency.lean:209:0: PhysProof.Measurement.consistentWith_Icc (m : Measurement) (lo hi : ℝ) (hlo : lo ≤ ↑m.value - ↑m.uncertainty)
+info: PhysProof/Validation/Consistency.lean:210:0: PhysProof.Measurement.consistentWith_mono {m : Measurement} {B1 B2 : Set ℝ} (h : m.consistentWith B1) (hsub : B1 ⊆ B2) :
+info: PhysProof/Validation/Consistency.lean:211:0: PhysProof.Measurement.disjointFrom (m₁ m₂ : Measurement) : Prop
+info: PhysProof/Validation/Consistency.lean:212:0: PhysProof.Measurement.disjointFrom_of_upper_lt_lower (m₁ m₂ : Measurement)
+info: PhysProof/Validation/Consistency.lean:213:0: PhysProof.Measurement.disjointFrom_of_upper_lt_lower' (m₁ m₂ : Measurement)
+info: PhysProof/Validation/Consistency.lean:214:0: PhysProof.Measurement.no_common_value_of_disjoint (m₁ m₂ : Measurement) (hd : m₁.disjointFrom m₂) :
+info: PhysProof/Validation/TestablePrediction.lean:173:0: TestablePrediction : Type u_1 → Type
+info: PhysProof/Validation/TestablePrediction.lean:174:0: @TestablePrediction.isConsistent : {alpha : Type u_1} → [inst : TestablePrediction alpha] → Prop
+info: PhysProof/Validation/TestablePrediction.lean:175:0: @TestablePrediction.falsify : ∀ {alpha : Type u_1} [inst : TestablePrediction alpha] {T : Prop},
+info: PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:498:0: PhysProof.grover_3qubit_iterations : Measurement
+info: PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:499:0: PhysProof.heisenberg_phase_scaling : Measurement
+info: PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:500:0: PhysProof.magic_state_input_fidelity : Measurement
+info: PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:501:0: PhysProof.grover_3qubit_iterations_value : ↑grover_3qubit_iterations.value = 2
+info: PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:502:0: PhysProof.heisenberg_phase_scaling_value : ↑heisenberg_phase_scaling.value = 85 / 100
+info: PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:503:0: PhysProof.magic_state_input_fidelity_value : ↑magic_state_input_fidelity.value = 95 / 100
+info: PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:504:0: PhysProof.quantum_algorithm_benchmarks_positive :
+info: PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:505:0: PhysProof.GroverThreeQubitTest : Type
+info: PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:506:0: PhysProof.HeisenbergScalingTest : Type
+info: PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:507:0: PhysProof.MagicStateFidelityTest : Type
+info: PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:508:0: PhysProof.groverThreeQubitTest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:509:0: PhysProof.heisenbergScalingTest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:510:0: PhysProof.heisenberg_classical_scaling_excluded :
+info: PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:511:0: PhysProof.magicStateFidelityTest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:512:0: PhysProof.magicStateErrorRateThreshold : ℚ
+info: PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:513:0: PhysProof.magic_state_threshold_complement_lock :
+info: PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:514:0: PhysProof.grover_sub_optimal_iterations_falsified : ¬grover_3qubit_iterations.consistentWith (Set.Icc 0 1)
+info: PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean:515:0: PhysProof.grover_3qubit_iterations_matches_derived : ↑grover_3qubit_iterations.value = ↑⌊Real.pi / 4 * √8⌋
+ℹ [8275/8275] Built PhysProof.Validation.QuantumInfo.DerivedQuantumBenchmarks (2.5s)
+info: PhysProof/Validation/QuantumInfo/DerivedQuantumBenchmarks.lean:25:0: PhysProof.grover_recorded_iterations_and_derived_success :
+Build completed successfully (8275 jobs).
