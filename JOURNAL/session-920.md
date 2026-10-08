@@ -705,3 +705,29 @@ and mobile compositions, a small steady stickbug glow, reduced-motion support,
 and verified text bounds. The answered decision is
 `s920-openai-np-encoding`; the new open decision is
 `s920-openai-cnf-serialization`. No permanent admission was changed.
+
+
+## Codex followup — explicit CNF semantics and polynomial size (2026-10-08)
+
+The tableau now produces a recoverable bit encoding of CNF with acceptance
+equivalence and an explicit polynomial output-size bound. The full build passes
+8905 jobs and all six linters (17270 declarations plus 18790 generated).
+The three new modules total 484 lines, integrated as `9890eef14` from isolated
+`f31c80e56`. See [WAVE19-CNF-SERIALIZATION.md](../META/openai-math-review-2026-10-06/WAVE19-CNF-SERIALIZATION.md)
+for the construction, exact bound and source/build receipts.
+
+The important limit is that a small output is not evidence of a fast generator.
+The next machine must implement event/query numbering, input-dependent initial
+conditions, fixed transition tables and serialization, accounting for all
+iteration and output costs. The width factor 2^k is a verifier-specific constant,
+not a uniform polynomial in k. The CNF runtime decision remains open; no permanent
+admission changes and no completed Cook–Levin claim is made.
+
+In plain language: forbidden local arrangements become clauses, packed into a
+recoverable string with a checked size ceiling. The answer is preserved; how
+quickly the package can be assembled is the next proof. Analogy confidence: 98/100.
+
+Publication of the preceding NP equivalence is now fully verified: the refreshed
+source boundary `ac2461a63` passes all 28 full freshness rows, the final catalogue
+and four Lean file readbacks, both sidequest browser suites, 16 smoke checks and
+11 API routes. The earlier moved snapshots remain in the publication directory.

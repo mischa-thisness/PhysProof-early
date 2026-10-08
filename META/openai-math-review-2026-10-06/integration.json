@@ -4,7 +4,7 @@
   "author": "Codex",
   "investigation_id": "openai-math-integration",
   "session_id": "920",
-  "updated_at": "2026-10-08T17:20:54.787689+00:00",
+  "updated_at": "2026-10-08T17:43:17.035456+00:00",
   "reviewed_on": "2026-10-06",
   "source_commit": "adc7f1241b42e322a6451854ab7e4b4c146bf78a",
   "source_url": "https://github.com/openai/math",
@@ -239,7 +239,7 @@
       "targets": "PvsNPCompiled.lean C4, C5, C7; PolyTime.lean:100-102; TuringComplete.lean:80-82",
       "audit_level": "L2",
       "status": "partial",
-      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. A finite TM2 now evaluates each fixed natural polynomial on unary inputs within a proved polynomial bound, with clean halting tapes. Actual word-length machines and polynomial-bound composition now pass, as do equality/upper-bound comparators with exact residual tapes. A finite splitter preserves both framed words in 3|x|+4 steps. Data-level padding proves bounded certificates are recoverable from exact 2B+1-bit envelopes. Generic phase embedding now preserves successful step counts and neighboring storage; a continuation example runs its own next step. Timed saturated subtraction and clean zero generation supply padding primitives. A total finite-alphabet validator now decides frame validity in 2X+3 time and rejects malformed input with clean output; it consumes its input. The total Option-valued envelope decoder now has a 2X+4-time clean computation, with explicit failure and a 2B+certificate-length+4 trace on bounded envelopes. The constructor now builds envelopes from a unary bound and certificate in 3X+2 time, and actual construction/decoding composition recovers the certificate with a finite-work-alphabet witness. The forward class inclusion is now constructed: original exact-length NP maps to framed bounded NP through a real polynomial-length equality gate and conjunction with the original verifier. Generic context-preserving computation, swapping, duplication and clean unary comparison account for their own runtime and reset all scratch storage. Correctness is on framed pairs; arbitrary malformed raw frames are outside this new theorem. The reverse inclusion and full equivalence are now proved by actual polynomial-time verifier machines. New exact witnesses use an escaped envelope with an 11 boundary marker and length 4p+4; a total right-reading parser runs in 4X+8 time. Reconstruction plus the exact-length gate forces the recovered question to be the original question. No definition of NP changes. Remaining: actual polynomial-time CNF serialization and unbounded-counter encoding into byte-valued BF cells.",
+      "note": "Original InP closure, counter universality and local tableau/Booleanization are integrated. Finite work alphabets preserve exact steps and polynomial time. A linear-time header-removal machine now gives original NP a finite-alphabet framed verifier with its exact certificate-length clause retained. A finite TM2 now evaluates each fixed natural polynomial on unary inputs within a proved polynomial bound, with clean halting tapes. Actual word-length machines and polynomial-bound composition now pass, as do equality/upper-bound comparators with exact residual tapes. A finite splitter preserves both framed words in 3|x|+4 steps. Data-level padding proves bounded certificates are recoverable from exact 2B+1-bit envelopes. Generic phase embedding now preserves successful step counts and neighboring storage; a continuation example runs its own next step. Timed saturated subtraction and clean zero generation supply padding primitives. A total finite-alphabet validator now decides frame validity in 2X+3 time and rejects malformed input with clean output; it consumes its input. The total Option-valued envelope decoder now has a 2X+4-time clean computation, with explicit failure and a 2B+certificate-length+4 trace on bounded envelopes. The constructor now builds envelopes from a unary bound and certificate in 3X+2 time, and actual construction/decoding composition recovers the certificate with a finite-work-alphabet witness. The forward class inclusion is now constructed: original exact-length NP maps to framed bounded NP through a real polynomial-length equality gate and conjunction with the original verifier. Generic context-preserving computation, swapping, duplication and clean unary comparison account for their own runtime and reset all scratch storage. Correctness is on framed pairs; arbitrary malformed raw frames are outside this new theorem. The reverse inclusion and full equivalence are now proved by actual polynomial-time verifier machines. New exact witnesses use an escaped envelope with an 11 boundary marker and length 4p+4; a total right-reading parser runs in 4X+8 time. Reconstruction plus the exact-length gate forces the recovered question to be the original question. No definition of NP changes. Explicit CNF expansion and lossless bit serialization now preserve tableau acceptance and have an explicit polynomial output-size bound. Variable numbering, empty clauses, repeated queries and framing are checked. This is a data construction, not a TM2 runtime theorem. Remaining: the actual polynomial-time generator of the serialized CNF and unbounded-counter encoding into byte-valued BF cells.",
       "evidence": [
         "PhysProof/Foundations/Complexity/FiniteComposition.lean",
         "PhysProof/Foundations/Complexity/PolyTimeClosure.lean",
@@ -319,7 +319,14 @@
         "WAVE18-NP-EQUIVALENCE.md",
         "receipts/wave18-local.txt",
         "receipts/wave18-main-build.txt",
-        "receipts/wave18-source-files.json"
+        "receipts/wave18-source-files.json",
+        "PhysProof/Foundations/Complexity/CookLevin/CNFExpansion.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/CNFSerialization.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/SerializedTableau.lean",
+        "WAVE19-CNF-SERIALIZATION.md",
+        "receipts/wave19-local.txt",
+        "receipts/wave19-main-build.txt",
+        "receipts/wave19-source-files.json"
       ]
     },
     {
@@ -988,9 +995,41 @@
         "receipts/wave18-main-build.txt",
         "receipts/wave18-source-files.json"
       ]
+    },
+    {
+      "label": "NP-equivalence publication fully verified",
+      "status": "done",
+      "detail": "Source boundary ac2461a63: all 28 full freshness rows OK after refreshing a moved snapshot. Exact final catalogue and four Lean source readbacks, both sidequest browser suites, 16 smoke checks and 11 API routes passed. Heartbeat 713 was read back exactly; prior partial receipts remain.",
+      "evidence": [
+        "publication/wave18-final-header-check.json",
+        "publication/wave18-final-readback.json",
+        "publication/wave18-browser.log",
+        "publication/wave18-refresh-verification.log",
+        "publication/heartbeat-713-readback.json"
+      ]
+    },
+    {
+      "label": "Polynomial-size CNF encoding integrated; generator runtime open",
+      "status": "done",
+      "detail": "Full main build: 8905 jobs, 17270 declarations plus 18790 generated, all six linters. Explicit rejected-pattern clauses preserve satisfaction; lossless serialization preserves variable indices and empty clauses; the serialized NP tableau has an explicit polynomial bit-length bound and acceptance equivalence. No polynomial-time generation or complete Cook–Levin reduction is claimed.",
+      "evidence": [
+        "PhysProof/Foundations/Complexity/CookLevin/CNFExpansion.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/CNFSerialization.lean",
+        "PhysProof/Foundations/Complexity/CookLevin/SerializedTableau.lean",
+        "WAVE19-CNF-SERIALIZATION.md",
+        "receipts/wave19-local.txt",
+        "receipts/wave19-main-build.txt",
+        "receipts/wave19-source-files.json"
+      ]
     }
   ],
   "updates": [
+    {
+      "date": "2026-10-08",
+      "author": "Codex",
+      "title": "The tableau has recoverable CNF bits and a size bound",
+      "text": "Forbidden local patterns become clauses; their numbered bit encoding round-trips and preserves acceptance. The full 8905-job build and six linters pass. Output size is polynomial for a fixed verifier. The actual TM2 generator still needs a runtime proof, so Cook–Levin remains partial."
+    },
     {
       "date": "2026-10-08",
       "author": "Codex",
@@ -1112,7 +1151,7 @@
     {
       "id": "s920-openai-cnf-serialization",
       "question": "Can the checked tableau constraints be numbered and serialized as CNF by an actual polynomial-time TM2?",
-      "next_step": "Fix the explicit variable and CNF encodings; prove size and satisfaction preservation; then implement the generator and its machine runtime. Keep local Booleanization distinct from a completed Cook–Levin reduction."
+      "next_step": "Numbering, explicit clause expansion, lossless bit encoding, satisfaction preservation and polynomial output size are now checked in SerializedTableau (full 8905-job build). Construct the actual TM2 generator for events, fixed transition tables, input-dependent initial conditions, unary index arithmetic and output framing. Size alone does not establish runtime."
     }
   ]
 }

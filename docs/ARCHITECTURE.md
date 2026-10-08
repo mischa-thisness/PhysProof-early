@@ -594,3 +594,13 @@ tag/projection operations. These import only Foundations machine and encoding
 components. The root imports the equivalence theorem. This supersedes the
 proposed inverse-length-search obligation above; polynomial-time CNF generation
 and the counter-to-byte-Brainfuck bridge remain distinct open constructions.
+
+
+`CNFExpansion.lean` expands rejected local bit patterns into clauses, preserving
+satisfaction with m·2^k and m·2^k·k clause/literal bounds.
+`CNFSerialization.lean` numbers finite variables and gives an injective Boolean
+encoding with round-trip and output-size proofs, preserving empty clauses.
+`SerializedTableau.lean` joins these to the NP tableau, exhibits the decoded
+formula and an explicit polynomial bound on its bit length. It is root-imported
+and stays within Foundations. The actual TM2 generator and runtime theorem
+remain open; these data-level theorems do not establish a Cook–Levin reduction.

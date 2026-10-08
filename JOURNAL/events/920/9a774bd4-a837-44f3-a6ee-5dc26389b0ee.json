@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "openai-math-cnf-expansion",
+  "message": "The isolated CNFExpansion target passed 8,268 jobs. Explicit false-first enumeration emits a clause for each rejected local pattern; satisfaction is equivalent to the local constraint system, including repeated variable queries. Bounds are m·2^k clauses and m·2^k·k literals. This is a data-level result; the exponential width factor is constant only for a fixed verifier. Byte serialization and timed generation remain open.",
+  "timestamp": "2026-10-08T17:27:35.953743+00:00",
+  "git_hash": "c94308a85",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Each local forbidden pattern becomes a sentence saying that at least one queried bit must differ. The collection admits exactly the same answers; constructing its bytes still needs a verified cost.",
+  "analogy_conf": 98,
+  "event_id": "9a774bd4-a837-44f3-a6ee-5dc26389b0ee",
+  "session_id": "920",
+  "investigation_id": "openai-math-integration",
+  "agent": "Codex",
+  "attribution": "explicit"
+}

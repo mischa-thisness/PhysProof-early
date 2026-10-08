@@ -94,3 +94,14 @@ inspection. Publication remains a separate receipt. Wave 17's exact catalogue,
 seven source files, browser suites, smoke and API checks passed; its full header
 snapshot caught a concurrent heartbeat update and moved HEAD. That partial
 result is preserved in `publication/wave17-final-header-check.json`.
+
+## Publication verified
+
+The first final snapshot was inconclusive only because another author committed
+a release receipt while the check ran. Its original result is preserved in
+`publication/wave18-first-header-check.json`. A fresh state sync at
+`ac2461a63` then passed **all 28 full freshness rows**, exit 0. The exact
+catalogue and all four new Lean sources were read back again after that check;
+both sidequest browser suites, 16 smoke checks and 11 API routes also passed.
+Heartbeat 713 has an exact-entry readback. The verified Workshop milestone
+celebrates the NP equivalence only; A14 remains partial.

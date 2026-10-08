@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "openai-math-serialized-tableau",
+  "message": "Local build passed 8,272 jobs for the explicit CNF expansion, lossless serialization and NP-tableau connection. The generated bit string decodes to a satisfiable CNF exactly on accepted inputs, with an explicit polynomial output-size bound. Examples include repeated queries, empty clauses and trailing-bit rejection. This proves semantics and size only: the timed TM2 generator, and therefore the complete Cook–Levin reduction, remain open.",
+  "timestamp": "2026-10-08T17:37:31.149429+00:00",
+  "git_hash": "ac2461a63",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The packed clauses now preserve the answer and have a checked size ceiling. The machine that assembles the package still needs its own speed proof.",
+  "analogy_conf": 98,
+  "event_id": "380de4c4-9551-4835-a69e-418b4dc46486",
+  "session_id": "920",
+  "investigation_id": "openai-math-integration",
+  "agent": "Codex",
+  "attribution": "explicit"
+}
