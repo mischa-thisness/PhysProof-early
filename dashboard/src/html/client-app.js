@@ -157,7 +157,11 @@ function scrollGlossaryIframeTo(anchor) {
     // Prefer the heading anchor (e.g. "changelog-heading") so the section
     // title is visible at the top, not the first list item.
     var tgt = doc && (doc.getElementById(id + '-heading') || doc.getElementById(id));
-    if (tgt) { tgt.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    if (tgt) {
+      if (iframe.contentWindow.revealGlossaryEntry) iframe.contentWindow.revealGlossaryEntry(tgt.id);
+      else tgt.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      return;
+    }
   } catch (_) { /* fall through */ }
   iframe.setAttribute('src', '/glossary#' + id);
 }
