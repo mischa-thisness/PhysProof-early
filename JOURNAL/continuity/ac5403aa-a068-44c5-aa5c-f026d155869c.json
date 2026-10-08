@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "session",
+  "author": "Codex",
+  "session_id": "920",
+  "investigation_id": "dashboard-surface-audit",
+  "title": "Five dashboard surfaces audited with replacement copy and a live-header proposal",
+  "outcome": "Completed the requested source-backed audit and proposal. Identified unsupported self-justification, a stale transitive-sorry claim, overbroad Bell interpretation, glossary category drift and analytics denominator problems. Created two interactive live-header alternatives; syntax and bounded browser checks passed. Production UI remains unchanged.",
+  "changes": [
+    "Authored concrete logo and It-from-Bit replacement copy with source boundaries.",
+    "Specified a compact telemetry row and chip with explicit stale/unavailable states.",
+    "Proposed Reach, Reading experience and Service health analytics with source-specific availability.",
+    "Proposed a single-search glossary backed by a shared entry source."
+  ],
+  "uncertainty": "Additional Cloudflare dataset permissions were not introspected. Production changes and their acceptance checks remain future work; the proposal does not claim they shipped.",
+  "next_decision": "Implement the source-backed copy and shared glossary definitions first, then telemetry presentation and analytics denominator fixes; capability-test additional Cloudflare queries before adding them.",
+  "evidence": [
+    {
+      "label": "Five-surface audit and proposed copy",
+      "path": "META/dashboard-surface-review-2026-10-08/audit.json"
+    },
+    {
+      "label": "Source hashes and preview checks",
+      "path": "META/dashboard-surface-review-2026-10-08/evidence.json"
+    },
+    {
+      "label": "Authored technical outcome",
+      "path": "JOURNAL/session-920.md"
+    }
+  ],
+  "id": "ac5403aa-a068-44c5-aa5c-f026d155869c",
+  "recorded_at": "2026-10-08T21:23:51.690922Z"
+}

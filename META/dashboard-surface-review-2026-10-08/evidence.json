@@ -1,0 +1,45 @@
+{
+  "checked_at": "2026-10-08T21:22:43.894118+00:00",
+  "head": "7f3d51d65a2eb9062ae4790a59d162bb73049179",
+  "source_sha256": {
+    "dashboard/src/html/client-app.js": "4d0136cf3a83eeb7cc6c88c49e689ddb5f141308cfa6e3af7966264bbdf4bf8c",
+    "dashboard/src/html/glossary.js": "74a51139f9187ef4365f62e1a8fd7044069bb1f22dfbe407c4a7f4a441546f6a",
+    "dashboard/src/html/shell.js": "f28b6715aa932cdc01ba430ededb4564b5db4ef5cc6378fb29d14a86bf57fab9",
+    "dashboard/src/api/routes.js": "1646542bcd4ede2bf608839523df09f15a9296608ec283362d3c608a77ad7a17",
+    "scripts/emit-sysmetrics.py": "b58e5ad9ab54adf5b53a10273d3e9731f046661bc27293bbb52068a1ce1d6db7",
+    "scripts/classify-proof-kind.py": "23976f7cc43e7e83c1fb30343e290428e515c7f51137ee44673b13673174a87d",
+    "PhysProof/Foundations/ItFromBit/ItFromBit.lean": "77ea448603e9dbcd4f2d591acea7943764a8dd7fa9c224eb4d1ed6a111364f50",
+    "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean": "dccda2e5d814ea3c31fa197e0169dddecfbe8c754b40c4633306d6fa142b4bf0",
+    "PhysProof/Foundations/Awareness/PhysProof.lean": "fccc89c460203caf952069a00a9a8ace7e27bbf72691bbe9c48bc96011885fa0",
+    "PhysProof/Physics/Quantum/BellTheorem.lean": "3a01220ce112bfe7c12d3dc018f59f009511308add8a9daec5a40bc2d151ccb9"
+  },
+  "trust_evidence": {
+    "census_generated": "2026-10-08T20:12:58.177287+00:00",
+    "names_absent_from_impure": [
+      "PhysProof.it_from_bit",
+      "PhysProof.it_from_bit_tiny",
+      "PhysProof.physproof_isAware"
+    ],
+    "build_receipt": "META/openai-math-review-2026-10-06/receipts/wave26-main-summary.txt",
+    "interpretation": "Source guards plus the verified full build establish purity; absence from a census alone is not a proof."
+  },
+  "validation": [
+    "Audit JSON parses and covers all five browser comments",
+    "Preview JavaScript syntax: node --check passes",
+    "Literal inline fragment under 1 MB",
+    "CUA rendered desktop preview visually inspected",
+    "Details disclosure opens",
+    "Carousel switches between both complete designs",
+    "Compact chip opens its panel; Escape closes it and aria-expanded returns false",
+    "360px chip preview: 314px content width, no horizontal overflow",
+    "320px status-row preview: 274px content width, no horizontal overflow",
+    "Preview browser warning/error log empty",
+    "Temporary browser viewport reset; preview tab closed"
+  ],
+  "limits": [
+    "No production UI rewrite applied",
+    "Cloudflare extra dataset token permissions not verified",
+    "Fresh/stale/unavailable variants are proposed behavior; no production collector change",
+    "Existing telemetry and analytics APIs read successfully; analytics observation contains 31 UTC buckets for the requested 30-day interval"
+  ]
+}
