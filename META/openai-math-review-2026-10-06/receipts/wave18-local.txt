@@ -1,0 +1,163 @@
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh PhysProof.Foundations.Complexity.CookLevin.ReverseVerifier
+Source commit: 0f2617b1e (isolated); integrated as 74293bf4d
+Full log SHA256: eeb6e353d5dde7a23852184831999097679e36ed22f77571f15bfd25482edf1a
+
+yMultiply.lean:181:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryMultiply.lean:188:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryMultiply.lean:207:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryMultiply.lean:228:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryMultiply.lean:287:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryMultiply.lean:290:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Foundations/Complexity/CookLevin/UnaryMultiply.lean:297:0: PhysProof.CookLevin.Machines.MachineUnaryMultiply.programInPolynomialTime {K σ : Type} [DecidableEq K]
+  (slots : Fin 5 ↪ K) (base : K → List Bool) (a b : ℕ) (operandA : base (slots 0) = encodeWord a)
+  (operandB : base (slots 1) = encodeWord b) (counterEmpty : base (slots 3) = []) (scratchEmpty : base (slots 4) = [])
+  (ambient : σ) (register : Option Bool) :
+  StateTransition.EvalsToInTime (Turing.TM2.step (MachineUnaryMultiply.program slots))
+    { l := some MachineUnaryMultiply.Label.copyDrain, var := ((ambient, ()), register), stk := base }
+    (some { l := none, var := ((ambient, ()), none), stk := MachineUnaryMultiply.resultTapes slots base (a * b) })
+    (Polynomial.eval ((encodeWord a).length + (encodeWord b).length) MachineUnaryMultiply.timePolynomial)
+⚠ [8289/8297] Replayed PhysProof.Foundations.Complexity.CookLevin.UnaryAdd
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryAdd.lean:60:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryAdd.lean:90:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/UnaryAdd.lean:98:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Foundations/Complexity/CookLevin/UnaryAdd.lean:243:0: PhysProof.CookLevin.Machines.MachineUnaryAddAt.addInTime {K Λ σ : Type} [DecidableEq K] (source destination : K)
+  (distinct : source ≠ destination) (loopLabel : Λ) (exit : Option Λ)
+  (program : Λ → Turing.TM2.Stmt MachineUnaryAddAt.Alphabet Λ (σ × Option Bool))
+  (atLoop : program loopLabel = MachineUnaryAddAt.loop source destination loopLabel exit) (base : K → List Bool)
+  (a b : ℕ) (sourceSuffix destinationSuffix : List Bool) (sourceInput : base source = encodeWord a ++ sourceSuffix)
+  (destinationInput : base destination = encodeWord b ++ destinationSuffix) (ambient : σ) (register : Option Bool) :
+  StateTransition.EvalsToInTime (Turing.TM2.step program)
+    { l := some loopLabel, var := (ambient, register), stk := base }
+    (some
+      { l := exit, var := (ambient, none),
+        stk := MachineUnaryAddAt.unaryTapes source destination base 0 (a + b) sourceSuffix destinationSuffix })
+    (a + 1)
+⚠ [8290/8297] Replayed PhysProof.Foundations.Complexity.CookLevin.HornerMachine
+warning: PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean:103:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean:222:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean:457:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean:505:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean:528:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean:555:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean:562:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean:721:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean:751:0: PhysProof.CookLevin.Machines.MachineHorner.hornerInEncodedPolynomialTime {K Λ σ : Type} {width : ℕ} [DecidableEq K]
+  (slots : MachineHorner.Layout width ↪ K) (labels : MachineHorner.Label width → Λ) (exit : Option Λ)
+  (p : Λ → Turing.TM2.Stmt MachineHorner.Alphabet Λ (MachineHorner.State σ))
+  (atLabels : ∀ (label : MachineHorner.Label width), p (labels label) = MachineHorner.statement slots labels exit label)
+  (base : K → List Bool) (radix : ℕ) (digits : ℕ → ℕ) (operandRadix : base (slots (Sum.inl 0)) = encodeWord radix)
+  (operandDigits : ∀ (i : Fin width), base (slots (Sum.inr i)) = encodeWord (digits ↑i))
+  (clean : MachineHorner.Clean slots base) (ambient : σ) (register : Option Bool) :
+  StateTransition.EvalsToInTime (Turing.TM2.step p)
+    { l := some (labels MachineHorner.Label.start), var := ((ambient, ()), register), stk := base }
+    (some
+      { l := exit, var := ((ambient, ()), none),
+        stk := MachineHorner.resultTapes slots base (MachineHorner.value radix digits width) })
+    (Polynomial.eval (MachineHorner.operandLength radix digits width) (MachineHorner.timePolynomial width))
+⚠ [8291/8297] Replayed PhysProof.Foundations.Complexity.CookLevin.PolynomialMachine
+warning: PhysProof/Foundations/Complexity/CookLevin/PolynomialMachine.lean:381:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Complexity/CookLevin/PolynomialMachine.lean:426:60: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PhysProof/Foundations/Complexity/CookLevin/PolynomialMachine.lean:440:0: PhysProof.CookLevin.Machines.quadraticOutputs :
+  Turing.TM2OutputsInTime (PolynomialMachine.machine (2 * Polynomial.X ^ 2 + 3 * Polynomial.X + 1)) (natBits 4)
+    (some (natBits 45))
+    (Polynomial.eval 4 (PolynomialMachine.timePolynomial (2 * Polynomial.X ^ 2 + 3 * Polynomial.X + 1)))
+info: PhysProof/Foundations/Complexity/CookLevin/PolynomialMachine.lean:442:0: PhysProof.CookLevin.Machines.PolynomialMachine.computableInPolyTime (p : Polynomial ℕ) :
+  Turing.TM2ComputableInPolyTime encodeWord encodeWord fun x ↦ Polynomial.eval x p
+ℹ [8292/8297] Replayed PhysProof.Foundations.Complexity.CookLevin.WordLengthMachine
+info: PhysProof/Foundations/Complexity/CookLevin/WordLengthMachine.lean:172:0: PhysProof.CookLevin.Machines.WordLengthMachine.preservingUnary {K : Type} [DecidableEq K]
+  (source scratch destination : K) (hs : source ≠ scratch) (hd : source ≠ destination) (ht : scratch ≠ destination)
+  (base : K → List Bool) (empty : base scratch = []) (suffix : List Bool)
+  (delimiter : base destination = false :: suffix) :
+  (MachineComposition.advance (TM2.step (preservingProgram source scratch destination)))^[3 * (base source).length + 2]
+      (some { l := some 0, var := (((), ()), none), stk := base }) =
+    some
+      { l := none, var := (((), ()), none),
+        stk := Function.update base destination (natBits (base source).length ++ suffix) }
+info: PhysProof/Foundations/Complexity/CookLevin/WordLengthMachine.lean:173:0: PhysProof.CookLevin.Machines.WordLengthMachine.polynomialBound (p : Polynomial ℕ) :
+  TM2ComputableInPolyTime id natBits fun bits ↦ Polynomial.eval bits.length p
+ℹ [8293/8297] Replayed PhysProof.Foundations.Complexity.CookLevin.VerifierAssembly
+info: PhysProof/Foundations/Complexity/CookLevin/VerifierAssembly.lean:74:0: PhysProof.CookLevin.VerifierAssembly.computation (p : Polynomial ℕ) (V : Complexity.DecisionProblem)
+  (hV : TM2ComputableInPolyTime id (fun b ↦ [b]) V) :
+  TM2ComputableInPolyTime pairBits (fun b ↦ [b]) (checkedVerifier p V)
+info: PhysProof/Foundations/Complexity/CookLevin/VerifierAssembly.lean:75:0: PhysProof.CookLevin.VerifierAssembly.original_inNP_to_framed (L : Complexity.DecisionProblem) (hL : Complexity.InNP L) :
+  InNP fun x ↦ L x = true
+ℹ [8294/8297] Built PhysProof.Foundations.Complexity.CookLevin.MarkerEnvelope (2.7s)
+info: PhysProof/Foundations/Complexity/CookLevin/MarkerEnvelope.lean:108:0: PhysProof.CookLevin.MarkerEnvelope.recovered_question (p : Polynomial ℕ) (x w y envelope : List Bool)
+  (hw : w.length = Polynomial.eval x.length (witnessPolynomial p)) (hs : unpack (x ++ w) = some (y, envelope))
+  (he : envelope.length = 2 * Polynomial.eval y.length p + 1) : x = y
+⚠ [8295/8297] Built PhysProof.Foundations.Complexity.CookLevin.MarkerParserMachine (3.4s)
+warning: PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean:69:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean:69:18: 'simp [Machine.initialCfg, Machine.single, machine, cfg]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean:69:18: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue]
+info: PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean:69:78: 'exact List.map_id bits' uses '⊢'!
+warning: PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean:75:72: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean:75:18: 'simp [Machine.finalCfg, Machine.single, machine, cfg]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean:75:18: Try this:
+  [apply] simp only [Fin.reduceFinMk, Fin.isValue]
+info: PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean:75:76: 'exact List.map_id bits' uses '⊢'!
+info: PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean:303:0: PhysProof.CookLevin.Machines.MarkerParserMachine.computable : TM2ComputableInPolyTime id outputBits unpack
+⚠ [8296/8297] Built PhysProof.Foundations.Complexity.CookLevin.WordSelectors (2.8s)
+warning: PhysProof/Foundations/Complexity/CookLevin/WordSelectors.lean:33:17: 'simp [tailMachine, Machine.single]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/WordSelectors.lean:33:17: Try this:
+  [apply] simp only [List.map_cons, Function.update_self, List.tail_cons]
+info: PhysProof/Foundations/Complexity/CookLevin/WordSelectors.lean:34:2: 'exact ⟨fun _ => rfl, fun _ => rfl⟩' uses '⊢'!
+warning: PhysProof/Foundations/Complexity/CookLevin/WordSelectors.lean:115:2: 'simp [headMachine, Machine.single]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/WordSelectors.lean:115:2: Try this:
+  [apply] simp only [List.map_cons, Function.update_self, List.tail_cons]
+info: PhysProof/Foundations/Complexity/CookLevin/WordSelectors.lean:116:2: 'exact List.map_id _' uses '⊢'!
+info: PhysProof/Foundations/Complexity/CookLevin/WordSelectors.lean:171:0: PhysProof.CookLevin.Machines.WordSelectors.second : PolyProgram pairBits id Prod.snd
+ℹ [8297/8297] Built PhysProof.Foundations.Complexity.CookLevin.ReverseVerifier (2.9s)
+info: PhysProof/Foundations/Complexity/CookLevin/ReverseVerifier.lean:114:0: PhysProof.CookLevin.ReverseVerifier.inNP_iff_framed (L : Complexity.DecisionProblem) :
+  Complexity.InNP L ↔ InNP fun x ↦ L x = true
+Build completed successfully (8297 jobs).

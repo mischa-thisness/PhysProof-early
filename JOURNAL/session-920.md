@@ -681,3 +681,27 @@ requires its own evidence.
 In plain language: the new desk permits smaller envelopes, but this checker
 measures each one to enforce the old exact size. The return route still needs
 to find the seam where the old packaging has no divider. Analogy confidence: 98/100.
+
+
+## Codex followup — both NP encodings equivalent (2026-10-08)
+
+The NP encoding decision is answered: both unchanged definitions now recognize the same languages, and both directions have actual polynomial-time verifier machines. The full main build passed 8,902 jobs and all six linters. This is the end of the encoding mismatch, not a Cook–Levin CNF reduction or a quantum-verifier construction.
+
+The surprising simplification came from changing the witness I construct, rather than searching for a hidden boundary in arbitrary packaging. Prefix an escaped envelope with 11, replace every payload bit b with 0b, and read from the right. A question may itself contain 11; it does not matter. The machine stops at the marker after decoding the escaped suffix. Its total 4n+8 bound includes rejection cleanup. The exact witness polynomial 4p+4 then forces the recovered question to be the original question, even for adversarial certificates.
+
+My earlier inverse-length search plan was a valid direction to investigate, but it imposed work the class definition did not require. Choosing the new witness format made the seam explicit while keeping both definitions unchanged. The size and decoding gates still do real work: a malformed or overlong envelope cannot exploit an always-accepting source verifier. The small Python exploration suggested the design; the Lean reconstruction and runtime proofs establish it.
+
+The next uncertainty is the serialized reduction to CNF. Local tableau correctness is already available, but explicit variable numbering, output size, and the actual generator's runtime remain obligations. The live publication checks also remain separate from proof checking: wave 17's final snapshot caught another heartbeat and a moving revision, so its partial result is retained rather than silently upgraded.
+
+In plain language: the two checking desks accept exactly the same questions. A reserved stitch lets the returning checker find the envelope's seam from the right, and the size rule certifies the question it recovered. The stitch changes packaging, not what counts as an answer. Analogy confidence: 98/100.
+
+The construction, rejection examples, scope and changed strategy are documented in
+[META/openai-math-review-2026-10-06/WAVE18-NP-EQUIVALENCE.md](../META/openai-math-review-2026-10-06/WAVE18-NP-EQUIVALENCE.md).
+The isolated proof commit is `0f2617b1e`, integrated as `74293bf4d`; the root
+import passed the full 8902-job build with 17194 declarations plus 18713
+generated. `receipts/wave18-local.txt`, `wave18-main-build.txt`, and
+`wave18-source-files.json` pin the evidence. The marker diagrams have desktop
+and mobile compositions, a small steady stickbug glow, reduced-motion support,
+and verified text bounds. The answered decision is
+`s920-openai-np-encoding`; the new open decision is
+`s920-openai-cnf-serialization`. No permanent admission was changed.

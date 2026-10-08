@@ -78,3 +78,15 @@ checks, Chromium text-bound/overlap checks, active-animation and reduced-motion
 checks, and visual inspection. A one-pixel mobile title overlap found by browser
 geometry was corrected before publication. Publication verification remains
 separate from these build and local artwork results.
+
+
+## 2026-10-08 followup: marker route closes both NP directions
+
+The inverse-length search above was a proposed implementation, not a necessary
+limitation. Wave 18 chooses a new exact witness encoding: prefix 11 and escape
+each padded-envelope bit b as 0b. Its total parser runs in at most 4n+8
+transitions. The exact witness length 4p+4 then forces the recovered question
+to equal the original question. `ReverseVerifier.inNP_iff_framed` now proves
+equivalence of both unchanged NP definitions using actual polynomial-time
+verifiers. The isolated build passes 8297 jobs; integration/publication receipts
+are separate. See [the construction and scope](WAVE18-NP-EQUIVALENCE.md).

@@ -584,3 +584,13 @@ All imports remain within Foundations. Both NP definitions are unchanged.
 The reverse plain-concatenation conversion still requires a timed inverse split
 and the bounded-to-exact certificate assembly. The forward computation's
 correctness domain is encoded pairs, not arbitrary malformed frames.
+
+
+`ReverseVerifier.lean` closes the other NP-class direction without changing
+either definition. `MarkerEnvelope.lean` proves the escaped exact witness
+encoding and boundary soundness; `MarkerParserMachine.lean` implements its total
+parser in 4X+8 time, with rejection cleanup. `WordSelectors.lean` supplies clean
+tag/projection operations. These import only Foundations machine and encoding
+components. The root imports the equivalence theorem. This supersedes the
+proposed inverse-length-search obligation above; polynomial-time CNF generation
+and the counter-to-byte-Brainfuck bridge remain distinct open constructions.

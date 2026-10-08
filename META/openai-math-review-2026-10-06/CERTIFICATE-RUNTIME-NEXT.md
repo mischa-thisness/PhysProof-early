@@ -105,3 +105,15 @@ The source class's allowance for shorter witnesses is neutralized by the exact
 length gate. Its input domain is valid framed pairs. Next: timed inverse splitting
 of the original plain concatenation and the reverse envelope/verifier assembly;
 do not describe the forward direction as still missing or the reverse as proved.
+
+
+## 2026-10-08 followup: marker route closes both NP directions
+
+The inverse-length search above was a proposed implementation, not a necessary
+limitation. Wave 18 chooses a new exact witness encoding: prefix 11 and escape
+each padded-envelope bit b as 0b. Its total parser runs in at most 4n+8
+transitions. The exact witness length 4p+4 then forces the recovered question
+to equal the original question. `ReverseVerifier.inNP_iff_framed` now proves
+equivalence of both unchanged NP definitions using actual polynomial-time
+verifiers. The isolated build passes 8297 jobs; integration/publication receipts
+are separate. See [the construction and scope](WAVE18-NP-EQUIVALENCE.md).

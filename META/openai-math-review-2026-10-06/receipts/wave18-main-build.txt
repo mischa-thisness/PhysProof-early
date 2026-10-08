@@ -1,0 +1,174 @@
+Command: LAKE_QUIET=1 LAKE_NO_EMIT=1 bash scripts/lake-build.sh
+Main proof commit: 74293bf4d plus root import of ReverseVerifier
+Full log SHA256: 393a317eb705ac02414878c1dbd3b1af0cfb80ede7699853807f34ba9a8e216a
+
+ctive/Explore.lean:216:0: PhysProof.lepton_mass_hierarchy :
+  ↑electron_mass_mev.value + ↑electron_mass_mev.uncertainty < ↑muon_mass_mev.value - ↑muon_mass_mev.uncertainty ∧
+    ↑muon_mass_mev.value + ↑muon_mass_mev.uncertainty < ↑tau_lepton_mass.value - ↑tau_lepton_mass.uncertainty
+info: PhysProof/Interactive/Explore.lean:225:0: PhysProof.alpha_inverse_codata2022 : Measurement
+info: PhysProof/Interactive/Explore.lean:229:0: PhysProof.alpha_codata_shift_detected : alpha_inverse_codata2018.disjointFrom alpha_inverse_codata2022
+info: PhysProof/Interactive/Explore.lean:233:0: PhysProof.alpha_s_mz : Measurement
+info: PhysProof/Interactive/Explore.lean:242:0: PhysProof.hensen2015 : Measurement
+info: PhysProof/Interactive/Explore.lean:246:0: PhysProof.hensen_violates_lhv : ¬hensen2015.consistentWith (Set.Icc 0 2)
+info: PhysProof/Interactive/Explore.lean:249:0: PhysProof.hensen_consistent_with_qm : hensen2015.consistentWith (Set.Icc 0 (2 * √2))
+info: PhysProof/Interactive/Explore.lean:252:0: PhysProof.lhv_falsified_by_hensen (T : Prop) (hT : T → hensen2015.consistentWith (Set.Icc 0 2)) : ¬T
+info: PhysProof/Interactive/Explore.lean:264:0: noether_conservation : ∀ (L : AutonomousLagrangian ℝ) (sym : ActionSymmetry L) (q : ℝ → ℝ),
+  isEulerLagrange L q →
+    ContDiff ℝ 2 q →
+      ContDiff ℝ 2 (Function.uncurry L.toFun) →
+        ∀ (t : ℝ), HasDerivAt (fun s ↦ NoetherCharge L sym (q s) (deriv q s)) 0 t
+info: PhysProof/Interactive/Explore.lean:268:0: translation_symmetry_implies_momentum_conservation : ∀ (L : AutonomousLagrangian ℝ) (q : ℝ → ℝ),
+  isEulerLagrange L q →
+    ContDiff ℝ 2 q →
+      ContDiff ℝ 2 (Function.uncurry L.toFun) →
+        (∀ (a x v : ℝ), L.toFun (x + a) v = L.toFun x v) →
+          ∀ (t : ℝ), HasDerivAt (fun s ↦ deriv (L.toFun (q s)) (deriv q s)) 0 t
+info: PhysProof/Interactive/Explore.lean:271:0: time_translation_implies_energy_conservation : ∀ (L : AutonomousLagrangian ℝ) (q : ℝ → ℝ),
+  isEulerLagrange L q →
+    ContDiff ℝ 2 q →
+      ContDiff ℝ 2 (Function.uncurry L.toFun) →
+        ∀ (t : ℝ),
+          HasDerivAt (fun s ↦ (fderiv ℝ (fun v ↦ L.toFun (q s) v) (deriv q s)) (deriv q s) - L.toFun (q s) (deriv q s))
+            0 t
+info: PhysProof/Interactive/Explore.lean:274:0: @rotation_symmetry_implies_angular_momentum_conservation : ∀ {n : ℕ}
+  (L : AutonomousLagrangian (EuclideanSpace ℝ (Fin n))) (q : ℝ → EuclideanSpace ℝ (Fin n)),
+  (∀ (R : Matrix (Fin n) (Fin n) ℝ),
+      R * R.transpose = 1 →
+        R.det = 1 →
+          ∀ (x v : EuclideanSpace ℝ (Fin n)),
+            L.toFun ((EuclideanSpace.equiv (Fin n) ℝ).symm (R.mulVec ((EuclideanSpace.equiv (Fin n) ℝ) x)))
+                ((EuclideanSpace.equiv (Fin n) ℝ).symm (R.mulVec ((EuclideanSpace.equiv (Fin n) ℝ) v))) =
+              L.toFun x v) →
+    ContDiff ℝ 2 q →
+      ContDiff ℝ 2 (Function.uncurry L.toFun) →
+        (∀ (t : ℝ),
+            HasDerivAt (fun s ↦ fderiv ℝ (L.toFun (q s)) (deriv q s)) (fderiv ℝ (fun x ↦ L.toFun x (deriv q t)) (q t))
+              t) →
+          (∀ (ξ : Matrix (Fin n) (Fin n) ℝ),
+              ξ.transpose = -ξ →
+                ∀ (x v : EuclideanSpace ℝ (Fin n)),
+                  (fderiv ℝ (fun x' ↦ L.toFun x' v) x)
+                        ((EuclideanSpace.equiv (Fin n) ℝ).symm (ξ.mulVec ((EuclideanSpace.equiv (Fin n) ℝ) x))) +
+                      (fderiv ℝ (L.toFun x) v)
+                        ((EuclideanSpace.equiv (Fin n) ℝ).symm (ξ.mulVec ((EuclideanSpace.equiv (Fin n) ℝ) v))) =
+                    0) →
+            ∀ (ξ : Matrix (Fin n) (Fin n) ℝ),
+              ξ.transpose = -ξ →
+                ∀ (t : ℝ),
+                  HasDerivAt
+                    (fun s ↦
+                      have qCoord := (EuclideanSpace.equiv (Fin n) ℝ) (q s);
+                      have _vCoord := (EuclideanSpace.equiv (Fin n) ℝ) (deriv q s);
+                      (fderiv ℝ (L.toFun (q s)) (deriv q s)) ((EuclideanSpace.equiv (Fin n) ℝ).symm (ξ.mulVec qCoord)))
+                    0 t
+info: PhysProof/Interactive/Explore.lean:282:0: ConstructorTheory.Task : Type u_1 → Type u_1
+info: PhysProof/Interactive/Explore.lean:285:0: @ConstructorTheory.Task.IsPossible : {S : Type u_1} → ConstructorTheory.Task S → Prop
+info: PhysProof/Interactive/Explore.lean:288:0: @ConstructorTheory.Task.compose : {S : Type u_1} →
+  ConstructorTheory.Task S → ConstructorTheory.Task S → ConstructorTheory.Task S
+info: PhysProof/Interactive/Explore.lean:295:0: fredkinGate_bijective : Function.Bijective fredkinGate
+info: PhysProof/Interactive/Explore.lean:298:0: toffoliGate_bijective : Function.Bijective toffoliGate
+info: PhysProof/Interactive/Explore.lean:301:0: @reversible_CA_information_conservation : ∀ {S : Type u_1} [inst : Fintype S] [inst_1 : DecidableEq S]
+  (ca : CellularAutomaton S), ca.IsReversible → ∀ (n : ℕ), Function.Injective fun x ↦ ca.evolve x n
+info: PhysProof/Interactive/Explore.lean:310:0: yang_mills_existence_and_mass_gap : ∀ (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G]
+  [inst_2 : CompactSimpleLieGroup G] (H_space : Type) [hnag : NormedAddCommGroup H_space]
+  [hips : InnerProductSpace ℂ H_space] [hcs : CompleteSpace H_space]
+  (qft : WightmanTheory (yangMillsFieldContent G) H_space) (classicalAction : (MinkowskiSpace → ℝ) → ℝ)
+  (eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ),
+  qft.isNontrivial →
+    ∀ (Δ : ℝ),
+      0 < Δ →
+        qft.hasMassGap Δ →
+          qft.hasClassicalLimit classicalAction eulerLagrangeOp →
+            ∃ H_space x x_1,
+              ∃ (x_2 : CompleteSpace H_space),
+                ∃ qft,
+                  qft.isNontrivial ∧
+                    (∃ Δ, 0 < Δ ∧ qft.hasMassGap Δ) ∧ qft.hasClassicalLimit classicalAction eulerLagrangeOp
+warning: PhysProof/Interactive/Explore.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Interactive/Explore.lean:53:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Interactive/Explore.lean:55:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Interactive/Explore.lean:56:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Interactive/Explore.lean:77:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Interactive/Explore.lean:86:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+ℹ [8896/8902] Built PhysProof.Foundations.Complexity.CookLevin.MarkerEnvelope (4.9s)
+info: PhysProof/Foundations/Complexity/CookLevin/MarkerEnvelope.lean:108:0: PhysProof.CookLevin.MarkerEnvelope.recovered_question (p : Polynomial ℕ) (x w y envelope : List Bool)
+  (hw : w.length = Polynomial.eval x.length (witnessPolynomial p)) (hs : unpack (x ++ w) = some (y, envelope))
+  (he : envelope.length = 2 * Polynomial.eval y.length p + 1) : x = y
+⚠ [8897/8902] Built PhysProof.Foundations.Complexity.CookLevin.MarkerParserMachine (2.2s)
+warning: PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean:69:18: 'simp [Machine.initialCfg, Machine.single, machine, cfg]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean:69:18: Try this:
+  [apply] simp only [Fin.zero_eta, Fin.isValue]
+info: PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean:69:78: 'exact List.map_id bits' uses '⊢'!
+warning: PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean:69:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+warning: PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean:75:18: 'simp [Machine.finalCfg, Machine.single, machine, cfg]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean:75:18: Try this:
+  [apply] simp only [Fin.reduceFinMk, Fin.isValue]
+info: PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean:75:76: 'exact List.map_id bits' uses '⊢'!
+warning: PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean:75:72: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+
+Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+info: PhysProof/Foundations/Complexity/CookLevin/MarkerParserMachine.lean:303:0: PhysProof.CookLevin.Machines.MarkerParserMachine.computable : TM2ComputableInPolyTime id outputBits unpack
+⚠ [8898/8902] Built PhysProof.Foundations.Complexity.CookLevin.WordSelectors (1.7s)
+warning: PhysProof/Foundations/Complexity/CookLevin/WordSelectors.lean:33:17: 'simp [tailMachine, Machine.single]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/WordSelectors.lean:33:17: Try this:
+  [apply] simp only [List.map_cons, Function.update_self, List.tail_cons]
+info: PhysProof/Foundations/Complexity/CookLevin/WordSelectors.lean:34:2: 'exact ⟨fun _ => rfl, fun _ => rfl⟩' uses '⊢'!
+warning: PhysProof/Foundations/Complexity/CookLevin/WordSelectors.lean:115:2: 'simp [headMachine, Machine.single]' is a flexible tactic modifying '⊢'. Try 'simp?' and use the suggested 'simp only [...]'. Alternatively, use `suffices` to explicitly state the simplified form.
+
+Note: This linter can be disabled with `set_option linter.flexible false`
+info: PhysProof/Foundations/Complexity/CookLevin/WordSelectors.lean:115:2: Try this:
+  [apply] simp only [List.map_cons, Function.update_self, List.tail_cons]
+info: PhysProof/Foundations/Complexity/CookLevin/WordSelectors.lean:116:2: 'exact List.map_id _' uses '⊢'!
+info: PhysProof/Foundations/Complexity/CookLevin/WordSelectors.lean:171:0: PhysProof.CookLevin.Machines.WordSelectors.second : PolyProgram pairBits id Prod.snd
+ℹ [8899/8902] Built PhysProof.Foundations.Complexity.CookLevin.ReverseVerifier (1.8s)
+info: PhysProof/Foundations/Complexity/CookLevin/ReverseVerifier.lean:114:0: PhysProof.CookLevin.ReverseVerifier.inNP_iff_framed (L : Complexity.DecisionProblem) :
+  Complexity.InNP L ↔ InNP fun x ↦ L x = true
+ℹ [8900/8902] Built PhysProof.Geometry.FiberBundle.PlanarPathLift (11s)
+info: PhysProof/Geometry/FiberBundle/PlanarPathLift.lean:180:0: PhysProof.UnitaryBundleLift.PlanarConnection.exists_horizontalAlong.{u_1} {𝔸 : Type u_1} [NormedRing 𝔸]
+  [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] [StarRing 𝔸] [StarModule ℝ 𝔸] [ContinuousStar 𝔸] (P : PlanarConnection 𝔸)
+  (γ : BoundedC1Path) {T : ℝ} (hT : 0 < T) : ∃ g, g 0 = 1 ∧ P.HorizontalAlong γ T g ∧ ∀ t ∈ Icc 0 T, g t ∈ unitary 𝔸
+info: PhysProof/Geometry/FiberBundle/PlanarPathLift.lean:181:0: PhysProof.UnitaryBundleLift.PlanarConnection.horizontalAlong_unique.{u_1} {𝔸 : Type u_1} [NormedRing 𝔸]
+  [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] [StarRing 𝔸] [StarModule ℝ 𝔸] [ContinuousStar 𝔸] (P : PlanarConnection 𝔸)
+  (γ : BoundedC1Path) {T : ℝ} {g h : ℝ → 𝔸} (hg : P.HorizontalAlong γ T g) (hh : P.HorizontalAlong γ T h)
+  (h0 : g 0 = h 0) : EqOn g h (Icc 0 T)
+info: PhysProof/Geometry/FiberBundle/PlanarPathLift.lean:455:0: PhysProof.UnitaryBundleLift.C1PathOn (T : ℝ) : Type
+info: PhysProof/Geometry/FiberBundle/PlanarPathLift.lean:456:0: PhysProof.UnitaryBundleLift.ContinuousPlanarConnection.exists_horizontalAlong_from.{u_1} {𝔸 : Type u_1} [NormedRing 𝔸]
+  [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] [StarRing 𝔸] [StarModule ℝ 𝔸] [ContinuousStar 𝔸]
+  (P : ContinuousPlanarConnection 𝔸) {T : ℝ} (γ : C1PathOn T) (hT : 0 ≤ T) (a : ↥(unitary 𝔸)) :
+  ∃ g, g 0 = ↑a ∧ P.HorizontalAlong γ g ∧ ∀ t ∈ Icc 0 T, g t ∈ unitary 𝔸
+info: PhysProof/Geometry/FiberBundle/PlanarPathLift.lean:457:0: PhysProof.UnitaryBundleLift.ContinuousPlanarConnection.horizontalAlong_unique.{u_1} {𝔸 : Type u_1} [NormedRing 𝔸]
+  [NormedAlgebra ℝ 𝔸] [CompleteSpace 𝔸] [StarRing 𝔸] [StarModule ℝ 𝔸] [ContinuousStar 𝔸]
+  (P : ContinuousPlanarConnection 𝔸) {T : ℝ} (γ : C1PathOn T) {g h : ℝ → 𝔸} (hg : P.HorizontalAlong γ g)
+  (hh : P.HorizontalAlong γ h) (h0 : g 0 = h 0) : EqOn g h (Icc 0 T)
+⚠ [8901/8902] Built PhysProof (27s)
+warning: PhysProof.lean:1156:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1250:0: -- Found 0 errors in 17194 declarations (plus 18713 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+Build completed successfully (8902 jobs).
