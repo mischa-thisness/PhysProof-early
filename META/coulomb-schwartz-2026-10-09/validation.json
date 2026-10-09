@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T22:17:04.347081+00:00",
+  "author": "Codex",
+  "session_id": "934",
+  "source_commit": "840dd08c1dd0b87730959f656a382df61e891249",
+  "modules": [
+    "PhysProof.Physics.Quantum.CoulombSchwartzOperator",
+    "PhysProof.Physics.Quantum.CoulombGreen"
+  ],
+  "source_matches_commit": true,
+  "input_sha256": {
+    "PhysProof/Physics/Quantum/CoulombSchwartzOperator.lean": "1d288366d1fc380d5da9c61cbf71c9ae78ffd7a7e1809bd768b9a4032c6537cc",
+    "PhysProof/Physics/Quantum/CoulombGreen.lean": "f794d3955efddfa1b9ab2de37dc61572a8d1dd00dfb0ae87005a32af0e873ecc",
+    "PhysProof.lean": "035c2aff2ff738e107eede1eb10886d69ac5c73f113e28049b56b01576ff05cd",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/CoulombSchwartzOperator.olean": "6967846773cd9db92053615583ea9204dc68f393a31f95cb5119793db5b15538",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/CoulombSchwartzOperator.olean.hash": "04f4d0cb9cdbb8bb3987c8b2cd3ec2d6178fb0bab20e8624f65d15a120aa5e33",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/CoulombGreen.olean": "81878483eb9d0d92a7ba50af4c75cd9cafcfb20786c5ff0661908436506c4bd1",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/CoulombGreen.olean.hash": "e4620eea08f90fe600212ef74dda68adfddecf3494ccd4400a297bd683b11cca"
+  },
+  "scope": "Isolated cached full library build and fresh two-module replay against imported dependency environments. Main integration pending. The dense Schwartz restriction is constructed; symmetry of the combined Coulomb operator, relative-Laplacian bounds, self-adjoint extension and essential self-adjointness are not claimed.",
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Physics.Quantum.CoulombSchwartzOperator PhysProof.Physics.Quantum.CoulombGreen",
+      "exit_code": 0,
+      "result": "3443 jobs; target passed before deprecation/line-length cleanup. Final source verified by full build below."
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8967 jobs; six linters; zero errors in 18389 declarations plus 20244 generated; 18 pure-kernel guards across these two modules; no module-local warnings."
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Physics.Quantum.CoulombSchwartzOperator PhysProof.Physics.Quantum.CoulombGreen",
+      "exit_code": 0,
+      "result": "Both selected modules replayed against imported environments."
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "35931644b381f7f92ebb0e3c71500d185920c29ace3cc70702c72edc183661f6",
+      "uncompressed_sha256": "7ee0d155812a98cac2e351fe51466b1f10cf98a51cce369d86b84c74d0d6f46b"
+    },
+    "full-build.log.gz": {
+      "sha256": "3de960e931f19cda144d7929e2ca72cf50d6a8f33bcb1234b787c46e5f101e85",
+      "uncompressed_sha256": "de67888fee1a80ad851563fccb61a896f1c1bd542e6c8ae5375b149b69c12790"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "ce5196aafa427cedb9607e99106c556962fa9e492097838c9d401e88b530d769",
+      "uncompressed_sha256": "11f27e3b5c7be7981c7cc79cce98451662909e1b48931c47647ee677866c87e4"
+    },
+    "operator-initial-diagnostics.log.gz": {
+      "sha256": "d57209f6468e4a73a8b59835bb581bd47e29a10a7ebd2f8825f8abcfcef31cef",
+      "uncompressed_sha256": "0370244899a1aa01c20f72842dea0ebd232d9ea857eb701491304e6da533cd26"
+    },
+    "green-initial-diagnostics.log.gz": {
+      "sha256": "1384159bfc0cc84133ad56bd86f893f8443dc7f4e0e8324dd16eb00c7335f7b4",
+      "uncompressed_sha256": "363c07fc801edcfd2cebb3f5f88a06e59842dddfd78da57d5ce6a6ba86bee684"
+    },
+    "measure-diagnostics.log.gz": {
+      "sha256": "0efa7dd9b70aa2b03b934c3c42e5234077e57240b2b26a1499dfcdb5c10fe105",
+      "uncompressed_sha256": "4fff269949dd25ab6e6325c98c667450d378360b27da759e45d6385f02bfa878"
+    }
+  }
+}
