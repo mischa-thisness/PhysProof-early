@@ -131,6 +131,7 @@ import PhysProof.Geometry.FiberBundle.QuaternionSphereAction
 import PhysProof.Geometry.FiberBundle.QuaternionSphereFrame
 import PhysProof.Geometry.FiberBundle.QuaternionSphereSmooth
 import PhysProof.Geometry.FiberBundle.QuaternionSphereCurve
+import PhysProof.Geometry.FiberBundle.QuaternionAtlasLift
 import PhysProof.Geometry.FiberBundle.HolonomyIdentification
 import PhysProof.Geometry.FiberBundle.HolonomyRateSharp
 import PhysProof.Geometry.FiberBundle.CubicRateRefuted
