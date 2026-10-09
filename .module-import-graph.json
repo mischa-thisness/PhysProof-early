@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T18:18:49.517523+00:00",
+  "generated": "2026-10-09T19:44:58.916096+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -388,11 +388,14 @@
     "PhysProof.Geometry.FiberBundle.OpenFrameChange",
     "PhysProof.Geometry.FiberBundle.OpenPlanarTransport",
     "PhysProof.Geometry.FiberBundle.ParallelTransportAlong",
+    "PhysProof.Geometry.FiberBundle.PathReparameterization",
     "PhysProof.Geometry.FiberBundle.PlanarAtlasExamples",
     "PhysProof.Geometry.FiberBundle.PlanarConnectionC1",
     "PhysProof.Geometry.FiberBundle.PlanarPathLift",
     "PhysProof.Geometry.FiberBundle.PlaquetteModel",
     "PhysProof.Geometry.FiberBundle.PrincipalBundle",
+    "PhysProof.Geometry.FiberBundle.QuaternionSphere",
+    "PhysProof.Geometry.FiberBundle.QuaternionSphereAction",
     "PhysProof.Geometry.FiberBundle.SecondOrderExpansion",
     "PhysProof.Geometry.FiberBundle.SecondOrderProduct",
     "PhysProof.Geometry.FiberBundle.SecondOrderTransport",
@@ -3630,8 +3633,12 @@
       "to": "PhysProof.Geometry.FiberBundle.HorizontalVelocity"
     },
     {
-      "from": "PhysProof.Geometry.FiberBundle.PlanarAtlasExamples",
+      "from": "PhysProof.Geometry.FiberBundle.PathReparameterization",
       "to": "PhysProof.Geometry.FiberBundle.GluedHorizontalLift"
+    },
+    {
+      "from": "PhysProof.Geometry.FiberBundle.PlanarAtlasExamples",
+      "to": "PhysProof.Geometry.FiberBundle.PathReparameterization"
     },
     {
       "from": "PhysProof.Geometry.FiberBundle.PlanarConnectionC1",
@@ -3664,6 +3671,14 @@
     {
       "from": "PhysProof.Geometry.FiberBundle.PlaquetteModel",
       "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Geometry.FiberBundle.QuaternionSphere",
+      "to": "PhysProof.Geometry.FiberBundle.SmoothPlanarConnection"
+    },
+    {
+      "from": "PhysProof.Geometry.FiberBundle.QuaternionSphereAction",
+      "to": "PhysProof.Geometry.FiberBundle.QuaternionSphere"
     },
     {
       "from": "PhysProof.Geometry.FiberBundle.SecondOrderExpansion",
@@ -6415,12 +6430,12 @@
     }
   ],
   "stats": {
-    "node_count": 625,
-    "edge_count": 1446,
-    "external_count": 408,
-    "total_bytes": 19916931,
-    "avg_bytes_per_module": 31867.1,
-    "root_count": 117,
+    "node_count": 628,
+    "edge_count": 1449,
+    "external_count": 409,
+    "total_bytes": 19949464,
+    "avg_bytes_per_module": 31766.7,
+    "root_count": 118,
     "leaf_count": 60,
     "max_fan_in": 221,
     "max_fan_out": 83,
@@ -6433,7 +6448,7 @@
       "Combinatorics": 10,
       "Computable": 1,
       "Foundations": 213,
-      "Geometry": 40,
+      "Geometry": 43,
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
@@ -6849,6 +6864,7 @@
     "PhysProof.Geometry.FiberBundle.KillingForm",
     "PhysProof.Geometry.FiberBundle.ParallelTransportAlong",
     "PhysProof.Geometry.FiberBundle.PlanarAtlasExamples",
+    "PhysProof.Geometry.FiberBundle.QuaternionSphereAction",
     "PhysProof.Geometry.Riemannian.HodgeStar",
     "PhysProof.Interactive.Explore",
     "PhysProof.Mathlib.SchurHadamard",

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T12:40:51.735256",
+  "generated": "2026-10-09T13:28:51.164246",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -104259,9 +104259,20 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean::Covers.reverse": {
+      "file": "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean",
+      "line": 157,
+      "name": "Covers.reverse",
+      "kind": "theorem",
+      "signature": "theorem Covers.reverse (h : B.Covers \u03b3) : B.Covers \u03b3.reverse",
+      "hash": "46b14c8efc9df249",
+      "length": 60,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean::exists_itinerary": {
       "file": "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean",
-      "line": 158,
+      "line": 162,
       "name": "exists_itinerary",
       "kind": "theorem",
       "signature": "theorem exists_itinerary [CompleteSpace \ud835\udd38] (hab : a \u2264 b) (hcover : B.Covers \u03b3) : Nonempty (B.Itinerary \u03b3 a b)",
@@ -108373,9 +108384,20 @@
       "truncated": false,
       "reached_body": true
     },
-    "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean::gluedLift_horizontal": {
+    "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean::gluedLift_final": {
       "file": "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean",
       "line": 47,
+      "name": "gluedLift_final",
+      "kind": "theorem",
+      "signature": "theorem gluedLift_final (q : B.Itinerary \u03b3 a b) (z : F (\u03b3.pos a)) : B.gluedLift \u03b3 q z \u27e8b, q.ordered, le_rfl\u27e9 = q.eval z",
+      "hash": "40a680da34fe65ae",
+      "length": 119,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean::gluedLift_horizontal": {
+      "file": "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean",
+      "line": 52,
       "name": "gluedLift_horizontal",
       "kind": "theorem",
       "signature": "theorem gluedLift_horizontal (q : B.Itinerary \u03b3 a b) (z : F (\u03b3.pos a)) : B.IsHorizontal \u03b3 (B.gluedLift \u03b3 q z)",
@@ -108386,7 +108408,7 @@
     },
     "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean::IsHorizontal.map_eq": {
       "file": "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean",
-      "line": 67,
+      "line": 72,
       "name": "IsHorizontal.map_eq",
       "kind": "theorem",
       "signature": "theorem IsHorizontal.map_eq {f : (t : Icc a b) \u2192 F (\u03b3.pos t)} (hf : B.IsHorizontal \u03b3 f) {c d : \u211d} (p : B.Piece \u03b3 c d) : p.map (f \u27e8c, p.lower, p.ordered.trans p.upper\u27e9) = f \u27e8d, p.lower.trans p.ordered, p.upper\u27e9",
@@ -108397,7 +108419,7 @@
     },
     "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean::IsHorizontal.eval_eq": {
       "file": "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean",
-      "line": 79,
+      "line": 84,
       "name": "IsHorizontal.eval_eq",
       "kind": "theorem",
       "signature": "theorem IsHorizontal.eval_eq {f : (t : Icc a b) \u2192 F (\u03b3.pos t)} (hf : B.IsHorizontal \u03b3 f) {c d : \u211d} (q : B.Itinerary \u03b3 c d) : \u2200 (hc : c \u2208 Icc a b) (hd : d \u2208 Icc a b), q.eval (f \u27e8c, hc\u27e9) = f \u27e8d, hd\u27e9",
@@ -108408,7 +108430,7 @@
     },
     "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean::horizontal_unique": {
       "file": "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean",
-      "line": 92,
+      "line": 97,
       "name": "horizontal_unique",
       "kind": "theorem",
       "signature": "theorem horizontal_unique (q : B.Itinerary \u03b3 a b) (z : F (\u03b3.pos a)) {f : (t : Icc a b) \u2192 F (\u03b3.pos t)} (hf : B.IsHorizontal \u03b3 f) (h0 : f \u27e8a, le_rfl, q.ordered\u27e9 = z) : f = B.gluedLift \u03b3 q z",
@@ -108419,12 +108441,78 @@
     },
     "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean::existsUnique_horizontal": {
       "file": "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean",
-      "line": 102,
+      "line": 107,
       "name": "existsUnique_horizontal",
       "kind": "theorem",
       "signature": "theorem existsUnique_horizontal (hab : a \u2264 b) (hcover : B.Covers \u03b3) (z : F (\u03b3.pos a)) : \u2203! f : (t : Icc a b) \u2192 F (\u03b3.pos t), B.IsHorizontal \u03b3 f \u2227 f \u27e8a, le_rfl, hab\u27e9 = z",
       "hash": "808d641d400bdee9",
       "length": 167,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean::reverseLift": {
+      "file": "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean",
+      "line": 117,
+      "name": "reverseLift",
+      "kind": "def",
+      "signature": "def reverseLift (f : (t : Icc a b) \u2192 F (\u03b3.pos t)) (t : Icc a b) : F (\u03b3.reverse.pos t)",
+      "hash": "7d5e32c2d1a06bbe",
+      "length": 85,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean::IsHorizontal.reverse": {
+      "file": "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean",
+      "line": 123,
+      "name": "IsHorizontal.reverse",
+      "kind": "theorem",
+      "signature": "theorem IsHorizontal.reverse {f : (t : Icc a b) \u2192 F (\u03b3.pos t)} (hf : B.IsHorizontal \u03b3 f) : B.IsHorizontal \u03b3.reverse (reverseLift \u03b3 f)",
+      "hash": "d168e6c705787091",
+      "length": 133,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean::reverseLift_initial": {
+      "file": "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean",
+      "line": 152,
+      "name": "reverseLift_initial",
+      "kind": "theorem",
+      "signature": "theorem reverseLift_initial (hab : a \u2264 b) (f : (t : Icc a b) \u2192 F (\u03b3.pos t)) : HEq (reverseLift \u03b3 f \u27e8a, le_rfl, hab\u27e9) (f \u27e8b, hab, le_rfl\u27e9)",
+      "hash": "146f431fcc2f1bd9",
+      "length": 137,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean::reverseLift_final": {
+      "file": "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean",
+      "line": 157,
+      "name": "reverseLift_final",
+      "kind": "theorem",
+      "signature": "theorem reverseLift_final (hab : a \u2264 b) (f : (t : Icc a b) \u2192 F (\u03b3.pos t)) : HEq (reverseLift \u03b3 f \u27e8b, hab, le_rfl\u27e9) (f \u27e8a, le_rfl, hab\u27e9)",
+      "hash": "6ee501610f7bb8bd",
+      "length": 135,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean::gluedLift_reverse": {
+      "file": "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean",
+      "line": 163,
+      "name": "gluedLift_reverse",
+      "kind": "theorem",
+      "signature": "theorem gluedLift_reverse (q : B.Itinerary \u03b3 a b) (r : B.Itinerary \u03b3.reverse a b) (z : F (\u03b3.pos a)) : B.gluedLift \u03b3.reverse r (reverseLift \u03b3 (B.gluedLift \u03b3 q z) \u27e8a, le_rfl, r.ordered\u27e9) = reverseLift \u03b3 (B.gluedLift \u03b3 q z)",
+      "hash": "86b34959fd175d57",
+      "length": 220,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean::gluedLift_reverse_final": {
+      "file": "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean",
+      "line": 171,
+      "name": "gluedLift_reverse_final",
+      "kind": "theorem",
+      "signature": "theorem gluedLift_reverse_final (q : B.Itinerary \u03b3 a b) (r : B.Itinerary \u03b3.reverse a b) (z : F (\u03b3.pos a)) : HEq (B.gluedLift \u03b3.reverse r (reverseLift \u03b3 (B.gluedLift \u03b3 q z) \u27e8a, le_rfl, r.ordered\u27e9) \u27e8b, r.ordered, le_rfl\u27e9) z",
+      "hash": "7787def48183d18a",
+      "length": 221,
       "truncated": false,
       "reached_body": true
     },
@@ -111970,9 +112058,20 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.lean::return_journey": {
+      "file": "PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.lean",
+      "line": 145,
+      "name": "return_journey",
+      "kind": "theorem",
+      "signature": "theorem return_journey (z : unitary (Quaternion \u211d)) : \u2203 r : atlas.Itinerary path.reverse 0 1, r.eval ((itinerary (1 / 2) (by norm_num) (by norm_num)).eval z) = z",
+      "hash": "63bdd86d2d7b0408",
+      "length": 161,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.lean::overlap_derivative": {
       "file": "PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.lean",
-      "line": 144,
+      "line": 166,
       "name": "overlap_derivative",
       "kind": "theorem",
       "signature": "theorem overlap_derivative : fderiv \u211d SmoothUnitaryFrame.rotating.val (0, 1 / 2) (1, 0) = quatI",
@@ -111983,7 +112082,7 @@
     },
     "PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.lean::conjugation_alone_wrong": {
       "file": "PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.lean",
-      "line": 157,
+      "line": 179,
       "name": "conjugation_alone_wrong",
       "kind": "theorem",
       "signature": "theorem conjugation_alone_wrong : (atlas.connection true).form (0, 1 / 2) (1, 0) \u2260 SmoothUnitaryFrame.rotating.val (0, 1 / 2) * (atlas.connection false).form (0, 1 / 2) (1, 0) * star (SmoothUnitaryFrame.rotating.val (0, 1 / 2))",

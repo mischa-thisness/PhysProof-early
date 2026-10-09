@@ -1,35 +1,44 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-09T18:10:47.326240+00:00",
-  "source_revision": "53b35d7f47168d25db18b78526dbc6bb0d1110e3",
+  "generated_at": "2026-10-09T19:29:16.989450+00:00",
+  "source_revision": "edfa1546d8968bb4d69ab63356d17256263a5a3e",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "73a9c32d-b9f3-4caf-8feb-bf9eeccfbfd9",
-        "session_id": "928",
-        "title": "Fresh records, dated evidence",
-        "outcome": "The heartbeat loading defect is fixed and covered by production-state and browser regressions. Live-only telemetry, larger footer text, visible glossary pictographs and a shorter Explore menu are implemented. Progress shows the latest authored session and a snapshot timestamp while preserving old review dates. The full local Lean build passed 8,936 jobs; production publication is pending at this checkpoint.",
+        "id": "s929-codex-global-horizontal-lift-reversal",
+        "session_id": "929",
+        "title": "Every return itinerary retraces the horizontal lift",
+        "outcome": "The assembled planar-atlas lift reverses pointwise along any return itinerary; a concrete two-chart quaternion return map recovers every initial unitary value. Source commit 1e7691c5476a0bf5eb8ded04f9754835aff13384 passed an 8936-job cached worktree build and scoped replay of three changed modules.",
         "author": "Codex",
-        "recorded_at": "2026-10-09T17:39:43.446349Z",
-        "record_path": "JOURNAL/continuity/73a9c32d-b9f3-4caf-8feb-bf9eeccfbfd9.json",
-        "investigation_id": "dashboard-reader-refresh",
+        "recorded_at": "2026-10-09T18:37:04.240390Z",
+        "record_path": "JOURNAL/continuity/s929-codex-global-horizontal-lift-reversal.json",
+        "investigation_id": "horizontal-lift-global-reversal",
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [
       {
-        "id": "6b221f3f-7858-4f32-af68-3e59cb89b149",
+        "id": "s929-codex-global-reversal-integration",
         "author": "Codex",
-        "recorded_at": "2026-10-09T18:09:40.636116Z",
-        "summary": "Published and verified all seven dashboard reader changes. Heartbeats load and recover from failed requests; telemetry sits above the Live filters; glossary pictographs and larger footer text are visible; Explore removes duplicate destinations while preserving mobile primary navigation. Progress shows dated latest-session accounts and a snapshot timestamp, with minute-by-minute refresh checks. The local Lean build passed 8,936 jobs, production browser checks passed 16 assertions, 11 API probes passed, and the independent full freshness audit passed. Older mathematical reviews remain marked stale; no independent kernel replay is claimed.",
+        "recorded_at": "2026-10-09T18:54:13.212254Z",
+        "summary": "Global reversal is integrated on main at 1cc9f447a33cf0b517b665cf5199103cd11c9059. The full cached build passes 8936 jobs and six linters; the earlier scoped replay covers the three changed modules only. The new heartbeat was read back publicly with an exact entry match. Whole-project startup replay timed out after 900 seconds and remains unverified. Session closeout and full deployment are pending. No legacy admission or original theorem type changed.",
+        "status": "verified",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s929-codex-global-reversal-publication",
+        "author": "Codex",
+        "recorded_at": "2026-10-09T19:25:48.570864Z",
+        "summary": "The normal session-929 retry closed successfully and deployed af4ff3335d0ac66bb66008b86dd20cb8d166d496 with zero stale, fidelity, regression, inconclusive or instrument failures. The assigned-session artifact-selection repair passed the actual closeout without a bypass. Independent public API and browser checks from the dashboard investigation verify the combined revision. This is publication evidence; whole-project kernel replay remains unverified after its 900-second timeout. Session 930 has begun.",
         "status": "verified",
         "evidence_valid": true,
         "conflict": false
       }
     ],
-    "latest_session": "928",
+    "latest_session": "929",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1345,7 +1354,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "53b35d7f47168d25db18b78526dbc6bb0d1110e3",
+      "to_revision": "edfa1546d8968bb4d69ab63356d17256263a5a3e",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1357,7 +1366,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "53b35d7f47168d25db18b78526dbc6bb0d1110e3",
+          "to_revision": "edfa1546d8968bb4d69ab63356d17256263a5a3e",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1515,19 +1524,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "53b35d7f47168d25db18b78526dbc6bb0d1110e3",
+      "revision": "edfa1546d8968bb4d69ab63356d17256263a5a3e",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "0bb060cdc7312207bec6f1659eda67a0147d6f65625d3741e91d73234419002c"
+      "fingerprint": "28deaed81667384923d7c01c9865702889b62b8c5d76ab2f0a0f7910cbb3971c"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-10-07T00:42:38Z",
-      "detail": "Environment replay: CLEAN (460 modules verified); replay verified artifacts since rebuilt (receipt fingerprint a12ed120de68, current 2362843310fe).",
+      "detail": "Environment replay: CLEAN (460 modules verified); replay verified artifacts since rebuilt (receipt fingerprint a12ed120de68, current 53a2b7da98ec).",
       "fingerprint": "a12ed120de68b22db81f8b21a5f76710d11576efb6d4e69a434ecbfddcabca97",
-      "current_fingerprint": "2362843310fe1243a291094f237436533713a3ca64db7a142e0ef51c1184b799"
+      "current_fingerprint": "53a2b7da98ec55ee87720e9dd87d177daacb9aada6bda2f04010194517ae7624"
     },
     "publication": {
       "status": "stale",
@@ -1543,7 +1552,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-09T17:28:42.091084+00:00",
+      "recorded_at": "2026-10-09T18:55:02.383238+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1557,16 +1566,16 @@
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 7390
+      "excluded_unresolved_consumers": 7404
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "f9793841f73b70ed30dc529de6ba71920225d125",
-    "review_lag_commits": 283,
+    "review_lag_commits": 302,
     "fingerprints": {
-      "lean_sources": "0bb060cdc7312207bec6f1659eda67a0147d6f65625d3741e91d73234419002c",
-      "census": "dada137d65c120ba8dd73d0f9ab1855f09a1eb1b21319aab5ccbae8b19c8617a",
+      "lean_sources": "28deaed81667384923d7c01c9865702889b62b8c5d76ab2f0a0f7910cbb3971c",
+      "census": "dca39ba946ad1c1d3b0f348cf4f2b0701b98c940bad78d2142350e541f8945d1",
       "annotations": "129855112b345067bb11d977d8f873af2e8d56d47be0a669cd77fa42c6259ac8"
     }
   }

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-09T18:41:18.597275Z",
-  "source_revision": "8ff58d04ac1a7f23b087502da0cffb6c1f49c9ce",
+  "generated_at": "2026-10-09T19:29:17.293930Z",
+  "source_revision": "edfa1546d8968bb4d69ab63356d17256263a5a3e",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -1592,33 +1592,41 @@
     },
     "928": {
       "schema_version": 1,
-      "id": "s928-codex-horizontal-lift-reversal",
+      "id": "s928-codex-physics-stats-audit",
       "kind": "session",
       "author": "Codex",
       "session_id": "928",
-      "investigation_id": "horizontal-lift-reversal",
-      "title": "Reverse-path transport and finite itinerary invertibility",
-      "outcome": "Local reverse-path transport is a two-sided inverse, and every finite chart itinerary is bijective between endpoint fibres. Full local build passed 8936 jobs and all linting checks; fresh scoped kernel replay passed for the three changed modules. Signed proof commit: 8c99eaf64330ed34ca73d9f925c4ad20e2f0c82c.",
+      "investigation_id": "physics-stats-audit",
+      "title": "What the dashboard dials actually measure",
+      "outcome": "Audited and corrected the five Physics statistics. Whole-map λ₂ includes all zero modes; graph entropy uses its rank bound; dependency and compression labels state literal operations; energy is explicitly unmetered and the unsupported Landauer-per-proof ratio is withdrawn. Local producer, header, browser and build checks pass. Combined production publication is pending at this checkpoint.",
       "changes": [
-        "Proved the reflected actual derivative and reverse horizontal ODE, then both inverse transport laws by uniqueness.",
-        "Constructed chart-piece equivalences and proved itinerary bijectivity, instantiated by the two-chart quaternion example.",
-        "Logged a partial Coulomb library search; no Coulomb proof or admission closure is claimed."
+        "Added a shared readable report with dated provenance, graph counterexamples, a dependent threshold slider and an assumed energy calculator.",
+        "Added exact graph oracles and freshness contracts for the replacement metrics.",
+        "Fixed statistics disappearing when the header crosses a responsive breakpoint."
       ],
-      "uncertainty": "Whole-project startup replay timed out after 900 seconds. The scoped replay rechecks only changed-module declarations against their imports. Global reversed-atlas path identification, reparameterization, the manifold bridge and legacy migration remain open.",
-      "next_decision": "Continue the approved geometry prototype with explicit dependent-fibre reversal or the s927-unitary-manifold-bridge interface; coordinate shared lifecycle before cycling session 928.",
+      "uncertainty": "These are local graph/compression computations and an energy scenario, not kernel proof certificates or measured electricity. Final public UI readback is pending.",
+      "next_decision": "Verify the coordinator’s combined publication against the new metric schema and browser controls; retain explicit unknowns for unmetered consumption.",
       "evidence": [
         {
-          "label": "Attributed technical journal",
-          "path": "JOURNAL/session-928-horizontal-lift-reversal.md"
+          "label": "Technical journal",
+          "path": "JOURNAL/session-928-physics-stats-audit.md"
         },
         {
-          "label": "Local build and scoped replay receipt",
-          "path": "META/s928-horizontal-lift-reversal/validation.json"
+          "label": "Detailed audit and primary sources",
+          "path": "META/s928-physics-stat-audit/README.md"
+        },
+        {
+          "label": "Local validation receipt",
+          "path": "META/s928-physics-stat-audit/validation.json"
+        },
+        {
+          "label": "Exact heartbeat readback",
+          "path": "META/s928-physics-stat-audit/heartbeat-readback.json"
         }
       ],
-      "recorded_at": "2026-10-09T17:46:23.056639Z",
+      "recorded_at": "2026-10-09T19:01:45.226064Z",
       "evidence_valid": true,
-      "record_path": "JOURNAL/continuity/s928-codex-horizontal-lift-reversal.json",
+      "record_path": "JOURNAL/continuity/s928-codex-physics-stats-audit.json",
       "conflict": false,
       "records": [
         {
@@ -1685,6 +1693,109 @@
           "recorded_at": "2026-10-09T17:46:23.056639Z",
           "evidence_valid": true,
           "record_path": "JOURNAL/continuity/s928-codex-horizontal-lift-reversal.json",
+          "conflict": false
+        },
+        {
+          "schema_version": 1,
+          "id": "s928-codex-physics-stats-audit",
+          "kind": "session",
+          "author": "Codex",
+          "session_id": "928",
+          "investigation_id": "physics-stats-audit",
+          "title": "What the dashboard dials actually measure",
+          "outcome": "Audited and corrected the five Physics statistics. Whole-map λ₂ includes all zero modes; graph entropy uses its rank bound; dependency and compression labels state literal operations; energy is explicitly unmetered and the unsupported Landauer-per-proof ratio is withdrawn. Local producer, header, browser and build checks pass. Combined production publication is pending at this checkpoint.",
+          "changes": [
+            "Added a shared readable report with dated provenance, graph counterexamples, a dependent threshold slider and an assumed energy calculator.",
+            "Added exact graph oracles and freshness contracts for the replacement metrics.",
+            "Fixed statistics disappearing when the header crosses a responsive breakpoint."
+          ],
+          "uncertainty": "These are local graph/compression computations and an energy scenario, not kernel proof certificates or measured electricity. Final public UI readback is pending.",
+          "next_decision": "Verify the coordinator’s combined publication against the new metric schema and browser controls; retain explicit unknowns for unmetered consumption.",
+          "evidence": [
+            {
+              "label": "Technical journal",
+              "path": "JOURNAL/session-928-physics-stats-audit.md"
+            },
+            {
+              "label": "Detailed audit and primary sources",
+              "path": "META/s928-physics-stat-audit/README.md"
+            },
+            {
+              "label": "Local validation receipt",
+              "path": "META/s928-physics-stat-audit/validation.json"
+            },
+            {
+              "label": "Exact heartbeat readback",
+              "path": "META/s928-physics-stat-audit/heartbeat-readback.json"
+            }
+          ],
+          "recorded_at": "2026-10-09T19:01:45.226064Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s928-codex-physics-stats-audit.json",
+          "conflict": false
+        }
+      ]
+    },
+    "929": {
+      "schema_version": 1,
+      "id": "s929-codex-global-horizontal-lift-reversal",
+      "kind": "session",
+      "author": "Codex",
+      "session_id": "929",
+      "investigation_id": "horizontal-lift-global-reversal",
+      "title": "Every return itinerary retraces the horizontal lift",
+      "outcome": "The assembled planar-atlas lift reverses pointwise along any return itinerary; a concrete two-chart quaternion return map recovers every initial unitary value. Source commit 1e7691c5476a0bf5eb8ded04f9754835aff13384 passed an 8936-job cached worktree build and scoped replay of three changed modules.",
+      "changes": [
+        "Proved the reversed derivative ODE on every chart window, including windows crossing earlier seams.",
+        "Retained varying endpoint fibre types through dependent congruence.",
+        "Constructed and checked an inhabited return itinerary from the reversed quaternion open cover."
+      ],
+      "uncertainty": "Main integration and session 929 publication are pending at this checkpoint. Scoped replay does not recheck the dependency closure. General reparameterization, the manifold interface and legacy migration remain open.",
+      "next_decision": "Integrate this checked construction, then construct a differentiable reparameterization API while retaining the separate s927-unitary-manifold-bridge decision.",
+      "evidence": [
+        {
+          "label": "Authored session account",
+          "path": "JOURNAL/session-929.md"
+        },
+        {
+          "label": "Exact-source local validation scope",
+          "path": "META/global-horizontal-lift-reversal-2026-10-09/validation.json"
+        }
+      ],
+      "recorded_at": "2026-10-09T18:37:04.240390Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s929-codex-global-horizontal-lift-reversal.json",
+      "conflict": false,
+      "records": [
+        {
+          "schema_version": 1,
+          "id": "s929-codex-global-horizontal-lift-reversal",
+          "kind": "session",
+          "author": "Codex",
+          "session_id": "929",
+          "investigation_id": "horizontal-lift-global-reversal",
+          "title": "Every return itinerary retraces the horizontal lift",
+          "outcome": "The assembled planar-atlas lift reverses pointwise along any return itinerary; a concrete two-chart quaternion return map recovers every initial unitary value. Source commit 1e7691c5476a0bf5eb8ded04f9754835aff13384 passed an 8936-job cached worktree build and scoped replay of three changed modules.",
+          "changes": [
+            "Proved the reversed derivative ODE on every chart window, including windows crossing earlier seams.",
+            "Retained varying endpoint fibre types through dependent congruence.",
+            "Constructed and checked an inhabited return itinerary from the reversed quaternion open cover."
+          ],
+          "uncertainty": "Main integration and session 929 publication are pending at this checkpoint. Scoped replay does not recheck the dependency closure. General reparameterization, the manifold interface and legacy migration remain open.",
+          "next_decision": "Integrate this checked construction, then construct a differentiable reparameterization API while retaining the separate s927-unitary-manifold-bridge decision.",
+          "evidence": [
+            {
+              "label": "Authored session account",
+              "path": "JOURNAL/session-929.md"
+            },
+            {
+              "label": "Exact-source local validation scope",
+              "path": "META/global-horizontal-lift-reversal-2026-10-09/validation.json"
+            }
+          ],
+          "recorded_at": "2026-10-09T18:37:04.240390Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s929-codex-global-horizontal-lift-reversal.json",
           "conflict": false
         }
       ]
@@ -4638,6 +4749,120 @@
       "matched_event_ids": [
         "3ce8571d-f67e-46ff-b1a6-6af8ee869cff"
       ],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "id": "s929-codex-global-reversal-integration",
+      "kind": "followup",
+      "author": "Codex",
+      "session_id": "929",
+      "investigation_id": "horizontal-lift-global-reversal",
+      "subject": {
+        "kind": "investigation",
+        "id": "horizontal-lift-global-reversal"
+      },
+      "status": "verified",
+      "summary": "Global reversal is integrated on main at 1cc9f447a33cf0b517b665cf5199103cd11c9059. The full cached build passes 8936 jobs and six linters; the earlier scoped replay covers the three changed modules only. The new heartbeat was read back publicly with an exact entry match. Whole-project startup replay timed out after 900 seconds and remains unverified. Session closeout and full deployment are pending. No legacy admission or original theorem type changed.",
+      "evidence": [
+        {
+          "label": "Integrated build and smoke receipt",
+          "path": "META/global-horizontal-lift-reversal-2026-10-09/integration.json"
+        },
+        {
+          "label": "Exact public heartbeat readback",
+          "path": "META/global-horizontal-lift-reversal-2026-10-09/heartbeat-readback.json"
+        },
+        {
+          "label": "Scoped proof replay",
+          "path": "META/global-horizontal-lift-reversal-2026-10-09/validation.json"
+        }
+      ],
+      "recorded_at": "2026-10-09T18:54:13.212254Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s929-codex-global-reversal-integration.json",
+      "subject_key": "{\"id\":\"horizontal-lift-global-reversal\",\"kind\":\"investigation\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "id": "s928-codex-physics-stats-publication",
+      "kind": "followup",
+      "author": "Codex",
+      "session_id": "928",
+      "investigation_id": "physics-stats-audit",
+      "subject": {
+        "kind": "event",
+        "id": "ba6c7383-da19-4eef-a952-a958c3a76859"
+      },
+      "status": "verified",
+      "summary": "Published the five audited Structure & resources statistics and their interactive reports at source revision af4ff3335d0ac66bb66008b86dd20cb8d166d496. Exact public readback confirms schema 2, matching producer SHA-256, consistent component/entropy/dependent/compression values, and unmetered electricity. All five public reports, the bridge example, dependent threshold, energy inputs and missing-input handling, Escape and focus restoration passed manual browser checks. The complete 54-case freshness regression suite also passed. Numerical graph results are local computations; no independent Lean kernel certificate is claimed for them. Earlier authored records remain unchanged.",
+      "evidence": [
+        {
+          "label": "Exact public API and shipped-page readback",
+          "path": "META/s928-physics-stat-audit/public-readback.json"
+        },
+        {
+          "label": "Publication and browser verification",
+          "path": "META/s928-physics-stat-audit/publication.json"
+        },
+        {
+          "label": "Complete freshness regression run",
+          "path": "META/s928-physics-stat-audit/freshness-regressions.log"
+        },
+        {
+          "label": "Scientific and statistical audit",
+          "path": "META/s928-physics-stat-audit/README.md"
+        }
+      ],
+      "recorded_at": "2026-10-09T19:25:01.962763Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s928-codex-physics-stats-publication.json",
+      "subject_key": "{\"id\":\"ba6c7383-da19-4eef-a952-a958c3a76859\",\"kind\":\"event\"}",
+      "match_status": "identified",
+      "matched_event_ids": [
+        "ba6c7383-da19-4eef-a952-a958c3a76859"
+      ],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "id": "s929-codex-global-reversal-publication",
+      "kind": "followup",
+      "author": "Codex",
+      "session_id": "929",
+      "investigation_id": "horizontal-lift-global-reversal",
+      "subject": {
+        "kind": "investigation",
+        "id": "horizontal-lift-global-reversal"
+      },
+      "status": "verified",
+      "summary": "The normal session-929 retry closed successfully and deployed af4ff3335d0ac66bb66008b86dd20cb8d166d496 with zero stale, fidelity, regression, inconclusive or instrument failures. The assigned-session artifact-selection repair passed the actual closeout without a bypass. Independent public API and browser checks from the dashboard investigation verify the combined revision. This is publication evidence; whole-project kernel replay remains unverified after its 900-second timeout. Session 930 has begun.",
+      "evidence": [
+        {
+          "label": "Normal retry publication receipt",
+          "path": "META/s929-closeout-artifact-selection/publication.json"
+        },
+        {
+          "label": "Independent combined-revision readback",
+          "path": "META/s928-physics-stat-audit/publication.json"
+        },
+        {
+          "label": "Authored technical followup",
+          "path": "JOURNAL/session-929.md"
+        }
+      ],
+      "recorded_at": "2026-10-09T19:25:48.570864Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s929-codex-global-reversal-publication.json",
+      "subject_key": "{\"id\":\"horizontal-lift-global-reversal\",\"kind\":\"investigation\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
       "matched_record_ids": [],
       "conflict": false
     }
@@ -15609,6 +15834,759 @@
       "depth": 1,
       "event_id": "8a13af3b-edbe-46b7-abb2-d7aaae21ab3f",
       "session_id": "929",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "build",
+      "target": "929",
+      "message": "session start: build clean (45757 lines, 0 sorry)",
+      "timestamp": "2026-10-09T18:41:58.610740+00:00",
+      "git_hash": "8ff58d04a",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "76ecb3a1-648a-4b54-a9bb-eaaa8e535f66",
+      "session_id": "929",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "horizontal-lift-global-reversal",
+      "message": "Session 929 follows the standing horizontal-lift repair priority: integrate the checked global reversal construction in ChartedPathTransport, GluedHorizontalLift and PlanarAtlasExamples, then verify the integrated build and publish its evidence. The prototype now retraces every fibre value across independent chart cuts. The legacy pair stays open; the manifold bridge and its migration require separate review.",
+      "timestamp": "2026-10-09T18:43:45.606633+00:00",
+      "git_hash": "8ff58d04a",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "c1a80246-de25-4664-bc9b-b96444a2a91e",
+      "session_id": "929",
+      "investigation_id": "horizontal-lift-global-reversal",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "session_929",
+      "message": "session 929: briefing ingested; specific strategy events to follow as work begins",
+      "timestamp": "2026-10-09T18:43:46.937903+00:00",
+      "git_hash": "8ff58d04a",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "8909afc6-e7d3-4243-be15-6fc47bc79a0d",
+      "session_id": "929",
+      "investigation_id": "horizontal-lift-global-reversal",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_start",
+      "target": "session_929",
+      "message": "briefing ingested — session 929 active",
+      "timestamp": "2026-10-09T18:43:48.033853+00:00",
+      "git_hash": "8ff58d04a",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "68ffc9f5-b4fe-4dfc-ac54-fe527290b678",
+      "session_id": "929",
+      "investigation_id": "horizontal-lift-global-reversal",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "calibration",
+      "target": "driverless_session",
+      "message": "RETRACTED for session 929: the briefing was ingested after the alert fired, so the alert measured handshake latency, not a missing session. Episode 929:1791567004 closed.",
+      "timestamp": "2026-10-09T18:43:49.119925+00:00",
+      "git_hash": "8ff58d04a",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "2f368472-741e-4846-905e-dd1b818eda18",
+      "session_id": "929",
+      "investigation_id": "horizontal-lift-global-reversal",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "figure",
+      "target": "session_929_briefing",
+      "message": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 122\" font-family=\"ui-monospace,Menlo,monospace\" role=\"img\" aria-label=\"NEXT GAP: uniform_area_law_unconditional. a region's information is capped by its boundary area, not its volume\"><defs><linearGradient id=\"pnfda047\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#16203f\"/><stop offset=\"1\" stop-color=\"#0a0f1f\"/></linearGradient><linearGradient id=\"brfda047\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#fda047\"/><stop offset=\"1\" stop-color=\"#47fded\"/></linearGradient><radialGradient id=\"glfda047\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#47fded\" stop-opacity=\"0.32\"/><stop offset=\"1\" stop-color=\"#47fded\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"900\" height=\"122\" rx=\"4\" fill=\"url(#pnfda047)\"/><ellipse cx=\"745\" cy=\"58\" rx=\"154\" ry=\"54\" fill=\"url(#glfda047)\"/><rect width=\"900\" height=\"4\" rx=\"2\" fill=\"url(#brfda047)\"/><g opacity=\"0.95\"><circle cx=\"743\" cy=\"61\" r=\"34\" fill=\"#fda047\" opacity=\"0.1\"/><circle cx=\"743\" cy=\"61\" r=\"34\" fill=\"none\" stroke=\"#fda047\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"777\" y1=\"61\" x2=\"782\" y2=\"61\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"773\" y1=\"78\" x2=\"777\" y2=\"81\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"760\" y1=\"91\" x2=\"763\" y2=\"95\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"743\" y1=\"95\" x2=\"743\" y2=\"100\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"726\" y1=\"91\" x2=\"723\" y2=\"95\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"713\" y1=\"78\" x2=\"709\" y2=\"81\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"709\" y1=\"61\" x2=\"704\" y2=\"61\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"713\" y1=\"44\" x2=\"709\" y2=\"41\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"726\" y1=\"31\" x2=\"723\" y2=\"27\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"743\" y1=\"27\" x2=\"743\" y2=\"22\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"760\" y1=\"31\" x2=\"763\" y2=\"27\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"773\" y1=\"44\" x2=\"777\" y2=\"41\" stroke=\"#47fded\" stroke-width=\"1.4\" opacity=\"0.6\"/><line x1=\"777\" y1=\"61\" x2=\"783\" y2=\"61\" stroke=\"#47fded\" stroke-width=\"2.2\" opacity=\"0.95\"><animateTransform attributeName=\"transform\" type=\"rotate\" from=\"0 743 61\" to=\"360 743 61\" dur=\"9.2s\" repeatCount=\"indefinite\"/></line><line x1=\"771\" y1=\"80\" x2=\"743\" y2=\"61\" stroke=\"#fda047\" stroke-width=\"0.6\" opacity=\"0.3\"/><line x1=\"718\" y1=\"84\" x2=\"743\" y2=\"61\" stroke=\"#fda047\" stroke-width=\"0.6\" opacity=\"0.3\"/><line x1=\"726\" y1=\"31\" x2=\"743\" y2=\"61\" stroke=\"#fda047\" stroke-width=\"0.6\" opacity=\"0.3\"/><text x=\"730\" y=\"64\" fill=\"#fda047\" font-size=\"8\" opacity=\"0.6\">bulk</text><text x=\"780\" y=\"29\" fill=\"#47fded\" font-size=\"8\" opacity=\"0.9\">S~A</text></g><g><rect x=\"14\" y=\"9\" width=\"58\" height=\"17\" rx=\"8\" fill=\"#7f93c8\" opacity=\"0.16\"/><text x=\"21\" y=\"19\" fill=\"#7f93c8\" font-size=\"9\" font-weight=\"700\" letter-spacing=\"0.04em\">NEXT GAP</text></g><text x=\"80\" y=\"19\" fill=\"#5b6aa0\" font-size=\"8.5\">session 929 · build CLEAN · 98% proved</text><text x=\"14\" y=\"40\" fill=\"#e8edff\" font-size=\"14\" font-weight=\"600\">uniform_area_law_unconditional</text><text x=\"14\" y=\"60\" fill=\"#8b9bd4\" font-size=\"10.5\">Open target requested by the integration audit; not a failed proof attempt. NOTE: the source's ch…</text><text x=\"14\" y=\"79\" fill=\"#ffdfbf\" font-size=\"10\" font-style=\"italic\" opacity=\"0.95\">a region's information is capped by its boundary area, not its volume</text><text x=\"14\" y=\"101\" font-size=\"9\" data-lean-file=\"PhysProof/Targets/GridAreaLaw.lean\" data-lean-line=\"60\" style=\"cursor:pointer\" text-decoration=\"underline\" fill=\"#8fb4ff\">GridAreaLaw.lean:60 ↗</text></svg>",
+      "timestamp": "2026-10-09T18:43:50.491515+00:00",
+      "git_hash": "8ff58d04a",
+      "branch": "main",
+      "channel": "figure",
+      "depth": 2,
+      "event_id": "797d7311-9a09-4625-a555-c4243ff07b27",
+      "session_id": "929",
+      "investigation_id": "horizontal-lift-global-reversal",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "insight",
+      "target": "physics-statistics",
+      "message": "The Physics audit found a mislabeled spectral gap: the 478-node curated map has 32 connected components, so its second Laplacian eigenvalue is zero. The previous 0.017924 skipped every zero. Energy per proof used assumed power and duration; a source-size-to-Landauer ratio has no erased-bit measurement behind it. Ten small-graph and producer regressions now pass; the replacement reports are under browser review. || A dashboard dial can be computed correctly yet carry the wrong label. These checks repair the label and test the operation behind it.",
+      "timestamp": "2026-10-09T18:50:41.985436+00:00",
+      "git_hash": "3b92920a6",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "A dashboard dial can be computed correctly yet carry the wrong label. These checks repair the label and test the operation behind it.",
+      "analogy_conf": 94,
+      "event_id": "ba6c7383-da19-4eef-a952-a958c3a76859",
+      "session_id": "928",
+      "investigation_id": "physics-stats-audit",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 49s · 45784 lines · 5266 warn · 0 sorry",
+      "timestamp": "2026-10-09T18:53:43.977086+00:00",
+      "git_hash": "1cc9f447a",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "996e35f6-845e-42f8-8be9-bc465f1a9483",
+      "session_id": "929",
+      "investigation_id": "horizontal-lift-global-reversal",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Geometry.FiberBundle.PlanarAtlasExamples",
+      "message": "PASS 22s · 10906 lines · 158 warn · 0 sorry",
+      "timestamp": "2026-10-09T18:54:06.621319+00:00",
+      "git_hash": "1cc9f447a",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "62a147b4-843e-46e0-bd37-a77227b11583",
+      "session_id": "929",
+      "investigation_id": "horizontal-lift-clock-change",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "horizontal-lift-global-reversal",
+      "message": "Integrated on main at 1cc9f447a: the entire returned horizontal lift agrees with the forward lift in reverse order, retaining dependent fibres and independent cut times. Full build: 8936 jobs, six linters, zero errors. Three changed modules passed scoped replay; whole-project replay timed out at 900 seconds and remains unverified. No legacy sorry was closed.",
+      "timestamp": "2026-10-09T18:54:48.167962+00:00",
+      "git_hash": "1cc9f447a",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "f8efab03-b4f0-46b0-9680-2d0f624a7041",
+      "session_id": "929",
+      "investigation_id": "horizontal-lift-global-reversal",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 47s · 45810 lines · 5266 warn · 0 sorry",
+      "timestamp": "2026-10-09T18:55:33.398668+00:00",
+      "git_hash": "626bceedb",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "671beb9e-efd1-4ad2-9045-c9ce27745f36",
+      "session_id": "929",
+      "investigation_id": "horizontal-lift-clock-change",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Geometry.FiberBundle.PlanarAtlasExamples",
+      "message": "FAIL 6s · 8 errors · error: PathReparameterization.lean:200:15: Function expected at error: PathReparameterization.lean:209:30: Application type mismatch: The argument ",
+      "timestamp": "2026-10-09T18:58:59.904988+00:00",
+      "git_hash": "146be24da",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "8d3ab73f-603b-43c1-952e-cfdd50eafdcb",
+      "session_id": "929",
+      "investigation_id": "horizontal-lift-clock-change",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 559g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-09T18:59:22.313547+00:00",
+      "git_hash": "146be24da",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "8af3515e-c619-4084-974f-22aaf307f287",
+      "session_id": "929",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Geometry.FiberBundle.PlanarAtlasExamples",
+      "message": "PASS 7s · 10893 lines · 155 warn · 0 sorry",
+      "timestamp": "2026-10-09T19:00:26.632376+00:00",
+      "git_hash": "146be24da",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "2cb4b5b6-dfd9-46f6-bb64-5df3f775e8ce",
+      "session_id": "929",
+      "investigation_id": "horizontal-lift-clock-change",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 40s · 45816 lines · 5266 warn · 0 sorry",
+      "timestamp": "2026-10-09T19:01:34.313298+00:00",
+      "git_hash": "29e378fe5",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "f6ee47a6-9b31-4565-a0d5-135971db4fd5",
+      "session_id": "929",
+      "investigation_id": "horizontal-lift-clock-change",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_a",
+      "message": "end: scan complete — 10 open, 650 done honest (+0), 664 raw, 9 ready",
+      "timestamp": "2026-10-09T19:02:41.038954+00:00",
+      "git_hash": "4cbecc346",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "63fa6051-51df-4363-a8d8-0d15666dc804",
+      "session_id": "929",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "svg_missing_guard",
+      "message": "missing session SVG — commit+push skipped",
+      "timestamp": "2026-10-09T19:02:50.054877+00:00",
+      "git_hash": "4cbecc346",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "46e99d2f-3185-4088-b0c9-dc7443eda545",
+      "session_id": "929",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "loop_stop",
+      "message": "kind=end_session_failed | end-session.sh --warm exited non-zero, loop stopping (fail-closed)",
+      "timestamp": "2026-10-09T19:03:10.885234+00:00",
+      "git_hash": "4cbecc346",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "3dde559a-c89f-40dd-84ae-d17ca696087f",
+      "session_id": "929",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 559g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-09T19:09:28.555473+00:00",
+      "git_hash": "749d63874",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "5fbe59e6-3eb3-4044-a43d-144171e1ab2b",
+      "session_id": "929",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_a",
+      "message": "end: scan complete — 10 open, 650 done honest (+0), 664 raw, 9 ready",
+      "timestamp": "2026-10-09T19:09:33.108273+00:00",
+      "git_hash": "749d63874",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "84c047eb-16e3-496a-9306-454cea2d1ca3",
+      "session_id": "929",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "quaternion sphere bridge",
+      "message": "Investigate an inhabited nonabelian manifold model using Mathlib sphere charts; identify the actual inclusion differential with the existing differentiated unitary constraint. Separate additive prototype; legacy signatures remain pending reviewed migration.",
+      "timestamp": "2026-10-09T19:09:39.689271+00:00",
+      "git_hash": "749d63874",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "798f1678-db11-4f08-aef1-d8889ff5da8a",
+      "session_id": "929",
+      "investigation_id": "quaternion-sphere-bridge",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "staged_index_guard",
+      "message": "foreign pre-staged entries excluded from session commit: .axiom-closure-census.json .axiom-dependency-matrix.json .axiom-discharge-report.json .axiom-stratification.json .blocker-reverify-report.json .calibration-delta.json .conclusion-defeq-report.json .conditional-form-report.json .conjunct-independence-report.json .construction-tautology-report.json .c",
+      "timestamp": "2026-10-09T19:09:41.846465+00:00",
+      "git_hash": "749d63874",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "d57cb03f-9419-49a5-a9d0-57018508c6bd",
+      "session_id": "929",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_d",
+      "message": "end: pushed af4ff3335 to Forgejo",
+      "timestamp": "2026-10-09T19:10:04.301051+00:00",
+      "git_hash": "af4ff3335",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "050a66a0-665c-40f0-87f1-221b0e7d99dd",
+      "session_id": "929",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_end",
+      "target": "929",
+      "message": "session complete. 10 open, 650 done",
+      "timestamp": "2026-10-09T19:10:04.349559+00:00",
+      "git_hash": "af4ff3335",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "e0de3486-191e-44b9-905e-a113bc9e5c79",
+      "session_id": "929",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Geometry.FiberBundle.QuaternionSphere",
+      "message": "FAIL 6s · 8 errors · error: QuaternionSphere.lean:68:4: `simp` made no progress error: QuaternionSphere.lean:80:56: unexpected identifier; expected ':=', 'where' or '|' ",
+      "timestamp": "2026-10-09T19:10:16.911174+00:00",
+      "git_hash": "af4ff3335",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "d2a74ad4-9667-437e-9bee-809dc0823915",
+      "session_id": "929",
+      "investigation_id": "quaternion-sphere-bridge",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Geometry.FiberBundle.QuaternionSphere",
+      "message": "PASS 7s · 10785 lines · 153 warn · 0 sorry",
+      "timestamp": "2026-10-09T19:11:27.938963+00:00",
+      "git_hash": "af4ff3335",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "7950db25-f6d0-42a2-a7f4-443f674ca816",
+      "session_id": "929",
+      "investigation_id": "quaternion-sphere-bridge",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Geometry.FiberBundle.QuaternionSphere",
+      "message": "FAIL 8s · 4 errors · error: QuaternionSphere.lean:163:34: unsolved goals error: QuaternionSphere.lean:186:0: assert_pure_kernel failed: 'PhysProof.UnitaryBundleLift.QuaternionSphere.vertical_tangent' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed). ",
+      "timestamp": "2026-10-09T19:12:10.455327+00:00",
+      "git_hash": "af4ff3335",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "9ce2eb30-45b1-4e8d-8683-5f34922428fa",
+      "session_id": "929",
+      "investigation_id": "quaternion-sphere-bridge",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Geometry.FiberBundle.QuaternionSphere",
+      "message": "PASS 8s · 10787 lines · 153 warn · 0 sorry",
+      "timestamp": "2026-10-09T19:12:33.984506+00:00",
+      "git_hash": "af4ff3335",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "73ae2c0e-020b-4f8f-b397-b9dbfa3dbe89",
+      "session_id": "929",
+      "investigation_id": "quaternion-sphere-bridge",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 29s · 45823 lines · 5266 warn · 0 sorry",
+      "timestamp": "2026-10-09T19:13:11.481562+00:00",
+      "git_hash": "af4ff3335",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "61c87a66-97c4-42ec-88d9-2c566e3a2dea",
+      "session_id": "929",
+      "investigation_id": "quaternion-sphere-bridge",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "complete",
+      "message": "session 929 complete: +0 proofs, 650 done, 464s",
+      "timestamp": "2026-10-09T19:15:34.986300+00:00",
+      "git_hash": "af4ff3335",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "c732a763-b5f5-4888-9f20-f1e7a55f30cf",
+      "session_id": "929",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Geometry.FiberBundle.QuaternionSphereAction",
+      "message": "FAIL 6s · 3 errors · error: QuaternionSphereAction.lean:59:2: Type mismatch: After simplification, term error: Lean exited with code 1 ",
+      "timestamp": "2026-10-09T19:16:48.951795+00:00",
+      "git_hash": "af4ff3335",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "344b27ed-5a35-4512-918a-b45eb7590554",
+      "session_id": "929",
+      "investigation_id": "quaternion-sphere-bridge",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Geometry.FiberBundle.QuaternionSphereAction",
+      "message": "PASS 6s · 10794 lines · 153 warn · 0 sorry",
+      "timestamp": "2026-10-09T19:17:14.095046+00:00",
+      "git_hash": "af4ff3335",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "15d2a767-3b2a-4684-ae7d-70e98587093d",
+      "session_id": "929",
+      "investigation_id": "quaternion-sphere-bridge",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 29s · 45830 lines · 5266 warn · 0 sorry",
+      "timestamp": "2026-10-09T19:17:56.208622+00:00",
+      "git_hash": "af4ff3335",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "c98a7f87-dbd8-4d12-b9ef-2ee833b89939",
+      "session_id": "929",
+      "investigation_id": "quaternion-sphere-bridge",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "quaternion sphere tangent bridge",
+      "message": "The unitary quaternion constraint now matches the range of the genuine sphere inclusion differential. Every horizontal ambient velocity has a unique sphere tangent; the connection form reproduces vertical generators and is equivariant under the actual manifold right-action derivative. Full cached build: 8939 jobs and six linters; scoped two-module replay passed. Main integration and the remaining moving-frame/total-bundle smoothness work are pending.",
+      "timestamp": "2026-10-09T19:22:19.517807+00:00",
+      "git_hash": "af4ff3335",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "49187a88-c533-4c5a-8d0c-91b3ae110682",
+      "session_id": "929",
+      "investigation_id": "quaternion-sphere-bridge",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "calibration",
+      "target": "loop_iter_3",
+      "message": "[auto] iteration 2 closed (5 manual cognitive events, floor 10): session 929: reverse assembled horizontal lifts in actual fibres across independent chart cuts; no legacy admission closed",
+      "timestamp": "2026-10-09T19:24:24.952139+00:00",
+      "git_hash": "af4ff3335",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "event_id": "00e8995b-936c-4706-9533-949a3b24201b",
+      "session_id": "929",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "regime",
+      "message": "PROOF: all-pillars-shaped campaign: pillar=riemann has 1 blocker(s); see release-audit.py --what-blocks riemann",
+      "timestamp": "2026-10-09T19:24:27.121797+00:00",
+      "git_hash": "af4ff3335",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "2ffa2958-d456-43ed-9763-aeb6400669f0",
+      "session_id": "929",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_start",
+      "target": "session_930",
+      "message": "session 930 starting",
+      "timestamp": "2026-10-09T19:24:28.229742+00:00",
+      "git_hash": "af4ff3335",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "d2573572-12a9-41de-a5ab-ab4fd93e2195",
+      "session_id": "930",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "axle:session/930",
+      "message": "AXLE advisory oracle ACTIVE — disprove pre-flight + sorry2lemma available (local build stays the gate)",
+      "timestamp": "2026-10-09T19:24:29.117047+00:00",
+      "git_hash": "af4ff3335",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "8fbc7d6f-db0c-4d46-8460-7184153be3a7",
+      "session_id": "930",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "build",
+      "message": "session 930: build clean",
+      "timestamp": "2026-10-09T19:24:33.486092+00:00",
+      "git_hash": "af4ff3335",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "8e95343f-cdde-4ed4-9fa8-f82ad366cd3e",
+      "session_id": "930",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 559g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-09T19:25:43.315342+00:00",
+      "git_hash": "0b0ab5cf3",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "29aee7b7-25a8-42f5-9736-900f7d23d801",
+      "session_id": "930",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "integrity",
+      "message": "session 930: all checks complete (0 failures)",
+      "timestamp": "2026-10-09T19:26:03.735104+00:00",
+      "git_hash": "edfa1546d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "e493908a-4f6b-4e9f-86a0-c9aea21c0aaf",
+      "session_id": "930",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_930",
+      "message": "compose start",
+      "timestamp": "2026-10-09T19:26:04.430470+00:00",
+      "git_hash": "edfa1546d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "ebebe88c-9a86-44e1-9a25-07d44b4e73ba",
+      "session_id": "930",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_930",
+      "message": "warming helpers in parallel (QW-12)",
+      "timestamp": "2026-10-09T19:26:04.442596+00:00",
+      "git_hash": "edfa1546d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "2049a792-bb31-4e6c-9236-6506b893a5f8",
+      "session_id": "930",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_930",
+      "message": "tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)",
+      "timestamp": "2026-10-09T19:26:08.501376+00:00",
+      "git_hash": "edfa1546d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "0c0d0951-fb2a-460a-af5a-49b6eec7bd0b",
+      "session_id": "930",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_930",
+      "message": "tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)",
+      "timestamp": "2026-10-09T19:27:50.997307+00:00",
+      "git_hash": "edfa1546d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "388f1e70-b1dc-45ae-8768-aca1c805e523",
+      "session_id": "930",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_930",
+      "message": "tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)",
+      "timestamp": "2026-10-09T19:27:51.598763+00:00",
+      "git_hash": "edfa1546d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "0ee5cb55-e1e3-4285-8e4f-532bbd5bfb05",
+      "session_id": "930",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_930",
+      "message": "tier: REFERENCE (koans · docs · intelligence · history · git · index)",
+      "timestamp": "2026-10-09T19:27:52.018011+00:00",
+      "git_hash": "edfa1546d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "2dc5c74a-9bcd-4385-bf99-1547558f2e6f",
+      "session_id": "930",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_930",
+      "message": "REFERENCE tier → .session-briefing.reference.md (93KB, lazy)",
+      "timestamp": "2026-10-09T19:28:03.887916+00:00",
+      "git_hash": "edfa1546d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "84db9bc6-4b04-4ab2-bc23-2eae24671064",
+      "session_id": "930",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_930",
+      "message": "SELF-AUDIT tier → .session-briefing.self-audit.md (1KB, lazy)",
+      "timestamp": "2026-10-09T19:28:03.890317+00:00",
+      "git_hash": "edfa1546d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "68583932-929a-4124-a396-885877f98ffe",
+      "session_id": "930",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_930",
+      "message": "tier: SELF-AUDIT (blind spots · instructions)",
+      "timestamp": "2026-10-09T19:28:03.894979+00:00",
+      "git_hash": "edfa1546d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "d54e11a7-bb48-42a1-ba10-7b05dd00b92e",
+      "session_id": "930",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_930",
+      "message": "compose complete · 168KB · 47 sections",
+      "timestamp": "2026-10-09T19:28:03.902206+00:00",
+      "git_hash": "edfa1546d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "239319d1-ac9f-411f-bbe2-42f0c197f4df",
+      "session_id": "930",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "briefing",
+      "message": "session 930: briefing written (168KB)",
+      "timestamp": "2026-10-09T19:28:03.962124+00:00",
+      "git_hash": "edfa1546d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "1ec01228-522a-456f-8761-634a163e138e",
+      "session_id": "930",
       "agent": "Codex",
       "attribution": "explicit"
     }

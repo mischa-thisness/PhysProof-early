@@ -1,0 +1,15 @@
+{
+  "type": "lakebuild",
+  "target": "Geometry.FiberBundle.QuaternionSphere",
+  "message": "FAIL 8s · 4 errors · error: QuaternionSphere.lean:163:34: unsolved goals error: QuaternionSphere.lean:186:0: assert_pure_kernel failed: 'PhysProof.UnitaryBundleLift.QuaternionSphere.vertical_tangent' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed). ",
+  "timestamp": "2026-10-09T19:12:10.455327+00:00",
+  "git_hash": "af4ff3335",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "event_id": "9ce2eb30-45b1-4e8d-8683-5f34922428fa",
+  "session_id": "929",
+  "investigation_id": "quaternion-sphere-bridge",
+  "agent": "Codex",
+  "attribution": "explicit"
+}
