@@ -237,6 +237,7 @@ import PhysProof.Physics.Quantum.HydrogenForm
 import PhysProof.Physics.Quantum.CoulombDomain
 import PhysProof.Physics.Quantum.CoulombSchwartzOperator
 import PhysProof.Physics.Quantum.CoulombGreen
+import PhysProof.Physics.Quantum.CoulombSymmetry
 import PhysProof.Physics.Quantum.GridEntropy
 import PhysProof.Physics.Quantum.GridProductGround
 import PhysProof.Physics.Quantum.GridLocalOperator
