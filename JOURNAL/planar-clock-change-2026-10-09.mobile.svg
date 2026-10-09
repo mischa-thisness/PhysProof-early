@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 820" role="img" aria-labelledby="title desc">
+<!-- LAYOUT viewport=mobile canvas=460x820
+ (26, 42, 407, 27, "Change the clock")
+ (26, 78, 407, 20, "Keep the same transport.")
+ (26, 112, 407, 14, "CUBIC CLOCK · zero speed at the midpoint")
+ (36, 165, 85, 17, "old time")
+ (54, 193, 20, 17, "1")
+ (47, 270, 27, 17, "½")
+ (54, 349, 20, 17, "0")
+ (70, 378, 36, 17, "−1")
+ (235, 378, 20, 17, "0")
+ (394, 378, 20, 17, "1")
+ (197, 411, 110, 17, "new time")
+ (26, 465, 408, 20, "The clock can stop for an instant.")
+ (26, 510, 408, 17, "The actual velocity includes its speed.")
+ (26, 555, 408, 17, "Every chart window follows the same")
+ (26, 582, 408, 17, "horizontal curve, at its new pace.")
+ (26, 642, 408, 17, "Same endpoints. Same transported value.")
+ (26, 697, 408, 14, "Checked in the two-chart quaternion model.")
+ (26, 739, 408, 14, "The smooth manifold interface remains open.")
+ (26, 786, 408, 14, "No legacy admission was closed.")
+-->
+<title id="title">A different clock gives the same horizontal transport</title>
+<desc id="desc">The cubic clock maps new times from minus one to one onto old times from zero to one. It stops momentarily halfway through. The full horizontal lift follows the same path with the rescaled velocity, preserving its endpoint.</desc>
+<rect width="460" height="820" rx="18" fill="#111b2b"/>
+<path d="M80 181 V345 H419" fill="none" stroke="#75889f" stroke-width="1.5"/>
+<path d="M80 345 L404 185" stroke="#75889f" stroke-dasharray="5 5"/>
+<path d="M80 345 C188 185 296 345 404 185" fill="none" stroke="#9af1c6" stroke-width="4"/>
+<path d="M206 265 H278" stroke="#ffcf85" stroke-width="3"/>
+<circle cx="242" cy="265" r="6" fill="#ffcf85"/>
+<circle cx="80" cy="345" r="5" fill="#9af1c6"/><circle cx="404" cy="185" r="5" fill="#9af1c6"/>
+<g font-family="sans-serif"><text x="26" y="42" font-size="27" fill="#f3f6fb">Change the clock</text>
+<text x="26" y="78" font-size="20" fill="#f3f6fb">Keep the same transport.</text>
+<text x="26" y="112" font-size="14" fill="#9af1c6">CUBIC CLOCK · zero speed at the midpoint</text>
+<text x="36" y="165" font-size="17" fill="#bacbe0">old time</text>
+<text x="54" y="193" font-size="17" fill="#bacbe0">1</text>
+<text x="47" y="270" font-size="17" fill="#bacbe0">½</text>
+<text x="54" y="349" font-size="17" fill="#bacbe0">0</text>
+<text x="70" y="378" font-size="17" fill="#bacbe0">−1</text>
+<text x="235" y="378" font-size="17" fill="#bacbe0">0</text>
+<text x="394" y="378" font-size="17" fill="#bacbe0">1</text>
+<text x="197" y="411" font-size="17" fill="#bacbe0">new time</text>
+<text x="26" y="465" font-size="20" fill="#ffcf85">The clock can stop for an instant.</text>
+<text x="26" y="510" font-size="17" fill="#f3f6fb">The actual velocity includes its speed.</text>
+<text x="26" y="555" font-size="17" fill="#f3f6fb">Every chart window follows the same</text>
+<text x="26" y="582" font-size="17" fill="#f3f6fb">horizontal curve, at its new pace.</text>
+<text x="26" y="642" font-size="17" fill="#9af1c6">Same endpoints. Same transported value.</text>
+<text x="26" y="697" font-size="14" fill="#bacbe0">Checked in the two-chart quaternion model.</text>
+<text x="26" y="739" font-size="14" fill="#bacbe0">The smooth manifold interface remains open.</text>
+<text x="26" y="786" font-size="14" fill="#bacbe0">No legacy admission was closed.</text></g>
+</svg>

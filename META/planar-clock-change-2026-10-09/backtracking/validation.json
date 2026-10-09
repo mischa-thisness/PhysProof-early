@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T19:03:14.205464+00:00",
+  "source_commit": "6cad7420730f902a6d2555731e7750482f79fe17",
+  "source_files_match_commit": true,
+  "input_sha256": {
+    "PhysProof/Geometry/FiberBundle/PathReparameterization.lean": "0c3f4eb7278155c5b9bcbb6946fcbda41a83697ef12cd9f429614e681b99b4fa",
+    "PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.lean": "a7e6b8daff51a097d3e5449069406ced6fc7db8cd8b33d04e4670e1085b19caf",
+    "PhysProof.lean": "4f9336061b204eb1a6d9707d4cd6bd1323a8a6b072a7cba1eef9e8c958e61735",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/PathReparameterization.olean": "66d83617af1aef14e654bc6c5483525e0db5a81660966782969b3b50003955b5",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.olean": "9e1141623f7f47493d188ae58f2fac7468188a41430123ef0013f41eafe5c16d"
+  },
+  "scope": "Cached isolated-worktree full build and fresh two-module replay against imported environments. No full dependency replay, fresh bootstrap or main integration is claimed.",
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Geometry.FiberBundle.PlanarAtlasExamples",
+      "exit_code": 0,
+      "result": "8281 jobs; backtracking clock, failure of monotonicity and endpoint invariance pass."
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8937 jobs; all six linters; zero errors in 18030 declarations plus 19992 generated ones."
+    },
+    {
+      "command": "timeout -k 30 180 lake env .lake/lean4checker/.lake/build/bin/lean4checker --num-workers=3 PhysProof.Geometry.FiberBundle.PathReparameterization PhysProof.Geometry.FiberBundle.PlanarAtlasExamples",
+      "exit_code": 0,
+      "result": "Two modules checked successfully."
+    }
+  ],
+  "logs": {
+    "example-build.log.gz": {
+      "sha256": "988341a9720c9f612e83e3cbd80f291c38876246b41bb9e47a1258dd67a1eeba",
+      "uncompressed_sha256": "3ec8ff0d1265cff8b809e8a0d3da1650833719e97d58f942f23a0882fed0c61d"
+    },
+    "full-build.log.gz": {
+      "sha256": "2b476827d0583993fd959e90b90b18838cdb6a3197e94c7a1628a20c402f9b23",
+      "uncompressed_sha256": "82379f860e28c5826592eab5cbd773266e338b91d50b4988e5c0277af25fdfa2"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "e824663694810d9c40664bc1b9c8e8554215e59a163d82caf245c9a32326aa49",
+      "uncompressed_sha256": "77d439c6a1dbbbad049af2a7f63a5309804c70b19669fccecacec2ccd1519831"
+    }
+  }
+}

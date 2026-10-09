@@ -194,6 +194,70 @@ and [receipt](../META/global-horizontal-lift-reversal-2026-10-09/validation.json
 identify the exact scope. General reparameterization, the manifold bridge and
 the separately reviewed legacy migration remain open.
 
+### Monotone clock changes — 2026-10-09
+
+`PathReparameterization.lean` constructs a path using a clock's actual
+continuous derivative and proves the chartwise lift follows that clock.
+Monotonicity and the intermediate value theorem supply an old chart window
+for each new one, so zero clock speed causes no inverse-derivative problem.
+Endpoint-preserving clocks give the same transport for arbitrary independently
+chosen itineraries, with dependent fibre equality recorded explicitly.
+
+The inhabited quaternion example uses `(t³+1)/2` on `[-1,1]`, whose speed is
+zero at the interior point zero. It checks endpoint invariance and rejects the
+velocity obtained by omitting the clock-speed factor. A full cached build passed
+8,937 jobs; fresh scoped replay passed for both changed modules. See the
+[construction account](../JOURNAL/planar-clock-change-2026-10-09.md) and
+[source-bound receipt](../META/planar-clock-change-2026-10-09/validation.json).
+This advances monotone reparameterization within the planar atlas. The general
+manifold interface and separately reviewed legacy migration remain open.
+
+### Backtracking clocks — 2026-10-09
+
+The same-day extension removes monotonicity through new theorems, leaving the
+earlier API intact. Every continuous clock image on a compact chart window is
+the interval between attained extrema. This lets `IsHorizontal.reparam_of_clock`
+pull back the old derivative equation even when the clock changes direction.
+`itinerary_clock` preserves endpoint transport for any endpoint-preserving
+differentiable clock in the old time interval.
+
+The checked clock `t(4t−3)²` traverses `[0,1]` outward, backward, then outward
+again. Its failure of monotonicity and negative midpoint speed are explicit
+pure-kernel controls. The complete lift and endpoint result retain actual
+dependent fibres; the quaternion example has a freshly constructed itinerary.
+The [followup receipt](../META/planar-clock-change-2026-10-09/backtracking/validation.json)
+records the 8,937-job full cached build and fresh two-module scoped replay.
+This identifies retracings of one path, not transport along different paths.
+The smooth manifold interface and reviewed legacy migration remain open.
+
+### Quaternion sphere tangent model — 2026-10-09
+
+`QuaternionSphere.lean` identifies unitary quaternions with their unit sphere,
+equips the latter with Mathlib's analytic manifold charts and a noncommutative
+Lie-group structure, and proves that the inclusion differential has exactly the
+ambient differentiated-unitarity constraint as its range. Its injectivity gives
+a unique genuine tangent representative of each horizontal ambient velocity.
+The restricted connection form is anti-Hermitian and recovers skew generators
+on genuine vertical tangents with ambient value `g * ξ`.
+
+The [construction account](../JOURNAL/quaternion-sphere-bridge-2026-10-09.md)
+and [source-bound receipt](../META/quaternion-sphere-bridge-2026-10-09/validation.json)
+record a full cached build and fresh one-module replay. This is an inhabited
+nonabelian tangent model. Smoothness on the total tangent bundle, manifold
+differentials for chart changes/right actions, and the assembled lift's manifold
+derivative remain open. The legacy migration is still a separate reviewed change.
+
+### Sphere right-action followup — 2026-10-09
+
+`QuaternionSphereAction.lean` proves that the actual manifold derivative of
+right multiplication becomes right multiplication of ambient tangent vectors
+under the sphere inclusion differential. This establishes the connection form's
+right equivariance on genuine manifold tangents. Its full cached build and
+two-module replay are recorded in the
+[followup receipt](../META/quaternion-sphere-bridge-2026-10-09/right-action/validation.json).
+Moving left-frame derivatives, total tangent-bundle smoothness, and the assembled
+lift's manifold derivative remain separate obligations.
+
 ### Geometry consumer inventory
 
 The reproducible elaborated-type/body census is
