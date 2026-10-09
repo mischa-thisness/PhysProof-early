@@ -37,3 +37,19 @@ with manifold differentials of changing frames and right actions, or the
 manifold derivative of the assembled chartwise lift. Those are the next checks
 for decision `s927-unitary-manifold-bridge`. No legacy admission is discharged
 by the present result.
+
+## Right-action differential followup — 2026-10-09
+
+`QuaternionSphereAction.lean` now proves the right-action part of the remaining
+compatibility question. Its `dRight` is the actual manifold derivative of
+`q ↦ q * k`. Applying the sphere inclusion differential to it gives the ambient
+vector `dInclude g w * k`, by comparing two compositions with the manifold chain
+rule. The connection form is consequently equivariant on genuine sphere
+tangents: it transforms by `star k * ω * k`.
+
+The targeted build passed 8276 jobs, the full cached build passed 8939 jobs with
+all six linters, and fresh replay of both sphere modules returned exit 0. The
+[followup receipt](../META/quaternion-sphere-bridge-2026-10-09/right-action/validation.json)
+binds these checks to the new source commit. Smoothness on the total tangent
+bundle, moving left-frame compatibility, and the assembled lift's manifold
+derivative remain open. Main integration remains pending at this checkpoint.

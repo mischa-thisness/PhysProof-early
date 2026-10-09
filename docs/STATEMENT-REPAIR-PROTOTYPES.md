@@ -247,6 +247,17 @@ nonabelian tangent model. Smoothness on the total tangent bundle, manifold
 differentials for chart changes/right actions, and the assembled lift's manifold
 derivative remain open. The legacy migration is still a separate reviewed change.
 
+### Sphere right-action followup — 2026-10-09
+
+`QuaternionSphereAction.lean` proves that the actual manifold derivative of
+right multiplication becomes right multiplication of ambient tangent vectors
+under the sphere inclusion differential. This establishes the connection form's
+right equivariance on genuine manifold tangents. Its full cached build and
+two-module replay are recorded in the
+[followup receipt](../META/quaternion-sphere-bridge-2026-10-09/right-action/validation.json).
+Moving left-frame derivatives, total tangent-bundle smoothness, and the assembled
+lift's manifold derivative remain separate obligations.
+
 ### Geometry consumer inventory
 
 The reproducible elaborated-type/body census is
