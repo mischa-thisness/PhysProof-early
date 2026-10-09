@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T23:39:07.708026+00:00",
+  "author": "Codex",
+  "session_id": "935",
+  "source_commit": "1847d0dff692a7991188dc211affff3839859a2d",
+  "source_matches_commit": true,
+  "modules": [
+    "PhysProof.Physics.Quantum.GridEdgeCircuit"
+  ],
+  "input_sha256": {
+    "PhysProof/Physics/Quantum/GridEdgeCircuit.lean": "cca39a45b4d0ea62a4d0f86940ac2116274e30c37e96da04772112f51e402731",
+    "PhysProof.lean": "817c9c7079d9178a6f1445c77f8d9299ec15a37f2b20fc17c6e1bdbcee23a97b",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridEdgeCircuit.olean": "09b1c7de763fc74144993d469b8f4aec73aab65ff30958978ec5eb9261959f0a",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridEdgeCircuit.olean.hash": "0419b5c2073fa89f7289938d5cd7986aed6e0e5eabe2685f809d896ea78ba751"
+  },
+  "scope": "Actual edge-circuit entropy bound by twice log q times crossing-gate count, using the existing supported unitary and grid entropy definitions. Isolated cached full build and fresh imported-environment replay; main integration and graph-boundary conversion pending. General gapped area-law statement unchanged.",
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridEdgeCircuit",
+      "exit_code": 0,
+      "result": "8334 jobs; three pure-kernel guards and concrete Bell gate bound"
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8988 jobs; six linters; zero errors in 18574 declarations plus 20423 generated"
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Physics.Quantum.GridEdgeCircuit",
+      "exit_code": 0,
+      "result": "One module replayed against imported dependencies"
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "b67b89348d856b1019abfcc893ff871b8862ca06450f6bb52e7bf3c9bc8cc44a",
+      "uncompressed_sha256": "88207c103f234fe02ebf3e4c91b4d6dd6c73910e7e1f8629a12824579313d4ed"
+    },
+    "full-build.log.gz": {
+      "sha256": "8a92890c58ad700edcab76bef48edd54b6b2fa36026f8c4b96fffafe361e73c8",
+      "uncompressed_sha256": "af6453bc5ff14f428d75f0560b0f8c6d538d9791270f317b1cf9e21f1b491bdf"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "1d025ee157364303b8f077f061184287d5d8d098d4fe3d9486beabf8591c9273",
+      "uncompressed_sha256": "81bf4fbf88a1579d9813d90b0245e8b363c88ef5837dcca061117601174f34f1"
+    }
+  }
+}

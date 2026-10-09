@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T23:23:30.101758+00:00",
+  "author": "Codex",
+  "session_id": "935",
+  "source_commit": "171af4f602b0f336312f7373137250f7b7d22dc4",
+  "source_matches_commit": true,
+  "modules": [
+    "PhysProof.Physics.Quantum.GridNestedReduction",
+    "PhysProof.Physics.Quantum.GridCrossingEntropy"
+  ],
+  "input_sha256": {
+    "PhysProof/Physics/Quantum/GridNestedReduction.lean": "51150ec0322dca21bd3bffd19c9caff95edc17979729a4dde3ecef99ddad2b88",
+    "PhysProof/Physics/Quantum/GridCrossingEntropy.lean": "e7c7523e4bd00c784c556ce012633d97a7771b6b38e2bfc1693c2e62316afb83",
+    "PhysProof.lean": "39ada209a131ff1e31715d4d50abafac0b50c2f09dc06f9c289bf06043ebd9bd",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridNestedReduction.olean": "4c3ac831d944d930bd248ed29a975f39e4dc562986a2f435f90e422cb984e840",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridNestedReduction.olean.hash": "5c689497ec71e960130b8b5643b7850c2bfe1ad8591fb5c18afcb4fd16b5de4c",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridCrossingEntropy.olean": "0b6c856206087ea37e9d98ed9e166cf0c842acc0d3250030b3ec03dfc215f9f1",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridCrossingEntropy.olean.hash": "3b62be8ecec43250a02492ff25be41cd855b81a6a5c3f906012234cd4a5c273d"
+  },
+  "scope": "Isolated cached full build and fresh two-module replay against imported dependency environments. Proves an actual nested grid reduction identity and a support-sensitive finite local-gate entropy-change bound. Main integration and an explicit entangling-edge control remain pending; the general uniform area law is unchanged.",
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridCrossingEntropy",
+      "exit_code": 0,
+      "result": "8327 jobs; ten pure-kernel guards across both modules"
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8982 jobs; six linters; zero errors in 18515 declarations plus 20357 generated"
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Physics.Quantum.GridNestedReduction PhysProof.Physics.Quantum.GridCrossingEntropy",
+      "exit_code": 0,
+      "result": "Both modules replayed against imported dependency environments"
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "c6b0c5d593615a1093dfd345b12587dacddc0fd950c3d689dcdf238e32a8dff8",
+      "uncompressed_sha256": "09eb9dba44a6ad39040a56e9d3a475965456a56cd4e9c4c6a4a8bad54a8488ef"
+    },
+    "full-build.log.gz": {
+      "sha256": "f88d3d9b14e911f90a17738e58860f68bba6bc0cd6a17a563574c30a7f7ae705",
+      "uncompressed_sha256": "ad65d37e50ab20493c246e77fcd2386a00c139662166890341e442c93ca9e635"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "a4f47fb80edcc3ba2881737b8ed90812319c6459508f05df92659802470c3870",
+      "uncompressed_sha256": "b06c477a6126bcde6426fb9b79472c9cc20d1d7a280af2598b41e39344672138"
+    }
+  }
+}

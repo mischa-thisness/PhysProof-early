@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T23:45:07.863422+00:00",
+  "author": "Codex",
+  "session_id": "935",
+  "source_commit": "6053cd8618eed035ff1cc03327b3593db8f62f46",
+  "source_matches_commit": true,
+  "modules": [
+    "PhysProof.Targets.GridCircuitBoundary"
+  ],
+  "input_sha256": {
+    "PhysProof/Targets/GridCircuitBoundary.lean": "c8222dc43bda7ba948273ef0d456ac56a55fabeed51ecbfc26117b93b60d12e6",
+    "PhysProof.lean": "a119f43c524a4bc0a537f66396fb896daab6f1d283777fd9003277c2222ca55c",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    ".lake/build/lib/lean/PhysProof/Targets/GridCircuitBoundary.olean": "280c8c352e31cc7cd9984c52124ba76a183b3dd367ef9b9152617f85839d6620",
+    ".lake/build/lib/lean/PhysProof/Targets/GridCircuitBoundary.olean.hash": "6b543d83050771b2127ebea4dc16c307e28fda342c9dc9417fd949dff30e8d69"
+  },
+  "scope": "Bounded-use circuit boundary entropy theorem on the original actual grid entropy and graph cut: each edge used at most D times implies S <= 2 D log(q) boundary. Normalized state is the actual unitary circuit applied to a product reference. No such preparation is derived from the original gap assumptions, and the general uniform area-law admission is unchanged. Isolated cached full build and fresh imported-environment replay; main integration/publication pending.",
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Targets.GridCircuitBoundary",
+      "exit_code": 0,
+      "result": "8338 jobs; seven pure-kernel guards; exact corner boundary and nonempty Bell circuit checks"
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8989 jobs; six linters; zero errors in 18588 declarations plus 20433 generated"
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Targets.GridCircuitBoundary",
+      "exit_code": 0,
+      "result": "One module replayed against imported dependencies"
+    },
+    {
+      "command": "detect-construction-tautology.py --root ISOLATED/PhysProof --gate --summary",
+      "exit_code": 0,
+      "result": "Zero undisclosed high findings; 136 lower-severity findings retained"
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "2a7dd1a3cb209a89c85552448915ec37f608aea1346ec7b6306b20a2252e2cf8",
+      "uncompressed_sha256": "76ae5cf7561f6165985756dfb19e3c854a64007d2742e463c692f27604666062"
+    },
+    "full-build.log.gz": {
+      "sha256": "0ae2882c15dcb7dd5c66a34e261f40fe7aadac51e6f4d095fbaec6af7a9234e9",
+      "uncompressed_sha256": "8ff189f090272a3a4536533cc19399b30ab7ab03d1deafa5d9560847b0c2ca76"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "954c6cead34854f1742cad65d11f4fe9befdafbca719d609e28df92f95900166",
+      "uncompressed_sha256": "71c2be9c1fa22fb4e555ca59140adce52010bd6e5dc7c6a5bc846dab6c7ffb23"
+    },
+    "construction-gate.log.gz": {
+      "sha256": "1553a485cd58600ee3411536cb2297b0a67d345f9281c6d629423187c92bc2dc",
+      "uncompressed_sha256": "7aae27e101cb4fb65763e3acfb69f2c7af38d47dfd32ee0d6d3c27c439a975e4"
+    }
+  }
+}
