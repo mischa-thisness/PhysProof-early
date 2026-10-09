@@ -1,0 +1,10 @@
+(node:165132) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/projects/PhysProof/dashboard/src/html/validation-report.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/projects/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS precision, safe links/escaping, finite interval parsing, unknown verdicts, search/filter completeness, unsupported checks, missing-data guards, strict boundaries, equality tolerance, Bell upper edge
+PASS all 351 real records render without invalid geometry; shell labels scope and preserves the record count
+PASS actual bundled dataset: 12 pass, 4 fail, 6 unevaluated; all 22 retain source links
+PASS benchmark and bundled-check source handoffs dismiss the report before opening the source dialog
+PASS reopening the same cached Lean file reveals the dialog before jumping and preserves history
+PASS same-file jumps in an already open viewer preserve the existing focus trap

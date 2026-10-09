@@ -102,3 +102,19 @@ and bundled checks. A regression verifies that ordering. The compact public
 index omits bibliographic text, so the inspector directs readers to source
 details instead of asserting that a reference is absent from the underlying file.
 A final publication check is required after these interaction corrections.
+
+### Reopening a viewed source — 2026-10-09 UTC
+
+The final public interaction sequence revisited the same mutation file and
+exposed a second existing source-viewer assumption: `openLeanFile` treated a
+matching history entry as a file still on screen. It returned without reopening
+a closed dialog. The cached-file branch now opens a hidden viewer before jumping,
+while same-file jumps inside an already open viewer retain the existing focus
+trap. Regressions cover both states and preserve the single history entry.
+
+The first shared publication run finished with a freshness result of
+inconclusive after inputs changed during its snapshot, so it is not recorded as
+a fully verified deployment. Two source-byte receipts preserve the versions
+inspected before these final interaction fixes. A final publication run follows
+the stable, committed implementation. Both Git remotes accepted the pushes;
+SourceHut's hosted CI submission remains unavailable without a paid account.
