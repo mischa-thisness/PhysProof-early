@@ -178,6 +178,22 @@ general reparameterization, and the manifold bridge remain open. No legacy
 statement migrated. See [the attributed journal](../JOURNAL/session-928-horizontal-lift-reversal.md)
 and [local validation scope](../META/s928-horizontal-lift-reversal/validation.json).
 
+### Global reversal followup — 2026-10-09
+
+`GluedHorizontalLift.lean` now reverses the entire fibre-valued lift, rather
+than only proving local inverse maps. Reflecting every chart window and using
+the actual derivative chain rule proves `IsHorizontal.reverse`; uniqueness
+then identifies any independently assembled return itinerary with this
+reversed lift. The endpoint identities explicitly retain the varying fibre
+types. The checked quaternion open cover supplies a return itinerary whose
+evaluation undoes the outward map for every initial unitary value.
+
+The source and three-module scoped replay passed alongside an 8,936-job full
+cached worktree build. The [dated construction account](../JOURNAL/global-horizontal-lift-reversal-2026-10-09.md)
+and [receipt](../META/global-horizontal-lift-reversal-2026-10-09/validation.json)
+identify the exact scope. General reparameterization, the manifold bridge and
+the separately reviewed legacy migration remain open.
+
 ### Geometry consumer inventory
 
 The reproducible elaborated-type/body census is
