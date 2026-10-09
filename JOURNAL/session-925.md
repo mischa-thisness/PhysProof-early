@@ -80,3 +80,20 @@ Expand reviewed trails one experimental family at a time. The next useful review
 must trace the numerical band to its real mathematical assumptions, identify fitted
 or measured parameters, and check the cited observation. Registration counts alone
 are not the success criterion for universal physical derivation.
+
+## Publication follow-up — 2026-10-09 UTC
+
+The implementation and session records reached both Forgejo and SourceHut. Public
+readback at 03:22 UTC verified `/validation`, its exact catalogue fingerprint, the
+new theorem in the source viewer, and `/atlas?validation=all`. The fresh Atlas hash
+is `386ec76d6a2e`; its reviewed trail locates all six declarations, including the
+new assembly theorem. The live browser reported no runtime errors. The same
+catalogue still reports the explicit 351-row scope, 257 registered comparisons
+and eight reviewed bound trails.
+
+[`publication.json`](../META/unified-validation-925/publication.json) records this
+readback. [`current-atlas-checks.json`](../META/unified-validation-925/current-atlas-checks.json)
+records the complete browser suite against the refreshed local Atlas. These are
+publication and browser checks, not an independent mathematical replay. The
+earlier five-of-six fixture observation above remains the historical result of
+that earlier check.

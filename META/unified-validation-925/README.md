@@ -61,3 +61,11 @@ must pass the normal fresh-source Atlas deployment gate.
 No measurement, uncertainty, declared band or existing theorem type was changed.
 The universal derivation objective and the unregistered benchmark rows remain
 visible work, not newly claimed scientific results.
+
+## Publication readback
+
+`publication.json` records the live catalogue fingerprint, source-viewer retrieval,
+Atlas hash and six-of-six trail resolution. `current-atlas-checks.json` records the
+full focused browser suite on the refreshed Atlas. The initial `browser-checks.json`
+used the older fixture and honestly reported five of six located nodes. These
+observations are retained separately.
