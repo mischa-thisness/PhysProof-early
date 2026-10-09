@@ -1,0 +1,27 @@
+{
+  "started_at": "2026-10-09T05:28:50.745910+00:00",
+  "reason": "Recompile seven changed modules because copied ilean mtimes predate the merge; retain the publication freshness gate. Only their rebuildable trace files were moved aside.",
+  "steps": [
+    {
+      "name": "changed-modules",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh",
+        "PhysProof.Linter",
+        "PhysProof.Geometry.FiberBundle.PlanarAtlasExamples"
+      ],
+      "exit_code": 0,
+      "log_sha256": "6e3f373cfc5e0c019deccdebf38615574d6f40ab6194534b673e4a36daf4a0c5"
+    },
+    {
+      "name": "full-build",
+      "command": [
+        "bash",
+        "scripts/lake-build.sh"
+      ],
+      "exit_code": 0,
+      "log_sha256": "67f37ff35cecafa15ca6777b7f18254c67400fe24edd94e9fb60ae5cec4efd4a"
+    }
+  ],
+  "finished_at": "2026-10-09T05:29:11.819595+00:00"
+}

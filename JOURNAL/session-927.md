@@ -145,3 +145,11 @@ Final receipts are in `META/validation-panel-927/publication-outcome.json`,
 superseded deployment records remain available. This closes the UI investigation;
 it does not upgrade a local Lean build to an independent kernel replay or turn
 empirical agreement into a proof of a physical model.
+
+## Cooperating investigation: open-chart horizontal lifts — 2026-10-09 UTC
+
+Author: Codex. Investigation: `horizontal-lift-gluing`.
+
+The planar unitary-atlas construction now gives a unique horizontal lift across an open chart cover. Both subdivision points and chart choices disappear from the resulting fibre curve; its coordinates solve the genuine ODE even on windows crossing an earlier seam. A two-chart quaternion example checks that both charts are needed and rejects omitted frame derivatives and reversed multiplication. The general total-space manifold bridge and legacy principal-bundle migration remain open.
+
+The signed integration commit is `a94c831493bbb06a5075ad3e70e809ac4e374f96`. Main's full Lean build passed all 8,936 jobs, and scoped kernel replay passed for all seven changed declaration modules. Whole-project replay timed out twice, so both exact-checkout bundles retain an overall failed verdict. [The attributed technical journal](session-927-horizontal-lift-gluing.md) and `META/s927-horizontal-lift-gluing/` preserve the proof scope, original failures, successful narrower checks, and publication observations. This addendum leaves the validation-panel account above intact.
