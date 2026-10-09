@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T23:03:22.387755+00:00",
+  "author": "Codex",
+  "session_id": "935",
+  "source_commit": "234cee93671e32fb5bb1c41281238d18f8964928",
+  "source_matches_commit": true,
+  "modules": [
+    "PhysProof.Physics.Quantum.CoulombCharge"
+  ],
+  "input_sha256": {
+    "PhysProof/Physics/Quantum/CoulombCharge.lean": "c01af0a7370b0be3bcfaa3b9b9e06a847ebae6fb902e1041f8b0a067443330e6",
+    "PhysProof.lean": "848f82e6e77744457146ef0f745dcc93e528047afcdf66d690ecb1a3316aa3bd",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/CoulombCharge.olean": "466c07d0a66fe04751a32be25f3bd5a0fef3028bc1bf777c327429bde743c449",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/CoulombCharge.olean.hash": "6129d853923284cd814d629bb85de5977cbc210f8ee8fa0e00b47565453e77d0"
+  },
+  "scope": "Isolated cached full build and fresh one-module replay against imported dependency environments. Extends the finite charge control to full injectivity and identifies the zero-charge realization with free kinetic energy. Original named admission remains unchanged; main integration pending.",
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Physics.Quantum.CoulombCharge",
+      "exit_code": 0,
+      "result": "3607 jobs; four pure-kernel guards; distinct negative/positive-charge example"
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8980 jobs; six linters; zero errors in 18501 declarations plus 20339 generated"
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Physics.Quantum.CoulombCharge",
+      "exit_code": 0,
+      "result": "Selected module replayed against imported dependencies"
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "a2f3fc8f64ad906887e4a7974db3c7a9d9e3a81bef63369ec42914ecf06053e3",
+      "uncompressed_sha256": "0771fe416986fb3a8206591e041fd4c715c605b02860dcc1309e3c5cd7378513"
+    },
+    "full-build.log.gz": {
+      "sha256": "f5897b5fed1377bdc464a9958ab661299d4c843b9f5450286f3161a8a2caa05f",
+      "uncompressed_sha256": "8b863173dfe1ddaacab307f7df9ba214f57d1a395632ae48a67daddf2d45484e"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "edea6542acfcc9ef4dbbc17389c79b561fdf5c6b747bbc6faae58ce555327eb9",
+      "uncompressed_sha256": "74c27c35d2674cc9b58773756a8617d688c771159d18a06982379f578f77a7ff"
+    }
+  }
+}
