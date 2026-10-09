@@ -114,6 +114,28 @@ private def isTrueExpr (e : Expr) : MetaM Bool := do
   let e ← whnf e
   return e.isConstOf ``True
 
+/-- Inspect the existential body with its witness in the local context.
+Reducing a raw lambda body can panic when a match scrutinizes its bound variable. -/
+private def hasTrueExistsBody (ty : Expr) : MetaM Bool := do
+  if let some (_, pred) := ty.app2? ``Exists then
+    if pred.isLambda then
+      return ← lambdaTelescope pred fun _ body => isTrueExpr body
+  return false
+
+-- Two-sided regression: real Boolean-dependent propositions must not crash or
+-- be labelled vacuous, while both literal and reducible True bodies are detected.
+run_elab do
+  let genuine ← Lean.Elab.Term.elabType
+    (← `(∃ b : Bool, (if b then (1 : Nat) else 2) = 1))
+  if ← hasTrueExistsBody genuine then
+    throwError "Boolean-dependent existential incorrectly classified as vacuous"
+  let emptyBody ← Lean.Elab.Term.elabType (← `(∃ _ : Nat, True))
+  unless ← hasTrueExistsBody emptyBody do
+    throwError "Literal True existential was missed"
+  let reducibleBody ← Lean.Elab.Term.elabType (← `(∃ n : Nat, (fun _ : Nat => True) n))
+  unless ← hasTrueExistsBody reducibleBody do
+    throwError "Reducible True existential was missed"
+
 /-- Check if a declaration is a structure field projection whose parent structure
 has `@[nolint vacuousDecl]`. If so, skip it (the nolint covers the field too). -/
 private def isNolintedFieldProjection (declName : Name) : MetaM Bool := do
@@ -149,11 +171,9 @@ private def checkVacuousConclusion (declName : Name) : MetaM (Option MessageData
           -- STRATEGY: no proof needed
           -- REFERENCE: `scripts/sorry-doc-audit.py` regex false positive
       -- Check: ∃ x, True
-      if let some (_, pred) := ty.app2? ``Exists then
-        if let .lam _ _ body _ := pred then
-          if ← isTrueExpr body then
-            return some m!"existential with `True` body — witness exists trivially. \
-              Strengthen the existential body to a real property."
+      if ← hasTrueExistsBody ty then
+        return some m!"existential with `True` body — witness exists trivially. \
+          Strengthen the existential body to a real property."
       return none
   -- Check structures for True-typed fields
   if isStructure (← getEnv) declName then
