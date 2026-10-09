@@ -4,6 +4,8 @@ A dependency is a proof-term dependency, not evidence that an axiom is true.
 Missing declarations and unbuilt inputs are errors, never empty closures.
 """
 import importlib.util
+import hashlib
+import os
 import json
 import subprocess
 import tempfile
@@ -83,9 +85,75 @@ def build_state():
         raise RuntimeError(f'validation axiom evidence unavailable: build active or stale; stale={stale[:3]}, missing={missing[:3]}')
     return (census.lean_max_mtime(), census.olean_max_mtime())
 
-def closures(witnesses):
+def evidence_key():
+    """Portable source-content/project-artifact binding; imported artifacts by stat.
+
+    Copies retain source content and use the same read-only artifact tree. No
+    absolute paths or checkout directory names enter the identity.
+    """
+    build_state()  # refuse unbuilt or actively building inputs even on cache hits
+    h = hashlib.sha256(QUERY.encode())
+    sources = [ROOT / 'PhysProof.lean', *sorted((ROOT / 'PhysProof').rglob('*.lean'))]
+    sources += [ROOT / n for n in ('lean-toolchain', 'lake-manifest.json', 'lakefile.toml',
+                                   'scripts/generate-validation-omnibus.py',
+                                   'scripts/validation_axiom_evidence.py')]
+    artifacts = sorted((ROOT / '.lake/build/lib/lean').rglob('*.olean*'))
+    if not artifacts:
+        raise RuntimeError('validation evidence: no compiled project artifacts')
+    for p in sources + artifacts:
+        h.update(p.relative_to(ROOT).as_posix().encode() + b'\0')
+        with p.open('rb') as f:
+            for block in iter(lambda: f.read(1024 * 1024), b''):
+                h.update(block)
+        h.update(b'\0')
+    # The loaded dependency build is also part of the local receipt. These
+    # stat identities, unlike max-mtime alone, detect a non-newest replacement.
+    for p in sorted((ROOT / '.lake/packages').glob('*/.lake/build/lib/lean/**/*.olean*')):
+        st = p.stat()
+        h.update(json.dumps([p.relative_to(ROOT).as_posix(), st.st_size,
+                             st.st_mtime_ns]).encode())
+    return h.hexdigest()
+
+
+def receipt_path():
+    return ROOT / '.validation-axiom-evidence.json'
+
+
+def read_evidence(key, names):
+    try:
+        data = json.loads(receipt_path().read_text())
+        values = data['closures']
+        digest = hashlib.sha256(json.dumps(values, sort_keys=True).encode()).hexdigest()
+        if (data.get('schema_version') == 1 and data.get('evidence_key') == key
+                and data.get('closures_sha256') == digest
+                and isinstance(values, dict) and set(values) == set(names)
+                and all(isinstance(v, list) and all(isinstance(a, str) for a in v)
+                        for v in values.values())):
+            return values
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return None
+
+
+def write_evidence(key, values):
+    data = dict(schema_version=1, evidence_key=key, closures=values,
+                closures_sha256=hashlib.sha256(json.dumps(values, sort_keys=True).encode()).hexdigest())
+    with tempfile.NamedTemporaryFile(mode='w', dir=ROOT, suffix='.tmp', delete=False) as f:
+        json.dump(data, f, indent=2); f.write('\n'); tmp = f.name
+    os.replace(tmp, receipt_path())
+
+
+def closures(witnesses, *, reuse_only=False):
     before = build_state()
+    key = evidence_key()
     names = sorted({'PhysProof.' + w['theorem'] for w in witnesses})
+    cached = read_evidence(key, names)
+    if cached is not None:
+        if evidence_key() != key or build_state() != before:
+            raise RuntimeError('validation evidence changed during reuse')
+        return cached, before
+    if reuse_only:
+        raise RuntimeError('validation evidence missing, invalid or stale; measure on a built tree outside the fresh sandbox')
     query = QUERY.replace('__ROOTS__', '#[' + ','.join(json.dumps(n) for n in names) + ']')
     with tempfile.NamedTemporaryFile(mode='w', suffix='.lean') as f:
         f.write(query); f.flush()
@@ -98,8 +166,9 @@ def closures(witnesses):
         if line.startswith('VALIDATION_AX\t'):
             _, name, axioms = line.split('\t')
             output[name] = sorted(filter(None, axioms.split(',')))
-    if set(output) != set(names) or build_state() != before:
+    if set(output) != set(names) or build_state() != before or evidence_key() != key:
         raise RuntimeError('incomplete closure query or build changed during query')
+    write_evidence(key, output)
     return output, before
 
 def join(axioms, experiments, witnesses, evidence):

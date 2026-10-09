@@ -58,7 +58,7 @@
     "honesty": {"cmd": ["python3", "scripts/test-honesty-detectors.py", "--quiet"], "ok_rc": [0, 1], "outputs": [".honesty-self-test.json"], "helper_step": "test-honesty-detectors.py", "depends_on": []},
     "literature": {"cmd": ["python3", "scripts/extract-literature.py", "--quiet"], "outputs": [".literature-index.json"], "helper_step": "extract-literature.py", "depends_on": []},
     "universe": {"cmd": ["python3", "scripts/compute-universe-metrics.py", "--local"], "stdout_json": true, "outputs": [], "helper_step": "compute-universe-metrics.py", "depends_on": ["sorry-scan", "classify"]},
-    "matrix": {"cmd": ["python3", "scripts/axiom-dependency-matrix.py"], "outputs": [".axiom-dependency-matrix.json"], "helper_step": "axiom-dependency-matrix.py", "depends_on": ["sorry-scan"]},
+    "matrix": {"cmd": ["python3", "scripts/axiom-dependency-matrix.py", "--reuse-evidence"], "outputs": [".axiom-dependency-matrix.json"], "helper_step": "axiom-dependency-matrix.py", "depends_on": ["sorry-scan"]},
     "progress": {"cmd": ["python3", "scripts/build-progress-observatory.py", "--output", ".progress-observatory.json"], "outputs": [".progress-observatory.json"], "helper_step": "build-progress-observatory.py", "depends_on": []},
     "continuity": {"cmd": ["python3", "scripts/build-session-continuity.py", "--output", ".session-continuity.json"], "outputs": [".session-continuity.json"], "helper_step": "build-session-continuity.py", "depends_on": []},
     "heartbeats": {"cmd": ["python3", "scripts/extract-heartbeats.py"], "outputs": ["heartbeats.json"], "helper_step": "extract-heartbeats.py", "depends_on": []},

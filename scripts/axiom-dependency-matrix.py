@@ -31,7 +31,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from validation_axiom_evidence import registered_witnesses, closures, join, build_state
+from validation_axiom_evidence import registered_witnesses, closures, join, build_state, evidence_key
 from _lean_decl_re import AXIOM_RE, MODIFIERS  # noqa: E402
 from _input_fingerprint import fingerprint  # noqa: E402
 
@@ -77,7 +77,7 @@ INPUT_SPEC = {
 
 
 def inputs_fingerprint():
-    return hashlib.sha256((fingerprint(INPUT_SPEC, PROJECT_DIR) + repr(build_state())).encode()).hexdigest()
+    return hashlib.sha256((fingerprint(INPUT_SPEC, PROJECT_DIR) + evidence_key()).encode()).hexdigest()
 
 # Lean kernel axioms (built into the type theory, not physics)
 LEAN_KERNEL_AXIOM_NAMES = {
@@ -107,6 +107,8 @@ def parse_args():
                         help="Exit 0 without writing when the recorded "
                              "inputs_fingerprint of .axiom-dependency-matrix.json "
                              "equals the current inputs' fingerprint")
+    parser.add_argument("--reuse-evidence", action="store_true",
+                        help="require current measured evidence; never invoke Lean")
     return parser.parse_args()
 
 
@@ -1173,7 +1175,7 @@ def main():
     # Taken BEFORE the scan: an input that changes mid-run leaves a
     # mismatch, so the next --if-stale run re-measures it.
     fp = inputs_fingerprint()
-    if args.if_stale and not (args.summary or args.json):
+    if args.if_stale and not (args.summary or args.json or args.reuse_evidence):
         try:
             with open(MATRIX_PATH) as fh:
                 recorded = json.load(fh).get("inputs_fingerprint")
@@ -1193,7 +1195,7 @@ def main():
     experiments = find_experiments(verbose)
 
     witnesses = registered_witnesses()
-    evidence, measured_build = closures(witnesses)
+    evidence, measured_build = closures(witnesses, reuse_only=args.reuse_evidence)
     matrix, links = join(axioms, experiments, witnesses, evidence)
 
     reverse_map = reverse_matrix(matrix)
