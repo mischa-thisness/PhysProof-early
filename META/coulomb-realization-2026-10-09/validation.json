@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T22:57:11.970591+00:00",
+  "author": "Codex",
+  "session_id": "935",
+  "source_commit": "d247d73e7825bfd8b6663b7c7497b6a740fde227",
+  "source_matches_commit": true,
+  "modules": [
+    "PhysProof.Analysis.UnboundedOperator.ConjugateBoundedRange",
+    "PhysProof.Physics.Quantum.FreeKineticResolvent",
+    "PhysProof.Physics.Quantum.CoulombResolvent",
+    "PhysProof.Physics.Quantum.CoulombRealization"
+  ],
+  "input_sha256": {
+    "PhysProof/Analysis/UnboundedOperator/ConjugateBoundedRange.lean": "dacc32cc496207f05f330411219015ca897d92ab60932403641f7c5503ec68e4",
+    "PhysProof/Physics/Quantum/FreeKineticResolvent.lean": "d77f787880abb4cc1a39bc0aaa5c56cc22b171608402462670bcb8fc3d997e7b",
+    "PhysProof/Physics/Quantum/CoulombResolvent.lean": "a5f94935c2607af89bdd5458f65dd65156bf8a57c5736950476a4ff3f188d81c",
+    "PhysProof/Physics/Quantum/CoulombRealization.lean": "8be39ca58055e0ff46441bb4dd0378b289aad9da3b4f2ad626fb005a4b9608d5",
+    "PhysProof/Physics/Quantum/FreeKinetic.lean": "137ef37be7320bc219711335de5e9eddb1a054505ec8bfd31b878ed5382962cf",
+    "PhysProof.lean": "8768c4fae94997773f76e1667c168dfad639587f34d4581fe757a5fb0d9bcfb1",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    ".lake/build/lib/lean/PhysProof/Analysis/UnboundedOperator/ConjugateBoundedRange.olean": "06b874799047fa7f35fdf2b2b46fe67b1e589bd72ff3ff782d4e301b422f1bdb",
+    ".lake/build/lib/lean/PhysProof/Analysis/UnboundedOperator/ConjugateBoundedRange.olean.hash": "3ede840f4d24bdcf533dfa6058de7253b78039ebe6fc6398e7034c5f57c152a1",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/FreeKineticResolvent.olean": "1673a1996de4e83f468d77b86dd72489ca10d4e5f074ae306324bb1fbd795ce8",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/FreeKineticResolvent.olean.hash": "2f88683c30c73241c7ef2757f869f5d030953b7c8d3649e85fa1bbe02cf3a7f4",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/CoulombResolvent.olean": "aebcc5c48bf0fb20e1901da34d822715860376bc6ad97451c87c13a866f55b13",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/CoulombResolvent.olean.hash": "4762f6c87de9843b69a731befb0d9837cbf772a7f282c53af7a9f37b8f5f95d1",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/CoulombRealization.olean": "637e8eec6cb5ae1c7ff031e4511fbcb45c8fc141b01a595f70405c6a52b95284",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/CoulombRealization.olean.hash": "51f5779d79bafb262df5f39613a4532ea98361b7d49561df106b7b46d99a7b42"
+  },
+  "scope": "Isolated cached full build and fresh four-module replay against imported dependency environments. Constructs the unique self-adjoint realization of the original fixed Coulomb action for every real charge. The original named admission in HydrogenForm remains unchanged pending import reorganization. Main integration pending; no clean public bootstrap claimed.",
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8979 jobs; six linters; zero errors in 18497 declarations plus 20337 generated; 28 new pure-kernel guards including two negative controls"
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Analysis.UnboundedOperator.ConjugateBoundedRange PhysProof.Physics.Quantum.FreeKineticResolvent PhysProof.Physics.Quantum.CoulombResolvent PhysProof.Physics.Quantum.CoulombRealization",
+      "exit_code": 0,
+      "result": "All four selected modules replayed against imported dependency environments"
+    }
+  ],
+  "logs": {
+    "full-build.log.gz": {
+      "sha256": "79b924a080176d45c8dba8ccb32cf6e1c31510524c1c04168aa2afc2498e64ca",
+      "uncompressed_sha256": "a409edd11285d154990a0fd1d1b6489ee890d6928b267e5e5a6535c76079ef7e"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "783babdb5856cd4c536470168c3b8a81aa0564fb0ba8a7669588dfcb18b2b65b",
+      "uncompressed_sha256": "78bf045c96d1ba95c0062eb962c470a863984a3e2e23839e44a5d27c9d5d9bfd"
+    }
+  }
+}
