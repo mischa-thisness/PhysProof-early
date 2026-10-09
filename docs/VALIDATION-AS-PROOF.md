@@ -122,17 +122,23 @@ the decoy fixture that pins this.
 Every consistency proof carries an explicit `ε` (or `σ`). This is not
 decoration. The bound is the load-bearing number: it is the width of the
 claim we are willing to defend. Two benchmarks that agree to `ε = 10⁻⁶`
-are telling you more than two that agree to `ε = 10⁻²`. When the axiom
-scanner reports its `coverage_pct` (currently ~29%; live value in
-`.axiom-dependency-matrix.json` → `stats.coverage_pct`), that figure is
-computed per-axiom by finding benchmarks whose `ε` is tight enough to
-discriminate that axiom's claim.
+are telling you more than two that agree to `ε = 10⁻²`. The axiom dependency matrix now reports the fraction of source-declared project
+axioms appearing in the **uncached Lean axiom closures of registered validation
+witnesses**. It joins witnesses to measurements by source path and Lean definition,
+including domain subdirectories. Dashboard `blocks`/`blockedBy` edges contribute
+nothing to this count. Rows without registered witnesses remain explicitly
+unmeasured. An unbuilt or changing Lean tree causes recomputation to fail closed.
 
-The coverage figure is an honest-count artifact: the session-270 scanner
-fix (commit `d82afa12`) eliminated 51 phantom edges — axioms merely
-co-located with a benchmark file, not semantically used by it — which
-dropped the figure sharply. **A lower number on real edges is a
-credibility upgrade over a higher number on phantom edges.**
+This metric measures proof dependence. It does not establish that an experiment
+confirms an axiom, that its error bar discriminates a model, or that a proof's
+hypotheses describe the apparatus. Those require the separately inspected
+prediction, derivation and falsifier. An axiom-free numerical containment proof
+can be useful while contributing no project-axiom dependency.
+
+The owner approved this recomputation and promotion of `omnibus-check` to
+`make integrity` on 2026-10-09. The known benchmark-value defects from session 921
+remain annotated pending a separate numerical repair; this change does not alter
+measurements, uncertainties or theory bounds.
 
 ## The bound only tightens
 

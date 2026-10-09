@@ -502,6 +502,7 @@ class HelperProducerBranches(unittest.TestCase):
         (self.root / '.contagion-db').write_text(json.dumps({'chains': []}))
         for name, value in (('PROJECT_DIR', str(self.root)), ('MATRIX_PATH', str(matrix))):
             self.stack.enter_context(patch.object(mx, name, value))
+        build = self.stack.enter_context(patch.object(mx, 'build_state', return_value=(1, 2)))
 
         class Scanned(Exception):
             pass
@@ -527,8 +528,14 @@ class HelperProducerBranches(unittest.TestCase):
         sorry_db.write_text(json.dumps({'nodes': [dict(node, status='done')]}))
         self.assertEqual(run(), 'skipped', 'a .sorry-db field the matrix does not read')
         sorry_db.write_text(json.dumps({'nodes': [dict(node, blockedBy=['n0'])]}))
-        self.assertEqual(run(), 'scanned', 'a dependency edge moved')
+        self.assertEqual(run(), 'skipped', 'dashboard edges do not establish proof dependence')
+        build.return_value = (1, 3)
+        self.assertEqual(run(), 'scanned', 'a rebuilt proof environment invalidates evidence')
         matrix.write_text(json.dumps({'inputs_fingerprint': mx.inputs_fingerprint()}))
+        build.side_effect = RuntimeError('unbuilt tree')
+        with self.assertRaisesRegex(RuntimeError, 'unbuilt tree'):
+            run()
+        build.side_effect = None
         self.bump(self.lean)
         self.assertEqual(run(), 'scanned', 'a .lean edit')
 

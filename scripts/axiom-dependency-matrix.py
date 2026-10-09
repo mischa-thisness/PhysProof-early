@@ -2,19 +2,10 @@
 """
 axiom-dependency-matrix.py -- Build axiom-to-experiment dependency matrix.
 
-For each axiom in the PhysProof codebase, determines which experimental
-validation tests depend on it (transitively through the sorry-db dependency
-graph). Answers: "If Wightman axiom W3 were wrong, which experiments break?"
-
-Outputs:
-  .axiom-dependency-matrix.json   -- machine-readable matrix
-  stderr                          -- human-readable summary
-
-Data sources:
-  - Lean files under PhysProof/    (axiom declarations via grep)
-  - PhysProof/Validation/*.lean    (@experiment YAML blocks)
-  - .sorry-db                      (node dependency graph: blocks/blockedBy)
-  - .contagion-db                  (sorry-in-def poison chains)
+Join each registered validation witness's uncached Lean axiom closure to its
+measurement. Dashboard graph edges are not evidence. Unregistered experiments
+are disclosed; this is proof dependence, not causal experimental support.
+Build evidence must be current or generation fails closed.
 
 Usage:
   python3 scripts/axiom-dependency-matrix.py              # full run
@@ -22,21 +13,14 @@ Usage:
   python3 scripts/axiom-dependency-matrix.py --json       # JSON to stdout
   python3 scripts/axiom-dependency-matrix.py --if-stale   # skip if inputs unchanged
 
-Input fingerprint (s920, R5 of META/s920-header-freshness/DESIGN.md): every
-written matrix records `inputs_fingerprint` (scripts/_input_fingerprint.py)
-over exactly what this script reads: PhysProof/**/*.lean by (path, size,
-mtime_ns), this script and the two modules it imports
-(`_lean_decl_re.py`, `detect-kernel-trust-extension.py`), the
-`nodes[].{id, file, blocks, blockedBy}` projection of `.sorry-db` and the
-`chains[].{name, direct_user_names}` projection of `.contagion-db`.
-`--if-stale` exits 0 without writing when the recorded fingerprint equals
-the current one, so the dashboard refresh helper can run it on every
-publish (a full run costs ~38 s) and an unchanged matrix stays
-byte-identical.
+The fingerprint covers source, scanner code and build artifacts. An unbuilt tree
+cannot reuse a matrix as current. The historical graph algorithm below is retained
+only for comparison tests; production output never calls it.
 """
 
 import argparse
 import glob
+import hashlib
 import importlib.util
 import json
 import os
@@ -47,6 +31,7 @@ from collections import defaultdict
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from validation_axiom_evidence import registered_witnesses, closures, join, build_state
 from _lean_decl_re import AXIOM_RE, MODIFIERS  # noqa: E402
 from _input_fingerprint import fingerprint  # noqa: E402
 
@@ -81,17 +66,18 @@ def _contagion_chains(db):
 
 
 INPUT_SPEC = {
-    "tag": "axiom-dependency-matrix:v1",
+    "tag": "axiom-dependency-matrix:kernel-v2",
     "globs": ["PhysProof/**/*.lean"],
     "files": ["scripts/axiom-dependency-matrix.py", "scripts/_lean_decl_re.py",
-              "scripts/detect-kernel-trust-extension.py"],
-    "stores": [{"path": ".sorry-db", "project": _sorry_db_edges},
-               {"path": ".contagion-db", "project": _contagion_chains}],
+              "scripts/detect-kernel-trust-extension.py",
+              "scripts/validation_axiom_evidence.py", "scripts/generate-validation-omnibus.py",
+              "PhysProof.lean"],
+    "stores": [],
 }
 
 
 def inputs_fingerprint():
-    return fingerprint(INPUT_SPEC, PROJECT_DIR)
+    return hashlib.sha256((fingerprint(INPUT_SPEC, PROJECT_DIR) + repr(build_state())).encode()).hexdigest()
 
 # Lean kernel axioms (built into the type theory, not physics)
 LEAN_KERNEL_AXIOM_NAMES = {
@@ -476,7 +462,7 @@ def find_experiments(verbose=False):
     val_dir = os.path.join(PROJECT_DIR, "PhysProof", "Validation")
     experiments = []
 
-    for filepath in sorted(glob.glob(os.path.join(val_dir, "*.lean"))):
+    for filepath in sorted(glob.glob(os.path.join(val_dir, "**", "*.lean"), recursive=True)):
         relpath = os.path.relpath(filepath, PROJECT_DIR)
         try:
             content = open(filepath).read()
@@ -1032,21 +1018,10 @@ def reverse_matrix(matrix):
 # ============================================================
 
 def build_output(axioms, experiments, matrix, reverse_map, usage=None):
-    """Build the output JSON structure.
+    """Report registered-witness proof dependencies, plus separate source usage.
 
-    ``usage`` is an optional dict mapping each axiom's full name to a set of
-    files that reference it (outside comments and outside declaration
-    regions). When provided, the stats block gains a ``reachable_coverage``
-    section distinguishing *live* coverage (axioms referenced in a file that
-    contains at least one benchmark experiment — the existing
-    ``axioms_with_experiment_coverage`` metric) from *reachable* coverage
-    (axioms referenced in ANY Lean file — a broader denominator, added per
-    session-272 heartbeat-72 observation that RESERVED-but-unexercised
-    axioms should be distinguishable from genuinely-dead axioms).
-
-    Reachable coverage is always ≥ live coverage; their difference is the
-    set of axioms used somewhere in Lean proof source but not yet in any
-    benchmark test file.
+    Source usage is a textual diagnostic only, not a kernel dependency or a
+    guarantee that an unreferenced declaration is safe to delete.
     """
     total_axioms = len(axioms)
     total_experiments = len(experiments)
@@ -1125,8 +1100,8 @@ def print_summary(output, file=sys.stderr):
     print("=" * 60, file=file)
     print(f"  Axioms:      {stats['total_axioms']}", file=file)
     print(f"  Experiments:  {stats['total_experiments']}", file=file)
-    print(f"  Live cov:    {stats['axioms_with_experiment_coverage']}/{stats['total_axioms']} axioms "
-          f"({stats['coverage_pct']}%) have experiment coverage", file=file)
+    print(f"  Kernel dep:    {stats['axioms_with_experiment_coverage']}/{stats['total_axioms']} axioms "
+          f"({stats['coverage_pct']}%) occur in registered validation proof closures", file=file)
     # Session 274: reachable-coverage stats (live ≤ reachable).
     reachable_n = stats.get('axioms_with_any_usage', 0)
     reachable_pct = stats.get('reachable_coverage_pct', 0)
@@ -1217,18 +1192,9 @@ def main():
         print("Scanning experiments...", file=sys.stderr)
     experiments = find_experiments(verbose)
 
-    if verbose:
-        print("Loading dependency graph...", file=sys.stderr)
-    nodes, file_to_nodes, backward_edges = load_dependency_graph(verbose)
-
-    if verbose:
-        print("Loading contagion chains...", file=sys.stderr)
-    contagion_chains = load_contagion_chains(verbose)
-
-    if verbose:
-        print("Building matrix...", file=sys.stderr)
-    matrix = build_matrix(axioms, experiments, nodes, file_to_nodes,
-                          backward_edges, contagion_chains, verbose)
+    witnesses = registered_witnesses()
+    evidence, measured_build = closures(witnesses)
+    matrix, links = join(axioms, experiments, witnesses, evidence)
 
     reverse_map = reverse_matrix(matrix)
 
@@ -1238,6 +1204,20 @@ def main():
         print("Computing reachable-coverage stats...", file=sys.stderr)
     usage_map = find_axiom_usage(axioms, verbose=verbose)
     output = build_output(axioms, experiments, matrix, reverse_map, usage=usage_map)
+    for exp in output['experiments']:
+        exp.update(links[exp['name']])
+    output['stats'].update({
+        'coverage_basis': 'uncached Lean axiom closure of registered validation witnesses',
+        'coverage_scope': 'registered witnesses only; proof dependence is not experimental confirmation',
+        'experiments_with_witness': sum(e['status'] == 'measured' for e in links.values()),
+        'experiments_without_witness': sum(e['status'] != 'measured' for e in links.values()),
+        'registered_witnesses_measured': len(evidence),
+        'evidence_status': 'current',
+    })
+    output['witness_nonkernel_axiom_closures'] = evidence
+    output['measured_build'] = measured_build
+    if inputs_fingerprint() != fp:
+        raise RuntimeError('inputs changed while recomputing matrix')
     output["inputs_fingerprint"] = fp
 
     if args.summary:

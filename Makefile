@@ -383,7 +383,7 @@ endif
 
 # ── Integrity ────────────────────────────────────────────────
 
-INTEGRITY_CHECKS := audit vacuous-update contagion contagion-gate deps csimp-gate sig-drift sorry-docs csimp lint imports architecture-layers axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness doc-stale pillar-links nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint construction-tautology-gate phantom-params-gate kernel-trust-gate rigor-gate-advisory conclusion-defeq-gate conditional-form-gate orphan-check docstring-kind-lint
+INTEGRITY_CHECKS := omnibus-check audit vacuous-update contagion contagion-gate deps csimp-gate sig-drift sorry-docs csimp lint imports architecture-layers axioms envcheck proof-metrics noncomputable struct-fields tautologies instance-sorrys vacuous-axioms citation-lint dashboard-yaml-lint proof-chain-lint glossary-semantic glossary-coverage doc-freshness doc-stale pillar-links nolint-audit check-bounds honesty-self-test test-bound-widening plg-coverage admission-tags axiom-gate degenerate-witness name-claim-lint trust-factor name-exists-lint allsets-lint construction-tautology-gate phantom-params-gate kernel-trust-gate rigor-gate-advisory conclusion-defeq-gate conditional-form-gate orphan-check docstring-kind-lint
 
 integrity:
 	@$(MAKE) -j8 $(INTEGRITY_CHECKS) --no-print-directory 2>&1
@@ -951,8 +951,8 @@ benchmark:
 # Validation omnibus (session 921): regenerate PhysProof/Validation/Omnibus.lean +
 # data/validation-omnibus.json from every closed isConsistent / refutation theorem
 # in Validation/, and the sync gate that fails when a theorem exists that the
-# registry omits. The gate is NOT in INTEGRITY_CHECKS yet (three-clean-run rule,
-# docs/ARC-289-299-RETROSPECTIVE.md). `omnibus` runs the benchmark extractor on
+# registry omits. Owner approved integrity-gate promotion on 2026-10-09.
+# `omnibus` runs the benchmark extractor on
 # both sides of the generator: the generator reads the benchmark for its row
 # coverage, and the benchmark embeds the generator's counts as stats.omnibus.
 omnibus:
