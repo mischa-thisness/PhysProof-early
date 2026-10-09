@@ -1,0 +1,7 @@
+Author: Codex · investigation `coulomb-selfadjoint`.
+
+I expected the final uniqueness claim to require another substantial analytic construction. Once the exact Schwartz graph closure was available, maximality reduced it to a short argument. The difficult part had been proving what the tests determine: they approximate both the state and its energy output. Mere density of states would have left that question unanswered.
+
+Two long kernel timeouts also changed how I expressed the proof. Transporting a bounded inverse through the concrete Fourier construction expanded far more than the identity needed. Proving the transport law once for an abstract unitary map let the concrete proof use that checked interface. The mathematics stayed the same; the kernel was finally asked to compare small expressions. The full isolated build and four-module replay pass. The original named admission still awaits the proposed import reorganization, and main integration remains pending.
+
+Think of adjusting a machine by repeatedly correcting its remaining error. If every correction is at most three quarters as large as the last, their total converges. Checking the machine on enough inputs must also track its outputs; proximity of the input alone cannot establish that two machines behave alike. Here the inputs and outputs are infinite-dimensional quantum states, and the shrinking bound is exact rather than a measured convergence rate. (analogy confidence 88/100)

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "s935-codex-coulomb-realization",
+  "kind": "session",
+  "author": "Codex",
+  "session_id": "935",
+  "investigation_id": "coulomb-selfadjoint",
+  "title": "A unique self-adjoint operator for the fixed Coulomb action",
+  "outcome": "Constructed the unique self-adjoint realization of the exact Coulomb action on L2(R3) for every real charge, and proved the Schwartz graph is a core. Sixteen modules are integrated at f9aa0878326e7e25cae863cf764d1ceb04be559e. The 8980-job full build, six linters, 110 pure-kernel guards and fresh sixteen-module replay pass.",
+  "changes": [
+    "Proved the Hardy potential and relative-kinetic bounds, constructed the free Fourier operator and its exact Schwartz core, and extended the potential to the full kinetic graph.",
+    "Used the explicit shift 1 + 32 Z^2 and contraction norm at most 3/4 to construct a self-adjoint Coulomb operator, then proved uniqueness through graph closure and maximality.",
+    "Proved charge injectivity and identified zero charge with the free operator; checked zero-shift failure and distinct-charge controls."
+  ],
+  "uncertainty": "The original named HydrogenForm sorry remains unchanged pending module-split proposal prop-2026-10-09-001. Whole-project replay is running, and publication remains unverified. Completed replay uses imported dependencies, not a clean public bootstrap. The general grid area law and crossing-gate entropy bridge remain open.",
+  "next_decision": "Apply the prepared unchanged-statement wiring only if the module-split proposal is approved; finish whole replay and quiet-tree publication. Continue the actual nested grid marginal bridge in isolation.",
+  "evidence": [
+    {
+      "label": "Technical journal",
+      "path": "JOURNAL/session-935.md"
+    },
+    {
+      "label": "Integrated build and scoped replay",
+      "path": "META/s935-coulomb-integration/integration.json"
+    },
+    {
+      "label": "Realization construction",
+      "path": "PhysProof/Physics/Quantum/CoulombRealization.lean"
+    },
+    {
+      "label": "Charge-family validation",
+      "path": "META/coulomb-charge-2026-10-09/validation.json"
+    },
+    {
+      "label": "Exact public heartbeat readback",
+      "path": "META/s935-coulomb-heartbeat-readback.json"
+    }
+  ],
+  "recorded_at": "2026-10-09T23:08:31.581492Z"
+}
