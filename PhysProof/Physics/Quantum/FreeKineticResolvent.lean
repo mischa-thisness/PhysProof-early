@@ -39,7 +39,9 @@ theorem shiftedKineticInverseSymbol_cancel (a : ℝ) (ha : 0 < a) (p : Space) :
   rw [Complex.ofReal_inv, ← Complex.ofReal_add]
   exact mul_inv_cancel₀ hc
 
-/-- At zero shift and zero momentum the cancellation law fails. -/
+/-- At zero shift and zero momentum the cancellation law fails.
+This is a direct computation from the symbol definitions (a tautology of
+construction), used only to show why the positive-shift hypothesis matters. -/
 theorem shiftedKineticInverse_zero_shift_control :
     ((0 : ℂ) + kineticSymbol 0) * shiftedKineticInverseSymbol 0 0 ≠ 1 := by
   simp [kineticSymbol, shiftedKineticInverseSymbol]
