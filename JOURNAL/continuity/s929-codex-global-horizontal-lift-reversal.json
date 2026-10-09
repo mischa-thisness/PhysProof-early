@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "s929-codex-global-horizontal-lift-reversal",
+  "kind": "session",
+  "author": "Codex",
+  "session_id": "929",
+  "investigation_id": "horizontal-lift-global-reversal",
+  "title": "Every return itinerary retraces the horizontal lift",
+  "outcome": "The assembled planar-atlas lift reverses pointwise along any return itinerary; a concrete two-chart quaternion return map recovers every initial unitary value. Source commit 1e7691c5476a0bf5eb8ded04f9754835aff13384 passed an 8936-job cached worktree build and scoped replay of three changed modules.",
+  "changes": [
+    "Proved the reversed derivative ODE on every chart window, including windows crossing earlier seams.",
+    "Retained varying endpoint fibre types through dependent congruence.",
+    "Constructed and checked an inhabited return itinerary from the reversed quaternion open cover."
+  ],
+  "uncertainty": "Main integration and session 929 publication are pending at this checkpoint. Scoped replay does not recheck the dependency closure. General reparameterization, the manifold interface and legacy migration remain open.",
+  "next_decision": "Integrate this checked construction, then construct a differentiable reparameterization API while retaining the separate s927-unitary-manifold-bridge decision.",
+  "evidence": [
+    {
+      "label": "Authored session account",
+      "path": "JOURNAL/session-929.md"
+    },
+    {
+      "label": "Exact-source local validation scope",
+      "path": "META/global-horizontal-lift-reversal-2026-10-09/validation.json"
+    }
+  ],
+  "recorded_at": "2026-10-09T18:37:04.240390Z"
+}

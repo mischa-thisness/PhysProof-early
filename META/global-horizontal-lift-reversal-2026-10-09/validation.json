@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T18:29:19.699907+00:00",
+  "source_commit": "1e7691c5476a0bf5eb8ded04f9754835aff13384",
+  "scope": "Cached isolated-worktree full build and fresh replay of declarations in three changed modules against their imported environments. Not a full dependency replay, fresh public bootstrap or verify-checkout receipt.",
+  "source_files_match_commit": true,
+  "input_sha256": {
+    "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean": "5a1707d6825ae11144a34b51a10e2938d6a7613a1ed4ea16e79898d8e63a38c1",
+    "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean": "4f9748d7af5782a41f0988c90ff484052c15a97c0b339ffbd238852918459ef0",
+    "PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.lean": "2d1ea99cf92790ab232e45f338472b2e4e38da5fc6b8458fb820724ac7a44f5a",
+    "PhysProof.lean": "39bbca95b5ef22e38dc434430014f91739f69f3449924351e05cf7d21d4ba4ba",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/ChartedPathTransport.olean": "b5ab038941c7d31fe59e30bcd74bf4a8df9d2fe19ca35393ca609fb80a0d7749",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/GluedHorizontalLift.olean": "d645f1871472f87caff58a6724de991e6f364934369a46bd324e0c3ebf652410",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.olean": "7bf21c325c0a3e32e38be93bfa02e7e94138681617b6ed3e3e1c45d81a0e0a41"
+  },
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Geometry.FiberBundle.PlanarAtlasExamples",
+      "exit_code": 0,
+      "result": "8280 jobs; concrete return journey proved."
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8936 jobs; all linting checks passed. -- Found 0 errors in 17999 declarations (plus 19954 automatically generated ones) in PhysProof with 6 linters"
+    },
+    {
+      "command": "timeout -k 30 180 lake env .lake/lean4checker/.lake/build/bin/lean4checker --num-workers=3 PhysProof.Geometry.FiberBundle.ChartedPathTransport PhysProof.Geometry.FiberBundle.GluedHorizontalLift PhysProof.Geometry.FiberBundle.PlanarAtlasExamples",
+      "exit_code": 0,
+      "result": "Found 3 modules to check; completed successfully."
+    }
+  ],
+  "logs": {
+    "full-build.log.gz": {
+      "sha256": "31cd54eb7676b9ba59dc1024d9e30b113a2274771aa3232d8086d325b17be321",
+      "uncompressed_sha256": "50d7d386a2b3ca6f4a81e10dd79c02cde5db1f59be30160ce874c74fb2ae679b"
+    },
+    "example-build.log.gz": {
+      "sha256": "1e0bf49363744e87d579e2a468f82c2b27257f331745f50f95d66265fbfba0f0",
+      "uncompressed_sha256": "bfd259444a3a7208b71d373067e7c3a48824031f4f27329cd454c8d60df2fc2d"
+    },
+    "scoped-replay.log": {
+      "sha256": "2ecfeae740dda0247192cae54d1855c42ae448a09a1f96b56be580a6baf76149",
+      "uncompressed_sha256": "2ecfeae740dda0247192cae54d1855c42ae448a09a1f96b56be580a6baf76149"
+    }
+  }
+}

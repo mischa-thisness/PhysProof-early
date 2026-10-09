@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+<!-- LAYOUT viewport=desktop canvas=900x300
+ (28, 29, 590, 20, "Different chart cuts. The same journey home.")
+ (28, 49, 620, 12, "Reversing the whole horizontal lift preserves every fibre value along the route.")
+ (744, 29, 112, 11, "LEAN CHECKED")
+ (30, 100, 85, 14, "Outward")
+ (30, 173, 85, 14, "Return")
+ (171, 83, 165, 12, "chart A")
+ (595, 83, 165, 12, "chart B")
+ (300, 155, 140, 12, "chart A")
+ (636, 155, 140, 12, "chart B")
+ (165, 132, 120, 12, "start: z")
+ (720, 132, 120, 12, "endpoint")
+ (385, 216, 415, 13, "The ODE fixes the return, regardless of where charts switch.")
+ (30, 252, 810, 18, "One reversed curve · every return itinerary · the original starting value")
+ (30, 293, 820, 11, "Global planar-atlas reversal is proved. General reparameterization and the manifold bridge remain open.")
+-->
+<title id="title">Different chart cuts give the same return journey</title>
+<desc id="desc">Two rows show an outward route and the same route backwards. The chart switch occurs at different positions, but the original fibre value is recovered. The derivative equation and uniqueness make this independent of the subdivisions.</desc>
+<rect width="900" height="300" rx="16" fill="#111b2b"/>
+<g font-family="sans-serif" fill="#f3f6fb">
+<text x="28" y="29" font-size="20">Different chart cuts. The same journey home.</text>
+<text x="28" y="49" font-size="12" fill="#bacbe0">Reversing the whole horizontal lift preserves every fibre value along the route.</text>
+<text x="744" y="29" font-size="11" fill="#8de4b9">LEAN CHECKED</text>
+<text x="30" y="100" font-size="14">Outward</text>
+<text x="30" y="173" font-size="14">Return</text>
+<rect x="157" y="88" width="290" height="25" rx="7" fill="#245475"/>
+<rect x="451" y="88" width="356" height="25" rx="7" fill="#544170"/>
+<rect x="157" y="160" width="395" height="25" rx="7" fill="#245475"/>
+<rect x="556" y="160" width="251" height="25" rx="7" fill="#544170"/>
+<text x="171" y="83" font-size="12" fill="#a7ddff">chart A</text>
+<text x="595" y="83" font-size="12" fill="#d9c4ff">chart B</text>
+<text x="300" y="155" font-size="12" fill="#a7ddff">chart A</text>
+<text x="636" y="155" font-size="12" fill="#d9c4ff">chart B</text>
+<path d="M162 100 H789 M779 94 L789 100 L779 106" fill="none" stroke="#9af1c6" stroke-width="3"/>
+<path d="M798 172 H170 M180 166 L170 172 L180 178" fill="none" stroke="#ffcf85" stroke-width="3"/>
+<path d="M811 100 C858 100 858 172 811 172" fill="none" stroke="#b2bfd0" stroke-width="2"/>
+<path d="M449 85 V117 M554 156 V189" stroke="#f3f6fb" stroke-width="2" stroke-dasharray="3 3"/>
+<circle cx="160" cy="100" r="5" fill="#9af1c6"/><circle cx="160" cy="172" r="5" fill="#ffcf85"/>
+<text x="165" y="132" font-size="12">start: z</text>
+<text x="720" y="132" font-size="12">endpoint</text>
+<path d="M160 182 V210 H360 M349 204 L360 210 L349 216" fill="none" stroke="#ffcf85" stroke-width="2"/>
+<text x="385" y="216" font-size="13" fill="#ffcf85">The ODE fixes the return, regardless of where charts switch.</text>
+<text x="30" y="252" font-size="18">One reversed curve · every return itinerary · the original starting value</text>
+<text x="30" y="293" font-size="11" fill="#bacbe0">Global planar-atlas reversal is proved. General reparameterization and the manifold bridge remain open.</text>
+</g></svg>
