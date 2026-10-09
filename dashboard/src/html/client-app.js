@@ -7694,11 +7694,6 @@ function renderStats() {
   extraHtml += '</div></div>';
   html += extraHtml;
 
-  // Roadmap sits beside Progress on the same status line; its link is static
-  // (no fetch on every page), the /roadmap view loads its own data.
-  html += '<div class="pp-summary-links"><div id="progress-summary">' + renderProgressSummary() + '</div>'
-    + '<div id="roadmap-summary">' + renderRoadmapSummary() + '</div></div>';
-
   html += '</div>';
 
   var target = document.getElementById('stats-inline') || document.getElementById('stats-row');
@@ -16196,7 +16191,11 @@ function renderLiveView() {
 
   var content = document.getElementById('content');
   var html = '<div class="live-container sc-live' + (SC.reader ? ' sc-reader-focus' : '') + '">';
-  html += '<div id="host-status-slot">' + renderTelemetryHeader() + '</div><span id="host-state-announcement" class="surface-sr-only" role="status"></span>';
+  html += '<div class="live-status-bar">'
+    + '<div id="host-status-slot">' + renderTelemetryHeader() + '</div>'
+    + '<div class="pp-summary-links"><div id="progress-summary">' + renderProgressSummary() + '</div>'
+    + '<div id="roadmap-summary">' + renderRoadmapSummary() + '</div></div>'
+    + '</div><span id="host-state-announcement" class="surface-sr-only" role="status"></span>';
   html += scControls(sessions, events);
   // (s851) Tablet segmented control for the three Live panels. The phone drives
   // the same body.mobile-view-* state from the bottom tab bar; the tablet tier
@@ -16215,8 +16214,6 @@ function renderLiveView() {
 
   html += '<div class="journal-panel">'
     + '<div class="journal-header"><span>Session journal</span>'
-    + '<div class="feed-header-sep">|</div>'
-    + '<div class="journal-limits">' + renderJournalHeaderLimits() + '</div>'
     + '<a href="/feed.xml" target="_blank" rel="noopener noreferrer" title="RSS Feed" class="journal-rss"><svg width="12" height="12" viewBox="0 0 448 448" fill="currentColor"><circle cx="80" cy="368" r="80"/><path d="M0 176v80c132.5 0 240 107.5 240 240h80C320 319.4 176.6 176 0 176z"/><path d="M0 0v80c215 0 368 153 368 368h80C448 200.9 247.1 0 0 0z"/></svg><span style="text-transform:uppercase">rss</span></a></div>'
 ;
   if (!SC.session && !SC.investigation && !SC.reader) {

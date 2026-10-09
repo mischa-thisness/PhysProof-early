@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "session_id": "934",
+  "investigation_id": "live-status-layout",
+  "author": "Codex",
+  "recorded_at": "2026-10-09T22:29:07.559944+00:00",
+  "source_base": "0d7fc21e0634ea63caed0615a88f4dc1472cd3af",
+  "scope": [
+    "Progress and Roadmap beside telemetry, on Live only",
+    "Remove journal header account usage strip"
+  ],
+  "checks": {
+    "dashboard_build": {
+      "command": "cd dashboard && npm run build",
+      "exit_code": 0,
+      "log": "META/s934-live-status-layout/dashboard-build.log"
+    },
+    "dashboard_smoke": {
+      "command": "node tests/dashboard-smoke.js",
+      "exit_code": 0,
+      "result": "All hard assertions passed; one existing D3 soft warning",
+      "log": "META/s934-live-status-layout/dashboard-smoke.log"
+    },
+    "header_regression": {
+      "command": "node tests/header-stats-regression.mjs",
+      "exit_code": 0,
+      "log": "META/s934-live-status-layout/header-regression.log"
+    },
+    "source_syntax": {
+      "commands": [
+        "node --check dashboard/src/html/client-app.js",
+        "node --check dashboard/src/html/surface-refresh.js",
+        "node scripts/validate-dashboard-js.js"
+      ],
+      "exit_code": 0
+    },
+    "journal_content": {
+      "command": "python3 scripts/journal-quality.py --content-gate JOURNAL/session-934-live-status-layout.md",
+      "exit_code": 0
+    },
+    "real_data_preview": {
+      "result": "Desktop: status links beside actual host reading; label does not split. Phone: row wraps. Progress, Roadmap and Graph have no summary row; returning to Live restores links. Journal heading contains only title/RSS.",
+      "source": "Read-only public API snapshot; built-in browser; localhost:18796"
+    },
+    "session_continuity_browser": {
+      "command": "node tests/session-continuity-browser.js",
+      "exit_code": 0,
+      "log": "META/s934-live-status-layout/session-continuity-browser.log",
+      "result": "Passed layout, history, lenses, keyboard, 320/390/1440 dark/light, reduced motion and failed/legacy records"
+    }
+  },
+  "limits": [
+    "Local dashboard evidence only; publication pending coordinated integration",
+    "No Lean source changed; no new Lean build or kernel replay claimed"
+  ]
+}

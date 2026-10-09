@@ -102,8 +102,12 @@ async function main() {
     await page.goto(base + '/live?session=914&panel=journals', { waitUntil: 'domcontentloaded' });
     await settled();
     assert.ok(await page.$$eval('#hb-scroll .hb-card', es => es.length > 0), 'cold load renders actual heartbeat cards');
-    assert.ok(await page.$eval('#host-status-slot', e => e.parentElement.classList.contains('sc-live') && e.nextElementSibling.nextElementSibling.id === 'session-continuity-controls'), 'telemetry sits above Live controls');
+    assert.ok(await page.$eval('#host-status-slot', e => e.parentElement.classList.contains('live-status-bar') && e.parentElement.nextElementSibling.nextElementSibling.id === 'session-continuity-controls'), 'telemetry and progress share the row above Live controls');
     assert.equal(await page.$('#header #host-status-slot'), null, 'shared header contains no telemetry');
+    assert.equal(await page.$('#header .pp-summary-links'), null, 'shared header contains no Progress/Roadmap summary');
+    assert.ok(await page.$('.live-status-bar #progress-summary a[href="/progress"]'), 'Progress is beside telemetry');
+    assert.ok(await page.$('.live-status-bar #roadmap-summary a[href="/roadmap"]'), 'Roadmap is beside telemetry');
+    assert.equal(await page.$('.journal-header .journal-limits'), null, 'journal header omits account usage limits');
     const extraLinks = await page.$$eval('#nav-more-popover .more-section:not(.more-section-actions) a', es => es.map(e => e.getAttribute('href')));
     for (const href of ['/papers','/progress','/atlas','/glossary','/chsh','/darwinism','/paper-manifests']) assert.ok(!extraLinks.includes(href), 'Explore excludes primary/gallery destination '+href);
     await page.setViewport({width:320,height:900});
@@ -238,6 +242,10 @@ async function main() {
     assert.ok(await page.$eval('.heartbeats-panel', e => getComputedStyle(e).display !== 'none'));
     assert.ok((await page.$$eval('#hb-scroll .hb-card', es => es.map(e => e.dataset.scHeartbeatSession))).every(s => s === '913'));
     await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+    await page.waitForFunction(() => {
+      const live = document.querySelector('.sc-live');
+      return live && getComputedStyle(live).animationName === 'none';
+    });
     assert.equal(await page.$eval('.sc-live', e => getComputedStyle(e).animationName), 'none');
     await page.setViewport({ width: 1440, height: 1000 });
     await page.select('#sc-session-select', '915');

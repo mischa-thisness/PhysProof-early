@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "s934-codex-live-status-layout",
+  "kind": "session",
+  "author": "Codex",
+  "session_id": "934",
+  "investigation_id": "live-status-layout",
+  "title": "Live status beside the machine readings",
+  "outcome": "Progress and Roadmap now share the Live telemetry row above the filters. The Session journal heading contains only its title and RSS link. Local dashboard and browser checks pass; publication awaits coordinated integration.",
+  "changes": [
+    "Moved the latest-session Progress summary and Roadmap from the shared header into Live.",
+    "Removed account usage gauges from the Session journal heading.",
+    "Kept the existing refresh and navigation handlers, with wrapping for narrow screens."
+  ],
+  "uncertainty": "Publication remains pending. This dashboard change establishes no new proof or replay.",
+  "next_decision": "Integrate with the publishing coordinator, then verify the public Live layout and navigation.",
+  "evidence": [
+    {
+      "label": "Technical journal",
+      "path": "JOURNAL/session-934-live-status-layout.md"
+    },
+    {
+      "label": "Local validation",
+      "path": "META/s934-live-status-layout/validation.json"
+    }
+  ],
+  "recorded_at": "2026-10-09T22:29:07.612906Z"
+}
