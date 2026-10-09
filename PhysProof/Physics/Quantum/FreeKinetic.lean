@@ -11,7 +11,8 @@ With Mathlib's Fourier normalization, minus one half of the Laplacian has
 symbol `2 π² ‖p‖²`. The maximal real multiplication operator is self-adjoint;
 unitary Fourier conjugation transports it into position space. We separately
 verify agreement with the exact differential expression on Schwartz inputs.
-The Schwartz core and perturbation by the Coulomb potential remain open.
+`FreeKineticCore` proves the Schwartz core; `CoulombRealization` constructs
+and uniquely identifies the self-adjoint Coulomb perturbation.
 
 PLAIN: Fourier transformation changes coordinates so that free kinetic energy
 acts by multiplication. Transforming back preserves self-adjointness; checking
