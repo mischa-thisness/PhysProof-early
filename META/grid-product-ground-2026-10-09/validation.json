@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T21:09:21.941537+00:00",
+  "source_commit": "52ac00df9d4693ae17bfda12390725ae2898ae9c",
+  "source_files_match_commit": true,
+  "scope": "Cached isolated build; fresh one-module replay against imported environments. Exact grid-predicate witnesses for a product model, not a proof of the general area law. No legacy admission closed.",
+  "input_sha256": {
+    "PhysProof/Physics/Quantum/GridProductGround.lean": "e0e7950eb9428227afedaa1a64ba22ff3369b165f8b8075a1643ccc1fa723ce8",
+    "PhysProof/Physics/Quantum/GridState.lean": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3",
+    "PhysProof/Physics/Quantum/GridEntropy.lean": "af093781be4a653f1eed8571d23fe80db29e1c1936ad47a88e4d4f0c790382d4",
+    "PhysProof/Targets/GridAreaLaw.lean": "7ae37e1ee60dc381d93b2663ed5a703b9e016f222e0f7566a6b7bfc644242592",
+    "PhysProof.lean": "2ae457e1f7867849e8fbc6935a349585cbb6b2920e9ecb5ed30a66f546c90f63",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridProductGround.olean": "7a16174e6bef27ffa39a82c71772ca3161bdcffde93a63d750d710471528f83c",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridProductGround.olean.hash": "8841f4dccb651af2b7bb33d4948737a211baa70c84d74c01fb8d07c20e45a95c"
+  },
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridProductGround",
+      "exit_code": 0,
+      "result": "8312 jobs; 19 pure-kernel guards pass."
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8951 jobs; all six linters; zero errors in 18280 declarations plus 20175 generated."
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Physics.Quantum.GridProductGround",
+      "exit_code": 0,
+      "result": "One module checked against its imported environment."
+    },
+    {
+      "command": "node tests/dashboard-smoke.js (canonical checkout)",
+      "exit_code": 0,
+      "result": "All hard assertions pass; one existing soft D3 fallback warning. Worktree attempt lacked Puppeteer; canonical checkout used the installed dependencies."
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "4cc0d2b2eae63ded16004de506eb6e366aa7498b51982a3e77261b293812e2ef",
+      "uncompressed_sha256": "3fa2eff96fc1d2d7fbe1789e9db6736d1d3fcb4ae23319f54ca6aef9645f7df0"
+    },
+    "full-build.log.gz": {
+      "sha256": "472201020377a3501d0ae30f5beb1124bb1d1fbb9b7ef5f9c768b71e3164c04f",
+      "uncompressed_sha256": "cb1ec96a6830195437c85496280aa78d05c5aa706b3c5e36f2787a6efcfcc470"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "c7fd71d765a9ad71ee0072fd1ac047e15f72b10bf18e9dac0d9b8e7f86068c0d",
+      "uncompressed_sha256": "5b0a7d70c1ca8b1f32f9116a8bec31af9e987c82f68e2f79825c588569650ee6"
+    },
+    "premerge-dashboard-smoke.log.gz": {
+      "sha256": "63719cdcae6feed3c9a4ed3baee951c89e6df803929daaf3d5682448b84fb3f4",
+      "uncompressed_sha256": "3e85126fc412d67f1a22e34a7d95f4638f372814b683546fa9d97efdfeea0a63"
+    },
+    "initial-diagnostics.log.gz": {
+      "sha256": "3d3b9d80c5589cd314b4d04cd2973ec3cafaae3e74bf65cdfe680917e7f33783",
+      "uncompressed_sha256": "50e44344e49caf32fee56c8014574a077e0dcee2fd27744e49d0b4ac25d7421a"
+    },
+    "decidable-transport-diagnostics.log.gz": {
+      "sha256": "f65d4bc028627b69e5cf7f665ba9e767a8552a50f338d2887859a27c2bc87ac6",
+      "uncompressed_sha256": "e5c6d47ce1b4f23d02bc8822d46e7fcb3b2c003d994806c614bff1ff2354284a"
+    }
+  }
+}

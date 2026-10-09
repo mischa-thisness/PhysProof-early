@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T21:30:18.441378+00:00",
+  "source_commit": "04ea0f0cf1a96a8e8fc615b9213d835e3b9da588",
+  "source_files_match_commit": true,
+  "scope": "Cached isolated full build and fresh one-module replay against imported environments. Exact local-action identities and exterior-unitary invariance; no general area-law closure, empty-environment replay or public bootstrap claim.",
+  "input_sha256": {
+    "PhysProof/Physics/Quantum/GridLocalAction.lean": "f475ce6f895d68d89faf3b1752f30903bbf437f95b82fdb73a06dea2102edc69",
+    "PhysProof/Physics/Quantum/GridLocalOperator.lean": "3cecbabdfc45332ba7be11cf9a1042dcdcde7013769927cb36720d351158ea89",
+    "PhysProof/Physics/Quantum/GridEntropy.lean": "af093781be4a653f1eed8571d23fe80db29e1c1936ad47a88e4d4f0c790382d4",
+    "PhysProof/Physics/Quantum/GridState.lean": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3",
+    "PhysProof.lean": "a5a107a50d5f93bb468e3fc4c9fc87a524518b6864c74c0769d246f7a03264cd",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridLocalAction.olean": "0f8f0872481666ba1d0ac99bd13dd09a409879deb76a9e705a5bbcb7622661f2",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridLocalAction.olean.hash": "e2abd0973105c4e9fe55f1fc7fa0527db3cd2d53952b6fc2fcd8cc0908832e93"
+  },
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridLocalAction",
+      "exit_code": 0,
+      "result": "8313 jobs; nine pure-kernel guards; no new module warnings."
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": [
+        "info: PhysProof.lean:1278:0: -- Found 0 errors in 18315 declarations (plus 20178 automatically generated ones) in PhysProof with 6 linters",
+        "Build completed successfully (8953 jobs)."
+      ]
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Physics.Quantum.GridLocalAction",
+      "exit_code": 0,
+      "result": "One selected module checked against imported environments."
+    },
+    {
+      "command": "node tests/dashboard-smoke.js (canonical checkout)",
+      "exit_code": 0,
+      "base_commit": "17affcc8a20a0e091af802fcf190c07e972cb6c0",
+      "result": "All hard assertions pass; one existing soft D3 fallback warning. Canonical startup-generated dashboard data are dirty; main receipt META/s933-grid-integration/premerge-smoke-inputs.json records their exact inputs. No dashboard source edited in this proof branch."
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "28aa3f32505ebbff02f3df596bdfe2f70e68e4de8cc77c79cd9157b76f997ab3",
+      "uncompressed_sha256": "d85a6f0e16754fd8cba682b7f7ced4f291d48f6e63be6d342bf3de76b3492d9f"
+    },
+    "full-build.log.gz": {
+      "sha256": "eedfce298ea0ffaca18ff775021ddd0717a2db6137337e0bfd4984b62b8fe984",
+      "uncompressed_sha256": "434934a3924a33d1916ecaced48e3ee5ef00b6534c99af5a7d14b6e579522eb1"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "2bd9b10c6d32212fa788ab1fc1f572a07db47413835e863b10e3e1faa4b8d758",
+      "uncompressed_sha256": "b2f18e3fcdbe5721b0cb4213ec8217f3b84045ca7c7e6c319ef0f8f162f4591c"
+    },
+    "premerge-dashboard-smoke.log.gz": {
+      "sha256": "63719cdcae6feed3c9a4ed3baee951c89e6df803929daaf3d5682448b84fb3f4",
+      "uncompressed_sha256": "3e85126fc412d67f1a22e34a7d95f4638f372814b683546fa9d97efdfeea0a63"
+    },
+    "dependent-entropy-diagnostics.log.gz": {
+      "sha256": "08f6d30e0ae60bd2f7e93a9e57366a324a88b975e6ac33aa3584a84ba8ec1d87",
+      "uncompressed_sha256": "15a1a2fa724f6dc0581db01adb633c20b20ff96aa8b6205c275e8e470d2452ee"
+    },
+    "zero-map-diagnostics.log.gz": {
+      "sha256": "7228536b51932f5e610dd2f3746817291bdcfde537c7dc9b09bbb203bfad59c8",
+      "uncompressed_sha256": "2071556a667744c2e819c88bfa4cae0f58325d29595d1d5cd3eeb4ef12322bfa"
+    }
+  }
+}
