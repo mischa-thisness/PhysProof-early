@@ -1,0 +1,17 @@
+{
+  "type": "pattern",
+  "target": "compare-subdivisions",
+  "message": "To compare unrelated chart schedules, cut the longer first window at the shorter endpoint. Local covariance compares the first pieces; recursion consumes one original window. Repeated endpoints still decrease the recursion, so zero-length segments need no escape clause.",
+  "timestamp": "2026-10-09T04:26:50.243564+00:00",
+  "git_hash": "be552f36d",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "Two rulers with different tick marks can be compared by splitting the longer first gap, then moving to the next tick.",
+  "analogy_conf": 91,
+  "event_id": "6a5b4e5d-c17d-4739-9b36-3b94dd1c93ab",
+  "session_id": "927",
+  "investigation_id": "horizontal-lift-gluing",
+  "agent": "Codex",
+  "attribution": "explicit"
+}

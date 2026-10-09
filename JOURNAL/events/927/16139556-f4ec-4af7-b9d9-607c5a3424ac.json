@@ -1,0 +1,17 @@
+{
+  "type": "discovery",
+  "target": "cover-exposes-linter-bug",
+  "message": "The full build exposed a vacuity-linter crash on the inhabited Boolean chart cover. It normalizes the body of an existential lambda while its witness is still a loose bound variable. Repairing binder traversal preserves the real cover theorem and the detector, rather than suppressing the finding.",
+  "timestamp": "2026-10-09T04:37:36.145531+00:00",
+  "git_hash": "6650af1a8",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The inspector opened a labelled box, removed the label, then could not tell which object the instructions referred to. The repair keeps the label in scope during inspection.",
+  "analogy_conf": 86,
+  "event_id": "16139556-f4ec-4af7-b9d9-607c5a3424ac",
+  "session_id": "927",
+  "investigation_id": "horizontal-lift-gluing",
+  "agent": "Codex",
+  "attribution": "explicit"
+}

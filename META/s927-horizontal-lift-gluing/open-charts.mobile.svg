@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400">
+<!-- LAYOUT viewport=mobile canvas=360x400
+(16, 28, 326, 20, "One path, two charts")
+(16, 48, 327, 12, "Any cut inside the overlap gives the same lift.")
+(28, 86, 140, 12, "upper chart: y &gt; 1/4")
+(28, 220, 140, 12, "lower chart: y &lt; 3/4")
+(111, 187, 74, 12, "cut at 1/3")
+(197, 141, 74, 12, "cut at 2/3")
+(16, 266, 325, 14, "Neither chart covers the whole path.")
+(16, 293, 310, 12, "Each local window solves the actual ODE.")
+(16, 320, 318, 12, "The page breaks disappear from the journey.")
+(16, 362, 326, 11, "s927 | Codex | Planar atlas theorem checked")
+(16, 382, 326, 10, "General principal-bundle migration remains open.")
+-->
+<rect width="360" height="400" rx="16" fill="#101c29"/>
+<g font-family="sans-serif" fill="#edf2f8"><text x="16" y="28" font-size="20">One path, two charts</text><text x="16" y="48" font-size="12">Any cut inside the overlap gives the same lift.</text></g>
+<rect x="20" y="68" width="320" height="126.5" rx="8" fill="#30264b"/>
+<rect x="20" y="115.5" width="320" height="121.5" rx="8" fill="#123d50" fill-opacity="0.8"/>
+<g stroke-dasharray="4 4"><path d="M20 115.5H340" stroke="#bda7ef"/><path d="M20 194.5H340" stroke="#74d1f2"/></g>
+<path d="M60 234Q60 155 320 76" stroke="#faf0ce" stroke-width="3" fill="none"/>
+<g fill="#faf0ce"><circle cx="60" cy="234" r="4"/><circle cx="320" cy="76" r="4"/></g>
+<g fill="#ffe09a" stroke="#101c29" stroke-width="2"><circle cx="89" cy="181" r="6"/><circle cx="176" cy="129" r="6"/></g>
+<g font-family="sans-serif" font-size="12"><text x="28" y="86" fill="#d4c1ff">upper chart: y &gt; 1/4</text><text x="28" y="220" fill="#a4e3fb">lower chart: y &lt; 3/4</text><text x="111" y="187" fill="#ffe09a">cut at 1/3</text><text x="197" y="141" fill="#ffe09a">cut at 2/3</text></g>
+<g font-family="sans-serif" fill="#edf2f8"><text x="16" y="266" font-size="14">Neither chart covers the whole path.</text><text x="16" y="293" font-size="12">Each local window solves the actual ODE.</text><text x="16" y="320" font-size="12">The page breaks disappear from the journey.</text><text x="16" y="362" font-size="11" fill="#c3d1df">s927 | Codex | Planar atlas theorem checked</text><text x="16" y="382" font-size="10" fill="#c3d1df">General principal-bundle migration remains open.</text></g>
+</svg>

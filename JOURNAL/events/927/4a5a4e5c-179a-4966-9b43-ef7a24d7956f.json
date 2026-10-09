@@ -1,0 +1,17 @@
+{
+  "type": "figure",
+  "target": "open-chart-gluing",
+  "message": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 300\">\n<!-- LAYOUT viewport=desktop canvas=900x300\n(24, 31, 650, 22, \"One path, two charts, any cut in the overlap\")\n(24, 48, 570, 11, \"The chosen seams disappear from the horizontal lift.\")\n(70, 86, 150, 12, \"upper chart: y &gt; 1/4\")\n(70, 202, 150, 12, \"lower chart: y &lt; 3/4\")\n(158, 174, 75, 12, \"cut at 1/3\")\n(300, 128, 75, 12, \"cut at 2/3\")\n(573, 92, 290, 16, \"Neither chart covers the whole path\")\n(573, 127, 272, 12, \"Both cuts give the same transport.\")\n(573, 157, 279, 12, \"Every local window solves the ODE.\")\n(573, 193, 279, 12, \"Quaternion order still matters.\")\n(24, 252, 775, 13, \"Changing the page breaks changes the construction, not the resulting journey.\")\n(24, 286, 815, 10, \"s927 | Codex | Planar atlas theorem checked; general principal-bundle migration remains open.\")\n-->\n<rect width=\"900\" height=\"300\" rx=\"16\" fill=\"#101c29\"/>\n<g font-family=\"sans-serif\" fill=\"#edf2f8\"><text x=\"24\" y=\"31\" font-size=\"22\">One path, two charts, any cut in the overlap</text><text x=\"24\" y=\"48\" font-size=\"11\" fill=\"#c3d1df\">The chosen seams disappear from the horizontal lift.</text></g>\n<rect x=\"56\" y=\"66\" width=\"470\" height=\"109.5\" rx=\"8\" fill=\"#30264b\"/>\n<rect x=\"56\" y=\"106.5\" width=\"470\" height=\"108.5\" rx=\"8\" fill=\"#123d50\" fill-opacity=\"0.8\"/>\n<g stroke-dasharray=\"4 4\" fill=\"none\"><path d=\"M56 106.5H526\" stroke=\"#bda7ef\"/><path d=\"M56 175.5H526\" stroke=\"#74d1f2\"/></g>\n<path d=\"M90 210Q90 141 500 72\" stroke=\"#faf0ce\" stroke-width=\"3\" fill=\"none\"/>\n<g fill=\"#faf0ce\"><circle cx=\"90\" cy=\"210\" r=\"4\"/><circle cx=\"500\" cy=\"72\" r=\"4\"/></g>\n<g fill=\"#ffe09a\" stroke=\"#101c29\" stroke-width=\"2\"><circle cx=\"136\" cy=\"164\" r=\"6\"/><circle cx=\"272\" cy=\"118\" r=\"6\"/></g>\n<g font-family=\"sans-serif\" font-size=\"12\"><text x=\"70\" y=\"86\" fill=\"#d4c1ff\">upper chart: y &gt; 1/4</text><text x=\"70\" y=\"202\" fill=\"#a4e3fb\">lower chart: y &lt; 3/4</text><text x=\"158\" y=\"174\" fill=\"#ffe09a\">cut at 1/3</text><text x=\"300\" y=\"128\" fill=\"#ffe09a\">cut at 2/3</text></g>\n<g font-family=\"sans-serif\" fill=\"#edf2f8\"><text x=\"573\" y=\"92\" font-size=\"16\">Neither chart covers the whole path</text><text x=\"573\" y=\"127\" font-size=\"12\">Both cuts give the same transport.</text><text x=\"573\" y=\"157\" font-size=\"12\">Every local window solves the ODE.</text><text x=\"573\" y=\"193\" font-size=\"12\" fill=\"#a4e3fb\">Quaternion order still matters.</text><text x=\"24\" y=\"252\" font-size=\"13\">Changing the page breaks changes the construction, not the resulting journey.</text><text x=\"24\" y=\"286\" font-size=\"10\" fill=\"#c3d1df\">s927 | Codex | Planar atlas theorem checked; general principal-bundle migration remains open.</text></g>\n</svg>\n",
+  "timestamp": "2026-10-09T05:14:51.130578+00:00",
+  "git_hash": "79c872c1f",
+  "branch": "main",
+  "channel": "figure",
+  "depth": 2,
+  "analogy": "The path needs both charts. Moving the switch within their overlap changes neither the destination nor the lifted curve.",
+  "analogy_conf": 93,
+  "event_id": "4a5a4e5c-179a-4966-9b43-ef7a24d7956f",
+  "session_id": "927",
+  "investigation_id": "horizontal-lift-gluing",
+  "agent": "Codex",
+  "attribution": "explicit"
+}
