@@ -1,0 +1,15 @@
+{
+  "type": "lakebuild",
+  "target": "Geometry.FiberBundle.SmoothPlanarConnection",
+  "message": "FAIL 7s · 4 errors · error: SmoothPlanarConnection.lean:242:71: unsolved goals error: SmoothPlanarConnection.lean:254:0: assert_pure_kernel failed: 'PhysProof.UnitaryBundleLift.SmoothUnitaryFrame.form_gauge' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed). ",
+  "timestamp": "2026-10-08T21:19:21.201343+00:00",
+  "git_hash": "7f3d51d65",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "event_id": "698288d2-adee-4008-a143-4cd79ffb0179",
+  "session_id": "920",
+  "investigation_id": "horizontal-lift-repair",
+  "agent": "Codex",
+  "attribution": "explicit"
+}

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-07T23:55:32.089624+00:00",
+  "generated": "2026-10-09T05:27:13.417770+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -204,6 +204,64 @@
         }
       ],
       "signature_preview": "(N : \u2115) (test : (Fin (N + 1) \u2192 \u211d) \u2192 Bool) (hsound : \u2200 s : \u2115 \u2192 \u211d, test (fun i => s (i : \u2115)) = true \u2192 Aperiodic s) : \u2200 s : \u2115 \u2192 \u211d, test (fun i => s (i : \u2115)) = false := by intro s by_contra hfire have htrue : test (fun i : F"
+    },
+    {
+      "name": "PhysProof.CookLevin.Machines.MachineCountedLoop.loopTrace",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/UnaryLoops.lean",
+      "line": 184,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.CookLevin.Machines.MachineCountedLoop.BodyTraces"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.CookLevin.Machines.MachineCountedLoop.BodyTraces",
+          "base": "BodyTraces",
+          "bracket": "(",
+          "binder": "bodyTraces : BodyTraces counter guardLabel bodyLabel program suffix ambient register base ",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Foundations/Complexity/CookLevin/UnaryLoops.lean:164",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(counter : K) (guardLabel bodyLabel exitLabel : \u039b) (program : \u039b \u2192 TM2.Stmt (Alphabet (K := K)) \u039b (\u03c3 \u00d7 Option Bool)) (atGuard : program guardLabel = guard counter bodyLabel exitLabel) (suffix : List Bool) (ambient : Nat \u2192"
+    },
+    {
+      "name": "PhysProof.CookLevin.Machines.MachineCountedLoop.loopTrace_framed",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/UnaryLoops.lean",
+      "line": 270,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.CookLevin.Machines.MachineCountedLoop.BodyTraces"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.CookLevin.Machines.MachineCountedLoop.BodyTraces",
+          "base": "BodyTraces",
+          "bracket": "(",
+          "binder": "bodyTraces : BodyTraces counter guardLabel bodyLabel program suffix ambient register base ",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Foundations/Complexity/CookLevin/UnaryLoops.lean:164",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(counter : K) (guardLabel bodyLabel exitLabel : \u039b) (program : \u039b \u2192 TM2.Stmt (Alphabet (K := K)) \u039b (\u03c3 \u00d7 Option Bool)) (atGuard : program guardLabel = guard counter bodyLabel exitLabel) (suffix : List Bool) (ambient : Nat \u2192"
     },
     {
       "name": "PhysProof.Metatheory.TaoICM.indigestion_under_WH",
@@ -446,7 +504,7 @@
           "bracket": "(",
           "binder": "Ham : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 31,
+          "producer_count": 32,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -456,7 +514,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 52,
+          "producer_count": 79,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -535,7 +593,7 @@
           "bracket": "(",
           "binder": "Ham : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 31,
+          "producer_count": 32,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -545,7 +603,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 52,
+          "producer_count": 79,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -594,7 +652,7 @@
           "bracket": "(",
           "binder": "Ham : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 31,
+          "producer_count": 32,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -604,7 +662,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 52,
+          "producer_count": 79,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -1045,7 +1103,7 @@
           "bracket": "(",
           "binder": "T : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 31,
+          "producer_count": 32,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -1055,7 +1113,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 52,
+          "producer_count": 79,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -1124,7 +1182,7 @@
           "bracket": "(",
           "binder": "T : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 31,
+          "producer_count": 32,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -1134,7 +1192,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 52,
+          "producer_count": 79,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -1361,6 +1419,338 @@
       "signature_preview": "{G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] {PB : PrincipalBundle G P M} {\u03c9 : ConnectionForm G P M PB} {\u03b3 : Set.Icc (0 : \u211d) 1 "
     },
     {
+      "name": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.fixed_eq_state_of_mem_closed_convex_orbit",
+      "file": "PhysProof/Analysis/ModularTheory/ErgodicAverages.lean",
+      "line": 243,
+      "kind": "lemma",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.ScalarCentralizer"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData",
+          "base": "StandardModularData",
+          "bracket": "(",
+          "binder": "S : StandardModularData H",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Analysis/ModularTheory/Model.lean:59",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.ScalarCentralizer",
+          "base": "ScalarCentralizer",
+          "bracket": "(",
+          "binder": "hscalar : S.ScalarCentralizer",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/ModularTheory/Model.lean:78",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(S : StandardModularData H) (hscalar : S.ScalarCentralizer) {a : H \u2192L[\u2102] H} (ha : a \u2208 S.M) {v : H} (hv : v \u2208 closure (convexHull \u211d (Set.range (fun t => S.D.unitary t (a S.xi))))) (hfix : \u2200 t, S.D.unitary t v = v) : v = S"
+    },
+    {
+      "name": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.state_mem_closed_convex_orbit",
+      "file": "PhysProof/Analysis/ModularTheory/ErgodicAverages.lean",
+      "line": 260,
+      "kind": "lemma",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.ScalarCentralizer"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData",
+          "base": "StandardModularData",
+          "bracket": "(",
+          "binder": "S : StandardModularData H",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Analysis/ModularTheory/Model.lean:59",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.ScalarCentralizer",
+          "base": "ScalarCentralizer",
+          "bracket": "(",
+          "binder": "hscalar : S.ScalarCentralizer",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/ModularTheory/Model.lean:78",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(S : StandardModularData H) (hscalar : S.ScalarCentralizer) {a : H \u2192L[\u2102] H} (ha : a \u2208 S.M) : S.state a \u2022 S.xi \u2208 closure (convexHull \u211d (Set.range (fun t => S.D.unitary t (a S.xi)))) := by let : InnerProductSpace \u211d H := In"
+    },
+    {
+      "name": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.pair_state_mem_closed_convex_orbit",
+      "file": "PhysProof/Analysis/ModularTheory/ErgodicAverages.lean",
+      "line": 271,
+      "kind": "lemma",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.ScalarCentralizer"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData",
+          "base": "StandardModularData",
+          "bracket": "(",
+          "binder": "S : StandardModularData H",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Analysis/ModularTheory/Model.lean:59",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.ScalarCentralizer",
+          "base": "ScalarCentralizer",
+          "bracket": "(",
+          "binder": "hscalar : S.ScalarCentralizer",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/ModularTheory/Model.lean:78",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(S : StandardModularData H) (hscalar : S.ScalarCentralizer) {a b : H \u2192L[\u2102] H} (ha : a \u2208 S.M) (hb : b \u2208 S.M) : WithLp.toLp 2 (S.state a \u2022 S.xi, S.state b \u2022 S.xi) \u2208 closure (convexHull \u211d (Set.range (fun t => WithLp.toLp 2 "
+    },
+    {
+      "name": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.exists_finite_average_pair",
+      "file": "PhysProof/Analysis/ModularTheory/ErgodicAverages.lean",
+      "line": 312,
+      "kind": "lemma",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.ScalarCentralizer"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData",
+          "base": "StandardModularData",
+          "bracket": "(",
+          "binder": "S : StandardModularData H",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Analysis/ModularTheory/Model.lean:59",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.ScalarCentralizer",
+          "base": "ScalarCentralizer",
+          "bracket": "(",
+          "binder": "hscalar : S.ScalarCentralizer",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/ModularTheory/Model.lean:78",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(S : StandardModularData H) (hscalar : S.ScalarCentralizer) {a b : H \u2192L[\u2102] H} (ha : a \u2208 S.M) (hb : b \u2208 S.M) {eps : \u211d} (heps : 0 < eps) : \u2203 (n : \u2115) (p t : Fin n \u2192 \u211d), (\u2200 i, 0 \u2264 p i) \u2227 (\u2211 i, p i) = 1 \u2227 \u2016(\u2211 i, p i \u2022 S.D.uni"
+    },
+    {
+      "name": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.exists_finite_defect_moment_average",
+      "file": "PhysProof/Analysis/ModularTheory/FourthMoments.lean",
+      "line": 70,
+      "kind": "lemma",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.ScalarCentralizer"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData",
+          "base": "StandardModularData",
+          "bracket": "(",
+          "binder": "S : StandardModularData H",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Analysis/ModularTheory/Model.lean:59",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.ScalarCentralizer",
+          "base": "ScalarCentralizer",
+          "bracket": "(",
+          "binder": "hscalar : S.ScalarCentralizer",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/ModularTheory/Model.lean:78",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(S : StandardModularData H) (hscalar : S.ScalarCentralizer) (omega : Ultrafilter \u2115) (h\u03c9 : (omega : Filter \u2115) \u2264 atTop) (T : H \u2192L[\u2102] H) {y : H \u2192L[\u2102] H} (hy : y \u2208 S.M) {gamma : \u211d} (hg : gamma < fixedMean omega (S.D.orbitDef"
+    },
+    {
+      "name": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.exists_finite_moment_average",
+      "file": "PhysProof/Analysis/ModularTheory/Mean.lean",
+      "line": 30,
+      "kind": "lemma",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 2,
+      "unsuppliable": [
+        "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.ScalarCentralizer"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData",
+          "base": "StandardModularData",
+          "bracket": "(",
+          "binder": "S : StandardModularData H",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Analysis/ModularTheory/Model.lean:59",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.ScalarCentralizer",
+          "base": "ScalarCentralizer",
+          "bracket": "(",
+          "binder": "hscalar : S.ScalarCentralizer",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/ModularTheory/Model.lean:78",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(S : StandardModularData H) (hscalar : S.ScalarCentralizer) {y : H \u2192L[\u2102] H} (hy : y \u2208 S.M) : \u2203 (n : \u2115) (p t : Fin n \u2192 \u211d), (\u2200 i, 0 \u2264 p i) \u2227 (\u2211 i, p i) = 1 \u2227 (S.state ((S.modularAverage p t (star y * y)) ^ 2)).re \u2264 (\u2016y S.x"
+    },
+    {
+      "name": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.bounded_recovery_single",
+      "file": "PhysProof/Analysis/ModularTheory/Recovery.lean",
+      "line": 213,
+      "kind": "lemma",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.ScalarCentralizer"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData",
+          "base": "StandardModularData",
+          "bracket": "(",
+          "binder": "S : StandardModularData H",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Analysis/ModularTheory/Model.lean:59",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.ScalarCentralizer",
+          "base": "ScalarCentralizer",
+          "bracket": "(",
+          "binder": "hscalar : S.ScalarCentralizer",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/ModularTheory/Model.lean:78",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof.ModularTheory.BoundedRecovery.RealSpectralCalculus.HasSpectralSupport",
+          "base": "HasSpectralSupport",
+          "bracket": "(",
+          "binder": "hband : S.D.HasSpectralSupport (Icc (s-rho) (s+rho)) h",
+          "state": "supplied",
+          "producer_count": 18,
+          "defined_at": "PhysProof/Analysis/ModularTheory/Model.lean:54",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(S : StandardModularData H) (hscalar : S.ScalarCentralizer) (omega : Ultrafilter \u2115) (h\u03c9 : (omega : Filter \u2115) \u2264 atTop) (T : H \u2192L[\u2102] H) {s rho gamma K : \u211d} (hrho : 0 < rho) (hwidth : 2*rho \u2264 1) (hg : 0 < gamma) (hK : 0 < K"
+    },
+    {
+      "name": "PhysProof.ModularTheory.BoundedRecovery.bounded_recovery",
+      "file": "PhysProof/Analysis/ModularTheory/Recovery.lean",
+      "line": 238,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.ScalarCentralizer"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData",
+          "base": "StandardModularData",
+          "bracket": "(",
+          "binder": "S : StandardModularData H",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Analysis/ModularTheory/Model.lean:59",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.ScalarCentralizer",
+          "base": "ScalarCentralizer",
+          "bracket": "(",
+          "binder": "hscalar : S.ScalarCentralizer",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Analysis/ModularTheory/Model.lean:78",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof.ModularTheory.BoundedRecovery.RealSpectralCalculus.HasSpectralSupport",
+          "base": "HasSpectralSupport",
+          "bracket": "(",
+          "binder": "hband : \u2200 n, S.D.HasSpectralSupport (Icc (s - delta n) (s + delta n)) (h n)",
+          "state": "supplied",
+          "producer_count": 18,
+          "defined_at": "PhysProof/Analysis/ModularTheory/Model.lean:54",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(S : StandardModularData H) (hscalar : S.ScalarCentralizer) (omega : Ultrafilter \u2115) (hfree : (omega : Filter \u2115) \u2264 Filter.atTop) (T : H \u2192L[\u2102] H) (s : \u211d) (delta : \u2115 \u2192 \u211d) (hdelta : \u2200 n, 0 < delta n) (hdelta0 : Tendsto delta"
+    },
+    {
       "name": "PhysProof.UnboundedOperator.IsGroundState.norm_eq",
       "file": "PhysProof/Analysis/SpectralGap/CorrelationDecay.lean",
       "line": 203,
@@ -1382,7 +1772,7 @@
           "bracket": "{",
           "binder": "Ham : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 31,
+          "producer_count": 32,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -1421,7 +1811,7 @@
           "bracket": "(",
           "binder": "Ham : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 31,
+          "producer_count": 32,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -1431,7 +1821,7 @@
           "bracket": "(",
           "binder": "hsa : Ham.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 52,
+          "producer_count": 79,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -1480,7 +1870,7 @@
           "bracket": "{",
           "binder": "T : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 31,
+          "producer_count": 32,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -1539,7 +1929,7 @@
     {
       "name": "PhysProof.reversible_CA_information_conservation",
       "file": "PhysProof/Foundations/CellularAutomata.lean",
-      "line": 248,
+      "line": 251,
       "kind": "theorem",
       "tier": "premise_currently_unsuppliable",
       "severity": "medium",
@@ -1569,7 +1959,7 @@
           "binder": "hrev : ca.IsReversible",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/CellularAutomata.lean:224",
+          "defined_at": "PhysProof/Foundations/CellularAutomata.lean:227",
           "defined_kind": "def"
         }
       ],
@@ -2681,6 +3071,526 @@
       "signature_preview": "{G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {P M : Type*} [TopologicalSpace P] [MulAction G P] [TopologicalSpace M] (PB : PrincipalBundle G P M) (\u03c9 : ConnectionForm G P M PB) (g_metric : RiemannianM"
     },
     {
+      "name": "PhysProof.UnitaryBundleLift.OpenFrameChange.horizontal",
+      "file": "PhysProof/Geometry/FiberBundle/OpenFrameChange.lean",
+      "line": 43,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 4,
+      "unsuppliable": [
+        "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Contains"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenFrameChange",
+          "base": "OpenFrameChange",
+          "bracket": "(",
+          "binder": "u : OpenFrameChange P Q",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenFrameChange.lean:24",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.IntervalPath",
+          "base": "IntervalPath",
+          "bracket": "(",
+          "binder": "\u03b3 : IntervalPath a b",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:23",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Contains",
+          "base": "Contains",
+          "bracket": "(",
+          "binder": "hP : P.Contains \u03b3",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:72",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Horizontal",
+          "base": "Horizontal",
+          "bracket": "(",
+          "binder": "hg : P.Horizontal \u03b3 g",
+          "state": "supplied",
+          "producer_count": 5,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:76",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(u : OpenFrameChange P Q) (\u03b3 : IntervalPath a b) (hP : P.Contains \u03b3) (hQ : Q.Contains \u03b3) {g : \u211d \u2192 \ud835\udd38} (hg : P.Horizontal \u03b3 g) : Q.Horizontal \u03b3 (fun t => u.val (\u03b3.pos t) * g t) := by intro t ht have hx : \u03b3.pos t \u2208 P.domain"
+    },
+    {
+      "name": "PhysProof.UnitaryBundleLift.OpenFrameChange.transport",
+      "file": "PhysProof/Geometry/FiberBundle/OpenFrameChange.lean",
+      "line": 65,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Contains"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenFrameChange",
+          "base": "OpenFrameChange",
+          "bracket": "(",
+          "binder": "u : OpenFrameChange P Q",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenFrameChange.lean:24",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.IntervalPath",
+          "base": "IntervalPath",
+          "bracket": "(",
+          "binder": "\u03b3 : IntervalPath a b",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:23",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Contains",
+          "base": "Contains",
+          "bracket": "(",
+          "binder": "hP : P.Contains \u03b3",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:72",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "[CompleteSpace \ud835\udd38] (u : OpenFrameChange P Q) (\u03b3 : IntervalPath a b) (hab : a \u2264 b) (hP : P.Contains \u03b3) (hQ : Q.Contains \u03b3) (z : unitary \ud835\udd38) : (Q.transport \u03b3 hab hQ (u.start \u03b3 hab hP hQ z) : \ud835\udd38) = u.val (\u03b3.pos b) * (P.transpo"
+    },
+    {
+      "name": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.along_continuousOn",
+      "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+      "line": 81,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Contains"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection",
+          "base": "OpenPlanarConnection",
+          "bracket": "(",
+          "binder": "P : OpenPlanarConnection \ud835\udd38",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:56",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.IntervalPath",
+          "base": "IntervalPath",
+          "bracket": "(",
+          "binder": "\u03b3 : IntervalPath a b",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:23",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Contains",
+          "base": "Contains",
+          "bracket": "(",
+          "binder": "h : P.Contains \u03b3",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:72",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (h : P.Contains \u03b3) : ContinuousOn (P.along \u03b3) (Icc a b) := (P.smooth.continuousOn.comp \u03b3.continuousOn h).clm_apply \u03b3.cont_vel omit [StarModule \u211d \ud835\udd38] [ContinuousStar \ud835\udd38] i"
+    },
+    {
+      "name": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.along_bounded",
+      "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+      "line": 87,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Contains"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection",
+          "base": "OpenPlanarConnection",
+          "bracket": "(",
+          "binder": "P : OpenPlanarConnection \ud835\udd38",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:56",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.IntervalPath",
+          "base": "IntervalPath",
+          "bracket": "(",
+          "binder": "\u03b3 : IntervalPath a b",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:23",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Contains",
+          "base": "Contains",
+          "bracket": "(",
+          "binder": "h : P.Contains \u03b3",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:72",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (h : P.Contains \u03b3) : \u2203 C : \u211d\u22650, \u2200 t \u2208 Icc a b, \u2016P.along \u03b3 t\u2016\u208a \u2264 C := by obtain \u27e8C, hC\u27e9 := isCompact_Icc.exists_bound_of_continuousOn (P.along_continuousOn \u03b3 h) refine \u27e8"
+    },
+    {
+      "name": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.exists_horizontal",
+      "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+      "line": 94,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Contains"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection",
+          "base": "OpenPlanarConnection",
+          "bracket": "(",
+          "binder": "P : OpenPlanarConnection \ud835\udd38",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:56",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.IntervalPath",
+          "base": "IntervalPath",
+          "bracket": "(",
+          "binder": "\u03b3 : IntervalPath a b",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:23",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Contains",
+          "base": "Contains",
+          "bracket": "(",
+          "binder": "h : P.Contains \u03b3",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:72",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "[CompleteSpace \ud835\udd38] (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (hab : a \u2264 b) (h : P.Contains \u03b3) (z : unitary \ud835\udd38) : \u2203 g : \u211d \u2192 \ud835\udd38, g a = (z : \ud835\udd38) \u2227 P.Horizontal \u03b3 g \u2227 \u2200 t \u2208 Icc a b, g t \u2208 unitary \ud835\udd38 := by obtain \u27e8C, hC\u27e9"
+    },
+    {
+      "name": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.horizontal_unique",
+      "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+      "line": 112,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 4,
+      "unsuppliable": [
+        "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Contains"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection",
+          "base": "OpenPlanarConnection",
+          "bracket": "(",
+          "binder": "P : OpenPlanarConnection \ud835\udd38",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:56",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.IntervalPath",
+          "base": "IntervalPath",
+          "bracket": "(",
+          "binder": "\u03b3 : IntervalPath a b",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:23",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Contains",
+          "base": "Contains",
+          "bracket": "(",
+          "binder": "h : P.Contains \u03b3",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:72",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Horizontal",
+          "base": "Horizontal",
+          "bracket": "(",
+          "binder": "hg : P.Horizontal \u03b3 g",
+          "state": "supplied",
+          "producer_count": 5,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:76",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "(P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (h : P.Contains \u03b3) {g k : \u211d \u2192 \ud835\udd38} (hg : P.Horizontal \u03b3 g) (hk : P.Horizontal \u03b3 k) (h0 : g a = k a) : EqOn g k (Icc a b) := by obtain \u27e8C, hC\u27e9 := P.along_bounded \u03b3 h exact"
+    },
+    {
+      "name": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.lift_spec",
+      "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+      "line": 132,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Contains"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection",
+          "base": "OpenPlanarConnection",
+          "bracket": "(",
+          "binder": "P : OpenPlanarConnection \ud835\udd38",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:56",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.IntervalPath",
+          "base": "IntervalPath",
+          "bracket": "(",
+          "binder": "\u03b3 : IntervalPath a b",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:23",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Contains",
+          "base": "Contains",
+          "bracket": "(",
+          "binder": "h : P.Contains \u03b3",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:72",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "[CompleteSpace \ud835\udd38] (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (hab : a \u2264 b) (h : P.Contains \u03b3) (z : unitary \ud835\udd38) : P.lift \u03b3 hab h z a = (z : \ud835\udd38) \u2227 P.Horizontal \u03b3 (P.lift \u03b3 hab h z) \u2227 \u2200 t \u2208 Icc a b, P.lift \u03b3 hab h z "
+    },
+    {
+      "name": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.transport_eq",
+      "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+      "line": 144,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 4,
+      "unsuppliable": [
+        "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Contains"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection",
+          "base": "OpenPlanarConnection",
+          "bracket": "(",
+          "binder": "P : OpenPlanarConnection \ud835\udd38",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:56",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.IntervalPath",
+          "base": "IntervalPath",
+          "bracket": "(",
+          "binder": "\u03b3 : IntervalPath a b",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:23",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Contains",
+          "base": "Contains",
+          "bracket": "(",
+          "binder": "h : P.Contains \u03b3",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:72",
+          "defined_kind": "def"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Horizontal",
+          "base": "Horizontal",
+          "bracket": "(",
+          "binder": "hg : P.Horizontal \u03b3 g",
+          "state": "supplied",
+          "producer_count": 5,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:76",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "[CompleteSpace \ud835\udd38] (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (hab : a \u2264 b) (h : P.Contains \u03b3) (z : unitary \ud835\udd38) {g : \u211d \u2192 \ud835\udd38} (hg : P.Horizontal \u03b3 g) (h0 : g a = (z : \ud835\udd38)) : (P.transport \u03b3 hab h z : \ud835\udd38) = g b := P.hor"
+    },
+    {
+      "name": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.transport_refl",
+      "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+      "line": 152,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Contains"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection",
+          "base": "OpenPlanarConnection",
+          "bracket": "(",
+          "binder": "P : OpenPlanarConnection \ud835\udd38",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:56",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.IntervalPath",
+          "base": "IntervalPath",
+          "bracket": "(",
+          "binder": "\u03b3 : IntervalPath a a",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:23",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Contains",
+          "base": "Contains",
+          "bracket": "(",
+          "binder": "h : P.Contains \u03b3",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:72",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "[CompleteSpace \ud835\udd38] (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a a) (h : P.Contains \u03b3) (z : unitary \ud835\udd38) : P.transport \u03b3 le_rfl h z = z := Subtype.ext (P.lift_spec \u03b3 le_rfl h z).1"
+    },
+    {
+      "name": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.transport_split",
+      "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+      "line": 159,
+      "kind": "theorem",
+      "tier": "premise_currently_unsuppliable",
+      "severity": "medium",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 3,
+      "unsuppliable": [
+        "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Contains"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection",
+          "base": "OpenPlanarConnection",
+          "bracket": "(",
+          "binder": "P : OpenPlanarConnection \ud835\udd38",
+          "state": "supplied",
+          "producer_count": 3,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:56",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.IntervalPath",
+          "base": "IntervalPath",
+          "bracket": "(",
+          "binder": "\u03b3 : IntervalPath a b",
+          "state": "supplied",
+          "producer_count": 4,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:23",
+          "defined_kind": "structure"
+        },
+        {
+          "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Contains",
+          "base": "Contains",
+          "bracket": "(",
+          "binder": "h : P.Contains \u03b3",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:72",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "[CompleteSpace \ud835\udd38] (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (h : P.Contains \u03b3) (hac : a \u2264 c) (hcb : c \u2264 b) (z : unitary \ud835\udd38) : P.transport (\u03b3.restrict (Icc_subset_Icc hac le_rfl)) hcb (fun _ ht => h ((Icc_subset_"
+    },
+    {
       "name": "<example@1203>",
       "file": "PhysProof/Physics/CondensedMatter/BandGap.lean",
       "line": 1203,
@@ -2702,7 +3612,7 @@
           "bracket": "(",
           "binder": "H_crystal : UnboundedOperator H_space",
           "state": "supplied",
-          "producer_count": 31,
+          "producer_count": 32,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -2712,7 +3622,7 @@
           "bracket": "(",
           "binder": "hsa : H_crystal.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 52,
+          "producer_count": 79,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -2859,7 +3769,7 @@
           "bracket": "(",
           "binder": "T : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 31,
+          "producer_count": 32,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -2869,7 +3779,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 52,
+          "producer_count": 79,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -2938,7 +3848,7 @@
           "bracket": "(",
           "binder": "T : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 31,
+          "producer_count": 32,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -2948,7 +3858,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 52,
+          "producer_count": 79,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -3007,7 +3917,7 @@
           "bracket": "(",
           "binder": "T : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 31,
+          "producer_count": 32,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -3017,7 +3927,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 52,
+          "producer_count": 79,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -3076,7 +3986,7 @@
           "bracket": "(",
           "binder": "T : UnboundedOperator H",
           "state": "supplied",
-          "producer_count": 31,
+          "producer_count": 32,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Basic.lean:169",
           "defined_kind": "structure"
         },
@@ -3086,7 +3996,7 @@
           "bracket": "(",
           "binder": "hsa : T.IsSelfAdjoint",
           "state": "supplied",
-          "producer_count": 52,
+          "producer_count": 79,
           "defined_at": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean:330",
           "defined_kind": "def"
         },
@@ -3244,7 +4154,7 @@
           "binder": "hrev : ca.IsReversible",
           "state": "unsuppliable",
           "producer_count": 0,
-          "defined_at": "PhysProof/Foundations/CellularAutomata.lean:224",
+          "defined_at": "PhysProof/Foundations/CellularAutomata.lean:227",
           "defined_kind": "def"
         }
       ],
@@ -3252,6 +4162,16 @@
     }
   ],
   "orphan_symbols": [
+    {
+      "symbol": "PhysProof.UnitaryBundleLift.OpenPlanarConnection.Contains",
+      "base": "Contains",
+      "state": "unsuppliable",
+      "defined_kind": "def",
+      "defined_at": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean:72",
+      "consumer_count": 10,
+      "producer_count": 0,
+      "is_opaque_prop": false
+    },
     {
       "symbol": "PhysProof.HorizontalLiftOdeExistenceProperty",
       "base": "HorizontalLiftOdeExistenceProperty",
@@ -3268,6 +4188,16 @@
       "state": "unsuppliable",
       "defined_kind": "def",
       "defined_at": "PhysProof/Geometry/FiberBundle/Connection.lean:1310",
+      "consumer_count": 8,
+      "producer_count": 0,
+      "is_opaque_prop": false
+    },
+    {
+      "symbol": "PhysProof.ModularTheory.BoundedRecovery.StandardModularData.ScalarCentralizer",
+      "base": "ScalarCentralizer",
+      "state": "unsuppliable",
+      "defined_kind": "def",
+      "defined_at": "PhysProof/Analysis/ModularTheory/Model.lean:78",
       "consumer_count": 8,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -3327,7 +4257,17 @@
       "base": "IsReversible",
       "state": "unsuppliable",
       "defined_kind": "def",
-      "defined_at": "PhysProof/Foundations/CellularAutomata.lean:224",
+      "defined_at": "PhysProof/Foundations/CellularAutomata.lean:227",
+      "consumer_count": 2,
+      "producer_count": 0,
+      "is_opaque_prop": false
+    },
+    {
+      "symbol": "PhysProof.CookLevin.Machines.MachineCountedLoop.BodyTraces",
+      "base": "BodyTraces",
+      "state": "unsuppliable",
+      "defined_kind": "def",
+      "defined_at": "PhysProof/Foundations/Complexity/CookLevin/UnaryLoops.lean:164",
       "consumer_count": 2,
       "producer_count": 0,
       "is_opaque_prop": false
@@ -3624,36 +4564,48 @@
     }
   ],
   "skipped_external": {
-    "distinct_symbols": 231,
-    "total_occurrences": 6307,
+    "distinct_symbols": 266,
+    "total_occurrences": 8450,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
+        "List",
+        784
+      ],
+      [
         "Set",
-        358
+        426
+      ],
+      [
+        "Fin",
+        350
       ],
       [
         "NormedAddCommGroup",
-        335
+        345
+      ],
+      [
+        "Nat",
+        338
       ],
       [
         "Measurable",
-        333
+        334
       ],
       [
         "InnerProductSpace",
-        316
-      ],
-      [
-        "List",
-        237
+        321
       ],
       [
         "Matrix",
-        227
+        238
       ],
       [
         "TopologicalSpace",
+        228
+      ],
+      [
+        "Fintype",
         226
       ],
       [
@@ -3661,110 +4613,114 @@
         223
       ],
       [
-        "Fin",
-        216
+        "CompleteSpace",
+        196
       ],
       [
-        "Fintype",
-        182
+        "E",
+        190
+      ],
+      [
+        "Finset",
+        187
       ],
       [
         "MeasurableSet",
         181
       ],
       [
-        "CompleteSpace",
-        170
-      ],
-      [
-        "Nat",
-        147
-      ],
-      [
-        "Finset",
-        145
-      ],
-      [
         "DecidableEq",
-        134
-      ],
-      [
-        "E",
-        127
+        148
       ],
       [
         "Continuous",
-        125
+        138
       ],
       [
         "Group",
         123
       ],
       [
+        "P",
+        108
+      ],
+      [
+        "\u03b1",
+        106
+      ],
+      [
         "UInt8",
         105
       ],
       [
-        "P",
-        104
+        "Bool",
+        101
       ],
       [
-        "\u03b1",
-        98
+        "Option",
+        99
       ],
       [
         "HasDerivWithinAt",
         89
       ],
       [
+        "Integrable",
+        86
+      ],
+      [
         "C",
-        75
+        81
+      ],
+      [
+        "toStarSubalgebra",
+        80
       ],
       [
         "Nontrivial",
         75
       ],
       [
+        "EuclideanSpace",
+        74
+      ],
+      [
         "IsTopologicalGroup",
         72
-      ],
-      [
-        "Measure",
-        70
-      ],
-      [
-        "M",
-        62
-      ],
-      [
-        "Integrable",
-        61
-      ],
-      [
-        "EuclideanSpace",
-        59
-      ],
-      [
-        "\u03b9",
-        54
       ]
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 71,
-    "total_occurrences": 1674,
+    "distinct_symbols": 106,
+    "total_occurrences": 2611,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
         "H",
-        937
+        1101
       ],
       [
         "L",
-        155
+        300
+      ],
+      [
+        "K",
+        124
+      ],
+      [
+        "Stmt",
+        90
+      ],
+      [
+        "domain",
+        53
       ],
       [
         "G",
+        50
+      ],
+      [
+        "A",
         50
       ],
       [
@@ -3780,8 +4736,20 @@
         35
       ],
       [
+        "Q",
+        34
+      ],
+      [
+        "SourceSpinBasis",
+        32
+      ],
+      [
         "SchwartzSpace4",
         29
+      ],
+      [
+        "unitary",
+        28
       ],
       [
         "BoseFockSpace",
@@ -3792,12 +4760,32 @@
         25
       ],
       [
+        "F",
+        24
+      ],
+      [
+        "Configuration",
+        24
+      ],
+      [
+        "Cfg",
+        24
+      ],
+      [
         "MinkowskiSpace",
         24
       ],
       [
         "SpecialOrthogonalGroup",
         19
+      ],
+      [
+        "Space",
+        19
+      ],
+      [
+        "Module",
+        17
       ],
       [
         "DiagH",
@@ -3812,6 +4800,10 @@
         17
       ],
       [
+        "WellFormed",
+        16
+      ],
+      [
         "positiveTimeTestFunctions",
         14
       ],
@@ -3820,60 +4812,8 @@
         13
       ],
       [
-        "Module",
-        12
-      ],
-      [
-        "FermionNParticleSpaceAlg",
+        "divisorZeroIndex\u2080",
         11
-      ],
-      [
-        "A",
-        10
-      ],
-      [
-        "StructureConstants",
-        10
-      ],
-      [
-        "SpinLabel",
-        9
-      ],
-      [
-        "InfSequence",
-        9
-      ],
-      [
-        "Edge",
-        9
-      ],
-      [
-        "GaugeConfig",
-        8
-      ],
-      [
-        "FermiFockSpace",
-        8
-      ],
-      [
-        "BosonNParticleSpace",
-        7
-      ],
-      [
-        "RiemannianMetricPlaceholder",
-        6
-      ],
-      [
-        "KillingFormPlaceholder",
-        6
-      ],
-      [
-        "unitaryGroup",
-        5
-      ],
-      [
-        "ADLProgram",
-        5
       ]
     ]
   },
@@ -3935,27 +4875,27 @@
     ]
   },
   "stats": {
-    "files_scanned": 464,
-    "declarations_parsed": 13596,
-    "prop_valued_defs": 88,
-    "prop_def_unfoldings": 102,
-    "definition_sites": 3344,
-    "producer_symbols": 1324,
-    "theorems_with_premises": 4779,
+    "files_scanned": 625,
+    "declarations_parsed": 17184,
+    "prop_valued_defs": 112,
+    "prop_def_unfoldings": 129,
+    "definition_sites": 4207,
+    "producer_symbols": 1536,
+    "theorems_with_premises": 6513,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 1674,
+    "data_alias_premises_skipped": 2611,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
-    "findings_total": 69,
+    "findings_total": 89,
     "by_tier": {
-      "unreachable_theorem": 12,
-      "premise_currently_unsuppliable": 57
+      "unreachable_theorem": 14,
+      "premise_currently_unsuppliable": 75
     },
     "by_severity": {
-      "high": 12,
-      "medium": 57
+      "high": 14,
+      "medium": 75
     },
-    "closed_unreachable": 12,
+    "closed_unreachable": 14,
     "done_and_unreachable": 6
   }
 }

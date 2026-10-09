@@ -23,7 +23,7 @@ from typing import List, Dict, Optional
 # divergent literal-single-space copy that would have missed a "###  Heartbeat"
 # double-space header the other paths still counted.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _heartbeat_re import HB_HEADER_RE as HEARTBEAT_HEADER  # noqa: E402
+from _heartbeat_re import HB_HEADER_RE as HEARTBEAT_HEADER, label as heartbeat_label  # noqa: E402
 # Match bullets like "- **Label:** rest" OR "- **Label.** rest" at the start of
 # a line after left-stripping, with optional indentation that the caller
 # tracks separately via `ln.startswith(" ")` to identify top-level vs nested.
@@ -50,7 +50,7 @@ def load_heartbeats(path: Path) -> List[Dict]:
 
     heartbeats: List[Dict] = []
     for i, m in enumerate(matches):
-        num = int(m.group("num"))
+        num = int(m.group("num")) if m.group("num") is not None else None
         start = m.end()
         end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
         body = text[start:end].strip()
@@ -89,7 +89,7 @@ def load_heartbeats(path: Path) -> List[Dict]:
                 joined = joined[:-2]
             title = joined.strip()
 
-        heartbeats.append({"num": num, "title": title, "body": body})
+        heartbeats.append({"num": num, "label": heartbeat_label(m), "title": title, "body": body})
 
     return heartbeats
 
@@ -138,7 +138,7 @@ def extract_bullet(body: str, label_contains) -> Optional[str]:
 
 
 def render_heartbeat(hb: Dict) -> str:
-    num = hb["num"]
+    num = hb.get("label", hb["num"])
     title = hb["title"] or "(no title)"
     body = hb["body"]
 

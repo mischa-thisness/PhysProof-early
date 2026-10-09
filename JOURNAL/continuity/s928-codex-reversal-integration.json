@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "id": "s928-codex-reversal-integration",
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "928",
+  "investigation_id": "horizontal-lift-reversal",
+  "subject": {
+    "kind": "event",
+    "id": "3ce8571d-f67e-46ff-b1a6-6af8ee869cff"
+  },
+  "status": "verified",
+  "summary": "The queued reversal compilation completed, followed by a full cached build on integrated main at 4ef922ee36a5442cffb003179353a7af0c8fb6c0. All 8936 jobs and all linters passed. The three changed modules also passed the earlier scoped replay. This verifies local compilation and limited replay, not the timed-out whole-project replay or legacy horizontal-lift admissions. The dashboard chat finished; the loop coordinator now owns serialized session closeout.",
+  "evidence": [
+    {
+      "label": "Integrated build and smoke receipt",
+      "path": "META/s928-horizontal-lift-reversal/integration.json"
+    },
+    {
+      "label": "Proof and scoped replay receipt",
+      "path": "META/s928-horizontal-lift-reversal/validation.json"
+    }
+  ],
+  "recorded_at": "2026-10-09T18:14:34.261978Z"
+}

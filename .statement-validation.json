@@ -1,10 +1,10 @@
 {
-  "generated": "2026-10-07T18:09:55.881043",
+  "generated": "2026-10-09T12:20:59.822171",
   "stats": {
-    "total": 7,
+    "total": 9,
     "likely_bug": 0,
     "suspicious": 0,
-    "valid": 7,
+    "valid": 9,
     "duplicate_sets": 0
   },
   "results": [
@@ -76,6 +76,26 @@
       "verdict": "VALID",
       "findings": [],
       "extracted_signature": "theorem uv_stability (N : \u2115) (_hN : 2 \u2264 N) (_bsp : BalabanStructuralPackage 4 N) : \u2203 (g\u2080 : \u211d), 0 < g\u2080 \u2227 \u2200 (g : \u211d), 0 < g \u2192 g < g\u2080 \u2192 \u2203 (rg_steps : \u2115 \u2192 RGStep 4), (rg_steps 0).coupling_in = g \u2227 (\u2200 k, (rg_steps (k + 1)).coupling_in = (rg_steps k).coupling_out) \u2227 \u2200 k, (rg_steps k).coupling_out < (rg_steps k).coupling_in := by",
+      "goal_state": null
+    },
+    {
+      "name": "coulomb_selfadjoint_realization_unconditional",
+      "file": "PhysProof/Physics/Quantum/HydrogenForm.lean",
+      "line": 66,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem coulomb_selfadjoint_realization_unconditional (Z : \u211d) (hZ : 0 < Z) : \u2203! T : UnboundedOperator CoulombHilbert, T.IsSelfAdjoint \u2227 RealizesCoulomb Z T := by",
+      "goal_state": null
+    },
+    {
+      "name": "uniform_area_law_unconditional",
+      "file": "PhysProof/Targets/GridAreaLaw.lean",
+      "line": 60,
+      "status": "open",
+      "verdict": "VALID",
+      "findings": [],
+      "extracted_signature": "theorem uniform_area_law_unconditional : UniformAreaLaw := by",
       "goal_state": null
     }
   ],

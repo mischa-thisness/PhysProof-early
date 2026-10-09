@@ -1,10 +1,10 @@
 {
  "query_scope": "declaring-module-v1",
- "generated": "2026-10-07T23:35:36.563897+00:00",
- "lean_max_mtime": 1791349091.0707433,
- "scanned": 22098,
- "pure": 21548,
- "impure_count": 550,
+ "generated": "2026-10-09T18:20:45.505904+00:00",
+ "lean_max_mtime": 1791569520.4281504,
+ "scanned": 28456,
+ "pure": 27904,
+ "impure_count": 552,
  "impure": {
   "PhysProof.Awareness.sun_alphabetization_closure_open": {
    "module": "PhysProof.Foundations.Awareness.Sun",
@@ -377,6 +377,12 @@
     "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
    ]
   },
+  "PhysProof.GridAreaLaw.uniform_area_law_unconditional": {
+   "module": "PhysProof.Targets.GridAreaLaw",
+   "axioms": [
+    "sorryAx"
+   ]
+  },
   "PhysProof.G\u2082": {
    "module": "PhysProof.Algebra.LieGroup.SOConnectivity",
    "axioms": [
@@ -525,6 +531,12 @@
    "module": "PhysProof.Geometry.FiberBundle.HorizontalLiftGap",
    "axioms": [
     "PhysProof.LieAlgValued1FormIsSmooth.placeholder"
+   ]
+  },
+  "PhysProof.HydrogenForm.coulomb_selfadjoint_realization_unconditional": {
+   "module": "PhysProof.Physics.Quantum.HydrogenForm",
+   "axioms": [
+    "sorryAx"
    ]
   },
   "PhysProof.InformationThermodynamics.a1_selfmodel_regress_unpriced_open": {
@@ -4027,6 +4039,8 @@
    "PhysProof.Cognition.exogenous_parameters_unpriced",
    "PhysProof.Cognition.smm_convergence_unexhibited",
    "PhysProof.Constructive.uv_stability",
+   "PhysProof.GridAreaLaw.uniform_area_law_unconditional",
+   "PhysProof.HydrogenForm.coulomb_selfadjoint_realization_unconditional",
    "PhysProof.InformationThermodynamics.a1_selfmodel_regress_unpriced_open",
    "PhysProof.InformationThermodynamics.quantum_exact_cost_open",
    "PhysProof.LCQFT.haagKastler_is_lcqft_on_minkowski_unconditional",
@@ -5378,6 +5392,102 @@
    "pure": 64,
    "impure": 0
   },
+  "PhysProof.Analysis.ComplexAnalysis.Hadamard.CartanBounds": {
+   "pure": 45,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ComplexAnalysis.Hadamard.Counting": {
+   "pure": 42,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorBasics": {
+   "pure": 28,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorLimits": {
+   "pure": 12,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorProducts": {
+   "pure": 30,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ComplexAnalysis.Hadamard.Exponential": {
+   "pure": 6,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ComplexAnalysis.Hadamard.Factorization": {
+   "pure": 11,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ComplexAnalysis.Hadamard.Growth": {
+   "pure": 5,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ComplexAnalysis.Hadamard.ProductBounds": {
+   "pure": 25,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ComplexAnalysis.Hadamard.Products": {
+   "pure": 33,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ComplexAnalysis.Hadamard.Summability": {
+   "pure": 12,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ComplexAnalysis.PortChecks": {
+   "pure": 2,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ComplexAnalysis.Residues.Rectangle": {
+   "pure": 50,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ComplexAnalysis.Residues.ResidueCalcOnRectangles": {
+   "pure": 95,
+   "impure": 0
+  },
+  "PhysProof.Analysis.CoulombForm.FieldAnalysis.HardyField": {
+   "pure": 13,
+   "impure": 0
+  },
+  "PhysProof.Analysis.CoulombForm.FormDomain.TrialSmoothTest": {
+   "pure": 36,
+   "impure": 0
+  },
+  "PhysProof.Analysis.CoulombForm.FormDomain.WeakDerivative": {
+   "pure": 30,
+   "impure": 0
+  },
+  "PhysProof.Analysis.CoulombForm.Ionization.IntegratedStability": {
+   "pure": 6,
+   "impure": 0
+  },
+  "PhysProof.Analysis.CoulombForm.Model": {
+   "pure": 21,
+   "impure": 0
+  },
+  "PhysProof.Analysis.CoulombForm.RadialBounds.SquareCompletion": {
+   "pure": 30,
+   "impure": 0
+  },
+  "PhysProof.Analysis.CoulombForm.Variational.Electrostatic": {
+   "pure": 7,
+   "impure": 0
+  },
+  "PhysProof.Analysis.CoulombForm.Variational.FatouIntegrable": {
+   "pure": 1,
+   "impure": 0
+  },
+  "PhysProof.Analysis.CoulombForm.Variational.HardySquare": {
+   "pure": 2,
+   "impure": 0
+  },
+  "PhysProof.Analysis.CoulombForm.Variational.WeightedVariance": {
+   "pure": 14,
+   "impure": 0
+  },
   "PhysProof.Analysis.Distribution.OVDAdjointCounterexample": {
    "pure": 43,
    "impure": 0
@@ -5436,6 +5546,110 @@
   },
   "PhysProof.Analysis.Measure.SignedRiesz": {
    "pure": 62,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.CanonicalCalculus": {
+   "pure": 52,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.CanonicalGraph": {
+   "pure": 61,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.CanonicalPolar": {
+   "pure": 35,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.CanonicalTomita": {
+   "pure": 32,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.Commutant": {
+   "pure": 12,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.ErgodicAverages": {
+   "pure": 40,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.FiniteMoments": {
+   "pure": 13,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.FourierKernels": {
+   "pure": 25,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.FourierLocalization": {
+   "pure": 39,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.FourierOperators": {
+   "pure": 26,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.FourthMoments": {
+   "pure": 56,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.GaussianAverages": {
+   "pure": 29,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.KernelContinuity": {
+   "pure": 21,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.Mean": {
+   "pure": 30,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.Model": {
+   "pure": 46,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.ModularCovariance": {
+   "pure": 14,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.PolarCutoff": {
+   "pure": 30,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.PositiveKernels": {
+   "pure": 58,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.RealGraph": {
+   "pure": 50,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.Recovery": {
+   "pure": 14,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.SpectralCalculus": {
+   "pure": 35,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.StoneBridge": {
+   "pure": 8,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.StrongIntegrals": {
+   "pure": 24,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.StrongLimits": {
+   "pure": 6,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.TomitaFundamental": {
+   "pure": 22,
+   "impure": 0
+  },
+  "PhysProof.Analysis.ModularTheory.TomitaResolvent": {
+   "pure": 47,
    "impure": 0
   },
   "PhysProof.Analysis.PerronFrobenius": {
@@ -5686,6 +5900,42 @@
    "pure": 44,
    "impure": 0
   },
+  "PhysProof.Combinatorics.PlaneColoring.Assembly": {
+   "pure": 1,
+   "impure": 0
+  },
+  "PhysProof.Combinatorics.PlaneColoring.Basic": {
+   "pure": 8,
+   "impure": 0
+  },
+  "PhysProof.Combinatorics.PlaneColoring.Bounds": {
+   "pure": 5,
+   "impure": 0
+  },
+  "PhysProof.Combinatorics.PlaneColoring.Covering": {
+   "pure": 3,
+   "impure": 0
+  },
+  "PhysProof.Combinatorics.PlaneColoring.Lattice": {
+   "pure": 10,
+   "impure": 0
+  },
+  "PhysProof.Combinatorics.PlaneColoring.MeasurableAssembly": {
+   "pure": 1,
+   "impure": 0
+  },
+  "PhysProof.Combinatorics.PlaneColoring.MeasurableProper": {
+   "pure": 11,
+   "impure": 0
+  },
+  "PhysProof.Combinatorics.PlaneColoring.Metric": {
+   "pure": 10,
+   "impure": 0
+  },
+  "PhysProof.Combinatorics.PlaneColoring.Seven": {
+   "pure": 4,
+   "impure": 0
+  },
   "PhysProof.Computable.HydrogenSpectrum": {
    "pure": 11,
    "impure": 0
@@ -5802,6 +6052,238 @@
    "pure": 8,
    "impure": 0
   },
+  "PhysProof.Foundations.Complexity.CookLevin.BitTransfer": {
+   "pure": 13,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.BoundedExpr": {
+   "pure": 146,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.BoundedMachine": {
+   "pure": 69,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.CNFExpansion": {
+   "pure": 40,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.CNFFamilyMachine": {
+   "pure": 32,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.CNFSerialization": {
+   "pure": 51,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.CSPWriter": {
+   "pure": 56,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.CertificatePadding": {
+   "pure": 11,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.ContextClosure": {
+   "pure": 12,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.DuplicateMachine": {
+   "pure": 23,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.EmbeddingChecks": {
+   "pure": 11,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.Encoding": {
+   "pure": 21,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.EnvelopeRoundTrip": {
+   "pure": 3,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.ExprCompiler": {
+   "pure": 51,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.ExprDefinability": {
+   "pure": 92,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.FiniteAlphabetBridge": {
+   "pure": 3,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.FrameDecoderMachine": {
+   "pure": 46,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.FrameValidityMachine": {
+   "pure": 29,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.FramingMachine": {
+   "pure": 26,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.HornerMachine": {
+   "pure": 198,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.ListDefinability": {
+   "pure": 13,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.MachineEmbedding": {
+   "pure": 43,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.MachinePrimitives": {
+   "pure": 12,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.MapSecondMachine": {
+   "pure": 36,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.MarkerEnvelope": {
+   "pure": 27,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.MarkerParserMachine": {
+   "pure": 39,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.Model": {
+   "pure": 21,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.NPTableau": {
+   "pure": 253,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.OutputCompiler": {
+   "pure": 99,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.OutputDefinability": {
+   "pure": 31,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.PaddingMachine": {
+   "pure": 29,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.PairSplitMachine": {
+   "pure": 17,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.PolynomialMachine": {
+   "pure": 133,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.PortChecks": {
+   "pure": 1,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.ReverseVerifier": {
+   "pure": 13,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.SerializedTableau": {
+   "pure": 42,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.StackDSL": {
+   "pure": 164,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.StackDSLOps": {
+   "pure": 47,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.StackMachines": {
+   "pure": 40,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.StepDefinability": {
+   "pure": 46,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.SwapMachine": {
+   "pure": 26,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.TableauAcceptance": {
+   "pure": 5,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.TableauIndexing": {
+   "pure": 18,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.TableauQueries": {
+   "pure": 49,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.TimedTableau": {
+   "pure": 29,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.TransducerCopy": {
+   "pure": 36,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.UnaryAdd": {
+   "pure": 26,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.UnaryCompare": {
+   "pure": 13,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.UnaryDecision": {
+   "pure": 31,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.UnaryLoops": {
+   "pure": 35,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.UnaryMultiply": {
+   "pure": 95,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.UnaryPadding": {
+   "pure": 14,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.VerifierAssembly": {
+   "pure": 8,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.WordLengthMachine": {
+   "pure": 17,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.CookLevin.WordSelectors": {
+   "pure": 19,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.FiniteAlphabet": {
+   "pure": 55,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.FiniteComposition": {
+   "pure": 204,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.FiniteMachineTrace": {
+   "pure": 19,
+   "impure": 0
+  },
   "PhysProof.Foundations.Complexity.PhysicalSearchBudget": {
    "pure": 9,
    "impure": 0
@@ -5810,8 +6292,60 @@
    "pure": 22,
    "impure": 0
   },
+  "PhysProof.Foundations.Complexity.PolyTimeClosure": {
+   "pure": 6,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.QMA": {
+   "pure": 132,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.QMAClassical": {
+   "pure": 32,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.QMAGateAction": {
+   "pure": 8,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.QMAReversible": {
+   "pure": 20,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.QMAToffoli": {
+   "pure": 35,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.QMAUnitary": {
+   "pure": 33,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Complexity.QuantumEncoding": {
+   "pure": 98,
+   "impure": 0
+  },
   "PhysProof.Foundations.Complexity.RandomSAT": {
    "pure": 32,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Computability.CounterUniversality.CounterMachine": {
+   "pure": 71,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Computability.CounterUniversality.MacroMachine": {
+   "pure": 211,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Computability.CounterUniversality.PortChecks": {
+   "pure": 1,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Computability.CounterUniversality.RecursiveEnumeration": {
+   "pure": 120,
+   "impure": 0
+  },
+  "PhysProof.Foundations.Computability.CounterUniversality.TuringSimulation": {
+   "pure": 210,
    "impure": 0
   },
   "PhysProof.Foundations.ComputableAnalysis.CertifiedApproximation": {
@@ -6067,7 +6601,7 @@
    "impure": 0
   },
   "PhysProof.Foundations.Metatheory.PvsNPCompiled": {
-   "pure": 186,
+   "pure": 209,
    "impure": 3
   },
   "PhysProof.Foundations.Metatheory.RevElephantTaxonomy": {
@@ -6266,6 +6800,10 @@
    "pure": 15,
    "impure": 0
   },
+  "PhysProof.Geometry.FiberBundle.ChartedPathTransport": {
+   "pure": 53,
+   "impure": 0
+  },
   "PhysProof.Geometry.FiberBundle.Connection": {
    "pure": 130,
    "impure": 13
@@ -6290,6 +6828,10 @@
    "pure": 11,
    "impure": 0
   },
+  "PhysProof.Geometry.FiberBundle.FiniteTransport": {
+   "pure": 62,
+   "impure": 0
+  },
   "PhysProof.Geometry.FiberBundle.GaugeQuotient": {
    "pure": 0,
    "impure": 2
@@ -6300,6 +6842,10 @@
   },
   "PhysProof.Geometry.FiberBundle.GeneralC1Assembly": {
    "pure": 15,
+   "impure": 0
+  },
+  "PhysProof.Geometry.FiberBundle.GluedHorizontalLift": {
+   "pure": 9,
    "impure": 0
   },
   "PhysProof.Geometry.FiberBundle.HolonomyIdentification": {
@@ -6338,12 +6884,28 @@
    "pure": 73,
    "impure": 0
   },
+  "PhysProof.Geometry.FiberBundle.OpenFrameChange": {
+   "pure": 22,
+   "impure": 0
+  },
+  "PhysProof.Geometry.FiberBundle.OpenPlanarTransport": {
+   "pure": 67,
+   "impure": 0
+  },
   "PhysProof.Geometry.FiberBundle.ParallelTransportAlong": {
    "pure": 11,
    "impure": 0
   },
+  "PhysProof.Geometry.FiberBundle.PlanarAtlasExamples": {
+   "pure": 32,
+   "impure": 0
+  },
   "PhysProof.Geometry.FiberBundle.PlanarConnectionC1": {
    "pure": 30,
+   "impure": 0
+  },
+  "PhysProof.Geometry.FiberBundle.PlanarPathLift": {
+   "pure": 108,
    "impure": 0
   },
   "PhysProof.Geometry.FiberBundle.PlaquetteModel": {
@@ -6364,6 +6926,10 @@
   },
   "PhysProof.Geometry.FiberBundle.SecondOrderTransport": {
    "pure": 26,
+   "impure": 0
+  },
+  "PhysProof.Geometry.FiberBundle.SmoothPlanarConnection": {
+   "pure": 81,
    "impure": 0
   },
   "PhysProof.Geometry.FiberBundle.UnitaryBundleLift": {
@@ -6558,8 +7124,16 @@
    "pure": 53,
    "impure": 5
   },
+  "PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions": {
+   "pure": 18,
+   "impure": 0
+  },
   "PhysProof.Physics.QFT.Axioms.WightmanAxioms": {
    "pure": 64,
+   "impure": 0
+  },
+  "PhysProof.Physics.QFT.Constructive.ActivatedPlaquette": {
+   "pure": 11,
    "impure": 0
   },
   "PhysProof.Physics.QFT.Constructive.ClusterExpansion": {
@@ -6682,6 +7256,10 @@
    "pure": 19,
    "impure": 0
   },
+  "PhysProof.Physics.Quantum.CHSHExpectation": {
+   "pure": 26,
+   "impure": 0
+  },
   "PhysProof.Physics.Quantum.CloningOptimality": {
    "pure": 28,
    "impure": 0
@@ -6690,12 +7268,32 @@
    "pure": 27,
    "impure": 0
   },
+  "PhysProof.Physics.Quantum.EntangledGames": {
+   "pure": 46,
+   "impure": 0
+  },
+  "PhysProof.Physics.Quantum.GridState": {
+   "pure": 26,
+   "impure": 0
+  },
+  "PhysProof.Physics.Quantum.GroverThreeQubit": {
+   "pure": 17,
+   "impure": 0
+  },
   "PhysProof.Physics.Quantum.HarmonicOscillator": {
    "pure": 103,
    "impure": 0
   },
   "PhysProof.Physics.Quantum.HilbertSpaceQM": {
    "pure": 81,
+   "impure": 0
+  },
+  "PhysProof.Physics.Quantum.HydrogenForm": {
+   "pure": 7,
+   "impure": 1
+  },
+  "PhysProof.Physics.Quantum.IdentityChannelCapacity": {
+   "pure": 44,
    "impure": 0
   },
   "PhysProof.Physics.Quantum.JacobsonDerivation": {
@@ -6722,6 +7320,10 @@
    "pure": 15,
    "impure": 1
   },
+  "PhysProof.Physics.Quantum.SingletBorn": {
+   "pure": 11,
+   "impure": 0
+  },
   "PhysProof.Physics.Quantum.TsirelsonBound": {
    "pure": 6,
    "impure": 0
@@ -6741,6 +7343,10 @@
   "PhysProof.Targets.GrandUnification": {
    "pure": 7,
    "impure": 18
+  },
+  "PhysProof.Targets.GridAreaLaw": {
+   "pure": 9,
+   "impure": 1
   },
   "PhysProof.Targets.HolographicEntropy": {
    "pure": 28,
@@ -6789,6 +7395,14 @@
   "PhysProof.Targets.YangMillsMassGap": {
    "pure": 1,
    "impure": 12
+  },
+  "PhysProof.Topology.PresentationVanKampen": {
+   "pure": 33,
+   "impure": 0
+  },
+  "PhysProof.Topology.SphereCover": {
+   "pure": 20,
+   "impure": 0
   },
   "PhysProof.Util.AssertNotAxiom": {
    "pure": 4,
@@ -6882,12 +7496,20 @@
    "pure": 59,
    "impure": 0
   },
+  "PhysProof.Validation.CosmologyGravity.GW250114MassesTest": {
+   "pure": 35,
+   "impure": 0
+  },
   "PhysProof.Validation.CosmologyGravity.GW250114RingdownTest": {
    "pure": 80,
    "impure": 0
   },
   "PhysProof.Validation.CosmologyGravity.GravitationalWaveTest": {
    "pure": 95,
+   "impure": 0
+  },
+  "PhysProof.Validation.CosmologyGravity.HawkingRadiatedEnergy": {
+   "pure": 13,
    "impure": 0
   },
   "PhysProof.Validation.CosmologyGravity.NeutronInterferometryTest": {
@@ -6934,6 +7556,10 @@
    "pure": 48,
    "impure": 0
   },
+  "PhysProof.Validation.LandauerLadderTest": {
+   "pure": 51,
+   "impure": 0
+  },
   "PhysProof.Validation.LandauerTest": {
    "pure": 35,
    "impure": 0
@@ -6948,6 +7574,10 @@
   },
   "PhysProof.Validation.MutationTest": {
    "pure": 18,
+   "impure": 0
+  },
+  "PhysProof.Validation.Omnibus": {
+   "pure": 75,
    "impure": 0
   },
   "PhysProof.Validation.PageWoottersTimeEmergenceTest": {
@@ -6974,6 +7604,10 @@
    "pure": 41,
    "impure": 0
   },
+  "PhysProof.Validation.ParticlePhysics.ChargeAndUnitarityTest": {
+   "pure": 85,
+   "impure": 0
+  },
   "PhysProof.Validation.ParticlePhysics.ConstructiveQFTTest": {
    "pure": 13,
    "impure": 0
@@ -6992,6 +7626,10 @@
   },
   "PhysProof.Validation.ParticlePhysics.HiggsTest": {
    "pure": 35,
+   "impure": 0
+  },
+  "PhysProof.Validation.ParticlePhysics.HydrogenLikeLadderTest": {
+   "pure": 98,
    "impure": 0
   },
   "PhysProof.Validation.ParticlePhysics.HydrogenSpectrumTest": {
@@ -7090,12 +7728,28 @@
    "pure": 17,
    "impure": 0
   },
+  "PhysProof.Validation.QuantumInfo.CHSHCorpusTest": {
+   "pure": 105,
+   "impure": 0
+  },
+  "PhysProof.Validation.QuantumInfo.CHSHPrediction": {
+   "pure": 13,
+   "impure": 0
+  },
+  "PhysProof.Validation.QuantumInfo.DerivedQuantumBenchmarks": {
+   "pure": 2,
+   "impure": 0
+  },
   "PhysProof.Validation.QuantumInfo.HBTCoherenceTest": {
    "pure": 50,
    "impure": 0
   },
   "PhysProof.Validation.QuantumInfo.HOMDipTest": {
    "pure": 53,
+   "impure": 0
+  },
+  "PhysProof.Validation.QuantumInfo.IdentityCapacityBenchmark": {
+   "pure": 2,
    "impure": 0
   },
   "PhysProof.Validation.QuantumInfo.MerminGHZTest": {
@@ -7146,6 +7800,10 @@
    "pure": 48,
    "impure": 0
   },
+  "PhysProof.Validation.Unified": {
+   "pure": 3,
+   "impure": 0
+  },
   "PhysProof.Validation.VericodingTest": {
    "pure": 158,
    "impure": 0
@@ -7183,5 +7841,5 @@
    "impure": 2
   }
  },
- "olean_max_mtime": 1791349140.0658073
+ "olean_max_mtime": 1791569579.0729656
 }

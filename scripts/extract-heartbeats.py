@@ -67,7 +67,7 @@ OUT = ROOT / "heartbeats.json"
 # that caused the old 252/219/244 count disagreement). Named groups:
 # sub / num / rest.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _heartbeat_re import HB_HEADER_RE  # noqa: E402
+from _heartbeat_re import HB_HEADER_RE, label as heartbeat_label  # noqa: E402
 import plg_lib  # noqa: E402  (Plain-Language Gloss extraction)
 
 # PLG confidence marker — stripped from the displayed body like the haiku
@@ -228,7 +228,7 @@ def parse(text: str) -> list[dict]:
     matches = list(HB_HEADER_RE.finditer(text))
     for i, m in enumerate(matches):
         subagent = m.group("sub") or ""
-        label = m.group("num")
+        label = heartbeat_label(m)
         header_tail = m.group("rest") or ""
         start = m.end()
         end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
@@ -258,7 +258,7 @@ def parse(text: str) -> list[dict]:
         body_no_svg = _strip_date_title_line(body_no_svg)
 
         entry = {
-            "n": int(label),
+            "n": int(m.group("num")) if m.group("num") is not None else None,
             "label": label,
             "subagent": subagent,
             "date": _date_from_block(block),

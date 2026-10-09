@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-07T23:55:16.155950+00:00",
+  "generated": "2026-10-09T05:27:04.462134+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -127,7 +127,7 @@
     {
       "decl": "qhe_resistance",
       "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
-      "line": 199,
+      "line": 205,
       "check": "year-source-mismatch",
       "severity": "low",
       "detail": "`year := 2019` but the only year in `source` is 1980 \u2014 one of the two is wrong, or the record is deliberately dated to a re-analysis (say so in the docstring and add `hygiene-ok`).",
@@ -141,7 +141,7 @@
     {
       "decl": "bcs_ratio_tin",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
-      "line": 273,
+      "line": 279,
       "check": "year-source-mismatch",
       "severity": "low",
       "detail": "`year := 1957` but the only year in `source` is 2005 \u2014 one of the two is wrong, or the record is deliberately dated to a re-analysis (say so in the docstring and add `hygiene-ok`).",
@@ -155,7 +155,7 @@
     {
       "decl": "bcs_ratio_aluminum",
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
-      "line": 293,
+      "line": 304,
       "check": "year-source-mismatch",
       "severity": "low",
       "detail": "`year := 1957` but the only year in `source` is 2005 \u2014 one of the two is wrong, or the record is deliberately dated to a re-analysis (say so in the docstring and add `hygiene-ok`).",
@@ -165,6 +165,17 @@
       "year": 1957,
       "source_year": 2005,
       "source": "Kittel, Introduction to Solid State Physics (8th ed., 2005), Ch. 10"
+    },
+    {
+      "decl": "aluminum_coherence_length",
+      "file": "PhysProof/Validation/CondensedMatter/CondensedMatterClassicsTest.lean",
+      "line": 408,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "Aluminum BCS coherence length \u03be\u2080",
+      "value": "1600",
+      "uncertainty": "100"
     },
     {
       "decl": "josephson_si_2019",
@@ -178,9 +189,20 @@
       "uncertainty": "1/1000"
     },
     {
+      "decl": "london_penetration_al",
+      "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
+      "line": 214,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "London penetration depth (aluminum)",
+      "value": "50",
+      "uncertainty": "5"
+    },
+    {
       "decl": "nb_critical_temp",
       "file": "PhysProof/Validation/CondensedMatter/SuperconductorTest.lean",
-      "line": 222,
+      "line": 233,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
@@ -297,15 +319,59 @@
       "uncertainty": "1/10000"
     },
     {
+      "decl": "holevo_qubit_bound",
+      "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
+      "line": 270,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "Classical information per qubit preparation (Holevo bound)",
+      "value": "1",
+      "uncertainty": "1/50"
+    },
+    {
       "decl": "holevo_superluminal_claim",
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 395,
+      "line": 401,
       "check": "empty-doi-on-cited-record",
       "severity": "low",
       "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
       "experimentName": "hypothetical super-Holevo claim (falsifier probe)",
       "value": "5/2",
       "uncertainty": "1/50"
+    },
+    {
+      "decl": "top_mass_atlas",
+      "file": "PhysProof/Validation/ParticlePhysics/TopQuarkTest.lean",
+      "line": 172,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "Top quark mass (attributed to ATLAS 2024; source unverified)",
+      "value": "4313/25",
+      "uncertainty": "21/50"
+    },
+    {
+      "decl": "grb221009a_photon_energy_high",
+      "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
+      "line": 282,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "GRB 221009A claimed ~251 TeV photon (contested)",
+      "value": "251",
+      "uncertainty": "10"
+    },
+    {
+      "decl": "hom_dip_on_chip_modern",
+      "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+      "line": 199,
+      "check": "empty-doi-on-cited-record",
+      "severity": "low",
+      "detail": "empty `doi` on a record that is referenced from a theorem/lemma \u2014 the proof's empirical anchor is not traceable to a published source.",
+      "experimentName": "HOM dip visibility (modern on-chip silicon photonics)",
+      "value": "99/100",
+      "uncertainty": "1/100"
     },
     {
       "decl": "sat3_sat_count_n60_a70",
@@ -486,7 +552,7 @@
     {
       "decl": "energy_to_surpass_biosphere_measurement",
       "file": "PhysProof/Validation/SolarComputeTest.lean",
-      "line": 226,
+      "line": 236,
       "check": "year-source-mismatch",
       "severity": "low",
       "detail": "`year := 2016` but the only year in `source` is 1961 \u2014 one of the two is wrong, or the record is deliberately dated to a re-analysis (say so in the docstring and add `hygiene-ok`).",
@@ -518,18 +584,6 @@
       "experimentName": "Apple M4 Max 2025 effective ops/sec \u2014 Moore's law anchor",
       "value": "15000000000000",
       "uncertainty": "5000000000000"
-    },
-    {
-      "decl": "qhe_alpha_inverse",
-      "file": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
-      "line": 212,
-      "check": "stale-codata-edition",
-      "severity": "informational",
-      "detail": "cites CODATA 2018; the current adjustment is CODATA 2022. Staleness is not an error \u2014 the project deliberately retains superseded editions for shift detection \u2014 but the record should say which it is.",
-      "experimentName": "Fine structure constant \u03b1\u207b\u00b9 (QHE + CODATA)",
-      "value": "34258999771/250000000",
-      "uncertainty": "21/1000000000",
-      "cited_edition": 2018
     },
     {
       "decl": "josephson_constant_KJ_2019",
@@ -593,19 +647,19 @@
     {
       "decl": "alpha_inverse_codata2022",
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 208,
+      "line": 211,
       "check": "cross-source-tension",
       "severity": "informational",
       "detail": "\"inverse fine structure constant\" is encoded from two different sources with NON-OVERLAPPING intervals: alpha_inverse_codata2022 = 137035999177/1000000000 \u00b1 21/1000000000 (Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phy) vs alpha_inverse_codata2018 = 34258999771/250000000 \u00b1 21/1000000000 (Tiesinga et al., Rev. Mod. Phys. 93, 025010 (2021)). This is usually a genuine experimental tension or a deliberate historical pair (e.g. the CODATA 2018/2022 \u03b1\u207b\u00b9 shift), not an error.",
       "experimentName": "Inverse fine structure constant (CODATA 2022)",
       "value": "137035999177/1000000000",
       "uncertainty": "21/1000000000",
-      "counterpart": "alpha_inverse_codata2018 @ PhysProof/Validation/FundamentalConstantsTest.lean:221"
+      "counterpart": "alpha_inverse_codata2018 @ PhysProof/Validation/FundamentalConstantsTest.lean:224"
     },
     {
       "decl": "alpha_inverse_codata2018",
       "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
-      "line": 221,
+      "line": 224,
       "check": "stale-codata-edition",
       "severity": "informational",
       "detail": "cites CODATA 2018; the current adjustment is CODATA 2022. Staleness is not an error \u2014 the project deliberately retains superseded editions for shift detection \u2014 but the record should say which it is.",
@@ -713,7 +767,7 @@
     {
       "decl": "pion_mass_pdg",
       "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-      "line": 271,
+      "line": 291,
       "check": "stale-pdg-edition",
       "severity": "informational",
       "detail": "cites PDG 2022; the Review of Particle Physics is updated annually (current 2026).",
@@ -723,9 +777,21 @@
       "cited_edition": 2022
     },
     {
+      "decl": "higgs_mass_combined",
+      "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
+      "line": 141,
+      "check": "stale-pdg-edition",
+      "severity": "informational",
+      "detail": "cites PDG 2022; the Review of Particle Physics is updated annually (current 2026).",
+      "experimentName": "Higgs boson mass (PDG 2022 world average)",
+      "value": "501/4",
+      "uncertainty": "17/100",
+      "cited_edition": 2022
+    },
+    {
       "decl": "higgs_vev",
       "file": "PhysProof/Validation/ParticlePhysics/HiggsTest.lean",
-      "line": 170,
+      "line": 172,
       "check": "stale-pdg-edition",
       "severity": "informational",
       "detail": "cites PDG 2022; the Review of Particle Physics is updated annually (current 2026).",
@@ -749,7 +815,7 @@
     {
       "decl": "rydbergFrequency",
       "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
-      "line": 191,
+      "line": 195,
       "check": "stale-codata-edition",
       "severity": "informational",
       "detail": "cites CODATA 2018; the current adjustment is CODATA 2022. Staleness is not an error \u2014 the project deliberately retains superseded editions for shift detection \u2014 but the record should say which it is.",
@@ -785,7 +851,7 @@
     {
       "decl": "grb221009a_time_lag_bound",
       "file": "PhysProof/Validation/QuantumGravity/LorentzViolationGRBTest.lean",
-      "line": 270,
+      "line": 305,
       "check": "zero-value-with-uncertainty",
       "severity": "informational",
       "detail": "value is exactly 0 with uncertainty 1 \u2014 this is a bound, not a central value; `consistentWith` on it asserts only |x| \u2264 1.",
@@ -858,7 +924,7 @@
     {
       "decl": "sub_landauer_mutant",
       "file": "PhysProof/Validation/LandauerTest.lean",
-      "line": 449,
+      "line": 463,
       "experimentName": "sub-Landauer MUTANT (docstring example 0.5 \u00b1 0.05, deliberately hypothetical)",
       "source": "Falsifier \u2014 hypothetical sub-Landauer complete-erasure claim (kernelizes the LandauerTest instance docstring example)",
       "reason": "placeholder/mutation-test record \u2014 excluded from findings, listed so the exclusion stays visible"
@@ -1013,22 +1079,22 @@
     }
   ],
   "stats": {
-    "literal_field_sites": 364,
-    "literals_seen": 363,
-    "literal_sites_upper_bound": 364,
-    "records_parsed": 356,
+    "literal_field_sites": 387,
+    "literals_seen": 385,
+    "literal_sites_upper_bound": 387,
+    "records_parsed": 378,
     "records_skipped": 7,
-    "physics_records": 343,
+    "physics_records": 365,
     "toy_records_excluded": 13,
-    "parse_success_rate": 97.8,
-    "head_vs_field_site_gap": 1,
+    "parse_success_rate": 97.7,
+    "head_vs_field_site_gap": 2,
     "skip_reasons": {
       "derived combinator (uncertainty-propagation def)": 6,
       "documentation `example`, not a database record": 1
     },
     "unparsed_value_forms": [],
     "unparsed_uncertainty_forms": [],
-    "suppressed_records": 15,
+    "suppressed_records": 18,
     "zero_uncertainty_records": 99,
     "zero_uncertainty_buckets": {
       "exact-count": 42,
@@ -1039,35 +1105,35 @@
       "proposal-design": 5
     },
     "value_quote_forms": {
-      "decimal": 189,
-      "integer": 129,
-      "exact-rational": 18,
-      "compound": 9,
+      "decimal": 205,
+      "integer": 132,
+      "exact-rational": 19,
+      "compound": 11,
       "scientific": 11
     },
     "sigfig_status": {
-      "coherent": 223,
+      "coherent": 242,
       "skipped: single-significant-digit integer reference value carries no decimal-place claim": 8,
       "n/a (uncertainty is exactly 0)": 99,
-      "skipped: value written as `compound` \u2014 no decimal resolution is defined for it": 9,
+      "skipped: value written as `compound` \u2014 no decimal resolution is defined for it": 11,
       "over-quoted": 3,
       "under-quoted": 1,
-      "skipped: value written as `exact-rational` \u2014 no decimal resolution is defined for it": 13
+      "skipped: value written as `exact-rational` \u2014 no decimal resolution is defined for it": 14
     },
-    "findings_total": 69,
+    "findings_total": 75,
     "findings_by_check": {
       "uncertainty-exceeds-value": 6,
       "sigfig-over-quoted": 1,
-      "empty-doi-on-cited-record": 31,
+      "empty-doi-on-cited-record": 37,
       "year-source-mismatch": 7,
-      "stale-codata-edition": 6,
+      "stale-codata-edition": 5,
       "cross-source-tension": 4,
       "zero-value-with-uncertainty": 3,
-      "stale-pdg-edition": 11
+      "stale-pdg-edition": 12
     },
     "findings_by_severity": {
       "high": 7,
-      "low": 38,
+      "low": 44,
       "informational": 24
     },
     "duplicate_cluster_count": 0

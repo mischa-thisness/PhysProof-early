@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-08T00:09:47.144898+00:00",
+  "generated": "2026-10-09T18:20:52.945653+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -1069,7 +1069,12 @@
           "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
-      "bonus": [],
+      "bonus": [
+        {
+          "name": "stable_20_sessions",
+          "value": 5.0
+        }
+      ],
       "score": 100.0,
       "dominant_factor": "none",
       "cross_reports": []
@@ -1088,7 +1093,12 @@
           "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
-      "bonus": [],
+      "bonus": [
+        {
+          "name": "stable_20_sessions",
+          "value": 5.0
+        }
+      ],
       "score": 100.0,
       "dominant_factor": "none",
       "cross_reports": []
@@ -3419,7 +3429,12 @@
           "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
-      "bonus": [],
+      "bonus": [
+        {
+          "name": "stable_20_sessions",
+          "value": 5.0
+        }
+      ],
       "score": 100.0,
       "dominant_factor": "none",
       "cross_reports": []
@@ -3438,7 +3453,12 @@
           "evidence": "closure_source=exact; weakest axiom in node closure: (none \u2014 clean)"
         }
       ],
-      "bonus": [],
+      "bonus": [
+        {
+          "name": "stable_20_sessions",
+          "value": 5.0
+        }
+      ],
       "score": 100.0,
       "dominant_factor": "none",
       "cross_reports": []
@@ -12948,6 +12968,30 @@
       "cross_reports": []
     },
     {
+      "name": "coulomb_selfadjoint_realization_unconditional",
+      "file": "PhysProof/Physics/Quantum/HydrogenForm.lean",
+      "status": "open",
+      "proof_kind": "open",
+      "base": 0.0,
+      "base_reason": "status=open",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=none; no stratified node for file"
+        },
+        {
+          "name": "unused_hypothesis",
+          "value": 0.7,
+          "evidence": "unused: hZ (confidence=high)"
+        }
+      ],
+      "bonus": [],
+      "score": 0.0,
+      "dominant_factor": "base(status=open)",
+      "cross_reports": []
+    },
+    {
       "name": "null_determines_tensor",
       "file": "PhysProof/Physics/Quantum/JacobsonDerivation.lean",
       "status": "done",
@@ -13468,6 +13512,25 @@
       "bonus": [],
       "score": 15.0,
       "dominant_factor": "axiom_closure_min_level",
+      "cross_reports": []
+    },
+    {
+      "name": "uniform_area_law_unconditional",
+      "file": "PhysProof/Targets/GridAreaLaw.lean",
+      "status": "open",
+      "proof_kind": "open",
+      "base": 0.0,
+      "base_reason": "status=open",
+      "factors": [
+        {
+          "name": "axiom_closure_min_level",
+          "value": 1.0,
+          "evidence": "closure_source=none; no stratified node for file"
+        }
+      ],
+      "bonus": [],
+      "score": 0.0,
+      "dominant_factor": "base(status=open)",
       "cross_reports": []
     },
     {
@@ -15622,10 +15685,10 @@
     }
   ],
   "stats": {
-    "count": 707,
+    "count": 709,
     "excluded_stale": 157,
     "decile_histogram": [
-      81,
+      83,
       113,
       71,
       8,
@@ -15637,9 +15700,9 @@
       317
     ],
     "decile_sparkline": "\u2582\u2583\u2582 \u2581   \u2581\u2588",
-    "mean": 59.45,
+    "mean": 59.28,
     "median": 72.2,
-    "count_below_50": 331,
+    "count_below_50": 333,
     "done_count_below_50": 291,
     "ten_lowest": [
       {
@@ -15695,8 +15758,8 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-10-07T23:43:45.240845+00:00",
-    "prev_mean": 59.45,
+    "prev_generated": "2026-10-09T17:25:42.388010+00:00",
+    "prev_mean": 59.28,
     "mean_delta": 0.0,
     "changed": 0,
     "new_declarations": [],

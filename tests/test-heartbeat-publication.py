@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Heartbeat publication controls in isolated directories; no real network."""
 import os
+import json
 from pathlib import Path
 import shutil
 import subprocess
@@ -70,6 +71,23 @@ class HeartbeatPublicationTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn('local heartbeat retained', result.stderr)
         self.assert_retained()
+
+    def test_named_label_is_extracted_before_sync(self):
+        for name in ('extract-heartbeats.py', '_heartbeat_re.py', 'plg_lib.py'):
+            shutil.copy2(ROOT / 'scripts' / name, self.root / 'scripts' / name)
+        self.stub_sync('test -s "$(dirname "$0")/../heartbeats.json" || exit 1\n'
+                       'echo "  heartbeats.json synced to dashboard (100 bytes)"')
+        result = subprocess.run([
+            'bash', str(self.root / 'scripts/emit-heartbeat.sh'), 'Codex / return journey',
+            '--session', '928', '--title', 'Return journey', '--plg-conf', '90',
+            'In plain language: retracing a route returns home.'
+        ], env=self.env, capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        data = json.loads((self.root / 'heartbeats.json').read_text())
+        self.assertEqual(data['count'], 2)
+        self.assertEqual(data['latest_label'], 'Codex / return journey')
+        self.assertEqual(data['entries'][0]['session'], '928')
+        self.assertEqual(data['entries'][1]['body_md'], 'Existing entry.')
 
 
 if __name__ == '__main__':

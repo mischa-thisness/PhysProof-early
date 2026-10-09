@@ -9,21 +9,21 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 The state below is generated context, not proof that the current checkout builds.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-07T18:09:57-06:00 -->
+<!-- Last updated: 2026-10-09T12:21:01-06:00 -->
 
 ## Current Project State
 
 ### Build
-Build not verified at session end (.lean files changed after the last verified clean build — run `lake build`).
+Build completed successfully.
 
 ### Sorry Stats
-- Open: 7 (+1 orphaned DB record(s) with no live declaration)
+- Open: 9 (+1 orphaned DB record(s) with no live declaration)
 - Permanent (by design): 32 — documented admissions; DO NOT DISCHARGE
-- Sorry tokens in source: 39 (= open + permanent)
+- Sorry tokens in source: 41 (= open + permanent)
 - Done: 650 — 559 genuine · 70 axiom-discharged · 21 specified (conditional-form)
 - Done (historical): 821 — 157 excluded as stale: 132 vanished, 23 missing-file, 2 now-axiom (provenance recount 2026-06-16)
 - Vacuous: 3 (trivial/True — not real proofs)
-- Ready: 7
+- Ready: 9
 - Blocked: 0
 - Stuck: 0
 
@@ -42,9 +42,7 @@ Build not verified at session end (.lean files changed after the last verified c
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       921 sessions
+       928 sessions
 
 ### Next Priority
-Read `docs/SESSION-CONTINUITY.md`. Add the authored capsule with `python3 scripts/session-record.py add --file INPUT.json`, then run `python3 scripts/session-record.py check --session 921`. Record future work as explicit decisions; this draft creates none.
-
-Auto-generated: yes
+(check latest journal)

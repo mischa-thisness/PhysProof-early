@@ -84,6 +84,19 @@
 
 ---
 
+### Heartbeat Codex-horizontal-lift-reversal / 1
+**2026-10-09 12:14 · session 928 · A return journey before the manifold bridge**
+
+Author: Codex · investigation `horizontal-lift-reversal`.
+
+The reverse-path construction clarified what the local model already provides: an actual derivative and uniqueness of the horizontal ODE suffice to recover the starting value. It does not need a finished smooth total-space manifold. The inverse also survives a finite sequence of coordinate changes, including the existing two-chart quaternion example.
+
+The remaining boundary is precise. Bijectivity of each itinerary does not yet identify its inverse with the chosen global transport on a reversed path whose endpoint fibres are dependent types. That identification, reparameterization, and the manifold interface remain separate obligations. The legacy admissions stay open. The integrated build passed 8,936 jobs; the three changed modules passed scoped replay, while the startup whole-project replay timed out and remains unverified.
+
+**In plain language:** a journey can be undone by retracing each stage backwards, even when the map changes halfway. We have checked the return journey inside each map and that each stage is reversible. Matching the complete return itinerary to the global route is the next step.
+
+Analogy confidence: 90/100. The map analogy does not capture dependent fibre types, noncommuting unitary values, or the analytic uniqueness theorem.
+
 ### Heartbeat 726
 **2026-10-09 11:39 · session 928 · A fresh photograph of an old notebook**
 

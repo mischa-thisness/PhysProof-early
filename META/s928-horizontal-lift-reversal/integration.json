@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T18:14:34.174693+00:00",
+  "integrated_commit": "4ef922ee36a5442cffb003179353a7af0c8fb6c0",
+  "proof_source_commit": "8c99eaf64330ed34ca73d9f925c4ad20e2f0c82c",
+  "source_files_match_commits": true,
+  "input_sha256": {
+    "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean": "86bc4af609c55ce8bac0275d10e02f85c9c7a0a221bb0da2b654ad60aa5450d0",
+    "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean": "8a9009da54af94c12497ea00ce647b07f7c265a01b176a66908503e477b57758",
+    "PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.lean": "c5bc6c8a2906170511eb55c4e201e7c3f465ab7e4fe48e4ca8bc8b04af3121d6",
+    "PhysProof.lean": "39bbca95b5ef22e38dc434430014f91739f69f3449924351e05cf7d21d4ba4ba",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1"
+  },
+  "scope": "Local cached full build on integrated main. Dashboard smoke ran on the dashboard parent before the proof-only merge. No independent full kernel replay or fresh public bootstrap is claimed.",
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8936 jobs; 0 errors in 17990 declarations plus 19952 automatically generated declarations; all six linters passed."
+    },
+    {
+      "command": "node tests/dashboard-smoke.js",
+      "exit_code": 0,
+      "result": "All hard assertions passed; one soft D3 fallback warning."
+    },
+    {
+      "command": "python3 scripts/session-record.py check --session 928",
+      "exit_code": 0,
+      "result": "Both investigation capsules validated."
+    },
+    {
+      "command": "python3 scripts/smoke-session-svg.py --strict --require-twin --require-sketch --require-contrast JOURNAL/session-928.svg JOURNAL/session-928.mobile.svg JOURNAL/session-928-horizontal-lift-reversal.svg JOURNAL/session-928-horizontal-lift-reversal.mobile.svg",
+      "exit_code": 0,
+      "result": "All four SVG files clean."
+    }
+  ],
+  "logs": {
+    "integrated-build.log.gz": {
+      "sha256": "dc3c841b5e663a1533098cddea3064f96ec9cba36de2474639a4d7e4eef9805f",
+      "uncompressed_sha256": "10ed31fe3a2798741ed526510a3c1fbfcf41ff9eeeeb311fb9bfc578e55af2b1"
+    },
+    "integration-dashboard-smoke.log.gz": {
+      "sha256": "08a55527502471018353b9625fef9e3ad6105eff7251bdf4aae05f7aa24d3c3e",
+      "uncompressed_sha256": "f21f22d8980f01645c4b6fbc423f83090b77ecd4074e7abd23fa5de77feaac7d"
+    }
+  },
+  "whole_project_replay": "Session 928 startup replay timed out after 900 seconds; not verified. Earlier scoped replay remains limited to three modules."
+}

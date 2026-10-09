@@ -1,32 +1,35 @@
 {
-  "generated": "2026-10-07T23:55:27.155956+00:00",
+  "generated": "2026-10-09T05:27:11.645721+00:00",
   "root": "PhysProof",
   "undisclosed": [
     {
-      "name": "isOpen_cexP",
+      "name": "hydrogen_ladder_ratio_is_quotient",
       "kind": "theorem",
-      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
-      "line": 959,
-      "closer": "term-rfl",
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+      "line": 345,
+      "closer": "simp-local",
       "locality": 1.0,
       "unfold_locality": 1.0,
-      "project_symbols": 1,
+      "project_symbols": 3,
       "same_file_symbols": [
-        "rmul"
+        "hydrogen_1s_3s_grinin2020.value",
+        "hydrogen_ladder_ratio_1s3s_1s2s.value"
       ],
-      "same_dir_symbols": [],
+      "same_dir_symbols": [
+        "hydrogen_1s_2s.value"
+      ],
       "elsewhere_symbols": [],
-      "external_symbol_count": 2,
-      "stipulation_span": 16,
-      "stipulation_symbol": "PhysProof.GaugeInvRefutation.rmul",
+      "external_symbol_count": 0,
+      "stipulation_span": 62,
+      "stipulation_symbol": "PhysProof.hydrogen_ladder_ratio_1s3s_1s2s",
       "disclosed": false,
       "disclosure_scope": null,
       "disclosure_terms": [],
-      "severity": "high",
+      "severity": "medium",
       "opaque_computation": false,
       "note": null,
-      "statement_preview": "IsOpen U \u2194 \u2200 x \u2208 U, \u2200 h \u2208 intTranslations, rmul x h \u2208 U",
-      "proof_preview": "Iff.rfl",
+      "statement_preview": "hydrogen_ladder_ratio_1s3s_1s2s.value = hydrogen_1s_3s_grinin2020.value / hydrogen_1s_2s.value",
+      "proof_preview": "by simp only [hydrogen_ladder_ratio_1s3s_1s2s, hydrogen_1s_3s_grinin2020, hydrog",
       "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
@@ -254,7 +257,7 @@
       "name": "activity_sum_finite",
       "kind": "theorem",
       "file": "PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean",
-      "line": 652,
+      "line": 630,
       "closer": "rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -265,7 +268,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 3,
-      "stipulation_span": 288,
+      "stipulation_span": 274,
       "stipulation_symbol": "PhysProof.ClusterExpansion.pressure",
       "disclosed": false,
       "disclosure_scope": null,
@@ -379,6 +382,88 @@
       "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
+      "name": "projection_inl",
+      "kind": "lemma",
+      "file": "PhysProof/Analysis/ModularTheory/CanonicalGraph.lean",
+      "line": 233,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [],
+      "same_dir_symbols": [
+        "HilbertPair.pair"
+      ],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 3,
+      "stipulation_span": null,
+      "stipulation_symbol": null,
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "medium",
+      "opaque_computation": false,
+      "note": null,
+      "statement_preview": "S.graph.starProjection (HilbertPair.pair x 0) = HilbertPair.pair (S.diagonalBlock x) (S.offDiagonalBlock x)",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "state_eq_vectorState",
+      "kind": "lemma",
+      "file": "PhysProof/Analysis/ModularTheory/ErgodicAverages.lean",
+      "line": 391,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [],
+      "same_dir_symbols": [
+        "vectorStateLM"
+      ],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 2,
+      "stipulation_span": null,
+      "stipulation_symbol": null,
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "medium",
+      "opaque_computation": false,
+      "note": null,
+      "statement_preview": "S.state a = vectorStateLM S.xi a",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "form_along",
+      "kind": "theorem",
+      "file": "PhysProof/Geometry/FiberBundle/SmoothPlanarConnection.lean",
+      "line": 156,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 2,
+      "same_file_symbols": [],
+      "same_dir_symbols": [
+        "vx",
+        "vy"
+      ],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 3,
+      "stipulation_span": null,
+      "stipulation_symbol": null,
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "medium",
+      "opaque_computation": false,
+      "note": null,
+      "statement_preview": "P.form (\u03b3.x t, \u03b3.y t) g ((\u03b3.vx t, \u03b3.vy t), w) = star g * (P.toContinuousPlanarConnection.along \u03b3 t * g + w)",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
       "name": "coe_negOneSU2",
       "kind": "theorem",
       "file": "PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean",
@@ -487,6 +572,64 @@
       "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
+      "name": "example@150",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/CNFExpansion.lean",
+      "line": 150,
+      "closer": "decide",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 3,
+      "same_file_symbols": [
+        "compile",
+        "xorExample"
+      ],
+      "same_dir_symbols": [
+        "length"
+      ],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 4,
+      "stipulation_symbol": "PhysProof.CookLevin.CNFExpansion.xorExample",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "(compile xorExample).length = 2",
+      "proof_preview": "by decide",
+      "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.CookLevin.CNFExpansion.xorExample` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@175",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/CNFExpansion.lean",
+      "line": 175,
+      "closer": "decide",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 2,
+      "same_file_symbols": [
+        "compile",
+        "zeroSlotReject"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 4,
+      "stipulation_symbol": "PhysProof.CookLevin.CNFExpansion.zeroSlotReject",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "compile zeroSlotReject = [[]]",
+      "proof_preview": "by decide",
+      "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.CookLevin.CNFExpansion.zeroSlotReject` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
       "name": "phases14_fuel_verified",
       "kind": "theorem",
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
@@ -512,6 +655,35 @@
       "statement_preview": "phases14_fuel_check = true",
       "proof_preview": "by native_decide",
       "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.phases14_fuel_check` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@151",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/CNFExpansion.lean",
+      "line": 151,
+      "closer": "decide",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 3,
+      "same_file_symbols": [
+        "compile",
+        "literalCount",
+        "xorExample"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 5,
+      "stipulation_symbol": "PhysProof.CookLevin.CNFExpansion.xorExample",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "literalCount (compile xorExample) = 4",
+      "proof_preview": "by decide",
+      "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.CookLevin.CNFExpansion.xorExample` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
       "name": "example@246",
@@ -680,7 +852,7 @@
       "name": "moser_spindle_not_3_colorable",
       "kind": "theorem",
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 207,
+      "line": 209,
       "closer": "decide",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -727,6 +899,33 @@
       "opaque_computation": false,
       "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
       "statement_preview": "fourthHaarMoment_SUN 5 = 2",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@18",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/PortChecks.lean",
+      "line": 18,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "xorCSP.accepts"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 9,
+      "stipulation_symbol": "PhysProof.CookLevin.xorCSP",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "xorCSP.accepts () (fun _ => false) = false",
       "proof_preview": "rfl",
       "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
@@ -785,6 +984,33 @@
       "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.phases14_c8c9_expected_check` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
+      "name": "example@101",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/CNFFamilyMachine.lean",
+      "line": 101,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "inputUnits.formula"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 11,
+      "stipulation_symbol": "PhysProof.CookLevin.CNFFamilyMachine.inputUnits",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "inputUnits.formula [] = []",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
       "name": "add_nonzero_monotone_check",
       "kind": "theorem",
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
@@ -815,7 +1041,7 @@
       "name": "moser_spindle_4_colorable",
       "kind": "theorem",
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 211,
+      "line": 213,
       "closer": "decide",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -863,6 +1089,33 @@
       "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
       "statement_preview": "trivialMinisuperspaceWDW.potential a = 0",
       "proof_preview": "by simp [MinisuperspaceWDW.potential, trivialMinisuperspaceWDW]",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@103",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/CNFFamilyMachine.lean",
+      "line": 103,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "inputUnits.formula"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 13,
+      "stipulation_symbol": "PhysProof.CookLevin.CNFFamilyMachine.inputUnits",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "inputUnits.formula [false, true] = [[(0, false)], [(1, true)]]",
+      "proof_preview": "rfl",
       "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
@@ -920,6 +1173,61 @@
       "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
+      "name": "example@142",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/CSPWriter.lean",
+      "line": 142,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 2,
+      "same_file_symbols": [
+        "formula",
+        "zeroSlots"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 14,
+      "stipulation_symbol": "PhysProof.CookLevin.CSPWriter.zeroSlots",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "(zeroSlots false).formula [] = [[]]",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@165",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/WordLengthMachine.lean",
+      "line": 165,
+      "closer": "decide",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "exampleTapes"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 1,
+      "stipulation_span": 14,
+      "stipulation_symbol": "PhysProof.CookLevin.Machines.exampleTapes",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "(Function.update exampleTapes 2 [true, true, true, false, true, false]) 0 = [false, true, false] \u2227 (Function.update exampleTapes 2 [true, true, true, false, true, false])",
+      "proof_preview": "by decide",
+      "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.CookLevin.Machines.exampleTapes` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
       "name": "example@332",
       "kind": "example",
       "file": "PhysProof/Foundations/Awareness/Sun.lean",
@@ -943,6 +1251,63 @@
       "opaque_computation": false,
       "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
       "statement_preview": "sunPermanentGaps.length = 3",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@105",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/CNFFamilyMachine.lean",
+      "line": 105,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 2,
+      "same_file_symbols": [
+        "inputUnits.formula"
+      ],
+      "same_dir_symbols": [
+        "CNFSerialization.encode"
+      ],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 15,
+      "stipulation_symbol": "PhysProof.CookLevin.CNFFamilyMachine.inputUnits",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "CNFSerialization.encode (inputUnits.formula []) = [false]",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@143",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/CSPWriter.lean",
+      "line": 143,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 2,
+      "same_file_symbols": [
+        "formula",
+        "zeroSlots"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 15,
+      "stipulation_symbol": "PhysProof.CookLevin.CSPWriter.zeroSlots",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "(zeroSlots true).formula [] = []",
       "proof_preview": "rfl",
       "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
@@ -971,6 +1336,96 @@
       "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
       "statement_preview": "swapOp ((0 : Fin 2), (1 : Fin 2)) ((1 : Fin 2), (0 : Fin 2)) = 1",
       "proof_preview": "by simp [swapOp]",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@144",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/CSPWriter.lean",
+      "line": 144,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 3,
+      "same_file_symbols": [
+        "formula",
+        "zeroSlots"
+      ],
+      "same_dir_symbols": [
+        "CNFSerialization.encode"
+      ],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 16,
+      "stipulation_symbol": "PhysProof.CookLevin.CSPWriter.zeroSlots",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "CNFSerialization.encode ((zeroSlots false).formula []) = [true, false, false]",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@404",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/FiniteAlphabet.lean",
+      "line": 404,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 3,
+      "same_file_symbols": [
+        "natWorkIdentityComputable",
+        "restrictPolyTime"
+      ],
+      "same_dir_symbols": [
+        "time"
+      ],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 16,
+      "stipulation_symbol": "PhysProof.TM2FiniteAlphabet.natWorkIdentityComputable",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "(restrictPolyTime natWorkIdentityComputable).time = 1",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@145",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/CSPWriter.lean",
+      "line": 145,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 3,
+      "same_file_symbols": [
+        "formula",
+        "zeroSlots"
+      ],
+      "same_dir_symbols": [
+        "CNFSerialization.encode"
+      ],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 17,
+      "stipulation_symbol": "PhysProof.CookLevin.CSPWriter.zeroSlots",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "CNFSerialization.encode ((zeroSlots true).formula []) = [false]",
+      "proof_preview": "rfl",
       "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
@@ -1084,6 +1539,60 @@
       "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
+      "name": "example@100",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/CNFFamilyMachine.lean",
+      "line": 100,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "inputClause.formula"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 21,
+      "stipulation_symbol": "PhysProof.CookLevin.CNFFamilyMachine.inputClause",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "inputClause.formula [] = [[]]",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@102",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/CNFFamilyMachine.lean",
+      "line": 102,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "inputClause.formula"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 23,
+      "stipulation_symbol": "PhysProof.CookLevin.CNFFamilyMachine.inputClause",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "inputClause.formula [false, true] = [[(0, false), (1, true)]]",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
       "name": "example@152",
       "kind": "example",
       "file": "PhysProof/Physics/Quantum/BuzekHillery.lean",
@@ -1162,6 +1671,35 @@
       "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
       "statement_preview": "bhOutput \u03b1 \u03b2 0 1 1 = \u03b1",
       "proof_preview": "by simp [bhOutput]",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@104",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/CNFFamilyMachine.lean",
+      "line": 104,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 2,
+      "same_file_symbols": [
+        "inputClause.formula"
+      ],
+      "same_dir_symbols": [
+        "CNFSerialization.encode"
+      ],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 25,
+      "stipulation_symbol": "PhysProof.CookLevin.CNFFamilyMachine.inputClause",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "CNFSerialization.encode (inputClause.formula []) = [true, false, false]",
+      "proof_preview": "rfl",
       "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
@@ -1355,6 +1893,60 @@
       "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
+      "name": "example@65",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/VerifierAssembly.lean",
+      "line": 65,
+      "closer": "simp-local",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "checkedVerifier"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 1,
+      "stipulation_span": 33,
+      "stipulation_symbol": "PhysProof.CookLevin.VerifierAssembly.checkedVerifier",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "checkedVerifier (Polynomial.C 2) (fun _ => true) ([false],[false]) = false",
+      "proof_preview": "by simp [checkedVerifier, checkLength]",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@67",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/VerifierAssembly.lean",
+      "line": 67,
+      "closer": "simp-local",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "checkedVerifier"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 1,
+      "stipulation_span": 35,
+      "stipulation_symbol": "PhysProof.CookLevin.VerifierAssembly.checkedVerifier",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "checkedVerifier (Polynomial.C 2) (fun _ => true) ([false],[false,true]) = true",
+      "proof_preview": "by simp [checkedVerifier, checkLength]",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
       "name": "example@315",
       "kind": "example",
       "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
@@ -1379,6 +1971,60 @@
       "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
       "statement_preview": "(dyadicFiltration n : MeasurableSpace \u211d) = dyadicSigma n",
       "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@69",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/VerifierAssembly.lean",
+      "line": 69,
+      "closer": "simp-local",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "checkedVerifier"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 1,
+      "stipulation_span": 37,
+      "stipulation_symbol": "PhysProof.CookLevin.VerifierAssembly.checkedVerifier",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "checkedVerifier (Polynomial.C 0) (fun _ => true) ([],[]) = true",
+      "proof_preview": "by simp [checkedVerifier, checkLength]",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@71",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/VerifierAssembly.lean",
+      "line": 71,
+      "closer": "simp-local",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "checkedVerifier"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 1,
+      "stipulation_span": 39,
+      "stipulation_symbol": "PhysProof.CookLevin.VerifierAssembly.checkedVerifier",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "checkedVerifier (Polynomial.C 1) (fun _ => false) ([true],[false]) = false",
+      "proof_preview": "by simp [checkedVerifier, checkLength]",
       "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
@@ -1407,6 +2053,60 @@
       "statement_preview": "scanIterFrameCheck 255 255 255 = true",
       "proof_preview": "by native_decide",
       "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.scanIterFrameCheck` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@71",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/Encoding.lean",
+      "line": 71,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "unpairBits"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 1,
+      "stipulation_span": 41,
+      "stipulation_symbol": "PhysProof.CookLevin.unpairBits",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "unpairBits [true,true,false,true] = none",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@72",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/Encoding.lean",
+      "line": 72,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "unpairBits"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 1,
+      "stipulation_span": 42,
+      "stipulation_symbol": "PhysProof.CookLevin.unpairBits",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "unpairBits [true,true] = none",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
       "name": "example@1829",
@@ -1463,6 +2163,89 @@
       "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
+      "name": "example@97",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean",
+      "line": 97,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "decode"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 1,
+      "stipulation_span": 47,
+      "stipulation_symbol": "PhysProof.CookLevin.CertificatePadding.decode",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "decode [true, true, false, true] = none",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@95",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean",
+      "line": 95,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "pad"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 48,
+      "stipulation_symbol": "PhysProof.CookLevin.CertificatePadding.pad",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "pad 3 [false, true] = [true, true, false, false, true, false, false]",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@98",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/CertificatePadding.lean",
+      "line": 98,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 2,
+      "same_file_symbols": [
+        "pad"
+      ],
+      "same_dir_symbols": [
+        "length"
+      ],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 51,
+      "stipulation_symbol": "PhysProof.CookLevin.CertificatePadding.pad",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "(pad 0 []).length = 1",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
       "name": "scan_iter_frame_010",
       "kind": "theorem",
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean",
@@ -1488,6 +2271,60 @@
       "statement_preview": "scanIterFrameCheck 0 1 0 = true",
       "proof_preview": "by native_decide",
       "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.scanIterFrameCheck` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@100",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/ReverseVerifier.lean",
+      "line": 100,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "verify"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 1,
+      "stipulation_span": 55,
+      "stipulation_symbol": "PhysProof.CookLevin.ReverseVerifier.verify",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "verify (Polynomial.C 0) (fun _ => true) [false, true] = false",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@101",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/ReverseVerifier.lean",
+      "line": 101,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "verify"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 1,
+      "stipulation_span": 56,
+      "stipulation_symbol": "PhysProof.CookLevin.ReverseVerifier.verify",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "verify (Polynomial.C 0) (fun _ => true) [] = false",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
       "name": "example@161",
@@ -1517,6 +2354,60 @@
       "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.Wheeler.nand` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
+      "name": "example@217",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean",
+      "line": 217,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "result"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 67,
+      "stipulation_symbol": "PhysProof.CookLevin.Machines.UnaryDecision.result",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "result (fun a b => a == b) (2,2) = true",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@218",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean",
+      "line": 218,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "result"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 68,
+      "stipulation_symbol": "PhysProof.CookLevin.Machines.UnaryDecision.result",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "result (fun a b => a == b) (1,3) = false",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
       "name": "scan_iter_frame_100",
       "kind": "theorem",
       "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean",
@@ -1542,6 +2433,114 @@
       "statement_preview": "scanIterFrameCheck 1 0 0 = true",
       "proof_preview": "by native_decide",
       "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.scanIterFrameCheck` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@219",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/UnaryDecision.lean",
+      "line": 219,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "result"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 69,
+      "stipulation_symbol": "PhysProof.CookLevin.Machines.UnaryDecision.result",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "result (fun a b => a == b) (3,1) = false",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@104",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/MarkerEnvelope.lean",
+      "line": 104,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "unpack"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 1,
+      "stipulation_span": 70,
+      "stipulation_symbol": "PhysProof.CookLevin.MarkerEnvelope.unpack",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "unpack [false,true] = none",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@105",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/MarkerEnvelope.lean",
+      "line": 105,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "unpack"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 1,
+      "stipulation_span": 71,
+      "stipulation_symbol": "PhysProof.CookLevin.MarkerEnvelope.unpack",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "unpack [true] = none",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@106",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/MarkerEnvelope.lean",
+      "line": 106,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "unpack"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 1,
+      "stipulation_span": 72,
+      "stipulation_symbol": "PhysProof.CookLevin.MarkerEnvelope.unpack",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "unpack [true,true] = some ([],[])",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
       "name": "example@217",
@@ -1629,6 +2628,33 @@
       "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.scanIterFrameCheck` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
+      "name": "example@97",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/ContextClosure.lean",
+      "line": 97,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "pairEncoding"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 1,
+      "stipulation_span": 85,
+      "stipulation_symbol": "PhysProof.CookLevin.ContextClosure.pairEncoding",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "pairEncoding (fun b : Bool => [b]) (fun b : Bool => [b]) (false,true) = [true,false,false,true]",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
       "name": "example@448",
       "kind": "example",
       "file": "PhysProof/Foundations/Awareness/AlphabetRelativity.lean",
@@ -1656,6 +2682,114 @@
       "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
       "statement_preview": "execSystem.A = inertSystem.A \u2227 execSystem.f.enc = inertSystem.f.enc",
       "proof_preview": "\u27e8rfl, rfl\u27e9",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@150",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/CNFSerialization.lean",
+      "line": 150,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "encode"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 87,
+      "stipulation_symbol": "PhysProof.CookLevin.CNFSerialization.encode",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "encode [] = [false]",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@152",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/CNFSerialization.lean",
+      "line": 152,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "decode"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 1,
+      "stipulation_span": 87,
+      "stipulation_symbol": "PhysProof.CookLevin.CNFSerialization.decode",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "decode [true, false, false] = some [[]]",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@151",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/CNFSerialization.lean",
+      "line": 151,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "encode"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 88,
+      "stipulation_symbol": "PhysProof.CookLevin.CNFSerialization.encode",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "encode [[]] = [true, false, false]",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@153",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/CNFSerialization.lean",
+      "line": 153,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "decode"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 1,
+      "stipulation_span": 88,
+      "stipulation_symbol": "PhysProof.CookLevin.CNFSerialization.decode",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "decode [false, true] = none",
+      "proof_preview": "rfl",
       "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
@@ -1775,6 +2909,33 @@
       "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.Wheeler.classifyMetaphor` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
+      "name": "example@127",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/FramingMachine.lean",
+      "line": 127,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "headerSteps"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 103,
+      "stipulation_symbol": "PhysProof.CookLevin.headerSteps",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "headerSteps [true,true,false,true] = 3",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
       "name": "count_philosophical",
       "kind": "theorem",
       "file": "PhysProof/Wheeler/Catalogue.lean",
@@ -1802,6 +2963,60 @@
       "statement_preview": "(Finset.univ.filter (fun m => classifyMetaphor m = FormalStatus.philosophical)).card = 11",
       "proof_preview": "by decide",
       "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.Wheeler.classifyMetaphor` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@128",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/FramingMachine.lean",
+      "line": 128,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "stripHeader"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 110,
+      "stipulation_symbol": "PhysProof.CookLevin.stripHeader",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "stripHeader [true,true] = []",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@313",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/UnaryLoops.lean",
+      "line": 313,
+      "closer": "decide",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "MachineCountedLoop.totalSteps"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 140,
+      "stipulation_symbol": "PhysProof.CookLevin.Machines.MachineCountedLoop.totalSteps",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "MachineCountedLoop.totalSteps (fun _ => 1) 3 = 7",
+      "proof_preview": "by decide",
+      "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.CookLevin.Machines.MachineCountedLoop.totalSteps` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
       "name": "example@429",
@@ -1886,10 +3101,10 @@
       "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.Interpretability.tableBits` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
-      "name": "example@367",
+      "name": "example@368",
       "kind": "example",
       "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-      "line": 367,
+      "line": 368,
       "closer": "decide",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -1900,7 +3115,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 1,
-      "stipulation_span": 168,
+      "stipulation_span": 167,
       "stipulation_symbol": "PhysProof.Combinatorics.IsProperColoring",
       "disclosed": false,
       "disclosure_scope": null,
@@ -1967,10 +3182,10 @@
       "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.Awareness.gapCode` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
-      "name": "example@355",
+      "name": "example@356",
       "kind": "example",
       "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
-      "line": 355,
+      "line": 356,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -1996,10 +3211,10 @@
       "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
-      "name": "example@356",
+      "name": "example@357",
       "kind": "example",
       "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
-      "line": 356,
+      "line": 357,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -2025,10 +3240,10 @@
       "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
-      "name": "example@358",
+      "name": "example@359",
       "kind": "example",
       "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
-      "line": 358,
+      "line": 359,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -2050,6 +3265,33 @@
       "opaque_computation": false,
       "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
       "statement_preview": "toVExprCtx [VLocalDecl.vlet t v] = [t]",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@240",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/UnaryAdd.lean",
+      "line": 240,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "MachineUnaryAddAt.unaryTapes"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 1,
+      "stipulation_span": 204,
+      "stipulation_symbol": "PhysProof.CookLevin.Machines.MachineUnaryAddAt.unaryTapes",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "MachineUnaryAddAt.unaryTapes 0 1 (fun _ : Fin 3 => [true,false]) 0 7 [false,true] [true,false] 2 = [true,false]",
       "proof_preview": "rfl",
       "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
@@ -2162,10 +3404,64 @@
       "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.ProofEconomy.RoadStage.wightman` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
-      "name": "example@638",
+      "name": "example@314",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/UnaryLoops.lean",
+      "line": 314,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "MachineUnaryCounter.counterTapes"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 285,
+      "stipulation_symbol": "PhysProof.CookLevin.Machines.MachineUnaryCounter.counterTapes",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "MachineUnaryCounter.counterTapes false (fun _ => [false,true]) 0 [true,false] false = [false,true,false]",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@316",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/UnaryLoops.lean",
+      "line": 316,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "MachineUnaryCounter.counterTapes"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 287,
+      "stipulation_symbol": "PhysProof.CookLevin.Machines.MachineUnaryCounter.counterTapes",
+      "disclosed": false,
+      "disclosure_scope": null,
+      "disclosure_terms": [],
+      "severity": "low",
+      "opaque_computation": false,
+      "note": "an `example` states no named claim (CLAUDE.md principle 6 inline test)",
+      "statement_preview": "MachineUnaryCounter.counterTapes false (fun _ => [false,true]) 9 [true,false] true = [false,true]",
+      "proof_preview": "rfl",
+      "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
+    },
+    {
+      "name": "example@640",
       "kind": "example",
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 638,
+      "line": 640,
       "closer": "simp-local",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -2216,10 +3512,10 @@
       "recommendation": "add ONE sentence of disclosure to the docstring (e.g. \"this is a tautology of construction: <def> is defined to make this hold; the content is <citation>\"), or the `tautology-of-construction` suppression comment. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
-      "name": "example@658",
+      "name": "example@660",
       "kind": "example",
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 658,
+      "line": 660,
       "closer": "decide",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -2244,10 +3540,10 @@
       "recommendation": "the whole claim is carried by a locally-defined computation, so the statement is opaque to a reader: state the checked property in the theorem itself, or add ONE sentence saying what `PhysProof.RandomSAT.Formula.Sat` checks and that the kernel/compiler evaluated it. Do NOT delete the theorem and do NOT weaken it to `sorry`."
     },
     {
-      "name": "example@662",
+      "name": "example@664",
       "kind": "example",
       "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 662,
+      "line": 664,
       "closer": "decide",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -3242,6 +4538,182 @@
       "recommendation": "informational \u2014 disclosure already present"
     },
     {
+      "name": "inl_not_mem_fields",
+      "kind": "theorem",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/PolynomialMachine.lean",
+      "line": 207,
+      "closer": "simp-local",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "fieldIndices"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 1,
+      "stipulation_span": 8,
+      "stipulation_symbol": "PhysProof.CookLevin.Machines.fieldIndices",
+      "disclosed": true,
+      "disclosure_scope": "decl",
+      "disclosure_terms": [
+        "by construction"
+      ],
+      "severity": "informational",
+      "opaque_computation": false,
+      "note": null,
+      "statement_preview": "Sum.inl i \u2209 fieldIndices p",
+      "proof_preview": "by simp [fieldIndices]",
+      "recommendation": "informational \u2014 disclosure already present"
+    },
+    {
+      "name": "inr_mem_fields",
+      "kind": "theorem",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/PolynomialMachine.lean",
+      "line": 212,
+      "closer": "simp-local",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "fieldIndices"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 1,
+      "stipulation_span": 13,
+      "stipulation_symbol": "PhysProof.CookLevin.Machines.fieldIndices",
+      "disclosed": true,
+      "disclosure_scope": "decl",
+      "disclosure_terms": [
+        "by construction"
+      ],
+      "severity": "informational",
+      "opaque_computation": false,
+      "note": null,
+      "statement_preview": "Sum.inr i \u2208 fieldIndices p",
+      "proof_preview": "by simp [fieldIndices]",
+      "recommendation": "informational \u2014 disclosure already present"
+    },
+    {
+      "name": "machine_init",
+      "kind": "theorem",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/StackDSL.lean",
+      "line": 222,
+      "closer": "rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 2,
+      "same_file_symbols": [
+        "cfg",
+        "ioStore"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 8,
+      "stipulation_span": 16,
+      "stipulation_symbol": "PhysProof.CookLevin.StackDSL.Code.ioStore",
+      "disclosed": true,
+      "disclosure_scope": "decl",
+      "disclosure_terms": [
+        "definitional"
+      ],
+      "severity": "informational",
+      "opaque_computation": false,
+      "note": null,
+      "statement_preview": "initList (c.machine initial input output) bits = cfg (some c.entry) (ioStore initial input bits)",
+      "proof_preview": "by rfl",
+      "recommendation": "informational \u2014 disclosure already present"
+    },
+    {
+      "name": "machine_halt",
+      "kind": "theorem",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/StackDSL.lean",
+      "line": 228,
+      "closer": "rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 2,
+      "same_file_symbols": [
+        "cfg",
+        "ioStore"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 7,
+      "stipulation_span": 22,
+      "stipulation_symbol": "PhysProof.CookLevin.StackDSL.Code.ioStore",
+      "disclosed": true,
+      "disclosure_scope": "decl",
+      "disclosure_terms": [
+        "definitional"
+      ],
+      "severity": "informational",
+      "opaque_computation": false,
+      "note": null,
+      "statement_preview": "haltList (c.machine initial input output) bits = cfg none (ioStore initial output bits)",
+      "proof_preview": "by rfl",
+      "recommendation": "informational \u2014 disclosure already present"
+    },
+    {
+      "name": "update_fork_right_inline_MachineCopy",
+      "kind": "theorem",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean",
+      "line": 202,
+      "closer": "simp-local",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "forkTapes"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 9,
+      "stipulation_span": 52,
+      "stipulation_symbol": "PhysProof.CookLevin.Machines.MachineCopy.forkTapes",
+      "disclosed": true,
+      "disclosure_scope": "decl",
+      "disclosure_terms": [
+        "definitional"
+      ],
+      "severity": "informational",
+      "opaque_computation": false,
+      "note": null,
+      "statement_preview": "Function.update (forkTapes source left right base input leftOutput rightOutput) right replacement = forkTapes source left right base input leftOutput replacement",
+      "proof_preview": "by simp [forkTapes]",
+      "recommendation": "informational \u2014 disclosure already present"
+    },
+    {
+      "name": "update_output_inline_MachineTransducerCopy",
+      "kind": "theorem",
+      "file": "PhysProof/Foundations/Complexity/CookLevin/TransducerCopy.lean",
+      "line": 104,
+      "closer": "simp-local",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "tapes"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 9,
+      "stipulation_span": 34,
+      "stipulation_symbol": "PhysProof.CookLevin.MachineTransducerCopy.tapes",
+      "disclosed": true,
+      "disclosure_scope": "decl",
+      "disclosure_terms": [
+        "definitional"
+      ],
+      "severity": "informational",
+      "opaque_computation": false,
+      "note": null,
+      "statement_preview": "Function.update (tapes source scratch destination base input scratchWord outputWord) destination replacement = tapes source scratch destination base input scratchWord rep",
+      "proof_preview": "by simp [tapes, MachineCopy.forkTapes]",
+      "recommendation": "informational \u2014 disclosure already present"
+    },
+    {
       "name": "example@354",
       "kind": "example",
       "file": "PhysProof/Foundations/Complexity/PhysicalSearchBudget.lean",
@@ -3297,6 +4769,122 @@
       "note": null,
       "statement_preview": "universeAge_s = 4351 * 10 ^ 14",
       "proof_preview": "rfl",
+      "recommendation": "informational \u2014 disclosure already present"
+    },
+    {
+      "name": "basisWitness_norm",
+      "kind": "theorem",
+      "file": "PhysProof/Foundations/Complexity/QMAClassical.lean",
+      "line": 79,
+      "closer": "simp-local",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "qmaBasisWitness"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 5,
+      "stipulation_symbol": "PhysProof.Complexity.Quantum.qmaBasisWitness",
+      "disclosed": true,
+      "disclosure_scope": "decl",
+      "disclosure_terms": [
+        "by construction"
+      ],
+      "severity": "informational",
+      "opaque_computation": false,
+      "note": null,
+      "statement_preview": "\u2016qmaBasisWitness n w\u2016 = 1",
+      "proof_preview": "by simp [qmaBasisWitness]",
+      "recommendation": "informational \u2014 disclosure already present"
+    },
+    {
+      "name": "circuit_nil_action",
+      "kind": "theorem",
+      "file": "PhysProof/Foundations/Complexity/QMAToffoli.lean",
+      "line": 113,
+      "closer": "simp-local",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [],
+      "same_dir_symbols": [
+        "qmaCircuitMatrix"
+      ],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 2,
+      "stipulation_span": null,
+      "stipulation_symbol": null,
+      "disclosed": true,
+      "disclosure_scope": "decl",
+      "disclosure_terms": [
+        "by construction"
+      ],
+      "severity": "informational",
+      "opaque_computation": false,
+      "note": null,
+      "statement_preview": "qmaCircuitMatrix \u27e8work, witness, []\u27e9 *\u1d65 v = v",
+      "proof_preview": "by simp [qmaCircuitMatrix]",
+      "recommendation": "informational \u2014 disclosure already present"
+    },
+    {
+      "name": "example@277",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/QMAToffoli.lean",
+      "line": 277,
+      "closer": "decide",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "qmaToffoliBits"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 145,
+      "stipulation_symbol": "PhysProof.Complexity.Quantum.qmaToffoliBits",
+      "disclosed": true,
+      "disclosure_scope": "decl",
+      "disclosure_terms": [
+        "by construction"
+      ],
+      "severity": "informational",
+      "opaque_computation": false,
+      "note": null,
+      "statement_preview": "qmaToffoliBits ![1, 1, 0] = ![1, 1, 1]",
+      "proof_preview": "by decide",
+      "recommendation": "informational \u2014 disclosure already present"
+    },
+    {
+      "name": "example@280",
+      "kind": "example",
+      "file": "PhysProof/Foundations/Complexity/QMAToffoli.lean",
+      "line": 280,
+      "closer": "decide",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "qmaToffoliBits"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 148,
+      "stipulation_symbol": "PhysProof.Complexity.Quantum.qmaToffoliBits",
+      "disclosed": true,
+      "disclosure_scope": "decl",
+      "disclosure_terms": [
+        "by construction"
+      ],
+      "severity": "informational",
+      "opaque_computation": false,
+      "note": null,
+      "statement_preview": "qmaToffoliBits ![1, 0, 1] = ![1, 0, 1]",
+      "proof_preview": "by decide",
       "recommendation": "informational \u2014 disclosure already present"
     },
     {
@@ -6316,10 +7904,43 @@
       "recommendation": "informational \u2014 disclosure already present"
     },
     {
+      "name": "threshold_models_audit",
+      "kind": "theorem",
+      "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
+      "line": 433,
+      "closer": "rfl-tuple",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 5,
+      "same_file_symbols": [
+        "citedTheorem",
+        "classifyThresholdSampling",
+        "distinctVariables",
+        "openProblem",
+        "repeatedVariables"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 0,
+      "stipulation_span": 6,
+      "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyThresholdSampling",
+      "disclosed": true,
+      "disclosure_scope": "module",
+      "disclosure_terms": [
+        "tautolog"
+      ],
+      "severity": "informational",
+      "opaque_computation": false,
+      "note": null,
+      "statement_preview": "classifyThresholdSampling .distinctVariables = .citedTheorem \u2227 classifyThresholdSampling .repeatedVariables = .openProblem",
+      "proof_preview": "by exact \u27e8rfl, rfl\u27e9",
+      "recommendation": "informational \u2014 disclosure already present"
+    },
+    {
       "name": "pSubsetNP_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 492,
+      "line": 529,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6332,7 +7953,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 114,
+      "stipulation_span": 145,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -6350,7 +7971,7 @@
       "name": "pEqNPIffNPSubsetP_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 496,
+      "line": 533,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6363,7 +7984,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 118,
+      "stipulation_span": 149,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -6381,7 +8002,7 @@
       "name": "pNeNP_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 502,
+      "line": 539,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6394,7 +8015,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 124,
+      "stipulation_span": 155,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -6412,7 +8033,7 @@
       "name": "cookLevin_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 509,
+      "line": 546,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6425,7 +8046,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 131,
+      "stipulation_span": 162,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -6443,7 +8064,7 @@
       "name": "karpThreeSat_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 514,
+      "line": 551,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6456,7 +8077,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 136,
+      "stipulation_span": 167,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -6474,7 +8095,7 @@
       "name": "modelRobustness_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 520,
+      "line": 557,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6487,7 +8108,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 142,
+      "stipulation_span": 173,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -6505,7 +8126,7 @@
       "name": "closureProperties_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 527,
+      "line": 564,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6518,7 +8139,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 149,
+      "stipulation_span": 180,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -6536,7 +8157,7 @@
       "name": "unboundedAsymmetry_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 533,
+      "line": 583,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6549,7 +8170,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 155,
+      "stipulation_span": 199,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -6567,7 +8188,7 @@
       "name": "boundedSearchIsFinite_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 538,
+      "line": 588,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6580,7 +8201,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 160,
+      "stipulation_span": 204,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -6598,7 +8219,7 @@
       "name": "finiteDataDoesNotFixGrowth_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 544,
+      "line": 594,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6611,7 +8232,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 166,
+      "stipulation_span": 210,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -6629,7 +8250,7 @@
       "name": "polynomialBelowExponential_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 549,
+      "line": 599,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6642,7 +8263,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 171,
+      "stipulation_span": 215,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -6660,7 +8281,7 @@
       "name": "clauseFalsifiedOneEighth_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 554,
+      "line": 604,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6673,7 +8294,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 176,
+      "stipulation_span": 220,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -6691,7 +8312,7 @@
       "name": "firstMomentBound_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 559,
+      "line": 609,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6704,7 +8325,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 181,
+      "stipulation_span": 225,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -6722,7 +8343,7 @@
       "name": "firstMomentThreshold_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 564,
+      "line": 614,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6735,7 +8356,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 186,
+      "stipulation_span": 230,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -6753,7 +8374,7 @@
       "name": "rigorousBracket_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 573,
+      "line": 623,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6766,7 +8387,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 195,
+      "stipulation_span": 239,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -6784,7 +8405,7 @@
       "name": "cavityPrediction_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 579,
+      "line": 629,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6797,7 +8418,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 201,
+      "stipulation_span": 245,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -6815,7 +8436,7 @@
       "name": "thresholdConstantExists_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 586,
+      "line": 637,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6828,7 +8449,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 208,
+      "stipulation_span": 253,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -6846,7 +8467,7 @@
       "name": "easyHardEasy_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 593,
+      "line": 644,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6859,7 +8480,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 215,
+      "stipulation_span": 260,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -6877,7 +8498,7 @@
       "name": "firstMomentCellN60_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 600,
+      "line": 651,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6890,7 +8511,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 222,
+      "stipulation_span": 267,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -6908,7 +8529,7 @@
       "name": "searchVerifyRatio_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 608,
+      "line": 659,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6921,7 +8542,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 230,
+      "stipulation_span": 275,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -6939,7 +8560,7 @@
       "name": "bruteForceExceedsUniverse_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 613,
+      "line": 664,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6952,7 +8573,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 235,
+      "stipulation_span": 280,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -6970,7 +8591,7 @@
       "name": "bruteForceExceedsLaptop_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 619,
+      "line": 670,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -6983,7 +8604,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 241,
+      "stipulation_span": 286,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -7001,7 +8622,7 @@
       "name": "groverOptimal_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 626,
+      "line": 677,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -7014,7 +8635,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 248,
+      "stipulation_span": 293,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -7032,7 +8653,7 @@
       "name": "physicalNPHardness_verdict",
       "kind": "theorem",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 631,
+      "line": 682,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -7045,7 +8666,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 253,
+      "stipulation_span": 298,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.classifyPvsNPClaim",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -7060,10 +8681,10 @@
       "recommendation": "informational \u2014 disclosure already present"
     },
     {
-      "name": "example@818",
+      "name": "example@871",
       "kind": "example",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 818,
+      "line": 871,
       "closer": "term-rfl",
       "locality": 1.0,
       "unfold_locality": 1.0,
@@ -7074,7 +8695,7 @@
       "same_dir_symbols": [],
       "elsewhere_symbols": [],
       "external_symbol_count": 0,
-      "stipulation_span": 181,
+      "stipulation_span": 183,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.allPvsNPClaims",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -7089,10 +8710,10 @@
       "recommendation": "informational \u2014 disclosure already present"
     },
     {
-      "name": "example@823",
+      "name": "example@876",
       "kind": "example",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 823,
+      "line": 876,
       "closer": "decide",
       "locality": 0.833,
       "unfold_locality": 0.75,
@@ -7124,10 +8745,10 @@
       "recommendation": "informational \u2014 disclosure already present"
     },
     {
-      "name": "example@833",
+      "name": "example@886",
       "kind": "example",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 833,
+      "line": 886,
       "closer": "decide",
       "locality": 0.833,
       "unfold_locality": 0.667,
@@ -7144,7 +8765,7 @@
         "length"
       ],
       "external_symbol_count": 0,
-      "stipulation_span": 196,
+      "stipulation_span": 198,
       "stipulation_symbol": "PhysProof.Metatheory.PvsNPCompiled.allPvsNPClaims",
       "disclosed": true,
       "disclosure_scope": "module",
@@ -10591,6 +12212,35 @@
       "recommendation": "informational \u2014 disclosure already present"
     },
     {
+      "name": "isOpen_cexP",
+      "kind": "theorem",
+      "file": "PhysProof/Geometry/FiberBundle/GaugeTransformation.lean",
+      "line": 961,
+      "closer": "term-rfl",
+      "locality": 1.0,
+      "unfold_locality": 1.0,
+      "project_symbols": 1,
+      "same_file_symbols": [
+        "rmul"
+      ],
+      "same_dir_symbols": [],
+      "elsewhere_symbols": [],
+      "external_symbol_count": 2,
+      "stipulation_span": 18,
+      "stipulation_symbol": "PhysProof.GaugeInvRefutation.rmul",
+      "disclosed": true,
+      "disclosure_scope": "decl",
+      "disclosure_terms": [
+        "tautolog"
+      ],
+      "severity": "informational",
+      "opaque_computation": false,
+      "note": null,
+      "statement_preview": "IsOpen U \u2194 \u2200 x \u2208 U, \u2200 h \u2208 intTranslations, rmul x h \u2208 U",
+      "proof_preview": "Iff.rfl",
+      "recommendation": "informational \u2014 disclosure already present"
+    },
+    {
       "name": "example@249",
       "kind": "example",
       "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
@@ -11113,20 +12763,20 @@
     }
   ],
   "stats": {
-    "files_scanned": 464,
-    "proof_decls_scanned": 9586,
-    "definitional_closures": 863,
-    "excluded_unfolding_lemma": 56,
-    "excluded_interface_lemma": 347,
-    "excluded_numeric_or_nonlocal": 44,
-    "excluded_low_locality": 49,
+    "files_scanned": 625,
+    "proof_decls_scanned": 12035,
+    "definitional_closures": 1027,
+    "excluded_unfolding_lemma": 83,
+    "excluded_interface_lemma": 414,
+    "excluded_numeric_or_nonlocal": 47,
+    "excluded_low_locality": 57,
     "suppressed": 0,
     "by_closer": {
-      "term-rfl": 556,
-      "simp-local": 104,
-      "rfl": 29,
-      "decide": 129,
-      "rfl-tuple": 11,
+      "term-rfl": 664,
+      "simp-local": 145,
+      "rfl": 32,
+      "decide": 136,
+      "rfl-tuple": 16,
       "native_decide": 34
     },
     "interface_lemma_examples": [
@@ -11134,25 +12784,25 @@
         "name": "lieAlgJ_coords",
         "file": "PhysProof/Algebra/LieGroup/Representations.lean",
         "line": 550,
-        "owner": "lieAlgJ"
+        "owner": "PhysProof.lieAlgJ"
       },
       {
         "name": "character_trivial",
         "file": "PhysProof/Algebra/LieGroup/Representations.lean",
         "line": 1199,
-        "owner": "PhysProof.character"
+        "owner": "PhysProof.LieGroupRep.trivial"
       },
       {
         "name": "gluonRep_dim",
         "file": "PhysProof/Algebra/LieGroup/Representations.lean",
         "line": 1613,
-        "owner": "PhysProof.DynkinType.dim"
+        "owner": "DynkinType.dim"
       },
       {
         "name": "blockEmbedMatrix_succ_succ",
         "file": "PhysProof/Algebra/LieGroup/SOConnectivity.lean",
         "line": 222,
-        "owner": "PhysProof.blockEmbedMatrix"
+        "owner": "blockEmbedMatrix"
       },
       {
         "name": "spinDim_zero",
@@ -11173,34 +12823,64 @@
         "owner": "spinDim"
       },
       {
+        "name": "divisorCanonicalProduct_zero",
+        "file": "PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean",
+        "line": 94,
+        "owner": "divisorCanonicalProduct"
+      },
+      {
+        "name": "mem_divisorZeroIndex\u2080FiberFinset",
+        "file": "PhysProof/Analysis/ComplexAnalysis/Hadamard/DivisorBasics.lean",
+        "line": 525,
+        "owner": "divisorZeroIndex\u2080FiberFinset"
+      },
+      {
+        "name": "weakGraphValue_smoothGraph",
+        "file": "PhysProof/Analysis/CoulombForm/FormDomain/WeakDerivative.lean",
+        "line": 204,
+        "owner": "PhysProof.smoothGraph"
+      },
+      {
         "name": "unitTimePoint_mem",
         "file": "PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean",
         "line": 261,
-        "owner": "PhysProof.ReflPos.unitTimePoint"
+        "owner": "unitTimePoint"
       },
       {
         "name": "padLin_apply_last",
         "file": "PhysProof/Analysis/Hermitian/CauchyInterlacing.lean",
         "line": 93,
-        "owner": "PhysProof.Hermitian.padLin"
+        "owner": "padLin"
       },
       {
         "name": "restrictedOperator_coe",
         "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
         "line": 386,
-        "owner": "PhysProof.Analysis.Hermitian.restrictedOperator"
+        "owner": "restrictedOperator"
       },
       {
         "name": "posPart_neg",
         "file": "PhysProof/Analysis/Measure/SignedRiesz.lean",
         "line": 541,
-        "owner": "posPart"
+        "owner": "PhysProof.SignedRiesz.posPart"
+      },
+      {
+        "name": "swapR_pair",
+        "file": "PhysProof/Analysis/ModularTheory/CanonicalGraph.lean",
+        "line": 162,
+        "owner": "pair"
+      },
+      {
+        "name": "twistR_pair",
+        "file": "PhysProof/Analysis/ModularTheory/CanonicalGraph.lean",
+        "line": 186,
+        "owner": "pair"
       },
       {
         "name": "spectralBorelPVMUnbounded_proj",
         "file": "PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean",
         "line": 181,
-        "owner": "PhysProof.BoundedTransformLift.spectralBorelPVMUnbounded"
+        "owner": "spectralBorelPVMUnbounded"
       },
       {
         "name": "cfcApply_toClm",
@@ -11212,7 +12892,7 @@
         "name": "norm_le_specRadius",
         "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
         "line": 267,
-        "owner": "specRadius"
+        "owner": "PhysProof.specRadius"
       },
       {
         "name": "polarRe_zero_right",
@@ -11224,7 +12904,7 @@
         "name": "diagMass_empty",
         "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
         "line": 1024,
-        "owner": "PhysProof.ProjectionValuedMeasure.diagMass"
+        "owner": "diagMass"
       },
       {
         "name": "formIntegralOf_coe",
@@ -11236,31 +12916,31 @@
         "name": "borelSpectralProj_toClm",
         "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
         "line": 2482,
-        "owner": "PhysProof.BoundedSelfAdjoint.toClm"
+        "owner": "PhysProof.OrthogonalProjection.toClm"
       },
       {
         "name": "spectralBorelPVM_proj",
         "file": "PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean",
         "line": 2506,
-        "owner": "PhysProof.BorelPVM.proj"
+        "owner": "PhysProof.BorelPVM4.proj"
       },
       {
         "name": "mem_analyticSubmodule_iff",
         "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
         "line": 510,
-        "owner": "PhysProof.UnboundedOperator.analyticSubmodule"
+        "owner": "analyticSubmodule"
       },
       {
         "name": "AnalyticOrbit.shift_seq_zero",
         "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
         "line": 1470,
-        "owner": "seq"
+        "owner": "PhysProof.UnboundedOperator.AnalyticOrbit.seq"
       },
       {
         "name": "AnalyticOrbit.shift_seq",
         "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
         "line": 1477,
-        "owner": "seq"
+        "owner": "PhysProof.UnboundedOperator.AnalyticOrbit.seq"
       },
       {
         "name": "AnalyticOrbit.shift_radius",
@@ -11278,7 +12958,7 @@
         "name": "candidateU_LinearMap_compatible",
         "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
         "line": 3720,
-        "owner": "AnalyticVector.candidateU_LinearMap"
+        "owner": "PhysProof.UnboundedOperator.AnalyticVector.candidateU_LinearMap"
       },
       {
         "name": "uniformAnalyticSubmodule_proof_irrelevance",
@@ -11290,79 +12970,79 @@
         "name": "candidateU_LinearMap_apply_eq",
         "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
         "line": 4046,
-        "owner": "AnalyticVector.candidateU_LinearMap"
+        "owner": "PhysProof.UnboundedOperator.AnalyticVector.candidateU_LinearMap"
       },
       {
         "name": "candidateU_pmapAt_domain",
         "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
         "line": 6495,
-        "owner": "PhysProof.UnboundedOperator.candidateU_pmapAt"
+        "owner": "domain"
       },
       {
         "name": "trivialZeroOperator_toFun",
         "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
         "line": 6884,
-        "owner": "toFun"
+        "owner": "trivialZeroOperator"
       },
       {
         "name": "ofContinuousLinearMap_toFun",
         "file": "PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean",
         "line": 7032,
-        "owner": "toFun"
+        "owner": "PhysProof.EquivariantMap.toFun"
       },
       {
         "name": "conjBorelPVM_proj",
         "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean",
         "line": 136,
-        "owner": "PhysProof.BorelPVM.proj"
+        "owner": "PhysProof.BorelPVM4.proj"
       },
       {
         "name": "conjPVM_proj",
         "file": "PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean",
         "line": 310,
-        "owner": "PhysProof.BorelPVM.proj"
+        "owner": "PhysProof.BorelPVM4.proj"
       },
       {
         "name": "mem_unbDomainB",
         "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
         "line": 242,
-        "owner": "PhysProof.BorelPVM.unbDomainB"
+        "owner": "unbDomainB"
       },
       {
         "name": "id\u2102_real",
         "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
         "line": 591,
-        "owner": "id\u2102"
+        "owner": "PhysProof.id\u2102"
       },
       {
         "name": "SpectralMeasure.ofBorelCalculus_pvm",
         "file": "PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean",
         "line": 1309,
-        "owner": "PhysProof.JointSpectralMeasure.pvm"
+        "owner": "PhysProof.SpectralMeasure.pvm"
       },
       {
         "name": "stepApprox_zero",
         "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
         "line": 927,
-        "owner": "PhysProof.ProjectionValuedMeasure.stepApprox"
+        "owner": "PhysProof.BorelPVM.stepApprox"
       },
       {
         "name": "pushforward_proj",
         "file": "PhysProof/Analysis/UnboundedOperator/BorelPVM.lean",
         "line": 1037,
-        "owner": "PhysProof.BorelPVM.proj"
+        "owner": "PhysProof.BorelPVM4.proj"
       },
       {
         "name": "ofLinearPMap_domain",
         "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
         "line": 99,
-        "owner": "ofLinearPMap"
+        "owner": "PhysProof.UnboundedOperator.ofLinearPMap"
       },
       {
         "name": "ofLinearPMap_toFun",
         "file": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
         "line": 102,
-        "owner": "toFun"
+        "owner": "PhysProof.EquivariantMap.toFun"
       },
       {
         "name": "mem_essRange_iff",
@@ -11386,7 +13066,7 @@
         "name": "diagPVM_proj",
         "file": "PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean",
         "line": 467,
-        "owner": "diagPVM"
+        "owner": "PhysProof.UnboundedOperator.diagPVM"
       },
       {
         "name": "offsetApprox_zero",
@@ -11398,31 +13078,31 @@
         "name": "dyadicLevel_zero",
         "file": "PhysProof/Analysis/UnboundedOperator/DyadicFiltration.lean",
         "line": 508,
-        "owner": "dyadicLevel"
+        "owner": "PhysProof.Dyadic.dyadicLevel"
       },
       {
         "name": "dist_stepFun",
         "file": "PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean",
         "line": 640,
-        "owner": "stepFun"
+        "owner": "PhysProof.ProjectionValuedMeasure.stepFun"
       },
       {
         "name": "stepApprox_zero",
         "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
         "line": 446,
-        "owner": "PhysProof.ProjectionValuedMeasure.stepApprox"
+        "owner": "PhysProof.BorelPVM.stepApprox"
       },
       {
         "name": "mem_pvmUnbDomain",
         "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
         "line": 3945,
-        "owner": "pvmUnbDomain"
+        "owner": "PhysProof.ProjectionValuedMeasure.pvmUnbDomain"
       },
       {
         "name": "pvmUnbOperator_domain",
         "file": "PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean",
         "line": 4237,
-        "owner": "domain"
+        "owner": "pvmUnbOperator"
       },
       {
         "name": "tfc_eq_symTrunc",
@@ -11440,13 +13120,13 @@
         "name": "riemannVal_eq_dyadicLeft",
         "file": "PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean",
         "line": 1402,
-        "owner": "ProjectionValuedMeasure.dyadicLeft"
+        "owner": "PhysProof.ProjectionValuedMeasure.dyadicLeft"
       },
       {
         "name": "stoneUnitaryB_toClm",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
         "line": 3103,
-        "owner": "PhysProof.BoundedSelfAdjoint.toClm"
+        "owner": "BorelPVM.stoneUnitaryB"
       },
       {
         "name": "stoneGroupB_U",
@@ -11458,43 +13138,43 @@
         "name": "stoneGroupB_U_toClm",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
         "line": 3170,
-        "owner": "PhysProof.BoundedSelfAdjoint.toClm"
+        "owner": "BorelPVM.stoneGroupB"
       },
       {
         "name": "stoneGroupB_U_toClm_eq_offDiagOpB",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
         "line": 3175,
-        "owner": "PhysProof.BoundedSelfAdjoint.toClm"
+        "owner": "BorelPVM.stoneGroupB"
       },
       {
         "name": "expOp_eq_stoneOpB",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
         "line": 4287,
-        "owner": "expOp"
+        "owner": "BorelPVM.expOp"
       },
       {
         "name": "unitaryGroup_eq_stoneGroupB",
         "file": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
         "line": 4290,
-        "owner": "BorelPVM.unitaryGroup"
+        "owner": "stoneGroupB"
       },
       {
         "name": "mem_unbdMulDomain",
         "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
         "line": 110,
-        "owner": "unbdMulDomain"
+        "owner": "PhysProof.UnboundedOperator.unbdMulDomain"
       },
       {
         "name": "unbdMulOp_domain",
         "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean",
         "line": 332,
-        "owner": "domain"
+        "owner": "unbdMulOp"
       },
       {
         "name": "unbdMulUO_domain",
         "file": "PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean",
         "line": 116,
-        "owner": "domain"
+        "owner": "unbdMulUO"
       },
       {
         "name": "mem_conjugate_domain",
@@ -11506,7 +13186,7 @@
         "name": "conjugateMk_coe",
         "file": "PhysProof/Analysis/UnboundedOperator/UnitaryConjugation.lean",
         "line": 151,
-        "owner": "PhysProof.UnboundedOperator.conjugateMk"
+        "owner": "conjugateMk"
       },
       {
         "name": "InformationMassGap.ofGap_correlationBound",
@@ -11518,19 +13198,31 @@
         "name": "isGlobalSection_of_fun",
         "file": "PhysProof/CategoryTheory/CechSetCohomology.lean",
         "line": 184,
-        "owner": "PhysProof.CategoryTheory.CechSet.IsGlobalSection"
+        "owner": "IsGlobalSection"
       },
       {
         "name": "moserEdges_length",
         "file": "PhysProof/Combinatorics/MoserSpindle.lean",
-        "line": 222,
-        "owner": "PhysProof.Combinatorics.moserEdges"
+        "line": 224,
+        "owner": "moserEdges.length"
+      },
+      {
+        "name": "triangularLattice_zero",
+        "file": "PhysProof/Combinatorics/PlaneColoring/Metric.lean",
+        "line": 21,
+        "owner": "PhysProof.PlaneColoring.triangularLattice"
+      },
+      {
+        "name": "triangularLattice_one",
+        "file": "PhysProof/Combinatorics/PlaneColoring/Metric.lean",
+        "line": 24,
+        "owner": "PhysProof.PlaneColoring.triangularLattice"
       },
       {
         "name": "closure_iff_alphabetizationClosure",
         "file": "PhysProof/Foundations/Awareness/AlphabetRelativity.lean",
         "line": 171,
-        "owner": "PhysProof.Awareness.PhysicalAwareSystem.AlphabetizationClosure"
+        "owner": "AlphabetizationClosure"
       },
       {
         "name": "exec_inert_same_enc",
@@ -11547,8 +13239,8 @@
       {
         "name": "bf_tape_is_CA_configuration",
         "file": "PhysProof/Foundations/CellularAutomata.lean",
-        "line": 282,
-        "owner": "PhysProof.Configuration"
+        "line": 285,
+        "owner": "PhysProof.CoulombAtom.Configuration"
       },
       {
         "name": "bisimilar_refl",
@@ -11560,13 +13252,13 @@
         "name": "all_length",
         "file": "PhysProof/Foundations/Cognition/CognitiveCycle.lean",
         "line": 255,
-        "owner": "PhysProof.Cognition.CMCModule.all"
+        "owner": "PhysProof.ProofEconomy.RoadStage.all"
       },
       {
         "name": "all_length",
         "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
         "line": 249,
-        "owner": "PhysProof.Cognition.CMCModule.all"
+        "owner": "PhysProof.ProofEconomy.RoadStage.all"
       },
       {
         "name": "modulatoryCMC_workingMemory_isHub",
@@ -11578,13 +13270,13 @@
         "name": "directCMC_workingMemory_isHub",
         "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
         "line": 442,
-        "owner": "PhysProof.Cognition.directCMC"
+        "owner": "directCMC.IsHub"
       },
       {
         "name": "mixedCMC_workingMemory_isHub",
         "file": "PhysProof/Foundations/Cognition/CommonModel.lean",
         "line": 447,
-        "owner": "mixedCMC.IsHub"
+        "owner": "PhysProof.Cognition.mixedCMC"
       },
       {
         "name": "mixedCMC_proceduralMemory_not_hub",
@@ -11611,16 +13303,346 @@
         "owner": "PhysProof.Cognition.starProcedural"
       },
       {
+        "name": "blockingClause_length",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/CNFExpansion.lean",
+        "line": 56,
+        "owner": "PhysProof.PrefixFreeSet.length"
+      },
+      {
+        "name": "numbered_holds_iff",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/CNFSerialization.lean",
+        "line": 86,
+        "owner": "Formula.Holds"
+      },
+      {
+        "name": "multiplySlots_zero",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+        "line": 30,
+        "owner": "multiplySlots"
+      },
+      {
+        "name": "multiplySlots_one",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+        "line": 31,
+        "owner": "multiplySlots"
+      },
+      {
+        "name": "multiplySlots_two",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+        "line": 32,
+        "owner": "multiplySlots"
+      },
+      {
+        "name": "multiplySlots_three",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+        "line": 33,
+        "owner": "multiplySlots"
+      },
+      {
+        "name": "multiplySlots_four",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+        "line": 34,
+        "owner": "multiplySlots"
+      },
+      {
+        "name": "resultTapes_output",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+        "line": 67,
+        "owner": "PhysProof.CookLevin.Machines.MachineRadixStep.resultTapes"
+      },
+      {
+        "name": "radixSlots_base",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+        "line": 264,
+        "owner": "radixSlots"
+      },
+      {
+        "name": "radixSlots_acc",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+        "line": 266,
+        "owner": "radixSlots"
+      },
+      {
+        "name": "radixSlots_digit",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+        "line": 268,
+        "owner": "radixSlots"
+      },
+      {
+        "name": "radixSlots_out",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+        "line": 270,
+        "owner": "radixSlots"
+      },
+      {
+        "name": "radixSlots_counter",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+        "line": 272,
+        "owner": "radixSlots"
+      },
+      {
+        "name": "radixSlots_scratch",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+        "line": 274,
+        "owner": "radixSlots"
+      },
+      {
+        "name": "resultTapes_output",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean",
+        "line": 725,
+        "owner": "PhysProof.CookLevin.Machines.MachineRadixStep.resultTapes"
+      },
+      {
+        "name": "tapes_inl",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean",
+        "line": 31,
+        "owner": "PhysProof.CookLevin.Machines.MachineEmbedding.tapes"
+      },
+      {
+        "name": "tapes_inr",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean",
+        "line": 34,
+        "owner": "PhysProof.CookLevin.Machines.MachineEmbedding.tapes"
+      },
+      {
+        "name": "liftExecutionInTime_steps",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean",
+        "line": 203,
+        "owner": "PhysProof.CookLevin.BoundedExpr.Output.steps"
+      },
+      {
+        "name": "advance_none",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/MachinePrimitives.lean",
+        "line": 18,
+        "owner": "PhysProof.CookLevin.StackDSL.Code.advance"
+      },
+      {
+        "name": "advance_some",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/MachinePrimitives.lean",
+        "line": 21,
+        "owner": "PhysProof.CookLevin.StackDSL.Code.advance"
+      },
+      {
+        "name": "tapesAt_dst",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/MachinePrimitives.lean",
+        "line": 41,
+        "owner": "tapesAt"
+      },
+      {
+        "name": "tapesAt_self",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/MachinePrimitives.lean",
+        "line": 51,
+        "owner": "PhysProof.CookLevin.Machines.MachineTransfer.tapesAt"
+      },
+      {
+        "name": "escape_append",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/MarkerEnvelope.lean",
+        "line": 16,
+        "owner": "PhysProof.CookLevin.MarkerEnvelope.escape"
+      },
+      {
+        "name": "LocalCSP.pad_satisfiable_iff",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/NPTableau.lean",
+        "line": 823,
+        "owner": "PhysProof.CookLevin.LocalCSP.Satisfiable"
+      },
+      {
+        "name": "inputPolynomial_eval",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/SerializedTableau.lean",
+        "line": 96,
+        "owner": "PhysProof.CookLevin.BoundedExpr.Output.eval"
+      },
+      {
+        "name": "advance_some",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/StackDSL.lean",
+        "line": 134,
+        "owner": "PhysProof.CookLevin.StackDSL.Code.advance"
+      },
+      {
+        "name": "put_tape_same",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean",
+        "line": 23,
+        "owner": "PhysProof.BFState.tape"
+      },
+      {
+        "name": "flag_tape",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean",
+        "line": 31,
+        "owner": "PhysProof.BFState.tape"
+      },
+      {
+        "name": "put_put",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean",
+        "line": 32,
+        "owner": "PhysProof.CookLevin.StackDSL.Store.put"
+      },
+      {
+        "name": "put_flag",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean",
+        "line": 41,
+        "owner": "PhysProof.CookLevin.StackDSL.Store.flag"
+      },
+      {
+        "name": "forkTapes_right",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean",
+        "line": 166,
+        "owner": "forkTapes"
+      },
+      {
+        "name": "forkTapes_self",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/StackMachines.lean",
+        "line": 171,
+        "owner": "forkTapes"
+      },
+      {
+        "name": "rawInitialAccepts_eq",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/StepDefinability.lean",
+        "line": 230,
+        "owner": "PhysProof.CookLevin.NPTableau.rawInitialAccepts"
+      },
+      {
+        "name": "LocalCSP.padAt_satisfiable_iff",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/TableauIndexing.lean",
+        "line": 34,
+        "owner": "PhysProof.CookLevin.LocalCSP.Satisfiable"
+      },
+      {
+        "name": "unaryTapes_destination",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/UnaryAdd.lean",
+        "line": 47,
+        "owner": "PhysProof.CookLevin.Machines.MachineUnaryAddAt.unaryTapes"
+      },
+      {
+        "name": "addInTime_steps",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/UnaryAdd.lean",
+        "line": 213,
+        "owner": "PhysProof.CookLevin.Machines.MachineHorner.steps"
+      },
+      {
+        "name": "counterTapes_counter",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/UnaryLoops.lean",
+        "line": 33,
+        "owner": "PhysProof.CookLevin.Machines.MachineUnaryCounter.counterTapes"
+      },
+      {
+        "name": "totalSteps_zero",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/UnaryLoops.lean",
+        "line": 176,
+        "owner": "PhysProof.CookLevin.Machines.MachineCountedLoop.totalSteps"
+      },
+      {
+        "name": "resultTapes_output",
+        "file": "PhysProof/Foundations/Complexity/CookLevin/UnaryMultiply.lean",
+        "line": 69,
+        "owner": "PhysProof.CookLevin.Machines.MachineRadixStep.resultTapes"
+      },
+      {
+        "name": "restrictPolyTime_time",
+        "file": "PhysProof/Foundations/Complexity/FiniteAlphabet.lean",
+        "line": 360,
+        "owner": "restrictPolyTime"
+      },
+      {
+        "name": "code_left",
+        "file": "PhysProof/Foundations/Complexity/FiniteComposition.lean",
+        "line": 293,
+        "owner": "PhysProof.Complexity.FiniteComposition.Machine.code"
+      },
+      {
+        "name": "code_right",
+        "file": "PhysProof/Foundations/Complexity/FiniteComposition.lean",
+        "line": 296,
+        "owner": "PhysProof.Complexity.FiniteComposition.Machine.code"
+      },
+      {
+        "name": "twoStacks_target",
+        "file": "PhysProof/Foundations/Complexity/FiniteComposition.lean",
+        "line": 334,
+        "owner": "twoStacks"
+      },
+      {
+        "name": "copyWitness_wellFormed",
+        "file": "PhysProof/Foundations/Complexity/QMAClassical.lean",
+        "line": 166,
+        "owner": "copyWitnessCircuit.WellFormed"
+      },
+      {
+        "name": "star_bellScale",
+        "file": "PhysProof/Foundations/Complexity/QMAUnitary.lean",
+        "line": 52,
+        "owner": "PhysProof.Complexity.Quantum.bellScale"
+      },
+      {
+        "name": "conj_bellScale",
+        "file": "PhysProof/Foundations/Complexity/QMAUnitary.lean",
+        "line": 55,
+        "owner": "PhysProof.Complexity.Quantum.bellScale"
+      },
+      {
+        "name": "mod5_val",
+        "file": "PhysProof/Foundations/Computability/CounterUniversality/MacroMachine.lean",
+        "line": 275,
+        "owner": "PhysProof.CounterUniversality.Macro.mod5"
+      },
+      {
+        "name": "symbol_zero",
+        "file": "PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean",
+        "line": 46,
+        "owner": "symbol"
+      },
+      {
+        "name": "pack_nil",
+        "file": "PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean",
+        "line": 53,
+        "owner": "pack"
+      },
+      {
+        "name": "pack_cons",
+        "file": "PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean",
+        "line": 54,
+        "owner": "pack"
+      },
+      {
+        "name": "values_inl",
+        "file": "PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean",
+        "line": 95,
+        "owner": "PhysProof.CounterUniversality.TM2Macro.values"
+      },
+      {
+        "name": "values_inr",
+        "file": "PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean",
+        "line": 96,
+        "owner": "values"
+      },
+      {
+        "name": "initValues_main",
+        "file": "PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean",
+        "line": 197,
+        "owner": "PhysProof.CounterUniversality.TM2Macro.initValues"
+      },
+      {
+        "name": "initValues_rev",
+        "file": "PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean",
+        "line": 198,
+        "owner": "PhysProof.CounterUniversality.TM2Macro.initValues"
+      },
+      {
+        "name": "initValues_input",
+        "file": "PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean",
+        "line": 199,
+        "owner": "PhysProof.CounterUniversality.TM2Macro.initValues"
+      },
+      {
         "name": "pathTridiag3_isUnreducedTridiagonal",
         "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
         "line": 1057,
-        "owner": "IsUnreducedTridiagonal"
+        "owner": "PhysProof.IsUnreducedTridiagonal"
       },
       {
         "name": "eigApprox_eq",
         "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
         "line": 1340,
-        "owner": "eigApprox"
+        "owner": "PhysProof.eigApprox"
       },
       {
         "name": "computableEigenvalues_approx",
@@ -11650,7 +13672,7 @@
         "name": "prefixChanges_n",
         "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
         "line": 1977,
-        "owner": "PhysProof.prefixChanges"
+        "owner": "prefixChanges"
       },
       {
         "name": "prefixChanges_zero",
@@ -11668,13 +13690,13 @@
         "name": "countEigsBelow_eq_prefixChanges",
         "file": "PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean",
         "line": 1998,
-        "owner": "countEigsBelow"
+        "owner": "prefixChanges"
       },
       {
         "name": "toothIter_zero",
         "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
         "line": 1560,
-        "owner": "Yarotsky.toothIter"
+        "owner": "toothIter"
       },
       {
         "name": "toothIter_succ",
@@ -11764,7 +13786,7 @@
         "name": "face_static_triangle_eq",
         "file": "PhysProof/Foundations/Holography/BekensteinBousso.lean",
         "line": 472,
-        "owner": "PhysProof.Holography.face_static_triangle"
+        "owner": "face_static_triangle"
       },
       {
         "name": "altData_even",
@@ -11776,7 +13798,7 @@
         "name": "uniformDist_fin_two_prob_pos",
         "file": "PhysProof/Foundations/InformationTheory/BayesLearnerProgress.lean",
         "line": 807,
-        "owner": "uniformDist"
+        "owner": "LocalHiddenVariableModel.prob"
       },
       {
         "name": "finCount_zero",
@@ -11788,7 +13810,7 @@
         "name": "fst_mixJoint_prob",
         "file": "PhysProof/Foundations/InformationTheory/BayesMixture.lean",
         "line": 294,
-        "owner": "PhysProof.InformationTheory.Bayes.mixJoint"
+        "owner": "mixJoint"
       },
       {
         "name": "lazySchedule_final",
@@ -11800,31 +13822,31 @@
         "name": "prod_prob",
         "file": "PhysProof/Foundations/InformationTheory/JointDistribution.lean",
         "line": 149,
-        "owner": "PhysProof.ComputableMeasure.prob"
+        "owner": "LocalHiddenVariableModel.prob"
       },
       {
         "name": "codeLen_zero_length",
         "file": "PhysProof/Foundations/InformationTheory/PrequentialProgress.lean",
         "line": 313,
-        "owner": "PhysProof.InformationTheory.codeLen"
+        "owner": "codeLen"
       },
       {
         "name": "dirac_prob",
         "file": "PhysProof/Foundations/InformationTheory/ShannonEntropy.lean",
         "line": 239,
-        "owner": "dirac"
+        "owner": "LocalHiddenVariableModel.prob"
       },
       {
         "name": "mem_sparseCone",
         "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
         "line": 162,
-        "owner": "PhysProof.InformationTheory.SparseSubframe.sparseCone"
+        "owner": "sparseCone"
       },
       {
         "name": "mem_jSpace",
         "file": "PhysProof/Foundations/InformationTheory/SparseSubframe.lean",
         "line": 167,
-        "owner": "JSpace"
+        "owner": "PhysProof.InformationTheory.SparseSubframe.JSpace"
       },
       {
         "name": "canonicalTriangle_landauer",
@@ -11842,13 +13864,13 @@
         "name": "canonicalTriangle_speed_limit",
         "file": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
         "line": 216,
-        "owner": "PhysProof.InformationThermodynamics.canonicalTriangle"
+        "owner": "PhysProof.Pregeometry.canonicalTriangle"
       },
       {
         "name": "canonicalTetrahedron_toTriangle",
         "file": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
         "line": 412,
-        "owner": "PhysProof.Pregeometry.canonicalTetrahedron"
+        "owner": "canonicalTetrahedron.toTriangle"
       },
       {
         "name": "canonicalTetrahedron_operational",
@@ -11860,7 +13882,7 @@
         "name": "face_theoretical_triangle_eq",
         "file": "PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean",
         "line": 524,
-        "owner": "PhysProof.InformationThermodynamics.face_theoretical_triangle"
+        "owner": "face_theoretical_triangle"
       },
       {
         "name": "liter_laptop_lloyd_ceiling",
@@ -11890,19 +13912,19 @@
         "name": "logPlus_zero",
         "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
         "line": 314,
-        "owner": "PhysProof.Interpretability.logPlus"
+        "owner": "logPlus"
       },
       {
         "name": "dlInt_zero",
         "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
         "line": 352,
-        "owner": "dlInt"
+        "owner": "PhysProof.Interpretability.dlInt"
       },
       {
         "name": "dlInt_neg",
         "file": "PhysProof/Foundations/Interpretability/ParetoMDL.lean",
         "line": 360,
-        "owner": "dlInt"
+        "owner": "PhysProof.Interpretability.dlInt"
       },
       {
         "name": "dlNat_one",
@@ -11914,7 +13936,7 @@
         "name": "revealedFraction_zero",
         "file": "PhysProof/Foundations/Interpretability/StarvationBound.lean",
         "line": 347,
-        "owner": "revealedFraction"
+        "owner": "PhysProof.Interpretability.revealedFraction"
       },
       {
         "name": "encodeBitmap_getElem",
@@ -11926,7 +13948,7 @@
         "name": "singleNonzeroTail_any_nonzero",
         "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
         "line": 153,
-        "owner": "singleNonzeroTail"
+        "owner": "PhysProof.singleNonzeroTail"
       },
       {
         "name": "gapDetectorBitmapAST_decomp",
@@ -11944,7 +13966,7 @@
         "name": "bitmapPhases14_split",
         "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
         "line": 769,
-        "owner": "PhysProof.bitmapPhases14"
+        "owner": "bitmapPhases14"
       },
       {
         "name": "scanBody_cell10_check_00",
@@ -11974,73 +13996,73 @@
         "name": "scanBody_fullCheck_00",
         "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
         "line": 213,
-        "owner": "scanBody_fullCheck"
+        "owner": "PhysProof.scanBody_fullCheck"
       },
       {
         "name": "scanBody_fullCheck_01",
         "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
         "line": 214,
-        "owner": "scanBody_fullCheck"
+        "owner": "PhysProof.scanBody_fullCheck"
       },
       {
         "name": "scanBody_fullCheck_10",
         "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
         "line": 215,
-        "owner": "scanBody_fullCheck"
+        "owner": "PhysProof.scanBody_fullCheck"
       },
       {
         "name": "scanBody_fullCheck_11",
         "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
         "line": 216,
-        "owner": "scanBody_fullCheck"
+        "owner": "PhysProof.scanBody_fullCheck"
       },
       {
         "name": "scanBody_tapeCheck_00",
         "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
         "line": 257,
-        "owner": "PhysProof.scanBody_tapeCheck"
+        "owner": "scanBody_tapeCheck"
       },
       {
         "name": "scanBody_tapeCheck_01",
         "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
         "line": 258,
-        "owner": "PhysProof.scanBody_tapeCheck"
+        "owner": "scanBody_tapeCheck"
       },
       {
         "name": "scanBody_tapeCheck_10",
         "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
         "line": 259,
-        "owner": "PhysProof.scanBody_tapeCheck"
+        "owner": "scanBody_tapeCheck"
       },
       {
         "name": "scanBody_tapeCheck_11",
         "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
         "line": 260,
-        "owner": "PhysProof.scanBody_tapeCheck"
+        "owner": "scanBody_tapeCheck"
       },
       {
         "name": "scanBody_wideTapeCheck_00",
         "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
         "line": 296,
-        "owner": "PhysProof.scanBody_wideTapeCheck"
+        "owner": "scanBody_wideTapeCheck"
       },
       {
         "name": "scanBody_wideTapeCheck_01",
         "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
         "line": 298,
-        "owner": "PhysProof.scanBody_wideTapeCheck"
+        "owner": "scanBody_wideTapeCheck"
       },
       {
         "name": "scanBody_wideTapeCheck_10",
         "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
         "line": 300,
-        "owner": "PhysProof.scanBody_wideTapeCheck"
+        "owner": "scanBody_wideTapeCheck"
       },
       {
         "name": "scanBody_wideTapeCheck_11",
         "file": "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean",
         "line": 302,
-        "owner": "PhysProof.scanBody_wideTapeCheck"
+        "owner": "scanBody_wideTapeCheck"
       },
       {
         "name": "bitmapScanLoop_eq_loop_scanBody",
@@ -12058,73 +14080,73 @@
         "name": "encodeUnary_nil",
         "file": "PhysProof/Foundations/ItFromBit/GapDetector.lean",
         "line": 233,
-        "owner": "encodeUnary"
+        "owner": "PhysProof.Complexity.Quantum.BinaryEncoding.encodeUnary"
       },
       {
         "name": "flatCount_tinyGapDetector",
         "file": "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean",
         "line": 720,
-        "owner": "flatCount"
+        "owner": "PhysProof.ItFromBit.ShortGapDetector.flatCount"
       },
       {
         "name": "flatCount_gapDetectorUnaryAST",
         "file": "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean",
         "line": 728,
-        "owner": "PhysProof.gapDetectorUnaryAST"
+        "owner": "PhysProof.ItFromBit.ShortGapDetector.flatCount"
       },
       {
         "name": "tinyGapDetector_rendered_length",
         "file": "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean",
         "line": 734,
-        "owner": "PhysProof.ItFromBit.ShortGapDetector.tinyGapDetector"
+        "owner": "tinyGapDetector"
       },
       {
         "name": "gapDetectorUnaryAST_rendered_length",
         "file": "PhysProof/Foundations/ItFromBit/ShortGapDetector.lean",
         "line": 742,
-        "owner": "PhysProof.gapDetectorUnaryAST"
+        "owner": "gapDetectorUnaryAST"
       },
       {
         "name": "compile_eq",
         "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-        "line": 217,
-        "owner": "PhysProof.compile"
+        "line": 220,
+        "owner": "PhysProof.CookLevin.BoundedExpr.Output.compile"
       },
       {
         "name": "compileLoopBody_eq",
         "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-        "line": 3457,
-        "owner": "PhysProof.compileLoopBody"
+        "line": 3460,
+        "owner": "compileLoopBody"
       },
       {
         "name": "mkBFState_tape",
         "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
-        "line": 3811,
-        "owner": "mkBFState"
+        "line": 3814,
+        "owner": "PhysProof.BFState.tape"
       },
       {
         "name": "toVExprCtx_nil",
         "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
-        "line": 164,
+        "line": 165,
         "owner": "toVExprCtx"
       },
       {
         "name": "toVExprCtx_cons",
         "file": "PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean",
-        "line": 166,
+        "line": 167,
         "owner": "toVExprCtx"
       },
       {
         "name": "imp_irrefl",
         "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
         "line": 247,
-        "owner": "PhysProof.Metatheory.LiveImportHollow.imp"
+        "owner": "imp"
       },
       {
         "name": "self_mem_downList",
         "file": "PhysProof/Foundations/Metatheory/LiveImportHollow.lean",
         "line": 280,
-        "owner": "PhysProof.Metatheory.LiveImportHollow.downList"
+        "owner": "downList"
       },
       {
         "name": "downList_closed",
@@ -12142,7 +14164,7 @@
         "name": "mem_causalPast_self",
         "file": "PhysProof/Foundations/Pregeometry/CausalSet.lean",
         "line": 242,
-        "owner": "causalPast"
+        "owner": "PhysProof.Pregeometry.causalPast"
       },
       {
         "name": "mem_causalFuture_self",
@@ -12154,37 +14176,37 @@
         "name": "pointSpacetime_volume_zero",
         "file": "PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean",
         "line": 420,
-        "owner": "PhysProof.Pregeometry.pointSpacetime"
+        "owner": "pointSpacetime.volume"
       },
       {
         "name": "areaEigenvalue_empty",
         "file": "PhysProof/Foundations/Pregeometry/SpinNetwork.lean",
         "line": 213,
-        "owner": "PhysProof.Pregeometry.areaEigenvalue"
+        "owner": "areaEigenvalue"
       },
       {
         "name": "canonicalTriangle_causal_set",
         "file": "PhysProof/Foundations/Pregeometry/Triangle.lean",
         "line": 189,
-        "owner": "PhysProof.InformationThermodynamics.canonicalTriangle"
+        "owner": "PhysProof.Pregeometry.canonicalTriangle"
       },
       {
         "name": "canonicalTriangle_spin_network",
         "file": "PhysProof/Foundations/Pregeometry/Triangle.lean",
         "line": 194,
-        "owner": "PhysProof.InformationThermodynamics.canonicalTriangle"
+        "owner": "PhysProof.Pregeometry.canonicalTriangle"
       },
       {
         "name": "canonicalTriangle_lqc_bounce",
         "file": "PhysProof/Foundations/Pregeometry/Triangle.lean",
         "line": 199,
-        "owner": "PhysProof.InformationThermodynamics.canonicalTriangle"
+        "owner": "PhysProof.Pregeometry.canonicalTriangle"
       },
       {
         "name": "canonicalTetrahedron_toTriangle",
         "file": "PhysProof/Foundations/Pregeometry/Triangle.lean",
         "line": 324,
-        "owner": "PhysProof.Pregeometry.canonicalTetrahedron"
+        "owner": "canonicalTetrahedron.toTriangle"
       },
       {
         "name": "canonicalTetrahedron_operational",
@@ -12196,7 +14218,7 @@
         "name": "bornProbability_self",
         "file": "PhysProof/Foundations/Probability/BornRuleFromBits.lean",
         "line": 205,
-        "owner": "bornProbability"
+        "owner": "PhysProof.bornProbability"
       },
       {
         "name": "road_length",
@@ -12208,7 +14230,7 @@
         "name": "road_all_nodup",
         "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
         "line": 284,
-        "owner": "PhysProof.ProofEconomy.RoadStage.all"
+        "owner": "RoadStage.all.Nodup"
       },
       {
         "name": "road_remaining_count",
@@ -12232,7 +14254,7 @@
         "name": "liveRoadNet_stageCaps",
         "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
         "line": 351,
-        "owner": "stageCaps"
+        "owner": "PhysProof.ProofEconomy.Net.stageCaps"
       },
       {
         "name": "liveRoadNet_capacity",
@@ -12244,25 +14266,25 @@
         "name": "liveRoadDownstream_capacity",
         "file": "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
         "line": 364,
-        "owner": "liveRoadDownstream"
+        "owner": "capacity"
       },
       {
         "name": "Net.parallel_capacity",
         "file": "PhysProof/Foundations/ProofEconomy/Pipeline.lean",
         "line": 311,
-        "owner": "capacity"
+        "owner": "PhysProof.CookLevin.NPTableau.capacity"
       },
       {
         "name": "taoChain_capacity",
         "file": "PhysProof/Foundations/ProofEconomy/Pipeline.lean",
         "line": 426,
-        "owner": "capacity"
+        "owner": "taoChain"
       },
       {
         "name": "taoNet_capacity",
         "file": "PhysProof/Foundations/ProofEconomy/Pipeline.lean",
         "line": 455,
-        "owner": "capacity"
+        "owner": "taoNet"
       },
       {
         "name": "ghzVec_literal",
@@ -12280,7 +14302,7 @@
         "name": "diagonalOp_eq_diagRealOp",
         "file": "PhysProof/Foundations/QuantumDarwinism/DiagonalEnergy.lean",
         "line": 104,
-        "owner": "PhysProof.QuantumDarwinism.diagRealOp"
+        "owner": "PhysProof.QuantumDarwinism.diagonalOp"
       },
       {
         "name": "diagonalDensityOperator_op",
@@ -12298,7 +14320,7 @@
         "name": "casBroadcastSetupH_\u03c1_S",
         "file": "PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean",
         "line": 293,
-        "owner": "casBroadcastSetupH"
+        "owner": "PhysProof.QuantumDarwinism.casBroadcastSetupH"
       },
       {
         "name": "infoThermoFamilyAbstract_commonRole",
@@ -12316,19 +14338,19 @@
         "name": "pregeometricFamilyAbstractAtMin_commonRole",
         "file": "PhysProof/Foundations/TrianglePattern.lean",
         "line": 334,
-        "owner": "TrianglePattern.pregeometricFamilyAbstractAtMin"
+        "owner": "pregeometricFamilyAbstractAtMin.commonRole"
       },
       {
         "name": "Dimension.add_length",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 180,
-        "owner": "length"
+        "owner": "PhysProof.PrefixFreeSet.length"
       },
       {
         "name": "Dimension.add_mass",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 181,
-        "owner": "mass"
+        "owner": "PhysProof.Dimension.mass"
       },
       {
         "name": "Dimension.add_time",
@@ -12346,31 +14368,31 @@
         "name": "Dimension.add_temperature",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 184,
-        "owner": "temperature"
+        "owner": "PhysProof.CyclicUniverse.DeSitterPatch.temperature"
       },
       {
         "name": "Dimension.add_amount",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 185,
-        "owner": "amount"
+        "owner": "PhysProof.Dimension.amount"
       },
       {
         "name": "Dimension.add_luminosity",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 186,
-        "owner": "luminosity"
+        "owner": "PhysProof.Dimension.luminosity"
       },
       {
         "name": "Dimension.neg_length",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 187,
-        "owner": "length"
+        "owner": "PhysProof.PrefixFreeSet.length"
       },
       {
         "name": "Dimension.neg_mass",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 188,
-        "owner": "mass"
+        "owner": "PhysProof.Dimension.mass"
       },
       {
         "name": "Dimension.neg_time",
@@ -12388,31 +14410,31 @@
         "name": "Dimension.neg_temperature",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 191,
-        "owner": "temperature"
+        "owner": "PhysProof.CyclicUniverse.DeSitterPatch.temperature"
       },
       {
         "name": "Dimension.neg_amount",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 192,
-        "owner": "amount"
+        "owner": "PhysProof.Dimension.amount"
       },
       {
         "name": "Dimension.neg_luminosity",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 193,
-        "owner": "luminosity"
+        "owner": "PhysProof.Dimension.luminosity"
       },
       {
         "name": "Dimension.zero_length",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 194,
-        "owner": "length"
+        "owner": "PhysProof.PrefixFreeSet.length"
       },
       {
         "name": "Dimension.zero_mass",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 195,
-        "owner": "mass"
+        "owner": "PhysProof.Dimension.mass"
       },
       {
         "name": "Dimension.zero_time",
@@ -12430,31 +14452,31 @@
         "name": "Dimension.zero_temperature",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 198,
-        "owner": "temperature"
+        "owner": "PhysProof.CyclicUniverse.DeSitterPatch.temperature"
       },
       {
         "name": "Dimension.zero_amount",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 199,
-        "owner": "amount"
+        "owner": "PhysProof.Dimension.amount"
       },
       {
         "name": "Dimension.zero_luminosity",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 200,
-        "owner": "luminosity"
+        "owner": "PhysProof.Dimension.luminosity"
       },
       {
         "name": "Dimension.nsmul_length",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 201,
-        "owner": "length"
+        "owner": "PhysProof.PrefixFreeSet.length"
       },
       {
         "name": "Dimension.nsmul_mass",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 202,
-        "owner": "mass"
+        "owner": "PhysProof.Dimension.mass"
       },
       {
         "name": "Dimension.nsmul_time",
@@ -12472,31 +14494,31 @@
         "name": "Dimension.nsmul_temperature",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 205,
-        "owner": "temperature"
+        "owner": "PhysProof.CyclicUniverse.DeSitterPatch.temperature"
       },
       {
         "name": "Dimension.nsmul_amount",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 206,
-        "owner": "amount"
+        "owner": "PhysProof.Dimension.amount"
       },
       {
         "name": "Dimension.nsmul_luminosity",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 207,
-        "owner": "luminosity"
+        "owner": "PhysProof.Dimension.luminosity"
       },
       {
         "name": "Dimension.zsmul_length",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 208,
-        "owner": "length"
+        "owner": "PhysProof.PrefixFreeSet.length"
       },
       {
         "name": "Dimension.zsmul_mass",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 209,
-        "owner": "mass"
+        "owner": "PhysProof.Dimension.mass"
       },
       {
         "name": "Dimension.zsmul_time",
@@ -12514,31 +14536,31 @@
         "name": "Dimension.zsmul_temperature",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 212,
-        "owner": "temperature"
+        "owner": "PhysProof.CyclicUniverse.DeSitterPatch.temperature"
       },
       {
         "name": "Dimension.zsmul_amount",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 213,
-        "owner": "amount"
+        "owner": "PhysProof.Dimension.amount"
       },
       {
         "name": "Dimension.zsmul_luminosity",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 214,
-        "owner": "luminosity"
+        "owner": "PhysProof.Dimension.luminosity"
       },
       {
         "name": "Dimension.sub_length",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 215,
-        "owner": "length"
+        "owner": "PhysProof.PrefixFreeSet.length"
       },
       {
         "name": "Dimension.sub_mass",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 216,
-        "owner": "mass"
+        "owner": "PhysProof.Dimension.mass"
       },
       {
         "name": "Dimension.sub_time",
@@ -12556,19 +14578,19 @@
         "name": "Dimension.sub_temperature",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 219,
-        "owner": "temperature"
+        "owner": "PhysProof.CyclicUniverse.DeSitterPatch.temperature"
       },
       {
         "name": "Dimension.sub_amount",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 220,
-        "owner": "amount"
+        "owner": "PhysProof.Dimension.amount"
       },
       {
         "name": "Dimension.sub_luminosity",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 221,
-        "owner": "luminosity"
+        "owner": "PhysProof.Dimension.luminosity"
       },
       {
         "name": "Dimension.temperature_length",
@@ -12646,7 +14668,7 @@
         "name": "Dimension.frequency_amount",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 302,
-        "owner": "PhysProof.Dimension.frequency"
+        "owner": "Dimension.frequency.amount"
       },
       {
         "name": "Dimension.frequency_luminosity",
@@ -12664,19 +14686,19 @@
         "name": "Dimension.force_add_velocity",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 343,
-        "owner": "PhysProof.Dimension.force"
+        "owner": "PhysProof.Dimension.velocity"
       },
       {
         "name": "Dimension.pressure_add_area",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 348,
-        "owner": "PhysProof.Dimension.area"
+        "owner": "Dimension.area"
       },
       {
         "name": "Dimension.momentum_add_velocity",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 353,
-        "owner": "PhysProof.Dimension.momentum"
+        "owner": "Dimension.momentum"
       },
       {
         "name": "Dimension.energy_add_time",
@@ -12688,67 +14710,67 @@
         "name": "Dimension.momentum_add_frequency",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 363,
-        "owner": "PhysProof.Dimension.momentum"
+        "owner": "Dimension.momentum"
       },
       {
         "name": "val_ofReal",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 433,
-        "owner": "PhysProof.Quantity.ofReal"
+        "owner": "PhysProof.Quantity.val"
       },
       {
         "name": "val_zero",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 453,
-        "owner": "val"
+        "owner": "PhysProof.Quantity.val"
       },
       {
         "name": "val_add",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 454,
-        "owner": "val"
+        "owner": "PhysProof.Quantity.val"
       },
       {
         "name": "val_neg",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 456,
-        "owner": "val"
+        "owner": "PhysProof.Quantity.val"
       },
       {
         "name": "val_sub",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 458,
-        "owner": "val"
+        "owner": "PhysProof.Quantity.val"
       },
       {
         "name": "val_smul",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 460,
-        "owner": "val"
+        "owner": "PhysProof.Quantity.val"
       },
       {
         "name": "val_mul",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 468,
-        "owner": "val"
+        "owner": "PhysProof.Quantity.val"
       },
       {
         "name": "val_div",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 476,
-        "owner": "val"
+        "owner": "PhysProof.Quantity.val"
       },
       {
         "name": "val_zpow",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 484,
-        "owner": "val"
+        "owner": "PhysProof.Quantity.val"
       },
       {
         "name": "val_cast",
         "file": "PhysProof/Foundations/Units.lean",
         "line": 493,
-        "owner": "val"
+        "owner": "PhysProof.Quantity.val"
       },
       {
         "name": "pathVelocity_const_basePoint",
@@ -12760,13 +14782,13 @@
         "name": "sqrtCap_zero",
         "file": "PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean",
         "line": 88,
-        "owner": "sqrtCap"
+        "owner": "PhysProof.UnitaryBundleLift.Identification.sqrtCap"
       },
       {
         "name": "sqrtPrim_zero",
         "file": "PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean",
         "line": 99,
-        "owner": "sqrtPrim"
+        "owner": "PhysProof.UnitaryBundleLift.Identification.sqrtPrim"
       },
       {
         "name": "sqrtShear_F_zero",
@@ -12778,13 +14800,13 @@
         "name": "sqrtShear_bottom",
         "file": "PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean",
         "line": 193,
-        "owner": "PhysProof.UnitaryBundleLift.Identification.sqrtShear"
+        "owner": "sqrtShear.toPlanarConnection.bottom"
       },
       {
         "name": "sqrtShear_top",
         "file": "PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean",
         "line": 196,
-        "owner": "PhysProof.UnitaryBundleLift.Identification.sqrtShear"
+        "owner": "sqrtShear.toPlanarConnection.top"
       },
       {
         "name": "sqrtShear_right",
@@ -12802,7 +14824,7 @@
         "name": "sinShear_extraction_coeff",
         "file": "PhysProof/Geometry/FiberBundle/DerivativeExtraction.lean",
         "line": 236,
-        "owner": "sinShear"
+        "owner": "PhysProof.UnitaryBundleLift.sinShear"
       },
       {
         "name": "dAt_antisym",
@@ -12826,13 +14848,13 @@
         "name": "jumpLift_zero",
         "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
         "line": 183,
-        "owner": "PhysProof.HorizontalLiftGap.jumpLift"
+        "owner": "jumpLift"
       },
       {
         "name": "jumpLift_one",
         "file": "PhysProof/Geometry/FiberBundle/HorizontalLiftGap.lean",
         "line": 186,
-        "owner": "PhysProof.HorizontalLiftGap.jumpLift"
+        "owner": "jumpLift"
       },
       {
         "name": "linearDrift_drift",
@@ -12844,13 +14866,13 @@
         "name": "horizontalVelocity_forall_iff_solOde",
         "file": "PhysProof/Geometry/FiberBundle/HorizontalVelocity.lean",
         "line": 216,
-        "owner": "SolOde"
+        "owner": "PhysProof.SolOde"
       },
       {
         "name": "restrict_sect",
         "file": "PhysProof/Geometry/FiberBundle/LocalTriviality.lean",
         "line": 444,
-        "owner": "PhysProof.PrincipalBundle.LocalTrivialization.sect"
+        "owner": "sect"
       },
       {
         "name": "fibreCoordPath_const",
@@ -12863,6 +14885,12 @@
         "file": "PhysProof/Geometry/FiberBundle/PlanarConnectionC1.lean",
         "line": 124,
         "owner": "constPlanarC1"
+      },
+      {
+        "name": "PlanarConnection.horizontalAlong_onInterval_iff",
+        "file": "PhysProof/Geometry/FiberBundle/PlanarPathLift.lean",
+        "line": 341,
+        "owner": "PhysProof.UnitaryBundleLift.BoundedC1Path.onInterval"
       },
       {
         "name": "mem_restTransportSubgroup",
@@ -12916,13 +14944,13 @@
         "name": "commensurable_iff_hoSubset",
         "file": "PhysProof/Physics/Cosmology/CyclicUniverse/CommensurabilityOrigin.lean",
         "line": 108,
-        "owner": "PhysProof.CyclicUniverse.Commensurable"
+        "owner": "Commensurable"
       },
       {
         "name": "protonLifetime_scaling_eq_from_gut",
         "file": "PhysProof/Physics/GUT/CouplingUnification.lean",
         "line": 402,
-        "owner": "PhysProof.protonLifetime_scaling"
+        "owner": "protonLifetime_scaling"
       },
       {
         "name": "weinbergAngle_GUT_value",
@@ -12934,25 +14962,25 @@
         "name": "causallyPrecedes_subtype_iff",
         "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
         "line": 135,
-        "owner": "PhysProof.causallyPrecedes"
+        "owner": "PhysProof.HasCausalOrder.causallyPrecedes"
       },
       {
         "name": "minkowskiGlobHyp_causal_order_is_minkowskiPrecedes",
         "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
         "line": 283,
-        "owner": "PhysProof.MinkowskiPrecedes"
+        "owner": "PhysProof.LCQFT.minkowskiGlobHyp"
       },
       {
         "name": "minkowskiGlobHyp_causallyPrecedes_iff",
         "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
         "line": 288,
-        "owner": "PhysProof.HasCausalOrder.causallyPrecedes"
+        "owner": "PhysProof.causallyPrecedes"
       },
       {
         "name": "minkowskiRegionIncl_refl",
         "file": "PhysProof/Physics/QFT/Axioms/CausalMixin.lean",
         "line": 320,
-        "owner": "PhysProof.LCQFT.minkowskiRegionIncl"
+        "owner": "minkowskiRegionIncl"
       },
       {
         "name": "minkowskiRegionIncl_trans",
@@ -12970,13 +14998,13 @@
         "name": "haarMoment_zero",
         "file": "PhysProof/Physics/QFT/Constructive/HaarMomentDerivative.lean",
         "line": 77,
-        "owner": "haarMoment"
+        "owner": "PhysProof.LatticeRectangle.haarMoment"
       },
       {
         "name": "plaquetteVariable_trivialConfig",
         "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
         "line": 512,
-        "owner": "plaquetteVariable"
+        "owner": "PhysProof.Constructive.plaquetteVariable"
       },
       {
         "name": "wilsonLoop_nil",
@@ -12994,7 +15022,7 @@
         "name": "wilsonAction_zero_coupling",
         "file": "PhysProof/Physics/QFT/Constructive/LatticeGaugeTheory.lean",
         "line": 584,
-        "owner": "PhysProof.Constructive.wilsonAction"
+        "owner": "PhysProof.wilsonAction"
       },
       {
         "name": "polyakovLoop_trivialConfig",
@@ -13036,19 +15064,19 @@
         "name": "anchorRectangle_length",
         "file": "PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean",
         "line": 394,
-        "owner": "PhysProof.LatticeRectangle.anchorRectangle"
+        "owner": "anchorRectangle.length"
       },
       {
         "name": "wilsonGibbsAction_singleton",
         "file": "PhysProof/Physics/QFT/Constructive/PlaquettePositivity.lean",
         "line": 69,
-        "owner": "wilsonGibbsAction"
+        "owner": "PhysProof.wilsonGibbsAction"
       },
       {
         "name": "anchorRect21_hits_base",
         "file": "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
         "line": 502,
-        "owner": "PhysProof.LatticeRectangle.hits"
+        "owner": "hits"
       },
       {
         "name": "halvingSteps_coupling_in",
@@ -13066,19 +15094,19 @@
         "name": "oneLoopSteps_coupling_in",
         "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
         "line": 364,
-        "owner": "PhysProof.Constructive.RenormalizationGroupStatementAudit.oneLoopSteps"
+        "owner": "PhysProof.Constructive.RGStep.coupling_in"
       },
       {
         "name": "oneLoopSteps_coupling_out",
         "file": "PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean",
         "line": 367,
-        "owner": "PhysProof.Constructive.RenormalizationGroupStatementAudit.oneLoopSteps"
+        "owner": "coupling_out"
       },
       {
         "name": "transferEv0_eq_one",
         "file": "PhysProof/Physics/QFT/Constructive/TransferMatrix.lean",
         "line": 1174,
-        "owner": "transferEv0"
+        "owner": "PhysProof.Constructive.transferEv0"
       },
       {
         "name": "prependCons_eq_cons",
@@ -13102,7 +15130,7 @@
         "name": "mem_finiteParticle_iff",
         "file": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
         "line": 5406,
-        "owner": "BoseFockSpace.finiteParticle"
+        "owner": "finiteParticle"
       },
       {
         "name": "repDim_SU2_one",
@@ -13114,13 +15142,19 @@
         "name": "transferMatrixEigenvalue_SU2_trivial",
         "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
         "line": 247,
-        "owner": "PhysProof.TwoDimensional.transferMatrixEigenvalue_SU2"
+        "owner": "transferMatrixEigenvalue_SU2"
       },
       {
         "name": "energy_SU2_vacuum",
         "file": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
         "line": 363,
-        "owner": "energy_SU2"
+        "owner": "PhysProof.TwoDimensional.energy_SU2"
+      },
+      {
+        "name": "pauliObservables_operator",
+        "file": "PhysProof/Physics/Quantum/CHSHExpectation.lean",
+        "line": 98,
+        "owner": "pauliObservables.operator"
       },
       {
         "name": "hermiteFunction_succ_eq",
@@ -13144,37 +15178,43 @@
         "name": "temporalPlaquetteHolonomy_one",
         "file": "PhysProof/Targets/MassGapFromLattice.lean",
         "line": 496,
-        "owner": "PhysProof.temporalPlaquetteHolonomy"
+        "owner": "temporalPlaquetteHolonomy"
       },
       {
         "name": "plaquetteHolonomy_one",
         "file": "PhysProof/Targets/MassGapFromLattice.lean",
         "line": 503,
-        "owner": "PhysProof.plaquetteHolonomy"
+        "owner": "plaquetteHolonomy"
       },
       {
         "name": "ymSchwingerFunction_zero",
         "file": "PhysProof/Targets/MassGapFromOS.lean",
         "line": 279,
-        "owner": "PhysProof.ymSchwingerFunction"
+        "owner": "ymSchwingerFunction"
+      },
+      {
+        "name": "intervalPath_zero_one",
+        "file": "PhysProof/Topology/PresentationVanKampen.lean",
+        "line": 38,
+        "owner": "PhysProof.PresentationVanKampen.intervalPath"
+      },
+      {
+        "name": "portion_self",
+        "file": "PhysProof/Topology/PresentationVanKampen.lean",
+        "line": 57,
+        "owner": "PhysProof.PresentationVanKampen.portion"
+      },
+      {
+        "name": "pathIn_map",
+        "file": "PhysProof/Topology/PresentationVanKampen.lean",
+        "line": 174,
+        "owner": "pathIn"
       },
       {
         "name": "derived_dS_temperature_eV_eq",
         "file": "PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean",
         "line": 492,
-        "owner": "PhysProof.derived_dS_temperature_eV"
-      },
-      {
-        "name": "validationRegistry_length",
-        "file": "PhysProof/Validation/Omnibus.lean",
-        "line": 754,
-        "owner": "PhysProof.validationRegistry"
-      },
-      {
-        "name": "refutationRegistry_length",
-        "file": "PhysProof/Validation/Omnibus.lean",
-        "line": 756,
-        "owner": "refutationRegistry.length"
+        "owner": "derived_dS_temperature_eV"
       },
       {
         "name": "su3_gauge_dimension_kernel_check",
@@ -13185,7 +15225,7 @@
       {
         "name": "spectral_measurements_dimension_frequency",
         "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
-        "line": 238,
+        "line": 242,
         "owner": "rydbergFrequency.dimension"
       },
       {
@@ -13195,10 +15235,22 @@
         "owner": "bd_2d_chain_action.value"
       },
       {
+        "name": "chshCorpus_length",
+        "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+        "line": 633,
+        "owner": "chshCorpus.length"
+      },
+      {
+        "name": "chshPredictionCorpus_length",
+        "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+        "line": 40,
+        "owner": "PhysProof.chshPredictionCorpus"
+      },
+      {
         "name": "ofParallel_globalStep",
         "file": "PhysProof/Wheeler/Architecture.lean",
         "line": 193,
-        "owner": "PhysProof.Wheeler.NetworkMachine.globalStep"
+        "owner": "NetworkMachine.ofParallel"
       },
       {
         "name": "card_metaphorId",
@@ -13213,25 +15265,25 @@
         "owner": "nand"
       }
     ],
-    "undisclosed_count": 88,
-    "disclosed_count": 279,
-    "total_findings": 367,
-    "disclosed_ratio": 0.76,
-    "undisclosed_high": 1,
-    "undisclosed_by_scope_module_disclosed": 213,
+    "undisclosed_count": 135,
+    "disclosed_count": 291,
+    "total_findings": 426,
+    "disclosed_ratio": 0.683,
+    "undisclosed_high": 0,
+    "undisclosed_by_scope_module_disclosed": 214,
     "top_files": [
       "PhysProof/Foundations/ItFromBit/GapCorrectnessStructureNative.lean",
+      "PhysProof/Foundations/Complexity/CookLevin/CNFFamilyMachine.lean",
       "PhysProof/Wheeler/Catalogue.lean",
       "PhysProof/Foundations/ItFromBit/GapCorrectnessFrames.lean",
-      "PhysProof/Physics/Quantum/BuzekHillery.lean",
+      "PhysProof/Foundations/Complexity/CookLevin/VerifierAssembly.lean",
+      "PhysProof/Foundations/Complexity/CookLevin/CSPWriter.lean",
       "PhysProof/Validation/SATHardnessTest.lean",
+      "PhysProof/Physics/Quantum/BuzekHillery.lean",
+      "PhysProof/Foundations/Complexity/CookLevin/CNFSerialization.lean",
       "PhysProof/Targets/ConstructiveProofChain.lean",
-      "PhysProof/Combinatorics/MoserSpindle.lean",
-      "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "PhysProof/Foundations/ProofEconomy/LiveRoad.lean",
-      "PhysProof/Foundations/Interpretability/StarvationBound.lean",
-      "PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean",
-      "PhysProof/Physics/Quantum/CloningOptimality.lean"
+      "PhysProof/Foundations/Complexity/CookLevin/CNFExpansion.lean",
+      "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean"
     ]
   }
 }

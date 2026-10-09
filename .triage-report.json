@@ -1,8 +1,10 @@
 {
-  "generated": "2026-10-07T18:07:58.797415",
-  "total_triaged": 7,
+  "generated": "2026-10-09T12:17:41.617710",
+  "total_triaged": 9,
   "verdicts": {
-    "FATIGUED": 7
+    "FATIGUED": 7,
+    "SUSPICIOUS": 1,
+    "UNKNOWN": 1
   },
   "results": [
     {
@@ -29,7 +31,7 @@
       "line": 1621,
       "status": "open",
       "difficulty": "hard",
-      "attempts": 11,
+      "attempts": 12,
       "verdict": "FATIGUED",
       "findings": [
         {
@@ -134,6 +136,39 @@
         "has boundedness condition"
       ],
       "blocks_count": 1
+    },
+    {
+      "name": "coulomb_selfadjoint_realization_unconditional",
+      "file": "PhysProof/Physics/Quantum/HydrogenForm.lean",
+      "line": 66,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 1,
+      "verdict": "SUSPICIOUS",
+      "findings": [
+        {
+          "check": "false_pattern",
+          "verdict": "SUSPICIOUS",
+          "reason": "Unbounded operator theorem may need domain condition"
+        }
+      ],
+      "good_patterns": [
+        "has self-adjoint condition",
+        "has boundedness condition"
+      ],
+      "blocks_count": 0
+    },
+    {
+      "name": "uniform_area_law_unconditional",
+      "file": "PhysProof/Targets/GridAreaLaw.lean",
+      "line": 60,
+      "status": "open",
+      "difficulty": "unknown",
+      "attempts": 0,
+      "verdict": "UNKNOWN",
+      "findings": [],
+      "good_patterns": [],
+      "blocks_count": 0
     }
   ]
 }

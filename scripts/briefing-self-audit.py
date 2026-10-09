@@ -29,7 +29,7 @@ from typing import List
 # — tolerates the sub-agent form `### Heartbeat (sub-agent foo) 19` and
 # double spaces, which the old ad-hoc copy here silently missed.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _heartbeat_re import HB_HEADER_RE  # noqa: E402
+from _heartbeat_re import HB_HEADER_RE, label as heartbeat_label  # noqa: E402
 
 
 def age_seconds(p: Path) -> int:
@@ -114,7 +114,7 @@ def main() -> int:
         headers = list(HB_HEADER_RE.finditer(text))
         if headers:
             head = headers[0]  # entries are stored newest-first
-            latest_hb = int(head.group("num"))
+            latest_hb = heartbeat_label(head)
             body_end = headers[1].start() if len(headers) > 1 else len(text)
             hb_body = text[head.start():body_end]
             sess_refs = [int(x) for x in re.findall(r"session[s]?\s+(\d+)", hb_body, re.I)]

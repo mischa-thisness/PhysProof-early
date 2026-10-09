@@ -94,7 +94,7 @@ PATTERN_TOKENS = [
 # Canonical header regex shared via scripts/_heartbeat_re.py (s611). Named
 # groups: sub / num / rest.
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from _heartbeat_re import HB_HEADER_RE  # noqa: E402
+from _heartbeat_re import HB_HEADER_RE, label as heartbeat_label  # noqa: E402
 # Lenient bold date-line parsing — mirrors scripts/extract-heartbeats.py (the
 # dashboard parser). The pre-2026-06-18 single regex required an em-dash after
 # the optional `session N`, but the live date-line is `·`-separated
@@ -141,7 +141,7 @@ def _find_patterns(body: str) -> List[str]:
 
 
 def _parse_heartbeat(
-    number: int, body: str, start_line: int
+    number: Optional[int], body: str, start_line: int
 ) -> Dict[str, Any]:
     # First non-empty line after the header is the title line
     lines = body.splitlines()
@@ -214,17 +214,18 @@ def extract_all() -> Dict[str, Any]:
     offset = 0
     for m in HB_HEADER_RE.finditer(text):
         line_num = text.count("\n", 0, m.start()) + 1
-        header_positions.append((int(m.group("num")), m.start(), m.end(), line_num))
+        number = int(m.group("num")) if m.group("num") is not None else None
+        header_positions.append((number, m.start(), m.end(), line_num, heartbeat_label(m)))
 
-    for idx, (num, hstart, hend, line_num) in enumerate(header_positions):
+    for idx, (num, hstart, hend, line_num, label) in enumerate(header_positions):
         next_hstart = (
             header_positions[idx + 1][1] if idx + 1 < len(header_positions) else len(text)
         )
         body = text[hend:next_hstart]
-        heartbeats.append(_parse_heartbeat(num, body, line_num))
+        heartbeats.append({**_parse_heartbeat(num, body, line_num), "label": label})
 
-    # Heartbeats prepend; numbers descend. Sort by number descending.
-    heartbeats.sort(key=lambda h: h["number"], reverse=True)
+    # Prepend order is recency; named labels and sub-agent counters are not
+    # comparable to the global integer counter.
 
     # Aggregate statistics
     total = len(heartbeats)
@@ -280,7 +281,7 @@ def render_brief(report: Dict[str, Any], last: int = 5) -> str:
     lines.append(f"**Last {last} heartbeats:**")
     lines.append("")
     for h in report["heartbeats"][:last]:
-        hdr = f"- HB{h['number']}"
+        hdr = f"- HB{h.get('label', h['number'])}"
         if h["date"]:
             hdr += f" · {h['date']}"
         if h["session"]:

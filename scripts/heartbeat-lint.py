@@ -54,6 +54,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from _heartbeat_re import (  # noqa: E402
     HB_HEADER_RE,
     HB_HEADER_BASH_RE,
+    label as heartbeat_label,
     labels as hb_labels,
     count as hb_count,
 )
@@ -99,7 +100,7 @@ def _entries(text: str) -> List[Dict]:
         start = m.end()
         end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
         out.append({
-            "n": int(m.group("num")),
+            "n": int(m.group("num")) if m.group("num") is not None else heartbeat_label(m),
             "rest": m.group("rest") or "",
             "block": text[start:end],
         })
@@ -152,13 +153,13 @@ def analyze(text: str, recent: int) -> Dict:
         ok = bool(plg) and plg_lib.validate_plg(plg)[0]
         if not ok:
             plg_absent.append(e["n"])
-            if e["n"] >= PLG_REQUIRED_FROM_N:
+            if not isinstance(e["n"], int) or e["n"] >= PLG_REQUIRED_FROM_N:
                 plg_missing.append(e["n"])
 
     midnight = [e["n"] for e in window if _stamp_time(e["block"]) == "00:00"]
 
     # --- structure ---
-    nums = [e["n"] for e in entries]
+    nums = [e["n"] for e in entries if isinstance(e["n"], int)]
     seen: Dict[int, int] = {}
     for n in nums:
         seen[n] = seen.get(n, 0) + 1
@@ -170,7 +171,10 @@ def analyze(text: str, recent: int) -> Dict:
         full = set(range(uniq[0], uniq[-1] + 1))
         gaps = sorted(full - set(uniq))
 
-    canonical_count = hb_count(text)
+    # Compare only headers governed by the Bash global numeric counter.
+    # Named and sub-agent labels are intentionally outside that counter.
+    canonical_count = sum(1 for m in HB_HEADER_RE.finditer(text)
+                          if m.group("num") is not None and m.group("sub") is None)
     bash_count = sum(1 for _ in HB_HEADER_BASH_RE.finditer(text))
 
     # --- cross-surface ---

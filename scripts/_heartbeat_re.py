@@ -18,10 +18,12 @@ Tolerated header forms (every entry MUST count):
   ### Heartbeat 253
   ### Heartbeat 3, The Resting Tower        (inline title — early/multi-track era)
   ### Heartbeat (sub-agent foo) 19          (sub-agent namespace, s453)
+  ### Heartbeat Codex repository verification (named label)
 
 Named capture groups:
   sub   — optional sub-agent role (None for main-orchestrator entries)
-  num   — the heartbeat integer
+  num   — the heartbeat integer, or None for a named label
+  label — a named label, or None for an integer header
   rest  — trailing text on the header line (an inline title, if any)
 """
 from __future__ import annotations
@@ -32,7 +34,8 @@ from typing import List
 # THE canonical regex. \s+ (not literal spaces) so a stray double space still
 # counts; named groups so callers never depend on positional indices.
 HB_HEADER_RE = re.compile(
-    r"^###\s+Heartbeat\s+(?:\(sub-agent\s+(?P<sub>[^)]+)\)\s+)?(?P<num>[0-9]+)\b(?P<rest>.*)$",
+    r"^###[ \t]+Heartbeat[ \t]+(?:\(sub-agent[ \t]+(?P<sub>[^)\n]+)\)[ \t]+)?"
+    r"(?:(?P<num>[0-9]+)\b(?P<rest>[^\n]*)|(?P<label>[^\s\n][^\n]*))$",
     re.MULTILINE,
 )
 
@@ -44,7 +47,13 @@ HB_HEADER_BASH_RE = re.compile(r"^### Heartbeat [0-9]+", re.MULTILINE)
 
 def labels(text: str) -> List[int]:
     """All heartbeat numbers, in document order (newest-first as stored)."""
-    return [int(m.group("num")) for m in HB_HEADER_RE.finditer(text)]
+    return [int(m.group("num")) for m in HB_HEADER_RE.finditer(text)
+            if m.group("num") is not None]
+
+
+def label(match: re.Match) -> str:
+    """Authored label without interpreting named labels as counter values."""
+    return (match.group("num") or match.group("label")).strip()
 
 
 def count(text: str) -> int:

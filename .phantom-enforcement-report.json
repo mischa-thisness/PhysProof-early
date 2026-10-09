@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-07T23:55:29.047120+00:00",
+  "generated": "2026-10-09T05:27:10.327708+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -259,7 +259,7 @@
       "severity": "medium",
       "kind": "claim_without_resolvable_type",
       "file": "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
-      "line": 463,
+      "line": 470,
       "claim_phrase": "at compile time",
       "claim_excerpt": "g \u2014 remains cited, not derived: Fearn & Loudon, \"Theory of two-photon interference\", JOSA B 6, 917 (1989). Flip test: any drift of the value literal (e.g. 0.05 or 0.55 digit slip) fails this equality at compile time; the derived side is a mathematical constant with no external-data drift. Mirrors `mandelstam_tamm_match",
       "backing_type": null,
@@ -690,14 +690,14 @@
     }
   ],
   "stats": {
-    "files_scanned": 464,
-    "type_formers_found": 591,
+    "files_scanned": 625,
+    "type_formers_found": 688,
     "decorative_type_formers": 8,
     "enforcement_claims_found": 28,
     "claims_corroborated_by_rigid_type": 10,
     "claims_unresolvable": 18,
-    "parse_failures": 87,
-    "parse_failures_typelike": 2,
+    "parse_failures": 177,
+    "parse_failures_typelike": 6,
     "critical": 0,
     "high": 1,
     "medium": 18,

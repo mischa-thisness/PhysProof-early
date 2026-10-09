@@ -1,13 +1,13 @@
 {
-  "generated": "2026-10-08T00:09:50.190427+00:00",
+  "generated": "2026-10-09T18:20:55.509683+00:00",
   "stats": {
-    "companions_total": 74,
+    "companions_total": 78,
     "by_classification": {
       "axiom-shim": 24,
       "smuggle-only": 15,
       "specification": 13,
       "type-equivalent": 7,
-      "no-conditional": 15
+      "no-conditional": 19
     },
     "orphan_specified_count": 7
   },
@@ -449,7 +449,7 @@
       "unconditional": {
         "name": "bousso_covariant_entropy_bound_unconditional",
         "file": "PhysProof/Targets/HolographicEntropy.lean",
-        "line": 341,
+        "line": 345,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -477,7 +477,7 @@
       "conditional": {
         "name": "casini_bekenstein_from_relative_entropy",
         "file": "PhysProof/Targets/HolographicEntropy.lean",
-        "line": 241,
+        "line": 245,
         "kind": "axiom_discharged",
         "hypotheses": [],
         "conclusion_preview": "CasiniBoundHolds"
@@ -485,7 +485,7 @@
       "unconditional": {
         "name": "casini_bekenstein_from_relative_entropy_unconditional",
         "file": "PhysProof/Targets/HolographicEntropy.lean",
-        "line": 373,
+        "line": 377,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -684,6 +684,35 @@
       "discovery_source": "sorry-db-suffix"
     },
     {
+      "pair_name": "coulomb_selfadjoint_realization",
+      "conditional": {
+        "name": "coulomb_selfadjoint_realization",
+        "file": null,
+        "line": null,
+        "kind": "missing"
+      },
+      "unconditional": {
+        "name": "coulomb_selfadjoint_realization_unconditional",
+        "file": "PhysProof/Physics/Quantum/HydrogenForm.lean",
+        "line": 66,
+        "status": "open",
+        "tags": [],
+        "hypotheses": [
+          "Z",
+          "hZ"
+        ],
+        "conclusion_preview": "UnboundedOperator CoulombHilbert, T.IsSelfAdjoint \u2227 RealizesCoulomb Z T"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "no-conditional"
+      },
+      "discovery_source": "sorry-db-suffix"
+    },
+    {
       "pair_name": "cpt_implies_equal_masses",
       "conditional": {
         "name": "cpt_implies_equal_masses",
@@ -839,7 +868,7 @@
       "conditional": {
         "name": "entanglement_is_geometry",
         "file": "PhysProof/Targets/HolographicEntropy.lean",
-        "line": 287,
+        "line": 291,
         "kind": "axiom_discharged",
         "hypotheses": [],
         "conclusion_preview": "EntanglementIsGeometryHolds"
@@ -847,7 +876,7 @@
       "unconditional": {
         "name": "entanglement_is_geometry_unconditional",
         "file": "PhysProof/Targets/HolographicEntropy.lean",
-        "line": 424,
+        "line": 428,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -1189,11 +1218,69 @@
       "discovery_source": "sorry-db-suffix"
     },
     {
+      "pair_name": "hasProd_inv",
+      "conditional": {
+        "name": "hasProd_inv",
+        "file": null,
+        "line": null,
+        "kind": "missing"
+      },
+      "unconditional": {
+        "name": "hasProd_inv_unconditional",
+        "file": "PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean",
+        "line": 639,
+        "status": "source-only",
+        "tags": [],
+        "hypotheses": [
+          "hF",
+          "hfac"
+        ],
+        "conclusion_preview": "HasProd (fun x => (fac x)\u207b\u00b9) (F\u207b\u00b9) (SummationFilter.unconditional \u03b1)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "no-conditional"
+      },
+      "discovery_source": "source-only"
+    },
+    {
+      "pair_name": "hasProd_norm_inv",
+      "conditional": {
+        "name": "hasProd_norm_inv",
+        "file": null,
+        "line": null,
+        "kind": "missing"
+      },
+      "unconditional": {
+        "name": "hasProd_norm_inv_unconditional",
+        "file": "PhysProof/Analysis/ComplexAnalysis/Hadamard/ProductBounds.lean",
+        "line": 657,
+        "status": "source-only",
+        "tags": [],
+        "hypotheses": [
+          "hF",
+          "hfac"
+        ],
+        "conclusion_preview": "HasProd (fun x => \u2016(fac x)\u207b\u00b9\u2016) \u2016F\u207b\u00b9\u2016 (SummationFilter.unconditional \u03b1)"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "no-conditional"
+      },
+      "discovery_source": "source-only"
+    },
+    {
       "pair_name": "holographic_principle",
       "conditional": {
         "name": "holographic_principle",
         "file": "PhysProof/Targets/HolographicEntropy.lean",
-        "line": 268,
+        "line": 272,
         "kind": "axiom_discharged",
         "hypotheses": [],
         "conclusion_preview": "HolographicPrincipleHolds"
@@ -1201,7 +1288,7 @@
       "unconditional": {
         "name": "holographic_principle_unconditional",
         "file": "PhysProof/Targets/HolographicEntropy.lean",
-        "line": 398,
+        "line": 402,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -1263,7 +1350,7 @@
       "conditional": {
         "name": "hydrogen_hamiltonian_selfadjoint",
         "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-        "line": 403,
+        "line": 409,
         "kind": "specified",
         "hypotheses": [
           "H_hilb",
@@ -1276,7 +1363,7 @@
       "unconditional": {
         "name": "hydrogen_hamiltonian_selfadjoint_unconditional",
         "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-        "line": 449,
+        "line": 455,
         "status": "done",
         "tags": [
           "honest-unconditional"
@@ -2971,6 +3058,32 @@
       "discovery_source": "sorry-db-suffix"
     },
     {
+      "pair_name": "uniform_area_law",
+      "conditional": {
+        "name": "uniform_area_law",
+        "file": null,
+        "line": null,
+        "kind": "missing"
+      },
+      "unconditional": {
+        "name": "uniform_area_law_unconditional",
+        "file": "PhysProof/Targets/GridAreaLaw.lean",
+        "line": 60,
+        "status": "open",
+        "tags": [],
+        "hypotheses": [],
+        "conclusion_preview": "UniformAreaLaw"
+      },
+      "depth_gap": {
+        "smuggled_hypotheses": [],
+        "shared_hypotheses": [],
+        "witness_axioms": [],
+        "is_specified_conditional": false,
+        "classification": "no-conditional"
+      },
+      "discovery_source": "sorry-db-suffix"
+    },
+    {
       "pair_name": "universal_approximation_certified",
       "conditional": {
         "name": "universal_approximation_certified",
@@ -3346,7 +3459,7 @@
     {
       "conditional_name": "polynomial_haystack_is_finite",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 462,
+      "line": 463,
       "classification": "TAUTOLOGICAL",
       "expected_companion": "polynomial_haystack_is_finite_unconditional"
     },

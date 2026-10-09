@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-07T17:43:17.543142",
+  "generated": "2026-10-09T12:14:11.283858",
   "stats": {
     "total_findings": 40,
     "critical": 0,
@@ -7,9 +7,9 @@
     "medium": 0,
     "weak": 0,
     "low": 0,
-    "files_audited": 463,
+    "files_audited": 625,
     "files_with_findings": 15,
-    "files_clean": 448,
+    "files_clean": 610,
     "integrity_avg": 97
   },
   "findings": [
@@ -80,43 +80,36 @@
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
-      "line": 509,
+      "line": 510,
       "declaration": "inNP_const_true"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
-      "line": 511,
+      "line": 512,
       "declaration": "inNP_const_true"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
-      "line": 513,
+      "line": 514,
       "declaration": "inNP_const_true"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
-      "line": 515,
+      "line": 516,
       "declaration": "inNP_const_true"
     },
     {
       "type": "axiom-trace",
       "axioms": "propext,Quot.sound,Classical.choice",
       "file": "PhysProof/Foundations/Complexity/PolyTime.lean",
-      "line": 517,
+      "line": 518,
       "declaration": "inNP_const_true"
-    },
-    {
-      "type": "axiom-trace",
-      "axioms": "propext,Quot.sound,Classical.choice",
-      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
-      "line": 614,
-      "declaration": "first_moment_constant_bracket"
     },
     {
       "type": "axiom-trace",
@@ -141,8 +134,15 @@
     },
     {
       "type": "axiom-trace",
+      "axioms": "propext,Quot.sound,Classical.choice",
+      "file": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+      "line": 622,
+      "declaration": "first_moment_constant_bracket"
+    },
+    {
+      "type": "axiom-trace",
       "file": "PhysProof/Foundations/Metatheory/PvsNPCompiled.lean",
-      "line": 848,
+      "line": 901,
       "declaration": "pvsnpPermanentGaps"
     },
     {
@@ -211,7 +211,7 @@
     {
       "session": "197",
       "file": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
-      "line": 402,
+      "line": 408,
       "declaration": "coulombPotential"
     },
     {
@@ -1830,7 +1830,7 @@
     {
       "file": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
       "id": "bf_turing_complete",
-      "label": "Turing Completeness",
+      "label": "Bounded BF Simulation",
       "phase": 0,
       "integrity": 100,
       "findings": 0,
@@ -1952,7 +1952,7 @@
       "phase": 10,
       "integrity": 100,
       "findings": 1,
-      "auditDate": "2026-10-07"
+      "auditDate": "2026-10-09"
     },
     {
       "file": "PhysProof/Foundations/Metatheory/SheafOfSorries.lean",
@@ -3462,6 +3462,14 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Physics/Quantum/CHSHExpectation.lean",
+      "id": "chsh_expectation",
+      "label": "CHSH \u2014 from operators to predicted scores",
+      "phase": 6,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Physics/Quantum/CloningOptimality.lean",
       "id": "cloning_optimality_substrate",
       "label": "Cloning Optimality \u2014 Symmetric-Subspace Substrate",
@@ -3604,7 +3612,7 @@
       "phase": 8,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-10-07"
+      "auditDate": "2026-10-09"
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",
@@ -3717,7 +3725,7 @@
       "phase": 5,
       "integrity": 100,
       "findings": 4,
-      "auditDate": "2026-10-07"
+      "auditDate": "2026-10-09"
     },
     {
       "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -3937,6 +3945,15 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/CosmologyGravity/GW250114MassesTest.lean",
+      "id": "gw250114_masses_test",
+      "label": "GW250114 Component Masses \u2014 derived initial horizon area inside the recorded band",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/CosmologyGravity/GW250114RingdownTest.lean",
       "id": "gw250114_ringdown_test",
       "label": "GW250114 Black-Hole Spectroscopy \u2014 Kerr deviations consistent with zero",
@@ -4054,6 +4071,15 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/LandauerLadderTest.lean",
+      "id": "landauer_ladder_test",
+      "label": "Landauer Ladder \u2014 Hong 2016, Jun 2014 (corrected), Gaudenzi 2018 against the derived kT ln 2 floor",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/LandauerTest.lean",
       "id": "landauer_test",
       "label": "Landauer Erasure Validation",
@@ -4083,6 +4109,15 @@
       "file": "PhysProof/Validation/MutationTest.lean",
       "id": "mutation_test",
       "label": "Mutation Testing",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/Omnibus.lean",
+      "id": "validation_omnibus",
+      "label": "Validation Omnibus \u2014 every registered experiment in one theorem",
       "phase": 10,
       "integrity": 100,
       "findings": 0,
@@ -4143,6 +4178,15 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+      "id": "charge_and_unitarity_test",
+      "label": "Charge Quantisation & CKM First-Row Unitarity \u2014 derived points 0 and 1",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
       "file": "PhysProof/Validation/ParticlePhysics/ConstructiveQFTTest.lean",
       "id": "constructive_qft_test",
       "label": "Constructive QFT Validation",
@@ -4181,6 +4225,15 @@
       "id": "higgs_test",
       "label": "Higgs Boson Mass Validation",
       "phase": 4,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
+      "id": "hydrogen_like_ladder_test",
+      "label": "Hydrogen-like Ladder \u2014 1S\u20133S/1S\u20132S ratio, 1S Lamb shift, muonium and positronium vs the derived Bohr prediction",
+      "phase": 10,
       "integrity": 100,
       "findings": 0,
       "contagion": 0
@@ -4402,6 +4455,23 @@
       "contagion": 0
     },
     {
+      "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+      "id": "chsh_corpus_test",
+      "label": "CHSH Corpus \u2014 eight experiments inside the derived window (2, 2\u221a2]",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0,
+      "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+      "id": "chsh_prediction_certificate",
+      "label": "CHSH certificate \u2014 predictions and a sharp uncertainty threshold",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
+    },
+    {
       "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
       "id": "hbt_coherence_test",
       "label": "Hanbury Brown-Twiss \u2014 g\u00b2(0) Photon Statistics Benchmarks",
@@ -4528,6 +4598,14 @@
       "integrity": 100,
       "findings": 0,
       "contagion": 0
+    },
+    {
+      "file": "PhysProof/Validation/Unified.lean",
+      "id": "unified_validation",
+      "label": "Unified Validation \u2014 comparisons and CHSH predictions",
+      "phase": 10,
+      "integrity": 100,
+      "findings": 0
     },
     {
       "file": "PhysProof/Validation/VericodingTest.lean",

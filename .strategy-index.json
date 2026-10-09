@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-07T18:07:58.592652",
+  "generated": "2026-10-09T12:17:41.542619",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -40158,6 +40158,26 @@
       "session": 920,
       "heading": "What worked",
       "sorry_refs": []
+    },
+    {
+      "description": "The owner's \"single theorem\" was not new mathematics but a missing registry: the",
+      "session": 921,
+      "heading": "What worked",
+      "sorry_refs": []
+    },
+    {
+      "description": "A regex over theorem heads is not a parser. The first version matched `(alpha :=`",
+      "session": 921,
+      "heading": "What worked",
+      "sorry_refs": [
+        "(alpha :="
+      ]
+    },
+    {
+      "description": "The session overlapped with the Codex seat's close-out of session 920 in the same",
+      "session": 921,
+      "heading": "What worked",
+      "sorry_refs": []
     }
   ],
   "successful_strategies": [
@@ -44318,168 +44338,63 @@
   "activity_strategies": [
     {
       "type": "strategy",
-      "context": "session_917",
-      "description": "session 917: briefing ingested; specific strategy events to follow as work begins"
+      "context": "unified_validation",
+      "description": "The single theorem compiles with kernel-purity guards. Registration and reviewed derivation trails will remain separate evidence layers in the catalogue and Atlas."
     },
     {
       "type": "strategy",
-      "context": "mathlib_debt_spectralMeasure_vanishes_off_spectrum",
-      "description": "s913 plan, re-read against the tree before acting: the axiom supp(E) \u2286 \u03c3(T) was probed to a pure-kernel discharge at its OWN statement by the unclosed s913 verify fleet (support/lemmas.lean: resolvent bound -> band estimate \u2016(T\u2212r)x\u2016 \u2264 \u03b4\u2016x\u2016 on E(r\u00b1\u03b4) -> support lemma -> countable Lindel\u00f6f cover of (a"
+      "context": "validation-as-proof",
+      "description": "User-directed paper rewrite: exact comparisons, explicit scientific premises, surviving mutations, and linked source evidence. No Lean statements changed."
     },
     {
       "type": "discovery",
-      "context": "exists_band_proj_zero_of_mem_resolventSet",
-      "description": "Borel-grade support lemma LANDED in BorelGradeUnbounded.lean \u00a710, pure kernel: a real resolvent point r of \u222b\u03bb dE has a band (r\u2212\u03b4, r+\u03b4) with E(band)=0, \u03b4 = 1/(2(C+1)) from the resolvent bound \u2016x\u2016 \u2264 C\u2016(T\u2212r)x\u2016. On the band \u2016(T\u2212r)x\u2016 \u2264 \u03b4\u2016x\u2016 (truncated bounded calculus + isometry), so C\u03b4<1 kills x. A coun"
+      "context": "validation-panel",
+      "description": "The empirical modal mixes recorded benchmark verdicts with bundled JavaScript checks. Range and tension bound types currently fall through checkBound as passes without a comparison; the rewrite will make unsupported checks explicitly unevaluated."
     },
     {
       "type": "strategy",
-      "context": "stones_theorem_bijection_nontrivial_axiom",
-      "description": "Unit 5 dispatched as a lock-free probe fleet (META/s913-stone-port/): the retirement cannot go through the live all-sets forward theorem because a continuous-spectrum operator has no all-sets PVM (Banach\u2013Kuratowski), so the port is Borel grade: U(t) = offDiagOpB E e^{it\u03bb} (unitary by offDiagOpB_adjo"
-    },
-    {
-      "type": "strategy",
-      "context": "SpectralMeasureSupportsSpectrum",
-      "description": "Unit 4b dispatched as a lock-free fleet (META/s913-support-converse/): sigma(T) subset supp(E), the converse of this morning's retirement. Route: measure transform mu_{T_g y} = |g|^2 mu_y, product rules T_g T_f subset T_{gf} and T_f T_g = T_{fg} for fg bounded, then R = int (t-l)^-1 1_{|t-l|>=eps} d"
+      "context": "horizontal-lift-gluing",
+      "description": "Build transport across open chart domains. First prove two-chart assembly, then finite subdivision and refinement independence. The test is whether changing the bookkeeping leaves the transported fibre point unchanged. || A route crossing several map sheets should lead to the same destination when a"
     },
     {
       "type": "discovery",
-      "context": "spectralMeasure_supportsSpectrum",
-      "description": "Unit 4b: sigma(int lambda dE) is a subset of supp E at Borel grade (mem_resolventSet_of_proj_Ioo_eq_zero), via product rules T_g T_f = T_{gf} that need no dominated convergence (f_n = 1_{A_n} f, so T_{g f_n} = T_{gf} o E(A_n)). With the s913 support lemma this is sigma = supp E; the SpectralMeasureS"
+      "context": "chart-handedness",
+      "description": "The existing patcher uses right coordinate transitions; the new smooth frame theorem uses left transitions. These cannot be substituted in a noncommutative fibre. The open-domain interface will retain the proved left convention and expose the gauge law on each overlap. || Turning a book and then til"
     },
     {
-      "type": "strategy",
-      "context": "session_918",
-      "description": "session 918: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "nelson_analytic_vector_ess_self_adjoint_axiom",
-      "description": "Session 918 plan: every ranked sorry is a fatigued wall, so the work is the top charter brick. Layer 1's last open item is Nelson's analytic-vector theorem, still an axiom (AnalyticVector.lean:239). Five read-only scouts are scoping it now: an inventory of the 7,294-line file, the proof route plus a"
+      "type": "pattern",
+      "context": "compare-subdivisions",
+      "description": "To compare unrelated chart schedules, cut the longer first window at the shorter endpoint. Local covariance compares the first pieces; recursion consumes one original window. Repeated endpoints still decrease the recursion, so zero-length segments need no escape clause. || Two rulers with different "
     },
     {
       "type": "discovery",
-      "context": "nelson_analytic_vector_ess_self_adjoint_axiom",
-      "description": "Nelson's analytic-vector theorem (Reed-Simon X.39), an axiom since s422, has a pure-kernel proof. Two scouts found the same route independently and proved it in separate scratch files. Neither builds a global unitary group, the route the file's header plan took and stalled on in s580. The proof pass"
+      "context": "cover-exposes-linter-bug",
+      "description": "The full build exposed a vacuity-linter crash on the inhabited Boolean chart cover. It normalizes the body of an existential lambda while its witness is still a loose bound variable. Repairing binder traversal preserves the real cover theorem and the detector, rather than suppressing the finding. ||"
     },
     {
       "type": "strategy",
-      "context": "session_919",
-      "description": "session 919: briefing ingested; specific strategy events to follow as work begins"
+      "context": "dashboard-reader-refresh",
+      "description": "Repair cold heartbeat initialization and request recovery; move host telemetry into Live; separate current authored session outcomes from historical proof-review freshness."
     },
     {
       "type": "strategy",
-      "context": "session_919",
-      "description": "Plan for s919: every ranked sorry is a fatigued wall, so the session turns to the axioms themselves. Lead: gaugeElement_inv_continuous_axiom looks FALSE as stated - PrincipalBundle never asks the division map to be continuous, so a discrete non-abelian group (permutations of Q) acting on a copy of i"
-    },
-    {
-      "type": "strategy",
-      "context": "s919-axiom-soundness-sweep",
-      "description": "Sweep of all 84 non-placeholder axioms is in (38 agents, every strong verdict adversarially recompiled). Two soundness defects: the gauge-inverse axiom (single, refuted) and a JOINT inconsistency of five free-scalar axioms traced to a sign convention in def massShellRestrictionFn. Ten axioms are pro"
+      "context": "horizontal-lift-reversal",
+      "description": "Session 928: continue the approved horizontal-lift repair prototype with time reversal. Goal: prove reverse-path transport undoes forward transport using the genuine path derivative and ODE uniqueness. Legacy statements remain open."
     },
     {
       "type": "discovery",
-      "context": "freeScalarField",
-      "description": "the free-scalar axioms were jointly inconsistent because one definition used the forward transform on the forward mass shell; the sign is fixed and a frozen record keeps the refutation (e844da3bc) || Five witnesses each told a reasonable story, but together they contradicted each other; the cause wa"
+      "context": "horizontal-lift-reversal",
+      "description": "The local reversal module compiles: Build completed successfully (8275 jobs). Lean accepted the actual reversed derivative, both inverse transport laws, and the transport equivalence, including pure-kernel dependency guards. The downstream multi-chart example is now building. || Retracing a journey "
     },
     {
       "type": "discovery",
-      "context": "berry_keating_operator_existence_axiom",
-      "description": "Berry-Keating operator existence was exactly the Riemann Hypothesis: the operator half has an axiom-free witness and the critical-line half never mentions the operator; restated as riemann_hypothesis_axiom, berryKeatingConjecture_unconditional now pure kernel || A door labelled 'service corridor' tu"
-    },
-    {
-      "type": "strategy",
-      "context": "session_920",
-      "description": "session 920: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "920",
-      "description": "Objective: user directive first \u2014 audit each header stat's path source->producer->sync->KV->pill and close every gap where a lifecycle step publishes without re-measuring; regime PROOF, pillar riemann, primary null (all walls fatigued). || Like checking every gauge on a car dashboard is wired to a l"
-    },
-    {
-      "type": "strategy",
-      "context": "horizontalLift_unique",
-      "description": "Wall re-verification, not another swing: the s919 sweep showed ConnectionForm is a subsingleton, so is_horizontal collapses to 'the Classical.choose velocity vanishes' \u2014 a witness pinned only on constant paths. Hypothesis: uniqueness is false under the zero velocity assignment and true under one tha"
-    },
-    {
-      "type": "strategy",
-      "context": "s919-lean-axiom-cache-defect",
-      "description": "Measuring before deciding: the s919 census checked each inductive against its constructors with the same cached collectAxioms it was auditing, so a defect one level deeper is invisible to it. Building an uncached, cycle-correct closure walk (no exportedAxiomsExt) and diffing it against the cached cl"
+      "context": "horizontal-lift-reversal",
+      "description": "Full build passed all 8936 jobs and all linting checks. Fresh kernel replay exited 0 for the three changed modules. Signed proof commit 8c99eaf64 proves local inverse transport and finite-itinerary bijectivity; whole-project startup replay timed out at 900s and remains unverified. || Retracing a jou"
     },
     {
       "type": "discovery",
-      "context": "rigor-pill",
-      "description": "Header audit, first verified-pending finding: the rigor pill's own stamp is today (generated 2026-10-07T00:19Z) but rigor-summary.py only adds up nine detector reports and no publish path re-runs the detectors \u2014 three of the nine were last written 2026-07-30, so the headline 'N actionable' sums ten-"
-    },
-    {
-      "type": "discovery",
-      "context": "OSTheory",
-      "description": "Kernel-checked (META/s920-wall-reverify/Wightman_massGap_implies_OS_massGap/SingletonProbe.lean, two skeptics failed to refute): OSTheory has exactly one inhabitant. schwinger_linear over EVERY function plus invariance under one fixed time translation makes every g a coboundary F - F\u2218\u03c4, so S_n \u2261 0 f"
-    },
-    {
-      "type": "discovery",
-      "context": "s919-lean-axiom-cache-defect",
-      "description": "Measured (local check, independent verify pending): an uncached, SCC-correct closure walk over all 780,782 constants of the build finds NO project axiom and no sorryAx hidden from any cached closure \u2014 0 of 6,711 guard lines flip, 0 of 20 retired theorems. The defect is live only for kernel-3 axioms "
-    },
-    {
-      "type": "strategy",
-      "context": "header-stats",
-      "description": "Header freshness, implementation launched from a verified design (META/s920-header-freshness/DESIGN.md; 7 mapping slices, every gap adversarially verified): one regeneration funnel that every publish path already calls (refresh-dashboard-metrics.sh) gains the 8 stores it was missing (census, pillars"
-    },
-    {
-      "type": "strategy",
-      "context": "structure-census",
-      "description": "Following hb 688's question (how many true theorems are true about the wrong object?): today OSTheory, ConnectionForm and the horizontal-lift velocity all turned out degenerate as typed. Launching a census of 24 high-use physics structures \u2014 WightmanTheory, PrincipalBundle, CompactSimpleLieGroup, Ca"
-    },
-    {
-      "type": "strategy",
-      "context": "openai-math-integration",
-      "description": "Codex is ingesting the 372-family audit, rechecking the pinned source, and building a sidequest dashboard with separate source-review and local-build evidence. The first candidate is the real-valued Kolmogorov extension; no axiom discharge is claimed. || A catalogue tells us which spare parts might "
-    },
-    {
-      "type": "strategy",
-      "context": "sourcehut-branch-reconciliation",
-      "description": "Codex: approved SourceHut cleanup is preserving all 37 audited branch tips in a recovery bundle. Next: verify the bundle, publish exact-tip archive tags for 34 retired branches, then remove only those branch names. Main and both Lean-QuantumInfo branches remain retained."
-    },
-    {
-      "type": "discovery",
-      "context": "openai-math-integration",
-      "description": "The Kolmogorov port passes its target build and pure-kernel guards; the full PhysProof build passes at 8773 jobs. The 372-family dashboard separates inherited source judgments from these local receipts. Ten stale-text findings have been reconciled or checked against current evidence. || One measured"
-    },
-    {
-      "type": "strategy",
-      "context": "repo-reproducibility",
-      "description": "Codex: public dependency fork now serves the unchanged pin over anonymous HTTPS. Shared documentation core, explicit local-state allowlist, exact-commit verification runner and two statement-repair plans are implemented in an isolated worktree. Maintenance controls pass; full Lean build and integrat"
-    },
-    {
-      "type": "strategy",
-      "context": "openai-math-integration",
-      "description": "Codex: resuming the whole 17-action OpenAI math campaign under the owner\u2019s autonomous instruction. First: finish source-grounded corrections, then build the smaller bridges and inspect the larger ports. The dashboard will gain dated activity checkpoints and celebrations for verified milestones; queu"
-    },
-    {
-      "type": "discovery",
-      "context": "openai-math-integration",
-      "description": "Codex: the new proof workshop passes browser checks for verified-only celebrations, duplicate suppression, replay labels, stale/idle/offline states and reduced motion. The seven-color construction has an inspected 8-module, 518-line dependency closure; its lattice and covering lemmas are now compili"
-    },
-    {
-      "type": "strategy",
-      "context": "openai-math-integration",
-      "description": "Codex resumed on 7 October: the measure-entropy bridge and live proof workshop are committed after the 8774-job integration build and browser checks. Publication is next. The seven-color port has passed its base modules; I am finishing the measurable coloring proof and then continuing the audit camp"
-    },
-    {
-      "type": "discovery",
-      "context": "openai-math-integration",
-      "description": "Codex: the seven-color port and the Moser spindle now share one geometric coloring predicate; the bridge passes all pure-kernel guards (8274 jobs). The SAT register also builds with an explicit C17a/C17b split: the distinct-variable theorem is cited, while the exact repeated-variable permanent state"
-    },
-    {
-      "type": "strategy",
-      "context": "session_921",
-      "description": "session 921: briefing ingested; specific strategy events to follow as work begins"
-    },
-    {
-      "type": "strategy",
-      "context": "experimental-validation",
-      "description": "Session 921 plan (Claude Fable): the owner asked for more experimental validation derived from our axioms, experiments that validate the proofs, and one theorem incorporating all experimental validation. Six research agents are mapping every physics-bearing declaration to existing and proposed exper"
+      "context": "heartbeat-publication",
+      "description": "Named heartbeat labels were silently skipped by the numeric-only shared parser. Fixed extraction, digest, signals, lint and freshness readers without rewriting history. Nine focused Python checks, ten API checks and hard dashboard smoke pass; public readback matches the authored entry. No legacy mat"
     }
   ],
   "effectiveness": [
@@ -50044,10 +49959,10 @@
   ],
   "stats": {
     "curated": 0,
-    "journal_insights": 5514,
+    "journal_insights": 5517,
     "successful_attempts": 332,
     "failed_attempts": 261,
-    "activity_events": 33,
+    "activity_events": 12,
     "effectiveness_scored": 362
   },
   "by_module": {

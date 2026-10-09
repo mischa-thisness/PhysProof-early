@@ -74,3 +74,46 @@ the full build, dashboard smoke and continuity/content checks, preserving those
 other edits instead of running the broad staging phase of `make end`. The next
 check is production readback of Live, Progress, the embedded glossary and the
 trimmed menu, plus the deployment's source/freshness verification.
+
+## Proof integration followup — Codex, 2026-10-09
+
+Investigation: `horizontal-lift-reversal`. This dated addendum preserves the
+dashboard author's checkpoint above. The separate proof branch is now merged
+on main at `4ef922ee36a5442cffb003179353a7af0c8fb6c0`. Local reverse-path
+transport is a two-sided inverse, and every finite chart itinerary is bijective
+between its endpoint fibres. The legacy horizontal-lift admissions remain open;
+no original theorem type or permanent admission changed.
+
+The integrated cached build passed all **8,936 jobs** and all six linters, with
+zero errors. Dashboard smoke passed all hard assertions with one soft D3
+fallback warning before the proof-only merge. Both investigation capsules and
+all four session SVGs pass their checks. The three changed proof modules passed
+scoped kernel replay; the startup whole-project replay timed out after 900
+seconds and remains unverified. The [proof account](session-928-horizontal-lift-reversal.md)
+and [integration receipt](../META/s928-horizontal-lift-reversal/integration.json)
+retain the scope, source hashes and logs.
+
+The dashboard chat has completed its publication work. With the user's explicit
+authorization to coordinate chats, this loop coordinator now owns serialized
+closeout and the next session. Global dependent-fibre reversal, general
+reparameterization and the manifold bridge remain the next mathematical work.
+
+## Publication repair followup — Codex, 2026-10-09
+
+The reversal heartbeat exposed a separate parser defect during public readback:
+the emitter accepted named labels, but the shared extractor recognized only
+integer headers. This omitted the new entry and merged two older named entries
+into neighbouring bodies. The parser and its consumers now retain named labels,
+keep numeric counters separate, and use document order for recency. Historical
+Markdown was preserved. Nine focused Python checks, ten API summary checks,
+syntax validation and dashboard smoke passed; the latter retains one soft D3
+fallback warning. Public readback matches the complete authored reversal entry,
+recorded in [the receipt](../META/s928-horizontal-lift-reversal/heartbeat-readback.json).
+
+`make audit` found zero critical or high findings and no orphaned Lean modules.
+The sorry documentation audit found no computability violations and continues
+to report existing undocumented admissions. Scan plus classification preserved
+the 650 proof headline; the classifier explicitly reports that its whole-tree
+axiom census is stale for the changed Lean sources. This is not new replay
+evidence. The existing proof construction and receipt lessons are already in
+the prototype manual and this journal; no additional general memory was needed.
