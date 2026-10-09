@@ -1,13 +1,13 @@
 /- @dashboard
 id: unified_validation
-label: Unified Validation — one theorem, explicit scope
+label: Unified Validation — comparisons and CHSH predictions
 phase: 10
 difficulty: easy
 blocks:
-blockedBy: validation_omnibus, chsh_corpus
+blockedBy: validation_omnibus, chsh_corpus_test, chsh_prediction_certificate
 witness_level: stub
 domain: other
-desc: One closed theorem combines the three generated validation registries and the Bell/CHSH corpus with its mathematically derived classical and quantum bounds. This is an assembly of existing results. The intended witness, a derivation of every benchmark prediction from physical principles and explicit measured inputs, remains open.
+desc: The stronger single theorem preserves the three validation registries and the original CHSH norm statement, then adds scalar quantum predictions, classical-model exclusion for ten records, and a sharp uniform uncertainty radius of 35/18. The intended witness, a derivation of every benchmark prediction from physical principles and explicit measured inputs, remains open.
 relevance: Makes the scope of the single-proof project inspectable: registered comparisons and refutations are collected, and a concrete derived-bound example is included without treating all remaining bands as derived laws.
 diffRationale: Conjunction introduction from existing proofs. The scientific content remains in the constituents; no new physical law or experimental observation is proved.
 links:
@@ -17,11 +17,12 @@ links:
 
 import PhysProof.Validation.Omnibus
 import PhysProof.Validation.QuantumInfo.CHSHCorpusTest
+import PhysProof.Validation.QuantumInfo.CHSHPrediction
 
 /-! # A single, explicitly scoped validation theorem
 
 The first three conjuncts collect the generated registries. Their records already
-contain proofs: these conjuncts are aggregation, not new derivations. The final
+contain proofs: these conjuncts are aggregation, not new derivations. The original final
 conjuncts connect the CHSH corpus to the classical correlation bound and a concrete
 Pauli operator norm. Observation records are external inputs, not consequences of
 the operator algebra. No claim here quantifies over all possible experiments.
@@ -66,5 +67,18 @@ example : ansmann2009_chsh.consistentWith
 
 assert_no_sorry unified_validation
 assert_pure_kernel unified_validation
+
+/-- The stronger single proof retains every previous conjunct and adds the
+state-prediction and sharp uncertainty certificate. Recorded data stay inputs. -/
+theorem unified_validation_with_predictions :
+    UnifiedValidation ∧ CHSHPredictionCertificate :=
+  ⟨unified_validation, chsh_prediction_certificate⟩
+
+#check unified_validation_with_predictions
+
+example : UnifiedValidation := unified_validation_with_predictions.1
+
+assert_no_sorry unified_validation_with_predictions
+assert_pure_kernel unified_validation_with_predictions
 
 end PhysProof

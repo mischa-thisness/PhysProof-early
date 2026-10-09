@@ -12,6 +12,38 @@ const shortNumber = v => typeof v === 'number' ? (v !== 0 && (Math.abs(v) < .000
 function color(row) { return mode === 'review' ? (row.review_status === 'reviewed_bound' ? colors.registered : colors.unreviewed) : row.registered ? colors.registered : row.claims.length ? colors.refutation : colors.unregistered; }
 function sourceLink(anchor, label) { const a = node('a', label || anchor.name); a.href = sourceURL(anchor); return a; }
 
+function drawCHSH() {
+  const cert = data.chsh_certificate; if (!cert) return;
+  $('uv-chsh').hidden = false;
+  const rows = cert.rows.map(id => data.rows.find(r => r.id === id));
+  const scale = x => (x - 1.6) / 1.5 * 600;
+  const update = () => {
+    const ticks = Number($('uv-radius').value), k = ticks / 100;
+    $('uv-radius-value').textContent = k.toFixed(2) + ' ×';
+    const separated = ticks * cert.denominator < 100 * cert.numerator;
+    const status = $('uv-radius-status'); status.dataset.separated = String(separated);
+    status.textContent = !cert.current ? 'Source review is stale. The diagram is arithmetic only; refresh the certificate review.' :
+      separated ? 'All ten intervals remain inside (2, 2√2]. Sharp threshold: k < 35/18 ≈ 1.944. Hensen 2016 reaches 2 at the boundary.' :
+        'The common separation is lost. Hensen 2016 includes the classical ceiling once k ≥ 35/18. This does not establish a local-hidden-variable explanation.';
+    $('uv-windows').replaceChildren(...rows.map(row => {
+      const low = row.value - k * row.uncertainty, high = row.value + k * row.uncertainty;
+      const good = low > 2 && high <= 2 * Math.sqrt(2), color = good ? colors.registered : colors.unregistered;
+      const wrap = node('div', undefined, 'uv-window-row'); wrap.dataset.id = row.id;
+      const label = row.lean_def.replace(/_chsh$/, '').replace(/_eth$/, '').replace(/(\d{4})/, ' $1').replace('storz', 'Storz 2023').replaceAll('_', ' ').replace(/^./, c => c.toUpperCase());
+      const button = node('button', label); button.type = 'button'; button.addEventListener('click', () => { choose(row.id); $('uv-detail').scrollIntoView({ block: 'start', behavior: 'auto' }); });
+      const svg = svgNode('svg', { viewBox: '0 0 600 32', preserveAspectRatio: 'none', role: 'img', 'aria-label': label + ': ' + low.toFixed(4) + ' to ' + high.toFixed(4) });
+      svg.append(svgNode('rect', { x: scale(2), y: 0, width: scale(2 * Math.sqrt(2)) - scale(2), height: 32, fill: '#74dcc610' }));
+      for (const x of [2, 2 * Math.sqrt(2)]) svg.append(svgNode('line', { x1: scale(x), x2: scale(x), y1: 0, y2: 32, stroke: '#718591', 'stroke-dasharray': '2 4', 'vector-effect': 'non-scaling-stroke' }));
+      svg.append(svgNode('line', { x1: scale(low), x2: scale(high), y1: 16, y2: 16, stroke: color, 'stroke-width': 2, 'vector-effect': 'non-scaling-stroke' }));
+      for (const x of [low, high]) svg.append(svgNode('line', { x1: scale(x), x2: scale(x), y1: 10, y2: 22, stroke: color, 'vector-effect': 'non-scaling-stroke' }));
+      svg.append(svgNode('line', { x1: scale(row.value), x2: scale(row.value), y1: 12, y2: 20, stroke: '#eef4f5', 'stroke-width': 4, 'vector-effect': 'non-scaling-stroke' }));
+      wrap.append(button, svg, node('small', row.value.toFixed(4) + ' ± ' + (k * row.uncertainty).toFixed(4))); return wrap;
+    }));
+  };
+  $('uv-chsh-source').append(sourceLink(cert.theorem, 'Read the certificate'), document.createTextNode(' · '), sourceLink(cert.radius_theorem, 'Read the sharp-threshold proof'));
+  $('uv-radius').addEventListener('input', update); update();
+}
+
 function drawMap() {
   const svg = $('uv-map');
   const backdrop = svgNode('g', { 'aria-hidden': 'true' });
@@ -115,10 +147,10 @@ async function boot() {
     data = await response.json(); if (data.schema_version !== 1 || !Array.isArray(data.rows) || !data.rows.length) throw new Error('Catalogue unavailable or incompatible');
     $('uv-total').textContent = data.counts.rows; $('uv-registered').textContent = data.counts.registered; $('uv-reviewed').textContent = data.counts.reviewed;
     $('uv-theorem').href = sourceURL(data.hub);
-    $('uv-scope').textContent = data.counts.predictions + ' prediction claims, ' + data.counts.bands + ' bespoke band claims and ' + data.counts.refutations + ' refutations are assembled with the CHSH corpus and its derived bounds. Counts are claims; a measurement may have several.';
+    $('uv-scope').textContent = data.counts.predictions + ' prediction claims, ' + data.counts.bands + ' bespoke band claims and ' + data.counts.refutations + ' refutations are assembled with the CHSH state-prediction and uncertainty certificate. Counts are claims; a measurement may have several.';
     $('uv-receipt').textContent = data.verification.scope + ' Source ' + data.source_fingerprint.slice(0, 12) + (data.verification.checked_at ? ' · checked ' + data.verification.checked_at.slice(0, 10) : '');
     Object.keys(data.counts.domains).sort().forEach(d => { const option = node('option', pretty(d)); option.value = d; $('uv-domain').append(option); });
-    drawMap(); filter();
+    drawMap(); filter(); drawCHSH();
     const requested = new URLSearchParams(location.search).get('experiment');
     choose(data.rows.some(r => r.id === requested) ? requested : (data.rows.find(r => r.review_status === 'reviewed_bound') || data.rows[0]).id, false);
     if (requested && !data.rows.some(r => r.id === requested)) $('uv-live').textContent = 'Requested experiment not found. Showing the first reviewed trail.';

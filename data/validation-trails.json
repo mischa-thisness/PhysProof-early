@@ -4,6 +4,57 @@
     {
       "author": "Codex",
       "date": "2026-10-09",
+      "claim": "Scalar predictions of every normalized finite-dimensional vector state obey the derived quantum ceiling. These recorded intervals exclude every formal local-hidden-variable score and lie inside (2, 2√2]. The ten-record corpus preserves this separation exactly for 0 ≤ k < 35/18 times the encoded uncertainties.",
+      "inputs_note": "Encoded measurements and uncertainties are external inputs. Self-adjoint involutions, cross-party commutation, and normalized vector states specify the quantum model; the mathematical constraints are inhabited by explicit Pauli observables.",
+      "limits": "The state theorem concerns finite-dimensional vector states. It does not prove the devices realize that model or that a state realizes each recorded score. Interval scaling is deterministic arithmetic, not a confidence level, p-value, or proof of experimental loophole closure. The eight older corpus sources were not re-audited in this continuation.",
+      "steps": [
+        {
+          "file": "PhysProof/Physics/Quantum/BellTheorem.lean",
+          "name": "chsh_inequality",
+          "role": "law",
+          "label": "Classical ceiling: 2"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
+          "name": "PhysProof.Tsirelson.chsh_tsirelson_ceiling",
+          "role": "law",
+          "label": "General quantum operator ceiling"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/CHSHExpectation.lean",
+          "name": "PhysProof.Quantum.CHSH.Observables.score_mem_quantum",
+          "role": "prediction",
+          "label": "Every normalized vector: |S| ≤ 2√2"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+          "name": "PhysProof.Quantum.PauliCHSH.chsh_pauli_norm",
+          "role": "law",
+          "label": "Pauli norm: 2√2"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+          "name": "PhysProof.chshPredictionCorpus_matches_derived",
+          "role": "bridge",
+          "label": "Ten intervals in the derived window"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+          "name": "PhysProof.chshPredictionCorpus_sharp_radius",
+          "role": "robustness",
+          "label": "Sharp uncertainty radius: k < 35/18"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Physics/Quantum/BellTheorem.lean": "3a01220ce112bfe7c12d3dc018f59f009511308add8a9daec5a40bc2d151ccb9",
+        "PhysProof/Physics/Quantum/TsirelsonBound.lean": "fd58eb53e8b2447d7e19f9494ca1f279ffc9904e474f702fa2affed7eca96e4d",
+        "PhysProof/Physics/Quantum/PauliCHSH.lean": "3dc0d5f7d64ad61976a317ef154ed50a4edabb1d78bc34ce9bdb10f77d3b45c3",
+        "PhysProof/Physics/Quantum/CHSHExpectation.lean": "8c5dcc961f23003071f8308c3514df37fe1aa13db0a54185b1bb6a2e5fcd82a3",
+        "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": "bbf6964233fb6a7e4a74f439f11f53f93196d8d6f5ea0a450fa70dccd38d8026",
+        "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean": "42df54f1e8f798c126b9215c106e542dc78ab7a503e09cee38301f088db0753a",
+        "PhysProof/Validation/ParticlePhysics/BellTest.lean": "74371df2abd740ec861a0d14f9e8eb09bc2301c049bb7922bac329d08f5b5f31",
+        "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": "c57a75bbf4ecea92b2c0060bc8af2c796b08bc5b65a3b8b09decd64735be31e9"
+      },
       "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
       "measurements": [
         "rosenfeld2017_chsh",
@@ -14,10 +65,14 @@
         "bbt2018_eth_chsh",
         "matsukevich2008_chsh",
         "ansmann2009_chsh"
-      ],
-      "claim": "The CHSH corpus intervals lie above the derived local-hidden-variable ceiling and at or below the exact norm of the concrete Pauli CHSH operator.",
-      "inputs_note": "Eight encoded literature measurements and uncertainties are external inputs. The classical model hypotheses and the concrete Pauli construction are explicit in the linked mathematics.",
-      "limits": "This review traces the bound and comparison in Lean source. It does not re-audit the experimental papers, prove that the devices realize the formal model, or derive the observed numbers. The exact Pauli norm is a concrete witness; see TsirelsonBound for the general operator ceiling.",
+      ]
+    },
+    {
+      "author": "Codex",
+      "date": "2026-10-09",
+      "claim": "Scalar predictions of every normalized finite-dimensional vector state obey the derived quantum ceiling. These recorded intervals exclude every formal local-hidden-variable score and lie inside (2, 2√2]. The ten-record corpus preserves this separation exactly for 0 ≤ k < 35/18 times the encoded uncertainties.",
+      "inputs_note": "Encoded measurements and uncertainties are external inputs. Self-adjoint involutions, cross-party commutation, and normalized vector states specify the quantum model; the mathematical constraints are inhabited by explicit Pauli observables.",
+      "limits": "The state theorem concerns finite-dimensional vector states. It does not prove the devices realize that model or that a state realizes each recorded score. Interval scaling is deterministic arithmetic, not a confidence level, p-value, or proof of experimental loophole closure. The eight older corpus sources were not re-audited in this continuation. Hensen 2015 central value and uncertainty were checked against the primary abstract: https://arxiv.org/abs/1508.05949. Its duplicate benchmark entry is not a second experimental record in this certificate.",
       "steps": [
         {
           "file": "PhysProof/Physics/Quantum/BellTheorem.lean",
@@ -26,23 +81,169 @@
           "label": "Classical ceiling: 2"
         },
         {
+          "file": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
+          "name": "PhysProof.Tsirelson.chsh_tsirelson_ceiling",
+          "role": "law",
+          "label": "General quantum operator ceiling"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/CHSHExpectation.lean",
+          "name": "PhysProof.Quantum.CHSH.Observables.score_mem_quantum",
+          "role": "prediction",
+          "label": "Every normalized vector: |S| ≤ 2√2"
+        },
+        {
           "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
           "name": "PhysProof.Quantum.PauliCHSH.chsh_pauli_norm",
           "role": "law",
-          "label": "Pauli norm: 2\u221a2"
+          "label": "Pauli norm: 2√2"
         },
         {
-          "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
-          "name": "PhysProof.chshCorpus_window_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+          "name": "PhysProof.chshPredictionCorpus_matches_derived",
           "role": "bridge",
-          "label": "Derived window: (2, 2\u221a2]"
+          "label": "Ten intervals in the derived window"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+          "name": "PhysProof.chshPredictionCorpus_sharp_radius",
+          "role": "robustness",
+          "label": "Sharp uncertainty radius: k < 35/18"
         }
       ],
       "inputs": {
         "PhysProof/Physics/Quantum/BellTheorem.lean": "3a01220ce112bfe7c12d3dc018f59f009511308add8a9daec5a40bc2d151ccb9",
+        "PhysProof/Physics/Quantum/TsirelsonBound.lean": "fd58eb53e8b2447d7e19f9494ca1f279ffc9904e474f702fa2affed7eca96e4d",
         "PhysProof/Physics/Quantum/PauliCHSH.lean": "3dc0d5f7d64ad61976a317ef154ed50a4edabb1d78bc34ce9bdb10f77d3b45c3",
-        "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": "bbf6964233fb6a7e4a74f439f11f53f93196d8d6f5ea0a450fa70dccd38d8026"
-      }
+        "PhysProof/Physics/Quantum/CHSHExpectation.lean": "8c5dcc961f23003071f8308c3514df37fe1aa13db0a54185b1bb6a2e5fcd82a3",
+        "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": "bbf6964233fb6a7e4a74f439f11f53f93196d8d6f5ea0a450fa70dccd38d8026",
+        "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean": "42df54f1e8f798c126b9215c106e542dc78ab7a503e09cee38301f088db0753a",
+        "PhysProof/Validation/ParticlePhysics/BellTest.lean": "74371df2abd740ec861a0d14f9e8eb09bc2301c049bb7922bac329d08f5b5f31",
+        "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": "c57a75bbf4ecea92b2c0060bc8af2c796b08bc5b65a3b8b09decd64735be31e9"
+      },
+      "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+      "measurements": [
+        "hensen2015"
+      ]
+    },
+    {
+      "author": "Codex",
+      "date": "2026-10-09",
+      "claim": "Scalar predictions of every normalized finite-dimensional vector state obey the derived quantum ceiling. These recorded intervals exclude every formal local-hidden-variable score and lie inside (2, 2√2]. The ten-record corpus preserves this separation exactly for 0 ≤ k < 35/18 times the encoded uncertainties.",
+      "inputs_note": "Encoded measurements and uncertainties are external inputs. Self-adjoint involutions, cross-party commutation, and normalized vector states specify the quantum model; the mathematical constraints are inhabited by explicit Pauli observables.",
+      "limits": "The state theorem concerns finite-dimensional vector states. It does not prove the devices realize that model or that a state realizes each recorded score. Interval scaling is deterministic arithmetic, not a confidence level, p-value, or proof of experimental loophole closure. The eight older corpus sources were not re-audited in this continuation. Storz 2023 central value and uncertainty were checked against the primary abstract: https://www.nature.com/articles/s41586-023-05885-0. The paper uses a relabelled CHSH sign convention; applicability of that laboratory convention remains an external modeling step.",
+      "steps": [
+        {
+          "file": "PhysProof/Physics/Quantum/BellTheorem.lean",
+          "name": "chsh_inequality",
+          "role": "law",
+          "label": "Classical ceiling: 2"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/TsirelsonBound.lean",
+          "name": "PhysProof.Tsirelson.chsh_tsirelson_ceiling",
+          "role": "law",
+          "label": "General quantum operator ceiling"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/CHSHExpectation.lean",
+          "name": "PhysProof.Quantum.CHSH.Observables.score_mem_quantum",
+          "role": "prediction",
+          "label": "Every normalized vector: |S| ≤ 2√2"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+          "name": "PhysProof.Quantum.PauliCHSH.chsh_pauli_norm",
+          "role": "law",
+          "label": "Pauli norm: 2√2"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+          "name": "PhysProof.chshPredictionCorpus_matches_derived",
+          "role": "bridge",
+          "label": "Ten intervals in the derived window"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+          "name": "PhysProof.chshPredictionCorpus_sharp_radius",
+          "role": "robustness",
+          "label": "Sharp uncertainty radius: k < 35/18"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Physics/Quantum/BellTheorem.lean": "3a01220ce112bfe7c12d3dc018f59f009511308add8a9daec5a40bc2d151ccb9",
+        "PhysProof/Physics/Quantum/TsirelsonBound.lean": "fd58eb53e8b2447d7e19f9494ca1f279ffc9904e474f702fa2affed7eca96e4d",
+        "PhysProof/Physics/Quantum/PauliCHSH.lean": "3dc0d5f7d64ad61976a317ef154ed50a4edabb1d78bc34ce9bdb10f77d3b45c3",
+        "PhysProof/Physics/Quantum/CHSHExpectation.lean": "8c5dcc961f23003071f8308c3514df37fe1aa13db0a54185b1bb6a2e5fcd82a3",
+        "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": "bbf6964233fb6a7e4a74f439f11f53f93196d8d6f5ea0a450fa70dccd38d8026",
+        "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean": "42df54f1e8f798c126b9215c106e542dc78ab7a503e09cee38301f088db0753a",
+        "PhysProof/Validation/ParticlePhysics/BellTest.lean": "74371df2abd740ec861a0d14f9e8eb09bc2301c049bb7922bac329d08f5b5f31",
+        "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": "c57a75bbf4ecea92b2c0060bc8af2c796b08bc5b65a3b8b09decd64735be31e9"
+      },
+      "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+      "measurements": [
+        "storz_chsh"
+      ]
     }
-  ]
+  ],
+  "chsh_certificate": {
+    "title": "From operators to experimental scores",
+    "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+    "theorem": "PhysProof.chsh_prediction_certificate",
+    "radius_theorem": "PhysProof.chshPredictionCorpus_sharp_radius",
+    "numerator": 35,
+    "denominator": 18,
+    "measurements": [
+      {
+        "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+        "name": "rosenfeld2017_chsh"
+      },
+      {
+        "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+        "name": "weihs1998_chsh"
+      },
+      {
+        "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+        "name": "nadlinger2022_chsh"
+      },
+      {
+        "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+        "name": "hensen2016_chsh"
+      },
+      {
+        "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+        "name": "zhang2022_chsh"
+      },
+      {
+        "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+        "name": "bbt2018_eth_chsh"
+      },
+      {
+        "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+        "name": "matsukevich2008_chsh"
+      },
+      {
+        "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+        "name": "ansmann2009_chsh"
+      },
+      {
+        "file": "PhysProof/Validation/ParticlePhysics/BellTest.lean",
+        "name": "hensen2015"
+      },
+      {
+        "file": "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean",
+        "name": "storz_chsh"
+      }
+    ],
+    "inputs": {
+      "PhysProof/Physics/Quantum/BellTheorem.lean": "3a01220ce112bfe7c12d3dc018f59f009511308add8a9daec5a40bc2d151ccb9",
+      "PhysProof/Physics/Quantum/TsirelsonBound.lean": "fd58eb53e8b2447d7e19f9494ca1f279ffc9904e474f702fa2affed7eca96e4d",
+      "PhysProof/Physics/Quantum/PauliCHSH.lean": "3dc0d5f7d64ad61976a317ef154ed50a4edabb1d78bc34ce9bdb10f77d3b45c3",
+      "PhysProof/Physics/Quantum/CHSHExpectation.lean": "8c5dcc961f23003071f8308c3514df37fe1aa13db0a54185b1bb6a2e5fcd82a3",
+      "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": "bbf6964233fb6a7e4a74f439f11f53f93196d8d6f5ea0a450fa70dccd38d8026",
+      "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean": "42df54f1e8f798c126b9215c106e542dc78ab7a503e09cee38301f088db0753a",
+      "PhysProof/Validation/ParticlePhysics/BellTest.lean": "74371df2abd740ec861a0d14f9e8eb09bc2301c049bb7922bac329d08f5b5f31",
+      "PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean": "c57a75bbf4ecea92b2c0060bc8af2c796b08bc5b65a3b8b09decd64735be31e9"
+    }
+  }
 }
