@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T19:25:01.852237+00:00",
+  "author": "Codex",
+  "session_id": "928",
+  "investigation_id": "physics-stats-audit",
+  "published_revision": "af4ff3335d0ac66bb66008b86dd20cb8d166d496",
+  "publication": "Normal combined deployment completed successfully, confirmed by the lifecycle coordinator. Independent public API and shipped-page checks passed at 2026-10-09T19:18:07Z.",
+  "live_browser_checks": [
+    "New Structure & resources header displays all five updated headlines",
+    "All five report panels open and show the same dated source snapshot",
+    "Add one bridge changes the six-node example to one component, lambda2 0.4384, entropy 2.112 bits",
+    "Dependent threshold End selects 80 and returns 1 of 478 nodes",
+    "Compression distinguishes 451.5 weighted bytes/declaration from 657.8 equal-module mean",
+    "Energy scenario with 100 W and 2 hours returns 0.286 kWh per tracked closure",
+    "Empty power input shows an invalid-assumptions message instead of a numerical result",
+    "Escape closes the report and restores focus to the 32 components button"
+  ],
+  "freshness_regressions": {
+    "result": "PASS",
+    "tests": 54,
+    "duration_seconds": 102.002
+  },
+  "scope": "Public numerical consistency, source provenance, UI delivery and browser interaction. This does not assert independent Lean kernel certificates for the numerical graph measurements.",
+  "logs": {
+    "public-readback.json": {
+      "sha256": "4c363bb6caa99358cf8554867ca06cd4a94e1cca5211fef6931b185c663958ea"
+    },
+    "freshness-regressions.log": {
+      "sha256": "b15191b63535991cf9158115f10e19d28d4b045e7ecfbfdf852d43eed1b886ab"
+    }
+  },
+  "screenshot": {
+    "artifact_path": "/home/mischa/.codex/visualizations/2026/10/09/01a121b1-2045-7972-98cf-14ad82bfdd34/physics-statistics-live.jpg",
+    "sha256": "0625596a4b57f886fff910dba4eaf51f287449613e60234ea367c0fc46e3e9c3"
+  }
+}

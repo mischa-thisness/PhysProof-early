@@ -1,0 +1,68 @@
+test_attribute_order_and_tag_do_not_hide_a_pill (__main__.CoverageMarkup.test_attribute_order_and_tag_do_not_hide_a_pill) ... ok
+test_manifest_pill_never_rendered_is_instrument (__main__.CoverageMarkup.test_manifest_pill_never_rendered_is_instrument) ... ok
+test_no_pills_is_instrument (__main__.CoverageMarkup.test_no_pills_is_instrument) ... ok
+test_unlabeled_pill_is_instrument (__main__.CoverageMarkup.test_unlabeled_pill_is_instrument) ... ok
+test_fast_path_update_supersedes_shipped (__main__.FreshnessCheck.test_fast_path_update_supersedes_shipped)
+W2: a heartbeat POST after the sync moves /api/heartbeats ahead of ... ok
+test_head_moved_is_inconclusive_not_stale (__main__.FreshnessCheck.test_head_moved_is_inconclusive_not_stale) ... ok
+test_m0_control_all_consistent (__main__.FreshnessCheck.test_m0_control_all_consistent) ... ok
+test_m0_fidelity_tier_control (__main__.FreshnessCheck.test_m0_fidelity_tier_control) ... ok
+test_m1_stale_store (__main__.FreshnessCheck.test_m1_stale_store) ... ok
+test_m2_stale_input (__main__.FreshnessCheck.test_m2_stale_input) ... ok
+test_m3_overwrite_and_rollback (__main__.FreshnessCheck.test_m3_overwrite_and_rollback) ... ok
+test_m4a_lag_inside_window (__main__.FreshnessCheck.test_m4a_lag_inside_window) ... ok
+test_m4b_lag_beyond_window (__main__.FreshnessCheck.test_m4b_lag_beyond_window) ... ok
+test_m5a_endpoint_500 (__main__.FreshnessCheck.test_m5a_endpoint_500) ... ok
+test_m5b_fresh_producer_crash (__main__.FreshnessCheck.test_m5b_fresh_producer_crash) ... ok
+test_m5c_missing_key (__main__.FreshnessCheck.test_m5c_missing_key) ... ok
+test_m6_tree_moved (__main__.FreshnessCheck.test_m6_tree_moved) ... ok
+test_m7_coverage (__main__.FreshnessCheck.test_m7_coverage) ... ok
+test_m7_real_manifest_covers_every_pill_of_the_maximal_header (__main__.FreshnessCheck.test_m7_real_manifest_covers_every_pill_of_the_maximal_header)
+The real manifest has a row for every pill the shipped renderStats can ... ok
+test_m8_order (__main__.FreshnessCheck.test_m8_order) ... ok
+test_m9_isolation_breach_detected (__main__.FreshnessCheck.test_m9_isolation_breach_detected) ... ok
+test_m9b_isolation_breach_blocked_by_confinement (__main__.FreshnessCheck.test_m9b_isolation_breach_blocked_by_confinement) ... ok
+test_newer_stamp_with_a_lower_count_is_a_rollback (__main__.FreshnessCheck.test_newer_stamp_with_a_lower_count_is_a_rollback)
+A checkout that is behind re-extracts heartbeats.md and POSTs a NEWER ... ok
+test_settle_timeout_is_fidelity (__main__.FreshnessCheck.test_settle_timeout_is_fidelity) ... ok
+test_settle_waits_out_a_lagging_secondary_key (__main__.FreshnessCheck.test_settle_waits_out_a_lagging_secondary_key) ... ok
+test_shipped_unavailable_foreign_seat_is_inconclusive (__main__.FreshnessCheck.test_shipped_unavailable_foreign_seat_is_inconclusive)
+Without a ship record, a difference from a publish made on another ... ok
+test_shipped_unavailable_full_tier_compares_live_with_fresh (__main__.FreshnessCheck.test_shipped_unavailable_full_tier_compares_live_with_fresh) ... ok
+test_mutants_are_caught_by_their_cases (__main__.InstrumentMutants.test_mutants_are_caught_by_their_cases) ... ok
+test_build_lock_held_is_inconclusive (__main__.MovedAndGuards.test_build_lock_held_is_inconclusive) ... ok
+test_explicit_git_pointer_copy_fails_before_git_init (__main__.MovedAndGuards.test_explicit_git_pointer_copy_fails_before_git_init) ... ok
+test_ghost_session_start_ahead_of_the_odometer_is_inconclusive (__main__.MovedAndGuards.test_ghost_session_start_ahead_of_the_odometer_is_inconclusive)
+The latest-session pill takes the newest session_start event (capped ... ok
+test_input_newer_than_the_refresh_is_inconclusive (__main__.MovedAndGuards.test_input_newer_than_the_refresh_is_inconclusive) ... ok
+test_linked_worktree_gets_private_sandbox_git (__main__.MovedAndGuards.test_linked_worktree_gets_private_sandbox_git) ... ok
+test_mirrored_write_of_an_undeclared_path_is_a_breach (__main__.MovedAndGuards.test_mirrored_write_of_an_undeclared_path_is_a_breach) ... ok
+test_producer_that_does_not_rewrite_its_store_is_instrument (__main__.MovedAndGuards.test_producer_that_does_not_rewrite_its_store_is_instrument)
+The design's "fresh derives nothing" defence: a producer exiting 0 ... ok
+test_publish_lock_held_is_instrument (__main__.MovedAndGuards.test_publish_lock_held_is_instrument) ... ok
+test_sandbox_without_gnu_cp (__main__.MovedAndGuards.test_sandbox_without_gnu_cp)
+MAJOR 4: BSD cp (macOS) rejects --reflink; the sandbox copies in Python. ... ok
+test_seat_dependent_value_from_another_library_is_inconclusive (__main__.MovedAndGuards.test_seat_dependent_value_from_another_library_is_inconclusive) ... ok
+test_seat_dependent_value_from_this_library_is_stale (__main__.MovedAndGuards.test_seat_dependent_value_from_this_library_is_stale) ... ok
+test_sorry_db_status_drift_is_inconclusive (__main__.MovedAndGuards.test_sorry_db_status_drift_is_inconclusive) ... ok
+test_currency_contract_left_inconclusive_is_an_advisory_in_the_fidelity_tier (__main__.TierAndContracts.test_currency_contract_left_inconclusive_is_an_advisory_in_the_fidelity_tier)
+A currency contract that cannot conclude because the tree moved says ... ok
+test_diverged_live_revision_is_regressed (__main__.TierAndContracts.test_diverged_live_revision_is_regressed) ... ok
+test_fidelity_tier_reports_currency_contracts_as_advisories (__main__.TierAndContracts.test_fidelity_tier_reports_currency_contracts_as_advisories) ... ok
+test_full_tier_reports_the_same_contracts_as_stale (__main__.TierAndContracts.test_full_tier_reports_the_same_contracts_as_stale) ... ok
+test_history_tail_disagreeing_with_state_is_fidelity (__main__.TierAndContracts.test_history_tail_disagreeing_with_state_is_fidelity) ... ok
+test_interleaved_last_sync_is_fidelity (__main__.TierAndContracts.test_interleaved_last_sync_is_fidelity) ... ok
+test_later_publish_is_fidelity (__main__.TierAndContracts.test_later_publish_is_fidelity) ... ok
+test_nonce_endpoint_failure_is_instrument_not_timeout (__main__.TierAndContracts.test_nonce_endpoint_failure_is_instrument_not_timeout) ... ok
+test_null_max_session_is_not_a_pass (__main__.TierAndContracts.test_null_max_session_is_not_a_pass) ... ok
+test_older_synced_at_is_fidelity (__main__.TierAndContracts.test_older_synced_at_is_fidelity) ... ok
+test_progress_revision_falls_back_to_git_hash (__main__.TierAndContracts.test_progress_revision_falls_back_to_git_hash)
+git_hash is the P6 interface; git_hash_full is an extra. ... ok
+test_settle_waits_for_sync_stamp_after_nonce_lands (__main__.TierAndContracts.test_settle_waits_for_sync_stamp_after_nonce_lands) ... ok
+test_ship_record_nonce_must_match_the_payload (__main__.TierAndContracts.test_ship_record_nonce_must_match_the_payload) ... ok
+test_unknown_live_revision_is_regressed (__main__.TierAndContracts.test_unknown_live_revision_is_regressed) ... ok
+
+----------------------------------------------------------------------
+Ran 54 tests in 102.002s
+
+OK

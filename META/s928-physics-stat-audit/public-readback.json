@@ -1,0 +1,45 @@
+{
+  "checked_at": "2026-10-09T19:18:07.464029+00:00",
+  "base_url": "https://physproof.thisness.us",
+  "result": "PASS",
+  "schema_version": 2,
+  "metric_snapshot_at": "2026-10-09T19:10:52.726058+00:00",
+  "metric_provenance": {
+    "source_revision": "af4ff3335d0ac66bb66008b86dd20cb8d166d496",
+    "sorry_db_sha256": "e2b27498a43ee630406d7a602eedbc3fe8ea54a8b1c059eb30ac1b3c8a40099a",
+    "producer_sha256": "f744ff2e58b845920771c0180f8afa4ca357e5cc39ea2bc22f3cbd735772861a",
+    "physproof_tree": "8ed2dca7c558030c0262bc30f2e3a4ae1540972a",
+    "tree_dirty": false,
+    "deflate": "1.3.1.zlib-ng",
+    "seat": "legion-cachy"
+  },
+  "published_git_hash": "af4ff3335",
+  "measurements": {
+    "components": 32,
+    "nodes": 478,
+    "edges": 989,
+    "whole_map_lambda2": 0,
+    "first_positive_eigenvalue": 0.017924,
+    "cuts": 56,
+    "isolated_nodes": 29,
+    "entropy_bits": 7.991,
+    "rank_bound_bits": 8.801,
+    "effective_modes": 254.37,
+    "with_five_plus_dependents": 38,
+    "gzip_compression_factor": 3.53,
+    "weighted_bytes_per_declaration": 451.5,
+    "module_mean_bytes_per_declaration": 657.8,
+    "electricity": "unmetered"
+  },
+  "checks": [
+    "Metric schema 2 and complete component census",
+    "Zero modes preserved in whole-map lambda2",
+    "Rank-based entropy bound and effective modes consistent",
+    "Dependent histogram agrees with headline",
+    "Weighted compression density agrees with byte/declaration totals",
+    "Unsupported Landauer-per-proof quantities are null",
+    "Published producer SHA-256 equals integrated source",
+    "State and metric endpoint snapshot timestamps agree",
+    "Published page contains new report renderer, label and responsive redraw repair"
+  ]
+}

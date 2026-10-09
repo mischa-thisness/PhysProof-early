@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "s928-codex-physics-stats-publication",
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "928",
+  "investigation_id": "physics-stats-audit",
+  "subject": {
+    "kind": "event",
+    "id": "ba6c7383-da19-4eef-a952-a958c3a76859"
+  },
+  "status": "verified",
+  "summary": "Published the five audited Structure & resources statistics and their interactive reports at source revision af4ff3335d0ac66bb66008b86dd20cb8d166d496. Exact public readback confirms schema 2, matching producer SHA-256, consistent component/entropy/dependent/compression values, and unmetered electricity. All five public reports, the bridge example, dependent threshold, energy inputs and missing-input handling, Escape and focus restoration passed manual browser checks. The complete 54-case freshness regression suite also passed. Numerical graph results are local computations; no independent Lean kernel certificate is claimed for them. Earlier authored records remain unchanged.",
+  "evidence": [
+    {
+      "label": "Exact public API and shipped-page readback",
+      "path": "META/s928-physics-stat-audit/public-readback.json"
+    },
+    {
+      "label": "Publication and browser verification",
+      "path": "META/s928-physics-stat-audit/publication.json"
+    },
+    {
+      "label": "Complete freshness regression run",
+      "path": "META/s928-physics-stat-audit/freshness-regressions.log"
+    },
+    {
+      "label": "Scientific and statistical audit",
+      "path": "META/s928-physics-stat-audit/README.md"
+    }
+  ],
+  "recorded_at": "2026-10-09T19:25:01.962763Z"
+}
