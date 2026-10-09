@@ -59,8 +59,9 @@ Usage:
                    cap). ~1-3 s plus KV lag. push-dashboard.sh runs it (P7).
                    Currency contracts are advisories here (see above).
   --tier full      fidelity plus the fresh column in a sandbox, the coverage
-                   cross-check (the shipped renderStats rendered in a node vm;
-                   every pill must have a manifest row) and the helper-order
+                   cross-check (the shipped renderStats and renderLiveView
+                   rendered in a node vm; every pill and Live status link must
+                   have a manifest row) and the helper-order
                    cross-check (python3/bash shadowed while sourcing the
                    helper). ~1-2 min. deploy Layer 5, make end Phase E, and
                    `make dashboard-freshness` run it.
@@ -666,6 +667,7 @@ class Checker:
         never = sorted(set(covered) - set(labels))
         unlabeled = [dict(u, variant=name) for name, v in variants.items() for u in v.get("unlabeled", [])]
         empty = sorted(name for name, v in variants.items() if not v.get("pills"))
+        location_issues = sorted({issue for v in variants.values() for issue in v.get("summary_location_issues", [])})
         # With every variant rendered (the maximal one switches every
         # conditional pill on), a manifest pill that never renders means the
         # renderer did not see it: a changed markup the parser misses would
@@ -676,8 +678,12 @@ class Checker:
         self.coverage = {"labels": labels, "uncovered": uncovered, "unresolved_functions": missing_fn,
                          "rows_without_rendered_pill": never, "variants": sorted(variants),
                          "unlabeled_pills": unlabeled, "variants_without_pills": empty,
+                         "summary_location_issues": location_issues,
                          "live_values": {p["key"]: p["value"] for p in variants["live"]["pills"]}}
         problems = []
+        for issue in location_issues:
+            self.failures.append("coverage: " + issue)
+            problems.append(issue)
         for lab in uncovered:
             self.failures.append(f"coverage: the '{lab}' pill has no freshness contract in "
                                  f"{self.manifest_path.name}")
@@ -1373,14 +1379,14 @@ class Checker:
             return
         texts = set()
         if "Roadmap" not in self.coverage["labels"]:
-            add("INSTRUMENT", "the roadmap header link did not render")
+            add("INSTRUMENT", "the roadmap Live status link did not render")
             return
         # renderRoadmapSummary() takes no data; the same text under two renders proves it static
         live_text = self.render_roadmap({"schema_version": 1, "markdown": "# x\n"}, None)["summary"]
         empty_text = self.render_roadmap(None, None)["summary"]
         texts.update([live_text, empty_text])
         if len(texts) != 1:
-            add("STALE", f"the roadmap header link is not static: {sorted(texts)}")
+            add("STALE", f"the roadmap Live status link is not static: {sorted(texts)}")
         else:
             add("OK", f"roadmap link static: {live_text!r}")
 

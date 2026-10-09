@@ -1140,6 +1140,35 @@ class CoverageMarkup(Base):
         return f.run("--checks", "coverage", "--coverage-variants", "all", "--client", str(client),
                      manifest=REAL_MANIFEST)
 
+    def test_live_status_links_are_covered(self):
+        code, rep = self.coverage(self.fixture(), self.client_copy())
+        self.assertEqual(code, 0, self.explain(code, rep))
+        self.assertTrue({'Progress', 'Roadmap'} <= set(rep['coverage']['labels']))
+        self.assertEqual(rep['coverage']['summary_location_issues'], [])
+
+    def test_missing_live_progress_link_is_instrument(self):
+        client = self.client_copy(lambda s: s.replace('id="progress-summary"', 'id="missing-progress-summary"'))
+        code, rep = self.coverage(self.fixture(), client)
+        self.assertEqual(code, 2, self.explain(code, rep))
+        self.assertIn('Progress', rep['coverage']['rows_without_rendered_pill'])
+        self.assertIn('Progress link did not render in the Live status row', rep['coverage']['summary_location_issues'])
+
+    def test_empty_roadmap_container_is_instrument(self):
+        client = self.client_copy(lambda s: s.replace("+ renderRoadmapSummary() +", "+ '' +"))
+        code, rep = self.coverage(self.fixture(), client)
+        self.assertEqual(code, 2, self.explain(code, rep))
+        self.assertIn('Roadmap', rep['coverage']['rows_without_rendered_pill'])
+        self.assertIn('Roadmap link did not render in the Live status row', rep['coverage']['summary_location_issues'])
+
+    def test_duplicate_shared_header_summary_is_instrument(self):
+        client = self.client_copy(lambda s: s.replace(
+            "  var target = document.getElementById('stats-inline')",
+            "  html += '<div id=\"progress-summary\">' + renderProgressSummary() + '</div>';\n"
+            "  var target = document.getElementById('stats-inline')"))
+        code, rep = self.coverage(self.fixture(), client)
+        self.assertEqual(code, 2, self.explain(code, rep))
+        self.assertIn('Progress still renders in the shared header', rep['coverage']['summary_location_issues'])
+
     def test_attribute_order_and_tag_do_not_hide_a_pill(self):
         f = self.fixture()
         code0, rep0 = self.coverage(f, self.client_copy())

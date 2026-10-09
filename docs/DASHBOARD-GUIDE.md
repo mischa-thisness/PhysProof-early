@@ -899,6 +899,10 @@ Host telemetry, the latest-session Progress summary and the Roadmap link appear
 only on Live, together above the session controls. The status row wraps on
 narrow screens. The Session journal header contains its title and RSS link;
 account usage limits are omitted.
+The freshness coverage instrument executes both the shared stats renderer and
+the Live view. It requires working Progress/Roadmap anchors inside the Live
+status row and rejects duplicates in the shared header; moving a link does not
+remove its underlying freshness contract.
 Heartbeat state is initialized on cold load; concurrent readers share a request,
 requests time out after 15 seconds, and failures offer a retry while retaining
 previous reflections. The regular dashboard poll refreshes expired heartbeat

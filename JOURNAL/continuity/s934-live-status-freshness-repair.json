@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "s934-live-status-freshness-repair",
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "934",
+  "subject": {
+    "kind": "investigation",
+    "id": "live-status-layout"
+  },
+  "status": "revised",
+  "summary": "The UI is publicly visible and desktop/320px browser checks pass. The deployment freshness instrument still expected the moved links in the shared header. It now executes the actual Live view and checks their anchors in the Live status row, retaining all data freshness contracts and rejecting shared-header duplicates. All 58 verifier regressions pass. The full live audit passes Progress, Roadmap and coverage but cannot certify overall publication: heartbeats changed since the ship and .sorry-db changed during the run. A stable-data audit remains required.",
+  "evidence": [
+    {
+      "label": "Verifier repair validation and limitations",
+      "path": "META/s934-live-status-layout/freshness-repair-validation.json"
+    }
+  ],
+  "recorded_at": "2026-10-09T23:04:15.102144Z"
+}
