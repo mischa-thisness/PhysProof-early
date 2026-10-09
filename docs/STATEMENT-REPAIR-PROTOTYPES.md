@@ -122,6 +122,45 @@ domains. Open-domain frames, a manifold-level bridge and compatible finite-cover
 assembly remain the next geometric obligations. The legacy statements and their
 regression remain unchanged; no public admission is closed by this prototype.
 
+### Open-chart gluing (2026-10-09, session 927)
+
+The approved continuation now supplies finite-cover assembly in the planar
+atlas interface. `OpenPlanarTransport.lean` permits connection forms smooth only
+on their open domains and paths with actual continuous derivatives on `[a,b]`.
+Compactness supplies each coefficient bound; the existing linear ODE solver
+constructs unitary lifts from arbitrary starts, including singleton windows.
+`OpenFrameChange.lean` requires the genuine derivative gauge law only on overlaps.
+Its product-rule proof compares independently solved local transports.
+
+`FiniteTransport.lean` proves an elementary dependent-fibre assembly theorem:
+local agreement on the same window, restriction, the split law and singleton
+identity imply agreement for **any two finite chronological itineraries**.
+The recursion cuts the longer first window and decreases the sum of itinerary
+lengths. Repeated times are permitted. The analytic atlas discharges these
+local laws rather than assuming agreement of global transports.
+
+`ChartedPathTransport.lean` uses Mathlib's open-cover subdivision theorem to
+construct an itinerary from a cover of the actual path. No global chart or
+externally supplied subdivision is required. `GluedHorizontalLift.lean` then
+constructs the whole curve in its varying fibres: in every chart-contained
+closed window its coordinates agree with an actual ODE solution, including
+windows crossing the chosen seams. `existsUnique_horizontal` proves existence
+and uniqueness from every starting fibre point.
+
+`PlanarAtlasExamples.lean` inhabits the interface with the nonconstant quaternion
+connection and a moving frame. Two overlapping half-planes cover the parabola
+`(t²,t)`, but neither contains the entire path; switching at `1/3` or `2/3`
+gives equal transport. Negative controls detect reversed quaternion multiplication
+and omission of the frame derivative at a point inside the overlap. Headline
+results, constructions and controls carry `assert_pure_kernel` guards.
+
+Remaining scope: the base is the plane, fibre coordinates are unitary values in
+a complete real normed star algebra, and local representatives are total functions
+with laws only on their domains. This does not yet install a manifold structure
+on the unitary subtype or a total-space bundle, generalize base charts to arbitrary
+manifolds, prove reparameterization/reversal laws, or migrate the legacy public
+connection/holonomy types. The old admissions and regression remain intact.
+
 ### Geometry consumer inventory
 
 The reproducible elaborated-type/body census is
