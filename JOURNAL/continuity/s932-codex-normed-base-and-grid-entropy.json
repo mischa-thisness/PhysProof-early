@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "s932-codex-normed-base-and-grid-entropy",
+  "kind": "session",
+  "author": "Codex",
+  "session_id": "932",
+  "investigation_ids": [
+    "normed-base-manifold",
+    "grid-entropy-bridge",
+    "replay-concurrency"
+  ],
+  "title": "Normed-base transport and normalized grid entropy",
+  "outcome": "Six additive modules are integrated: actual quaternion product-manifold transport, moving frames, right principal geometry, base pullback, and a reduced grid-state entropy bridge. The final full build passes 8950 jobs and six linters; all added modules have passing scoped replays.",
+  "changes": [
+    "Generalized the base from the plane to real normed spaces, with an active four-coordinate noncommuting example and a derivative-sensitive shear control.",
+    "Proved reduced grid-state normalization, partial-trace identification and volume entropy bounds on both sides, including empty/full cases and a failed-normalization control.",
+    "Completed a two-worker replay of all 634 modules on preintegration d8f16f27b in about 575 seconds; set the Linux worker default to two after 39 wrapper checks."
+  ],
+  "uncertainty": "The normed-base interfaces require analytic inputs. Arbitrary manifold atlases, legacy joint statement migration and the full uniform area law remain open. The complete-project replay precedes the six additions; later additions have scoped replay, not a new complete-project receipt or fresh public bootstrap.",
+  "next_decision": "Construct a local product Hamiltonian satisfying the exact unique-ground and full-system-gap predicates as the next concrete test of the area-law target. Keep the legacy migration under its separate signature review.",
+  "evidence": [
+    {
+      "label": "Session account",
+      "path": "JOURNAL/session-932.md"
+    },
+    {
+      "label": "Final integrated checks",
+      "path": "META/s932-normed-base-integration/final-integration.json"
+    },
+    {
+      "label": "Preintegration complete-project replay",
+      "path": "META/s932-normed-base-integration/whole-replay-result.json"
+    },
+    {
+      "label": "Exact heartbeat publication",
+      "path": "META/s932-normed-base-integration/heartbeat-readback.json"
+    }
+  ],
+  "recorded_at": "2026-10-09T20:59:10.115902Z"
+}

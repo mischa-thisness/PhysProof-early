@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T14:21:46.855487",
+  "generated": "2026-10-09T14:43:02.908246",
   "stats": {
     "total": 10,
     "open": 9,
@@ -20412,9 +20412,9 @@
         "digital_physics",
         "gauge_transform"
       ],
-      "attempts": 15,
-      "last_attempt": "2026-10-09T14:20:10.372717",
-      "last_attempt_notes": "[partial] decomposition: actual manifold curves and smooth quaternion bundle geometry: Integrated b6661f3b4: five additive modules prove moving-frame derivatives, smooth total tangent connection form, actual manifold interval lift existence and uniqueness, atlas assembly across seams and endpoints, smooth frame diffeomorphisms/right action/division. Full 8944-job build and six linters pass. Scoped integrated replay pending at this entry. Legacy statement is unchanged and still a statement finding; no admission closed. Detailed scope in JOURNAL/session-931.md and META/s931-manifold-integration/migration-review.md.",
+      "attempts": 16,
+      "last_attempt": "2026-10-09T14:56:48.695768",
+      "last_attempt_notes": "[partial] decomposition: normed-base manifold transport and pullback: Integrated additive prototype at e1ac025e099cf13e1b0022a0907bad8a69c56fc7: actual E x quaternion-sphere tangents, moving frame diffeomorphisms, right principal action and division, base-map derivative/pullback laws. Four-coordinate noncommuting example and mixed shear coefficient compile. Full 8949-job build, six linters, fresh five-module replay and source audit pass. Inputs use analytic ContDiff top, explicitly documented. This advances the replacement design; the choice-dependent legacy statement and joint migration review remain unchanged.",
       "tags": [
         "likely-bug"
       ],
@@ -20536,9 +20536,18 @@
           "result": "partial",
           "reason": "Integrated b6661f3b4: five additive modules prove moving-frame derivatives, smooth total tangent connection form, actual manifold interval lift existence and uniqueness, atlas assembly across seams and endpoints, smooth frame diffeomorphisms/right action/division. Full 8944-job build and six linters pass. Scoped integrated replay pending at this entry. Legacy statement is unchanged and still a statement finding; no admission closed. Detailed scope in JOURNAL/session-931.md and META/s931-manifold-integration/migration-review.md.",
           "timestamp": "2026-10-09T14:20:10.372717"
+        },
+        {
+          "session": 932,
+          "strategy": "decomposition: normed-base manifold transport and pullback",
+          "result": "partial",
+          "reason": "Integrated additive prototype at e1ac025e099cf13e1b0022a0907bad8a69c56fc7: actual E x quaternion-sphere tangents, moving frame diffeomorphisms, right principal action and division, base-map derivative/pullback laws. Four-coordinate noncommuting example and mixed shear coefficient compile. Full 8949-job build, six linters, fresh five-module replay and source audit pass. Inputs use analytic ContDiff top, explicitly documented. This advances the replacement design; the choice-dependent legacy statement and joint migration review remain unchanged.",
+          "timestamp": "2026-10-09T14:56:48.695768"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 932,
+      "last_real_attempt_session": 932
     },
     {
       "attempt_history": [
@@ -35240,9 +35249,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 0,
-      "last_attempt": null,
-      "last_attempt_notes": "",
+      "attempts": 2,
+      "last_attempt": "2026-10-09T14:59:10.008390",
+      "last_attempt_notes": "[partial] decomposition: normalized grid entropy and complementary volume bounds: GridEntropy integrated at c7be01298ed36b1bf5549cd9cdc3cd3392415ac6. Proved configuration splitting, reduced-matrix positivity and trace preservation, actual mixed-state and partial-trace bridges, entropy nonnegativity, both volume bounds, empty/full entropy zero, normalized basis input and trace-zero control. Fourteen pure-kernel guards, full 8950-job integrated build and fresh module replay pass. These bounds do not use locality or gap and do not prove the uniform area law; that statement remains unchanged. Next is a concrete local gapped product Hamiltonian at the exact source predicates.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -35253,7 +35262,26 @@
       "required_mathlib_imports": [],
       "external_tracker_url": "",
       "statement_typechecks": true,
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "attempt_history": [
+        {
+          "session": 932,
+          "strategy": "mathlib-lookup: reduced grid density and matrix entropy bridge",
+          "result": "partial",
+          "reason": "Inspected the actual IsGridHamiltonian, UniqueGround, FullSystemGap and reducedDensity definitions. Local searches found reusable Lean-QuantumInfo S\u1d65\u2099_nonneg, S\u1d65\u2099_le_log_d and S\u1d65\u2099_of_partial_eq, but no GridQuantumState bridge. Drafted an explicit configuration equivalence and mixed-state construction; compilation is queued after the quiet whole-project replay. The located bounds are volume bounds and do not prove the uniform boundary bound. Checked Anshu-Arad-Gosset arXiv:2103.02492v3 and 1905.11337: their local-gap/frustrustration-free assumptions are stronger than the current target. No closure, statement defect or exhaustive search is claimed.",
+          "timestamp": "2026-10-09T14:53:30.886585"
+        },
+        {
+          "session": 932,
+          "strategy": "decomposition: normalized grid entropy and complementary volume bounds",
+          "result": "partial",
+          "reason": "GridEntropy integrated at c7be01298ed36b1bf5549cd9cdc3cd3392415ac6. Proved configuration splitting, reduced-matrix positivity and trace preservation, actual mixed-state and partial-trace bridges, entropy nonnegativity, both volume bounds, empty/full entropy zero, normalized basis input and trace-zero control. Fourteen pure-kernel guards, full 8950-job integrated build and fresh module replay pass. These bounds do not use locality or gap and do not prove the uniform area law; that statement remains unchanged. Next is a concrete local gapped product Hamiltonian at the exact source predicates.",
+          "timestamp": "2026-10-09T14:59:10.008390",
+          "lines_written": 162
+        }
+      ],
+      "last_attempt_session": 932,
+      "last_real_attempt_session": 932
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T20:56:48.636800+00:00",
+  "integrated_commit": "e1ac025e099cf13e1b0022a0907bad8a69c56fc7",
+  "proof_branch": "codex/normed-base-pullback",
+  "proof_branch_tip": "b2f078ab26d9f84eef200a2fb1e38fac33558201",
+  "tracked_lean_source_clean": true,
+  "changed_sources_match_completed_branch": true,
+  "input_sha256": {
+    "PhysProof/Geometry/FiberBundle/NormedBaseTransport.lean": "73ac0592796e2ec5bc4f4180f41726bd221119bc6d8f71cae4f06f805c2c7d74",
+    "PhysProof/Geometry/FiberBundle/QuaternionBaseManifold.lean": "285b56c14b2f721b001782c07f00d4386614fb0bc3ba25783c5048ae00408b3d",
+    "PhysProof/Geometry/FiberBundle/NormedBaseFrame.lean": "7609c031ecba5886e0fa79c5f05b6c1f8b4b676afe34b3e16f6ce5d7579756a6",
+    "PhysProof/Geometry/FiberBundle/NormedBaseGeometry.lean": "36225956e04902f8d0648203193fca081c66f31431088e47a595c1380dfe9241",
+    "PhysProof/Geometry/FiberBundle/NormedBasePullback.lean": "8582ab39a39027354811cf99e64d8bc245ddf296419251a18503f5b2e94b21e4",
+    "PhysProof.lean": "4b4e3e6d5c9a571c57e75fbc95abf8682582d9698b6804ce6bdce22efa4efd55",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/NormedBaseTransport.olean": "194bcabed8949f1acc31c9ba4f8b22bd26bbdd8b134ad7ee1b7c1564a450055f",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/NormedBaseTransport.olean.hash": "5108d33ae8793704de4e6f4d1349439a0ef10bcbfd584f3d1cc9e71e45a1ba8d",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/QuaternionBaseManifold.olean": "0ccd7029c88a1b4a5c366a44620c5d761208413753c5b696cf75b8616c5187e5",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/QuaternionBaseManifold.olean.hash": "3e3d34a4b4035b270e0353f92452c49dbf0e1756e41b6d74fdaa087705bbcdf9",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/NormedBaseFrame.olean": "6e0f712437865960510d3b77d2425809de052ae55ea884c7d63e6ab74f74d5f2",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/NormedBaseFrame.olean.hash": "b8ef14342dc365a86ba4121af9d6d93dd6be6634a3d3dffeb0fac050acf40944",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/NormedBaseGeometry.olean": "038094e19f8143bc11e398fa271e4af01b65e03f8148319d1dcc99754f85f6d1",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/NormedBaseGeometry.olean.hash": "3afa701b191f5004e930861b6ab016f7d24ef0ccba2007aa366dbd124c08b5bf",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/NormedBasePullback.olean": "7b427e4f9beb39434c4c3021ae9709e379ea08fd07fee4408296e8398125108d",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/NormedBasePullback.olean.hash": "9cf15c7410ee41579fcb0dc09cdad1df008ebc26cccdff52e998a257225bad6d"
+  },
+  "scope": "Local cached integrated build, fresh five-module replay against imported environments, source audit and premerge dashboard smoke. The successful whole-project replay applies to the earlier d8f16f27b source, not this later tree. No dependency-wide fresh replay or fresh public bootstrap is claimed.",
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8949 jobs; six linters; zero errors in 18241 declarations plus 20147 generated."
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Geometry.FiberBundle.NormedBaseTransport PhysProof.Geometry.FiberBundle.QuaternionBaseManifold PhysProof.Geometry.FiberBundle.NormedBaseFrame PhysProof.Geometry.FiberBundle.NormedBaseGeometry PhysProof.Geometry.FiberBundle.NormedBasePullback",
+      "exit_code": 0,
+      "result": "Five selected modules checked against imported environments."
+    },
+    {
+      "command": "make audit",
+      "exit_code": 0,
+      "result": "638 files, no critical/high/medium/weak/low findings; 40 informational axiom traces."
+    },
+    {
+      "command": "node tests/dashboard-smoke.js",
+      "exit_code": 0,
+      "result": "Premerge check: every hard assertion passes; one existing soft D3 fallback warning."
+    }
+  ],
+  "logs": {
+    "integrated-build.log.gz": {
+      "sha256": "50a1e7bf6ac4a9729abfd2899861ca1e9b5361d21c74715abcd6ec9ed5f52b84",
+      "uncompressed_sha256": "113ebd1ca123c28d61e29542d71c69262d5eeecc9b7d038db7f6b0a17790ad0a"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "4904426d270dde33cceee922fe159500522da8c0ed8774678dbab7712fa5b5b3",
+      "uncompressed_sha256": "16c727dbfc29b57d153eed145819cef1d0014132433e851bc31c6eb41e075330"
+    },
+    "audit.log.gz": {
+      "sha256": "dbf0d13d265fab248766a11116294d9224eb17c6260a6a5cf7efa65791246942",
+      "uncompressed_sha256": "e85fd6e3913ac6689e2543e44272f4093ed13cf08fb3d0ca3237931e08f8ee25"
+    },
+    "dashboard-smoke.log.gz": {
+      "sha256": "63719cdcae6feed3c9a4ed3baee951c89e6df803929daaf3d5682448b84fb3f4",
+      "uncompressed_sha256": "3e85126fc412d67f1a22e34a7d95f4638f372814b683546fa9d97efdfeea0a63"
+    },
+    "envcheck-regression.log.gz": {
+      "sha256": "ae4179e3dd188033fdf09c87b93456e82af47a1cbf55b15ab45e546c4f59d314",
+      "uncompressed_sha256": "9f4a8734937f269f00f5944740833708e8824063ab62c80e55a72c929f4f2c15"
+    }
+  },
+  "regularity": "ContDiff(On) real top uses analytic order omega in the pinned Mathlib. Smooth total tangent-form conclusions do not generalize the inputs to arbitrary merely smooth data."
+}

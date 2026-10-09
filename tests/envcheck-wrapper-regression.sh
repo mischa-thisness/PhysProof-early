@@ -88,7 +88,7 @@ grep -q 'Installing lean4checker' report
 mkdir -p .lake/lean4checker/.lake/build/bin
 touch .lake/lean4checker/.lake/build/bin/lean4checker
 run_expect 0 --force
-case "$(uname -s)" in Linux) default_workers=8 ;; *) default_workers=1 ;; esac
+case "$(uname -s)" in Linux) default_workers=2 ;; *) default_workers=1 ;; esac
 grep -q -- "--num-workers=$default_workers" checker-args
 grep -q '12 modules' report
 run_expect 0
@@ -130,8 +130,8 @@ run_expect 1
 grep -q 'empty project artifacts' report
 rmdir .lake/build/lib/lean
 mv held-artifacts .lake/build/lib/lean
-ENVCHECK_WORKERS=2 run_expect 0 --force
-grep -q -- '--num-workers=2' checker-args
+ENVCHECK_WORKERS=3 run_expect 0 --force
+grep -q -- '--num-workers=3' checker-args
 for invalid in 0 -1 nope 1.5; do
     ENVCHECK_WORKERS="$invalid" run_expect 1 --force
     grep -q 'positive integer' report

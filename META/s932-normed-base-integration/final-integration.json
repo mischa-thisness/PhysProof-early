@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T20:59:09.955096+00:00",
+  "integrated_commit": "c7be01298ed36b1bf5549cd9cdc3cd3392415ac6",
+  "source_files_match_commit": true,
+  "scope": "Full cached integrated build with all six additions. GridEntropy receives fresh one-module replay; the five unchanged geometry additions retain the preceding integration.json replay. The whole-replay-result.json receipt applies to preintegration d8f16f27b, not this final tree. No dependency-wide replay or fresh public bootstrap.",
+  "input_sha256": {
+    "PhysProof/Physics/Quantum/GridEntropy.lean": "af093781be4a653f1eed8571d23fe80db29e1c1936ad47a88e4d4f0c790382d4",
+    "PhysProof/Physics/Quantum/GridState.lean": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3",
+    "PhysProof/Targets/GridAreaLaw.lean": "7ae37e1ee60dc381d93b2663ed5a703b9e016f222e0f7566a6b7bfc644242592",
+    "PhysProof.lean": "a5528828f86278db53e60cd8ae6f7ce87b89a7dc95791a0b318ba1c95a350079",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridEntropy.olean": "87975106822c9cfc44993324ef1d42c2444462f447dc105770d58ca790594571",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridEntropy.olean.hash": "711b1acb71c3d6719cf6297272c2aea657f90964c77ac935d8a88c2ab3fba80b"
+  },
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8950 jobs; six linters; zero errors in 18257 declarations plus 20161 generated."
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Physics.Quantum.GridEntropy",
+      "exit_code": 0,
+      "result": "One module checked against imported environments."
+    },
+    {
+      "command": "make audit",
+      "exit_code": 0,
+      "result": "639 files; no critical/high/medium/weak/low findings; 40 informational axiom traces."
+    },
+    {
+      "command": "node tests/dashboard-smoke.js",
+      "exit_code": 0,
+      "result": "All hard assertions pass, one existing soft D3 fallback warning."
+    }
+  ],
+  "logs": {
+    "final-integrated-build.log.gz": {
+      "sha256": "4ec88aeff9e63f12e82ea2e9f8ce76b81500d4ea28819cc82872fcfa84ecf6a5",
+      "uncompressed_sha256": "95f6f10edd580bfd0e396bc1f3ae1fcfcf1259cc7366d0a7f239543f4d786983"
+    },
+    "final-grid-replay.log.gz": {
+      "sha256": "f529a7081c540be16a84f47425652012fc920e30a3aecdfe6d3e44826ea47df2",
+      "uncompressed_sha256": "79f3409d885828c80c004044065edae1a3d1b00b3d65ad06e195beeab55d8911"
+    },
+    "final-audit.log.gz": {
+      "sha256": "3536ca4be172e38b4bb524e81eedc87042c637b51c2d9f1c96b5496842e90fde",
+      "uncompressed_sha256": "bb8be21a87a6994d50ebbf0baf69ad08294d08c9346422ff22f6d3a14587e6cc"
+    },
+    "final-dashboard-smoke.log.gz": {
+      "sha256": "63719cdcae6feed3c9a4ed3baee951c89e6df803929daaf3d5682448b84fb3f4",
+      "uncompressed_sha256": "3e85126fc412d67f1a22e34a7d95f4638f372814b683546fa9d97efdfeea0a63"
+    }
+  }
+}

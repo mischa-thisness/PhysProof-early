@@ -1,0 +1,30 @@
+{
+  "recorded_at": "2026-10-09T20:44:57.660227+00:00",
+  "session": "932",
+  "commit": "d8f16f27b5c581bf1f3624cba4c5596056e9765e",
+  "source_tree": "be57c5236a3896ea932a2951ba16a9919d102463",
+  "root_module_blob": "49f35f52122f96da093ca1aac1fb1b49b83f3850",
+  "tracked_lean_source_clean": true,
+  "command": "ENVCHECK_WORKERS=2 ENVCHECK_TIMEOUT=1800 bash scripts/envcheck.sh --force",
+  "artifact_fingerprint": "55a15a7e2720da1d1b7ea68137b7724c38e3badbe2ec9ba9b2a091507fbe728f",
+  "startup_observation": "Async startup reported IN PROGRESS while the shared lock was held; no whole-project checker process launched. Explicit replay started after the holder finished.",
+  "completed_at": "2026-10-09T20:53:57Z",
+  "exit_code": 0,
+  "verdict": "Environment replay: CLEAN (634 modules verified)",
+  "completed_fingerprint_matches_input": true,
+  "resource_samples": 34,
+  "max_observed_high_water_kib": 15749860,
+  "max_observed_swap_kib": 0,
+  "scope": "All 634 matching PhysProof compiled modules replayed against their imported environments on the preintegration source commit. This is not dependency-wide fresh-environment replay, an independent kernel implementation, or a fresh public bootstrap. Later integrated additions need their own checks.",
+  "interpretation": "A two-worker run completed with lower observed memory and no sampled swap, after earlier eight-worker 900-second timeouts. This is a single changed-configuration run, not a controlled proof that worker count alone caused the difference.",
+  "logs": {
+    "whole-replay.log.gz": {
+      "sha256": "fe3ec7757b547a1deb7dd2ffe889dc3f92da259714ba214d3831e21933519b2b",
+      "uncompressed_sha256": "20e6db510423d5e3238f82d591e6753b1e6032a49d08a1e12e4a429c9b260018"
+    },
+    "whole-replay-resources.jsonl.gz": {
+      "sha256": "38dc2060a070bc9adb81a6a1d7faf30e22579e81545408daa8a0bad7dbb94383",
+      "uncompressed_sha256": "f9ee0638942368a5f1af5298bf643e627f1ae2ad69fc2273be4927e1fccec08d"
+    }
+  }
+}

@@ -74,13 +74,15 @@ LOCK_FILE=".envcheck.lock"
 ASYNC_LOG=".envcheck.log"
 ENVCHECK_TIMEOUT="${ENVCHECK_TIMEOUT:-900}"
 # Each checker worker loads a large imported environment. LEAN_NUM_THREADS
-# does not control this separate pool. The default is per seat: the Mac seat
-# keeps it conservative (1); the Linux seat keeps lean4checker's own default
-# (8), which is what it ran before this flag was passed explicitly and what
-# the 900 s ENVCHECK_TIMEOUT was sized for.
+# does not control this separate pool. Keep one worker on the Mac seat and
+# two on Linux. In s932, two workers replayed 634 modules in 575 seconds with
+# a recorded 15 GiB resident high-water mark and no sampled swap; the earlier
+# eight-worker run timed out while using swap. See the source-bound receipt
+# in META/s932-normed-base-integration/whole-replay-result.json. Override this
+# pool explicitly with ENVCHECK_WORKERS when measuring another host.
 if [ -z "${ENVCHECK_WORKERS:-}" ]; then
     case "$(uname -s)" in
-        Linux) ENVCHECK_WORKERS=8 ;;
+        Linux) ENVCHECK_WORKERS=2 ;;
         *)     ENVCHECK_WORKERS=1 ;;
     esac
 fi

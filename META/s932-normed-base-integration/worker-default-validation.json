@@ -1,0 +1,21 @@
+{
+  "recorded_at": "2026-10-09T20:59:09.965044+00:00",
+  "change": "Linux replay default reduced from eight to two workers; other hosts retain one and the explicit override remains.",
+  "checks": [
+    {
+      "command": "bash -n scripts/envcheck.sh tests/envcheck-wrapper-regression.sh",
+      "exit_code": 0
+    },
+    {
+      "command": "bash tests/envcheck-wrapper-regression.sh",
+      "exit_code": 0,
+      "result": "39 checks; fake checker only. Checks the actual default argument and a distinct three-worker override."
+    }
+  ],
+  "input_sha256": {
+    "scripts/envcheck.sh": "373240b681af854ca989ae6c752efd5c0bcf815ff555291e4066e71da4c7beca",
+    "tests/envcheck-wrapper-regression.sh": "27b46a11a2586209b4f41ba15d0d6669c695ffb17bd15596cc7550d42d7a4f1c"
+  },
+  "real_replay_evidence": "whole-replay-result.json",
+  "log": "envcheck-regression.log.gz"
+}
