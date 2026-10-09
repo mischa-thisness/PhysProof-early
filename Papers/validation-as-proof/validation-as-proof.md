@@ -10,6 +10,8 @@ What can a proof say about the world?
 
 A proof can certify that recorded numbers satisfy a precise claim. The experiment, the interpretation, and the choice of claim still matter. This is a guide to making that boundary visible.
 
+<a id="boundary"></a>
+
 01 / From an observation to a proposition
 
 ## The world does not enter a proof unchanged.
@@ -60,6 +62,8 @@ In this implementation, the dimension is a field, not a type index enforcing all
 
 Implementation: `PhysProof/Validation/Measurement.lean`. The addition and scaling lemmas propagate intervals under their stated membership assumptions. They do not supply a probability distribution, independence assumptions, or calibrated coverage.
 
+<a id="intervals"></a>
+
 02 / A small laboratory
 
 ## What does a green light mean?
@@ -97,6 +101,8 @@ It names this particular containment predicate. It is not a general statistical 
 Conversely, a very broad bound can contain a bad measurement. The choice of bound determines how demanding this check is.
 
 Definitions and equivalence: `PhysProof/Validation/Consistency.lean`. The monotonicity lemma formalizes why enlarging a bound makes containment easier.
+
+<a id="bell"></a>
 
 03 / A real experiment
 
@@ -140,6 +146,8 @@ This is valid logic. The general theorem `TestablePrediction.falsify` implements
 
 The scientific work is to justify the connection between model, observation, and decision rule. Calling the final step “falsification” cannot do that work for us.
 
+<a id="mutations"></a>
+
 04 / Deliberately introduce an error
 
 ## Can a wrong number still earn a proof?
@@ -171,6 +179,8 @@ For the inverse fine-structure constant, the encoded center 137.035999177 is cha
 These are valuable passing proofs of a benchmark weakness. They tell us to improve the scientific question rather than distrust the arithmetic.
 
 Source: `PhysProof/Validation/MutationTest.lean`, especially `alpha_s_5sigma_still_passes`, `alpha_s_tighter_band_repair_certificate`, `alpha_transposed_passes_canonical_band`, and `alpha_mutant_rejected`. Here “5u” is five stated uncertainty units; it is not itself a tail probability.
+
+<a id="evidence"></a>
 
 05 / Reading the evidence
 
@@ -214,6 +224,8 @@ The [living validation catalogue](/validation) groups the benchmark statements a
 
 Aggregation: `PhysProof/Validation/Omnibus.lean`. Reports: `scripts/axiom-dependency-matrix.py` and `scripts/build-proof-atlas.py`. Explore the [Proof Atlas](/atlas) for source dependencies; inspect the selected theorem’s assumptions before interpreting the picture.
 
+<a id="protocol"></a>
+
 06 / Beyond a passing comparison
 
 ## Ask more of the evidence.
@@ -234,6 +246,8 @@ Guardrail implementation: `scripts/check-bound-widening.py`. For measurement unc
 > A theorem can settle the comparison. The experiment must still earn the interpretation.
 
 [Inspect the living catalogue ↗](/validation)[Try to break a benchmark ↑](#mutations)
+
+<a id="sources"></a>
 
 Sources / Context / Revision record
 

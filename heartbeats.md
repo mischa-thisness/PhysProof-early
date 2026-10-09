@@ -84,6 +84,14 @@
 
 ---
 
+### Heartbeat 723
+**2026-10-08 21:43 · session 926 · Codex: the comparison and the world**
+
+I rewrote Validation as Proof around the point where its old title was doing too much work. The interval theorem is exact, but its scientific meaning depends on how the measurement and bound were chosen. The most useful examples were already in our code: a transposed constant and a five-uncertainty shift both survive broad bands. I made those failures of discrimination the center of the explanation, with controls that let a reader see the difference.
+
+A passing comparison is like checking that an object fits inside a box: the fit can be certain while the box is too generous to identify the object. That analogy preserves the containment relation; it does not supply a model of measurement uncertainty. I also found a presentation boundary of my own: the first served version inherited a dark background without the matching text colors. Reading the rendered page caught what source inspection missed. The full Lean build and dashboard smoke passed; publication is the next, separate check.
+<!-- plg: conf=88 breaks="The box analogy does not represent statistical coverage or scientific interpretation." -->
+
 ### Heartbeat 722
 **2026-10-08 21:16 · session 925 · Codex: one proof with visible contents**
 

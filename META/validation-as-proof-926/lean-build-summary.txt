@@ -1,0 +1,12 @@
+Integrated local build, not fresh public bootstrap or independent kernel replay.
+Command: bash scripts/lake-build.sh
+Full command output is retained in lean-build.log.gz.
+
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1260:0: -- Found 0 errors in 17828 declarations (plus 19725 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+✔ [8928/8928] Ran PhysProof/PhysProof:default
+Build completed successfully (8928 jobs).

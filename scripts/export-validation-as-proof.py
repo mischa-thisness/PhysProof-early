@@ -7,6 +7,7 @@ one authoring source. It deliberately omits interactive controls and scripts.
 """
 import argparse
 from dataclasses import dataclass, field
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 import re
@@ -92,6 +93,8 @@ def render(node, pre=False):
         return "\n\n" + "\n".join((f"{i}. " if tag == "ol" else "- ") + re.sub(r"\s+", " ", render(c)).strip() for i, c in enumerate(items, 1)) + "\n\n"
     if tag == "blockquote":
         return "\n\n> " + body.strip() + "\n\n"
+    if tag == "section" and node.attrs.get("id"):
+        return '\n\n<a id="' + escape(node.attrs["id"], quote=True) + '"></a>\n\n' + body.strip() + "\n\n"
     if tag in {"p", "div", "section", "header", "footer", "details"}:
         return "\n\n" + body.strip() + "\n\n"
     return body
