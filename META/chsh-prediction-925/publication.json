@@ -1,0 +1,101 @@
+{
+  "checked_at": "2026-10-09T04:36:45.062Z",
+  "source_fingerprint": "2679afe5e38a88e2c4c6fa644911e0ce77ad5b49ec57e52eec731919543b127b",
+  "counts": {
+    "rows": 351,
+    "registered": 257,
+    "reviewed": 10,
+    "predictions": 245,
+    "bands": 59,
+    "refutations": 81,
+    "domains": {
+      "information_theory": 47,
+      "other": 74,
+      "condensed_matter": 28,
+      "cosmology_gravity": 42,
+      "particle_physics": 87,
+      "quantum_info": 39,
+      "quantum_gravity": 34
+    }
+  },
+  "local_build_receipt": {
+    "local_build": true,
+    "receipt": "META/chsh-prediction-925/build.json",
+    "checked_at": "2026-10-09T04:23:10.482452+00:00",
+    "scope": "Local full Lean build; no independent replay attested."
+  },
+  "atlas_hash": "2c65e56cfd5e",
+  "graph": [
+    {
+      "id": "chsh_expectation",
+      "status": "done",
+      "blockedBy": [
+        "tsirelson_operator_bound",
+        "pauli_chsh"
+      ]
+    },
+    {
+      "id": "chsh_prediction_certificate",
+      "status": "done",
+      "blockedBy": [
+        "chsh_expectation",
+        "chsh_corpus_test",
+        "chsh_loophole_free_test",
+        "bell_test"
+      ]
+    },
+    {
+      "id": "unified_validation",
+      "status": "done",
+      "blockedBy": [
+        "validation_omnibus",
+        "chsh_corpus_test",
+        "chsh_prediction_certificate"
+      ]
+    }
+  ],
+  "atlas": {
+    "gl": "webgl2",
+    "status": "9 / 9 steps located in this Atlas. Dashed lines are a reading guide, not logical implications.",
+    "found": [
+      {
+        "name": "chsh_inequality",
+        "present": true
+      },
+      {
+        "name": "PhysProof.Tsirelson.chsh_tsirelson_ceiling",
+        "present": true
+      },
+      {
+        "name": "PhysProof.Quantum.CHSH.Observables.score_mem_quantum",
+        "present": true
+      },
+      {
+        "name": "PhysProof.Quantum.PauliCHSH.chsh_pauli_norm",
+        "present": true
+      },
+      {
+        "name": "PhysProof.chshPredictionCorpus_matches_derived",
+        "present": true
+      },
+      {
+        "name": "PhysProof.chshPredictionCorpus_sharp_radius",
+        "present": true
+      },
+      {
+        "name": "PhysProof.hensen2015",
+        "present": true
+      },
+      {
+        "name": "PhysProof.hensenBellTest_consistent",
+        "present": true
+      },
+      {
+        "name": "PhysProof.unified_validation_with_predictions",
+        "present": true
+      }
+    ]
+  },
+  "browser_errors": [],
+  "scope": "Public byte, source and browser readback; not an independent Lean replay."
+}

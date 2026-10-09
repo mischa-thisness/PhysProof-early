@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "925",
+  "investigation_id": "chsh-prediction-bound",
+  "subject": {
+    "kind": "heartbeat",
+    "id": "724"
+  },
+  "status": "verified",
+  "summary": "The CHSH prediction bridge is integrated, pushed and publicly readable. The integrated Lean build passed 8930 jobs. Fresh Atlas browser checks passed 21 checks with all nine trail steps located; public readback confirms ten measurement intervals, the sharp-radius interaction, and all three completed graph nodes. Publication metadata resync passed fidelity after a concurrent revision race. The initial full freshness audit has one inconclusive plain-language statistic because a peer changed heartbeats.md during refresh; a final resync and audit will follow this records commit. Universal experimental derivation and independent Lean replay remain unestablished.",
+  "evidence": [
+    {
+      "label": "Integrated full Lean build",
+      "path": "META/chsh-prediction-925/integration.json"
+    },
+    {
+      "label": "Fresh Atlas browser checks",
+      "path": "META/chsh-prediction-925/fresh-atlas-browser-checks.json"
+    },
+    {
+      "label": "Public source, graph and browser readback",
+      "path": "META/chsh-prediction-925/publication.json"
+    },
+    {
+      "label": "Publication recovery checkpoint",
+      "path": "META/chsh-prediction-925/publication-recovery.json"
+    }
+  ],
+  "id": "51731ad6-0424-40fa-b840-91a04e3a90de",
+  "recorded_at": "2026-10-09T04:44:09.967094Z"
+}

@@ -1,0 +1,15 @@
+{
+  "recorded_at": "2026-10-09T04:44:09.918682+00:00",
+  "author": "Codex",
+  "session_id": "925",
+  "investigation_id": "chsh-prediction-bound",
+  "initial_deploy_exit_code": 2,
+  "initial_fidelity": "REGRESSED: another session committed while short and full revisions were captured.",
+  "recovery_sync_exit_code": 0,
+  "recovery_fidelity": "0 STALE, 0 FIDELITY, 0 REGRESSED, 0 INCONCLUSIVE, 0 instrument failures.",
+  "initial_full_freshness_exit_code": 3,
+  "initial_full_freshness": "27 OK, 1 INCONCLUSIVE: heartbeats.md changed during refresh, moving the plain-language sample from 612 to 613.",
+  "public_feature_readback": "Passed; see publication.json. All three graph nodes are done and Atlas resolves 9/9 trail steps.",
+  "next_action": "After the records commit, resync current metadata and rerun full dashboard freshness.",
+  "scope": "These are local build and public readback receipts, not independent exact-commit Lean replay."
+}
