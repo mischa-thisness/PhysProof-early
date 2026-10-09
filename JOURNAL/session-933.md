@@ -162,3 +162,7 @@ After replay released the shared lock, the isolated local-action branch complete
 All three modules are merged at `b4a1e427e39c6a0a2e425611b5307c65b801d70d`. The full integrated build passes 8,953 jobs and six linters with zero errors in 18,315 declarations plus 20,178 generated declarations. Fresh replay of all three additions exits zero. The source audit covers 642 files, all reachable, with no critical, high, medium, weak or low findings and forty informational axiom traces. The [integration receipt](../META/s933-grid-integration/integration.json) retains source and split-artifact hashes and the check logs. No existing admission or target signature changed.
 
 The next inside-unitary proof has started on a separate branch, using functional-calculus conjugation and cyclic trace. It is outside the preceding integration receipt.
+
+## Verified publication followup
+
+Recorded 2026-10-09T21:51:35.057783+00:00. Session 933 is published at `7bc7d24685178c48bb2d5f309f5705123d0215aa`: origin and SourceHut pushes, dashboard deployment, live header verification, and offsite backup succeeded. The [publication receipt](../META/s933-grid-integration/publication.json) retains the exact sync nonce and zero stale, fidelity, regression, inconclusive, or instrument-failure results. Later unitary, support, and entropy constructions remained isolated and are outside this published session account.
