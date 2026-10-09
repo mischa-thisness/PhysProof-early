@@ -240,6 +240,9 @@ import PhysProof.Physics.Quantum.CoulombGreen
 import PhysProof.Physics.Quantum.CoulombSymmetry
 import PhysProof.Physics.Quantum.CoulombRelativeBound
 import PhysProof.Physics.Quantum.FreeKinetic
+import PhysProof.Physics.Quantum.KineticResolvent
+import PhysProof.Physics.Quantum.KineticMultiplierCore
+import PhysProof.Physics.Quantum.FreeKineticCore
 import PhysProof.Physics.Quantum.GridEntropy
 import PhysProof.Physics.Quantum.GridProductGround
 import PhysProof.Physics.Quantum.GridLocalOperator
