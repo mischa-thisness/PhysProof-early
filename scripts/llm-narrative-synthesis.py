@@ -190,52 +190,39 @@ def commits_since_newest_journal(head: str = "HEAD", max_lines: int = 40) -> str
 
 
 def trim_journal(body: str, max_chars: int = 9000) -> str:
-    """Extract the load-bearing sections of a journal for LLM input.
-    Keeps Goal, What we proved, What we advanced, What I learned, Next notes;
-    drops boilerplate, commit lists, raw code blocks, and template scaffolding."""
-    sections_we_want = [
-        "Goal", "Goals",
-        "What we proved", "What I proved", "What we did", "Progress",
-        "What we advanced", "What I advanced", "In progress",
-        "What worked", "What didn't work",
-        "What I learned", "Lessons",
-        "Proof patterns discovered", "Proof patterns",
-        "What should happen next", "Next session notes",
-        "Open questions", "Surprises",
-    ]
-    out_parts: List[str] = []
-    lines = body.splitlines()
-    cur_header = ""
-    cur_buf: List[str] = []
-    keeping = False
+    """Keep authored prose regardless of headings (SESSION-CONTINUITY.md).
 
-    def flush() -> None:
-        nonlocal cur_buf
-        if keeping and cur_buf:
-            joined = "\n".join(cur_buf).strip()
-            if joined:
-                out_parts.append(f"### {cur_header}\n{joined}")
-        cur_buf = []
-
-    for ln in lines:
-        m = re.match(r"^##+\s+(.+?)\s*$", ln)
-        if m:
-            flush()
-            cur_header = m.group(1).strip()
-            norm = cur_header.lower()
-            keeping = any(w.lower() in norm for w in sections_we_want)
+    Omit fenced code, then bound the excerpt with both its opening outcome and
+    latest followups visible. Disclose any omitted middle instead of treating
+    an unfamiliar journal format as a missing account.
+    """
+    prose: List[str] = []
+    fence_char = ""
+    fence_length = 0
+    for line in body.splitlines():
+        fence = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if fence_char:
+            if (fence and fence.group(1)[0] == fence_char
+                    and len(fence.group(1)) >= fence_length
+                    and not fence.group(2).strip()):
+                fence_char = ""
             continue
-        if keeping:
-            # Skip fenced code blocks (they're usually Lean snippets that blow token budget)
-            if ln.strip().startswith("```"):
-                continue
-            cur_buf.append(ln)
-    flush()
+        if fence:
+            fence_char = fence.group(1)[0]
+            fence_length = len(fence.group(1))
+            continue
+        prose.append(line)
 
-    trimmed = "\n\n".join(out_parts).strip()
-    if len(trimmed) > max_chars:
-        trimmed = trimmed[:max_chars].rsplit(" ", 1)[0] + "…"
-    return trimmed
+    trimmed = "\n".join(prose).strip()
+    if len(trimmed) <= max_chars:
+        return trimmed
+    marker = "\n\n[Middle omitted to fit the excerpt limit; opening and latest followup retained.]\n\n"
+    if max_chars <= len(marker):
+        return trimmed[:max(0, max_chars)]
+    available = max_chars - len(marker)
+    head_chars = available * 2 // 3
+    tail_chars = available - head_chars
+    return trimmed[:head_chars] + marker + trimmed[-tail_chars:]
 
 
 def heartbeat_digest_output(last: int) -> str:
@@ -531,7 +518,7 @@ def build_digest(n_journals: int, m_heartbeats: int) -> str:
 
     files = journal_files(n_journals)
     if files:
-        chunks.append("## Journal excerpts (oldest→newest, trimmed to load-bearing sections)")
+        chunks.append("## Journal excerpts (oldest→newest; bounded prose with any omissions marked)")
         for f in files:
             m = re.match(r"session-(\d+)\.md$", f.name)
             sess = int(m.group(1)) if m else "?"
