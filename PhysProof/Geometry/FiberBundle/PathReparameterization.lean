@@ -11,6 +11,11 @@ The clock has a genuine continuous derivative. Monotonicity, rather than a
 strictly positive speed or differentiable inverse, is enough for the atlas
 argument: the intermediate value theorem supplies each old chart window.
 Thus a clock may pause without changing endpoint transport.
+
+The final extension removes monotonicity too: each compact connected clock
+image is a chart-contained interval between attained extrema. A clock can
+backtrack along the given path without changing its endpoint map. This does
+not identify transport along different base paths or impose trivial holonomy.
 -/
 set_option autoImplicit false
 noncomputable section
@@ -181,5 +186,69 @@ assert_pure_kernel IsHorizontal.reparam
 assert_pure_kernel gluedLift_reparam
 assert_pure_kernel gluedLift_reparam_final
 assert_pure_kernel itinerary_reparam
+
+omit [StarModule ℝ 𝔸] [ContinuousStar 𝔸] [CompleteSpace 𝔸] in
+/-- A clock may also reverse direction. Its compact connected image on every
+chart window supplies an old window between its attained minimum and maximum. -/
+theorem IsHorizontal.reparam_of_clock {f : (t : Icc a b) → F (γ.pos t)}
+    (hf : B.IsHorizontal γ f) :
+    B.IsHorizontal (γ.reparam θ) (reparamLift γ θ f) := by
+  intro e k p
+  have hcont := θ.continuousOn.mono p.subset
+  obtain ⟨u, hu, hmin⟩ := isCompact_Icc.exists_isMinOn
+    (nonempty_Icc.mpr p.ordered) hcont
+  obtain ⟨v, hv, hmax⟩ := isCompact_Icc.exists_isMaxOn
+    (nonempty_Icc.mpr p.ordered) hcont
+  let q : B.Piece γ (θ.time u) (θ.time v) := {
+    lower := (θ.maps (p.subset hu)).1
+    upper := (θ.maps (p.subset hv)).2
+    ordered := hmin hv
+    chart := p.chart
+    contains := by
+      intro s hs
+      obtain ⟨t, ht, rfl⟩ := isPreconnected_Icc.intermediate_value hu hv hcont hs
+      exact p.contains t ht }
+  let κ : IntervalClock e k (θ.time u) (θ.time v) := {
+    time := θ.time
+    speed := θ.speed
+    maps := fun _ ht => ⟨hmin ht, hmax ht⟩
+    deriv := fun t ht => (θ.deriv t (p.subset ht)).mono p.subset
+    cont_speed := θ.cont_speed.mono p.subset }
+  obtain ⟨g, hg, heq⟩ := hf q
+  refine ⟨fun t => g (θ.time t), hg.reparam κ, ?_⟩
+  intro t ht
+  exact heq (θ.time t) (κ.maps ht)
+
+/-- The entire lift follows any differentiable clock, including backtracking. -/
+theorem gluedLift_clock (q : B.Itinerary γ a b)
+    (r : B.Itinerary (γ.reparam θ) c d) (z : F (γ.pos a)) :
+    B.gluedLift (γ.reparam θ) r
+      (reparamLift γ θ (B.gluedLift γ q z) ⟨c, le_rfl, r.ordered⟩) =
+      reparamLift γ θ (B.gluedLift γ q z) :=
+  (B.horizontal_unique (γ.reparam θ) r _
+    (IsHorizontal.reparam_of_clock B γ θ (B.gluedLift_horizontal γ q z)) rfl).symm
+
+/-- Backtracking through the same parametrized path preserves endpoint
+transport when the clock starts and ends at the original endpoint times. -/
+theorem itinerary_clock (hstart : θ.time c = a) (hend : θ.time d = b)
+    (q : B.Itinerary γ a b) (r : B.Itinerary (γ.reparam θ) c d)
+    (z : F (γ.pos a)) (w : F ((γ.reparam θ).pos c)) (hw : HEq w z) :
+    HEq (r.eval w) (q.eval z) := by
+  have hs : reparamLift γ θ (B.gluedLift γ q z) ⟨c, le_rfl, r.ordered⟩ = w := by
+    exact eq_of_heq ((reparamLift_initial γ θ q.ordered r.ordered hstart _).trans
+      ((heq_of_eq (B.gluedLift_initial γ q z)).trans hw.symm))
+  have hg := B.gluedLift_clock γ θ q r z
+  rw [hs] at hg
+  have h : HEq (reparamLift γ θ (B.gluedLift γ q z) ⟨d, r.ordered, le_rfl⟩)
+      (q.eval z) :=
+    (congr_arg_heq (B.gluedLift γ q z) (Subtype.ext hend)).trans
+      (heq_of_eq (B.gluedLift_final γ q z))
+  rw [← hg, B.gluedLift_final] at h
+  exact h
+
+#check itinerary_clock
+assert_pure_kernel IsHorizontal.reparam_of_clock
+assert_pure_kernel gluedLift_clock
+assert_pure_kernel itinerary_clock
 end PlanarTransportAtlas
 end PhysProof.UnitaryBundleLift
