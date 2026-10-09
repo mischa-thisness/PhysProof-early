@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "s933-codex-grid-locality",
+  "kind": "session",
+  "author": "Codex",
+  "session_id": "933",
+  "investigation_ids": [
+    "grid-product-ground",
+    "grid-local-operator",
+    "grid-local-action"
+  ],
+  "title": "A gapped grid model and exact local action",
+  "outcome": "Three grid modules integrated at b4a1e427e39c6a0a2e425611b5307c65b801d70d with a passing full build, six linters and fresh three-module replay. The product family meets the exact locality, unique-ground and full-system-gap predicates; exterior unitary action preserves the actual reduced state and entropy.",
+  "changes": [
+    "Constructed onsite mismatch Hamiltonians with a unique product ground state, a size-independent unit gap and zero entropy for every region.",
+    "Identified local extension with a tensor identity, proving algebra laws, complementary commutation, conditional injectivity and actual operator-norm preservation.",
+    "Derived local coefficient-matrix action and exterior-unitary invariance, with negative controls for dropping the gap, an inhabited exterior, or unitarity.",
+    "Completed whole-project replay of 640 modules on prior 17affcc8a at two workers, separately from the three new modules."
+  ],
+  "uncertainty": "The general interacting area law remains open. Inside-unitary work is on a separate branch and outside this integrated receipt. Whole-project replay predates the additions; their replay is scoped. Neither receipt is a dependency-wide empty-environment replay or fresh public bootstrap. The automatic documentation verifier selected a different author transcript.",
+  "next_decision": "Finish inside-unitary entropy invariance, then test whether gates crossing the cut admit a quantitative entropy-change estimate depending only on their supported sites.",
+  "evidence": [
+    {
+      "label": "Session account",
+      "path": "JOURNAL/session-933.md"
+    },
+    {
+      "label": "Integrated checks",
+      "path": "META/s933-grid-integration/integration.json"
+    },
+    {
+      "label": "Earlier complete-project replay",
+      "path": "META/s933-grid-integration/whole-replay-result.json"
+    },
+    {
+      "label": "Exact heartbeat readback",
+      "path": "META/s933-grid-integration/heartbeat-readback.json"
+    }
+  ],
+  "recorded_at": "2026-10-09T21:33:02.497679Z"
+}

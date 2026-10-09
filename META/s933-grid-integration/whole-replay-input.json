@@ -1,0 +1,20 @@
+{
+  "recorded_at": "2026-10-09T21:21:12.002515+00:00",
+  "session": "933",
+  "commit": "17affcc8a20a0e091af802fcf190c07e972cb6c0",
+  "source_tree": "a08a5169c1d909691b6f8a287213c1fb8bed76d5",
+  "root_module_blob": "1db8a72ffee94154d0317fa19645bb8f2082c196",
+  "tracked_lean_source_clean": true,
+  "command": "startup asynchronous ENVCHECK_WORKERS=2 ENVCHECK_TIMEOUT=1800 bash scripts/envcheck.sh",
+  "checker_pid": 1348508,
+  "input_sha256": {
+    "PhysProof.lean": "a5528828f86278db53e60cd8ae6f7ce87b89a7dc95791a0b318ba1c95a350079",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1"
+  },
+  "observation": "Actual whole-project checker observed running; main Lean inputs are held unchanged until verdict. New grid work waits on shared lock in isolated checkout.",
+  "artifact_fingerprint_observed_during_run": "c67c5e9347b21e4f6c0d542bd71e42f57ed42569204bbfc5060307cc4927f505",
+  "fingerprint_observed_at": "2026-10-09T21:25:06.430096+00:00"
+}

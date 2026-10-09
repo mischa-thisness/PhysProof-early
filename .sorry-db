@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T14:59:47.747721",
+  "generated": "2026-10-09T15:21:27.323076",
   "stats": {
     "total": 10,
     "open": 9,
@@ -35247,9 +35247,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 2,
-      "last_attempt": "2026-10-09T14:59:10.008390",
-      "last_attempt_notes": "[partial] decomposition: normalized grid entropy and complementary volume bounds: GridEntropy integrated at c7be01298ed36b1bf5549cd9cdc3cd3392415ac6. Proved configuration splitting, reduced-matrix positivity and trace preservation, actual mixed-state and partial-trace bridges, entropy nonnegativity, both volume bounds, empty/full entropy zero, normalized basis input and trace-zero control. Fourteen pure-kernel guards, full 8950-job integrated build and fresh module replay pass. These bounds do not use locality or gap and do not prove the uniform area law; that statement remains unchanged. Next is a concrete local gapped product Hamiltonian at the exact source predicates.",
+      "attempts": 5,
+      "last_attempt": "2026-10-09T15:30:58.091956",
+      "last_attempt_notes": "[partial] decomposition: actual coefficient action and exterior unitary entropy invariance: GridLocalAction source 04ea0f0cf1a96a8e8fc615b9213d835e3b9da588 proves actual coefficient-matrix left/right action, conjugation of reduced density, exterior unitary invariance of reduced state, norm and entropy, and a zero-map counterexample. Isolated full 8953-job build, nine guards and fresh module replay pass. The three grid modules are now merged; integrated checks are running. No entropy growth bound for crossing gates or general area-law proof is claimed.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -35275,9 +35275,32 @@
           "reason": "GridEntropy integrated at c7be01298ed36b1bf5549cd9cdc3cd3392415ac6. Proved configuration splitting, reduced-matrix positivity and trace preservation, actual mixed-state and partial-trace bridges, entropy nonnegativity, both volume bounds, empty/full entropy zero, normalized basis input and trace-zero control. Fourteen pure-kernel guards, full 8950-job integrated build and fresh module replay pass. These bounds do not use locality or gap and do not prove the uniform area law; that statement remains unchanged. Next is a concrete local gapped product Hamiltonian at the exact source predicates.",
           "timestamp": "2026-10-09T14:59:10.008390",
           "lines_written": 162
+        },
+        {
+          "session": 933,
+          "strategy": "direct: exact gapped product Hamiltonian and pure reduced state",
+          "result": "partial",
+          "reason": "Isolated source 52ac00df9d4693ae17bfda12390725ae2898ae9c constructs onsite mismatch terms and proves exact IsGridHamiltonian 1, UniqueGround at energy zero, FullSystemGap 1 and zero entropy for every region. Full 8951-job build, 19 pure-kernel guards and fresh module replay pass. The zero Hamiltonian fails the gap inequality on an orthogonal 2x2 qubit state. This family inhabits the hypotheses but does not prove the interacting area law; main integration pending.",
+          "timestamp": "2026-10-09T15:25:45.542947"
+        },
+        {
+          "session": 933,
+          "strategy": "decomposition: local matrix algebra and isometric extension",
+          "result": "partial",
+          "reason": "Isolated source dbd908b6aa724683e5eaef4480dc3398fa11aecf proves local extension equals a tensor identity, preserves products and adjoints, and yields complementary-support commutation. With an exterior configuration it is injective and preserves the actual CLM norm. q=0 empty-exterior control refutes omission of that premise. Full 8952-job build, 21 guards and scoped replay pass. General ground-state entropy estimate remains open; main integration pending.",
+          "timestamp": "2026-10-09T15:25:45.660676"
+        },
+        {
+          "session": 933,
+          "strategy": "decomposition: actual coefficient action and exterior unitary entropy invariance",
+          "result": "partial",
+          "reason": "GridLocalAction source 04ea0f0cf1a96a8e8fc615b9213d835e3b9da588 proves actual coefficient-matrix left/right action, conjugation of reduced density, exterior unitary invariance of reduced state, norm and entropy, and a zero-map counterexample. Isolated full 8953-job build, nine guards and fresh module replay pass. The three grid modules are now merged; integrated checks are running. No entropy growth bound for crossing gates or general area-law proof is claimed.",
+          "timestamp": "2026-10-09T15:30:58.091956"
         }
       ],
-      "proof_kind": "open"
+      "proof_kind": "open",
+      "last_attempt_session": 933,
+      "last_real_attempt_session": 933
     },
     {
       "file": "PhysProof/Targets/HolographicEntropy.lean",

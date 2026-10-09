@@ -1,0 +1,6 @@
+{
+  "recorded_at": "2026-10-09T21:25:06.430155+00:00",
+  "command": "python3 scripts/heartbeat-lint.py --strict",
+  "output": "\nheartbeat-lint: STRICT FAIL \u2014 structural problem above\nHeartbeat lint \u2014 736 entries (max #726), last 20 as the content window.\n\nContent (advisory):\n  \u2022 template fatigue: 0/20 (0%) use the rote 'noticed/wondering' pairing\n  \u2022 process hypothesis+falsifier: 0/20 recent entries name a testable process claim + its falsifier  \u2190 optional, but it turns reflection into predict-then-check (make process-log)\n  \u2022 00:00 backfill stamps: none \u2713\n\nStructure:\n  \u2022 bodyless: none (all \u2265 25 prose words) \u2713\n  \u2022 PLG MISSING: 8 entry(ies) at/after #400 lack a valid Plain-Language Gloss (analogy + confidence) \u2014 #Codex-horizontal-lift-reversal / 1, #722, #721, #720, #719, #718, #717, #716\n  \u2022 DUPLICATE n: 1\u00d74, 2\u00d74, 3\u00d72, 31\u00d72, 92\u00d72, 208\u00d72\n  \u2022 cross-path count: canonical=bash=725 \u2713\n  \u2022 sequence gaps (informational): 5, 6, 7, 48, 140, 141, 175, 183, 184, 185\n\nCross-surface (advisory):\n  \u2022 koan backlog: 56 heartbeats since the last distillation (through #670)  \u2190 time to distill into Claude.Nature.md koans\n",
+  "scope": "Recent-entry strict lint; historical entries are unchanged."
+}

@@ -1,0 +1,7 @@
+{
+  "recorded_at": "2026-10-09T21:24:42.703230+00:00",
+  "command": "python3 scripts/smoke-session-svg.py JOURNAL/session-933.svg JOURNAL/session-933.mobile.svg --strict --require-twin --require-sketch --require-contrast",
+  "exit_code": 0,
+  "output": "smoke-session-svg: 2 SVG(s) clean\n",
+  "visual_check": "Rendered both SVGs with rsvg-convert and inspected desktop and mobile PNGs. Text legible, no observed overflow or overlap. The source locator points to the verified theorem docstring at line 78."
+}

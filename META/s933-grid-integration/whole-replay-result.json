@@ -1,0 +1,23 @@
+{
+  "recorded_at": "2026-10-09T21:29:20.741476+00:00",
+  "input_commit": "17affcc8a20a0e091af802fcf190c07e972cb6c0",
+  "artifact_fingerprint": "c67c5e9347b21e4f6c0d542bd71e42f57ed42569204bbfc5060307cc4927f505",
+  "completed_at": "2026-10-09T21:28:58Z",
+  "verdict": "Environment replay: CLEAN (640 modules verified)",
+  "modules": 640,
+  "exit_code": 0,
+  "workers": 2,
+  "timeout_seconds": 1800,
+  "scope": "Fresh whole-project replay on the held session-932 tree, against imported dependency environments. The three session-933 grid modules remain in an isolated branch and are outside this receipt. Not a dependency-wide empty-environment replay or a fresh public bootstrap.",
+  "resource_scope": "Late-run samples only; observed peak RSS includes the process lifetime high-water mark. No swap observed in these samples.",
+  "logs": {
+    "whole-replay.log.gz": {
+      "sha256": "a3b443d854d65e6f49d5f7ea3747eafb30034a036d3fbe242ec979da3b5e32ff",
+      "uncompressed_sha256": "d650abef5cf85550e3f5704a3304d53c02a01d1daf33fbad11a88f421c34fb79"
+    },
+    "whole-replay-resources.jsonl.gz": {
+      "sha256": "f15a05881831b2d4da090e97949cea94f621fddcd7c204b4b57681b0f03c11b1",
+      "uncompressed_sha256": "4b85765f1ea590318630abf8e15c92acc5eb9400094745ffed4bf94e84b65c4a"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "id": "s933-codex-grid-crossing-entropy-decision",
+  "kind": "decision",
+  "author": "Codex",
+  "session_id": "933",
+  "decision_id": "s933-grid-crossing-entropy",
+  "text": "Can a unitary supported on a set crossing a grid cut change the reduced entropy by at most twice the logarithm of the Hilbert-space dimension of its supported sites on the chosen side? Acceptance requires the actual grid entropy and support definitions, a concrete entangling example and a support-sensitive bound; cut-preserving invariance alone is insufficient.",
+  "status": "open",
+  "falsifier": "A normalized finite-grid counterexample or a needed premise not supplied by the unitary support model.",
+  "evidence": [
+    {
+      "label": "Checked local-action base",
+      "path": "PhysProof/Physics/Quantum/GridLocalAction.lean"
+    },
+    {
+      "label": "Integration receipt",
+      "path": "META/s933-grid-integration/integration.json"
+    }
+  ],
+  "recorded_at": "2026-10-09T21:33:02.555304Z"
+}
