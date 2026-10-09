@@ -41,6 +41,7 @@ import { createGuide } from './ui/guide.js';
 import { createMargin } from './ui/margin.js';
 import { createCallouts } from './ui/callouts.js';
 import { createBook } from './ui/book.js';
+import { createValidationPanel } from './ui/validation.js';
 import { createGloss } from './ui/gloss.js';
 import { createTour } from './ui/tour.js';
 import { createTimeline } from './ui/timeline.js';
@@ -78,6 +79,7 @@ function boot() {
     fabGuide: $('atlas-fab-guide'), fabLegend: $('atlas-fab-legend'), fabTime: $('atlas-fab-time'), fabMargin: $('atlas-fab-margin'),
     app: $('atlas-app'), margin: $('atlas-margin'), notes: $('atlas-notes'), revisions: $('atlas-revisions'),
     book: $('atlas-book'), btnBook: $('atlas-btn-book'), tour: $('atlas-tour'),
+    validation: $('atlas-validation'), btnValidation: $('atlas-btn-validation'),
     titleBlock: $('atlas-title-block'), plates: $('atlas-plates'), mgRight: $('atlas-mg-right'),
     explorer: $('atlas-explorer'), btnExplore: $('atlas-btn-explore'), context: $('atlas-context'),
     btnDrawing: $('atlas-btn-drawing'), btnMotion: $('atlas-btn-motion'), settings: $('atlas-settings'),
@@ -86,6 +88,22 @@ function boot() {
   const debug = { gl: 'none', sample: () => ({ lit: 0 }), labels: () => 0, inspect: () => '', stats: () => ({}), errors: [] };
   const api = { ready, state: store, debug, atlas: null, camera: null, renderer: null, motionOK };
   window.__atlas = api;
+  const validation = createValidationPanel(els.validation, {
+    host: els.app, button: els.btnValidation,
+    change: id => store.set({ validation: id }, { push: true }),
+    app: {
+      draw: (...args) => api.drawValidation ? api.drawValidation(...args) : null,
+      focus: step => {
+        if (step.reference_only || !api.atlas || !api.debug.focusNode) return false;
+        const index = api.atlas.byName.get(step.name);
+        if (index === undefined) return false;
+        api.debug.focusNode(index); return true;
+      },
+    },
+  });
+  debug.validation = validation.current;
+  store.subscribe((s, keys) => { if (keys.includes('validation')) validation.open(s.validation); });
+  if (initial.validation) validation.open(initial.validation);
 
   const setStatus = (msg, isError) => { if (!els.status) return; els.status.textContent = msg || ''; els.status.classList.toggle('is-error', !!isError); };
   const say = (msg) => { if (els.sr) { els.sr.textContent = ''; setTimeout(() => { els.sr.textContent = msg; }, 30); } };
@@ -157,6 +175,7 @@ function boot() {
         }
       } else { box.t = 78; box.b = 64; claim(els.inspect, 'b'); }
       if (window.innerHeight <= 500) { box.t = 42; box.b = 60; }
+      claim(els.validation, window.innerWidth > 599 ? 'r' : 'b');
       // Reserve the actual cards, including the phone's bottom inspector.
       // Leave a usable camera area when panels occupy most of a small screen.
       box.l = Math.min(box.l, Math.max(0, sr.width - 160));
@@ -272,7 +291,25 @@ function boot() {
     }
     let activeRoute = null;
     let routeObj = null;
+    api.drawValidation = (trail, active = -1, fly = true) => {
+      updateSafeArea();
+      const steps = trail.map((step, original) => {
+        const i = step.reference_only ? undefined : atlas.byName.get(step.name);
+        return i === undefined ? null : { original, i, sun: atlas.sunXY(i), strata: atlas.strataXY(i) };
+      }).filter(Boolean);
+      if (steps.length < 2) { labels.setRoute(null); labelsDirty = true; renderer.overlayChanged(); return { found: steps.length }; }
+      activeRoute = null; book.setActiveRoute(-1);
+      routeObj = { label: 'VALIDATION · READING TRAIL', color: '#74dcc6', dashed: true, steps,
+        active: steps.findIndex(s => s.original === active) };
+      labels.setRoute(routeObj);
+      if (fly) {
+        const xy = steps.map(s => layoutT > .5 ? s.strata : s.sun);
+        camera.flyTo(safeTarget({ minX: Math.min(...xy.map(p => p[0])), minY: Math.min(...xy.map(p => p[1])), maxX: Math.max(...xy.map(p => p[0])), maxY: Math.max(...xy.map(p => p[1])) }, 1.3), motionOK ? 700 : 0);
+      }
+      labelsDirty = true; renderer.overlayChanged(); return { found: steps.length };
+    };
     function showRoute(k, o) {
+      if (store.get().validation) store.set({ validation: null }, { push: false });
       if (k === null || k === undefined || k < 0) {
         activeRoute = null; routeObj = null; labels.setRoute(null); book.setActiveRoute(-1);
         labelsDirty = true; renderer.overlayChanged(); return;
@@ -894,6 +931,7 @@ function boot() {
     debug.tour = () => tour.current();
     debug.startTour = (k, st2) => tour.start(k, st2 || 0); debug.tourNext = () => tour.next(); debug.tourExit = () => tour.exit();
     debug.toggleBook = toggleBook; debug.showRoute = showRoute; debug.peekRegion = peekRegion;
+    validation.redraw(!initial.v);
     debug.toggleDrawing = toggleDrawing;
     // the empirical layer, for the harness: is it on, what the bin says, what the sheet shows
     debug.empirical = () => ({

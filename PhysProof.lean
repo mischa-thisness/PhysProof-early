@@ -620,6 +620,7 @@ import PhysProof.Validation.ParticlePhysics.ChargeAndUnitarityTest
 import PhysProof.Validation.LandauerLadderTest
 import PhysProof.Validation.ParticlePhysics.HydrogenLikeLadderTest
 import PhysProof.Validation.Omnibus
+import PhysProof.Validation.Unified
 import PhysProof.Foundations.Metatheory.PvsNPCompiled
 
 -- Foundations: compression progress (Phase 10 — Juergen Schmidhuber, "Simple

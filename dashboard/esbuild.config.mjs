@@ -10,6 +10,7 @@ execFileSync('python3', [fileURLToPath(new URL('../scripts/build-glossary.py', i
 
 // Audit + authored ledger are the source of truth; regenerate on every deploy.
 execFileSync('python3', [fileURLToPath(new URL('../scripts/build-openai-math-dashboard.py', import.meta.url))], { stdio: 'inherit' });
+execFileSync('python3', [fileURLToPath(new URL('../scripts/build-unified-validation.py', import.meta.url))], { stdio: 'inherit' });
 
 // The atlas client imports data/gloss.gen.js (glossary rollover excerpts).
 // Regenerate it from src/html/glossary.js before every build so the popovers
@@ -37,6 +38,10 @@ const atlas = await build({
 });
 const ATLAS_JS = atlas.outputFiles[0].text;
 const ATLAS_HASH = createHash('sha256').update(ATLAS_JS).digest('hex').slice(0, 12);
+const validation = await build({ entryPoints: ['src/validation/main.js'], bundle: true,
+  format: 'iife', write: false, charset: 'ascii', target: 'es2022', minify: true });
+const VALIDATION_JS = validation.outputFiles[0].text;
+const VALIDATION_HASH = createHash('sha256').update(VALIDATION_JS).digest('hex').slice(0, 12);
 mkdirSync('dist/atlas', { recursive: true });
 writeFileSync('dist/atlas/atlas.js', ATLAS_JS);
 writeFileSync('dist/atlas/atlas.hash', ATLAS_HASH + '\n');
@@ -44,6 +49,10 @@ writeFileSync('dist/atlas/atlas.hash', ATLAS_HASH + '\n');
 const atlasVirtualModules = {
   name: 'atlas-virtual-modules',
   setup(b) {
+    b.onResolve({ filter: /^validation:(client|hash)$/ }, (args) => ({ path: args.path, namespace: 'validation-virtual' }));
+    b.onLoad({ filter: /.*/, namespace: 'validation-virtual' }, (args) => ({
+      contents: args.path === 'validation:client' ? VALIDATION_JS : VALIDATION_HASH, loader: 'text',
+    }));
     b.onResolve({ filter: /^atlas:(client|hash)$/ }, (args) => ({ path: args.path, namespace: 'atlas-virtual' }));
     b.onLoad({ filter: /.*/, namespace: 'atlas-virtual' }, (args) => ({
       contents: args.path === 'atlas:client' ? ATLAS_JS : ATLAS_HASH,

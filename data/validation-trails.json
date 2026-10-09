@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "trails": [
+    {
+      "author": "Codex",
+      "date": "2026-10-09",
+      "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+      "measurements": [
+        "rosenfeld2017_chsh",
+        "weihs1998_chsh",
+        "nadlinger2022_chsh",
+        "hensen2016_chsh",
+        "zhang2022_chsh",
+        "bbt2018_eth_chsh",
+        "matsukevich2008_chsh",
+        "ansmann2009_chsh"
+      ],
+      "claim": "The CHSH corpus intervals lie above the derived local-hidden-variable ceiling and at or below the exact norm of the concrete Pauli CHSH operator.",
+      "inputs_note": "Eight encoded literature measurements and uncertainties are external inputs. The classical model hypotheses and the concrete Pauli construction are explicit in the linked mathematics.",
+      "limits": "This review traces the bound and comparison in Lean source. It does not re-audit the experimental papers, prove that the devices realize the formal model, or derive the observed numbers. The exact Pauli norm is a concrete witness; see TsirelsonBound for the general operator ceiling.",
+      "steps": [
+        {
+          "file": "PhysProof/Physics/Quantum/BellTheorem.lean",
+          "name": "chsh_inequality",
+          "role": "law",
+          "label": "Classical ceiling: 2"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
+          "name": "PhysProof.Quantum.PauliCHSH.chsh_pauli_norm",
+          "role": "law",
+          "label": "Pauli norm: 2\u221a2"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
+          "name": "PhysProof.chshCorpus_window_matches_derived",
+          "role": "bridge",
+          "label": "Derived window: (2, 2\u221a2]"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Physics/Quantum/BellTheorem.lean": "3a01220ce112bfe7c12d3dc018f59f009511308add8a9daec5a40bc2d151ccb9",
+        "PhysProof/Physics/Quantum/PauliCHSH.lean": "3dc0d5f7d64ad61976a317ef154ed50a4edabb1d78bc34ce9bdb10f77d3b45c3",
+        "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": "bbf6964233fb6a7e4a74f439f11f53f93196d8d6f5ea0a450fa70dccd38d8026"
+      }
+    }
+  ]
+}

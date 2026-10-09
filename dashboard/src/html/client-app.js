@@ -6244,6 +6244,7 @@ var PP_MORE_GROUPS = [
   { key: 'pulse', label: 'Live & Reference' }
 ];
 var PP_MORE_ROUTES = [
+  { href: '/validation', label: 'Unified Validation', group: 'honesty', desc: 'One theorem, the experimental constellation, and reviewed derivation trails into the Atlas' },
   { href: '/openai-math', label: 'OpenAI math sidequest', group: 'honesty', desc: 'New: the full family audit, integration queue, scope gaps and local build receipts' },
   { href: '/progress', view: 'progress', label: 'Mathematical progress', group: 'honesty', desc: 'Assumptions retired, scope gained, reuse, frontier movement, and verified dead ends' },
   { href: '/roadmap', view: 'roadmap', label: 'Roadmap', group: 'honesty', desc: 'Open items from ROADMAP.md, each with the current status of its decision record' },

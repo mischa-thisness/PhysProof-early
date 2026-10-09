@@ -33,6 +33,10 @@ export const SITE_SECTIONS = {
 
 export const SITE_PAGES = [
   {
+    href: '/validation', label: 'Unified Validation', section: 'explore', darkOnly: true,
+    thesis: 'One scoped theorem, every benchmark row, and explicit trails from mathematical bounds to recorded inputs.',
+  },
+  {
     href: '/openai-math', label: 'OpenAI math sidequest', section: 'explore',
     thesis: 'A complete family audit, integration queue, scope gaps, and local verification receipts for useful mathematics from OpenAI’s release.',
   },

@@ -15,6 +15,7 @@ import { THEME_CSS } from '../styles/theme.js';
 import { FONT_HEAD } from '../styles/typography.js';
 import { FOUNDATION_CSS, ATLAS_DESIGN_CSS } from '../styles/design-system.js';
 import { WORKSPACE_CSS } from './workspace-style.js';
+import { VALIDATION_CSS } from './ui/validation.js';
 
 // The 5-line theme bootstrap, copied VERBATIM from html/shell.js so the two
 // pages agree on the localStorage key and the pre-paint attribute.
@@ -561,6 +562,7 @@ const BODY = String.raw`
       <button class="a-btn a-primary" id="atlas-btn-explore" aria-pressed="false" aria-controls="atlas-explorer">Explore</button>
       <div class="a-menu-wrap"><button class="a-btn" id="atlas-btn-lens" aria-haspopup="menu" aria-expanded="false" title="Choose what the colours show">Honesty ⌄</button></div>
       <button class="a-btn" id="atlas-btn-book" aria-pressed="false" title="Read the companion chapters beside the map">Read</button>
+      <button class="a-btn" id="atlas-btn-validation" aria-pressed="false" aria-controls="atlas-validation" title="Trace the experimental benchmark into one theorem">Validation</button>
       <details class="a-settings" id="atlas-settings">
         <summary class="a-btn">View</summary>
         <div class="a-settings-pop">
@@ -612,6 +614,7 @@ const BODY = String.raw`
       </div>
     </div>
     <aside id="atlas-inspect" class="a-panel" aria-label="Inspect" hidden></aside>
+    <aside id="atlas-validation" aria-label="Unified validation trails" hidden></aside>
     <section id="atlas-guide" class="a-panel" aria-label="Guide" hidden></section>
     <section id="atlas-legend" class="a-panel" aria-label="Legend" hidden></section>
     <section id="atlas-timeline" class="a-panel" aria-label="Time-lapse" hidden></section>
@@ -648,7 +651,7 @@ export function buildAtlasHtml(opts) {
     + '<meta name="description" content="Every module and declaration of the PhysProof Lean source as one GPU-drawn map: distance from the centre is depth of reasoning above the mathematical bedrock, light is kernel purity.">\n'
     + '<meta name="theme-color" content="#0d0d0d">\n'
     + FONT_HEAD + '\n'
-    + '<style>' + THEME_CSS + ATLAS_CSS + FOUNDATION_CSS + ATLAS_DESIGN_CSS + WORKSPACE_CSS + '</style>\n'
+    + '<style>' + THEME_CSS + ATLAS_CSS + FOUNDATION_CSS + ATLAS_DESIGN_CSS + WORKSPACE_CSS + VALIDATION_CSS + '</style>\n'
     + '</head>\n<body>'
     + BODY
     + '<script defer src="' + scriptSrc + '"><\/script>\n'

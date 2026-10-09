@@ -37,6 +37,7 @@ export function fromURL(search) {
     t: t !== null && /^\d{1,5}$/.test(t) ? parseInt(t, 10) : null,
     names: NAMES.has(names) ? names : 'plain',
     book: q.get('book') === '1',
+    validation: /^[a-zA-Z0-9_.'-]{1,180}$/.test(q.get('validation') || '') ? q.get('validation') : null,
     tour: /^[a-z0-9-]{1,40}$/.test(q.get('tour') || '') ? q.get('tour') : null,
     stop: /^\d{1,3}$/.test(q.get('stop') || '') ? parseInt(q.get('stop'), 10) : null,
     debug: q.get('debug') === '1',
@@ -55,6 +56,7 @@ export function toQuery(state) {
   if (state.t !== null && state.t !== undefined) q.set('t', String(state.t));
   if (state.names && state.names !== 'plain') q.set('names', state.names);
   if (state.book) q.set('book', '1');
+  if (state.validation) q.set('validation', state.validation);
   if (state.tour) { q.set('tour', state.tour); if (state.stop !== null && state.stop !== undefined && state.stop > 0) q.set('stop', String(state.stop)); }
   if (state.debug) q.set('debug', '1');
   if (state.nogl) q.set('nogl', '1');
@@ -80,7 +82,7 @@ export function createStore(initial) {
     } catch (e) { /* opaque origins refuse; harmless */ }
   }
   function snapshot() {
-    return { layout: state.layout, lens: state.lens, stage: state.stage, zone: state.zone, focus: state.focus, v: state.v, t: state.t, names: state.names, book: state.book, tour: state.tour, stop: state.stop, debug: state.debug, nogl: state.nogl };
+    return { layout: state.layout, lens: state.lens, stage: state.stage, zone: state.zone, focus: state.focus, v: state.v, t: state.t, names: state.names, book: state.book, validation: state.validation, tour: state.tour, stop: state.stop, debug: state.debug, nogl: state.nogl };
   }
   const store = {
     get: () => state,
@@ -117,7 +119,7 @@ export function createStore(initial) {
     window.addEventListener('popstate', (ev) => {
       const snap = (ev.state && ev.state.atlas) || fromURL(location.search);
       const patch = {};
-      for (const k of ['layout', 'lens', 'stage', 'zone', 'focus', 'v', 't', 'names', 'book', 'tour', 'stop']) patch[k] = snap[k] === undefined ? null : snap[k];
+      for (const k of ['layout', 'lens', 'stage', 'zone', 'focus', 'v', 't', 'names', 'book', 'validation', 'tour', 'stop']) patch[k] = snap[k] === undefined ? null : snap[k];
       if (patch.layout === null) patch.layout = 'sun';
       if (patch.lens === null) patch.lens = 'purity';
       if (patch.stage === null) patch.stage = 'galaxy';

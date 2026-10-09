@@ -15,6 +15,10 @@ import SPECTRAL_GAP_HTML from './html/spectral-gap.html';
 import OPENAI_MATH_HTML from './html/openai-math.html';
 import OPENAI_MATH_WORKSHOP from './html/openai-math-workshop.html';
 import OPENAI_MATH_DATA from './data/openai-math.json';
+import VALIDATION_HTML from './html/unified-validation.html';
+import VALIDATION_DATA from './data/unified-validation.json';
+import VALIDATION_JS from 'validation:client';
+import VALIDATION_HASH from 'validation:hash';
 import { ATLAS_HTML, ATLAS_JS, ATLAS_HASH, ATLAS_SCRIPT_RE, atlasHtmlWithBin } from './atlas/serve.js';
 import { KV_KEYS as ATLAS_KV_KEYS } from './atlas/data/format.js';
 import { corsHeaders } from './api/cors.js';
@@ -187,6 +191,11 @@ export default {
 
     try {
       // API routes + RSS/ATOM feeds
+      if (path === '/api/unified-validation') {
+        return new Response(JSON.stringify(VALIDATION_DATA), {
+          headers: withSecurityHeaders({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60' }),
+        });
+      }
       if (path === '/api/openai-math') {
         return new Response(JSON.stringify(OPENAI_MATH_DATA), {
           headers: withSecurityHeaders({ 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'public, max-age=60' }),
@@ -329,6 +338,16 @@ export default {
       }
 
       // A build-time snapshot: audit judgments and local receipts stay distinct.
+      if (path === '/validation') {
+        return new Response(withChrome(VALIDATION_HTML.replace('__VALIDATION_SCRIPT__', '/validation/validation.' + VALIDATION_HASH + '.js'), '/validation'), {
+          headers: withSecurityHeaders({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=60' }),
+        });
+      }
+      if (path === '/validation/validation.' + VALIDATION_HASH + '.js') {
+        return new Response(VALIDATION_JS, {
+          headers: withSecurityHeaders({ 'Content-Type': 'application/javascript; charset=utf-8', 'Cache-Control': 'public, max-age=31536000, immutable' }),
+        });
+      }
       if (path === '/openai-math') {
         return new Response(withChrome(OPENAI_MATH_HTML.replace('<!-- OPENAI_MATH_WORKSHOP -->', OPENAI_MATH_WORKSHOP), '/openai-math'), {
           headers: withSecurityHeaders({
