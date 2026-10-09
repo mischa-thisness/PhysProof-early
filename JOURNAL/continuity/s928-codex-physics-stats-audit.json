@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "id": "s928-codex-physics-stats-audit",
+  "kind": "session",
+  "author": "Codex",
+  "session_id": "928",
+  "investigation_id": "physics-stats-audit",
+  "title": "What the dashboard dials actually measure",
+  "outcome": "Audited and corrected the five Physics statistics. Whole-map λ₂ includes all zero modes; graph entropy uses its rank bound; dependency and compression labels state literal operations; energy is explicitly unmetered and the unsupported Landauer-per-proof ratio is withdrawn. Local producer, header, browser and build checks pass. Combined production publication is pending at this checkpoint.",
+  "changes": [
+    "Added a shared readable report with dated provenance, graph counterexamples, a dependent threshold slider and an assumed energy calculator.",
+    "Added exact graph oracles and freshness contracts for the replacement metrics.",
+    "Fixed statistics disappearing when the header crosses a responsive breakpoint."
+  ],
+  "uncertainty": "These are local graph/compression computations and an energy scenario, not kernel proof certificates or measured electricity. Final public UI readback is pending.",
+  "next_decision": "Verify the coordinator’s combined publication against the new metric schema and browser controls; retain explicit unknowns for unmetered consumption.",
+  "evidence": [
+    {
+      "label": "Technical journal",
+      "path": "JOURNAL/session-928-physics-stats-audit.md"
+    },
+    {
+      "label": "Detailed audit and primary sources",
+      "path": "META/s928-physics-stat-audit/README.md"
+    },
+    {
+      "label": "Local validation receipt",
+      "path": "META/s928-physics-stat-audit/validation.json"
+    },
+    {
+      "label": "Exact heartbeat readback",
+      "path": "META/s928-physics-stat-audit/heartbeat-readback.json"
+    }
+  ],
+  "recorded_at": "2026-10-09T19:01:45.226064Z"
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-09T19:01:45.163746+00:00",
+  "implementation_commit": "32d55d2f7",
+  "integration_commit": "29e378fe5546932508c05011d267ada3ed1d5337",
+  "lean_tree": "8ed2dca7c558030c0262bc30f2e3a4ae1540972a",
+  "scope": "Local numerical producer and browser validation; full cached Lean build on the same integrated Lean tree. No independent kernel verification of these numerical statistics is claimed. Publication of the new UI is pending.",
+  "checks": [
+    {
+      "command": "python3 tests/physics-metrics.py",
+      "result": "10 passed; includes pure-Python eigensolver and analytical graph oracles"
+    },
+    {
+      "command": "python3 tests/header-producers-regression.py",
+      "result": "3 passed"
+    },
+    {
+      "command": "node tests/physics-metrics-ui.mjs",
+      "result": "passed"
+    },
+    {
+      "command": "node tests/header-stats-regression.mjs",
+      "result": "28 PASS lines"
+    },
+    {
+      "command": "node tests/physics-metrics-browser.mjs",
+      "result": "passed including responsive redraws both directions"
+    },
+    {
+      "command": "node tests/dashboard-smoke.js",
+      "result": "all hard assertions passed; one soft D3 fallback warning"
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "result": "8936 jobs and all linters passed"
+    },
+    {
+      "command": "python3 tests/dashboard-freshness-check.py",
+      "result": "53 cases passed in full run; remaining no-pill mutant updated for imported module and passed on rerun. A new complete run is in progress."
+    }
+  ],
+  "logs": {
+    "header-regressions.log": {
+      "sha256": "7348067740a1d8506d05356d3170eee6b96be10ab72753142f3b1445e27cd5af",
+      "uncompressed_sha256": "7348067740a1d8506d05356d3170eee6b96be10ab72753142f3b1445e27cd5af"
+    },
+    "browser-regressions.log": {
+      "sha256": "9a10d4588381f639f2d17ded0a7f99872d0d66f35681a41f1e6fa7a1366e51ed",
+      "uncompressed_sha256": "9a10d4588381f639f2d17ded0a7f99872d0d66f35681a41f1e6fa7a1366e51ed"
+    },
+    "dashboard-smoke.log": {
+      "sha256": "51065e69d72aabaaacdcb6152bbe5cfdfcf714c32fbc1e3504a60227be1c6054",
+      "uncompressed_sha256": "51065e69d72aabaaacdcb6152bbe5cfdfcf714c32fbc1e3504a60227be1c6054"
+    },
+    "full-build.log.gz": {
+      "sha256": "9acdfb50fa072706053bc9d8ab35473358aa2fd6eeb6446310beb3b873f1875b",
+      "uncompressed_sha256": "eb84c802c813216550e08965846e7549dabe0435326c6d46602246ab314323a6"
+    }
+  }
+}
