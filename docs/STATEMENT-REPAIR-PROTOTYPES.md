@@ -427,3 +427,18 @@ worktree build, six linters and fresh one-module replay pass. See the
 [source-bound receipt](../META/normed-base-transport-2026-10-09/validation.json).
 Main integration, the corresponding actual quaternion-sphere manifold
 bridge over a general base, and legacy migration remain pending.
+
+### Actual manifold lifts over the normed base (2026-10-09)
+
+`QuaternionBaseManifold.lean` gives the locally smooth total tangent form
+on `E × S³`, its unique horizontal tangent, and the equivalence of actual
+manifold horizontality with the coordinate ODE. It constructs lifts from
+every initial sphere point on nondegenerate compact intervals, including
+endpoint derivatives, and proves interval uniqueness. A proper open half-space
+contains the active four-coordinate noncommutative example; changed interior
+values are rejected. Fourteen pure-kernel guards, the full 8,946-job cached
+worktree build and fresh one-module replay pass. See the
+[technical account](../JOURNAL/quaternion-base-manifold-2026-10-09.md) and
+[source-bound receipt](../META/normed-base-transport-2026-10-09/manifold/validation.json).
+General-base moving frames, arbitrary manifold atlases, main integration and
+legacy migration remain pending at this checkpoint.
