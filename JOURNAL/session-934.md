@@ -276,3 +276,14 @@ larger construction. Integration cost is small once builds and replay are
 serialized. The next scientific observation is a proved symmetry and
 relative-Laplacian estimate for this actual restriction, not a new arbitrary
 self-adjoint witness. The general grid crossing-entropy decision remains open.
+
+## Publication followup — 2026-10-09 22:46 UTC
+
+The final dashboard deployment verified commit
+`56b90efbdd9625d9d3ee7824801667f5df0985a1`. The live freshness check
+reported zero stale, fidelity, regression, inconclusive or instrument failures.
+[The exact receipt](../META/s934-grid-integration/publication.json) records the
+publication nonce, source revision and fingerprint; its retained log ends at the
+verified deployment. Coulomb source remained isolated and is not part of this
+published main tree. The following startup received SIGTERM while composing its
+briefing; recovery reran startup for session 935 and completed successfully.

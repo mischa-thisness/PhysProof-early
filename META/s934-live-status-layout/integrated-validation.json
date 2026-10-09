@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T22:48:15.302608+00:00",
+  "author": "Codex coordinator",
+  "session_id": "935",
+  "authored_session_id": "934",
+  "source_commit": "205c9c70d64cec2a16a6f4cfa3a9fb5fb6a7ccd9",
+  "cherry_picked_from": "7b7b9b9e41f595a93916955522ef25be6097853d",
+  "input_sha256": {
+    "dashboard/src/html/client-app.js": "25c0ea706e26a7257617f1fb96a3b3dee7aacb26909f2320d031bec976fbc9cb",
+    "dashboard/src/html/surface-refresh.js": "45e7e383b5914acbfd3b260f6cf96a60de1072c0d9376ce2a019657a3255a843",
+    "docs/DASHBOARD-GUIDE.md": "ff2c5a8d974dee57501e6329e674e7988d66156f3b64fe94bd94b2677b4fb748",
+    "tests/session-continuity-browser.js": "0b383c1f077f204a8d9eea632a6cda2d765c9c9de1d2ec34a907cb0e05d825e7"
+  },
+  "checks": {
+    "dashboard_build": 0,
+    "source_syntax": 0,
+    "header_regression": 0,
+    "dashboard_smoke": "All hard assertions passed; one existing D3 soft warning",
+    "session_continuity_browser": "Passed 320/390/1440 dark/light, keyboard, reduced motion and failure/history cases",
+    "heartbeat_public_readback": "Exact full entry match"
+  },
+  "logs": {
+    "integrated-build.log.gz": {
+      "sha256": "e051d9e16e201afc7ecce585d734fcd25f6c76bc72fc8bd51e8330e275eb6964",
+      "uncompressed_sha256": "eed8fb4914df8b565abe03f0ae803ec5c26ddd15b300cacace2320f611091bae"
+    },
+    "integrated-smoke.log.gz": {
+      "sha256": "ce316a2062b2eae846d8023d510a03e750d97cc58d252fc02f687f9a713e0d84",
+      "uncompressed_sha256": "e9c0a3ddb234d6a8ff0dd1980f40e71d9350f863b53402524450113f2dff08ed"
+    },
+    "integrated-header.log.gz": {
+      "sha256": "cf7903b26a62d225e315a2eeca1f18f222eaafff1f6cf97488223ef403fa34a2",
+      "uncompressed_sha256": "01cebd220966ae6b24fffb5bc80aacb4ab8ed90fb123baa16bb9134c42230daf"
+    },
+    "integrated-browser.log.gz": {
+      "sha256": "fb7d8bb3f5c5c0b81f1c61d6a3113a949f879b958a0bada0eaa35afa5bfbe1ca",
+      "uncompressed_sha256": "0a8c0e9ae9f4369442d0c999f434f7051c03eda4d7b828162e2fbbc7f42a8881"
+    },
+    "integrated-syntax.log.gz": {
+      "sha256": "62c3053b264cfb65f04210fdc8055e458ec9a6379b3331c5b5543c0f32210c0f",
+      "uncompressed_sha256": "23caf18143b42f02a43d8e01129e4041a79b363cfd0f026667d71cfec712e002"
+    }
+  },
+  "scope": "Combined main-checkout UI validation and heartbeat publication. Dashboard code deployment pending. Lean sources unchanged."
+}
