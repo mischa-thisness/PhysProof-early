@@ -192,10 +192,10 @@ function evBind(body) {
   body.onclick = function(event) {
     var target = event.target.closest('[data-ev-select], [data-ev-story], [data-ev-mode], [data-ev-source], [data-ev-more], [data-ev-reset], [data-ev-bound]');
     if (!target || !body.contains(target)) return;
-    if (target.hasAttribute('data-ev-bound')) { var fb = FORMAL_BOUNDS.find(function(b) { return b.id === target.getAttribute('data-ev-bound'); }); if (fb) openLeanFile(leanModulePath(fb.leanModule)); return; }
+    if (target.hasAttribute('data-ev-bound')) { var fb = FORMAL_BOUNDS.find(function(b) { return b.id === target.getAttribute('data-ev-bound'); }); if (fb) { closeModal('validation-modal'); openLeanFile(leanModulePath(fb.leanModule)); } return; }
     if (target.hasAttribute('data-ev-mode')) { evSetMode(target.getAttribute('data-ev-mode')); return; }
     if (target.hasAttribute('data-ev-reset')) { evSetMode(evState.mode); return; }
-    if (target.hasAttribute('data-ev-source')) { var r = evRows[Number(target.getAttribute('data-ev-source'))]; if (r && r.source_path) openLeanFile(r.source_path); return; }
+    if (target.hasAttribute('data-ev-source')) { var r = evRows[Number(target.getAttribute('data-ev-source'))]; if (r && r.source_path) { closeModal('validation-modal'); openLeanFile(r.source_path); } return; }
     if (target.hasAttribute('data-ev-more')) { var previous = evState.limit; evState.limit += 12; evRefresh(); var next = body.querySelectorAll('.ev-record')[previous]; if (next) next.focus(); return; }
     var story = target.hasAttribute('data-ev-story'), index = Number(target.getAttribute(story ? 'data-ev-story' : 'data-ev-select'));
     if (!evRows[index]) return;

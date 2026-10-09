@@ -68,3 +68,17 @@ assert.match(checks,/12<\/b> pass/);
 assert.match(checks,/6<\/b> unevaluated/);
 assert.doesNotMatch(checks,/tension proved|strictest gate/);
 console.log('PASS actual bundled dataset: 12 pass, 4 fail, 6 unevaluated; all 22 retain source links');
+
+const sourceEvents=[];
+ctx.closeModal=id=>sourceEvents.push('close:'+id);
+ctx.openLeanFile=path=>sourceEvents.push('source:'+path);
+ctx.leanModulePath=module=>module.replaceAll('.','/')+'.lean';
+const body={contains:()=>true};ctx.evBind(body);
+const sourceIndex=ctx.evRows.findIndex(r=>r.name==='alpha_inverse_mutant_rejected');
+function targetWith(key,value) {return {hasAttribute:k=>k===key,getAttribute:k=>k===key?String(value):null};}
+body.onclick({target:{closest:()=>targetWith('data-ev-source',sourceIndex)}});
+assert.deepEqual(sourceEvents,['close:validation-modal','source:PhysProof/Validation/MutationTest.lean']);
+sourceEvents.length=0;
+body.onclick({target:{closest:()=>targetWith('data-ev-bound','chsh-violation')}});
+assert.deepEqual(sourceEvents,['close:validation-modal','source:PhysProof/Physics/Quantum/BellTheorem.lean']);
+console.log('PASS benchmark and bundled-check source handoffs dismiss the report before opening the source dialog');
