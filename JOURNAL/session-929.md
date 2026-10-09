@@ -60,3 +60,29 @@ and compatibility with the existing left-frame and right-action conventions.
 Migration of the legacy connection and holonomy family remains separately
 reviewed. No new general operational memory was needed beyond the existing
 scope and verification discipline.
+
+## Integration followup — 2026-10-09
+
+Global reversal is merged on main at
+`1cc9f447a33cf0b517b665cf5199103cd11c9059`. The full integrated build passed
+**8,936 jobs**, with zero errors in 17,999 declarations plus 19,954 generated
+declarations and all six linters passing. Premerge dashboard smoke passed every
+hard assertion, with one soft D3 fallback warning. Both artwork layouts and the
+authored capsule pass their checks. The README merge conflict involved only
+generated AUTO-STATE values; regeneration preserved the common authored prose.
+
+The [integration receipt](../META/global-horizontal-lift-reversal-2026-10-09/integration.json)
+binds the source and raw check logs to that exact commit. The newly published
+heartbeat, “The return can choose different chart cuts,” was read back from the
+public API and its entire entry matched the authored local entry; its
+[readback receipt](../META/global-horizontal-lift-reversal-2026-10-09/heartbeat-readback.json)
+records that narrower publication result. Full session deployment remains pending
+at this checkpoint.
+
+Session 929's whole-project startup replay again timed out after 900 seconds.
+No compiled artifacts were changed during that run. It remains unverified;
+the successful three-module replay is not a replacement for that broader check.
+
+The integrated source audit also passed: all 625 modules are reachable from the
+root, with zero critical, high or medium findings. Its 40 informational axiom
+trace records remain visible in the retained audit log.

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T18:54:13.170818+00:00",
+  "integrated_commit": "1cc9f447a33cf0b517b665cf5199103cd11c9059",
+  "proof_source_commit": "1e7691c5476a0bf5eb8ded04f9754835aff13384",
+  "source_files_match_commits": true,
+  "input_sha256": {
+    "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean": "5a1707d6825ae11144a34b51a10e2938d6a7613a1ed4ea16e79898d8e63a38c1",
+    "PhysProof/Geometry/FiberBundle/GluedHorizontalLift.lean": "4f9748d7af5782a41f0988c90ff484052c15a97c0b339ffbd238852918459ef0",
+    "PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.lean": "2d1ea99cf92790ab232e45f338472b2e4e38da5fc6b8458fb820724ac7a44f5a",
+    "PhysProof.lean": "39bbca95b5ef22e38dc434430014f91739f69f3449924351e05cf7d21d4ba4ba",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1"
+  },
+  "scope": "Local cached full build on integrated main, premerge dashboard smoke, and exact heartbeat public readback. Fresh three-module replay is documented separately in validation.json. No completed full dependency replay or fresh public bootstrap is claimed.",
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8936 jobs; all six linters pass; zero errors in 17999 declarations plus 19954 generated declarations."
+    },
+    {
+      "command": "node tests/dashboard-smoke.js",
+      "exit_code": 0,
+      "result": "All hard assertions passed; one soft D3 fallback warning."
+    },
+    {
+      "command": "python3 scripts/session-record.py check --session 929",
+      "exit_code": 0,
+      "result": "Authored capsule validated."
+    },
+    {
+      "command": "python3 scripts/smoke-session-svg.py --strict --require-twin --require-sketch --require-contrast JOURNAL/session-929.svg JOURNAL/session-929.mobile.svg",
+      "exit_code": 0,
+      "result": "Both SVGs clean."
+    }
+  ],
+  "logs": {
+    "integrated-build.log.gz": {
+      "sha256": "5a6e130ff483c967ef6c41332ed4038391660067ee6f5c537f15eccb03c22cf9",
+      "uncompressed_sha256": "8d9ac11c5a3358c045f3ade34e19a18c74846b2fe9eacfa2ff93e255823629ff"
+    },
+    "integration-dashboard-smoke.log.gz": {
+      "sha256": "08a55527502471018353b9625fef9e3ad6105eff7251bdf4aae05f7aa24d3c3e",
+      "uncompressed_sha256": "f21f22d8980f01645c4b6fbc423f83090b77ecd4074e7abd23fa5de77feaac7d"
+    }
+  },
+  "whole_project_replay": "Session 929 startup replay timed out at 900 seconds, before the proof merge; not verified. Its imported compiled environment was held stable throughout the replay.",
+  "heartbeat_publication": {
+    "receipt": "heartbeat-readback.json",
+    "exact_entry_match": true
+  },
+  "session_publication": "Pending loop closeout and deployment at this checkpoint."
+}
