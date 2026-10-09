@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T20:57:46.073052+00:00",
+  "source_commit": "b386bd4cd18d01034e3451bc5114c68cd5e22e36",
+  "source_files_match_commit": true,
+  "scope": "Cached full isolated build and fresh one-module replay against imported environments. This proves normalization and volume bounds, not the uniform area-law target.",
+  "input_sha256": {
+    "PhysProof/Physics/Quantum/GridEntropy.lean": "af093781be4a653f1eed8571d23fe80db29e1c1936ad47a88e4d4f0c790382d4",
+    "PhysProof/Physics/Quantum/GridState.lean": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3",
+    "PhysProof/Targets/GridAreaLaw.lean": "7ae37e1ee60dc381d93b2663ed5a703b9e016f222e0f7566a6b7bfc644242592",
+    "PhysProof.lean": "a5528828f86278db53e60cd8ae6f7ce87b89a7dc95791a0b318ba1c95a350079",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridEntropy.olean": "87975106822c9cfc44993324ef1d42c2444462f447dc105770d58ca790594571",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridEntropy.olean.hash": "711b1acb71c3d6719cf6297272c2aea657f90964c77ac935d8a88c2ab3fba80b"
+  },
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridEntropy",
+      "exit_code": 0,
+      "result": "8311 jobs; fourteen pure-kernel guards pass."
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8950 jobs; six linters; zero errors in 18257 declarations plus 20161 generated."
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Physics.Quantum.GridEntropy",
+      "exit_code": 0,
+      "result": "One module checked against imported environments."
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "f15a904f65361e05aad3e6de56c57d86bb0c8f88f91fc928df3643b5ae283375",
+      "uncompressed_sha256": "7bd5890a319b0b7f6c34b9639661abdf6d7baae77e5ea15c07d1bf386e567ccb"
+    },
+    "full-build.log.gz": {
+      "sha256": "3c7d857b5efb1c404e3bd589217a50f0366317356106cc5a434f71d7e63d03a8",
+      "uncompressed_sha256": "fad6818cd8f4cc83be799ac1f983120410194f854611e890cfc33547ed5f68cb"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "f529a7081c540be16a84f47425652012fc920e30a3aecdfe6d3e44826ea47df2",
+      "uncompressed_sha256": "79f3409d885828c80c004044065edae1a3d1b00b3d65ad06e195beeab55d8911"
+    },
+    "first-compile-diagnostics.log.gz": {
+      "sha256": "279a9f629033576c5c8efaef58bd299fc0bae860a75945966cd3489b8f1111c2",
+      "uncompressed_sha256": "02a58b56bbdef2ae9ed3d009cbdd756d10b0522e68966f413e1cd1973f68c961"
+    }
+  }
+}
