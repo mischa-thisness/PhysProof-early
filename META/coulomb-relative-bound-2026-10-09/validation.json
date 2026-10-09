@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T22:25:33.315023+00:00",
+  "author": "Codex",
+  "session_id": "934",
+  "source_commit": "f48e7a6eb827b3ef1963224b7d787d7490d13ceb",
+  "source_matches_commit": true,
+  "modules": [
+    "PhysProof.Physics.Quantum.CoulombRelativeBound"
+  ],
+  "input_sha256": {
+    "PhysProof/Physics/Quantum/CoulombRelativeBound.lean": "434a9dbb2d58965afff72d09850d2bf219b6acf16f33383587eab0b575a860a3",
+    "PhysProof.lean": "6e3ff3acf94329394bda3a9f7d9d7b93f9280cec66bbc8cb92846fdcb93cc5cf",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/CoulombRelativeBound.olean": "c145c135af15cab09b7febae093fe4f555f1efb723ec7da22b1b1d4c5c75cfa7",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/CoulombRelativeBound.olean.hash": "00afc301ddd692cc363e25ab35b661120c6c7da18b37a8460d853002b8840ee2"
+  },
+  "scope": "Isolated cached full library build and scoped replay against imported dependency environments; main integration pending. Infinitesimal relative kinetic bound on actual Schwartz inputs only, not an extension to a maximal domain or a self-adjointness theorem.",
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Physics.Quantum.CoulombRelativeBound",
+      "exit_code": 0,
+      "result": "3445 jobs; four pure-kernel guards; charge-one epsilon-one example"
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8969 jobs; six linters; zero errors in 18400 declarations plus 20256 generated; no module-local warnings"
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Physics.Quantum.CoulombRelativeBound",
+      "exit_code": 0,
+      "result": "Selected module replayed against imported environments"
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "1a1394ce25674e9ff39235fbb8e6888a2c65d7963743d138282251daf8ec7082",
+      "uncompressed_sha256": "1bf12bc9381073d41978393e9b7e8768feb647f6617b6afb003e40c0ebf6c0d9"
+    },
+    "full-build.log.gz": {
+      "sha256": "64fa83cc44f0d56c6fc4695aa8c603c5a543783f952ce66b225c38ad8ee2dd9f",
+      "uncompressed_sha256": "8928271de4dbda8e1df6ba9e4114201c30a9a7baace9d0b0ab882c4c23297710"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "488249ea26d177aa78f34c80a289417d3324134acd6013f02b2f5ed7fad0f0d7",
+      "uncompressed_sha256": "4e8f105125c428d35740b29ee3290ac3be28e1611b9a3faae5f3d10b9f39eb03"
+    },
+    "initial-diagnostics.log.gz": {
+      "sha256": "d3b89406eb834343dca22b0ec4d0726a1b59dfcc1934bc8ae953ed89aecd1e73",
+      "uncompressed_sha256": "50adbaf207e675ee1b901524cc45503f2722c9f4d4c974bf60ef237f714fc127"
+    },
+    "coercion-diagnostics.log.gz": {
+      "sha256": "dae100caf86587af1247e06ef05a333a90203c22b6da67596d04732fe2a6b32c",
+      "uncompressed_sha256": "9495a1fa9e0ebedb5c97cfbcf9bcb3578849fd0c0f7e99611c7dde2942cbbdc6"
+    }
+  }
+}
