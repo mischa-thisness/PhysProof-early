@@ -1,0 +1,17 @@
+{
+  "type": "insight",
+  "target": "cache-freshness-boundary",
+  "message": "An integration detail separated two checks: Lake accepted byte-identical cached artifacts, while the publication gate required compiler metadata newer than merged source mtimes. Recompiling seven modules plus the root satisfied the gate and reproduced identical bytes. Both failed preflights remain recorded.",
+  "timestamp": "2026-10-09T05:34:06.830797+00:00",
+  "git_hash": "a9468e526",
+  "branch": "main",
+  "channel": "activity",
+  "depth": 2,
+  "analogy": "The inspected object was unchanged, but its inspection paperwork needed renewing after the move.",
+  "analogy_conf": 87,
+  "event_id": "f056cb7b-06fd-4b88-b212-bc73f197eff9",
+  "session_id": "927",
+  "investigation_id": "horizontal-lift-gluing",
+  "agent": "Codex",
+  "attribution": "explicit"
+}
