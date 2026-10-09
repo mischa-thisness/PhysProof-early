@@ -23,8 +23,8 @@ Live at **https://physproof.thisness.us/**
 | `/lessons` | (More menu) | **Lessons Learned (F10).** Insights extracted from the cognitive event stream — `discovery` / `pivot` / `calibration` / `counterexample` / `pattern` / `insight` events. Filterable, deduplicated. |
 | `/honest-history` | (More menu) | **Honest-Count Trajectory (F6).** SVG line chart of cumulative proved over sessions, annotated at known framework inflection points (s247 / s273 / s308 / s392), plus today's bucket composition as a stacked bar. |
 | `/axiom-simulator` | (More menu) | **Axiom-Discharge Simulator (F7).** Pick any axiom from a sortable list; right pane shows trust level (L0–L5), retirement plan, justification, and projected unlocks. Strategic-triage tool. |
-| `/progress` | **Progress** (header status line + More menu) | Mathematical progress observatory — see **Mathematical progress observatory** below. |
-| `/roadmap` | **Roadmap** (header status line, beside Progress + More menu) | `ROADMAP.md` as published, rendered with the journals' markdown renderer (`renderMd`). Beside every decision id written in a list item as ``(`decision-id` …)`` it shows that decision's current status (open / answered / resolved / revised / verified, conflicting records, or no record) from `/api/session-continuity`; unavailable records show as "status unknown", never as "no record". Data: `push-dashboard.sh` sends `ROADMAP.md` (with the last commit that touched it and an uncommitted flag) as `roadmap`; the Worker stores KV `roadmap` and serves `/api/roadmap`. Before the first sync after a code deploy, `/api/roadmap` serves the copy `esbuild.config.mjs` bundled at build time, labelled "Not yet synced". Client code: `dashboard/src/html/roadmap.js`; tests: `tests/roadmap-api.mjs`, `tests/roadmap-rendering.js`. |
+| `/progress` | **Progress** (primary navigation + Live status row) | Mathematical progress observatory — see **Mathematical progress observatory** below. |
+| `/roadmap` | **Roadmap** (Live status row + Explore menu) | `ROADMAP.md` as published, rendered with the journals' markdown renderer (`renderMd`). Beside every decision id written in a list item as ``(`decision-id` …)`` it shows that decision's current status (open / answered / resolved / revised / verified, conflicting records, or no record) from `/api/session-continuity`; unavailable records show as "status unknown", never as "no record". Data: `push-dashboard.sh` sends `ROADMAP.md` (with the last commit that touched it and an uncommitted flag) as `roadmap`; the Worker stores KV `roadmap` and serves `/api/roadmap`. Before the first sync after a code deploy, `/api/roadmap` serves the copy `esbuild.config.mjs` bundled at build time, labelled "Not yet synced". Client code: `dashboard/src/html/roadmap.js`; tests: `tests/roadmap-api.mjs`, `tests/roadmap-rendering.js`. |
 | `/feed.xml`, `/atom.xml`, `/heartbeats.xml` | (More menu / URL) | RSS / Atom / heartbeats feeds of recent events. |
 
 Legacy `/paradigm` and `/learn` are **gone**, not redirected: the worker has no handler for either and both answer `404`. The plain-text mode `/text` / `/text.txt` (F15) was removed in the same s581-583 commit (`b1b89df61`, which deleted 205 lines from `dashboard/src/index.js`) and also answers `404`. This table listed all three as live until the 2026-09-07 dashboard audit checked them against the running worker.
@@ -895,13 +895,16 @@ is separate from attributed agent liveness.
 
 ### Reader freshness and navigation (2026-10-09)
 
-Host telemetry appears only on Live, immediately above the session controls.
+Host telemetry, the latest-session Progress summary and the Roadmap link appear
+only on Live, together above the session controls. The status row wraps on
+narrow screens. The Session journal header contains its title and RSS link;
+account usage limits are omitted.
 Heartbeat state is initialized on cold load; concurrent readers share a request,
 requests time out after 15 seconds, and failures offer a retry while retaining
 previous reflections. The regular dashboard poll refreshes expired heartbeat
 and progress data after one minute, including when no activity has changed.
 
-The Progress header leads with the latest authored session capsule. The page
+The Live Progress summary leads with the latest authored session capsule. The page
 shows every account from that session, its recorded time, and the report's
 generation timestamp. Each publish rebuilds these from immutable continuity
 records; adding a capsule triggers the existing autosync. A new session account
