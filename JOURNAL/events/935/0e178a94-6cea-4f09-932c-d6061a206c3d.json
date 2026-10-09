@@ -1,0 +1,13 @@
+{
+  "type": "lakebuild",
+  "target": "Physics.Quantum.CoulombCharge",
+  "message": "FAIL 4s · 6 errors · error: CoulombCharge.lean:22:71: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: CoulombCharge.lean:64:0: assert_pure_kernel failed: 'PhysProof.HydrogenForm.coulombTestAction_charge_injective' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed). ",
+  "timestamp": "2026-10-09T23:00:54.639066+00:00",
+  "git_hash": "6ccd570f0",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "event_id": "0e178a94-6cea-4f09-932c-d6061a206c3d",
+  "session_id": "935",
+  "attribution": "explicit"
+}

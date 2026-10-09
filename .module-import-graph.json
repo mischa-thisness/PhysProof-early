@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T22:19:07.630157+00:00",
+  "generated": "2026-10-09T23:23:24.526238+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -97,6 +97,7 @@
     "PhysProof.Analysis.UnboundedOperator.CalculusIdentification",
     "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
     "PhysProof.Analysis.UnboundedOperator.Closure",
+    "PhysProof.Analysis.UnboundedOperator.ConjugateBoundedRange",
     "PhysProof.Analysis.UnboundedOperator.ContinuousMultiplicationOnL2",
     "PhysProof.Analysis.UnboundedOperator.DiagonalAdjointOnHilbertBasis",
     "PhysProof.Analysis.UnboundedOperator.DiagonalCPTInstance",
@@ -122,6 +123,7 @@
     "PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit",
     "PhysProof.Analysis.UnboundedOperator.PVMMeasureIntegration",
     "PhysProof.Analysis.UnboundedOperator.PositionOperatorSpectrum",
+    "PhysProof.Analysis.UnboundedOperator.RealResolventCriterion",
     "PhysProof.Analysis.UnboundedOperator.Semigroup",
     "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit",
     "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
@@ -495,8 +497,20 @@
     "PhysProof.Physics.Quantum.BuzekHillery",
     "PhysProof.Physics.Quantum.CHSHExpectation",
     "PhysProof.Physics.Quantum.CloningOptimality",
+    "PhysProof.Physics.Quantum.CoulombCharge",
+    "PhysProof.Physics.Quantum.CoulombDomain",
+    "PhysProof.Physics.Quantum.CoulombGraphExtension",
+    "PhysProof.Physics.Quantum.CoulombGreen",
+    "PhysProof.Physics.Quantum.CoulombRealization",
+    "PhysProof.Physics.Quantum.CoulombRelativeBound",
+    "PhysProof.Physics.Quantum.CoulombResolvent",
+    "PhysProof.Physics.Quantum.CoulombSchwartzOperator",
+    "PhysProof.Physics.Quantum.CoulombSymmetry",
     "PhysProof.Physics.Quantum.DirichletBox",
     "PhysProof.Physics.Quantum.EntangledGames",
+    "PhysProof.Physics.Quantum.FreeKinetic",
+    "PhysProof.Physics.Quantum.FreeKineticCore",
+    "PhysProof.Physics.Quantum.FreeKineticResolvent",
     "PhysProof.Physics.Quantum.GridComplementEntropy",
     "PhysProof.Physics.Quantum.GridEdgeGround",
     "PhysProof.Physics.Quantum.GridEntropy",
@@ -513,6 +527,8 @@
     "PhysProof.Physics.Quantum.HydrogenForm",
     "PhysProof.Physics.Quantum.IdentityChannelCapacity",
     "PhysProof.Physics.Quantum.JacobsonDerivation",
+    "PhysProof.Physics.Quantum.KineticMultiplierCore",
+    "PhysProof.Physics.Quantum.KineticResolvent",
     "PhysProof.Physics.Quantum.LocalEntropyChange",
     "PhysProof.Physics.Quantum.MandelstamTammConstant",
     "PhysProof.Physics.Quantum.MerminGHZ",
@@ -1197,6 +1213,14 @@
       "to": "PhysProof.Analysis.UnboundedOperator.Adjoint"
     },
     {
+      "from": "PhysProof.Analysis.UnboundedOperator.ConjugateBoundedRange",
+      "to": "PhysProof.Analysis.UnboundedOperator.UnitaryConjugation"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.ConjugateBoundedRange",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Analysis.UnboundedOperator.ContinuousMultiplicationOnL2",
       "to": "PhysProof.Analysis.UnboundedOperator.DiagonalSpectrumOnHilbertBasis"
     },
@@ -1415,6 +1439,14 @@
     {
       "from": "PhysProof.Analysis.UnboundedOperator.PositionOperatorSpectrum",
       "to": "PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSpectrum"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.RealResolventCriterion",
+      "to": "PhysProof.Analysis.UnboundedOperator.Spectrum"
+    },
+    {
+      "from": "PhysProof.Analysis.UnboundedOperator.RealResolventCriterion",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Analysis.UnboundedOperator.Semigroup",
@@ -4549,8 +4581,88 @@
       "to": "PhysProof.Physics.Quantum.BuzekHillery"
     },
     {
+      "from": "PhysProof.Physics.Quantum.CoulombCharge",
+      "to": "PhysProof.Physics.Quantum.CoulombRealization"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.CoulombDomain",
+      "to": "PhysProof.Physics.Quantum.HydrogenForm"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.CoulombGraphExtension",
+      "to": "PhysProof.Physics.Quantum.FreeKineticCore"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.CoulombGraphExtension",
+      "to": "PhysProof.Physics.Quantum.CoulombRelativeBound"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.CoulombGreen",
+      "to": "PhysProof.Physics.Quantum.CoulombDomain"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.CoulombRealization",
+      "to": "PhysProof.Physics.Quantum.CoulombResolvent"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.CoulombRealization",
+      "to": "PhysProof.Analysis.UnboundedOperator.StonesTheorem"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.CoulombRelativeBound",
+      "to": "PhysProof.Physics.Quantum.CoulombSymmetry"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.CoulombResolvent",
+      "to": "PhysProof.Physics.Quantum.FreeKineticResolvent"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.CoulombResolvent",
+      "to": "PhysProof.Physics.Quantum.CoulombGraphExtension"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.CoulombResolvent",
+      "to": "PhysProof.Analysis.UnboundedOperator.RealResolventCriterion"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.CoulombSchwartzOperator",
+      "to": "PhysProof.Physics.Quantum.CoulombDomain"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.CoulombSymmetry",
+      "to": "PhysProof.Physics.Quantum.CoulombSchwartzOperator"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.CoulombSymmetry",
+      "to": "PhysProof.Physics.Quantum.CoulombGreen"
+    },
+    {
       "from": "PhysProof.Physics.Quantum.DirichletBox",
       "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.FreeKinetic",
+      "to": "PhysProof.Physics.Quantum.CoulombSymmetry"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.FreeKinetic",
+      "to": "PhysProof.Analysis.UnboundedOperator.UnboundedMultiplicationSpectrum"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.FreeKinetic",
+      "to": "PhysProof.Analysis.UnboundedOperator.UnitaryConjugation"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.FreeKineticCore",
+      "to": "PhysProof.Physics.Quantum.KineticMultiplierCore"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.FreeKineticResolvent",
+      "to": "PhysProof.Physics.Quantum.KineticMultiplierCore"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.FreeKineticResolvent",
+      "to": "PhysProof.Analysis.UnboundedOperator.ConjugateBoundedRange"
     },
     {
       "from": "PhysProof.Physics.Quantum.GridComplementEntropy",
@@ -4635,6 +4747,14 @@
     {
       "from": "PhysProof.Physics.Quantum.JacobsonDerivation",
       "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.KineticMultiplierCore",
+      "to": "PhysProof.Physics.Quantum.KineticResolvent"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.KineticResolvent",
+      "to": "PhysProof.Physics.Quantum.FreeKinetic"
     },
     {
       "from": "PhysProof.Physics.Quantum.LocalEntropyChange",
@@ -6550,18 +6670,18 @@
     }
   ],
   "stats": {
-    "node_count": 648,
-    "edge_count": 1474,
-    "external_count": 414,
-    "total_bytes": 20111012,
-    "avg_bytes_per_module": 31035.5,
+    "node_count": 664,
+    "edge_count": 1500,
+    "external_count": 415,
+    "total_bytes": 20200960,
+    "avg_bytes_per_module": 30423.1,
     "root_count": 121,
     "leaf_count": 60,
-    "max_fan_in": 223,
+    "max_fan_in": 225,
     "max_fan_out": 83,
     "subareas": {
       "Algebra": 6,
-      "Analysis": 124,
+      "Analysis": 126,
       "Axioms": 2,
       "Bridge": 1,
       "CategoryTheory": 1,
@@ -6572,7 +6692,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
-      "Physics": 100,
+      "Physics": 114,
       "Targets": 17,
       "Topology": 2,
       "Util": 5,
@@ -6744,7 +6864,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        223
+        225
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -6783,6 +6903,10 @@
         9
       ],
       [
+        "PhysProof.Analysis.UnboundedOperator.Spectrum",
+        9
+      ],
+      [
         "PhysProof.Validation.ParticleZooTest",
         9
       ],
@@ -6796,10 +6920,6 @@
       ],
       [
         "PhysProof.Algebra.LieGroup.CompactSimple",
-        8
-      ],
-      [
-        "PhysProof.Analysis.UnboundedOperator.Spectrum",
         8
       ],
       [
@@ -7005,9 +7125,9 @@
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
     "PhysProof.Physics.Quantum.CloningOptimality",
+    "PhysProof.Physics.Quantum.CoulombCharge",
     "PhysProof.Physics.Quantum.GridComplementEntropy",
     "PhysProof.Physics.Quantum.GridEdgeGround",
-    "PhysProof.Physics.Quantum.HydrogenForm",
     "PhysProof.Physics.Quantum.LocalEntropyChange",
     "PhysProof.Targets.CapstoneVacuityAudit",
     "PhysProof.Targets.ConstructiveProofChain",

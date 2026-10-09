@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T22:19:12.749399+00:00",
+  "generated": "2026-10-09T23:23:28.321919+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -2580,6 +2580,18 @@
       "proof_preview": "by                                            have hTsym : (T : H \u2192\u2097[\u2102] H).IsSymmetric := hsa   have hTsa : IsSelfAdjoint T := hTsym.isSelfAdjoint   have hTpos "
     },
     {
+      "name": "potentialTest_relative_bound",
+      "file": "PhysProof/Physics/Quantum/CoulombRelativeBound.lean",
+      "line": 75,
+      "unused": [
+        "h\u03b5"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hs := potentialTest_norm_sq_le Z f   have hm : \u03b5 * (2 * Z ^ 2 / \u03b5) = 2 * Z ^ 2 := by     field_simp   have hn : 0 \u2264 \u03b5 * \u2016schwartzEmbedding (kineticTes"
+    },
+    {
       "name": "pow_div_one_sub_le_two_mul",
       "file": "PhysProof/Analysis/ComplexAnalysis/Hadamard/Products.lean",
       "line": 22,
@@ -2902,6 +2914,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by         obtain \u27e8_, C\u2080, K, _, hK\u27e9 := hgap         refine \u27e8|C\u2080| + 1, by positivity, fun \u03c4 h\u03c4 => ?_\u27e9         let x : EuclideanSpace4 := (WithLp.equiv 2 (Fin 4 \u2192"
+    },
+    {
+      "name": "shiftedKineticInverseSymbol_cancel",
+      "file": "PhysProof/Physics/Quantum/FreeKineticResolvent.lean",
+      "line": 33,
+      "unused": [
+        "ha"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hp : (a + 2 * Real.pi ^ 2 * \u2016p\u2016 ^ 2 : \u211d) \u2260 0 := by positivity   have hc : ((a + 2 * Real.pi ^ 2 * \u2016p\u2016 ^ 2 : \u211d) : \u2102) \u2260 0 := by exact_mod_cast hp   chan"
     },
     {
       "name": "shortTrace",
@@ -3337,10 +3361,10 @@
     }
   ],
   "stats": {
-    "total_findings": 270,
+    "total_findings": 272,
     "findings_with_3plus": 17,
     "high_confidence": 15,
-    "low_confidence": 255,
+    "low_confidence": 257,
     "high_confidence_3plus": 3
   }
 }

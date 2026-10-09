@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T21:38:02.807506+00:00",
+  "generated": "2026-10-09T22:23:37.528352+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -4034,8 +4034,8 @@
     }
   ],
   "skipped_external": {
-    "distinct_symbols": 275,
-    "total_occurrences": 8613,
+    "distinct_symbols": 276,
+    "total_occurrences": 8637,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
@@ -4068,11 +4068,11 @@
       ],
       [
         "Matrix",
-        256
+        257
       ],
       [
         "Finset",
-        229
+        241
       ],
       [
         "TopologicalSpace",
@@ -4080,7 +4080,7 @@
       ],
       [
         "Fintype",
-        226
+        228
       ],
       [
         "h",
@@ -4100,7 +4100,7 @@
       ],
       [
         "DecidableEq",
-        148
+        150
       ],
       [
         "Continuous",
@@ -4162,7 +4162,7 @@
   },
   "data_alias_premises": {
     "distinct_symbols": 112,
-    "total_occurrences": 2793,
+    "total_occurrences": 2857,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -4203,7 +4203,11 @@
       ],
       [
         "Configuration",
-        43
+        48
+      ],
+      [
+        "State",
+        44
       ],
       [
         "FiniteSpectrum",
@@ -4230,8 +4234,8 @@
         32
       ],
       [
-        "State",
-        31
+        "unitaryGroup",
+        29
       ],
       [
         "SchwartzSpace4",
@@ -4243,6 +4247,10 @@
       ],
       [
         "BosonNParticleSpaceAlg",
+        25
+      ],
+      [
+        "Operator",
         25
       ],
       [
@@ -4275,14 +4283,6 @@
       ],
       [
         "DiagH",
-        17
-      ],
-      [
-        "SL2C",
-        17
-      ],
-      [
-        "ConfigSpace",
         17
       ]
     ]
@@ -4345,15 +4345,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 642,
-    "declarations_parsed": 17530,
+    "files_scanned": 648,
+    "declarations_parsed": 17582,
     "prop_valued_defs": 113,
     "prop_def_unfoldings": 132,
-    "definition_sites": 4256,
-    "producer_symbols": 1557,
-    "theorems_with_premises": 6727,
+    "definition_sites": 4265,
+    "producer_symbols": 1558,
+    "theorems_with_premises": 6766,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 2793,
+    "data_alias_premises_skipped": 2857,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 79,

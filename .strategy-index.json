@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T16:17:49.782658",
+  "generated": "2026-10-09T17:20:04.885809",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -44570,6 +44570,26 @@
       "type": "discovery",
       "context": "coulomb-domain",
       "description": "The first analytic domain obligation now compiles with six pure-kernel guards: every Schwartz input has an L2 Coulomb output, and the potential squared norm is bounded by four Z squared times gradient energy. Full isolated build is running; self-adjoint realization remains open. || A singular point "
+    },
+    {
+      "type": "strategy",
+      "context": "potentialTest_relative_bound",
+      "description": "Next construction in CoulombRelativeBound.lean: combine the proved Hardy and Green identities with Cauchy-Schwarz and a scalar square estimate. The coefficient of kinetic output can be chosen arbitrarily small on Schwartz inputs. || Tightening one allowance requires enlarging the other; this concern"
+    },
+    {
+      "type": "strategy",
+      "context": "kineticInverse_embedding",
+      "description": "The core construction will use the reciprocal of one plus the kinetic Fourier symbol. It is bounded by one and is a scaled Bessel potential, so Mathlib supplies temperate growth and hence preservation of Schwartz functions. Next verify agreement between its bounded L2 and Schwartz multipliers. || Th"
+    },
+    {
+      "type": "strategy",
+      "context": "coulomb_real_resolvent",
+      "description": "The graph extension is verified. Next use the explicit shift 1 + 32 Z^2: the existing relative bound should make the potential composed with the free inverse at most 3/4, allowing a geometric inverse and the real-shift self-adjointness criterion. Compilation pending."
+    },
+    {
+      "type": "strategy",
+      "context": "session_935",
+      "description": "session 935: briefing ingested; specific strategy events to follow as work begins"
     }
   ],
   "effectiveness": [
@@ -50137,7 +50157,7 @@
     "journal_insights": 5517,
     "successful_attempts": 332,
     "failed_attempts": 261,
-    "activity_events": 47,
+    "activity_events": 51,
     "effectiveness_scored": 362
   },
   "by_module": {

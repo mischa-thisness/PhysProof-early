@@ -186,7 +186,7 @@ Four tools bridging formal proofs to physical reality. All integrated into sessi
 - **Axiom total + stratification** (L2 mathlib-debt · L3 physics-standard · L4 physics-extended · L5 placeholder, plus the per-node trust-weighted average against the ≥ 2.20 target) tracked in `.axiom-stratification.json` (`make stratification`). Live: <!-- AUTO-STATE:axioms -->133 axioms<!-- /AUTO-STATE:axioms --> at <!-- AUTO-STATE:axioms:levels -->L2 45 · L3 19 · L4 68 · L5 1<!-- /AUTO-STATE:axioms:levels -->, average trust <!-- AUTO-STATE:axioms:trust-avg -->1.86<!-- /AUTO-STATE:axioms:trust-avg -->. L4 carries the frontier-research items tagged with DOI/arXiv handles (the s341–342 `frontierResearchItems` mechanism distinguishes deferred research-frontier physics from removable placeholders).
   - **L5 = 0 is the campaign target, not a standing fact.** This note asserted "L5 placeholder is held at 0" through s788, by which time it was false. A non-zero L5 means one of two things, and they need opposite responses: a genuinely removable placeholder, or a *ledger omission* — a properly-cited debt axiom that happens to match the `opaque P : Prop; axiom P.placeholder : P` shape and was never registered in `frontierResearchItems` / `mathlibDebtItems` (`scripts/axiom-stratification.py`, the two ledger checks that run before the name heuristic). The current single entry, `KillingFormNegativeDefinite.placeholder`, is the second kind: s648 created it by *removing* a degenerate-witness fake proof, so the level rose as the tree got more honest. Check the ledgers before reading L5 as a regression.
 - **Dashboard node total** tracked in `.axiom-stratification.json` `stats.nodes_total`.
-- **Axiom experimental coverage** (<!-- AUTO-STATE:axioms:coverage-pct -->43.6%<!-- /AUTO-STATE:axioms:coverage-pct --> of axioms via the dependency graph) tracked by `make axiom-matrix`. The session-270 scanner fix eliminated 51 phantom edges that had inflated this to 71.1 %; the lower figure is the *honest* one — a credibility upgrade, not a regression.
+- **Axiom experimental coverage** (<!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> of axioms via the dependency graph) tracked by `make axiom-matrix`. The session-270 scanner fix eliminated 51 phantom edges that had inflated this to 71.1 %; the lower figure is the *honest* one — a credibility upgrade, not a regression.
 - Briefing shows: trust-level histogram, conditional-form warning, axiom-experiment coverage %, domain breakdown.
 
 ## Lifecycle Wiring (Session 311)
@@ -215,7 +215,7 @@ detail):
   `export-module-import-graph.py`. Non-fatal — surface-only.
 
 Manual aggregators: `make governance-full` (all 6 governance scripts),
-`make integrity` (all <!-- AUTO-STATE:integrity-checks -->48<!-- /AUTO-STATE:integrity-checks --> standalone integrity checks; the live figure is
+`make integrity` (all <!-- AUTO-STATE:integrity-checks -->49<!-- /AUTO-STATE:integrity-checks --> standalone integrity checks; the live figure is
 `$(words $(INTEGRITY_CHECKS))` — never 23, which is retired branding per
 `docs/AUDIT-PROTOCOL.md`). Neither needs to
 be invoked by hand in the normal flow — `make end` now reaches them.

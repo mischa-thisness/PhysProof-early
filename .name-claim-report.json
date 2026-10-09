@@ -1,15 +1,15 @@
 {
-  "generated": "2026-10-06T23:32:02.619082+00:00",
+  "generated": "2026-10-09T23:25:09.817111+00:00",
   "advisory": true,
-  "files_scanned": 457,
-  "total_findings": 16,
+  "files_scanned": 664,
+  "total_findings": 18,
   "by_check": {
-    "polarity": 8,
-    "doc-contradiction": 8
+    "polarity": 9,
+    "doc-contradiction": 9
   },
   "by_severity": {
-    "medium": 8,
-    "info": 8
+    "medium": 9,
+    "info": 9
   },
   "findings": [
     {
@@ -68,7 +68,7 @@
     },
     {
       "file": "PhysProof/Validation/CondensedMatter/CondensedMatterBenchmarksTest.lean",
-      "line": 482,
+      "line": 493,
       "decl_name": "bcs_weak_coupling_band_matches_derived",
       "check": "doc-contradiction",
       "severity": "info",
@@ -131,7 +131,7 @@
     },
     {
       "file": "PhysProof/Validation/InformationTheoryBenchmarksTest.lean",
-      "line": 568,
+      "line": 577,
       "decl_name": "shannon_ratio_matches_derived",
       "check": "doc-contradiction",
       "severity": "info",
@@ -139,8 +139,26 @@
       "conclusion_preview": "(53000 : \u211d) / (3000 * Real.logb 2 100001) \u2208 shannon_hartley_v92.interval"
     },
     {
+      "file": "PhysProof/Validation/ParticlePhysics/ChargeAndUnitarityTest.lean",
+      "line": 618,
+      "decl_name": "ckm_row1_direct_sum_matches_derived",
+      "check": "polarity",
+      "severity": "medium",
+      "detail": "positive-claim name token(s) ['matches'] but the conclusion head is negative: `(\u2200 U : Matrix.unitaryGroup (Fin 3) \u2102, (\u2211 j, \u2016(U : Matrix (Fin 3) (Fin 3) \u2102) 0 j\u2016 ^ 2) = 1) \u2227 (1 : \u211d)`",
+      "conclusion_preview": "(\u2200 U : Matrix.unitaryGroup (Fin 3) \u2102, (\u2211 j, \u2016(U : Matrix (Fin 3) (Fin 3) \u2102) 0 j\u2016 ^ 2) = 1) \u2227 (1 : \u211d) \u2208 Set.Icc (99 / 100"
+    },
+    {
       "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
-      "line": 348,
+      "line": 323,
+      "decl_name": "glueball_string_ratio_consistent",
+      "check": "doc-contradiction",
+      "severity": "info",
+      "detail": "docstring says 'excludes' while the name carries token(s) ['consistent']",
+      "conclusion_preview": "(glueball_0pp.value : \u211d) / string_tension.value \u2208 Set.Icc (35/10 : \u211d) (43/10)"
+    },
+    {
+      "file": "PhysProof/Validation/ParticlePhysics/GlueballTest.lean",
+      "line": 371,
       "decl_name": "naive_pion_below_sigma_false",
       "check": "polarity",
       "severity": "medium",

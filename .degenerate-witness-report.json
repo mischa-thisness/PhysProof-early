@@ -1,12 +1,12 @@
 {
-  "generated": "2026-10-06T01:09:58.387268+00:00",
+  "generated": "2026-10-09T23:25:10.310032+00:00",
   "root": "PhysProof",
   "registry": ".refused-escapes.json",
   "mode_a_findings": [
     {
       "name": "self_verification_chain",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 562,
+      "line": 574,
       "realism_risk": "high",
       "reasons": [
         "registered refused escape (shape exists-input-echo, refused since s647) \u2014 RESTATE before proving; do not close as typed"
@@ -27,7 +27,7 @@
     {
       "name": "Wightman_massGap_implies_OS_massGap",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 2054,
+      "line": 2072,
       "realism_risk": "high",
       "reasons": [
         "registered refused escape (shape stub-structure:trivialOSTheory, refused since s648) \u2014 RESTATE before proving; do not close as typed",
@@ -94,9 +94,18 @@
       "proof_preview": "by   refine \u27e8\u27e8Bool, fun _ => True, fun b => b = true, fun b => b = true\u27e9, \u27e8true, trivial, rfl\u27e9, ?_\u27e9   intro hrel   have := hrel false trivia"
     },
     {
+      "name": "approx_of_mem_ridgeSpan",
+      "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
+      "line": 910,
+      "check": "constant-lambda-witness",
+      "severity": "high",
+      "detail": "constant-lambda constructor component `fun _ => 0` closing an \u2203/Nonempty conclusion",
+      "proof_preview": "by   induction hg using Submodule.span_induction with   | mem g hg =>     obtain \u27e8p, rfl\u27e9 := hg     refine \u27e8fun x => Real.cos (\u2211 l, p.1 l * "
+    },
+    {
       "name": "polynomial_uniform_relu_approximable_via_yarotsky",
       "file": "PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean",
-      "line": 5262,
+      "line": 5541,
       "check": "constant-identifier-witness",
       "severity": "medium",
       "detail": "witness component `fun _ => r` discards its argument \u2014 constant in it. NOT a degeneracy verdict: constant is sometimes the intended witness (see isAware_underdetermines). Read the statement before acting.",
@@ -123,7 +132,7 @@
     {
       "name": "typeCheck_rm_simulable",
       "file": "PhysProof/Foundations/Metatheory/Soundness.lean",
-      "line": 424,
+      "line": 436,
       "check": "constant-lambda-witness",
       "severity": "high",
       "detail": "constant-lambda constructor component `fun _ => 0` closing an \u2203/Nonempty conclusion",
@@ -157,9 +166,18 @@
       "proof_preview": "by   refine \u27e8probeUnitBundle, canonicalConnection (probeUnitBundle), fun _ => (),     fun _ => 1, jumpLift x, fun _ => rfl, fun _ => rfl,   "
     },
     {
+      "name": "exists_hasMassGap_iff",
+      "file": "PhysProof/Physics/QFT/Axioms/OSTheoryCollapse.lean",
+      "line": 243,
+      "check": "stub-structure-witness",
+      "severity": "high",
+      "detail": "proof head names registered stub structure `trivialOSTheory` (not mentioned in the conclusion) for an \u2203/Nonempty goal",
+      "proof_preview": "\u27e8fun \u27e8_, h\u27e9 => h.1, fun h => \u27e8trivialOSTheory, (hasMassGap_iff _ _).2 h\u27e9\u27e9"
+    },
+    {
       "name": "OS_massGap_existential_is_hypothesis_free",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 2102,
+      "line": 2127,
       "check": "stub-structure-witness",
       "severity": "high",
       "detail": "proof head names registered stub structure `trivialOSTheory` (not mentioned in the conclusion) for an \u2203/Nonempty goal",
@@ -168,7 +186,7 @@
     {
       "name": "Wightman_to_OS",
       "file": "PhysProof/Physics/QFT/Axioms/Reconstruction.lean",
-      "line": 2124,
+      "line": 2149,
       "check": "stub-structure-witness",
       "severity": "high",
       "detail": "proof head names registered stub structure `trivialOSTheory` (not mentioned in the conclusion) for an \u2203/Nonempty goal",
@@ -222,7 +240,7 @@
     {
       "name": "grand_unified_proof_su5_unconditional",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 619,
+      "line": 623,
       "check": "constant-lambda-witness",
       "severity": "high",
       "detail": "constant-lambda constructor component `fun _ => 0` closing an \u2203/Nonempty conclusion",
@@ -231,7 +249,7 @@
     {
       "name": "grand_unified_proof_spin10_unconditional",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 673,
+      "line": 677,
       "check": "constant-lambda-witness",
       "severity": "high",
       "detail": "constant-lambda constructor component `fun _ => 0` closing an \u2203/Nonempty conclusion",
@@ -240,7 +258,7 @@
     {
       "name": "mass_gap_universality_unconditional",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 717,
+      "line": 721,
       "check": "constant-lambda-witness",
       "severity": "high",
       "detail": "constant-lambda constructor component `fun _ => 0` closing an \u2203/Nonempty conclusion",
@@ -249,7 +267,7 @@
     {
       "name": "grand_unified_bootstrap_unconditional",
       "file": "PhysProof/Targets/GrandUnification.lean",
-      "line": 795,
+      "line": 799,
       "check": "constant-lambda-witness",
       "severity": "high",
       "detail": "constant-lambda constructor component `fun _ => 0` closing an \u2203/Nonempty conclusion",
@@ -285,9 +303,9 @@
   ],
   "registry_violations": [],
   "stats": {
-    "files_scanned": 457,
-    "done_theorems_scanned": 8420,
-    "open_sorries_checked": 7,
+    "files_scanned": 664,
+    "done_theorems_scanned": 11326,
+    "open_sorries_checked": 9,
     "registry_entries": 5,
     "registry_missing": false,
     "sorry_db_loaded": true,
@@ -298,7 +316,7 @@
       "trivialOSTheory": "OSTheory"
     },
     "mode_a_count": 5,
-    "mode_b_count": 25,
+    "mode_b_count": 27,
     "registry_violation_count": 0,
     "mode_b_critical": 0
   }

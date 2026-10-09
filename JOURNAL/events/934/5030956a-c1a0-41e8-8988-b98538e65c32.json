@@ -1,0 +1,15 @@
+{
+  "type": "lakebuild",
+  "target": "Physics.Quantum.CoulombGraphExtension",
+  "message": "FAIL 17s · 4 errors · error: CoulombGraphExtension.lean:149:39: (deterministic) timeout at `isDefEq`, maximum number of heartbeats (500000) has been reached error: CoulombGraphExtension.lean:164:0: assert_pure_kernel failed: 'PhysProof.HydrogenForm.coulombOperator_isSymmetric' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed). ",
+  "timestamp": "2026-10-09T22:37:15.432581+00:00",
+  "git_hash": "56b90efbd",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "event_id": "5030956a-c1a0-41e8-8988-b98538e65c32",
+  "session_id": "934",
+  "investigation_id": "coulomb-graph-extension",
+  "agent": "Codex",
+  "attribution": "explicit"
+}

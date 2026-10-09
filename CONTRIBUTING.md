@@ -94,7 +94,7 @@ When you finally do classify a target as blocked, **name the specific missing le
 
 - Lean: any change to `PhysProof/**/*.lean` runs through `bash scripts/lake-build.sh`.
 - Dashboard: `node tests/dashboard-smoke.js` before and after any `dashboard/src/` edit.
-- Full integrity suite: `make integrity` (<!-- AUTO-STATE:integrity-checks -->48<!-- /AUTO-STATE:integrity-checks --> standalone checks in parallel; distinct from the 22 *reported dimensions* in `scripts/integrity-summary.py`).
+- Full integrity suite: `make integrity` (<!-- AUTO-STATE:integrity-checks -->49<!-- /AUTO-STATE:integrity-checks --> standalone checks in parallel; distinct from the 22 *reported dimensions* in `scripts/integrity-summary.py`).
 
 ---
 
