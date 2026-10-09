@@ -1,0 +1,16 @@
+{
+  "initial_deploy_exit": 2,
+  "initial_failure": "The first source-data push captured the older d1d7904de revision while the publish receipt identified c27960d3d. The deployment retains this failure even after later checks pass.",
+  "recovery_command": "make sync",
+  "recovery_exit": 0,
+  "recovery_fidelity": {
+    "stale": 0,
+    "fidelity": 0,
+    "regressed": 0,
+    "inconclusive": 0,
+    "instrument_failures": 0
+  },
+  "final_full_freshness_exit": 0,
+  "public_readback": "META/unified-validation-925/publication.json",
+  "outcome": "Worker, source files and Atlas are live. The repair data sync succeeded, and the final full header audit passed. The original make deploy exit remains 2; it is not represented as a clean command run."
+}
