@@ -456,3 +456,16 @@ one-module replay pass. See the
 [source-bound receipt](../META/normed-base-transport-2026-10-09/frame/validation.json).
 Main integration, arbitrary manifold atlas construction and legacy migration
 remain pending at this checkpoint.
+
+### Normed-base connection and action laws (2026-10-09)
+
+`NormedBaseGeometry.lean` proves frame composition/inversion and two-way
+horizontality covariance, together with the quaternion product manifold's
+smooth right action, actual tangent equivariance, fibre torsor property,
+smooth division and unique vertical generator reproduction. Fifteen
+pure-kernel guards, a full 8,948-job worktree build, six linters and fresh
+one-module replay pass. See the
+[technical account](../JOURNAL/normed-base-geometry-2026-10-09.md) and
+[source-bound receipt](../META/normed-base-transport-2026-10-09/geometry/validation.json).
+Main integration, general manifold atlas assembly and legacy migration remain
+pending; no legacy admission is closed.
