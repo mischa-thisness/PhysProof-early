@@ -104,8 +104,14 @@ async function main() {
     assert.ok(await page.$$eval('#hb-scroll .hb-card', es => es.length > 0), 'cold load renders actual heartbeat cards');
     assert.ok(await page.$eval('#host-status-slot', e => e.parentElement.classList.contains('sc-live') && e.nextElementSibling.nextElementSibling.id === 'session-continuity-controls'), 'telemetry sits above Live controls');
     assert.equal(await page.$('#header #host-status-slot'), null, 'shared header contains no telemetry');
-    const extraLinks = await page.$$eval('#nav-more-popover a', es => es.map(e => e.getAttribute('href')));
+    const extraLinks = await page.$$eval('#nav-more-popover .more-section:not(.more-section-actions) a', es => es.map(e => e.getAttribute('href')));
     for (const href of ['/papers','/progress','/atlas','/glossary','/chsh','/darwinism','/paper-manifests']) assert.ok(!extraLinks.includes(href), 'Explore excludes primary/gallery destination '+href);
+    await page.setViewport({width:320,height:900});
+    await page.locator('#tab-more-toggle').click();
+    for (const href of ['/papers','/progress','/atlas']) assert.ok(await page.$eval('#tab-more-menu a[href="'+href+'"]', e => e.getBoundingClientRect().height > 0), 'phone retains primary route '+href);
+    for (const key of ['analytics','privacy']) assert.ok(await page.$eval('#tab-more-menu [data-essay="'+key+'"]', e => e.getBoundingClientRect().height > 0), 'phone retains hidden footer utility '+key);
+    await page.locator('#tab-more-toggle').click();
+    await page.setViewport({width:1440,height:1000});
     if (capsuleOnly) {
       assert.equal(await page.$$eval('.sc-authored-account', es => es.length), 2);
       const accounts = await page.$eval('.sc-session-capsule', e => e.innerText);

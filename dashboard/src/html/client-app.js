@@ -6063,8 +6063,8 @@ function _moreItemHtml(it) {
   return '<a href="' + it.href + '"' + extra + nav + tip + attrs + '>' + inner + '</a>';
 }
 
-// includeActions: the phone sheet needs Search / Toggle theme (there is no
-// search bar or theme FAB at that width); desktop hides that section in CSS.
+// The phone sheet also supplies primary navigation and footer utilities,
+// because their desktop homes are hidden at this width.
 function renderMoreMenuHtml(includeActions) {
   var out = '';
   if (includeActions) {
@@ -6072,6 +6072,8 @@ function renderMoreMenuHtml(includeActions) {
       + '<button type="button" role="menuitem" class="more-item" data-more-action="search">Search</button>'
       + '<button type="button" role="menuitem" class="more-item" data-more-action="theme">Toggle theme</button>'
       + '</div>';
+    out += '<div class="more-section more-section-actions"><span class="more-label">Pages</span>'
+      + [{href:'/papers',view:'papers',label:'Papers'}, {href:'/atlas',label:'Atlas'}, {href:'/progress',view:'progress',label:'Progress'}, {key:'analytics',label:'Analytics'}, {key:'privacy',label:'Privacy'}].map(_moreItemHtml).join('') + '</div>';
   }
   // Explore renders as its semantic groups; anything with an unknown group
   // key (a future add) falls through to the last group rather than vanishing.

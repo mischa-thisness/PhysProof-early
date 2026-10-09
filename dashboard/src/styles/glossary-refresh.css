@@ -5,4 +5,5 @@ body{max-width:1240px;padding:24px;margin:auto;font-size:15px;line-height:1.7}bo
 .glossary-entry h3{scroll-margin-top:105px}.glossary-history>summary{cursor:pointer;padding:12px;color:var(--accent)}
 @media(max-width:700px){.glossary-entry h3{scroll-margin-top:155px}}
 
-.glossary-entry-heading{display:flex;align-items:center;gap:14px;margin-bottom:12px}.glossary-entry-heading h3{flex:1;margin:0}.glossary-entry-heading .copy-link{float:none;flex-shrink:0}.glossary-entry-heading .plain-svg{display:block}.glossary-entry-heading .plain-svg svg{overflow:hidden}
+.glossary-entry-heading{display:flex;align-items:center;gap:14px;margin-bottom:12px}.glossary-entry-heading h3{flex:1;min-width:0;overflow-wrap:anywhere;margin:0}.glossary-entry-heading .copy-link{float:none;flex-shrink:0}.glossary-entry-heading .plain-svg{display:block}.glossary-entry-heading .plain-svg svg{overflow:hidden}
+@media(max-width:700px){.glossary-entry-heading{gap:10px}.glossary-entry-heading .plain-svg{flex-basis:54px}}
