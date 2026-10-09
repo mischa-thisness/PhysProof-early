@@ -74,8 +74,8 @@ export const SITE_PAGES = [
     thesis: 'Local-to-global failure as a machine-checkable taxonomy, in reply to Curt Jaimungal.',
   },
   {
-    href: '/validation-as-proof', label: 'Validation as Proof', section: 'paper', date: 'May 2026',
-    thesis: 'Why benchmarks against PDG and CODATA are theorems, not tests — the empirical-anchoring methodology.',
+    href: '/validation-as-proof', label: 'Validation as Proof', section: 'paper', date: 'Rewritten October 2026',
+    thesis: 'An interactive guide to exact comparisons, uncertain measurements, and the boundary of formal proof.',
   },
   {
     href: '/chiang-reply', label: 'The Deepfake Medium', section: 'paper', date: 'June 2026 · V1.3',

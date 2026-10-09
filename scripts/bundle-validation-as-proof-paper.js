@@ -7,8 +7,8 @@
 // dashboard/src/assets/validation-as-proof-paper.js as an ES module
 // exporting VALIDATION_AS_PROOF_PAPER_HTML and VALIDATION_AS_PROOF_FIGURES.
 //
-// The paper carries no figures, so FIGURES is the empty object; it is kept
-// for parity with the other bundle-*-paper.js scripts.
+// Figures and the interactive experience are inline in the source HTML.
+// FIGURES stays empty for parity with the other bundle-*-paper.js scripts.
 //
 // The HTML string is JSON-encoded so esbuild template-literal gotchas
 // cannot corrupt content.
