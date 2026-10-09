@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T12:10:35.438551",
+  "generated": "2026-10-09T12:40:51.735256",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -104138,9 +104138,42 @@
       "truncated": false,
       "reached_body": true
     },
-    "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean::map_refl": {
+    "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean::equiv": {
       "file": "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean",
       "line": 73,
+      "name": "equiv",
+      "kind": "def",
+      "signature": "def equiv [CompleteSpace \ud835\udd38] (p : B.Piece \u03b3 c d) : F (\u03b3.pos c) \u2243 F (\u03b3.pos d)",
+      "hash": "28cf4186d1d81fff",
+      "length": 75,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean::equiv_apply": {
+      "file": "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean",
+      "line": 78,
+      "name": "equiv_apply",
+      "kind": "theorem",
+      "signature": "@[simp] theorem equiv_apply [CompleteSpace \ud835\udd38] (p : B.Piece \u03b3 c d) (z : F (\u03b3.pos c)) : p.equiv z = p.map z",
+      "hash": "04dc534b193a159d",
+      "length": 105,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean::map_bijective": {
+      "file": "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean",
+      "line": 82,
+      "name": "map_bijective",
+      "kind": "theorem",
+      "signature": "theorem map_bijective [CompleteSpace \ud835\udd38] (p : B.Piece \u03b3 c d) : Function.Bijective p.map",
+      "hash": "fa9dfd34f0360feb",
+      "length": 86,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean::map_refl": {
+      "file": "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean",
+      "line": 86,
       "name": "map_refl",
       "kind": "theorem",
       "signature": "theorem map_refl [CompleteSpace \ud835\udd38] (p : B.Piece \u03b3 c c) (z : F (\u03b3.pos c)) : p.map z = z",
@@ -104151,7 +104184,7 @@
     },
     "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean::map_unique": {
       "file": "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean",
-      "line": 80,
+      "line": 93,
       "name": "map_unique",
       "kind": "theorem",
       "signature": "theorem map_unique [CompleteSpace \ud835\udd38] (p q : B.Piece \u03b3 c d) (z : F (\u03b3.pos c)) : p.map z = q.map z",
@@ -104162,7 +104195,7 @@
     },
     "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean::map_split": {
       "file": "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean",
-      "line": 100,
+      "line": 113,
       "name": "map_split",
       "kind": "theorem",
       "signature": "theorem map_split [CompleteSpace \ud835\udd38] (p : B.Piece \u03b3 c d) (hce : c \u2264 e) (hed : e \u2264 d) (z : F (\u03b3.pos c)) : (p.restrict hce le_rfl hed).map ((p.restrict le_rfl hed hce).map z) = p.map z",
@@ -104173,7 +104206,7 @@
     },
     "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean::system": {
       "file": "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean",
-      "line": 110,
+      "line": 123,
       "name": "system",
       "kind": "def",
       "signature": "def system [CompleteSpace \ud835\udd38] : IntervalTransportSystem (fun t => F (\u03b3.pos t))",
@@ -104184,7 +104217,7 @@
     },
     "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean::Itinerary": {
       "file": "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean",
-      "line": 124,
+      "line": 137,
       "name": "Itinerary",
       "kind": "abbrev",
       "signature": "abbrev Itinerary [CompleteSpace \ud835\udd38] (c d : \u211d)",
@@ -104193,9 +104226,20 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean::itinerary_bijective": {
+      "file": "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean",
+      "line": 141,
+      "name": "itinerary_bijective",
+      "kind": "theorem",
+      "signature": "theorem itinerary_bijective [CompleteSpace \ud835\udd38] {c d : \u211d} (q : B.Itinerary \u03b3 c d) : Function.Bijective q.eval",
+      "hash": "f276ff181d28ef7b",
+      "length": 107,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean::transport_independent": {
       "file": "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean",
-      "line": 128,
+      "line": 149,
       "name": "transport_independent",
       "kind": "theorem",
       "signature": "theorem transport_independent [CompleteSpace \ud835\udd38] {c d : \u211d} (p q : B.Itinerary \u03b3 c d) (z : F (\u03b3.pos c)) : p.eval z = q.eval z",
@@ -104206,7 +104250,7 @@
     },
     "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean::Covers": {
       "file": "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean",
-      "line": 133,
+      "line": 154,
       "name": "Covers",
       "kind": "def",
       "signature": "def Covers : Prop",
@@ -104217,7 +104261,7 @@
     },
     "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean::exists_itinerary": {
       "file": "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean",
-      "line": 137,
+      "line": 158,
       "name": "exists_itinerary",
       "kind": "theorem",
       "signature": "theorem exists_itinerary [CompleteSpace \ud835\udd38] (hab : a \u2264 b) (hcover : B.Covers \u03b3) : Nonempty (B.Itinerary \u03b3 a b)",
@@ -111376,9 +111420,64 @@
       "truncated": false,
       "reached_body": true
     },
-    "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::OpenPlanarConnection": {
+    "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::reverseTime_mapsTo": {
+      "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+      "line": 51,
+      "name": "reverseTime_mapsTo",
+      "kind": "theorem",
+      "signature": "theorem reverseTime_mapsTo (a b : \u211d) : MapsTo (fun t => a + b - t) (Icc a b) (Icc a b)",
+      "hash": "3456375826560c5a",
+      "length": 86,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::reverse": {
       "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
       "line": 56,
+      "name": "reverse",
+      "kind": "def",
+      "signature": "def reverse (\u03b3 : IntervalPath a b) : IntervalPath a b",
+      "hash": "6aadd5fb3c137985",
+      "length": 53,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::reverse_pos_start": {
+      "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+      "line": 66,
+      "name": "reverse_pos_start",
+      "kind": "theorem",
+      "signature": "@[simp] theorem reverse_pos_start (\u03b3 : IntervalPath a b) : \u03b3.reverse.pos a = \u03b3.pos b",
+      "hash": "8d81b3e612adc474",
+      "length": 84,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::reverse_pos_end": {
+      "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+      "line": 69,
+      "name": "reverse_pos_end",
+      "kind": "theorem",
+      "signature": "@[simp] theorem reverse_pos_end (\u03b3 : IntervalPath a b) : \u03b3.reverse.pos b = \u03b3.pos a",
+      "hash": "cf3b2cff375a8878",
+      "length": 82,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::reverse_reverse": {
+      "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+      "line": 72,
+      "name": "reverse_reverse",
+      "kind": "theorem",
+      "signature": "@[simp] theorem reverse_reverse (\u03b3 : IntervalPath a b) : \u03b3.reverse.reverse = \u03b3",
+      "hash": "659c4c72a5b1a2fb",
+      "length": 78,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::OpenPlanarConnection": {
+      "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+      "line": 90,
       "name": "OpenPlanarConnection",
       "kind": "structure",
       "signature": "structure OpenPlanarConnection (\ud835\udd38 : Type*) [NormedRing \ud835\udd38] [NormedAlgebra \u211d \ud835\udd38] [StarRing \ud835\udd38] where domain : Set (\u211d \u00d7 \u211d) isOpen_domain : IsOpen domain form : (\u211d \u00d7 \u211d) \u2192 (\u211d \u00d7 \u211d) \u2192L[\u211d] \ud835\udd38 smooth : ContDiffOn \u211d \u22a4 form domain anti : \u2200 x \u2208 domain, \u2200 v, star (form x v) = -form x v",
@@ -111389,7 +111488,7 @@
     },
     "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::along": {
       "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
-      "line": 68,
+      "line": 102,
       "name": "along",
       "kind": "def",
       "signature": "def along (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (t : \u211d) : \ud835\udd38",
@@ -111400,7 +111499,7 @@
     },
     "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::Contains": {
       "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
-      "line": 72,
+      "line": 106,
       "name": "Contains",
       "kind": "def",
       "signature": "def Contains (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) : Prop",
@@ -111411,7 +111510,7 @@
     },
     "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::Horizontal": {
       "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
-      "line": 76,
+      "line": 110,
       "name": "Horizontal",
       "kind": "def",
       "signature": "def Horizontal (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (g : \u211d \u2192 \ud835\udd38) : Prop",
@@ -111420,9 +111519,42 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::Contains.reverse": {
+      "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+      "line": 115,
+      "name": "Contains.reverse",
+      "kind": "theorem",
+      "signature": "theorem Contains.reverse {P : OpenPlanarConnection \ud835\udd38} {\u03b3 : IntervalPath a b} (h : P.Contains \u03b3) : P.Contains \u03b3.reverse",
+      "hash": "ef55a7273d89bca3",
+      "length": 118,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::along_reverse": {
+      "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+      "line": 121,
+      "name": "along_reverse",
+      "kind": "theorem",
+      "signature": "@[simp] theorem along_reverse (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (t : \u211d) : P.along \u03b3.reverse t = -P.along \u03b3 (a + b - t)",
+      "hash": "3ad14bebabe1bf1b",
+      "length": 136,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::Horizontal.reverse": {
+      "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+      "line": 127,
+      "name": "Horizontal.reverse",
+      "kind": "theorem",
+      "signature": "theorem Horizontal.reverse {P : OpenPlanarConnection \ud835\udd38} {\u03b3 : IntervalPath a b} {g : \u211d \u2192 \ud835\udd38} (hg : P.Horizontal \u03b3 g) : P.Horizontal \u03b3.reverse (fun t => g (a + b - t))",
+      "hash": "03e40d20f9683a4f",
+      "length": 164,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::along_continuousOn": {
       "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
-      "line": 81,
+      "line": 138,
       "name": "along_continuousOn",
       "kind": "theorem",
       "signature": "theorem along_continuousOn (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (h : P.Contains \u03b3) : ContinuousOn (P.along \u03b3) (Icc a b)",
@@ -111433,7 +111565,7 @@
     },
     "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::along_bounded": {
       "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
-      "line": 87,
+      "line": 144,
       "name": "along_bounded",
       "kind": "theorem",
       "signature": "theorem along_bounded (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (h : P.Contains \u03b3) : \u2203 C : \u211d\u22650, \u2200 t \u2208 Icc a b, \u2016P.along \u03b3 t\u2016\u208a \u2264 C",
@@ -111444,7 +111576,7 @@
     },
     "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::exists_horizontal": {
       "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
-      "line": 94,
+      "line": 151,
       "name": "exists_horizontal",
       "kind": "theorem",
       "signature": "theorem exists_horizontal [CompleteSpace \ud835\udd38] (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (hab : a \u2264 b) (h : P.Contains \u03b3) (z : unitary \ud835\udd38) : \u2203 g : \u211d \u2192 \ud835\udd38, g a = (z : \ud835\udd38) \u2227 P.Horizontal \u03b3 g \u2227 \u2200 t \u2208 Icc a b, g t \u2208 unitary \ud835\udd38",
@@ -111455,7 +111587,7 @@
     },
     "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::horizontal_unique": {
       "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
-      "line": 112,
+      "line": 169,
       "name": "horizontal_unique",
       "kind": "theorem",
       "signature": "theorem horizontal_unique (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (h : P.Contains \u03b3) {g k : \u211d \u2192 \ud835\udd38} (hg : P.Horizontal \u03b3 g) (hk : P.Horizontal \u03b3 k) (h0 : g a = k a) : EqOn g k (Icc a b)",
@@ -111466,7 +111598,7 @@
     },
     "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::Horizontal.restrict": {
       "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
-      "line": 123,
+      "line": 180,
       "name": "Horizontal.restrict",
       "kind": "theorem",
       "signature": "theorem Horizontal.restrict {P : OpenPlanarConnection \ud835\udd38} {\u03b3 : IntervalPath a b} {g : \u211d \u2192 \ud835\udd38} (hg : P.Horizontal \u03b3 g) (h : Icc c d \u2286 Icc a b) : P.Horizontal (\u03b3.restrict h) g",
@@ -111477,7 +111609,7 @@
     },
     "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::lift": {
       "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
-      "line": 128,
+      "line": 185,
       "name": "lift",
       "kind": "def",
       "signature": "def lift [CompleteSpace \ud835\udd38] (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (hab : a \u2264 b) (h : P.Contains \u03b3) (z : unitary \ud835\udd38) : \u211d \u2192 \ud835\udd38",
@@ -111488,7 +111620,7 @@
     },
     "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::lift_spec": {
       "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
-      "line": 132,
+      "line": 189,
       "name": "lift_spec",
       "kind": "theorem",
       "signature": "theorem lift_spec [CompleteSpace \ud835\udd38] (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (hab : a \u2264 b) (h : P.Contains \u03b3) (z : unitary \ud835\udd38) : P.lift \u03b3 hab h z a = (z : \ud835\udd38) \u2227 P.Horizontal \u03b3 (P.lift \u03b3 hab h z) \u2227 \u2200 t \u2208 Icc a b, P.lift \u03b3 hab h z t \u2208 unitary \ud835\udd38",
@@ -111499,7 +111631,7 @@
     },
     "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::transport": {
       "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
-      "line": 139,
+      "line": 196,
       "name": "transport",
       "kind": "def",
       "signature": "def transport [CompleteSpace \ud835\udd38] (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (hab : a \u2264 b) (h : P.Contains \u03b3) (z : unitary \ud835\udd38) : unitary \ud835\udd38",
@@ -111510,7 +111642,7 @@
     },
     "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::transport_eq": {
       "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
-      "line": 144,
+      "line": 201,
       "name": "transport_eq",
       "kind": "theorem",
       "signature": "theorem transport_eq [CompleteSpace \ud835\udd38] (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (hab : a \u2264 b) (h : P.Contains \u03b3) (z : unitary \ud835\udd38) {g : \u211d \u2192 \ud835\udd38} (hg : P.Horizontal \u03b3 g) (h0 : g a = (z : \ud835\udd38)) : (P.transport \u03b3 hab h z : \ud835\udd38) = g b",
@@ -111521,7 +111653,7 @@
     },
     "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::transport_refl": {
       "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
-      "line": 152,
+      "line": 209,
       "name": "transport_refl",
       "kind": "theorem",
       "signature": "theorem transport_refl [CompleteSpace \ud835\udd38] (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a a) (h : P.Contains \u03b3) (z : unitary \ud835\udd38) : P.transport \u03b3 le_rfl h z = z",
@@ -111530,9 +111662,42 @@
       "truncated": false,
       "reached_body": true
     },
+    "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::transport_reverse_transport": {
+      "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+      "line": 216,
+      "name": "transport_reverse_transport",
+      "kind": "theorem",
+      "signature": "theorem transport_reverse_transport [CompleteSpace \ud835\udd38] (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (hab : a \u2264 b) (h : P.Contains \u03b3) (z : unitary \ud835\udd38) : P.transport \u03b3.reverse hab h.reverse (P.transport \u03b3 hab h z) = z",
+      "hash": "f2a0c247d0786cc4",
+      "length": 220,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::transport_transport_reverse": {
+      "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+      "line": 226,
+      "name": "transport_transport_reverse",
+      "kind": "theorem",
+      "signature": "theorem transport_transport_reverse [CompleteSpace \ud835\udd38] (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (hab : a \u2264 b) (h : P.Contains \u03b3) (z : unitary \ud835\udd38) : P.transport \u03b3 hab h (P.transport \u03b3.reverse hab h.reverse z) = z",
+      "hash": "2d7eb3b46ca0ce8d",
+      "length": 220,
+      "truncated": false,
+      "reached_body": true
+    },
+    "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::transportEquiv": {
+      "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
+      "line": 233,
+      "name": "transportEquiv",
+      "kind": "def",
+      "signature": "def transportEquiv [CompleteSpace \ud835\udd38] (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (hab : a \u2264 b) (h : P.Contains \u03b3) : unitary \ud835\udd38 \u2243 unitary \ud835\udd38",
+      "hash": "380ce6b82b07848e",
+      "length": 145,
+      "truncated": false,
+      "reached_body": true
+    },
     "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean::transport_split": {
       "file": "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean",
-      "line": 159,
+      "line": 242,
       "name": "transport_split",
       "kind": "theorem",
       "signature": "theorem transport_split [CompleteSpace \ud835\udd38] (P : OpenPlanarConnection \ud835\udd38) (\u03b3 : IntervalPath a b) (h : P.Contains \u03b3) (hac : a \u2264 c) (hcb : c \u2264 b) (z : unitary \ud835\udd38) : P.transport (\u03b3.restrict (Icc_subset_Icc hac le_rfl)) hcb (fun _ ht => h ((Icc_subset_Icc hac le_rfl) ht)) (P.transport (\u03b3.restrict (Icc_subset_Icc le_rfl hcb)) hac (fun _ ht => h ((Icc_subset_Icc le_rfl hcb) ht)) z) = P.transport \u03b3 (hac.trans hcb) h z",
@@ -111807,7 +111972,7 @@
     },
     "PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.lean::overlap_derivative": {
       "file": "PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.lean",
-      "line": 139,
+      "line": 144,
       "name": "overlap_derivative",
       "kind": "theorem",
       "signature": "theorem overlap_derivative : fderiv \u211d SmoothUnitaryFrame.rotating.val (0, 1 / 2) (1, 0) = quatI",
@@ -111818,7 +111983,7 @@
     },
     "PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.lean::conjugation_alone_wrong": {
       "file": "PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.lean",
-      "line": 152,
+      "line": 157,
       "name": "conjugation_alone_wrong",
       "kind": "theorem",
       "signature": "theorem conjugation_alone_wrong : (atlas.connection true).form (0, 1 / 2) (1, 0) \u2260 SmoothUnitaryFrame.rotating.val (0, 1 / 2) * (atlas.connection false).form (0, 1 / 2) (1, 0) * star (SmoothUnitaryFrame.rotating.val (0, 1 / 2))",

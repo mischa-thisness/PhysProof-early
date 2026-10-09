@@ -1,0 +1,15 @@
+{
+  "type": "lakebuild",
+  "target": "Geometry.FiberBundle.PlanarAtlasExamples",
+  "message": "FAIL 14s · 4 errors · error: PlanarAtlasExamples.lean:153:16: Type mismatch error: PlanarAtlasExamples.lean:200:0: assert_pure_kernel failed: 'PhysProof.UnitaryBundleLift.PlanarAtlasExamples.return_journey' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed).  [instantiate global reversal on the quaternion two-chart cover]",
+  "timestamp": "2026-10-09T18:27:09.051550+00:00",
+  "git_hash": "8ff58d04a",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "event_id": "88bf6983-5181-41c2-839d-0e3791d0d64c",
+  "session_id": "928",
+  "investigation_id": "horizontal-lift-global-reversal",
+  "agent": "Codex",
+  "attribution": "explicit"
+}
