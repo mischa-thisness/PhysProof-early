@@ -299,9 +299,10 @@ function renderProgressSummary(data) {
 function poSessionActivity(data) {
   var items=poArray(data && data.session_activity && data.session_activity.items);
   if(!items.length) return '';
+  var updates=poArray(data.session_activity.followups).map(function(r){return '<article class="po-session-update"><p><strong>Dated update · '+poEsc(poDate(r.recorded_at))+'</strong> · '+poEsc(r.author)+'</p><p>'+poEsc(r.summary)+'</p>'+((r.conflict||r.evidence_valid===false)?'<p class="po-muted">'+(r.conflict?'Conflicting accounts':'Evidence missing')+'</p>':'')+'</article>';}).join('');
   return '<section class="po-session-records" aria-labelledby="po-sessions-title"><h2 id="po-sessions-title">Latest session outcomes</h2><p class="po-muted">Authored accounts, refreshed with each publication. Reviewed proof comparisons follow below.</p>'+items.map(function(r){
     return '<article><h3><a href="/live?session='+encodeURIComponent(poText(r.session_id))+'">Session '+poEsc(r.session_id)+' · '+poEsc(r.title)+'</a></h3><p>'+poEsc(r.outcome)+'</p><p class="po-freshness">'+poEsc(r.author)+' · Recorded '+poEsc(poDate(r.recorded_at))+(r.conflict?' · Conflicting accounts':r.evidence_valid===false?' · Evidence missing':'')+'</p></article>';
-  }).join('')+'</section>';
+  }).join('')+updates+'</section>';
 }
 function renderProgress(data) {
   if(arguments.length===0) data=PP_PROGRESS.data;

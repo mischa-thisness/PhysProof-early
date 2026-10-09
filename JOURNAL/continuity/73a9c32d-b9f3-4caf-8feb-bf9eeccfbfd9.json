@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "kind": "session",
+  "author": "Codex",
+  "session_id": "928",
+  "investigation_id": "dashboard-reader-refresh",
+  "title": "Fresh records, dated evidence",
+  "outcome": "The heartbeat loading defect is fixed and covered by production-state and browser regressions. Live-only telemetry, larger footer text, visible glossary pictographs and a shorter Explore menu are implemented. Progress shows the latest authored session and a snapshot timestamp while preserving old review dates. The full local Lean build passed 8,936 jobs; production publication is pending at this checkpoint.",
+  "changes": [
+    "Heartbeat state initializes correctly, concurrent callers share a request, and failed requests time out with an explicit retry.",
+    "Progress rebuilds session accounts at publication and open pages check for updates every minute.",
+    "The seven reader comments are addressed with focused layout, glossary and navigation changes."
+  ],
+  "uncertainty": "A fresh snapshot does not establish a fresh mathematical review. No independent kernel replay was performed, and public deployment still requires readback.",
+  "next_decision": "Confirm the deployed UI and source/freshness checks, then append a publication receipt.",
+  "evidence": [
+    {
+      "label": "Authored technical account",
+      "path": "JOURNAL/session-928.md"
+    },
+    {
+      "label": "Browser regression",
+      "path": "META/s928-dashboard-reader-refresh/browser.log"
+    },
+    {
+      "label": "Production heartbeat-state regression",
+      "path": "META/s928-dashboard-reader-refresh/heartbeat.log"
+    }
+  ],
+  "id": "73a9c32d-b9f3-4caf-8feb-bf9eeccfbfd9",
+  "recorded_at": "2026-10-09T17:39:43.446349Z"
+}

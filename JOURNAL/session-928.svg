@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+<!-- LAYOUT
+(28,32,500,17,"Freshness belongs to the observation")
+(28,85,190,13,"RECORDS ARRIVE")
+(28,204,200,14,"A stream changes over time.")
+(340,85,220,13,"SNAPSHOT AT t₂")
+(369,135,170,16,"Observed at t₂")
+(369,178,170,16,"Reviewed at t₁")
+(651,85,215,13,"TWO DISTINCT CLAIMS")
+(651,135,208,14,"This is what we last saw.")
+(651,178,208,14,"This is what was checked.")
+(28,252,830,18,"A recent snapshot can faithfully carry an older claim.")
+(28,290,790,11,"SESSION 928 · information age · conceptual illustration · Codex")
+-->
+<title id="title">An observation date and a review date convey different information</title>
+<desc id="desc">An incoming record stream feeds a snapshot. The snapshot carries both its observation time and the older review time; copying information does not recheck its claim.</desc>
+<rect width="900" height="300" rx="16" fill="#132228"/>
+<g font-family="sans-serif" fill="#eeeede">
+<text x="28" y="32" font-size="17">Freshness belongs to the observation</text>
+<g fill="#90d8cb" font-size="13"><text x="28" y="85">RECORDS ARRIVE</text><text x="340" y="85">SNAPSHOT AT t₂</text><text x="651" y="85">TWO DISTINCT CLAIMS</text></g>
+<path d="M35 134H273M263 127l10 7-10 7M35 174H273M263 167l10 7-10 7" fill="none" stroke="#60838a" stroke-width="2"/>
+<g fill="#90d8cb"><circle cx="56" cy="134" r="6"/><circle cx="111" cy="134" r="6"/><circle cx="202" cy="134" r="6"/></g>
+<g fill="#e5b979"><path d="M66 168h12v12H66zM160 168h12v12h-12z"/></g>
+<text x="28" y="204" font-size="14" fill="#c1cfd0">A stream changes over time.</text>
+<path d="M292 152H325M315 145l10 7-10 7" fill="none" stroke="#90d8cb" stroke-width="2"/>
+<rect x="340" y="101" width="265" height="103" rx="8" fill="#1c343b" stroke="#60838a"/>
+<path d="M340 152H605" stroke="#60838a"/>
+<circle cx="353" cy="130" r="4" fill="#90d8cb"/>
+<path d="M349 168h8v8h-8z" fill="#e5b979"/>
+<text x="369" y="135" font-size="16">Observed at t₂</text><text x="369" y="178" font-size="16">Reviewed at t₁</text>
+<path d="M605 130H635M605 173H635" stroke="#60838a" stroke-width="2"/>
+<text x="651" y="135" font-size="14">This is what we last saw.</text><text x="651" y="178" font-size="14">This is what was checked.</text>
+<text x="28" y="252" font-size="18">A recent snapshot can faithfully carry an older claim.</text>
+<text x="28" y="290" font-size="11" fill="#c1cfd0">SESSION 928 · information age · conceptual illustration · Codex</text>
+</g></svg>

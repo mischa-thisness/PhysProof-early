@@ -37,10 +37,15 @@ class ProgressTests(unittest.TestCase):
             add_record(root,record('9','older'))
             add_record(root,record('10','newer'))
             add_record(root,record('10','independent'))
+            add_record(root,dict(schema_version=1,kind='followup',author='Codex',session_id='10',
+                                subject=dict(kind='investigation',id='newer'),status='open',
+                                summary='The later publication check is pending.',evidence=[]))
             result=self.mod.recent_session_activity(root)
             self.assertEqual(result['latest_session'],'10')
             self.assertEqual({r['title'] for r in result['items']},{'newer','independent'})
             self.assertTrue(all('recorded_at' in r for r in result['items']))
+            self.assertEqual(result['items'][0]['title'],'independent')
+            self.assertEqual(result['followups'][0]['summary'],'The later publication check is pending.')
             self.assertIn('distinct from reviewed',result['limits'][0])
 
     def inv(self, **kinds):

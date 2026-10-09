@@ -101,6 +101,8 @@ async function main() {
   const sessions = fixture();
   sessions.methodology.annotation_status = 'stale';
   sessions.session_activity = {items: [{session_id:'928', title:'Recovered heartbeat loading', outcome:'Cold loads recover.', author:'Codex', recorded_at:'2026-10-09T12:00:00Z', evidence_valid:true}]};
+  sessions.session_activity.followups = [{author:'Codex',recorded_at:'2026-10-09T13:00:00Z',summary:'Public readback checked.',evidence_valid:true}];
+  assert.match(render(sessions), /Dated update[\s\S]*Public readback checked/);
   assert.match(context.renderProgressSummary(sessions), /Latest recorded: s928/);
   assert.match(context.renderProgressSummary(sessions), /proof review needs updating/);
   assert.match(render(sessions), /<time datetime="2026-10-04T12:00:00Z">/);

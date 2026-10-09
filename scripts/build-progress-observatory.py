@@ -451,7 +451,11 @@ def recent_session_activity(root):
             'investigation_id','evidence_valid','conflict')
     items=[{k:row.get(k) for k in fields} for sid in ids
            for row in reversed(sessions[sid].get('records',[sessions[sid]]))]
+    followups=[{k:row.get(k) for k in ('id','author','recorded_at','summary','status',
+                                     'evidence_valid','conflict')}
+               for row in report.get('followups',[]) if row.get('session_id') in ids]
     return dict(status='available' if items else 'unavailable',items=items,
+                followups=followups,
                 latest_session=ids[0] if ids else None,
                 limits=['Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts.'])
 
