@@ -260,6 +260,8 @@ import PhysProof.Physics.Quantum.GridLocalSupport
 import PhysProof.Physics.Quantum.GridEdgeGround
 import PhysProof.Physics.Quantum.GridComplementEntropy
 import PhysProof.Physics.Quantum.LocalEntropyChange
+import PhysProof.Physics.Quantum.GridNestedReduction
+import PhysProof.Physics.Quantum.GridCrossingEntropy
 import PhysProof.Targets.GridAreaLaw
 import PhysProof.Foundations.Complexity.QMA
 import PhysProof.Foundations.Complexity.QMAUnitary
