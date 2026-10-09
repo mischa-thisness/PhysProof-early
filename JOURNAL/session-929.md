@@ -98,3 +98,17 @@ intact. Four actual shell-block regressions and all 23 existing workflow tests
 pass, with shell syntax clean. The old selector is a failing mutation control.
 The [failure log and repair evidence](../META/s929-closeout-artifact-selection/README.md)
 are retained. Normal publication remains pending a retry at this checkpoint.
+
+## Publication followup — 2026-10-09, 19:25 UTC
+
+The normal retry closed session 929 in 464 seconds and deployed revision
+`af4ff3335d0ac66bb66008b86dd20cb8d166d496`. The final freshness check returned
+zero stale, fidelity, regression, inconclusive or instrument failures. The
+[retry receipt](../META/s929-closeout-artifact-selection/publication.json)
+retains the publication log. Session 930 startup then reserved the next number.
+
+The combined deployment also included the dashboard chat's physics statistics
+work. Its [independent public readback](../META/s928-physics-stat-audit/publication.json)
+checks the same deployed revision, numerical consistency and all five interactive
+reports. These publication receipts do not alter the broader kernel-replay limit
+recorded above.

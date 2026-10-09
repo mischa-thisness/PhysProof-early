@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "id": "s929-codex-global-reversal-publication",
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "929",
+  "investigation_id": "horizontal-lift-global-reversal",
+  "subject": {
+    "kind": "investigation",
+    "id": "horizontal-lift-global-reversal"
+  },
+  "status": "verified",
+  "summary": "The normal session-929 retry closed successfully and deployed af4ff3335d0ac66bb66008b86dd20cb8d166d496 with zero stale, fidelity, regression, inconclusive or instrument failures. The assigned-session artifact-selection repair passed the actual closeout without a bypass. Independent public API and browser checks from the dashboard investigation verify the combined revision. This is publication evidence; whole-project kernel replay remains unverified after its 900-second timeout. Session 930 has begun.",
+  "evidence": [
+    {
+      "label": "Normal retry publication receipt",
+      "path": "META/s929-closeout-artifact-selection/publication.json"
+    },
+    {
+      "label": "Independent combined-revision readback",
+      "path": "META/s928-physics-stat-audit/publication.json"
+    },
+    {
+      "label": "Authored technical followup",
+      "path": "JOURNAL/session-929.md"
+    }
+  ],
+  "recorded_at": "2026-10-09T19:25:48.570864Z"
+}

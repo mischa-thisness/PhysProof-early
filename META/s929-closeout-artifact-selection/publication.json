@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T19:25:21.037908+00:00",
+  "deployed_commit": "af4ff3335d0ac66bb66008b86dd20cb8d166d496",
+  "selector_fix_commit": "749d63874",
+  "result": "Normal session-929 closeout and loop publication succeeded; session 930 startup began.",
+  "checks": [
+    "Session 929 Complete    (464s)",
+    "exit 0 \u2014 0 STALE, 0 FIDELITY, 0 REGRESSED, 0 INCONCLUSIVE, 0 instrument failure(s)",
+    "\u2713 deployed to live dashboard"
+  ],
+  "scope": "Pipeline publication and live header freshness, not a new Lean kernel replay.",
+  "log": {
+    "path": "META/s929-closeout-artifact-selection/retry-publication.log.gz",
+    "sha256": "78f07e92ddfa3fd99f148b1800e9306fe9de5b288bd918afbc42955157caf758",
+    "uncompressed_sha256": "ca038c472f4afb4f4c6592194b9576505b2190e31b1c054dd4acae08c820c5f9"
+  }
+}

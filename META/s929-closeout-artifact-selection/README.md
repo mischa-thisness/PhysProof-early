@@ -25,3 +25,11 @@ is included in `make test`. These checks exercise selection and the existing
 missing-file guard; they do not certify artwork rendering or deployment.
 
 Normal closeout and publication are pending a retry at this checkpoint.
+
+## Retry outcome — 2026-10-09
+
+The normal retry succeeded: session 929 closed in 464 seconds, then the combined
+code deployment passed with zero freshness failures. See `publication.json` and
+`retry-publication.log.gz`. The loop subsequently reserved session 930. This
+confirms the repaired selector passed the real publication path without a gate
+bypass.
