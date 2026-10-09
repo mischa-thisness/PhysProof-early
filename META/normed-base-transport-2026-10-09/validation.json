@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T20:28:52.178108+00:00",
+  "source_commit": "d425d32ec69e029afff08ad5145a5390f23b1294",
+  "source_files_match_commit": true,
+  "scope": "Cached isolated-worktree full build and fresh one-module kernel replay against imported environments. Main integration, dependency-wide replay and fresh public bootstrap are not claimed.",
+  "input_sha256": {
+    "PhysProof/Geometry/FiberBundle/NormedBaseTransport.lean": "73ac0592796e2ec5bc4f4180f41726bd221119bc6d8f71cae4f06f805c2c7d74",
+    "PhysProof.lean": "8b0698b2d519cd2e3ea2b652b1c20028785d939c2cf4b22fc77bf87763a7abd6",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/NormedBaseTransport.olean": "194bcabed8949f1acc31c9ba4f8b22bd26bbdd8b134ad7ee1b7c1564a450055f",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/NormedBaseTransport.olean.hash": "5108d33ae8793704de4e6f4d1349439a0ef10bcbfd584f3d1cc9e71e45a1ba8d"
+  },
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Geometry.FiberBundle.NormedBaseTransport",
+      "exit_code": 0,
+      "result": "8276 jobs; eleven pure-kernel guards and concrete four-dimensional example pass."
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8945 jobs; six linters, zero errors in 18144 declarations plus 20064 generated."
+    },
+    {
+      "command": "timeout -k 30 180 lake env .lake/lean4checker/.lake/build/bin/lean4checker --num-workers=2 PhysProof.Geometry.FiberBundle.NormedBaseTransport",
+      "exit_code": 0,
+      "result": "One module checked successfully under the shared environment-check lock."
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "95d20587ab5b024e320af56a30b482b6f7401bbe31037316aa1967e37e57b66f",
+      "uncompressed_sha256": "ec75d1c7a0bff380cefb8616742a1f90afcad8e38e53216b36ea265ac23ace56"
+    },
+    "full-build.log.gz": {
+      "sha256": "91704dbb5ad5f48d630a74a24914cb94979c61f699895972fbffbeefd5c6c71c",
+      "uncompressed_sha256": "abae3af259cf72082b86f704b68f315ee1600adbabfd930d932422534b5d0f44"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "bcb443446341267ec3d28037a7c4a07d4952ead2de3600ca7c07e104f534d7bf",
+      "uncompressed_sha256": "196a469668107f41f11cb04e866134b0747e03bb3f4b0efb6585e312c2b73e03"
+    }
+  }
+}

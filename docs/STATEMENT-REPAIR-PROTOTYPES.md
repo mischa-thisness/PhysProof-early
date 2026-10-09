@@ -413,3 +413,17 @@ The full isolated build passes 8,944 jobs and six linters; fresh one-module
 replay succeeds. See `JOURNAL/quaternion-bundle-geometry-2026-10-09.md` and its
 receipt. These facts concern the concrete quaternion product bundle, not a
 new general principal-bundle structure or a legacy signature migration.
+
+### Real normed base transport (2026-10-09)
+
+`NormedBaseTransport.lean` constructs unitary interval ODE transport for a
+smooth anti-Hermitian continuous-linear one-form on an open subset of any
+real normed space. Existence, uniqueness and the total coordinate derivative
+are proved. The original planar connection embeds definitionally; a
+four-dimensional quaternion example uses every coordinate and contains
+noncommuting coefficients. Eleven pure-kernel guards, the full 8,945-job
+worktree build, six linters and fresh one-module replay pass. See the
+[technical account](../JOURNAL/normed-base-transport-2026-10-09.md) and
+[source-bound receipt](../META/normed-base-transport-2026-10-09/validation.json).
+Main integration, the corresponding actual quaternion-sphere manifold
+bridge over a general base, and legacy migration remain pending.
