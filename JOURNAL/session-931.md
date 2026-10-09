@@ -107,3 +107,14 @@ identifies the concrete result and the remaining public signature choices.
 The default documentation verifier selected a Claude transcript rather than
 this Codex chat; that report does not establish this chat's reading compliance.
 Session publication remains pending normal closeout.
+
+## Publication followup — 2026-10-09
+
+Normal closeout pushed `26705355cc9f1d8c38531d4992e19192e1dbe629` to origin and
+deployed the dashboard. The full publication check returned exit 0 with no
+stale, fidelity, regression, inconclusive or instrument findings. See the
+[publication receipt](../META/s931-manifold-integration/publication.json).
+The SourceHut mirror failed SSH authentication; this does not alter the
+successful origin push or dashboard readback. Whole-project replay remains
+unverified after its separately recorded timeout. Subsequent normed-base
+extensions are being checked in the isolated continuation worktree.

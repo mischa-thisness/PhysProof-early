@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T20:40:02.403999+00:00",
+  "deployed_commit": "26705355cc9f1d8c38531d4992e19192e1dbe629",
+  "publication_record": {
+    "nonce": "eb9241b08ca24578aecd2758650028f0",
+    "response_timestamp": "2026-10-09T20:35:33.024Z",
+    "git_hash": "26705355c",
+    "physproof_tree": "be57c5236a3896ea932a2951ba16a9919d102463",
+    "tree_fingerprint": "86b2546f9034a7039d3fdfcc319606694436d504f00305ebc4ab31a411061155",
+    "synced_at_local": "2026-10-09T20:35:34.382693+00:00",
+    "git_hash_full": "26705355cc9f1d8c38531d4992e19192e1dbe629",
+    "tree_dirty": false,
+    "seat": "legion-cachy",
+    "refresh_started_at": "2026-10-09T20:34:40.719659+00:00",
+    "refresh_finished_at": "2026-10-09T20:35:26.084271+00:00"
+  },
+  "result": "Normal session-931 closeout and loop publication succeeded. Subsequent research remains on isolated continuation branches.",
+  "checks": [
+    "Session 931 Complete (548s)",
+    "exit 0: 0 STALE, 0 FIDELITY, 0 REGRESSED, 0 INCONCLUSIVE, 0 instrument failures",
+    "Dashboard verified and live; deployed to live dashboard"
+  ],
+  "scope": "Pipeline publication and live header freshness, not a new Lean kernel replay. The SourceHut mirror failed SSH authentication; origin push and dashboard deployment succeeded.",
+  "log": {
+    "path": "META/s931-manifold-integration/publication.log.gz",
+    "sha256": "8dd3cee88549dce9153aca51508684f251b7a8b53c0e7b63e04a28254e09e9ed",
+    "uncompressed_sha256": "b1b293993faf17d78a67878441a07a922a65510d0eb0832a8c06137cfecb18f0"
+  }
+}
