@@ -82,3 +82,15 @@ sourceEvents.length=0;
 body.onclick({target:{closest:()=>targetWith('data-ev-bound','chsh-violation')}});
 assert.deepEqual(sourceEvents,['close:validation-modal','source:PhysProof/Physics/Quantum/BellTheorem.lean']);
 console.log('PASS benchmark and bundled-check source handoffs dismiss the report before opening the source dialog');
+
+vm.runInContext(source('openLeanFile'),ctx);
+ctx.leanHistory=[{file:'PhysProof/Validation/MutationTest.lean',line:0}];ctx.leanHistoryIdx=0;
+ctx.history={}; const reopened=[];
+ctx.openModal=id=>reopened.push('open:'+id);
+ctx.scrollToLeanLine=line=>reopened.push('line:'+line);
+ctx.updateLeanNav=()=>{};
+ctx.loadLeanFileInto=()=>{throw new Error('Cached reopening should preserve the loaded source');};
+ctx.openLeanFile('PhysProof/Validation/MutationTest.lean',12);
+assert.deepEqual(reopened,['open:lean-file-modal','line:12']);
+assert.equal(ctx.leanHistory.length,1);
+console.log('PASS reopening the same cached Lean file reveals the dialog before jumping and preserves history');

@@ -13924,6 +13924,8 @@ function openLeanFile(filePath, jumpToLine) {
     if (leanHistory.length > 50) { leanHistory.shift(); }
     leanHistoryIdx = leanHistory.length - 1;
   } else {
+    // The cached file may belong to a viewer the reader has since closed.
+    openModal('lean-file-modal');
     cur.line = jumpToLine || 0;
     if (jumpToLine) scrollToLeanLine(jumpToLine);
     updateLeanNav();
