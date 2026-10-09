@@ -359,3 +359,16 @@ success and pure-kernel dependency guards are distinct from a fresh environment
 replay. The capsule fix's browser fixture and normal dashboard smoke pass;
 the original continuity geometry suite exposed a pre-existing 106px toolbar
 height at 1440px in the starting checkout.
+
+### Quaternion moving-frame and total-smoothness followup — 2026-10-09
+
+The isolated `QuaternionSphereFrame.lean` and `QuaternionSphereSmooth.lean`
+continuation proves moving left-frame covariance using the actual product
+manifold differential, including its base derivative term, and smoothness of
+the connection evaluation on the genuine total tangent bundle. The rotating
+frame's nonzero derivative is a concrete control. The full cached build passed
+8,941 jobs and all six linters; fresh two-module replay passed. See the
+[technical account](../JOURNAL/quaternion-sphere-smoothness-2026-10-09.md) and
+[source-bound receipt](../META/quaternion-sphere-bridge-2026-10-09/smoothness/validation.json).
+Main integration, the assembled interval curve's manifold derivative and the
+separately reviewed legacy migration remain pending at this checkpoint.
