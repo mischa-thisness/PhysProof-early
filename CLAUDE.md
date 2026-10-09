@@ -9,7 +9,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 The state below is generated context, not proof that the current checkout builds.
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-09T15:36:52-06:00 -->
+<!-- Last updated: 2026-10-09T16:22:12-06:00 -->
 
 ## Current Project State
 
@@ -42,7 +42,7 @@ Build completed successfully.
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       933 sessions
+       934 sessions
 
 ### Next Priority
 (check latest journal)

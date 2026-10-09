@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T15:33:29.098285",
+  "generated": "2026-10-09T16:17:48.596276",
   "stats": {
     "total": 10,
     "open": 9,
@@ -34005,9 +34005,9 @@
       "estimated_lines": 0,
       "blocked_by": [],
       "blocks": [],
-      "attempts": 1,
-      "last_attempt": "2026-10-09T11:35:19.342879",
-      "last_attempt_notes": "[partial] mathlib-lookup: Fourier conjugation and real multiplication operators: Searched Mathlib and in-house analysis for Kato-Rellich, Friedrichs and relative-bound APIs; found Lp.fourierTransform\u2097\u1d62, SchwartzMap.toLp_fourier_eq, UnboundedOperator.conjugate_isSelfAdjoint and unbdMulOp_isSelfAdjoint. These supply a free-Laplacian construction route but do not establish the Coulomb perturbation or Schwartz core. Next named obligations: coulombAction_memLp and a relative-Laplacian estimate in a new PhysProof/Analysis/CoulombForm/CoulombOperator.lean. Search only: no compiled proof or target closure claimed.",
+      "attempts": 5,
+      "last_attempt": "2026-10-09T16:17:31.815141",
+      "last_attempt_notes": "[partial] probe: nonzero test domain and positive-charge L2 distinction: Kernel controls exhibit a compact smooth bump with nonzero L2 embedding. Charges 1 and 2 produce different L2 test-action outputs on that same input. Continuity away from the nucleus upgrades the center discrepancy beyond a measure-zero point. These verify the constructed action is nontrivial and charge-dependent; they do not prove self-adjointness or close the target.",
       "tags": [],
       "dummy_model_candidate": null,
       "is_axiom_candidate": false,
@@ -34025,6 +34025,34 @@
           "result": "partial",
           "reason": "Searched Mathlib and in-house analysis for Kato-Rellich, Friedrichs and relative-bound APIs; found Lp.fourierTransform\u2097\u1d62, SchwartzMap.toLp_fourier_eq, UnboundedOperator.conjugate_isSelfAdjoint and unbdMulOp_isSelfAdjoint. These supply a free-Laplacian construction route but do not establish the Coulomb perturbation or Schwartz core. Next named obligations: coulombAction_memLp and a relative-Laplacian estimate in a new PhysProof/Analysis/CoulombForm/CoulombOperator.lean. Search only: no compiled proof or target closure claimed.",
           "timestamp": "2026-10-09T11:35:19.342879"
+        },
+        {
+          "session": 934,
+          "strategy": "decomposition: Hardy estimate for the fixed Schwartz restriction",
+          "result": "partial",
+          "reason": "Source verification confirms the conclusion fixes every Schwartz input and the actual Coulomb action. Build the first named obligation coulombAction_memLp using linear_hardy_integrable_bound and Schwartz directional derivatives; proof is in progress, no operator or target closure claimed.",
+          "timestamp": "2026-10-09T15:59:40.669579"
+        },
+        {
+          "session": 934,
+          "strategy": "direct: Schwartz integration by parts and Hardy L2 estimate",
+          "result": "partial",
+          "reason": "Compiled CoulombDomain.lean: classical Schwartz derivatives satisfy the weak gradient identity, Hardy yields potential L2 integrability and the 4 Z^2 gradient bound, iterated derivatives are Schwartz, and coulombAction_memLp follows. Six assert_pure_kernel guards pass. Full build and replay pending. Remaining construction: dense symmetric Schwartz operator, relative-Laplacian estimate, self-adjoint extension and core uniqueness.",
+          "timestamp": "2026-10-09T16:02:16.446049"
+        },
+        {
+          "session": 934,
+          "strategy": "decomposition: dense Schwartz restriction and Green identities",
+          "result": "partial",
+          "reason": "Constructed coulombSchwartzOperator on the injective dense L2 image of Schwartz functions. RealizesCoulomb is equivalent to extending that concrete restriction. Two Green identities and the gradient-energy identity are proved. Full 8967-job build, six linters, 18 pure-kernel guards and fresh two-module replay pass at 840dd08c1. Self-adjoint extension and Schwartz core remain unproved.",
+          "timestamp": "2026-10-09T16:17:31.673990"
+        },
+        {
+          "session": 934,
+          "strategy": "probe: nonzero test domain and positive-charge L2 distinction",
+          "result": "partial",
+          "reason": "Kernel controls exhibit a compact smooth bump with nonzero L2 embedding. Charges 1 and 2 produce different L2 test-action outputs on that same input. Continuity away from the nucleus upgrades the center discrepancy beyond a measure-zero point. These verify the constructed action is nontrivial and charge-dependent; they do not prove self-adjointness or close the target.",
+          "timestamp": "2026-10-09T16:17:31.815141"
         }
       ],
       "proof_kind": "open"

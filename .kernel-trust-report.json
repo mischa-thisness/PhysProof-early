@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T21:04:10.772889+00:00",
+  "generated": "2026-10-09T21:38:04.478447+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -2048,6 +2048,9 @@
     "PhysProof.Physics.Quantum.DirichletBox": "kernel-pure",
     "PhysProof.Physics.Quantum.EntangledGames": "kernel-pure",
     "PhysProof.Physics.Quantum.GridEntropy": "kernel-pure",
+    "PhysProof.Physics.Quantum.GridLocalAction": "kernel-pure",
+    "PhysProof.Physics.Quantum.GridLocalOperator": "kernel-pure",
+    "PhysProof.Physics.Quantum.GridProductGround": "kernel-pure",
     "PhysProof.Physics.Quantum.GridState": "kernel-pure",
     "PhysProof.Physics.Quantum.GroverThreeQubit": "kernel-pure",
     "PhysProof.Physics.Quantum.HarmonicOscillator": "kernel-pure",
@@ -2193,9 +2196,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 639,
-    "modules": 639,
-    "import_edges": 1464,
+    "files_scanned": 642,
+    "modules": 642,
+    "import_edges": 1467,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2214,12 +2217,12 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 565,
+      "kernel-pure": 568,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 68
     },
     "module_tier_pct": {
-      "kernel-pure": 88.4,
+      "kernel-pure": 88.5,
       "compiler-trusted-direct": 0.9,
       "compiler-trusted-transitive": 10.6
     },

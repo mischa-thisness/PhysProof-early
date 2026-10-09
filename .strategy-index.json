@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T15:33:30.004695",
+  "generated": "2026-10-09T16:17:49.782658",
   "curated_patterns": [],
   "journal_insights": [
     {
@@ -44530,6 +44530,46 @@
       "type": "discovery",
       "context": "grid-local-action",
       "description": "The coefficient matrix transforms as a C inside and C b-transpose outside. Exterior unitarity cancels in C C-adjoint, preserving the exact reduced matrix and its entropy. Targeted build and nine pure-kernel guards pass; full build and integration remain pending. || A reversible shuffle of the outsid"
+    },
+    {
+      "type": "discovery",
+      "context": "grid-support",
+      "description": "Isolated target build passes 8317 jobs and nine pure-kernel guards: nested support, disjoint commutation, unchanged disjoint terms, and norm-preserving unitary conjugation. Full build and fresh replay pending; main integration belongs to the next iteration. || A reversible change at a few sites leav"
+    },
+    {
+      "type": "discovery",
+      "context": "grid-edge-ground",
+      "description": "Targeted construction compiles: a unitary supported on one grid edge turns the product Hamiltonian into onsite terms plus one edge interaction of norm at most two, retaining unique ground energy zero and full-system gap one. Adding an explicit 2x2 local-unitary instantiation before full checks. || C"
+    },
+    {
+      "type": "discovery",
+      "context": "local-entropy-change",
+      "description": "The finite mixed-state bound passes kernel guards: equal untouched marginals imply absolute entropy change at most twice log of the changed subsystem dimension. A qubit-versus-pure control has the same trivial exterior and entropy difference log 2, so unchanged exterior is not entropy invariance. Gr"
+    },
+    {
+      "type": "strategy",
+      "context": "session_934",
+      "description": "session 934: briefing ingested; specific strategy events to follow as work begins"
+    },
+    {
+      "type": "strategy",
+      "context": "grid-integration",
+      "description": "Integrate the six isolated grid and entropy modules after passing full build and dashboard smoke; then rebuild and replay canonical main. Next proof work follows the new Coulomb objective."
+    },
+    {
+      "type": "strategy",
+      "context": "coulomb-domain",
+      "description": "Construct the Schwartz-to-L2 domain bridge in Physics/Quantum/CoulombDomain.lean using existing Hardy estimates and Mathlib integration by parts. Preserve the self-adjoint existence/uniqueness target and its fixed differential action."
+    },
+    {
+      "type": "discovery",
+      "context": "grid-integration",
+      "description": "Canonical integration passes: 8964 build jobs, six linters, fresh replay of all six selected modules, and a 648-file source audit with no actionable findings. Whole-project replay is still pending and will be bound to the quiet main tree."
+    },
+    {
+      "type": "discovery",
+      "context": "coulomb-domain",
+      "description": "The first analytic domain obligation now compiles with six pure-kernel guards: every Schwartz input has an L2 Coulomb output, and the potential squared norm is bounded by four Z squared times gradient energy. Full isolated build is running; self-adjoint realization remains open. || A singular point "
     }
   ],
   "effectiveness": [
@@ -50097,7 +50137,7 @@
     "journal_insights": 5517,
     "successful_attempts": 332,
     "failed_attempts": 261,
-    "activity_events": 39,
+    "activity_events": 47,
     "effectiveness_scored": 362
   },
   "by_module": {

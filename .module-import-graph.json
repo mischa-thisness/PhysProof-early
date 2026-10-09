@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T21:34:38.295087+00:00",
+  "generated": "2026-10-09T22:19:07.630157+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -497,17 +497,23 @@
     "PhysProof.Physics.Quantum.CloningOptimality",
     "PhysProof.Physics.Quantum.DirichletBox",
     "PhysProof.Physics.Quantum.EntangledGames",
+    "PhysProof.Physics.Quantum.GridComplementEntropy",
+    "PhysProof.Physics.Quantum.GridEdgeGround",
     "PhysProof.Physics.Quantum.GridEntropy",
     "PhysProof.Physics.Quantum.GridLocalAction",
     "PhysProof.Physics.Quantum.GridLocalOperator",
+    "PhysProof.Physics.Quantum.GridLocalSupport",
+    "PhysProof.Physics.Quantum.GridLocalUnitary",
     "PhysProof.Physics.Quantum.GridProductGround",
     "PhysProof.Physics.Quantum.GridState",
+    "PhysProof.Physics.Quantum.GridUnitaryGround",
     "PhysProof.Physics.Quantum.GroverThreeQubit",
     "PhysProof.Physics.Quantum.HarmonicOscillator",
     "PhysProof.Physics.Quantum.HilbertSpaceQM",
     "PhysProof.Physics.Quantum.HydrogenForm",
     "PhysProof.Physics.Quantum.IdentityChannelCapacity",
     "PhysProof.Physics.Quantum.JacobsonDerivation",
+    "PhysProof.Physics.Quantum.LocalEntropyChange",
     "PhysProof.Physics.Quantum.MandelstamTammConstant",
     "PhysProof.Physics.Quantum.MerminGHZ",
     "PhysProof.Physics.Quantum.Pauli",
@@ -4547,6 +4553,14 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Physics.Quantum.GridComplementEntropy",
+      "to": "PhysProof.Physics.Quantum.GridEntropy"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridEdgeGround",
+      "to": "PhysProof.Physics.Quantum.GridLocalSupport"
+    },
+    {
       "from": "PhysProof.Physics.Quantum.GridEntropy",
       "to": "PhysProof.Physics.Quantum.GridState"
     },
@@ -4563,8 +4577,24 @@
       "to": "PhysProof.Physics.Quantum.GridEntropy"
     },
     {
+      "from": "PhysProof.Physics.Quantum.GridLocalSupport",
+      "to": "PhysProof.Physics.Quantum.GridUnitaryGround"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridLocalUnitary",
+      "to": "PhysProof.Physics.Quantum.GridLocalAction"
+    },
+    {
       "from": "PhysProof.Physics.Quantum.GridProductGround",
       "to": "PhysProof.Physics.Quantum.GridEntropy"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridUnitaryGround",
+      "to": "PhysProof.Physics.Quantum.GridLocalUnitary"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridUnitaryGround",
+      "to": "PhysProof.Physics.Quantum.GridProductGround"
     },
     {
       "from": "PhysProof.Physics.Quantum.GroverThreeQubit",
@@ -4604,6 +4634,10 @@
     },
     {
       "from": "PhysProof.Physics.Quantum.JacobsonDerivation",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.LocalEntropyChange",
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
@@ -6516,14 +6550,14 @@
     }
   ],
   "stats": {
-    "node_count": 642,
-    "edge_count": 1467,
-    "external_count": 413,
-    "total_bytes": 20080910,
-    "avg_bytes_per_module": 31278.7,
-    "root_count": 120,
+    "node_count": 648,
+    "edge_count": 1474,
+    "external_count": 414,
+    "total_bytes": 20111012,
+    "avg_bytes_per_module": 31035.5,
+    "root_count": 121,
     "leaf_count": 60,
-    "max_fan_in": 222,
+    "max_fan_in": 223,
     "max_fan_out": 83,
     "subareas": {
       "Algebra": 6,
@@ -6538,7 +6572,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
-      "Physics": 94,
+      "Physics": 100,
       "Targets": 17,
       "Topology": 2,
       "Util": 5,
@@ -6710,7 +6744,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        222
+        223
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -6971,9 +7005,10 @@
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
     "PhysProof.Physics.Quantum.CloningOptimality",
-    "PhysProof.Physics.Quantum.GridLocalAction",
-    "PhysProof.Physics.Quantum.GridProductGround",
+    "PhysProof.Physics.Quantum.GridComplementEntropy",
+    "PhysProof.Physics.Quantum.GridEdgeGround",
     "PhysProof.Physics.Quantum.HydrogenForm",
+    "PhysProof.Physics.Quantum.LocalEntropyChange",
     "PhysProof.Targets.CapstoneVacuityAudit",
     "PhysProof.Targets.ConstructiveProofChain",
     "PhysProof.Targets.GrandUnification",

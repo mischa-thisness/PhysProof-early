@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T21:34:42.346196+00:00",
+  "generated": "2026-10-09T22:19:12.749399+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -1066,6 +1066,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [Square, Rectangle, uIcc_of_le (by simp; linarith), uIcc_of_le (by simp; linarith)]   simp  @[simp]"
+    },
+    {
+      "name": "abs_entropy_sub_le_of_marginal_entropy_eq",
+      "file": "PhysProof/Physics/Quantum/LocalEntropyChange.lean",
+      "line": 23,
+      "unused": [
+        "h"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have h\u03c1up := S\u1d65\u2099_subadditivity \u03c1   have h\u03c3up := S\u1d65\u2099_subadditivity \u03c3   have h\u03c1low := S\u1d65\u2099_triangle_ineq_one_way \u03c1.SWAP   have h\u03c3low := S\u1d65\u2099_triangle_ineq_one_"
     },
     {
       "name": "approx_of_continuous",
@@ -3325,10 +3337,10 @@
     }
   ],
   "stats": {
-    "total_findings": 269,
+    "total_findings": 270,
     "findings_with_3plus": 17,
     "high_confidence": 15,
-    "low_confidence": 254,
+    "low_confidence": 255,
     "high_confidence_3plus": 3
   }
 }

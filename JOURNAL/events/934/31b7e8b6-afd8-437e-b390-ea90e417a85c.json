@@ -1,0 +1,15 @@
+{
+  "type": "lakebuild",
+  "target": "Physics.Quantum.CoulombSchwartzOperator",
+  "message": "FAIL 8s · 4 errors · error: CoulombSchwartzOperator.lean:202:40: Application type mismatch: The argument error: CoulombSchwartzOperator.lean:229:0: assert_pure_kernel failed: 'PhysProof.HydrogenForm.coulombTestAction_charge_control' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed). ",
+  "timestamp": "2026-10-09T22:13:59.294454+00:00",
+  "git_hash": "83e6ab943",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "event_id": "31b7e8b6-afd8-437e-b390-ea90e417a85c",
+  "session_id": "934",
+  "investigation_id": "coulomb-schwartz",
+  "agent": "Codex",
+  "attribution": "explicit"
+}

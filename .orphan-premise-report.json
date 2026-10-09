@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T21:04:08.675097+00:00",
+  "generated": "2026-10-09T21:38:02.807506+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -4035,7 +4035,7 @@
   ],
   "skipped_external": {
     "distinct_symbols": 275,
-    "total_occurrences": 8561,
+    "total_occurrences": 8613,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
@@ -4068,7 +4068,11 @@
       ],
       [
         "Matrix",
-        238
+        256
+      ],
+      [
+        "Finset",
+        229
       ],
       [
         "TopologicalSpace",
@@ -4089,10 +4093,6 @@
       [
         "CompleteSpace",
         202
-      ],
-      [
-        "Finset",
-        195
       ],
       [
         "MeasurableSet",
@@ -4161,8 +4161,8 @@
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 109,
-    "total_occurrences": 2750,
+    "distinct_symbols": 112,
+    "total_occurrences": 2793,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -4202,6 +4202,10 @@
         49
       ],
       [
+        "Configuration",
+        43
+      ],
+      [
         "FiniteSpectrum",
         41
       ],
@@ -4226,6 +4230,10 @@
         32
       ],
       [
+        "State",
+        31
+      ],
+      [
         "SchwartzSpace4",
         29
       ],
@@ -4238,10 +4246,6 @@
         25
       ],
       [
-        "Configuration",
-        24
-      ],
-      [
         "Cfg",
         24
       ],
@@ -4252,10 +4256,6 @@
       [
         "Itinerary",
         23
-      ],
-      [
-        "State",
-        20
       ],
       [
         "Total",
@@ -4345,15 +4345,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 639,
-    "declarations_parsed": 17469,
+    "files_scanned": 642,
+    "declarations_parsed": 17530,
     "prop_valued_defs": 113,
-    "prop_def_unfoldings": 131,
-    "definition_sites": 4250,
-    "producer_symbols": 1552,
-    "theorems_with_premises": 6676,
+    "prop_def_unfoldings": 132,
+    "definition_sites": 4256,
+    "producer_symbols": 1557,
+    "theorems_with_premises": 6727,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 2750,
+    "data_alias_premises_skipped": 2793,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 79,

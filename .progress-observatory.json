@@ -1,25 +1,35 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-09T21:22:03.704535+00:00",
-  "source_revision": "17affcc8a20a0e091af802fcf190c07e972cb6c0",
+  "generated_at": "2026-10-09T21:55:58.779311+00:00",
+  "source_revision": "2925c48c826e258a4015acaed0aadc9e4d69fab4",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "s932-codex-normed-base-and-grid-entropy",
-        "session_id": "932",
-        "title": "Normed-base transport and normalized grid entropy",
-        "outcome": "Six additive modules are integrated: actual quaternion product-manifold transport, moving frames, right principal geometry, base pullback, and a reduced grid-state entropy bridge. The final full build passes 8950 jobs and six linters; all added modules have passing scoped replays.",
+        "id": "s933-codex-grid-locality",
+        "session_id": "933",
+        "title": "A gapped grid model and exact local action",
+        "outcome": "Three grid modules integrated at b4a1e427e39c6a0a2e425611b5307c65b801d70d with a passing full build, six linters and fresh three-module replay. The product family meets the exact locality, unique-ground and full-system-gap predicates; exterior unitary action preserves the actual reduced state and entropy.",
         "author": "Codex",
-        "recorded_at": "2026-10-09T20:59:10.115902Z",
-        "record_path": "JOURNAL/continuity/s932-codex-normed-base-and-grid-entropy.json",
+        "recorded_at": "2026-10-09T21:33:02.497679Z",
+        "record_path": "JOURNAL/continuity/s933-codex-grid-locality.json",
         "investigation_id": null,
         "evidence_valid": true,
         "conflict": false
       }
     ],
-    "followups": [],
-    "latest_session": "932",
+    "followups": [
+      {
+        "id": "s933-codex-s932-publication",
+        "author": "Codex",
+        "recorded_at": "2026-10-09T21:21:26.958546Z",
+        "summary": "Session 932 published at 17affcc8a20a0e091af802fcf190c07e972cb6c0. All live header freshness checks passed; origin, SourceHut and backup succeeded. Publication does not enlarge the separately stated proof-replay scope.",
+        "status": "verified",
+        "evidence_valid": true,
+        "conflict": false
+      }
+    ],
+    "latest_session": "933",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1335,7 +1345,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "17affcc8a20a0e091af802fcf190c07e972cb6c0",
+      "to_revision": "2925c48c826e258a4015acaed0aadc9e4d69fab4",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1347,7 +1357,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "17affcc8a20a0e091af802fcf190c07e972cb6c0",
+          "to_revision": "2925c48c826e258a4015acaed0aadc9e4d69fab4",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1505,19 +1515,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "17affcc8a20a0e091af802fcf190c07e972cb6c0",
+      "revision": "2925c48c826e258a4015acaed0aadc9e4d69fab4",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "8e3803c10ac2ac76aa603a885fa1ac0be25b9bb74d706a20fb867075c70cdec3"
+      "fingerprint": "b742e5833f0abab6de1c79ea229f23051a0ece7e9884f149de4e7c42d1660182"
     },
     "replay": {
       "status": "stale",
       "revision": null,
-      "recorded_at": "2026-10-09T20:53:57Z",
-      "detail": "Environment replay: CLEAN (634 modules verified); replay verified artifacts since rebuilt (receipt fingerprint 55a15a7e2720, current c67c5e9347b2).",
-      "fingerprint": "55a15a7e2720da1d1b7ea68137b7724c38e3badbe2ec9ba9b2a091507fbe728f",
-      "current_fingerprint": "c67c5e9347b21e4f6c0d542bd71e42f57ed42569204bbfc5060307cc4927f505"
+      "recorded_at": "2026-10-09T21:28:58Z",
+      "detail": "Environment replay: CLEAN (640 modules verified); replay verified artifacts since rebuilt (receipt fingerprint c67c5e9347b2, current 5b2106a515a5).",
+      "fingerprint": "c67c5e9347b21e4f6c0d542bd71e42f57ed42569204bbfc5060307cc4927f505",
+      "current_fingerprint": "5b2106a515a5aa703300f148c910054e0dfd4bdce67df78fb0b5d111cd6378f1"
     },
     "publication": {
       "status": "stale",
@@ -1533,7 +1543,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-09T20:58:24.650188+00:00",
+      "recorded_at": "2026-10-09T21:31:31.295223+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1543,20 +1553,20 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 640,
+      "modules_measured": 643,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 7514
+      "excluded_unresolved_consumers": 7536
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "f9793841f73b70ed30dc529de6ba71920225d125",
-    "review_lag_commits": 343,
+    "review_lag_commits": 354,
     "fingerprints": {
-      "lean_sources": "8e3803c10ac2ac76aa603a885fa1ac0be25b9bb74d706a20fb867075c70cdec3",
-      "census": "9beb7a2b6ec56cc93ae0db1b5215b4f13de19432f2e2b2a339e983b5ead9b1d2",
+      "lean_sources": "b742e5833f0abab6de1c79ea229f23051a0ece7e9884f149de4e7c42d1660182",
+      "census": "1fcb6674682024c84ab34dfa72c7915f41a00df73751027fe51c34a68786b9a2",
       "annotations": "129855112b345067bb11d977d8f873af2e8d56d47be0a669cd77fa42c6259ac8"
     }
   }

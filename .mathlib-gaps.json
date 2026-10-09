@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T15:18:18.399499",
+  "generated": "2026-10-09T15:52:00.010614",
   "stats": {
     "active_gaps": 7,
     "total_file_mentions": 15,
@@ -23,6 +23,21 @@
         }
       ],
       "blocked_sorrys": [],
+      "pr_references": [],
+      "workaround": null
+    },
+    "exterior_power_norms": {
+      "id": "exterior_power_norms",
+      "description": "NormedAddCommGroup on ExteriorAlgebra (blocks fermionic Fock space)",
+      "mathlib_area": "Mathlib.LinearAlgebra.ExteriorAlgebra",
+      "file_mentions": [],
+      "blocked_sorrys": [
+        {
+          "name": "uniform_area_law_unconditional",
+          "file": "PhysProof/Targets/GridAreaLaw.lean",
+          "line": 60
+        }
+      ],
       "pr_references": [],
       "workaround": null
     },
@@ -94,21 +109,6 @@
         }
       ],
       "blocked_sorrys": [],
-      "pr_references": [],
-      "workaround": null
-    },
-    "von_neumann_entropy": {
-      "id": "von_neumann_entropy",
-      "description": "Von Neumann entropy, quantum relative entropy",
-      "mathlib_area": "(none \u2014 needs trace class first)",
-      "file_mentions": [],
-      "blocked_sorrys": [
-        {
-          "name": "uniform_area_law_unconditional",
-          "file": "PhysProof/Targets/GridAreaLaw.lean",
-          "line": 60
-        }
-      ],
       "pr_references": [],
       "workaround": null
     },

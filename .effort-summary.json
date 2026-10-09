@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-09T21:33:50Z",
+  "generated_at": "2026-10-09T22:18:14Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -50,24 +50,26 @@
       "class": "attackable",
       "verdict": "RED",
       "raw_verdict": "RED",
-      "attempts": 1,
-      "real_attempts": 1,
-      "distinct_families": 1,
-      "probes": 0,
+      "attempts": 4,
+      "real_attempts": 4,
+      "distinct_families": 3,
+      "probes": 1,
       "mathlib_searches": 1,
       "counterexample_attempts": 0,
       "postmortem_written": false,
-      "ladder_max_step": 1,
+      "ladder_max_step": 3,
       "family_counts": {
-        "mathlib-lookup": 1
+        "mathlib-lookup": 1,
+        "decomposition": 2,
+        "direct": 1
       },
       "sessions_touched": [
-        928
+        928,
+        934
       ],
       "unmet": [
-        "attempts 1/5",
-        "strategy families 1/3",
-        "probes 0/3",
+        "attempts 4/5",
+        "probes 1/3",
         "counterexample attempts 0/1"
       ]
     },
