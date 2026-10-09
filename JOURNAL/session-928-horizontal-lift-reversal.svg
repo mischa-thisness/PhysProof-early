@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-labelledby="title desc">
+  <!-- LAYOUT viewport=desktop canvas=900x300
+    (30, 27, 550, 20, "Retrace the path. Recover the fibre value.")
+    (30, 47, 510, 12, "Session 928 · local ODE reversal and finite chart itineraries")
+    (744, 27, 110, 11, "LEAN CHECKED")
+    (260, 100, 80, 13, "Chart A")
+    (573, 100, 80, 13, "Chart B")
+    (47, 115, 80, 15, "start: z")
+    (765, 114, 50, 15, "T(z)")
+    (45, 196, 80, 15, "return: z")
+    (308, 211, 340, 13, "Reverse velocity and step order to recover the input.")
+    (43, 251, 62, 17, "010011")
+    (255, 251, 190, 16, "T then T⁻¹ = identity")
+    (568, 251, 62, 17, "010011")
+    (668, 251, 170, 12, "same input recovered")
+    (30, 295, 800, 12, "Bits illustrate reversibility. The proof concerns unitary fibres; the general manifold bridge remains open.")
+  -->
+  <title id="title">Retracing transport recovers the starting fibre value</title>
+  <desc id="desc">Forward transport crosses two overlapping charts. Its inverse retraces the local paths in reverse order. Identical input and recovered bit patterns illustrate reversibility, not a separate information-theoretic theorem.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10Z" fill="context-stroke"/></marker>
+  </defs>
+  <rect width="900" height="300" rx="16" fill="#101827"/>
+  <text x="30" y="27" fill="#f4f7fb" font-family="sans-serif" font-size="20">Retrace the path. Recover the fibre value.</text>
+  <text x="30" y="47" fill="#b9c7da" font-family="sans-serif" font-size="12">Session 928 · local ODE reversal and finite chart itineraries</text>
+  <text x="744" y="27" fill="#75dbbf" font-family="sans-serif" font-size="11">LEAN CHECKED</text>
+  <rect x="242" y="78" width="228" height="137" rx="12" fill="#162b40" stroke="#62c6ea"/>
+  <rect x="430" y="78" width="228" height="137" rx="12" fill="#2c2445" fill-opacity="0.83" stroke="#c0a0f0"/>
+  <text x="260" y="100" fill="#9bdcf4" font-family="sans-serif" font-size="13">Chart A</text>
+  <text x="573" y="100" fill="#ddc7fc" font-family="sans-serif" font-size="13">Chart B</text>
+  <path d="M140 135 C235 100 290 116 340 126 S457 158 508 124 S677 108 760 135" fill="none" stroke="#75dbbf" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M760 166 C677 139 562 134 508 155 S388 183 340 157 S235 131 140 166" fill="none" stroke="#f4c77d" stroke-width="3" marker-end="url(#arrow)"/>
+  <circle cx="132" cy="135" r="7" fill="#75dbbf"/>
+  <circle cx="768" cy="135" r="7" fill="#75dbbf"/>
+  <circle cx="132" cy="166" r="7" fill="#f4c77d"/>
+  <text x="47" y="115" fill="#f4f7fb" font-family="sans-serif" font-size="15">start: z</text>
+  <text x="765" y="114" fill="#f4f7fb" font-family="sans-serif" font-size="15">T(z)</text>
+  <text x="45" y="196" fill="#f4f7fb" font-family="sans-serif" font-size="15">return: z</text>
+  <text x="308" y="211" fill="#f4c77d" font-family="sans-serif" font-size="13">Reverse velocity and step order to recover the input.</text>
+  <text x="43" y="251" fill="#9bdcf4" font-family="monospace" font-size="17">010011</text>
+  <path d="M128 246 H236" stroke="#b9c7da" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="255" y="251" fill="#f4f7fb" font-family="sans-serif" font-size="16">T then T⁻¹ = identity</text>
+  <path d="M436 246 H549" stroke="#b9c7da" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="568" y="251" fill="#9bdcf4" font-family="monospace" font-size="17">010011</text>
+  <text x="668" y="251" fill="#b9c7da" font-family="sans-serif" font-size="12">same input recovered</text>
+  <text x="30" y="295" fill="#b9c7da" font-family="sans-serif" font-size="12">Bits illustrate reversibility. The proof concerns unitary fibres; the general manifold bridge remains open.</text>
+</svg>

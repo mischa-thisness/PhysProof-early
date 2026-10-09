@@ -135,6 +135,11 @@ example (z : unitary (Quaternion ℝ)) :
       (itinerary (2 / 3) (by norm_num) (by norm_num)).eval z :=
   atlas.transport_independent path _ _ z
 
+/-- Reversibility is inhabited by the two-chart noncommutative example;
+the return operation recovers every possible starting quaternion fibre value. -/
+example : Function.Bijective (itinerary (1 / 2) (by norm_num) (by norm_num)).eval :=
+  atlas.itinerary_bijective path _
+
 /-- On an actual overlap point the rotating frame has a nonzero derivative. -/
 theorem overlap_derivative :
     fderiv ℝ SmoothUnitaryFrame.rotating.val (0, 1 / 2) (1, 0) = quatI := by
