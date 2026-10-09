@@ -248,6 +248,7 @@ import PhysProof.Analysis.UnboundedOperator.ConjugateBoundedRange
 import PhysProof.Physics.Quantum.FreeKineticResolvent
 import PhysProof.Physics.Quantum.CoulombResolvent
 import PhysProof.Physics.Quantum.CoulombRealization
+import PhysProof.Physics.Quantum.CoulombCharge
 import PhysProof.Analysis.UnboundedOperator.RealResolventCriterion
 import PhysProof.Physics.Quantum.GridEntropy
 import PhysProof.Physics.Quantum.GridProductGround
