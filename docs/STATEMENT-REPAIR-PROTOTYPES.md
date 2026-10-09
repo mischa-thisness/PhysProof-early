@@ -413,3 +413,77 @@ The full isolated build passes 8,944 jobs and six linters; fresh one-module
 replay succeeds. See `JOURNAL/quaternion-bundle-geometry-2026-10-09.md` and its
 receipt. These facts concern the concrete quaternion product bundle, not a
 new general principal-bundle structure or a legacy signature migration.
+
+### Real normed base transport (2026-10-09)
+
+`NormedBaseTransport.lean` constructs unitary interval ODE transport for a
+smooth anti-Hermitian continuous-linear one-form on an open subset of any
+real normed space. Existence, uniqueness and the total coordinate derivative
+are proved. The original planar connection embeds definitionally; a
+four-dimensional quaternion example uses every coordinate and contains
+noncommuting coefficients. Eleven pure-kernel guards, the full 8,945-job
+worktree build, six linters and fresh one-module replay pass. See the
+[technical account](../JOURNAL/normed-base-transport-2026-10-09.md) and
+[source-bound receipt](../META/normed-base-transport-2026-10-09/validation.json).
+Main integration, the corresponding actual quaternion-sphere manifold
+bridge over a general base, and legacy migration remain pending.
+
+### Actual manifold lifts over the normed base (2026-10-09)
+
+`QuaternionBaseManifold.lean` gives the locally smooth total tangent form
+on `E × S³`, its unique horizontal tangent, and the equivalence of actual
+manifold horizontality with the coordinate ODE. It constructs lifts from
+every initial sphere point on nondegenerate compact intervals, including
+endpoint derivatives, and proves interval uniqueness. A proper open half-space
+contains the active four-coordinate noncommutative example; changed interior
+values are rejected. Fourteen pure-kernel guards, the full 8,946-job cached
+worktree build and fresh one-module replay pass. See the
+[technical account](../JOURNAL/quaternion-base-manifold-2026-10-09.md) and
+[source-bound receipt](../META/normed-base-transport-2026-10-09/manifold/validation.json).
+General-base moving frames, arbitrary manifold atlases, main integration and
+legacy migration remain pending at this checkpoint.
+
+### Moving normed-base frames (2026-10-09)
+
+`NormedBaseFrame.lean` constructs smooth gauge-transformed open-domain forms
+using the actual frame derivative. For quaternion fibres, the frame is a
+genuine total-space diffeomorphism, its tangent map satisfies covariance, and
+actual manifold horizontal curves are preserved. A moving four-dimensional
+frame contributes the proved nonzero quaternion tangent `i`. Thirteen
+pure-kernel guards, a full 8,947-job worktree build, six linters and fresh
+one-module replay pass. See the
+[technical account](../JOURNAL/normed-base-frame-2026-10-09.md) and
+[source-bound receipt](../META/normed-base-transport-2026-10-09/frame/validation.json).
+Main integration, arbitrary manifold atlas construction and legacy migration
+remain pending at this checkpoint.
+
+### Normed-base connection and action laws (2026-10-09)
+
+`NormedBaseGeometry.lean` proves frame composition/inversion and two-way
+horizontality covariance, together with the quaternion product manifold's
+smooth right action, actual tangent equivariance, fibre torsor property,
+smooth division and unique vertical generator reproduction. Fifteen
+pure-kernel guards, a full 8,948-job worktree build, six linters and fresh
+one-module replay pass. See the
+[technical account](../JOURNAL/normed-base-geometry-2026-10-09.md) and
+[source-bound receipt](../META/normed-base-transport-2026-10-09/geometry/validation.json).
+Main integration, general manifold atlas assembly and legacy migration remain
+pending; no legacy admission is closed.
+
+### Actual base pullback and regularity clarification (2026-10-09)
+
+`NormedBasePullback.lean` constructs connection pullback via the actual base
+derivative, chain-rule path velocity, and genuine product-manifold tangent map.
+Its identity/composition and horizontal-equivalence laws are checked, including
+a four-coordinate shear with a nonzero off-diagonal coefficient contribution.
+Eleven pure-kernel guards, a full 8,949-job worktree build, six linters and fresh
+one-module replay pass. See the
+[technical account](../JOURNAL/normed-base-pullback-2026-10-09.md) and
+[source-bound receipt](../META/normed-base-transport-2026-10-09/pullback/validation.json).
+
+Regularity clarification for the preceding prototypes: the pinned Mathlib's
+`⊤ : WithTop ℕ∞` denotes analytic order `ω`, whereas `∞` denotes smooth order.
+The connection/frame/base-map inputs currently use the stronger analytic
+condition. Smoothness of their total tangent forms follows from it; no result
+for all merely smooth inputs is claimed. Main integration, arbitrary manifold
+atlases and legacy migration remain pending at this checkpoint.

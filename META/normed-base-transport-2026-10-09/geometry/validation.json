@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T20:37:45.983963+00:00",
+  "source_commit": "8a5a9c48d0fcfe5452c3eb5a5cb4a91fd02e5754",
+  "source_files_match_commit": true,
+  "scope": "Cached isolated-worktree full build and fresh one-module kernel replay against imported environments. Main integration, dependency-wide replay and fresh public bootstrap are not claimed.",
+  "input_sha256": {
+    "PhysProof/Geometry/FiberBundle/NormedBaseGeometry.lean": "36225956e04902f8d0648203193fca081c66f31431088e47a595c1380dfe9241",
+    "PhysProof.lean": "61cc255c5dea694df787a65b5458a4c6fc7bcbc2f4e783f9c19fe2e1503c8e66",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/NormedBaseGeometry.olean": "038094e19f8143bc11e398fa271e4af01b65e03f8148319d1dcc99754f85f6d1",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/NormedBaseGeometry.olean.hash": "3afa701b191f5004e930861b6ab016f7d24ef0ccba2007aa366dbd124c08b5bf"
+  },
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Geometry.FiberBundle.NormedBaseGeometry",
+      "exit_code": 0,
+      "result": "8285 jobs; fifteen pure-kernel guards and concrete action/vertical examples pass."
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8948 jobs; six linters, zero errors in 18224 declarations plus 20131 generated."
+    },
+    {
+      "command": "timeout -k 30 180 lake env .lake/lean4checker/.lake/build/bin/lean4checker --num-workers=2 PhysProof.Geometry.FiberBundle.NormedBaseGeometry",
+      "exit_code": 0,
+      "result": "One module checked successfully under the shared environment-check lock."
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "c26477e9d0c19043a1a40181511b7c876cb3f00edb114a0669f8d06f90232aaf",
+      "uncompressed_sha256": "881e0586b064aed1616b7785c9eb7684a236c35fd2e2e208ac0e0f66c431a78b"
+    },
+    "full-build.log.gz": {
+      "sha256": "38aff579464724ae0c77c5ce6d68b21126c2c38d88f1ddfbee2aa0b4883d347d",
+      "uncompressed_sha256": "33c2c2e8d1030bcb9ebf9579dd8fdaa8572123e0762966eeaff67e65b9e88aae"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "6a48add7fd4a28035e1f52b271a5b36f5617b5d145e57223eb2f4889b4d9cc3c",
+      "uncompressed_sha256": "eb6984a2ee55ce64a3cea016d83675f818dc672d1edb69d2f516e70cf9bccc9d"
+    }
+  }
+}

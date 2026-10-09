@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T20:41:56.888643+00:00",
+  "source_commit": "515cdcd38ded16828d819e26ff4eb138ab7dc31d",
+  "source_files_match_commit": true,
+  "scope": "Cached isolated-worktree full build and fresh one-module kernel replay against imported environments. Main integration, dependency-wide replay and fresh public bootstrap are not claimed.",
+  "input_sha256": {
+    "PhysProof/Geometry/FiberBundle/NormedBasePullback.lean": "8582ab39a39027354811cf99e64d8bc245ddf296419251a18503f5b2e94b21e4",
+    "PhysProof.lean": "4b4e3e6d5c9a571c57e75fbc95abf8682582d9698b6804ce6bdce22efa4efd55",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/NormedBasePullback.olean": "7b427e4f9beb39434c4c3021ae9709e379ea08fd07fee4408296e8398125108d",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/NormedBasePullback.olean.hash": "9cf15c7410ee41579fcb0dc09cdad1df008ebc26cccdff52e998a257225bad6d"
+  },
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Geometry.FiberBundle.NormedBasePullback",
+      "exit_code": 0,
+      "result": "8286 jobs; eleven pure-kernel guards and shear coefficient/velocity examples pass."
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8949 jobs; six linters, zero errors in 18241 declarations plus 20147 generated."
+    },
+    {
+      "command": "timeout -k 30 180 lake env .lake/lean4checker/.lake/build/bin/lean4checker --num-workers=2 PhysProof.Geometry.FiberBundle.NormedBasePullback",
+      "exit_code": 0,
+      "result": "One module checked successfully under the shared environment-check lock."
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "33340c7edb9da4b8607f11ee249e7f895046af2e0d7ecdbdcfb45b9dab5bbf38",
+      "uncompressed_sha256": "fd32205434399492907470da1005f911bcada792355cc7d66ec861aea4d4cf15"
+    },
+    "full-build.log.gz": {
+      "sha256": "464ddb67f4bc2502461f818415059556bb000a9c7fa4232ea6131ce7ffe93496",
+      "uncompressed_sha256": "d6864b68f0ec108f442e58243b2c9bf2427e43d380eb8efbb8ab14c3b55f98c6"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "9faf54a5fe0e8956f95b34c0c1fb988b954bbef4fb464538f009634826a2be24",
+      "uncompressed_sha256": "43767ae0b038abdb9cda4366daa14fdacc5b7b7c96b93d9a462e66d3a2d0df71"
+    }
+  }
+}

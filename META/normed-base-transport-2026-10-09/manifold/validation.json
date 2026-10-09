@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T20:32:21.194722+00:00",
+  "source_commit": "def0b01ca0b53400aa4ded536eef32d5f4193ad3",
+  "source_files_match_commit": true,
+  "scope": "Cached isolated-worktree full build and fresh one-module kernel replay against imported environments. Main integration, dependency-wide replay and fresh public bootstrap are not claimed.",
+  "input_sha256": {
+    "PhysProof/Geometry/FiberBundle/QuaternionBaseManifold.lean": "285b56c14b2f721b001782c07f00d4386614fb0bc3ba25783c5048ae00408b3d",
+    "PhysProof.lean": "d07b7309047b1f67c93dadac769c5f9478c13eae451f91d4ae9cc658730ec8fa",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/QuaternionBaseManifold.olean": "0ccd7029c88a1b4a5c366a44620c5d761208413753c5b696cf75b8616c5187e5",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/QuaternionBaseManifold.olean.hash": "3e3d34a4b4035b270e0353f92452c49dbf0e1756e41b6d74fdaa087705bbcdf9"
+  },
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Geometry.FiberBundle.QuaternionBaseManifold",
+      "exit_code": 0,
+      "result": "8283 jobs; fourteen pure-kernel guards, whole-space and proper-open-domain four-dimensional examples pass."
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8946 jobs; six linters, zero errors in 18174 declarations plus 20089 generated."
+    },
+    {
+      "command": "timeout -k 30 180 lake env .lake/lean4checker/.lake/build/bin/lean4checker --num-workers=2 PhysProof.Geometry.FiberBundle.QuaternionBaseManifold",
+      "exit_code": 0,
+      "result": "One module checked successfully under the shared environment-check lock."
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "2c7b3ba80fab301c0532965230dfe0625d611bdeb2186bfec95a90494af92f12",
+      "uncompressed_sha256": "b598b9da8c6c164b99cba59e0b622a3f2cabcbf7503fb48711215a31afce6d44"
+    },
+    "full-build.log.gz": {
+      "sha256": "56e0b37d09038419a603939504f557eefbef285bbc1ce2acc13dac83030dc7c5",
+      "uncompressed_sha256": "494e558423b5f5e8161d63db5e3463b46eb6b55680a7d0ab923306adb29c028f"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "49af1722a198dca84d46fc6808e9c6a7bc2ed25864decb8d0011e8f3306d4c13",
+      "uncompressed_sha256": "9bb779b4ecd0fdf0a3160d1a02cc3fa463c6a10c0eee45f882a8473609a6edcf"
+    }
+  }
+}
