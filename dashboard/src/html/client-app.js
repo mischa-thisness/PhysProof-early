@@ -21992,7 +21992,7 @@ window.addEventListener('resize', function() {
     if (isPhone !== _wasPhone || isCompact !== _wasCompact) {
       _wasPhone = isPhone;
       _wasCompact = isCompact;
-      try { renderHeader(); } catch (_) {}
+      try { renderHeader(); renderStats(); } catch (_) {}
       document.body.classList.remove('mobile-view-live', 'mobile-view-journals', 'mobile-view-heartbeats');
       if (isCompact && currentView === 'live') {
         document.body.classList.add('mobile-view-' + (window._mobileSubView || 'live'));

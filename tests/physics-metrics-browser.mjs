@@ -85,6 +85,8 @@ if(!serve) {
     assert.equal(await page.$eval('#physics-metrics-modal',e=>getComputedStyle(e).display),'none');
     assert.equal(await page.$eval('.pm-pill[onclick*="spectral"]',e=>document.activeElement===e),true,'Escape restores the original trigger');
     await page.setViewport({width:380,height:820});
+    await page.waitForFunction(()=>_wasPhone===true);
+    assert.equal(await page.$$eval('.pm-pill',els=>els.length),5,'breakpoint redraw retains all metrics');
     await page.locator('#stats-toggle-btn').click();
     await page.locator('.pm-pill[onclick*="spectral"]').click();
     for(const key of ['spectral','entropy','darwinism','kolmogorov','energy']) {
@@ -92,6 +94,10 @@ if(!serve) {
       assert.equal(await page.$eval('.pm-report',e=>e.scrollWidth<=e.clientWidth+1),true,key+' report fits on mobile');
       assert.equal(await page.$eval('#pm-tab-'+key,e=>e.getBoundingClientRect().height>=44),true,'touch target');
     }
+    await page.keyboard.press('Escape');
+    await page.setViewport({width:1380,height:1000});
+    await page.waitForFunction(()=>_wasPhone===false);
+    assert.equal(await page.$$eval('.pm-pill',els=>els.length),5,'return to desktop retains all metrics');
     assert.deepEqual(errors,[]);
     console.log('PASS: five reports, graph examples, threshold slider, energy assumptions, keyboard close/focus, and 380px layout');
   } finally {
