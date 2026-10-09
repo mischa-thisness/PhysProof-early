@@ -161,6 +161,23 @@ on the unitary subtype or a total-space bundle, generalize base charts to arbitr
 manifolds, prove reparameterization/reversal laws, or migrate the legacy public
 connection/holonomy types. The old admissions and regression remain intact.
 
+### Local reversal and reversible itineraries (2026-10-09, session 928)
+
+The continuation proves the actual time-reflected derivative, reversal of a
+horizontal ODE solution, and both inverse laws for chart-contained transport.
+`OpenPlanarConnection.transportEquiv` exposes the inverse as reverse-path
+transport. `Piece.equiv` translates this equivalence into the actual endpoint
+fibres; every finite itinerary is bijective, including the existing two-chart
+quaternion example. The new results have pure-kernel dependency guards, a full
+8,936-job local build, and successful scoped replay of the three changed modules.
+Whole-project startup replay timed out at 900 seconds and remains unverified.
+
+This advances the reversal item in the session-927 scope above. A theorem
+explicitly identifying a whole reversed atlas path with the inverse itinerary,
+general reparameterization, and the manifold bridge remain open. No legacy
+statement migrated. See [the attributed journal](../JOURNAL/session-928-horizontal-lift-reversal.md)
+and [local validation scope](../META/s928-horizontal-lift-reversal/validation.json).
+
 ### Geometry consumer inventory
 
 The reproducible elaborated-type/body census is

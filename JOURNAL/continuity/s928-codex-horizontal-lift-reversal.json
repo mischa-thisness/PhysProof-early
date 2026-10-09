@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "s928-codex-horizontal-lift-reversal",
+  "kind": "session",
+  "author": "Codex",
+  "session_id": "928",
+  "investigation_id": "horizontal-lift-reversal",
+  "title": "Reverse-path transport and finite itinerary invertibility",
+  "outcome": "Local reverse-path transport is a two-sided inverse, and every finite chart itinerary is bijective between endpoint fibres. Full local build passed 8936 jobs and all linting checks; fresh scoped kernel replay passed for the three changed modules. Signed proof commit: 8c99eaf64330ed34ca73d9f925c4ad20e2f0c82c.",
+  "changes": [
+    "Proved the reflected actual derivative and reverse horizontal ODE, then both inverse transport laws by uniqueness.",
+    "Constructed chart-piece equivalences and proved itinerary bijectivity, instantiated by the two-chart quaternion example.",
+    "Logged a partial Coulomb library search; no Coulomb proof or admission closure is claimed."
+  ],
+  "uncertainty": "Whole-project startup replay timed out after 900 seconds. The scoped replay rechecks only changed-module declarations against their imports. Global reversed-atlas path identification, reparameterization, the manifold bridge and legacy migration remain open.",
+  "next_decision": "Continue the approved geometry prototype with explicit dependent-fibre reversal or the s927-unitary-manifold-bridge interface; coordinate shared lifecycle before cycling session 928.",
+  "evidence": [
+    {
+      "label": "Attributed technical journal",
+      "path": "JOURNAL/session-928-horizontal-lift-reversal.md"
+    },
+    {
+      "label": "Local build and scoped replay receipt",
+      "path": "META/s928-horizontal-lift-reversal/validation.json"
+    }
+  ],
+  "recorded_at": "2026-10-09T17:46:23.056639Z"
+}

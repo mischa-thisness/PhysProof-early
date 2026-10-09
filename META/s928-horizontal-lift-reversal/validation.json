@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T17:45:27.211477+00:00",
+  "source_commit": "8c99eaf64330ed34ca73d9f925c4ad20e2f0c82c",
+  "scope": "Local cached worktree build plus fresh replay of declarations in the three changed modules. Imported dependency declarations are not replayed by the scoped command. This is not a fresh public-bootstrap or full verify-checkout receipt.",
+  "source_files_match_commit": true,
+  "input_sha256": {
+    "PhysProof/Geometry/FiberBundle/OpenPlanarTransport.lean": "86bc4af609c55ce8bac0275d10e02f85c9c7a0a221bb0da2b654ad60aa5450d0",
+    "PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean": "8a9009da54af94c12497ea00ce647b07f7c265a01b176a66908503e477b57758",
+    "PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.lean": "c5bc6c8a2906170511eb55c4e201e7c3f465ab7e4fe48e4ca8bc8b04af3121d6",
+    "PhysProof.lean": "39bbca95b5ef22e38dc434430014f91739f69f3449924351e05cf7d21d4ba4ba",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/OpenPlanarTransport.olean": "af0ef64b5424adac320ef3da031c5bce7eb4f1cbc9f8a179e459e97b4be7c32f",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/ChartedPathTransport.olean": "260c15fe0defb09e72dc5073db5f5c64c364795aed0c8ef72ff1f3576da5df80",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.olean": "2397a49b70b27abe512923c63f6042dfed08067ccd26231d23c932202a79c3d7"
+  },
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "Build completed successfully (8936 jobs); all linting checks passed."
+    },
+    {
+      "command": "timeout -k 30 180 lake env .lake/lean4checker/.lake/build/bin/lean4checker --num-workers=3 PhysProof.Geometry.FiberBundle.OpenPlanarTransport PhysProof.Geometry.FiberBundle.ChartedPathTransport PhysProof.Geometry.FiberBundle.PlanarAtlasExamples",
+      "exit_code": 0,
+      "result": "Found 3 modules to check; exited successfully."
+    }
+  ],
+  "startup_replay": {
+    "scope": "Canonical checkout before these proof edits",
+    "result": "TIMEOUT after 900 seconds; NOT verified",
+    "log": "Canonical .envcheck.log, session 928 startup"
+  },
+  "logs": {
+    "full-build.log.gz": {
+      "sha256": "699142f74d705f2c8316cb8f5be40bb5f6fc3ddc069b466756323d6310e23690",
+      "uncompressed_sha256": "336c02578a2b050a5ce6dd93baae1c647030dd25bf02baf16844b66295248ed3"
+    },
+    "scoped-replay.log": {
+      "sha256": "eafc6ddf52d1556f5df373b4214e39d2539b9e8879876231b94d7de2569bbe7b",
+      "uncompressed_sha256": "eafc6ddf52d1556f5df373b4214e39d2539b9e8879876231b94d7de2569bbe7b"
+    }
+  }
+}
