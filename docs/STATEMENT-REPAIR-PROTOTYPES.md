@@ -386,3 +386,16 @@ and [validation receipt](../META/quaternion-sphere-bridge-2026-10-09/curve/valid
 The full cached worktree build and fresh one-module replay pass. Main integration,
 the identification with atlas assembly and legacy migration remain pending at
 this checkpoint.
+
+### Atlas-assembled manifold lift followup — 2026-10-09
+
+`QuaternionAtlasLift.lean` now identifies the existing `gluedLift` with a
+genuine manifold horizontal curve for every smooth-frame atlas of the concrete
+quaternion product bundle. The result includes seams and endpoints on a
+nondegenerate interval, and the two-chart parabola instantiates it. See the
+[technical account](../JOURNAL/quaternion-atlas-manifold-lift-2026-10-09.md) and
+[source-bound receipt](../META/quaternion-sphere-bridge-2026-10-09/atlas/validation.json).
+The full 8,943-job cached worktree build, six linters and fresh one-module replay
+pass. Main integration is pending. This advances the assembled-curve gap in the
+earlier checkpoints without changing legacy statements or claiming arbitrary
+principal-bundle existence.
