@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T19:59:22.163754+00:00",
+  "source_commit": "4ea502fd923e8aed909f254ccbd66532b5f434dc",
+  "source_files_match_commit": true,
+  "scope": "Cached isolated-worktree full build and fresh one-module kernel replay against imported environments. Main integration, full dependency replay and fresh public bootstrap are not claimed.",
+  "input_sha256": {
+    "PhysProof/Geometry/FiberBundle/QuaternionAtlasLift.lean": "bfb95c107fbfe96464dfba87eb113808b7592ca499cb9dee8a9c4b12963fa463",
+    "PhysProof.lean": "6eaba7bd030677bfdb1296c82d2ca758834554ce50f1ec2d350360d2c01c0475",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/QuaternionAtlasLift.olean": "396643e3b5c72dbab4e4e0e263bbc6d28df997306efd47f086fef403a29a5aba"
+  },
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Geometry.FiberBundle.QuaternionAtlasLift",
+      "exit_code": 0,
+      "result": "8287 jobs; three pure-kernel guards and concrete two-chart parabola example pass."
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8943 jobs; six linters, zero errors in 18085 declarations plus 20015 generated."
+    },
+    {
+      "command": "timeout -k 30 180 lake env .lake/lean4checker/.lake/build/bin/lean4checker --num-workers=3 PhysProof.Geometry.FiberBundle.QuaternionAtlasLift",
+      "exit_code": 0,
+      "result": "Found one module; completed successfully."
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "19803c46a1e014e292df7cf01e8f328d76a4388e2d0281cb6a8e0dd0e1ee6538",
+      "uncompressed_sha256": "6313dace0c2f038893da420de348ea88f8f410620bf2d1e31fc53c5ea52b00ce"
+    },
+    "full-build.log.gz": {
+      "sha256": "8aac553051fc49e4316808734776a45510201c825edf4e98a3dc78ebc0f939c5",
+      "uncompressed_sha256": "4d3d702f6374bed6830146b9778718517e29e5c779916ee91fe08519212e793a"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "3fe41bd24f069e5dbb5accdedd82bf62f8e04cba9538b848d5f3a4e5cf3a1205",
+      "uncompressed_sha256": "0ff5f1df592ebb3eafae75fcb3e2d10b02d30951ce94e9ca75809b8e7b519191"
+    }
+  }
+}

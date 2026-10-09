@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T19:47:36.141106+00:00",
+  "source_commit": "32dd8348214bfcebea9c87e974728d66ea812376",
+  "source_files_match_commit": true,
+  "scope": "Cached isolated-worktree full build and fresh two-module kernel replay against imported environments. No main integration, full dependency replay or fresh public bootstrap is claimed.",
+  "input_sha256": {
+    "PhysProof/Geometry/FiberBundle/QuaternionSphereFrame.lean": "81457117b9812bf0fea904567d9da24c557e52028126584deaadb6d558286c07",
+    "PhysProof/Geometry/FiberBundle/QuaternionSphereSmooth.lean": "4a2f89d5f5c8ef0d637c8dd5381d0c2edf0b4820595273ea2661283143f8e230",
+    "PhysProof.lean": "d59d8414a9355f50fc1ddf4217c7056c6b83489ee3d9d5d94e88f85a616ec8ce",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/QuaternionSphereFrame.olean": "087a81f591ea9ec6f656c36a12596745132f39f54fcd1ba7d4639a0249a19d1a",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/QuaternionSphereSmooth.olean": "b4cf18d5303ab4df3dc26a5ea17df3bf95f1cf935740077903f9d83aaa583e14"
+  },
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Geometry.FiberBundle.QuaternionSphereSmooth",
+      "exit_code": 0,
+      "result": "8278 jobs; actual moving-frame derivative, rotating-frame control and smooth total form pass guards. This target run preceded the final concrete continuity example; that final source is covered by the full build below."
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8941 jobs; six linters; zero errors in 18066 declarations plus 20007 generated."
+    },
+    {
+      "command": "timeout -k 30 180 lake env .lake/lean4checker/.lake/build/bin/lean4checker --num-workers=3 PhysProof.Geometry.FiberBundle.QuaternionSphereFrame PhysProof.Geometry.FiberBundle.QuaternionSphereSmooth",
+      "exit_code": 0,
+      "result": "Found two modules; completed successfully."
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "c46a2e8efa51ad46b6a915c146178a2799e2c04f870b2c047aabd882a184a42f",
+      "uncompressed_sha256": "71183aa4bb680b8228f0d1357538456e32a5f9f84020724e044cba76306946df"
+    },
+    "full-build.log.gz": {
+      "sha256": "4fd0e52071a4ca5063fc35ca47d456101b1472264230f4e2019f55393ac9c74f",
+      "uncompressed_sha256": "68373687bb3c9a694c10214f9aec53a49e84c0f4fc84dc098a98de285392c84e"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "2b31b3c01d2b0bfa39a0dacee3d7d9b8f774f5c677e7f1fb58fe34dd013499e0",
+      "uncompressed_sha256": "ea1bb9ee108d776083a218142f2920881500f48d7523914f37f89e9409830653"
+    }
+  }
+}
