@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "928",
+  "investigation_id": "dashboard-reader-refresh",
+  "subject": {
+    "kind": "event",
+    "id": "2bb2a78e-85a5-45e4-8c79-27cfe2ee1e50"
+  },
+  "status": "verified",
+  "summary": "Published and verified all seven dashboard reader changes. Heartbeats load and recover from failed requests; telemetry sits above the Live filters; glossary pictographs and larger footer text are visible; Explore removes duplicate destinations while preserving mobile primary navigation. Progress shows dated latest-session accounts and a snapshot timestamp, with minute-by-minute refresh checks. The local Lean build passed 8,936 jobs, production browser checks passed 16 assertions, 11 API probes passed, and the independent full freshness audit passed. Older mathematical reviews remain marked stale; no independent kernel replay is claimed.",
+  "evidence": [
+    {
+      "label": "Final publication receipt",
+      "path": "META/s928-dashboard-reader-refresh/publication-final.json"
+    },
+    {
+      "label": "Production deployment and freshness output",
+      "path": "META/s928-dashboard-reader-refresh/deploy-final.log"
+    }
+  ],
+  "id": "6b221f3f-7858-4f32-af68-3e59cb89b149",
+  "recorded_at": "2026-10-09T18:09:40.636116Z"
+}
