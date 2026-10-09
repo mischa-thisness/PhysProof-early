@@ -222,7 +222,7 @@ def fixture_manifest():
              "inputs": {"sources": lean + ["docs/*.json"], "sorry_db_statuses": True},
              "fields": [{"name": "verdicts", "live": "intelligence:pillars.pillars", "inconclusive_while_building": True,
                          "fresh": {"store": ".pillar-progress.json", "path": "pillars"}, "transform": "verdict_map"}]},
-            {"stat": "K/decl", "pill_labels": ["K / decl"], "inputs": {"sources": lean},
+            {"stat": "K/decl", "pill_labels": ["gzip compression"], "inputs": {"sources": lean},
              "fields": [{"name": "avg_density", "live": "universe:kolmogorov.avg_density",
                          "fresh": {"stdout": "universe", "path": "kolmogorov.avg_density"}, "compare": {"abs": 0.05},
                          "seat_dependent": {"live": "universe:provenance.deflate", "local": "zlib_runtime"}}]},
@@ -648,7 +648,7 @@ class FreshnessCheck(Base):
         self.assertEqual(rep["coverage"]["unresolved_functions"], [])
         self.assertEqual(rep["coverage"]["rows_without_rendered_pill"], [], rep["coverage"])
         self.assertEqual(rep["coverage"]["unlabeled_pills"], [], rep["coverage"])
-        for lab in ("blocked", "in progress", "derived", "build", "spectral gap", "K / decl", "honesty",
+        for lab in ("blocked", "in progress", "derived", "build", "components", "gzip compression", "honesty",
                     "plain-lang", "heartbeats", "closed (trust-weighted)", "closed (tracked)"):
             self.assertIn(lab, rep["coverage"]["labels"])
         self.assertEqual(code, 0, self.explain(code, rep))
@@ -1157,8 +1157,12 @@ class CoverageMarkup(Base):
 
     def test_no_pills_is_instrument(self):
         f = self.fixture()
-        code, rep = self.coverage(f, self.client_copy(
-            lambda s: s.replace("class=\"pp-stat pp-stat-clickable\"", "class=\"pp-pill pp-stat-clickable\"")))
+        client = self.client_copy(
+            lambda s: s.replace("class=\"pp-stat pp-stat-clickable\"", "class=\"pp-pill pp-stat-clickable\""))
+        # Header groups may live in imported modules; mutate their pills too.
+        physics = client / "physics-metrics.js"
+        physics.write_text(physics.read_text().replace('class="pp-stat ', 'class="pp-pill '))
+        code, rep = self.coverage(f, client)
         self.assertEqual(code, 2, self.explain(code, rep))
         self.assertEqual(verdicts(rep)["header coverage"], "INSTRUMENT")
         self.assertTrue(any("found no pills" in x for x in rep["instrument_failures"]), rep["instrument_failures"])

@@ -82,7 +82,39 @@ Load-bearing invariants:
 
 Top bar shows project-wide metrics (hover for explanations):
 
-`proved/total + progress | unblocked | stuck | validated | N% empirical | energy/proof | proof entropy | sessions | burndown sparkline | intelligence links`
+The header groups proof/evidence, structure/resources, integrity, and the research
+record. Compact layouts expose the additional groups through **more**.
+
+**Structure & resources (s928 audit).** `html/physics-metrics.js` renders five
+literal observations/scenarios and their shared, keyboard-accessible report:
+
+- **components:** exact traversal of the undirected union of curated `blocks`
+  and `blockedBy` tags; includes isolated nodes and directly measured cut vertices.
+  Whole-map λ₂ includes every zero eigenvalue. The first positive eigenvalue and
+  largest-component gap are named separately in the method disclosure.
+- **effective modes:** `2^S`, with `S` the entropy of `L / tr(L)`. The bound is
+  `log₂(rank L)`, where `rank L = nodes − components`. Edgeless graphs have no
+  normalized spectrum. This is a matrix statistic, not proof quality or physical
+  quantum coherence. Four six-node examples expose its limits.
+- **with 5+ dependents:** distinct `blockedBy` source IDs, with an adjustable
+  threshold. These curated tags are not compiler-use evidence or independent
+  verification. Historical `darwinism` API keys remain compatible.
+- **gzip compression:** total raw bytes divided by summed separately compressed
+  source files. The report distinguishes weighted bytes/declaration from the
+  unweighted module mean and documents the legacy declaration scanner. Comments
+  count; dependencies and compiled terms do not. This does not measure K.
+- **Unmetered / energy model:** an editable assumed-power/duration calculation
+  using the session index and tracked closures. It is not metered electricity.
+  The unsupported Landauer-per-proof ratio is withdrawn; the actual per-erased-bit
+  principle remains as explicitly separate physical context.
+
+Every report displays its snapshot time, source revision and inspectable input/
+producer fingerprints. The normal state poll reloads metrics when `lastSync`
+changes. `scripts/refresh-dashboard-metrics.sh` runs the producer during the
+publication lifecycle; the freshness manifest checks the new headline inputs.
+Regression commands: `python3 tests/physics-metrics.py`,
+`node tests/physics-metrics-ui.mjs`, `node tests/physics-metrics-browser.mjs`.
+The audit rationale is in `META/s928-physics-stat-audit/README.md`.
 
 Empirical coverage reads from `intelligence.experiment_benchmark` (via `/api/intelligence`). The former `/api/paradigm` endpoint and its `.paradigm-data.json` store no longer exist — the route answers `404`, the file is absent from the repo, and no client code references either.
 

@@ -6,6 +6,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { CLIENT_APP_JS } from '../dashboard/src/html/client-app.js';
+import { PHYSICS_METRICS_JS } from '../dashboard/src/html/physics-metrics.js';
 import { VALIDATION_REPORT_JS } from '../dashboard/src/html/validation-report.js';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -70,6 +71,7 @@ function harness(rows, stats = {}, db = {}, opts = {}) {
     ...(opts.context || {}),
   });
   vm.runInContext(VALIDATION_REPORT_JS, context);
+  vm.runInContext(PHYSICS_METRICS_JS, context);
   const names = ['experimentFlagInfo', 'experimentVerdicts', 'experimentFlagSummary', 'renderStats', 'renderValidationModal',
     'ppAgeBandColor', 'ppHbStamp', 'ppHbNewer', 'ppHeartbeatsSummary', 'refreshHeartbeatsPill', 'ppRerenderStatsRow',
     'loadIntelData', '_intelRetryOnce', 'updateRelativeTimes', 'ppLiveRecent', 'ppLiveDotHtml', 'refreshLiveDot',

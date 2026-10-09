@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """compute-universe-metrics.py — Compute self-referential metrics for the Computational Universe panel.
 
-Measures the physics of proving physics: energy per proof, Kolmogorov density,
-bootstrap chain completion, constructor theory flow, and more.
+Measures curated graph structure, source compression and explicit resource
+scenarios. Graph statistics are not physical measurements or proof certificates.
 
 Usage:
     python3 scripts/compute-universe-metrics.py           # compute + push to dashboard
@@ -10,7 +10,9 @@ Usage:
 """
 
 import gzip
+import hashlib
 import json
+import math
 import os
 import re
 import subprocess
@@ -112,18 +114,26 @@ def compute_bootstrap(entries):
 
 
 def compute_kolmogorov():
-    """Compute Kolmogorov density: compressed bytes per theorem for each module."""
+    """Per-file gzip observations; the historical key is not a measurement of K.
+
+    The legacy declaration scanner recognizes line-leading theorem/lemma/def/
+    instance tokens. It is not Lean's elaborated declaration census.
+    """
     modules = []
+    files_scanned = 0
     for root, dirs, files in os.walk(LEAN_DIR):
+        dirs.sort()
+        files.sort()
         for fname in files:
             if not fname.endswith(".lean"):
                 continue
+            files_scanned += 1
             fpath = os.path.join(root, fname)
             rel = os.path.relpath(fpath, PROJECT_ROOT)
             with open(fpath, 'rb') as f:
                 raw = f.read()
             raw_size = len(raw)
-            compressed = gzip.compress(raw, compresslevel=9)
+            compressed = gzip.compress(raw, compresslevel=9, mtime=0)
             comp_size = len(compressed)
             # Count theorem/lemma/def declarations
             text = raw.decode('utf-8', errors='replace')
@@ -140,11 +150,12 @@ def compute_kolmogorov():
                 "density": density,  # compressed bytes per declaration
                 "ratio": round(comp_size / raw_size, 3) if raw_size > 0 else 1,
             })
-    # Sort by density (most information-dense first = lowest bytes/decl)
+    # Sort by the observed per-file ratio, without a quality interpretation.
     modules.sort(key=lambda m: m["density"])
-    avg = round(sum(m["density"] for m in modules) / len(modules), 1) if modules else 0
+    avg = round(sum(m["compressed"] / m["declarations"] for m in modules) / len(modules), 1) if modules else 0
     total_raw = sum(m["raw"] for m in modules)
     total_comp = sum(m["compressed"] for m in modules)
+    total_decls = sum(m["declarations"] for m in modules)
     return {
         "modules": modules,  # all modules for per-node lookup
         "all_count": len(modules),
@@ -152,6 +163,11 @@ def compute_kolmogorov():
         "total_raw": total_raw,
         "total_compressed": total_comp,
         "overall_ratio": round(total_comp / total_raw, 3) if total_raw > 0 else 1,
+        "total_declarations": total_decls,
+        "weighted_density": round(total_comp / total_decls, 1) if total_decls else None,
+        "files_scanned": files_scanned,
+        "files_excluded": files_scanned - len(modules),
+        "method": "Sum of separate gzip-9 files, including comments; only files with a legacy scanner declaration match. No dependency packages or compiled proof terms.",
     }
 
 
@@ -247,18 +263,16 @@ def compute_critical_path(entries):
 
 
 def _read_session_count():
-    """Authoritative session count. .session-number is the lifecycle-maintained
-    source of truth; fall back to counting JOURNAL session files, then 0."""
+    """Lifecycle session index, or zero to mark an unavailable workload proxy.
+
+    Counting journal files is not an equivalent fallback: several authored
+    accounts can share a session and identifiers may contain gaps.
+    """
     sn_path = os.path.join(PROJECT_ROOT, ".session-number")
     try:
         with open(sn_path) as f:
-            return int(f.read().strip())
+            return max(0, int(f.read().strip()))
     except (OSError, ValueError):
-        pass
-    try:
-        import glob
-        return len(glob.glob(os.path.join(PROJECT_ROOT, "JOURNAL", "session-*.md")))
-    except Exception:
         return 0
 
 
@@ -278,22 +292,26 @@ def compute_energy_estimate(stats):
     #   Average watts during a session ≈ 45W, average session ≈ 3 hours.
     est_session_joules = 45 * 3 * 3600  # 486 kJ per session estimate
     proofs_per_session = (possible / session_count) if session_count > 0 else 0.0
-    # Landauer minimum: kT ln(2) per bit. At 300K: 2.87e-21 J/bit.
-    # Average proof term ≈ 50KB compressed = 400K bits.
-    landauer_per_proof = 2.87e-21 * 400000
-    est_joules_per_proof = (est_session_joules / proofs_per_session) if proofs_per_session > 0 else 0
+    # No measured erased-bit count exists. A proof's source size is neither its
+    # logical erasure count nor a thermodynamic lower bound for finding it.
+    est_joules_per_proof = (est_session_joules / proofs_per_session) if proofs_per_session > 0 else None
     return {
-        "est_joules_per_proof": round(est_joules_per_proof),
+        "est_joules_per_proof": round(est_joules_per_proof) if est_joules_per_proof is not None else None,
         "proofs_per_session": round(proofs_per_session, 2),
         "session_count": session_count,                      # provenance for the per-proof figure
         "est_session_joules": est_session_joules,            # 45W * 3h, the per-session budget
-        "landauer_per_proof": landauer_per_proof,
-        "landauer_ratio": round(est_joules_per_proof / landauer_per_proof, 1) if landauer_per_proof > 0 else 0,
-        "landauer_per_proof_sci": f"{landauer_per_proof:.2e}",
+        "assumed_watts": 45,
+        "assumed_hours_per_session": 3,
+        "measurement_status": "unmetered",
+        "landauer_per_proof": None,
+        "landauer_ratio": None,
+        "landauer_per_proof_sci": None,
+        "landauer_joules_per_erased_bit_300k": 1.380649e-23 * 300 * math.log(2),
         "total_proofs": possible,
         "proof_count_source": "sorry_db.stats.done (published tracked-sorry closures)",
         "session_basis": ".session-number (identifier used as a workload proxy, not journal count)",
         "estimated": True,
+        "limits": "Session IDs proxy workload; duration and power are assumed. No integrated electricity measurement, cloud inference energy, or erased-bit census is available.",
     }
 
 
@@ -357,7 +375,7 @@ def compute_entropy():
 # ── Spectral metrics: λ₂, von Neumann entropy, graph energy ─────────
 
 def _build_adjacency(sorry_db_path):
-    """Build adjacency matrix from .sorry-db nodes (blockedBy edges)."""
+    """Undirected union of valid blocks and blockedBy edges; self-links excluded."""
     if not os.path.exists(sorry_db_path):
         return [], {}, []
     with open(sorry_db_path) as f:
@@ -531,14 +549,40 @@ def _eigenvalues_symmetric_jacobi(matrix):
     return sorted(a[i][i] for i in range(n))
 
 
+def _graph_components(neighbours, omit=None):
+    """Exact components, optionally after deleting one vertex and its edges."""
+    seen = {omit} if omit is not None else set()
+    components = []
+    for start in range(len(neighbours)):
+        if start in seen:
+            continue
+        stack = [start]
+        seen.add(start)
+        component = []
+        while stack:
+            v = stack.pop()
+            component.append(v)
+            for w in neighbours[v]:
+                if w not in seen:
+                    seen.add(w)
+                    stack.append(w)
+        components.append(sorted(component))
+    return sorted(components, key=lambda c: (-len(c), c[0]))
+
+
 def compute_spectral(sorry_db_path):
-    """Compute spectral gap λ₂, von Neumann entropy, and graph energy."""
-    import math
+    """Finite combinatorial-Laplacian measurements of the curated graph.
+
+    λ₂ counts zero eigenvalues with multiplicity. The first positive eigenvalue
+    is a separate quantity when the graph is disconnected. Component counts and
+    single-vertex cuts are exact combinatorics; eigenvalues use floating point.
+    """
     adj, id_to_idx, nodes = _build_adjacency(sorry_db_path)
     n = len(adj)
-    if n < 3:
-        return {"spectral_gap": 0, "von_neumann_entropy": 0, "graph_energy": 0,
-                "node_count": n, "edge_count": 0, "eigenvalues": []}
+    neighbours = [[j for j, edge in enumerate(row) if edge] for row in adj]
+    components = _graph_components(neighbours)
+    component_count = len(components)
+    rank = n - component_count
 
     # Degree matrix and Laplacian L = D - A
     degrees = [sum(adj[i]) for i in range(n)]
@@ -552,30 +596,26 @@ def compute_spectral(sorry_db_path):
                 laplacian[i][j] = -adj[i][j]
 
     # Eigenvalues of Laplacian
-    eigs = _eigenvalues_symmetric(laplacian)
-
-    # Spectral gap = smallest nonzero eigenvalue
-    spectral_gap = 0
-    for e in eigs:
-        if e > 1e-8:
-            spectral_gap = e
-            break
+    eigs = sorted(_eigenvalues_symmetric(laplacian)) if n else []
+    # Graph combinatorics determines the exact zero multiplicity, preventing
+    # numerical round-off or an arbitrary epsilon from inventing a gap.
+    eigs[:component_count] = [0.0] * component_count
+    positive = [max(0.0, e) for e in eigs[component_count:]]
+    spectral_gap = max(0.0, eigs[1]) if n >= 2 else None
+    first_positive = positive[0] if positive else None
 
     # Von Neumann entropy: ρ = L / tr(L), S = -tr(ρ log ρ)
-    tr_l = sum(eigs)
-    vn_entropy = 0
-    if tr_l > 1e-10:
-        for e in eigs:
-            p = e / tr_l
-            if p > 1e-15:
-                vn_entropy -= p * math.log2(p)
+    tr_l = sum(degrees)
+    probabilities = [e / tr_l for e in positive] if tr_l else []
+    vn_entropy = -sum(p * math.log2(p) for p in probabilities if p > 0) if tr_l else None
 
     # Graph energy = sum |eigenvalues of adjacency matrix|
-    adj_eigs = _eigenvalues_symmetric(adj)
+    adj_eigs = _eigenvalues_symmetric(adj) if n else []
     graph_energy = sum(abs(e) for e in adj_eigs)
 
-    # Max possible von Neumann entropy (complete graph)
-    max_vn = math.log2(n) if n > 1 else 1
+    # Rank bound: zero modes carry no probability. For a connected graph this
+    # is log2(n-1), achieved by the complete graph, never log2(n).
+    max_vn = math.log2(rank) if rank else None
 
     # Per-node degree centrality: ε = deg / ⟨deg⟩ (1.0 = average connectivity).
     # This is a degree proxy for each node's share of the graph energy — NOT a
@@ -587,26 +627,32 @@ def compute_spectral(sorry_db_path):
         if nid and mean_deg > 0:
             per_node_energy[nid] = round(degrees[i] / mean_deg, 3)
 
-    # Connected-component count (cheap BFS, no eigensolve). Equals the number of
-    # zero Laplacian eigenvalues; tells the reader how fragmented the graph is.
-    seen = [False] * n
-    component_count = 0
-    for start in range(n):
-        if seen[start]:
+    # Measure cuts instead of inferring them from degree. Removing a hub need
+    # not disconnect anything; a degree-two bridge can be an articulation point.
+    cuts = []
+    for i in range(n):
+        if degrees[i] < 2:
             continue
-        component_count += 1
-        stack = [start]
-        seen[start] = True
-        while stack:
-            v = stack.pop()
-            for w in range(n):
-                if adj[v][w] and not seen[w]:
-                    seen[w] = True
-                    stack.append(w)
+        after = len(_graph_components(neighbours, omit=i))
+        if after > component_count:
+            cuts.append({"id": nodes[i].get("id", ""),
+                         "label": nodes[i].get("label", nodes[i].get("id", "")),
+                         "degree": degrees[i], "extra_components": after - component_count,
+                         "file": nodes[i].get("file", "")})
+    cuts.sort(key=lambda c: (-c["extra_components"], c["id"]))
+    cut_ids = {c["id"] for c in cuts}
 
-    # Top hubs by degree — the load-bearing modules / likely articulation points.
-    # Surfaced so the modal's "near-star" narrative reads from live data instead
-    # of hardcoded module names that would go stale.
+    # Largest-component λ₂ remains useful when the whole map is disconnected.
+    largest = components[0] if components else []
+    largest_gap = None
+    if len(largest) >= 2:
+        if component_count == 1:
+            largest_gap = spectral_gap
+        else:
+            matrix = [[laplacian[i][j] for j in largest] for i in largest]
+            largest_gap = max(0.0, sorted(_eigenvalues_symmetric(matrix))[1])
+
+    # Top hubs by degree, separately labelled with the measured cut status.
     hub_idx = sorted(range(n), key=lambda i: degrees[i], reverse=True)[:6]
     top_hubs = []
     for i in hub_idx:
@@ -617,18 +663,30 @@ def compute_spectral(sorry_db_path):
             "file": re.sub(r'^PhysProof/', '', node.get("file", "")),
             "degree": degrees[i],
             "centrality": round(degrees[i] / mean_deg, 1) if mean_deg > 0 else 0,
+            "is_articulation": node.get("id", "") in cut_ids,
         })
 
     return {
-        "spectral_gap": round(spectral_gap, 6),
-        "von_neumann_entropy": round(vn_entropy, 3),
-        "von_neumann_max": round(max_vn, 3),
-        "von_neumann_ratio": round(vn_entropy / max_vn, 3) if max_vn > 0 else 0,
+        "spectral_gap": round(spectral_gap, 6) if spectral_gap is not None else None,
+        "first_positive_eigenvalue": round(first_positive, 6) if first_positive is not None else None,
+        "largest_component_gap": round(largest_gap, 6) if largest_gap is not None else None,
+        "von_neumann_entropy": round(vn_entropy, 3) if vn_entropy is not None else None,
+        "von_neumann_max": round(max_vn, 3) if max_vn is not None else None,
+        "von_neumann_ratio": round(vn_entropy / max_vn, 3) if max_vn else None,
+        "effective_modes": round(2 ** vn_entropy, 2) if vn_entropy is not None else None,
+        "spectral_rank": rank,
+        "spectrum_probabilities": [round(p, 10) for p in reversed(probabilities)],
         "graph_energy": round(graph_energy, 2),
         "node_count": n,
         "edge_count": edge_count,
         "mean_degree": round(mean_deg, 2),
         "component_count": component_count,
+        "component_sizes": [len(c) for c in components],
+        "largest_component_size": len(largest),
+        "isolated_count": sum(d == 0 for d in degrees),
+        "components": [{"size": len(c), "nodes": [nodes[i].get("id", "") for i in c]} for c in components],
+        "articulation_count": len(cuts),
+        "articulation_points": cuts,
         "max_degree": max(degrees) if degrees else 0,
         "top_hubs": top_hubs,
         "per_node_energy": per_node_energy,
@@ -637,13 +695,19 @@ def compute_spectral(sorry_db_path):
         # the only adjacency-derived scalar in this payload.
         "laplacian_eigs_top": [round(e, 4) for e in reversed(eigs[-5:])],
         "top_eigenvalues": [round(e, 4) for e in reversed(eigs[-5:])],
+        "method": "Undirected union of curated blocks and blockedBy tags. Not compiler imports or verified declaration-use edges. Combinatorial Laplacian L=D-A.",
+        "eigensolver": "content-cached symmetric eigenvalues (NumPy or Jacobi)",
     }
 
 
 # ── Quantum Darwinism redundancy ─────────────────────────────────────
 
 def compute_darwinism(sorry_db_path):
-    """Compute Darwinian redundancy: how many independent modules witness each node."""
+    """Count distinct direct dependents recorded in curated blockedBy tags.
+
+    Historical quantum/classical keys are compatibility buckets, not physical
+    states or measurements of independent verification.
+    """
     if not os.path.exists(sorry_db_path):
         return {"per_node": {}, "avg_redundancy": 0, "max_redundancy": 0}
     with open(sorry_db_path) as f:
@@ -660,7 +724,7 @@ def compute_darwinism(sorry_db_path):
             witnesses[nid] = set()
     for n in nodes:
         for dep in n.get("blockedBy", []):
-            if dep in witnesses:
+            if dep in witnesses and dep != n.get("id"):
                 witnesses[dep].add(n.get("id", ""))
 
     # Transitive witnesses: BFS from each node through blocks
@@ -672,7 +736,7 @@ def compute_darwinism(sorry_db_path):
         queue = list(witnesses.get(nid, []))
         while queue:
             cur = queue.pop(0)
-            if cur in visited:
+            if cur in visited or cur == nid:
                 continue
             visited.add(cur)
             for downstream in witnesses.get(cur, []):
@@ -680,7 +744,7 @@ def compute_darwinism(sorry_db_path):
                     queue.append(downstream)
         direct = len(witnesses.get(nid, []))
         transitive = len(visited)
-        # Redundancy = direct witnesses (independent first-order observers)
+        # Historical redundancy key = distinct recorded direct dependents.
         per_node[nid] = {
             "direct": direct,
             "transitive": transitive,
@@ -718,6 +782,10 @@ def compute_darwinism(sorry_db_path):
         "decoherent_count": decoherent,
         "quantum_count": quantum,
         "top_classical": top_classical,
+        "node_count": len(per_node),
+        "threshold": 5,
+        "dependent_histogram": {str(r): redundancies.count(r) for r in sorted(set(redundancies))},
+        "method": "Distinct source node IDs in blockedBy tags. Cycles exclude the starting node from transitive reach. Tags do not establish code use, independence or correctness.",
     }
 
 
@@ -897,8 +965,14 @@ def compute_provenance():
     import socket
     import zlib
     status = _git("status", "--porcelain", "--", "PhysProof")
+    with open(SORRY_DB, "rb") as source:
+        db_sha = hashlib.sha256(source.read()).hexdigest()
+    with open(__file__, "rb") as producer:
+        producer_sha = hashlib.sha256(producer.read()).hexdigest()
     return {
         "source_revision": _git("rev-parse", "HEAD"),
+        "sorry_db_sha256": db_sha,
+        "producer_sha256": producer_sha,
         "physproof_tree": _git("rev-parse", "HEAD:PhysProof"),
         "tree_dirty": None if status is None else bool(status),
         "deflate": getattr(zlib, "ZLIB_RUNTIME_VERSION", None) or zlib.ZLIB_VERSION,
@@ -938,6 +1012,7 @@ def main():
     metrics = {
         # UTC, offset-aware (s920 R6): a naive local stamp read as UTC by the
         # client skewed the modal's age by the seat's UTC offset.
+        "schema_version": 2,
         "computed_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "provenance": compute_provenance(),
         "bootstrap": bootstrap,

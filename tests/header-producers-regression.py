@@ -16,13 +16,13 @@ def module(name):
     return loaded
 
 class HeaderProducers(unittest.TestCase):
-    def test_energy_uses_published_closures_and_preserves_zero(self):
+    def test_energy_uses_published_closures_and_zero_is_undefined(self):
         energy = module('compute-universe-metrics')
         with patch.object(energy, '_read_session_count', return_value=10):
             result = energy.compute_energy_estimate({'done': 2})
             self.assertEqual(result['total_proofs'], 2)
             self.assertEqual(result['est_joules_per_proof'], 2430000)
-            self.assertEqual(energy.compute_energy_estimate({'done': 0})['est_joules_per_proof'], 0)
+            self.assertIsNone(energy.compute_energy_estimate({'done': 0})['est_joules_per_proof'])
             with self.assertRaises(ValueError):
                 energy.compute_energy_estimate({})
 

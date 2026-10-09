@@ -210,10 +210,10 @@ function maximal(state, intel) {
   if (s.state.build_status !== 'clean' && s.state.build_status !== 'broken') s.state.build_status = 'clean';
   if (!s.lastSync) s.lastSync = '2026-01-01T00:00:00Z';
   const um = s.universeMetrics = s.universeMetrics || {};
-  um.spectral = um.spectral || { spectral_gap: 0.01, von_neumann_entropy: 1 };
+  um.spectral = um.spectral || { component_count: 1, spectral_gap: 0.01, von_neumann_entropy: 1, effective_modes: 2 };
   um.energy = um.energy || { est_joules_per_proof: 1 };
   um.darwinism = um.darwinism || { classical_count: 1, decoherent_count: 1, quantum_count: 1 };
-  if (!(um.kolmogorov && um.kolmogorov.avg_density != null)) um.kolmogorov = { avg_density: 1 };
+  if (!(um.kolmogorov && um.kolmogorov.total_raw != null)) um.kolmogorov = { total_raw: 4, total_compressed: 1 };
   const i = clone(intel) || {};
   if (!(i.trust_weighted && typeof i.trust_weighted.trust_weighted_done === 'number')) i.trust_weighted = { raw_headline_done: 1, trust_weighted_done: 1, trust_ratio: 1 };
   i.effort = i.effort && i.effort.counts ? i.effort : { counts: { total_attackable: 1, total_open: 1 } };

@@ -15,6 +15,7 @@ import { RESPONSIVE_CSS } from '../styles/responsive.js';
 // them (verified: each appeared exactly once in shell.js — its own import).
 import { ANALYTICS_VIEW_CSS } from './analytics-view.js';
 import { SURFACE_REFRESH_CSS } from './surface-refresh.js';
+import { PHYSICS_METRICS_CSS } from './physics-metrics.js';
 import { CLIENT_APP_JS } from './client-app.js';
 import { SESSION_CONTINUITY_CSS } from './session-continuity.js';
 import { LEAN_REFS_JS, LEAN_REFS_CSS } from '../lib/lean-refs.js';
@@ -773,6 +774,7 @@ export function buildSpaHtml(opts) {
     + RESPONSIVE_CSS + '\n'
     + SESSION_CONTINUITY_CSS + '\n'
     + SURFACE_REFRESH_CSS + '\n'
+    + PHYSICS_METRICS_CSS + '\n'
     + ANALYTICS_VIEW_CSS + '\n'
     + '</style>\n<style id="pp-design-system">\n'
     + FOUNDATION_CSS + '\n'
