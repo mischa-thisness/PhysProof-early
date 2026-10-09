@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T21:16:28.720705+00:00",
+  "source_commit": "dbd908b6aa724683e5eaef4480dc3398fa11aecf",
+  "source_files_match_commit": true,
+  "scope": "Cached isolated full build and fresh one-module replay against imported environments. General local matrix algebra and norm preservation; no area-law closure or dependency-wide replay claim.",
+  "input_sha256": {
+    "PhysProof/Physics/Quantum/GridLocalOperator.lean": "3cecbabdfc45332ba7be11cf9a1042dcdcde7013769927cb36720d351158ea89",
+    "PhysProof/Physics/Quantum/GridState.lean": "c92f4aaceb1b36d46a8778381e39d415eeec1159060fa2521f7f3231a597bbc3",
+    "PhysProof/Physics/Quantum/GridEntropy.lean": "af093781be4a653f1eed8571d23fe80db29e1c1936ad47a88e4d4f0c790382d4",
+    "PhysProof/Targets/GridAreaLaw.lean": "7ae37e1ee60dc381d93b2663ed5a703b9e016f222e0f7566a6b7bfc644242592",
+    "PhysProof.lean": "348192dab4c24a39fa0e8dbfbdaba4b07ecf862e25346ff714a29791a7f36f73",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridLocalOperator.olean": "d572b8dd57e57c4b3b9db437e8f0681a75def1bb132d712b700ee729b27bf1ac",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridLocalOperator.olean.hash": "720214abc182f0ba7f0a910317351ccb55a5280363b972820b936bfd99f13aac"
+  },
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridLocalOperator",
+      "exit_code": 0,
+      "result": "8312 jobs; 21 pure-kernel guards pass, no new module warnings."
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8952 jobs; six linters; zero errors in 18306 declarations plus 20178 generated."
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Physics.Quantum.GridLocalOperator",
+      "exit_code": 0,
+      "result": "One module checked against imports."
+    },
+    {
+      "command": "node tests/dashboard-smoke.js (canonical checkout)",
+      "exit_code": 0,
+      "source_commit": "17affcc8a20a0e091af802fcf190c07e972cb6c0",
+      "result": "Previously completed premerge smoke for the unchanged dashboard source; all hard assertions pass, one existing soft D3 fallback warning. No dashboard source is edited by this proof branch."
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "4978bb0852e9bdddcd7a95691037c16fe328e0351edc123ba58a79aa161a2c7a",
+      "uncompressed_sha256": "5bf0bcfcd14a4874e9c92c40130c3b490e743b6da7a849f265fc2f55642932be"
+    },
+    "full-build.log.gz": {
+      "sha256": "923b526160ea145cda04e921ac759ddc7d1f5abf608b4d410c38f6d207efb5f7",
+      "uncompressed_sha256": "3a78efe65888ca7d775afb70c920d5afe6d17c4287ee1120b7be633ba1f0b5a8"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "40ba6de2cfae470fe3da9053b05a6d05f5e49c3cadb25ae490e6e86072cb52ef",
+      "uncompressed_sha256": "9722f9af9bc70fca165776e04646335e75906f252e5754e85b38e528523e89de"
+    },
+    "premerge-dashboard-smoke.log.gz": {
+      "sha256": "63719cdcae6feed3c9a4ed3baee951c89e6df803929daaf3d5682448b84fb3f4",
+      "uncompressed_sha256": "3e85126fc412d67f1a22e34a7d95f4638f372814b683546fa9d97efdfeea0a63"
+    },
+    "cstar-bundling-diagnostics.log.gz": {
+      "sha256": "dbe6532afc4cdfc68f7e4b20f51ca20a57591962071ffef56ddf5e4c8df8caf4",
+      "uncompressed_sha256": "faea2f44521a7c6865da21a591cf48672e29a78091bd5a9f30d55339a1a2ad69"
+    },
+    "empty-domain-diagnostics.log.gz": {
+      "sha256": "cac2ff26584bf56c5a28b062703319256946b2a3ee97fd96ed4b292ad8b4a9f9",
+      "uncompressed_sha256": "b0532a93bf8c035aed1a3708410911d1ae9c14441e7b3b105f99c25d5b31a963"
+    }
+  }
+}
