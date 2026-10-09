@@ -1,17 +1,4 @@
 Local full-build log excerpt; the receipt records the full log hash.
-info: PhysProof/Interactive/Explore.lean:189:0: true
-info: PhysProof/Interactive/Explore.lean:190:0: true
-info: PhysProof/Interactive/Explore.lean:204:0: PhysProof.z_boson_mass : Measurement
-info: PhysProof/Interactive/Explore.lean:208:0: PhysProof.z_boson_mass_consistent : z_boson_mass.consistentWith (Set.Icc 88 95)
-info: PhysProof/Interactive/Explore.lean:212:0: PhysProof.neutron_heavier_than_proton :
-  ↑proton_mass_mev.value + ↑proton_mass_mev.uncertainty < ↑neutron_mass_mev.value - ↑neutron_mass_mev.uncertainty
-info: PhysProof/Interactive/Explore.lean:216:0: PhysProof.lepton_mass_hierarchy :
-  ↑electron_mass_mev.value + ↑electron_mass_mev.uncertainty < ↑muon_mass_mev.value - ↑muon_mass_mev.uncertainty ∧
-    ↑muon_mass_mev.value + ↑muon_mass_mev.uncertainty < ↑tau_lepton_mass.value - ↑tau_lepton_mass.uncertainty
-info: PhysProof/Interactive/Explore.lean:225:0: PhysProof.alpha_inverse_codata2022 : Measurement
-info: PhysProof/Interactive/Explore.lean:229:0: PhysProof.alpha_codata_shift_detected : alpha_inverse_codata2018.disjointFrom alpha_inverse_codata2022
-info: PhysProof/Interactive/Explore.lean:233:0: PhysProof.alpha_s_mz : Measurement
-info: PhysProof/Interactive/Explore.lean:242:0: PhysProof.hensen2015 : Measurement
 info: PhysProof/Interactive/Explore.lean:246:0: PhysProof.hensen_violates_lhv : ¬hensen2015.consistentWith (Set.Icc 0 2)
 info: PhysProof/Interactive/Explore.lean:249:0: PhysProof.hensen_consistent_with_qm : hensen2015.consistentWith (Set.Icc 0 (2 * √2))
 info: PhysProof/Interactive/Explore.lean:252:0: PhysProof.lhv_falsified_by_hensen (T : Prop) (hT : T → hensen2015.consistentWith (Set.Icc 0 2)) : ¬T
@@ -108,8 +95,21 @@ warning: PhysProof/Interactive/Explore.lean:86:100: This line exceeds the 100 ch
 You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
 
 Note: This linter can be disabled with `set_option linter.style.longLine false`
-⚠ [8927/8928] Replayed PhysProof
-trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/unified-validation/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/unified-validation/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/unified-validation/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/unified-validation/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/unified-validation/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/unified-validation/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/unified-validation/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/unified-validation/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/unified-validation/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/unified-validation/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/unified-validation/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/unified-validation/PhysProof/PhysProof.lean -o /home/mischa/.codex/worktrees/unified-validation/PhysProof/.lake/build/lib/lean/PhysProof.olean -i /home/mischa/.codex/worktrees/unified-validation/PhysProof/.lake/build/lib/lean/PhysProof.ilean -c /home/mischa/.codex/worktrees/unified-validation/PhysProof/.lake/build/ir/PhysProof.c --setup /home/mischa/.codex/worktrees/unified-validation/PhysProof/.lake/build/ir/PhysProof.setup.json --json
+⚠ [8926/8928] Built PhysProof.Validation.Unified (4.5s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof/PhysProof/Validation/Unified.lean -o /home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof/Validation/Unified.olean -i /home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof/Validation/Unified.ilean -c /home/mischa/projects/PhysProof/.lake/build/ir/PhysProof/Validation/Unified.c --setup /home/mischa/projects/PhysProof/.lake/build/ir/PhysProof/Validation/Unified.setup.json --json
+info: PhysProof/Validation/Unified.lean:51:0: PhysProof.UnifiedValidation : Prop
+info: PhysProof/Validation/Unified.lean:59:0: PhysProof.unified_validation : UnifiedValidation
+warning: PhysProof/Validation/Unified.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Validation/Unified.lean:11:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Validation/Unified.lean:12:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8927/8928] Built PhysProof (27s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof/PhysProof.lean -o /home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof.olean -i /home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof.ilean -c /home/mischa/projects/PhysProof/.lake/build/ir/PhysProof.c --setup /home/mischa/projects/PhysProof/.lake/build/ir/PhysProof.setup.json --json
 warning: PhysProof.lean:1166:100: This line exceeds the 100 character limit, please shorten it!
 
 Note: This linter can be disabled with `set_option linter.style.longLine false`

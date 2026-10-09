@@ -1,0 +1,36 @@
+{
+  "checks": [
+    "all benchmark rows and points rendered",
+    "review and observation limits visible",
+    "review filter is exact",
+    "empty search is explicit",
+    "registration never promotes an unreviewed trail",
+    "selected row is URL-addressable",
+    "phone has no horizontal page overflow",
+    "landscape has no horizontal page overflow",
+    "Atlas opens the same reviewed trail",
+    "Atlas has WebGL and located trail steps",
+    "Atlas distinguishes unreviewed trails",
+    "phone Atlas drawer remains within viewport",
+    "Escape closes trails and restores trigger focus",
+    "no-WebGL fallback keeps catalogue available",
+    "failed catalogue request shows an explicit error",
+    "Atlas catalogue failure preserves close and retry",
+    "no browser runtime errors"
+  ],
+  "errors": [],
+  "atlas": {
+    "gl": "webgl2",
+    "status": "5 / 6 steps located in this Atlas. Dashed lines are a reading guide, not logical implications.",
+    "route": {
+      "id": "all",
+      "row": "rosenfeld2017_chsh-fd6fa9fe",
+      "steps": 6
+    },
+    "labels": {
+      "route": 6,
+      "module": 27,
+      "decl": 11
+    }
+  }
+}

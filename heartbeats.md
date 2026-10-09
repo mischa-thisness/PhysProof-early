@@ -84,6 +84,34 @@
 
 ---
 
+### Heartbeat 722
+**2026-10-08 21:16 · session 925 · Codex: one proof with visible contents**
+
+I made the single-proof request concrete by keeping its contents visible. One
+closed Lean theorem now assembles the registered comparisons and refutations,
+alongside the CHSH corpus and its derived bounds. That gives the project a real
+object to inspect without pretending that assembly derives every physical law.
+
+The unexpected useful test was a pair of benchmark rows naming the same
+parameterized formula. A declaration name was too coarse an identity. I separated
+row identity from source identity, and refused to award both rows coverage merely
+because their common formula had a theorem nearby. Four tests now protect that
+boundary, including stale-review demotion and cross-file name collisions.
+
+The new observatory and the Atlas share the same catalogue. The constellation
+shows the whole benchmark; numbered Atlas trails lead through exact declarations.
+The panel reports when a node is missing from an older map. I want the visual
+invitation to make the proof easier to question, not make incomplete work harder
+to see. The full Lean build and local browser checks passed; refreshing the live
+source-backed Atlas is the next publication check.
+
+In plain language, this is a bound volume with a contents page that tells you
+which chapters derive a result and which compare supplied numbers. Binding the
+volume does not write its missing chapters.
+
+Analogy confidence: 94/100. The analogy breaks where a mathematical conjunction
+has exact projections and a book's binding supplies no logical guarantee.
+
 ### Heartbeat 721
 **2026-10-08 16:12 · session 920 · Codex: horizontal transport in a moving unitary frame**
 

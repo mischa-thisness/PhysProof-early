@@ -1,0 +1,22 @@
+(node:4154339) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/unified-validation/PhysProof/dashboard/dist/index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/unified-validation/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS all benchmark rows and points rendered
+PASS review and observation limits visible
+PASS review filter is exact
+PASS empty search is explicit
+PASS registration never promotes an unreviewed trail
+PASS selected row is URL-addressable
+PASS phone has no horizontal page overflow
+PASS landscape has no horizontal page overflow
+PASS Atlas opens the same reviewed trail
+Atlas evidence: {"gl":"webgl2","status":"5 / 6 steps located in this Atlas. Dashed lines are a reading guide, not logical implications.","route":{"id":"all","row":"rosenfeld2017_chsh-fd6fa9fe","steps":6},"labels":{"route":6,"module":27,"decl":11}}
+PASS Atlas has WebGL and located trail steps
+PASS Atlas distinguishes unreviewed trails
+PASS phone Atlas drawer remains within viewport
+PASS Escape closes trails and restores trigger focus
+PASS no-WebGL fallback keeps catalogue available
+PASS failed catalogue request shows an explicit error
+PASS Atlas catalogue failure preserves close and retry
+PASS no browser runtime errors
