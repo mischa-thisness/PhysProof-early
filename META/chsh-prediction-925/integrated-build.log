@@ -1,0 +1,46 @@
+Primary-checkout full-build excerpt.
+warning: PhysProof/Physics/Quantum/CHSHExpectation.lean:11:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/Quantum/CHSHExpectation.lean:12:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8927/8930] Built PhysProof.Validation.QuantumInfo.CHSHPrediction (16s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof/PhysProof/Validation/QuantumInfo/CHSHPrediction.lean -o /home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof/Validation/QuantumInfo/CHSHPrediction.olean -i /home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof/Validation/QuantumInfo/CHSHPrediction.ilean -c /home/mischa/projects/PhysProof/.lake/build/ir/PhysProof/Validation/QuantumInfo/CHSHPrediction.c --setup /home/mischa/projects/PhysProof/.lake/build/ir/PhysProof/Validation/QuantumInfo/CHSHPrediction.setup.json --json
+info: PhysProof/Validation/QuantumInfo/CHSHPrediction.lean:141:0: PhysProof.chsh_prediction_certificate : CHSHPredictionCertificate
+info: PhysProof/Validation/QuantumInfo/CHSHPrediction.lean:142:0: PhysProof.chshPredictionCorpus_sharp_radius (k : ℝ) (hk : 0 ≤ k) :
+  (∀ m ∈ chshPredictionCorpus, chshScaledInterval m k ⊆ Set.Ioc 2 (2 * √2)) ↔ k < 35 / 18
+warning: PhysProof/Validation/QuantumInfo/CHSHPrediction.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Validation/QuantumInfo/CHSHPrediction.lean:11:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Validation/QuantumInfo/CHSHPrediction.lean:12:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8928/8930] Built PhysProof.Validation.Unified (8.0s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof/PhysProof/Validation/Unified.lean -o /home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof/Validation/Unified.olean -i /home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof/Validation/Unified.ilean -c /home/mischa/projects/PhysProof/.lake/build/ir/PhysProof/Validation/Unified.c --setup /home/mischa/projects/PhysProof/.lake/build/ir/PhysProof/Validation/Unified.setup.json --json
+info: PhysProof/Validation/Unified.lean:52:0: PhysProof.UnifiedValidation : Prop
+info: PhysProof/Validation/Unified.lean:60:0: PhysProof.unified_validation : UnifiedValidation
+info: PhysProof/Validation/Unified.lean:77:0: PhysProof.unified_validation_with_predictions : UnifiedValidation ∧ CHSHPredictionCertificate
+warning: PhysProof/Validation/Unified.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Validation/Unified.lean:11:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Validation/Unified.lean:12:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8929/8930] Built PhysProof (46s)
+trace: .> LEAN_PATH=/home/mischa/projects/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/projects/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/projects/PhysProof/PhysProof.lean -o /home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof.olean -i /home/mischa/projects/PhysProof/.lake/build/lib/lean/PhysProof.ilean -c /home/mischa/projects/PhysProof/.lake/build/ir/PhysProof.c --setup /home/mischa/projects/PhysProof/.lake/build/ir/PhysProof.setup.json --json
+warning: PhysProof.lean:1166:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1260:0: -- Found 0 errors in 17857 declarations (plus 19761 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+✔ [8930/8930] Ran PhysProof/PhysProof:default
+Build completed successfully (8930 jobs).
