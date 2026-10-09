@@ -171,7 +171,7 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 | Metric | Value |
 |--------|-------|
 | Lean source files | <!-- AUTO-STATE:lean-files -->625<!-- /AUTO-STATE:lean-files --> |
-| Lines of Lean | <!-- AUTO-STATE:lean-loc -->378680<!-- /AUTO-STATE:lean-loc --> |
+| Lines of Lean | <!-- AUTO-STATE:lean-loc -->378781<!-- /AUTO-STATE:lean-loc --> |
 | External QI library | [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) (70 files, CPTP + SSA + entropy) |
 | Open sorrys | <!-- AUTO-STATE:counts:open -->9<!-- /AUTO-STATE:counts:open --> attackable + <!-- AUTO-STATE:sorrys:permanent -->32<!-- /AUTO-STATE:sorrys:permanent --> permanent-by-design (<!-- AUTO-STATE:sorrys:open-tokens -->10<!-- /AUTO-STATE:sorrys:open-tokens --> open/orphan registry records — includes one orphaned DB record with no live declaration) |
 | Headline done | <!-- AUTO-STATE:counts:headline -->650 = 559 genuine + 21 specified + 70 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline --> |
@@ -179,7 +179,7 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 | Axioms | <!-- AUTO-STATE:axioms -->133 axioms<!-- /AUTO-STATE:axioms --> classified across trust levels <!-- AUTO-STATE:axioms:levels -->L2 45 · L3 19 · L4 68 · L5 1<!-- /AUTO-STATE:axioms:levels -->, average trust <!-- AUTO-STATE:axioms:trust-avg -->1.86<!-- /AUTO-STATE:axioms:trust-avg -->; <!-- AUTO-STATE:axioms:coverage-pct -->43.6%<!-- /AUTO-STATE:axioms:coverage-pct --> have experimental coverage via the dependency graph |
 | Experiments | <!-- AUTO-STATE:experiments -->351<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->83<!-- /AUTO-STATE:validation-files --> benchmark-carrying Validation/ files (<!-- AUTO-STATE:experiments-passfail -->346 pass / 5 fail<!-- /AUTO-STATE:experiments-passfail -->; 7 domains — the "PDG for proof assistants") |
 | Dashboard nodes | <!-- AUTO-STATE:dashboard-nodes -->478<!-- /AUTO-STATE:dashboard-nodes --> (across phases 0–11) |
-| Heartbeats ([`heartbeats.md`](heartbeats.md)) | <!-- AUTO-STATE:heartbeats -->730<!-- /AUTO-STATE:heartbeats --> |
+| Heartbeats ([`heartbeats.md`](heartbeats.md)) | <!-- AUTO-STATE:heartbeats -->(heartbeat count unavailable)<!-- /AUTO-STATE:heartbeats --> |
 | Development sessions | <!-- AUTO-STATE:session -->928<!-- /AUTO-STATE:session --> |
 | Integrity checks | 22 reported dimensions (frozen — matches `integrity-summary.py` `CHECKS`); <!-- AUTO-STATE:integrity-checks -->48<!-- /AUTO-STATE:integrity-checks --> standalone `make integrity` checks |
 | Build status | Clean (`lake build` passes) |
