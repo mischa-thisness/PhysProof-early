@@ -76,7 +76,7 @@ function evInspector(row, index) {
     + '<h3 tabindex="-1" id="ev-selected-title">' + evEscape(row.display_name || row.name || 'Unnamed record') + '</h3><p class="ev-interpretation">' + evEscape(note) + '</p>'
     + evIntervalFigure(row)
     + '<dl class="ev-facts"><div><dt>Stored value</dt><dd>' + evEscape(evNumber(row.value)) + ' <span>± ' + evEscape(evNumber(row.uncertainty)) + '</span></dd></div><div><dt>Unit</dt><dd>' + evEscape(row.unit || 'not recorded') + '</dd></div><div><dt>Stated band</dt><dd>' + evEscape(row.theory_bound || 'not recorded') + '</dd></div></dl>'
-    + '<p class="ev-note">' + evEscape(row.theory_bound_name || '') + '</p><div class="ev-provenance"><span class="ev-kicker">Provenance in the record</span><p>' + evEscape(row.reference || 'No reference recorded') + '</p><p class="ev-note">' + evEscape(row.lab || 'Source not recorded') + (row.year ? ' · ' + evEscape(row.year) : '') + '</p>'
+    + '<p class="ev-note">' + evEscape(row.theory_bound_name || '') + '</p><div class="ev-provenance"><span class="ev-kicker">Provenance supplied with this record</span><p>' + evEscape(row.reference || 'See the Lean source for reference details.') + '</p><p class="ev-note">' + evEscape(row.lab || 'Source not recorded') + (row.year ? ' · ' + evEscape(row.year) : '') + '</p>'
     + '<div class="ev-actions">' + (row.source_path ? '<button type="button" data-ev-source="' + index + '">Open Lean source ↗</button>' : '') + (doi ? '<a href="' + evEscape(doi) + '" target="_blank" rel="noopener">Read reference ↗</a>' : '<span class="ev-note">No DOI recorded</span>') + '</div></div>';
 }
 

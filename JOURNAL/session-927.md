@@ -90,3 +90,15 @@ all linters. Heartbeat 725 was published and read back with its exact title,
 session, body and gloss; heartbeat 724 belongs to that other investigation and
 is preserved. The build receipt distinguishes this later integration check from
 the original 8,928-job result.
+
+### Public interaction followup — 2026-10-09 UTC
+
+The first deployed report's JavaScript and CSS matched the source byte for byte.
+Its public mutation record retained `137.035999717` and the narrow CODATA band.
+Clicking its source fetched the correct file but revealed an existing modal
+stacking problem: the source dialog was behind the report. The source handoff
+now closes the report before opening the Lean viewer, for both benchmark rows
+and bundled checks. A regression verifies that ordering. The compact public
+index omits bibliographic text, so the inspector directs readers to source
+details instead of asserting that a reference is absent from the underlying file.
+A final publication check is required after these interaction corrections.
