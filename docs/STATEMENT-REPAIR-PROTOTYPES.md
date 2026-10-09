@@ -469,3 +469,21 @@ one-module replay pass. See the
 [source-bound receipt](../META/normed-base-transport-2026-10-09/geometry/validation.json).
 Main integration, general manifold atlas assembly and legacy migration remain
 pending; no legacy admission is closed.
+
+### Actual base pullback and regularity clarification (2026-10-09)
+
+`NormedBasePullback.lean` constructs connection pullback via the actual base
+derivative, chain-rule path velocity, and genuine product-manifold tangent map.
+Its identity/composition and horizontal-equivalence laws are checked, including
+a four-coordinate shear with a nonzero off-diagonal coefficient contribution.
+Eleven pure-kernel guards, a full 8,949-job worktree build, six linters and fresh
+one-module replay pass. See the
+[technical account](../JOURNAL/normed-base-pullback-2026-10-09.md) and
+[source-bound receipt](../META/normed-base-transport-2026-10-09/pullback/validation.json).
+
+Regularity clarification for the preceding prototypes: the pinned Mathlib's
+`⊤ : WithTop ℕ∞` denotes analytic order `ω`, whereas `∞` denotes smooth order.
+The connection/frame/base-map inputs currently use the stronger analytic
+condition. Smoothness of their total tangent forms follows from it; no result
+for all merely smooth inputs is claimed. Main integration, arbitrary manifold
+atlases and legacy migration remain pending at this checkpoint.
