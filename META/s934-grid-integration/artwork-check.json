@@ -1,0 +1,10 @@
+{
+  "recorded_at": "2026-10-09T22:00:09.564104+00:00",
+  "check": "python3 scripts/smoke-session-svg.py --strict --require-twin --require-sketch --require-contrast JOURNAL/session-934.svg JOURNAL/session-934.mobile.svg",
+  "result": "smoke-session-svg: 2 SVG(s) clean\n",
+  "input_sha256": {
+    "JOURNAL/session-934.svg": "8c89684c83e4801e2efb54c2da6c3bcf02a28de6231811affe8c6ab96775db4c",
+    "JOURNAL/session-934.mobile.svg": "9e4d7a6aeee7f366145d55129a65073e4040650c970f9f274a34a11dd0aed46f"
+  },
+  "visual_review": "Desktop and mobile drawings visually reviewed after creation; final change adjusts source locator 105 to 106 without moving geometry. Both final files rendered successfully."
+}

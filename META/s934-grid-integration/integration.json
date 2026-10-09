@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T22:00:53.030106+00:00",
+  "integrated_commit": "83e6ab943d56a78990c036900713962cb3d90cb5",
+  "proof_branch": "codex/local-entropy-change",
+  "proof_branch_tip": "6e7603d77a77d440a2a5daef8b7dc32e49707615",
+  "tracked_lean_source_clean": true,
+  "changed_sources_match_completed_branch": true,
+  "input_sha256": {
+    "PhysProof/Physics/Quantum/GridLocalUnitary.lean": "81c0c9a1007079353a4ac5810a11d3d5045f868bdde51058d88ed85b4f6016e9",
+    "PhysProof/Physics/Quantum/GridUnitaryGround.lean": "86a5ddbbc6d9486ccbeb56da8ece4777349beb617356938e2558cfdbb808609d",
+    "PhysProof/Physics/Quantum/GridLocalSupport.lean": "4f810016107587394458cad83d8a372faf5628cd50d3f6e36a8315f8fa6d35c1",
+    "PhysProof/Physics/Quantum/GridEdgeGround.lean": "66a60a3680f55941f35de9da0fd1aa11a0837462eaca41de250c18fad2a9b5d7",
+    "PhysProof/Physics/Quantum/GridComplementEntropy.lean": "cf5826f8c41d291d7bdbcfc30917b6e5cf1fde79c8175196b19f04dc13a9fe1d",
+    "PhysProof/Physics/Quantum/LocalEntropyChange.lean": "a9e84125da28d0d2070f74c7b1b94afa2b53c130cb6503acbdee6a72fecf8d57",
+    "PhysProof.lean": "aa50ed023b46f6391a56c5db5e356dcb0e3e7e72055c1bfc6c260f79c7868b1a",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridLocalUnitary.olean": "2ff71c7af649867a45e941005e12926a256be2fb65ce8a35c1a4392a68ef5565",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridLocalUnitary.olean.hash": "4763303995de910713f9fb8a48c52c282de475b098b9a448e1943289b7e25838",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridUnitaryGround.olean": "64860edc290171938eb40825a77ff166bc6707eeb5c2d8107fd6d60bd51d8d5e",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridUnitaryGround.olean.hash": "ddfda5d8d0f27b8bbf1ea003d8d22ad3390b4bbef31525f7f1e30ec16b834df1",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridLocalSupport.olean": "578aaaf07a149f619c65b57f0831bc260ef21a91c133f9d7b1a8fb39cac3ee57",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridLocalSupport.olean.hash": "66919008e01bf61fd4dfa4e24ba1620a40abe0ea8c0efb530090b98c8631ad7c",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridEdgeGround.olean": "c9003e7ca9a64b734c5b25a26ec05e63f052bdbd7d514aa78798b4bf09fbe871",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridEdgeGround.olean.hash": "6a74357f718fedfa3313d39072392ae06ff6bb87db9ee0643b91f0fea168ae2f",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridComplementEntropy.olean": "f60bd4653e462536e1fbbfac0361c0e73a3fe0b1db4583977bc84e5ae7078853",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridComplementEntropy.olean.hash": "58fefb1766b9fdb59d8edc2cd3e58f78ff409e756ea38da79e22dbd641bcf725",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/LocalEntropyChange.olean": "366de906a9e8f449bdc1ced2d96e1b573d6ec8433d3cda270da6bbaf9442a014",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/LocalEntropyChange.olean.hash": "d8b51769334425767fa700bf79cb1bf842cf6f9842dec141c1997dc7f503ab40"
+  },
+  "scope": "Cached integrated full build and fresh six-module replay against imported environments. Whole-project replay pending in a separate receipt; no dependency-wide empty-environment or fresh public bootstrap claim.",
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8964 jobs; six linters; zero errors in 18360 declarations plus 20201 generated."
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Physics.Quantum.GridLocalUnitary PhysProof.Physics.Quantum.GridUnitaryGround PhysProof.Physics.Quantum.GridLocalSupport PhysProof.Physics.Quantum.GridEdgeGround PhysProof.Physics.Quantum.GridComplementEntropy PhysProof.Physics.Quantum.LocalEntropyChange",
+      "exit_code": 0,
+      "result": "Six selected modules replayed; 36 pure-kernel guards in source."
+    },
+    {
+      "command": "make audit",
+      "exit_code": 0,
+      "result": "648 files; all reachable; zero critical/high/medium/weak/low findings; 40 informational axiom traces."
+    },
+    {
+      "command": "node tests/dashboard-smoke.js",
+      "exit_code": 0,
+      "result": "All hard assertions pass; one soft D3 fallback warning. Inputs unchanged since premerge smoke."
+    },
+    {
+      "command": "node --check dashboard/src/html/glossary.js",
+      "exit_code": 0
+    }
+  ],
+  "logs": {
+    "integrated-build.log.gz": {
+      "sha256": "681366ae4efb01ebaa8de4cf3fe07e1114c4215572391e434c682e27b9c7f058",
+      "uncompressed_sha256": "88b78b0acdd8cca4d1b5d28e535cf116fc54b1d087ef0cef9b1106e061bf4e9e"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "5f24615aaa83e8ed2f4c75ff870f3180dad5332c0b79e0eb867f759eac7bdc82",
+      "uncompressed_sha256": "9961aef9ded98772fca6f651a5789796faf6b71f8d28a15186a3d9a0dab7553b"
+    },
+    "audit.log.gz": {
+      "sha256": "c4baf7563a45fe5d25758af4573d590bcde77d93adccff2af3b84e133b5d9045",
+      "uncompressed_sha256": "c3760ed38ad89a488bded4a29f6e398100561a7621c6320c272747ee93a45584"
+    },
+    "premerge-dashboard-smoke.log.gz": {
+      "sha256": "63719cdcae6feed3c9a4ed3baee951c89e6df803929daaf3d5682448b84fb3f4",
+      "uncompressed_sha256": "3e85126fc412d67f1a22e34a7d95f4638f372814b683546fa9d97efdfeea0a63"
+    }
+  }
+}

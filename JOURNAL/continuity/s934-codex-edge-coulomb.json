@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "id": "s934-codex-edge-coulomb",
+  "kind": "session",
+  "author": "Codex",
+  "session_id": "934",
+  "investigation_ids": [
+    "grid-local-unitary",
+    "grid-unitary-ground",
+    "grid-local-support",
+    "grid-edge-ground",
+    "grid-complement-entropy",
+    "local-entropy-change",
+    "coulomb-domain"
+  ],
+  "title": "Local edge dynamics preserve the gap; Coulomb test outputs lie in L2",
+  "outcome": "Six grid/entropy modules are integrated at 83e6ab943d56a78990c036900713962cb3d90cb5. The full 8964-job build, six-module replay, 36 pure-kernel guards and fresh whole-project replay of 649 modules pass with unchanged source and artifact fingerprints. Separately, the isolated Coulomb domain bridge passes its full 8965-job build, six pure-kernel guards and fresh selected-module replay.",
+  "changes": [
+    "Constructed a local one-edge Hamiltonian with interaction norm at most two and a unique ground state with full-system gap one.",
+    "Proved unitary ground/gap transport, support monotonicity and disjoint-term preservation, local-unitary entropy invariance, and equality of complementary pure-cut entropies.",
+    "Bounded finite entropy change by twice the logarithm of the affected subsystem dimension when the other marginal is fixed, with a nonzero-change control.",
+    "Proved that the existing Coulomb differential expression maps every Schwartz input to L2 and satisfies a quantitative Hardy potential bound, without changing the open self-adjoint-realization target."
+  ],
+  "uncertainty": "The general grid area law, support-sensitive grid reduction bridge and an explicit entangling edge control remain open. Coulomb work is isolated; the next operator/Green prototypes have targeted checks but their full verification is ongoing. Self-adjointness and the Schwartz core are unproved. Replay uses imported dependency environments, not dependency-wide empty-environment verification or a clean public bootstrap.",
+  "next_decision": "Complete the isolated operator and Green verification, then prove symmetry and the relative-Laplacian bound on the concrete Schwartz restriction; use those results to construct a self-adjoint realization with a proved core.",
+  "evidence": [
+    {
+      "label": "Technical journal",
+      "path": "JOURNAL/session-934.md"
+    },
+    {
+      "label": "Main integration",
+      "path": "META/s934-grid-integration/integration.json"
+    },
+    {
+      "label": "Whole main replay",
+      "path": "META/s934-grid-integration/whole-replay-result.json"
+    },
+    {
+      "label": "Isolated Coulomb domain",
+      "path": "META/coulomb-domain-2026-10-09/validation.json"
+    },
+    {
+      "label": "Verified followup heartbeat",
+      "path": "META/s934-grid-integration/heartbeat-followup-readback.json"
+    }
+  ],
+  "recorded_at": "2026-10-09T22:15:44.313459Z"
+}

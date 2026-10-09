@@ -1,0 +1,8 @@
+{
+  "recorded_at": "2026-10-09T21:54:49.234069+00:00",
+  "session": "934",
+  "startup_output": "Environment replay: IN PROGRESS \u2014 NOT verified this session\n",
+  "pid_file_present": false,
+  "last_completed_verdict": "c67c5e9347b21e4f6c0d542bd71e42f57ed42569204bbfc5060307cc4927f505\n2026-10-09T21:28:58Z\nEnvironment replay: CLEAN (640 modules verified)\n",
+  "observation": "No checker process was observed during startup. The replay_running predicate tests only whether .envcheck.lock is held; isolated proof builds held that lock. The startup status does not establish a launched worker or a fresh verdict. Plan fresh full replay after integration on a quiet main tree."
+}
