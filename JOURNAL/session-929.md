@@ -86,3 +86,15 @@ the successful three-module replay is not a replacement for that broader check.
 The integrated source audit also passed: all 625 modules are reachable from the
 root, with zero critical, high or medium findings. Its 40 informational axiom
 trace records remain visible in the retained audit log.
+
+## Closeout selection repair — 2026-10-09
+
+The first closeout attempt stopped at its SVG gate after selecting another
+chat's newly written auxiliary session-928 journal by modification time. The
+current session-929 artwork was present and had passed its checks. The repair
+binds journal, SVG and recap selection to the session ID captured when closeout
+starts; it preserves the missing-artwork gate and leaves auxiliary accounts
+intact. Four actual shell-block regressions and all 23 existing workflow tests
+pass, with shell syntax clean. The old selector is a failing mutation control.
+The [failure log and repair evidence](../META/s929-closeout-artifact-selection/README.md)
+are retained. Normal publication remains pending a retry at this checkpoint.

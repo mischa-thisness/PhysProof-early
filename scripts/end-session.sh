@@ -109,7 +109,9 @@ if [ -z "${CURRENT_SID:-}" ]; then
         | grep -E '^[0-9]+$' | sort -n | tail -1 || echo 0)
     CURRENT_SID=${CURRENT_SID:-0}
 fi
+# BEGIN assigned-session journal
 EXPECTED_JOURNAL="JOURNAL/session-$(printf '%03d' "$CURRENT_SID").md"
+# END assigned-session journal
 export PHYSPROOF_SESSION_ID="$CURRENT_SID"
 # BEGIN continuity-closeout gate
 # Author/evidence gate BEFORE cleanup, commit, sync or session completion. The
@@ -1014,7 +1016,10 @@ echo "  Live activity: report questions, checks, findings and changed approaches
 echo "  Review attributed evidence and gaps using docs/SESSION-CONTINUITY.md; no event quota."
 
 # 10c. Check session SVG exists (Claude hand-authors — no template fallback)
-LATEST_J=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
+# BEGIN assigned-session SVG gate
+# Auxiliary accounts and later sessions may be written during this closeout.
+# Their mtimes cannot change which session's artwork is required.
+LATEST_J="$EXPECTED_JOURNAL"
 SVG_MISSING=0
 if [ -n "$LATEST_J" ]; then
     LATEST_SVG="${LATEST_J%.md}.svg"
@@ -1115,6 +1120,7 @@ PYEOF
         echo "    Add a '## Goal' section, or put a descriptive tagline on the H1 or first paragraph."
     fi
 fi
+# END assigned-session SVG gate
 
 # Report Phase B
 GUARD_OUTPUT=$(cat "$TMPDIR_END/guard-output" 2>/dev/null || echo "")
@@ -1325,36 +1331,12 @@ else
     echo "  No worktrees under .claude/worktrees/"
 fi
 
-# Journal stub generation if needed
-LATEST_JOURNAL=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
-if [ -n "$LATEST_JOURNAL" ]; then
-    LATEST_SID_RAW=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "0")
-    LATEST_SID=$((10#$LATEST_SID_RAW))
-    EXPECTED_SID=$((LATEST_SID + 1))
-    EXPECTED_PADDED=$(printf "%03d" "$EXPECTED_SID")
-    EXPECTED_JOURNAL="JOURNAL/session-${EXPECTED_PADDED}.md"
-
-    JOURNAL_AGE=$(( $(date +%s) - $(proof_delta_mtime "$LATEST_JOURNAL") ))
-    # Ghost-session gate (prop-2026-08-02-001, approved 2026-08-06): journal
-    # age is a CLOCK inference and misfires exactly when the system is
-    # recovering from a delayed close (s772 minted ghost s773 this way). The
-    # authoritative allocation record is .session-number: a stub for
-    # EXPECTED_SID is legitimate ONLY if that session number was actually
-    # allocated. Otherwise: loud warning, no mint.
-    AUTH_SID=$(cat .session-number 2>/dev/null | grep -E '^[0-9]+$' | head -1 || echo 0)
-    AUTH_SID=${AUTH_SID:-0}
-    if [ "$JOURNAL_AGE" -gt 7200 ] && [ ! -f "$EXPECTED_JOURNAL" ]; then
-        if [ "$AUTH_SID" -ge "$EXPECTED_SID" ] 2>/dev/null; then
-            echo "  ⚠ Auto-generating journal stub for session ${EXPECTED_SID} (allocated per .session-number=${AUTH_SID})..."
-            bash scripts/generate-journal-stub.sh "$EXPECTED_SID" 2>&1 | sed 's/^/    /'
-            LATEST_JOURNAL=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")
-        else
-            echo "  ⚠ GHOST-SESSION GATE: journal gap inferred from mtime (age ${JOURNAL_AGE}s)"
-            echo "     but .session-number=${AUTH_SID} < expected ${EXPECTED_SID} — session ${EXPECTED_SID}"
-            echo "     never started; REFUSING to mint a ghost stub (prop-2026-08-02-001)."
-        fi
-    fi
-fi
+# BEGIN assigned-session stub selection
+# Startup owns allocation/draft creation. Closeout checks the same authored
+# journal that passed the continuity gate; it never infers a new session from
+# journal age or switches to another author's newer auxiliary account.
+LATEST_JOURNAL="$EXPECTED_JOURNAL"
+# END assigned-session stub selection
 
 # ── Journal stub guard ──────────────────────────────────────────────
 # Warn if the latest journal still contains placeholder markers from the
@@ -1735,10 +1717,9 @@ if [ "$COMMIT_OK" -eq 0 ]; then
 else
 echo "-> Phase E: Syncing + emitting..."
 
-SID=$(echo "$LATEST_JOURNAL" | grep -oE '[0-9]+' | tail -1 || echo "?")
-if [ "$SID" = "?" ]; then
-    echo "WARNING: could not extract session ID from journal path '$LATEST_JOURNAL'" >&2
-fi
+# BEGIN assigned-session recap identity
+SID="$CURRENT_SID"
+# END assigned-session recap identity
 
 # Build a rich session recap message for the live feed
 SESSION_RECAP=$(python3 scripts/session_helpers.py session-recap \
