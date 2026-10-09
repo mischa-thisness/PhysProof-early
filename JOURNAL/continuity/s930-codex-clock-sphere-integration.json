@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "s930-codex-clock-sphere-integration",
+  "kind": "session",
+  "author": "Codex",
+  "session_id": "930",
+  "investigation_ids": [
+    "horizontal-lift-clock-change",
+    "quaternion-sphere-manifold"
+  ],
+  "title": "Backtracking clocks and genuine quaternion sphere tangents",
+  "outcome": "Integrated at 7169377b8e4378e181f0549f4e6fd3ca6687aae5: arbitrary differentiable clocks preserve the assembled horizontal lift and dependent endpoint transport. The quaternion sphere carries the actual tangent connection form, vertical reproduction, unique horizontal tangents and right-action equivariance. Full integrated build and four-module replay passed.",
+  "changes": [
+    "Removed the need for monotonicity in the clock theorem using the compact connected image of each chart window.",
+    "Added a nonmonotone quaternion backtracking witness with negative middle speed and preserved endpoint transport.",
+    "Identified the actual sphere differential range and proved right-action compatibility.",
+    "Repaired narrative journal extraction after reproducing loss of prose-first accounts."
+  ],
+  "uncertainty": "Whole-project replay timed out at 900 seconds; no fresh public bootstrap is claimed. Moving-frame and total tangent-bundle smoothness drafts are separate and unvalidated. Legacy statement migration and session publication remain pending.",
+  "next_decision": "Validate the moving-frame differential and total tangent-bundle smoothness, then connect the assembled curve derivative before reviewing legacy migration.",
+  "evidence": [
+    {
+      "label": "Authored session account",
+      "path": "JOURNAL/session-930.md"
+    },
+    {
+      "label": "Integrated checks bound to exact commit",
+      "path": "META/s930-clock-sphere-integration/integration.json"
+    },
+    {
+      "label": "Heartbeat public readback",
+      "path": "META/s930-clock-sphere-integration/heartbeat-readback.json"
+    },
+    {
+      "label": "Narrative reader source observation",
+      "path": "META/s930-briefing-journal-check/receipt.json"
+    }
+  ],
+  "recorded_at": "2026-10-09T19:43:16.218710Z"
+}

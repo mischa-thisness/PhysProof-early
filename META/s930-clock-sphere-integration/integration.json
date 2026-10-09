@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T19:43:16.178982+00:00",
+  "integrated_commit": "7169377b8e4378e181f0549f4e6fd3ca6687aae5",
+  "proof_branch": "codex/quaternion-sphere-manifold",
+  "proof_branch_tip": "35ae1607c165e313bab3a7c15338a367962f134b",
+  "tracked_lean_source_clean": true,
+  "changed_sources_match_completed_branch": true,
+  "input_sha256": {
+    "PhysProof/Geometry/FiberBundle/PathReparameterization.lean": "0c3f4eb7278155c5b9bcbb6946fcbda41a83697ef12cd9f429614e681b99b4fa",
+    "PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.lean": "a7e6b8daff51a097d3e5449069406ced6fc7db8cd8b33d04e4670e1085b19caf",
+    "PhysProof/Geometry/FiberBundle/QuaternionSphere.lean": "ae8533b70bf8d79751051c33e8a8c27da65207ef41123089f8c430bddb5517ad",
+    "PhysProof/Geometry/FiberBundle/QuaternionSphereAction.lean": "4a0912c04435dcb2bc0bfbbf9513dc7f12b4659e5dad440cab9bd14bb5b05a16",
+    "PhysProof.lean": "87bdf202163500f68b9f6d4d63f1ed0f82325cadfe4afa022f0b98bbbd90ba11",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/PathReparameterization.olean": "66d83617af1aef14e654bc6c5483525e0db5a81660966782969b3b50003955b5",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/PlanarAtlasExamples.olean": "9e1141623f7f47493d188ae58f2fac7468188a41430123ef0013f41eafe5c16d",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/QuaternionSphere.olean": "477f37dc5d01e66a2d4e3b51c6bc9140f68cfee840d8b020422ae24cdb64e1d1",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/QuaternionSphereAction.olean": "804a55f157f306f814533e5526d065c05066f9b22e1768b5ab01d1d9d18e1d19"
+  },
+  "scope": "Local cached integrated full build, fresh four-module replay against imported environments, static audit and premerge dashboard smoke. No fresh public bootstrap or completed whole-project replay is claimed.",
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8939 jobs; six linters; zero errors in 18051 declarations plus 20004 generated."
+    },
+    {
+      "command": "lean4checker --num-workers=3 PhysProof.Geometry.FiberBundle.PathReparameterization PhysProof.Geometry.FiberBundle.PlanarAtlasExamples PhysProof.Geometry.FiberBundle.QuaternionSphere PhysProof.Geometry.FiberBundle.QuaternionSphereAction",
+      "exit_code": 0,
+      "result": "Four selected modules checked against imported environments."
+    },
+    {
+      "command": "make audit",
+      "exit_code": 0,
+      "result": "628 modules reachable; zero critical/high/medium/weak/low findings; 40 informational axiom traces."
+    },
+    {
+      "command": "node tests/dashboard-smoke.js",
+      "exit_code": 0,
+      "result": "Every hard assertion passes; one existing soft D3 fallback warning."
+    }
+  ],
+  "logs": {
+    "integrated-build.log.gz": {
+      "sha256": "bde87178ae15a67b434c6f5b08789a6e4118afafea6eaeee2892cf0f249dd028",
+      "uncompressed_sha256": "fc418f12d82f69f91666a7f946f51d79beb50e3a5475cff686bd4daf74a5ea53"
+    },
+    "dashboard-smoke.log.gz": {
+      "sha256": "63719cdcae6feed3c9a4ed3baee951c89e6df803929daaf3d5682448b84fb3f4",
+      "uncompressed_sha256": "3e85126fc412d67f1a22e34a7d95f4638f372814b683546fa9d97efdfeea0a63"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "1f09dbea623a0838455cb9e6b289fb57570abaca4634d105f037fba88848003d",
+      "uncompressed_sha256": "db81f75b4fca1def337ca392efbca857ee7f741e44b651197a222b233da995ba"
+    },
+    "audit.log.gz": {
+      "sha256": "d5181666361418a2d209a68810823b804b4a873b66cdc568cccd31f89f528300",
+      "uncompressed_sha256": "d1bd990ae9c821f40d743fc99912fcc17d1dea43cfdaddd3ee4d86b88ab9d968"
+    }
+  },
+  "whole_project_replay": "Startup timed out at 900 seconds: see startup-replay.json.",
+  "heartbeat_publication": "Exact entry match: see heartbeat-readback.json.",
+  "session_publication": "Pending normal closeout at this checkpoint."
+}
