@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "927",
+  "investigation_id": "validation-panel",
+  "subject": {
+    "kind": "event",
+    "id": "e334d61f-0c8d-41cb-813f-145ea8079e3d"
+  },
+  "status": "verified",
+  "summary": "The redesigned empirical panel is published and verified. Six unsupported browser comparisons no longer fall through as passes: the bundled result is 12 pass, 4 fail and 6 unevaluated. Public code bytes and interactive source access match the committed implementation. Full header freshness and 11 API probes passed. The deployment itself exited 2 after a transient certificate-verifier failure in its browser gate; the unchanged production smoke retry passed 16 assertions with one existing soft warning. Earlier pending checkpoints and failed-run logs are preserved.",
+  "evidence": [
+    {
+      "label": "Publication outcome and recovery scope",
+      "path": "META/validation-panel-927/publication-outcome.json"
+    },
+    {
+      "label": "Live code byte comparisons",
+      "path": "META/validation-panel-927/publication.json"
+    },
+    {
+      "label": "Public browser interactions",
+      "path": "META/validation-panel-927/public-browser.json"
+    },
+    {
+      "label": "Full freshness receipt",
+      "path": "META/validation-panel-927/header-freshness.json"
+    },
+    {
+      "label": "Production smoke retry",
+      "path": "META/validation-panel-927/production-smoke-retry.log"
+    },
+    {
+      "label": "Technical journal",
+      "path": "JOURNAL/session-927.md"
+    }
+  ],
+  "id": "341d21f4-df18-4fb2-bf74-444a81aff5bd",
+  "recorded_at": "2026-10-09T05:04:06.700869Z"
+}

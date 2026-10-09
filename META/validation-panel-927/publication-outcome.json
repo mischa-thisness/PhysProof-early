@@ -1,0 +1,31 @@
+{
+  "author": "Codex",
+  "session": 927,
+  "implementation_commit": "3856bcfff0e50ab171a9c070f8b5f8b2f387fba9",
+  "make_deploy_exit_code": 2,
+  "make_deploy_failure": "Layer 3 browser navigation failed before assertions with net::ERR_CERT_VERIFIER_CHANGED.",
+  "recovery": "Reran the unchanged production smoke command, with normal certificate verification. It exited 0 with 16 PASS assertions, no FAIL assertions and one pre-existing soft D3 fallback warning.",
+  "recovery_command": "node tests/dashboard-smoke.js --url https://physproof.thisness.us --skip-server",
+  "layer_2_live_js_syntax": "passed",
+  "layer_3_production_smoke_retry": "passed",
+  "layer_4_api_routes": {
+    "passed": 11
+  },
+  "layer_5_full_freshness": {
+    "exit_code": 0,
+    "OK": 28,
+    "STALE": 0,
+    "FIDELITY": 0,
+    "REGRESSED": 0,
+    "INCONCLUSIVE": 0,
+    "instrument_failures": 0
+  },
+  "publication": "Verified through the original deployment checks plus the successful retry of its single failed gate. The original nonzero pipeline result is retained, not relabeled as a successful run.",
+  "evidence": [
+    "final-deployment.log",
+    "production-smoke-retry.log",
+    "header-freshness.json",
+    "publication.json",
+    "public-browser.json"
+  ]
+}

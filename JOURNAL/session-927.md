@@ -118,3 +118,30 @@ a fully verified deployment. Two source-byte receipts preserve the versions
 inspected before these final interaction fixes. A final publication run follows
 the stable, committed implementation. Both Git remotes accepted the pushes;
 SourceHut's hosted CI submission remains unavailable without a paid account.
+
+### Final publication outcome — 2026-10-09 UTC
+
+The final Worker was published from implementation commit
+`3856bcfff0e50ab171a9c070f8b5f8b2f387fba9`. The public report script,
+scoped CSS and complete client script matched the local source byte for byte.
+Live browser interaction verified the mutation record's exact digits, first and
+cached source openings, the bundled 12/4/6 counts, the equality tolerance text,
+and the Bell theorem source. The user-facing tab is left on `/papers` with the
+new report open at its beginning and its normal viewport restored.
+
+The normal deployment passed live JavaScript syntax, all 11 API probes, and the
+independent full freshness check: **28 OK, zero stale, fidelity, regressed,
+inconclusive or instrument failures**. Its overall exit was nevertheless 2:
+the production browser had failed before running any assertion with
+`net::ERR_CERT_VERIFIER_CHANGED`. Rerunning the same smoke command with normal
+certificate verification passed **16 assertions, zero failures**, with the
+existing soft D3-fallback warning. This is verified publication by the original
+checks plus recovery of the one failed gate, not a claim that the original
+pipeline exited successfully. Both the failure and recovery logs are preserved.
+
+Final receipts are in `META/validation-panel-927/publication-outcome.json`,
+`publication.json`, `public-browser.json`, `final-deployment.log`,
+`production-smoke-retry.log` and `header-freshness.json`. Earlier incomplete or
+superseded deployment records remain available. This closes the UI investigation;
+it does not upgrade a local Lean build to an independent kernel replay or turn
+empirical agreement into a proof of a physical model.

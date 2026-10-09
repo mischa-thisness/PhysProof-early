@@ -1,0 +1,8 @@
+{
+  "recorded_at": "2026-10-09T04:53:57.629501+00:00",
+  "result": "superseded; not a verified deployment",
+  "reason": "Source-viewer corrections landed after this run uploaded its Worker. Data writes and Layer 4 API checks completed; remaining read-only verification was stopped in favor of the queued full deployment.",
+  "stopped_stage": "Layer 5 read-only full freshness check",
+  "replacement_commit": "3856bcfff",
+  "prior_fidelity_result": "1 REGRESSED, 0 STALE, 0 FIDELITY, 0 INCONCLUSIVE; tree changed during publication"
+}
