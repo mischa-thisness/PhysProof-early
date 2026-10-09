@@ -2,7 +2,7 @@
 """
 axiom-dependency-matrix.py -- Build axiom-to-experiment dependency matrix.
 
-Join each registered validation witness's uncached Lean axiom closure to its
+Join each registered validation witness's measured Lean axiom closure to its
 measurement. Dashboard graph edges are not evidence. Unregistered experiments
 are disclosed; this is proof dependence, not causal experimental support.
 Build evidence must be current or generation fails closed.
@@ -1209,7 +1209,7 @@ def main():
     for exp in output['experiments']:
         exp.update(links[exp['name']])
     output['stats'].update({
-        'coverage_basis': 'uncached Lean axiom closure of registered validation witnesses',
+        'coverage_basis': 'measured Lean axiom closures of registered validation witnesses; checked receipt reuse permitted',
         'coverage_scope': 'registered witnesses only; proof dependence is not experimental confirmation',
         'experiments_with_witness': sum(e['status'] == 'measured' for e in links.values()),
         'experiments_without_witness': sum(e['status'] != 'measured' for e in links.values()),

@@ -1,7 +1,9 @@
-"""Uncached axiom closures for explicitly registered validation witnesses.
+"""Measured axiom closures for explicitly registered validation witnesses.
 
 A dependency is a proof-term dependency, not evidence that an axiom is true.
 Missing declarations and unbuilt inputs are errors, never empty closures.
+Measurement walks proof terms without Lean's exported axiom cache; subsequent
+production may reuse a receipt bound to the checked sources and artifacts.
 """
 import importlib.util
 import hashlib
