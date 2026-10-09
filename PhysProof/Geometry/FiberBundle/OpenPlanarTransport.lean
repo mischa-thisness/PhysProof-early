@@ -46,6 +46,40 @@ def ofC1Path {T : ℝ} (γ : C1PathOn T) : IntervalPath 0 T where
   vel := fun t => (γ.vx t, γ.vy t)
   deriv := fun _ ht => γ.hasDerivWithinAt ht
   cont_vel := γ.cont_vx.prodMk γ.cont_vy
+
+/-- Reflecting time exchanges the endpoints and preserves the closed interval. -/
+theorem reverseTime_mapsTo (a b : ℝ) : MapsTo (fun t => a + b - t) (Icc a b) (Icc a b) := by
+  intro t ht
+  constructor <;> linarith [ht.1, ht.2]
+
+/-- Retrace the same path, with the negative of its actual velocity. -/
+def reverse (γ : IntervalPath a b) : IntervalPath a b where
+  pos := fun t => γ.pos (a + b - t)
+  vel := fun t => -γ.vel (a + b - t)
+  deriv := fun t ht => by
+    simpa only [Function.comp_apply, neg_one_smul] using
+      (γ.deriv _ (reverseTime_mapsTo a b ht)).scomp t
+        ((hasDerivWithinAt_id t (Icc a b)).const_sub (a + b)) (reverseTime_mapsTo a b)
+  cont_vel := (γ.cont_vel.comp (continuous_const.sub continuous_id).continuousOn
+    (reverseTime_mapsTo a b)).neg
+
+@[simp] theorem reverse_pos_start (γ : IntervalPath a b) : γ.reverse.pos a = γ.pos b := by
+  simp [reverse]
+
+@[simp] theorem reverse_pos_end (γ : IntervalPath a b) : γ.reverse.pos b = γ.pos a := by
+  simp [reverse]
+
+@[simp] theorem reverse_reverse (γ : IntervalPath a b) : γ.reverse.reverse = γ := by
+  have ht (t : ℝ) : a + b - (a + b - t) = t := by ring
+  cases γ
+  simp only [reverse, ht, neg_neg]
+
+example : (ofC1Path (C1PathOn.parabola 1)).reverse.vel (1 / 2) = (-1, -1) := by
+  norm_num [reverse, ofC1Path, C1PathOn.parabola]
+
+#check reverse
+assert_pure_kernel reverse
+assert_pure_kernel reverse_reverse
 end IntervalPath
 
 variable {𝔸 : Type*} [NormedRing 𝔸] [NormedAlgebra ℝ 𝔸]
@@ -75,6 +109,29 @@ def Contains (P : OpenPlanarConnection 𝔸) (γ : IntervalPath a b) : Prop :=
 /-- The actual horizontal ODE, on the same interval as the base derivative. -/
 def Horizontal (P : OpenPlanarConnection 𝔸) (γ : IntervalPath a b) (g : ℝ → 𝔸) : Prop :=
   ∀ t ∈ Icc a b, HasDerivWithinAt g (-(P.along γ t * g t)) (Icc a b) t
+
+omit [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
+/-- Reversal stays in the same chart domain. -/
+theorem Contains.reverse {P : OpenPlanarConnection 𝔸} {γ : IntervalPath a b}
+    (h : P.Contains γ) : P.Contains γ.reverse :=
+  fun _ ht => h (IntervalPath.reverseTime_mapsTo a b ht)
+
+omit [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
+/-- Linearity in velocity gives the sign needed for the reversed ODE. -/
+@[simp] theorem along_reverse (P : OpenPlanarConnection 𝔸) (γ : IntervalPath a b) (t : ℝ) :
+    P.along γ.reverse t = -P.along γ (a + b - t) := by
+  simp only [along, IntervalPath.reverse, map_neg]
+
+omit [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
+/-- The chain rule reverses the genuine horizontal solution, including endpoints. -/
+theorem Horizontal.reverse {P : OpenPlanarConnection 𝔸} {γ : IntervalPath a b}
+    {g : ℝ → 𝔸} (hg : P.Horizontal γ g) :
+    P.Horizontal γ.reverse (fun t => g (a + b - t)) := by
+  intro t ht
+  simpa only [Function.comp_apply, neg_one_smul, along_reverse, neg_mul, neg_neg] using
+    (hg _ (IntervalPath.reverseTime_mapsTo a b ht)).scomp t
+      ((hasDerivWithinAt_id t (Icc a b)).const_sub (a + b))
+      (IntervalPath.reverseTime_mapsTo a b)
 
 omit [StarModule ℝ 𝔸] [ContinuousStar 𝔸] in
 /-- Local smoothness and the base path give a continuous pulled-back coefficient. -/
@@ -154,6 +211,32 @@ theorem transport_refl [CompleteSpace 𝔸] (P : OpenPlanarConnection 𝔸)
     P.transport γ le_rfl h z = z :=
   Subtype.ext (P.lift_spec γ le_rfl h z).1
 
+/-- Retracing a path undoes transport: the reversed forward solution is the
+unique solution starting at the forward endpoint. -/
+theorem transport_reverse_transport [CompleteSpace 𝔸] (P : OpenPlanarConnection 𝔸)
+    (γ : IntervalPath a b) (hab : a ≤ b) (h : P.Contains γ) (z : unitary 𝔸) :
+    P.transport γ.reverse hab h.reverse (P.transport γ hab h z) = z := by
+  apply Subtype.ext
+  have hg := P.lift_spec γ hab h z
+  have heq := P.transport_eq γ.reverse hab h.reverse (P.transport γ hab h z)
+    hg.2.1.reverse (by simp [transport])
+  simpa only [add_sub_cancel_right] using heq.trans (by simpa using hg.1)
+
+/-- Forward transport also undoes reverse transport. -/
+theorem transport_transport_reverse [CompleteSpace 𝔸] (P : OpenPlanarConnection 𝔸)
+    (γ : IntervalPath a b) (hab : a ≤ b) (h : P.Contains γ) (z : unitary 𝔸) :
+    P.transport γ hab h (P.transport γ.reverse hab h.reverse z) = z := by
+  simpa only [IntervalPath.reverse_reverse] using
+    P.transport_reverse_transport γ.reverse hab h.reverse z
+
+/-- Transport is an equivalence, with inverse furnished by the reversed path. -/
+def transportEquiv [CompleteSpace 𝔸] (P : OpenPlanarConnection 𝔸)
+    (γ : IntervalPath a b) (hab : a ≤ b) (h : P.Contains γ) : unitary 𝔸 ≃ unitary 𝔸 where
+  toFun := P.transport γ hab h
+  invFun := P.transport γ.reverse hab h.reverse
+  left_inv := P.transport_reverse_transport γ hab h
+  right_inv := P.transport_transport_reverse γ hab h
+
 /-- Splitting a chart-contained window at any point preserves its transport.
 The proof restricts an actual solution and uses uniqueness on both pieces. -/
 theorem transport_split [CompleteSpace 𝔸] (P : OpenPlanarConnection 𝔸)
@@ -176,8 +259,13 @@ theorem transport_split [CompleteSpace 𝔸] (P : OpenPlanarConnection 𝔸)
 
 #check exists_horizontal
 #check transport_split
+#check transportEquiv
 assert_pure_kernel exists_horizontal
 assert_pure_kernel horizontal_unique
 assert_pure_kernel transport_split
+assert_pure_kernel Horizontal.reverse
+assert_pure_kernel transport_reverse_transport
+assert_pure_kernel transport_transport_reverse
+assert_pure_kernel transportEquiv
 end OpenPlanarConnection
 end PhysProof.UnitaryBundleLift

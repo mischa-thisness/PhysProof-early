@@ -69,6 +69,19 @@ def map [CompleteSpace 𝔸] (p : B.Piece γ c d) (z : F (γ.pos c)) : F (γ.pos
     ((B.connection p.chart).transport (γ.restrict p.subset) p.ordered p.contains
       (B.coord p.chart (γ.pos c) z))
 
+/-- A chart piece is reversible: invert coordinates and retrace its local path. -/
+def equiv [CompleteSpace 𝔸] (p : B.Piece γ c d) : F (γ.pos c) ≃ F (γ.pos d) :=
+  ((B.coord p.chart (γ.pos c)).trans
+    ((B.connection p.chart).transportEquiv (γ.restrict p.subset) p.ordered p.contains)).trans
+      (B.coord p.chart (γ.pos d)).symm
+
+@[simp] theorem equiv_apply [CompleteSpace 𝔸] (p : B.Piece γ c d) (z : F (γ.pos c)) :
+    p.equiv z = p.map z := rfl
+
+/-- Changing charts cannot lose or identify initial fibre values. -/
+theorem map_bijective [CompleteSpace 𝔸] (p : B.Piece γ c d) : Function.Bijective p.map :=
+  p.equiv.bijective
+
 /-- A zero-length chart window is the identity on its actual fibre. -/
 theorem map_refl [CompleteSpace 𝔸] (p : B.Piece γ c c) (z : F (γ.pos c)) : p.map z = z := by
   unfold map
@@ -123,6 +136,14 @@ def system [CompleteSpace 𝔸] : IntervalTransportSystem (fun t => F (γ.pos t)
 /-- Finite chart itineraries for the fixed base path. -/
 abbrev Itinerary [CompleteSpace 𝔸] (c d : ℝ) := (B.system γ).Chain c d
 
+/-- Every finite chart itinerary transports bijectively between its endpoint
+fibres. Each inverse step is supplied by the reversed local ODE solution. -/
+theorem itinerary_bijective [CompleteSpace 𝔸] {c d : ℝ} (q : B.Itinerary γ c d) :
+    Function.Bijective q.eval := by
+  induction q with
+  | nil => exact Function.bijective_id
+  | cons p q ih => exact ih.comp p.map_bijective
+
 /-- Arbitrary finite subdivisions and chart choices yield identical transport.
 The local overlap law is discharged above, not assumed for whole itineraries. -/
 theorem transport_independent [CompleteSpace 𝔸] {c d : ℝ}
@@ -164,7 +185,11 @@ theorem exists_itinerary [CompleteSpace 𝔸] (hab : a ≤ b) (hcover : B.Covers
 
 #check transport_independent
 #check exists_itinerary
+#check Piece.equiv
+#check itinerary_bijective
 assert_pure_kernel Piece.map_unique
+assert_pure_kernel Piece.map_bijective
+assert_pure_kernel itinerary_bijective
 assert_pure_kernel transport_independent
 assert_pure_kernel exists_itinerary
 end PlanarTransportAtlas
