@@ -1,0 +1,21 @@
+{
+  "surface": "http://localhost:8790/papers → empirical metric modal",
+  "data": "351 real benchmark rows seeded into local KV; other API datasets unavailable locally",
+  "verified": [
+    "desktop dark and light rendering",
+    "390px and 320px responsive layout",
+    "320px modal clientWidth = scrollWidth = 287px",
+    "Bell story selects source record and [2.22, 2.62] interval explanation",
+    "lithium search returns one record, with the open tension interpretation",
+    "exception view contains all five records and four distinct provenance categories",
+    "bundled checks show 12 pass, 4 fail, 6 unevaluated and 22 source buttons",
+    "empty search, reset, ArrowRight dot selection, Show 12 more records"
+  ],
+  "corrections_after_initial_run": [
+    "string-only escaping helper now receives coerced values",
+    "mobile exceptions place the list before the inspector",
+    "reopening resets the report scroll position",
+    "flagged dots use diamonds and match the legend"
+  ],
+  "publication_check": "pending; validate final bundle and public Lean source retrieval separately"
+}

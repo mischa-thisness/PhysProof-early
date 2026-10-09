@@ -6,6 +6,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { CLIENT_APP_JS } from '../dashboard/src/html/client-app.js';
+import { VALIDATION_REPORT_JS } from '../dashboard/src/html/validation-report.js';
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -30,7 +31,7 @@ function fakeElement(id) {
   };
 }
 function harness(rows, stats = {}, db = {}, opts = {}) {
-  const elements = new Map(['stats-inline', 'validation-modal', 'validation-modal-body', 'last-activity-modal-body'].map(id => [id, fakeElement(id)]));
+  const elements = new Map(['stats-inline', 'validation-modal', 'validation-modal-body', 'last-activity-modal-body', 'ev-result-count', 'ev-plot', 'ev-list', 'ev-inspector'].map(id => [id, fakeElement(id)]));
   const timers = [];
   const document = {
     getElementById(id) {
@@ -53,7 +54,7 @@ function harness(rows, stats = {}, db = {}, opts = {}) {
     setTimeout: (fn, ms) => { timers.push({ fn, ms }); return timers.length; },
     document, window: {},
     esc: x => String(x).replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;'),
-    relTime: x => x, absTime: x => 'abs:' + x, openModal() {},
+    ensureReportModal() {}, relTime: x => x, absTime: x => 'abs:' + x, openModal() {},
     ppHardChipTitle: () => '', ppHardChipInner: () => '', recentProofTrend: () => ({}),
     validationPapers: () => [], validationPaperLinksHtml: () => '',
     vzMicroColsSvg: () => '', vzPrecisionLadderSvg: () => '', vzDecadeColsSvg: () => '',
@@ -67,6 +68,7 @@ function harness(rows, stats = {}, db = {}, opts = {}) {
     renderRoadmapSummary: () => '', rmInstallStyles() {}, rmBindEvents() {},
     ...(opts.context || {}),
   });
+  vm.runInContext(VALIDATION_REPORT_JS, context);
   const names = ['experimentFlagInfo', 'experimentVerdicts', 'experimentFlagSummary', 'renderStats', 'renderValidationModal',
     'ppAgeBandColor', 'ppHbStamp', 'ppHbNewer', 'ppHeartbeatsSummary', 'refreshHeartbeatsPill', 'ppRerenderStatsRow',
     'loadIntelData', '_intelRetryOnce', 'updateRelativeTimes', 'ppLiveRecent', 'ppLiveDotHtml', 'refreshLiveDot',
@@ -107,11 +109,14 @@ test('header accounts for every failing row by its actual provenance', () => {
 });
 test('each flagged card explains its own source and unknown rows stay unclassified', () => {
   for (const [r, expected] of [[co, /anharmonic/], [hogan, /Holometer/], [li, /primordial lithium/], [mutants[0], /deliberately wrong/]]) {
-    const text = harness([r]).render('renderValidationModal', 'validation-modal-body');
+    const h = harness([r]); h.render('renderValidationModal', 'validation-modal-body');
+    const text = h.elements.get('ev-inspector').innerHTML;
     assert.match(text, expected);
     if (r !== li) assert.doesNotMatch(text, /primordial lithium/);
   }
-  const text = harness([row('new_mutant_like_name', 'PhysProof/Validation/NewTest.lean')]).render('renderValidationModal', 'validation-modal-body');
+  const h = harness([row('new_mutant_like_name', 'PhysProof/Validation/NewTest.lean')]);
+  h.render('renderValidationModal', 'validation-modal-body');
+  const text = h.elements.get('ev-inspector').innerHTML;
   assert.match(text, /flagged comparison/);
   assert.doesNotMatch(text, /falsifier fired|primordial lithium|deliberately wrong/);
 });
@@ -297,13 +302,13 @@ test('C11: the rigor title gives the inputs age, not the aggregation time', () =
   const none = harness([], {}, {}, { context: { intelData: { rigor_suite: { ...rigor, inputs: undefined } } } }).render('renderStats', 'stats-inline');
   assert.match(none, /Report ages were not published with this aggregate\./);
 });
-test('C12: the strict-bound clause is labelled as the code-bundled dataset', () => {
+test('C12: bundled checks disclose their implemented scope and separate ledger', () => {
   const h = harness([], {}, {}, { context: {
     FORMAL_BOUNDS: [{ bound: { type: 'lower', value: 1 }, dataset: 'd', matchSymbols: ['x'] }],
     PHYS_DATASETS: { d: { entries: [{ symbol: 'x', value: 2, uncertainty: 0.1 }] } },
     checkBound: () => ({ status: 'pass' }), intelData: null,
   } });
-  assert.match(h.render('renderStats', 'stats-inline'), /1\/1 strict bounds cleared by measurement at 1σ \(code-bundled dataset, not the Lean benchmark rows\)/);
+  assert.match(h.render('renderStats', 'stats-inline'), /1\/1 bundled comparisons return pass under their implemented rules; unsupported types are unevaluated \(separate from the Lean benchmark rows\)/);
 });
 test('C13: the closed pill says when the census was not current', () => {
   const tw = { raw_headline_done: 650, trust_weighted_done: 599.8, trust_ratio: 0.92 };

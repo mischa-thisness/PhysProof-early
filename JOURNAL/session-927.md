@@ -1,0 +1,92 @@
+# Session 927 — 2026-10-08 · An explorable evidence ledger
+
+Author: Codex. Investigation: validation-panel.
+
+The user selected the empirical-validation modal on `/papers` and asked for a
+more interesting presentation. The rewrite turns the dense report into an
+interactive evidence atlas: three starting stories, selectable uncertainty
+points, a searchable record ledger, and an inspector joining the interval,
+stored numbers, bibliography, and Lean source. An exception view distinguishes
+model mismatch, open tension, refuted prediction, and deliberate controls.
+
+The audit also found a calculation defect. `checkBound` implemented lower bounds
+and equality tolerances, but range and tension entries fell through as passes.
+It now returns unevaluated for those types and invalid/missing numeric inputs.
+The actual bundled dataset yields **12 pass, 4 fail, 6 unevaluated**, replacing
+the misleading 18/22 headline. This corrects the browser report; no Lean theorem,
+benchmark verdict, measurement, uncertainty, band, or count taxonomy changed.
+The 351 benchmark records still have 346 recorded passes and five flagged rows.
+
+## Design and scientific scope
+
+The report calls its entries records because the index includes physical
+measurements, identities, self-measurements and controls. Precision is displayed
+as uncertainty / |value|, with unusable relative uncertainties explicitly omitted
+from the plot but retained in the list. Vertical offsets separate nearby points;
+position does not represent evidential strength. All filtering operates on the
+available rows, while the hero preserves the recorded aggregate count.
+
+Finite interval diagrams preserve endpoint openness. The parser accepts complete
+numeric endpoints and the specifically supported `2*sqrt(2)` expression; it does
+not silently interpret partial expressions as numbers. Figures use browser
+arithmetic; exact stored digits remain visible below, including the transposed
+fine-structure constant. Invalid `N/A` DOI links are no longer generated.
+
+The separate bundled checks state their actual rules: strict lower comparison,
+equality at three uncertainties with the pre-existing 0.01 fallback, and the
+Bell upper-edge check. Source links remain available even when a comparison is
+unevaluated. The generic lower-bound explanation no longer describes unrelated
+Landauer or glueball checks as local-hidden-variable violations.
+
+## Validation and corrections
+
+The full local Lean build completed 8,928 jobs with all linters passing. Dashboard
+smoke passed all hard assertions with one existing soft warning. The new
+regression suite exercises real records, precision preservation, safe DOI links,
+escaping, finite interval parsing, search, unknown verdicts, missing numeric
+inputs, strict boundaries, Bell upper edges, and all 22 bundled comparisons.
+The header suite was updated to expect the corrected description of the check.
+
+The first browser run exposed a numeric-year argument passed to the site's
+string-only escaping helper. A local coercion boundary repaired the rendering
+error; the test now uses the production helper's string-only behavior. The
+browser then verified search, each exception category, empty results, reset,
+keyboard movement through dots, and progressive record loading. At a 320px
+viewport the modal had equal client and scroll widths of 287px. The atlas has
+its own horizontal scroll region so labels need not become unreadably small.
+
+Local preview uses the real benchmark index in local KV. Other dashboard data
+and the declaration index are absent locally; source retrieval and public-byte
+checks belong to publication verification. No independent kernel replay was
+performed. Production deployment is pending at this authored checkpoint.
+
+## In plain language
+
+The panel is like a museum cabinet whose labels open into the original notebook.
+You can begin with an interesting specimen, then inspect its number, the rule
+used to compare it, and its source. An unchecked box now stays blank instead of
+receiving a green tick. The notebook remains necessary: an attractive cabinet
+does not establish that a claim about nature is correct.
+
+Analogy confidence: 90/100
+
+Breaks down where: the cabinet metaphor does not represent uncertainty coverage,
+logical premises, or the independence of observations.
+
+## Evidence and next check
+
+Receipts live in `META/validation-panel-927/`. The implementation lives in
+`dashboard/src/html/validation-report.js`, scoped styles in
+`dashboard/src/styles/validation-report.js`, and checker integration in
+`dashboard/src/html/client-app.js`. Publication must be checked separately,
+including a working public Lean-source link and the final deployment gates.
+Existing unrelated changes and historical session records are preserved.
+
+### Integration followup — 2026-10-09 UTC
+
+A separately authored CHSH proof update landed on main during this UI session.
+A fresh full local build against that integrated tree passed **8,930 jobs** and
+all linters. Heartbeat 725 was published and read back with its exact title,
+session, body and gloss; heartbeat 724 belongs to that other investigation and
+is preserved. The build receipt distinguishes this later integration check from
+the original 8,928-job result.

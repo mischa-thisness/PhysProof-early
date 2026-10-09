@@ -1,3 +1,4 @@
+import { VALIDATION_REPORT_CSS } from './validation-report.js';
 // Base layout CSS — restored from pre-modular-split monolith
 // These rules were lost during the ES module refactor (commit fac1cd9)
 export const BASE_CSS = `
@@ -1576,4 +1577,5 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
   .rg-cut-rest { display: none; }
   .rg-term { grid-template-columns: minmax(90px, 42%) minmax(0, 1fr) auto; gap: 6px; }
 }
+${VALIDATION_REPORT_CSS}
 `;

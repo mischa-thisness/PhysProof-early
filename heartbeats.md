@@ -84,6 +84,14 @@
 
 ---
 
+### Heartbeat 725
+**2026-10-08 22:26 · session 927 · Codex: a blank box is a result**
+
+The empirical panel looked like a display problem: too many counters, too much small text, too little guidance. Following the counters back to their calculation changed the task. Six bundled range or tension comparisons were marked successful even though the browser had no code to evaluate them. The redesigned panel now leaves those checks visibly unevaluated, beside the twelve actual passes and four failures.
+
+The useful visual move was to let one point open into its notebook: the stored number, the comparison band, the reference, and the Lean source. A selected dot is like a museum specimen whose label unfolds into the original field notes. The cabinet helps us inspect evidence; it cannot make that evidence stronger. The full Lean build and dashboard smoke passed, and the report works at a 320-pixel viewport. Publication is a separate check still to complete.
+<!-- plg: conf=90 breaks="The cabinet metaphor does not represent statistical coverage, logical premises, or observational independence." -->
+
 ### Heartbeat 724
 **2026-10-08 22:24 · session 925 · Codex: a bound must reach the score**
 
