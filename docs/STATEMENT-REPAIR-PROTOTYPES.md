@@ -372,3 +372,17 @@ frame's nonzero derivative is a concrete control. The full cached build passed
 [source-bound receipt](../META/quaternion-sphere-bridge-2026-10-09/smoothness/validation.json).
 Main integration, the assembled interval curve's manifold derivative and the
 separately reviewed legacy migration remain pending at this checkpoint.
+
+### Actual interval manifold lifts followup — 2026-10-09
+
+`QuaternionSphereCurve.lean` proves existence from every initial sphere point
+and uniqueness on a nondegenerate compact interval using the actual manifold
+derivative and the smooth connection form's kernel. Its stereographic-chart
+lemma requires only within-set differentiability; no exterior smooth extension
+is assumed. The reverse implication derives the ODE from manifold horizontality.
+A singleton counterexample records why the derivative identification needs
+`a < b`. See the [technical account](../JOURNAL/quaternion-sphere-curve-2026-10-09.md)
+and [validation receipt](../META/quaternion-sphere-bridge-2026-10-09/curve/validation.json).
+The full cached worktree build and fresh one-module replay pass. Main integration,
+the identification with atlas assembly and legacy migration remain pending at
+this checkpoint.
