@@ -236,6 +236,7 @@ import PhysProof.Physics.Quantum.SchrodingerEquation
 import PhysProof.Physics.Quantum.HydrogenForm
 import PhysProof.Physics.Quantum.GridEntropy
 import PhysProof.Physics.Quantum.GridProductGround
+import PhysProof.Physics.Quantum.GridLocalOperator
 import PhysProof.Targets.GridAreaLaw
 import PhysProof.Foundations.Complexity.QMA
 import PhysProof.Foundations.Complexity.QMAUnitary
