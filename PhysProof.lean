@@ -238,6 +238,12 @@ import PhysProof.Physics.Quantum.GridEntropy
 import PhysProof.Physics.Quantum.GridProductGround
 import PhysProof.Physics.Quantum.GridLocalOperator
 import PhysProof.Physics.Quantum.GridLocalAction
+import PhysProof.Physics.Quantum.GridLocalUnitary
+import PhysProof.Physics.Quantum.GridUnitaryGround
+import PhysProof.Physics.Quantum.GridLocalSupport
+import PhysProof.Physics.Quantum.GridEdgeGround
+import PhysProof.Physics.Quantum.GridComplementEntropy
+import PhysProof.Physics.Quantum.LocalEntropyChange
 import PhysProof.Targets.GridAreaLaw
 import PhysProof.Foundations.Complexity.QMA
 import PhysProof.Foundations.Complexity.QMAUnitary

@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T21:49:38.397091+00:00",
+  "source_commit": "563f8526eccf779ae33b3cc6baa323b36b1e93d5",
+  "source_files_match_commit": true,
+  "scope": "Cached isolated full build and fresh one-module replay against imported environments. Identification of the complementary grid reduction with the left partial trace of the same pure split state, and exact equality of entropies across the cut. No nonzero-entropy or general area-law claim. Main integration pending.",
+  "input_sha256": {
+    "PhysProof/Physics/Quantum/GridComplementEntropy.lean": "cf5826f8c41d291d7bdbcfc30917b6e5cf1fde79c8175196b19f04dc13a9fe1d",
+    "PhysProof/Physics/Quantum/GridEntropy.lean": "af093781be4a653f1eed8571d23fe80db29e1c1936ad47a88e4d4f0c790382d4",
+    "PhysProof.lean": "ae3ac9f27b0fad9de73d9493cb2db324f68a2de5c0f615534509d35792eafa59",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridComplementEntropy.olean": "f60bd4653e462536e1fbbfac0361c0e73a3fe0b1db4583977bc84e5ae7078853",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridComplementEntropy.olean.hash": "58fefb1766b9fdb59d8edc2cd3e58f78ff409e756ea38da79e22dbd641bcf725"
+  },
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridComplementEntropy",
+      "exit_code": 0,
+      "result": "8312 jobs; three pure-kernel guards; no new module warnings."
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8958 jobs; six linters; zero errors in 18357 declarations plus 20201 generated."
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Physics.Quantum.GridComplementEntropy",
+      "exit_code": 0,
+      "result": "One selected module checked against imports."
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "111bfec9e09ab80660779f497601d4a818dbb17902b644e98cc0cde667c53896",
+      "uncompressed_sha256": "f39245bf778dde701e73fe95e4da01524ba755a2afafbd2cc9f0936a52ba3c93"
+    },
+    "full-build.log.gz": {
+      "sha256": "741929ca0b04c0e8076998705993071e6a6b453b24d59319c61ebf61a217860e",
+      "uncompressed_sha256": "f926c0878ecd3eb8413964268be67784abcf6c7c995b5dc4eb0ee7bb04f7cbfe"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "aa4b4d8aa9fa016d85461db359a7298fbe38ceff653eda07eda9efe0c878f7a6",
+      "uncompressed_sha256": "d191dc9172328c4e12603085afa8909e483ee6afe8e890746b8e5304917287fc"
+    },
+    "initial-diagnostics.log.gz": {
+      "sha256": "9c6ad7623ff82fdca73405d46cd4328937fd8440891b34ecc0678b1dcec61822",
+      "uncompressed_sha256": "d8fa14c74ac2556706ee80d32e626111def08074063f49fc1d7641d55532e706"
+    }
+  }
+}

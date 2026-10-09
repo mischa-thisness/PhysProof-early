@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T21:46:53.218995+00:00",
+  "source_commit": "6af7346c908ec988e05cb667ad90632412cb588a",
+  "source_files_match_commit": true,
+  "scope": "Cached isolated full build and fresh one-module replay against imported environments. Explicit onsite-plus-edge decomposition after conjugating a product Hamiltonian by an edge-supported unitary: interaction bound two, unique ground energy zero and gap one. No nonzero-entropy or general area-law claim. Main integration pending.",
+  "input_sha256": {
+    "PhysProof/Physics/Quantum/GridEdgeGround.lean": "66a60a3680f55941f35de9da0fd1aa11a0837462eaca41de250c18fad2a9b5d7",
+    "PhysProof/Physics/Quantum/GridLocalSupport.lean": "4f810016107587394458cad83d8a372faf5628cd50d3f6e36a8315f8fa6d35c1",
+    "PhysProof/Physics/Quantum/GridEntropy.lean": "af093781be4a653f1eed8571d23fe80db29e1c1936ad47a88e4d4f0c790382d4",
+    "PhysProof.lean": "bdcd6f920304425d4c06ae367c07791ec86dde38c31ee71dddc56ff31123bc4f",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridEdgeGround.olean": "c9003e7ca9a64b734c5b25a26ec05e63f052bdbd7d514aa78798b4bf09fbe871",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridEdgeGround.olean.hash": "6a74357f718fedfa3313d39072392ae06ff6bb87db9ee0643b91f0fea168ae2f"
+  },
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridEdgeGround",
+      "exit_code": 0,
+      "result": "8318 jobs; six pure-kernel guards; no new module warnings."
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8957 jobs; six linters; zero errors in 18353 declarations plus 20194 generated."
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Physics.Quantum.GridEdgeGround",
+      "exit_code": 0,
+      "result": "One selected module checked against imports."
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "9a5612022a767a1c22ee2caaf11cda8f47d4a0071db650ca87d59a464f9dae35",
+      "uncompressed_sha256": "c61dbc0b179ccde354c263ab279fb3f89589cecb4089a0c742742e02a376b7c3"
+    },
+    "full-build.log.gz": {
+      "sha256": "54fe2f333c683002a4422e316cd9a0067f7e57b3c169256ba4f57ec1ea81e09e",
+      "uncompressed_sha256": "e7faac49e5aae00dd1ca8e0067a1ac592f45457e23fa05e447d6a46c551a0279"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "e8d536492e45a6e336c061665231de787777d3f01751ae5e5463ef6d54032adc",
+      "uncompressed_sha256": "bd68e6660a29674e9a9c43cea40156ae14d08e8342d31298c422145adcec82c9"
+    },
+    "initial-diagnostics.log.gz": {
+      "sha256": "f1ef2b597b8fe5d24a86f04d3fc30ec44b31bd0182f0371ce9dbf5778928c078",
+      "uncompressed_sha256": "6fd4138876dabe9ba6f90d6362048082085f7ca3be9407e51bc1844b61ce9edc"
+    }
+  }
+}

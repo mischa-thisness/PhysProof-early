@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T21:40:11.427162+00:00",
+  "source_commit": "17d902dcdbfea880be34b375106f90857af40210",
+  "source_files_match_commit": true,
+  "scope": "Cached isolated full build and fresh one-module replay against imported environments. Exact unitary transport of unique-ground and full-system-gap predicates, with local extension and same-region support. Arbitrary global conjugation does not establish grid locality or a general area law. Main integration pending.",
+  "input_sha256": {
+    "PhysProof/Physics/Quantum/GridUnitaryGround.lean": "86a5ddbbc6d9486ccbeb56da8ece4777349beb617356938e2558cfdbb808609d",
+    "PhysProof/Physics/Quantum/GridLocalUnitary.lean": "81c0c9a1007079353a4ac5810a11d3d5045f868bdde51058d88ed85b4f6016e9",
+    "PhysProof/Physics/Quantum/GridEntropy.lean": "af093781be4a653f1eed8571d23fe80db29e1c1936ad47a88e4d4f0c790382d4",
+    "PhysProof.lean": "ed09ff8199cb848da4300af3ac69b2b5ff5d236593f3fe0b04698aca66974d29",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridUnitaryGround.olean": "64860edc290171938eb40825a77ff166bc6707eeb5c2d8107fd6d60bd51d8d5e",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridUnitaryGround.olean.hash": "ddfda5d8d0f27b8bbf1ea003d8d22ad3390b4bbef31525f7f1e30ec16b834df1"
+  },
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridUnitaryGround",
+      "exit_code": 0,
+      "result": "8316 jobs; eight pure-kernel guards; no new module warnings."
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8955 jobs; six linters; zero errors in 18334 declarations plus 20188 generated."
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Physics.Quantum.GridUnitaryGround",
+      "exit_code": 0,
+      "result": "One selected module checked against imports."
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "ab57419d9f071c3413856c3f5df01654a635b5e1eac2623c3394116fa357699b",
+      "uncompressed_sha256": "3d4b1a3dbfbf1b401020d46753f2537c0a359eb5ba2da3f085a35d2543ff71e1"
+    },
+    "full-build.log.gz": {
+      "sha256": "d24471d5fda6952b21c917c5d3d3144daafc012cd51f3b5d5bba3ec9888e09a0",
+      "uncompressed_sha256": "b553671cc6e14dc6dba1cbc80bdc2e8ead5b0b2536e14491c17a40117cda1a9d"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "bea06d222bdef6088a10f4f97dbf4bb45167c0119a048ae8f00eb2669f2af535",
+      "uncompressed_sha256": "30e9da6af2f5aadc80e66cd9db48d784910eed26362078e0088d670975d8f1d7"
+    },
+    "initial-diagnostics.log.gz": {
+      "sha256": "2bc4ef7f63271e3acea973a6cd0d9f2e080755cc32013cd2de1698eb95b0e887",
+      "uncompressed_sha256": "7bd554d16693501b346b13da0eedc5c1b4e4d08b1b59cdbed13c0f2ccc6cdab4"
+    }
+  }
+}

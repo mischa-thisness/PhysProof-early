@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T21:54:25.752698+00:00",
+  "source_commit": "bd8745bf6b7f489a12162fb9b51d228f63664cee",
+  "source_files_match_commit": true,
+  "scope": "Cached isolated full build and fresh selected-module replay against imported environments. Finite mixed-state entropy bound and nonzero-change control. Actual grid reduction bridge and general area law remain open; main integration pending.",
+  "input_sha256": {
+    "PhysProof/Physics/Quantum/LocalEntropyChange.lean": "a9e84125da28d0d2070f74c7b1b94afa2b53c130cb6503acbdee6a72fecf8d57",
+    "PhysProof.lean": "aa50ed023b46f6391a56c5db5e356dcb0e3e7e72055c1bfc6c260f79c7868b1a",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/LocalEntropyChange.olean": "366de906a9e8f449bdc1ced2d96e1b573d6ec8433d3cda270da6bbaf9442a014",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/LocalEntropyChange.olean.hash": "d8b51769334425767fa700bf79cb1bf842cf6f9842dec141c1997dc7f503ab40"
+  },
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Physics.Quantum.LocalEntropyChange",
+      "exit_code": 0,
+      "result": "8316 jobs; three pure-kernel guards; no new module warnings. Imported library warnings retained separately in logs."
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8964 jobs; six linters; zero errors in 18360 declarations plus 20201 generated."
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Physics.Quantum.LocalEntropyChange",
+      "exit_code": 0,
+      "result": "One selected module checked against imports."
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "e1af769d86f706ff1a30ad9f6b088f9e0fa58d2f0aefacb92e880efd56852a38",
+      "uncompressed_sha256": "76e4f1a25c130d6a2346ed777718c9e1c7c756792d0c568a2b08b766b4d8b579"
+    },
+    "full-build.log.gz": {
+      "sha256": "c58696c7c7b7bf20f931467cdf9f0b0c0e069414509512fd65dc4ebe5e04f1ff",
+      "uncompressed_sha256": "51902a4663d0777bbdd87427e870618483b3dc0e893421bd611f472735232e1c"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "b2424225207bd084e56d460f7f829860b9aa3395e8bd7b5343d7ce7b54c9c80c",
+      "uncompressed_sha256": "cd756834a161902ff9b864b3d2337297741d4bd501b5e15887602b93720b5550"
+    },
+    "dimension-diagnostics.log.gz": {
+      "sha256": "aaf312b538e660ed63921c5f14be82ea7e1e2bd5ca45facf894f9c5b28d5e077",
+      "uncompressed_sha256": "26c10553f4f98b838de032dd388e5bcdca1fb58ba4cb7f390233b7d3a1bee97d"
+    },
+    "control-diagnostics.log.gz": {
+      "sha256": "1f129c8185fdaaadb5fd5deaab22dcc2ab6429c9aaaa9ccd5be7fcdd718a07e6",
+      "uncompressed_sha256": "15835d926b41528fa6887ca713d7d6744bcade8165633ca522740e2fac6aa948"
+    }
+  }
+}
