@@ -140,6 +140,28 @@ the return operation recovers every possible starting quaternion fibre value. -/
 example : Function.Bijective (itinerary (1 / 2) (by norm_num) (by norm_num)).eval :=
   atlas.itinerary_bijective path _
 
+/-- A genuine return itinerary exists and undoes the two-chart outward map,
+with a new subdivision supplied by compactness of the reversed cover. -/
+theorem return_journey (z : unitary (Quaternion ℝ)) :
+    ∃ r : atlas.Itinerary path.reverse 0 1,
+      r.eval ((itinerary (1 / 2) (by norm_num) (by norm_num)).eval z) = z := by
+  let q := itinerary (1 / 2) (by norm_num) (by norm_num)
+  obtain ⟨r⟩ := atlas.exists_itinerary path.reverse (by norm_num)
+    (PlanarTransportAtlas.Covers.reverse atlas path covers)
+  refine ⟨r, ?_⟩
+  have h := eq_of_heq (atlas.gluedLift_reverse_final path q r z)
+  have hstart : PlanarTransportAtlas.reverseLift (F := fun _ => unitary (Quaternion ℝ))
+      path (atlas.gluedLift path q z)
+      ⟨0, le_rfl, r.ordered⟩ = q.eval z := by
+    exact (eq_of_heq (PlanarTransportAtlas.reverseLift_initial path r.ordered _)).trans
+      (atlas.gluedLift_final path q z)
+  rw [hstart, atlas.gluedLift_final] at h
+  exact h
+
+example : ∃ r : atlas.Itinerary path.reverse 0 1,
+    r.eval ((itinerary (1 / 2) (by norm_num) (by norm_num)).eval 1) = 1 :=
+  return_journey 1
+
 /-- On an actual overlap point the rotating frame has a nonzero derivative. -/
 theorem overlap_derivative :
     fderiv ℝ SmoothUnitaryFrame.rotating.val (0, 1 / 2) (1, 0) = quatI := by
@@ -177,6 +199,7 @@ assert_pure_kernel PlanarTransportAtlas.ofFrames
 assert_pure_kernel covers
 assert_pure_kernel no_single_chart
 assert_pure_kernel unique_lift
+assert_pure_kernel return_journey
 assert_pure_kernel wrong_order
 assert_pure_kernel conjugation_alone_wrong
 end PlanarAtlasExamples

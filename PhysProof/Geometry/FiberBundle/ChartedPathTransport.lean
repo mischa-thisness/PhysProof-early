@@ -153,6 +153,10 @@ theorem transport_independent [CompleteSpace 𝔸] {c d : ℝ}
 /-- Every point of the path has a chart. -/
 def Covers : Prop := ∀ t ∈ Icc a b, ∃ i, γ.pos t ∈ (B.connection i).domain
 
+/-- Retracing a covered path needs no additional chart. -/
+theorem Covers.reverse (h : B.Covers γ) : B.Covers γ.reverse :=
+  fun _ ht => h _ (IntervalPath.reverseTime_mapsTo a b ht)
+
 /-- Compactness constructs a finite chart itinerary from an open cover.
 The caller supplies neither a subdivision nor a global chart. -/
 theorem exists_itinerary [CompleteSpace 𝔸] (hab : a ≤ b) (hcover : B.Covers γ) :

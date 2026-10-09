@@ -43,6 +43,11 @@ theorem gluedLift_initial (q : B.Itinerary γ a b) (z : F (γ.pos a)) :
     B.gluedLift γ q z ⟨a, le_rfl, q.ordered⟩ = z :=
   B.gluedLift_eq γ q z ⟨a, le_rfl, q.ordered⟩ (.nil a)
 
+/-- The last value of the lift is the endpoint evaluation of its itinerary. -/
+theorem gluedLift_final (q : B.Itinerary γ a b) (z : F (γ.pos a)) :
+    B.gluedLift γ q z ⟨b, q.ordered, le_rfl⟩ = q.eval z :=
+  B.gluedLift_eq γ q z ⟨b, q.ordered, le_rfl⟩ q
+
 /-- Every local window sees the same analytic solution, regardless of seams. -/
 theorem gluedLift_horizontal (q : B.Itinerary γ a b) (z : F (γ.pos a)) :
     B.IsHorizontal γ (B.gluedLift γ q z) := by
@@ -107,7 +112,76 @@ theorem existsUnique_horizontal (hab : a ≤ b) (hcover : B.Covers γ)
     ⟨B.gluedLift_horizontal γ q z, B.gluedLift_initial γ q z⟩,
     fun _ hf => B.horizontal_unique γ q z hf.1 hf.2⟩
 
+/-- Reverse a fibre-valued curve by reflecting its time argument. The codomain
+is the fibre of the reversed path, with no identification of distinct fibres. -/
+def reverseLift (f : (t : Icc a b) → F (γ.pos t))
+    (t : Icc a b) : F (γ.reverse.pos t) :=
+  f ⟨a + b - t, IntervalPath.reverseTime_mapsTo a b t.2⟩
+
+/-- Every chart window of the reversed curve solves the reversed ODE. This
+includes windows crossing seams in the forward lift's chosen itinerary. -/
+theorem IsHorizontal.reverse {f : (t : Icc a b) → F (γ.pos t)}
+    (hf : B.IsHorizontal γ f) : B.IsHorizontal γ.reverse (reverseLift γ f) := by
+  intro c d p
+  let q : B.Piece γ (a + b - d) (a + b - c) := {
+    lower := by linarith [p.upper]
+    upper := by linarith [p.lower]
+    ordered := by linarith [p.ordered]
+    chart := p.chart
+    contains := by
+      intro t ht
+      have htime : a + b - t ∈ Icc c d := by
+        constructor <;> linarith [ht.1, ht.2]
+      have h := p.contains (a + b - t) htime
+      simpa only [IntervalPath.reverse, show a + b - (a + b - t) = t by ring] using h }
+  obtain ⟨g, hg, heq⟩ := hf q
+  have hmaps : MapsTo (fun t => a + b - t) (Icc c d) (Icc (a + b - d) (a + b - c)) := by
+    intro t ht
+    constructor <;> linarith [ht.1, ht.2]
+  refine ⟨fun t => g (a + b - t), ?_, ?_⟩
+  · intro t ht
+    simpa only [Function.comp_apply, neg_one_smul, OpenPlanarConnection.along,
+      IntervalPath.restrict, IntervalPath.reverse, map_neg, neg_mul, neg_neg] using
+      (hg _ (hmaps ht)).scomp t
+        ((hasDerivWithinAt_id t (Icc c d)).const_sub (a + b)) hmaps
+  · intro t ht
+    exact heq (a + b - t) (hmaps ht)
+
+/-- A reversed lift starts in the original final fibre. Heterogeneous equality
+records the actual endpoint identity without pretending fibres are constant. -/
+theorem reverseLift_initial (hab : a ≤ b) (f : (t : Icc a b) → F (γ.pos t)) :
+    HEq (reverseLift γ f ⟨a, le_rfl, hab⟩) (f ⟨b, hab, le_rfl⟩) := by
+  exact congr_arg_heq f (Subtype.ext (by dsimp; ring))
+
+/-- A reversed lift ends in the original starting fibre. -/
+theorem reverseLift_final (hab : a ≤ b) (f : (t : Icc a b) → F (γ.pos t)) :
+    HEq (reverseLift γ f ⟨b, hab, le_rfl⟩) (f ⟨a, le_rfl, hab⟩) := by
+  exact congr_arg_heq f (Subtype.ext (by dsimp; ring))
+
+/-- Independently chosen chart itineraries on the return path recover the
+entire forward lift in reverse order, by its actual derivative equations. -/
+theorem gluedLift_reverse (q : B.Itinerary γ a b) (r : B.Itinerary γ.reverse a b)
+    (z : F (γ.pos a)) :
+    B.gluedLift γ.reverse r (reverseLift γ (B.gluedLift γ q z) ⟨a, le_rfl, r.ordered⟩) =
+      reverseLift γ (B.gluedLift γ q z) :=
+  (B.horizontal_unique γ.reverse r _ (IsHorizontal.reverse B γ (B.gluedLift_horizontal γ q z))
+    rfl).symm
+
+/-- Return transport reaches the original initial value in its actual fibre. -/
+theorem gluedLift_reverse_final (q : B.Itinerary γ a b) (r : B.Itinerary γ.reverse a b)
+    (z : F (γ.pos a)) :
+    HEq (B.gluedLift γ.reverse r
+      (reverseLift γ (B.gluedLift γ q z) ⟨a, le_rfl, r.ordered⟩) ⟨b, r.ordered, le_rfl⟩) z := by
+  rw [B.gluedLift_reverse γ q r z]
+  exact (reverseLift_final γ r.ordered _).trans (heq_of_eq (B.gluedLift_initial γ q z))
+
 #check existsUnique_horizontal
+#check reverseLift
+#check gluedLift_reverse
+#check gluedLift_reverse_final
 assert_pure_kernel gluedLift_horizontal
 assert_pure_kernel existsUnique_horizontal
+assert_pure_kernel IsHorizontal.reverse
+assert_pure_kernel gluedLift_reverse
+assert_pure_kernel gluedLift_reverse_final
 end PhysProof.UnitaryBundleLift.PlanarTransportAtlas
