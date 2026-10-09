@@ -239,6 +239,7 @@ import PhysProof.Physics.Quantum.GridProductGround
 import PhysProof.Physics.Quantum.GridLocalOperator
 import PhysProof.Physics.Quantum.GridLocalAction
 import PhysProof.Physics.Quantum.GridLocalUnitary
+import PhysProof.Physics.Quantum.GridUnitaryGround
 import PhysProof.Targets.GridAreaLaw
 import PhysProof.Foundations.Complexity.QMA
 import PhysProof.Foundations.Complexity.QMAUnitary
