@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T21:35:37.515132+00:00",
+  "source_commit": "a5f4dc6375aa83d67a57a5cce1c2e46f7bb9e99b",
+  "source_files_match_commit": true,
+  "scope": "Cached isolated full build and fresh one-module replay against imported environments. Local-unitary entropy invariance and a concrete changed-density control, not a crossing-gate entropy bound or general area law. Main integration pending.",
+  "input_sha256": {
+    "PhysProof/Physics/Quantum/GridLocalUnitary.lean": "81c0c9a1007079353a4ac5810a11d3d5045f868bdde51058d88ed85b4f6016e9",
+    "PhysProof/Physics/Quantum/GridLocalAction.lean": "f475ce6f895d68d89faf3b1752f30903bbf437f95b82fdb73a06dea2102edc69",
+    "PhysProof/Physics/Quantum/GridEntropy.lean": "af093781be4a653f1eed8571d23fe80db29e1c1936ad47a88e4d4f0c790382d4",
+    "PhysProof.lean": "5093db2831f722eaa771d76cc86b2a403e628ad0378986b11bafb4d59d0146dd",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridLocalUnitary.olean": "2ff71c7af649867a45e941005e12926a256be2fb65ce8a35c1a4392a68ef5565",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridLocalUnitary.olean.hash": "4763303995de910713f9fb8a48c52c282de475b098b9a448e1943289b7e25838"
+  },
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridLocalUnitary",
+      "exit_code": 0,
+      "result": "8314 jobs; seven pure-kernel guards; no new module warnings."
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8954 jobs; six linters; zero errors in 18323 declarations plus 20179 generated."
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Physics.Quantum.GridLocalUnitary",
+      "exit_code": 0,
+      "result": "One selected module checked against imports."
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "7aeded2b8db6240847097bea6c8e84b345cd58bc091de429801ac925234a6d0b",
+      "uncompressed_sha256": "930f228bb8d4c4cdf8c5a77d0ea7d570a88f6474004dfd6aeb901269a92dd14a"
+    },
+    "full-build.log.gz": {
+      "sha256": "d35ef43e4b5d23cc295859142f0b8f77639a15b03f54b30f2f3f39a076ad785b",
+      "uncompressed_sha256": "ce8359915badb3845f47d2df735362a2a497f68405374c9a9667da546f8d962d"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "311e32e5d0d8649b7f51c51e82e64befe31677cd6745fa885ef1aa23169d6670",
+      "uncompressed_sha256": "859ae8b02dc1b7cff39ccb014c40144860a798c3b7e2f5aa648099c27e77601c"
+    },
+    "density-control-diagnostics.log.gz": {
+      "sha256": "498eb64204d4ab0de678f57dfaf3ce4b01847d286e0e1f519d9088bde2ef9599",
+      "uncompressed_sha256": "bacd66d065e3cbf420f1f7be9dda1fec228f23851be88541311bc8d66af3bb5d"
+    }
+  }
+}
