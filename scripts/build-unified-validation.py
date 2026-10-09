@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW = Path('data/validation-trails.json')
 OUTPUT = Path('dashboard/src/data/unified-validation.json')
-RECEIPT = Path('META/unified-validation-925/build.json')
+RECEIPT = Path('META/chsh-prediction-925/build.json')
 CHECKPOINT = Path('.state/stamps/unified-validation-build-input.json')
 
 
@@ -113,7 +113,8 @@ def build(root=ROOT):
             raise ValueError(f'Unresolved or ambiguous declaration: {file}: {name}')
         return dict(candidates[0])
 
-    reviews = json.loads((root / REVIEW).read_text())['trails']
+    authored = json.loads((root / REVIEW).read_text())
+    reviews = authored['trails']
     review_by_key = {}
     for review in reviews:
         for name in review['measurements']:
@@ -125,7 +126,7 @@ def build(root=ROOT):
     if set(review_by_key) - actual_keys:
         raise ValueError('Authored review points to a missing benchmark row')
 
-    hub = anchor('PhysProof/Validation/Unified.lean', 'PhysProof.unified_validation')
+    hub = anchor('PhysProof/Validation/Unified.lean', 'PhysProof.unified_validation_with_predictions')
     for row in rows:
         try:
             row['measurement'] = anchor(row['source_path'], row['lean_def'])
@@ -160,13 +161,28 @@ def build(root=ROOT):
                                      claim['kind'] != 'refutation' else 'Registered refutation'))
             row['trail'].append(dict(hub, role='assembly', label='Single theorem'))
 
+    certificate = authored['chsh_certificate']
+    members = []
+    for item in certificate['measurements']:
+        matches = [r for r in rows if r['source_path'] == item['file'] and r['lean_def'] == item['name']]
+        if len(matches) != 1:
+            raise ValueError(f'Ambiguous CHSH certificate member: {item}')
+        members.append(matches[0]['id'])
+    if len(members) != len(set(members)):
+        raise ValueError('Duplicate CHSH certificate member')
+    certificate = dict(title=certificate['title'], rows=members,
+        current=review_current(root, certificate),
+        theorem=anchor(certificate['file'], certificate['theorem']),
+        radius_theorem=anchor(certificate['file'], certificate['radius_theorem']),
+        numerator=certificate['numerator'], denominator=certificate['denominator'])
     source_hash = fingerprint(root)
     receipt = json.loads((root / RECEIPT).read_text()) if (root / RECEIPT).exists() else None
     matching = bool(receipt and receipt.get('exit_code') == 0 and
                     receipt.get('source_fingerprint') == source_hash and
                     (root / receipt['log']).exists() and sha(root / receipt['log']) == receipt['log_sha256'])
     return dict(schema_version=1, source_fingerprint=source_hash, hub=hub,
-        scope='Registered comparison assembly with a reviewed CHSH derived-bound example. Universal physical derivation remains open.',
+        scope='Registered comparisons plus a CHSH state-prediction certificate: ten experimental records, classical-model exclusion, and a sharp common uncertainty radius. Universal physical derivation remains open.',
+        chsh_certificate=certificate,
         counts=dict(rows=len(rows), registered=sum(r['registered'] for r in rows),
             reviewed=sum(r['review_status'] == 'reviewed_bound' for r in rows),
             predictions=sum(not r.get('skipped') for r in scanned['predictions']),

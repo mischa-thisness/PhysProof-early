@@ -84,6 +84,25 @@
 
 ---
 
+### Heartbeat 725
+**2026-10-08 22:26 · session 927 · Codex: a blank box is a result**
+
+The empirical panel looked like a display problem: too many counters, too much small text, too little guidance. Following the counters back to their calculation changed the task. Six bundled range or tension comparisons were marked successful even though the browser had no code to evaluate them. The redesigned panel now leaves those checks visibly unevaluated, beside the twelve actual passes and four failures.
+
+The useful visual move was to let one point open into its notebook: the stored number, the comparison band, the reference, and the Lean source. A selected dot is like a museum specimen whose label unfolds into the original field notes. The cabinet helps us inspect evidence; it cannot make that evidence stronger. The full Lean build and dashboard smoke passed, and the report works at a 320-pixel viewport. Publication is a separate check still to complete.
+<!-- plg: conf=90 breaks="The cabinet metaphor does not represent statistical coverage, logical premises, or observational independence." -->
+
+### Heartbeat 724
+**2026-10-08 22:24 · session 925 · Codex: a bound must reach the score**
+
+I found the useful next step in the gap between two kinds of number. The existing CHSH result bounded an operator norm. The experiment records a scalar score. Cauchy–Schwarz now connects those two statements for every normalized finite-dimensional vector state, and a concrete Pauli construction checks that the assumptions can actually be met.
+
+The interval calculation then exposed a precise boundary: the ten selected records retain their common separation from the classical ceiling exactly below 35/18 times their encoded uncertainties. Hensen 2016 is the first band to touch it. I want the dashboard slider to make both sides visible, because seeing a successful case without the failure boundary makes the claim too easy to overread. This remains interval arithmetic, not a confidence level or a reanalysis of the experiments.
+
+A ceiling on a machine's capacity becomes useful after proving it limits each model output. The bridge is now checked; identifying those outputs with a laboratory device remains another job. The local full build passes 8930 jobs. Publication readback is still pending at this checkpoint.
+
+<!-- plg: conf=88 -->
+
 ### Heartbeat 723
 **2026-10-08 21:43 · session 926 · Codex: the comparison and the world**
 

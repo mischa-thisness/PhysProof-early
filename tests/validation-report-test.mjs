@@ -1,0 +1,84 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import { VALIDATION_REPORT_JS } from '../dashboard/src/html/validation-report.js';
+import { BUNDLED_DATA } from '../dashboard/src/lib/bundled-data.js';
+import { CLIENT_APP_JS } from '../dashboard/src/html/client-app.js';
+function source(name) {
+  const start = CLIENT_APP_JS.indexOf('\nfunction ' + name + '(');
+  assert.ok(start >= 0, name);
+  const next = CLIENT_APP_JS.slice(start+1).search(/\n(?:async )?function /);
+  return CLIENT_APP_JS.slice(start+1, next < 0 ? undefined : start+1+next);
+}
+const ctx = vm.createContext({console, esc:x=>(x || '').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')});
+vm.runInContext(VALIDATION_REPORT_JS,ctx);
+for (const name of ['checkBound','experimentFlagInfo','experimentVerdicts']) vm.runInContext(source(name),ctx);
+const all = fs.readFileSync('data/experiment-benchmark.json','utf8');
+ctx.bundle = JSON.parse(all); ctx.evRows = ctx.bundle.experiments;
+const row = ctx.evRows.find(r=>r.name==='alpha_inverse_mutant_rejected');
+assert.match(ctx.evInspector(row,0), /137\.035999717/);
+assert.doesNotMatch(ctx.evInspector(row,0), /doi.org\/N\/A/);
+assert.equal(ctx.evDoi('N/A'),'');
+assert.equal(ctx.evDoi('javascript:alert(1)'),'');
+assert.match(ctx.evDoi('10.1038/nature15759'), /^https:\/\/doi.org\//);
+for (const r of [{value:0,uncertainty:1},{value:1,uncertainty:0},{value:1},{value:Infinity,uncertainty:1},{value:1,uncertainty:-1},{value:1e-320,uncertainty:1e308},{value:1e308,uncertainty:1e-320}]) assert.equal(ctx.evRelative(r),null);
+assert.equal(ctx.evRelative({value:-2,uncertainty:.2}),.1);
+for (const band of ['[1garbage,2]', '[1/2,3]', '[0,infinity)', '[-Infinity,2]', '[3,2]', '[NaN,2]']) assert.equal(ctx.evInterval(band),null,band);
+assert.equal(ctx.evInterval('[0,2*sqrt(2)]').hi,2*Math.sqrt(2));
+assert.equal(ctx.evInterval('(2,2.8284271]').leftOpen,true);
+assert.equal(ctx.evInterval('[-1e-3,+2E-3]').lo,-.001);
+const initial={query:'',domain:'',verdict:''};
+assert.equal(ctx.evFiltered(ctx.evRows,initial).length,ctx.evRows.length);
+assert.equal(ctx.evFiltered(ctx.evRows,{...initial,verdict:'flagged'}).length,5);
+assert.equal(ctx.evFiltered(ctx.evRows,{...initial,query:'NATURE15759'}).length,2);
+assert.equal(ctx.evFiltered(ctx.evRows,{...initial,query:'nothing matches 927'}).length,0);
+assert.equal(ctx.evVerdict({}),'unscored');
+assert.match(ctx.evInspector({name:'<img src=x>',pass:null},0),/&lt;img/);
+assert.match(ctx.evInspector({name:'unknown'},0),/unscored/);
+for (const type of ['range','tension','new_type']) assert.equal(ctx.checkBound({bound:{type,value:1}}, {value:2,uncertainty:.1}).status,'formalized');
+for (const measurement of [{value:2},{value:NaN,uncertainty:1},{value:2,uncertainty:-1},{value:2,uncertainty:Infinity}]) assert.equal(ctx.checkBound({bound:{type:'lower',value:1}},measurement).status,'formalized');
+assert.equal(ctx.checkBound({bound:{type:'lower',value:1}}, {value:1.2,uncertainty:.2}).status,'fail');
+assert.equal(ctx.checkBound({bound:{type:'lower',value:1}}, {value:1.3,uncertainty:.2}).status,'pass');
+assert.equal(ctx.checkBound({bound:{type:'equals',value:3}}, {value:2.98,uncertainty:.0082}).status,'pass');
+assert.equal(ctx.checkBound({bound:{type:'equals',value:0}}, {value:.02,uncertainty:0}).status,'pass'); // Existing fallback is explicit in UI.
+assert.equal(ctx.checkBound({bound:{type:'lower',value:2},tsirelson:{value:2*Math.sqrt(2)}}, {value:2.7,uncertainty:.2}).status,'fail');
+console.log('PASS precision, safe links/escaping, finite interval parsing, unknown verdicts, search/filter completeness, unsupported checks, missing-data guards, strict boundaries, equality tolerance, Bell upper edge');
+const shell=ctx.evShell(ctx.bundle);
+assert.match(shell,/benchmark records/);
+assert.match(shell,/A green result has a boundary/);
+assert.doesNotMatch(shell,/351 experiments|falsifier fired|tension proved/);
+for (const r of ctx.evRows) {
+  const figure=ctx.evIntervalFigure(r);
+  assert.doesNotMatch(figure, /(?:cx|x1|x2)="(?:NaN|Infinity|undefined)"/);
+}
+console.log('PASS all '+ctx.evRows.length+' real records render without invalid geometry; shell labels scope and preserves the record count');
+
+const boundsStart = CLIENT_APP_JS.indexOf('var FORMAL_BOUNDS = [');
+const boundsEnd = CLIENT_APP_JS.indexOf('// Live validation state', boundsStart);
+vm.runInContext(CLIENT_APP_JS.slice(boundsStart,boundsEnd),ctx);
+ctx.PHYS_DATASETS = BUNDLED_DATA;
+const statuses=[];
+for (const fb of ctx.FORMAL_BOUNDS) for (const entry of (BUNDLED_DATA[fb.dataset]?.entries || [])) {
+  if (fb.bound && fb.matchSymbols.includes(entry.symbol)) statuses.push(ctx.checkBound(fb,entry).status);
+}
+assert.deepEqual(['pass','fail','formalized'].map(s=>statuses.filter(t=>t===s).length),[12,4,6]);
+const checks=ctx.evChecksHtml();
+assert.equal((checks.match(/data-ev-bound=/g)||[]).length,22);
+assert.match(checks,/12<\/b> pass/);
+assert.match(checks,/6<\/b> unevaluated/);
+assert.doesNotMatch(checks,/tension proved|strictest gate/);
+console.log('PASS actual bundled dataset: 12 pass, 4 fail, 6 unevaluated; all 22 retain source links');
+
+const sourceEvents=[];
+ctx.closeModal=id=>sourceEvents.push('close:'+id);
+ctx.openLeanFile=path=>sourceEvents.push('source:'+path);
+ctx.leanModulePath=module=>module.replaceAll('.','/')+'.lean';
+const body={contains:()=>true};ctx.evBind(body);
+const sourceIndex=ctx.evRows.findIndex(r=>r.name==='alpha_inverse_mutant_rejected');
+function targetWith(key,value) {return {hasAttribute:k=>k===key,getAttribute:k=>k===key?String(value):null};}
+body.onclick({target:{closest:()=>targetWith('data-ev-source',sourceIndex)}});
+assert.deepEqual(sourceEvents,['close:validation-modal','source:PhysProof/Validation/MutationTest.lean']);
+sourceEvents.length=0;
+body.onclick({target:{closest:()=>targetWith('data-ev-bound','chsh-violation')}});
+assert.deepEqual(sourceEvents,['close:validation-modal','source:PhysProof/Physics/Quantum/BellTheorem.lean']);
+console.log('PASS benchmark and bundled-check source handoffs dismiss the report before opening the source dialog');

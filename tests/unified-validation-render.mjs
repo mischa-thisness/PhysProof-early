@@ -51,6 +51,15 @@ try {
   await page.waitForFunction(() => window.__unifiedValidation);
   check('all benchmark rows and points rendered', await page.$$eval('#uv-rows tr', r => r.length) === data.counts.rows && await page.$$eval('.uv-dot', r => r.length) === data.counts.rows);
   check('review and observation limits visible', (await page.$eval('#uv-detail', e => e.textContent)).includes('external inputs'));
+  check('ten distinct CHSH intervals rendered', await page.$$eval('.uv-window-row', r => r.length) === 10);
+  await page.$eval('#uv-radius', e => { e.value = '194'; e.dispatchEvent(new Event('input')); });
+  check('1.94 remains within the proved radius', await page.$eval('#uv-radius-status', e => e.dataset.separated === 'true'));
+  await page.$eval('#uv-radius', e => { e.value = '195'; e.dispatchEvent(new Event('input')); });
+  check('1.95 loses uniform separation and names the witness', await page.$eval('#uv-radius-status', e => e.dataset.separated === 'false' && e.textContent.includes('Hensen 2016')));
+  await page.$eval('#uv-radius', e => { e.value = '100'; e.dispatchEvent(new Event('input')); });
+  const storz = data.rows.find(r => r.lean_def === 'storz_chsh');
+  await page.click('.uv-window-row[data-id="' + storz.id + '"] button');
+  check('interval chart opens the exact reviewed record', new URL(page.url()).searchParams.get('experiment') === storz.id);
   await page.screenshot({ path: path.join(OUT, 'validation-desktop.png'), fullPage: true });
   await page.select('#uv-status', 'reviewed');
   check('review filter is exact', await page.$$eval('#uv-rows tr', r => r.length) === data.counts.reviewed);

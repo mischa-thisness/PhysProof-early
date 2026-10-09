@@ -1,0 +1,157 @@
+/- @dashboard
+id: chsh_prediction_certificate
+label: CHSH certificate — predictions and a sharp uncertainty threshold
+phase: 10
+difficulty: medium
+blocks: unified_validation
+blockedBy: chsh_expectation, chsh_corpus_test, chsh_loophole_free_test, bell_test
+witness_level: intended
+domain: quantum_info
+desc: Ten distinct CHSH records share a derived prediction window. Every local-hidden-variable score is excluded by their one-uncertainty intervals, while all normalized finite-dimensional quantum state scores obey the Tsirelson ceiling. The encoded intervals remain strictly above 2 and below 2√2 exactly for common uncertainty multipliers 0 ≤ k < 35/18; Hensen 2016 attains the limiting lower edge.
+relevance: Connects scalar model predictions with experimental intervals and proves how far the uncertainty bands can expand before this particular interval separation is lost. This is deterministic interval arithmetic, not a p-value or a statistical confidence claim.
+diffRationale: Cauchy–Schwarz and the operator ceiling feed the quantum prediction; Bell's measure-theoretic inequality feeds classical exclusion. Exact rational endpoint checks and monotonicity establish a sharp corpus-wide uncertainty threshold.
+links:
+  - Explore the CHSH certificate | /validation#uv-chsh | tool
+-/
+
+import PhysProof.Physics.Quantum.CHSHExpectation
+import PhysProof.Validation.QuantumInfo.CHSHCorpusTest
+import PhysProof.Validation.ParticlePhysics.CHSHLoopholeFreeTest
+
+/-! # A CHSH prediction certificate with explicit observations
+
+The ten records comprise the eight-entry corpus, Hensen 2015, and Storz 2023.
+Hensen's duplicate entry in CHSHLoopholeFreeTest is deliberately not counted twice.
+This certificate does not include the older Aspect/Giustina/Shalm records: their
+source and statistic conventions require separate review.
+
+The interval multiplier is arithmetic scaling of encoded uncertainty, not a
+Gaussian significance or a claim about the true laboratory score. Compatibility
+with the ceiling does not construct a state realizing each observed value.
+-/
+
+namespace PhysProof
+
+open scoped Matrix.Norms.L2Operator
+
+/-- Ten distinct experimental records, keeping observation separate from prediction. -/
+def chshPredictionCorpus : List Measurement := chshCorpus ++ [hensen2015, storz_chsh]
+
+theorem chshPredictionCorpus_length : chshPredictionCorpus.length = 10 := rfl
+
+/-- The uncertainty-scaled interval; the encoded observation itself is unchanged. -/
+def chshScaledInterval (m : Measurement) (k : ℝ) : Set ℝ :=
+  Set.Icc ((m.value : ℝ) - k * m.uncertainty)
+    ((m.value : ℝ) + k * m.uncertainty)
+
+theorem chshScaledInterval_one (m : Measurement) :
+    chshScaledInterval m 1 = m.interval := by
+  simp [chshScaledInterval, Measurement.interval]
+
+/-- Endpoint certificates at the limiting radius. Hensen 2016 has lower edge 2. -/
+theorem chshPredictionCorpus_endpoint_bounds :
+    ∀ m ∈ chshPredictionCorpus,
+      (0 : ℝ) < m.uncertainty ∧
+      2 ≤ (m.value : ℝ) - (35 / 18 : ℝ) * m.uncertainty ∧
+      (m.value : ℝ) + (35 / 18 : ℝ) * m.uncertainty ≤ 2 * Real.sqrt 2 := by
+  intro m hm
+  simp only [chshPredictionCorpus, chshCorpus, List.mem_append, List.mem_cons,
+    List.not_mem_nil, or_false] at hm
+  rcases hm with (rfl | rfl | rfl | rfl | rfl | rfl | rfl | rfl) | rfl | rfl <;>
+    refine ⟨by norm_num [rosenfeld2017_chsh, weihs1998_chsh, nadlinger2022_chsh,
+      hensen2016_chsh, zhang2022_chsh, bbt2018_eth_chsh, matsukevich2008_chsh,
+      ansmann2009_chsh, hensen2015, storz_chsh],
+      by norm_num [rosenfeld2017_chsh, weihs1998_chsh, nadlinger2022_chsh,
+        hensen2016_chsh, zhang2022_chsh, bbt2018_eth_chsh, matsukevich2008_chsh,
+        ansmann2009_chsh, hensen2015, storz_chsh], ?_⟩ <;>
+    rw [← Tsirelson.sqrt_eight_eq] <;>
+    apply Real.le_sqrt_of_sq_le <;>
+    norm_num [rosenfeld2017_chsh, weihs1998_chsh, nadlinger2022_chsh,
+      hensen2016_chsh, zhang2022_chsh, bbt2018_eth_chsh, matsukevich2008_chsh,
+      ansmann2009_chsh, hensen2015, storz_chsh]
+
+/-- Sharp uniform radius: all ten intervals separate from the classical ceiling
+and respect the quantum ceiling exactly when `k < 35/18`, for `k ≥ 0`. -/
+theorem chshPredictionCorpus_sharp_radius (k : ℝ) (hk : 0 ≤ k) :
+    (∀ m ∈ chshPredictionCorpus,
+      chshScaledInterval m k ⊆ Set.Ioc 2 (2 * Real.sqrt 2)) ↔ k < 35 / 18 := by
+  constructor
+  · intro hall
+    have hmem : hensen2016_chsh ∈ chshPredictionCorpus := by
+      simp [chshPredictionCorpus, chshCorpus]
+    have hu : (0 : ℝ) ≤ hensen2016_chsh.uncertainty := by
+      norm_num [hensen2016_chsh]
+    have hedge : (hensen2016_chsh.value : ℝ) - k * hensen2016_chsh.uncertainty ∈
+        chshScaledInterval hensen2016_chsh k :=
+      ⟨le_rfl, by nlinarith [mul_nonneg hk hu]⟩
+    have hlo := (hall _ hmem hedge).1
+    norm_num [hensen2016_chsh] at hlo
+    linarith
+  · intro hkmax m hm x hx
+    obtain ⟨hu, hlo, hhi⟩ := chshPredictionCorpus_endpoint_bounds m hm
+    have hmul := mul_lt_mul_of_pos_right hkmax hu
+    change (m.value : ℝ) - k * m.uncertainty ≤ x ∧
+      x ≤ (m.value : ℝ) + k * m.uncertainty at hx
+    exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
+
+/-- At the boundary, Hensen 2016's lower endpoint is exactly the classical ceiling. -/
+theorem hensen2016_radius_boundary :
+    (2 : ℝ) ∈ chshScaledInterval hensen2016_chsh (35 / 18) := by
+  norm_num [chshScaledInterval, hensen2016_chsh]
+
+/-- All ten one-uncertainty intervals lie in the derived window. -/
+theorem chshPredictionCorpus_matches_derived :
+    ∀ m ∈ chshPredictionCorpus,
+      m.consistentWith (Set.Ioc 2 ‖Quantum.PauliCHSH.chshOp‖) := by
+  intro m hm
+  rw [Quantum.PauliCHSH.chsh_pauli_norm]
+  have h := (chshPredictionCorpus_sharp_radius 1 (by norm_num)).2 (by norm_num) m hm
+  rwa [chshScaledInterval_one] at h
+
+/-- A local-hidden-variable model cannot predict any score in a recorded interval. -/
+theorem chshPredictionCorpus_excludes_lhv (model : LocalHiddenVariableModel) :
+    ∀ m ∈ chshPredictionCorpus,
+      model.correlation 0 0 + model.correlation 0 1 +
+        model.correlation 1 0 - model.correlation 1 1 ∉ m.interval := by
+  intro m hm hx
+  have h := chshPredictionCorpus_matches_derived m hm hx
+  have hclassical := (abs_le.mp (chsh_inequality model)).2
+  linarith [h.1]
+
+/-- The richer certificate: state-level predictions, exact corpus containment,
+classical-model exclusion, and the optimal common interval multiplier. -/
+def CHSHPredictionCertificate : Prop :=
+  (∀ (n : ℕ) (q : Quantum.CHSH.Observables (Fin (n + 1)))
+    (ψ : EuclideanSpace ℂ (Fin (n + 1))), ‖ψ‖ = 1 →
+    q.score ψ ∈ Set.Icc (-(2 * Real.sqrt 2)) (2 * Real.sqrt 2)) ∧
+  (∀ m ∈ chshPredictionCorpus,
+    m.consistentWith (Set.Ioc 2 ‖Quantum.PauliCHSH.chshOp‖)) ∧
+  (∀ (model : LocalHiddenVariableModel), ∀ m ∈ chshPredictionCorpus,
+    model.correlation 0 0 + model.correlation 0 1 +
+      model.correlation 1 0 - model.correlation 1 1 ∉ m.interval) ∧
+  ∀ k : ℝ, 0 ≤ k →
+    ((∀ m ∈ chshPredictionCorpus,
+      chshScaledInterval m k ⊆ Set.Ioc 2 (2 * Real.sqrt 2)) ↔ k < 35 / 18)
+
+theorem chsh_prediction_certificate : CHSHPredictionCertificate :=
+  ⟨fun _ q ψ hψ => q.score_mem_quantum ψ hψ,
+    chshPredictionCorpus_matches_derived, chshPredictionCorpus_excludes_lhv,
+    chshPredictionCorpus_sharp_radius⟩
+
+#check chsh_prediction_certificate
+#check chshPredictionCorpus_sharp_radius
+
+example : storz_chsh.consistentWith (Set.Ioc 2 ‖Quantum.PauliCHSH.chshOp‖) :=
+  chsh_prediction_certificate.2.1 _ (by simp [chshPredictionCorpus])
+
+-- A falsifying scale tests the sharpness direction, not only the successful case.
+example : ¬ (∀ m ∈ chshPredictionCorpus,
+    chshScaledInterval m 2 ⊆ Set.Ioc 2 (2 * Real.sqrt 2)) := by
+  rw [chshPredictionCorpus_sharp_radius 2 (by norm_num)]
+  norm_num
+
+assert_no_sorry chsh_prediction_certificate
+assert_pure_kernel chsh_prediction_certificate
+assert_pure_kernel hensen2016_radius_boundary
+
+end PhysProof

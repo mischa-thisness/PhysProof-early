@@ -60,6 +60,19 @@ class EvidenceBoundaries(unittest.TestCase):
                     line = (ROOT / step['file']).read_text().splitlines()[step['line'] - 1]
                     self.assertIn(step['name'].split('.')[-1], line)
 
+    def test_chsh_certificate_is_distinct_and_current(self):
+        data = json.loads((ROOT / unified.OUTPUT).read_text())
+        cert = data['chsh_certificate']
+        rows = {r['id']: r for r in data['rows']}
+        self.assertEqual(len(cert['rows']), 10)
+        self.assertEqual(len(set(cert['rows'])), 10)
+        self.assertTrue(cert['current'])
+        self.assertEqual((cert['numerator'], cert['denominator']), (35, 18))
+        selected = [rows[id] for id in cert['rows']]
+        self.assertEqual(sum(r['doi'] == '10.1038/nature15759' for r in selected), 1)
+        self.assertTrue(all(r['review_status'] == 'reviewed_bound' for r in selected))
+        self.assertTrue(any(r['lean_def'] == 'storz_chsh' for r in selected))
+
 
 if __name__ == '__main__':
     unittest.main()
