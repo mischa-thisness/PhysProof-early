@@ -98,6 +98,15 @@ async function main() {
   current.methodology.review_lag_commits = 4;
   const currentSummary = context.renderProgressSummary(current);
   assert.ok(!currentSummary.includes('since this review') && !currentSummary.includes('review status unknown'), 'a current review adds no suffix');
+  const sessions = fixture();
+  sessions.methodology.annotation_status = 'stale';
+  sessions.session_activity = {items: [{session_id:'928', title:'Recovered heartbeat loading', outcome:'Cold loads recover.', author:'Codex', recorded_at:'2026-10-09T12:00:00Z', evidence_valid:true}]};
+  assert.match(context.renderProgressSummary(sessions), /Latest recorded: s928/);
+  assert.match(context.renderProgressSummary(sessions), /proof review needs updating/);
+  assert.match(render(sessions), /<time datetime="2026-10-04T12:00:00Z">/);
+  assert.match(render(sessions), /href="\/live\?session=928"/);
+  sessions.session_activity.items[0].conflict = true;
+  assert.match(render(sessions), /Conflicting accounts/);
 
   const unknown = fixture();
   unknown.reuse = { status: 'unavailable', items: [], limits: ['Compiler evidence missing.'] };

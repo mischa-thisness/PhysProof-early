@@ -23,8 +23,12 @@ for e in entries:
     body=e['html'].replace('{{integrity-checks}}',str(integrity_count)).replace('{{proof-kind-labels}}',', '.join(labels[:-1])+' and '+labels[-1])
     review=e['review'];meta=('Reviewed '+review['date']+' against source revision '+review['source_revision'][:12]) if review else 'Legacy entry · wording and analogy fidelity need review'
     title=html.escape(e['title']);id=html.escape(e['id'],quote=True)
+    # Keep the authored pictograph visible while intuition prose is collapsed.
+    icon=re.search(r'<div\b[^>]*class="plain-svg"[^>]*>.*?</svg></div>',body,re.S)
+    pictograph=icon.group(0) if icon else ''
+    display_body=body.replace(pictograph,'',1) if pictograph else body
     # Keep literal h3/PLAIN markers for existing coverage and Atlas generators.
-    articles.append('<article class="glossary-entry" data-entry="'+id+'"><h3 id="'+id+'">'+title+' <a class="anchor" href="#'+id+'">¶</a></h3><button class="copy-link" data-copy="'+id+'">Copy link</button>'+body+'<p class="entry-meta">'+html.escape(meta)+'</p></article>')
+    articles.append('<article class="glossary-entry" data-entry="'+id+'"><div class="glossary-entry-heading">'+pictograph+'<h3 id="'+id+'">'+title+' <a class="anchor" href="#'+id+'">¶</a></h3><button class="copy-link" data-copy="'+id+'">Copy link</button></div>'+display_body+'<p class="entry-meta">'+html.escape(meta)+'</p></article>')
     index.append({'id':e['id'],'title':e['title'],'category':e['category']['id'],'aliases':e['aliases'],'definition':plain(body)[:350]})
     doc.extend(['## '+e['title']+' {#'+e['id']+'}', '',body, '',meta,''])
 nav='<aside class="glossary-categories" aria-label="Glossary categories"><button data-category="">All terms</button>'+''.join('<button data-category="'+html.escape(k)+'">'+html.escape(v)+'</button>' for k,v in categories.items())+'</aside>'

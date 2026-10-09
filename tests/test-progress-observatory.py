@@ -25,6 +25,24 @@ class ProgressTests(unittest.TestCase):
     def setUp(self):
         self.assertTrue(SCRIPT.exists(), "progress builder is not implemented")
 
+    def test_session_outcomes_read_new_authored_records_without_cached_report(self):
+        from _session_continuity import add_record
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            def record(sid,title):
+                return dict(schema_version=1,kind='session',author='Codex',session_id=sid,
+                            investigation_id=title,title=title,outcome='A recorded outcome.',
+                            changes=['A concrete change.'],uncertainty='Publication pending.',
+                            next_decision='Read the published result.',evidence=[])
+            add_record(root,record('9','older'))
+            add_record(root,record('10','newer'))
+            add_record(root,record('10','independent'))
+            result=self.mod.recent_session_activity(root)
+            self.assertEqual(result['latest_session'],'10')
+            self.assertEqual({r['title'] for r in result['items']},{'newer','independent'})
+            self.assertTrue(all('recorded_at' in r for r in result['items']))
+            self.assertIn('distinct from reviewed',result['limits'][0])
+
     def inv(self, **kinds):
         return {n: dict(name=n, file="PhysProof/M.lean", line=i+1,
                         module="PhysProof.M", kind=k)

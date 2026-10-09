@@ -982,9 +982,12 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 
 .empty { padding: 40px; text-align: center; color: var(--text3); font-size: 11px; }
 
-.wheeler-fierce-row { display:flex; align-items:center; justify-content:flex-start; gap:16px; padding:6px 0; font-size:10px; color:var(--text-muted); }
+.wheeler-fierce-row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 16px; padding:6px 0; font-size:12px; line-height:1.5; color:var(--text-muted); }
+#footer .wheeler-fierce-row>a { position:static!important; transform:none!important; font-size:12px!important; }
+#footer .fierce-text>span { font-size:12px!important; }
+#footer .wheeler-text, #footer .fierce-text { font-size:12px; }
 .wheeler-fierce-row .wheeler-text { font-style:italic; cursor:pointer; }
-.wheeler-fierce-row .fierce-text { font-style:italic; letter-spacing:0.03em; white-space:nowrap; margin-left:auto; padding-right:60px; }
+.wheeler-fierce-row .fierce-text { font-style:italic; letter-spacing:0.03em; flex-wrap:wrap; margin-left:auto; padding-right:60px; }
 .hyper-flag { display:none; }
 
 /* === TABLET TIER (600-1023px) — also applies to phone === */

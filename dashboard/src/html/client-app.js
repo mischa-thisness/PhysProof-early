@@ -5614,6 +5614,12 @@ var STATUS_ICONS = {
 var APP = { data: null, view: 'graph', selectedNode: null, searchMode: false };
 function syncAPP() { APP.data = appData; APP.view = currentView; APP.selectedNode = selectedNode; APP.searchMode = _searchMode; }
 var appData = null;
+var heartbeatsData = null;
+var heartbeatsFetchedAt = 0;
+var HEARTBEATS_TTL_MS = 60000;
+var heartbeatsPromise = null;
+var heartbeatsRetryAt = 0;
+
 // Detail-panel data: literature references and PLG narratives. Fetched OFF the
 // first-paint path (see fetchData) and at most once each; if one lands while a
 // node is selected, the open panel is re-rendered so the section fills in.
@@ -5989,6 +5995,8 @@ var PP_MORE_ROUTES = [
   { href: '/glossary', action: 'glossary', label: 'Glossary', group: 'pulse', desc: 'Every term, with a plain-language analogy' },
   { href: '/feed.xml', label: 'RSS feed', external: true, group: 'pulse', desc: 'Session journals as a feed' },
 ];
+// Shared with the Papers gallery: these tools already have a primary home.
+var PP_READING_TOOL_HREFS = ['/paper-manifests', '/glossary', '/atlas', '/chsh', '/darwinism', '/explain/spectral-gap'];
 // Milestone essays + project docs (formerly the phone-only hamburger menu).
 // s873 (MORE-audit P4): the milestone stories are real reading pages now
 // (/story/<key>, SSR at 17px serif) instead of 11px modals. The modal
@@ -6069,6 +6077,7 @@ function renderMoreMenuHtml(includeActions) {
   // key (a future add) falls through to the last group rather than vanishing.
   PP_MORE_GROUPS.forEach(function(g, gi) {
     var items = PP_MORE_ROUTES.filter(function(it) {
+      if (PP_READING_TOOL_HREFS.indexOf(it.href) !== -1 || ['/progress', '/roadmap', '/feed.xml'].indexOf(it.href) !== -1) return false;
       var key = it.group && PP_MORE_GROUPS.some(function(x) { return x.key === it.group; }) ? it.group : PP_MORE_GROUPS[PP_MORE_GROUPS.length - 1].key;
       return key === g.key;
     });
@@ -6077,15 +6086,6 @@ function renderMoreMenuHtml(includeActions) {
         + items.map(_moreItemHtml).join('') + '</div>';
     }
   });
-  out += '<div class="more-section"><span class="more-label">Papers</span>'
-    + _moreItemHtml({ href: '/papers', view: 'papers', label: 'All papers \\u2014 the gallery', desc: PP_PAPERS.length + ' companion + ' + PP_PILLARS.length + ' pillar papers + ' + PP_FIRST_PERSON.length + ' first-person essays' })
-    + PP_PAPERS.map(function(it) {
-        // Promote each paper's one-line thesis (previously buried in title=)
-        // to a visible desc line.
-        return _moreItemHtml(Object.assign({}, it, { desc: it.desc || it.tip }));
-      }).join('') + '</div>';
-  out += '<div class="more-section"><span class="more-label">Proof Stories</span>'
-    + PP_ESSAYS.map(_moreItemHtml).join('') + '</div>';
   out += '<div class="more-section"><span class="more-label">Docs</span>'
     + PP_DOCS.map(_moreItemHtml).join('') + '</div>';
   return out;
@@ -7310,11 +7310,10 @@ function renderHeaderHtml(navHtml) {
     // desktop AND tablet. Before this the tablet tier had no path at all to
     // /sorrys, /falsifiers, /lessons, /honest-history or /axiom-simulator --
     // they were reachable only by keyboard palette or by typing the URL.
-    + '<span class="nav-more-wrap"><button type="button" class="nav-link nav-more-btn" id="nav-more-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleNavMore(this);return false" title="Papers, essays, docs and the other views">Explore <span class="ps-caret">\u25be</span></button>'
+    + '<span class="nav-more-wrap"><button type="button" class="nav-link nav-more-btn" id="nav-more-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleNavMore(this);return false" title="More project tools and reference pages">Explore <span class="ps-caret">\u25be</span></button>'
     + '<div class="proof-stories-popover more-popover" id="nav-more-popover" role="menu">' + renderMoreMenuHtml(true) + '</div></span>'
     + '</nav>'
     + '</div>'
-    + '<div id="host-status-slot">' + renderTelemetryHeader() + '</div><span id="host-state-announcement" class="surface-sr-only" role="status"></span>'
     + '<div id="stats-inline" role="status" aria-live="polite" aria-atomic="false" aria-label="Project metrics"></div>';
 }
 
@@ -15884,31 +15883,37 @@ function fetchHeartbeats(cb) {
   // newly-generated heartbeats appear on an open dashboard without a reload.
   var fresh = heartbeatsData && (Date.now() - heartbeatsFetchedAt) < HEARTBEATS_TTL_MS;
   if (fresh) { cb(heartbeatsData); return; }
-  // A refresh is already in flight — hydrate from the stale cache meanwhile
-  // (avoids a "Loading..." flash) and let the in-flight fetch update it.
-  if (heartbeatsLoading) { if (heartbeatsData) cb(heartbeatsData); return; }
-  heartbeatsLoading = true;
-  fetch('/api/heartbeats').then(function(r){
+  if (heartbeatsData) cb(heartbeatsData);
+  // Every caller subscribes, including a panel mounted while Nature is loading.
+  if (heartbeatsPromise) return heartbeatsPromise.then(function(d){ if (d) cb(d); });
+  if (Date.now() < heartbeatsRetryAt) return;
+  var controller = new AbortController();
+  var timer = setTimeout(function(){ controller.abort(); }, 15000);
+  heartbeatsPromise = fetch('/api/heartbeats', {cache:'no-store', signal:controller.signal}).then(function(r){
     if (!r.ok) throw new Error('HTTP ' + r.status);
     return r.json();
   }).then(function(d){
-    heartbeatsData = d || { entries: [], count: 0 };
+    if (!d || !Array.isArray(d.entries)) throw new Error('Invalid heartbeat response');
+    heartbeatsData = d;
     heartbeatsFetchedAt = Date.now();
-    heartbeatsLoading = false;
     // s920 (C8): a fresher payload than the header's copy repaints the pill
     // (before the panel callback, so a throwing callback cannot skip it;
     // refreshHeartbeatsPill never throws).
     refreshHeartbeatsPill();
-    cb(heartbeatsData);
-  }).catch(function(){
-    heartbeatsLoading = false;
+    return heartbeatsData;
+  }).catch(function(error){
+    heartbeatsRetryAt = Date.now() + 15000;
     // Serve the stale cache if we have one; otherwise surface the failure
     // instead of stranding the panel on "Loading heartbeats..." (the next
     // ensureHeartbeats() call retries since heartbeatsData is still null).
-    if (heartbeatsData) { cb(heartbeatsData); return; }
     var scroll = document.getElementById('hb-scroll');
-    if (scroll) scroll.innerHTML = '<div class="hb-loading">Failed to load heartbeats — retrying on next refresh…</div>';
-  });
+    if (scroll && !heartbeatsData) scroll.innerHTML = '<div class="hb-loading" role="status">Heartbeats could not be loaded. <button type="button" onclick="heartbeatsRetryAt=0;ensureHeartbeats()">Retry heartbeats</button></div>';
+    var status = document.getElementById('hb-lastgen');
+    if (status) status.textContent = heartbeatsData ? 'Refresh failed · showing saved reflections' : 'Retry available';
+    console.warn('Heartbeat request failed:', error.message);
+    return null;
+  }).finally(function(){ clearTimeout(timer); heartbeatsPromise = null; });
+  return heartbeatsPromise.then(function(d){ if (d) cb(d); });
 }
 
 function renderHeartbeatsPanel() {
@@ -15941,12 +15946,18 @@ function hydrateHeartbeatsPanel(d) {
   // HB_PAGE; the rest are already in memory and reveal on tap. (#hb-scroll itself
   // scrolls, so "earlier" cards extend the existing scroll.)
   var HB_PAGE = 24;
+  if (scroll.dataset.hbExpanded === 'true') HB_PAGE = entries.length;
   var head = entries.slice(0, HB_PAGE).map(function(e, i){ return renderHeartbeatCardHTML(e, i === 0); }).join('');
   if (entries.length > HB_PAGE) {
     head += '<button type="button" id="hb-load-earlier" class="hb-load-earlier" onclick="_hbLoadEarlier()">'
       + 'Load earlier (' + (entries.length - HB_PAGE) + ' more)</button>';
   }
-  scroll.innerHTML = head;
+  if (scroll._hbHTML !== head) {
+    var position = scroll.scrollTop;
+    scroll.innerHTML = head;
+    scroll._hbHTML = head;
+    scroll.scrollTop = position;
+  }
 }
 
 // Reveal the remaining heartbeats from the already-fetched in-memory data.
@@ -15955,6 +15966,7 @@ function _hbLoadEarlier() {
   var btn = document.getElementById('hb-load-earlier');
   var entries = scFilterHeartbeats((heartbeatsData && heartbeatsData.entries) || []);
   if (!scroll || !entries.length) return;
+  scroll.dataset.hbExpanded = 'true';
   var HB_PAGE = 24;
   var rest = entries.slice(HB_PAGE).map(function(e){ return renderHeartbeatCardHTML(e, false); }).join('');
   if (btn) btn.remove();
@@ -16535,6 +16547,7 @@ function renderLiveView() {
 
   var content = document.getElementById('content');
   var html = '<div class="live-container sc-live' + (SC.reader ? ' sc-reader-focus' : '') + '">';
+  html += '<div id="host-status-slot">' + renderTelemetryHeader() + '</div><span id="host-state-announcement" class="surface-sr-only" role="status"></span>';
   html += scControls(sessions, events);
   // (s851) Tablet segmented control for the three Live panels. The phone drives
   // the same body.mobile-view-* state from the bottom tab bar; the tablet tier
@@ -16664,7 +16677,7 @@ function renderLiveView() {
   } catch (_) {}
 
   // Hydrate the Heartbeats frame (fetch once, render from cache thereafter).
-  try { ensureHeartbeats(); } catch (_) {}
+  ensureHeartbeats();
   document.querySelectorAll('.journal-entry.open').forEach(function(el) { renderLazyJournalContent(el); });
   scRestoreReading();
   scEnsureContinuity();
@@ -21217,6 +21230,8 @@ async function fetchData(retries) {
     var newSm = newData.sysmetrics;
     if (newSm && appData) appData.sysmetrics = newSm;
     refreshTelemetry();
+    if (typeof PP_PROGRESS !== 'undefined' && Date.now() - PP_PROGRESS.fetchedAt >= 60000 && !PP_PROGRESS.promise) poLoad(false);
+    if (currentView === 'live' && (!heartbeatsData || Date.now() - heartbeatsFetchedAt >= HEARTBEATS_TTL_MS)) ensureHeartbeats();
 
     // Inverter: always patch in-place
     var newInv = newData.inverter;

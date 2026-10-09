@@ -17,7 +17,7 @@ function renderPapersView() {
     return '<section class="pp-paper-collection"' + (filterable ? ' data-paper-collection' : '') + ' aria-labelledby="' + id + '"><h2 id="' + id + '" tabindex="-1" class="pp-surface-section">' + title + '</h2>'
       + '<div class="pp-paper-grid">' + items.map(function(p) { return card(p, kind); }).join('') + '</div></section>';
   }
-  var readingHrefs = ['/paper-manifests', '/glossary', '/atlas', '/chsh', '/darwinism', '/explain/spectral-gap'];
+  var readingHrefs = PP_READING_TOOL_HREFS;
   var readingTools = readingHrefs.map(function(href) { return PP_MORE_ROUTES.find(function(p) { return p.href === href; }); }).filter(Boolean);
   var proofStories = PP_ESSAYS.filter(function(p) { return !PP_FIRST_PERSON.some(function(essay) { return essay.href === p.href; }); });
   var research = PP_PAPERS.concat(PP_PILLARS);

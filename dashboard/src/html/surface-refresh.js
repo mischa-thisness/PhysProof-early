@@ -115,6 +115,7 @@ button.itfrombit-trigger {font:inherit;color:inherit;background:none;border:0;pa
 .surface-proof-path{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:16px 0;color:var(--green)}
 .surface-actions{display:flex;gap:8px;flex-wrap:wrap}.surface-actions button,.host-status button{background:var(--bg2);border:1px solid var(--border);color:var(--text);border-radius:6px;padding:5px 10px;font:inherit;cursor:pointer}
 .host-status{display:flex;gap:16px;align-items:center;flex-wrap:wrap;font-size:12px;line-height:1.4;color:var(--text2);padding:7px 0;border-top:1px solid var(--border)}
+#host-status-slot{flex-shrink:0;margin-bottom:4px}.sc-live .host-status{border-top:0;padding:5px 12px}
 .host-status-chip{justify-content:flex-end;font-size:11px;border:0;padding:3px 0}.host-state{display:flex;align-items:center;gap:7px}.host-state i{width:6px;height:6px;border-radius:50%;background:var(--green)}
 .host-status[data-freshness=stale] .host-state i{background:var(--amber)}.host-status[data-freshness=unavailable] .host-state i{background:var(--text3)}.host-age{color:var(--text3)}
 .host-metrics{display:grid;grid-template-columns:1fr 1fr;gap:14px}.host-metrics div{border-bottom:1px solid var(--border);padding-bottom:8px}.host-metrics dt{color:var(--text3);font-size:12px}.host-metrics dd{margin:2px 0;font-variant-numeric:tabular-nums}

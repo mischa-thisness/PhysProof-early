@@ -214,7 +214,7 @@
        {"name": "source_revision", "live": "progress:source_revision"}
      ],
      "contracts": [{"name": "progress_revision"}],
-     "inputs": {"sources": ["PhysProof/**/*.lean", "data/progress-evidence.json", "scripts/build-progress-observatory.py", "META/*/publication-receipt.json"], "files": [".envcheck-result", ".last-build-output.exit"], "head": true}},
+     "inputs": {"sources": ["PhysProof/**/*.lean", "data/progress-evidence.json", "scripts/build-progress-observatory.py", "scripts/_session_continuity.py", "JOURNAL/continuity/*.json", "META/*/publication-receipt.json"], "files": [".envcheck-result", ".last-build-output.exit"], "head": true}},
     {"stat": "Roadmap page", "pill_labels": ["Roadmap"],
      "fields": [
        {"name": "markdown_sha256", "live": "roadmap:markdown", "fresh": {"file": "ROADMAP.md"}, "transform": "sha256"},

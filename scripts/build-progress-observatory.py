@@ -22,6 +22,7 @@ import tarfile
 
 from _lean_comments import strip_comments_and_strings
 from _lean_decl_re import DECL_RE
+from _session_continuity import build_report
 
 ROOT = Path(__file__).resolve().parents[1]
 KERNEL = {"propext", "Classical.choice", "Quot.sound"}
@@ -441,6 +442,20 @@ def resolve_ref(ref, inv, revision=None):
     return dict(ref,**reference(row,revision)) if row and not row.get("ambiguous") else dict(ref)
 
 
+def recent_session_activity(root):
+    """Authored outcomes remain records, never inferred proof promotions."""
+    report=build_report(root)
+    sessions=report.get('sessions',{})
+    ids=sorted((sid for sid in sessions if sid.isdigit()),key=int,reverse=True)[:1]
+    fields=('id','session_id','title','outcome','author','recorded_at','record_path',
+            'investigation_id','evidence_valid','conflict')
+    items=[{k:row.get(k) for k in fields} for sid in ids
+           for row in reversed(sessions[sid].get('records',[sessions[sid]]))]
+    return dict(status='available' if items else 'unavailable',items=items,
+                latest_session=ids[0] if ids else None,
+                limits=['Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts.'])
+
+
 def build(root):
     annotation=read_json(root/"data/progress-evidence.json",{})
     if not isinstance(annotation,dict):
@@ -626,6 +641,7 @@ def build(root):
                                       detail=evidence["build"]["detail"]+" Published source receipt matches "+str(len(hashes))+" current Lean files; this is a subset, not a whole-tree build attestation.")
     annotation_panel_status=census_status if annotation_status=="available" else annotation_status
     result=dict(schema_version=1,generated_at=datetime.now(timezone.utc).isoformat(),source_revision=head,
+                session_activity=recent_session_activity(root),
                 dividends=panel(dividends,"available" if dividends and all(e.get("status")=="available" for e in dividends) else "partial" if dividends else "unavailable"),
                 landmarks=panel(landmarks,annotation_panel_status),scope_gains=panel(scope,annotation_panel_status),
                 reuse=panel(reuse,compiler_status if annotation_status=="available" else annotation_status,["Coverage and stale compiler inputs are reported; partial counts are lower bounds."]),

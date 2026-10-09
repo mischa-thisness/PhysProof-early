@@ -860,3 +860,25 @@ The It from Bit dialog derives its build claim from a source-hash receipt in
 new successful scoped build is recorded. Host freshness uses collector UTC
 sample time. Explicit agent phase reports expire, and observed host activity
 is separate from attributed agent liveness.
+
+### Reader freshness and navigation (2026-10-09)
+
+Host telemetry appears only on Live, immediately above the session controls.
+Heartbeat state is initialized on cold load; concurrent readers share a request,
+requests time out after 15 seconds, and failures offer a retry while retaining
+previous reflections. The regular dashboard poll refreshes expired heartbeat
+and progress data after one minute, including when no activity has changed.
+
+The Progress header leads with the latest authored session capsule. The page
+shows every account from that session, its recorded time, and the report's
+generation timestamp. Each publish rebuilds these from immutable continuity
+records; adding a capsule triggers the existing autosync. A new session account
+does not renew the separately curated proof review in `data/progress-evidence.json`.
+Stale review and receipt warnings remain visible until their evidence changes.
+The freshness verifier includes capsule sources and their evidence paths.
+
+Explore contains additional tools and project documents. Primary destinations,
+papers, proof stories and gallery reading tools keep their existing homes.
+`PP_READING_TOOL_HREFS` supplies both the gallery and Explore's exclusions.
+Glossary pictographs remain visible beside headings while intuition prose is
+collapsed, including in the embedded and narrow layouts.

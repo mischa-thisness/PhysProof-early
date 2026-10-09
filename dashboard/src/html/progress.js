@@ -19,6 +19,10 @@ export const PROGRESS_CSS = String.raw`
 .pp-observatory .po-eyebrow { color:var(--cyan); font-size:12px; text-transform:uppercase; letter-spacing:.12em; margin:0 0 12px; }
 .pp-observatory .po-hero { display:flex; justify-content:space-between; gap:24px; align-items:flex-start; margin-bottom:22px; }
 .pp-observatory .po-intro { color:var(--text2); max-width:730px; font-size:15px; }
+.pp-observatory .po-freshness { color:var(--text2); font-size:12px; }
+.pp-observatory .po-session-records { border-block:1px solid var(--border3); padding:18px 0; }
+.pp-observatory .po-session-records article { margin-top:16px; }
+.pp-observatory .po-session-records article p { margin:5px 0; }
 .pp-observatory .po-muted { color:var(--text2); font-size:13px; }
 .pp-observatory .po-evidence { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border:1px solid var(--border3); border-radius:8px; background:var(--bg1); margin:18px 0 12px; }
 .pp-observatory .po-receipt { padding:15px 16px; border-left:1px solid var(--border3); }
@@ -120,7 +124,7 @@ export const PROGRESS_CSS = String.raw`
 // for the life of the tab, and the SPA poll forces a refetch whenever a push
 // rotates lastSync (client-app.js).
 export const PROGRESS_JS = String.raw`
-var PP_PROGRESS = { data:null, phase:'idle', error:null, promise:null, events:false };
+var PP_PROGRESS = { data:null, phase:'idle', error:null, promise:null, events:false, fetchedAt:0 };
 var PP_PROGRESS_CSS = ${JSON.stringify(PROGRESS_CSS)};
 var PP_PROGRESS_SECTIONS = [
   ['dividends','Proof dividend','Compared milestones'],
@@ -279,7 +283,25 @@ function renderProgressSummary(data) {
   else if(review && review.annotation_status==='stale') compact+=' · review stale';
   else if(review && review.annotation_status==='unavailable') compact+=' · status unknown';
   else if(p.status==='stale'||p.status==='partial') compact+=' · '+poStatus(p.status).toLowerCase();
-  return '<a class="pp-observatory-summary" href="/progress" data-progress-route="true" aria-label="Progress: '+poEsc(text)+'"><strong>Progress</strong><span class="pp-summary-full">· '+poEsc(text)+'</span><span class="pp-summary-compact" aria-hidden="true">· '+poEsc(compact)+'</span></a>';
+  var activity=data && data.session_activity, latestRecord=activity && poArray(activity.items)[0];
+  var detail=text;
+  if(latestRecord) {
+    text='Latest recorded: s'+poText(latestRecord.session_id)+' · '+poText(latestRecord.title);
+    compact='recorded s'+poText(latestRecord.session_id);
+    if(latestRecord.conflict) { text+=' · conflicting accounts'; compact+=' · conflict'; }
+    if(latestRecord.evidence_valid===false) { text+=' · evidence missing'; compact+=' · evidence missing'; }
+    if(PP_PROGRESS.error) { text+=' · refresh failed'; compact+=' · refresh failed'; }
+    else if(review && review.annotation_status==='stale') { text+=' · proof review needs updating'; compact+=' · review pending'; }
+  }
+  var stamp=data && data.generated_at ? 'Snapshot updated '+poDate(data.generated_at) : 'Snapshot time unavailable';
+  return '<a class="pp-observatory-summary" href="/progress" data-progress-route="true" title="'+poEsc(stamp+' · '+detail)+'" aria-label="Progress: '+poEsc(text+' · '+stamp)+'"><strong>Progress</strong><span class="pp-summary-full">· '+poEsc(text)+'</span><span class="pp-summary-compact" aria-hidden="true">· '+poEsc(compact)+'</span></a>';
+}
+function poSessionActivity(data) {
+  var items=poArray(data && data.session_activity && data.session_activity.items);
+  if(!items.length) return '';
+  return '<section class="po-session-records" aria-labelledby="po-sessions-title"><h2 id="po-sessions-title">Latest session outcomes</h2><p class="po-muted">Authored accounts, refreshed with each publication. Reviewed proof comparisons follow below.</p>'+items.map(function(r){
+    return '<article><h3><a href="/live?session='+encodeURIComponent(poText(r.session_id))+'">Session '+poEsc(r.session_id)+' · '+poEsc(r.title)+'</a></h3><p>'+poEsc(r.outcome)+'</p><p class="po-freshness">'+poEsc(r.author)+' · Recorded '+poEsc(poDate(r.recorded_at))+(r.conflict?' · Conflicting accounts':r.evidence_valid===false?' · Evidence missing':'')+'</p></article>';
+  }).join('')+'</section>';
 }
 function renderProgress(data) {
   if(arguments.length===0) data=PP_PROGRESS.data;
@@ -298,7 +320,7 @@ function renderProgress(data) {
   var sections=PP_PROGRESS_SECTIONS.map(function(s,i){var p=poPanel(data,s[0]);return '<section class="po-section" id="progress-'+s[0]+'" aria-labelledby="progress-title-'+s[0]+'"><div class="po-section-head"><span class="po-section-number" aria-hidden="true">0'+(i+1)+'</span><div class="po-section-heading"><h2 id="progress-title-'+s[0]+'">'+s[1]+'</h2><p>'+descriptions[s[0]]+'</p></div>'+poBadge(PP_PROGRESS.error && data?'stale':p.status)+'</div>'+renderers[s[0]](p,data)+poLimits(p.limits)+'</section>';}).join('');
   var method=data && data.methodology || {};
   var methodology='<details class="po-method" data-progress-detail="methodology"><summary>How to read these measurements</summary><dl>'+[['kernel_pure','Kernel-pure'],['comparison','Historical comparisons'],['reuse','Reuse'],['frontier','Frontier'],['coverage','Coverage']].map(function(pair){return '<dt>'+pair[1]+'</dt><dd>'+(pair[0]==='coverage'?poCoverage(method.coverage):poEsc(method[pair[0]]||'Methodology evidence not supplied.'))+'</dd>';}).join('')+'</dl></details>';
-  return '<div class="pp-observatory" id="progress-observatory" aria-busy="'+busy+'"><header class="po-hero"><div><p class="po-eyebrow">The work, made visible</p><h1>What changed in the proof?</h1><p class="po-intro">Fewer assumptions. Broader statements. Results used elsewhere. Progress also includes finding a route that cannot work.</p></div><button type="button" data-progress-refresh="true" data-progress-focus="refresh"'+(busy?' disabled':'')+'>'+(busy?'Loading…':PP_PROGRESS.error?'Retry evidence':'Refresh evidence')+'</button></header>'+banner+jumps+poEvidence(data)+sections+methodology+'<p class="po-method">Snapshot generated '+poEsc(poDate(data && data.generated_at))+'. Counts describe this published inventory, not all mathematical progress.</p></div>';
+  return '<div class="pp-observatory" id="progress-observatory" aria-busy="'+busy+'"><header class="po-hero"><div><p class="po-eyebrow">The work, made visible</p><h1>What changed in the proof?</h1><p class="po-intro">Fewer assumptions. Broader statements. Results used elsewhere. Progress also includes finding a route that cannot work.</p><p class="po-freshness">Snapshot updated <time datetime="'+poEsc(data && data.generated_at)+'">'+poEsc(poDate(data && data.generated_at))+'</time> · Checks for updates every minute.</p></div><button type="button" data-progress-refresh="true" data-progress-focus="refresh"'+(busy?' disabled':'')+'>'+(busy?'Loading…':PP_PROGRESS.error?'Retry evidence':'Refresh evidence')+'</button></header>'+banner+poSessionActivity(data)+jumps+poEvidence(data)+sections+methodology+'<p class="po-method">Snapshot generated '+poEsc(poDate(data && data.generated_at))+'. Counts describe this published inventory, not all mathematical progress.</p></div>';
 }
 function poInstallStyles() {
   if(document.getElementById('progress-observatory-style')) return;
@@ -337,7 +359,7 @@ function poBindEvents() {
 }
 function poLoad(force) {
   if(PP_PROGRESS.promise) return PP_PROGRESS.promise;
-  if(!force && PP_PROGRESS.phase!=='idle' && PP_PROGRESS.phase!=='failed') return Promise.resolve(PP_PROGRESS.data);
+  if(!force && PP_PROGRESS.phase==='ready' && Date.now()-PP_PROGRESS.fetchedAt<60000) return Promise.resolve(PP_PROGRESS.data);
   PP_PROGRESS.phase='loading'; PP_PROGRESS.error=null; poUpdateMounted();
   PP_PROGRESS.promise=(async function(){
     var controller=typeof AbortController!=='undefined'?new AbortController():null;
@@ -347,7 +369,7 @@ function poLoad(force) {
       if(!response.ok) throw new Error('HTTP '+response.status);
       var data=await response.json();
       if(!data || data.schema_version!==1) throw new Error('Unsupported progress evidence format.');
-      PP_PROGRESS.data=data; PP_PROGRESS.phase='ready';
+      PP_PROGRESS.data=data; PP_PROGRESS.phase='ready'; PP_PROGRESS.fetchedAt=Date.now();
       return data;
     } catch(error) {
       PP_PROGRESS.error=error && error.name==='AbortError'?'The request timed out.':poText(error && error.message)||'Request failed.';

@@ -101,6 +101,11 @@ async function main() {
     });
     await page.goto(base + '/live?session=914&panel=journals', { waitUntil: 'domcontentloaded' });
     await settled();
+    assert.ok(await page.$$eval('#hb-scroll .hb-card', es => es.length > 0), 'cold load renders actual heartbeat cards');
+    assert.ok(await page.$eval('#host-status-slot', e => e.parentElement.classList.contains('sc-live') && e.nextElementSibling.nextElementSibling.id === 'session-continuity-controls'), 'telemetry sits above Live controls');
+    assert.equal(await page.$('#header #host-status-slot'), null, 'shared header contains no telemetry');
+    const extraLinks = await page.$$eval('#nav-more-popover a', es => es.map(e => e.getAttribute('href')));
+    for (const href of ['/papers','/progress','/atlas','/glossary','/chsh','/darwinism','/paper-manifests']) assert.ok(!extraLinks.includes(href), 'Explore excludes primary/gallery destination '+href);
     if (capsuleOnly) {
       assert.equal(await page.$$eval('.sc-authored-account', es => es.length), 2);
       const accounts = await page.$eval('.sc-session-capsule', e => e.innerText);
@@ -196,7 +201,7 @@ async function main() {
     assert.ok(!await page.$eval('#event-list', e => e.innerText.includes('Original editorial warning')));
     await page.click('[data-lens="cognition"]');
     assert.match(await page.$eval('#event-list', e => e.innerText), /Original editorial warning/);
-    await page.click('#sc-reader-focus');
+    await page.locator('#sc-reader-focus').click();
     assert.equal(await page.$eval('#sc-reader-focus', e => e.getAttribute('aria-pressed')), 'true');
     assert.equal(await page.$eval('.feed', e => getComputedStyle(e).display), 'none');
     assert.equal(await page.$('.main > .sc-context'), null, 'reader focus keeps its context in the toolbar, not a frame');
@@ -221,8 +226,8 @@ async function main() {
     await page.locator('[data-sc-detail="reader-settings"] > summary').click();
     await page.select('#sc-session-select', '913');
     assert.equal(await page.$eval('.sc-journal-reader', e => e.dataset.scSession), '913', 'phone selection changes real content');
-    await page.click('#sc-reader-focus');
-    await page.click('[data-nav="heartbeats"]');
+    await page.locator('#sc-reader-focus').click();
+    await page.locator('[data-nav="heartbeats"]').click();
     assert.equal(new URL(page.url()).searchParams.get('panel'), 'heartbeats');
     assert.ok(await page.$eval('.heartbeats-panel', e => getComputedStyle(e).display !== 'none'));
     assert.ok((await page.$$eval('#hb-scroll .hb-card', es => es.map(e => e.dataset.scHeartbeatSession))).every(s => s === '913'));
@@ -230,13 +235,13 @@ async function main() {
     assert.equal(await page.$eval('.sc-live', e => getComputedStyle(e).animationName), 'none');
     await page.setViewport({ width: 1440, height: 1000 });
     await page.select('#sc-session-select', '915');
-    mode = 'failed'; await page.click('#sc-refresh');
+    mode = 'failed'; await page.locator('#sc-refresh').click();
     await page.waitForFunction(() => document.querySelector('#sc-continuity-notice')?.innerText.includes('previous snapshot'));
     assert.ok(await page.$('.journal-entry'), 'failed report does not erase journal access');
-    mode = 'legacy'; await page.click('#sc-refresh');
+    mode = 'legacy'; await page.locator('#sc-refresh').click();
     await page.waitForFunction(() => document.querySelector('.sc-session-capsule')?.innerText.includes('No authored reader capsule'));
     assert.match(await page.$eval('.sc-technical-body', e => e.innerText), /What we advanced/);
-    mode = 'normal'; await page.click('#sc-refresh'); await settled();
+    mode = 'normal'; await page.locator('#sc-refresh').click(); await settled();
     assert.ok(reportCalls < 12, 'no recursive fetch storm');
     assert.deepEqual(errors, [], 'no uncaught browser errors');
     console.log('PASS session continuity browser: direct link, three coordinated collections, history, linked investigations, original warnings/heartbeat + dated followup, lenses, reader focus, keyboard, 320/390/1440 dark/light, reduced motion, failed/legacy records');
