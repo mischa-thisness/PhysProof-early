@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T20:20:53.116810+00:00",
+  "integrated_commit": "b6661f3b412c25bc90613fb5b52de750b0b1575c",
+  "proof_branch": "codex/quaternion-bundle-geometry",
+  "proof_branch_tip": "9e319f1fa6e2da645946ca4a7432d546cc1dcb30",
+  "tracked_lean_source_clean": true,
+  "changed_sources_match_completed_branch": true,
+  "input_sha256": {
+    "PhysProof/Geometry/FiberBundle/QuaternionSphereFrame.lean": "81457117b9812bf0fea904567d9da24c557e52028126584deaadb6d558286c07",
+    "PhysProof/Geometry/FiberBundle/QuaternionSphereSmooth.lean": "4a2f89d5f5c8ef0d637c8dd5381d0c2edf0b4820595273ea2661283143f8e230",
+    "PhysProof/Geometry/FiberBundle/QuaternionSphereCurve.lean": "cd0af775282629f17135025edcd2c6b57febf8258d711d9a733e69670147e7f8",
+    "PhysProof/Geometry/FiberBundle/QuaternionAtlasLift.lean": "bfb95c107fbfe96464dfba87eb113808b7592ca499cb9dee8a9c4b12963fa463",
+    "PhysProof/Geometry/FiberBundle/QuaternionBundleGeometry.lean": "e62a178e4ca5b5b1cc6a33d5873eb4ff7920cdc721a7ac629d0d3eb396b47493",
+    "PhysProof.lean": "42f77a27444aa088cf8d2971eb3fbc79e48acbd08d25dbb9838c2edf1039301c",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/QuaternionSphereFrame.olean": "087a81f591ea9ec6f656c36a12596745132f39f54fcd1ba7d4639a0249a19d1a",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/QuaternionSphereSmooth.olean": "b4cf18d5303ab4df3dc26a5ea17df3bf95f1cf935740077903f9d83aaa583e14",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/QuaternionSphereCurve.olean": "3a41b08c95753b7b513079211c346d6e392f25814df4e4b35b519a02b6eedaeb",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/QuaternionAtlasLift.olean": "396643e3b5c72dbab4e4e0e263bbc6d28df997306efd47f086fef403a29a5aba",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/QuaternionBundleGeometry.olean": "0fcfae1581f7b8a49a2a438085c0c468b22779716f0e5de7c94deb2ef74a8cc0"
+  },
+  "scope": "Local cached full integrated build, fresh five-module replay against imported environments, source audit and premerge dashboard smoke. No completed whole-project replay, dependency-wide replay or fresh public bootstrap is claimed.",
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8944 jobs; six linters; zero errors in 18103 declarations plus 20019 generated."
+    },
+    {
+      "command": "lean4checker --num-workers=3 PhysProof.Geometry.FiberBundle.QuaternionSphereFrame PhysProof.Geometry.FiberBundle.QuaternionSphereSmooth PhysProof.Geometry.FiberBundle.QuaternionSphereCurve PhysProof.Geometry.FiberBundle.QuaternionAtlasLift PhysProof.Geometry.FiberBundle.QuaternionBundleGeometry",
+      "exit_code": 0,
+      "result": "Five selected modules checked against imported environments."
+    },
+    {
+      "command": "make audit",
+      "exit_code": 0,
+      "result": "633 reachable modules; no critical/high/medium/weak/low findings; 40 informational axiom traces."
+    },
+    {
+      "command": "node tests/dashboard-smoke.js",
+      "exit_code": 0,
+      "result": "Every hard assertion passes; one existing soft D3 fallback warning."
+    }
+  ],
+  "logs": {
+    "integrated-build.log.gz": {
+      "sha256": "02b623d2bf6ff953fbdeda0b156f2bf2b4d6cb3d4ef52e2c10f9527038e06f06",
+      "uncompressed_sha256": "fa47c5766b7c2d3c9f43bd6ae7df24997f16b6581d0dd2870c31bef76fdccdb2"
+    },
+    "dashboard-smoke.log.gz": {
+      "sha256": "63719cdcae6feed3c9a4ed3baee951c89e6df803929daaf3d5682448b84fb3f4",
+      "uncompressed_sha256": "3e85126fc412d67f1a22e34a7d95f4638f372814b683546fa9d97efdfeea0a63"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "f5c7d48d13c5cef156b19e356c56edeec2d3e8c57d6c4970f65c979557a526ae",
+      "uncompressed_sha256": "a26151319c69d1563196fcb41e5a0c10b366ed164d0002931e42ddf3bb3bdf2c"
+    },
+    "audit.log.gz": {
+      "sha256": "26ecaa2176a39c40baa514a2ec8ddaa7915869031c2b448f6a9b4b4066df332c",
+      "uncompressed_sha256": "d6236ccc3bb5af92d7435bb645f785b18f5cff7bad69c012cab0de02743a4aa6"
+    }
+  },
+  "whole_project_replay": "Startup timed out at 900 seconds; see startup-replay.json and resource observation.",
+  "heartbeat_publication": "Exact public entry match; see heartbeat-readback.json.",
+  "session_publication": "Pending normal closeout at this checkpoint."
+}

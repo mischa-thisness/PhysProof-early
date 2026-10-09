@@ -1,0 +1,18 @@
+{
+  "recorded_at": "2026-10-09T20:12:40.282015+00:00",
+  "default_verifier": {
+    "status": "incomplete",
+    "transcript": "/home/mischa/.claude/projects/-home-mischa-projects-PhysProof/99384627-9750-4d95-b9a3-7484c88be43d.jsonl",
+    "tier": "session",
+    "mandated": 14,
+    "read": 13,
+    "partial_count": 0,
+    "unread_count": 1,
+    "partial": [],
+    "unread": [
+      "AGENTS.md"
+    ]
+  },
+  "exit_code": 1,
+  "interpretation": "The default verifier selects the newest Claude transcript, not this Codex conversation (scripts/verify-docs-read.py find_current_transcript). Its result is not evidence of this Codex chat reading or failing to read a document. AGENTS.md and the core files were read in this chat; no automatic transcript-compliance claim is made."
+}

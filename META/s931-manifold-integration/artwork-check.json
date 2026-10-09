@@ -1,0 +1,55 @@
+[
+  {
+    "file": "JOURNAL/session-931.svg",
+    "exit_code": 0,
+    "output": "smoke-session-svg: 1 SVG(s) clean\n"
+  },
+  {
+    "file": "JOURNAL/session-931.mobile.svg",
+    "exit_code": 0,
+    "output": "smoke-session-svg: 1 SVG(s) clean\n"
+  },
+  {
+    "browser_render": [
+      {
+        "textCount": 12,
+        "locator": [
+          {
+            "file": "PhysProof/Geometry/FiberBundle/QuaternionAtlasLift.lean",
+            "line": "76",
+            "text": "QuaternionAtlasLift.lean:76 \u00b7 atlasCurve_horizontal \u2197"
+          }
+        ],
+        "overflow": []
+      },
+      {
+        "textCount": 18,
+        "locator": [
+          {
+            "file": "PhysProof/Geometry/FiberBundle/QuaternionAtlasLift.lean",
+            "line": "76",
+            "text": "QuaternionAtlasLift.lean:76 \u2197"
+          }
+        ],
+        "overflow": []
+      }
+    ],
+    "note": "Desktop first browser screenshot showed a duplicated raster tile despite clean DOM bounds; independent rerender pending."
+  },
+  {
+    "recorded_at": "2026-10-09T20:12:31.160624+00:00",
+    "independent_render": "rsvg-convert for desktop and portrait",
+    "visual_inspection": "Both complete compositions inspected; text and geometry legible with no overlap or clipping. Independent desktop render has no duplicated tile.",
+    "source_locator": "QuaternionAtlasLift.lean line 76 matches theorem atlasCurve_horizontal in the completed proof branch."
+  },
+  {
+    "recorded_at": "2026-10-09T20:21:31.027143+00:00",
+    "stage": "Final integration labels",
+    "strict_svg_checks": "Both desktop and portrait pass sketch, contrast and structural checks.",
+    "visual_inspection": "Both final rsvg-convert renders inspected; no clipping or overlap.",
+    "sha256": {
+      "JOURNAL/session-931.svg": "dea201aec5a75eb247bcd27a9032d487d66118de35a389df5ea5e7307eae3f36",
+      "JOURNAL/session-931.mobile.svg": "0a26e48d85b632e69c98f610fae2099d53a7ce4117770de43f68e5bab4c5cb07"
+    }
+  }
+]

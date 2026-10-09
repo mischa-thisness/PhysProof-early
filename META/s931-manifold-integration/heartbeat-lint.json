@@ -1,0 +1,6 @@
+{
+  "command": "python3 scripts/heartbeat-lint.py --strict --recent 1",
+  "exit_code": 0,
+  "output": "Heartbeat lint \u2014 734 entries (max #726), last 1 as the content window.\n\nContent (advisory):\n  \u2022 template fatigue: 0/1 (0%) use the rote 'noticed/wondering' pairing\n  \u2022 process hypothesis+falsifier: 0/1 recent entries name a testable process claim + its falsifier  \u2190 optional, but it turns reflection into predict-then-check (make process-log)\n  \u2022 00:00 backfill stamps: none \u2713\n\nStructure:\n  \u2022 bodyless: none (all \u2265 25 prose words) \u2713\n  \u2022 PLG (\u2265#400): none missing \u2713 [1/1 recent carry a gloss]\n  \u2022 DUPLICATE n: 1\u00d74, 2\u00d74, 3\u00d72, 31\u00d72, 92\u00d72, 208\u00d72\n  \u2022 cross-path count: canonical=bash=725 \u2713\n  \u2022 sequence gaps (informational): 5, 6, 7, 48, 140, 141, 175, 183, 184, 185\n\nCross-surface (advisory):\n  \u2022 koan backlog: 56 heartbeats since the last distillation (through #670)  \u2190 time to distill into Claude.Nature.md koans\n",
+  "scope": "Newest authored heartbeat passes body and gloss checks; historic duplicate numbering remains in the preserved corpus."
+}
