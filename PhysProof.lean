@@ -266,6 +266,7 @@ import PhysProof.Physics.Quantum.GridRegionState
 import PhysProof.Physics.Quantum.GridBellControl
 import PhysProof.Physics.Quantum.GridBellGate
 import PhysProof.Physics.Quantum.GridCircuitEntropy
+import PhysProof.Physics.Quantum.GridEdgeCircuit
 import PhysProof.Targets.GridAreaLaw
 import PhysProof.Foundations.Complexity.QMA
 import PhysProof.Foundations.Complexity.QMAUnitary
