@@ -6087,7 +6087,7 @@ function renderMoreMenuHtml(includeActions) {
     }
   });
   out += '<div class="more-section"><span class="more-label">Docs</span>'
-    + PP_DOCS.map(_moreItemHtml).join('') + '</div>';
+    + PP_DOCS.filter(function(it) { return it.key !== 'analytics' && it.key !== 'privacy'; }).map(_moreItemHtml).join('') + '</div>';
   return out;
 }
 
