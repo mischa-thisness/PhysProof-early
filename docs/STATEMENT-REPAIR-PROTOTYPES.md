@@ -194,6 +194,24 @@ and [receipt](../META/global-horizontal-lift-reversal-2026-10-09/validation.json
 identify the exact scope. General reparameterization, the manifold bridge and
 the separately reviewed legacy migration remain open.
 
+### Monotone clock changes — 2026-10-09
+
+`PathReparameterization.lean` constructs a path using a clock's actual
+continuous derivative and proves the chartwise lift follows that clock.
+Monotonicity and the intermediate value theorem supply an old chart window
+for each new one, so zero clock speed causes no inverse-derivative problem.
+Endpoint-preserving clocks give the same transport for arbitrary independently
+chosen itineraries, with dependent fibre equality recorded explicitly.
+
+The inhabited quaternion example uses `(t³+1)/2` on `[-1,1]`, whose speed is
+zero at the interior point zero. It checks endpoint invariance and rejects the
+velocity obtained by omitting the clock-speed factor. A full cached build passed
+8,937 jobs; fresh scoped replay passed for both changed modules. See the
+[construction account](../JOURNAL/planar-clock-change-2026-10-09.md) and
+[source-bound receipt](../META/planar-clock-change-2026-10-09/validation.json).
+This advances monotone reparameterization within the planar atlas. The general
+manifold interface and separately reviewed legacy migration remain open.
+
 ### Geometry consumer inventory
 
 The reproducible elaborated-type/body census is
