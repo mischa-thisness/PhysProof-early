@@ -85,7 +85,8 @@ console.log('PASS benchmark and bundled-check source handoffs dismiss the report
 
 vm.runInContext(source('openLeanFile'),ctx);
 ctx.leanHistory=[{file:'PhysProof/Validation/MutationTest.lean',line:0}];ctx.leanHistoryIdx=0;
-ctx.history={}; const reopened=[];
+ctx.history={}; const reopened=[]; const cachedViewer={style:{display:'none'}};
+ctx.document={getElementById:id=>id==='lean-file-modal'?cachedViewer:null};
 ctx.openModal=id=>reopened.push('open:'+id);
 ctx.scrollToLeanLine=line=>reopened.push('line:'+line);
 ctx.updateLeanNav=()=>{};
@@ -94,3 +95,9 @@ ctx.openLeanFile('PhysProof/Validation/MutationTest.lean',12);
 assert.deepEqual(reopened,['open:lean-file-modal','line:12']);
 assert.equal(ctx.leanHistory.length,1);
 console.log('PASS reopening the same cached Lean file reveals the dialog before jumping and preserves history');
+
+reopened.length=0;cachedViewer.style.display='flex';
+ctx.openLeanFile('PhysProof/Validation/MutationTest.lean',15);
+assert.deepEqual(reopened,['line:15']);
+assert.equal(ctx.leanHistory.length,1);
+console.log('PASS same-file jumps in an already open viewer preserve the existing focus trap');
