@@ -125,6 +125,7 @@ import PhysProof.Geometry.FiberBundle.PlanarConnectionC1
 import PhysProof.Geometry.FiberBundle.PlanarPathLift
 import PhysProof.Geometry.FiberBundle.SmoothPlanarConnection
 import PhysProof.Geometry.FiberBundle.PlanarAtlasExamples
+import PhysProof.Geometry.FiberBundle.PathReparameterization
 import PhysProof.Geometry.FiberBundle.HolonomyIdentification
 import PhysProof.Geometry.FiberBundle.HolonomyRateSharp
 import PhysProof.Geometry.FiberBundle.CubicRateRefuted

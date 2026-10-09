@@ -2,7 +2,7 @@
 Copyright (c) 2026 PhysProof Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
-import PhysProof.Geometry.FiberBundle.GluedHorizontalLift
+import PhysProof.Geometry.FiberBundle.PathReparameterization
 
 /-!
 # Inhabited multi-chart transport with quaternion coefficients
@@ -162,6 +162,51 @@ example : ∃ r : atlas.Itinerary path.reverse 0 1,
     r.eval ((itinerary (1 / 2) (by norm_num) (by norm_num)).eval 1) = 1 :=
   return_journey 1
 
+/-- A nonlinear clock with zero speed at the interior time zero. -/
+def cubicClock : IntervalClock (-1) 1 0 1 where
+  time := fun t => (t ^ 3 + 1) / 2
+  speed := fun t => 3 * t ^ 2 / 2
+  maps := by
+    intro t ht
+    have hmono : Monotone (fun t : ℝ => t ^ 3) :=
+      (show Odd 3 by decide).strictMono_pow.monotone
+    have hlo := hmono ht.1
+    have hhi := hmono ht.2
+    constructor <;> norm_num at hlo hhi ⊢ <;> linarith
+  deriv := fun t _ => by
+    convert (((hasDerivWithinAt_id t (Icc (-1) 1)).pow 3).add_const 1).div_const 2 using 1
+    norm_num
+  cont_speed := by fun_prop
+
+theorem cubicClock_monotone : MonotoneOn cubicClock.time (Icc (-1) 1) := by
+  intro s _ t _ hst
+  have h := (show Odd 3 by decide).strictMono_pow.monotone hst
+  dsimp [cubicClock]
+  linarith
+
+example : cubicClock.speed 0 = 0 := by norm_num [cubicClock]
+example : cubicClock.time 0 = 1 / 2 := by norm_num [cubicClock]
+
+/-- Omitting the speed factor gives the wrong velocity at an interior point. -/
+theorem clock_speed_matters :
+    (path.reparam cubicClock).vel 0 ≠ path.vel (cubicClock.time 0) := by
+  norm_num [IntervalPath.reparam, cubicClock, path, IntervalPath.ofC1Path, C1PathOn.parabola]
+
+/-- An independently constructed itinerary under the nonlinear clock gives
+the same endpoint map for every initial quaternion value. -/
+theorem nonlinear_clock_journey (z : unitary (Quaternion ℝ)) :
+    ∃ r : atlas.Itinerary (path.reparam cubicClock) (-1) 1,
+      r.eval z = (itinerary (1 / 2) (by norm_num) (by norm_num)).eval z := by
+  obtain ⟨r⟩ := atlas.exists_itinerary (path.reparam cubicClock) (by norm_num)
+    (PlanarTransportAtlas.Covers.reparam atlas path cubicClock covers)
+  exact ⟨r, eq_of_heq (atlas.itinerary_reparam path cubicClock cubicClock_monotone
+    (by norm_num [cubicClock]) (by norm_num [cubicClock])
+    (itinerary (1 / 2) (by norm_num) (by norm_num)) r z z (HEq.rfl))⟩
+
+example : ∃ r : atlas.Itinerary (path.reparam cubicClock) (-1) 1,
+    r.eval 1 = (itinerary (1 / 2) (by norm_num) (by norm_num)).eval 1 :=
+  nonlinear_clock_journey 1
+
 /-- On an actual overlap point the rotating frame has a nonzero derivative. -/
 theorem overlap_derivative :
     fderiv ℝ SmoothUnitaryFrame.rotating.val (0, 1 / 2) (1, 0) = quatI := by
@@ -200,6 +245,9 @@ assert_pure_kernel covers
 assert_pure_kernel no_single_chart
 assert_pure_kernel unique_lift
 assert_pure_kernel return_journey
+assert_pure_kernel cubicClock
+assert_pure_kernel clock_speed_matters
+assert_pure_kernel nonlinear_clock_journey
 assert_pure_kernel wrong_order
 assert_pure_kernel conjugation_alone_wrong
 end PlanarAtlasExamples
