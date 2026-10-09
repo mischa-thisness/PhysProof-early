@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T20:35:30.097911+00:00",
+  "source_commit": "964b5cafda64b9181cee770885f0c193494e7f7b",
+  "source_files_match_commit": true,
+  "scope": "Cached isolated-worktree full build and fresh one-module kernel replay against imported environments. Main integration, dependency-wide replay and fresh public bootstrap are not claimed.",
+  "input_sha256": {
+    "PhysProof/Geometry/FiberBundle/NormedBaseFrame.lean": "7609c031ecba5886e0fa79c5f05b6c1f8b4b676afe34b3e16f6ce5d7579756a6",
+    "PhysProof.lean": "f1541d58b02336ab4f6f8d12e855581d07c7127cc3b870336cd2774cbdb85217",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "scripts/lean4checker-revision": "b5d31845a2b4b3e6e62e05079e00bd4622ea84e24b383cf1549ccfcd9934abe1",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/NormedBaseFrame.olean": "6e0f712437865960510d3b77d2425809de052ae55ea884c7d63e6ab74f74d5f2",
+    ".lake/build/lib/lean/PhysProof/Geometry/FiberBundle/NormedBaseFrame.olean.hash": "b8ef14342dc365a86ba4121af9d6d93dd6be6634a3d3dffeb0fac050acf40944"
+  },
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Geometry.FiberBundle.NormedBaseFrame",
+      "exit_code": 0,
+      "result": "8284 jobs; thirteen pure-kernel guards and moving four-dimensional frame example pass."
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8947 jobs; six linters, zero errors in 18205 declarations plus 20122 generated."
+    },
+    {
+      "command": "timeout -k 30 180 lake env .lake/lean4checker/.lake/build/bin/lean4checker --num-workers=2 PhysProof.Geometry.FiberBundle.NormedBaseFrame",
+      "exit_code": 0,
+      "result": "One module checked successfully under the shared environment-check lock."
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "0ff9e021b1a66e72ef96461fac0048352f57ebfc71e65e3d0279887db3b2a4e9",
+      "uncompressed_sha256": "55ecafdefe08c5842c9dd181ded8caa0c8b65cb50f09c6a89153c44c143fc682"
+    },
+    "full-build.log.gz": {
+      "sha256": "eac5efeaf6318c4c74ef26d3f4f543e51e2f356c2273a18d3cd020592dfa64b3",
+      "uncompressed_sha256": "7bb0393e361a7dd08699324764f21b2fc00d1fac3cfa6b99c16e0dc2ee402c72"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "dc2cc6a120e7c922b839b0ced052a77145a42789f479ea03bb11ae1a9f9661af",
+      "uncompressed_sha256": "fe5c47cab2501ecc07aaf2beb53fbeaf3c1b24bbd2af6c83304ffc227900fd3a"
+    }
+  }
+}

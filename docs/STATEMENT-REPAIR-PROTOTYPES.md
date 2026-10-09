@@ -442,3 +442,17 @@ worktree build and fresh one-module replay pass. See the
 [source-bound receipt](../META/normed-base-transport-2026-10-09/manifold/validation.json).
 General-base moving frames, arbitrary manifold atlases, main integration and
 legacy migration remain pending at this checkpoint.
+
+### Moving normed-base frames (2026-10-09)
+
+`NormedBaseFrame.lean` constructs smooth gauge-transformed open-domain forms
+using the actual frame derivative. For quaternion fibres, the frame is a
+genuine total-space diffeomorphism, its tangent map satisfies covariance, and
+actual manifold horizontal curves are preserved. A moving four-dimensional
+frame contributes the proved nonzero quaternion tangent `i`. Thirteen
+pure-kernel guards, a full 8,947-job worktree build, six linters and fresh
+one-module replay pass. See the
+[technical account](../JOURNAL/normed-base-frame-2026-10-09.md) and
+[source-bound receipt](../META/normed-base-transport-2026-10-09/frame/validation.json).
+Main integration, arbitrary manifold atlas construction and legacy migration
+remain pending at this checkpoint.
