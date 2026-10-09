@@ -1,0 +1,33 @@
+{
+  "recorded_at": "2026-10-09T23:04:15.052642+00:00",
+  "author": "Codex",
+  "session_id": "934",
+  "investigation_id": "live-status-layout",
+  "scope": "Repair freshness instrument for Live-only Progress and Roadmap placement; worker/UI unchanged",
+  "tests": {
+    "command": "python3 tests/dashboard-freshness-check.py",
+    "exit_code": 0,
+    "count": 58,
+    "log": "META/s934-live-status-layout/freshness-regressions.log"
+  },
+  "full_check": {
+    "command": "python3 scripts/check-dashboard-freshness.py --root /home/mischa/projects/PhysProof --tier full --json /tmp/live-status-freshness-full.json",
+    "exit_code": 2,
+    "report": "META/s934-live-status-layout/freshness-instrument-repair.json",
+    "fixed_rows": [
+      "Progress line",
+      "Roadmap page",
+      "header coverage"
+    ],
+    "remaining": [
+      "INCONCLUSIVE plain-lang: heartbeat changed since the ship; n626 to n627",
+      "INSTRUMENT isolation guard: .sorry-db changed during the run"
+    ],
+    "certifies_complete_publication": false
+  },
+  "source_hashes": {
+    "scripts/check-dashboard-freshness.py": "cf07767bbb5db3c8cc416a960da635e634f2f8ad6814362036f4d1effe130df1",
+    "scripts/dashboard-freshness/render_header.mjs": "e1a02d4917bf6bf9bb2872772a96c0fc914af59d4eb84147740e6e515deeaeec",
+    "tests/dashboard-freshness-check.py": "e460066b15a1e90fab7ae1a26ee5882044d95c86a64b4d67fa07085cab1e31c3"
+  }
+}

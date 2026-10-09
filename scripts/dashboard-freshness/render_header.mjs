@@ -1,15 +1,15 @@
 #!/usr/bin/env node
-// Header renderer for scripts/check-dashboard-freshness.py (s920 design §3.2, §3.4).
+// Header and Live status renderer for scripts/check-dashboard-freshness.py.
 //
 // Executes the SHIPPED client code, the technique of tests/header-stats-regression.mjs:
-// renderStats from CLIENT_APP_JS, renderProgressSummary from PROGRESS_JS and
+// renderStats/renderLiveView from CLIENT_APP_JS, renderProgressSummary from PROGRESS_JS and
 // renderRoadmap from ROADMAP_JS run in a node vm whose globals are endpoint
 // responses. Nothing here re-implements a pill: the checker uses what the
 // shipped code renders.
 //
 //   stats    --responses F [--variants live|all] [--client DIR] [--out O]
 //       -> {variants: {NAME: {pills:[{label,key,value,title}], unlabeled:[...],
-//           progress_summary, roadmap_summary, loaded:[...], missing:[...]}},
+//           progress_summary, roadmap_summary, summary_location_issues:[...], loaded:[...], missing:[...]}},
 //           labels:[...]}
 //       A pill is any element whose class list holds the token pp-stat (any
 //       tag, class attribute anywhere in the tag); one without a pp-stat-label
@@ -185,9 +185,49 @@ function pills(html) {
   return { pills: out, unlabeled };
 }
 
-function between(html, id) {
-  const m = new RegExp('<div id="' + id + '">([\\s\\S]*?)</div>').exec(html);
-  return m ? text(m[1]) : null;
+function elementById(html, id) {
+  START_TAG.lastIndex = 0;
+  let m;
+  while ((m = START_TAG.exec(html))) {
+    if (attr(m[2], 'id') === id) return { index: m.index, end: START_TAG.lastIndex, tag: m[1].toLowerCase(), attrs: m[2] };
+  }
+  return null;
+}
+
+// Run the actual Live view, including the calls that mount its status links.
+// Unrelated journals/feed/telemetry contents and asynchronous hydration are
+// excluded; Progress and Roadmap themselves remain the real shipped renderers.
+// Calling those renderers in isolation would miss a removed or misplaced link.
+function renderLiveStatus(ctx, target, elements, headerHtml) {
+  elements.set('content', { innerHTML: '' });
+  Object.assign(target, {
+    appData: { ...target.appData, events: [], sessions: [] },
+    SC: { reader: false, session: '', investigation: '', data: { sessions: {} } },
+    currentView: 'live', _fullSessionIndex: [],
+    scCaptureReading() {}, scMergeEvents: () => [], scAttributeEvents: x => x, scFilterEvents: x => x,
+    feedLensOf: () => 'all', rebuildTargetFileMaps() {}, loadIntelData() {},
+    scControls: () => '', renderLiveSubnavHtml: () => '', scContextPanel: () => '',
+    renderSvgGallery: () => '', renderProjectArt: () => '', _ensureFullSessionIndex() {},
+    ppFeedLensPills: () => '', renderInverterWidget: () => '', renderSysmetricsWidget: () => '',
+    renderTelemetryHeader: () => '', renderHeartbeatsPanel: () => '', scRenderEventGroups: () => '',
+    bindLiveSubnav() {}, _isCompact: () => false, ensureHeartbeats() {}, scRestoreReading() {}, scEnsureContinuity() {},
+  });
+  vm.runInContext('renderLiveView()', ctx);
+  const liveHtml = elements.get('content').innerHTML;
+  if (!liveHtml) throw new Error('renderLiveView wrote nothing into #content');
+  const row = elementsWithClass(liveHtml, 'live-status-bar')[0];
+  const rowHtml = row ? innerOf(liveHtml, row) : '';
+  const issues = row ? [] : ['Live status row did not render'];
+  const summaries = {};
+  for (const [id, label, href] of [['progress-summary', 'Progress', '/progress'], ['roadmap-summary', 'Roadmap', '/roadmap']]) {
+    if (elementById(headerHtml, id)) issues.push(label + ' still renders in the shared header');
+    const container = elementById(rowHtml, id);
+    const html = container ? innerOf(rowHtml, container) : '';
+    const linked = elementsWithClass(html, 'pp-observatory-summary').some(e => e.tag === 'a' && attr(e.attrs, 'href') === href);
+    if (!linked) issues.push(label + ' link did not render in the Live status row');
+    summaries[id] = linked ? text(html) : null;
+  }
+  return { summaries, issues };
 }
 
 function body(responses, key) {
@@ -257,11 +297,13 @@ function renderStatsOnce(appData, intelData, extra) {
   const html = elements.get('stats-inline').innerHTML;
   if (!html) throw new Error('renderStats wrote nothing into #stats-inline');
   const parsed = pills(html);
+  const live = renderLiveStatus(ctx, target, elements, html);
   return {
     pills: parsed.pills,
     unlabeled: parsed.unlabeled,
-    progress_summary: between(html, 'progress-summary'),
-    roadmap_summary: between(html, 'roadmap-summary'),
+    progress_summary: live.summaries['progress-summary'],
+    roadmap_summary: live.summaries['roadmap-summary'],
+    summary_location_issues: live.issues,
     loaded: [...new Set(loaded)].sort(),
     missing: [...missing].sort(),
   };
