@@ -212,6 +212,24 @@ velocity obtained by omitting the clock-speed factor. A full cached build passed
 This advances monotone reparameterization within the planar atlas. The general
 manifold interface and separately reviewed legacy migration remain open.
 
+### Backtracking clocks — 2026-10-09
+
+The same-day extension removes monotonicity through new theorems, leaving the
+earlier API intact. Every continuous clock image on a compact chart window is
+the interval between attained extrema. This lets `IsHorizontal.reparam_of_clock`
+pull back the old derivative equation even when the clock changes direction.
+`itinerary_clock` preserves endpoint transport for any endpoint-preserving
+differentiable clock in the old time interval.
+
+The checked clock `t(4t−3)²` traverses `[0,1]` outward, backward, then outward
+again. Its failure of monotonicity and negative midpoint speed are explicit
+pure-kernel controls. The complete lift and endpoint result retain actual
+dependent fibres; the quaternion example has a freshly constructed itinerary.
+The [followup receipt](../META/planar-clock-change-2026-10-09/backtracking/validation.json)
+records the 8,937-job full cached build and fresh two-module scoped replay.
+This identifies retracings of one path, not transport along different paths.
+The smooth manifold interface and reviewed legacy migration remain open.
+
 ### Geometry consumer inventory
 
 The reproducible elaborated-type/body census is

@@ -63,3 +63,29 @@ Analogy confidence: 88/100
 Breaks down where: a film does not model dependent fibres, noncommuting quaternion values, or the derivative and chart compatibility proofs.
 
 ![A cubic clock has zero midpoint speed but preserves transport](planar-clock-change-2026-10-09.svg)
+
+## Backtracking followup — 2026-10-09
+
+Source commit `6cad7420730f902a6d2555731e7750482f79fe17` removes the monotonicity requirement
+through additional theorems, preserving the earlier API. On each new chart
+window, compactness attains the clock's minimum and maximum. Its connected
+image fills the interval between them, so that entire old-time window stays in
+the same chart. The actual chain rule and global uniqueness then establish
+`IsHorizontal.reparam_of_clock`, `gluedLift_clock` and `itinerary_clock`.
+
+The polynomial clock `t(4t−3)²` maps `[0,1]` to itself and goes outward,
+backward, then outward again. The example proves its values are one at `1/4`
+and zero at `3/4`, its speed is negative three at `1/2`, and it is not monotone.
+Its independently constructed itinerary still has the same endpoint map as
+the original path for every initial quaternion fibre value. This is retracing
+one given base path; it neither compares different paths nor trivializes
+holonomy.
+
+The targeted build passed 8,281 jobs, the full cached build passed 8,937 jobs
+with all six linters and zero errors in 18,030 declarations plus 19,992 generated
+ones, and fresh scoped replay passed for both changed modules. The
+[followup receipt](../META/planar-clock-change-2026-10-09/backtracking/validation.json)
+records this exact source. Two elaboration repairs supplied the extrema
+lemmas' implicit point arguments correctly and reduced pointwise function
+powers before polynomial normalization. No admitted proof remains in the
+construction. Main integration and publication are still pending.
