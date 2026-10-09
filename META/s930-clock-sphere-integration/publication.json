@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T20:03:06.609422+00:00",
+  "deployed_commit": "be71ae378a24602f57512be6e9a6a3c2c2731096",
+  "publication_record": {
+    "nonce": "25cf5cb3bde84174817661d8604c3ff1",
+    "response_timestamp": "2026-10-09T19:57:39.776Z",
+    "git_hash": "be71ae378",
+    "physproof_tree": "2567f19cadf66c6b42e40dbe17905d9d35b1f6f8",
+    "tree_fingerprint": "7d1ae7f5b4bc7f0b91a24ef1d2b093f4987c8ebe286f5b54bc853b2452b44c60",
+    "synced_at_local": "2026-10-09T19:57:41.297450+00:00",
+    "git_hash_full": "be71ae378a24602f57512be6e9a6a3c2c2731096",
+    "tree_dirty": false,
+    "seat": "legion-cachy",
+    "refresh_started_at": "2026-10-09T19:56:50.192833+00:00",
+    "refresh_finished_at": "2026-10-09T19:57:33.833148+00:00"
+  },
+  "result": "Normal session-930 closeout and loop publication succeeded; session 931 startup began.",
+  "checks": [
+    "Session 930 Complete (553s)",
+    "exit 0: 0 STALE, 0 FIDELITY, 0 REGRESSED, 0 INCONCLUSIVE, 0 instrument failures",
+    "Dashboard verified and live; deployed to live dashboard"
+  ],
+  "scope": "Pipeline publication and live header freshness, not a new Lean kernel replay.",
+  "log": {
+    "path": "META/s930-clock-sphere-integration/publication.log.gz",
+    "sha256": "cf5cffdf5dc4bd4f6dffad5d4ebba5050d7be1ff31047c26cd0b134010532895",
+    "uncompressed_sha256": "88e2e9473628eeab0752a667cbbf1b234a1077b075b7a1cbc48d4085420e68a2"
+  }
+}

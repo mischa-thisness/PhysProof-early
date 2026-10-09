@@ -116,3 +116,12 @@ The whole-project startup replay timed out after 900 seconds. Main Lean sources
 and compiled artifacts were held fixed throughout that run; only after its lock
 released did the merge and build begin. That broader replay remains unverified.
 Session publication is pending normal closeout.
+
+## Publication followup — 2026-10-09
+
+Normal closeout pushed and deployed `be71ae378a24602f57512be6e9a6a3c2c2731096`.
+The production verification completed with zero stale, fidelity, regression,
+inconclusive or instrument failures; every header freshness row was current.
+The [publication receipt](../META/s930-clock-sphere-integration/publication.json)
+and its saved live freshness report preserve that evidence separately from
+the Lean build and scoped replay. Session 931 startup followed normally.
