@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T23:32:52.287220+00:00",
+  "author": "Codex",
+  "session_id": "935",
+  "source_commit": "723b0199001a32467734f772415ac43bbab5bf43",
+  "source_matches_commit": true,
+  "modules": [
+    "PhysProof.Physics.Quantum.GridRegionState",
+    "PhysProof.Physics.Quantum.GridBellControl",
+    "PhysProof.Physics.Quantum.GridBellGate",
+    "PhysProof.Physics.Quantum.FreeKineticResolvent"
+  ],
+  "input_sha256": {
+    "PhysProof/Physics/Quantum/GridRegionState.lean": "1250880d45d09e37156514ae8b14b8e144996f5f509ec4d2367b5ab3a35dbf04",
+    "PhysProof/Physics/Quantum/GridBellControl.lean": "d6725bc38d13bdf88f53fd7238ef118db9ca5b58414cfad79c5e54ad88f342ba",
+    "PhysProof/Physics/Quantum/GridBellGate.lean": "5b7f1fcfbde27d8e1e782516fef4256bfdbb6b622c29176b3611be47966f44bd",
+    "PhysProof/Physics/Quantum/FreeKineticResolvent.lean": "a60ffba0971c9336492a2fb22d9b10d3583c6ad22e4c7258e19a252c1fefcb83",
+    "PhysProof.lean": "af3f8e9d9410acb921c71e2d71a58349b12a1706c2c32e93e14a0c4a889ea04b",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridRegionState.olean": "d44c7d6acb8dcf5349b2acadeb0f5d3b79a31024e17aba1c7abe9cf1ae8bf141",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridRegionState.olean.hash": "49e227554059af69047abcdfca85f399ab4ca691f07baa91a3f6fb42500154b1",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridBellControl.olean": "a25831c9df6c2332f97889928e9d8f25395105d5d267f148ce7e2aae523b54fa",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridBellControl.olean.hash": "804fe55b3edbe11fcdeb9f24f1a1841b1c1f5b2e9cd5b8f24968f0887be3aef1",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridBellGate.olean": "e77aed8265790fbdb035779b3bb67a688c53a776a7c81c729bad6257092f8d34",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/GridBellGate.olean.hash": "d9d0cecdd09ad00d99ab92b0777958de0215177477a76e1d640138c3e256ae45",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/FreeKineticResolvent.olean": "87baea40ea2dc2c41d49a2de7999dbed638cc294b21cb6e49a6370511c0728d0",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/FreeKineticResolvent.olean.hash": "ae98b5283f84443512937cc65cfd82d9341bdc26c52e6421f9a06a4a7624acaf"
+  },
+  "scope": "Isolated cached full build and fresh four-module replay against imported pinned dependency environments. Three new grid modules construct an actual edge Bell state with entropy log 2, its preparing unitary and a bounded nearest-neighbor Hamiltonian with unique ground state and full-system gap one. Fourth module changes only the disclosure docstring of its zero-shift negative control. General uniform area law unchanged. Main integration and publication pending.",
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Physics.Quantum.GridBellGate",
+      "exit_code": 0,
+      "result": "8330 jobs; fifteen pure-kernel guards across the three new modules"
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8986 jobs; six linters; zero errors in 18545 declarations plus 20377 generated"
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Physics.Quantum.GridRegionState PhysProof.Physics.Quantum.GridBellControl PhysProof.Physics.Quantum.GridBellGate PhysProof.Physics.Quantum.FreeKineticResolvent",
+      "exit_code": 0,
+      "result": "Four modules accepted against imported dependencies"
+    },
+    {
+      "command": "python3 scripts/detect-construction-tautology.py --root ISOLATED/PhysProof --gate --summary",
+      "exit_code": 0,
+      "result": "No undisclosed high findings; direct-computation disclosure retained without suppression"
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "2fe62f25b795d9ccd67496c6b8429fb52c27fac74edcdb79935a5e577a17ce73",
+      "uncompressed_sha256": "355b48912f5e93ace09c90f01805f4a0bad820f1c79bb338ee784f9d8d637674"
+    },
+    "full-build.log.gz": {
+      "sha256": "e791b74dcbd15eb8e7abd918bb071e8afb337b00479b0eac86a5f7444e1e82d9",
+      "uncompressed_sha256": "f444475b960ee0efedb6200fab53e3970fe3f8a0f4c062c865bf4695df9ea06a"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "da53fa934ec3dc720ab1751e658edea348ec8ad7c31d0cd348313f24899534bc",
+      "uncompressed_sha256": "5169dee8e49d927e675b0b59f6bdc8149a989366d60fd3d01f769e9edfb7cecc"
+    },
+    "construction-gate.log.gz": {
+      "sha256": "cfca8557691d8aa07ccbaeab89889f46d4ab927b83ec63f5a6ac4a0fe8c970da",
+      "uncompressed_sha256": "32fdaf2ca98b21eee2cd87ef630a390edba9f1a62f446c3c2e386579895abfc8"
+    },
+    "prior-integrity-failure.log.gz": {
+      "sha256": "ff0ec6beb37dfd3993c7abdf913e85f3a0cc9019a8f1bd8f00d32d21d5327cd2",
+      "uncompressed_sha256": "1af5faea6879a70d9a39ccc2f5bf977185117836b6116f71801b8e2cf7ccad45"
+    }
+  }
+}
