@@ -2522,6 +2522,7 @@ function renderValidationModal() {
   }
   evRenderLoaded();
   openModal('validation-modal');
+  if (body.parentElement) body.parentElement.scrollTop = 0;
 }
 
 // ── Derived Node-Bounds report (rebuilt from scratch, s724) ──
