@@ -159,3 +159,28 @@ because my canonical attempt-log write changed `.sorry-db`, while my heartbeat
 changed the shipped-input fingerprint. These were coordinator writes, not an
 unexplained sandbox escape. The historical failure report remains intact.
 The final publication check will run after records and data are stable.
+
+
+## Whole-project replay — 2026-10-09T23:19:02.481375+00:00
+
+Fresh replay accepted all 665 PhysProof modules with two workers. Source
+hashes were unchanged, and the artifact fingerprint before and after was
+`1d529da4e0b6307a89abe1846ac95913a0e40479da674a75182318a126bbcf62`. The
+[whole replay receipt](../META/s935-coulomb-integration/whole-replay-result.json)
+retains the exact source commit, inputs, verdict and log. This verifies the
+project against imported pinned dependency environments; it is not a clean
+public bootstrap or dependency-wide replay from an empty environment.
+
+`make audit` passed with no critical, high or medium findings and 40
+informational axiom-trace records. All nine non-exempt admissions carry the
+required NOTE. The documentation scanner's older SORRY STATUS convention
+continues to produce its named drift warning; no computability violations
+were found. The [audit receipt](../META/s935-coulomb-integration/closeout-audits.json)
+keeps both outputs.
+
+The next grid investigation has two uncompiled drafts in the isolated
+worktree. They split actual region configurations, identify the nested partial
+trace, and propose the bound 2 card(A ∩ G) log q for a local gate. They are
+excluded from this integrated source, whole replay and publication checkpoint.
+The original Coulomb wrapper still awaits proposal approval. Closeout and
+quiet-tree publication are next; their result remains pending.
