@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T19:48:22.240462+00:00",
+  "generated": "2026-10-09T20:26:12.952243+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -1944,8 +1944,13 @@
     "PhysProof.Geometry.FiberBundle.PlanarPathLift": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.PlaquetteModel": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.PrincipalBundle": "kernel-pure",
+    "PhysProof.Geometry.FiberBundle.QuaternionAtlasLift": "kernel-pure",
+    "PhysProof.Geometry.FiberBundle.QuaternionBundleGeometry": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.QuaternionSphere": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.QuaternionSphereAction": "kernel-pure",
+    "PhysProof.Geometry.FiberBundle.QuaternionSphereCurve": "kernel-pure",
+    "PhysProof.Geometry.FiberBundle.QuaternionSphereFrame": "kernel-pure",
+    "PhysProof.Geometry.FiberBundle.QuaternionSphereSmooth": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.SecondOrderExpansion": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.SecondOrderProduct": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.SecondOrderTransport": "kernel-pure",
@@ -2182,9 +2187,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 628,
-    "modules": 628,
-    "import_edges": 1449,
+    "files_scanned": 633,
+    "modules": 633,
+    "import_edges": 1456,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2203,14 +2208,14 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 554,
+      "kernel-pure": 559,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 68
     },
     "module_tier_pct": {
-      "kernel-pure": 88.2,
-      "compiler-trusted-direct": 1.0,
-      "compiler-trusted-transitive": 10.8
+      "kernel-pure": 88.3,
+      "compiler-trusted-direct": 0.9,
+      "compiler-trusted-transitive": 10.7
     },
     "headline_anchors": 19,
     "headline_direct": 0,

@@ -1,37 +1,17 @@
 {
-  "generated": "2026-10-09T14:21:48.594430",
+  "generated": "2026-10-09T14:59:49.316380",
   "total_scored": 9,
   "frontier_count": 0,
   "targets": [
-    {
-      "name": "uniform_area_law_unconditional",
-      "file": "PhysProof/Targets/GridAreaLaw.lean",
-      "line": 60,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 70,
-      "components": {
-        "base": 70,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
     {
       "name": "horizontalLift_exists_unconditional",
       "file": "PhysProof/Geometry/FiberBundle/Connection.lean",
       "line": 1599,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 57,
+      "score": 60,
       "components": {
-        "base": 67,
+        "base": 70,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -49,9 +29,9 @@
       "line": 2072,
       "kind": "theorem",
       "difficulty": "very-hard",
-      "score": 51,
+      "score": 54,
       "components": {
-        "base": 61,
+        "base": 64,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -69,9 +49,9 @@
       "line": 587,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 47,
+      "score": 50,
       "components": {
-        "base": 57,
+        "base": 60,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -89,9 +69,9 @@
       "line": 574,
       "kind": "theorem",
       "difficulty": "very-hard",
-      "score": 41,
+      "score": 44,
       "components": {
-        "base": 51,
+        "base": 54,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -109,9 +89,9 @@
       "line": 198,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 37,
+      "score": 40,
       "components": {
-        "base": 47,
+        "base": 50,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -129,9 +109,9 @@
       "line": 403,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 37,
+      "score": 40,
       "components": {
-        "base": 47,
+        "base": 50,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -164,14 +144,34 @@
       "triage_verdict": "FATIGUED"
     },
     {
+      "name": "uniform_area_law_unconditional",
+      "file": "PhysProof/Targets/GridAreaLaw.lean",
+      "line": 60,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 22,
+      "components": {
+        "base": 22,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
+    },
+    {
       "name": "coulomb_selfadjoint_realization_unconditional",
       "file": "PhysProof/Physics/Quantum/HydrogenForm.lean",
       "line": 66,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 12,
+      "score": 15,
       "components": {
-        "base": 37,
+        "base": 40,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,

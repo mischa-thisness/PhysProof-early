@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T19:48:19.670510+00:00",
+  "generated": "2026-10-09T20:26:09.052515+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -4034,8 +4034,8 @@
     }
   ],
   "skipped_external": {
-    "distinct_symbols": 268,
-    "total_occurrences": 8471,
+    "distinct_symbols": 271,
+    "total_occurrences": 8495,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
@@ -4044,7 +4044,7 @@
       ],
       [
         "Set",
-        426
+        430
       ],
       [
         "Fin",
@@ -4132,7 +4132,7 @@
       ],
       [
         "HasDerivWithinAt",
-        89
+        93
       ],
       [
         "Integrable",
@@ -4161,8 +4161,8 @@
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 107,
-    "total_occurrences": 2660,
+    "distinct_symbols": 108,
+    "total_occurrences": 2689,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
@@ -4202,6 +4202,10 @@
         41
       ],
       [
+        "unitary",
+        37
+      ],
+      [
         "Site",
         35
       ],
@@ -4211,10 +4215,6 @@
       ],
       [
         "Q",
-        34
-      ],
-      [
-        "unitary",
         34
       ],
       [
@@ -4228,6 +4228,10 @@
       [
         "BoseFockSpace",
         28
+      ],
+      [
+        "QuaternionSphere",
+        27
       ],
       [
         "BosonNParticleSpaceAlg",
@@ -4280,10 +4284,6 @@
       [
         "positiveTimeTestFunctions",
         14
-      ],
-      [
-        "SpecialUnitaryGroup",
-        13
       ]
     ]
   },
@@ -4345,15 +4345,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 628,
-    "declarations_parsed": 17268,
-    "prop_valued_defs": 112,
-    "prop_def_unfoldings": 130,
-    "definition_sites": 4219,
-    "producer_symbols": 1543,
-    "theorems_with_premises": 6560,
+    "files_scanned": 633,
+    "declarations_parsed": 17324,
+    "prop_valued_defs": 113,
+    "prop_def_unfoldings": 131,
+    "definition_sites": 4234,
+    "producer_symbols": 1547,
+    "theorems_with_premises": 6592,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 2660,
+    "data_alias_premises_skipped": 2689,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 79,

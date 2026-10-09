@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T20:22:50.321788+00:00",
+  "generated": "2026-10-09T21:00:52.941549+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -385,6 +385,10 @@
     "PhysProof.Geometry.FiberBundle.KillingForm",
     "PhysProof.Geometry.FiberBundle.LocalTriviality",
     "PhysProof.Geometry.FiberBundle.MatrixHorizontalLift",
+    "PhysProof.Geometry.FiberBundle.NormedBaseFrame",
+    "PhysProof.Geometry.FiberBundle.NormedBaseGeometry",
+    "PhysProof.Geometry.FiberBundle.NormedBasePullback",
+    "PhysProof.Geometry.FiberBundle.NormedBaseTransport",
     "PhysProof.Geometry.FiberBundle.OpenFrameChange",
     "PhysProof.Geometry.FiberBundle.OpenPlanarTransport",
     "PhysProof.Geometry.FiberBundle.ParallelTransportAlong",
@@ -395,6 +399,7 @@
     "PhysProof.Geometry.FiberBundle.PlaquetteModel",
     "PhysProof.Geometry.FiberBundle.PrincipalBundle",
     "PhysProof.Geometry.FiberBundle.QuaternionAtlasLift",
+    "PhysProof.Geometry.FiberBundle.QuaternionBaseManifold",
     "PhysProof.Geometry.FiberBundle.QuaternionBundleGeometry",
     "PhysProof.Geometry.FiberBundle.QuaternionSphere",
     "PhysProof.Geometry.FiberBundle.QuaternionSphereAction",
@@ -492,6 +497,7 @@
     "PhysProof.Physics.Quantum.CloningOptimality",
     "PhysProof.Physics.Quantum.DirichletBox",
     "PhysProof.Physics.Quantum.EntangledGames",
+    "PhysProof.Physics.Quantum.GridEntropy",
     "PhysProof.Physics.Quantum.GridState",
     "PhysProof.Physics.Quantum.GroverThreeQubit",
     "PhysProof.Physics.Quantum.HarmonicOscillator",
@@ -3626,6 +3632,22 @@
       "to": "PhysProof.Analysis.Matrix.DeterminantDerivative"
     },
     {
+      "from": "PhysProof.Geometry.FiberBundle.NormedBaseFrame",
+      "to": "PhysProof.Geometry.FiberBundle.QuaternionBaseManifold"
+    },
+    {
+      "from": "PhysProof.Geometry.FiberBundle.NormedBaseGeometry",
+      "to": "PhysProof.Geometry.FiberBundle.NormedBaseFrame"
+    },
+    {
+      "from": "PhysProof.Geometry.FiberBundle.NormedBasePullback",
+      "to": "PhysProof.Geometry.FiberBundle.NormedBaseGeometry"
+    },
+    {
+      "from": "PhysProof.Geometry.FiberBundle.NormedBaseTransport",
+      "to": "PhysProof.Geometry.FiberBundle.OpenPlanarTransport"
+    },
+    {
       "from": "PhysProof.Geometry.FiberBundle.OpenFrameChange",
       "to": "PhysProof.Geometry.FiberBundle.OpenPlanarTransport"
     },
@@ -3684,6 +3706,14 @@
     {
       "from": "PhysProof.Geometry.FiberBundle.QuaternionAtlasLift",
       "to": "PhysProof.Geometry.FiberBundle.PlanarAtlasExamples"
+    },
+    {
+      "from": "PhysProof.Geometry.FiberBundle.QuaternionBaseManifold",
+      "to": "PhysProof.Geometry.FiberBundle.NormedBaseTransport"
+    },
+    {
+      "from": "PhysProof.Geometry.FiberBundle.QuaternionBaseManifold",
+      "to": "PhysProof.Geometry.FiberBundle.QuaternionSphereCurve"
     },
     {
       "from": "PhysProof.Geometry.FiberBundle.QuaternionBundleGeometry",
@@ -4511,6 +4541,14 @@
     },
     {
       "from": "PhysProof.Physics.Quantum.DirichletBox",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridEntropy",
+      "to": "PhysProof.Physics.Quantum.GridState"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridEntropy",
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
@@ -6463,14 +6501,14 @@
     }
   ],
   "stats": {
-    "node_count": 633,
-    "edge_count": 1456,
+    "node_count": 639,
+    "edge_count": 1464,
     "external_count": 411,
-    "total_bytes": 19981997,
-    "avg_bytes_per_module": 31567.1,
-    "root_count": 117,
+    "total_bytes": 20049270,
+    "avg_bytes_per_module": 31376.0,
+    "root_count": 119,
     "leaf_count": 60,
-    "max_fan_in": 221,
+    "max_fan_in": 222,
     "max_fan_out": 83,
     "subareas": {
       "Algebra": 6,
@@ -6481,11 +6519,11 @@
       "Combinatorics": 10,
       "Computable": 1,
       "Foundations": 213,
-      "Geometry": 48,
+      "Geometry": 53,
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
-      "Physics": 90,
+      "Physics": 91,
       "Targets": 17,
       "Topology": 2,
       "Util": 5,
@@ -6657,7 +6695,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        221
+        222
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -6895,6 +6933,7 @@
     "PhysProof.Geometry.FiberBundle.GeneralC1Assembly",
     "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
     "PhysProof.Geometry.FiberBundle.KillingForm",
+    "PhysProof.Geometry.FiberBundle.NormedBasePullback",
     "PhysProof.Geometry.FiberBundle.ParallelTransportAlong",
     "PhysProof.Geometry.FiberBundle.QuaternionBundleGeometry",
     "PhysProof.Geometry.Riemannian.HodgeStar",
@@ -6917,6 +6956,7 @@
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
     "PhysProof.Physics.Quantum.CloningOptimality",
+    "PhysProof.Physics.Quantum.GridEntropy",
     "PhysProof.Physics.Quantum.HydrogenForm",
     "PhysProof.Targets.CapstoneVacuityAudit",
     "PhysProof.Targets.ConstructiveProofChain",
