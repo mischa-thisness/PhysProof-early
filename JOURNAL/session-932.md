@@ -160,3 +160,9 @@ Codex chat. Its 13/14 result is not this chat's reading evidence; the limitation
 remains disclosed. The three older process experiments require historical
 samples broader than this session, so I have not filled their missing values
 with invented zeroes or treated their age as a measured outcome.
+
+## Publication followup — 2026-10-09 21:24 UTC
+
+The normal closeout and live publication completed at `17affcc8a20a0e091af802fcf190c07e972cb6c0`. Origin and SourceHut pushes, dashboard deployment and offsite backup succeeded. Header verification reported zero stale, fidelity, regression, inconclusive or instrument failures. The [publication receipt](../META/s932-normed-base-integration/publication.json) binds nonce `b31e92cdd29745888dd0226f96e81f58` and the retained pipeline log. This establishes publication, not additional kernel replay. Session 933 continues the grid work separately.
+
+Timestamp correction: the preceding publication followup was recorded at 2026-10-09T21:22:44.138171+00:00, as the machine receipt records. Its manually typed 21:24 heading was ahead of the clock; the publication timestamps and commit in the receipt are authoritative.

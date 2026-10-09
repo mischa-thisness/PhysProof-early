@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T21:21:12.002310+00:00",
+  "deployed_commit": "17affcc8a20a0e091af802fcf190c07e972cb6c0",
+  "publication_record": {
+    "nonce": "b31e92cdd29745888dd0226f96e81f58",
+    "response_timestamp": "2026-10-09T21:13:52.130Z",
+    "git_hash": "17affcc8a",
+    "physproof_tree": "a08a5169c1d909691b6f8a287213c1fb8bed76d5",
+    "tree_fingerprint": "3c0fa466dd06c9a9d7f1bc2e8a1bb6ea234d6cbea7ba3527c7934b0c29a68114",
+    "synced_at_local": "2026-10-09T21:13:53.408017+00:00",
+    "git_hash_full": "17affcc8a20a0e091af802fcf190c07e972cb6c0",
+    "tree_dirty": false,
+    "seat": "legion-cachy",
+    "refresh_started_at": "2026-10-09T21:13:01.949507+00:00",
+    "refresh_finished_at": "2026-10-09T21:13:44.866945+00:00"
+  },
+  "result": "Normal session-932 closeout, origin and SourceHut push, live dashboard publication and offsite backup succeeded.",
+  "checks": [
+    "Session 932 Complete (554s)",
+    "exit 0: 0 STALE, 0 FIDELITY, 0 REGRESSED, 0 INCONCLUSIVE, 0 instrument failures",
+    "Dashboard verified and live; deployed to live dashboard"
+  ],
+  "scope": "Pipeline publication and live header freshness, not a new Lean kernel replay. Further grid research remained in an isolated checkout.",
+  "log": {
+    "path": "META/s932-normed-base-integration/publication.log.gz",
+    "sha256": "a2d31dfc2a3b898edc58ccc09ce2eda099957dc1cd411f9bb6584f6acbe3d254",
+    "uncompressed_sha256": "32e6fce5d41a752bfa9d48f4a074afbf7eaae67c6f98d23d734834ca55651c45"
+  }
+}
