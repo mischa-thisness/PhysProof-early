@@ -137,6 +137,7 @@ import PhysProof.Geometry.FiberBundle.NormedBaseTransport
 import PhysProof.Geometry.FiberBundle.QuaternionBaseManifold
 import PhysProof.Geometry.FiberBundle.NormedBaseFrame
 import PhysProof.Geometry.FiberBundle.NormedBaseGeometry
+import PhysProof.Geometry.FiberBundle.NormedBasePullback
 import PhysProof.Geometry.FiberBundle.HolonomyIdentification
 import PhysProof.Geometry.FiberBundle.HolonomyRateSharp
 import PhysProof.Geometry.FiberBundle.CubicRateRefuted
