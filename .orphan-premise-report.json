@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T20:26:09.052515+00:00",
+  "generated": "2026-10-09T21:04:08.675097+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -4034,8 +4034,8 @@
     }
   ],
   "skipped_external": {
-    "distinct_symbols": 271,
-    "total_occurrences": 8495,
+    "distinct_symbols": 275,
+    "total_occurrences": 8561,
     "note": "head symbols with no definition site under the scan root \u2014 Mathlib / Lean core / notation. Reported, not silently ignored.",
     "top": [
       [
@@ -4048,7 +4048,7 @@
       ],
       [
         "Fin",
-        350
+        355
       ],
       [
         "NormedAddCommGroup",
@@ -4083,16 +4083,16 @@
         223
       ],
       [
-        "CompleteSpace",
-        201
+        "E",
+        209
       ],
       [
-        "E",
-        190
+        "CompleteSpace",
+        202
       ],
       [
         "Finset",
-        187
+        195
       ],
       [
         "MeasurableSet",
@@ -4132,7 +4132,7 @@
       ],
       [
         "HasDerivWithinAt",
-        93
+        95
       ],
       [
         "Integrable",
@@ -4161,13 +4161,13 @@
     ]
   },
   "data_alias_premises": {
-    "distinct_symbols": 108,
-    "total_occurrences": 2689,
+    "distinct_symbols": 109,
+    "total_occurrences": 2750,
     "note": "in-repo binder heads whose definition site does NOT land in Prop (type aliases, Submodule/term-valued defs). Nothing 'concludes' them, but they unfold to types whose inhabitation this scanner cannot judge, so they are excluded from findings by design.",
     "top": [
       [
         "H",
-        1101
+        1102
       ],
       [
         "L",
@@ -4180,6 +4180,10 @@
       [
         "Stmt",
         90
+      ],
+      [
+        "QuaternionSphere",
+        54
       ],
       [
         "domain",
@@ -4195,7 +4199,7 @@
       ],
       [
         "F",
-        41
+        49
       ],
       [
         "FiniteSpectrum",
@@ -4203,7 +4207,7 @@
       ],
       [
         "unitary",
-        37
+        39
       ],
       [
         "Site",
@@ -4230,10 +4234,6 @@
         28
       ],
       [
-        "QuaternionSphere",
-        27
-      ],
-      [
         "BosonNParticleSpaceAlg",
         25
       ],
@@ -4252,6 +4252,14 @@
       [
         "Itinerary",
         23
+      ],
+      [
+        "State",
+        20
+      ],
+      [
+        "Total",
+        20
       ],
       [
         "SpecialOrthogonalGroup",
@@ -4276,14 +4284,6 @@
       [
         "ConfigSpace",
         17
-      ],
-      [
-        "WellFormed",
-        16
-      ],
-      [
-        "positiveTimeTestFunctions",
-        14
       ]
     ]
   },
@@ -4345,15 +4345,15 @@
     ]
   },
   "stats": {
-    "files_scanned": 633,
-    "declarations_parsed": 17324,
+    "files_scanned": 639,
+    "declarations_parsed": 17469,
     "prop_valued_defs": 113,
     "prop_def_unfoldings": 131,
-    "definition_sites": 4234,
-    "producer_symbols": 1547,
-    "theorems_with_premises": 6592,
+    "definition_sites": 4250,
+    "producer_symbols": 1552,
+    "theorems_with_premises": 6676,
     "suppressed_declarations": 0,
-    "data_alias_premises_skipped": 2689,
+    "data_alias_premises_skipped": 2750,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
     "findings_total": 79,

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T21:00:52.941549+00:00",
+  "generated": "2026-10-09T21:34:38.295087+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -498,6 +498,9 @@
     "PhysProof.Physics.Quantum.DirichletBox",
     "PhysProof.Physics.Quantum.EntangledGames",
     "PhysProof.Physics.Quantum.GridEntropy",
+    "PhysProof.Physics.Quantum.GridLocalAction",
+    "PhysProof.Physics.Quantum.GridLocalOperator",
+    "PhysProof.Physics.Quantum.GridProductGround",
     "PhysProof.Physics.Quantum.GridState",
     "PhysProof.Physics.Quantum.GroverThreeQubit",
     "PhysProof.Physics.Quantum.HarmonicOscillator",
@@ -4552,6 +4555,18 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Physics.Quantum.GridLocalAction",
+      "to": "PhysProof.Physics.Quantum.GridLocalOperator"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridLocalOperator",
+      "to": "PhysProof.Physics.Quantum.GridEntropy"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridProductGround",
+      "to": "PhysProof.Physics.Quantum.GridEntropy"
+    },
+    {
       "from": "PhysProof.Physics.Quantum.GroverThreeQubit",
       "to": "PhysProof.Util.AssertPureKernel"
     },
@@ -6501,12 +6516,12 @@
     }
   ],
   "stats": {
-    "node_count": 639,
-    "edge_count": 1464,
-    "external_count": 411,
-    "total_bytes": 20049270,
-    "avg_bytes_per_module": 31376.0,
-    "root_count": 119,
+    "node_count": 642,
+    "edge_count": 1467,
+    "external_count": 413,
+    "total_bytes": 20080910,
+    "avg_bytes_per_module": 31278.7,
+    "root_count": 120,
     "leaf_count": 60,
     "max_fan_in": 222,
     "max_fan_out": 83,
@@ -6523,7 +6538,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
-      "Physics": 91,
+      "Physics": 94,
       "Targets": 17,
       "Topology": 2,
       "Util": 5,
@@ -6672,6 +6687,10 @@
         5
       ],
       [
+        "Mathlib.LinearAlgebra.Matrix.Kronecker",
+        5
+      ],
+      [
         "Mathlib.Tactic.Linarith",
         5
       ],
@@ -6685,10 +6704,6 @@
       ],
       [
         "Mathlib.Analysis.Calculus.MeanValue",
-        5
-      ],
-      [
-        "Mathlib.Data.Fintype.Card",
         5
       ]
     ],
@@ -6956,7 +6971,8 @@
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
     "PhysProof.Physics.Quantum.CloningOptimality",
-    "PhysProof.Physics.Quantum.GridEntropy",
+    "PhysProof.Physics.Quantum.GridLocalAction",
+    "PhysProof.Physics.Quantum.GridProductGround",
     "PhysProof.Physics.Quantum.HydrogenForm",
     "PhysProof.Targets.CapstoneVacuityAudit",
     "PhysProof.Targets.ConstructiveProofChain",

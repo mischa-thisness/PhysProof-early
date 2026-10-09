@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T14:59:49.316380",
+  "generated": "2026-10-09T15:33:30.674205",
   "total_scored": 9,
   "frontier_count": 0,
   "targets": [
@@ -129,9 +129,9 @@
       "line": 1621,
       "kind": "theorem",
       "difficulty": "hard",
-      "score": 25,
+      "score": 28,
       "components": {
-        "base": 35,
+        "base": 38,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -144,34 +144,14 @@
       "triage_verdict": "FATIGUED"
     },
     {
-      "name": "uniform_area_law_unconditional",
-      "file": "PhysProof/Targets/GridAreaLaw.lean",
-      "line": 60,
-      "kind": "theorem",
-      "difficulty": "unknown",
-      "score": 22,
-      "components": {
-        "base": 22,
-        "contagion_frontier": 0,
-        "poison_penalty": 0,
-        "sketch_progress": 0,
-        "triage_adjustment": 0,
-        "cascade_estimate": 0
-      },
-      "is_frontier": false,
-      "cascade_count": 0,
-      "sketch_pct": 0,
-      "triage_verdict": "UNKNOWN"
-    },
-    {
       "name": "coulomb_selfadjoint_realization_unconditional",
       "file": "PhysProof/Physics/Quantum/HydrogenForm.lean",
       "line": 66,
       "kind": "theorem",
       "difficulty": "unknown",
-      "score": 15,
+      "score": 18,
       "components": {
-        "base": 40,
+        "base": 43,
         "contagion_frontier": 0,
         "poison_penalty": 0,
         "sketch_progress": 0,
@@ -182,6 +162,26 @@
       "cascade_count": 0,
       "sketch_pct": 0,
       "triage_verdict": "SUSPICIOUS"
+    },
+    {
+      "name": "uniform_area_law_unconditional",
+      "file": "PhysProof/Targets/GridAreaLaw.lean",
+      "line": 60,
+      "kind": "theorem",
+      "difficulty": "unknown",
+      "score": 4,
+      "components": {
+        "base": 4,
+        "contagion_frontier": 0,
+        "poison_penalty": 0,
+        "sketch_progress": 0,
+        "triage_adjustment": 0,
+        "cascade_estimate": 0
+      },
+      "is_frontier": false,
+      "cascade_count": 0,
+      "sketch_pct": 0,
+      "triage_verdict": "UNKNOWN"
     }
   ]
 }

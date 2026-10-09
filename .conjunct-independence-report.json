@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T20:26:03.287542+00:00",
+  "generated": "2026-10-09T21:04:03.447972+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -7305,9 +7305,9 @@
           "siblings_established": 0,
           "siblings_total": 4,
           "witness": {
-            "name": "linearConnection_noncommuting",
-            "file": "PhysProof/Geometry/FiberBundle/PlanarPathLift.lean",
-            "line": 400,
+            "name": "coefficients_noncommute",
+            "file": "PhysProof/Geometry/FiberBundle/NormedBaseTransport.lean",
+            "line": 190,
             "instance": null
           }
         }
@@ -9715,14 +9715,14 @@
     }
   ],
   "stats": {
-    "files_scanned": 633,
-    "declarations_scanned": 15900,
+    "files_scanned": 639,
+    "declarations_scanned": 16036,
     "predicates_with_arity_ge_3": 116,
     "arity_earned": 1,
     "arity_partially_earned": 0,
     "arity_unaudited": 108,
     "predicates_with_suspicious_pairs": 7,
-    "theorem_conjunctions_seen": 406,
+    "theorem_conjunctions_seen": 407,
     "theorem_conjunctions_flagged": 15,
     "instance_duplicate_components": 45,
     "total_findings": 67

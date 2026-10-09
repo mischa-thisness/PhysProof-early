@@ -1,0 +1,14 @@
+{
+  "type": "lakebuild",
+  "target": "Physics.Quantum.GridLocalOperator",
+  "message": "FAIL 5s · 4 errors · error: GridLocalOperator.lean:212:8: failed to synthesize instance of type class error: GridLocalOperator.lean:214:0: assert_pure_kernel failed: 'PhysProof.GridQuantumState.opNorm_liftLocal' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed). ",
+  "timestamp": "2026-10-09T21:13:01.291673+00:00",
+  "git_hash": "17affcc8a",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "event_id": "0a226089-633a-42dd-b0fe-b3328d374011",
+  "session_id": "932",
+  "agent": "Codex",
+  "attribution": "explicit"
+}

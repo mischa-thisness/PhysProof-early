@@ -1,0 +1,14 @@
+{
+  "type": "lakebuild",
+  "target": "Physics.Quantum.GridLocalAction",
+  "message": "FAIL 24s · 4 errors · error: GridLocalAction.lean:106:2: (deterministic) timeout at `whnf`, maximum number of heartbeats (500000) has been reached error: GridLocalAction.lean:123:0: assert_pure_kernel failed: 'PhysProof.GridQuantumState.vonNeumannEntropy_liftLocal_compl_unitary' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed). ",
+  "timestamp": "2026-10-09T21:17:36.603502+00:00",
+  "git_hash": "17affcc8a",
+  "branch": "main",
+  "channel": "lifecycle",
+  "depth": 2,
+  "event_id": "cce1c5ac-a8f9-429d-b4de-5e17037c2d7c",
+  "session_id": "932",
+  "agent": "Codex",
+  "attribution": "explicit"
+}

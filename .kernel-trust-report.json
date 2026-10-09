@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T20:26:12.952243+00:00",
+  "generated": "2026-10-09T21:04:10.772889+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -1935,6 +1935,10 @@
     "PhysProof.Geometry.FiberBundle.KillingForm": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.LocalTriviality": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.MatrixHorizontalLift": "kernel-pure",
+    "PhysProof.Geometry.FiberBundle.NormedBaseFrame": "kernel-pure",
+    "PhysProof.Geometry.FiberBundle.NormedBaseGeometry": "kernel-pure",
+    "PhysProof.Geometry.FiberBundle.NormedBasePullback": "kernel-pure",
+    "PhysProof.Geometry.FiberBundle.NormedBaseTransport": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.OpenFrameChange": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.OpenPlanarTransport": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.ParallelTransportAlong": "kernel-pure",
@@ -1945,6 +1949,7 @@
     "PhysProof.Geometry.FiberBundle.PlaquetteModel": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.PrincipalBundle": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.QuaternionAtlasLift": "kernel-pure",
+    "PhysProof.Geometry.FiberBundle.QuaternionBaseManifold": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.QuaternionBundleGeometry": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.QuaternionSphere": "kernel-pure",
     "PhysProof.Geometry.FiberBundle.QuaternionSphereAction": "kernel-pure",
@@ -2042,6 +2047,7 @@
     "PhysProof.Physics.Quantum.CloningOptimality": "kernel-pure",
     "PhysProof.Physics.Quantum.DirichletBox": "kernel-pure",
     "PhysProof.Physics.Quantum.EntangledGames": "kernel-pure",
+    "PhysProof.Physics.Quantum.GridEntropy": "kernel-pure",
     "PhysProof.Physics.Quantum.GridState": "kernel-pure",
     "PhysProof.Physics.Quantum.GroverThreeQubit": "kernel-pure",
     "PhysProof.Physics.Quantum.HarmonicOscillator": "kernel-pure",
@@ -2187,9 +2193,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 633,
-    "modules": 633,
-    "import_edges": 1456,
+    "files_scanned": 639,
+    "modules": 639,
+    "import_edges": 1464,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2208,14 +2214,14 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 559,
+      "kernel-pure": 565,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 68
     },
     "module_tier_pct": {
-      "kernel-pure": 88.3,
+      "kernel-pure": 88.4,
       "compiler-trusted-direct": 0.9,
-      "compiler-trusted-transitive": 10.7
+      "compiler-trusted-transitive": 10.6
     },
     "headline_anchors": 19,
     "headline_direct": 0,

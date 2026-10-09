@@ -1,9 +1,9 @@
 {
-  "generated": "2026-10-09T14:40:03.199814",
+  "generated": "2026-10-09T15:18:18.399499",
   "stats": {
-    "active_gaps": 6,
+    "active_gaps": 7,
     "total_file_mentions": 15,
-    "total_blocked_sorrys": 5
+    "total_blocked_sorrys": 6
   },
   "gaps": {
     "symmetric_power_inner_product": {
@@ -94,6 +94,21 @@
         }
       ],
       "blocked_sorrys": [],
+      "pr_references": [],
+      "workaround": null
+    },
+    "von_neumann_entropy": {
+      "id": "von_neumann_entropy",
+      "description": "Von Neumann entropy, quantum relative entropy",
+      "mathlib_area": "(none \u2014 needs trace class first)",
+      "file_mentions": [],
+      "blocked_sorrys": [
+        {
+          "name": "uniform_area_law_unconditional",
+          "file": "PhysProof/Targets/GridAreaLaw.lean",
+          "line": 60
+        }
+      ],
       "pr_references": [],
       "workaround": null
     },

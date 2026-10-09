@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-10-09T21:00:09Z",
+  "generated_at": "2026-10-09T21:33:50Z",
   "thresholds": {
     "attempts": 5,
     "distinct_families": 3,
@@ -13,8 +13,8 @@
     "total_attackable": 2,
     "total_fatigued_blocker": 0,
     "total_permanent": 32,
-    "red": 2,
-    "yellow": 0,
+    "red": 1,
+    "yellow": 1,
     "green": 0,
     "zero_attempts": 0,
     "with_postmortem": 5
@@ -79,28 +79,27 @@
       "difficulty": "unknown",
       "tags": [],
       "class": "attackable",
-      "verdict": "RED",
-      "raw_verdict": "RED",
-      "attempts": 2,
-      "real_attempts": 2,
-      "distinct_families": 2,
+      "verdict": "YELLOW",
+      "raw_verdict": "YELLOW",
+      "attempts": 5,
+      "real_attempts": 5,
+      "distinct_families": 3,
       "probes": 0,
       "mathlib_searches": 1,
-      "counterexample_attempts": 0,
+      "counterexample_attempts": 1,
       "postmortem_written": false,
       "ladder_max_step": 3,
       "family_counts": {
         "mathlib-lookup": 1,
-        "decomposition": 1
+        "decomposition": 3,
+        "direct": 1
       },
       "sessions_touched": [
-        932
+        932,
+        933
       ],
       "unmet": [
-        "attempts 2/5",
-        "strategy families 2/3",
-        "probes 0/3",
-        "counterexample attempts 0/1"
+        "probes 0/3"
       ]
     },
     {
