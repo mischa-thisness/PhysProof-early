@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T22:14:25.879705+00:00",
+  "author": "Codex",
+  "session_id": "934",
+  "source_commit": "8d7bce3668c14574fb9f446dca954e9817b6ab1c",
+  "module": "PhysProof.Physics.Quantum.CoulombDomain",
+  "source_matches_commit": true,
+  "input_sha256": {
+    "PhysProof/Physics/Quantum/CoulombDomain.lean": "824360ca6fae5603bc47ec78441523637de90328edcdadac3e09e2acdce112fd",
+    "PhysProof.lean": "fe0b1f20192a818bc02e9afb5bc69aa204c157298bbdd6ea6a0f6ad21dab714b",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/CoulombDomain.olean": "e5dc24339cd9f578fb8eae54ee84943c23962f5661d7d1da55795ac0583b0295",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/CoulombDomain.olean.hash": "1c98835969695b801901e9a2ad851378829f758d49b343d97d409bb866cc0110"
+  },
+  "scope": "Isolated cached full library build and fresh one-module replay against imported dependency environments. Main integration pending. No self-adjointness, essential self-adjointness, operator spectrum, dependency-wide empty-environment replay or clean public bootstrap claimed.",
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Physics.Quantum.CoulombDomain",
+      "exit_code": 0,
+      "result": "3441 jobs; six assert_pure_kernel guards pass."
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8965 jobs; six linters; zero errors in 18366 declarations plus 20201 generated."
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Physics.Quantum.CoulombDomain",
+      "exit_code": 0,
+      "result": "One selected module replayed against imported environments."
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "94188710911b205ea68297238330fcce3e018eabc013568a07751cfb9ca6eef0",
+      "uncompressed_sha256": "63be490668e0c73f86991fbbda2fd40ab52e0b77ec09744c15f9f2c8bbd53ffe"
+    },
+    "full-build.log.gz": {
+      "sha256": "2aa5dde47a2cfbb36542279e1930aa35d9b8a18dec948bb689f47e5795782c8a",
+      "uncompressed_sha256": "b5931ee3b894ce8db63bba5c9584349b26dc3261b2974c4848c565cfaff14e99"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "9c042c8615d59e7edce6c0bfdca3b89be15ccdc37968e09688f2d56e42bf9c9c",
+      "uncompressed_sha256": "b16051500d7148c82db2252d4f0fdb8b561e93cbbaa209f8260a34cdea068f07"
+    },
+    "initial-diagnostics.log.gz": {
+      "sha256": "6950c0a7f533bafef7ab6b5ae309c14507a33fe7a9a30a7e240bf775e5a73b43",
+      "uncompressed_sha256": "aa4a96ed1e807e2d53fe0d2bbaad6534de9d3ab3cd075fb976bd46f40bb6a6eb"
+    },
+    "coercion-diagnostics.log.gz": {
+      "sha256": "75e2fc5dda2910b22af1bfae23e9b255a1523184cb0cfbda5f668dbc210c28d6",
+      "uncompressed_sha256": "131302020d8d3b30673b25d92a19ce54cc31dbb04496d8780f751b2bbbcf1289"
+    }
+  }
+}
