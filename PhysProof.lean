@@ -234,6 +234,7 @@ import PhysProof.Physics.Classical.Maxwell
 import PhysProof.Physics.Quantum.HilbertSpaceQM
 import PhysProof.Physics.Quantum.SchrodingerEquation
 import PhysProof.Physics.Quantum.HydrogenForm
+import PhysProof.Physics.Quantum.GridEntropy
 import PhysProof.Targets.GridAreaLaw
 import PhysProof.Foundations.Complexity.QMA
 import PhysProof.Foundations.Complexity.QMAUnitary
