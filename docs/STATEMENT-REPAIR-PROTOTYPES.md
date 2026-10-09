@@ -230,6 +230,23 @@ records the 8,937-job full cached build and fresh two-module scoped replay.
 This identifies retracings of one path, not transport along different paths.
 The smooth manifold interface and reviewed legacy migration remain open.
 
+### Quaternion sphere tangent model — 2026-10-09
+
+`QuaternionSphere.lean` identifies unitary quaternions with their unit sphere,
+equips the latter with Mathlib's analytic manifold charts and a noncommutative
+Lie-group structure, and proves that the inclusion differential has exactly the
+ambient differentiated-unitarity constraint as its range. Its injectivity gives
+a unique genuine tangent representative of each horizontal ambient velocity.
+The restricted connection form is anti-Hermitian and recovers skew generators
+on genuine vertical tangents with ambient value `g * ξ`.
+
+The [construction account](../JOURNAL/quaternion-sphere-bridge-2026-10-09.md)
+and [source-bound receipt](../META/quaternion-sphere-bridge-2026-10-09/validation.json)
+record a full cached build and fresh one-module replay. This is an inhabited
+nonabelian tangent model. Smoothness on the total tangent bundle, manifold
+differentials for chart changes/right actions, and the assembled lift's manifold
+derivative remain open. The legacy migration is still a separate reviewed change.
+
 ### Geometry consumer inventory
 
 The reproducible elaborated-type/body census is
