@@ -399,3 +399,17 @@ The full 8,943-job cached worktree build, six linters and fresh one-module repla
 pass. Main integration is pending. This advances the assembled-curve gap in the
 earlier checkpoints without changing legacy statements or claiming arbitrary
 principal-bundle existence.
+
+### Smooth total-bundle geometry (2026-10-09, session 931)
+
+`QuaternionBundleGeometry.lean` constructs frame diffeomorphisms over the plane,
+their genuine total tangent maps, a smooth right action that is free and
+transitive on each fibre, and a smooth division map. The connection transforms
+under the actual frame and right-action tangent maps. Left frames commute with
+the right action without reversing quaternion multiplication. Nine pure-kernel
+guards and a rotating-frame example pass.
+
+The full isolated build passes 8,944 jobs and six linters; fresh one-module
+replay succeeds. See `JOURNAL/quaternion-bundle-geometry-2026-10-09.md` and its
+receipt. These facts concern the concrete quaternion product bundle, not a
+new general principal-bundle structure or a legacy signature migration.
