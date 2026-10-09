@@ -243,6 +243,8 @@ import PhysProof.Physics.Quantum.FreeKinetic
 import PhysProof.Physics.Quantum.KineticResolvent
 import PhysProof.Physics.Quantum.KineticMultiplierCore
 import PhysProof.Physics.Quantum.FreeKineticCore
+import PhysProof.Physics.Quantum.CoulombGraphExtension
+import PhysProof.Analysis.UnboundedOperator.RealResolventCriterion
 import PhysProof.Physics.Quantum.GridEntropy
 import PhysProof.Physics.Quantum.GridProductGround
 import PhysProof.Physics.Quantum.GridLocalOperator
