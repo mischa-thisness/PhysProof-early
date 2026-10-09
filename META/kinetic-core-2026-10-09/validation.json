@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T22:33:44.748335+00:00",
+  "author": "Codex",
+  "session_id": "934",
+  "source_commit": "279b6d11953e17d16ee14b84935aa0f5284e1985",
+  "source_matches_commit": true,
+  "modules": [
+    "PhysProof.Physics.Quantum.KineticResolvent",
+    "PhysProof.Physics.Quantum.KineticMultiplierCore",
+    "PhysProof.Physics.Quantum.FreeKineticCore"
+  ],
+  "input_sha256": {
+    "PhysProof/Physics/Quantum/KineticResolvent.lean": "a248a8669a731a9708d6609028adaf7b433cfc562db5634696edc1869596d26e",
+    "PhysProof/Physics/Quantum/KineticMultiplierCore.lean": "41d5c92e8961ec989a8b0e43aa92dc02b33f68935dcd92ecd8983c49fc5d20c8",
+    "PhysProof/Physics/Quantum/FreeKineticCore.lean": "3629a2dcb05a5e57f89536812bc7b49f4d25bc6aa11b68fdc02ec338adcb9c1d",
+    "PhysProof.lean": "3f4aaf81a9ebc7ae88c7a896eb9c7f827f1dbce75148977e9703aec9e5e6d719",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/KineticResolvent.olean": "8641396199042fdb36b316b6a48c79f1686073e81bbe566a9b20bb272532573a",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/KineticResolvent.olean.hash": "7a9c268c5fa0565c01529f228fd76413b797ffbcb63f6d1a75f51e06a6d2ed0a",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/KineticMultiplierCore.olean": "baca30e638cc1f7a13b90bfc0c690716daeaec9f434fc50ff6aa7e46bbcd284a",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/KineticMultiplierCore.olean.hash": "ee701d5c98be7bb83dbe31be4d4615c5700d6d857d8a491d6f37de6fdbc0c9d4",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/FreeKineticCore.olean": "a8465af727b41bbacf355b44eee5b914c1bd2d99a3baa26697fc7a8776a35ddb",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/FreeKineticCore.olean.hash": "4d7034a78e2cbc080decad93429bf06eb8439aa133053839fc6c63f9a9eb70f0"
+  },
+  "scope": "Isolated cached full library build and fresh three-module replay against imported dependency environments. Main integration pending. Establishes Schwartz core for actual free kinetic operator. Positive-charge Coulomb self-adjointness and uniqueness remain open.",
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Physics.Quantum.FreeKineticCore",
+      "exit_code": 0,
+      "result": "3524 jobs; 26 pure-kernel guards across the three modules"
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8973 jobs; six linters; zero errors in 18444 declarations plus 20287 generated; no module-local warnings"
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Physics.Quantum.KineticResolvent PhysProof.Physics.Quantum.KineticMultiplierCore PhysProof.Physics.Quantum.FreeKineticCore",
+      "exit_code": 0,
+      "result": "All three selected modules replayed against imported environments"
+    }
+  ],
+  "logs": {
+    "resolvent-target.log.gz": {
+      "sha256": "1250bb47bae0b45cf47f174367aaabb5df1e5713e7f0736079d62ed210dbbbba",
+      "uncompressed_sha256": "e11488b473b10a1ea45f7bbd66289b263098cb61e4a002a8c889dab0531df434"
+    },
+    "multiplier-target.log.gz": {
+      "sha256": "2af5d854a294fe2551f4078ad10335656a368d784586586d53160e0cf24fa76c",
+      "uncompressed_sha256": "02cf356d60cb60e5d12a02cf84d5f9aec9a29700f1f8915e6aa40876827c008c"
+    },
+    "core-target.log.gz": {
+      "sha256": "8d863288470ac1e6a9849be7e4ac87fb5f70a48c0163c1041fff774085d0e737",
+      "uncompressed_sha256": "276f5a0d9d9c87e76dd939bc81cfcb44749039b4a06a0353981a99ee1366a21a"
+    },
+    "full-build.log.gz": {
+      "sha256": "47ff787938ddb77075f94d787c3ca99c8715688e685a2e00ca309d5ab4b786dd",
+      "uncompressed_sha256": "eff504585dbd594216b67d41b1447274baf5341f677d257b28b9f21e82a1552a"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "a9eaeea58475525340a6b28332ea749b7f94258a938f39d2495abf9992bd51f6",
+      "uncompressed_sha256": "04d8686d494c0a2c711535f3193a4512cc4993b32aa7920b7ac2467c2a106c60"
+    },
+    "resolvent-initial-diagnostics.log.gz": {
+      "sha256": "a46859d15af60f07c80b97a1491580aaa8bec6e7242e3a51683a9dbfd3c05b70",
+      "uncompressed_sha256": "24be647624017ebfa446becbae2bdaf90a0f882fca75a109dd5204e75db2015c"
+    }
+  }
+}

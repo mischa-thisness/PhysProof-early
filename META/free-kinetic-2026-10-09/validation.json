@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T22:29:33.774518+00:00",
+  "author": "Codex",
+  "session_id": "934",
+  "source_commit": "4f29219da778c0c8954609dc68d851d58a503640",
+  "source_matches_commit": true,
+  "modules": [
+    "PhysProof.Physics.Quantum.FreeKinetic"
+  ],
+  "input_sha256": {
+    "PhysProof/Physics/Quantum/FreeKinetic.lean": "6ee96334621963929ea8410c606822d0a07872e2e20fb6e67143ee664fb1995a",
+    "PhysProof.lean": "52b502e0111fa90c3d60d22f259f942e98490598aea1819205cb77166ef8bc76",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/FreeKinetic.olean": "a4b03ed0c4640fdf3fabf6acf384a0f1348a9aff8fead87d397fab32e56ad40b",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/FreeKinetic.olean.hash": "8f13eadac79419eced30a762e61dc41f703fe3026b4eaf0d3830e4914b4b91a4"
+  },
+  "scope": "Isolated cached full library build and scoped replay against imported dependency environments; main integration pending. Proves free kinetic self-adjointness and exact Schwartz differential action. The Schwartz core and positive-charge Coulomb self-adjointness remain open.",
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Physics.Quantum.FreeKinetic",
+      "exit_code": 0,
+      "result": "3521 jobs; eight pure-kernel guards; exact zero-charge realization"
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8970 jobs; six linters; zero errors in 18410 declarations plus 20266 generated; no module-local warnings"
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Physics.Quantum.FreeKinetic",
+      "exit_code": 0,
+      "result": "Selected module replayed against imported environments"
+    }
+  ],
+  "logs": {
+    "target-build.log.gz": {
+      "sha256": "27f4a7febdd164df78b6263358db6e03e0a0ee2364843869fe5f4ced754b2112",
+      "uncompressed_sha256": "6a396aadbb7c1f02b369744062276f82874381a0835609cc9266f024e571c6bd"
+    },
+    "full-build.log.gz": {
+      "sha256": "bdb57034d028c34defd32ba12a5cbd7eb8e98817090097b71c43f7692886102b",
+      "uncompressed_sha256": "9cb803b2367307e53531f07f5d6379d7b176ff0fa7d5f62d7e9c92a233a25577"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "20819537307c64165bd1e7d83601d36ee4d1c8be873df23d4449c8799549f9b2",
+      "uncompressed_sha256": "99946bcfde39d291fac7412823b3604ea75c1bfce6ee9ea1cef3f45a18139404"
+    },
+    "initial-diagnostics.log.gz": {
+      "sha256": "61468a26805163e2e228ede302825a55b8db556ae83eadd5704cfb26c6441593",
+      "uncompressed_sha256": "664ced65b1980642df68402cd7d3f557a7b5ff714a6f3ab1160fd233b1439f1b"
+    },
+    "zero-charge-diagnostics.log.gz": {
+      "sha256": "91d88111406a098064b49a9e9ba2b971574b68d60d4bb33199302fc800f89ca6",
+      "uncompressed_sha256": "38c46891fca0fc45f48fd6c1f95acf39f2cbcfb927b29e0adcf04709fd88c31f"
+    }
+  }
+}

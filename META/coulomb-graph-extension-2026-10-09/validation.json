@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-09T22:41:47.058080+00:00",
+  "author": "Codex",
+  "session_id": "934",
+  "source_commit": "0a81031e7306e8ff9e681b5e6f4cae79e98f34d2",
+  "source_matches_commit": true,
+  "modules": [
+    "PhysProof.Physics.Quantum.CoulombGraphExtension",
+    "PhysProof.Analysis.UnboundedOperator.RealResolventCriterion"
+  ],
+  "input_sha256": {
+    "PhysProof/Physics/Quantum/CoulombGraphExtension.lean": "ca981e71146820254aaa5f837ce765b65962f618a42a1cc7d7b226e01f0923dd",
+    "PhysProof/Analysis/UnboundedOperator/RealResolventCriterion.lean": "d35750e9471bbc687d6a2e3661255f06e77964b22b0c04892f63c62d37dc5c66",
+    "PhysProof.lean": "8b95b8e590f4e941f935d87d270067b0853f4d4fbe879c3b120b365be22f607c",
+    "lean-toolchain": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+    "lake-manifest.json": "3a8460f4e3f3f92ca714c1770c319ecf3ca2c8229c3b1eae2a014d2df2421dcf",
+    "lakefile.toml": "d134deb2318b73d4b7a728877bdfcd93e73a7ed53902e20b7d9047e1d7479788",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/CoulombGraphExtension.olean": "92bc410eacbc85d0c894dc6aea79e76e9ed38ee2f921193c803214cdf0596d0a",
+    ".lake/build/lib/lean/PhysProof/Physics/Quantum/CoulombGraphExtension.olean.hash": "3306ac3508f3c9a4927ff940b5065dfb1a4b06798abe4b65cc3971ac3db4f254",
+    ".lake/build/lib/lean/PhysProof/Analysis/UnboundedOperator/RealResolventCriterion.olean": "df1eaa34879ab98294e86e79ad1b78e98ed3c86dcfb66d91c5c39955dd4928e2",
+    ".lake/build/lib/lean/PhysProof/Analysis/UnboundedOperator/RealResolventCriterion.olean.hash": "a1f693df6736963eb0490bf2ac34b1afa55988216e30db4dd18532a37e2baee6"
+  },
+  "scope": "Isolated cached full build and fresh two-module replay against imported dependency environments. Main integration pending. Constructs a symmetric realization on the full kinetic domain and proves a general real-shift criterion; self-adjointness and uniqueness for the positive-charge Coulomb operator remain open.",
+  "checks": [
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Physics.Quantum.CoulombGraphExtension",
+      "exit_code": 0,
+      "result": "3526 jobs; ten pure-kernel guards"
+    },
+    {
+      "command": "bash scripts/lake-build.sh PhysProof.Analysis.UnboundedOperator.RealResolventCriterion",
+      "exit_code": 0,
+      "result": "2328 jobs; one pure-kernel guard"
+    },
+    {
+      "command": "bash scripts/lake-build.sh",
+      "exit_code": 0,
+      "result": "8975 jobs; six linters; zero errors in 18461 declarations plus 20305 generated"
+    },
+    {
+      "command": "lean4checker --num-workers=2 PhysProof.Physics.Quantum.CoulombGraphExtension PhysProof.Analysis.UnboundedOperator.RealResolventCriterion",
+      "exit_code": 0,
+      "result": "Both selected modules replayed against imported environments"
+    }
+  ],
+  "logs": {
+    "graph-target.log.gz": {
+      "sha256": "ea008037a4d4d03e6da3d91865a2aaefdcb09a9c16e358f1268768a6cb146e11",
+      "uncompressed_sha256": "838cee6dba0954b45b3f63a658708bfdce1f7498255b9fec81f859656e56afdc"
+    },
+    "criterion-target.log.gz": {
+      "sha256": "3a99288099cf5f1a9634692f7fa1700361c2aca9ee26ec9d91e8fe749b1a8a0c",
+      "uncompressed_sha256": "cfd17cc0b639fac7db6b2d19b89e1bd6a33fd67aef60179c9783545c490d7313"
+    },
+    "full-build.log.gz": {
+      "sha256": "c1fd4c0971cd2f704477185d336a47ac1c899fe13eb681f86efd5c38accf1613",
+      "uncompressed_sha256": "69e7987ecaf59f39c9b5c93dc7b21985936a31cf11c4ea2f010f9610292e3daf"
+    },
+    "scoped-replay.log.gz": {
+      "sha256": "25c6d2b5e3cfad255ce83fb4e107a0c38cf6f1308e21a5da2484b74c7d0b058f",
+      "uncompressed_sha256": "2ddac02f177ba5e37b11fab1821af10fb0475ba464a7529f6cd87eebaee3933f"
+    }
+  }
+}
