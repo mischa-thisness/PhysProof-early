@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T19:44:58.916096+00:00",
+  "generated": "2026-10-09T20:22:50.321788+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -394,8 +394,13 @@
     "PhysProof.Geometry.FiberBundle.PlanarPathLift",
     "PhysProof.Geometry.FiberBundle.PlaquetteModel",
     "PhysProof.Geometry.FiberBundle.PrincipalBundle",
+    "PhysProof.Geometry.FiberBundle.QuaternionAtlasLift",
+    "PhysProof.Geometry.FiberBundle.QuaternionBundleGeometry",
     "PhysProof.Geometry.FiberBundle.QuaternionSphere",
     "PhysProof.Geometry.FiberBundle.QuaternionSphereAction",
+    "PhysProof.Geometry.FiberBundle.QuaternionSphereCurve",
+    "PhysProof.Geometry.FiberBundle.QuaternionSphereFrame",
+    "PhysProof.Geometry.FiberBundle.QuaternionSphereSmooth",
     "PhysProof.Geometry.FiberBundle.SecondOrderExpansion",
     "PhysProof.Geometry.FiberBundle.SecondOrderProduct",
     "PhysProof.Geometry.FiberBundle.SecondOrderTransport",
@@ -3673,12 +3678,40 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Geometry.FiberBundle.QuaternionAtlasLift",
+      "to": "PhysProof.Geometry.FiberBundle.QuaternionSphereCurve"
+    },
+    {
+      "from": "PhysProof.Geometry.FiberBundle.QuaternionAtlasLift",
+      "to": "PhysProof.Geometry.FiberBundle.PlanarAtlasExamples"
+    },
+    {
+      "from": "PhysProof.Geometry.FiberBundle.QuaternionBundleGeometry",
+      "to": "PhysProof.Geometry.FiberBundle.QuaternionAtlasLift"
+    },
+    {
       "from": "PhysProof.Geometry.FiberBundle.QuaternionSphere",
       "to": "PhysProof.Geometry.FiberBundle.SmoothPlanarConnection"
     },
     {
       "from": "PhysProof.Geometry.FiberBundle.QuaternionSphereAction",
       "to": "PhysProof.Geometry.FiberBundle.QuaternionSphere"
+    },
+    {
+      "from": "PhysProof.Geometry.FiberBundle.QuaternionSphereCurve",
+      "to": "PhysProof.Geometry.FiberBundle.QuaternionSphereSmooth"
+    },
+    {
+      "from": "PhysProof.Geometry.FiberBundle.QuaternionSphereCurve",
+      "to": "PhysProof.Geometry.FiberBundle.OpenFrameChange"
+    },
+    {
+      "from": "PhysProof.Geometry.FiberBundle.QuaternionSphereFrame",
+      "to": "PhysProof.Geometry.FiberBundle.QuaternionSphereAction"
+    },
+    {
+      "from": "PhysProof.Geometry.FiberBundle.QuaternionSphereSmooth",
+      "to": "PhysProof.Geometry.FiberBundle.QuaternionSphereFrame"
     },
     {
       "from": "PhysProof.Geometry.FiberBundle.SecondOrderExpansion",
@@ -6430,12 +6463,12 @@
     }
   ],
   "stats": {
-    "node_count": 628,
-    "edge_count": 1449,
-    "external_count": 409,
-    "total_bytes": 19949464,
-    "avg_bytes_per_module": 31766.7,
-    "root_count": 118,
+    "node_count": 633,
+    "edge_count": 1456,
+    "external_count": 411,
+    "total_bytes": 19981997,
+    "avg_bytes_per_module": 31567.1,
+    "root_count": 117,
     "leaf_count": 60,
     "max_fan_in": 221,
     "max_fan_out": 83,
@@ -6448,7 +6481,7 @@
       "Combinatorics": 10,
       "Computable": 1,
       "Foundations": 213,
-      "Geometry": 43,
+      "Geometry": 48,
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
@@ -6863,8 +6896,7 @@
     "PhysProof.Geometry.FiberBundle.HorizontalLiftChoice",
     "PhysProof.Geometry.FiberBundle.KillingForm",
     "PhysProof.Geometry.FiberBundle.ParallelTransportAlong",
-    "PhysProof.Geometry.FiberBundle.PlanarAtlasExamples",
-    "PhysProof.Geometry.FiberBundle.QuaternionSphereAction",
+    "PhysProof.Geometry.FiberBundle.QuaternionBundleGeometry",
     "PhysProof.Geometry.Riemannian.HodgeStar",
     "PhysProof.Interactive.Explore",
     "PhysProof.Mathlib.SchurHadamard",

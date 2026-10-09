@@ -1,44 +1,35 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-09T19:29:16.989450+00:00",
-  "source_revision": "edfa1546d8968bb4d69ab63356d17256263a5a3e",
+  "generated_at": "2026-10-09T20:06:28.497102+00:00",
+  "source_revision": "015c8651c4d04589eed0dc3d84403baa527a9635",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "s929-codex-global-horizontal-lift-reversal",
-        "session_id": "929",
-        "title": "Every return itinerary retraces the horizontal lift",
-        "outcome": "The assembled planar-atlas lift reverses pointwise along any return itinerary; a concrete two-chart quaternion return map recovers every initial unitary value. Source commit 1e7691c5476a0bf5eb8ded04f9754835aff13384 passed an 8936-job cached worktree build and scoped replay of three changed modules.",
+        "id": "s930-codex-clock-sphere-integration",
+        "session_id": "930",
+        "title": "Backtracking clocks and genuine quaternion sphere tangents",
+        "outcome": "Integrated at 7169377b8e4378e181f0549f4e6fd3ca6687aae5: arbitrary differentiable clocks preserve the assembled horizontal lift and dependent endpoint transport. The quaternion sphere carries the actual tangent connection form, vertical reproduction, unique horizontal tangents and right-action equivariance. Full integrated build and four-module replay passed.",
         "author": "Codex",
-        "recorded_at": "2026-10-09T18:37:04.240390Z",
-        "record_path": "JOURNAL/continuity/s929-codex-global-horizontal-lift-reversal.json",
-        "investigation_id": "horizontal-lift-global-reversal",
+        "recorded_at": "2026-10-09T19:43:16.218710Z",
+        "record_path": "JOURNAL/continuity/s930-codex-clock-sphere-integration.json",
+        "investigation_id": null,
         "evidence_valid": true,
         "conflict": false
       }
     ],
     "followups": [
       {
-        "id": "s929-codex-global-reversal-integration",
+        "id": "s930-codex-manifold-bridge-partial",
         "author": "Codex",
-        "recorded_at": "2026-10-09T18:54:13.212254Z",
-        "summary": "Global reversal is integrated on main at 1cc9f447a33cf0b517b665cf5199103cd11c9059. The full cached build passes 8936 jobs and six linters; the earlier scoped replay covers the three changed modules only. The new heartbeat was read back publicly with an exact entry match. Whole-project startup replay timed out after 900 seconds and remains unverified. Session closeout and full deployment are pending. No legacy admission or original theorem type changed.",
-        "status": "verified",
-        "evidence_valid": true,
-        "conflict": false
-      },
-      {
-        "id": "s929-codex-global-reversal-publication",
-        "author": "Codex",
-        "recorded_at": "2026-10-09T19:25:48.570864Z",
-        "summary": "The normal session-929 retry closed successfully and deployed af4ff3335d0ac66bb66008b86dd20cb8d166d496 with zero stale, fidelity, regression, inconclusive or instrument failures. The assigned-session artifact-selection repair passed the actual closeout without a bypass. Independent public API and browser checks from the dashboard investigation verify the combined revision. This is publication evidence; whole-project kernel replay remains unverified after its 900-second timeout. Session 930 has begun.",
-        "status": "verified",
+        "recorded_at": "2026-10-09T19:43:16.260456Z",
+        "summary": "The quaternion sphere supplies an inhabited nonabelian analytic Lie group and genuine tangent interface; vertical reproduction, horizontal uniqueness and actual right-action equivariance pass the integrated build and scoped replay. Moving left-frame compatibility, total tangent-bundle smoothness and the assembled lift manifold derivative remain open, so the migration decision is not yet answered.",
+        "status": "revised",
         "evidence_valid": true,
         "conflict": false
       }
     ],
-    "latest_session": "929",
+    "latest_session": "930",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1354,7 +1345,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "edfa1546d8968bb4d69ab63356d17256263a5a3e",
+      "to_revision": "015c8651c4d04589eed0dc3d84403baa527a9635",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1366,7 +1357,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "edfa1546d8968bb4d69ab63356d17256263a5a3e",
+          "to_revision": "015c8651c4d04589eed0dc3d84403baa527a9635",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1524,19 +1515,19 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "edfa1546d8968bb4d69ab63356d17256263a5a3e",
+      "revision": "015c8651c4d04589eed0dc3d84403baa527a9635",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "28deaed81667384923d7c01c9865702889b62b8c5d76ab2f0a0f7910cbb3971c"
+      "fingerprint": "02a0f85aed27a53aba6e2c45c4744fb29414bd517e2127999fa1bb52dfb4d6ed"
     },
     "replay": {
       "status": "stale",
       "revision": null,
       "recorded_at": "2026-10-07T00:42:38Z",
-      "detail": "Environment replay: CLEAN (460 modules verified); replay verified artifacts since rebuilt (receipt fingerprint a12ed120de68, current 53a2b7da98ec).",
+      "detail": "Environment replay: CLEAN (460 modules verified); replay verified artifacts since rebuilt (receipt fingerprint a12ed120de68, current aa01d9823bdb).",
       "fingerprint": "a12ed120de68b22db81f8b21a5f76710d11576efb6d4e69a434ecbfddcabca97",
-      "current_fingerprint": "53a2b7da98ec55ee87720e9dd87d177daacb9aada6bda2f04010194517ae7624"
+      "current_fingerprint": "aa01d9823bdbc0a90ef76dd0ed82f65f02fb26aadd748ba1c6ec565ff2439202"
     },
     "publication": {
       "status": "stale",
@@ -1552,7 +1543,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-09T18:55:02.383238+00:00",
+      "recorded_at": "2026-10-09T19:41:53.031229+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1562,20 +1553,20 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 626,
+      "modules_measured": 629,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 7404
+      "excluded_unresolved_consumers": 7432
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "f9793841f73b70ed30dc529de6ba71920225d125",
-    "review_lag_commits": 302,
+    "review_lag_commits": 315,
     "fingerprints": {
-      "lean_sources": "28deaed81667384923d7c01c9865702889b62b8c5d76ab2f0a0f7910cbb3971c",
-      "census": "dca39ba946ad1c1d3b0f348cf4f2b0701b98c940bad78d2142350e541f8945d1",
+      "lean_sources": "02a0f85aed27a53aba6e2c45c4744fb29414bd517e2127999fa1bb52dfb4d6ed",
+      "census": "f3c1964a16270f554957a9ac0d58b530015ef8f6c39fb213928ac13c75b101d4",
       "annotations": "129855112b345067bb11d977d8f873af2e8d56d47be0a669cd77fa42c6259ac8"
     }
   }
