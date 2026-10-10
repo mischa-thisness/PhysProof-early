@@ -28,9 +28,13 @@ assert intel['module_graph']['modules'] == module_graph['modules']
 assert atlas['hash'] == json.loads((ROOT/'.proof-atlas/manifest.json').read_text())['hash']
 assert progress['source_revision'] == head
 assert progress['scope_gains']['status'] == 'available'
-gain = next(x for x in progress['scope_gains']['items'] if x['id']=='hydrogen-finite-mass')
+gain = next(x for x in progress['scope_gains']['items'] if x['id']=='hydrogen-finite-mass-correction')
 assert gain['status'] == 'verified'
-files = [nodes[n]['file'] for n in chain]
+for node, basename in [('hydrogen_dirac_enclosure', 'HydrogenDiracEnclosure'),
+                       ('hydrogen_recoil_enclosure', 'HydrogenRecoilEnclosure')]:
+    assert nodes[node]['file'] == f'PhysProof/Validation/ParticlePhysics/{basename}.lean'
+files = sorted({nodes[n]['file'] for n in chain +
+                ['hydrogen_dirac_enclosure', 'coulomb_dirac_polynomial_witness']})
 source_hashes = {}
 for file in files:
     raw = get('/api/file?path='+urllib.parse.quote(file,safe=''))

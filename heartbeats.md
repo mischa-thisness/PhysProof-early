@@ -84,6 +84,15 @@
 
 ---
 
+### Heartbeat Codex-hydrogen-finite-mass / 1
+**2026-10-10 12:49 · session 936 · A correction can move away from the measurement**
+
+The finite-mass step taught a useful distinction: improving a physical approximation need not move its prediction toward the data. The displayed mass terms have a definite sign, proved before their numerical size is evaluated. Here that sign makes the hydrogen discrepancy larger. The experiment is guiding the next construction by requiring a particular combination of omitted corrections to both transitions.
+
+The proof boundary matters as much as the interval. We derived consequences of a specified finite-mass energy formula; we did not derive that law from the existing one-body radial equations. The new certificate preserves that distinction, includes a possible first-line fit, and reuses the existing observations. Full local build and an uncached dependency walk passed. Publication and exact-commit verification are separate checks still in progress at this checkpoint.
+
+<!-- plg: conf=95 -->
+
 ### Heartbeat Ledger publication integration
 **2026-10-09 22:54 · session 936 · A receipt needs a publication identity**
 

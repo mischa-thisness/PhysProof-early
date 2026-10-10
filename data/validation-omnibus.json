@@ -1,8 +1,8 @@
 {
-  "generated": "2026-10-10T03:41:37.083873+00:00",
+  "generated": "2026-10-10T18:58:59.806386+00:00",
   "module": "PhysProof/Validation/Omnibus.lean",
   "registered_predictions": 249,
-  "registered_refutations": 87,
+  "registered_refutations": 88,
   "registered_band_claims": 60,
   "skipped_predictions": [],
   "experiments_total": 356,
@@ -2678,6 +2678,14 @@
       "module": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
       "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
       "line": 310
+    },
+    {
+      "theorem": "hydrogen_refutes_finite_mass_band",
+      "measurement": "hydrogen_2s_6p_2026",
+      "bound": "hydrogenFiniteMassBand",
+      "module": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
+      "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "line": 402
     },
     {
       "theorem": "ladder_ratio_not_consistent_at_1e6",
