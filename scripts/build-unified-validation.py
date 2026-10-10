@@ -20,7 +20,7 @@ REVIEW = Path('data/validation-trails.json')
 EVIDENCE_REVIEW = Path('data/validation-evidence-reviews.json')
 ANNOTATION_KEYS = 'name lean_def source_path value uncertainty unit theory_bound theory_bound_name pass lab year reference doi'.split()
 OUTPUT = Path('dashboard/src/data/unified-validation.json')
-RECEIPT = Path('META/hydrogen-recoil-936/relocation/build.json')
+RECEIPT = Path('META/hydrogen-recoil-936/integration/build.json')
 RECEIPT_INDEX = Path('data/validation-build-receipts.json')
 CHECKPOINT = Path('.state/stamps/unified-validation-build-input.json')
 
