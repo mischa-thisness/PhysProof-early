@@ -1,0 +1,274 @@
+/- @dashboard
+id: mermin_corpus_test
+label: Mermin experiments — finite classical mixtures excluded
+phase: 10
+difficulty: medium
+blocks:
+blockedBy: testable_prediction, mermin_ghz_operator
+witness_level: intended
+domain: quantum_info
+desc: Two primary-source three-photon measurements inside the derived Mermin window (2, 4]. Finite probabilistic local models inherit the deterministic bound by a proved convex-mixture argument. Their predicted absolute correlations lie outside both recorded uncertainty intervals. Measurements and fair-sampling assumptions remain external inputs.
+relevance: Extends the in-house Pauli/GHZ operator derivation to a tested prediction for arbitrary finite mixtures of local deterministic assignments. Interval exclusion is stronger than failure of whole-interval containment; neither implies that the measurements themselves follow from axioms.
+diffRationale: Finite probability averaging, exact rational interval arithmetic, and the existing Mermin operator norm theorem. No new physical axioms.
+ref: Erven et al., Nature Photonics 8, 292 (2014); Hamel et al., Nature Photonics 8, 801 (2014)
+url: https://doi.org/10.1038/nphoton.2014.50
+-/
+
+/- @experiment
+- name: erven2014_mermin
+  display_name: "Three-photon Mermin test under strict locality (Erven 2014)"
+  lean_def: erven2014_mermin
+  value: 2.77
+  uncertainty: 0.08
+  unit: "dimensionless (absolute Mermin parameter)"
+  theory_bound: "(2, 4]"
+  theory_bound_name: "Classical finite-mixture ceiling 2 and derived Pauli Mermin norm 4"
+  pass: true
+  reference: "Erven et al., Nature Photonics 8, 292-296 (2014), Fig. 2; arXiv:1309.1379"
+  doi: "10.1038/nphoton.2014.50"
+  year: 2014
+  lab: "Waterloo / Bristol / Innsbruck"
+  witness_level: intended
+  note: "Reported one-standard-deviation Poisson counting error. Locality and freedom-of-choice loopholes addressed; detection/fair-sampling assumptions remain. (2,4] is a nonclassical witness window, not a prediction that every quantum state violates Mermin."
+- name: hamel2014_mermin
+  display_name: "Direct photon-triplet Mermin test (Hamel 2014)"
+  lean_def: hamel2014_mermin
+  value: 3.04
+  uncertainty: 0.10
+  unit: "dimensionless (absolute Mermin parameter)"
+  theory_bound: "(2, 4]"
+  theory_bound_name: "Classical finite-mixture ceiling 2 and derived Pauli Mermin norm 4"
+  pass: true
+  reference: "Hamel et al., Nature Photonics 8, 801-807 (2014); arXiv:1404.7131v1, Table I"
+  doi: "10.1038/nphoton.2014.218"
+  year: 2014
+  lab: "Waterloo / NIST / Stockholm"
+  witness_level: intended
+  note: "Table I gives 3.04 ± 0.10 for Mermin, distinct from 4.88 ± 0.16 for Svetlichny. This comparison retains detection and apparatus assumptions; Mermin violation alone does not exclude all hybrid nonlocal models."
+-/
+
+/- NARRATIVE
+The Mermin operator has norm four in the repo's three-qubit Pauli model.
+Its classical counterpart cannot exceed two, even when the deterministic
+assignments are mixed with arbitrary nonnegative probabilities adding to one.
+The entire reported intervals of Erven 2014 and Hamel 2014 lie between these
+limits. The proofs therefore rule out every finite classical mixture whose
+predicted absolute correlation is required to lie in those intervals. They
+do not derive the observations, close the detection loophole, or assign a
+frequentist significance to an interval. The signed and absolute parameters
+are distinguished explicitly, matching the experimental convention.
+-/
+
+/- PLAIN
+Mixing recipes that each make at most two portions cannot produce more than
+two portions on average. The classical Mermin models obey that rule; the
+quantum operator permits four. Both laboratory intervals sit above two and
+below four, so no classical recipe mixture can hit them.
+confidence: 85
+breaks: Portions stand for signed correlations and their absolute value. Experimental error bars and fair sampling are assumptions about the apparatus, not guarantees supplied by this averaging argument.
+-/
+
+/- REFERENCES
+PAPER: Erven et al., "Experimental three-photon quantum nonlocality under strict locality conditions", Nature Photonics 8, 292-296 (2014)
+  url: https://arxiv.org/abs/1309.1379
+  doi: 10.1038/nphoton.2014.50
+  "Figure 2 and the abstract report M = 2.77 ± 0.08."
+PAPER: Hamel et al., "Direct generation of three-photon polarization entanglement", Nature Photonics 8, 801-807 (2014)
+  url: https://arxiv.org/abs/1404.7131
+  doi: 10.1038/nphoton.2014.218
+  "Table I separates Mermin 3.04 ± 0.10 from Svetlichny 4.88 ± 0.16."
+-/
+
+import PhysProof.Validation.TestablePrediction
+import PhysProof.Physics.Quantum.MerminGHZ
+import PhysProof.Util.AssertPureKernel
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option linter.style.longLine false
+
+open scoped BigOperators Matrix.Norms.L2Operator
+
+namespace PhysProof
+
+/-- A finite local hidden-variable model with setting-independent weights.
+Each party preassigns a dichotomic response to each of its two settings.
+The model does not include detector selection or setting-dependent sampling. -/
+structure FiniteMerminModel (n : ℕ) where
+  weight : Fin n → ℝ
+  weight_nonneg : ∀ i, 0 ≤ weight i
+  weight_sum : ∑ i, weight i = 1
+  x : Fin n → Fin 3 → ℝ
+  y : Fin n → Fin 3 → ℝ
+  x_dichotomic : ∀ i j, x i j = 1 ∨ x i j = -1
+  y_dichotomic : ∀ i j, y i j = 1 ∨ y i j = -1
+
+/-- The signed Mermin correlation of the finite probability mixture. -/
+noncomputable def FiniteMerminModel.correlation {n : ℕ} (m : FiniteMerminModel n) : ℝ :=
+  ∑ i, m.weight i * (m.x i 0 * m.y i 1 * m.y i 2 +
+    m.y i 0 * m.x i 1 * m.y i 2 + m.y i 0 * m.y i 1 * m.x i 2 -
+    m.x i 0 * m.x i 1 * m.x i 2)
+
+/-- Averaging the in-house pointwise Mermin inequality preserves its upper bound. -/
+theorem FiniteMerminModel.correlation_le_two {n : ℕ} (m : FiniteMerminModel n) :
+    m.correlation ≤ 2 := by
+  calc
+    m.correlation ≤ ∑ i, m.weight i * 2 := by
+      apply Finset.sum_le_sum
+      intro i _
+      exact mul_le_mul_of_nonneg_left
+        (Quantum.MerminGHZ.mermin_lhv_le_two _ _ _ _ _ _
+          (m.x_dichotomic i 0) (m.x_dichotomic i 1) (m.x_dichotomic i 2)
+          (m.y_dichotomic i 0) (m.y_dichotomic i 1) (m.y_dichotomic i 2))
+        (m.weight_nonneg i)
+    _ = 2 := by rw [← Finset.sum_mul, m.weight_sum, one_mul]
+
+/-- The lower bound is needed because the papers report an absolute parameter. -/
+theorem FiniteMerminModel.neg_two_le_correlation {n : ℕ} (m : FiniteMerminModel n) :
+    -2 ≤ m.correlation := by
+  calc
+    (-2 : ℝ) = ∑ i, m.weight i * (-2) := by
+      rw [← Finset.sum_mul, m.weight_sum, one_mul]
+    _ ≤ m.correlation := by
+      apply Finset.sum_le_sum
+      intro i _
+      exact mul_le_mul_of_nonneg_left
+        (Quantum.MerminGHZ.mermin_lhv_neg_two_le _ _ _ _ _ _
+          (m.x_dichotomic i 0) (m.x_dichotomic i 1) (m.x_dichotomic i 2)
+          (m.y_dichotomic i 0) (m.y_dichotomic i 1) (m.y_dichotomic i 2))
+        (m.weight_nonneg i)
+
+/-- Every finite probabilistic local model obeys the absolute Mermin inequality. -/
+theorem FiniteMerminModel.abs_correlation_le_two {n : ℕ} (m : FiniteMerminModel n) :
+    |m.correlation| ≤ 2 :=
+  abs_le.mpr ⟨m.neg_two_le_correlation, m.correlation_le_two⟩
+
+/-- An inhabited model attains the bound: the assumptions are satisfiable. -/
+def merminAllPlus : FiniteMerminModel 1 where
+  weight := fun _ => 1
+  weight_nonneg := by intros; norm_num
+  weight_sum := by simp
+  x := fun _ _ => 1
+  y := fun _ _ => 1
+  x_dichotomic := by intros; exact Or.inl rfl
+  y_dichotomic := by intros; exact Or.inl rfl
+
+example : merminAllPlus.correlation = 2 := by
+  norm_num [FiniteMerminModel.correlation, merminAllPlus]
+
+/-- The published Fig. 2 Mermin parameter and its Poisson counting uncertainty. -/
+def erven2014_mermin : Measurement where
+  experimentName := "Erven 2014 three-photon Mermin parameter"
+  source := "Erven et al., Nature Photonics 8, 292 (2014), Fig. 2"
+  doi := "10.1038/nphoton.2014.50"
+  year := 2014
+  value := 277 / 100
+  uncertainty := 8 / 100
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+/-- The Mermin (not Svetlichny) entry of Hamel's Table I. -/
+def hamel2014_mermin : Measurement where
+  experimentName := "Hamel 2014 directly generated photon-triplet Mermin parameter"
+  source := "Hamel et al., Nature Photonics 8, 801 (2014), Table I"
+  doi := "10.1038/nphoton.2014.218"
+  year := 2014
+  value := 304 / 100
+  uncertainty := 10 / 100
+  uncertainty_nonneg := by norm_num
+  dimension := Dimension.dimensionless
+
+inductive Erven2014MerminTest : Type
+inductive Hamel2014MerminTest : Type
+
+noncomputable instance : TestablePrediction Erven2014MerminTest where
+  theoreticalBound := Set.Ioc 2 ‖Quantum.MerminGHZ.merminOp‖
+  measurement := erven2014_mermin
+
+noncomputable instance : TestablePrediction Hamel2014MerminTest where
+  theoreticalBound := Set.Ioc 2 ‖Quantum.MerminGHZ.merminOp‖
+  measurement := hamel2014_mermin
+
+/-- The full Erven interval fits the operator-derived nonclassical witness window. -/
+theorem erven2014MerminTest_consistent :
+    TestablePrediction.isConsistent (alpha := Erven2014MerminTest) := by
+  change erven2014_mermin.interval ⊆ Set.Ioc 2 ‖Quantum.MerminGHZ.merminOp‖
+  rw [Quantum.MerminGHZ.norm_merminOp_eq_four]
+  intro v hv
+  norm_num [Measurement.interval, erven2014_mermin] at hv
+  constructor <;> linarith [hv.1, hv.2]
+
+/-- The full Hamel interval fits the same independently derived window. -/
+theorem hamel2014MerminTest_consistent :
+    TestablePrediction.isConsistent (alpha := Hamel2014MerminTest) := by
+  change hamel2014_mermin.interval ⊆ Set.Ioc 2 ‖Quantum.MerminGHZ.merminOp‖
+  rw [Quantum.MerminGHZ.norm_merminOp_eq_four]
+  intro v hv
+  norm_num [Measurement.interval, hamel2014_mermin] at hv
+  constructor <;> linarith [hv.1, hv.2]
+
+/-- The two external observations used in this certificate. -/
+def merminExpansionCorpus : List Measurement := [erven2014_mermin, hamel2014_mermin]
+
+theorem merminExpansionCorpus_length : merminExpansionCorpus.length = 2 := rfl
+
+/-- A shared bound whose upper endpoint actually depends on the operator theorem. -/
+theorem mermin_expansion_matches_derived :
+    ∀ d ∈ merminExpansionCorpus, d.consistentWith
+      (Set.Ioc 2 ‖Quantum.MerminGHZ.merminOp‖) := by
+  intro d hd
+  simp only [merminExpansionCorpus, List.mem_cons, List.not_mem_nil, or_false] at hd
+  rcases hd with rfl | rfl
+  · exact erven2014MerminTest_consistent
+  · exact hamel2014MerminTest_consistent
+
+/-- Strong model exclusion: no permitted prediction is anywhere in either interval.
+This is a mathematical consequence conditional on the encoded data and model's
+applicability, not a proof of fair sampling or a statistical hypothesis test. -/
+theorem mermin_expansion_excludes_finite_local_models :
+    ∀ d ∈ merminExpansionCorpus, ∀ n (m : FiniteMerminModel n),
+      |m.correlation| ∉ d.interval := by
+  intro d hd n m hmem
+  exact (not_lt_of_ge m.abs_correlation_le_two)
+    ((mermin_expansion_matches_derived d hd hmem).1)
+
+theorem erven2014_mermin_refutes_classical :
+    ¬ erven2014_mermin.consistentWith (Set.Iic 2) := by
+  intro h
+  have hh := h erven2014_mermin.value_mem_interval
+  norm_num [erven2014_mermin] at hh
+
+theorem hamel2014_mermin_refutes_classical :
+    ¬ hamel2014_mermin.consistentWith (Set.Iic 2) := by
+  intro h
+  have hh := h hamel2014_mermin.value_mem_interval
+  norm_num [hamel2014_mermin] at hh
+
+/-- The precise scope exported into the unified theorem. -/
+def MerminExpansionCertificate : Prop :=
+  ‖Quantum.MerminGHZ.merminOp‖ = 4 ∧
+  (∀ n (m : FiniteMerminModel n), |m.correlation| ≤ 2) ∧
+  (∀ d ∈ merminExpansionCorpus, d.consistentWith
+    (Set.Ioc 2 ‖Quantum.MerminGHZ.merminOp‖)) ∧
+  ∀ d ∈ merminExpansionCorpus, ∀ n (m : FiniteMerminModel n),
+    |m.correlation| ∉ d.interval
+
+theorem mermin_expansion_certificate : MerminExpansionCertificate :=
+  ⟨Quantum.MerminGHZ.norm_merminOp_eq_four,
+    fun _ m => m.abs_correlation_le_two,
+    mermin_expansion_matches_derived, mermin_expansion_excludes_finite_local_models⟩
+
+#check FiniteMerminModel.abs_correlation_le_two
+#check erven2014MerminTest_consistent
+#check hamel2014MerminTest_consistent
+#check mermin_expansion_certificate
+
+example : |merminAllPlus.correlation| ∉ erven2014_mermin.interval :=
+  mermin_expansion_excludes_finite_local_models _ (by simp [merminExpansionCorpus]) 1 _
+
+assert_no_sorry mermin_expansion_certificate
+assert_pure_kernel mermin_expansion_certificate
+assert_pure_kernel erven2014_mermin_refutes_classical
+assert_pure_kernel hamel2014_mermin_refutes_classical
+
+end PhysProof

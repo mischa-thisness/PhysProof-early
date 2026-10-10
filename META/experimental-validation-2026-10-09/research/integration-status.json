@@ -1,0 +1,306 @@
+{
+  "recorded_at_utc": "2026-10-10T02:29:39+00:00",
+  "status": "local proof, census, metrics and browser verification complete; publication pending",
+  "source": "Coordinator verified local facts; research independently read the build, closure, postbuild and axiom-matrix receipts and verified archived log hashes. Visual inspection is recorded by the coordinator; this research agent did not independently replay builds or browser tests.",
+  "baseline": {
+    "positive_covered": 257,
+    "predictions": 245,
+    "refutations": 81,
+    "allowed_bands": 59,
+    "benchmark_rows": 351
+  },
+  "pending": [
+    "Publication and live readback matching the published revision"
+  ],
+  "coordinator_followup": "Root will provide a bounded follow-up with final receipts and update these status fields.",
+  "research_scope": "64 freshly reviewed mappings; 472 prior findings preserved as not reverified; all-known-physics completeness remains open.",
+  "terminology_updated_at_utc": "2026-10-10T01:18:03+00:00",
+  "benchmark_row_scope": "Mixed measured quantities and reference entries; not an independent apparatus measurement count.",
+  "regenerated_local_catalogue": {
+    "positive_covered": 261,
+    "predictions": 249,
+    "refutations": 86,
+    "allowed_bands": 60,
+    "benchmark_rows": 356,
+    "reviewed_trails": 16,
+    "local_build": true
+  },
+  "completed_local_checks": [
+    {
+      "check": "Barreiro repair",
+      "status": "applied and source-correct",
+      "details": "Measured uncertainty corrected to 0.006; logarithmic bridge and all three flagged commentary repairs applied."
+    },
+    {
+      "check": "Targeted wrapper build of SuperdenseCapacityTest including SuperDenseCodingTest",
+      "status": "pass",
+      "jobs": 8274,
+      "log": "/tmp/physproof-barreiro-build.log"
+    },
+    {
+      "check": "make omnibus",
+      "status": "pass"
+    },
+    {
+      "check": "omnibus-check",
+      "status": "pass"
+    },
+    {
+      "check": "tests/test-unified-validation.py",
+      "status": "pass",
+      "tests": 6
+    }
+  ],
+  "full_rebuild": {
+    "exit_code": 0,
+    "command": "bash scripts/lake-build.sh",
+    "author": "Codex",
+    "checked_at": "2026-10-10T02:22:05.863268+00:00",
+    "source_fingerprint": "23be0835182cfae70185b6e12b870b4d1453a037a6a4dd3c215373c5c311eb35",
+    "log": "META/experimental-validation-build-936/lean-build.log",
+    "log_sha256": "a4be8c561d4abfd9becc97c9cb9b4bda4da92dd52c5e388085c549e0176a594a",
+    "full_log_sha256": "438c4ce3cd3380dc0359aa85d68b52135e5a34cd4d002bbde9deae803c131fb2",
+    "scope": "Local source-tree evidence, not an independent exact-commit replay.",
+    "status": "pass",
+    "jobs": 8993,
+    "lint_errors": 0,
+    "declarations_linted": 18665,
+    "generated_declarations_linted": 20525,
+    "linters": 6,
+    "restored_interfaces": 561,
+    "removed_interfaces": 561,
+    "receipt": "/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/META/experimental-validation-build-936/build.json",
+    "log_hashes_verified_by_research": true
+  },
+  "recovery_plan": {
+    "status": "abandoned; own detached full rebuild completed",
+    "strategy": "Reuse a genuinely recompiling identical module from another worktree after matching eight source dependencies, configuration, and 3,367 imported compiler artifacts.",
+    "cache_copied": false,
+    "scope": "Source/dependency comparisons did not result in artifact reuse.",
+    "artifacts_reused_from_other_worktree": false
+  },
+  "prior_incomplete_build": {
+    "status": "incomplete",
+    "termination_signal": 143,
+    "stale_interfaces_rebuilt": 511,
+    "stale_interfaces_total": 561,
+    "lean_error_reported": false,
+    "completion_receipt": false
+  },
+  "uncached_closure_audit": {
+    "checked_at": "2026-10-10T02:22:35.035723+00:00",
+    "command": [
+      "lake",
+      "env",
+      "lean",
+      "META/experimental-validation-build-936/UncachedValidationAudit.lean"
+    ],
+    "exit_code": 0,
+    "source_fingerprint": "23be0835182cfae70185b6e12b870b4d1453a037a6a4dd3c215373c5c311eb35",
+    "evidence_key": "b308b8ab3fd0a1e953e5627d29fa6bc73d9f5c45ac1c5f10e77c1b9b0186d61d",
+    "positive_axiom_control": true,
+    "pure_control": true,
+    "nonkernel_axioms_by_root": {
+      "PhysProof.unified_validation_expanded": [],
+      "PhysProof.mermin_expansion_certificate": [],
+      "PhysProof.antibunching_source_certificate": [],
+      "PhysProof.superdense_capacity_certificate": [],
+      "PhysProof.hydrogen2026_certificate": [],
+      "PhysProof.barreiro2008_window_matches_derived": [],
+      "PhysProof.hydrogen2026_excludes_real_scale": []
+    },
+    "log": "META/experimental-validation-build-936/uncached-closures.log",
+    "log_sha256": "5547e5dd298cbecc7a1afaed08d884cfc18ce98ebd398196acd131922932bc17",
+    "scope": "Read-only cycle-safe proof-term walk, including declaration types, without exported axiom-cache reuse. Standard propext, Classical.choice and Quot.sound are permitted. This is a local closure check, not an independent clean build.",
+    "status": "pass",
+    "root_count": 7,
+    "receipt": "/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/META/experimental-validation-build-936/uncached-closures.json",
+    "log_hash_verified_by_research": true
+  },
+  "commits": {
+    "source": "3c499d9c7",
+    "research": "1ffef7f83",
+    "signed": true,
+    "verification_source": "Coordinator receipt; this status update follows the research commit."
+  },
+  "postbuild_checks": {
+    "status": "complete",
+    "at": "2026-10-10T02:27:30.246560+00:00",
+    "checks": [
+      {
+        "check": "uncached-closures",
+        "exit_code": 0,
+        "command": [
+          "python3",
+          "/tmp/physproof-expanded-closure-audit.py"
+        ],
+        "log": "META/experimental-validation-build-936/final-uncached-closures.log",
+        "log_sha256": "4c426869097adca41cb14c2b1d339e6c03ac42c6f17b7824b840b86e16092c73"
+      },
+      {
+        "check": "metrics-payload",
+        "exit_code": 0,
+        "command": [
+          "bash",
+          "scripts/push-dashboard.sh"
+        ],
+        "log": "META/experimental-validation-build-936/final-metrics-payload.log",
+        "log_sha256": "609b2a41d737c0073efe244a088bcc8054fbde21014f0f986ec63cd90e6569c4"
+      },
+      {
+        "check": "proof-atlas",
+        "exit_code": 0,
+        "command": [
+          "python3",
+          "scripts/build-proof-atlas.py",
+          "--out",
+          ".proof-atlas",
+          "--summary"
+        ],
+        "log": "META/experimental-validation-build-936/final-proof-atlas.log",
+        "log_sha256": "347ffb13d2fb5ac62be192aba1f4dac1ce1408651e6c232046f8016736c97eb1"
+      },
+      {
+        "check": "dashboard-bundle",
+        "exit_code": 0,
+        "command": [
+          "npm",
+          "run",
+          "build",
+          "--prefix",
+          "dashboard"
+        ],
+        "log": "META/experimental-validation-build-936/final-dashboard-bundle.log",
+        "log_sha256": "73db7365fb0c05b0b64b6fde90832b86d0f2a1385be2b194bb0f1dad8db7a14d"
+      },
+      {
+        "check": "dashboard-js",
+        "exit_code": 0,
+        "command": [
+          "node",
+          "scripts/validate-dashboard-js.js",
+          "dashboard/dist/index.js"
+        ],
+        "log": "META/experimental-validation-build-936/final-dashboard-js.log",
+        "log_sha256": "23caf18143b42f02a43d8e01129e4041a79b363cfd0f026667d71cfec712e002"
+      },
+      {
+        "check": "catalogue-tests",
+        "exit_code": 0,
+        "command": [
+          "python3",
+          "tests/test-unified-validation.py"
+        ],
+        "log": "META/experimental-validation-build-936/final-catalogue-tests.log",
+        "log_sha256": "13b96ed43ad62b23c6812e318f100b156de88f41891dfeb3b15c976596356e17"
+      },
+      {
+        "check": "validation-browser",
+        "exit_code": 0,
+        "command": [
+          "node",
+          "tests/unified-validation-render.mjs"
+        ],
+        "log": "META/experimental-validation-build-936/final-validation-browser.log",
+        "log_sha256": "2bd374edf910dd4a1b8a16e5c088512f9d1bae826af249f3f407dc7019a976f7"
+      }
+    ],
+    "exit_code": 0,
+    "visual_inspection": "Desktop and phone screenshots inspected; no clipping or layout defects seen. Browser checks confirm all 356 rows, accurate filters, negative hydrogen, Atlas and error states.",
+    "catalogue": {
+      "rows": 356,
+      "registered": 261,
+      "reviewed": 16,
+      "predictions": 249,
+      "bands": 60,
+      "refutations": 86,
+      "domains": {
+        "information_theory": 47,
+        "other": 74,
+        "condensed_matter": 28,
+        "cosmology_gravity": 42,
+        "particle_physics": 88,
+        "quantum_info": 43,
+        "quantum_gravity": 34
+      }
+    },
+    "axiom_matrix": {
+      "total_axioms": 133,
+      "total_experiments": 356,
+      "axioms_with_experiment_coverage": 0,
+      "coverage_pct": 0.0,
+      "axioms_with_any_usage": 73,
+      "reachable_coverage_pct": 54.9,
+      "dead_axioms": 60,
+      "reserved_axioms": 73,
+      "by_level": {
+        "kernel": {
+          "count": 0,
+          "covered": 0
+        },
+        "mathlib-debt": {
+          "count": 2,
+          "covered": 0
+        },
+        "physics": {
+          "count": 131,
+          "covered": 0
+        },
+        "placeholder": {
+          "count": 0,
+          "covered": 0
+        }
+      },
+      "coverage_basis": "measured Lean axiom closures of registered validation witnesses; checked receipt reuse permitted",
+      "coverage_scope": "registered witnesses only; proof dependence is not experimental confirmation",
+      "experiments_with_witness": 265,
+      "experiments_without_witness": 91,
+      "registered_witnesses_measured": 395,
+      "evidence_status": "current"
+    },
+    "receipt": "/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/META/experimental-validation-build-936/postbuild-checks.json",
+    "all_seven_log_hashes_verified_by_research": true,
+    "catalogue_test_count": 6,
+    "browser_check_count": 23
+  },
+  "axiom_census": {
+    "generated": "2026-10-10T02:26:15.953382+00:00",
+    "inputs_fingerprint": "bff9263805285873b4f1d1dd34c339e0899af7412d97ecb5a738b3952fa2ada2",
+    "receipt": "/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.axiom-dependency-matrix.json",
+    "stats": {
+      "total_axioms": 133,
+      "total_experiments": 356,
+      "axioms_with_experiment_coverage": 0,
+      "coverage_pct": 0.0,
+      "axioms_with_any_usage": 73,
+      "reachable_coverage_pct": 54.9,
+      "dead_axioms": 60,
+      "reserved_axioms": 73,
+      "by_level": {
+        "kernel": {
+          "count": 0,
+          "covered": 0
+        },
+        "mathlib-debt": {
+          "count": 2,
+          "covered": 0
+        },
+        "physics": {
+          "count": 131,
+          "covered": 0
+        },
+        "placeholder": {
+          "count": 0,
+          "covered": 0
+        }
+      },
+      "coverage_basis": "measured Lean axiom closures of registered validation witnesses; checked receipt reuse permitted",
+      "coverage_scope": "registered witnesses only; proof dependence is not experimental confirmation",
+      "experiments_with_witness": 265,
+      "experiments_without_witness": 91,
+      "registered_witnesses_measured": 395,
+      "evidence_status": "current"
+    },
+    "interpretation": "395 measured registered-witness closures support 265 benchmark rows of which 261 have positive registrations; 91 have no witness. None covers a project axiom (0 of 133). Derivations from explicit mathematical model definitions and premises are distinct from project-axiom derivations, and proof dependence alone would not establish experimental confirmation."
+  }
+}

@@ -1,0 +1,58 @@
+🔍 Scanning for secrets with gitleaks...
+
+    ○
+    │╲
+    │ ○
+    ○ ░
+    ░    gitleaks
+
+7:27PM INF 0 commits scanned.
+7:27PM INF scanned ~85496 bytes (85.50 KB) in 12.8ms
+7:27PM INF no leaks found
+✅ No secrets detected
+
+🔍 Checking validation bounds for widening...
+Bound-widening check  (HEAD → index)
+  examined 8 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+
+  ╔══════════════════════════════════════════════════════════╗
+  ║  sorry-db-guard: WARN                                  ║
+  ╚══════════════════════════════════════════════════════════╝
+
+  Staged 8 .lean file(s), but `.sorry-db` is NOT staged, and a
+  fresh scan would change the catalogue (normalized sha256
+  7cc09160 → 58e20b7a).
+  Your working-tree .sorry-db was NOT modified by this check.
+
+  To refresh honestly (scan + classifier — NEVER the scan alone, which
+  strips the 26 permanent-by-design proof_kind tags):
+      bash scripts/sorry-scan.sh && python3 scripts/classify-proof-kind.py
+      git add .sorry-db && git commit --amend --no-edit
+
+  Or, if the drift is intended noise, proceed as-is — `make end` runs
+  the full scan+classify pipeline at close-out.
+
+  Bypass switches:
+      SKIP_SORRY_DB_GUARD=1 git commit ...   # skip this check
+      git commit --no-verify                  # skip all hooks
+      STRICT=1                                # escalates this WARN
+                                              # to a BLOCK in shell env
+
+
+🔍 Dashboard source staged — validating + building the bundle...
+  Source checks (shell.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  Source checks (client-app.js): comment patterns OK, escaping OK, braces balanced, brackets balanced
+  esbuild config: minify is true
+  Build output: V8 syntax OK (2,196,469 chars of client JS)
+  Build output: no known bad patterns
+  ✅ All pre-deploy validation checks passed
+  ✅ dashboard bundle builds clean
+  ✅ dashboard prose carries no stale project statistic
+✅ Pre-commit checks passed - proceeding with commit
+[codex/experimental-validation-2026-10-09 3c499d9c7] Expand experiment-bound validation and preserve failed approximations
+ 18 files changed, 1399 insertions(+), 209 deletions(-)
+ create mode 100644 PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean
+ create mode 100644 PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean
+ create mode 100644 PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean
+ create mode 100644 PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean

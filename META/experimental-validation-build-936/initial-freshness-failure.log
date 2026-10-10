@@ -1,0 +1,45 @@
+WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AxiomCarriers.lean: REFERENCE: PhysProof/Util/AssertNotAxiom.lean (session 573)
+WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AxiomCarriers.lean: "The per-declaration sibling; this module is its whole-environment inverse"
+WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AxiomCarriers.lean: REFERENCE: PhysProof/Analysis/UnboundedOperator/PVMIntegration.lean § weighted_s
+WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AxiomCarriers.lean: "The axiom whose hand-maintained 4-name blast radius measured 54, motivating thi
+WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AxiomCooccurrence.lean: REFERENCE: PhysProof/Geometry/FiberBundle/BundleHorizontalLift.lean § S5e (sessi
+WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AxiomCooccurrence.lean: "The joint-inconsistency finding this guard exists to contain, and the record
+WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AxiomCooccurrence.lean: that the [Nontrivial G] containment attempt FAILED under adversarial re-attack"
+WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AxiomCooccurrence.lean: REFERENCE: PhysProof/Util/AssertPureKernel.lean
+WARNING: Unexpected line in REFERENCES block in PhysProof/Util/AxiomCooccurrence.lean: "Per-declaration sibling; this module is its whole-environment, pairwise form"
+Scanned 676 files, found 1394 references in 292 files, 382 narratives, 437 plain-language glosses
+Signatures: 15740 tracked, no drift detected since 2026-10-09T17:24:52.441440
+  [dimensional-homogeneity] Dimensional homogeneity: 133 findings [0 critical / 17 high / 41 medium / 75 info] over 386 Measurements (73.8% tagged dimensionless)
+  [measurement-hygiene] Measurement hygiene: 75 findings [0 critical / 7 high / 0 medium / 44 low / 24 info] over 383/392 parsed records (97.7%)
+  [empirical-slack]   median approach margin: 0.66 decades   findings 42 (suppressed 6) containment violations 0
+  [unfalsifiable-prediction] Unfalsifiable-prediction: 26 findings [0 critical / 2 high / 23 medium / 1 low] + 32 informational over 245 TestablePrediction instances
+  [construction-tautology] Construction tautologies: 428 (136 undisclosed [0 high] / 292 disclosed; 68% disclosed) — 0 suppressed, 91 unfolding-lemma names excluded
+  [kernel-trust] Kernel-trust: 37 escape sites ({'native_decide': 37}) / 29 findings [0 critical] / headline: 0 direct, 4 transitive-possible, 2 refuted, 13 clear / modules: 89.1% kernel-pure, 0.9% direct, 10.1% transitive
+  [conjunct-independence] Conjunct independence: arity EARNED 1 / partial 0 / unaudited 113 (of 122 n>=3 predicates); suspicious pairs 8 pred + 15 thm; duplicate instance components 45
+  [orphan-premise] Orphan-premise: 79 findings [unreachable 14 (14 closed, 6 sorry-db done) / unsuppliable-premise 65 / no-instance 0 / placeholder-only 0] over 6884 theorems, 4351 in-repo definition sites (277 external symbols skipped)
+  [phantom-enforcement] Phantom-enforcement: 0 critical · 1 high · 18 medium · 17 info  (8 decorative type formers / 704 formers, 28 enforcement claims, 676 files, 178 unparsed bodies, of which 6 could be type formers)
+rigor-summary: re-ran 9 of 9 detectors (dimensional-homogeneity, measurement-hygiene, empirical-slack, unfalsifiable-prediction, construction-tautology, kernel-trust, conjunct-independence, orphan-premise, phantom-enforcement)
+Rigor suite: 42 actionable (0 critical / 42 high) over 9 detectors · 838 findings total
+Computing universe metrics...
+  Spectral gap λ₂ = 0.0
+  Von Neumann entropy = 8.006 bits
+  Graph energy = 634.69
+  Darwinian redundancy avg = 1.85
+  Bekenstein avg ratio = 53676.93
+  eigensolver = numpy eigvalsh · cache 0 hit / 3 miss
+decl-index: 16389 declarations across 677 files (777 KB raw, 196 KB gzipped) -> /home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.decl-index.json
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/scripts/axiom-dependency-matrix.py", line 1246, in <module>
+    main()
+    ~~~~^^
+  File "/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/scripts/axiom-dependency-matrix.py", line 1177, in main
+    fp = inputs_fingerprint()
+  File "/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/scripts/axiom-dependency-matrix.py", line 80, in inputs_fingerprint
+    return hashlib.sha256((fingerprint(INPUT_SPEC, PROJECT_DIR) + evidence_key()).encode()).hexdigest()
+                                                                  ~~~~~~~~~~~~^^
+  File "/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/scripts/validation_axiom_evidence.py", line 96, in evidence_key
+    build_state()  # refuse unbuilt or actively building inputs even on cache hits
+    ~~~~~~~~~~~^^
+  File "/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/scripts/validation_axiom_evidence.py", line 87, in build_state
+    raise RuntimeError(f'validation axiom evidence unavailable: build active or stale; stale={stale[:3]}, missing={missing[:3]}')
+RuntimeError: validation axiom evidence unavailable: build active or stale; stale=['PhysProof/Algebra/LieGroup/CompactSimple.lean', 'PhysProof/Algebra/LieGroup/MatrixLieGroup.lean', 'PhysProof/Algebra/LieGroup/Representations.lean'], missing=[]

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T17:19:54.549926",
+  "generated": "2026-10-09T20:25:05.324229",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -20466,7 +20466,7 @@
       ],
       "narrative": "This file defines the core Measurement structure that underpins all experimental\nvalidation in PhysProof. A Measurement carries a rational central value with rational\nuncertainty, full citation metadata (experiment name, source, DOI, year), and dimensional\ninformation. The interval construction maps to Set.Icc over the reals via Q-to-R\ncoercion, and the well-formedness proof (lower <= upper) is derived from non-negative\nuncertainty. The file also provides certified uncertainty propagation for addition,\nsubtraction, and scalar multiplication, each with correctness theorems proving the\npropagated interval contains the pointwise operation on original intervals. By using\nrational arithmetic throughout, all consistency proofs reduce to norm_num computations --\nno floating-point approximation is ever needed. The Lean file IS the database: every\nnumber is traceable to a published paper via its citation fields.",
       "plain": {
-        "text": "Think of a **Measurement** as a tagged ruler reading like \"2.42 give or take 0.20\" that comes stapled to the paper it was published in: the central value (the dot) sits exactly in the middle of a range whose end-caps mark the wiggle room, and the citation card travels with it as one object. The file proves the schoolbook rules for combining such readings: when you add or even subtract two of them the wiggle rooms pile up, and scaling by a factor stretches the wiggle room by that factor's size, always with a guarantee that the true value stays inside the combined range.",
+        "text": "Think of a **Measurement** as a recorded value and interval stapled to its source paper. The proof checks rules for combining the intervals: adding or subtracting values adds their widths, and scaling stretches a width by the factor's size. The resulting interval contains the operation on points already inside the input intervals. Whether the physical values lie in those intervals is an empirical and statistical question.",
         "confidence": 84,
         "breaks": "the ruler image hides that values are exact rationals (not decimals) and that the proved propagation adds uncertainties linearly, not in the quadrature/Gaussian sense an experimentalist usually assumes.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"29\" y=\"9\" width=\"22\" height=\"18\" rx=\"2\" stroke=\"var(--text2)\"/>\n  <line x1=\"36\" y1=\"9\" x2=\"44\" y2=\"9\" stroke=\"var(--text2)\" stroke-width=\"2.6\"/>\n  <line x1=\"33\" y1=\"15\" x2=\"47\" y2=\"15\" stroke=\"var(--text2)\"/>\n  <line x1=\"33\" y1=\"19\" x2=\"45\" y2=\"19\" stroke=\"var(--text2)\"/>\n  <line x1=\"33\" y1=\"23\" x2=\"42\" y2=\"23\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"27\" x2=\"40\" y2=\"43\" stroke=\"var(--text2)\"/>\n  <line x1=\"12\" y1=\"52\" x2=\"68\" y2=\"52\" stroke=\"var(--text2)\"/>\n  <line x1=\"20\" y1=\"52\" x2=\"60\" y2=\"52\" stroke=\"var(--amber)\" stroke-width=\"2.4\"/>\n  <line x1=\"20\" y1=\"46\" x2=\"20\" y2=\"58\" stroke=\"var(--amber)\" stroke-width=\"2.4\"/>\n  <line x1=\"60\" y1=\"46\" x2=\"60\" y2=\"58\" stroke=\"var(--amber)\" stroke-width=\"2.4\"/>\n  <line x1=\"40\" y1=\"45\" x2=\"40\" y2=\"59\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <circle cx=\"40\" cy=\"52\" r=\"3.4\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n</svg>"
@@ -20556,9 +20556,9 @@
           ]
         }
       ],
-      "narrative": "This module is generated. It registers every closed `TestablePrediction.isConsistent`\ntheorem in `PhysProof/Validation/` \u2014 245 of them, covering 257 of the 351\nbenchmark experiments in `data/experiment-benchmark.json` \u2014 as entries of\n`validationRegistry`, and proves `validation_omnibus_conj`, the explicit conjunction of\nall 245 consistency statements, by the tuple of the registered theorems. It also\nregisters the 81 closed refutations (`\u00ac m.consistentWith B`: a cited measurement\nproved to lie outside a rival theory's band) as `refutationRegistry`. The two length\ntheorems close by `rfl`, so the registry sizes are kernel facts, not prose. What the\nmodule does NOT do: it derives no bound, retires no axiom, and adds no experiment. It is\nan aggregation whose scientific content is entirely in the constituent files; what it\nadds is one object the owner can point at and a generator-enforced completeness contract.\nThe 94 benchmark rows it does not cover are measurements validated by bespoke\ntheorem shapes (band-membership, \u03c3-shift, disjointness) rather than a\n`TestablePrediction` instance; `data/validation-omnibus.json` lists each with its reason.",
+      "narrative": "This module is generated. It registers every closed `TestablePrediction.isConsistent`\ntheorem in `PhysProof/Validation/` \u2014 249 of them, covering 261 of the 356\nbenchmark experiments in `data/experiment-benchmark.json` \u2014 as entries of\n`validationRegistry`, and proves `validation_omnibus_conj`, the explicit conjunction of\nall 249 consistency statements, by the tuple of the registered theorems. It also\nregisters the 86 closed refutations (`\u00ac m.consistentWith B`: a cited measurement\nproved to lie outside a rival theory's band) as `refutationRegistry`. The two length\ntheorems close by `rfl`, so the registry sizes are kernel facts, not prose. What the\nmodule does NOT do: it derives no bound, retires no axiom, and adds no experiment. It is\nan aggregation whose scientific content is entirely in the constituent files; what it\nadds is one object the owner can point at and a generator-enforced completeness contract.\nThe 95 benchmark rows it does not cover are measurements validated by bespoke\ntheorem shapes (band-membership, \u03c3-shift, disjointness) rather than a\n`TestablePrediction` instance; `data/validation-omnibus.json` lists each with its reason.",
       "plain": {
-        "text": "Think of a **bound ledger** in which every page is a receipt already stamped by a\nnotary: each receipt says one measured number landed inside the window a theory\npredicted for it. This module does not stamp any new receipt. It binds the 245\nstamped pages into one volume and adds a cover sheet that says \"this volume holds\nexactly 245 pages, every one stamped\", with the page count checked by the same\nnotary. A second, thinner volume holds the 81 receipts that say a number landed\nOUTSIDE a rival theory's window, which is how a theory gets ruled out.\n\nobject also enforces completeness (the generator fails when a stamped page exists that\nthe volume omits), and \"stamped\" means a kernel-checked interval containment, which is\nnarrower than what a notary certifies.",
+        "text": "Think of a **bound ledger** in which every page is a receipt already stamped by a\nnotary: each receipt says one measured number landed inside the window a theory\npredicted for it. This module does not stamp any new receipt. It binds the 249\nstamped pages into one volume and adds a cover sheet that says \"this volume holds\nexactly 249 pages, every one stamped\", with the page count checked by the same\nnotary. A second, thinner volume holds the 86 receipts that say a number landed\nOUTSIDE a rival theory's window, which is how a theory gets ruled out.\n\nobject also enforces completeness (the generator fails when a stamped page exists that\nthe volume omits), and \"stamped\" means a kernel-checked interval containment, which is\nnarrower than what a notary certifies.",
         "confidence": 82,
         "breaks": "The ledger image suggests the binding adds nothing but convenience; the real",
         "svg": null
@@ -21307,6 +21307,15 @@
         "confidence": 77,
         "breaks": "The logbook image captures the recorded numbers, range checks and cross-derivation but drops the physics meaning \u2014 the VEV as the electroweak symmetry-breaking scale and what falsifying technicolor / a fourth generation actually says about nature.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"12\" y=\"10\" width=\"56\" height=\"60\" rx=\"3\" stroke=\"var(--text2)\"/>\n  <rect x=\"33\" y=\"6\" width=\"14\" height=\"6\" rx=\"2\" stroke=\"var(--text2)\"/>\n  <line x1=\"20\" y1=\"24\" x2=\"60\" y2=\"24\" stroke=\"var(--text2)\"/>\n  <circle cx=\"34\" cy=\"24\" r=\"3\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <circle cx=\"48\" cy=\"24\" r=\"3\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"39\" y1=\"22.4\" x2=\"43\" y2=\"22.4\" stroke=\"var(--green)\"/>\n  <line x1=\"39\" y1=\"25.6\" x2=\"43\" y2=\"25.6\" stroke=\"var(--green)\"/>\n  <circle cx=\"22\" cy=\"40\" r=\"2.5\" stroke=\"var(--text2)\"/>\n  <polyline points=\"24,38 36,30 46,26\" stroke=\"var(--green)\" stroke-width=\"2\"/>\n  <line x1=\"20\" y1=\"42\" x2=\"56\" y2=\"42\" stroke=\"var(--text2)\"/>\n  <circle cx=\"31\" cy=\"42\" r=\"3\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"31\" y1=\"54\" x2=\"37\" y2=\"60\" stroke=\"var(--red)\"/>\n  <line x1=\"37\" y1=\"54\" x2=\"31\" y2=\"60\" stroke=\"var(--red)\"/>\n  <line x1=\"45\" y1=\"54\" x2=\"51\" y2=\"60\" stroke=\"var(--red)\"/>\n  <line x1=\"51\" y1=\"54\" x2=\"45\" y2=\"60\" stroke=\"var(--red)\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean": {
+      "narrative": "The leading Coulomb spectrum fixes the ratio of the 2S\u20136P and 1S\u20132S\nfrequencies to 8/27, independently of the Rydberg scale, including any common\nreduced-mass rescaling. The new centroid resolves corrections omitted by\nthat approximation. This module proves that no choice of the common scale\nputs both transitions in their recorded intervals. Thus the data inform\nthe formal model by identifying a prediction that must be refined.",
+      "plain": {
+        "text": "A simple hydrogen formula predicts a fixed ratio between two spectral lines.\nThe newest measurement is precise enough to disagree with that ratio.\nThe proof records this disagreement and keeps the missing corrections visible.",
+        "confidence": 88,
+        "breaks": "Rejecting the leading approximation does not reject the full theory, which includes relativistic, recoil, radiative and finite-size corrections.",
+        "svg": null
       }
     },
     "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean": {
@@ -22697,6 +22706,31 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <circle cx=\"12\" cy=\"40\" r=\"2.5\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <path d=\"M14 40 Q42 13 66 40\" stroke=\"var(--green)\" stroke-width=\"2.3\"/>\n  <path d=\"M14 40 Q42 67 66 40\" stroke=\"var(--green)\" stroke-width=\"2.3\"/>\n  <circle cx=\"42\" cy=\"40\" r=\"9\" stroke=\"var(--text2)\"/>\n  <circle cx=\"42\" cy=\"40\" r=\"4.5\" stroke=\"var(--text2)\"/>\n  <circle cx=\"42\" cy=\"40\" r=\"1.4\" fill=\"var(--text2)\" stroke=\"var(--text2)\"/>\n  <line x1=\"69\" y1=\"28\" x2=\"69\" y2=\"52\" stroke=\"var(--text2)\"/>\n  <line x1=\"71\" y1=\"34\" x2=\"77\" y2=\"34\" stroke=\"var(--text2)\"/>\n  <line x1=\"71\" y1=\"40\" x2=\"77\" y2=\"40\" stroke=\"var(--green)\" stroke-width=\"2.3\"/>\n  <line x1=\"71\" y1=\"46\" x2=\"77\" y2=\"46\" stroke=\"var(--text2)\"/>\n</svg>"
       }
     },
+    "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Somaschi et al., \"Near-optimal single-photon sources in the solid state\", Nature Photonics 10, 340-345 (2016)",
+          "url": "https://arxiv.org/abs/1510.06499",
+          "doi": "10.1038/nphoton.2016.23",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "QD3 under resonant excitation: g2(0) = 0.0028 \u00b1 0.0012 at 0.75 P_pi.",
+          "urls": [
+            "https://arxiv.org/abs/1510.06499"
+          ]
+        }
+      ],
+      "narrative": "The classical g2 floor comes from a mathematical constraint: nonnegative\nvariance forces the second intensity moment to be at least the squared mean.\nAt positive mean their ratio is at least one. This file proves that fact for\nfinite probability mixtures and proves that no such ratio lies in the\nSomaschi QD3 measurement's reported interval [0.0016, 0.0040]. The small\npositive measured impurity is not equated to the ideal Fock value zero.",
+      "plain": {
+        "text": "A lamp that flickers has at least as much squared brightness on average as\na perfectly steady lamp with the same mean brightness. That gives classical\nintensity models a floor. The recorded photon coincidences fall well below\nit, even across the whole reported error interval.",
+        "confidence": 86,
+        "breaks": "A detector records photon coincidences, not brightness itself; relating those records to classical intensity moments is an experimental modeling assumption.",
+        "svg": null
+      }
+    },
     "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean": {
       "references": [
         {
@@ -22968,6 +23002,45 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"16\" y1=\"74\" x2=\"16\" y2=\"8\" stroke=\"var(--text2)\"/>\n  <line x1=\"10\" y1=\"9\" x2=\"74\" y2=\"9\" stroke=\"var(--text2)\" stroke-dasharray=\"2 3\"/>\n  <line x1=\"10\" y1=\"42\" x2=\"74\" y2=\"42\" stroke=\"var(--red)\" stroke-dasharray=\"3 3\"/>\n  <line x1=\"36\" y1=\"18\" x2=\"36\" y2=\"24\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <line x1=\"31\" y1=\"18\" x2=\"41\" y2=\"18\" stroke=\"var(--green)\"/>\n  <line x1=\"31\" y1=\"24\" x2=\"41\" y2=\"24\" stroke=\"var(--green)\"/>\n  <circle cx=\"36\" cy=\"21\" r=\"1.8\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"56\" y1=\"9\" x2=\"56\" y2=\"14\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <line x1=\"51\" y1=\"9\" x2=\"61\" y2=\"9\" stroke=\"var(--green)\"/>\n  <line x1=\"51\" y1=\"14\" x2=\"61\" y2=\"14\" stroke=\"var(--green)\"/>\n  <circle cx=\"56\" cy=\"11.5\" r=\"1.8\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n</svg>"
       }
     },
+    "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Erven et al., \"Experimental three-photon quantum nonlocality under strict locality conditions\", Nature Photonics 8, 292-296 (2014)",
+          "url": "https://arxiv.org/abs/1309.1379",
+          "doi": "10.1038/nphoton.2014.50",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Figure 2 and the abstract report M = 2.77 \u00b1 0.08.",
+          "urls": [
+            "https://arxiv.org/abs/1309.1379"
+          ]
+        },
+        {
+          "type": "PAPER",
+          "citation": "Hamel et al., \"Direct generation of three-photon polarization entanglement\", Nature Photonics 8, 801-807 (2014)",
+          "url": "https://arxiv.org/abs/1404.7131",
+          "doi": "10.1038/nphoton.2014.218",
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Table I separates Mermin 3.04 \u00b1 0.10 from Svetlichny 4.88 \u00b1 0.16.",
+          "urls": [
+            "https://arxiv.org/abs/1404.7131"
+          ]
+        }
+      ],
+      "narrative": "The Mermin operator has norm four in the repo's three-qubit Pauli model.\nIts classical counterpart cannot exceed two, even when the deterministic\nassignments are mixed with arbitrary nonnegative probabilities adding to one.\nThe entire reported intervals of Erven 2014 and Hamel 2014 lie between these\nlimits. The proofs therefore rule out every finite classical mixture whose\npredicted absolute correlation is required to lie in those intervals. They\ndo not derive the observations, close the detection loophole, or assign a\nfrequentist significance to an interval. The signed and absolute parameters\nare distinguished explicitly, matching the experimental convention.",
+      "plain": {
+        "text": "Mixing recipes that each make at most two portions cannot produce more than\ntwo portions on average. The classical Mermin models obey that rule; the\nquantum operator permits four. Both laboratory intervals sit above two and\nbelow four, so no classical recipe mixture can hit them.",
+        "confidence": 85,
+        "breaks": "Portions stand for signed correlations and their absolute value. Experimental error bars and fair sampling are assumptions about the apparatus, not guarantees supplied by this averaging argument.",
+        "svg": null
+      }
+    },
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean": {
       "references": [
         {
@@ -23172,7 +23245,7 @@
           "abstract": null,
           "cited_by": 350,
           "open_access": null,
-          "description": "No-go theorem: linear-optics Bell-state measurement using beamsplitters and photon counting can unambiguously distinguish at most 3 of 4 Bell states. Caps superdense-coding capacity at log\u2082(3) \u2248 1.585 bits/qubit.",
+          "description": "",
           "urls": [
             "https://arxiv.org/abs/quant-ph/9809016"
           ]
@@ -23186,7 +23259,7 @@
           "abstract": null,
           "cited_by": 1500,
           "open_access": null,
-          "description": "First experimental realization of superdense coding. Used linear-optics BSM, reaching ~1.13 bits/qubit (limited by the 3-state L\u00fctkenhaus bound + detector inefficiency).",
+          "description": "First experimental realization of superdense coding. Used linear-optics BSM, reaching ~1.13 bits/qubit (limited by the three-outcome analyzer reference + detector inefficiency).",
           "urls": [
             "https://doi.org/10.1103/PhysRevLett.76.4656"
           ]
@@ -23206,12 +23279,21 @@
           ]
         }
       ],
-      "narrative": "This file formalizes three superdense-coding benchmark values as\nrational literals with appropriate theoretical bounds. The Barreiro\n2008 experimental value (1.63 \u00b1 0.02 bits/qubit) demonstrates that\nhyperentanglement can surpass the linear-optics bound log\u2082(3) \u2248 1.585\nbits/qubit (L\u00fctkenhaus-Calsamiglia-Suominen 1999) and approach the\nBennett-Wiesner quantum maximum of 2 bits/qubit. A Popper-style\nfalsifier asserts that any measurement exceeding 2 bits/qubit would\nviolate quantum mechanics. Zero sorrys, zero axioms. Domain:\nquantum_info, extending the domain from 13 to 16 entries.",
+      "narrative": "This file formalizes three superdense-coding benchmark values as\nrational literals with appropriate theoretical bounds. The Barreiro\n2008 experimental value (1.63 \u00b1 0.006 bits/qubit) demonstrates that\nhyperentanglement can surpass the linear-optics bound log\u2082(3) \u2248 1.585\nbits/qubit (L\u00fctkenhaus-Calsamiglia-Suominen 1999) and approach the\nBennett-Wiesner quantum maximum of 2 bits/qubit. A rival-band refutation proves that the encoded Barreiro interval is not\ncontained in [2.1, infinity); no general physical impossibility theorem is claimed. Zero sorrys, zero project axioms. Domain: quantum_info.",
       "plain": {
-        "text": "Imagine you and a friend each tore off half of a matching ticket stub in advance; later you mail only your half, but by flipping it one of four ways first you let your friend read off two letters instead of one. This file is the **record book** for that trick, drawn here as a rising scale of bits-per-qubit: it pins three exact marks in order \u2014 the cheap-equipment limit (1.585), the best lab result (1.63) sitting just above it, and the hard ceiling no one can beat (2) \u2014 and proves they line up that way, with a standing rule that any reported result above the ceiling is automatically thrown out as impossible.",
+        "text": "Imagine you and a friend each tore off half of a matching ticket stub in advance; later you mail only your half, but by flipping it one of four ways first you let your friend read off two letters instead of one. This file is the **record book** for that trick, drawn here as a rising scale of bits-per-qubit: it pins three exact marks in order \u2014 the restricted-analyzer reference (1.585), one lab result (1.63) sitting just above it, and the ideal two-qubit protocol reference (2) \u2014 and proves they line up that way, with a check that a reported interval above the ceiling would require revisiting the model or measurement assumptions.",
         "confidence": 80,
-        "breaks": "The rising scale and ticket halves dramatize the protocol, but the file only kernel-proves the numeric ordering 1.585 < 1.63 < 2 plus the rate-above-2 falsifier and the log2(4)=2 cross-reference; the actual two-bits-from-one-qubit mechanism is cited prose, not formalized here.",
+        "breaks": "The rising scale and ticket halves dramatize the protocol, but the file only kernel-proves the numeric ordering 1.585 < 1.63 < 2 plus the fixed-datum rival-band refutation and the log2(4)=2 cross-reference; the actual two-bits-from-one-qubit mechanism is cited prose, not formalized here.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"16\" y1=\"66\" x2=\"16\" y2=\"18\" stroke=\"var(--text2)\"/>\n  <line x1=\"12\" y1=\"62\" x2=\"20\" y2=\"62\" stroke=\"var(--text2)\"/>\n  <line x1=\"12\" y1=\"46\" x2=\"20\" y2=\"46\" stroke=\"var(--amber)\"/>\n  <line x1=\"10\" y1=\"20\" x2=\"46\" y2=\"20\" stroke=\"var(--text2)\" stroke-width=\"2.4\"/>\n  <line x1=\"30\" y1=\"60\" x2=\"30\" y2=\"44\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <polyline points=\"26,48 30,43 34,48\" stroke=\"var(--green)\" stroke-width=\"2.4\"/>\n  <circle cx=\"30\" cy=\"40\" r=\"3.2\" fill=\"var(--green)\" stroke=\"var(--green)\"/>\n  <line x1=\"24\" y1=\"8\" x2=\"34\" y2=\"16\" stroke=\"var(--red)\"/>\n  <line x1=\"34\" y1=\"8\" x2=\"24\" y2=\"16\" stroke=\"var(--red)\"/>\n  <rect x=\"50\" y=\"56\" width=\"8\" height=\"9\" rx=\"1\" stroke=\"var(--text2)\"/>\n  <rect x=\"64\" y=\"56\" width=\"8\" height=\"9\" rx=\"1\" stroke=\"var(--text2)\"/>\n  <line x1=\"58\" y1=\"60.5\" x2=\"64\" y2=\"60.5\" stroke=\"var(--text2)\" stroke-dasharray=\"2 2\"/>\n</svg>"
+      }
+    },
+    "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean": {
+      "narrative": "Four orthogonal Bell states provide the alphabet behind the ideal two-bit\nreference. The logarithm of three is bracketed by exact integer-power\ninequalities in the imported module. The entire reported Williams interval\n[1.647, 1.683] exceeds log2(3) and stays below log2(4). This rejects a rate\nceiling of log2(3) for this fitted record; it does not prove the applicability\nof that ceiling to arbitrary optical equipment. Time-polarization\nhyperentanglement provides an extra resource beyond the restricted analyzer.",
+      "plain": {
+        "text": "The apparatus distinguishes messages well enough that its fitted capacity\nbeats the three-message reference, while staying below the ideal four-message\nreference. The proof checks the whole reported interval against exact bounds.",
+        "confidence": 82,
+        "breaks": "Device modeling and the statistical fit remain external to the proof.",
+        "svg": null
       }
     },
     "PhysProof/Validation/QuantumInfo/TeleportationTest.lean": {
@@ -23777,12 +23859,12 @@
     }
   },
   "stats": {
-    "files_with_references": 290,
-    "files_with_narratives": 378,
-    "files_with_plain": 433,
-    "total_entries": 1391,
+    "files_with_references": 292,
+    "files_with_narratives": 382,
+    "files_with_plain": 437,
+    "total_entries": 1394,
     "by_type": {
-      "PAPER": 1172,
+      "PAPER": 1175,
       "TEXTBOOK": 209,
       "EXPERIMENT": 3,
       "OPEN": 7

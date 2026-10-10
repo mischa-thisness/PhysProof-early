@@ -1,0 +1,28 @@
+# Override the repository-wide research/ exclusion for this authored evidence set.
+!research/
+!research/**
+
+# Local vault/cache and generated skill copies.
+.hyperresearch/
+.claude/
+CLAUDE.md
+
+# Downloaded primary papers and raw responses stay local; hashes are retained.
+research/raw/
+research/temp/*
+!research/temp/evidence-digest.md
+!research/temp/source-tensions.json
+!research/temp/coverage-gaps.md
+!research/temp/coverage-matrix.md
+!research/temp/redundancy-audit.md
+!research/temp/corpus-critic-results.md
+!research/temp/post-critic-fetch-log.md
+!research/temp/synthesis-receipt.json
+!research/temp/gap-result-barreiro.md
+!research/temp/gap-result-somaschi.md
+
+# Full repository source snapshots duplicate the versioned Lean/data files.
+research/notes/repo-*.md
+
+# Short authored code-scope analysis, not a duplicate source snapshot.
+!research/notes/repo-awareness-scope.md

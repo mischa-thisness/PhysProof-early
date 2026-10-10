@@ -10,10 +10,10 @@ work.
 
 ## The thesis
 
-Validation files in `PhysProof/Validation/*.lean` are not "tests that
-check the library compiles against reality." They are **theorems** whose
-conclusion includes a measurement and whose proof demonstrates agreement
-within a declared bound. The shape is:
+Validation files in `PhysProof/Validation/*.lean` encode external observations
+and prove mathematical comparisons with explicit model bounds. The kernel
+checks the comparison, not that an apparatus produced the recorded numbers.
+A desired prediction-to-observation bridge can have this shape:
 
 ```
 ∃ theory : Theoretical,
@@ -22,9 +22,11 @@ within a declared bound. The shape is:
   ∧ falsifier_condition
 ```
 
-This is a `TestablePrediction` in the `Validation/TestablePrediction.lean`
-typeclass sense, and every file in `Validation/` instantiates it for one
-or more concrete experiments.
+The actual `TestablePrediction` interface stores a measurement and a set of
+allowed values. Its `isConsistent` proposition means the **whole encoded
+measurement interval is contained in that set**. This is different from a
+predicted point belonging to a confidence interval, and does not by itself
+derive the bound. Other files provide bespoke band claims or refutations.
 
 ## Why "proof strategy" and not "testing"
 
@@ -34,13 +36,21 @@ The difference is in what counts as success.
 The measurement is external ground truth; the theorem is the artifact.
 Adding more tests doesn't change the theorem.
 
-**Proof-strategy framing** — "the measurement *is* a theorem whose
-agreement bound carries mathematical content." Adding more benchmarks
-grows the library's proved surface area, fills domain gaps, and can
-reveal cross-benchmark structure that wasn't in the original theorem
-set. The ~200 experiments in `data/experiment-benchmark.json` (live
-count in `stats.total_experiments`) are theorems in the library, not
-inputs to it.
+**Proof-strategy framing** — observations motivate sharper mathematical
+predictions and expose missing assumptions or failed approximations. The
+measurement values remain external inputs. Agreement can constrain a model;
+it does not prove its axioms. A failed comparison must remain visible until
+the model or transcription is repaired with evidence. The benchmark rows in
+`data/experiment-benchmark.json` include apparatus observations, fitted
+parameters, lattice computations and exact theoretical references; they are
+not a count of independent experiments or physical laws validated.
+
+The single theorem `PhysProof.unified_validation_expanded` collects the
+registered comparisons and refutations and named derived-model certificates.
+Registration, an authored source-to-derivation review, pure-kernel closure and
+dependence on a project axiom are separate evidence layers. In particular,
+a pure-kernel theorem may test a concrete model while depending on no project
+axiom at all. No finite registry establishes coverage of all known physics.
 
 The information-thermodynamic triangle (sessions 269–273) is the
 existence proof. Three separately-motivated validation files
@@ -69,8 +79,12 @@ session-271/272 breadth arc the per-file time dropped from ~90 min to
 2. **Theoretical bound** — the closed-form or computable prediction
    from the governing theory. Usually a ratio, a commutation relation,
    or a Landauer-type inequality.
-3. **Consistency proof** — that `predicted_value ∈ [measured - σ, measured + σ]`
-   for some `σ`. This is a Lean proof term, not a hand-wave.
+3. **Consistency proof** — for `TestablePrediction`, that the encoded
+   measurement interval is contained in the theoretical bound. A separate
+   theorem is needed for a predicted point in a measured interval. Record
+   whether the width is a standard uncertainty, a confidence interval, a
+   numerical enclosure or an unspecified published error; never infer a
+   confidence level from interval containment alone.
 4. **Popper falsifier** — a decidable condition that would *refute*
    the theory if the measurement moved outside bounds. Makes the
    prediction scientifically contentful.

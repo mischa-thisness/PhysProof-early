@@ -1,0 +1,618 @@
+{
+  "generated_at_utc": "2026-10-10T02:29:39+00:00",
+  "scope": "Exact Git-visible authored research artifacts; raw source bodies, caches and duplicate draft bodies excluded. This manifest excludes its own hash.",
+  "file_count": 122,
+  "total_bytes": 4112840,
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 880,
+      "sha256": "a14355aec06dd58c77b8c6580c572a0e11837981e7338cba9a9228a3f11dd1b9"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2180,
+      "sha256": "b4dae0ff0a3d2db186893137a37df23a7d1be5429f45e743fff4f7e592b58aab"
+    },
+    {
+      "path": "research/audit-metadata-repairs.json",
+      "bytes": 520,
+      "sha256": "ea16b0279c17d697c85a92e5d8cf06c5ee6991e8204a229a80101d0ba94b0222"
+    },
+    {
+      "path": "research/audit-summary.json",
+      "bytes": 3986,
+      "sha256": "56066f318431e1e7e2120bc1dcf4a2194809d684056d0edd98e8b2e96d9d3522"
+    },
+    {
+      "path": "research/audit_findings.json",
+      "bytes": 2588,
+      "sha256": "7802394ae7dada27725a898267f270092452c72ea02aa5fb9be338f0f0da9f67"
+    },
+    {
+      "path": "research/barreiro-prepared-patch-review.json",
+      "bytes": 2584,
+      "sha256": "8bd52eb4096b4d1a214cdf251dc19066c7c72d8e47b989580626be55cf2ff54a"
+    },
+    {
+      "path": "research/baseline-benchmark.json",
+      "bytes": 322128,
+      "sha256": "6c1c0f2c469c1c70014ca8187d7d03af68c297f28a2b3d28595df24acfce5782"
+    },
+    {
+      "path": "research/baseline-summary.json",
+      "bytes": 2438,
+      "sha256": "9f1ab7e61c5c8d00d84cb82c920e915ffe6927368cccf1bf8fa399ef660d8d16"
+    },
+    {
+      "path": "research/bridge-priority-queue.json",
+      "bytes": 5102,
+      "sha256": "514a9d354cea0a7a1151537a35b2dd35e817faba3f0ff449c23b276901c5d19d"
+    },
+    {
+      "path": "research/comparisons.md",
+      "bytes": 4601,
+      "sha256": "de2c3503cfe208d2e8409ae2bf3331044da25dd66a2b83d44b3d47b190171982"
+    },
+    {
+      "path": "research/corpus-critic-gaps.json",
+      "bytes": 5290,
+      "sha256": "b583aa6109a20596524c2a18ed8095035f3204a4d369ae0e84e0076abb6d8379"
+    },
+    {
+      "path": "research/critic-findings-depth.json",
+      "bytes": 3937,
+      "sha256": "0d0b5678d17716826c1d65bcdf1923b94902b545f47859c27b582e793073f4e9"
+    },
+    {
+      "path": "research/critic-findings-dialectic.json",
+      "bytes": 4628,
+      "sha256": "4e767dc8feec9691407a57fc232f745ad5b2948ee39b605d1e5aaa233b7b9c3a"
+    },
+    {
+      "path": "research/critic-findings-instruction.json",
+      "bytes": 21,
+      "sha256": "8aa973100a15bf817985395637131e838cf84e427be4792583def923f020f5fa"
+    },
+    {
+      "path": "research/critic-findings-width.json",
+      "bytes": 4453,
+      "sha256": "19364271efc31c832162cf260d7b79784854f49894edeb9869ebc738e616f29e"
+    },
+    {
+      "path": "research/domain-map.md",
+      "bytes": 3784,
+      "sha256": "00a481e870adcdd877a5bf9d69bc5e174b8920defaed47e5f041e69aded564ae"
+    },
+    {
+      "path": "research/integration-status-edit-log.json",
+      "bytes": 824,
+      "sha256": "520473af59a60dd084a5a354660a64613ece5790d5a25165427b62c63570fa68"
+    },
+    {
+      "path": "research/integration-status.json",
+      "bytes": 11736,
+      "sha256": "43fe8749859ea762d85677dc7e104ebb03aa329f5af88ae3c264d61c4df1c775"
+    },
+    {
+      "path": "research/ledger-additional.jsonl",
+      "bytes": 2109,
+      "sha256": "3f31e2beb2f4ba12399bea874028ffc81451996223072bbd0b8de3d9cd40ed73"
+    },
+    {
+      "path": "research/ledger-gravity-particle.jsonl",
+      "bytes": 58378,
+      "sha256": "be8bd00c593cdefdbaf03a581e409a87fa400374e86428e56ce0be5f99011bdc"
+    },
+    {
+      "path": "research/ledger-quantum-atomic.jsonl",
+      "bytes": 58417,
+      "sha256": "2579fbb3901c8d53aa24abdae5907f12b5a3557b1b71045374e4bfe8d633c8ad"
+    },
+    {
+      "path": "research/lint-results.json",
+      "bytes": 1807,
+      "sha256": "bdda68f0a37df79b0d955c97a8c5417452b53c35ab04952492b4cfe82be9875d"
+    },
+    {
+      "path": "research/loci-a.json",
+      "bytes": 7445,
+      "sha256": "b5716e8625147141369061557db6f65d4be32ad0d28a453b5e1d3bda05963d23"
+    },
+    {
+      "path": "research/loci-b.json",
+      "bytes": 7455,
+      "sha256": "185f2c544d4f08bc9056185c44b7cab4cac69c3d36f72d5018656f226124cea0"
+    },
+    {
+      "path": "research/loci.json",
+      "bytes": 3487,
+      "sha256": "835132f6a119b6134f56b387a4e54ccc3e202da0024311a72adfc20a8b517e4b"
+    },
+    {
+      "path": "research/notes/aimet-2025.md",
+      "bytes": 1032,
+      "sha256": "9d6a73cf955b3e2f6f54e96a2a97f90a04a39c01b7da268fd34007da48d9cd34"
+    },
+    {
+      "path": "research/notes/final_report_physics-validation-expansion.md",
+      "bytes": 28628,
+      "sha256": "f64f20bccc827a824a40aab7fd196e67ddc2745d66fea87e11b340af94e5eca3"
+    },
+    {
+      "path": "research/notes/gravity-particle-01.md",
+      "bytes": 1646,
+      "sha256": "90472d5af4fcd8e1bffff3a53a1f238ef32d0b1fe6cbe1a0b4ce961b34510a60"
+    },
+    {
+      "path": "research/notes/gravity-particle-02.md",
+      "bytes": 2992,
+      "sha256": "14ccd05c8a625e5f9f5195ff163d0f3b974ca6c819ccd968bb90045da470a8b9"
+    },
+    {
+      "path": "research/notes/gravity-particle-03.md",
+      "bytes": 1629,
+      "sha256": "1c48de1a9591df668a5d7d16132f859b0627ac51b0875b6984a099cabf2a72e1"
+    },
+    {
+      "path": "research/notes/gravity-particle-04.md",
+      "bytes": 1712,
+      "sha256": "0e8ec90b50f9f64e914d034586ce973b0b0f1299a4690c167bd9b8178167808c"
+    },
+    {
+      "path": "research/notes/gravity-particle-05.md",
+      "bytes": 1734,
+      "sha256": "263460470091c446c05e37a9c88c19809f393cd20820982fba44fce3a83ae6a1"
+    },
+    {
+      "path": "research/notes/gravity-particle-06.md",
+      "bytes": 1594,
+      "sha256": "0dba5effd1a4372ed9b672c99e6377d335d5d66bbb6a7203557a785a4ca87490"
+    },
+    {
+      "path": "research/notes/gravity-particle-07.md",
+      "bytes": 1724,
+      "sha256": "5cdd91beadc0cf823f2a9d0e42395152aed24c6c4980197459b330d067cefa9a"
+    },
+    {
+      "path": "research/notes/gravity-particle-08.md",
+      "bytes": 1823,
+      "sha256": "24a4fe0c28c362cf10b3875155d90ddf9487cee76358c915c0bbd0b0fa6cd5a3"
+    },
+    {
+      "path": "research/notes/gravity-particle-09.md",
+      "bytes": 1696,
+      "sha256": "5d806bd1bc09057380449a8acea232ce70d28ba7fb6ce9e730558798a26c4801"
+    },
+    {
+      "path": "research/notes/gravity-particle-10.md",
+      "bytes": 1852,
+      "sha256": "fd6e4f586b8437248c772bc26290e9509716449349784256b03203328ee2e3db"
+    },
+    {
+      "path": "research/notes/gravity-particle-11.md",
+      "bytes": 1742,
+      "sha256": "ed04711ed7b54fda8a1bb4ed5fdfa034cb4fe0b573b5cba92bb9e5f8508891a7"
+    },
+    {
+      "path": "research/notes/gravity-particle-12.md",
+      "bytes": 1911,
+      "sha256": "01473c1ecf1ac783b3aa1d41484a92faf659e14be833d4af616ef17b0a362fde"
+    },
+    {
+      "path": "research/notes/gravity-particle-13.md",
+      "bytes": 1758,
+      "sha256": "9b86004540da8a07721e06dc987584dc9fbcbac8e6051fb19ccec9c8ca71c425"
+    },
+    {
+      "path": "research/notes/gravity-particle-14.md",
+      "bytes": 1647,
+      "sha256": "686af7652b0f9be9859c801448922ac00b16e59c7ab111a262f5b75a932d3da3"
+    },
+    {
+      "path": "research/notes/gravity-particle-15.md",
+      "bytes": 1892,
+      "sha256": "50e57d386b72c5075e0d64b74186ac055122070386894377f1d5c8a2ba5467ca"
+    },
+    {
+      "path": "research/notes/gravity-particle-16.md",
+      "bytes": 1795,
+      "sha256": "5479ca5fc88a27056077eeef836548f16a47e787080875ec04d60591a9904081"
+    },
+    {
+      "path": "research/notes/gravity-particle-17.md",
+      "bytes": 1815,
+      "sha256": "689688b994eb4b156378ac19b47782796e8845ce76e03490f5f195bd85194140"
+    },
+    {
+      "path": "research/notes/gravity-particle-18.md",
+      "bytes": 1754,
+      "sha256": "95dc44e12d792a65619a503f1d300a41426408124fb1bbb99fd7e8b489ea47ab"
+    },
+    {
+      "path": "research/notes/gravity-particle-19.md",
+      "bytes": 1756,
+      "sha256": "17209441c279d6b7d33486ca83bba878d692d2f8268b6f3eabf8a7fde4f54f47"
+    },
+    {
+      "path": "research/notes/gravity-particle-20.md",
+      "bytes": 1819,
+      "sha256": "f5870124f45084f6c8ab86c75612c960f9f3c2ad2a5c8dd27524ab13cfff58c0"
+    },
+    {
+      "path": "research/notes/gravity-particle-21.md",
+      "bytes": 1870,
+      "sha256": "7f761640cc70615a706cc38172cff11e6344e41642a9c0d4f24249a0b39d69c3"
+    },
+    {
+      "path": "research/notes/gravity-particle-22.md",
+      "bytes": 1861,
+      "sha256": "cfb87f30597281f756842a7a81ce75dea81532717541336661802f897e243950"
+    },
+    {
+      "path": "research/notes/gravity-particle-23.md",
+      "bytes": 1903,
+      "sha256": "4b3505cbae341855e0f42994a567a59524b304e83d8c1a0d9f0d6cd6bbcd974d"
+    },
+    {
+      "path": "research/notes/gravity-particle-24.md",
+      "bytes": 1977,
+      "sha256": "3bb5671d9610bd4fcc47be66e165af6e69c2120e9816dc38156ada96cc317d72"
+    },
+    {
+      "path": "research/notes/gravity-particle-25.md",
+      "bytes": 1890,
+      "sha256": "0e8bbc74dbc655554ff34bcc7734b7d1151492675e50b603330ab5acd80f01f4"
+    },
+    {
+      "path": "research/notes/gravity-particle-26.md",
+      "bytes": 1835,
+      "sha256": "9bb876b4cd867ef8633e14cc1e28358b868ab2fdd5532f5df432a1d5dee0afb1"
+    },
+    {
+      "path": "research/notes/gravity-particle-27.md",
+      "bytes": 1850,
+      "sha256": "64b4035058eb9050a600c111a73b28f5e8127b9bb21206347458eaa5c32fd3cd"
+    },
+    {
+      "path": "research/notes/gravity-particle-28.md",
+      "bytes": 1972,
+      "sha256": "b009062599ef51b11900c0660e3decb09a067aee3d6f0b8c9bcb444580dce049"
+    },
+    {
+      "path": "research/notes/gravity-particle-29.md",
+      "bytes": 2005,
+      "sha256": "5635fa0972eaa54ced3473db540ffacd4f4122d4769b014dd70e8f9149e2a445"
+    },
+    {
+      "path": "research/notes/gravity-particle-30.md",
+      "bytes": 1933,
+      "sha256": "bfc93e93035c72e77d32a57d8f16b5b01ab75fe3da5c9b476ef9fd2ae7c038a1"
+    },
+    {
+      "path": "research/notes/interim-interval-and-apparatus.md",
+      "bytes": 13157,
+      "sha256": "33970cef4bd42ab7d892c7258da276069cbe257a9d371d7b6e5a4e98fe07d7a6"
+    },
+    {
+      "path": "research/notes/interim-scope-and-prediction.md",
+      "bytes": 9676,
+      "sha256": "4455d462ea1b4cac58a7a05bb0715fc17f9b5ba1b6c60ef482947052215e17f2"
+    },
+    {
+      "path": "research/notes/method-codata-2022.md",
+      "bytes": 539,
+      "sha256": "89ff621c43966b9d8d9c6b36a74b45ca2e41759cb6aef373170c5eddeb92d1b0"
+    },
+    {
+      "path": "research/notes/method-gum.md",
+      "bytes": 614,
+      "sha256": "d2c4cf6db0e46f20ab17e2a4795fa535e233be721719b875cc39914a9b226543"
+    },
+    {
+      "path": "research/notes/method-si.md",
+      "bytes": 476,
+      "sha256": "556143b9fce9b94f33793ca1787ba17e92ad3ce9cb48d79c0a6ad4419620c18d"
+    },
+    {
+      "path": "research/notes/new-hydrogen-2026.md",
+      "bytes": 1598,
+      "sha256": "51d300c6cb6f5ac8d7d1174b4756ee2be62ccb354ca9c0ca5f924f87f98521c3"
+    },
+    {
+      "path": "research/notes/qa-ansmann2009.md",
+      "bytes": 1524,
+      "sha256": "f5cf7b4d4812bc6781c53eb3b577fc5aaffbf627f1e40f61aecd82cb928a14a2"
+    },
+    {
+      "path": "research/notes/qa-barreiro2008-audit.md",
+      "bytes": 2945,
+      "sha256": "de2ad81f6b91c2653e6ddcba8200284b9a63f1ec67fa117b48645ade4ebb04ae"
+    },
+    {
+      "path": "research/notes/qa-bcs-citation-defect.md",
+      "bytes": 1254,
+      "sha256": "f4054060e138b2bc64b2f3f1239ffd35964834e37f5be6a5020f99c91c1eb58c"
+    },
+    {
+      "path": "research/notes/qa-berkeland1995.md",
+      "bytes": 1475,
+      "sha256": "f588a3f0ef2003269851a4d08b935f14966fb1853b9740e874ef12806e388b6a"
+    },
+    {
+      "path": "research/notes/qa-beyer2017.md",
+      "bytes": 1502,
+      "sha256": "52e8b13398cfc0b57522889bf7cbfa8955376f9bacb0b3ede4c54daf3785fe26"
+    },
+    {
+      "path": "research/notes/qa-bezginov2019.md",
+      "bytes": 1564,
+      "sha256": "d60515481b08ef97657a41af24e7dab20331ff0fa857703576e3a573eaa3154b"
+    },
+    {
+      "path": "research/notes/qa-bigbell2018.md",
+      "bytes": 1589,
+      "sha256": "ae4735f37162996eba41e4e01615e220d9fa289cc3c91eaed212e4d8ff83aeb2"
+    },
+    {
+      "path": "research/notes/qa-brain2012.md",
+      "bytes": 2220,
+      "sha256": "b01ee85cc7fc6728073c80c61d0ef774bfffc9462c6a858a96b01886b1df4e91"
+    },
+    {
+      "path": "research/notes/qa-brandt2022.md",
+      "bytes": 1311,
+      "sha256": "f03099f72cd0afe1acf4dc42f8668106fe614cd424415df34073cceb2e20e1e5"
+    },
+    {
+      "path": "research/notes/qa-co-nist.md",
+      "bytes": 1372,
+      "sha256": "f7944f38a682d29eeb87b08f6f8f2382445b7949350f42728c39bf686aeed5fa"
+    },
+    {
+      "path": "research/notes/qa-codata2018.md",
+      "bytes": 1545,
+      "sha256": "bfeda9957bb3feb7cecb635908d02e7ba27d279776c04942456ab8fab4e85cb3"
+    },
+    {
+      "path": "research/notes/qa-deaver1961.md",
+      "bytes": 1349,
+      "sha256": "72d33d035676730064fd6393f2f0e0828f0dc9b17b52bbde5c46764885c075d4"
+    },
+    {
+      "path": "research/notes/qa-erven2014.md",
+      "bytes": 1802,
+      "sha256": "56bbedab1bc31967f56c1d624f75dd9a337ea4a9392de329ed5b612b507f2af1"
+    },
+    {
+      "path": "research/notes/qa-fee1993.md",
+      "bytes": 1661,
+      "sha256": "9e2275203953f91bb0736ec5196755f52ca08010667baba46c6263577252a895"
+    },
+    {
+      "path": "research/notes/qa-fnal2025.md",
+      "bytes": 1605,
+      "sha256": "0f7950a295821f1760c5293ce2d243001c5940dd85975684906516d6cfda846d"
+    },
+    {
+      "path": "research/notes/qa-gaudenzi2018.md",
+      "bytes": 1543,
+      "sha256": "0cf84e376cfc9dd4de94438524857deb243413bd58b2c6eeb261d1fa36944400"
+    },
+    {
+      "path": "research/notes/qa-grinin2020.md",
+      "bytes": 1602,
+      "sha256": "5904d6d808b9d4058e5a2d7493db2820bec49b048cf3012d1d36955fa212ca1c"
+    },
+    {
+      "path": "research/notes/qa-hamel2014.md",
+      "bytes": 1079,
+      "sha256": "db407a4d9f9495ef60d15db5da54478f754d2b4d9533720ebdce76ca9ad42264"
+    },
+    {
+      "path": "research/notes/qa-hensen2016.md",
+      "bytes": 1678,
+      "sha256": "b5a0595590f6392240080850b1ba1f7b7296588a3988032d028789742da2a5ef"
+    },
+    {
+      "path": "research/notes/qa-hong2016.md",
+      "bytes": 1571,
+      "sha256": "1d2d2aeafe04a1e2ec2676d3ca3fa37d62e020af2d857af30b89318d2f652bc3"
+    },
+    {
+      "path": "research/notes/qa-jun2014.md",
+      "bytes": 1447,
+      "sha256": "c07fb419ec04047b1b2fd8b96e1fedbb01cc7983833b8314d1eb28ce7aab2c74"
+    },
+    {
+      "path": "research/notes/qa-koski2014.md",
+      "bytes": 1362,
+      "sha256": "c6d2c1e1c1f54c4a88a5ca33673cafc1e639dabdee91bf48375b8a58097f6558"
+    },
+    {
+      "path": "research/notes/qa-matsukevich2008.md",
+      "bytes": 1511,
+      "sha256": "03b54468867441b70d0a56592df9ef5edbed9611dfdfd9909b682c3a6f458e5f"
+    },
+    {
+      "path": "research/notes/qa-matveev2013.md",
+      "bytes": 1694,
+      "sha256": "7dd4eefa01a8a455e4a0c920b5b98491e92cad2ebf9d5d057e9bace612402dec"
+    },
+    {
+      "path": "research/notes/qa-meyer2000.md",
+      "bytes": 1625,
+      "sha256": "de7b874237199656939379289a6ce3602f5225a660abc1d1117a303b04631a77"
+    },
+    {
+      "path": "research/notes/qa-nadlinger2022.md",
+      "bytes": 1610,
+      "sha256": "597705e8b4a7775d380212a1d826275edd72fb2f2ef3425ab8ade4436fabbc5b"
+    },
+    {
+      "path": "research/notes/qa-parthey2010.md",
+      "bytes": 1605,
+      "sha256": "75e6ae87fec8eddcef8fefbd5e232418ac7860daee2ac42e4636101765cdfaab"
+    },
+    {
+      "path": "research/notes/qa-rosenfeld2017.md",
+      "bytes": 1826,
+      "sha256": "744c8596def5cbb61e745741339b7afcf11b10fc7f463872947be6df24387799"
+    },
+    {
+      "path": "research/notes/qa-somaschi2016.md",
+      "bytes": 2615,
+      "sha256": "ac48a10e96d556e6ebc6c7cc6d27735ca137cb423517f0202d5016d72638e412"
+    },
+    {
+      "path": "research/notes/qa-townsend1962.md",
+      "bytes": 1340,
+      "sha256": "08ddab35e0b0b8bc109f8964392a2cca7ee13c2058b1380fa82844b1cb5d3de9"
+    },
+    {
+      "path": "research/notes/qa-toyabe2010.md",
+      "bytes": 1247,
+      "sha256": "03d0e81a8469311e968590eb1dcbd6ff97ea115cae6ee263ef3d96b9352e40f3"
+    },
+    {
+      "path": "research/notes/qa-weihs1998.md",
+      "bytes": 1651,
+      "sha256": "6941872f3f2f6590a2b7858db4e907405d0c0bfbbefb090cf3ed0a0099673264"
+    },
+    {
+      "path": "research/notes/qa-williams2017.md",
+      "bytes": 2066,
+      "sha256": "9244bbef3c0832637bd14703e90f1c558f040e3b77406abf1343a13bcbed7937"
+    },
+    {
+      "path": "research/notes/qa-zhang2022.md",
+      "bytes": 1634,
+      "sha256": "93ccf9ea19ab0ab989bc0168b9011bc0e831c8090ac9a2502f66c17b624fae86"
+    },
+    {
+      "path": "research/notes/repo-awareness-scope.md",
+      "bytes": 2057,
+      "sha256": "8711fb1c31a0da5ca0d9374391a652139c5a0cfdbaba4d184633c053fe5cc1a2"
+    },
+    {
+      "path": "research/patch-log.json",
+      "bytes": 4009,
+      "sha256": "723f37cc121269bfe878d8dfce4e176dc322474d2fe5a3d4bb8c3b45f9845799"
+    },
+    {
+      "path": "research/pipeline-status.json",
+      "bytes": 527,
+      "sha256": "e1d6bffb6fada5c2d0d53ef53505e98bb8ff26b4e7c7659920460f2c02c55d44"
+    },
+    {
+      "path": "research/polish-log.json",
+      "bytes": 5656,
+      "sha256": "ac6d69b105e76f478d8ab96149f6b3e29a59c133900a430340c580bdc2aedb85"
+    },
+    {
+      "path": "research/prior-ledger-snapshot.jsonl",
+      "bytes": 825947,
+      "sha256": "199a2215a257ab7b0fcae25ab292268fc10ab737ed78e5062066174d8a7f6fee"
+    },
+    {
+      "path": "research/prompt-decomposition.json",
+      "bytes": 2699,
+      "sha256": "b74aee13d144d2516c55d0d39c5b8820989bb3a891b54c3514ef0113c7032ddd"
+    },
+    {
+      "path": "research/query-physics-validation-expansion.md",
+      "bytes": 470,
+      "sha256": "ecf7ecd2043e31692ab09d19a02abd9fa10fec2d8d225933f49de8784cee7f35"
+    },
+    {
+      "path": "research/readability-decisions.json",
+      "bytes": 148,
+      "sha256": "0b57ccd13dd66e470795b50fece96ff5843d8406cc00190510b1f01a8caca47e"
+    },
+    {
+      "path": "research/readability-recommendations.json",
+      "bytes": 2360,
+      "sha256": "817fa9c77b091ef986f608d4aaaec2c685c467c412114f8c2d0bc5619f128196"
+    },
+    {
+      "path": "research/repair-queue.jsonl",
+      "bytes": 21551,
+      "sha256": "7519a9916c91886e2d90755d06ce969d08f32eb7c601a2b75275fe1a0b0d6205"
+    },
+    {
+      "path": "research/repository-inventory.json",
+      "bytes": 2354870,
+      "sha256": "840e20d3a77e61728c1de3d3ac2c5f5bc4d52d4680c4b663d0c5b46ffa7ca920"
+    },
+    {
+      "path": "research/reviewed-ledger.jsonl",
+      "bytes": 118763,
+      "sha256": "307837815b486d201082c333f2adc287c63502d6621edffcc7caeec2689bf496"
+    },
+    {
+      "path": "research/scaffold.md",
+      "bytes": 1178,
+      "sha256": "bd488675338c5390b385e18da29a498b378b458a58827ff492c6fe31f3f73d6e"
+    },
+    {
+      "path": "research/source-download-manifest.json",
+      "bytes": 21480,
+      "sha256": "4a42c58fbc9303279ba3d4ae02f85dc630d1f2493b885a1b60bf9f0da83f37e0"
+    },
+    {
+      "path": "research/source-evidence-extracts.md",
+      "bytes": 1047,
+      "sha256": "dce7b3364a6b20d47748f8d386c209b7624769d223046022c233c35dd5a5cdbf"
+    },
+    {
+      "path": "research/temp/corpus-critic-results.md",
+      "bytes": 1472,
+      "sha256": "131f4dcd0613bb70da0d8272912cde67d2bb8f8ae3c4bb564a0f07d47e02d732"
+    },
+    {
+      "path": "research/temp/coverage-gaps.md",
+      "bytes": 1715,
+      "sha256": "3908adfe355e2691ee13c79d0c17963f92c12aa83a5e90f5a986d799e7fc577c"
+    },
+    {
+      "path": "research/temp/coverage-matrix.md",
+      "bytes": 914,
+      "sha256": "ceef0c5b5cc0649419d1b73bca46ab330abce7edcfec79686a9c88c61d4512a6"
+    },
+    {
+      "path": "research/temp/evidence-digest.md",
+      "bytes": 46775,
+      "sha256": "26eced3f9be309757b930cd572e5db6f98ae35018cfdb635697a9be71d501d61"
+    },
+    {
+      "path": "research/temp/gap-result-barreiro.md",
+      "bytes": 1042,
+      "sha256": "375c176c313172b621ffe13819d31acc62872e221c3c01600ced9f916957625d"
+    },
+    {
+      "path": "research/temp/gap-result-somaschi.md",
+      "bytes": 3375,
+      "sha256": "d7a1c5e39c2a693f2ff362ac8097fac765219a0e2855b3871af39448e1bd1c3c"
+    },
+    {
+      "path": "research/temp/post-critic-fetch-log.md",
+      "bytes": 1409,
+      "sha256": "f370370703f1b14822a05296c898e00273b4e6d31eb61b5259f683a6fa2232ba"
+    },
+    {
+      "path": "research/temp/redundancy-audit.md",
+      "bytes": 798,
+      "sha256": "ede44649f9a9260ab37b484501ca4c7350398f9c517a8a39541bf9a41601a3fb"
+    },
+    {
+      "path": "research/temp/source-tensions.json",
+      "bytes": 4976,
+      "sha256": "6862b45d5d28f4762f929813054fb27566e50d6cdc6f2515e8505182350a6ee3"
+    },
+    {
+      "path": "research/temp/synthesis-receipt.json",
+      "bytes": 293,
+      "sha256": "5ef184cf3ba7bcf9c73dfb9bf15442450027dd11f436d9a4ae4da987ec45cd9d"
+    }
+  ]
+}

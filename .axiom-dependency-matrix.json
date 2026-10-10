@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T23:24:28.889266+00:00",
+  "generated": "2026-10-10T02:26:15.953382+00:00",
   "axioms": [
     {
       "name": "PhysProof.CompactSimpleLieGroup.KillingFormNegativeDefinite.placeholder",
@@ -3099,6 +3099,18 @@
       "nonkernel_axiom_closure": []
     },
     {
+      "name": "hydrogen_2s_6p_2026",
+      "display_name": "Hydrogen 2S\u20136P centroid (Maisenbacher 2026)",
+      "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "pass": false,
+      "axioms_required": [],
+      "status": "measured",
+      "witnesses": [
+        "PhysProof.hydrogen2026_refutes_leading_band"
+      ],
+      "nonkernel_axiom_closure": []
+    },
+    {
       "name": "hydrogen_1s_3s_grinin2020",
       "display_name": "Hydrogen 1S-3S two-photon transition frequency (Grinin 2020)",
       "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
@@ -4247,6 +4259,19 @@
       "nonkernel_axiom_closure": []
     },
     {
+      "name": "somaschi2016_g2",
+      "display_name": "Resonantly excited QD3 photon antibunching (Somaschi 2016)",
+      "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "measured",
+      "witnesses": [
+        "PhysProof.somaschi2016AntibunchingTest_consistent",
+        "PhysProof.somaschi2016_refutes_classical_band"
+      ],
+      "nonkernel_axiom_closure": []
+    },
+    {
       "name": "rosenfeld2017_chsh",
       "display_name": "Event-ready loophole-free Bell test, entangled atoms 398 m (Rosenfeld 2017)",
       "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
@@ -4428,6 +4453,32 @@
       "nonkernel_axiom_closure": []
     },
     {
+      "name": "erven2014_mermin",
+      "display_name": "Three-photon Mermin test under strict locality (Erven 2014)",
+      "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "measured",
+      "witnesses": [
+        "PhysProof.erven2014MerminTest_consistent",
+        "PhysProof.erven2014_mermin_refutes_classical"
+      ],
+      "nonkernel_axiom_closure": []
+    },
+    {
+      "name": "hamel2014_mermin",
+      "display_name": "Direct photon-triplet Mermin test (Hamel 2014)",
+      "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "measured",
+      "witnesses": [
+        "PhysProof.hamel2014MerminTest_consistent",
+        "PhysProof.hamel2014_mermin_refutes_classical"
+      ],
+      "nonkernel_axiom_closure": []
+    },
+    {
       "name": "mermin_ghz_pan_2000",
       "display_name": "Mermin parameter M (Pan et al. three-photon GHZ, 2000)",
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
@@ -4559,6 +4610,7 @@
       "status": "measured",
       "witnesses": [
         "PhysProof.barreiro2008SDCTest_consistent",
+        "PhysProof.barreiro2008_window_matches_derived",
         "PhysProof.trans_quantum_sdc_rate_falsified"
       ],
       "nonkernel_axiom_closure": []
@@ -4584,6 +4636,19 @@
       "status": "measured",
       "witnesses": [
         "PhysProof.sdcQuantumMaxTest_consistent"
+      ],
+      "nonkernel_axiom_closure": []
+    },
+    {
+      "name": "williams2017_sdc_capacity",
+      "display_name": "Fitted superdense-coding channel capacity (Williams 2017)",
+      "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+      "pass": true,
+      "axioms_required": [],
+      "status": "measured",
+      "witnesses": [
+        "PhysProof.williams2017CapacityTest_consistent",
+        "PhysProof.williams2017_refutes_three_state_band"
       ],
       "nonkernel_axiom_closure": []
     },
@@ -5352,7 +5417,7 @@
   },
   "stats": {
     "total_axioms": 133,
-    "total_experiments": 351,
+    "total_experiments": 356,
     "axioms_with_experiment_coverage": 0,
     "coverage_pct": 0.0,
     "axioms_with_any_usage": 73,
@@ -5377,11 +5442,11 @@
         "covered": 0
       }
     },
-    "coverage_basis": "uncached Lean axiom closure of registered validation witnesses",
+    "coverage_basis": "measured Lean axiom closures of registered validation witnesses; checked receipt reuse permitted",
     "coverage_scope": "registered witnesses only; proof dependence is not experimental confirmation",
-    "experiments_with_witness": 260,
+    "experiments_with_witness": 265,
     "experiments_without_witness": 91,
-    "registered_witnesses_measured": 385,
+    "registered_witnesses_measured": 395,
     "evidence_status": "current"
   },
   "witness_nonkernel_axiom_closures": {
@@ -5419,6 +5484,7 @@
     "PhysProof.balmerAlphaReducedMassTest_consistent": [],
     "PhysProof.balmerAlpha_infiniteMass_bohr_falsified": [],
     "PhysProof.barreiro2008SDCTest_consistent": [],
+    "PhysProof.barreiro2008_window_matches_derived": [],
     "PhysProof.baseTest_consistent": [],
     "PhysProof.bbnDeuteriumPredictedTest_consistent": [],
     "PhysProof.bbnDeuteriumTest_consistent": [],
@@ -5486,6 +5552,8 @@
     "PhysProof.electron_ae_qed_in_bound": [],
     "PhysProof.electron_mass_consistent": [],
     "PhysProof.eqgLowerBoundTest_consistent": [],
+    "PhysProof.erven2014MerminTest_consistent": [],
+    "PhysProof.erven2014_mermin_refutes_classical": [],
     "PhysProof.fluxQuantumDeaverFairbankTest_consistent": [],
     "PhysProof.flux_quantum_matches_h_over_2e": [],
     "PhysProof.fqhe_half_charge_falsified": [],
@@ -5526,6 +5594,8 @@
     "PhysProof.gw250114Tau220Test_consistent": [],
     "PhysProof.gw250114_primary_mass_refutes_area_violating_band": [],
     "PhysProof.gwSpeedTest_consistent": [],
+    "PhysProof.hamel2014MerminTest_consistent": [],
+    "PhysProof.hamel2014_mermin_refutes_classical": [],
     "PhysProof.hbtCoherentTest_consistent": [],
     "PhysProof.hbtThermalTest_consistent": [],
     "PhysProof.heisenbergSQLRatioN3Test_consistent": [],
@@ -5556,6 +5626,7 @@
     "PhysProof.hulseTaylorTest_consistent": [],
     "PhysProof.hydrogen1S2STest_consistent": [],
     "PhysProof.hydrogen1S3SReducedMassTest_consistent": [],
+    "PhysProof.hydrogen2026_refutes_leading_band": [],
     "PhysProof.hydrogenIonizationReducedMassTest_consistent": [],
     "PhysProof.hydrogenLadderRatioTest_consistent": [],
     "PhysProof.hydrogenLamb1STest_consistent": [],
@@ -5720,6 +5791,8 @@
     "PhysProof.sin2_theta_w_consistent": [],
     "PhysProof.slow_gravity_falsified": [],
     "PhysProof.smbhEntropyDominanceTest_consistent": [],
+    "PhysProof.somaschi2016AntibunchingTest_consistent": [],
+    "PhysProof.somaschi2016_refutes_classical_band": [],
     "PhysProof.sorkinKautenTest_consistent": [],
     "PhysProof.sorkinSinhaTest_consistent": [],
     "PhysProof.spec_failure_consistent": [],
@@ -5759,6 +5832,8 @@
     "PhysProof.weakMixingAngleTest_consistent": [],
     "PhysProof.weihs1998CHSHTest_consistent": [],
     "PhysProof.weihs1998_violates_lhv": [],
+    "PhysProof.williams2017CapacityTest_consistent": [],
+    "PhysProof.williams2017_refutes_three_state_band": [],
     "PhysProof.ybcoCriticalTempTest_consistent": [],
     "PhysProof.ybco_critical_temp_consistent": [],
     "PhysProof.ybco_exceeds_bcs_limit_violates": [],
@@ -5772,8 +5847,8 @@
     "PhysProof.zooZBosonMassTest_consistent": []
   },
   "measured_build": [
-    1791587093.6139874,
-    1791587206.8353462
+    1791595481.2741601,
+    1791598925.1604593
   ],
-  "inputs_fingerprint": "34d574cecd28b524264e22f0f2235c952324aae41fd423bc8f3d663063284933"
+  "inputs_fingerprint": "bff9263805285873b4f1d1dd34c339e0899af7412d97ecb5a738b3952fa2ada2"
 }

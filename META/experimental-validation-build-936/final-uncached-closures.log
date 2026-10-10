@@ -1,0 +1,26 @@
+{
+  "checked_at": "2026-10-10T02:22:35.035723+00:00",
+  "command": [
+    "lake",
+    "env",
+    "lean",
+    "META/experimental-validation-build-936/UncachedValidationAudit.lean"
+  ],
+  "exit_code": 0,
+  "source_fingerprint": "23be0835182cfae70185b6e12b870b4d1453a037a6a4dd3c215373c5c311eb35",
+  "evidence_key": "b308b8ab3fd0a1e953e5627d29fa6bc73d9f5c45ac1c5f10e77c1b9b0186d61d",
+  "positive_axiom_control": true,
+  "pure_control": true,
+  "nonkernel_axioms_by_root": {
+    "PhysProof.unified_validation_expanded": [],
+    "PhysProof.mermin_expansion_certificate": [],
+    "PhysProof.antibunching_source_certificate": [],
+    "PhysProof.superdense_capacity_certificate": [],
+    "PhysProof.hydrogen2026_certificate": [],
+    "PhysProof.barreiro2008_window_matches_derived": [],
+    "PhysProof.hydrogen2026_excludes_real_scale": []
+  },
+  "log": "META/experimental-validation-build-936/uncached-closures.log",
+  "log_sha256": "5547e5dd298cbecc7a1afaed08d884cfc18ce98ebd398196acd131922932bc17",
+  "scope": "Read-only cycle-safe proof-term walk, including declaration types, without exported axiom-cache reuse. Standard propext, Classical.choice and Quot.sound are permitted. This is a local closure check, not an independent clean build."
+}

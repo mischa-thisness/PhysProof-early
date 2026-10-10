@@ -1,0 +1,124 @@
+{
+  "analyst_id": "b",
+  "corpus_tag": "physics-validation-expansion",
+  "loci": [
+    {
+      "name": "What turns interval exclusion into an experimental rejection?",
+      "one_line": "Determine which additional source-specific statistical assumptions are required before exact interval certificates can count as empirical falsification in the aggregate theorem.",
+      "flavor": "dialectical",
+      "rationale": "Hensen 2016 provides the decisive stress case: the conventional p value is 0.029, while the memory- and randomness-aware analysis gives 0.061. The existing CHSH certificate proves interval geometry exactly. Neither the certificate nor a one-error-bar interval crossing is a replacement for either statistical analysis. One-sided GW limits, asymmetric EHT intervals, correlated LEP reanalyses and shared Galileo observations extend this distinction beyond Bell tests. Resolving it changes how validation, refutation, and independent-experiment counts should be presented.",
+      "corpus_evidence": [
+        "qa-hensen2016",
+        "repo-unified",
+        "repo-trails",
+        "method-gum",
+        "gravity-particle-02",
+        "gravity-particle-03",
+        "gravity-particle-11",
+        "gravity-particle-12",
+        "gravity-particle-19",
+        "gravity-particle-20"
+      ],
+      "opposing_positions": [
+        {
+          "position": "Exact exclusion of every score in a formal rival band is a valid deterministic refutation certificate for the encoded interval.",
+          "sources": [
+            "repo-unified",
+            "repo-trails"
+          ]
+        },
+        {
+          "position": "Empirical rejection at a claimed confidence level additionally depends on the experiment-specific sampling model, nuisance parameters, correlations and loophole analysis; the same observations can cross a significance threshold under different justified analyses.",
+          "sources": [
+            "qa-hensen2016",
+            "method-gum",
+            "gravity-particle-03"
+          ]
+        }
+      ],
+      "depth_decision": "Specify distinct certificate types or scope labels for deterministic incompatibility, statistical rejection, one-sided limits and correlated reanalyses. Do not manufacture an expert dispute: the positions address different claims."
+    },
+    {
+      "name": "When does an approximate observable bridge support the precision of the experiment?",
+      "one_line": "Determine the correction, nuisance-parameter and calibration conditions needed to promote broad derived enclosures into quantitative predictions of the measured observable.",
+      "flavor": "technical",
+      "rationale": "The source precision often exceeds the formal model. Hydrogen 2S\u20136P has a sub-kHz uncertainty but the in-house Rydberg expression omits QED and finite-size corrections. M87 has median 43.3 and quoted endpoints 40.2 and 44.8 microarcseconds, whereas the fixed geometric point is about 39.49; a broad envelope still contains the observation. Pure-gauge glueball ratios and full-QCD hadron masses also change with scale conventions and calibrated inputs. This locus should identify measurable forward maps and explicit approximation errors, rather than widening bands after seeing data.",
+      "corpus_evidence": [
+        "new-hydrogen-2026",
+        "qa-grinin2020",
+        "gravity-particle-02",
+        "gravity-particle-24",
+        "gravity-particle-25",
+        "gravity-particle-29",
+        "repo-trails"
+      ],
+      "opposing_positions": [
+        {
+          "position": "A rigorously derived broad envelope supplies genuine model constraints even before all corrections are formalized.",
+          "sources": [
+            "repo-trails",
+            "gravity-particle-02"
+          ]
+        },
+        {
+          "position": "Containment in that envelope does not establish agreement at experimental precision, especially when the central prediction differs or calibration inputs are reused as validation outputs.",
+          "sources": [
+            "new-hydrogen-2026",
+            "gravity-particle-02",
+            "gravity-particle-25"
+          ]
+        }
+      ],
+      "depth_decision": "Require a named observable, independent inputs, correction remainder or applicability domain, and calibrated-versus-held-out status in each reviewed trail. Preserve the EHT uncertainty confidence level as unknown until independently established."
+    },
+    {
+      "name": "How should one theorem preserve the physical scope of heterogeneous evidence?",
+      "one_line": "Determine how a single aggregate can retain distinct regime hypotheses and evidence categories without turning simulation or apparatus agreement into proof of foundational axioms.",
+      "flavor": "synthesis",
+      "rationale": "Generalized Landauer experiments include correlations and nonthermal states, unlike a universal positive single-bit erasure floor. Lattice pure Yang\u2013Mills spectra, full-QCD hadrons and analogue Hawking observations have different models and evidential roles. The current aggregate honestly collects registered statements; a scientifically stronger extension needs these scope conditions in its bridges and dashboard, while the continuum mass-gap proof and completeness over all known physics remain open.",
+      "corpus_evidence": [
+        "aimet-2025",
+        "qa-jun2014",
+        "qa-gaudenzi2018",
+        "gravity-particle-13",
+        "gravity-particle-15",
+        "gravity-particle-24",
+        "gravity-particle-25",
+        "repo-unified",
+        "repo-empirical-discharge"
+      ],
+      "opposing_positions": [
+        {
+          "position": "A heterogeneous registry can aggregate many mathematically checked comparison statements under one theorem.",
+          "sources": [
+            "repo-unified"
+          ]
+        },
+        {
+          "position": "Such aggregation does not identify their experimental independence, prove apparatus-to-model bridges, transfer results between physical regimes, or discharge continuum-existence assumptions.",
+          "sources": [
+            "aimet-2025",
+            "gravity-particle-15",
+            "gravity-particle-24",
+            "repo-empirical-discharge"
+          ]
+        }
+      ],
+      "depth_decision": "Recommend a scoped theorem architecture and disjoint dashboard categories for measured inputs, fit outputs, computations, definitions, derivations and reviewed bridges; retain an explicit external-completeness limitation."
+    }
+  ],
+  "skip_loci": [
+    {
+      "name": "Every experiment in all known physics",
+      "reason": "The corpus and repository have no versioned external exhaustive experiment universe. A bounded source survey cannot resolve an unbounded completeness assertion; define inclusion criteria and state the open scope instead."
+    },
+    {
+      "name": "Do observed hadrons prove the pure Yang\u2013Mills mass gap?",
+      "reason": "Already resolved as a category mismatch by gravity-particle-24 and -25 and repo-empirical-discharge. Use it as a scope test within the aggregate locus, not a fabricated dispute or another source-fetch budget."
+    },
+    {
+      "name": "Which current GWTC graviton bound should be transcribed?",
+      "reason": "Current primary arXiv revisions explicitly correct GWTC-3 to 2.42e-23 eV/c^2 and GWTC-2 to 3.09e-23 at 90 percent credibility. This is an actionable source-version repair, not an unresolved depth locus."
+    }
+  ]
+}

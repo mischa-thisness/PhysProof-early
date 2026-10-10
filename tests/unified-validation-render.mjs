@@ -67,6 +67,12 @@ try {
   check('empty search is explicit', await page.$eval('#uv-empty', e => !e.hidden));
   await page.$eval('#uv-search', e => { e.value = ''; e.dispatchEvent(new Event('input')); });
   await page.select('#uv-status', '');
+  const hydrogen = data.rows.find(r => r.lean_def === 'hydrogen_2s_6p_2026');
+  await page.click('#uv-rows tr[data-id="' + hydrogen.id + '"] button');
+  check('hydrogen remains a reviewed failed approximation', await page.$eval('#uv-detail', e => e.textContent.includes('failed approximation') && e.textContent.includes('not full QED') && e.textContent.includes('Refutation:')));
+  await page.select('#uv-status', 'registered');
+  check('negative hydrogen result is absent from positive comparisons', !(await page.$('#uv-rows tr[data-id="' + hydrogen.id + '"]')));
+  await page.select('#uv-status', '');
   const pending = data.rows.find(r => r.review_status === 'unreviewed' && r.registered);
   await page.click('#uv-rows tr[data-id="' + pending.id + '"] button');
   check('registration never promotes an unreviewed trail', (await page.$eval('#uv-detail', e => e.textContent)).includes('Derivation trail unreviewed'));

@@ -1,0 +1,110 @@
+{
+  "method_note": "Source tensions concern compatible regime-dependent results and inferential claims unless an explicit disagreement is documented. Do not invent expert opposition.",
+  "read_full_note_ids": [
+    "qa-hensen2016",
+    "qa-erven2014",
+    "qa-hamel2014",
+    "qa-somaschi2016",
+    "qa-williams2017",
+    "new-hydrogen-2026",
+    "qa-jun2014",
+    "aimet-2025",
+    "gravity-particle-02",
+    "gravity-particle-24",
+    "method-gum",
+    "method-codata-2022"
+  ],
+  "tensions": [
+    {
+      "name": "Interval exclusion and source-specific statistical rejection",
+      "side_a": {
+        "position": "Mermin and intensity bounds exactly exclude every prediction in specified finite model classes from encoded intervals",
+        "evidence": "Full source notes and cited primary extractions inspected",
+        "proponents": [
+          "qa-erven2014",
+          "qa-somaschi2016",
+          "repo-mermin-current",
+          "repo-antibunching-current"
+        ]
+      },
+      "side_b": {
+        "position": "Hensen gives different p-values under conventional and memory-aware models despite the same above-bound interval",
+        "evidence": "Full source notes and cited primary extractions inspected",
+        "proponents": [
+          "qa-hensen2016",
+          "method-gum"
+        ]
+      },
+      "resolution": "These are compatible statements about different objects, not an invented expert controversy. Commit to exact deterministic exclusions; reserve significance for the source-specific sampling model.",
+      "origin": "comparisons",
+      "decision_relevance": "high"
+    },
+    {
+      "name": "Leading approximations and precision-corrected spectroscopy",
+      "side_a": {
+        "position": "The inverse-square spectrum gives a genuine parameter-independent8/27transition ratio",
+        "evidence": "Full source notes and cited primary extractions inspected",
+        "proponents": [
+          "repo-hydrogen-current"
+        ]
+      },
+      "side_b": {
+        "position": "Precise hydrogen centroids require recoil, radiative, relativistic and finite-size corrections",
+        "evidence": "Full source notes and cited primary extractions inspected",
+        "proponents": [
+          "new-hydrogen-2026",
+          "qa-grinin2020",
+          "qa-brandt2022"
+        ]
+      },
+      "resolution": "Keep the common-scale rejection as useful negative evidence against the leading approximation. Do not attribute external QED precision to the repository. M87 broad-envelope compatibility illustrates the complementary risk of hiding point disagreement.",
+      "origin": "comparisons",
+      "decision_relevance": "high"
+    },
+    {
+      "name": "Erasure work and correlated quantum entropy production",
+      "side_a": {
+        "position": "Complete erasure under the stipulated initial equilibrium conditions has an ensemble mean-work floor",
+        "evidence": "Full source notes and cited primary extractions inspected",
+        "proponents": [
+          "qa-jun2014",
+          "qa-gaudenzi2018"
+        ]
+      },
+      "side_b": {
+        "position": "Initially correlated/nonthermal quantum systems obey a generalized identity with information and relative-entropy terms; trajectory work also fluctuates",
+        "evidence": "Full source notes and cited primary extractions inspected",
+        "proponents": [
+          "aimet-2025",
+          "qa-toyabe2010",
+          "qa-koski2014"
+        ]
+      },
+      "resolution": "The laws differ by regime and observable, not mere terminology. Retain initial states, reservoirs and averaging in theorem hypotheses; do not interpret negative trajectories or generalized changes as unqualified failures of the scoped mean law.",
+      "origin": "orphan-scan",
+      "decision_relevance": "high"
+    },
+    {
+      "name": "Numerical spectra and continuum constructive existence",
+      "side_a": {
+        "position": "Lattice calculations estimate pure-gauge spectra and full-QCD hadron masses with scale-setting and extrapolation",
+        "evidence": "Full source notes and cited primary extractions inspected",
+        "proponents": [
+          "gravity-particle-24",
+          "gravity-particle-25"
+        ]
+      },
+      "side_b": {
+        "position": "The repository continuum mass-gap target demands mathematical existence and spectral hypotheses beyond finite numerical estimates",
+        "evidence": "Full source notes and cited primary extractions inspected",
+        "proponents": [
+          "repo-empirical-discharge",
+          "repo-unified"
+        ]
+      },
+      "resolution": "Computational evidence can constrain models and approximation targets, but cannot discharge continuum existence. Track lattice computations separately and avoid calibrated inputs becoming held-out confirmations. This is a substantive evidential-scope distinction, not an expert dispute.",
+      "origin": "contradiction-graph",
+      "decision_relevance": "high"
+    }
+  ]
+}

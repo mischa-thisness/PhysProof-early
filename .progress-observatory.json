@@ -1,30 +1,18 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-09T22:53:14.265964+00:00",
-  "source_revision": "6ccd570f03a510645921e119a0442ab16acc21a4",
+  "generated_at": "2026-10-10T02:26:28.447010+00:00",
+  "source_revision": "1ffef7f83dbb12d25113573fa6f4d23c0f767c3d",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "s934-codex-live-status-layout",
-        "session_id": "934",
-        "title": "Live status beside the machine readings",
-        "outcome": "Progress and Roadmap now share the Live telemetry row above the filters. The Session journal heading contains only its title and RSS link. Local dashboard and browser checks pass; publication awaits coordinated integration.",
+        "id": "s936-codex-grid-circuit-outcome",
+        "session_id": "936",
+        "title": "Actual crossing entropy and a bounded-use circuit boundary law",
+        "outcome": "Eight additive grid modules pass the integrated 8989-job build and fresh scoped replay. A Bell gate gives a nonzero entanglement control; bounded edge-use circuits obey S <= 2 D log(q) boundary. The validation producer now passes the stock no-Lean sandbox using checked measured evidence.",
         "author": "Codex",
-        "recorded_at": "2026-10-09T22:29:07.612906Z",
-        "record_path": "JOURNAL/continuity/s934-codex-live-status-layout.json",
-        "investigation_id": "live-status-layout",
-        "evidence_valid": true,
-        "conflict": false
-      },
-      {
-        "id": "s934-codex-edge-coulomb",
-        "session_id": "934",
-        "title": "Local edge dynamics preserve the gap; Coulomb test outputs lie in L2",
-        "outcome": "Six grid/entropy modules are integrated at 83e6ab943d56a78990c036900713962cb3d90cb5. The full 8964-job build, six-module replay, 36 pure-kernel guards and fresh whole-project replay of 649 modules pass with unchanged source and artifact fingerprints. Separately, the isolated Coulomb domain bridge passes its full 8965-job build, six pure-kernel guards and fresh selected-module replay.",
-        "author": "Codex",
-        "recorded_at": "2026-10-09T22:15:44.313459Z",
-        "record_path": "JOURNAL/continuity/s934-codex-edge-coulomb.json",
+        "recorded_at": "2026-10-09T23:55:12.876776Z",
+        "record_path": "JOURNAL/continuity/s936-codex-grid-circuit-outcome.json",
         "investigation_id": null,
         "evidence_valid": true,
         "conflict": false
@@ -32,34 +20,25 @@
     ],
     "followups": [
       {
-        "id": "s934-codex-s933-publication",
+        "id": "s936-codex-s935-publication-failure",
         "author": "Codex",
-        "recorded_at": "2026-10-09T21:52:21.110057Z",
-        "summary": "Session 933 is published at 7bc7d24685178c48bb2d5f309f5705123d0215aa. Origin and SourceHut pushes, live deployment, header freshness checks and offsite backup succeeded. Later unitary, support and entropy results remain isolated and outside this publication.",
-        "status": "verified",
-        "evidence_valid": true,
-        "conflict": false
-      },
-      {
-        "id": "s934-grid-crossing-partial",
-        "author": "Codex",
-        "recorded_at": "2026-10-09T22:15:44.365556Z",
-        "summary": "The finite fixed-marginal entropy bound, complementary pure-cut equality and explicit local one-edge gapped family are proved and integrated. The actual grid reduction split into touched/untouched sites and an explicit entangling edge example remain necessary before answering this decision.",
+        "recorded_at": "2026-10-09T23:50:58.588154Z",
+        "summary": "Session935 full-tier publication verification failed twice on the validation matrix no-Lean sandbox integration. Fidelity alone passed; the failed receipts are archived. A reviewed repair is integrated in session936, with re-verification pending. This does not change the successful Coulomb build/replay result.",
         "status": "open",
         "evidence_valid": true,
-        "conflict": false
+        "conflict": true
       },
       {
-        "id": "s934-coulomb-isolated-verified",
+        "id": "s936-codex-grid-crossing-answer",
         "author": "Codex",
-        "recorded_at": "2026-10-09T22:17:31.608896Z",
-        "summary": "The domain module and the two subsequent Schwartz-operator/Green modules now all pass isolated full builds and fresh selected-module replay. The latter source 840dd08c1 passes 8967 jobs, six linters and 18 pure-kernel guards. Dense realization and the nonzero L2 charge control are established; symmetry of the combined operator, relative-Laplacian bounds and essential self-adjointness remain open. All three modules await main integration.",
-        "status": "verified",
+        "recorded_at": "2026-10-09T23:55:12.824175Z",
+        "summary": "Integrated full build and fresh nine-module replay verify the actual grid local-gate entropy bound on either side of the cut and an actual Bell gate with entropy increase log 2. The example also has a local Hamiltonian with unique ground state and unit gap. Circuit composition yields S <= 2 D log(q) boundary for actual product-state circuits with each edge used at most D times. The original gap-only uniform area-law admission remains unchanged. Whole-project replay and full publication are separate pending checks.",
+        "status": "answered",
         "evidence_valid": true,
-        "conflict": false
+        "conflict": true
       }
     ],
-    "latest_session": "934",
+    "latest_session": "936",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -1375,7 +1354,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "6ccd570f03a510645921e119a0442ab16acc21a4",
+      "to_revision": "1ffef7f83dbb12d25113573fa6f4d23c0f767c3d",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1387,7 +1366,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "6ccd570f03a510645921e119a0442ab16acc21a4",
+          "to_revision": "1ffef7f83dbb12d25113573fa6f4d23c0f767c3d",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1545,19 +1524,17 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "6ccd570f03a510645921e119a0442ab16acc21a4",
+      "revision": "1ffef7f83dbb12d25113573fa6f4d23c0f767c3d",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "9b6bdba66621f7a897ed00a514c3ac1f517575d64a5183ac0635c19d06359f62"
+      "fingerprint": "cf1a33a2706b654f26cf0487ef52a3fc378abc4bd90a414bde2d4bb075d61f21"
     },
     "replay": {
-      "status": "partial",
+      "status": "unavailable",
       "revision": null,
-      "recorded_at": "2026-10-09T22:12:48Z",
-      "detail": "Environment replay: CLEAN (649 modules verified); cache binds compiled artifacts, not a recorded Git revision.",
-      "fingerprint": "7cca0c74ed3d2751972aba57055d879e6e4b2259fd0e6d22ac0407374b2e7ff8",
-      "current_fingerprint": "7cca0c74ed3d2751972aba57055d879e6e4b2259fd0e6d22ac0407374b2e7ff8"
+      "recorded_at": null,
+      "detail": "No completed replay receipt found. A checker installation or build is not a replay verdict."
     },
     "publication": {
       "status": "stale",
@@ -1573,7 +1550,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-09T22:00:00.960016+00:00",
+      "recorded_at": "2026-10-10T02:22:05.804989+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1583,20 +1560,20 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 649,
+      "modules_measured": 677,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 7566
+      "excluded_unresolved_consumers": 7730
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "stale",
     "annotation_revision": "f9793841f73b70ed30dc529de6ba71920225d125",
-    "review_lag_commits": 371,
+    "review_lag_commits": 412,
     "fingerprints": {
-      "lean_sources": "9b6bdba66621f7a897ed00a514c3ac1f517575d64a5183ac0635c19d06359f62",
-      "census": "281170d211e4c2bb495692e991863dd6dc5ea23cc6ee9915cdeb41e4752a185a",
+      "lean_sources": "cf1a33a2706b654f26cf0487ef52a3fc378abc4bd90a414bde2d4bb075d61f21",
+      "census": "075ca3d9a3f36549a69e88cb7381cf0c25e9f4717cd8ef32f6ec2eb212ca5e35",
       "annotations": "129855112b345067bb11d977d8f873af2e8d56d47be0a669cd77fa42c6259ac8"
     }
   }

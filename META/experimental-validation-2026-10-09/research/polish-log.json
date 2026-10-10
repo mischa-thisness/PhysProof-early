@@ -1,0 +1,117 @@
+{
+  "applied": [
+    {
+      "id": "P01",
+      "path": "research/notes/final_report_physics-validation-expansion.md",
+      "old_text": "a substantial queue of experiments whose mathematical connection still needs work",
+      "new_text": "a queue of experiments whose mathematical connection still needs work",
+      "reason": "Remove an unquantified adjective.",
+      "char_delta": -12
+    },
+    {
+      "id": "P02",
+      "path": "research/notes/final_report_physics-validation-expansion.md",
+      "old_text": "A useful evidence record answers separate questions:",
+      "new_text": "Each evidence record answers:",
+      "reason": "State the record requirements directly.",
+      "char_delta": -23
+    },
+    {
+      "id": "P03",
+      "path": "research/notes/final_report_physics-validation-expansion.md",
+      "old_text": " These distinctions determine what the evidence supports.",
+      "new_text": "",
+      "reason": "Remove a sentence that repeats the paragraph.",
+      "char_delta": -57
+    },
+    {
+      "id": "P04",
+      "path": "research/notes/final_report_physics-validation-expansion.md",
+      "old_text": "The finite scope is substantive. The current Mermin theorem",
+      "new_text": "The current Mermin theorem",
+      "reason": "Remove an abstract lead-in; retain the finite scope explanation.",
+      "char_delta": -33
+    },
+    {
+      "id": "P05",
+      "path": "research/notes/final_report_physics-validation-expansion.md",
+      "old_text": "The inspection established these ingredients without establishing a coverage level.",
+      "new_text": "The coverage level remains unknown.",
+      "reason": "Keep the uncertainty qualification in fewer words.",
+      "char_delta": -48
+    },
+    {
+      "id": "P06",
+      "path": "research/notes/final_report_physics-validation-expansion.md",
+      "old_text": "These tests make the missing mathematics reviewable and discourage replacing a physical bridge with a restatement of its conclusion.",
+      "new_text": "These tests make the missing mathematics reviewable.",
+      "reason": "Remove a repeated warning already made concrete by the acceptance tests.",
+      "char_delta": -80
+    },
+    {
+      "id": "P07",
+      "path": "research/notes/final_report_physics-validation-expansion.md",
+      "old_text": "[Maisenbacher](https://arxiv.org/html/2602.14980v1). The leading model gives",
+      "new_text": "[Maisenbacher](https://arxiv.org/html/2602.14980v1).\n\nThe leading model gives",
+      "reason": "Separate paired-input provenance from the spectral calculation.",
+      "char_delta": 1
+    },
+    {
+      "id": "P08",
+      "path": "research/notes/final_report_physics-validation-expansion.md",
+      "old_text": "The planned repair would correct one existing observation, separate from the five additions; implementation and final verification remain pending.",
+      "new_text": "This repairs one existing observation, separate from the five additions; implementation and final verification remain pending.",
+      "reason": "Remove repeated planned-repair wording while preserving pending status.",
+      "char_delta": -20
+    },
+    {
+      "id": "P09",
+      "path": "research/notes/final_report_physics-validation-expansion.md",
+      "old_text": "The repository already has the appropriate aggregate entry point. `unified_validation_expanded`",
+      "new_text": "`unified_validation_expanded`",
+      "reason": "Lead directly with the concrete aggregate.",
+      "char_delta": -66
+    },
+    {
+      "id": "P10",
+      "path": "research/notes/final_report_physics-validation-expansion.md",
+      "old_text": "A more expressive observation type should retain",
+      "new_text": "The observation type should retain",
+      "reason": "State the proposed fields directly.",
+      "char_delta": -14
+    },
+    {
+      "id": "P11",
+      "path": "research/notes/final_report_physics-validation-expansion.md",
+      "old_text": "The broader search identifies relevant observations across the repository's physical domains. The following are research connections; they are not audited kernel dependencies or completed new validations.",
+      "new_text": "The following research connections span the repository's physical domains; they are not audited kernel dependencies or completed new validations.",
+      "reason": "Remove repeated introductory scope wording while keeping the status qualification.",
+      "char_delta": -59
+    },
+    {
+      "id": "P12",
+      "path": "research/notes/final_report_physics-validation-expansion.md",
+      "old_text": "[Super-K](https://arxiv.org/abs/2010.16098). The corrected GWTC-3 limit",
+      "new_text": "[Super-K](https://arxiv.org/abs/2010.16098).\n\nThe corrected GWTC-3 limit",
+      "reason": "Separate the two limits and their distinct inference conventions.",
+      "char_delta": 1
+    }
+  ],
+  "escalations": [],
+  "report_characters_before": 26224,
+  "report_characters_after": 25814,
+  "report_net_char_delta": -410,
+  "queue_characters_before": 5054,
+  "queue_characters_after": 5054,
+  "queue_net_char_delta": 0,
+  "queue_review": "Reviewed all four priorities. Existing prose, units, source identifiers and conditional scope are clear; no changes needed. Preserved qa-matveev2013.",
+  "report_sha256_before": "57410b6c707c570bba5bffbb26bfce1b0900b3fdc0fd8c29bbc9482113f688c8",
+  "report_sha256_after": "bab09ad0ac110f628aa67f16fd6522e858065a26ec0541f0b0ee431e35604ae1",
+  "checks": {
+    "six_required_h2s_preserved": true,
+    "citation_targets_and_order_preserved": true,
+    "numeric_tokens_and_order_preserved": true,
+    "queue_valid_json": true,
+    "provisional_status_preserved": true
+  }
+}

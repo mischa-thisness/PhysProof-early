@@ -1,0 +1,39 @@
+{
+  "critic": "width",
+  "summary": "The report represents the implemented families, inherited-ledger limits, lattice/analogue distinctions, and open completeness claim well. Two compact additions would preserve already-inspected source clusters without implying exhaustive physics coverage. No new source fetch is required.",
+  "findings": [
+    {
+      "id": "width-01",
+      "severity": "major",
+      "failure_mode": "omitted_evidence_class",
+      "location": "research/notes/final_report_physics-validation-expansion.md, Remaining scope across known physics; observation-type paragraph in A single theorem incorporating experimental validation",
+      "issue": "The report asks for one-sided limits in its future data type but gives no concrete surveyed example. Consequently the inspected proton-decay/GUT and modified-propagation clusters disappear from the research narrative. These are experimentally useful exclusions with a qualitatively different inference structure from the symmetric intervals dominating the report, and they map to existing declarations.",
+      "evidence": [
+        "gravity-particle-27 maps protonLifetime_from_gut and GeorgiGlashow.protonLifetime_scaling to Super-K channel-specific partial-lifetime limits. The primary abstract, independently reopened during this critique, reports tau/B(e+pi0)>2.4e34 yr and tau/B(mu+pi0)>1.6e34 yr at 90% confidence, with no significant signal: https://arxiv.org/abs/2010.16098.",
+        "gravity-particle-03 maps graviton_massless_consistent_with_bound to the corrected GWTC-3 upper limit. The current v3 primary abstract, independently reopened during this critique, verifies mg<=2.42e-23 eV/c^2 at 90% credibility and states the abstract bound was corrected: https://arxiv.org/abs/2112.06861v3.",
+        "gravity-particle-01 is an additional existing inspected modified-propagation source; it need not be added if the two examples suffice."
+      ],
+      "source_ids": [
+        "gravity-particle-27",
+        "gravity-particle-03",
+        "gravity-particle-01"
+      ],
+      "suggested_patch": "Add one short paragraph or two table rows showing the Super-K partial-lifetime lower limit and corrected GWTC-3 mass upper limit, with direct Markdown primary citations. State that the former needs branching fractions, operator/matrix-element assumptions and detector efficiency/background to constrain a GUT model; the latter is a model-dependent posterior limit compatible with zero, not a proof of exact masslessness. Preserve confidence versus credibility, inequality direction and null-result status. This makes the proposed one-sided observation type concrete; do not increase observation counts or claim these queued connections are newly implemented."
+    },
+    {
+      "id": "width-02",
+      "severity": "minor",
+      "failure_mode": "scope_gap_lost_in_synthesis",
+      "location": "research/notes/final_report_physics-validation-expansion.md, final scope paragraph; source-repair paragraph mentioning brain power",
+      "issue": "The source-repair list mentions brain power but omits the more consequential scope finding recorded in the domain map and qa-brain2012: the current A2 ceiling is conditional arithmetic and the surveyed brain-power source does not empirically establish the awareness/cognition architecture. Since AWARENESS is one of the repository anchors, one explicit sentence is more informative than treating this solely as an unsupported numerical datum.",
+      "evidence": [
+        "research/domain-map.md Scope holes explicitly keeps awareness claims and cyclic cosmology empirically unestablished by nearby numerical records.",
+        "research/notes/qa-brain2012.md and the matching reviewed-ledger row document that a2Landauer_entailed_by_physics assumes power, temperature and the Landauer inequality; the queued 20 +/- 2 W datum was not reproduced, and the primary text retrieval was limited."
+      ],
+      "source_ids": [
+        "qa-brain2012"
+      ],
+      "suggested_patch": "Append a sentence identifying cognition/awareness and cyclic cosmology among the explicit open scope gaps. For A2, say that the existing ceiling is conditional on a power/temperature model and an assumed information-energy inequality; no surveyed result validates the broader cognition architecture. Cite the local reviewed ledger/domain map and preserve the unverified primary numerical status; do not invent a recovered source value."
+    }
+  ]
+}

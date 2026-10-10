@@ -1,0 +1,35 @@
+{
+  "critic": "depth",
+  "session": 936,
+  "summary": "Two minor actionable depth findings. The report accurately preserves finite-model scope, explicit nonvacuity, stronger universal exclusions versus non-containment, uncertainty limitations, the quantitative hydrogen gap, and the distinction between a source audit and pending fresh kernel census. No new theorem correctness defect was identified by source inspection; no independent Lean build was performed.",
+  "findings": [
+    {
+      "id": "depth-01-hydrogen-paired-input-provenance",
+      "severity": "minor",
+      "failure_mode": "Load-bearing paired input loses its primary provenance during synthesis",
+      "location": "research/notes/final_report_physics-validation-expansion.md:23,45-47 (hydrogen table row and Leading approximations and precision evidence)",
+      "issue": "The report gives the new centroid, derived GHz residual and minimum endpoint gap but never states or cites the older 1S\u20132S numerical input. The two-input exclusion therefore cannot be reproduced from the report, and a reader following its sole Maisenbacher citation may use the Parthey 2011 value employed in that paper rather than the Matveev 2013 value actually used by the Lean theorem.",
+      "evidence": "interim-scope-and-prediction.md independently verifies Matveev 2013 as 2,466,061,413,187,018 \u00b1 11 Hz, a corrected hyperfine centroid, and notes that Maisenbacher uses Parthey 2011 in its own inference. The 17 Hz difference is negligible for this leading-approximation exclusion but the inputs are distinct. Hydrogen2026Test.lean explicitly imports hydrogen_1s_2s from SpectralTest; its real-scale theorem consumes both intervals. The bridge queue already states both numerical inputs, so this can be repaired from existing evidence without another fetch.",
+      "source_ids": [
+        "interim-scope-and-prediction",
+        "new-hydrogen-2026",
+        "repo-hydrogen-current"
+      ],
+      "suggested_patch": "Add one sentence in the hydrogen paragraph specifying the stored Matveev centroid and \u00b111 Hz width, linking [Matveev 2013](https://doi.org/10.1103/PhysRevLett.110.230801), and saying that the 2026 paper uses a different older 1S\u20132S input for its own inference. Preserve the distinction without implying extra independent observations or joint coverage."
+    },
+    {
+      "id": "depth-02-correction-identification-overclaim",
+      "severity": "minor",
+      "failure_mode": "Aggregate correction requirement described as identification of individual physics mechanisms",
+      "location": "research/notes/final_report_physics-validation-expansion.md:3 (opening paragraph)",
+      "issue": "The opening says the failed approximation identifies precisely which physical corrections the formal model must acquire. The current exclusion establishes that no common inverse-square scale fits both encoded intervals; it does not identify or apportion relativistic, recoil, radiative and finite-size effects. The later proposed residual identity constrains only their combined correction and is explicitly not yet a derived precision model.",
+      "evidence": "Hydrogen2026Certificate consists of the 8/27 rational ratio and rational/real common-scale exclusions. It contains no definitions or derived bounds for individual correction mechanisms. The bridge-priority-queue hydrogen target and interim-scope-and-prediction explicitly leave these terms and controlled remainders open.",
+      "source_ids": [
+        "repo-hydrogen-current",
+        "interim-scope-and-prediction",
+        "new-hydrogen-2026"
+      ],
+      "suggested_patch": "Replace the opening clause with wording such as identifies a quantitative residual that a refined spectrum must explain. Retain the later literature-grounded list of candidate correction terms, making clear that their individual contributions and remainder bounds require subsequent derivation."
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "repairs": [
+    {
+      "reason": "Installed locus linter expects locus-name tags exactly; parser lowercases tags. Normalize machine-facing locus name to its existing stable id, preserve original human title in display_name, and retain existing matching interim tags. Both completed investigations were already present.",
+      "files": [
+        "loci.json",
+        "notes/interim-interval-and-apparatus.md",
+        "notes/interim-scope-and-prediction.md"
+      ],
+      "substantive_changes": false
+    }
+  ]
+}

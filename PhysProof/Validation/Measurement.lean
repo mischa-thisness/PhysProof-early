@@ -32,11 +32,11 @@ physics data with uncertainty, citation metadata, and dimensional information.
 
 ## Physics context
 
-Every measurement in physics has uncertainty. A reading of "2.42 +- 0.20"
-means the true value lies in [2.22, 2.62] with high confidence. The central
-value is what the instrument reads; the uncertainty quantifies how much the
-true value might differ. Both are always rational numbers (finite precision
-instruments produce finite decimal outputs).
+The encoded reading "2.42 +- 0.20" defines the interval [2.22, 2.62].
+The structure does not assert that the true value lies there, or assign a
+confidence level. Those interpretations require the source's uncertainty
+convention and statistical model. Published finite decimals are stored as
+exact rationals, including values inferred from a fit rather than read directly.
 
 ## Citation metadata
 
@@ -73,7 +73,7 @@ number is traceable to a published paper via its citation fields.
 -/
 
 /- PLAIN
-Think of a **Measurement** as a tagged ruler reading like "2.42 give or take 0.20" that comes stapled to the paper it was published in: the central value (the dot) sits exactly in the middle of a range whose end-caps mark the wiggle room, and the citation card travels with it as one object. The file proves the schoolbook rules for combining such readings: when you add or even subtract two of them the wiggle rooms pile up, and scaling by a factor stretches the wiggle room by that factor's size, always with a guarantee that the true value stays inside the combined range.
+Think of a **Measurement** as a recorded value and interval stapled to its source paper. The proof checks rules for combining the intervals: adding or subtracting values adds their widths, and scaling stretches a width by the factor's size. The resulting interval contains the operation on points already inside the input intervals. Whether the physical values lie in those intervals is an empirical and statistical question.
 confidence: 84
 breaks: the ruler image hides that values are exact rationals (not decimals) and that the proved propagation adds uncertainties linearly, not in the quadrature/Gaussian sense an experimentalist usually assumes.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
@@ -168,8 +168,8 @@ arithmetic (Mathlib's ℝ instances are noncomputable), not because of
 `Set.Icc` itself.
 
 ## Physics context
-The interval represents the range of values consistent with the measurement.
-A measured value of 2.42 +- 0.20 means the true value lies in [2.22, 2.62]. -/
+The encoded value 2.42 +- 0.20 constructs [2.22, 2.62]. Membership of a
+physical true value and any confidence interpretation are not proved here. -/
 noncomputable def Measurement.interval (m : Measurement) : Set ℝ :=
   Set.Icc ((m.value : ℝ) - m.uncertainty) ((m.value : ℝ) + m.uncertainty)
 
@@ -195,12 +195,13 @@ theorem Measurement.value_mem_interval (m : Measurement) :
 
 /-- Add two measurements, propagating uncertainty by addition.
 
-When combining independent measurements, uncertainties add:
+For deterministic interval enclosures, widths add:
 if x = v1 +- u1 and y = v2 +- u2, then x + y = (v1 + v2) +- (u1 + u2).
 
 ## Physics context
-This is the standard uncertainty propagation rule for addition of
-independent measurements (linear error propagation). -/
+This is a worst-case enclosure rule, without an independence assumption.
+It is not quadrature propagation of independent standard uncertainties and
+does not assign a confidence level to the resulting interval. -/
 def Measurement.addValues (m1 m2 : Measurement) : Measurement where
   experimentName := m1.experimentName ++ " + " ++ m2.experimentName
   source := "derived"

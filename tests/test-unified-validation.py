@@ -73,6 +73,17 @@ class EvidenceBoundaries(unittest.TestCase):
         self.assertTrue(all(r['review_status'] == 'reviewed_bound' for r in selected))
         self.assertTrue(any(r['lean_def'] == 'storz_chsh' for r in selected))
 
+    def test_failed_hydrogen_approximation_remains_a_refutation(self):
+        data = json.loads((ROOT / unified.OUTPUT).read_text())
+        row = next(r for r in data['rows'] if r['lean_def'] == 'hydrogen_2s_6p_2026')
+        self.assertFalse(row['metadata_pass'])
+        self.assertFalse(row['registered'])
+        self.assertEqual({c['kind'] for c in row['claims']}, {'refutation'})
+        self.assertEqual(row['review_status'], 'reviewed_bound')
+        self.assertIn('not full QED', row['review']['limits'])
+        self.assertEqual(data['hub']['name'], 'PhysProof.unified_validation_expanded')
+        self.assertEqual(row['trail'][-1]['name'], data['hub']['name'])
+
 
 if __name__ == '__main__':
     unittest.main()

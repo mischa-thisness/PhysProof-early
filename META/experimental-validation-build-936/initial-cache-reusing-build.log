@@ -1,0 +1,121 @@
+Local full-build log excerpt; the receipt records the full log hash.
+info: PhysProof/Foundations/Metatheory/CommonModelCompiled.lean:480:0: cmc_claims_audit : (List.filter (fun c ↦ decide (classifyCMCClaim c = CMCVerdict.provenInHouse)) allClaims).length = 9 ∧
+  (List.filter (fun c ↦ decide (classifyCMCClaim c = CMCVerdict.correctedInHouse)) allClaims).length = 4 ∧
+    (List.filter (fun c ↦ decide (classifyCMCClaim c = CMCVerdict.empiricallyAnchored)) allClaims).length = 2 ∧
+      (List.filter (fun c ↦ decide (classifyCMCClaim c = CMCVerdict.notFinitelyTestable)) allClaims).length = 1 ∧
+        (List.filter (fun c ↦ decide (classifyCMCClaim c = CMCVerdict.permanentGap)) allClaims).length = 3 ∧
+          (List.filter (fun c ↦ decide (classifyCMCClaim c = CMCVerdict.openElsewhere)) allClaims).length = 1
+info: PhysProof/Foundations/Metatheory/CommonModelCompiled.lean:481:0: architecture_survives_arithmetic_does_not : (List.filter
+        (fun c ↦ decide (classifyCMCClaim c = CMCVerdict.provenInHouse)) architecturalClaims).length =
+    9 ∧
+  architecturalClaims.length = 9 ∧
+    (List.filter (fun c ↦ decide (classifyCMCClaim c = CMCVerdict.correctedInHouse)) quantitativeClaims).length = 4 ∧
+      quantitativeClaims.length = 6
+ℹ [8985/8993] Built PhysProof.Validation.QuantumInfo.MerminCorpusTest (9.5s)
+info: PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean:261:0: PhysProof.FiniteMerminModel.abs_correlation_le_two {n : ℕ} (m : FiniteMerminModel n) : |m.correlation| ≤ 2
+info: PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean:262:0: PhysProof.erven2014MerminTest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean:263:0: PhysProof.hamel2014MerminTest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean:264:0: PhysProof.mermin_expansion_certificate : MerminExpansionCertificate
+⚠ [8986/8993] Built PhysProof.Foundations.Metatheory.PvsNPCompiled (4.5s)
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:438:0: PhysProof.Metatheory.PvsNPCompiled.threshold_models_audit :
+  classifyThresholdSampling ThresholdSampling.distinctVariables = PvsNPVerdict.citedTheorem ∧
+    classifyThresholdSampling ThresholdSampling.repeatedVariables = PvsNPVerdict.openProblem
+warning: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:760:8: declaration uses `sorry`
+warning: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:791:8: declaration uses `sorry`
+warning: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:830:8: declaration uses `sorry`
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:851:0: classifyPvsNPClaim : PvsNPClaim → PvsNPVerdict
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:852:0: pvsnp_claims_audit : (List.filter (fun c ↦ classifyPvsNPClaim c == PvsNPVerdict.provenInHouse) allPvsNPClaims).length =
+    11 ∧
+  (List.filter (fun c ↦ classifyPvsNPClaim c == PvsNPVerdict.citedTheorem) allPvsNPClaims).length = 5 ∧
+    (List.filter (fun c ↦ classifyPvsNPClaim c == PvsNPVerdict.empiricallyAnchored) allPvsNPClaims).length = 1 ∧
+      (List.filter (fun c ↦ classifyPvsNPClaim c == PvsNPVerdict.selfMeasured) allPvsNPClaims).length = 2 ∧
+        (List.filter (fun c ↦ classifyPvsNPClaim c == PvsNPVerdict.openProblem) allPvsNPClaims).length = 2 ∧
+          (List.filter (fun c ↦ classifyPvsNPClaim c == PvsNPVerdict.permanentGap) allPvsNPClaims).length = 1 ∧
+            (List.filter (fun c ↦ classifyPvsNPClaim c == PvsNPVerdict.outOfScope) allPvsNPClaims).length = 2
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:853:0: p_within_np : ∀ (L : DecisionProblem), InP L → InNP L
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:854:0: p_eq_np_iff_np_within_p : (∀ (L : DecisionProblem), InNP L → InP L) ↔ ∀ (L : DecisionProblem), InP L ↔ InNP L
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:855:0: unbounded_needle_and_haystack : (Computable fun p ↦ Nat.Partrec.Code.evaln p.1.1 p.1.2 p.2) ∧
+  ∀ (n : ℕ), ¬ComputablePred fun c ↦ (c.eval n).Dom
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:856:0: polynomial_haystack_is_finite : ∀ (V : List Bool → Bool) (k : ℕ) (x : List Bool),
+  ((∃ u, u.length = k ∧ V (x ++ u) = true) ↔ ∃ u, V (x ++ ↑u) = true) ∧ Fintype.card (List.Vector Bool k) = 2 ^ k
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:857:0: finite_table_does_not_fix_growth : ∀ (N : ℕ),
+  ∃ f g,
+    (∀ n ≤ N, f n = g n) ∧
+      (∃ p, ∀ (n : ℕ), f n ≤ Polynomial.eval n p) ∧ ∀ (p : Polynomial ℕ), ∃ n, Polynomial.eval n p < g n
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:858:0: every_polynomial_falls_below_two_pow : ∀ (p : Polynomial ℕ) (M : ℕ), ∃ n, M < n ∧ Polynomial.eval n p < 2 ^ n
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:859:0: one_clause_in_eight_is_falsified : ∀ (n : ℕ) (σ : Fin n → Bool),
+  8 * {c | satisfies σ c = false}.card = Fintype.card (Clause3 n)
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:860:0: first_moment_bound_holds : ∀ (n m : ℕ), 0 < n → satProb n m ≤ 2 ^ n * (7 / 8) ^ m
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:861:0: first_moment_threshold_bracketed : (∀ (α : ℝ),
+    Real.log 2 / Real.log (8 / 7) < α → Tendsto (fun n ↦ 2 ^ n * (7 / 8) ^ (α * ↑n)) atTop (𝓝 0)) ∧
+  519 / 100 < Real.log 2 / Real.log (8 / 7) ∧ Real.log 2 / Real.log (8 / 7) < 52 / 10
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:862:0: brute_force_leaves_the_universe : ∀ (n : ℕ), 399 ≤ n → universeOps_lloyd2002 < 2 ^ n
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:863:0: brute_force_leaves_the_laptop : ∀ (n : ℕ), 228 ≤ n → laptopLifetimeOps < 2 ^ n
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:864:0: p_ne_np_open : PNeNP
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:902:0: 'PhysProof.Metatheory.PvsNPCompiled.pvsnp_claims_audit' does not depend on any axioms
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:903:0: 'PhysProof.Metatheory.PvsNPCompiled.p_within_np' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:904:0: 'PhysProof.Metatheory.PvsNPCompiled.first_moment_threshold_bracketed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:905:0: 'PhysProof.Metatheory.PvsNPCompiled.brute_force_leaves_the_universe' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+ℹ [8987/8993] Built PhysProof.Foundations.Awareness.RichBenchmark (3.6s)
+info: PhysProof/Foundations/Awareness/RichBenchmark.lean:174:0: PhysProof.Awareness.pointProjection_pdg_anchored (e : BenchmarkExperiment) :
+  e ∈ pdgCodataBenchmarkEmpirical.pointProjection.experiments → |e.predicted - e.measured| ≤ 1 * e.errorBound
+✔ [8988/8993] Built PhysProof.Validation.Omnibus (4.9s)
+⚠ [8989/8993] Built PhysProof.Foundations.Awareness.Rich (3.3s)
+warning: PhysProof/Foundations/Awareness/Rich.lean:254:4: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+info: PhysProof/Foundations/Awareness/Rich.lean:326:0: PhysProof.Awareness.physproof_isAwareRich : IsAwareRich physproofRichSystem
+info: PhysProof/Foundations/Awareness/Rich.lean:327:0: PhysProof.Awareness.declared_strictly_below_rich :
+  thermostatSystem.IsAware 3e-2 ∧ ∀ (R : RichAwareSystem), R.base = thermostatSystem → ¬IsAwareRich R
+⚠ [8990/8993] Built PhysProof.Validation.Unified (3.1s)
+info: PhysProof/Validation/Unified.lean:56:0: PhysProof.UnifiedValidation : Prop
+info: PhysProof/Validation/Unified.lean:64:0: PhysProof.unified_validation : UnifiedValidation
+info: PhysProof/Validation/Unified.lean:81:0: PhysProof.unified_validation_with_predictions : UnifiedValidation ∧ CHSHPredictionCertificate
+info: PhysProof/Validation/Unified.lean:100:0: PhysProof.unified_validation_expanded :
+  (UnifiedValidation ∧ CHSHPredictionCertificate) ∧
+    MerminExpansionCertificate ∧ AntibunchingSourceCertificate ∧ SuperdenseCapacityCertificate ∧ Hydrogen2026Certificate
+warning: PhysProof/Validation/Unified.lean:7:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Validation/Unified.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Validation/Unified.lean:11:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Validation/Unified.lean:12:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8991/8993] Built PhysProof.Targets.CapstoneVacuityAudit (2.8s)
+warning: PhysProof/Targets/CapstoneVacuityAudit.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Targets/CapstoneVacuityAudit.lean:14:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Targets/CapstoneVacuityAudit.lean:44:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Targets/CapstoneVacuityAudit.lean:46:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Targets/CapstoneVacuityAudit.lean:47:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8992/8993] Built PhysProof (34s)
+warning: PhysProof.lean:1214:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1308:0: -- Found 0 errors in 18664 declarations (plus 20525 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+Build completed successfully (8993 jobs).

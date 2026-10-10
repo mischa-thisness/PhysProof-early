@@ -6,9 +6,9 @@ phase: 10
 difficulty: easy
 blocks:
 blockedBy: testable_prediction
-desc: Three superdense-coding benchmark values testing whether a single qubit + prior entanglement can carry more than 1 classical bit — Barreiro 2008 (Nature Physics 4, 282) experimental 1.63 ± 0.02 bits/qubit via hyperentanglement-assisted Bell-state measurement, classical linear-optics bound log2(3) ≈ 1.585 bits/qubit (three distinguishable Bell states via beamsplitters), and the quantum theoretical maximum 2 bits/qubit (perfect 4-state Bell-state measurement). Plus a Popper falsifier: any rate > 2 bits/qubit would violate quantum mechanics.
-relevance: Superdense coding (Bennett-Wiesner 1992) is one of the simplest quantum-information protocols: two shared qubits of entanglement let Alice send 2 classical bits to Bob while physically transmitting only 1 qubit. The trick is that Alice applies one of 4 Pauli operators to her half of a Bell pair, which rotates the joint state to one of 4 orthogonal Bell states; Bob then performs a Bell-state measurement to recover 2 bits. The classical capacity of a 1-qubit channel is 1 bit (Holevo bound for a qubit alone), so superdense coding doubles it via entanglement. Experimentally the catch is Bell-state measurement: in linear optics, a Bell-state analyzer using only beamsplitters and detectors can distinguish only 3 of 4 Bell states (Lütkenhaus-Calsamiglia-Suominen 1999), capping the capacity at log2(3) ≈ 1.585 bits/qubit. Barreiro, Wei, and Kwiat (2008) circumvented this by encoding in two degrees of freedom (polarization + orbital angular momentum, a.k.a. hyperentanglement) to achieve a 1.630 ± 0.006 bits/qubit capacity, beating the linear-optics bound and approaching the full quantum max of 2 bits/qubit. This file publishes the three key numbers as rational literals with appropriate theoretical bounds. Domain quantum_info extends from 13 to 16 entries; together with InformationEngineTest and QuantumSpeedLimitTest (session 271), it closes the domain-imbalance gap between quantum_info (13) and information_theory (17).
-diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems + two secondary identity theorems (Barreiro beats classical bound; quantum max > classical bound) + one Popper-style falsifier (rate > 2 bits/qubit violates QM). All numeric facts are rational literals (Barreiro 163/100 ± 2/100; classical log2(3) ≈ 1585/1000 ± 1/1000 truncation; quantum 2 ± 0); containment checks close by norm_num. Zero sorrys, zero axioms beyond the kernel. Uses Dimension.dimensionless throughout (all three observables are bits-per-qubit rates). Domain override via @dashboard YAML specifies quantum_info (filename prefix "SuperDense" doesn't match the ["Bell", "Teleportation"] prefix rule).
+desc: Three superdense-coding benchmark values testing whether a single qubit + prior entanglement can carry more than 1 classical bit — Barreiro 2008 (Nature Physics 4, 282) experimental 1.63 ± 0.006 bits/qubit via hyperentanglement-assisted Bell-state measurement, classical linear-optics bound log2(3) ≈ 1.585 bits/qubit (three outcome classes in a restricted Bell-state analyzer), and the quantum theoretical maximum 2 bits/qubit (perfect 4-state Bell-state measurement). A separate refutation shows that the encoded Barreiro interval is not contained in the rival band [2.1, infinity).
+relevance: Superdense coding (Bennett-Wiesner 1992) is one of the simplest quantum-information protocols: two shared qubits of entanglement let Alice send 2 classical bits to Bob while physically transmitting only 1 qubit. The trick is that Alice applies one of 4 Pauli operators to her half of a Bell pair, which rotates the joint state to one of 4 orthogonal Bell states; Bob then performs a Bell-state measurement to recover 2 bits. The classical capacity of a 1-qubit channel is 1 bit (Holevo bound for a qubit alone), so superdense coding doubles it via entanglement. Experimentally the catch is Bell-state measurement: in linear optics, a Bell-state analyzer using only beamsplitters and detectors resolves two Bell states and groups the other two into a third outcome class (the conventional restricted analyzer described by Barreiro et al.), capping the capacity at log2(3) ≈ 1.585 bits/qubit. Barreiro, Wei, and Kwiat (2008) circumvented this by encoding in two degrees of freedom (polarization + orbital angular momentum, a.k.a. hyperentanglement) to achieve a 1.630 ± 0.006 bits/qubit capacity, beating the linear-optics bound and approaching the full quantum max of 2 bits/qubit. This file publishes the three key numbers as rational literals with appropriate theoretical bounds.
+diffRationale: Three Measurement structures + three TestablePrediction instances + three consistency theorems + two secondary identity theorems (Barreiro beats classical bound; quantum max > classical bound) + one rival-band refutation for the encoded Barreiro datum. All numeric facts are rational literals (Barreiro 163/100 ± 6/1000; classical log2(3) ≈ 1585/1000 ± 1/1000 truncation; quantum 2 ± 0); containment checks close by norm_num. Zero sorrys, zero project axioms beyond standard Lean foundations. Uses Dimension.dimensionless throughout (all three observables are bits-per-qubit rates). Domain override via @dashboard YAML specifies quantum_info (filename prefix "SuperDense" doesn't match the ["Bell", "Teleportation"] prefix rule).
 ref: Bennett & Wiesner PRL 69 (1992); Lütkenhaus et al. PRA 59 (1999); Barreiro et al. Nature Physics 4 (2008)
 url: https://doi.org/10.1038/nphys919
 links:
@@ -20,9 +20,9 @@ contagion: 0
 -/
 
 /- PLAIN
-Imagine you and a friend each tore off half of a matching ticket stub in advance; later you mail only your half, but by flipping it one of four ways first you let your friend read off two letters instead of one. This file is the **record book** for that trick, drawn here as a rising scale of bits-per-qubit: it pins three exact marks in order — the cheap-equipment limit (1.585), the best lab result (1.63) sitting just above it, and the hard ceiling no one can beat (2) — and proves they line up that way, with a standing rule that any reported result above the ceiling is automatically thrown out as impossible.
+Imagine you and a friend each tore off half of a matching ticket stub in advance; later you mail only your half, but by flipping it one of four ways first you let your friend read off two letters instead of one. This file is the **record book** for that trick, drawn here as a rising scale of bits-per-qubit: it pins three exact marks in order — the restricted-analyzer reference (1.585), one lab result (1.63) sitting just above it, and the ideal two-qubit protocol reference (2) — and proves they line up that way, with a check that a reported interval above the ceiling would require revisiting the model or measurement assumptions.
 confidence: 80
-breaks: The rising scale and ticket halves dramatize the protocol, but the file only kernel-proves the numeric ordering 1.585 < 1.63 < 2 plus the rate-above-2 falsifier and the log2(4)=2 cross-reference; the actual two-bits-from-one-qubit mechanism is cited prose, not formalized here.
+breaks: The rising scale and ticket halves dramatize the protocol, but the file only kernel-proves the numeric ordering 1.585 < 1.63 < 2 plus the fixed-datum rival-band refutation and the log2(4)=2 cross-reference; the actual two-bits-from-one-qubit mechanism is cited prose, not formalized here.
 <svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
   <line x1="16" y1="66" x2="16" y2="18" stroke="var(--text2)"/>
   <line x1="12" y1="62" x2="20" y2="62" stroke="var(--text2)"/>
@@ -43,13 +43,14 @@ breaks: The rising scale and ticket halves dramatize the protocol, but the file 
   display_name: "Barreiro 2008 superdense coding capacity via hyperentanglement"
   lean_def: barreiro_2008_sdc_capacity
   value: 1.63
-  uncertainty: 0.02
+  uncertainty: 0.006
   unit: "bits per transmitted qubit"
   theory_bound: "[1.585, 2]"
   theory_bound_name: "Beats linear-optics bound log2(3) ≈ 1.585; stays under quantum max 2"
   pass: true
   reference: "Barreiro, Wei & Kwiat, Nature Physics 4, 282 (2008); Bennett & Wiesner PRL 69, 2881 (1992)"
   doi: "10.1038/nphys919"
+  note: "Measured 1.630(6), distinct from modeled 1.64(2); source errors use Monte Carlo propagation, with Fig. 4 defining statistical ±1 standard deviation. Hyperentanglement adds polarization and orbital-angular-momentum resources beyond the restricted analyzer."
   year: 2008
   lab: "University of Illinois at Urbana-Champaign"
 - name: sdc_linear_optics_classical_bound
@@ -59,7 +60,7 @@ breaks: The rising scale and ticket halves dramatize the protocol, but the file 
   uncertainty: 0.001
   unit: "bits per transmitted qubit"
   theory_bound: "[1.584, 1.586]"
-  theory_bound_name: "Lütkenhaus-Calsamiglia-Suominen 1999: linear-optics BSM distinguishes at most 3 of 4 Bell states"
+  theory_bound_name: "Restricted conventional Bell analyzer: two resolved states plus one unresolved pair"
   witness_level: definitional
   pass: true
   reference: "Lütkenhaus, Calsamiglia & Suominen, PRA 59, 3295 (1999); Vaidman & Yoran PRA 59, 116 (1999)"
@@ -93,7 +94,7 @@ on the Bell-state-measurement technology available.
 
 ## Main definitions
 
-- `barreiro_2008_sdc_capacity`          : 1.63 ± 0.02 bits/qubit (experimental, hyperentanglement)
+- `barreiro_2008_sdc_capacity`          : 1.63 ± 0.006 bits/qubit (experimental, hyperentanglement)
 - `sdc_linear_optics_classical_bound`   : log2(3) ≈ 1.585 bits/qubit (linear-optics BSM limit)
 - `sdc_quantum_theoretical_maximum`     : 2 bits/qubit (perfect-BSM Bennett-Wiesner max)
 
@@ -108,16 +109,13 @@ her qubit to Bob, who performs a Bell-state measurement and recovers
 1 bit/qubit by exploiting prior entanglement as a resource.
 
 The experimental catch: not all Bell-state measurements are equally
-easy. With only beamsplitters and detectors ("linear optics"),
-Lütkenhaus-Calsamiglia-Suominen (1999) proved that at most 3 of 4
-Bell states can be unambiguously distinguished, capping the
-achievable capacity at `log₂(3) ≈ 1.585` bits/qubit. Barreiro, Wei,
-and Kwiat (Nature Physics 2008) circumvented the no-go theorem by
+easy. The conventional restricted analyzer described by Barreiro et al.
+resolves two Bell states and groups the other two into one outcome
+class, giving three distinguishable messages and a capacity reference at `log₂(3) ≈ 1.585` bits/qubit. Barreiro, Wei,
+and Kwiat (Nature Physics 2008) used additional resources beyond that restriction by
 encoding each photon in **two** degrees of freedom simultaneously
 (polarization × orbital angular momentum), yielding hyperentangled
-states whose linear-optics BSM distinguishes more than 3 effective
-Bell states. They reached `1.630 ± 0.006` bits/qubit, experimentally
-breaking the linear-optics bound and approaching the quantum max.
+states that permit complete Bell-state analysis. They reached `1.630 ± 0.006` bits/qubit, exceeding the restricted analyzer reference and approaching the quantum max.
 
 ## Relation to other PhysProof validation files
 
@@ -152,13 +150,11 @@ entanglement as a communication resource.
 /- NARRATIVE
 This file formalizes three superdense-coding benchmark values as
 rational literals with appropriate theoretical bounds. The Barreiro
-2008 experimental value (1.63 ± 0.02 bits/qubit) demonstrates that
+2008 experimental value (1.63 ± 0.006 bits/qubit) demonstrates that
 hyperentanglement can surpass the linear-optics bound log₂(3) ≈ 1.585
 bits/qubit (Lütkenhaus-Calsamiglia-Suominen 1999) and approach the
-Bennett-Wiesner quantum maximum of 2 bits/qubit. A Popper-style
-falsifier asserts that any measurement exceeding 2 bits/qubit would
-violate quantum mechanics. Zero sorrys, zero axioms. Domain:
-quantum_info, extending the domain from 13 to 16 entries.
+Bennett-Wiesner quantum maximum of 2 bits/qubit. A rival-band refutation proves that the encoded Barreiro interval is not
+contained in [2.1, infinity); no general physical impossibility theorem is claimed. Zero sorrys, zero project axioms. Domain: quantum_info.
 -/
 
 /- REFERENCES
@@ -172,13 +168,13 @@ PAPER: Lütkenhaus, Calsamiglia & Suominen, "Bell measurements for teleportation
   url: https://arxiv.org/abs/quant-ph/9809016
   doi: 10.1103/PhysRevA.59.3295
   cited_by: 350
-  "No-go theorem: linear-optics Bell-state measurement using beamsplitters and photon counting can unambiguously distinguish at most 3 of 4 Bell states. Caps superdense-coding capacity at log₂(3) ≈ 1.585 bits/qubit."
+  Resource-restricted Bell measurement result. The conventional analyzer used for the three-message reference resolves two Bell states and groups the remaining pair; hyperentanglement adds a resource outside that model.
 
 PAPER: Mattle, Weinfurter, Kwiat & Zeilinger, "Dense coding in experimental quantum communication", PRL 76, 4656 (1996)
   url: https://doi.org/10.1103/PhysRevLett.76.4656
   doi: 10.1103/PhysRevLett.76.4656
   cited_by: 1500
-  "First experimental realization of superdense coding. Used linear-optics BSM, reaching ~1.13 bits/qubit (limited by the 3-state Lütkenhaus bound + detector inefficiency)."
+  "First experimental realization of superdense coding. Used linear-optics BSM, reaching ~1.13 bits/qubit (limited by the three-outcome analyzer reference + detector inefficiency)."
 
 PAPER: Barreiro, Wei & Kwiat, "Beating the channel capacity limit for linear photonic superdense coding", Nature Physics 4, 282 (2008)
   url: https://doi.org/10.1038/nphys919
@@ -204,22 +200,24 @@ namespace PhysProof
 /-! ## Superdense-coding self-measurements -/
 
 /-- **Barreiro 2008** hyperentanglement-assisted superdense coding:
-    capacity `1.63 ± 0.02` bits per transmitted qubit, beating the
+    capacity `1.63 ± 0.006` bits per transmitted qubit, beating the
     linear-optics bound `log₂(3) ≈ 1.585` bits/qubit. Published in
     *Nature Physics* **4**, 282 (2008). -/
+-- NOTE (s936): primary arXiv:1009.5128 p. 3 gives measured 1.630(6), not
+-- the modeled 1.64(2). Fig. 4 specifies statistical one-standard-deviation errors.
 def barreiro_2008_sdc_capacity : Measurement where
   experimentName := "Barreiro 2008 SDC capacity via hyperentanglement (bits/qubit)"
   source := "Barreiro, Wei & Kwiat, Nature Physics 4, 282 (2008)"
   doi := "10.1038/nphys919"
   year := 2008
   value := 163 / 100
-  uncertainty := 2 / 100
+  uncertainty := 6 / 1000
   uncertainty_nonneg := by norm_num
   dimension := Dimension.dimensionless
 
 /-- **Lütkenhaus-Calsamiglia-Suominen 1999** no-go theorem: linear-optics
-    Bell-state measurement distinguishes at most 3 of 4 Bell states, so
-    superdense-coding capacity is capped at `log₂(3) ≈ 1.585` bits/qubit
+    conventional Bell-state analyzer has three outcome classes (two
+    resolved states plus one unresolved pair), giving a reference at `log₂(3) ≈ 1.585` bits/qubit
     in the linear-optics regime. Rational approximation to 3-digit
     precision with `±0.001` truncation uncertainty. -/
 def sdc_linear_optics_classical_bound : Measurement where
@@ -265,14 +263,14 @@ theorem sdc_quantum_theoretical_maximum_value :
 
 /-- Barreiro 2008 is strictly above the linear-optics classical bound
     (central value 1.63 > 1.585): the experimental demonstration
-    beats the linear-optics no-go. -/
+    exceeds the restricted analyzer reference. -/
 theorem barreiro_beats_linear_optics_bound :
     (sdc_linear_optics_classical_bound.value : ℝ) <
       (barreiro_2008_sdc_capacity.value : ℝ) := by
   simp [barreiro_2008_sdc_capacity, sdc_linear_optics_classical_bound]; norm_num
 
 /-- Barreiro 2008 is strictly below the Bennett-Wiesner quantum max
-    (central value 1.63 < 2): quantum mechanics is not violated. -/
+    (central value 1.63 < 2): the central value is below the ideal four-message reference. -/
 theorem barreiro_below_quantum_maximum :
     (barreiro_2008_sdc_capacity.value : ℝ) <
       (sdc_quantum_theoretical_maximum.value : ℝ) := by
@@ -293,17 +291,17 @@ inductive Barreiro2008SDCTest : Type
 inductive SDCLinearOpticsBoundTest : Type
 inductive SDCQuantumMaxTest : Type
 
-/-- Barreiro 1.63 ± 0.02 ∈ [1.585, 2]: lower edge = the linear-optics
+/-- Barreiro 1.63 ± 0.006 ∈ [1.585, 2]: lower edge = the linear-optics
     classical bound log₂(3) truncated to 1585/1000 (Lütkenhaus 1999, cited
     via `sdc_linear_optics_classical_bound`), upper edge = the
     Bennett-Wiesner quantum max. Both edges are ASSERTED rational literals
     at principled theoretical values; the band is CLOSED, so band-membership
     alone is not strict — strictness of the measurement is separately
-    kernel-proved: the 1σ interval [1.61, 1.65] is strictly interior
+    kernel-proved: the 1σ interval [1.624, 1.636] is strictly interior
     (`barreiro_long_chain_strict_between_bounds`). Tightened from [1.5, 2]
     (whose lower edge sat 0.085 BELOW the classical bound, making the
     "super-classical" label false); ratchet: bands may not widen. Flip
-    test: a Barreiro re-measurement drifting to ≤ 1.605 central (interval
+    test: a Barreiro re-measurement drifting below 1.591 central (interval
     lower edge < 1.585) now fails containment — under the old band it would
     have passed silently. -/
 noncomputable instance : TestablePrediction Barreiro2008SDCTest where
@@ -344,14 +342,11 @@ theorem sdcQuantumMaxTest_consistent :
 
 /-! ## Popper-style falsifier -/
 
-/-- **Falsifier.** An experimental measurement of superdense-coding
-    capacity exceeding 2 bits per qubit would falsify quantum
-    mechanics (which caps the capacity at 2 bits/qubit via the
-    Holevo bound applied to the 4-outcome Bell-state decomposition).
-    The Barreiro central value (1.63) sits strictly below 2, so a
-    trans-Bennett-Wiesner measurement (`rate ∈ [2.1, ∞)`, chosen
-    safely above both 2 and the ±0.02 uncertainty band) would
-    invalidate either the experimental report or the quantum bound. -/
+/-- **Rival-band refutation.** The encoded Barreiro interval is not contained
+    in the band [2.1, infinity), since its central value is 1.63. This is a
+    comparison with that datum, not a theorem that any apparatus reporting
+    more than two bits per transmitted system contradicts quantum mechanics.
+    Operational capacity bounds require an explicit resource and channel model. -/
 theorem trans_quantum_sdc_rate_falsified :
     ¬ (barreiro_2008_sdc_capacity.consistentWith (Set.Ici (21/10 : ℝ))) := by
   intro h
@@ -365,11 +360,9 @@ theorem trans_quantum_sdc_rate_falsified :
 
 /-! ## Cross-reference: strict hierarchy -/
 
-/-- **SDC capacity hierarchy.** Linear-optics bound < Barreiro central
-    value < Bennett-Wiesner quantum max, all stated as rational
-    inequalities. The triple witnesses that hyperentanglement breaks
-    the linear-optics cap while respecting the absolute quantum
-    ceiling. -/
+/-- The three encoded central values are strictly ordered. This numeric
+    comparison does not establish an operational capacity bound for an
+    arbitrary resource model. -/
 theorem sdc_capacity_hierarchy :
     (sdc_linear_optics_classical_bound.value : ℚ) <
       barreiro_2008_sdc_capacity.value ∧
@@ -401,44 +394,13 @@ theorem sdc_capacity_hierarchy :
 
 /-! ## Long-chain reasoning: Barreiro 1σ band strictly between two theoretical bounds -/
 
-/-- **Long-chain reasoning theorem** linking the Barreiro 2008 hyperentanglement
-    superdense-coding measurement to *two* theoretical bounds simultaneously:
-    the Lütkenhaus-Calsamiglia-Suominen 1999 linear-optics no-go (lower) and
-    the Bennett-Wiesner 1992 quantum maximum (upper).
-
-    ### The chain
-
-    1. **Linear-optics no-go** (`sdc_linear_optics_classical_bound`): cap at
-       `log₂(3) ≈ 1.585 ± 0.001` bits/qubit. The 1σ upper edge is `1.586`.
-
-    2. **Barreiro 2008 experimental** (`barreiro_2008_sdc_capacity`):
-       `1.63 ± 0.02` bits/qubit. The 1σ lower edge is `1.61`, upper edge `1.65`.
-
-    3. **Bennett-Wiesner quantum max** (`sdc_quantum_theoretical_maximum`):
-       exactly `2` bits/qubit. No experimental uncertainty (definitional).
-
-    4. **Composition (this theorem)**: the *entire* Barreiro 1σ band
-       `[1.61, 1.65]` sits *strictly between* the linear-optics 1σ upper
-       edge and the quantum maximum:
-
-         linear-optics-upper `1.586 < 1.61 ≤ ` Barreiro `≤ 1.65 < 2` BW-max.
-
-       This is two named inequalities tied together: Barreiro strictly
-       *beats* the classical no-go even at the worst lower edge, AND
-       respects the quantum ceiling even at the worst upper edge.
-
-    ### Why the long chain matters
-
-    `barreiro_beats_linear_optics_bound` and `barreiro_below_quantum_maximum`
-    state these inequalities at central values. `sdc_capacity_hierarchy`
-    bundles them in `ℚ`. This theorem strengthens to a 1σ-band statement:
-    at the worst plausible lower edge of Barreiro's experimental data,
-    the linear-optics no-go is still beaten; at the worst plausible upper
-    edge, the quantum maximum is still respected. A single theorem
-    threads three measurements through both directions of the SDC capacity
-    hierarchy.
-
-    Chain depth: 6 named steps (3 measurements × 2 directions). -/
+/-- The whole measured Barreiro interval [1.624, 1.636] is strictly above
+    the rounding enclosure [1.584, 1.586] for the three-message reference
+    and below the ideal four-message reference 2. The measured width is
+    statistical one standard deviation; the reference width is a rounding
+    enclosure. These intervals are not assigned a joint confidence level.
+    The applicability of either operational resource model remains an
+    external modeling premise. -/
 theorem barreiro_long_chain_strict_between_bounds :
     (sdc_linear_optics_classical_bound.value : ℝ) +
       (sdc_linear_optics_classical_bound.uncertainty : ℝ) <
@@ -457,14 +419,14 @@ theorem barreiro_long_chain_strict_between_bounds :
   have h_lo_unc :
       (sdc_linear_optics_classical_bound.uncertainty : ℝ) = 1 / 1000 := by
     simp [sdc_linear_optics_classical_bound]
-  -- Chain step 5: Barreiro uncertainty = 0.02
-  have h_bar_unc : (barreiro_2008_sdc_capacity.uncertainty : ℝ) = 2 / 100 := by
+  -- Chain step 5: Barreiro uncertainty = 0.006
+  have h_bar_unc : (barreiro_2008_sdc_capacity.uncertainty : ℝ) = 6 / 1000 := by
     simp [barreiro_2008_sdc_capacity]
-  -- Chain step 6: rewrite + compare 1.586 < 1.61 and 1.65 < 2
+  -- Chain step 6: rewrite + compare 1.586 < 1.624 and 1.636 < 2
   rw [h_lo_val, h_bar_val, h_bw_val, h_lo_unc, h_bar_unc]
   refine ⟨?_, ?_⟩
-  · norm_num -- 1.585 + 0.001 = 1.586 < 1.61 = 1.63 − 0.02
-  · norm_num -- 1.63 + 0.02 = 1.65 < 2
+  · norm_num -- 1.585 + 0.001 = 1.586 < 1.624 = 1.63 − 0.006
+  · norm_num -- 1.63 + 0.006 = 1.636 < 2
 
 #check barreiro_long_chain_strict_between_bounds
 
@@ -488,13 +450,11 @@ theorem log2_four_eq_two : Real.logb 2 4 = 2 := by
   rw [Real.logb, show (4 : ℝ) = 2 ^ (2 : ℕ) by norm_num, Real.log_pow, Nat.cast_ofNat,
     mul_div_assoc, div_self h2, mul_one]
 
-/-- **Cross-reference: the quantum maximum is derived, not asserted.** The
-benchmark literal `sdc_quantum_theoretical_maximum.value = 2` equals `log₂ 4`,
-where the `4` is the number of *pairwise-orthogonal* Bell states the four local
-Pauli corrections produce from one shared pair
-(`MerminGHZ.bell_basis_pairwise_orthogonal`). So the `2`-bit capacity is backed by
-a kernel-checked operator computation, not a Bennett–Wiesner citation: replace the
-literal with any other value and this file no longer compiles. -/
+/-- The encoded value equals log₂ four, and the four explicitly constructed
+Bell states are pairwise orthogonal. The equality and matrix facts are
+kernel checked. A channel model, decoding rule and capacity theorem are
+additional steps; this conjunction alone does not prove a general
+operational upper bound. -/
 theorem sdc_quantum_max_matches_derived :
     (sdc_quantum_theoretical_maximum.value : ℝ) = Real.logb 2 4
     ∧ ( (star Quantum.MerminGHZ.bellPhiPlus) ⬝ᵥ Quantum.MerminGHZ.bellPsiPlus = 0 ∧
@@ -552,12 +512,12 @@ theorem sdc_log2_three_bracket :
     Containment grade (per the pass-28 `shannon_ratio_matches_derived`
     precedent), NOT pinpoint equality: `log₂ 3` is irrational; the stored
     `1.585` is its 3-digit rounding, and
-    `|1.585 − log₂ 3| ≈ 3.7×10⁻⁵ ≤ σ = 0.001`.
+    `|1.585 − log₂ 3| ≈ 3.7×10⁻⁵ ≤ rounding width 0.001`.
 
     **HONEST SCOPE:** what is DERIVED in-house is the logarithm bracket
     (`sdc_log2_three_bracket`, integer power sandwich). The argument `3` —
-    linear-optics BSM distinguishes at most 3 of 4 Bell states — remains a
-    CITATION (Lütkenhaus–Calsamiglia–Suominen 1999 no-go), unlike the
+    three outcome classes in the restricted conventional analyzer — remains a
+    CITED analyzer description (Barreiro et al. 2008), unlike the
     quantum-max companion `sdc_quantum_max_matches_derived` whose `4` is
     operator-derived from `bell_basis_pairwise_orthogonal`.
 
@@ -584,5 +544,25 @@ theorem sdc_linear_optics_bound_matches_derived :
 
 assert_no_sorry sdc_log2_three_bracket
 assert_no_sorry sdc_linear_optics_bound_matches_derived
+
+
+/-- The measured Barreiro interval uses the primary 1.630(6) error bar and lies
+strictly above the derived logarithm of three and below log₂ four. This does
+not derive the applicability of the restricted analyzer model to all devices. -/
+theorem barreiro2008_window_matches_derived :
+    barreiro_2008_sdc_capacity.consistentWith
+      (Set.Ioc (Real.logb 2 3) (Real.logb 2 4)) := by
+  intro v hv
+  norm_num [Measurement.interval, barreiro_2008_sdc_capacity] at hv
+  rw [Set.mem_Ioc, log2_four_eq_two]
+  have h := sdc_log2_three_bracket.2
+  constructor <;> linarith [hv.1, hv.2]
+
+#check barreiro2008_window_matches_derived
+
+example : (barreiro_2008_sdc_capacity.value : ℝ) > Real.logb 2 3 :=
+  (barreiro2008_window_matches_derived barreiro_2008_sdc_capacity.value_mem_interval).1
+
+assert_no_sorry barreiro2008_window_matches_derived
 
 end PhysProof

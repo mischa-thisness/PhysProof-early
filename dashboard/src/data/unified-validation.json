@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "source_fingerprint": "049d3bbd05a77a5abba5b6a68c08fa7d41c2501968554b0910fa3c08408252ee",
+  "source_fingerprint": "23be0835182cfae70185b6e12b870b4d1453a037a6a4dd3c215373c5c311eb35",
   "hub": {
-    "name": "PhysProof.unified_validation_with_predictions",
+    "name": "PhysProof.unified_validation_expanded",
     "file": "PhysProof/Validation/Unified.lean",
-    "line": 73
+    "line": 92
   },
-  "scope": "Registered comparisons plus a CHSH state-prediction certificate: ten experimental records, classical-model exclusion, and a sharp common uncertainty radius. Universal physical derivation remains open.",
+  "scope": "Registered comparisons and refutations, with derived CHSH, Mermin and classical-intensity bounds and logarithmic coding references, plus a hydrogen test that excludes the leading inverse-square approximation. Measurements remain external inputs. Universal physical derivation remains open.",
   "chsh_certificate": {
     "title": "From operators to experimental scores",
     "rows": [
@@ -36,27 +36,27 @@
     "denominator": 18
   },
   "counts": {
-    "rows": 351,
-    "registered": 257,
-    "reviewed": 10,
-    "predictions": 245,
-    "bands": 59,
-    "refutations": 81,
+    "rows": 356,
+    "registered": 261,
+    "reviewed": 16,
+    "predictions": 249,
+    "bands": 60,
+    "refutations": 86,
     "domains": {
       "information_theory": 47,
       "other": 74,
       "condensed_matter": 28,
       "cosmology_gravity": 42,
-      "particle_physics": 87,
-      "quantum_info": 39,
+      "particle_physics": 88,
+      "quantum_info": 43,
       "quantum_gravity": 34
     }
   },
   "verification": {
-    "local_build": false,
-    "receipt": "META/chsh-prediction-925/build.json",
-    "checked_at": null,
-    "scope": "Source snapshot. No matching local full-build receipt."
+    "local_build": true,
+    "receipt": "META/experimental-validation-build-936/build.json",
+    "checked_at": "2026-10-10T02:22:05.863268+00:00",
+    "scope": "Local full Lean build; no independent replay attested."
   },
   "rows": [
     {
@@ -121,9 +121,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -198,9 +198,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -268,9 +268,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -338,9 +338,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -415,9 +415,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -639,9 +639,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1023,9 +1023,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1127,9 +1127,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1198,9 +1198,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1262,9 +1262,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1326,9 +1326,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1406,9 +1406,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1486,9 +1486,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1566,9 +1566,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1646,9 +1646,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1710,9 +1710,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1774,9 +1774,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1838,9 +1838,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1902,9 +1902,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1966,9 +1966,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2055,9 +2055,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2130,9 +2130,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2205,9 +2205,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2275,9 +2275,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2345,9 +2345,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2415,9 +2415,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2485,9 +2485,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2586,9 +2586,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2666,9 +2666,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2753,9 +2753,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2840,9 +2840,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2917,9 +2917,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2994,9 +2994,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3071,9 +3071,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3155,9 +3155,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3219,9 +3219,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3283,9 +3283,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3347,9 +3347,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3411,9 +3411,9 @@
           "label": "Registered refutation"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3488,9 +3488,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3558,9 +3558,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3628,9 +3628,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3712,9 +3712,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3789,9 +3789,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3866,9 +3866,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3930,9 +3930,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4001,9 +4001,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4072,9 +4072,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4136,9 +4136,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4207,9 +4207,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4271,9 +4271,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4335,9 +4335,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4410,9 +4410,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4485,9 +4485,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4560,9 +4560,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4637,9 +4637,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4707,9 +4707,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4771,9 +4771,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4835,9 +4835,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4899,9 +4899,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4963,9 +4963,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5027,9 +5027,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5091,9 +5091,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5155,9 +5155,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5219,9 +5219,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5283,9 +5283,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5347,9 +5347,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5411,9 +5411,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5475,9 +5475,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5539,9 +5539,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5603,9 +5603,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5667,9 +5667,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5738,9 +5738,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5802,9 +5802,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5866,9 +5866,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5930,9 +5930,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -6001,9 +6001,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -6076,9 +6076,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -6151,9 +6151,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -6226,9 +6226,9 @@
           "label": "Registered refutation"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -6536,9 +6536,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -6606,9 +6606,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -6676,9 +6676,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -6746,9 +6746,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -6816,9 +6816,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -6886,9 +6886,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -6956,9 +6956,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7036,9 +7036,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7116,9 +7116,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7203,9 +7203,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7290,9 +7290,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7377,9 +7377,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7457,9 +7457,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7537,9 +7537,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7607,9 +7607,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7684,9 +7684,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7754,9 +7754,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7861,9 +7861,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7961,9 +7961,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8061,9 +8061,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8136,9 +8136,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8211,9 +8211,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8395,9 +8395,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8459,9 +8459,9 @@
           "label": "Registered refutation"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8530,9 +8530,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8607,9 +8607,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8677,9 +8677,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8747,9 +8747,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8817,9 +8817,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8887,9 +8887,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8957,9 +8957,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9027,9 +9027,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9097,9 +9097,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9167,9 +9167,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9298,9 +9298,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9394,9 +9394,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9483,9 +9483,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9572,9 +9572,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9643,9 +9643,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9714,9 +9714,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9785,9 +9785,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9898,9 +9898,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9969,9 +9969,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -10033,9 +10033,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -10097,9 +10097,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -10332,9 +10332,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -10424,9 +10424,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -10516,9 +10516,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -10608,9 +10608,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -10700,9 +10700,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -10922,9 +10922,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -10986,9 +10986,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -11063,9 +11063,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -11179,9 +11179,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -11243,9 +11243,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -11387,9 +11387,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -11451,9 +11451,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -11521,9 +11521,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -11591,13 +11591,105 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
       ]
+    },
+    {
+      "name": "hydrogen_2s_6p_2026",
+      "display_name": "Hydrogen 2S–6P centroid (Maisenbacher 2026)",
+      "lean_def": "hydrogen_2s_6p_2026",
+      "value": 730690248610790.0,
+      "uncertainty": 480.0,
+      "unit": "Hz",
+      "theory_bound": "(8/27) times the Matveev 2013 1S–2S interval",
+      "theory_bound_name": "Pure inverse-square spectrum with any common Rydberg scale",
+      "reference": "Maisenbacher et al., Nature (2026), Table 1; arXiv:2602.14980v1",
+      "doi": "10.1038/s41586-026-10124-3",
+      "year": 2026,
+      "lab": "Max Planck Institute of Quantum Optics / collaborators",
+      "source_file": "Hydrogen2026Test.lean",
+      "domain": "particle_physics",
+      "dashboard_id": "hydrogen_2026_test",
+      "phase": 10,
+      "witness_level": "intended",
+      "source_path": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "id": "hydrogen_2s_6p_2026-9b448ff8",
+      "measurement": {
+        "name": "PhysProof.hydrogen_2s_6p_2026",
+        "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+        "line": 60
+      },
+      "claims": [
+        {
+          "name": "PhysProof.hydrogen2026_refutes_leading_band",
+          "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+          "line": 128,
+          "kind": "refutation",
+          "bound": "hydrogenLeadingBand"
+        }
+      ],
+      "registered": false,
+      "metadata_pass": false,
+      "source_leads": [],
+      "review_status": "reviewed_bound",
+      "trail": [
+        {
+          "name": "PhysProof.rydbergTransition",
+          "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+          "line": 255,
+          "role": "law",
+          "label": "Leading inverse-square transition formula"
+        },
+        {
+          "name": "PhysProof.rydberg_two_transition_ratio",
+          "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+          "line": 77,
+          "role": "prediction",
+          "label": "Common-scale ratio: 8/27"
+        },
+        {
+          "name": "PhysProof.hydrogen2026_excludes_real_scale",
+          "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+          "line": 116,
+          "role": "bridge",
+          "label": "No common scale fits both intervals"
+        },
+        {
+          "name": "PhysProof.hydrogen_2s_6p_2026",
+          "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+          "line": 60,
+          "role": "observation",
+          "label": "Recorded input"
+        },
+        {
+          "name": "PhysProof.hydrogen2026_refutes_leading_band",
+          "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+          "line": 128,
+          "kind": "refutation",
+          "bound": "hydrogenLeadingBand",
+          "role": "comparison",
+          "label": "Registered refutation"
+        },
+        {
+          "name": "PhysProof.unified_validation_expanded",
+          "file": "PhysProof/Validation/Unified.lean",
+          "line": 92,
+          "role": "assembly",
+          "label": "Single theorem"
+        }
+      ],
+      "review": {
+        "author": "Codex",
+        "date": "2026-10-09",
+        "claim": "A common inverse-square Rydberg spectrum fixes the 2S–6P to 1S–2S ratio to 8/27. No real common scale can place both transitions inside their recorded intervals. This is a failed approximation test with a proved exclusion.",
+        "inputs_note": "The 2026 centroid and combined one-standard-deviation uncertainty, and the older encoded 1S–2S record, are external inputs. The leading inverse-square energy law defines the tested approximation.",
+        "limits": "This excludes the leading approximation at these intervals, not full QED. Relativistic, recoil, radiative and finite-size corrections are absent. No joint confidence level is assigned to the deterministic interval calculation. The new centroid is from https://arxiv.org/abs/2602.14980, Table 1. The paired Matveev value 2466061413187018(11) Hz is corroborated by the primary abstract at https://doi.org/10.1103/PhysRevLett.110.230801; its estimator and joint covariance with the newer experiment are not rederived."
+      }
     },
     {
       "name": "hydrogen_1s_3s_grinin2020",
@@ -11708,9 +11800,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -11825,9 +11917,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -11942,9 +12034,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -12059,9 +12151,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -12176,9 +12268,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -12261,9 +12353,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -12346,9 +12438,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -12431,9 +12523,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -12523,9 +12615,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -12615,9 +12707,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -12707,9 +12799,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -12785,9 +12877,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -12856,9 +12948,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -12934,9 +13026,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -12998,9 +13090,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13069,9 +13161,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13140,9 +13232,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13218,9 +13310,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13282,9 +13374,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13346,9 +13438,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13410,9 +13502,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13481,9 +13573,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13545,9 +13637,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13609,9 +13701,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13673,9 +13765,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13737,9 +13829,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13867,9 +13959,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14036,9 +14128,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14107,9 +14199,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14171,9 +14263,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14282,9 +14374,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14353,9 +14445,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14424,9 +14516,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14495,9 +14587,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14566,9 +14658,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14637,9 +14729,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14708,9 +14800,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14779,9 +14871,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14850,9 +14942,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14921,9 +15013,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14992,9 +15084,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15063,9 +15155,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15134,9 +15226,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15205,9 +15297,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15560,9 +15652,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15649,9 +15741,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15724,9 +15816,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15806,9 +15898,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15870,9 +15962,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15934,9 +16026,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16004,9 +16096,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16074,9 +16166,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16144,9 +16236,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16214,9 +16306,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16294,9 +16386,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16381,9 +16473,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16461,9 +16553,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16541,9 +16633,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16605,9 +16697,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16669,9 +16761,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16733,9 +16825,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16797,9 +16889,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16861,9 +16953,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16925,9 +17017,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16995,9 +17087,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17065,9 +17157,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17147,9 +17239,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17222,9 +17314,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17297,9 +17389,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17361,9 +17453,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17425,9 +17517,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17489,9 +17581,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17553,9 +17645,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17617,9 +17709,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17681,9 +17773,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17745,9 +17837,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17809,9 +17901,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17873,9 +17965,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17937,9 +18029,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18001,9 +18093,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18065,9 +18157,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18129,9 +18221,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18200,13 +18292,118 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
       ]
+    },
+    {
+      "name": "somaschi2016_g2",
+      "display_name": "Resonantly excited QD3 photon antibunching (Somaschi 2016)",
+      "lean_def": "somaschi2016_g2",
+      "value": 0.0028,
+      "uncertainty": 0.0012,
+      "unit": "dimensionless (g2(0))",
+      "theory_bound": "[0, 1)",
+      "theory_bound_name": "Nonclassical witness window below the derived classical intensity floor",
+      "reference": "Somaschi et al., Nature Photonics 10, 340-345 (2016); arXiv:1510.06499, QD3 at 0.75 P_pi, Fig. 3",
+      "doi": "10.1038/nphoton.2016.23",
+      "year": 2016,
+      "lab": "C2N / CNRS / Paris-Saclay",
+      "source_file": "AntibunchingSourceTest.lean",
+      "domain": "quantum_info",
+      "dashboard_id": "antibunching_source_test",
+      "phase": 10,
+      "witness_level": "intended",
+      "source_path": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+      "id": "somaschi2016_g2-5b0370be",
+      "measurement": {
+        "name": "PhysProof.somaschi2016_g2",
+        "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+        "line": 120
+      },
+      "claims": [
+        {
+          "name": "PhysProof.somaschi2016AntibunchingTest_consistent",
+          "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+          "line": 137,
+          "kind": "prediction",
+          "bound": "Set.Ico 0 1"
+        },
+        {
+          "name": "PhysProof.somaschi2016_refutes_classical_band",
+          "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+          "line": 150,
+          "kind": "refutation",
+          "bound": "(Set.Ici 1)"
+        }
+      ],
+      "registered": true,
+      "metadata_pass": true,
+      "source_leads": [
+        {
+          "name": "PhysProof.somaschi2016_window_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+          "line": 157
+        }
+      ],
+      "review_status": "reviewed_bound",
+      "trail": [
+        {
+          "name": "PhysProof.FiniteIntensityModel.one_le_g2",
+          "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+          "line": 86,
+          "role": "law",
+          "label": "Classical floor from weighted variance"
+        },
+        {
+          "name": "PhysProof.g2_fock_one_eq_zero",
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "line": 560,
+          "role": "law",
+          "label": "Ideal one-photon reference: 0"
+        },
+        {
+          "name": "PhysProof.somaschi2016_excludes_classical_intensity",
+          "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+          "line": 145,
+          "role": "bridge",
+          "label": "Recorded interval excludes all finite intensity models"
+        },
+        {
+          "name": "PhysProof.somaschi2016_g2",
+          "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+          "line": 120,
+          "role": "observation",
+          "label": "Recorded input"
+        },
+        {
+          "name": "PhysProof.somaschi2016AntibunchingTest_consistent",
+          "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+          "line": 137,
+          "kind": "prediction",
+          "bound": "Set.Ico 0 1",
+          "role": "comparison",
+          "label": "Registered comparison"
+        },
+        {
+          "name": "PhysProof.unified_validation_expanded",
+          "file": "PhysProof/Validation/Unified.lean",
+          "line": 92,
+          "role": "assembly",
+          "label": "Single theorem"
+        }
+      ],
+      "review": {
+        "author": "Codex",
+        "date": "2026-10-09",
+        "claim": "Weighted nonnegative variance forces the classical normalized second intensity moment to be at least one. The entire recorded QD3 interval is nonnegative and below one, so it excludes every finite intensity mixture of positive mean.",
+        "inputs_note": "Normalized finite weights, nonnegative intensities and a positive mean specify the model. The measured coincidence ratio and reported width are external inputs.",
+        "limits": "The semiclassical intensity-to-photon-counting bridge and detector model remain applicability assumptions. The supplement derives g2 from fitted peak areas and includes Poisson noise, power fluctuations, reflectivity, transmission and imperfect interference in its errors; no sigma or coverage convention is specified. The measured impurity is not claimed to equal the ideal Fock value zero. Primary source: https://arxiv.org/abs/1510.06499, QD3 at 0.75 P_pi; Nature Photonics supplementary information pp. 3-4."
+      }
     },
     {
       "name": "rosenfeld2017_chsh",
@@ -18319,9 +18516,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18445,9 +18642,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18571,9 +18768,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18697,9 +18894,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18823,9 +19020,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18949,9 +19146,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -19075,9 +19272,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -19201,9 +19398,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -19272,9 +19469,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -19336,9 +19533,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -19407,9 +19604,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -19496,9 +19693,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -19585,9 +19782,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -19660,13 +19857,237 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
       ]
+    },
+    {
+      "name": "erven2014_mermin",
+      "display_name": "Three-photon Mermin test under strict locality (Erven 2014)",
+      "lean_def": "erven2014_mermin",
+      "value": 2.77,
+      "uncertainty": 0.08,
+      "unit": "dimensionless (absolute Mermin parameter)",
+      "theory_bound": "(2, 4]",
+      "theory_bound_name": "Classical finite-mixture ceiling 2 and derived Pauli Mermin norm 4",
+      "reference": "Erven et al., Nature Photonics 8, 292-296 (2014), Fig. 2; arXiv:1309.1379",
+      "doi": "10.1038/nphoton.2014.50",
+      "year": 2014,
+      "lab": "Waterloo / Bristol / Innsbruck",
+      "source_file": "MerminCorpusTest.lean",
+      "domain": "quantum_info",
+      "dashboard_id": "mermin_corpus_test",
+      "phase": 10,
+      "witness_level": "intended",
+      "source_path": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "id": "erven2014_mermin-af8b072f",
+      "measurement": {
+        "name": "PhysProof.erven2014_mermin",
+        "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+        "line": 160
+      },
+      "claims": [
+        {
+          "name": "PhysProof.erven2014MerminTest_consistent",
+          "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+          "line": 193,
+          "kind": "prediction",
+          "bound": "Set.Ioc 2 ‖Quantum.MerminGHZ.merminOp‖"
+        },
+        {
+          "name": "PhysProof.erven2014_mermin_refutes_classical",
+          "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+          "line": 235,
+          "kind": "refutation",
+          "bound": "(Set.Iic 2)"
+        }
+      ],
+      "registered": true,
+      "metadata_pass": true,
+      "source_leads": [
+        {
+          "name": "PhysProof.mermin_expansion_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+          "line": 216
+        }
+      ],
+      "review_status": "reviewed_bound",
+      "trail": [
+        {
+          "name": "PhysProof.Quantum.MerminGHZ.mermin_lhv_le_two",
+          "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+          "line": 448,
+          "role": "law",
+          "label": "Local deterministic ceiling"
+        },
+        {
+          "name": "PhysProof.Quantum.MerminGHZ.norm_merminOp_eq_four",
+          "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+          "line": 421,
+          "role": "law",
+          "label": "Concrete Pauli norm: 4"
+        },
+        {
+          "name": "PhysProof.FiniteMerminModel.abs_correlation_le_two",
+          "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+          "line": 142,
+          "role": "prediction",
+          "label": "Mixtures also obey |M| ≤ 2"
+        },
+        {
+          "name": "PhysProof.mermin_expansion_excludes_finite_local_models",
+          "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+          "line": 228,
+          "role": "bridge",
+          "label": "Both intervals exclude the finite local models"
+        },
+        {
+          "name": "PhysProof.erven2014_mermin",
+          "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+          "line": 160,
+          "role": "observation",
+          "label": "Recorded input"
+        },
+        {
+          "name": "PhysProof.erven2014MerminTest_consistent",
+          "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+          "line": 193,
+          "kind": "prediction",
+          "bound": "Set.Ioc 2 ‖Quantum.MerminGHZ.merminOp‖",
+          "role": "comparison",
+          "label": "Registered comparison"
+        },
+        {
+          "name": "PhysProof.unified_validation_expanded",
+          "file": "PhysProof/Validation/Unified.lean",
+          "line": 92,
+          "role": "assembly",
+          "label": "Single theorem"
+        }
+      ],
+      "review": {
+        "author": "Codex",
+        "date": "2026-10-09",
+        "claim": "Every normalized finite mixture of deterministic local ±1 outcomes has absolute Mermin correlation at most two. Both reported intervals lie above two and at most the derived Pauli operator norm four, and exclude every such finite model.",
+        "inputs_note": "Weights, normalization and local outcomes specify the formal model; the two published values and uncertainties are external inputs.",
+        "limits": "This does not establish detection-loophole closure or genuine tripartite nonlocality. The norm calculation is for the concrete Pauli operator, not a theorem that every state realizes each reported value. Erven reports one-standard-deviation Poisson errors; Hamel Table I reports counting uncertainty. https://arxiv.org/abs/1309.1379 and https://arxiv.org/abs/1404.7131."
+      }
+    },
+    {
+      "name": "hamel2014_mermin",
+      "display_name": "Direct photon-triplet Mermin test (Hamel 2014)",
+      "lean_def": "hamel2014_mermin",
+      "value": 3.04,
+      "uncertainty": 0.1,
+      "unit": "dimensionless (absolute Mermin parameter)",
+      "theory_bound": "(2, 4]",
+      "theory_bound_name": "Classical finite-mixture ceiling 2 and derived Pauli Mermin norm 4",
+      "reference": "Hamel et al., Nature Photonics 8, 801-807 (2014); arXiv:1404.7131v1, Table I",
+      "doi": "10.1038/nphoton.2014.218",
+      "year": 2014,
+      "lab": "Waterloo / NIST / Stockholm",
+      "source_file": "MerminCorpusTest.lean",
+      "domain": "quantum_info",
+      "dashboard_id": "mermin_corpus_test",
+      "phase": 10,
+      "witness_level": "intended",
+      "source_path": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "id": "hamel2014_mermin-16f5893b",
+      "measurement": {
+        "name": "PhysProof.hamel2014_mermin",
+        "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+        "line": 171
+      },
+      "claims": [
+        {
+          "name": "PhysProof.hamel2014MerminTest_consistent",
+          "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+          "line": 202,
+          "kind": "prediction",
+          "bound": "Set.Ioc 2 ‖Quantum.MerminGHZ.merminOp‖"
+        },
+        {
+          "name": "PhysProof.hamel2014_mermin_refutes_classical",
+          "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+          "line": 241,
+          "kind": "refutation",
+          "bound": "(Set.Iic 2)"
+        }
+      ],
+      "registered": true,
+      "metadata_pass": true,
+      "source_leads": [
+        {
+          "name": "PhysProof.mermin_expansion_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+          "line": 216
+        }
+      ],
+      "review_status": "reviewed_bound",
+      "trail": [
+        {
+          "name": "PhysProof.Quantum.MerminGHZ.mermin_lhv_le_two",
+          "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+          "line": 448,
+          "role": "law",
+          "label": "Local deterministic ceiling"
+        },
+        {
+          "name": "PhysProof.Quantum.MerminGHZ.norm_merminOp_eq_four",
+          "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+          "line": 421,
+          "role": "law",
+          "label": "Concrete Pauli norm: 4"
+        },
+        {
+          "name": "PhysProof.FiniteMerminModel.abs_correlation_le_two",
+          "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+          "line": 142,
+          "role": "prediction",
+          "label": "Mixtures also obey |M| ≤ 2"
+        },
+        {
+          "name": "PhysProof.mermin_expansion_excludes_finite_local_models",
+          "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+          "line": 228,
+          "role": "bridge",
+          "label": "Both intervals exclude the finite local models"
+        },
+        {
+          "name": "PhysProof.hamel2014_mermin",
+          "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+          "line": 171,
+          "role": "observation",
+          "label": "Recorded input"
+        },
+        {
+          "name": "PhysProof.hamel2014MerminTest_consistent",
+          "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+          "line": 202,
+          "kind": "prediction",
+          "bound": "Set.Ioc 2 ‖Quantum.MerminGHZ.merminOp‖",
+          "role": "comparison",
+          "label": "Registered comparison"
+        },
+        {
+          "name": "PhysProof.unified_validation_expanded",
+          "file": "PhysProof/Validation/Unified.lean",
+          "line": 92,
+          "role": "assembly",
+          "label": "Single theorem"
+        }
+      ],
+      "review": {
+        "author": "Codex",
+        "date": "2026-10-09",
+        "claim": "Every normalized finite mixture of deterministic local ±1 outcomes has absolute Mermin correlation at most two. Both reported intervals lie above two and at most the derived Pauli operator norm four, and exclude every such finite model.",
+        "inputs_note": "Weights, normalization and local outcomes specify the formal model; the two published values and uncertainties are external inputs.",
+        "limits": "This does not establish detection-loophole closure or genuine tripartite nonlocality. The norm calculation is for the concrete Pauli operator, not a theorem that every state realizes each reported value. Erven reports one-standard-deviation Poisson errors; Hamel Table I reports counting uncertainty. https://arxiv.org/abs/1309.1379 and https://arxiv.org/abs/1404.7131."
+      }
     },
     {
       "name": "mermin_ghz_pan_2000",
@@ -19754,9 +20175,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -19834,9 +20255,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -19914,9 +20335,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -19991,9 +20412,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20061,9 +20482,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20131,9 +20552,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20195,9 +20616,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20259,9 +20680,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20329,9 +20750,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20399,9 +20820,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20412,7 +20833,7 @@
       "display_name": "Barreiro 2008 superdense coding capacity via hyperentanglement",
       "lean_def": "barreiro_2008_sdc_capacity",
       "value": 1.63,
-      "uncertainty": 0.02,
+      "uncertainty": 0.006,
       "unit": "bits per transmitted qubit",
       "theory_bound": "[1.585, 2]",
       "theory_bound_name": "Beats linear-optics bound log2(3) ≈ 1.585; stays under quantum max 2",
@@ -20430,20 +20851,27 @@
       "measurement": {
         "name": "PhysProof.barreiro_2008_sdc_capacity",
         "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-        "line": 210
+        "line": 208
       },
       "claims": [
         {
           "name": "PhysProof.barreiro2008SDCTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 326,
+          "line": 324,
           "kind": "prediction",
           "bound": "Set.Icc (1585/1000) 2"
         },
         {
+          "name": "PhysProof.barreiro2008_window_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "line": 552,
+          "kind": "band",
+          "bound": "(Set.Ioc (Real.logb 2 3) (Real.logb 2 4))"
+        },
+        {
           "name": "PhysProof.trans_quantum_sdc_rate_falsified",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 355,
+          "line": 350,
           "kind": "refutation",
           "bound": "(Set.Ici (21/10 : ℝ))"
         }
@@ -20454,40 +20882,73 @@
         {
           "name": "PhysProof.sdc_quantum_max_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 498
+          "line": 458
         },
         {
           "name": "PhysProof.sdc_linear_optics_bound_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 568
+          "line": 528
+        },
+        {
+          "name": "PhysProof.barreiro2008_window_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "line": 552
         }
       ],
-      "review_status": "unreviewed",
+      "review_status": "reviewed_bound",
       "trail": [
+        {
+          "name": "PhysProof.sdc_log2_three_bracket",
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "line": 493,
+          "role": "law",
+          "label": "Exact powers bracket the three-message logarithm"
+        },
+        {
+          "name": "PhysProof.sdc_quantum_max_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "line": 458,
+          "role": "law",
+          "label": "Four orthogonal Bell states and log2(4)"
+        },
+        {
+          "name": "PhysProof.barreiro2008_window_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "line": 552,
+          "role": "bridge",
+          "label": "Corrected measured interval lies within the derived logarithms"
+        },
         {
           "name": "PhysProof.barreiro_2008_sdc_capacity",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 210,
+          "line": 208,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.barreiro2008SDCTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 326,
+          "line": 324,
           "kind": "prediction",
           "bound": "Set.Icc (1585/1000) 2",
           "role": "comparison",
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
-      ]
+      ],
+      "review": {
+        "author": "Codex",
+        "date": "2026-10-09",
+        "claim": "The measured 1.630(6) interval lies strictly above the in-house logarithm bracket for log2(3) and below log2(4)=2. The earlier stored width 0.02 confused the measured result with a separate modeled estimate 1.64(2); the corrected width is 0.006.",
+        "inputs_note": "Measured channel probabilities, fitted capacity and statistical uncertainty are external inputs. The conventional restricted analyzer has three outcome classes (two resolved Bell states and an unresolved pair). Polarization and orbital-angular-momentum hyperentanglement add resources beyond that model.",
+        "limits": "The primary paper uses Monte Carlo error propagation; Fig. 4 defines statistical errors as plus or minus one standard deviation. The exact interval comparison assigns no extra significance. The physical restricted-analyzer no-go and general operational channel-capacity upper bound are cited, not derived here. Source: https://arxiv.org/abs/1009.5128, p. 3 and Fig. 4; DOI 10.1038/nphys919."
+      }
     },
     {
       "name": "sdc_linear_optics_classical_bound",
@@ -20497,7 +20958,7 @@
       "uncertainty": 0.001,
       "unit": "bits per transmitted qubit",
       "theory_bound": "[1.584, 1.586]",
-      "theory_bound_name": "Lütkenhaus-Calsamiglia-Suominen 1999: linear-optics BSM distinguishes at most 3 of 4 Bell states",
+      "theory_bound_name": "Restricted conventional Bell analyzer: two resolved states plus one unresolved pair",
       "reference": "Lütkenhaus, Calsamiglia & Suominen, PRA 59, 3295 (1999); Vaidman & Yoran PRA 59, 116 (1999)",
       "doi": "10.1103/PhysRevA.59.3295",
       "year": 1999,
@@ -20512,13 +20973,13 @@
       "measurement": {
         "name": "PhysProof.sdc_linear_optics_classical_bound",
         "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-        "line": 225
+        "line": 223
       },
       "claims": [
         {
           "name": "PhysProof.sdcLinearOpticsBoundTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 332,
+          "line": 330,
           "kind": "prediction",
           "bound": "Set.Icc (1584/1000) (1586/1000)"
         }
@@ -20529,12 +20990,17 @@
         {
           "name": "PhysProof.sdc_quantum_max_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 498
+          "line": 458
         },
         {
           "name": "PhysProof.sdc_linear_optics_bound_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 568
+          "line": 528
+        },
+        {
+          "name": "PhysProof.barreiro2008_window_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "line": 552
         }
       ],
       "review_status": "unreviewed",
@@ -20542,23 +21008,23 @@
         {
           "name": "PhysProof.sdc_linear_optics_classical_bound",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 225,
+          "line": 223,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.sdcLinearOpticsBoundTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 332,
+          "line": 330,
           "kind": "prediction",
           "bound": "Set.Icc (1584/1000) (1586/1000)",
           "role": "comparison",
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20587,13 +21053,13 @@
       "measurement": {
         "name": "PhysProof.sdc_quantum_theoretical_maximum",
         "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-        "line": 239
+        "line": 237
       },
       "claims": [
         {
           "name": "PhysProof.sdcQuantumMaxTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 339,
+          "line": 337,
           "kind": "prediction",
           "bound": "Set.Icc 2 2"
         }
@@ -20604,12 +21070,17 @@
         {
           "name": "PhysProof.sdc_quantum_max_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 498
+          "line": 458
         },
         {
           "name": "PhysProof.sdc_linear_optics_bound_matches_derived",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 568
+          "line": 528
+        },
+        {
+          "name": "PhysProof.barreiro2008_window_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "line": 552
         }
       ],
       "review_status": "unreviewed",
@@ -20617,27 +21088,126 @@
         {
           "name": "PhysProof.sdc_quantum_theoretical_maximum",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 239,
+          "line": 237,
           "role": "observation",
           "label": "Recorded input"
         },
         {
           "name": "PhysProof.sdcQuantumMaxTest_consistent",
           "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-          "line": 339,
+          "line": 337,
           "kind": "prediction",
           "bound": "Set.Icc 2 2",
           "role": "comparison",
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
       ]
+    },
+    {
+      "name": "williams2017_sdc_capacity",
+      "display_name": "Fitted superdense-coding channel capacity (Williams 2017)",
+      "lean_def": "williams2017_sdc_capacity",
+      "value": 1.665,
+      "uncertainty": 0.018,
+      "unit": "bits per transmitted qubit",
+      "theory_bound": "(log2(3), log2(4)]",
+      "theory_bound_name": "Capacity window using derived logarithms",
+      "reference": "Williams et al., Physical Review Letters 118, 050501 (2017); arXiv:1609.00713, pp. 3-4",
+      "doi": "10.1103/PhysRevLett.118.050501",
+      "year": 2017,
+      "lab": "Oak Ridge National Laboratory",
+      "source_file": "SuperdenseCapacityTest.lean",
+      "domain": "quantum_info",
+      "dashboard_id": "superdense_capacity_test",
+      "phase": 10,
+      "witness_level": "intended",
+      "source_path": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+      "id": "williams2017_sdc_capacity-4c646b5d",
+      "measurement": {
+        "name": "PhysProof.williams2017_sdc_capacity",
+        "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+        "line": 61
+      },
+      "claims": [
+        {
+          "name": "PhysProof.williams2017CapacityTest_consistent",
+          "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+          "line": 77,
+          "kind": "prediction",
+          "bound": "Set.Ioc (Real.logb 2 3) (Real.logb 2 4)"
+        },
+        {
+          "name": "PhysProof.williams2017_refutes_three_state_band",
+          "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+          "line": 91,
+          "kind": "refutation",
+          "bound": "(Set.Iic (Real.logb 2 3))"
+        }
+      ],
+      "registered": true,
+      "metadata_pass": true,
+      "source_leads": [],
+      "review_status": "reviewed_bound",
+      "trail": [
+        {
+          "name": "PhysProof.sdc_log2_three_bracket",
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "line": 493,
+          "role": "law",
+          "label": "Integer powers bracket log2(3)"
+        },
+        {
+          "name": "PhysProof.sdc_quantum_max_matches_derived",
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "line": 458,
+          "role": "law",
+          "label": "Four orthogonal Bell states and log2(4)"
+        },
+        {
+          "name": "PhysProof.williams2017_excludes_three_state_rates",
+          "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+          "line": 86,
+          "role": "bridge",
+          "label": "Fitted interval exceeds the three-state reference"
+        },
+        {
+          "name": "PhysProof.williams2017_sdc_capacity",
+          "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+          "line": 61,
+          "role": "observation",
+          "label": "Recorded input"
+        },
+        {
+          "name": "PhysProof.williams2017CapacityTest_consistent",
+          "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+          "line": 77,
+          "kind": "prediction",
+          "bound": "Set.Ioc (Real.logb 2 3) (Real.logb 2 4)",
+          "role": "comparison",
+          "label": "Registered comparison"
+        },
+        {
+          "name": "PhysProof.unified_validation_expanded",
+          "file": "PhysProof/Validation/Unified.lean",
+          "line": 92,
+          "role": "assembly",
+          "label": "Single theorem"
+        }
+      ],
+      "review": {
+        "author": "Codex",
+        "date": "2026-10-09",
+        "claim": "The reported fitted capacity interval lies strictly above log2(3) and below log2(4)=2. The logarithms are derived in-house; the ideal four-state reference also has a separate Bell-state operator derivation.",
+        "inputs_note": "Fitted conditional channel probabilities and the reported capacity uncertainty are external inputs. Three outcome classes (two resolved Bell states and an unresolved pair) describe a restricted conventional analyzer. Williams uses time-polarization hyperentanglement as an extra resource.",
+        "limits": "The source fits channel capacity by maximum likelihood and includes accidental coincidences. Its ± convention was not established. The resource-restricted analyzer no-go and a general operational capacity theorem are not proved here. Primary source: https://arxiv.org/abs/1609.00713."
+      }
     },
     {
       "name": "teleportation_fidelity",
@@ -20695,9 +21265,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20799,9 +21369,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20900,9 +21470,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20980,9 +21550,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -21060,9 +21630,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -21124,9 +21694,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -21555,9 +22125,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -21670,9 +22240,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -21745,9 +22315,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -21827,9 +22397,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -23411,9 +23981,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_predictions",
+          "name": "PhysProof.unified_validation_expanded",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 73,
+          "line": 92,
           "role": "assembly",
           "label": "Single theorem"
         }
