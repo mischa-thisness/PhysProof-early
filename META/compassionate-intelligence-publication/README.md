@@ -15,3 +15,11 @@ The work uses a separate checkout based on `de68c2543`. The shared main checkout
 The Worker, article/download contract, production browser smoke and all eleven API routes passed. The normal deployment returned 2 because the final full freshness checker returned 3: one Progress row was inconclusive after the task capsule was added during the synchronization window. It found zero stale, fidelity or regression failures. `initial-deployment.json` and `first-freshness.json` preserve that result. Authored inputs are now frozen for a data-only sync and renewed full freshness check; no Worker or paper change is required.
 
 The session-wide continuity checker retains an inherited conflict between the two Heritable Whole records. The new publication capsule has valid evidence and no conflict; `continuity-scope.json` preserves both distinctions.
+
+## Verified completion
+
+The final data-only synchronization of `70d6ae8e8` completed with exit 0, followed by independent full freshness verification with exit 0: **0 stale, 0 fidelity, 0 regressed, 0 inconclusive and 0 instrument failures**. The Progress line now includes the new publication record. No second Worker deployment was needed: its exact byte readback remains the verified `4bff793ad` implementation. `completion.json` records the final result and hashes the supporting receipts.
+
+Public continuity preserves all 197 earlier authored records, all 1,086 events, every prior evidence/conflict flag and all 15 existing warnings. The one authorized new capsule brings the record count to 198. Sessions 935 and 936 retain identical Markdown and desktop/mobile SVG hashes; only publication timestamps change. The final continuity receipt and before/after public snapshots make those comparisons inspectable. The false-negative intermediate continuity-check attempt is retained with its corrected comparison rule.
+
+Both remotes accepted the source and publication record on `main`, through a normal fast-forward push from the isolated branch. The shared primary checkout remains at its earlier local revision with its ongoing edits intact. SourceHut declined hosted CI because it requires a paid account; local builds and actual public verification, not hosted CI, establish this result.
