@@ -47,7 +47,7 @@ re-auditing the earlier rows:
 | p-vs-np | V1.0 | HTML-only (no LaTeX source); not yet deposited; LIVE at /p-vs-np | 2026-09-11 (s904 first publication) |
 | learning-curve | V1.0 | HTML-only (no LaTeX source); not yet deposited; LIVE at /learning-curve | 2026-10-05 (s917 first publication) |
 | heritable-whole | V1.0 research synthesis | not deposited; dashboard publication prepared at /heritable-whole; verify against the publication receipt | 2026-10-09 (first manuscript; conditional models and proposed experiments, no new Lean theorem) |
-| compassionate-intelligence | research manuscript with separately verified Lean supplement | not deposited; dashboard publication prepared at /compassionate-intelligence; verify against META/compassionate-intelligence-publication | 2026-10-09 manuscript; no new experiments or proof of artificial subjective experience |
+| compassionate-intelligence | research manuscript with separately verified Lean supplement | not deposited; LIVE at /compassionate-intelligence; exact public artifacts verified in META/compassionate-intelligence-publication | 2026-10-09 manuscript; no new experiments or proof of artificial subjective experience |
 
 The arXiv deposits (EW-14, EW-15) are blocked on `requires_mischa_approval=true`
 per AUTONOMY.md. This plan documents what happens *after* those

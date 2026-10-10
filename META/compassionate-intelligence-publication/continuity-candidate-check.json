@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-10-10T14:16:06.408022+00:00",
+  "author": "Codex publication continuity verifier",
+  "scope": "Existing public snapshot compared with regenerated candidate before normal deployment data sync; does not by itself establish public readback",
+  "prior_path": "/tmp/physproof-compassionate-publication/session-continuity-before.json",
+  "candidate_path": "/home/mischa/.codex/worktrees/compassionate-paper-dashboard/PhysProof/.session-continuity.json",
+  "prior_sha256": "83d6cc4604b91c1ac85b17c4f78a13cb77bdc790e5dcd7e7944b63a050740afa",
+  "candidate_sha256": "aa912d22ce2da5149891db009916af73fafeb50435903b89afdc7934777f8eec",
+  "prior_source_revision": "de68c254334d3e39a489594b8641e6aa89f30a95",
+  "candidate_source_revision": "4bff793adef93b6b89a391aacf5261e0df1ba597",
+  "prior_generated_at": "2026-10-10T04:57:54.377162Z",
+  "candidate_generated_at": "2026-10-10T14:15:42.327865Z",
+  "ignored_provenance_fields": [
+    "generated_at",
+    "source_revision"
+  ],
+  "section_equality": {
+    "decisions": true,
+    "event_window_limit": true,
+    "events": true,
+    "events_omitted": true,
+    "followups": true,
+    "investigations": true,
+    "schema_version": true,
+    "sessions": true,
+    "warnings": true
+  },
+  "all_authored_and_derived_content_equal": true,
+  "counts": {
+    "sessions": 24,
+    "unique_authored_record_ids": 197,
+    "investigations": 5,
+    "decisions": 52,
+    "followups": 95,
+    "events": 1086,
+    "warnings": 15,
+    "events_omitted": 0
+  },
+  "missing_authored_record_ids": [],
+  "additional_authored_record_ids": [],
+  "repaired_previous_regression": "Nine authentic supporting META evidence files restored before data sync; evidence_valid, conflicts and effective_status are now identical to the prior public snapshot."
+}
