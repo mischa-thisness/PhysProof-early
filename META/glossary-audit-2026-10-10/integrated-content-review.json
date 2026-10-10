@@ -2,24 +2,24 @@
   "date": "2026-10-10",
   "session": 936,
   "investigation_id": "glossary-audit-2026-10-10",
-  "source_sha256": "aef99959195622d63a0dde624f688b278bc4dab2e35b5bcb17eb95a3e7972f7e",
+  "source_sha256": "e5a9a208766e8afab838ed0c391976976b443ebb151cdfc36189ed7341e16982",
   "original_entry_count": 540,
-  "entry_count": 611,
+  "entry_count": 615,
   "scope": "All catalog definitions and surrounding prose received an editorial/conceptual screen. Direct source comparisons are a separately enumerated subset. This audit did not independently reprove every theorem, replicate measurements, or validate all cited experimental provenance. Existing source-review records are historical evidence, not new kernel-replay receipts.",
   "integrated_paper_branch": "b188e3aabae2619e8eea121955ceaf7467090d51",
   "counts": {
     "dispositions": {
       "retained-after-editorial-review": 204,
       "corrected": 336,
-      "added": 71
+      "added": 75
     },
     "source_status": {
       "prior-source-review-not-replayed": 6,
-      "direct-source-comparison": 101,
+      "direct-source-comparison": 105,
       "editorial-reviewed-source-verification-pending": 504
     },
-    "matching_forms": 1488,
-    "code_only_forms": 14
+    "matching_forms": 1503,
+    "code_only_forms": 15
   },
   "entries": [
     {
@@ -9758,11 +9758,85 @@
       "html_sha256": "491c9c535bd888ff82bd6a4d6e9ac08d9600172e5fd71e7919635a5ef44fd020",
       "match_terms_count": 6,
       "code_terms_count": 0
+    },
+    {
+      "id": "reduced-mass",
+      "title": "Reduced mass",
+      "disposition": "added",
+      "editorial_scope": "Definition and surrounding prose screened, including model assumptions and analogy limits.",
+      "source_status": "direct-source-comparison",
+      "source_references": [
+        "META/s936-glossary-audit/hydrogen-source-review.json",
+        "https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1"
+      ],
+      "reviewers": [
+        "glossary_audit direct source and primary documentation comparison",
+        "root integration review"
+      ],
+      "html_sha256": "b5f3c4fe150fab98bb126eea6eef2afa29737a561328c3a23dd6c6ad99975c5f",
+      "match_terms_count": 2,
+      "code_terms_count": 1
+    },
+    {
+      "id": "finite-mass-correction",
+      "title": "Finite-mass correction in hydrogen",
+      "disposition": "added",
+      "editorial_scope": "Definition and surrounding prose screened, including model assumptions and analogy limits.",
+      "source_status": "direct-source-comparison",
+      "source_references": [
+        "META/s936-glossary-audit/hydrogen-source-review.json",
+        "https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1"
+      ],
+      "reviewers": [
+        "glossary_audit direct source and primary documentation comparison",
+        "root integration review"
+      ],
+      "html_sha256": "17c8ff828ad6334b03b32ff360a89123a62dfe7392dccdf42b7111df1f5c5dfa",
+      "match_terms_count": 5,
+      "code_terms_count": 0
+    },
+    {
+      "id": "fine-structure-centroid",
+      "title": "Fine-structure centroid",
+      "disposition": "added",
+      "editorial_scope": "Definition and surrounding prose screened, including model assumptions and analogy limits.",
+      "source_status": "direct-source-comparison",
+      "source_references": [
+        "META/s936-glossary-audit/hydrogen-source-review.json",
+        "https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1"
+      ],
+      "reviewers": [
+        "glossary_audit direct source and primary documentation comparison",
+        "root integration review"
+      ],
+      "html_sha256": "65ac8d924e6bb10f575ca99bd524e7cc8165e7686e68fde11f41fa0a435ee8c0",
+      "match_terms_count": 4,
+      "code_terms_count": 0
+    },
+    {
+      "id": "omitted-correction-budget",
+      "title": "Omitted correction budget",
+      "disposition": "added",
+      "editorial_scope": "Definition and surrounding prose screened, including model assumptions and analogy limits.",
+      "source_status": "direct-source-comparison",
+      "source_references": [
+        "META/s936-glossary-audit/hydrogen-source-review.json",
+        "https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1"
+      ],
+      "reviewers": [
+        "glossary_audit direct source and primary documentation comparison",
+        "root integration review"
+      ],
+      "html_sha256": "56303ee2816c44f9011fd44f610c6252f6c8fbbe74d1817208a7bb2148ea1075",
+      "match_terms_count": 4,
+      "code_terms_count": 0
     }
   ],
   "integration_followups": [
     "META/s936-glossary-audit/code-terms-addendum.json",
-    "RCLike: clarified that Lean noncomputable definitions concern executable code, not inherent noncomputability of every represented real or complex object; fixed nested paragraph markup."
+    "RCLike: clarified that Lean noncomputable definitions concern executable code, not inherent noncomputability of every represented real or complex object; fixed nested paragraph markup.",
+    "META/s936-glossary-audit/hydrogen-source-review.json",
+    "Hydrogen follow-up: reducedMass is a code-only identifier; physical truncation remainder remains a search alias, not an automatic match for the narrower omitted correction budget."
   ],
   "integrated_materials_branch": "b549aedc1b7bbcc47613772c88e6f743178a30b4"
 }

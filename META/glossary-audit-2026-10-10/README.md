@@ -2,15 +2,15 @@
 
 Session 936 · investigation `glossary-audit-2026-10-10` · 2026-10-10
 
-The glossary now contains 611 entries. The audit corrected 336 of the original
-540 entries, retained 204 after review, and added 71 concepts. The original
+The glossary now contains 615 entries. The audit corrected 336 of the original
+540 entries, retained 204 after review, and added 75 concepts. The original
 content review, individual dispositions and follow-up corrections are in
 `../s936-glossary-audit/`; `integrated-content-review.json` records the final
 entry hashes and the additions from the concurrently published Compassionate
-Intelligence paper and current project manuals.
+Intelligence and materials papers, current project manuals, and the source-reviewed hydrogen finite-mass model.
 
 Every definition and its surrounding prose received an editorial screen.
-Source comparisons are a separate claim: 101 entries received fresh comparisons,
+Source comparisons are a separate claim: 105 entries received fresh comparisons,
 six retain earlier source-review records, and 504 remain explicitly pending
 deeper source verification. This audit did not independently reprove every
 mathematical result, reproduce every experiment or verify every citation against
@@ -32,7 +32,7 @@ the popup; keyboard focus and existing links retain their intended behavior.
 Mobile drawers use the Popover top layer when available, with separately tested
 fallback handling for transformed dialogs.
 
-The source contains 1488 precise prose forms and 14 code-only forms. Broad
+The source contains 1503 precise prose forms and 15 code-only forms. Broad
 search aliases are not automatic matches. Ambiguous Lean words such as `sorry`,
 `intro` and `suffices` match only an entire inline-code label; prose uses qualified
 phrases. Uppercase acronyms retain their case. Matching prefers whole words and

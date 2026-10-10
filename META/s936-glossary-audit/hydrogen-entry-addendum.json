@@ -1,0 +1,116 @@
+{
+  "date": "2026-10-10",
+  "source_revision": "cf254fef2d2228b35102d46bfb21ca3358ecefdc",
+  "added_entries": [
+    {
+      "id": "reduced-mass",
+      "title": "Reduced mass",
+      "match_terms": [
+        "reduced mass",
+        "reduced-mass scale",
+        "reducedMass"
+      ],
+      "review": {
+        "date": "2026-10-10",
+        "source_revision": "cf254fef2d2228b35102d46bfb21ca3358ecefdc",
+        "source": "META/s936-glossary-audit/hydrogen-source-review.json",
+        "sources": [
+          "https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1"
+        ],
+        "scope": "Fresh comparison of the definition and project scope with the exact local declarations recorded in the source-review evidence, plus CODATA mass-term conventions. This is source inspection; neither new kernel replay nor experimental or publication verification is claimed."
+      },
+      "editorial_review": {
+        "date": "2026-10-10",
+        "scope": "Definition, visible scope limits, analogy and matching phrases checked together against the finite-mass source; numerical enclosure, omitted-physics budget and complete-theory claims kept separate."
+      },
+      "html_sha256": "b5f3c4fe150fab98bb126eea6eef2afa29737a561328c3a23dd6c6ad99975c5f"
+    },
+    {
+      "id": "finite-mass-correction",
+      "title": "Finite-mass correction in hydrogen",
+      "match_terms": [
+        "finite-mass correction",
+        "finite-mass corrections",
+        "quadratic mass correction",
+        "displayed finite-mass terms",
+        "finite-mass energy"
+      ],
+      "review": {
+        "date": "2026-10-10",
+        "source_revision": "cf254fef2d2228b35102d46bfb21ca3358ecefdc",
+        "source": "META/s936-glossary-audit/hydrogen-source-review.json",
+        "sources": [
+          "https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1"
+        ],
+        "scope": "Fresh comparison of the definition and project scope with the exact local declarations recorded in the source-review evidence, plus CODATA mass-term conventions. This is source inspection; neither new kernel replay nor experimental or publication verification is claimed."
+      },
+      "editorial_review": {
+        "date": "2026-10-10",
+        "scope": "Definition, visible scope limits, analogy and matching phrases checked together against the finite-mass source; numerical enclosure, omitted-physics budget and complete-theory claims kept separate."
+      },
+      "html_sha256": "17c8ff828ad6334b03b32ff360a89123a62dfe7392dccdf42b7111df1f5c5dfa"
+    },
+    {
+      "id": "fine-structure-centroid",
+      "title": "Fine-structure centroid",
+      "match_terms": [
+        "fine-structure centroid",
+        "6P centroid",
+        "P-state centroid",
+        "spectroscopic centroid"
+      ],
+      "review": {
+        "date": "2026-10-10",
+        "source_revision": "cf254fef2d2228b35102d46bfb21ca3358ecefdc",
+        "source": "META/s936-glossary-audit/hydrogen-source-review.json",
+        "sources": [
+          "https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1"
+        ],
+        "scope": "Fresh comparison of the definition and project scope with the exact local declarations recorded in the source-review evidence, plus CODATA mass-term conventions. This is source inspection; neither new kernel replay nor experimental or publication verification is claimed."
+      },
+      "editorial_review": {
+        "date": "2026-10-10",
+        "scope": "Definition, visible scope limits, analogy and matching phrases checked together against the finite-mass source; numerical enclosure, omitted-physics budget and complete-theory claims kept separate."
+      },
+      "html_sha256": "65ac8d924e6bb10f575ca99bd524e7cc8165e7686e68fde11f41fa0a435ee8c0"
+    },
+    {
+      "id": "omitted-correction-budget",
+      "title": "Omitted correction budget",
+      "match_terms": [
+        "omitted correction budget",
+        "omitted-correction budget",
+        "required omitted correction",
+        "omitted correction combination",
+        "physical truncation remainder"
+      ],
+      "review": {
+        "date": "2026-10-10",
+        "source_revision": "cf254fef2d2228b35102d46bfb21ca3358ecefdc",
+        "source": "META/s936-glossary-audit/hydrogen-source-review.json",
+        "sources": [
+          "https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1"
+        ],
+        "scope": "Fresh comparison of the definition and project scope with the exact local declarations recorded in the source-review evidence, plus CODATA mass-term conventions. This is source inspection; neither new kernel replay nor experimental or publication verification is claimed."
+      },
+      "editorial_review": {
+        "date": "2026-10-10",
+        "scope": "Definition, visible scope limits, analogy and matching phrases checked together against the finite-mass source; numerical enclosure, omitted-physics budget and complete-theory claims kept separate."
+      },
+      "html_sha256": "56303ee2816c44f9011fd44f610c6252f6c8fbbe74d1817208a7bb2148ea1075"
+    }
+  ],
+  "before_entries": 611,
+  "after_entries": 615,
+  "reviewed_records": 111,
+  "editorial_records": 615,
+  "pending_source_verification": 504,
+  "structural_errors": [],
+  "source_evidence": "META/s936-glossary-audit/hydrogen-source-review.json",
+  "source_hashes": {
+    "PhysProof/Physics/Quantum/CoulombFiniteMass.lean": "79053c1101f7ddaa7ad8bd34a1075714a6ec1d204ac914bdfcf4969da500fe3b",
+    "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean": "99760de3b216477898e1fadd7c48f906ef8568acc6f915b0554e972bb1ae8bad",
+    "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean": "ff434e8c2e26f1bb10453122a0842d94751618c4ce6e1a96b1cfb166a34bf520"
+  },
+  "limits": "Definitions and exact-source comparisons added only. No generator, coverage map, Lean source or publication state changed."
+}

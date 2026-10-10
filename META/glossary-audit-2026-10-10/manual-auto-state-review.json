@@ -1,0 +1,229 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-10T19:23:41.020671+00:00",
+  "reviewed_commit": "c1641752a24a0816ba0622da0a37ffd9506a2720",
+  "comparison_parent": "a0d2438abd0ae736a9e834368a3c4f9a769fad8e",
+  "scope": "Read-only audit of pre-commit AUTO-STATE refresh; no source, history or production changes. Other intended merge changes (generated glossary and reader guide) are excluded from this narrow hook-delta review.",
+  "manuals_changed": 6,
+  "markers_changed": 21,
+  "all_manual_deltas_confined_to_marker_contents": true,
+  "all_new_values_equal_current_read_only_renderers": true,
+  "renderer_inputs": {
+    "data/experiment-benchmark.json": {
+      "sha256": "849b2ae7d41432df6c929f9b504af9052dc14273c8ed2eb2be0217a64b9696a2",
+      "same_git_blob_across_merge": true
+    },
+    ".axiom-stratification.json": {
+      "sha256": "5cfd0d33420a72878a474da2db24924632c8f2c71af4f5a31ebf5c035730f7fb",
+      "same_git_blob_across_merge": true
+    },
+    ".session-number": {
+      "sha256": "bddcc54faeb2cb9e1ce874d4f37ca5fcda31b8cd4b816d87aed707a3a2bc0372",
+      "same_git_blob_across_merge": true
+    },
+    "scripts/update-doc-state.py": {
+      "sha256": "13dbac0add1e4aa0f8319415ae56ce13ed6aede54c8b33a03933058c9b5265dc",
+      "same_git_blob_across_merge": true
+    }
+  },
+  "changes": [
+    {
+      "file": "OPERATIONS.md",
+      "before_sha256": "eac5c8782c65abe2b3c46b574c32f4d288b4481d0b5178b0cf5f2bdcaa9db8fa",
+      "after_sha256": "90c08185eb7463f583ef9f13cb4dc4d7e940d357a72b50972d79a34d21d845d5",
+      "only_auto_state_inner_content_changed": true,
+      "changes": [
+        {
+          "key": "experiments",
+          "before": "351",
+          "after": "356",
+          "current_renderer": "356",
+          "matches_current_renderer": true
+        },
+        {
+          "key": "validation-files",
+          "before": "83",
+          "after": "87",
+          "current_renderer": "87",
+          "matches_current_renderer": true
+        },
+        {
+          "key": "experiments-passfail",
+          "before": "346 pass / 5 fail",
+          "after": "350 pass / 6 fail",
+          "current_renderer": "350 pass / 6 fail",
+          "matches_current_renderer": true
+        },
+        {
+          "key": "axioms:trust-avg",
+          "before": "1.86",
+          "after": "1.85",
+          "current_renderer": "1.85",
+          "matches_current_renderer": true
+        }
+      ]
+    },
+    {
+      "file": "docs/ARCHITECTURE.md",
+      "before_sha256": "84a4e7fadc6a85472bc7b5e5680aa28a7a98f999707e5e79e3a82cab0d5afbd7",
+      "after_sha256": "34b3a8bf64beb4bbef8f697a4138d44b7d6e4532df5cf2221df3340fe847837e",
+      "only_auto_state_inner_content_changed": true,
+      "changes": [
+        {
+          "key": "reference-files",
+          "before": "292",
+          "after": "296",
+          "current_renderer": "296",
+          "matches_current_renderer": true
+        },
+        {
+          "key": "narrative-files",
+          "before": "378",
+          "after": "385",
+          "current_renderer": "385",
+          "matches_current_renderer": true
+        }
+      ]
+    },
+    {
+      "file": "docs/AUDIT-PROTOCOL.md",
+      "before_sha256": "fdb299f413b582712117968d116a702fc59455931a5c524065a77dab055c1878",
+      "after_sha256": "6819c780856fbc476e3858fe5ff34664d4fa886ffa53b39db3d92aacf53748cd",
+      "only_auto_state_inner_content_changed": true,
+      "changes": [
+        {
+          "key": "dashboard-nodes",
+          "before": "478",
+          "after": "485",
+          "current_renderer": "485",
+          "matches_current_renderer": true
+        },
+        {
+          "key": "experiments",
+          "before": "351",
+          "after": "356",
+          "current_renderer": "356",
+          "matches_current_renderer": true
+        },
+        {
+          "key": "validation-files",
+          "before": "83",
+          "after": "87",
+          "current_renderer": "87",
+          "matches_current_renderer": true
+        },
+        {
+          "key": "reference-files",
+          "before": "292",
+          "after": "296",
+          "current_renderer": "296",
+          "matches_current_renderer": true
+        },
+        {
+          "key": "narrative-files",
+          "before": "378",
+          "after": "385",
+          "current_renderer": "385",
+          "matches_current_renderer": true
+        }
+      ]
+    },
+    {
+      "file": "docs/PITCHES.md",
+      "before_sha256": "e20129c8502bb6cf7ea8dcdb398a849f4f4a719b10736cd6a1a69d237a693b94",
+      "after_sha256": "a999f2c15a7279073e5a5d433e001f5b8cb8efb23587cd2c747449bd555a8269",
+      "only_auto_state_inner_content_changed": true,
+      "changes": [
+        {
+          "key": "session",
+          "before": "935",
+          "after": "936",
+          "current_renderer": "936",
+          "matches_current_renderer": true
+        },
+        {
+          "key": "experiments",
+          "before": "351",
+          "after": "356",
+          "current_renderer": "356",
+          "matches_current_renderer": true
+        },
+        {
+          "key": "experiments",
+          "before": "351",
+          "after": "356",
+          "current_renderer": "356",
+          "matches_current_renderer": true
+        },
+        {
+          "key": "session",
+          "before": "935",
+          "after": "936",
+          "current_renderer": "936",
+          "matches_current_renderer": true
+        }
+      ]
+    },
+    {
+      "file": "docs/QUICKSTART.md",
+      "before_sha256": "451fe0a67db1ce7c8078a2191030c53475f0401059756024b72b68fc9e18969d",
+      "after_sha256": "ad1273a03fdc30b495ee1a1da44bd5ee122a9b5a6e43e108e1e5f6bd6a3041c5",
+      "only_auto_state_inner_content_changed": true,
+      "changes": [
+        {
+          "key": "experiments",
+          "before": "351",
+          "after": "356",
+          "current_renderer": "356",
+          "matches_current_renderer": true
+        },
+        {
+          "key": "validation-files",
+          "before": "83",
+          "after": "87",
+          "current_renderer": "87",
+          "matches_current_renderer": true
+        },
+        {
+          "key": "docs-files",
+          "before": "44",
+          "after": "45",
+          "current_renderer": "45",
+          "matches_current_renderer": true
+        },
+        {
+          "key": "journals",
+          "before": "878",
+          "after": "879",
+          "current_renderer": "879",
+          "matches_current_renderer": true
+        },
+        {
+          "key": "papers",
+          "before": "15",
+          "after": "18",
+          "current_renderer": "18",
+          "matches_current_renderer": true
+        }
+      ]
+    },
+    {
+      "file": "docs/STRATEGY.md",
+      "before_sha256": "76f892f8f9f4a8a6e0c4406716c1ee64fcaa6ff7eeaacc4464f71d7a78a0e2b4",
+      "after_sha256": "8f10098695d1259b285fa0eff8320e7ea8fa4a6e2fea943d233cae20837516db",
+      "only_auto_state_inner_content_changed": true,
+      "changes": [
+        {
+          "key": "session",
+          "before": "935",
+          "after": "936",
+          "current_renderer": "936",
+          "matches_current_renderer": true
+        }
+      ]
+    }
+  ],
+  "dry_run_result": "No AUTO-STATE markers needed updating.",
+  "concerns": [],
+  "limits": "Mechanical source/value verification only. Does not independently validate benchmark experiments, epistemic classifications or nearby unchanged manual prose. Existing prepublication corpus hashes for these manual files are obsolete and require the planned final refresh after publication records."
+}

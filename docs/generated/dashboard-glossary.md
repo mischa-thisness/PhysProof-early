@@ -5973,3 +5973,47 @@ Source reviewed 2026-10-10 at revision b549aedc1b7b · Definition, assumptions a
 
 
 Source reviewed 2026-10-10 at revision b549aedc1b7b · Definition, assumptions and project scope compared directly with the cited local definitions and theorem statements, which match revision b549aedc1b7b. Source inspection only; no fresh kernel replay or independent experimental validation is claimed.
+
+## Reduced mass {#reduced-mass}
+
+<p class="entry-definition">The reduced mass of two bodies is $\mu=m_1m_2/(m_1+m_2)$. It appears when separating their nonrelativistic kinetic energy into center-of-mass and relative motion. For hydrogen, with $\rho=m_p/m_e$, the reduced mass in electron-mass units is $\mu/m_e=\rho/(1+\rho)$.</p>
+<p class="entry-scope">The reviewed hydrogen model uses this dimensionless ratio as <code>reducedMass</code>. A common reduced-mass energy scale cancels from a ratio of two transitions; state-dependent finite-mass corrections need not cancel. Replacing the electron mass by its reduced mass does not supply all relativistic recoil, radiative or nuclear-size effects.</p>
+<!--P:reduced-mass--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">Both particles can move, so relative motion has a different effective inertia from an electron moving around a perfectly fixed nucleus. This is a two-body kinematic reduction; it does not make all corrections equivalent to one adjustable scale.</p></div></details><!--/P-->
+<p>Reviewed implementation at revision <code>cf254fef2d22</code>: <code>CoulombFiniteMass.reducedMass</code>, <code>CoulombFiniteMass.quadraticEnergy_eq_binding</code>. Source inspection and file hashes are recorded in <code>META/s936-glossary-audit/hydrogen-source-review.json</code>.</p>
+<p class="entry-references"><a href="https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1" target="_blank" rel="noopener">CODATA mass terms and separate recoil contributions</a></p>
+
+
+Source reviewed 2026-10-10 at revision cf254fef2d22 · Fresh comparison of the definition and project scope with the exact local declarations recorded in the source-review evidence, plus CODATA mass-term conventions. This is source inspection; neither new kernel replay nor experimental or publication verification is claimed.
+
+## Finite-mass correction in hydrogen {#finite-mass-correction}
+
+<p class="entry-definition">A finite-mass correction changes the infinite-nuclear-mass approximation to account for a nucleus with finite inertia. The reviewed hydrogen implementation retains the displayed mass terms of CODATA Eq. 30: a common reduced-mass contribution, a quadratic energy term and an angular term.</p>
+<p class="entry-scope">The supplied finite-mass law is an additional physical model, not a derivation of the full two-body spectrum from the one-body radial equations. Its algebraic connection to the derived one-body energy is proved in the reviewed source. The displayed truncation and later recoil, radiative and nuclear-size contributions are distinct; the arithmetic enclosure does not bound all omitted physics. Its sign theorem applies to the stated model and coupling assumptions.</p>
+<!--P:finite-mass-correction--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">Changing the nuclear mass can shift different levels by different amounts. A common rescaling can be calibrated away, while a level-dependent correction can still change a transition ratio. Proving that change for retained terms does not make the truncated formula complete.</p></div></details><!--/P-->
+<p>Reviewed implementation at revision <code>cf254fef2d22</code>: <code>CoulombFiniteMass.quadraticEnergy</code>, <code>CoulombFiniteMass.angularShift</code>, <code>CoulombFiniteMass.transitionRatio_lt_dirac</code>. Source inspection and file hashes are recorded in <code>META/s936-glossary-audit/hydrogen-source-review.json</code>.</p>
+<p class="entry-references"><a href="https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1" target="_blank" rel="noopener">CODATA mass terms and separate recoil contributions</a></p>
+
+
+Source reviewed 2026-10-10 at revision cf254fef2d22 · Fresh comparison of the definition and project scope with the exact local declarations recorded in the source-review evidence, plus CODATA mass-term conventions. This is source inspection; neither new kernel replay nor experimental or publication verification is claimed.
+
+## Fine-structure centroid {#fine-structure-centroid}
+
+<p class="entry-definition">A fine-structure centroid is a specified weighted average of the energies or transition frequencies of resolved fine-structure components. For the reviewed hydrogen 6P comparison, the convention is $(E_{6P_{1/2}}+2E_{6P_{3/2}})/3$. The weights and any prior hyperfine corrections are part of the observable’s definition.</p>
+<p class="entry-scope">For this 1:2 average, the displayed angular mass term cancels because its angular factors are $1$ and $-1/2$. This exact cancellation does not eliminate every recoil, radiative, spin-dependent or hyperfine contribution. Apply nonlinear corrections to each level before averaging: the average of squared bindings need not equal the square of their average.</p>
+<!--P:fine-structure-centroid--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">The centroid combines specified spectral components with specified weights. One contribution may balance to zero under those weights while another survives. It is not interchangeable with an arbitrary spectral line or an unweighted average.</p></div></details><!--/P-->
+<p>Reviewed implementation at revision <code>cf254fef2d22</code>: <code>CoulombFiniteMass.angular_centroid_cancels</code>, <code>CoulombFiniteMass.transition26</code>. Source inspection and file hashes are recorded in <code>META/s936-glossary-audit/hydrogen-source-review.json</code>.</p>
+<p class="entry-references"><a href="https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1" target="_blank" rel="noopener">CODATA mass terms and separate recoil contributions</a></p>
+
+
+Source reviewed 2026-10-10 at revision cf254fef2d22 · Fresh comparison of the definition and project scope with the exact local declarations recorded in the source-review evidence, plus CODATA mass-term conventions. This is source inspection; neither new kernel replay nor experimental or publication verification is claimed.
+
+## Omitted correction budget {#omitted-correction-budget}
+
+<p class="entry-definition">An omitted correction budget is a necessary constraint on contributions left out of a model, inferred by comparing the model with stated observations. If two transitions have a common scale and omitted corrections $\delta_{12}$ and $\delta_{26}$, eliminating that scale leaves the combination $\delta_{26}-R\delta_{12}$, where $R$ is the retained model’s transition ratio.</p>
+<p class="entry-scope">For the reviewed hydrogen model and explicit input intervals, <code>hydrogen_omitted_terms_must_meet_budget</code> requires that combination to lie in [1.067167, 1.067171] GHz. This does not separately predict either correction, identify an isolated Lamb shift, or prove a physical bound on the full truncation remainder. The width encloses input and numerical variation, not a statistical confidence level. The comparison reuses existing records and retains a positive first-transition fit.</p>
+<!--P:omitted-correction-budget--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">Two observations leave a discrepancy after their shared scale has been eliminated. Any successful completion of the model must account for that discrepancy in the specified combination. The requirement tells a future derivation what it must achieve; it does not supply the missing derivation.</p></div></details><!--/P-->
+<p>Reviewed implementation at revision <code>cf254fef2d22</code>: <code>hydrogen_finite_mass_remainder_required</code>, <code>hydrogen_omitted_terms_must_meet_budget</code>, <code>hydrogen_finite_mass_first_line_fittable</code>. Source inspection and file hashes are recorded in <code>META/s936-glossary-audit/hydrogen-source-review.json</code>.</p>
+<p class="entry-references"><a href="https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1" target="_blank" rel="noopener">CODATA mass terms and separate recoil contributions</a></p>
+
+
+Source reviewed 2026-10-10 at revision cf254fef2d22 · Fresh comparison of the definition and project scope with the exact local declarations recorded in the source-review evidence, plus CODATA mass-term conventions. This is source inspection; neither new kernel replay nor experimental or publication verification is claimed.
