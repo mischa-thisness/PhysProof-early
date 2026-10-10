@@ -87,6 +87,9 @@ KNOWN_PAPER_DIRS = {
     "heritable-whole",
     # compassionate-intelligence: value-of-information and functional-care.
     "compassionate-intelligence",
+    # materials-technology: Josephson metrology plus existing Landauer, CHSH,
+    # Schmidt decomposition, tight-binding and falsifier entries.
+    "materials-technology",
     "modules",
     "language-of-thought", "objectivity-geometry", "proof-indigestion",
     "quantum-cyclic-universe",

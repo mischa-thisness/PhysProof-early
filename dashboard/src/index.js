@@ -51,6 +51,9 @@ import COMPASSIONATE_INTELLIGENCE_PLAIN_LANGUAGE from '../../Papers/compassionat
 import COMPASSIONATE_INTELLIGENCE_PDF from '../../Papers/compassionate-intelligence/compassionate-intelligence.pdf';
 import COMPASSIONATE_INTELLIGENCE_BIB from '../../Papers/compassionate-intelligence/refs.bib';
 import COMPASSIONATE_INTELLIGENCE_REVIEW from '../../Papers/compassionate-intelligence/compassionate-intelligence-review-bundle.zip';
+import MATERIALS_TECHNOLOGY_PAPER_HTML from '../../Papers/materials-technology/index.html';
+import MATERIALS_TECHNOLOGY_PAPER_MD from '../../Papers/materials-technology/paper.md';
+import MATERIALS_TECHNOLOGY_CLAIM_AUDIT from '../../Papers/materials-technology/claim-audit.json';
 import { LANGUAGE_OF_THOUGHT_PAPER_HTML, LANGUAGE_OF_THOUGHT_FIGURES } from './assets/language-of-thought-paper.js';
 import { CYCLIC_UNIVERSE_PAPER_HTML, CYCLIC_UNIVERSE_FIGURES } from './assets/cyclic-universe-paper.js';
 import { YANG_MILLS_PAPER_HTML, YANG_MILLS_FIGURES } from './assets/yang-mills-paper.js';
@@ -645,6 +648,34 @@ export default {
         return new Response(withChrome(withLeanRefs(LEARNING_CURVE_PAPER_HTML), "/learning-curve"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+
+      // Applications guide: formal bounds, model assumptions and proposed measurements.
+      if (path === "/materials-technology" || path === "/materials-technology/") {
+        return new Response(withChrome(withLeanRefs(MATERIALS_TECHNOLOGY_PAPER_HTML), "/materials-technology"), {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path === "/materials-technology/paper.md") {
+        return new Response(MATERIALS_TECHNOLOGY_PAPER_MD, {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/markdown; charset=utf-8",
+            "Content-Disposition": 'attachment; filename="from-proof-to-prototype.md"',
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path === "/materials-technology/claim-audit.json") {
+        return new Response(JSON.stringify(MATERIALS_TECHNOLOGY_CLAIM_AUDIT, null, 2) + '\n', {
+          headers: withSecurityHeaders({
+            "Content-Type": "application/json; charset=utf-8",
+            "Content-Disposition": 'attachment; filename="materials-technology-claim-audit.json"',
             "Cache-Control": "public, max-age=300"
           })
         });

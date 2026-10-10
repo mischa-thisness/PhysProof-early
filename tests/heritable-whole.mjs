@@ -31,7 +31,8 @@ try {
       duplicateIds:ids.filter((id,i)=>ids.indexOf(id)!==i),
       references:document.querySelectorAll('[id^="ref-"]').length,
       thresholdStars:[...document.querySelectorAll('.hw-manuscript sub')].filter(e=>e.textContent==='*').length,
-      iframes:document.querySelectorAll('iframe').length,
+      iframes:document.querySelectorAll('.hw-publication iframe').length,
+      youtubeIframes:[...document.querySelectorAll('iframe[src]')].filter(frame=>/youtube(?:-nocookie)?\.com/.test(frame.src)).length,
       placeholders:/<!-- (?:INLINE:|FIGURE:)/.test(document.documentElement.innerHTML)};
   });
   check(structure.title.includes('The Heritable Whole'),'paper title');
@@ -41,7 +42,7 @@ try {
   check(structure.broken.length===0,'internal links resolve: '+JSON.stringify(structure.broken));
   check(structure.duplicateIds.length===0,'unique document IDs: '+JSON.stringify(structure.duplicateIds));
   check(!structure.placeholders,'all figure assets resolved');
-  check(structure.iframes===0,'video waits for reader action');
+  check(structure.iframes===0&&structure.youtubeIframes===0,'video waits for reader action (authored paper and all YouTube frames)');
   const model = await page.evaluate(()=>{
     const m=window.PP_HERITABLE;
     const states=Array.from({length:31},(_,i)=>m.copyState(i));

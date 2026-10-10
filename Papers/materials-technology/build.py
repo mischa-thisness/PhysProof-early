@@ -1,0 +1,95 @@
+#!/usr/bin/env python3
+"""Build the applications guide with checked source locators and an audit export."""
+from pathlib import Path
+from html import escape
+from html.parser import HTMLParser
+import hashlib, json, re, subprocess
+ROOT = Path(__file__).resolve().parents[2]
+HERE = Path(__file__).resolve().parent
+
+def link(file, declaration):
+    source = (ROOT / file).read_text()
+    if declaration:
+        match = re.search(r'^[ \t]*(?:protected\s+)?(?:noncomputable\s+)?(?:theorem|lemma|def)\s+(?:\w+\.)*' + re.escape(declaration) + r'\b', source, re.M)
+        if not match:
+            raise ValueError(f'Missing declaration {declaration} in {file}')
+        line = source[:match.start()].count('\n') + 1
+    else:
+        line = 1
+    return {'file':file, 'declaration':declaration, 'line':line, 'sha256':hashlib.sha256(source.encode()).hexdigest(), 'href':'/?file='+file.replace('/', '%2F')+'#L'+str(line)}
+
+data=json.loads((HERE/'content.json').read_text())
+# A verified source revision is stable across regenerations with page-only edits.
+revision='48ee95d0d'
+full_revision=subprocess.check_output(['git','rev-parse',revision],cwd=ROOT,text=True).strip()
+cards=[]
+audit=[]
+for case in data['cases']:
+    anchor=link(case['file'],case['declaration'])
+    supports=[link(x['file'],x['declaration']) for x in case['support']]
+    for a in [anchor]+supports:
+        committed=subprocess.check_output(['git','show',full_revision+':'+a['file']],cwd=ROOT)
+        if hashlib.sha256(committed).hexdigest()!=a['sha256']:
+            raise ValueError('Reviewed source changed: '+a['file'])
+    ref=f'<a href="{escape(case["reference"])}">{escape(case["referenceLabel"])} ↗</a>' if case['reference'] else ''
+    cards.append(f'''<article class="mp-card" id="{case['id']}"><div class="mp-card-top"><span>{escape(case['category'])}</span><span class="mp-number">{case['number']}</span></div><h3>{escape(case['title'])}</h3><div class="mp-formula">{escape(case['formula'])}</div><div class="mp-status">{escape(case['status'])}</div><p>{escape(case['summary'])}</p><p><strong>Use it for.</strong> {escape(case['use'])}</p><details><summary>Assumptions, test and source</summary><p><strong>Test.</strong> {escape(case['test'])}</p><p><strong>Boundary.</strong> {escape(case['limit'])}</p><div class="mp-source"><a href="{anchor['href']}"><code>{escape(case['declaration'])}</code> ↗</a>{ref}</div></details></article>''')
+    audit.append({**case,'anchor':anchor,'support':supports,'application_status':'Proposed application of the inspected model; not a demonstrated engineering outcome'})
+# Numerical inputs are exact rational transcriptions, verified against Lean literals below.
+chsh_sources=['PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean','PhysProof/Validation/ParticlePhysics/BellTest.lean','PhysProof/Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean']
+lean='\n'.join((ROOT/f).read_text() for f in chsh_sources)
+names=['rosenfeld2017_chsh','weihs1998_chsh','nadlinger2022_chsh','hensen2016_chsh','zhang2022_chsh','bbt2018_eth_chsh','matsukevich2008_chsh','ansmann2009_chsh','hensen2015','storz_chsh']
+rows=[]; table=[]
+for i,(m,name) in enumerate(zip(data['chsh'],names,strict=True)):
+    block=re.search(r'def '+name+r'\s*:\s*Measurement\s+where(.*?)(?=\n(?:/|def |theorem |noncomputable |end |--))',lean,re.S)
+    if not block: raise ValueError('Missing CHSH measurement '+name)
+    for field,key in [('value','v'),('uncertainty','u')]:
+        n,d=m[key]
+        match=re.search(field+r'\s*:=\s*([^\n]+)',block.group(1))
+        if not match or re.sub(r'\s','',match.group(1).split('--')[0])!=f'{n}/{d}': raise ValueError('CHSH transcription drift: '+name+' '+field)
+    if m['doi'] not in block.group(1): raise ValueError('DOI drift: '+name)
+    v=m['v'][0]/m['v'][1]; u=m['u'][0]/m['u'][1]
+    pos=lambda x:100*(x-1.7)/1.4
+    label=f'<a href="https://doi.org/{m["doi"]}">{escape(m["label"])}</a>'
+    rows.append(f'<div class="mp-chart-row">{label}<div class="mp-track" aria-hidden="true"><span class="mp-interval" id="mp-bar-{i}" style="left:{pos(v-u):.6f}%;width:{pos(v+u)-pos(v-u):.6f}%"></span><span class="mp-point" id="mp-point-{i}" style="left:{pos(v):.6f}%"></span></div></div>')
+    table.append(f'<tr><td>{label}</td><td>{v:g}</td><td>{u:g}</td><td id="mp-interval-{i}">[{v-u:.4f}, {v+u:.4f}]</td></tr>')
+html=(HERE/'template.html').read_text()
+for token,value in {'CASE_CARDS':'\n'.join(cards),'CHSH_ROWS':'\n'.join(rows),'CHSH_TABLE':'\n'.join(table),'CHSH_JSON':json.dumps(data['chsh'],separators=(',',':')),'SOURCE_REVISION':full_revision}.items():
+    placeholder='<!--'+token+'-->'
+    assert html.count(placeholder)==1, token
+    html=html.replace(placeholder,value)
+(HERE/'index.html').write_text(html)
+(HERE/'claim-audit.json').write_text(json.dumps({'title':data['title'],'reviewed':data['reviewed'],'source_revision':full_revision,'scope':'Source inspection and explicit mathematical scope. No new Lean results, independent experimental confirmation, or world-first novelty claim. Publication and browser receipts are separate.','cases':audit,'chsh':data['chsh'],'chsh_source_hashes':{f:hashlib.sha256((ROOT/f).read_bytes()).hexdigest() for f in chsh_sources}},indent=2)+'\n')
+class TextEdition(HTMLParser):
+    def __init__(self): super().__init__(); self.out=[]; self.skip=0; self.href=[]; self.started=False; self.heading=False
+    def handle_starttag(self,tag,attrs):
+        attrs=dict(attrs)
+        if tag=='main':self.started=True
+        if tag in ('script','style','svg'): self.skip+=1
+        if self.skip or not self.started:return
+        if tag in ('h1','h2','h3'):self.heading=True;self.out.append('\n\n'+'#'*int(tag[1])+' ')
+        elif tag in ('p','article','section','div','details','summary','tr'): self.out.append('\n\n')
+        elif tag=='br':self.out.append(' ' if self.heading else '\n')
+        elif tag in ('th','td'):self.out.append(' | ')
+        elif tag=='a':self.href.append(attrs.get('href',''));self.out.append('[')
+        elif tag=='code':self.out.append('`')
+        elif tag=='strong':self.out.append('**')
+    def handle_endtag(self,tag):
+        if tag in ('script','style','svg'): self.skip-=1;return
+        if self.skip or not self.started:return
+        if tag=='a':
+            href=self.href.pop()
+            if href.startswith('/'):href='https://physproof.thisness.us'+href
+            self.out.append(']('+href+') ')
+        elif tag=='code':self.out.append('`')
+        elif tag=='strong':self.out.append('** ')
+        elif tag=='span':self.out.append(' ')
+        elif tag in ('h1','h2','h3'):self.heading=False;self.out.append('\n\n')
+        elif tag in ('p','nav'):self.out.append('\n\n')
+        elif tag=='main':self.started=False
+    def handle_data(self,text):
+        if not self.skip and self.started:self.out.append(text)
+p=TextEdition();p.feed(html)
+text=re.sub(r'\n[ \t]*\n(?:[ \t]*\n)+','\n\n',''.join(p.out))
+text='\n'.join(line.rstrip() for line in text.splitlines()).replace('** .','**.')
+(HERE/'paper.md').write_text('<!-- Generated text edition from template.html and content.json. -->\n'+text.strip()+'\n')
+print(f'Built {len(cards)} application cards; verified {len(rows)} CHSH transcriptions; generated HTML, claim audit and text edition.')

@@ -1,0 +1,52 @@
+{
+  "verified_at": "2026-10-10T18:56:52.228Z",
+  "base": "https://physproof.thisness.us",
+  "candidate_sha256": "70139b62f9b993b5a7fefa8bbace6412edadf77efd4311febe97a4e3cbc2f195",
+  "checks": [
+    {
+      "path": "/materials-technology",
+      "status": 200,
+      "body_sha256": "7840158be9347eb22351338fba2f0c3c16e76f3d31e61d82aec1678f9619c177",
+      "source_body_sha256": "185f3408ee80cf36b4a2d7ceed6e15b7ce4147b8b3b8c6dd671d1a5cc5342619",
+      "exact_source_response_after_documented_edge_normalization": true,
+      "edge_injection_bytes": 938,
+      "normalization": "Removed only the positively identified final Cloudflare JavaScript challenge block; all remaining bytes match source.",
+      "content_type": "text/html; charset=utf-8",
+      "content_disposition": null
+    },
+    {
+      "path": "/materials-technology/",
+      "status": 200,
+      "body_sha256": "0ebc8ebf9be7222b8edd0448ec9b91a41771f6ebb38213bbc924b87653112c71",
+      "source_body_sha256": "185f3408ee80cf36b4a2d7ceed6e15b7ce4147b8b3b8c6dd671d1a5cc5342619",
+      "exact_source_response_after_documented_edge_normalization": true,
+      "edge_injection_bytes": 938,
+      "normalization": "Removed only the positively identified final Cloudflare JavaScript challenge block; all remaining bytes match source.",
+      "content_type": "text/html; charset=utf-8",
+      "content_disposition": null
+    },
+    {
+      "path": "/materials-technology/paper.md",
+      "status": 200,
+      "body_sha256": "4f7980bab059c9b75b1bd7a9486529ec93041b98fbbd579d588e7b3ebc148311",
+      "source_body_sha256": "4f7980bab059c9b75b1bd7a9486529ec93041b98fbbd579d588e7b3ebc148311",
+      "exact_source_response_after_documented_edge_normalization": true,
+      "edge_injection_bytes": 0,
+      "normalization": "None; exact response bytes match source.",
+      "content_type": "text/markdown; charset=utf-8",
+      "content_disposition": "attachment; filename=\"from-proof-to-prototype.md\""
+    },
+    {
+      "path": "/materials-technology/claim-audit.json",
+      "status": 200,
+      "body_sha256": "f30b9f1bd0f21d931e6ca8f657e8b8935202a9d1fd467d0596613bfde8351767",
+      "source_body_sha256": "f30b9f1bd0f21d931e6ca8f657e8b8935202a9d1fd467d0596613bfde8351767",
+      "exact_source_response_after_documented_edge_normalization": true,
+      "edge_injection_bytes": 0,
+      "normalization": "None; exact response bytes match source.",
+      "content_type": "application/json; charset=utf-8",
+      "content_disposition": "attachment; filename=\"materials-technology-claim-audit.json\""
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,44 @@
+{
+  "status": "VERIFIED_LIVE",
+  "checked_at": "2026-10-10T18:50:43.406546+00:00",
+  "deployed_source_commit": "f5b95398485233e86541076072307321640bcf67",
+  "deployed_worker_sha256": "447d0b7c642140301db39613c18e7c28b4480cccc4bdf54d23e35fe0b9cf0886",
+  "deployed_worker_exact_byte_match": true,
+  "normal_deploy_exit_code": 0,
+  "full_header_freshness_exit_code": 0,
+  "freshness_counts": {
+    "OK": 28
+  },
+  "papers": [
+    {
+      "route": "/compassionate-intelligence",
+      "summaries": 40,
+      "download": "/compassionate-intelligence/plain-language.md",
+      "original_archive_preserved": true
+    },
+    {
+      "route": "/heritable-whole",
+      "summaries": 26,
+      "download": "/heritable-whole/plain-language.md",
+      "pdf_pages": 31
+    }
+  ],
+  "total_summaries": 66,
+  "checks": [
+    "Independent source review of every section and analogy",
+    "Exact public explanation and guide-download identity",
+    "Keyboard, no-JavaScript, responsive and print behavior",
+    "Both full paper contracts and exact public PDF/manuscript identity",
+    "Exact deployed Worker readback",
+    "Concurrent promotion removal preserved",
+    "All 198 prior authored records and 1086 archived events preserved",
+    "Normal deployment and full live/shipped/fresh header verification"
+  ],
+  "test_correction": "The live site includes an unrelated hidden 1x1 iframe outside the authored paper. The initial document-wide no-iframe assertion is preserved in heritable-live-initial.log. The permanent test now checks authored-paper frames plus all YouTube sources; final direct run passed without an in-memory modification.",
+  "limits": [
+    "Confidence rates editorial analogy fidelity, not calibrated probability or evidence strength.",
+    "No new experiment or theorem is claimed.",
+    "The global session 936 continuity check retains an existing unrelated historical conflict; this task record is separately valid and its prior records remain intact.",
+    "Sourcehut accepted the Git push but hosted build submission requires a paid account; all reported checks ran locally or against the public site."
+  ]
+}

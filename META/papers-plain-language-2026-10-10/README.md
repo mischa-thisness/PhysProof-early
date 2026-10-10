@@ -50,6 +50,22 @@ The guides explain the papers' claims; they add no experiment, proof, or evidenc
 of artificial subjective experience. Publication receipts are recorded separately
 after the normal deployment and live readback.
 
+**Publication verified:** `completion.json` records the deployed source revision
+and exact Worker readback. The normal deployment exited 0 and its full independent
+header freshness check reported zero stale, fidelity, regression, inconclusive
+or instrument failures. Both guides and complete reading editions passed public
+browser checks; the Heritable PDF matches its reviewed bytes. All 198 prior
+authored records and 1086 archived events remain unchanged, with this task's
+separately valid capsule added. Existing session-wide continuity conflicts and
+warnings are preserved in the scoped record rather than suppressed.
+
+The first live Heritable browser run exposed an overbroad test assertion: the
+public shell adds an unrelated hidden iframe outside the authored paper. Its
+failure is retained in `heritable-live-initial.log`. The test now checks the
+authored paper and all YouTube iframe sources, preserving the actual privacy
+requirement that the interview waits for reader action. The final direct run of
+the corrected test passed; no application change was required.
+
 ## Concurrent release preserved
 
 Before publication, the live Worker and remote main changed through the separate

@@ -138,6 +138,10 @@ export const SITE_PAGES = [
     href: '/compassionate-intelligence', label: 'Compassionate Intelligence', section: 'paper', date: 'October 2026 · Research manuscript', ownPaperStyle: true, fixedTheme: 'light',
     thesis: 'Physical memory, information and the conditions for care: complete mathematical arguments, biological and hardware evidence, and an explicitly scoped Lean supplement.',
   },
+  {
+    href: '/materials-technology', label: 'From Proof to Prototype', section: 'paper', date: 'October 2026 · Applications guide', ownPaperStyle: true, fixedTheme: 'light',
+    thesis: 'What PhysProof can predict for materials and technology: six applications connect formal bounds, model assumptions and measurements.',
+  },
 
   // ---- pillar / theorem papers (near-orphans until the /papers gallery) ---
   {
