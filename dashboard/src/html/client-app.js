@@ -27,6 +27,7 @@
 import { LOGO_SVG, ALFFA_SVG } from '../lib/svg-assets.js';
 import { BUNDLED_DATA, MASSGAP_PIPELINE } from '../lib/bundled-data.js';
 import { ICON_MASS_GAP, ICON_NONLOCALITY, ICON_BEKENSTEIN, ICON_SPECTRAL, ICON_GUT, ICON_DIGITAL } from '../assets/claim-icons.js';
+import { LEDGER_JS } from './honest-ledger.js';
 import { PROGRESS_JS } from './progress.js';
 import { ROADMAP_JS } from './roadmap.js';
 import { SESSION_CONTINUITY_JS } from './session-continuity.js';
@@ -5645,13 +5646,13 @@ var PP_MORE_GROUPS = [
 ];
 var PP_MORE_ROUTES = [
   { href: '/validation', label: 'Unified Validation', group: 'honesty', desc: 'One theorem, the experimental constellation, and reviewed derivation trails into the Atlas' },
-  { href: '/openai-math', label: 'OpenAI math sidequest', group: 'honesty', desc: 'New: the full family audit, integration queue, scope gaps and local build receipts' },
+  { href: '/openai-math', label: 'OpenAI math sidequest', group: 'honesty', desc: 'Pinned family audit, integration queue, scope gaps and dated build receipts' },
   { href: '/progress', view: 'progress', label: 'Mathematical progress', group: 'honesty', desc: 'Assumptions retired, scope gained, reuse, frontier movement, and verified dead ends' },
   { href: '/roadmap', view: 'roadmap', label: 'Roadmap', group: 'honesty', desc: 'Open items from ROADMAP.md, each with the current status of its decision record' },
-  { href: '/sorrys', view: 'sorrys', label: 'Wall of Open Sorrys', group: 'honesty', desc: 'Every open sorry, plus the 26 permanent admissions' },
-  { href: '/falsifiers', view: 'falsifiers', label: 'How would PhysProof be wrong?', group: 'honesty', desc: 'The claims, and exactly what would kill them' },
+  { href: '/sorrys', view: 'sorrys', label: 'Wall of Open Sorrys', group: 'honesty', desc: 'Open proof work and the separately preserved paper admissions' },
+  { href: '/falsifiers', view: 'falsifiers', label: 'How would PhysProof be wrong?', group: 'honesty', desc: 'Recorded comparisons, flagged rows, and the limits of each test' },
   { href: '/honest-history', view: 'honest-history', label: 'Honest-count history', group: 'honesty', desc: 'The graph that is allowed to go down' },
-  { href: '/axiom-simulator', view: 'axiom-sim', label: 'Axiom-discharge simulator', group: 'honesty', desc: 'Every axiom, its trust level, what discharge unlocks' },
+  { href: '/axiom-simulator', view: 'axiom-sim', label: 'Axiom-discharge simulator', group: 'honesty', desc: 'Inspect assumptions and simulate changes to recorded dependencies' },
   { href: '/paper-manifests', label: 'Paper manifests (honest debt)', external: true, group: 'honesty', desc: 'Per-paper honest-debt manifests' },
   { href: '/atlas', label: 'Proof Atlas', group: 'physics', desc: 'Every declaration of the Lean source on one GPU map', tip: 'Standalone GPU view: every module and declaration of the Lean source on one polar map' },
   { href: '/chsh', label: 'CHSH explorer', external: true, group: 'physics', desc: 'Drag the angles past the classical bound' },
@@ -5682,9 +5683,10 @@ var PP_ESSAYS = [
   { href: '/wheeler-universe', label: 'It from Bit', desc: 'Wheeler\\u2019s thesis, the project\\u2019s spine' },
 ];
 var PP_DOCS = [
-  { key: 'claudemd', label: 'CLAUDE.md' },
-  { key: 'nature', label: 'Claude.Nature' },
-  { key: 'readme', label: 'README' },
+  { key: 'claudemd', label: 'CLAUDE.md', desc: 'Agent entry point and a dated, generated project snapshot' },
+  { key: 'nature', label: 'Claude.Nature', desc: 'An authored journal of working methods, metaphors and revisions' },
+  { href: '/astra-nature', label: 'GPT-6 Astra · Nature', desc: 'A companion essay: claims, evidence, and accountable collaboration' },
+  { key: 'readme', label: 'README', desc: 'Start here: aims, scope, reading paths and reproducibility' },
   { href: 'https://git.sr.ht/~thisness-us/PhysProof-alpha', label: 'Source (sr.ht)', external: true },
   { key: 'analytics', label: 'Analytics' },
   { key: 'privacy', label: 'Privacy' },
@@ -5697,7 +5699,7 @@ function _moreStat(href) {
     var sb = appData && appData.state && appData.state.sorry_db;
     var intel = (typeof intelData !== 'undefined' && intelData) || null;
     if (href === '/sorrys' && sb && sb.stats && sb.stats.open != null) {
-      return sb.stats.open + ' open \\u00b7 ' + (sb.stats.permanent || 0) + ' permanent';
+      return sb.stats.open + ' open \\u00b7 ' + (sb.stats.permanent == null ? '?' : sb.stats.permanent) + ' permanent';
     }
     if (href === '/honest-history' && intel && intel.proof_kind && intel.proof_kind.history && intel.proof_kind.history.length) {
       var hh = intel.proof_kind.history;
@@ -5708,7 +5710,7 @@ function _moreStat(href) {
     }
     if (href === '/falsifiers' && intel && intel.experiment_benchmark && intel.experiment_benchmark.stats && intel.experiment_benchmark.stats.pass_count != null) {
       var bs = intel.experiment_benchmark.stats;
-      return bs.pass_count + ' pass / ' + bs.fail_count + ' fail';
+      return bs.pass_count + ' true / ' + (bs.fail_count == null ? '?' : bs.fail_count) + ' flagged';
     }
     if (href === '/chsh') return 'S = 2\\u221a2 > 2';
     if (href === '/darwinism') return 'R\\u2081 \\u2026 R\\u2099';
@@ -6572,19 +6574,15 @@ function renderHeader() {
     syncHtml = '&#9675; loading...';
   }
 
-  // s920 (C3): the dot sits in a .pp-live-dot holder so refreshLiveDot (30 s
-  // ticker, idle lite polls) can recompute it in place; isRecent above is the
-  // same rule as ppLiveRecent.
-  var liveDot = '<span class="pp-live-dot">' + ppLiveDotHtml(isRecent) + '</span>';
+  // Keep the color cycle in phase across header refreshes.
   var navHtml = navLinks.map(function(n) {
     var label = n.label;
-    if (n.id === 'live') label = liveDot + label;
     if (n.icon) label = n.icon + '<span class="nav-link-label">' + label + '</span>';
     // No id => a real page outside the SPA: plain href, never marked active
     // (currentView only ever names an in-app view).
     var navAttr = n.id ? ' data-nav="' + n.id + '"' : '';
-    var cls = 'nav-link' + (n.id && n.id === currentView ? ' active' : '') + (n.icon ? ' nav-link-icon' : '');
-    var style = n.icon ? ' style="gap:5px"' : '';
+    var cls = 'nav-link' + (n.id && n.id === currentView ? ' active' : '') + (n.icon ? ' nav-link-icon' : '') + (n.id === 'live' && isRecent ? ' is-live' : '');
+    var style = n.icon ? ' style="gap:5px"' : n.id === 'live' ? ' style="animation-delay:-' + (Date.now() % 12000) + 'ms"' : '';
     // The icon is decorative (aria-hidden); aria-label names the destination in
     // full, and .nav-link-label/.nav-link-icon name the parts so a tier rule can
     // hide the word later in one line. Measured before shipping: the chip is
@@ -6698,7 +6696,6 @@ function renderHeader() {
 
   bindNavHandlers();
   bindSearchBar();
-  initSpinner();
   initTooltips();
   initVideoPopups();
   initStickbug();
@@ -6968,7 +6965,6 @@ function renderHeaderHtml(navHtml) {
     + '</div>'
     + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-width:0;flex:1 1 0">'
     + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(&apos;PhysProof.lean&apos;);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span></h1>'
-    + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(&apos;wheeler-essay-modal&apos;,this);return false" title="Wheeler&apos;s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" rel="noopener noreferrer">Christopher Strachey</a></div></div></span> toward a tractable, constructive <button type="button" class="itfrombit-trigger" id="itfrombit-trigger" aria-haspopup="dialog" onclick="openSurfaceDialog(&apos;itfrombit-tooltip&apos;,this)" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--amber)" title="The Living Proof: click to see how this project demonstrates It from Bit">\\u201cit from bit\\u201d</span></div>'
     + '</div>'
     + '</div>'
     + '<nav aria-label="Primary navigation" class="pp-header-nav" style="display:flex;gap:8px;margin-left:auto;align-items:center;position:relative;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0">'
@@ -6983,6 +6979,7 @@ function renderHeaderHtml(navHtml) {
     + '<span class="nav-more-wrap"><button type="button" class="nav-link nav-more-btn" id="nav-more-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleNavMore(this);return false" title="More project tools and reference pages">Explore <span class="ps-caret">\u25be</span></button>'
     + '<div class="proof-stories-popover more-popover" id="nav-more-popover" role="menu">' + renderMoreMenuHtml(true) + '</div></span>'
     + '</nav>'
+    + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(&apos;wheeler-essay-modal&apos;,this);return false" title="Wheeler&apos;s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" rel="noopener noreferrer">Christopher Strachey</a></div></div></span> toward a tractable, constructive <button type="button" class="itfrombit-trigger" id="itfrombit-trigger" aria-haspopup="dialog" onclick="openSurfaceDialog(&apos;itfrombit-tooltip&apos;,this)" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--amber)" title="The Living Proof: click to see how this project demonstrates It from Bit">\\u201cit from bit\\u201d</button></div>'
     + '</div>'
     + '<div id="stats-inline" role="status" aria-live="polite" aria-atomic="false" aria-label="Project metrics"></div>';
 }
@@ -7135,20 +7132,6 @@ function bindNavHandlers() {
       navigateTo(viewId);
     });
   });
-}
-
-function initSpinner() {
-  var el = document.getElementById('claude-spinner');
-  if (!el) return;
-  var frames = ['\u00b7', '\u2722', '\u2733', '\u2217', '\u273b', '\u273d'];
-  var colors = ['var(--phase-1)', 'var(--phase-2)', 'var(--phase-3)', 'var(--phase-4)', 'var(--edge-critical)', 'var(--phase-5)'];
-  var i = 0;
-  if (window._claudeSpinnerTimer) clearInterval(window._claudeSpinnerTimer);
-  window._claudeSpinnerTimer = setInterval(function() {
-    i = (i + 1) % frames.length;
-    el.textContent = frames[i];
-    el.style.color = colors[i];
-  }, 140);
 }
 
 function initTooltips() {
@@ -8151,7 +8134,6 @@ function renderGraphView() {
     + '<div class="detail-panel" id="detail-panel">'
     + '<div class="detail-empty">Click a node to inspect</div>'
     + '</div>'
-    + '<div class="sidebar-mascot" id="sidebar-mascot"></div>'
     + '</div>'
     + '</div>';
 
@@ -8185,123 +8167,6 @@ function renderGraphView() {
   // this view) and the header stats row, whose pills read it (s920 C1).
   if (window.requestIdleCallback) window.requestIdleCallback(function() { loadIntelData(); }, { timeout: 3000 });
   else setTimeout(loadIntelData, 400);
-
-  // Load mascot SVG inline (preserves animations, no white background)
-  var mascotEl = document.getElementById('sidebar-mascot');
-  if (mascotEl) {
-    fetch('/mascot.svg').then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(function(svg) {
-      mascotEl.innerHTML = typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(svg, {USE_PROFILES: {svg: true, svgFilters: true}}) : '';
-      initMascotInteractions(mascotEl);
-    }).catch(function() { /* mascot SVG optional */ });
-  }
-}
-
-function initMascotInteractions(container) {
-  var svgEl = container.querySelector('svg');
-  if (!svgEl) return;
-
-  // Idempotent: cancel any prior mascot loops + mousemove listener before
-  // starting new ones. renderGraphView() can run again (e.g. a 30s data push),
-  // and without this each run would spawn a SECOND pair of 60fps rAF loops on
-  // the now-detached old mascot DOM — an unbounded CPU leak. Mirrors the
-  // window._sbAnim / _nodeSpinnerTimer clear-before-start idiom used elsewhere.
-  if (window._mascotRAF) {
-    cancelAnimationFrame(window._mascotRAF.w);
-    cancelAnimationFrame(window._mascotRAF.t);
-  }
-  if (window._mascotMouseHandler) {
-    document.removeEventListener('mousemove', window._mascotMouseHandler);
-  }
-  window._mascotRAF = { w: 0, t: 0 };
-
-  // --- Whiskers follow mouse ---
-  var wLeft = svgEl.querySelectorAll('.whiskers-left line');
-  var wRight = svgEl.querySelectorAll('.whiskers-right line');
-  // Store original positions
-  var wlOrig = [], wrOrig = [];
-  wLeft.forEach(function(l) {
-    wlOrig.push({ x2: parseFloat(l.getAttribute('x2')), y2: parseFloat(l.getAttribute('y2')) });
-  });
-  wRight.forEach(function(l) {
-    wrOrig.push({ x2: parseFloat(l.getAttribute('x2')), y2: parseFloat(l.getAttribute('y2')) });
-  });
-
-  var mouseX = 0.5, mouseY = 0.5; // normalized 0-1
-  var _lastMX = -1, _lastMY = -1;
-  window._mascotMouseHandler = function(e) {
-    mouseX = e.clientX / window.innerWidth;
-    mouseY = e.clientY / window.innerHeight;
-  };
-  document.addEventListener('mousemove', window._mascotMouseHandler);
-
-  function updateWhiskers() {
-    // Only touch the DOM when the cursor actually moved — the whiskers are a
-    // pure function of cursor position, so an idle cursor costs ~nothing.
-    if (mouseX !== _lastMX || mouseY !== _lastMY) {
-      _lastMX = mouseX; _lastMY = mouseY;
-      var dx = (mouseX - 0.5) * 24;  // -12 to +12 px offset
-      var dy = (mouseY - 0.5) * 14;  // -7 to +7 px offset
-      wLeft.forEach(function(l, i) {
-        if (wlOrig[i]) {
-          l.setAttribute('x2', (wlOrig[i].x2 + dx * 1.2).toFixed(1));
-          l.setAttribute('y2', (wlOrig[i].y2 + dy).toFixed(1));
-        }
-      });
-      wRight.forEach(function(l, i) {
-        if (wrOrig[i]) {
-          l.setAttribute('x2', (wrOrig[i].x2 + dx * 1.2).toFixed(1));
-          l.setAttribute('y2', (wrOrig[i].y2 + dy).toFixed(1));
-        }
-      });
-    }
-    window._mascotRAF.w = requestAnimationFrame(updateWhiskers);
-  }
-  window._mascotRAF.w = requestAnimationFrame(updateWhiskers);
-
-  // --- Tail sine-wave warp ---
-  var tailPaths = svgEl.querySelectorAll('.tail path');
-  var tailOrig = [];
-  tailPaths.forEach(function(p) {
-    tailOrig.push(p.getAttribute('d'));
-  });
-
-  function warpPoint(x, y, t, baseX, baseY) {
-    // Distance from tail base determines warp amplitude
-    var dist = Math.sqrt((x - baseX) * (x - baseX) + (y - baseY) * (y - baseY));
-    var factor = Math.min(dist / 120, 1);  // 0 at base, 1 at tip
-    var wave = Math.sin(t * 2.5 + dist * 0.03) * factor * 3;
-    return { x: x + wave * 0.4, y: y + wave };
-  }
-
-  function warpPath(d, t, baseX, baseY) {
-    // Literal char classes — \d / \. cook away inside the HTML_BODY template
-    // literal (the cooked regex never matched, so the tail never warped).
-    return d.replace(/(-?[0-9]+[.]?[0-9]*),(-?[0-9]+[.]?[0-9]*)/g, function(m, xs, ys) {
-      var x = parseFloat(xs), y = parseFloat(ys);
-      var w = warpPoint(x, y, t, baseX, baseY);
-      return w.x.toFixed(1) + ',' + w.y.toFixed(1);
-    });
-  }
-
-  var tailBaseX = 460, tailBaseY = 438;
-  var _tailLast = 0;
-  function animateTail() {
-    // Throttle to ~30fps: the sine warp is slow and the per-frame regex over
-    // each tail path 'd' (warpPath) is the costly part — halving the rate is
-    // imperceptible and halves the work.
-    var now = Date.now();
-    if (now - _tailLast >= 32) {
-      _tailLast = now;
-      var t = now / 1000;
-      tailPaths.forEach(function(p, i) {
-        if (tailOrig[i]) {
-          p.setAttribute('d', warpPath(tailOrig[i], t, tailBaseX, tailBaseY));
-        }
-      });
-    }
-    window._mascotRAF.t = requestAnimationFrame(animateTail);
-  }
-  window._mascotRAF.t = requestAnimationFrame(animateTail);
 }
 
 // Content signature of the data that drives the graph SVG: per-node id + status
@@ -12208,13 +12073,10 @@ var DETAIL_SECTIONS = [
 function renderDetail() {
   var panel = document.getElementById("detail-panel");
   if (!panel) return;
-  var mascotEl = document.getElementById('sidebar-mascot');
   if (!selectedNode) {
     panel.innerHTML = '<div class="detail-empty">Click a node to inspect</div>';
-    if (mascotEl) mascotEl.style.display = '';
     return;
   }
-  if (mascotEl) mascotEl.style.display = 'none';
   // On demand: a node is open, so the literature list and the plain-language
   // gloss are now on screen. No-op once loaded / in flight; re-renders this
   // panel when it lands.
@@ -13877,19 +13739,10 @@ function renderLegend() {
 function renderGraphControls() {
   var el = document.getElementById('graph-controls');
   if (!el) return;
-  // Chips are now compact: each row needs to fit within ~22px to pack two
-  // rows + 4px gap into the 52px lens-height budget.
+  // Compact controls wrap together across the available graph width.
   var groupStyle = 'display:flex;gap:3px;align-items:center;padding:2px 7px 2px 5px;border-radius:5px;background:color-mix(in srgb, var(--bg3) 55%, transparent);border:1px solid var(--border);';
   var labelStyle = 'font-size:10px;color:var(--text2);font-weight:700;letter-spacing:0.1em;margin-right:4px;text-transform:uppercase;';
   var btnStyle = 'font-size:10px;padding:2px 7px;border-radius:3px;cursor:pointer;font-family:inherit;line-height:1.3;transition:background 120ms,border-color 120ms;';
-  // Structure:
-  //   [lens-icon (standalone, spans both rows)]  [stack:
-  //                                                 [row 1: Lens chip | Color | Filter]
-  //                                                 [row 2: Overlay | Story]
-  //                                              ]
-  // Total height = lens height (52px). No dedicated icon slot inside the
-  // Lens chip — the button row carries the choices, the icon carries the
-  // visual identity + mouse tracking.
   var html = '';
   // --- Lens selector (primary control - amber) ---
   var lensChoices = [
@@ -13900,107 +13753,7 @@ function renderGraphControls() {
     {k:'cluster',  label:'Cluster',  title:'~30 fine-grained topic clusters from Lean file paths.'},
     {k:'frontier', label:'Frontier', title:'Only open/stuck nodes + 1-hop context. Active surface, no noise.'}
   ];
-  // Camera-lens icon (52x52) — realistic stack:
-  //   housing (anodized) -> focus ring (knurled) -> coating ring -> glass with
-  //   specular highlight -> 5 fixed pentagon aperture blades -> per-lens center
-  //   symbol. No rotating polygon. The whole lens body parallax-shifts toward
-  //   the cursor (small magnitude); the pupil/symbol shifts further so it reads
-  //   as a deeper layer. Anti-reflective coating + glass tint follow COLOR mode
-  //   via currentColor. FILTER active -> blades dashed + green dot pulses.
-  var lensColorClass = 'color-' + ((typeof GRAPH_COLOR_MODE === 'string' && GRAPH_COLOR_MODE) ? GRAPH_COLOR_MODE : 'status');
-  var anyFilterActive = !!(GRAPH_FILTERS && (GRAPH_FILTERS.hideProved || GRAPH_FILTERS.onlyFrontier || GRAPH_FILTERS.axiomOnly));
-  var lensFilterClass = anyFilterActive ? ' has-filter' : '';
-  var lensIcon = '<svg class="lens-icon ' + lensColorClass + lensFilterClass + '" viewBox="0 0 32 32" aria-label="Lens" role="img">'
-    + '<defs>'
-    // Housing: dark anodized metal with subtle highlight upper-left.
-    + '<radialGradient id="lensHousing" cx="0.35" cy="0.3" r="0.85">'
-    +   '<stop offset="0%" style="stop-color:#3d3742"/>'
-    +   '<stop offset="55%" style="stop-color:#1a1820"/>'
-    +   '<stop offset="100%" style="stop-color:#06060a"/>'
-    + '</radialGradient>'
-    // Focus ring: brushed-metal feel with directional gradient.
-    + '<linearGradient id="lensFocus" x1="0" y1="0" x2="0" y2="1">'
-    +   '<stop offset="0%" style="stop-color:#22202a"/>'
-    +   '<stop offset="48%" style="stop-color:#3d3a47"/>'
-    +   '<stop offset="100%" style="stop-color:#15131a"/>'
-    + '</linearGradient>'
-    // Glass: deep tinted optic with darker center, brighter near upper-left.
-    + '<radialGradient id="lensGlass" cx="0.35" cy="0.3" r="0.85">'
-    +   '<stop offset="0%" style="stop-color:color-mix(in srgb, currentColor 35%, white);stop-opacity:0.55"/>'
-    +   '<stop offset="35%" style="stop-color:color-mix(in srgb, currentColor 55%, black);stop-opacity:0.85"/>'
-    +   '<stop offset="100%" style="stop-color:#040408;stop-opacity:0.97"/>'
-    + '</radialGradient>'
-    // Anti-reflective coating ring — narrow band of currentColor at the glass edge.
-    + '<radialGradient id="lensCoating" cx="0.5" cy="0.5" r="0.5">'
-    +   '<stop offset="78%" style="stop-color:currentColor;stop-opacity:0"/>'
-    +   '<stop offset="92%" style="stop-color:currentColor;stop-opacity:0.55"/>'
-    +   '<stop offset="100%" style="stop-color:currentColor;stop-opacity:0.18"/>'
-    + '</radialGradient>'
-    // Specular catch-light — bright streak in the upper-left of the glass.
-    + '<radialGradient id="lensSpec" cx="0.32" cy="0.28" r="0.32">'
-    +   '<stop offset="0%" style="stop-color:white;stop-opacity:0.92"/>'
-    +   '<stop offset="55%" style="stop-color:white;stop-opacity:0.22"/>'
-    +   '<stop offset="100%" style="stop-color:white;stop-opacity:0"/>'
-    + '</radialGradient>'
-    + '</defs>'
-    // === Body-shift: whole lens parallaxes with cursor (smaller travel). ===
-    + '<g class="lens-body-shift" transform="translate(0 0)">'
-    // Outer housing
-    +   '<circle cx="16" cy="16" r="15.6" fill="url(#lensHousing)" stroke="#000" stroke-width="0.45" stroke-opacity="0.85"/>'
-    // Outer rim highlight
-    +   '<circle cx="16" cy="16" r="14.9" fill="none" stroke="white" stroke-width="0.35" stroke-opacity="0.07"/>'
-    // Focus ring (knurled) -- the knurl ticks are added below
-    +   '<circle cx="16" cy="16" r="13.6" fill="url(#lensFocus)"/>'
-    // Knurl ticks: 36 short radial lines on the focus ring
-    +   '<g stroke="#000" stroke-width="0.3" stroke-opacity="0.65">'
-    +     _lensKnurl(11.9, 13.5, 36)
-    +   '</g>'
-    // Knurl highlight ticks (lighter on top edge of each tick)
-    +   '<g stroke="white" stroke-width="0.18" stroke-opacity="0.18">'
-    +     _lensKnurl(12.0, 12.7, 36)
-    +   '</g>'
-    // Inner ring shadow (gap between focus ring and glass)
-    +   '<circle cx="16" cy="16" r="11.9" fill="#0a0a10" stroke="#000" stroke-width="0.45" stroke-opacity="0.7"/>'
-    // Glass element (large radial gradient — gives depth)
-    +   '<circle cx="16" cy="16" r="11.4" fill="url(#lensGlass)"/>'
-    // Anti-reflective coating ring (currentColor band at glass edge)
-    +   '<circle cx="16" cy="16" r="11.4" fill="url(#lensCoating)" class="lens-iris-fill"/>'
-    // 5 fixed pentagon aperture blades — drawn as dark wedges with hairlines.
-    // Pentagon vertices at radius 4.6 around center (16,16):
-    //   v1 (16, 11.4)  v2 (20.37, 14.58)  v3 (18.7, 19.78)
-    //   v4 (13.3, 19.78)  v5 (11.63, 14.58)
-    +   '<g class="lens-aperture-blades" stroke="rgba(255,255,255,0.05)" stroke-width="0.28" stroke-linejoin="round">'
-    // The dark pentagon "opening" (where the symbol sits)
-    +     '<polygon points="16,11.4 20.37,14.58 18.7,19.78 13.3,19.78 11.63,14.58" fill="#020205" fill-opacity="0.92"/>'
-    // 5 blade-divider lines extending from each pentagon vertex outward
-    +     '<line x1="16"    y1="11.4"  x2="16"    y2="6.5"  stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
-    +     '<line x1="20.37" y1="14.58" x2="25.0"  y2="11.05" stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
-    +     '<line x1="18.7"  y1="19.78" x2="22.0"  y2="24.5"  stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
-    +     '<line x1="13.3"  y1="19.78" x2="10.0"  y2="24.5"  stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
-    +     '<line x1="11.63" y1="14.58" x2="7.0"   y2="11.05" stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
-    // Subtle pentagon outline — picks up coating tint on the inside edge.
-    +     '<polygon points="16,11.4 20.37,14.58 18.7,19.78 13.3,19.78 11.63,14.58" fill="none" stroke="currentColor" stroke-width="0.35" stroke-opacity="0.55"/>'
-    +   '</g>'
-    // Specular catch-light over the upper-left of the glass.
-    +   '<ellipse cx="11.5" cy="10.8" rx="3.6" ry="1.9" fill="url(#lensSpec)" transform="rotate(-30 11.5 10.8)"/>'
-    // Pupil-track group: JS updates transform="translate(x y)" on mousemove
-    // (larger travel than body-shift). Inner group hosts the breathing scale.
-    +   '<g class="lens-pupil-track" transform="translate(0 0)">'
-    +     '<g class="lens-pupil-breathe">'
-    +       _lensCenterSymbol(GRAPH_LENS)
-    +     '</g>'
-    +   '</g>'
-    // Tiny secondary glints — small bright spots on the glass surface.
-    +   '<circle class="lens-glint" cx="12.5" cy="12.5" r="0.55" fill="white" opacity="0.92"/>'
-    +   '<circle cx="14.4" cy="11.4" r="0.28" fill="white" opacity="0.65"/>'
-    +   '<circle cx="20.4" cy="20.6" r="0.35" fill="white" opacity="0.4"/>'
-    + '</g>'
-    // Filter indicator dot stays at SVG root (not in body-shift) so it doesn't move.
-    + '<circle class="lens-filter-dot" cx="25.0" cy="25.0" r="1.4"/>'
-    + '</svg>';
-  // Emit standalone lens icon first, then open a single row with all chips.
-  html += lensIcon
-       + '<div class="graph-controls-row">'
+  html += '<div class="graph-controls-row">'
        + '<div style="' + groupStyle + '" title="Layout lens — choose how nodes are grouped"><span style="' + labelStyle + '">Lens</span>';
   lensChoices.forEach(function(c) {
     var act = GRAPH_LENS === c.k;
@@ -14073,112 +13826,6 @@ function renderGraphControls() {
   html += '<button onclick="clearGraphSearch()" title="Clear search" style="font-family:inherit;font-size:10px;padding:3px 8px;border:1px solid var(--border);border-radius:3px;background:var(--bg2);color:var(--text2);cursor:pointer">clear</button>';
   html += '</div>'; // close single row
   el.innerHTML = html;
-  setupLensMouseTracking();
-}
-
-// Per-lens center symbol drawn inside the camera-aperture. Symbols are
-// stroke-based (use currentColor) so they pick up the COLOR-mode tint.
-function _lensCenterSymbol(lens) {
-  var sw = 'stroke-width="1.35" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"';
-  switch (lens) {
-    case 'layer':
-      // 3 stacked horizontal lines = computation / bridge / physics layers
-      return '<line x1="11.5" y1="13" x2="20.5" y2="13" ' + sw + '/>'
-           + '<line x1="11.5" y1="16" x2="20.5" y2="16" ' + sw + '/>'
-           + '<line x1="11.5" y1="19" x2="20.5" y2="19" ' + sw + '/>';
-    case 'track':
-      // 4 vertical parallel lines = parallel build tracks
-      return '<line x1="12.2" y1="11.5" x2="12.2" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
-           + '<line x1="14.7" y1="11.5" x2="14.7" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
-           + '<line x1="17.3" y1="11.5" x2="17.3" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
-           + '<line x1="19.8" y1="11.5" x2="19.8" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>';
-    case 'pillar':
-      // 4 columns under a cap: attack-pillars
-      return '<line x1="11"   y1="11.5" x2="21"   y2="11.5" stroke-width="1.4" stroke="currentColor" stroke-linecap="round"/>'
-           + '<line x1="12.5" y1="11.5" x2="12.5" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
-           + '<line x1="15"   y1="11.5" x2="15"   y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
-           + '<line x1="17.5" y1="11.5" x2="17.5" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
-           + '<line x1="20"   y1="11.5" x2="20"   y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
-           + '<line x1="11"   y1="20.5" x2="21"   y2="20.5" stroke-width="1.4" stroke="currentColor" stroke-linecap="round"/>';
-    case 'cluster':
-      // Three small dotted clusters = grouped nodes
-      return '<circle cx="13" cy="13.5" r="0.9" fill="currentColor"/>'
-           + '<circle cx="15.2" cy="12.2" r="0.9" fill="currentColor"/>'
-           + '<circle cx="14.2" cy="15.1" r="0.9" fill="currentColor"/>'
-           + '<circle cx="19" cy="14.2" r="0.9" fill="currentColor"/>'
-           + '<circle cx="20.3" cy="16.5" r="0.9" fill="currentColor"/>'
-           + '<circle cx="17.5" cy="19.5" r="0.9" fill="currentColor"/>'
-           + '<circle cx="15.5" cy="20" r="0.9" fill="currentColor"/>'
-           + '<circle cx="13" cy="18.5" r="0.9" fill="currentColor"/>';
-    case 'frontier':
-      // Sun on horizon = the work-frontier
-      return '<circle cx="16" cy="14.6" r="2.4" fill="currentColor"/>'
-           + '<line x1="11" y1="19.6" x2="21" y2="19.6" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
-           + '<line x1="13" y1="21.4" x2="19" y2="21.4" stroke-width="1.0" stroke="currentColor" stroke-linecap="round" opacity="0.55"/>';
-    case 'phase':
-    default:
-      // Clock-like dial = phase-progression (0-9 sub-phases sweeping clockwise)
-      return '<circle cx="16" cy="16" r="3.2" stroke-width="1.2" stroke="currentColor" fill="none"/>'
-           + '<line x1="16" y1="16" x2="16" y2="13.4"  stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
-           + '<line x1="16" y1="16" x2="17.7" y2="17.2" stroke-width="1.05" stroke="currentColor" stroke-linecap="round"/>'
-           + '<circle cx="16" cy="16" r="0.6" fill="currentColor"/>';
-  }
-}
-
-// Knurl ticks for the focus ring: N short radial lines from r1 to r2 around
-// (16, 16), evenly spaced in angle. Returns an SVG fragment of <line> tags.
-function _lensKnurl(r1, r2, n) {
-  var s = '';
-  for (var i = 0; i < n; i++) {
-    var a = (i / n) * Math.PI * 2;
-    var c = Math.cos(a), si = Math.sin(a);
-    s += '<line x1="' + (16 + r1 * c).toFixed(2) + '" y1="' + (16 + r1 * si).toFixed(2)
-       + '" x2="' + (16 + r2 * c).toFixed(2) + '" y2="' + (16 + r2 * si).toFixed(2) + '"/>';
-  }
-  return s;
-}
-
-// Mouse tracking for the lens — installed once, idempotent on re-render.
-// Single document mousemove listener; rAF-throttled; updates two SVG transforms:
-//   .lens-body-shift  : whole lens parallaxes a small amount toward the cursor
-//   .lens-pupil-track : pupil/symbol shifts further (additive parallax depth)
-// Composes with the CSS breathing scale on the inner pupil group.
-var _lensMouseRaf = null;
-var _lensMouseLastEvt = null;
-function setupLensMouseTracking() {
-  if (typeof window === 'undefined') return;
-  if (window.__lensMouseInstalled) return;
-  window.__lensMouseInstalled = true;
-  document.addEventListener('mousemove', function(e) {
-    _lensMouseLastEvt = e;
-    if (_lensMouseRaf) return;
-    _lensMouseRaf = requestAnimationFrame(function() {
-      _lensMouseRaf = null;
-      var icon = document.querySelector('svg.lens-icon');
-      if (!icon || !_lensMouseLastEvt) return;
-      var pupil = icon.querySelector('.lens-pupil-track');
-      var body  = icon.querySelector('.lens-body-shift');
-      var rect = icon.getBoundingClientRect();
-      if (!rect.width) return;
-      var cx = rect.left + rect.width / 2;
-      var cy = rect.top + rect.height / 2;
-      var dx = _lensMouseLastEvt.clientX - cx;
-      var dy = _lensMouseLastEvt.clientY - cy;
-      var dist = Math.sqrt(dx*dx + dy*dy);
-      var nx = dist > 0.1 ? dx / dist : 0;
-      var ny = dist > 0.1 ? dy / dist : 0;
-      // Pupil: 4 SVG units, saturates fast (60px) — pronounced look-toward effect.
-      if (pupil) {
-        var sP = Math.min(1, dist / 60);
-        pupil.setAttribute('transform', 'translate(' + (nx * 4.0 * sP).toFixed(2) + ' ' + (ny * 4.0 * sP).toFixed(2) + ')');
-      }
-      // Body: 1.6 SVG units, saturates slower (220px) — subtle parallax shift.
-      if (body) {
-        var sB = Math.min(1, dist / 220);
-        body.setAttribute('transform', 'translate(' + (nx * 1.6 * sB).toFixed(2) + ' ' + (ny * 1.6 * sB).toFixed(2) + ')');
-      }
-    });
-  }, { passive: true });
 }
 
 function setGraphLens(lens) {
@@ -14216,8 +13863,6 @@ function toggleGraphFilter(key) {
     var label = b.getAttribute('data-label') + (on ? ' ✓' : '');
     if (b.textContent !== label) b.textContent = label;
   });
-  var icon = document.querySelector('#graph-controls .lens-icon');
-  if (icon) icon.classList.toggle('has-filter', !!(GRAPH_FILTERS.hideProved || GRAPH_FILTERS.onlyFrontier || GRAPH_FILTERS.axiomOnly));
   _applyGraphFilterOpacity();
 }
 // Session 308: per-node dimming via <g data-id="..."> wrappers at shell.js:5996.
@@ -15993,7 +15638,7 @@ function updateRelativeTimes() {
     el.textContent = relTime(iso);
     if (el.hasAttribute('data-age-band')) el.style.color = ppAgeBandColor(iso);
   });
-  refreshLiveDot();
+  refreshLiveActivity();
 }
 
 // Sync-age band, the thresholds of the last-sync report: under 30 min plain,
@@ -16005,10 +15650,9 @@ function ppAgeBandColor(iso) {
   return min >= 360 ? 'var(--red)' : (min >= 30 ? 'var(--amber)' : '');
 }
 
-// Nav live dot: lit while the newer of the last data sync and the last
-// activity (any event POST, the stats daemon's telemetry included) is under
-// two minutes old. renderHeader draws it; refreshLiveDot (30 s ticker, lite
-// polls) recomputes it in place, so a quiet tab does not stay lit.
+// Live colors cycle while the newer of the last data sync and the last
+// activity (including telemetry) is under two minutes old. The 30 s ticker
+// and lite polls stop the animation when a tab becomes quiet.
 function ppLiveRecent() {
   if (!appData) return false;
   var latest = appData.lastSync || (appData.state && appData.state.synced_at) || '';
@@ -16016,27 +15660,16 @@ function ppLiveRecent() {
   if (act && (!latest || new Date(act) > new Date(latest))) latest = act;
   return !!latest && (Date.now() - new Date(latest).getTime()) < 120000;
 }
-function ppLiveDotHtml(on) {
-  return on
-    ? '<span id="claude-spinner" style="font-size:13px;margin-right:2px;margin-left:-2px;vertical-align:middle" class="claude-spinner">·</span>'
-    : '<span style="color:var(--text-muted);font-size:10px;margin-right:2px;margin-left:-2px;vertical-align:middle">&bull;</span>';
-}
-function refreshLiveDot() {
+function refreshLiveActivity() {
   try {
     if (!appData) return;
     var on = ppLiveRecent();
     if (on === isSessionLive) return;
     isSessionLive = on;
-    var holder = document.querySelector('#header .pp-live-dot');
-    if (!holder) return;
-    holder.innerHTML = ppLiveDotHtml(on);
-    if (on) {
-      if (document.hidden) window._claudeSpinnerPaused = true; // resumed by the visibilitychange handler
-      else initSpinner();
-    } else {
-      if (window._claudeSpinnerTimer) { clearInterval(window._claudeSpinnerTimer); window._claudeSpinnerTimer = null; }
-      window._claudeSpinnerPaused = false;
-    }
+    var link = document.querySelector('#header [data-nav="live"]');
+    if (!link) return;
+    link.style.animationDelay = '-' + (Date.now() % 12000) + 'ms';
+    link.classList.toggle('is-live', on);
   } catch (_) {}
 }
 
@@ -16381,9 +16014,12 @@ function _surfaceShell(title, lede, bodyHtml, maxW) {
     + '<header class="pp-surface-header"><div class="pp-eyebrow">PhysProof / Research observatory</div>'
     + '<h1>' + esc(title) + '</h1>'
     + (lede ? '<p class="pp-surface-lede">' + lede + '</p>' : '') + '</header>'
+    + (['sorrys','falsifiers','honest-history','axiom-sim'].includes(currentView) ? ledgerNav() : '')
     + bodyHtml
     + '</div>';
 }
+
+${LEDGER_JS}
 
 // ---- F2: Wall of Open Sorrys ---------------------------------------------
 function renderSorrysView() {
@@ -16393,7 +16029,8 @@ function renderSorrysView() {
   }
   var db = appData.state && appData.state.sorry_db;
   var sorrys = (db && db.sorrys) || [];
-  var open = sorrys.filter(function(s) { return s.status === 'open' || s.status === 'stuck'; });
+  if (!db || !Array.isArray(db.sorrys)) { _surfaceShell('Wall of Open Sorrys', '', '<p>The sorry database is unavailable. No open count can be inferred. <a href="/sorrys">Retry</a>.</p>'); return; }
+  var open = sorrys.filter(function(s) { return ['open','stuck','ready','blocked'].includes(s.status); });
   var triage = (typeof intelData !== 'undefined' && intelData && intelData.triage) || {};
   var priority = (typeof intelData !== 'undefined' && intelData && intelData.priority) || {};
   // Payload key is "sketches" (push-dashboard.sh); the old read of
@@ -16596,7 +16233,7 @@ function renderSorrysView() {
       + '<span style="display:inline-flex;gap:2px;align-items:center;flex-wrap:wrap;max-width:420px">' + (ticks || '<span class="sd-micro" style="font-style:italic">no logged attempts yet</span>') + '</span>'
       + '<span class="sd-micro">' + ah.length + ' attempt' + (ah.length === 1 ? '' : 's')
       + (ah.length ? ' \\u00b7 s' + (ah[0].session || '?') + '\\u2192s' + (ah[ah.length-1].session || '?') : '') + '</span>'
-      + (e.cascade > 0 ? '<span class="sorry-card-cascade">unblocks <strong>' + e.cascade + '</strong></span>' : '')
+      + (e.cascade > 0 ? '<span class="sorry-card-cascade">recorded downstream <strong>' + e.cascade + '</strong></span>' : '')
       + '</div>'
       + (famChips ? '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:7px">' + famChips + '</div>' : '')
       + lastNote
@@ -16626,7 +16263,7 @@ function renderSorrysView() {
         '<div class="sorry-card' + (e.goodFirst ? ' good-first' : '') + '" data-name="' + esc(s.name || '') + '" data-file="' + esc(s.file || '') + '" tabindex="0" role="button" aria-label="' + esc(s.name) + '">'
         + '<div class="sorry-card-title" title="' + esc(s.name) + '">' + esc(s.name) + '</div>'
         + '<div class="sorry-card-file" title="' + esc(s.file || '') + '">' + esc(fileShort) + '</div>'
-        + '<div class="sorry-card-row">' + badges + (e.cascade > 0 ? '<span class="sorry-card-cascade">unblocks <strong>' + e.cascade + '</strong></span>' : '') + '</div>'
+        + '<div class="sorry-card-row">' + badges + (e.cascade > 0 ? '<span class="sorry-card-cascade">recorded downstream <strong>' + e.cascade + '</strong></span>' : '') + '</div>'
         + '<div style="font-size:9px;color:' + pillarColor(e.pillar) + ';margin-top:6px;text-transform:uppercase;letter-spacing:0.5px">' + esc(e.pillar.replace('_',' ')) + '</div>'
         + '</div>';
     });
@@ -16636,7 +16273,7 @@ function renderSorrysView() {
     }
   }
   var lede = 'Every <code style="background:var(--bg2);padding:1px 4px;border-radius:3px">sorry</code> is open work \\u2014 explicitly admitted, not hidden. Filter to find one to work on, or jump straight to the <strong style="color:var(--green)">Good-First lane</strong> (' + goodFirstCount + ' candidates: trivial/easy, sketched, not poisoned, not vacuous).';
-  // The 26 permanent-by-design admissions are deliberately OUTSIDE the open
+  // Permanent-by-design admissions are deliberately OUTSIDE the open
   // wall (project policy forbids discharging them — the sorry IS the content
   // of a published paper admission), but hiding them entirely made the page
   // under-report what a sorry can be. Rendered as a native <details> so the
@@ -16670,7 +16307,7 @@ function renderSorrysView() {
       }).join('')
       + '</div></details>';
   }
-  _surfaceShell('Wall of Open Sorrys', lede, filterRow + grid + permHtml, 'min(96vw,1800px)');
+  _surfaceShell('Wall of Open Sorrys', lede, ledgerReceipt('Sorry database generated', db.generated, db.publish || {}) + '<p class="ledger-receipt">Open work: ' + open.length + '. Permanent admissions: ' + permanent.length + '. Orphaned records: ' + sorrys.filter(function(s){return s.status === 'orphaned';}).length + '. Orphaned records have no matched live declaration and are excluded from the work list. Difficulty, sketches and downstream links are planning aids, not proof receipts.</p>' + filterRow + grid + permHtml, 'min(96vw,1800px)');
   document.querySelectorAll('.perm-sorry').forEach(function(b) {
     b.addEventListener('click', function() {
       var f = b.getAttribute('data-file');
@@ -16918,135 +16555,6 @@ function renderAwarenessLiveView() {
 }
 
 // ---- F5: Falsifiers ------------------------------------------------------
-function renderFalsifiersView() {
-  var bench = (typeof intelData !== 'undefined' && intelData && intelData.experiment_benchmark) || null;
-  // Shipped shape nests counts under stats (see push-dashboard.sh).
-  var fStats = (bench && bench.stats) || {};
-  var domains = fStats.domains || (bench && (bench.by_domain || bench.domains)) || {};
-  var total = fStats.total_experiments || (bench && bench.experiments ? bench.experiments.length : 0) || 235;
-  var passCount = fStats.pass_count, failCount = fStats.fail_count;
-  // The intelligence payload loads lazily; without this hook the page kept its
-  // first render forever and the benchmark line showed fallback zeros.
-  if (!bench && typeof loadIntelData === 'function') {
-    loadIntelData().then(function(data) {
-      if (data && data.experiment_benchmark && currentView === 'falsifiers') renderFalsifiersView();
-    });
-  }
-  var SEED = [
-    { pillar: 'yang-mills', claim: 'A mass gap exists for SU(N) Yang-Mills on R^4', falsifier: 'A lattice simulation extrapolating to a -> 0 with beta-functions matching standard QCD shows the spectral gap -> 0', status: 'untested', anchors: ['Validation/ParticlePhysics/QCDTest.lean','docs/YANG-MILLS-CONSTRUCTION.md'] },
-    { pillar: 'yang-mills', claim: 'Glueball spectrum: lightest state >= 1 GeV', falsifier: 'Direct lattice glueball measurement below 1 GeV at physical lattice spacing', status: 'unfalsified', anchors: ['Validation/ParticlePhysics/GlueballTest.lean'] },
-    { pillar: 'bootstrap', claim: 'Born rule: P = |amplitude|^2 is the unique consistent assignment', falsifier: "Experimentally verified probability assignment that violates Gleason's theorem in dim >= 3", status: 'unfalsified', anchors: ['Validation/ParticlePhysics/BellTest.lean','Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean'] },
-    { pillar: 'bootstrap', claim: 'Bekenstein bound: information <= A k ln2 / (4 hbar G)', falsifier: 'Black-hole entropy measured below the area-law constant in any astrophysical observation', status: 'unfalsified', anchors: ['Foundations/Holography/BekensteinBousso.lean','Foundations/Holography/AreaTheorem.lean'] },
-    { pillar: 'bootstrap', claim: 'Hawking area theorem: black hole horizon area never decreases (classical)', falsifier: 'A merger event with final-horizon area smaller than initial Sigma areas', status: 'unfalsified', anchors: ['Foundations/Holography/AreaTheorem.lean'] },
-    { pillar: 'awareness', claim: 'A4 (empirical coupling): predictions agree with PDG/CODATA within epsilon', falsifier: 'Any single Validation experiment falling outside its declared epsilon on a verified-precision measurement', status: 'unfalsified', anchors: ['Validation/FundamentalConstantsTest.lean','Validation/ParticleZooTest.lean'] },
-    { pillar: 'gut', claim: 'GUT scale unification ~ 10^16 GeV (Spin(10))', falsifier: 'Proton decay observed at a rate inconsistent with all SU(5)/SO(10) embeddings', status: 'unfalsified', anchors: ['Physics/GUT/'] }
-  ];
-  function statusColor(s) { return s === 'falsified' ? 'var(--red)' : s === 'tested-passed' ? 'var(--green)' : s === 'unfalsified' ? 'var(--green)' : 'var(--amber)'; }
-  function statusLabel(s) { return s === 'falsified' ? 'WOULD FALSIFY' : s === 'tested-passed' ? 'TESTED PASSED' : s === 'unfalsified' ? 'UNFALSIFIED' : 'UNTESTED'; }
-  var rows = SEED.map(function(f) {
-    return '<div style="background:var(--bg1);border:1px solid var(--border);border-left:3px solid ' + statusColor(f.status) + ';border-radius:6px;padding:12px 14px;margin-bottom:8px">'
-      + '<div style="display:flex;justify-content:flex-start;align-items:baseline;gap:10px;flex-wrap:wrap">'
-      + statusPill(statusLabel(f.status), statusColor(f.status))
-      + '<div style="font-size:12px;color:var(--text-bright);font-weight:600;flex:1 1 200px">' + esc(f.claim) + '</div>'
-      + '</div>'
-      + '<div style="margin-top:6px;color:var(--text2);font-size:11px;line-height:1.5"><span style="color:var(--text3);text-transform:uppercase;font-size:9px;letter-spacing:0.5px;margin-right:6px">would be wrong if</span>' + esc(f.falsifier) + '</div>'
-      + '<div style="margin-top:6px;font-size:10px;color:var(--text3)">'
-      + 'Pillar: <strong style="color:var(--text2)">' + esc(f.pillar) + '</strong>  \\u00b7  Anchors: ' + f.anchors.map(function(a) { return '<code style="background:var(--bg2);padding:1px 4px;border-radius:3px">' + esc(a) + '</code>'; }).join(' ')
-      + '</div>'
-      + '</div>';
-  }).join('');
-  var benchHtml = '<div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:10px 14px;margin-top:24px;font-size:11px;color:var(--text2)">'
-    + '<strong style="color:var(--text-bright)">Benchmark coverage:</strong> '
-    + (bench
-      ? total + ' experiments across <strong>' + Object.keys(domains).length + '</strong> domains'
-      : total + ' experiments (domain breakdown loading\\u2026)')
-    + (typeof passCount === 'number' && typeof failCount === 'number'
-        ? ' \\u00b7 <strong style="color:var(--green)">' + passCount + ' pass</strong> / <strong style="color:' + (failCount > 0 ? 'var(--amber)' : 'var(--text3)') + '">' + failCount + ' fail</strong>'
-          + (failCount > 0 ? ' <span style="color:var(--text3)">(see the flagged comparisons below)</span>' : '')
-        : '')
-    + '<div style="font-size:10px;color:var(--text3);margin-top:6px">Each <code>Validation/*.lean</code> file follows the <code>TestablePrediction</code> scaffold: measurement + theoretical bound + consistency proof + Popper falsifier + cross-reference.</div>'
-    + '</div>';
-  // ---- s873 (MORE-audit P5.4): currently-in-tension strip -------------------
-  // Reuse the provenance-based explanation used by the empirical report.
-  var tensionHtml = '';
-  if (bench && bench.experiments) {
-    var fails = bench.experiments.filter(function(e) { return e.pass === false; });
-    if (fails.length) {
-      tensionHtml = '<h2 style="font-size:14px;color:var(--text-bright);margin:26px 0 8px">Flagged comparisons \\u00b7 ' + fails.length + '</h2>'
-        + '<div style="display:flex;flex-direction:column;gap:6px">'
-        + fails.map(function(e) {
-          var flag = experimentFlagInfo(e);
-          var tk = [esc(flag.label), flag.color];
-          return '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;background:color-mix(in srgb,var(--amber) 6%,var(--bg1));border:1px solid var(--border);border-left:3px solid ' + tk[1] + ';border-radius:6px;padding:8px 12px">'
-            + '<span style="font-family:var(--font-mono);font-size:11px;color:var(--text)">' + esc(e.name || '') + '</span>'
-            + '<span style="font-size:10px;color:' + tk[1] + '">' + tk[0] + '</span>'
-            + (e.domain ? '<span style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.4px">' + esc(e.domain) + '</span>' : '')
-            + '</div>';
-        }).join('')
-        + '</div>';
-    }
-  }
-  // ---- s873 (MORE-audit P5.4): the risk board -------------------------------
-  // Every validation claim ranked by how close it stands to falsification:
-  // approach margin in decades from the empirical-slack detector. Negative
-  // margin = the datum sits within one measurement-width of the bound (the
-  // razor tests); huge margin = a test that could hardly have failed.
-  var slack = (typeof intelData !== 'undefined' && intelData && intelData.empirical_slack) || null;
-  var boardHtml = '';
-  if (slack && slack.claims && slack.claims.length) {
-    var RISK_KLASSES = { DISCRIMINATING: 1, WEAK: 1, NON_DISCRIMINATING: 1, UNFALSIFIABLE_BY_WIDTH: 1 };
-    var showAll = !!window._falsShowAll;
-    var claims = slack.claims.filter(function(c) {
-      return typeof c.approach_margin === 'number' && (showAll || RISK_KLASSES[c.klass]);
-    });
-    claims.sort(function(a, b) { return a.approach_margin - b.approach_margin; });
-    var CAP = 60;
-    function marginColor(m) { return m < 0.5 ? 'var(--red)' : m < 2 ? 'var(--amber)' : 'var(--green)'; }
-    function marginBar(m) {
-      // map [-1.5 .. 12] decades onto [4 .. 100] % width
-      var pct = Math.max(4, Math.min(100, ((m + 1.5) / 13.5) * 100));
-      return '<span style="display:inline-block;width:90px;height:7px;background:var(--bg2);border-radius:4px;vertical-align:middle;overflow:hidden"><span style="display:block;height:100%;width:' + pct.toFixed(0) + '%;background:' + marginColor(m) + ';border-radius:4px"></span></span>';
-    }
-    var shown = claims.slice(0, CAP);
-    boardHtml = '<h2 style="font-size:14px;color:var(--text-bright);margin:26px 0 4px">The risk board \\u2014 every claim, ranked by distance from death</h2>'
-      + '<div style="font-size:11px;color:var(--text2);margin:0 0 10px;line-height:1.5">Approach margin in <strong>decades</strong>: how many factors of ten of room the measurement had before the bound would have broken. Narrow margins are the claims doing real falsification work; a huge margin is a test that could hardly have failed. From the empirical-slack detector (<code>make empirical-slack</code>).</div>'
-      + '<div style="background:color-mix(in srgb,var(--blue) 6%,var(--bg1));border:1px solid color-mix(in srgb,var(--blue) 25%,transparent);border-radius:6px;padding:9px 12px;margin:0 0 10px;font-size:11px;color:var(--text2);line-height:1.5"><strong style="color:var(--blue);font-size:10px;text-transform:uppercase;letter-spacing:0.5px">In plain words</strong> \\u2014 think of each claim as a tightrope walker and the bound as the edge of the canyon: the margin is how far from the edge they walked. The walkers nearest the edge are the ones actually being tested by gravity. <span style="color:var(--text3)">(Analogy confidence 72/100 \\u2014 it leaks where a wide margin can be the honest shape of a one-sided bound rather than a timid test.)</span></div>'
-      + '<div style="display:flex;flex-direction:column;gap:3px">'
-      + shown.map(function(c) {
-        var m = c.approach_margin;
-        return '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:5px 8px;border-bottom:1px solid color-mix(in srgb,var(--border) 55%,transparent)">'
-          + marginBar(m)
-          + '<span style="font-family:var(--font-mono);font-size:10px;color:' + marginColor(m) + ';min-width:74px">' + (m >= 0 ? '+' : '') + m.toFixed(2) + ' dec</span>'
-          + '<button type="button" class="fals-claim" data-file="' + esc(c.file || '') + '" data-line="' + esc(String(c.line || '')) + '" style="background:none;border:0;padding:0;font-family:var(--font-mono);font-size:11px;color:var(--text);cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:340px" title="Open in the Lean source viewer">' + esc(c.name || '') + '</button>'
-          + '<span style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.4px">' + esc(c.klass || '') + '</span>'
-          + (c.measurement ? '<span style="font-size:10px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px">vs ' + esc(c.measurement) + '</span>' : '')
-          + '</div>';
-      }).join('')
-      + '</div>'
-      + '<div style="display:flex;gap:14px;align-items:baseline;margin-top:8px;font-size:10px;color:var(--text3)">'
-      + '<span>Showing ' + shown.length + ' of ' + claims.length + (showAll ? ' (all classes)' : ' falsifiability-relevant claims') + '</span>'
-      + '<button type="button" id="fals-showall" style="background:none;border:1px solid var(--border);color:var(--text2);border-radius:9px;padding:2px 9px;cursor:pointer;font-family:inherit;font-size:10px">' + (showAll ? 'Show the core classes only' : 'Include every class (negated, hypothesis-position, zero-width\\u2026)') + '</button>'
-      + '</div>';
-  } else if (!slack) {
-    boardHtml = '<div style="margin-top:24px;font-size:11px;color:var(--text3)">Risk board loading \\u2014 the empirical-slack profile arrives with the intelligence payload\\u2026</div>';
-  }
-  _surfaceShell('How Would PhysProof Be Wrong?', 'A library that tells you exactly what would falsify it. The headline claims below are paired with the measurements that would prove them false \\u2014 and under them, <strong>every</strong> validation claim in the tree, ranked by how close it actually stands to falsification.', rows + tensionHtml + boardHtml + benchHtml);
-  document.querySelectorAll('.fals-claim').forEach(function(b) {
-    b.addEventListener('click', function() {
-      var f = b.getAttribute('data-file');
-      var ln = parseInt(b.getAttribute('data-line') || '0', 10) || 0;
-      if (f && typeof openLeanFile === 'function') openLeanFile(f, ln);
-    });
-  });
-  var showAllBtn = document.getElementById('fals-showall');
-  if (showAllBtn) {
-    showAllBtn.addEventListener('click', function() {
-      window._falsShowAll = !window._falsShowAll;
-      renderFalsifiersView();
-    });
-  }
-}
-
 // ---- F10: Lessons learned ------------------------------------------------
 // s873 (MORE-audit P6): /lessons reads the DURABLE store — the lessons-index
 // KV key built at sync from every session journal's "What worked" /
@@ -17249,170 +16757,6 @@ function renderLessonsView() {
 }
 
 // ---- F6: Honest-count time series ----------------------------------------
-function renderHonestHistoryView() {
-  var sessions = (appData && appData.sessions) || [];
-  var history = (appData && appData.history) || [];
-  var pk = (typeof intelData !== 'undefined' && intelData && intelData.proof_kind) || null;
-  // Prefer the session-indexed proof-kind history (raw + trust-weighted honest
-  // count per session) over /api/history's date-keyed sorry-scan snapshots:
-  // it is the series this page's own question is about, and it carries the
-  // session axis the inflection annotations need. Fall back to /api/history
-  // when the intelligence payload has not arrived.
-  var pkHist = (pk && pk.history && pk.history.length > 1) ? pk.history : null;
-  if (pkHist) {
-    history = pkHist.map(function(r) {
-      return { session: r.session, timestamp: r.date, done: r.raw,
-               trust: (typeof r.trust_weighted === 'number' ? r.trust_weighted : null) };
-    });
-  } else if (typeof loadIntelData === 'function') {
-    // On a direct page load the intelligence payload arrives after first
-    // render; without this hook the page kept the date-keyed fallback chart
-    // (and no bucket bar) forever.
-    loadIntelData().then(function(data) {
-      if (data && data.proof_kind && currentView === 'honest-history') renderHonestHistoryView();
-    });
-  }
-  if (!history.length) {
-    _surfaceShell('Honest-Count Trajectory', '', '<div class="state-loading"><div class="state-headline">No session history loaded</div></div>');
-    return;
-  }
-  // /api/history records carry { timestamp, done, total, ready, blocked, stuck };
-  // there is no "session"/"proved" field, so the old r.session/r.proved reads
-  // collapsed every point to (x=0, y=0) — a flat degenerate line. Plot the real
-  // shape: x by record index (date-labelled), y by the proved (done) count.
-  // (mobile-audit P1)
-  var w = 1000, h = 300, padX = 56, padY = 24;
-  function val(r) { return r.done != null ? r.done : (r.proved || 0); }
-  var hasSession = history.some(function(r) { return r.session != null; });
-  var vals = history.map(val);
-  var trustVals = history.map(function(r) { return r.trust; }).filter(function(v) { return v != null; });
-  var maxN = Math.max.apply(null, vals.concat([1]));
-  var minN = Math.min.apply(null, vals.concat(trustVals.length ? [Math.min.apply(null, trustVals)] : []));
-  // Zoom the y-domain to the data range (the recent window is a near-plateau:
-  // a 0-anchored axis would hide all motion). Real endpoint values are printed
-  // on the axis so the slope is never misread.
-  var domLo = (minN === maxN) ? Math.max(0, minN - 1) : minN;
-  var domHi = (minN === maxN) ? minN + 1 : maxN;
-  function x(i) { return padX + (history.length <= 1 ? 0 : i / (history.length - 1) * (w - padX*2)); }
-  function y(n) { return h - padY - ((n - domLo) / (domHi - domLo)) * (h - padY*2); }
-  var path = history.map(function(r, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(val(r)).toFixed(1); }).join(' ');
-  function shortDate(ts) { if (!ts) return ''; var d = new Date(ts); return isNaN(d.getTime()) ? '' : ((d.getMonth()+1) + '/' + d.getDate()); }
-  var firstDate = shortDate(history[0].timestamp);
-  var lastDate = shortDate(history[history.length-1].timestamp);
-  // Descent-inflection annotations, session-indexed. These are the sessions
-  // where the recorded raw count actually FELL — each drop is an honesty event
-  // (measured from .proof-kind-history.jsonl deltas, 2026-08-21), which is the
-  // whole point of this page: the graph goes down when the detectors win.
-  var ANNOT = [
-    { s: 648, label: 'degenerate-witness proof removed' },
-    { s: 665, label: 'provenance recount: 142 stale done excluded (\\u2212135)' },
-    { s: 798, label: 'refuted-axiom retirements' },
-    { s: 839, label: 'published count corrected; false axiom pair deleted' }
-  ];
-  var annotMarks = '';
-  if (hasSession) {
-    annotMarks = ANNOT.map(function(a) {
-      var idx = -1;
-      for (var k = 0; k < history.length; k++) { if (history[k].session === a.s) { idx = k; break; } }
-      if (idx < 0) return '';
-      var ax = x(idx);
-      return '<g><title>s' + a.s + ' \\u2014 ' + esc(a.label) + '</title>'
-        + '<line x1="' + ax + '" y1="' + padY + '" x2="' + ax + '" y2="' + (h-padY) + '" stroke="var(--amber)" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.5"/>'
-        + '<text x="' + ax + '" y="' + (padY-4) + '" font-size="9" fill="var(--amber)" text-anchor="middle">s' + a.s + '</text></g>';
-    }).join('');
-  }
-  var annotLedger = '';
-  if (hasSession) {
-    var present = ANNOT.filter(function(a) {
-      return history.some(function(r) { return r.session === a.s; });
-    });
-    if (present.length) {
-      annotLedger = '<div style="display:flex;flex-direction:column;gap:3px;margin-top:10px">'
-        + present.map(function(a) {
-          return '<div style="font-size:10px;color:var(--text2)"><span style="color:var(--amber);font-family:var(--font-mono)">s' + a.s + '</span> \\u2014 ' + esc(a.label) + '</div>';
-        }).join('')
-        + '</div>';
-    }
-  }
-  var bucketHtml = '';
-  if (pk) {
-    var c = pk.counts || {};
-    var buckets = [
-      ['genuine', c.genuine || pk.genuine || 0, 'var(--green)'],
-      ['conditional-form', c.specified || pk.specified || 0, 'var(--cyan)'],
-      ['axiom-discharged', c.axiom_discharged || pk.axiom_discharged || 0, 'var(--purple)'],
-      ['vacuous', c.vacuous || pk.vacuous || 0, 'var(--red)'],
-      ['stuck', c.stuck || pk.stuck || 0, 'var(--amber)']
-    ];
-    var totalB = buckets.reduce(function(a, b) { return a + b[1]; }, 0) || 1;
-    bucketHtml = '<div style="margin-top:24px"><h2 style="font-size:14px;color:var(--text-bright);margin:0 0 10px">Today&#39;s bucket composition</h2>'
-      + '<div style="display:flex;height:32px;border-radius:4px;overflow:hidden;border:1px solid var(--border)">'
-      + buckets.map(function(b) {
-        var pct = (b[1] / totalB) * 100;
-        return '<div title="' + esc(b[0]) + ' \\u2014 ' + b[1] + ' (' + pct.toFixed(1) + '%)" style="background:' + b[2] + ';width:' + pct + '%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:600">' + (pct > 5 ? b[1] : '') + '</div>';
-      }).join('')
-      + '</div>'
-      + '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:8px">'
-      + buckets.map(function(b) { return '<span style="font-size:10px;color:var(--text2)"><span style="display:inline-block;width:8px;height:8px;background:' + b[2] + ';border-radius:2px;margin-right:4px;vertical-align:middle"></span>' + esc(b[0]) + ' <strong style="color:var(--text-bright)">' + b[1] + '</strong></span>'; }).join('')
-      + '</div></div>';
-  }
-  // Gridlines + y-ticks + dated x-ticks (desktop UI/UX audit P3): the chart had
-  // only two endpoint labels, so the dip's date and value could not be read.
-  var yTicks = '';
-  var NT = 4;
-  for (var _t = 0; _t <= NT; _t++) {
-    var _yv = domLo + (_t / NT) * (domHi - domLo);
-    var _yy = y(_yv);
-    yTicks += '<line x1="' + padX + '" y1="' + _yy.toFixed(1) + '" x2="' + (w - padX) + '" y2="' + _yy.toFixed(1) + '" stroke="var(--border)" stroke-width="0.5" opacity="0.5"/>'
-      + '<text x="' + (padX - 6) + '" y="' + (_yy + 3).toFixed(1) + '" font-size="9" fill="var(--text3)" text-anchor="end">' + Math.round(_yv) + '</text>';
-  }
-  var xTicks = '';
-  if (history.length > 1) {
-    var NX = Math.min(5, history.length);
-    for (var _xi = 0; _xi < NX; _xi++) {
-      var _idx = Math.round(_xi / (NX - 1) * (history.length - 1));
-      var _xx = x(_idx);
-      // Session numbers when the series carries them (the proof-kind history
-      // does); dates only as the fallback axis.
-      var _dt = history[_idx].session != null ? ('s' + history[_idx].session) : shortDate(history[_idx].timestamp);
-      if (!_dt) continue;
-      xTicks += '<line x1="' + _xx.toFixed(1) + '" y1="' + (h-padY) + '" x2="' + _xx.toFixed(1) + '" y2="' + (h-padY+4) + '" stroke="var(--text3)" stroke-width="0.5"/>'
-        + '<text x="' + _xx.toFixed(1) + '" y="' + (h-4) + '" font-size="9" fill="var(--text3)" text-anchor="middle">' + _dt + '</text>';
-    }
-  }
-  var trustPath = '';
-  if (trustVals.length > 1) {
-    var tp = [];
-    history.forEach(function(r, i) {
-      if (r.trust == null) return;
-      tp.push((tp.length ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(r.trust).toFixed(1));
-    });
-    trustPath = '<path d="' + tp.join(' ') + '" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="5 3" vector-effect="non-scaling-stroke" opacity="0.85"/>';
-  }
-  var chart =
-    '<svg class="honest-chart" viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;max-width:1000px;height:auto;background:var(--bg1);border:1px solid var(--border);border-radius:6px;padding:8px">'
-    + yTicks
-    + xTicks
-    + annotMarks
-    + '<path d="' + path + '" fill="none" stroke="var(--green)" stroke-width="2" vector-effect="non-scaling-stroke"/>'
-    + trustPath
-    + '</svg>'
-    + (pkHist
-      ? '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:10px;color:var(--text2)">'
-        + '<span><span style="display:inline-block;width:14px;height:2px;background:var(--green);margin-right:5px;vertical-align:middle"></span>headline done (raw)</span>'
-        + (trustPath ? '<span><span style="display:inline-block;width:14px;height:0;border-top:2px dashed var(--blue);margin-right:5px;vertical-align:middle"></span>trust-weighted honest count</span>' : '')
-        + '<span style="color:var(--amber)">\\u2502 amber lines: sessions where the count FELL \\u2014 honesty events, hover for what happened</span>'
-        + '</div>'
-      : '')
-    + annotLedger
-    + '<div style="font-size:10px;color:var(--text3);margin-top:8px">'
-    + (pkHist
-      ? 'Per-session honest count over ' + history.length + ' recorded sessions (s' + history[0].session + '\\u2013s' + history[history.length-1].session + '), from the proof-kind classifier history. Range ' + Math.round(domLo) + '\\u2013' + Math.round(maxN) + ' \\u2014 the descent is deliberate: each drop is a correction the honesty detectors forced.'
-      : 'Proved (done) declarations over the last ' + history.length + ' recorded snapshots' + (firstDate && lastDate ? ' (' + firstDate + '\\u2013' + lastDate + ')' : '') + ', sourced from <code>/api/history</code>. Range ' + domLo + '\\u2013' + maxN + '.')
-    + '</div>';
-  _surfaceShell('Honest-Count Trajectory', 'The graph that is allowed to go down. Watching the honest count over the recorded window: are we proving more <em>genuinely</em>, or just shuffling buckets? When a detector catches an inflated count, this line falls \\u2014 and that is the feature.', chart + bucketHtml);
-}
-
 // ---- F7: Axiom-discharge simulator ---------------------------------------
 function renderAxiomSimulatorView() {
   var ax = (typeof intelData !== 'undefined' && intelData && (intelData.axiom_stratification || intelData.axioms)) || null;
@@ -17420,7 +16764,7 @@ function renderAxiomSimulatorView() {
     // Guard: only re-render once the axiom payload arrives. Without the data check,
     // a /api/intelligence response missing axiom_stratification would microtask-loop.
     if (typeof loadIntelData === 'function') loadIntelData().then(function(data) {
-      if (data && (data.axiom_stratification || data.axioms)) renderAxiomSimulatorView();
+      if (currentView === 'axiom-sim' && data && (data.axiom_stratification || data.axioms)) renderAxiomSimulatorView();
     });
     _surfaceShell('Axiom-Discharge Simulator', '', '<div class="state-loading"><div class="state-headline">Loading axiom stratification\\u2026</div></div>');
     return;
@@ -17437,7 +16781,7 @@ function renderAxiomSimulatorView() {
     });
   }
   if (!axioms.length) {
-    _surfaceShell('Axiom-Discharge Simulator', '', '<div class="state-empty"><div class="state-headline">No axiom data loaded</div><div>Run <code>make axiom-stratification</code> then push.</div></div>');
+    _surfaceShell('Axiom-Discharge Simulator', '', '<div class="state-empty"><div class="state-headline">No axiom data loaded</div><div>The published record has no entries. No project axiom count or dependency conclusion is inferred.</div></div>');
     return;
   }
   // Sort axioms for the list + default selection (desktop UI/UX audit P2/P3):
@@ -17455,10 +16799,10 @@ function renderAxiomSimulatorView() {
   function findAxiom(name) {
     return axioms.find(function(a) { return (a.name || a.axiom) === name; }) || null;
   }
-  var sel = findAxiom(selected) || axioms[0];
+  var sel = findAxiom(selected) || sortedAxioms[0];
   var deps = (sel && (sel.dependents || sel.unblocks || sel.affects)) || [];
   var depCount = Array.isArray(deps) ? deps.length : 0;
-  var levelLabel = ['kernel','mathlib-debt','physics-standard','physics-extended','placeholder'];
+  var levelLabel = ['unknown','kernel','Mathlib debt','standard physics','extended physics','placeholder'];
   function lvlColor(l) {
     var n = parseInt(l, 10);
     if (n <= 1) return 'var(--green)';
@@ -17471,7 +16815,9 @@ function renderAxiomSimulatorView() {
   // page finally simulates. Selection state survives re-renders in
   // window._axSimPicks.
   var picks = window._axSimPicks || (window._axSimPicks = {});
-  var listHtml = sortedAxioms.slice(0, 200).map(function(a) {
+  Object.keys(picks).forEach(function(n){if(!findAxiom(n))delete picks[n];});
+  var complete = !!intelData.axiom_carriers_meta && intelData.axiom_carriers_meta.attached === axioms.length && axioms.every(function(a){return Array.isArray(a.dependents) && a.dependents_total === a.dependents.length && a.dependents_source === 'collectAxioms' && a.dependents.every(function(d){return typeof d === 'string';});});
+  var listHtml = sortedAxioms.map(function(a) {
     var n = a.name || a.axiom || '';
     var l = a.level != null ? a.level : (a.trust_level != null ? a.trust_level : 4);
     var d = (a.dependents || a.unblocks || a.affects || []).length || 0;
@@ -17497,13 +16843,12 @@ function renderAxiomSimulatorView() {
     // axiom) so the landing pane is informative even when dependency data is
     // not yet populated. (desktop UI/UX audit P2 — empty-pane follow-up)
     + (sel.reason ? '<div style="font-size:11px;color:var(--text2);margin:8px 0;line-height:1.5"><strong style="color:var(--text-bright);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">Why it is an axiom</strong>' + esc(sel.reason) + '</div>' : '')
-    + (sel.file ? '<div style="font-size:10px;color:var(--text3);margin:4px 0 0;font-family:var(--font-mono);word-break:break-all">' + esc(sel.file) + (sel.line ? ':' + esc(String(sel.line)) : '') + '</div>' : '')
+    + (sel.file ? '<div style="font-size:10px;color:var(--text3);margin:4px 0 0;font-family:var(--font-mono);word-break:break-all">' + ledgerSource(sel.file, sel.line, sel.file + (sel.line ? ':' + sel.line : '')) + '</div>' : '')
     + (sel.retirement_plan ? '<div style="background:var(--bg2);border-left:2px solid var(--green);padding:8px 12px;margin:8px 0;font-size:11px;color:var(--text2);border-radius:0 4px 4px 0"><strong style="color:var(--green);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">retirement plan</strong>' + esc(sel.retirement_plan) + '</div>' : '')
     + (sel.justification ? '<div style="font-size:11px;color:var(--text2);margin:8px 0;line-height:1.5"><strong style="color:var(--text-bright);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">justification</strong>' + esc(sel.justification) + '</div>' : '')
     + '<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">'
-    + '<div style="font-size:11px;color:var(--text);font-weight:600;margin-bottom:8px">If discharged today, this would unblock:</div>'
-    + (depCount ? '<ul style="margin:0;padding-left:20px;font-family:var(--font-mono);font-size:11px;color:var(--green)">' + (Array.isArray(deps) ? deps : []).slice(0, 12).map(function(d) { var dn = (typeof d === 'string' ? d : (d.name || d.id || '')); return '<li style="margin-bottom:2px"><button type="button" class="ax-dep" data-name="' + esc(dn) + '" style="background:none;border:0;padding:0;color:var(--green);font-family:inherit;font-size:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px" title="Open in the Lean source viewer">' + esc(dn) + '</button></li>'; }).join('') + '</ul>' : '<div style="font-size:11px;color:var(--text3);font-style:italic">No tracked dependents \\u2014 axiom is leaf-level (or graph not yet populated).</div>')
-    + (depCount > 12 ? '<div style="font-size:10px;color:var(--text3);margin-top:6px">\\u2026 and ' + (depCount - 12) + ' more</div>' : '')
+    + '<div style="font-size:11px;color:var(--text);font-weight:600;margin-bottom:8px">Recorded dependent declarations:</div>'
+    + (depCount ? '<ul style="margin:0;padding-left:20px;max-height:40vh;overflow:auto;font-family:var(--font-mono);font-size:12px;color:var(--green)">' + (Array.isArray(deps) ? deps : []).map(function(d) { var dn = (typeof d === 'string' ? d : (d.name || d.id || '')); return '<li style="margin-bottom:2px"><button type="button" class="ax-dep" data-name="' + esc(dn) + '" style="background:none;border:0;padding:0;color:var(--green);font-family:inherit;font-size:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px" title="Open in the Lean source viewer">' + esc(dn) + '</button></li>'; }).join('') + '</ul>' : '<div style="font-size:11px;color:var(--text3);font-style:italic">No tracked dependents \\u2014 dependency coverage may be incomplete.</div>')
     + '</div>'
     + '</div>';
   // Curated graveyard — retired and refuted axioms with their causes of
@@ -17513,7 +16858,7 @@ function renderAxiomSimulatorView() {
     { name: 'gribov_no_global_gauge_axiom', span: 's239\\u2013s787', epitaph: 'Quantified over ARBITRARY topologies; instantiating the discrete topology made False derivable. Lived 548 sessions. Repaired as a theorem exhibiting the offending slice \\u2014 the necessity of the hypothesis is now the result.' },
     { name: 'stepFun_tendsto_ae_of_finite_borel_measure', span: 's253\\u2013s402', epitaph: 'Proved FALSE by counterexample (the indicator of the dyadic rationals). Retired by demonstration, not by proof of the claim.' },
     { name: 'horizontalLift_ode_existence + _uniqueness', span: 's~230\\u2013s840', epitaph: 'The pair jointly derived False. Deleted in favor of honest open sorrys \\u2014 holes are honest; an inconsistency is not. The published done count fell, deliberately.' },
-    { name: 'weighted_stepFun_L2_convergence', span: 'REFUTED s800\\u2013s801, retirement road in progress', epitaph: 'False is derivable from it; every carrier is warrant-empty rather than merely unproved. The standing authorization to clear its whole road is a directive.' },
+    { name: 'weighted_stepFun_L2_convergence', span: 'Refuted s800–s801; retirement completed s906', epitaph: 'The false assumption was retired; the standing directive records completion in session 906. Historical carriers were warrant-empty. Removal of the assumption does not establish every replacement theorem.' },
     { name: 'physproof_A1\\u2013A4 instance axioms', span: 's257\\u2013s340', epitaph: 'The good death: all four retired to theorems, flipping the AWARENESS capstone from axiom-discharged to genuine.' }
   ];
   var graveHtml = '<details style="margin-top:18px;border:1px dashed var(--border);border-radius:8px;background:var(--bg1)">'
@@ -17528,11 +16873,11 @@ function renderAxiomSimulatorView() {
         + '</div>';
     }).join('')
     + '</div></details>';
-  var html = '<div id="axsim-whatif"></div>'
+  var html = ledgerReceipt('Dependency census generated', intelData.axiom_carriers_meta && intelData.axiom_carriers_meta.generated) + '<p class="ledger-receipt">' + (complete ? 'All loaded dependent lists match their declared sizes and cite collectAxioms.' : 'Some dependent lists lack completeness evidence; zero-remaining results are withheld.') + ' A new proof can introduce different dependencies. Any discharge requires rebuilding and checking a fresh kernel closure.</p><div class="ledger-controls"><label>Find an axiom<input id="ax-search" type="search" placeholder="Name or trust level" value="' + esc(window._axSimQuery || '') + '"></label><button id="ax-reset" type="button">Clear selections</button></div><p id="ax-filter-count" role="status"></p><div id="axsim-whatif" aria-live="polite"></div>'
     + '<div class="axsim-grid" style="display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:18px;align-items:start">'
     + '<div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;max-height:70vh;overflow-y:auto">'
     + '<div style="padding:8px 12px;border-bottom:1px solid var(--border);background:var(--bg1);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
-    +   '<span style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.6px">' + axioms.length + ' axioms' + (axioms.length > 200 ? ' \\u00b7 showing 200' : '') + '</span>'
+    +   '<span style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.6px">' + axioms.length + ' axioms' + '</span>'
     +   '<span style="display:flex;gap:2px" role="group" aria-label="Sort axioms">'
     +   ['deps','trust','name'].map(function(m){ var lbl = {deps:'dependents',trust:'trust',name:'name'}[m]; var on = (sortMode===m); return '<button type="button" class="ax-sort-btn" data-sort="'+m+'" aria-pressed="'+on+'" title="Sort by '+lbl+'" style="font-family:inherit;font-size:9px;text-transform:uppercase;letter-spacing:0.4px;padding:2px 7px;border-radius:9px;cursor:pointer;border:1px solid '+(on?'var(--amber)':'var(--border)')+';background:'+(on?'color-mix(in srgb,var(--amber) 14%,transparent)':'transparent')+';color:'+(on?'var(--amber)':'var(--text3)')+'">'+lbl+'</button>'; }).join('')
     +   '</span>'
@@ -17541,34 +16886,36 @@ function renderAxiomSimulatorView() {
     + '</div>'
     + '<div>' + detail + '</div>'
     + '</div>';
-  _surfaceShell('Axiom-Discharge Simulator', 'Pick any open axiom to see what discharging it would unlock \\u2014 or tick several and simulate the whole retirement: the what-if panel computes exactly which declarations would shed their tracked project axioms. Each axiom is an honest admission paired with a retirement plan.', html + graveHtml);
+  _surfaceShell('Axiom-Discharge Simulator', 'Explore the assumptions carried by recorded declarations. Tick axioms to simulate removing those dependencies from the loaded lists; this planning exercise neither proves an axiom nor changes the published counts.', html + graveHtml);
+  function filterAxioms() {
+    var q = (window._axSimQuery || '').toLowerCase(), n = 0;
+    document.querySelectorAll('.ax-row').forEach(function(b){var show = b.textContent.toLowerCase().includes(q); b.parentElement.hidden = !show; if(show)n++;});
+    document.getElementById('ax-filter-count').textContent = n + ' of ' + axioms.length + ' axioms shown';
+  }
+  document.getElementById('ax-search').oninput = function(e){window._axSimQuery=e.target.value;filterAxioms();};
+  document.getElementById('ax-reset').onclick = function(){Object.keys(picks).forEach(function(k){delete picks[k];});document.querySelectorAll('.ax-pick').forEach(function(c){c.checked=false;});_axSimRecompute();};
+  filterAxioms();
   // ---- the what-if computation (s873 P5.3) --------------------------------
-  // Exact over every tracked project axiom in the loaded list (the panel prints
-  // axioms.length live; s918 removed a hard-coded 158): the shipped dependents lists
-  // are complete (dependents_total == shipped length for every axiom), so the
-  // inverse map decl -> {tracked axioms it carries} is exact. Kernel purity
-  // additionally requires no sorryAx / native_decide, so the panel claims
-  // "sheds its last tracked project axiom", never "kernel-pure" — the census
-  // owns that word.
+  // Completeness is checked above; unknown lists never earn a zero-remaining claim.
   function _axSimRecompute() {
     var box = document.getElementById('axsim-whatif');
     if (!box) return;
-    var picked = Object.keys(picks).filter(function(k) { return picks[k]; });
+    var picked = Object.keys(picks).filter(function(k) { return picks[k] && findAxiom(k); });
     if (!picked.length) { box.innerHTML = ''; return; }
     var inverse = {};
     axioms.forEach(function(a) {
       var an = a.name || a.axiom || '';
-      (a.dependents || []).forEach(function(dn) {
+      (Array.isArray(a.dependents) ? a.dependents : []).filter(function(d){return typeof d === 'string';}).forEach(function(dn) {
         (inverse[dn] = inverse[dn] || []).push(an);
       });
     });
     var affected = {};
     picked.forEach(function(pn) {
       var a = findAxiom(pn);
-      ((a && a.dependents) || []).forEach(function(dn) { affected[dn] = 1; });
+      (a && Array.isArray(a.dependents) ? a.dependents : []).filter(function(d){return typeof d === 'string';}).forEach(function(dn) { affected[dn] = 1; });
     });
     var affectedList = Object.keys(affected);
-    var freed = affectedList.filter(function(dn) {
+    var freed = (complete ? affectedList : []).filter(function(dn) {
       return (inverse[dn] || []).every(function(an) { return picks[an]; });
     });
     freed.sort();
@@ -17576,14 +16923,14 @@ function renderAxiomSimulatorView() {
     box.innerHTML = '<div style="background:color-mix(in srgb,var(--green) 7%,var(--bg1));border:1px solid color-mix(in srgb,var(--green) 30%,transparent);border-radius:8px;padding:13px 16px;margin-bottom:16px">'
       + '<div style="font-size:12px;font-weight:600;color:var(--text-bright)">What-if: discharge ' + picked.length + ' axiom' + (picked.length === 1 ? '' : 's') + ' today</div>'
       + '<div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:8px;font-family:var(--font-mono)">'
-      + '<span style="font-size:12px;color:var(--text)"><strong style="color:var(--blue);font-size:16px">' + affectedList.length + '</strong> declarations shed at least one axiom</span>'
-      + '<span style="font-size:12px;color:var(--text)"><strong style="color:var(--green);font-size:16px">' + freed.length + '</strong> would carry ZERO remaining tracked axioms</span>'
-      + (stillCarrying ? '<span style="font-size:12px;color:var(--text3)">' + stillCarrying + ' still carry others</span>' : '')
+      + '<span style="font-size:12px;color:var(--text)"><strong style="color:var(--blue);font-size:16px">' + affectedList.length + '</strong> recorded declarations affected</span>'
+      + '<span style="font-size:12px;color:var(--text)"><strong style="color:var(--green);font-size:16px">' + (complete ? freed.length : 'unknown') + '</strong> candidates with no remaining listed project axioms</span>'
+      + (complete && stillCarrying ? '<span style="font-size:12px;color:var(--text3)">' + stillCarrying + ' still carry others</span>' : '')
       + '</div>'
-      + (freed.length ? '<div style="margin-top:9px;font-size:10px;color:var(--text2);line-height:1.7">' + freed.slice(0, 24).map(function(dn) {
+      + (freed.length ? '<div style="margin-top:9px;max-height:30vh;overflow:auto;font-size:12px;color:var(--text2);line-height:1.7">' + freed.map(function(dn) {
           return '<button type="button" class="ax-dep" data-name="' + esc(dn) + '" style="background:none;border:0;padding:0;margin-right:10px;color:var(--green);font-family:var(--font-mono);font-size:10px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px">' + esc(dn.replace(/^PhysProof\\./, '')) + '</button>';
-        }).join('') + (freed.length > 24 ? ' \\u2026 and ' + (freed.length - 24) + ' more' : '') + '</div>' : '')
-      + '<div style="margin-top:8px;font-size:9px;color:var(--text3)">Exact over the ' + axioms.length + ' tracked project axioms (complete kernel-closure census). \\u201cZero remaining tracked axioms\\u201d is not yet kernel-pure \\u2014 sorryAx and compiler trust are counted separately by the census.</div>'
+        }).join('')  + '</div>' : '')
+      + '<div style="margin-top:8px;font-size:9px;color:var(--text3)">Simulation over ' + axioms.length + ' loaded project axioms. Completeness checks: ' + (complete ? 'passed for the shipped lists' : 'unavailable or incomplete') + '. These are candidates for rechecking, not newly proved declarations. sorryAx, compiler trust and replacement-proof dependencies require a fresh census.</div>'
       + '</div>';
     box.querySelectorAll('.ax-dep').forEach(function(b) {
       b.addEventListener('click', function() {
@@ -20592,18 +19939,6 @@ function renderCurrentView() {
     disposeGraphRuntime();
     var stale = document.getElementById('welcome-card');
     if (stale) stale.remove();
-    // Stop the mascot animation loops when navigating away — the sidebar mascot
-    // and its SVG are destroyed by the next view's render, so the rAF loops would
-    // otherwise keep running on detached nodes until the user returns to /graph.
-    if (window._mascotRAF) {
-      cancelAnimationFrame(window._mascotRAF.w);
-      cancelAnimationFrame(window._mascotRAF.t);
-      window._mascotRAF = null;
-    }
-    if (window._mascotMouseHandler) {
-      document.removeEventListener('mousemove', window._mascotMouseHandler);
-      window._mascotMouseHandler = null;
-    }
   }
   if (currentView === 'graph') {
     // Remove any stale "living-lighthouse" hero panel that may have been
@@ -21040,9 +20375,9 @@ async function fetchData(retries) {
     renderStats();
     // On a data push to the (desktop) graph view, do NOT run the full
     // renderCurrentView() -> renderGraphView() path: that rebuilds content.innerHTML,
-    // re-fetches the mascot (a fresh rAF set), and re-binds every node handler — the
+    // and re-binds every node handler — the
     // visible "blink", lost hover/selection, and accumulated work. Instead refresh in
-    // place: keep the shell/controls/legend/mascot DOM and only rebuild the #graph-svg
+    // place: keep the shell/controls/legend DOM and only rebuild the #graph-svg
     // when the underlying node data actually changed. Mobile (<=1023) still falls
     // through to the full path so its list view stays fresh (the SVG is display:none).
     var _isDesktopGraph = false;
@@ -21816,7 +21151,6 @@ function resetPollInterval() {
 // Pause/resume spinners AND polling when tab hidden/visible
 document.addEventListener('visibilitychange', function() {
   if (document.hidden) {
-    if (window._claudeSpinnerTimer) { clearInterval(window._claudeSpinnerTimer); window._claudeSpinnerPaused = true; }
     if (window._nodeSpinnerTimer) { clearInterval(window._nodeSpinnerTimer); window._nodeSpinnerPaused = true; }
     // Freeze SMIL animations in the graph SVG (turbulence seed, particle motion).
     // Unlike rAF/CSS animations, SMIL is not throttled by the browser on a hidden
@@ -21827,7 +21161,6 @@ document.addEventListener('visibilitychange', function() {
     window._pollPaused = true;
   } else {
     syncGraphMotion();
-    if (window._claudeSpinnerPaused) { window._claudeSpinnerPaused = false; initSpinner(); }
     if (window._nodeSpinnerPaused) {
       window._nodeSpinnerPaused = false;
       initNodeSpinners();

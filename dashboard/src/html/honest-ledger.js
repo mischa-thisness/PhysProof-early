@@ -1,0 +1,93 @@
+// Reader-facing ledger helpers. These are client JavaScript, embedded in the SPA.
+export const LEDGER_JS = String.raw`
+var LEDGER_PAGES = [['/validation','Unified validation'],['/openai-math','Math sidequest'],['/sorrys','Open sorrys'],['/falsifiers','Falsifiers'],['/honest-history','Count history'],['/axiom-simulator','Axiom simulator']];
+function ledgerNav() {
+  return '<nav class="ledger-nav" aria-label="The Honest Ledger">' + LEDGER_PAGES.map(function(p) {
+    return '<a href="' + p[0] + '"' + (location.pathname === p[0] ? ' aria-current="page"' : '') + '>' + p[1] + '</a>';
+  }).join('') + '</nav>';
+}
+function ledgerNumber(v) { return typeof v === 'number' && isFinite(v) ? String(Math.round(v * 100) / 100) : 'not recorded'; }
+function ledgerSource(file, line, label) {
+  return file ? '<a href="/?file=' + encodeURIComponent(file) + (line ? '#L' + encodeURIComponent(line) : '') + '">' + esc(label || file) + '</a>' : '<span>Source not recorded</span>';
+}
+function ledgerReceipt(label, generated, provenance) {
+  var pub = provenance || (typeof intelData !== 'undefined' && intelData && intelData.publish) || {};
+  return '<p class="ledger-receipt">' + esc(label) + ' · ' + esc(generated || 'generation time not recorded')
+    + (pub.git_hash_full ? ' · published source ' + esc(pub.git_hash_full.slice(0,12)) + (pub.tree_dirty ? ' + uncommitted edits' : '') : '')
+    + '. This describes the loaded record; it is not a fresh build receipt. <a href="/api/intelligence">Inspect data</a>.</p>';
+}
+function ledgerWaiting(view, title, key) {
+  _surfaceShell(title, 'The evidence record is not available yet.', '<p>No result or zero count is inferred from missing data.</p><button type="button" id="ledger-retry">Retry loading evidence</button>');
+  document.getElementById('ledger-retry').onclick = function() { location.reload(); };
+  var loads = window._ledgerLoads || (window._ledgerLoads = {});
+  if (typeof loadIntelData === 'function' && !loads[view]) { loads[view] = true; loadIntelData().then(function(d) {
+    if (currentView === view && d && d[key]) {
+      if (view === 'falsifiers') renderFalsifiersView();
+      if (view === 'honest-history') renderHonestHistoryView();
+    }
+  }).catch(function(){}); }
+}
+function renderFalsifiersView() {
+  var intel = typeof intelData !== 'undefined' && intelData;
+  var bench = intel && intel.experiment_benchmark;
+  if (!bench || !Array.isArray(bench.experiments)) { ledgerWaiting('falsifiers','What could change the claim?','experiment_benchmark'); return; }
+  var all = bench.experiments;
+  var state = window._ledgerFalsifiers || (window._ledgerFalsifiers = {q:'',status:'all',domain:'all'});
+  var flagged = all.filter(function(r) { return r.pass === false; }).length;
+  var annotated = all.filter(function(r) { return r.pass === true; }).length;
+  var rows = all.filter(function(r) {
+    return (!state.q || [r.name,r.display_name,r.theory_bound_name,r.source_path,r.lab].join(' ').toLowerCase().includes(state.q.toLowerCase()))
+      && (state.domain === 'all' || r.domain === state.domain)
+      && (state.status === 'all' || (state.status === 'flagged' ? r.pass === false : state.status === 'pass' ? r.pass === true : typeof r.pass !== 'boolean'));
+  }).sort(function(a,b) { return Number(b.pass === false)-Number(a.pass === false) || (a.display_name || a.name).localeCompare(b.display_name || b.name); });
+  var domains = Array.from(new Set(all.map(function(r) {return r.domain || 'other';}))).sort();
+  var intro = '<div class="ledger-cards"><article><h2>A theorem has hypotheses</h2><p>A Lean proof establishes its stated conclusion under its assumptions. An observation tests whether a physical model and its inputs apply to the world. These are different checks.</p></article><article><h2>A flag needs investigation</h2><p>A recorded pass flag is benchmark metadata. A failed flag may describe a comparison, a deliberately refuted alternative, or an annotation error. Open the source and the registered claim before drawing a physical conclusion.</p></article><article><h2>A useful test can fail</h2><p>Identify the predicted set, the observation and uncertainty, and the assumptions connecting them. A broad interval or an encoded value compared with itself can pass without discriminating between models.</p></article></div>';
+  var controls = '<div class="ledger-controls"><label>Search records<input id="fals-search" type="search" value="' + esc(state.q) + '" placeholder="Name, source, laboratory, bound"></label><label>Recorded annotation<select id="fals-status">' + [['all','All records'],['flagged','Flagged false'],['pass','Annotated true'],['unknown','No annotation']].map(function(o){return '<option value="'+o[0]+'"'+(state.status===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('') + '</select></label><label>Domain<select id="fals-domain"><option value="all">Every domain</option>' + domains.map(function(d){return '<option'+(state.domain===d?' selected':'')+' value="'+esc(d)+'">'+esc(d.replace(/_/g,' '))+'</option>';}).join('') + '</select></label><button id="fals-reset" type="button">Reset</button></div>';
+  var list = '<p role="status" aria-live="polite">Showing ' + rows.length + ' of ' + all.length + ' rows · ' + flagged + ' flagged false · ' + annotated + ' annotated true · ' + (all.length-flagged-annotated) + ' without annotation.</p><div class="ledger-records">';
+  rows.forEach(function(r) {
+    list += '<details class="fals-record"><summary><span>' + esc(r.display_name || r.name) + '</span><small>' + (r.pass === false ? 'Flagged false' : r.pass === true ? 'Annotated true' : 'Not annotated') + '</small></summary><div class="ledger-record-body"><dl><dt>Recorded value</dt><dd>' + esc(r.value == null ? 'not recorded' : String(r.value)) + (r.uncertainty == null ? ' · uncertainty not recorded' : ' ± ' + esc(String(r.uncertainty))) + ' ' + esc(r.unit || '') + '</dd><dt>Declared comparison set</dt><dd>' + esc(r.theory_bound || 'not recorded') + '<br>' + esc(r.theory_bound_name || '') + '</dd><dt>Provenance</dt><dd>' + esc([r.lab,r.year,r.reference].filter(Boolean).join(' · ') || 'not recorded') + '</dd></dl><p>' + ledgerSource(r.source_path, r.line, 'Read the Lean source') + (r.doi ? ' · <a href="https://doi.org/' + encodeURI(String(r.doi).replace(/^https?:\/\/(dx\.)?doi.org\//,'')) + '" target="_blank" rel="noopener noreferrer">Recorded publication</a>' : '') + ' · <a href="/validation?q=' + encodeURIComponent(r.name || '') + '">Find the registered comparison</a></p><p class="ledger-receipt">The set above is recorded metadata. Check in source whether the theorem tests a central value, an uncertainty interval, or a negated claim. This annotation does not establish a physical falsification.</p></div></details>';
+  });
+  if (!rows.length) list += '<p>No matching records. Reset the filters to see the full catalogue.</p>';
+  list += '</div>';
+  var report = intel.empirical_slack;
+  var audit = '<details class="ledger-method"><summary>How demanding are the encoded comparisons?</summary><p>The source scanner measures interval width and distance to a bound where it can parse them. Its classes are review prompts, not statistical significance or a probability that a theory is true. Unparsed and zero-width comparisons need separate inspection.</p>';
+  if (report && Array.isArray(report.claims)) {
+    audit += '<p>Scanner generated ' + esc(report.generated || 'at an unrecorded time') + '. ' + report.claims.length + ' claim sites.</p><div class="ledger-table-wrap"><table><caption>All scanned claim sites, including missing margins</caption><thead><tr><th>Source claim</th><th>Scanner class</th><th>Approach margin (decades)</th><th>Encoded bound</th></tr></thead><tbody>' + report.claims.map(function(c){return '<tr><td>'+ledgerSource(c.file,c.line,c.name)+'</td><td>'+esc(c.klass || 'unparsed')+'</td><td>'+ledgerNumber(c.approach_margin)+'</td><td><code>'+esc(c.bound_raw || 'not recorded')+'</code></td></tr>';}).join('') + '</tbody></table></div>';
+  } else audit += '<p>No scanner report loaded.</p>';
+  audit += '</details>';
+  _surfaceShell('What could change the claim?', 'An inspectable ledger of observations, comparison sets, and limits. Start with the flagged records, then follow the source to determine what was actually tested.', ledgerReceipt('Benchmark generated',bench.generated) + intro + controls + list + audit);
+  function refresh() { renderFalsifiersView(); }
+  document.getElementById('fals-search').oninput = function(e) {
+    state.q=e.target.value; var pos=e.target.selectionStart; refresh(); var input=document.getElementById('fals-search'); input.focus(); input.setSelectionRange(pos,pos);
+  };
+  ['status','domain'].forEach(function(k){document.getElementById('fals-'+k).onchange=function(e){state[k]=e.target.value;refresh();document.getElementById('fals-'+k).focus();};});
+  document.getElementById('fals-reset').onclick=function(){window._ledgerFalsifiers=null;refresh();document.getElementById('fals-search').focus();};
+}
+function renderHonestHistoryView() {
+  var pk = typeof intelData !== 'undefined' && intelData && intelData.proof_kind;
+  if (!pk || !Array.isArray(pk.history) || !pk.history.length) {ledgerWaiting('honest-history','The count can go down','proof_kind');return;}
+  // Preserve the producer's record order and duplicates. The horizontal axis is
+  // explicitly record index; it does not invent elapsed time between sessions.
+  var records = pk.history;
+  var finite = function(v){return typeof v === 'number' && isFinite(v);};
+  var values=[];records.forEach(function(r){['raw','trust_weighted'].forEach(function(k){if(finite(r[k]))values.push(r[k]);});});
+  if (!values.length) {_surfaceShell('The count can go down','','<p>No finite count values were recorded. Inspect <a href="/api/intelligence">the source data</a>.</p>');return;}
+  var zero=!!window._ledgerHistoryZero, lo=zero?0:Math.min.apply(null,values), hi=Math.max.apply(null,values);
+  if(lo===hi){lo=Math.max(0,lo-1);hi+=1;}
+  var w=1000,h=320,pad=54,x=function(i){return pad+(records.length===1?.5:i/(records.length-1))*(w-2*pad);},y=function(v){return h-pad-(v-lo)/(hi-lo)*(h-2*pad);};
+  function path(key){var open=false;return records.map(function(r,i){if(!finite(r[key])){open=false;return '';}var command=open?'L':'M';open=true;return command+x(i).toFixed(2)+','+y(r[key]).toFixed(2);}).join(' ');}
+  var svg='<svg class="honest-chart" viewBox="0 0 '+w+' '+h+'" role="img" aria-labelledby="history-title history-desc"><title id="history-title">Raw and trust-weighted counts by recorded snapshot</title><desc id="history-desc">Solid line: raw. Dashed line: trust-weighted. Missing values break the line. Complete values are in the table below. Vertical scale '+lo+' to '+hi+'.</desc>';
+  for(var i=0;i<=4;i++){var v=lo+(hi-lo)*i/4;svg+='<line x1="'+pad+'" x2="'+(w-pad)+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="var(--border)"/><text x="'+(pad-8)+'" y="'+(y(v)+4)+'" text-anchor="end" fill="var(--text2)" font-size="12">'+ledgerNumber(v)+'</text>';}
+  svg+='<path data-series="raw" d="'+path('raw')+'" fill="none" stroke="var(--green)" stroke-width="2"/><path data-series="trust" d="'+path('trust_weighted')+'" fill="none" stroke="var(--blue)" stroke-width="2" stroke-dasharray="6 4"/>';
+  [0,Math.floor((records.length-1)/2),records.length-1].filter(function(v,i,a){return a.indexOf(v)===i;}).forEach(function(i){svg+='<text x="'+x(i)+'" y="'+(h-20)+'" text-anchor="middle" fill="var(--text2)" font-size="12">record '+(i+1)+(records[i].session!=null?' · s'+esc(String(records[i].session)):'')+'</text>';});
+  svg+='</svg>';
+  var drops=0;records.forEach(function(r,i){if(i&&finite(r.raw)&&finite(records[i-1].raw)&&r.raw<records[i-1].raw)drops++;});
+  var latest=records[records.length-1], summary='<div class="ledger-cards"><article><h2>'+ledgerNumber(latest.raw)+'</h2><p>Raw count in the latest recorded snapshot</p></article><article><h2>'+ledgerNumber(latest.trust_weighted)+'</h2><p>Trust-weighted count in that snapshot</p></article><article><h2>'+drops+'</h2><p>Recorded decreases in consecutive raw counts</p></article></div>';
+  var table='<details class="ledger-method"><summary>Inspect all '+records.length+' snapshots and their changes</summary><div class="ledger-table-wrap"><table><caption>Producer order, newest record first. Changes compare adjacent records; missing counts remain missing.</caption><thead><tr><th>Session</th><th>Recorded date</th><th>Raw</th><th>Weighted</th><th>Raw change</th></tr></thead><tbody>';
+  records.map(function(r,i){var delta=i&&finite(r.raw)&&finite(records[i-1].raw)?r.raw-records[i-1].raw:null;return '<tr><td>'+esc(String(r.session ?? 'not recorded'))+'</td><td>'+esc(r.date || 'not recorded')+'</td><td>'+ledgerNumber(r.raw)+'</td><td>'+ledgerNumber(r.trust_weighted)+'</td><td>'+(finite(delta)&&delta>0?'+':'')+ledgerNumber(delta)+'</td></tr>';}).reverse().forEach(function(r){table+=r;});table+='</tbody></table></div></details>';
+  var buckets='<h2>Current classifier categories</h2><p>This separate snapshot classifies tracked entries. The headline includes genuine, specified and axiom-discharged entries; it is not the total of every category below. Historical definitions and populations can change.</p><div class="ledger-table-wrap"><table><thead><tr><th>Category</th><th>Recorded count</th><th>Classifier meaning</th></tr></thead><tbody>';
+  Object.keys(pk.counts || {}).forEach(function(k){buckets+='<tr><td>'+esc(k.replace(/_/g,' '))+'</td><td>'+ledgerNumber(pk.counts[k])+'</td><td>'+esc((pk.methodology||{})[k] || 'See the classifier source and the glossary for this category.')+'</td></tr>';});buckets+='</tbody></table></div>';
+  _surfaceShell('The count can go down', 'A count is a record of a classification, not a measure of how much physics is true. Decreases deserve an explanation; a chart alone does not establish why they happened.', ledgerReceipt('Latest history record',latest.date)+summary+'<p>Solid green: raw. Dashed blue: trust-weighted. Weights are project accounting rules, not probabilities. <a href="/glossary#honest-count">Read the definitions</a>.</p><label class="ledger-scale"><input id="history-zero" type="checkbox"'+(zero?' checked':'')+'> Start the vertical axis at zero</label>'+svg+'<p class="ledger-receipt">Horizontal spacing is one recorded snapshot per step, not elapsed time. '+(zero?'Zero-based':'Zoomed')+' vertical scale: '+ledgerNumber(lo)+'–'+ledgerNumber(hi)+'. Gaps stay gaps; no causal annotations are inferred.</p>'+table+buckets+'<p><a href="/api/intelligence" download="physproof-intelligence.json">Download the source data</a> · <a href="/live">Read the session records</a> · <a href="/progress">Inspect current proof progress</a></p>');
+  document.getElementById('history-zero').onchange=function(e){window._ledgerHistoryZero=e.target.checked;renderHonestHistoryView();document.getElementById('history-zero').focus();};
+}
+`;

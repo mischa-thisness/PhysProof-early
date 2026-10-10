@@ -921,3 +921,37 @@ papers, proof stories and gallery reading tools keep their existing homes.
 `PP_READING_TOOL_HREFS` supplies both the gallery and Explore's exclusions.
 Glossary pictographs remain visible beside headings while intuition prose is
 collapsed, including in the embedded and narrow layouts.
+
+### Honest Ledger reader contract (2026-10-09)
+
+The six Explore destinations share a ledger navigation strip. SPA helpers and
+record-driven falsifier/history views live in `html/honest-ledger.js`, with
+layout in `styles/honest-ledger.js`. The sorry wall and axiom simulator retain
+their source dossiers in `html/client-app.js`.
+
+The falsifiers page displays the actual benchmark rows and distinguishes metadata
+flags from physical falsification. It links through to the validation catalogue
+with a search query. The history uses producer record order, explicitly labels
+that axis, breaks lines at missing values, offers a zero-based scale and exposes
+every snapshot in a table. No causal explanation is inferred from a count drop.
+The simulator checks attached-list counts and per-list completeness before
+reporting candidates with no remaining listed project axioms. These remain
+hypothetical candidates for a new build and census, never newly proved results.
+
+Validation search/domain/evidence filters are URL-addressable, with a reset
+control and a notice when the selected row falls outside the filters. CHSH
+interval text derives its row count, threshold and limiting records from the
+loaded certificate. The math sidequest keeps source inspection and dated local
+receipts separate, and supports searchable action dispositions and family links.
+
+`tests/honest-ledger-browser.cjs` checks these six pages, responsive geometry,
+missing records, history gaps, incomplete axiom lists, filters and the companion
+essay. Run it against a local Worker with representative state/intelligence
+fixtures; it deliberately mutates only its isolated browser's in-memory fixtures.
+Never run those mutation checks against a user's browser tab.
+
+`GPT-6-Astra.Nature.md` is the authored source for `/astra-nature`.
+`scripts/build-astra-nature.mjs` produces the imported text module during builds.
+Claude.Nature retains its authorship and dated historical perspective; the
+companion does not replace that record. Generated CLAUDE.md state is a dated
+lifecycle snapshot, distinct from an exact-commit verification receipt.
