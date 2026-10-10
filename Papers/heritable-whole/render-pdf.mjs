@@ -19,6 +19,14 @@ try {
   const errors=[];page.on('pageerror',error=>errors.push(error.message));
   await page.goto(pathToFileURL(path.join(paper,'index.html')).href,{waitUntil:'load'});
   if(errors.length) throw new Error(errors.join('\n'));
+  // Printed site navigation must not inherit the local file:// preview base.
+  // Preserve fragment links so Chromium emits internal PDF destinations.
+  await page.evaluate(() => {
+    for (const link of document.querySelectorAll('a[href]')) {
+      const href=link.getAttribute('href');
+      if (href && !href.startsWith('#')) link.href=new URL(href,'https://physproof.thisness.us/heritable-whole').href;
+    }
+  });
   await page.emulateMediaType('print');
   const output=path.join(root,'output/pdf');fs.mkdirSync(output,{recursive:true});
   const pdfPath=path.join(output,'heritable-whole.pdf');
@@ -26,7 +34,7 @@ try {
     headerTemplate:'<div></div>',
     footerTemplate:'<div style="font-size:8px;width:100%;padding:0 17mm;color:#566466;display:flex;justify-content:space-between"><span>The Heritable Whole · PhysProof · Research synthesis and proposal</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>'});
   const hash=p=>crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
-  const receipt=JSON.stringify({generated_at:new Date().toISOString(),html_sha256:hash(path.join(paper,'index.html')),manuscript_sha256:hash(path.join(paper,'paper.md')),pdf_sha256:hash(pdfPath),browser:await browser.version(),method:'Chromium print with static figures; source HTML is self-contained; no experiment data generated'},null,2)+'\n';
+  const receipt=JSON.stringify({generated_at:new Date().toISOString(),html_sha256:hash(path.join(paper,'index.html')),manuscript_sha256:hash(path.join(paper,'paper.md')),renderer_sha256:hash(fileURLToPath(import.meta.url)),pdf_sha256:hash(pdfPath),browser:await browser.version(),method:'Chromium print with static figures and canonical HTTPS navigation; source HTML is self-contained; no experiment data generated'},null,2)+'\n';
   fs.writeFileSync(path.join(output,'heritable-whole-receipt.json'),receipt);
   fs.copyFileSync(pdfPath,path.join(paper,'paper.pdf'));
   fs.writeFileSync(path.join(paper,'pdf-receipt.json'),receipt);

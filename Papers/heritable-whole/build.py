@@ -166,7 +166,13 @@ def main():
         if not receipt_path.exists() or not pdf_path.exists():
             raise SystemExit("Print edition missing: run node Papers/heritable-whole/render-pdf.mjs")
         receipt = json.loads(receipt_path.read_text())
-        if receipt.get("html_sha256") != hashlib.sha256(output.encode()).hexdigest() or receipt.get("pdf_sha256") != hashlib.sha256(pdf_path.read_bytes()).hexdigest():
+        expected_hashes = {
+            "html_sha256": hashlib.sha256(output.encode()).hexdigest(),
+            "manuscript_sha256": hashlib.sha256((ROOT / "paper.md").read_bytes()).hexdigest(),
+            "renderer_sha256": hashlib.sha256((ROOT / "render-pdf.mjs").read_bytes()).hexdigest(),
+            "pdf_sha256": hashlib.sha256(pdf_path.read_bytes()).hexdigest(),
+        }
+        if any(receipt.get(key) != value for key, value in expected_hashes.items()):
             raise SystemExit("Print edition is stale: run node Papers/heritable-whole/render-pdf.mjs")
     if args.check:
         if not target.exists() or target.read_text() != output:

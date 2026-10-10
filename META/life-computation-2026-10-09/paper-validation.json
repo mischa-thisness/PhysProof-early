@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "recorded_at": "2026-10-10T00:59:37.225895+00:00",
+  "recorded_at": "2026-10-10T01:04:24.864521+00:00",
   "scope": "Final authored paper, local browser and print review; publication and compiler freshness recorded separately",
   "paper_title": "The Heritable Whole",
   "bibliography_records": 21,
@@ -37,25 +37,27 @@
     }
   },
   "pdf": {
-    "generated_at": "2026-10-10T00:59:36.902Z",
+    "generated_at": "2026-10-10T01:04:08.462Z",
     "html_sha256": "32953dfa2a73d08737256cb074577b1a964ca21ea9bf1f49f02b4e31b72daf7b",
     "manuscript_sha256": "ab32f97c4061f23fdd2793dceeba64e44c1237f56caa5bdc91d3f98e59200426",
-    "pdf_sha256": "ee4df1ca46629a170f54cd74d809b8615967dd83133b19cdfb46c540fab34f51",
+    "renderer_sha256": "c89f39b1cfec8e97463e09a881e5a619da0fcaf87a1b1d59845b3a1f62c2fac3",
+    "pdf_sha256": "55fbf2f698ea8d13004b9e118217487f7a6449af834d3757236548633e6583d8",
     "browser": "Chrome/131.0.6778.204",
-    "method": "Chromium print with static figures; source HTML is self-contained; no experiment data generated",
+    "method": "Chromium print with static figures and canonical HTTPS navigation; source HTML is self-contained; no experiment data generated",
     "pages": 18,
     "visual_review": "All final page layouts reviewed as a contact sheet; first page and vector figure pages reviewed at full reading size. Captions attached to figures; no clipped text or overlapping diagrams observed."
   },
   "review": {
     "author_self_review": "Four prose proofs valid under stated assumptions; added viability specificity controls for transmission ablation.",
     "independent_media_author_review": "Four prose proofs checked; existential wording in abstract corrected from does not identify to need not identify.",
-    "external_peer_review": false
+    "external_peer_review": false,
+    "independent_assembly_review": "Two findings repaired: print renderer is hash-bound to the freshness receipt, and PDF site navigation resolves to canonical HTTPS rather than file URLs."
   },
   "source_sha256": {
     "Papers/heritable-whole/MEDIA.md": "dc6af59ba639d70dbc4d94bcd29abc05dce6d54a51c6342bbc994d203edc3df3",
     "Papers/heritable-whole/README.md": "138b3524031d1d39fbb07c6a366e29cf95dc4c77a2ca1f06090b270d3758ab8b",
     "Papers/heritable-whole/bibliography.json": "2409e1f9b2def20b708b866e390801beb8b9d9df46142a406a75ba25c00c732a",
-    "Papers/heritable-whole/build.py": "8caff5d9277f97b9424af8943880e99be51aadd9dd5ca22146c944f9f7c67287",
+    "Papers/heritable-whole/build.py": "b55bc8be2a9b33872fa4f2db91566342bd60be5c97e707a1f2755bdde9bf32bd",
     "Papers/heritable-whole/claim-audit.json": "e56d011f24b72872947f2ba4b6c2e46b168a5a4cba22a01c0c3d66af7068eefe",
     "Papers/heritable-whole/figures/causal-map.mobile.svg": "14c7dab3acad633c0f4aa0bc9d28990b133767d928f3dac896b4d1b27ef19798",
     "Papers/heritable-whole/figures/causal-map.svg": "f0801e3e047011d5b63df69f6f7776bc7d40b5484ed86dd30669f23fb5aca229",
@@ -71,14 +73,16 @@
     "Papers/heritable-whole/media.js": "36a53a433e57a7e6f6b50abbafdba3e62e5b7feb1484890635a281a3a4bede03",
     "Papers/heritable-whole/paper.css": "8fc167d04b35f3468ef520b77ffb2daf1803fd461ee755fc9b7fee682dee680d",
     "Papers/heritable-whole/paper.md": "ab32f97c4061f23fdd2793dceeba64e44c1237f56caa5bdc91d3f98e59200426",
-    "Papers/heritable-whole/paper.pdf": "ee4df1ca46629a170f54cd74d809b8615967dd83133b19cdfb46c540fab34f51",
-    "Papers/heritable-whole/pdf-receipt.json": "e507715a6877d254b5fadb4215a52e5532314db809af1fed831ab73b45207cc7",
-    "Papers/heritable-whole/render-pdf.mjs": "c4b223a1cdae4c34ed4a347e71909ee52a71ad953c9e41fff8b168d4eb3fb419",
+    "Papers/heritable-whole/paper.pdf": "55fbf2f698ea8d13004b9e118217487f7a6449af834d3757236548633e6583d8",
+    "Papers/heritable-whole/pdf-receipt.json": "b35b87f2e00c90dda369fdf614a466619d3d44321ebaba67541650fcc67d7148",
+    "Papers/heritable-whole/render-pdf.mjs": "c89f39b1cfec8e97463e09a881e5a619da0fcaf87a1b1d59845b3a1f62c2fac3",
     "Papers/heritable-whole/requirements.txt": "aebab43196f8378da012875569928ea779e49aeb71509b4b0327eaa80a8ec477"
   },
   "pdf_freshness_gate": {
     "positive": "build.py --check passes for the current source and PDF hashes",
-    "negative": "Appending a manuscript mutation in an isolated temporary copy caused --check to fail with Print edition is stale; original files unchanged"
+    "negative": "Appending a manuscript mutation in an isolated temporary copy caused --check to fail with Print edition is stale; original files unchanged",
+    "renderer_negative": "Appending a renderer mutation in an isolated temporary copy caused --check to fail with Print edition is stale.",
+    "link_check": "pdfinfo -url confirms canonical HTTPS catalog link and no file: annotations; pdftotext content is identical before and after the link repair."
   },
   "site_integration_final": {
     "dashboard_bundle": "npm run build passed; compilation metadata was still refreshing, so this is a code/layout check only",
