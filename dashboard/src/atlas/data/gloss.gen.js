@@ -93,7 +93,7 @@ export const GLOSS = {
  },
  "testable-prediction": {
   "t": "TestablePrediction",
-  "p": "Imagine a courtroom where an experimental measurement is the witness and the theory is the charge: instead of just letting the witness testify, you bundle the measured value with its error bars, the theoretical bound it must fit inside, and a sealed proof that the error interval really lies within that bound — checked not by a human but by Lean's kernel. A…"
+  "p": "Think of the recorded interval and the model bound as two marked regions on a number line. Lean checks whether the whole interval fits inside the bound, or whether the regions are disjoint. This can expose an approximation that measurements exclude, as in the leading hydrogen spectrum. Source review, experimental assumptions and a derivation of the bound…"
  },
  "falsifier": {
   "t": "Falsifier / falsifies",

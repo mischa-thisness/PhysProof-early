@@ -1,7 +1,7 @@
 {
-  "recorded_at_utc": "2026-10-10T02:29:39+00:00",
-  "status": "local proof, census, metrics and browser verification complete; publication pending",
-  "source": "Coordinator verified local facts; research independently read the build, closure, postbuild and axiom-matrix receipts and verified archived log hashes. Visual inspection is recorded by the coordinator; this research agent did not independently replay builds or browser tests.",
+  "recorded_at_utc": "2026-10-10T02:49:41+00:00",
+  "status": "complete: research, local proof verification, dashboard publication and live readback",
+  "source": "Coordinator verified publication and source synchronization. Research read publication/live-freshness receipts, verified their referenced log hashes, and independently matched the recorded live JSON response hash against local JSON.stringify serialization. No independent clean or remote Lean replay is claimed.",
   "baseline": {
     "positive_covered": 257,
     "predictions": 245,
@@ -9,10 +9,8 @@
     "allowed_bands": 59,
     "benchmark_rows": 351
   },
-  "pending": [
-    "Publication and live readback matching the published revision"
-  ],
-  "coordinator_followup": "Root will provide a bounded follow-up with final receipts and update these status fields.",
+  "pending": [],
+  "coordinator_followup": "Final publication receipt incorporated; no further operational receipt is pending for this task.",
   "research_scope": "64 freshly reviewed mappings; 472 prior findings preserved as not reverified; all-known-physics completeness remains open.",
   "terminology_updated_at_utc": "2026-10-10T01:18:03+00:00",
   "benchmark_row_scope": "Mixed measured quantities and reference entries; not an independent apparatus measurement count.",
@@ -121,7 +119,8 @@
     "source": "3c499d9c7",
     "research": "1ffef7f83",
     "signed": true,
-    "verification_source": "Coordinator receipt; this status update follows the research commit."
+    "verification_source": "Coordinator receipt; this status update follows the research commit.",
+    "published_source": "7637e3ecebd61e2b5c7243ec71f49c641f74ee41"
   },
   "postbuild_checks": {
     "status": "complete",
@@ -302,5 +301,143 @@
       "evidence_status": "current"
     },
     "interpretation": "395 measured registered-witness closures support 265 benchmark rows of which 261 have positive registrations; 91 have no witness. None covers a project axiom (0 of 133). Derivations from explicit mathematical model definitions and premises are distinct from project-axiom derivations, and proof dependence alone would not establish experimental confirmation."
+  },
+  "scientific_open": [
+    "Derive operational observables from the repository’s named physics axioms; measured registered-witness coverage remains 0 of 133 project axioms.",
+    "Complete detector, channel, approximation, statistical and calibration bridges identified in the priority queue.",
+    "Resolve remaining source transcription and uncertainty issues in the repair queue.",
+    "Define and survey an external versioned experimental universe before any claim of all-known-physics completeness."
+  ],
+  "publication": {
+    "checked_at": "2026-10-10T02:47:15.720474+00:00",
+    "deployment_command": "make deploy",
+    "exit_code": 0,
+    "source_commit": "7637e3ecebd61e2b5c7243ec71f49c641f74ee41",
+    "source_fingerprint": "23be0835182cfae70185b6e12b870b4d1453a037a6a4dd3c215373c5c311eb35",
+    "full_freshness_exit_code": 0,
+    "production_browser_checks": {
+      "passed": 16,
+      "failed": 0
+    },
+    "api_route_checks": {
+      "passed": 11
+    },
+    "checks": {
+      "unified-validation": {
+        "url": "https://physproof.thisness.us/api/unified-validation",
+        "sha256": "caca62d7c54f3b43aec26b42d919ad6a0c847e3578815598ef70022e45223495",
+        "exact_local_match": true,
+        "counts": {
+          "rows": 356,
+          "registered": 261,
+          "reviewed": 16,
+          "predictions": 249,
+          "bands": 60,
+          "refutations": 86,
+          "domains": {
+            "information_theory": 47,
+            "other": 74,
+            "condensed_matter": 28,
+            "cosmology_gravity": 42,
+            "particle_physics": 88,
+            "quantum_info": 43,
+            "quantum_gravity": 34
+          }
+        },
+        "hub": {
+          "name": "PhysProof.unified_validation_expanded",
+          "file": "PhysProof/Validation/Unified.lean",
+          "line": 92
+        },
+        "verification": {
+          "local_build": true,
+          "receipt": "META/experimental-validation-build-936/build.json",
+          "checked_at": "2026-10-10T02:22:05.863268+00:00",
+          "scope": "Local full Lean build; no independent replay attested."
+        },
+        "source_fingerprint": "23be0835182cfae70185b6e12b870b4d1453a037a6a4dd3c215373c5c311eb35"
+      },
+      "intelligence": {
+        "url": "https://physproof.thisness.us/api/intelligence",
+        "sha256": "c21d691ca5c181fde6ef087a74b4176a54ba493fcbe2e16bd9e0fa70ed41d979",
+        "publish": {
+          "nonce": "e1c832d222954192bb853560a5e7c95a",
+          "git_hash_full": "7637e3ecebd61e2b5c7243ec71f49c641f74ee41",
+          "physproof_tree": "f5bad203246995694bfd959d1ba1dbc24d70fcc4",
+          "tree_dirty": false,
+          "seat": "legion-cachy",
+          "refresh_started_at": "2026-10-10T02:42:15.291373+00:00",
+          "refresh_finished_at": "2026-10-10T02:42:59.766490+00:00"
+        },
+        "axiom_matrix_stats": {
+          "total_axioms": 133,
+          "total_experiments": 356,
+          "axioms_with_experiment_coverage": 0,
+          "coverage_pct": 0,
+          "axioms_with_any_usage": 73,
+          "reachable_coverage_pct": 54.9,
+          "dead_axioms": 60,
+          "reserved_axioms": 73,
+          "by_level": {
+            "kernel": {
+              "count": 0,
+              "covered": 0
+            },
+            "mathlib-debt": {
+              "count": 2,
+              "covered": 0
+            },
+            "physics": {
+              "count": 131,
+              "covered": 0
+            },
+            "placeholder": {
+              "count": 0,
+              "covered": 0
+            }
+          },
+          "coverage_basis": "measured Lean axiom closures of registered validation witnesses; checked receipt reuse permitted",
+          "coverage_scope": "registered witnesses only; proof dependence is not experimental confirmation",
+          "experiments_with_witness": 265,
+          "experiments_without_witness": 91,
+          "registered_witnesses_measured": 395,
+          "evidence_status": "current"
+        }
+      }
+    },
+    "logs": [
+      {
+        "path": "META/experimental-validation-build-936/deploy.log",
+        "sha256": "8ff018206309e4b2f91d3274add0260d97dfae2a4022829e642447534885eabd"
+      },
+      {
+        "path": "META/experimental-validation-build-936/live-freshness.json",
+        "sha256": "1fa94f672b3804686320cfef3d29601372da1b53672088340983f7654bca5fbd"
+      }
+    ],
+    "remote_ci": "Both Git remotes accepted the branch. SourceHut build submission declined because a paid account is required; no remote replay claimed.",
+    "receipt": "/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/META/experimental-validation-build-936/publication.json",
+    "receipt_sha256": "64386eaaa6a29abe0b69bb2165016d0c0930080162bfaea419b298debb82eb63",
+    "referenced_log_hashes_verified_by_research": true,
+    "local_json_stringify_hash_matches_recorded_live_response": true,
+    "lean_files_synced": 677,
+    "concurrent_ledger_ui_commit_preserved": "71e12bc44",
+    "cross_worktree_shared_checkout_modified": false
+  },
+  "live_freshness": {
+    "receipt": "/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/META/experimental-validation-build-936/live-freshness.json",
+    "sha256": "1fa94f672b3804686320cfef3d29601372da1b53672088340983f7654bca5fbd",
+    "generated": "2026-10-10T02:44:49.312403+00:00",
+    "tier": "full",
+    "counts": {
+      "OK": 28
+    },
+    "stale": 0,
+    "fidelity": 0,
+    "regressed": 0,
+    "inconclusive": 0,
+    "instrument_failures": 0,
+    "header_coverage_uncovered": [],
+    "exit_code": 0
   }
 }
