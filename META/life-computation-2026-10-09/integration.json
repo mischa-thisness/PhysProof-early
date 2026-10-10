@@ -1,0 +1,676 @@
+{
+  "schema_version": 1,
+  "investigation_id": "life-computation-2026-10-09",
+  "session_id": "936",
+  "base_commit": "d558cd5f94e2acbc56dc0f920175136fc1f3cda9",
+  "evidence_grade": "source_inspected_only",
+  "status": "research_integrated_future_work_proposed",
+  "source_snapshot": {
+    "ordinary_source_files": 13,
+    "hashes_match_integration_worktree": true,
+    "lean_build_performed": false,
+    "kernel_replay_performed": false,
+    "simulation_run_performed": false,
+    "new_axioms_introduced": false,
+    "source_notes": "research_notes/Life computation and symbiogenesis/formal_mapping.md"
+  },
+  "sources": [
+    {
+      "id": "S01",
+      "url": "https://www.youtube.com/watch?v=9zJL0l99ejQ",
+      "version": "published 2026-10-09; duration 5097 seconds",
+      "what_checked": "Public metadata, publisher transcript backlink and chapter anchors; English caption requests returned empty bodies; no audio listening.",
+      "evidence_grade": "source_inspected_only"
+    },
+    {
+      "id": "S02",
+      "url": "https://bigthink.com/series/full-interview/agi-life-consciousness/160/",
+      "version": "retrieved 2026-10-09 client date",
+      "what_checked": "Publisher transcript through web extraction; direct HTTP 403; attribution only, not scientific validation.",
+      "evidence_grade": "source_inspected_only"
+    },
+    {
+      "id": "S03",
+      "url": "https://arxiv.org/html/2406.19108v1",
+      "version": "arXiv:2406.19108v1; 2024-06-27",
+      "what_checked": "BFF fixed-length design, emergence reports, language controls, compression proxy and limits.",
+      "evidence_grade": "source_inspected_only"
+    },
+    {
+      "id": "S04",
+      "url": "https://arxiv.org/html/2406.19108v2#S2",
+      "version": "arXiv:2406.19108v2; section 2",
+      "what_checked": "BFF shared mutable code/data and pair-execution semantics reference; do not collapse version differences.",
+      "evidence_grade": "source_inspected_only"
+    },
+    {
+      "id": "S05",
+      "url": "https://arxiv.org/html/2607.01483v1",
+      "version": "arXiv:2607.01483v1; July 2026 preprint",
+      "what_checked": "Emergence versus takeover, matched mutation controls, ancestry restrictions and detector false positives; overlapping author team, not independent replication.",
+      "evidence_grade": "source_inspected_only"
+    },
+    {
+      "id": "S06",
+      "url": "https://arxiv.org/html/2607.09211v2",
+      "version": "arXiv:2607.09211v2; 2026-09-02 preprint",
+      "what_checked": "32-byte Z80 tasks, explicit interaction-opportunity selection, copying control and provenance caveat; no run performed.",
+      "evidence_grade": "source_inspected_only"
+    },
+    {
+      "id": "S07",
+      "url": "https://github.com/paradigms-of-intelligence/cubff",
+      "version": "repository located; executable commit not pinned",
+      "what_checked": "Official README reproduction route; code not checked out, compiled or executed in this investigation.",
+      "evidence_grade": "source_inspected_only"
+    },
+    {
+      "id": "S08",
+      "url": "https://www.nature.com/articles/s41586-018-0059-5",
+      "version": "Martijn et al.; Nature 2018",
+      "what_checked": "Primary indexed abstract on mitochondrial placement; no phylogenetic rerun.",
+      "evidence_grade": "source_inspected_only"
+    },
+    {
+      "id": "S09",
+      "url": "https://www.nature.com/articles/s41559-020-1239-x",
+      "version": "Nature Ecology & Evolution 2020",
+      "what_checked": "Primary indexed abstract on alternative mitochondrial placement; no tree rerun.",
+      "evidence_grade": "source_inspected_only"
+    },
+    {
+      "id": "S10",
+      "url": "https://www.nature.com/articles/s41586-019-1916-6",
+      "version": "Imachi et al.; Nature 2020",
+      "what_checked": "Primary indexed abstract on cultured Asgard archaeon; proposed eukaryogenesis sequence remains hypothetical.",
+      "evidence_grade": "source_inspected_only"
+    },
+    {
+      "id": "S11",
+      "url": "https://datadryad.org/dataset/doi:10.5061/dryad.2z34tmptf",
+      "version": "author deposition 2024; dataset version/checksums not pinned",
+      "what_checked": "Description and README covering protein tables and tomography; raw dataset not downloaded or reanalyzed.",
+      "evidence_grade": "source_inspected_only"
+    },
+    {
+      "id": "S12",
+      "url": "https://doi.org/10.1126/science.adk1075",
+      "version": "associated Science article; 2024",
+      "what_checked": "DOI relationship located; article fetch inaccessible. Biological details here rely on the separate primary deposition S11.",
+      "evidence_grade": "source_inspected_only"
+    },
+    {
+      "id": "S13",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29328916/",
+      "version": "Pastuzyn et al.; Cell 2018",
+      "what_checked": "Indexed original-paper text/abstract; PMC browser check and author PDF timeout prevented complete full-text audit.",
+      "evidence_grade": "source_inspected_only"
+    },
+    {
+      "id": "S14",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5923900/",
+      "version": "Pastuzyn author correction; 2018",
+      "what_checked": "Correction inspected; includes missing earlier citations, including Ashley et al.",
+      "evidence_grade": "source_inspected_only"
+    },
+    {
+      "id": "S15",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29328915/",
+      "version": "Ashley et al.; Cell 2018",
+      "what_checked": "Accessible full paper via author-hosted copy; dArc1 transfer perturbation and scoped synaptic readouts.",
+      "evidence_grade": "source_inspected_only"
+    },
+    {
+      "id": "S16",
+      "url": "https://www.pnas.org/doi/10.1073/pnas.0902925106",
+      "version": "Dupressoir et al.; PNAS 2009",
+      "what_checked": "Syncytin-A knockout Results and Table 1; lineage-specific phenotype, not historical uniqueness.",
+      "evidence_grade": "source_inspected_only"
+    }
+  ],
+  "mappings": [
+    {
+      "id": "M01",
+      "claim_ids": [
+        "C01"
+      ],
+      "disposition": "retain_as_proposed_definition",
+      "existing_anchors": [
+        {
+          "path": "PhysProof/Foundations/Awareness/Core.lean",
+          "declaration": "PhysProof.Awareness.PhysicalAwareSystem.AlphabetizationClosure",
+          "line": 173,
+          "sha256": "e28e86fa7d2e55be61b336c7f2ab4dcc6eff223354b5280ece90904bf6be06fa",
+          "anchor_grade": "source_inspected_only"
+        },
+        {
+          "path": "PhysProof/Foundations/Awareness/Core.lean",
+          "declaration": "PhysProof.Awareness.PhysicalAwareSystem.IsAware",
+          "line": 249,
+          "sha256": "e28e86fa7d2e55be61b336c7f2ab4dcc6eff223354b5280ece90904bf6be06fa",
+          "anchor_grade": "source_inspected_only"
+        }
+      ],
+      "missing_bridge": "Representability and structural awareness do not define hereditary physical reproduction.",
+      "next_step": "Specify separate observable predicates for construction, heredity and integration.",
+      "falsifier": "A system satisfies the proposed definition without the intended reproductive behavior.",
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "M02",
+      "claim_ids": [
+        "C02"
+      ],
+      "disposition": "retain_with_operational_construction_gap",
+      "existing_anchors": [
+        {
+          "path": "PhysProof/Foundations/Awareness/FixedPoint.lean",
+          "declaration": "PhysProof.Awareness.ComputedByCode",
+          "line": 107,
+          "sha256": "bcf7ec02ecbb98ef9313ea956576f4691f91d87459c61b5db770d177ce5df5f5",
+          "anchor_grade": "source_inspected_only"
+        },
+        {
+          "path": "PhysProof/Foundations/Awareness/FixedPoint.lean",
+          "declaration": "PhysProof.Awareness.physproof_alphabetizer_has_kleene_fixed_point_unconditional",
+          "line": 166,
+          "sha256": "bcf7ec02ecbb98ef9313ea956576f4691f91d87459c61b5db770d177ce5df5f5",
+          "anchor_grade": "source_inspected_only"
+        },
+        {
+          "path": "PhysProof/Foundations/Awareness/RichWitness.lean",
+          "declaration": "PhysProof.Awareness.bfInterp_gapCode_closure",
+          "line": 186,
+          "sha256": "0edc4423e6dad7112a8c2d168129b6da971198ba253ada1a631674c2735236b2",
+          "anchor_grade": "source_inspected_only"
+        }
+      ],
+      "missing_bridge": "Behavioral fixed points, including the disclosed stub witness, do not imply byte copying or physical manufacturing.",
+      "next_step": "Prove a copying trace for a pinned mutable-code interpreter before invoking a construction analogy.",
+      "falsifier": "The candidate matches an output once but its offspring cannot repeat the copying process.",
+      "source_ids": [
+        "S02",
+        "S03",
+        "S05"
+      ]
+    },
+    {
+      "id": "M03",
+      "claim_ids": [
+        "C03"
+      ],
+      "disposition": "mechanism_evidence_only_universal_growth_unestablished",
+      "existing_anchors": [
+        {
+          "path": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+          "declaration": "PhysProof.kolmogorovComplexity",
+          "line": 175,
+          "sha256": "a33caf6aacea5f663b47c1903788908f1732404d0a52bbad834f67184c5ed61b",
+          "anchor_grade": "source_inspected_only"
+        },
+        {
+          "path": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+          "declaration": "PhysProof.invariance_theorem",
+          "line": 406,
+          "sha256": "a33caf6aacea5f663b47c1903788908f1732404d0a52bbad834f67184c5ed61b",
+          "anchor_grade": "source_inspected_only"
+        },
+        {
+          "path": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean",
+          "declaration": "PhysProof.KolmogorovUncomputable.K_not_computable_of_simulates",
+          "line": 1379,
+          "sha256": "1a39d57a4b852e853358fbbea8103661a7d257fadc33aa949607df955f306517",
+          "anchor_grade": "source_inspected_only"
+        },
+        {
+          "path": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean",
+          "declaration": "PhysProof.KolmogorovUncomputable.general_interpreter_mutant_false",
+          "line": 1455,
+          "sha256": "1a39d57a4b852e853358fbbea8103661a7d257fadc33aa949607df955f306517",
+          "anchor_grade": "source_inspected_only"
+        }
+      ],
+      "missing_bridge": "Least-index complexity and a supplied simulation bound are not the measured compression proxy or a monotone growth theorem.",
+      "next_step": "Construct a constant-genotype replication countermodel; then state any growth claim with metric, quantifier and resources.",
+      "falsifier": "Exact replication preserves the stated per-individual complexity, refuting unrestricted strict growth.",
+      "source_ids": [
+        "S03",
+        "S04",
+        "S05"
+      ]
+    },
+    {
+      "id": "M04",
+      "claim_ids": [
+        "C04"
+      ],
+      "disposition": "retain_scoped_biological_evidence",
+      "existing_anchors": [],
+      "missing_bridge": "Ancestry, present function and historical necessity require different evidence; no biological-to-Lean model is supplied.",
+      "next_step": "Pilot a provenance-controlled organelle integration dataset; retain Arc and syncytin as distinct mechanisms.",
+      "falsifier": "Contamination explains inferred import, or controlled perturbation fails the stated lineage-specific phenotype.",
+      "source_ids": [
+        "S08",
+        "S09",
+        "S10",
+        "S11",
+        "S12",
+        "S13",
+        "S14",
+        "S15",
+        "S16"
+      ]
+    },
+    {
+      "id": "M05",
+      "claim_ids": [
+        "C05"
+      ],
+      "disposition": "retain_system_boundary_interpretation",
+      "existing_anchors": [
+        {
+          "path": "PhysProof/Foundations/ConstructorTheory/Task.lean",
+          "declaration": "PhysProof.ConstructorTheory.Constructor",
+          "line": 272,
+          "sha256": "a981ad9c34c2bd5b1288f798c668db381cc3a99e305fb5639b920d4a2bd87883",
+          "anchor_grade": "source_inspected_only"
+        },
+        {
+          "path": "PhysProof/Foundations/ConstructorTheory/Task.lean",
+          "declaration": "PhysProof.ConstructorTheory.ConstructorRetainsAbility.placeholder",
+          "line": 254,
+          "sha256": "a981ad9c34c2bd5b1288f798c668db381cc3a99e305fb5639b920d4a2bd87883",
+          "anchor_grade": "source_inspected_only"
+        }
+      ],
+      "missing_bridge": "The constructor interface omits an explicit maintained constructor state, manufacturing chain and consumed resources.",
+      "next_step": "Define the boundary and resource ledger; keep repeatability placeholders distinct from physical guarantees.",
+      "falsifier": "A claimed closed reproducer needs an unmodeled external manufacturing or replenishment operation.",
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "M06",
+      "claim_ids": [
+        "C06"
+      ],
+      "disposition": "retain_philosophical_position_with_formal_interface_limit",
+      "existing_anchors": [
+        {
+          "path": "PhysProof/Foundations/Cognition/BisimUndecidable.lean",
+          "declaration": "PhysProof.Cognition.Bisimilar",
+          "line": 81,
+          "sha256": "9c8cfd4c4e994d21f96b7fd73e2efd3e3321948a7f80bdef1ec592439cd101f8",
+          "anchor_grade": "source_inspected_only"
+        },
+        {
+          "path": "PhysProof/Foundations/Cognition/BisimUndecidable.lean",
+          "declaration": "PhysProof.Cognition.cogarch_bisim_undecidable",
+          "line": 102,
+          "sha256": "9c8cfd4c4e994d21f96b7fd73e2efd3e3321948a7f80bdef1ec592439cd101f8",
+          "anchor_grade": "source_inspected_only"
+        }
+      ],
+      "missing_bridge": "Extensional equality of partial functions is not timed interactive equivalence or a bridge to subjective experience.",
+      "next_step": "Choose a bounded interactive interface and state explicitly which behavior is preserved.",
+      "falsifier": "Two implementations satisfy the proposed equivalence but differ on an interaction admitted by the chosen specification.",
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "M07",
+      "claim_ids": [
+        "C07"
+      ],
+      "disposition": "reported_computation_requires_variant_specific_reproduction",
+      "existing_anchors": [
+        {
+          "path": "PhysProof/Foundations/ItFromBit/Brainfuck.lean",
+          "declaration": "PhysProof.BFState",
+          "line": 260,
+          "sha256": "f9eabeb6e2aff244e61d4848fc394e7cf7732f440749065f4ad112149b7f596f",
+          "anchor_grade": "source_inspected_only"
+        },
+        {
+          "path": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
+          "declaration": "PhysProof.bfExecOne",
+          "line": 138,
+          "sha256": "1c3cb4ab584f08dd8fa4b5f1ddf85be25abed801d646d2e1d66c81a748deb7f5",
+          "anchor_grade": "source_inspected_only"
+        },
+        {
+          "path": "PhysProof/Foundations/ItFromBit/TuringComplete.lean",
+          "declaration": "PhysProof.brainfuck_simulates_register_machine_from_zero",
+          "line": 4433,
+          "sha256": "24b7324258587c2e916fd0053b850e4271cd1078e7ac03ac7567187b658111bd",
+          "anchor_grade": "source_inspected_only"
+        }
+      ],
+      "missing_bridge": "Current BF has separate immutable code; interview four-byte initialization is not identified with the paper fixed-64-byte experiment.",
+      "next_step": "Pin one BFF dialect and implement current-tape instruction fetch with an independent trace oracle.",
+      "falsifier": "An allowed mutated instruction produces different next states in the Lean semantics and pinned interpreter.",
+      "source_ids": [
+        "S02",
+        "S03",
+        "S04",
+        "S07"
+      ]
+    },
+    {
+      "id": "M08",
+      "claim_ids": [
+        "C08"
+      ],
+      "disposition": "separate_first_emergence_takeover_and_task_extensions",
+      "existing_anchors": [
+        {
+          "path": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
+          "declaration": "PhysProof.bfRun",
+          "line": 171,
+          "sha256": "1c3cb4ab584f08dd8fa4b5f1ddf85be25abed801d646d2e1d66c81a748deb7f5",
+          "anchor_grade": "source_inspected_only"
+        }
+      ],
+      "missing_bridge": "No shared semantics/configuration or outcome definition connects the interview, fixed-length BFF and task-gated Z80 variants.",
+      "next_step": "Measure first robust detection, descendant persistence, takeover and task score separately at matched budgets.",
+      "falsifier": "A claimed discovery benefit disappears after controlling mutation distribution and evaluation budget; task advantage fails against fixed-copy control.",
+      "source_ids": [
+        "S02",
+        "S05",
+        "S06",
+        "S07"
+      ]
+    },
+    {
+      "id": "M09",
+      "claim_ids": [
+        "C09"
+      ],
+      "disposition": "thermodynamic_generalization_requires_operation_specific_review",
+      "existing_anchors": [],
+      "missing_bridge": "No inspected theorem or primary thermodynamic source in this dossier justifies an energy lower bound for every computation.",
+      "next_step": "Identify the exact reset or erasure operation, reversibility and heat-bath assumptions before mapping a bound.",
+      "falsifier": "A reversible operation is incorrectly assigned the dissipative lower bound intended for a different reset protocol.",
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "M10",
+      "claim_ids": [
+        "C10"
+      ],
+      "disposition": "empirical_claim_awaits_study_identification",
+      "existing_anchors": [
+        {
+          "path": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+          "declaration": "PhysProof.Cognition.selfRelated_not_selfRepresenting",
+          "line": 385,
+          "sha256": "db2c13f9b653b7b67ff82954b29395f12b1e728607a71ef33b753d4a746d66ba",
+          "anchor_grade": "source_inspected_only"
+        },
+        {
+          "path": "PhysProof/Foundations/Cognition/AwarenessBridge.lean",
+          "declaration": "PhysProof.Cognition.selfRepresenting_not_selfRelated",
+          "line": 399,
+          "sha256": "db2c13f9b653b7b67ff82954b29395f12b1e728607a71ef33b753d4a746d66ba",
+          "anchor_grade": "source_inspected_only"
+        }
+      ],
+      "missing_bridge": "Abstract relation countermodels do not identify the multi-agent paper, its implementation or cooperation effect.",
+      "next_step": "Locate the study and evaluate self-model and other-model ablations under matched resources.",
+      "falsifier": "The measured cooperation difference vanishes under the prespecified ablation and uncertainty analysis.",
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "M11",
+      "claim_ids": [
+        "C11"
+      ],
+      "disposition": "retain_AGI_criterion_as_attributed_opinion",
+      "existing_anchors": [
+        {
+          "path": "PhysProof/Foundations/Cognition/BisimUndecidable.lean",
+          "declaration": "PhysProof.Cognition.architectural_reduction_no_general_test",
+          "line": 136,
+          "sha256": "9c8cfd4c4e994d21f96b7fd73e2efd3e3321948a7f80bdef1ec592439cd101f8",
+          "anchor_grade": "source_inspected_only"
+        },
+        {
+          "path": "PhysProof/Foundations/Awareness/RichWitness.lean",
+          "declaration": "PhysProof.Awareness.stub_fails_A1Rich",
+          "line": 241,
+          "sha256": "0edc4423e6dad7112a8c2d168129b6da971198ba253ada1a631674c2735236b2",
+          "anchor_grade": "source_inspected_only"
+        }
+      ],
+      "missing_bridge": "No finite benchmark or structural awareness witness establishes unrestricted general capability.",
+      "next_step": "State the task family, criterion, held-out transformations and contamination controls before evaluating generality.",
+      "falsifier": "The proposed criterion fails on its own held-out tasks or conflates a stub witness with demonstrated capability.",
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "M12",
+      "claim_ids": [
+        "C12"
+      ],
+      "disposition": "retain_social_hypothesis_and_advice",
+      "existing_anchors": [],
+      "missing_bridge": "No measured learning or skill-retention model links the advice to a quantitative project prediction.",
+      "next_step": "Compare assisted performance with later independent performance and matched practice.",
+      "falsifier": "Assistance gains coincide with loss of the prespecified independent skill measure.",
+      "source_ids": [
+        "S02"
+      ]
+    },
+    {
+      "id": "M13",
+      "claim_ids": [
+        "C13"
+      ],
+      "disposition": "preserve_consciousness_underdetermination",
+      "existing_anchors": [
+        {
+          "path": "PhysProof/Foundations/Awareness/Markers.lean",
+          "declaration": "PhysProof.Awareness.consciousness_underdetermined",
+          "line": 174,
+          "sha256": "abebd1630d02060a807f405bc9370434b2a6c9d9e636a7f1b9f695c66a9faa4e",
+          "anchor_grade": "source_inspected_only"
+        },
+        {
+          "path": "PhysProof/Foundations/Awareness/Rich.lean",
+          "declaration": "PhysProof.Awareness.isAwareRich_underdetermines",
+          "line": 307,
+          "sha256": "fa5ab595fb4ed94862a933c7bbfa22d279fae7b6be5b843dc050fd88d987f632",
+          "anchor_grade": "source_inspected_only"
+        },
+        {
+          "path": "PhysProof/Foundations/Awareness/Rich.lean",
+          "declaration": "PhysProof.Awareness.isAwareRich_any_marking_profile",
+          "line": 320,
+          "sha256": "fa5ab595fb4ed94862a933c7bbfa22d279fae7b6be5b843dc050fd88d987f632",
+          "anchor_grade": "source_inspected_only"
+        }
+      ],
+      "missing_bridge": "Freely assignable markers express specification silence, not empirical evidence for or against experience.",
+      "next_step": "Keep operational modeling evidence and a proposed phenomenological bridge in separate records; preserve A1-A4 and permanent admissions.",
+      "falsifier": "A claimed derivation changes only the unconstrained marker while the structural system remains fixed.",
+      "source_ids": [
+        "S02"
+      ]
+    }
+  ],
+  "queue": [
+    {
+      "id": "Q01",
+      "priority": 1,
+      "status": "proposed",
+      "target": {
+        "path": "PhysProof/Foundations/ItFromBit/BFF.lean",
+        "kind": "proposed_new_module"
+      },
+      "acceptance_criteria": [
+        "Pin upstream commit and one dialect, byte/op mapping, head and boundary rules, bracket scanning, fetch and fuel conventions.",
+        "Use one mutable code/data tape and prove executable one-step agreement with a separately stated relation.",
+        "Check discriminating wraparound, mutation-before-fetch, malformed bracket and fuel cases against an independent oracle.",
+        "Run repository-required targeted and integration builds plus scoped axiom checks before any proved claim."
+      ],
+      "falsifier": "One permitted step disagrees with the independent interpreter trace.",
+      "source_ids": [
+        "S03",
+        "S04",
+        "S05",
+        "S07"
+      ]
+    },
+    {
+      "id": "Q02",
+      "priority": 2,
+      "status": "proposed",
+      "target": {
+        "path": "PhysProof/Foundations/ItFromBit/BFF.lean",
+        "kind": "proposed_replication_declarations"
+      },
+      "acceptance_criteria": [
+        "Complete Q01.",
+        "Pin a published candidate and define parent preservation, payload, offspring location and permitted recipient states.",
+        "Prove an explicit trace or family; test multiple generations and retain destructive-copy negative controls.",
+        "Distinguish sampled detector acceptance from universal replication."
+      ],
+      "falsifier": "An allowed recipient or generation destroys the claimed copying ability.",
+      "source_ids": [
+        "S05",
+        "S07"
+      ]
+    },
+    {
+      "id": "Q03",
+      "priority": 3,
+      "status": "proposed",
+      "target": {
+        "path": "PhysProof/Foundations/ItFromBit/BFFBounds.lean",
+        "kind": "proposed_new_module"
+      },
+      "acceptance_criteria": [
+        "Define a nonvacuous fixed-genotype replication relation and a per-individual metric.",
+        "Prove replication alone does not entail strict metric growth.",
+        "Prove the raw tape-space count 256^(N*L); include control/scheduler/PRNG state in any recurrence claim.",
+        "Preserve the distinction between fixed instantaneous state and unbounded external history."
+      ],
+      "falsifier": "The countermodel fails its replication predicate, or an uncounted state variable invalidates the capacity argument.",
+      "source_ids": [
+        "S03",
+        "S05"
+      ]
+    },
+    {
+      "id": "Q04",
+      "priority": 4,
+      "status": "proposed",
+      "target": {
+        "experiment": "BFF detector robustness audit",
+        "kind": "proposed_experiment"
+      },
+      "acceptance_criteria": [
+        "Pin detector code, threshold, horizon and fresh-noise distribution.",
+        "Record shifted copies, inert regular strings and the documented destructive-copy candidate.",
+        "Report false positives, false negatives, descendant survival and complete seeds/traces without treating compression as a replication oracle."
+      ],
+      "falsifier": "A detector-approved negative candidate loses function within the declared horizon.",
+      "source_ids": [
+        "S05",
+        "S07"
+      ]
+    },
+    {
+      "id": "Q05",
+      "priority": 5,
+      "status": "proposed",
+      "target": {
+        "experiment": "Matched-budget BFF discovery versus takeover",
+        "kind": "proposed_experiment"
+      },
+      "acceptance_criteria": [
+        "Complete dialect and detector gates Q01/Q04.",
+        "Compare pair interactions with distribution-matched mutation at equal candidate-evaluation and changed-byte budgets.",
+        "Measure first robust detection separately from population share; include ancestry-blocking controls, uncertainty and failed/censored runs.",
+        "Record compiler/runtime/Brotli versions, seeds, tape/population sizes, scheduling, execution cap and mutation law."
+      ],
+      "falsifier": "The claimed mechanism advantage vanishes after budget/distribution matching or affects takeover alone.",
+      "source_ids": [
+        "S03",
+        "S05",
+        "S07"
+      ]
+    },
+    {
+      "id": "Q06",
+      "priority": 6,
+      "status": "proposed",
+      "target": {
+        "experiment": "Task-gated Z80 replication and function ablations",
+        "kind": "proposed_experiment"
+      },
+      "acceptance_criteria": [
+        "Pin the distinct 32-byte Z80 implementation and explicit task-opportunity rule.",
+        "Compare task gate on/off and hard-wired-copy control at equal resource budgets.",
+        "Report task performance separately from copying robustness and ancestry; do not infer solution-code origin from ancestor-niche labels."
+      ],
+      "falsifier": "A claimed emergent-copy performance benefit fails against the matched fixed-copy control.",
+      "source_ids": [
+        "S06"
+      ]
+    },
+    {
+      "id": "Q07",
+      "priority": 7,
+      "status": "proposed",
+      "target": {
+        "experiment": "UCYN-A integration evidence pilot",
+        "kind": "proposed_dataset_analysis"
+      },
+      "acceptance_criteria": [
+        "Pin deposition version and file checksums; inspect exact protein annotations and fraction controls.",
+        "Specify host-origin, contamination and division-coordination criteria before analysis.",
+        "Retain derived tables, uncertainty and excluded/ambiguous measurements; require a justified numerical bound and measurement map before any TestablePrediction registration."
+      ],
+      "falsifier": "Contamination or annotation ambiguity explains putative import, or coordinated inheritance criteria fail.",
+      "source_ids": [
+        "S11",
+        "S12"
+      ]
+    },
+    {
+      "id": "Q08",
+      "priority": 8,
+      "status": "proposed",
+      "target": {
+        "experiment": "Operational modeling competence and cooperation review",
+        "kind": "proposed_evidence_review"
+      },
+      "acceptance_criteria": [
+        "Identify the specific multi-agent paper behind C10; record its model, tasks and ablations.",
+        "State held-out generality and self/other-model criteria without treating them as phenomenal-consciousness tests.",
+        "Preserve A1-A4, existing admissions and the distinction between finite benchmarks and unrestricted extensional equivalence."
+      ],
+      "falsifier": "A cooperation effect disappears under ablation or a proposed conclusion changes only a free awareness marker.",
+      "source_ids": [
+        "S02"
+      ]
+    }
+  ],
+  "limits": [
+    "The base commit identifies checkout ancestry; inspected hashes identify actual source bytes, not a clean-commit build receipt.",
+    "All experimental queue rows are proposed; none is a successful reproduction or registered validation.",
+    "Paper versions, detector limits and distinct initialization regimes remain explicit.",
+    "No general biology, AGI or consciousness conclusion is derived from these source mappings."
+  ]
+}

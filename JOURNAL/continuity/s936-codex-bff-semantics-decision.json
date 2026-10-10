@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "author": "Codex research integration coordinator",
+  "session_id": "936",
+  "investigation_id": "life-computation-2026-10-09",
+  "id": "s936-codex-bff-semantics-decision",
+  "kind": "decision",
+  "decision_id": "life-computation-bff-semantics",
+  "text": "Which exact published BFF dialect, source revision and replication detector should define PhysProof's operational replication claim? Select them before creating BFF.lean; reproduce at least one independent transition trace and discriminate temporary byte copying from repeatable reproduction.",
+  "status": "open",
+  "falsifier": "The chosen executable semantics disagrees with its pinned independent oracle, or a candidate accepted as repeatably reproducing loses the copying machinery under an allowed recipient or descendant challenge.",
+  "evidence": [
+    {
+      "label": "Q01 and Q02 acceptance gates",
+      "path": "META/life-computation-2026-10-09/integration.json"
+    },
+    {
+      "label": "Mechanistic BFF reassessment",
+      "url": "https://arxiv.org/html/2607.01483v1"
+    }
+  ],
+  "recorded_at": "2026-10-10T00:20:58.197043Z"
+}

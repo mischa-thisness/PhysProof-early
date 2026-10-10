@@ -163,3 +163,15 @@ the correspondence; it *stated* it. This is on-paper honest (§5: "Proof:
 by exhibition of canonical examples") but easy to mis-read as a stronger
 result. Docstrings and commit messages in session 306 make the
 distinction explicit. See heartbeat 85 for extended reflection.
+
+## Computational life research intake
+
+The [life, computation and symbiogenesis dossier](LIFE-COMPUTATION-SYMBIOGENESIS.md)
+connects the 2026-10-09 Big Think interview with Blaise Agüera y Arcas to primary
+research and exact PhysProof source declarations. It distinguishes self-reference,
+replication, population takeover, functional innovation and phenomenal claims.
+The linked claim ledger, source receipts and proposed experiment/proof queue are
+research records, not new validation results or discharged Lean obligations.
+In particular, the 2026 BFF reassessment separates the discovery of replicators
+from their population takeover; implementation work must pin the actual mutable
+code/data semantics before using the existing Brainfuck library as evidence.
