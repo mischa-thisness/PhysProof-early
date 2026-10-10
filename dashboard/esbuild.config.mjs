@@ -7,6 +7,9 @@ import { fileURLToPath } from 'node:url';
 // This paper has authored Markdown + interactive assets as canonical inputs.
 // Regenerate before bundling on every build/deploy; stale HTML must not ship.
 execFileSync('python3', [fileURLToPath(new URL('../Papers/heritable-whole/build.py', import.meta.url))], { stdio: 'inherit' });
+// The published reading edition is generated explicitly with Pandoc. Check
+// exact source/HTML hashes at every build without rerunning its PDF compiler.
+execFileSync('python3', [fileURLToPath(new URL('../Papers/compassionate-intelligence/build_web.py', import.meta.url)), '--check'], { stdio: 'inherit' });
 
 execFileSync('node', [fileURLToPath(new URL('../scripts/build-astra-nature.mjs', import.meta.url))], { stdio: 'inherit' });
 
@@ -107,7 +110,7 @@ await build({
   outfile: 'dist/index.js',
   charset: 'ascii',
   target: 'es2022',
-  loader: { '.woff2': 'binary', '.html': 'text', '.md': 'text', '.pdf': 'binary' },
+  loader: { '.woff2': 'binary', '.html': 'text', '.md': 'text', '.bib': 'text', '.pdf': 'binary', '.zip': 'binary' },
   plugins: [atlasVirtualModules],
   define: { __PP_BUNDLED_ROADMAP__: JSON.stringify(BUNDLED_ROADMAP) },
   // CRITICAL: minify MUST be true. Changing to false breaks the build output

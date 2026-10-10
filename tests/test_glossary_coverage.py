@@ -63,6 +63,32 @@ class CoverageTests(unittest.TestCase):
         other.update(id='different', title='different', match_terms=['different'])
         self.assertNotIn('ambiguous-match-term', self.codes([self.entry, other]))
 
+    def test_optional_code_terms_are_validated(self):
+        self.entry['code_terms'] = ['sorry', 'rw']
+        result = cov.audit_entries([self.entry], self.root)
+        self.assertEqual(result['errors'], [])
+        self.assertEqual(result['code_terms'], 2)
+        self.assertEqual(result['match_terms'], 2)
+        for invalid in [None, 'sorry', [''], [None]]:
+            with self.subTest(invalid=invalid):
+                self.entry['code_terms'] = invalid
+                self.assertIn('invalid-code_terms', self.codes([self.entry]))
+
+    def test_code_term_collision_with_prose_is_rejected(self):
+        other = copy.deepcopy(self.entry)
+        other.update(id='different', title='different', match_terms=['different'], code_terms=['mass–gap'])
+        self.assertIn('ambiguous-match-term', self.codes([self.entry, other]))
+
+    def test_code_term_collision_with_other_code_term_is_rejected(self):
+        self.entry['code_terms'] = ['sorry']
+        other = copy.deepcopy(self.entry)
+        other.update(id='different', title='different', match_terms=['different'], code_terms=['SORRY'])
+        self.assertIn('ambiguous-match-term', self.codes([self.entry, other]))
+
+    def test_same_entry_code_and_prose_forms_are_allowed(self):
+        self.entry['code_terms'] = ['mass–gap']
+        self.assertNotIn('ambiguous-match-term', self.codes([self.entry]))
+
     def test_short_generic_match_rejected_but_explicit_acronym_allowed(self):
         self.entry['match_terms'] = ['a', 'BF', '1σ']
         errors = cov.audit_entries([self.entry], self.root)['errors']
@@ -134,6 +160,11 @@ class CoverageTests(unittest.TestCase):
         self.assertIn('PhysProof/Analysis/New.lean', result['new_modules'])
         self.assertIn('docs/NEW-MANUAL.md', result['new_documents'])
         self.assertTrue(any(e['code'] == 'unmapped-paper' for e in result['errors']))
+
+    def test_generated_cache_directory_is_not_a_new_paper(self):
+        for name in ['__pycache__', 'node_modules', '.cache', 'real-paper']:
+            (self.root / 'Papers' / name).mkdir(parents=True)
+        self.assertEqual(cov.discover(self.root)['papers'], ['Papers/real-paper'])
 
     def test_corpus_receipt_reports_mentions_without_claiming_semantics(self):
         (self.root / 'JOURNAL').mkdir()

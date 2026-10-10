@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "recorded_at": "2026-10-10T18:35:32.492902+00:00",
+  "session_id": "936",
+  "reviewer": "Codex / plain_language_review",
+  "scope": "Independent editorial and scientific review of every plain-language summary against both complete source manuscripts.",
+  "papers": [
+    {
+      "paper": "compassionate-intelligence",
+      "manuscript_path": "Papers/compassionate-intelligence/paper.md",
+      "manuscript_sha256": "673668d4a88d8343df2bf259eeb1f31950e0885d99b73d1a77854df9d5d38c38",
+      "plain_language_path": "Papers/compassionate-intelligence/plain-language.json",
+      "plain_language_sha256": "c9a6736bbaf9c8e034ded16dac61f7f2712d3bd16306b7bec212119c7997c89d",
+      "source_sections": 40,
+      "reviewed_summaries": 40,
+      "exact_ordered_heading_coverage": true,
+      "all_required_fields_present": true,
+      "confidence_min": 57,
+      "confidence_max": 96
+    },
+    {
+      "paper": "heritable-whole",
+      "manuscript_path": "Papers/heritable-whole/paper.md",
+      "manuscript_sha256": "ab32f97c4061f23fdd2793dceeba64e44c1237f56caa5bdc91d3f98e59200426",
+      "plain_language_path": "Papers/heritable-whole/plain-language.json",
+      "plain_language_sha256": "a27dd5d68808b59bf69a5d06ce6a3d7bc79d3027420ca3cb45ce6185bfe4c5c6",
+      "source_sections": 26,
+      "reviewed_summaries": 26,
+      "exact_ordered_heading_coverage": true,
+      "all_required_fields_present": true,
+      "confidence_min": 80,
+      "confidence_max": 97
+    }
+  ],
+  "total_reviewed_summaries": 66,
+  "review_criteria": [
+    "Faithfulness to each source section and its assumptions",
+    "Accessible explanation for educated adults",
+    "Useful analogy with an honest fidelity score, justification, and explicit limits",
+    "Distinction between modeled information and actual outcomes",
+    "Explicit ethical premise rather than morality inferred from physics",
+    "Component experiments distinguished from validation of an integrated system",
+    "Biological mechanisms and hardware computation distinguished from subjective experience",
+    "Spiritual interpretation distinguished from a physical identification or theorem",
+    "Discovery, spread, functional dependence, and inherited organization kept separate",
+    "Proposed studies and prose proofs distinguished from experiments and Lean verification"
+  ],
+  "corrections_verified": [
+    {
+      "paper": "compassionate-intelligence",
+      "heading": "1. The question and the claim that survives formalization",
+      "finding": "The necessity claim omitted the optimal baseline and could be read as improvement over an arbitrarily poor fixed policy.",
+      "resolution": "The final wording explicitly says within the model and requires strict improvement over the best choice available without the information.",
+      "status": "VERIFIED"
+    },
+    {
+      "paper": "heritable-whole",
+      "heading": "Proposition 4. A fixed tape soup has finite instantaneous capacity",
+      "finding": "The final sentence could imply that fresh external randomness defeats finite instantaneous memory capacity.",
+      "resolution": "The final wording preserves finite memory snapshots and states that fresh randomness instead defeats the guarantee of a repeating future. Expanding external memory is separately excluded from the count.",
+      "status": "VERIFIED"
+    },
+    {
+      "paper": "heritable-whole",
+      "heading": "8. What PhysProof supplies, and what remains to build",
+      "finding": "The phrase language model could be mistaken for a large language model.",
+      "resolution": "The final wording identifies the existing model of the Brainfuck programming language.",
+      "status": "VERIFIED"
+    }
+  ],
+  "remaining_required_content_corrections": [],
+  "confidence_interpretation": "Scores rate analogy fidelity to the paper, not the probability that scientific, empirical, or theological claims are true.",
+  "limits": [
+    "This receipt records source-content review and heading/field coverage checks; it does not establish browser rendering or live publication.",
+    "No new source-literature audit, experimental replication, Lean build, or proof replay was performed for this editorial review.",
+    "Acceptance means the summaries faithfully explain the scoped manuscripts; it does not upgrade the manuscripts own evidential status."
+  ]
+}

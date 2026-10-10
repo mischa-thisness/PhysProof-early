@@ -9,7 +9,7 @@ import {GLOSS} from '../dashboard/src/atlas/data/gloss.gen.js';
 const source = JSON.parse(fs.readFileSync(new URL('../dashboard/src/data/glossary-entries.json', import.meta.url)));
 assert.equal(GLOSSARY_INDEX.length, source.length);
 assert.deepEqual(GLOSSARY_INDEX.map(e => e.id), source.map(e => e.id));
-assert.deepEqual(GLOSSARY_POPUPS, GLOSSARY_INDEX.map(({id,title,match_terms,popup_definition}) => ({id,title,match_terms,popup_definition})), 'browser payload has complete definitions without unused search/review metadata');
+assert.deepEqual(GLOSSARY_POPUPS, GLOSSARY_INDEX.map(({id,title,match_terms,code_terms,popup_definition}) => ({id,title,match_terms,code_terms,popup_definition})), 'browser payload has complete definitions without unused search/review metadata');
 const embedded = JSON.parse(GLOSSARY_HTML.match(/<script type="application\/json" id="glossary-index-data">([\s\S]*?)<\/script>/)[1]);
 assert.deepEqual(embedded, GLOSSARY_INDEX, 'standalone search and popup registry must use the same source');
 for (const entry of GLOSSARY_INDEX) {
@@ -19,6 +19,7 @@ for (const entry of GLOSSARY_INDEX) {
   assert.equal(entry.definition, [...entry.popup_definition].slice(0, 350).join(''));
   const authored = source.find(e => e.id === entry.id);
   assert.deepEqual(entry.match_terms, authored.match_terms ?? [authored.title]);
+  assert.deepEqual(entry.code_terms, authored.code_terms ?? []);
   assert.deepEqual(entry.review, authored.review);
   assert.deepEqual(entry.editorial_review, authored.editorial_review ?? null);
 }

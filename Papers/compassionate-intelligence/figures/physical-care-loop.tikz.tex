@@ -1,0 +1,39 @@
+% Self-contained snippet. Requires only \usepackage{tikz}; no extra libraries.
+% Paste inside the final manuscript's figure environment.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8}{10}\selectfont]
+\definecolor{ciBlue}{HTML}{0072B2}
+\definecolor{ciTeal}{HTML}{00856A}
+\definecolor{ciOrange}{HTML}{C46700}
+\definecolor{ciGrey}{HTML}{687782}
+\path[use as bounding box] (0,-.2) rectangle (15.24,8.9);
+\node[font=\bfseries\fontsize{10}{12}\selectfont] at (7.62,8.6)
+  {A proposed architecture for responsive care};
+\node[text=ciGrey] at (7.62,8.05)
+  {Biological and electronic realizations need separate validation};
+\tikzset{carebox/.style={draw=ciBlue,fill=ciBlue!4,rounded corners=3pt,
+  line width=.6pt,minimum width=4.25cm,text width=4cm,minimum height=1.75cm,align=center},
+  carearrow/.style={->,>=stealth,line width=.65pt,draw=black!75}}
+\node[carebox] (signal) at (2.3,6.45)
+  {\textbf{Signals}\\[4pt]Sensation, observation,\\and testimony};
+\node[carebox] (memory) at (7.62,6.45)
+  {\textbf{Physical memory}\\[4pt]Neural / synaptic states\\Registers / RRAM / PCM};
+\node[carebox] (belief) at (12.94,6.45)
+  {\textbf{Belief and inference}\\[4pt]Human estimation\\Electronic numerical kernels};
+\node[carebox,draw=ciOrange,fill=ciOrange!5] (policy) at (12.94,3.55)
+  {\textbf{Welfare-constrained}\\\textbf{policy}\\[3pt]Explicit values and agency\\Select an admissible action};
+\node[carebox] (outcome) at (7.62,3.55)
+  {\textbf{Outcome}\\[4pt]Reported experience,\\burden, and agency};
+\node[carebox] (correction) at (2.3,3.55)
+  {\textbf{Correction}\\[4pt]Recipient feedback,\\correction, and refusal};
+\draw[carearrow] (signal.east)--(memory.west);
+\draw[carearrow] (memory.east)--(belief.west);
+\draw[carearrow] (belief.south)--(policy.north);
+\draw[carearrow] (policy.west)--(outcome.east);
+\draw[carearrow] (outcome.west)--(correction.east);
+\draw[carearrow] (correction.north)--node[left,text=ciGrey]{update}(signal.south);
+\node[text=ciTeal,font=\bfseries\fontsize{8}{10}\selectfont] at (7.62,1.72)
+  {Functional validation: memory, calibration, action, and human outcome};
+\node[draw=ciGrey,dashed,rounded corners=3pt,minimum width=14.9cm,
+  minimum height=.9cm,text=ciGrey,align=center] at (7.62,.7)
+  {Phenomenology: subjective experience requires separate evidence};
+\end{tikzpicture}

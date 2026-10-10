@@ -1,0 +1,63 @@
+{
+  "checked_at": "2026-10-10T18:43:45.679Z",
+  "status": "PASS",
+  "scope": "Exact public downloads and absent editorial promotion on desktop/mobile; incidental iframe diagnostic; no dashboard data/freshness verification.",
+  "downloads": [
+    {
+      "url": "/heritable-whole/paper.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "local_path": "Papers/heritable-whole/paper.pdf",
+      "bytes": 763235,
+      "public_sha256": "fd1e9dd12fbdce720e9c6b3a809ce8d8046feef51ac83265a86aad90c204da20",
+      "local_sha256": "fd1e9dd12fbdce720e9c6b3a809ce8d8046feef51ac83265a86aad90c204da20",
+      "exact": true
+    },
+    {
+      "url": "/heritable-whole/paper.md",
+      "status": 200,
+      "content_type": "text/markdown; charset=utf-8",
+      "local_path": "Papers/heritable-whole/paper.md",
+      "bytes": 53240,
+      "public_sha256": "ab32f97c4061f23fdd2793dceeba64e44c1237f56caa5bdc91d3f98e59200426",
+      "local_sha256": "ab32f97c4061f23fdd2793dceeba64e44c1237f56caa5bdc91d3f98e59200426",
+      "exact": true
+    },
+    {
+      "url": "/compassionate-intelligence/paper.md",
+      "status": 200,
+      "content_type": "text/markdown; charset=utf-8",
+      "local_path": "Papers/compassionate-intelligence/paper.md",
+      "bytes": 91423,
+      "public_sha256": "673668d4a88d8343df2bf259eeb1f31950e0885d99b73d1a77854df9d5d38c38",
+      "local_sha256": "673668d4a88d8343df2bf259eeb1f31950e0885d99b73d1a77854df9d5d38c38",
+      "exact": true
+    }
+  ],
+  "promotion": [
+    {
+      "width": 1440,
+      "promotionPresent": false,
+      "enabled": false,
+      "heritableCards": 1,
+      "compassionateCards": 1
+    },
+    {
+      "width": 390,
+      "promotionPresent": false,
+      "enabled": false,
+      "heritableCards": 1,
+      "compassionateCards": 1
+    }
+  ],
+  "iframes": [
+    {
+      "src": "",
+      "title": "",
+      "id": "",
+      "insidePaper": false,
+      "outer": "<iframe height=\"1\" width=\"1\" style=\"position: absolute; top: 0px; left: 0px; border: none; visibility: hidden;\"></iframe>"
+    }
+  ],
+  "errors": []
+}

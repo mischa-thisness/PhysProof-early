@@ -211,8 +211,8 @@ def _doc_freshness_has_issues() -> bool:
 
 def _glossary_coverage_signal() -> Optional[str]:
     """Run check-glossary-coverage.py --summary; return the summary line when
-    it reports a coverage gap (a UI->glossary link with no entry, an
-    unregistered new paper/essay, or changelog staleness), else None.
+    it reports structural/concept coverage findings or a pending source-review,
+    new-module/manual or changelog advisory, else None.
     Best-effort — a missing script returns None rather than raising."""
     script = PROJECT_DIR / "scripts" / "check-glossary-coverage.py"
     if not script.exists():

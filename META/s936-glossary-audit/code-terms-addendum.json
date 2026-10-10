@@ -1,0 +1,165 @@
+{
+  "date": "2026-10-10",
+  "entries_screened": 604,
+  "scope": "Read all automatic matching forms for ordinary-prose ambiguity. Definitions unchanged. Ambiguous Lean keywords and proper tool name Lake are restricted to exact inline-code matching; precise technical prose phrases remain automatic. Mathematical terms retained. This is conservative lexical coverage, not contextual natural-language disambiguation.",
+  "changes": [
+    {
+      "id": "native-decide",
+      "removed_from_prose": [
+        "proof by reflection"
+      ],
+      "reason": "Generic reflection includes kernel-reduced and theorem-producing techniques; it is not synonymous with native_decide."
+    },
+    {
+      "id": "lake-olean",
+      "removed_from_prose": [
+        "Lake"
+      ],
+      "added_prose_phrases": [
+        "Lake build tool",
+        "Lake package manager",
+        "Lake build"
+      ],
+      "code_terms": [
+        "Lake"
+      ]
+    },
+    {
+      "id": "lean-noncomputable",
+      "removed_from_prose": [
+        "noncomputable"
+      ],
+      "added_prose_phrases": [
+        "noncomputable definition",
+        "noncomputable keyword",
+        "Lean noncomputable"
+      ],
+      "code_terms": [
+        "noncomputable"
+      ]
+    },
+    {
+      "id": "sorry-keyword",
+      "removed_from_prose": [
+        "sorry"
+      ],
+      "added_prose_phrases": [
+        "sorry keyword",
+        "sorry placeholder",
+        "Lean sorry"
+      ],
+      "code_terms": [
+        "sorry"
+      ]
+    },
+    {
+      "id": "elaboration",
+      "removed_from_prose": [
+        "elaboration",
+        "unification"
+      ],
+      "added_prose_phrases": [
+        "Lean elaboration",
+        "term elaboration",
+        "term unification",
+        "unification algorithm"
+      ],
+      "code_terms": [
+        "elaboration",
+        "unification"
+      ]
+    },
+    {
+      "id": "metavariable",
+      "removed_from_prose": [
+        "local context"
+      ],
+      "added_prose_phrases": [
+        "Lean local context",
+        "tactic local context"
+      ],
+      "code_terms": [
+        "local context"
+      ]
+    },
+    {
+      "id": "tactic-simp",
+      "removed_from_prose": [
+        "simp"
+      ],
+      "added_prose_phrases": [
+        "simp tactic"
+      ],
+      "code_terms": [
+        "simp"
+      ]
+    },
+    {
+      "id": "tactic-exact",
+      "removed_from_prose": [
+        "exact?",
+        "apply?"
+      ],
+      "added_prose_phrases": [
+        "exact? tactic",
+        "apply? tactic"
+      ],
+      "code_terms": [
+        "exact?",
+        "apply?"
+      ]
+    },
+    {
+      "id": "tactic-intro",
+      "removed_from_prose": [
+        "intro"
+      ],
+      "added_prose_phrases": [
+        "intro tactic"
+      ],
+      "code_terms": [
+        "intro"
+      ]
+    },
+    {
+      "id": "tactic-calc",
+      "removed_from_prose": [
+        "calc"
+      ],
+      "added_prose_phrases": [
+        "calc proof",
+        "calc block"
+      ],
+      "code_terms": [
+        "calc"
+      ]
+    },
+    {
+      "id": "tactic-have",
+      "removed_from_prose": [
+        "suffices"
+      ],
+      "added_prose_phrases": [
+        "suffices tactic"
+      ],
+      "code_terms": [
+        "suffices"
+      ]
+    },
+    {
+      "id": "nonempty-inhabited",
+      "removed_from_prose": [
+        "Nonempty",
+        "Inhabited"
+      ],
+      "added_prose_phrases": [
+        "Nonempty proposition",
+        "Inhabited typeclass"
+      ],
+      "code_terms": [
+        "Nonempty",
+        "Inhabited"
+      ]
+    }
+  ]
+}

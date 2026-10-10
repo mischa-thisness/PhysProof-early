@@ -1,0 +1,17 @@
+{
+  "recorded_at": "2026-10-10T14:23:00.594033+00:00",
+  "source_commit": "4bff793adef93b6b89a391aacf5261e0df1ba597",
+  "deploy_exit_code": 2,
+  "worker_upload_succeeded": true,
+  "public_paper_contract": "PASS",
+  "production_api_routes": 11,
+  "freshness_exit_code": 3,
+  "freshness_counts": {
+    "stale": 0,
+    "fidelity": 0,
+    "regressed": 0,
+    "inconclusive": 1
+  },
+  "cause": "The task publication capsule was added after the metrics refresh began. Progress therefore differed between the shipped snapshot and fresh source.",
+  "recovery": "Freeze authored inputs; publish the new record through the normal data-only synchronization helper; rerun full header freshness. Retain this first non-green result."
+}

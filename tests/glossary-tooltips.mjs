@@ -16,6 +16,7 @@ const fixtureEntries = [
   { id: 'yang-mills', title: 'Yang–Mills', match_terms: ['Yang–Mills'], definition: 'Gauge field theory.' },
   { id: 'awareness', title: 'AWARENESS', match_terms: ['AWARENESS'], definition: 'Technical project anchor.' },
   { id: 'sat', title: 'SAT', match_terms: ['SAT'], definition: 'Boolean satisfiability.' },
+  { id: 'sorry', title: 'Lean sorry placeholder', match_terms: ['Lean sorry placeholder'], code_terms: ['sorry'], definition: 'An unfinished Lean proof.' },
   { id: 'sorryax', title: 'sorryAx', match_terms: ['sorryAx'], definition: 'The axiom used by unfinished proofs.' },
   { id: 'hilbert', title: 'Hilbert space', aliases: ['complete', 'space'], match_terms: ['Hilbert space'], definition: 'A complete inner product space.' },
   { id: 'cafe', title: 'café', match_terms: ['café'], definition: 'Unicode boundary fixture.' },
@@ -33,6 +34,8 @@ assert.deepEqual(ids('Hilbert\n\u00a0space SAT sat Sat'), ['hilbert', 'sat']);
 assert.deepEqual(ids('café décafé caféine 2café café_'), ['cafe']);
 assert.deepEqual(ids('ordinary space complete shared word'), []);
 assert.deepEqual(ids('mass gap mass gap'), ['gap', 'gap']);
+assert.deepEqual(ids('I am sorry about the lake intro.'), []);
+assert.deepEqual(matcher.find('sorry Sorry SORRY', {code:true}).map(m => m.id), ['sorry']);
 console.log('PASS: longest terms, Unicode boundaries, whitespace/dash variants, case-sensitive acronyms, aliases excluded, ambiguity suppressed.');
 
 const compiled = await build({ stdin: {
@@ -46,12 +49,14 @@ const fixture = `<!doctype html><html><head><meta name="viewport" content="width
 <p id="prose">The positive mass gap, mass gap and Yang–Mills theory. SAT sat. ordinary space complete shared word.</p>
 <p id="mixed"><strong>mass gap</strong>, café, literal.</p>
 <p id="inline">A positive <em>mass</em> <strong>gap</strong> and mass <i>gap</i>.</p>
-<p id="code"><code>sorryAx</code> and <code>mass gap + source</code>.</p>
+<p id="code"><code>sorryAx</code> and <code>mass gap + source</code>. <code id="code-only">sorry</code> <code id="code-fragment">sorry + source</code></p>
+<p id="ordinary-prose">I am sorry about the lake intro.</p>
 <p id="early-source"><code class="lean-ref" data-lean-file="PhysProof/Example.lean">sorryAx</code></p>
 <pre id="source">mass gap sorryAx <code class="lean-ref" data-lean-file="PhysProof/Example.lean">sorryAx</code></pre><div class="katex" id="math">mass gap</div>
 <p id="raw-math">$mass gap$ and \\(mass gap\\) and $$mass gap$$.</p>
 <svg id="svg"><text>mass gap</text></svg><button id="control">mass gap</button>
 <p contenteditable="true" id="editable">mass gap</p>
+<label id="input-label" for="test-input">mass gap</label><input id="test-input">
 <p><a id="existing" href="/destination">mass gap</a> <a id="explicit" href="/glossary#gap" aria-describedby="help">Authored glossary link</a></p>
 <span id="help">Original link description.</span><p data-gloss="gap" id="atlas">mass gap</p>
 <a data-gloss="gap" id="atlas-link" href="/destination">Curated Atlas link</a>
@@ -81,11 +86,13 @@ try {
   await page.waitForSelector('#prose [data-pp-glossary]');
   assert.deepEqual(await page.$$eval('#prose [data-pp-glossary]', nodes => nodes.map(node => node.dataset.ppGlossary)), ['gap-long', 'gap', 'yang-mills', 'sat']);
   assert.equal(await page.$eval('#prose', node => node.textContent), 'The positive mass gap, mass gap and Yang–Mills theory. SAT sat. ordinary space complete shared word.');
-  for (const selector of ['#source', '#math', '#raw-math', '#svg', '#control', '#editable', '#atlas', '#existing']) {
+  for (const selector of ['#source', '#math', '#raw-math', '#svg', '#control', '#editable', '#input-label', '#atlas', '#existing']) {
     assert.equal(await page.$$eval(selector + ' [data-pp-glossary]', nodes => nodes.length), 0, selector);
   }
   assert.equal(await page.$eval('#early-source code', node => node.dataset.ppGlossary), 'sorryax', 'existing inline source link has a popup');
   assert.equal(await page.$eval('#code code', node => node.dataset.ppGlossary), 'sorryax');
+  assert.equal(await page.$eval('#code-only', node => node.dataset.ppGlossary), 'sorry');
+  assert.equal(await page.$$eval('#ordinary-prose [data-pp-glossary], #code-fragment[data-pp-glossary]', nodes => nodes.length), 0);
   assert.equal(await page.$$eval('#code code [data-pp-glossary]', nodes => nodes.length), 0, 'inline code must not gain nested controls');
   assert.equal(await page.$eval('#explicit', node => node.dataset.ppGlossary), 'gap');
   assert.equal(await page.$eval('#atlas', node => node.dataset.ppGlossary), 'gap', 'curated Atlas element uses shared popup without a wrapper');
@@ -94,6 +101,8 @@ try {
   assert.deepEqual(await page.$$eval('#inline [data-pp-glossary]', nodes => nodes.map(node => node.dataset.ppGlossary)), ['gap-long', 'gap']);
   assert.equal(await page.$eval('#inline', node => node.textContent), 'A positive mass gap and mass gap.');
   assert.equal(await page.$$eval('#inline button em, #inline button strong, #inline button i', nodes => nodes.length), 3);
+  await page.click('#input-label');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'test-input', 'form label retains its normal input-focus click');
   console.log('PASS: original text, inline code and authored links preserved; source, math, forms, editable text and Atlas triggers exempt.');
 
   await page.hover('#prose [data-pp-glossary="gap"]');
@@ -157,7 +166,14 @@ try {
   assert.equal(await page.$$eval('.glossary-entry-heading .pp-glossary-term', nodes => nodes.length), 0, 'dictionary headings do not gain self triggers');
   assert.equal(await page.$$eval('.entry-definition [data-pp-glossary]', nodes => nodes.length), 2, 'dictionary definition prose has cross-concept popups');
   assert.equal(await page.$eval('#explicit', node => node.dataset.ppGlossary), 'gap');
-  console.log('PASS: bounded processing completes long content; dictionary definitions and entry links annotate while headings stay intact.');
+  await page.evaluate(() => {
+    const p = document.createElement('p'); p.id = 'distant'; p.style.marginTop = '5000px'; p.textContent = 'mass gap'; document.body.appendChild(p);
+  });
+  await page.waitForSelector('#distant [data-pp-glossary]');
+  await page.evaluate(() => document.querySelector('#distant [data-pp-glossary]').focus({ preventScroll: true }));
+  assert.ok(await page.$eval('#pp-glossary-popup', node => { const r = node.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }), 'offscreen focus still shows a reachable popup during scroll');
+  await page.keyboard.press('Escape');
+  console.log('PASS: bounded processing completes long content; dictionary cross-references and offscreen focus remain accessible.');
 
   const touch = await browser.newPage();
   touch.on('pageerror', error => errors.push(String(error)));
@@ -188,6 +204,46 @@ try {
   await touch.focus('#existing');
   await Promise.all([touch.waitForNavigation(), touch.keyboard.press('Enter')]);
   assert.equal(new URL(touch.url()).pathname, '/destination', 'keyboard link activation works after touch input');
+  for (const legacy of [false, true]) {
+    const drawerPage = await browser.newPage();
+    drawerPage.on('pageerror', error => errors.push(String(error)));
+    if (legacy) await drawerPage.evaluateOnNewDocument(() => { HTMLElement.prototype.showPopover = undefined; HTMLElement.prototype.hidePopover = undefined; });
+    await drawerPage.setViewport({width:390,height:844,isMobile:true,hasTouch:true});
+    await drawerPage.goto(base, {waitUntil:'networkidle0'});
+    await drawerPage.evaluate(() => {
+      const drawer = document.createElement('div'); drawer.id = 'drawer'; drawer.setAttribute('role','dialog'); drawer.setAttribute('aria-modal','true'); drawer.setAttribute('aria-owns','authored-owned');
+      drawer.style.cssText = 'position:fixed;bottom:52px;left:0;right:0;max-height:50vh;transform:translateY(0);overflow-y:auto;padding:15px;background:white';
+      drawer.innerHTML = '<p>A mass gap is discussed here.</p><button>Drawer control</button>'; document.body.appendChild(drawer);
+    });
+    await drawerPage.waitForSelector('#drawer [data-pp-glossary]');
+    await drawerPage.focus('#drawer [data-pp-glossary]');
+    assert.ok(await drawerPage.$eval('#pp-glossary-popup', node => {const r=node.getBoundingClientRect();return r.top>=0&&r.bottom<=innerHeight&&r.left>=0&&r.right<=innerWidth;}), 'transformed drawer popup fits viewport, legacy=' + legacy);
+    await drawerPage.keyboard.press('Tab');
+    assert.equal(await drawerPage.evaluate(() => document.activeElement.id), 'pp-glossary-close');
+    await drawerPage.keyboard.press('Tab');
+    assert.equal(await drawerPage.evaluate(() => document.activeElement.id), 'pp-glossary-full');
+    await drawerPage.keyboard.press('Escape');
+    assert.equal(await drawerPage.$eval('#drawer',node=>node.getAttribute('aria-owns')), 'authored-owned');
+    if (legacy) {
+      await drawerPage.evaluate(() => {
+        const dialog = document.createElement('dialog'); dialog.id='native-dialog';
+        dialog.style.cssText='position:fixed;top:560px;left:5px;margin:0;width:330px;height:240px;transform:translateY(0);overflow:auto';
+        dialog.innerHTML='<p>mass gap</p><button>Native dialog control</button>'; document.body.appendChild(dialog); dialog.showModal();
+      });
+      await drawerPage.waitForSelector('#native-dialog [data-pp-glossary]');
+      await drawerPage.focus('#native-dialog [data-pp-glossary]');
+      assert.equal(await drawerPage.$eval('#pp-glossary-popup',node=>node.parentElement.id),'native-dialog');
+      assert.ok(await drawerPage.$eval('#pp-glossary-popup', node => {const r=node.getBoundingClientRect(), d=node.parentElement.getBoundingClientRect();return r.top>=d.top&&r.bottom<=d.bottom&&r.bottom<=innerHeight;}), 'native modal fallback remains visible inside the non-inert dialog');
+      await drawerPage.keyboard.press('Tab');
+      assert.equal(await drawerPage.evaluate(() => document.activeElement.id), 'pp-glossary-close');
+      await drawerPage.keyboard.press('Tab');
+      assert.equal(await drawerPage.evaluate(() => document.activeElement.id), 'pp-glossary-full');
+      await drawerPage.keyboard.press('Escape');
+      assert.ok(await drawerPage.evaluate(() => document.activeElement.matches('#native-dialog [data-pp-glossary]')));
+    }
+    await drawerPage.close();
+  }
+  console.log('PASS: transformed mobile drawers and native-modal legacy fallback retain visible keyboard-accessible popups.');
   assert.deepEqual(errors, []);
   console.log('PASS: touch previews, accessible dismiss, viewport geometry, full-entry navigation and zero browser errors.');
 } finally {

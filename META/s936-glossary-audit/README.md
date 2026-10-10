@@ -38,3 +38,9 @@ The coverage agent's manifest maps all current paper/essay sources, Lean source 
 - `python3 -m unittest discover -s tests -p test_glossary_coverage.py`: 23 tests passed.
 
 The coordinator owns generation, browser behavior tests, complete integration, publication and exact-revision receipts. No historical paper, journal or heartbeat source was changed by this content work.
+
+## Matching precision addendum after integration
+
+All 604 entries' automatic matching forms were screened after the concurrently published paper and workflow additions were integrated. The bounded changes are recorded in `code-terms-addendum.json`: fourteen ambiguous forms in eleven entries moved to optional `code_terms`, with precise phrases retained in `match_terms`. For example, ordinary “sorry,” “intro,” “suffices,” “calc,” and “lake” no longer acquire a Lean-tool definition; exact inline-code vocabulary can still resolve those terms. The same treatment distinguishes Lean's `noncomputable` marker and `Nonempty`/`Inhabited` declarations from ordinary prose. Generic “proof by reflection” was removed from `native-decide`, because compiled native evaluation is only one trust model for reflective proof methods.
+
+The structural guard validates optional inline-code terms and rejects collisions across the combined prose/code vocabulary. Its 28 regression tests passed; the 604-entry coverage gate reported zero hard findings. This addendum does not turn lexical matching into semantic language understanding: mathematical terms can still have other contextual senses, and new wording requires editorial review.

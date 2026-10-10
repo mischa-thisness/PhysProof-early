@@ -96,6 +96,17 @@ try {
   await page.keyboard.press('Escape');
   await page.goto(base + '/heritable-whole', { waitUntil: 'domcontentloaded' });
   await page.waitForSelector('.pp-glossary-term');
+  await page.waitForSelector('.pp-plg-body [data-pp-glossary]');
+  await page.goto(base + '/compassionate-intelligence', { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('.ci-manuscript [data-pp-glossary]');
+  await page.waitForSelector('.pp-plg-body [data-pp-glossary]');
+  await page.waitForFunction(() => window.PPGlossary?.pending === 0);
+  assert.equal(await page.$$eval('[data-pp-glossary] [data-pp-glossary]', nodes => nodes.length), 0);
+  await page.evaluate(() => { const term = document.querySelector('.pp-plg-body [data-pp-glossary]'); term.scrollIntoView({ behavior: 'instant', block: 'center' }); term.focus({ preventScroll: true }); });
+  await page.waitForSelector('#pp-glossary-popup:not([hidden])');
+  await page.screenshot({ path: path.join(shots, 'compassionate-plain-language-desktop.png') });
+  await page.keyboard.press('Escape');
+  console.log('PASS: compassionate-intelligence manuscript and both papers’ plain-language explanations annotate without nested triggers.');
   await page.goto(base + '/atlas', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => !!window.PPGlossary);
   await page.waitForSelector('[data-gloss]');

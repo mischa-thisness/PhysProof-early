@@ -922,7 +922,11 @@ Atlas load the same glossary browser client from `/glossary-tooltips.js`.
 boundaries and prefers the longest phrase. Search-only `aliases` never trigger
 popups. Author exact phrases and acronyms; use an empty `match_terms` list for
 ambiguous words whose sense needs an explicit glossary link. Duplicate automatic
-phrases fail the coverage gate. Uppercase acronyms and names match case-sensitively.
+phrases fail the coverage gate. All-uppercase acronyms and names match case-sensitively.
+Optional `code_terms` hold ambiguous Lean words such as `sorry` and `intro`:
+they match case-sensitively only when they occupy an entire inline-code label.
+Use precise phrases such as “sorry placeholder” in prose. Code vocabulary is
+checked for conflicting owners alongside prose vocabulary.
 
 Hover or keyboard focus opens the full definition and its scope qualifications.
 A tap pins it; Escape, the close button or an outside tap dismisses it. The

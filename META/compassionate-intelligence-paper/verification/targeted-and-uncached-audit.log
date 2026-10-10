@@ -1,0 +1,343 @@
+⚠ [2182/2188] Replayed PhysProof.Foundations.InformationTheory.ShannonEntropy
+warning: PhysProof/Foundations/InformationTheory/ShannonEntropy.lean:144:2: `push_neg` has been deprecated. Prefer using `push Not` instead.
+If you'd rather continue using `push_neg` in your project, you can implement it as follows:
+```
+open Lean.Parser.Tactic in
+macro "push_neg" cfg:optConfig loc:(location)? : tactic =>
+  `(tactic| push $cfg:optConfig Not $[$loc]?)
+```
+info: PhysProof/Foundations/InformationTheory/ShannonEntropy.lean:278:0: @H_le_log_card : ∀ {α : Type u_2} [inst : Fintype α] (d : FinDist α), H d ≤ log ↑(Fintype.card α)
+info: PhysProof/Foundations/InformationTheory/ShannonEntropy.lean:279:0: @H_eq_expected_surprisal : ∀ {α : Type u_2} [inst : Fintype α] (d : FinDist α), H d = ∑ i, d.prob i * infoContent d i
+warning: PhysProof/Foundations/InformationTheory/ShannonEntropy.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/InformationTheory/ShannonEntropy.lean:11:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/InformationTheory/ShannonEntropy.lean:12:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/InformationTheory/ShannonEntropy.lean:47:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/InformationTheory/ShannonEntropy.lean:49:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/InformationTheory/ShannonEntropy.lean:50:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [2183/2188] Replayed PhysProof.Foundations.InformationTheory.CrossEntropyKL
+warning: PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean:405:56: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵
+  ̵ ̵ ̵ ̵ ̵Fintype.card_fin]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean:425:56: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵
+  ̵ ̵ ̵ ̵ ̵Fintype.card_fin]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean:456:56: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵
+  ̵ ̵ ̵ ̵ ̵Fintype.card_fin]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean:474:56: This simp argument is unused:
+  Matrix.head_cons
+
+Hint: Omit it from the simp argument list.
+  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, M̵a̵t̵r̵i̵x̵.̵h̵e̵a̵d̵_̵c̵o̵n̵s̵,̵
+  ̵ ̵ ̵ ̵ ̵Fintype.card_fin]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+info: PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean:518:0: @klDivD_nonneg : ∀ {α : Type u_2} [inst : Fintype α] (p q : FinDist α), (∀ (i : α), 0 < q.prob i) → 0 ≤ klDivD p q
+info: PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean:519:0: @crossEntropy_eq_H_add_kl : ∀ {α : Type u_2} [inst : Fintype α] (p q : FinDist α),
+  (∀ (i : α), 0 < q.prob i) → crossEntropy p q = H p + klDivD p q
+info: PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean:520:0: @klDivD_eq_zero_iff : ∀ {α : Type u_2} [inst : Fintype α] (p q : FinDist α),
+  (∀ (i : α), 0 < q.prob i) → (klDivD p q = 0 ↔ p = q)
+info: PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean:521:0: @crossEntropy_isLeast : ∀ {α : Type u_2} [inst : Fintype α] (p : FinDist α),
+  (∀ (i : α), 0 < p.prob i) → IsLeast (crossEntropy p '' {q | ∀ (i : α), 0 < q.prob i}) (H p)
+info: PhysProof/Foundations/InformationTheory/CrossEntropyKL.lean:522:0: @crossEntropy_dirac : ∀ {α : Type u_2} [inst : Fintype α] [inst_1 : DecidableEq α] (a : α) (q : FinDist α),
+  crossEntropy (dirac a) q = -log (q.prob a)
+⚠ [2184/2188] Replayed PhysProof.Foundations.InformationTheory.JointDistribution
+warning: PhysProof/Foundations/InformationTheory/JointDistribution.lean:155:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Foundations/InformationTheory/JointDistribution.lean:161:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Foundations/InformationTheory/JointDistribution.lean:176:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Foundations/InformationTheory/JointDistribution.lean:184:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Foundations/InformationTheory/JointDistribution.lean:386:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+info: PhysProof/Foundations/InformationTheory/JointDistribution.lean:392:0: @mutualInfo : {α : Type u_3} → {β : Type u_4} → [inst : Fintype α] → [inst_1 : Fintype β] → FinDist (α × β) → ℝ
+info: PhysProof/Foundations/InformationTheory/JointDistribution.lean:393:0: @mutualInfo_nonneg : ∀ {α : Type u_3} {β : Type u_4} [inst : Fintype α] [inst_1 : Fintype β] (d : FinDist (α × β)),
+  0 ≤ mutualInfo d
+info: PhysProof/Foundations/InformationTheory/JointDistribution.lean:394:0: @mutualInfo_eq_klDivD_prod : ∀ {α : Type u_3} {β : Type u_4} [inst : Fintype α] [inst_1 : Fintype β]
+  (d : FinDist (α × β)), mutualInfo d = klDivD d (d.fst.prod d.snd)
+info: PhysProof/Foundations/InformationTheory/JointDistribution.lean:395:0: @mutualInfo_le_H_left : ∀ {α : Type u_3} {β : Type u_4} [inst : Fintype α] [inst_1 : Fintype β] (d : FinDist (α × β)),
+  mutualInfo d ≤ H d.fst
+info: PhysProof/Foundations/InformationTheory/JointDistribution.lean:396:0: @mutualInfo_le_H_right : ∀ {α : Type u_3} {β : Type u_4} [inst : Fintype α] [inst_1 : Fintype β] (d : FinDist (α × β)),
+  mutualInfo d ≤ H d.snd
+info: PhysProof/Foundations/InformationTheory/JointDistribution.lean:397:0: @H_prod : ∀ {α : Type u_3} {β : Type u_4} [inst : Fintype α] [inst_1 : Fintype β] (p : FinDist α) (q : FinDist β),
+  H (p.prod q) = H p + H q
+info: PhysProof/Foundations/InformationTheory/JointDistribution.lean:398:0: @mutualInfo_prod : ∀ {α : Type u_3} {β : Type u_4} [inst : Fintype α] [inst_1 : Fintype β] (p : FinDist α)
+  (q : FinDist β), mutualInfo (p.prod q) = 0
+info: PhysProof/Foundations/InformationTheory/JointDistribution.lean:399:0: @klDivD_nonneg_of_absolutelyContinuous : ∀ {α : Type u_3} [inst : Fintype α] (p q : FinDist α),
+  (∀ (i : α), q.prob i = 0 → p.prob i = 0) → 0 ≤ klDivD p q
+warning: PhysProof/Foundations/InformationTheory/JointDistribution.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/InformationTheory/JointDistribution.lean:11:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/InformationTheory/JointDistribution.lean:12:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/InformationTheory/JointDistribution.lean:13:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+ℹ [2185/2188] Replayed PhysProof.Foundations.InformationTheory.BayesMixture
+info: PhysProof/Foundations/InformationTheory/BayesMixture.lean:972:0: bayesSurprise_mixJoint : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1) (x : ?m.1) (h : 0 < evidence w K x),
+  bayesSurprise (mixJoint w K) x = infoGain w K x h
+info: PhysProof/Foundations/InformationTheory/BayesMixture.lean:973:0: H_mixJoint : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1), H (mixJoint w K) = H w + ∑ θ, w.prob θ * H (K θ)
+info: PhysProof/Foundations/InformationTheory/BayesMixture.lean:974:0: expected_bayesSurprise_eq_mutualInfo : ∀ (d : FinDist (?m.1 × ?m.2)),
+  ∑ a, d.fst.prob a * bayesSurprise d a = mutualInfo d
+info: PhysProof/Foundations/InformationTheory/BayesMixture.lean:975:0: klDivD_eq_zero_iff_of_ac : ∀ (p q : FinDist ?m.1),
+  (∀ (i : ?m.1), q.prob i = 0 → p.prob i = 0) → (klDivD p q = 0 ↔ p = q)
+info: PhysProof/Foundations/InformationTheory/BayesMixture.lean:976:0: mutualInfo_eq_zero_iff_indep : ∀ (d : FinDist (?m.1 × ?m.2)), mutualInfo d = 0 ↔ d = d.fst.prod d.snd
+info: PhysProof/Foundations/InformationTheory/BayesMixture.lean:977:0: boring_iff_live_hypotheses_agree : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1),
+  mutualInfo (mixJoint w K) = 0 ↔ ∀ (θ θ' : ?m.2), 0 < w.prob θ → 0 < w.prob θ' → K θ = K θ'
+info: PhysProof/Foundations/InformationTheory/BayesMixture.lean:978:0: interesting_iff_live_hypotheses_disagree : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1),
+  0 < mutualInfo (mixJoint w K) ↔ ∃ θ θ', 0 < w.prob θ ∧ 0 < w.prob θ' ∧ K θ ≠ K θ'
+info: PhysProof/Foundations/InformationTheory/BayesMixture.lean:979:0: boring_for_every_observer_iff : ∀ (p : FinDist ?m.1),
+  (∀ (d : FinDist (?m.1 × ?m.1)), d.fst = p → mutualInfo d = 0) ↔ H p = 0
+info: PhysProof/Foundations/InformationTheory/BayesMixture.lean:980:0: reveal_surprise_minus_model_cost : ∀ (p : FinDist ?m.1) (x : ?m.1),
+  0 < p.prob x → bayesSurprise (reveal p) x - infoContent (reveal p).snd x = 0
+ℹ [2186/2188] Replayed PhysProof.Foundations.InformationTheory.CuriosityRewards
+info: PhysProof/Foundations/InformationTheory/CuriosityRewards.lean:1466:0: expected_infoGain_sub_predictiveInfo : ∀ (w : FinDist ?m.3) (K₁ : ?m.3 → FinDist ?m.1) (K₂ : ?m.3 → FinDist ?m.2),
+  mutualInfo (mixJoint w K₁) - mutualInfo (predJoint w K₁ K₂) = ∑ x', evidence w K₂ x' * condInfoGain w K₁ K₂ x'
+info: PhysProof/Foundations/InformationTheory/CuriosityRewards.lean:1467:0: predictiveInfo_le_expected_infoGain : ∀ (w : FinDist ?m.3) (K₁ : ?m.3 → FinDist ?m.1) (K₂ : ?m.3 → FinDist ?m.2),
+  mutualInfo (predJoint w K₁ K₂) ≤ mutualInfo (mixJoint w K₁)
+info: PhysProof/Foundations/InformationTheory/CuriosityRewards.lean:1468:0: expected_logLoss_saving_bounds : ∀ (w : FinDist ?m.3) (K₁ : ?m.3 → FinDist ?m.1) (K₂ : ?m.3 → FinDist ?m.2),
+  0 ≤ ∑ p, (predJoint w K₁ K₂).prob p * (-log (evidence w K₂ p.2) - -log (predAfter w K₁ K₂ p.1 p.2)) ∧
+    ∑ p, (predJoint w K₁ K₂).prob p * (-log (evidence w K₂ p.2) - -log (predAfter w K₁ K₂ p.1 p.2)) ≤
+      mutualInfo (mixJoint w K₁)
+info: PhysProof/Foundations/InformationTheory/CuriosityRewards.lean:1469:0: saving_negative_under_truth : ∑ p,
+    (fairOrConstK 0).prob p.1 * (fairOrConstK 0).prob p.2 *
+      (-log (evidence (uniformDist (Fin 3)) fairOrConstK p.2) -
+        -log (predAfter (uniformDist (Fin 3)) fairOrConstK fairOrConstK p.1 p.2)) <
+  0
+info: PhysProof/Foundations/InformationTheory/CuriosityRewards.lean:1470:0: expected_klPostTo_split : ∀ (w v : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1),
+  (∀ (θ : ?m.2), v.prob θ = 0 → w.prob θ = 0) →
+    ∑ x, evidence w K x * klPostTo w v K x = ∑ x, evidence w K x * klPostTo w w K x + klDivD w v
+info: PhysProof/Foundations/InformationTheory/CuriosityRewards.lean:1471:0: split_fails_without_ac : ∑ x,
+    evidence (uniformDist (Fin 2)) (fun θ ↦ dirac θ) x * klPostTo (uniformDist (Fin 2)) (dirac 0) (fun θ ↦ dirac θ) x ≠
+  ∑ x,
+      evidence (uniformDist (Fin 2)) (fun θ ↦ dirac θ) x *
+        klPostTo (uniformDist (Fin 2)) (uniformDist (Fin 2)) (fun θ ↦ dirac θ) x +
+    klDivD (uniformDist (Fin 2)) (dirac 0)
+info: PhysProof/Foundations/InformationTheory/CuriosityRewards.lean:1472:0: totalGain_le_prior_entropy : ∀ (K : List ?m.1 → ?m.2 → FinDist ?m.1) (n : ℕ) (hist : List ?m.1) (w : FinDist ?m.2),
+  0 ≤ totalGain K n hist w ∧ totalGain K n hist w = netGain K w n hist w ∧ totalGain K n hist w ≤ H w
+info: PhysProof/Foundations/InformationTheory/CuriosityRewards.lean:1473:0: predictionGain_eq_infoGain_add_kl : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1) (x : ?m.1) (h : 0 < evidence w K x),
+  predictionGain w K x h = infoGain w K x h + klDivD (bayesUpdate w K x h) (bayesUpdate (bayesUpdate w K x h) K x ⋯)
+info: PhysProof/Foundations/InformationTheory/CuriosityRewards.lean:1474:0: reward_ladder : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1) (x : ?m.1) (h : 0 < evidence w K x),
+  0 ≤ infoGain w K x h ∧
+    infoGain w K x h ≤ predictionGain w K x h ∧ predictionGain w K x h ≤ infoContent (mixJoint w K).fst x
+info: PhysProof/Foundations/InformationTheory/CuriosityRewards.lean:1475:0: known_joke_not_funny : ∀ (w : FinDist ?m.2) (K : ?m.2 → FinDist ?m.1) (x : ?m.1) (h : 0 < evidence w K x),
+  (∀ (θ : ?m.2), (K θ).prob x = 0 ∨ (K θ).prob x = 1) →
+    evidence w K x < 1 →
+      0 < infoGain w K x h ∧ infoGain w K x h = -log (evidence w K x) ∧ infoGain (bayesUpdate w K x h) K x ⋯ = 0
+ℹ [2187/2188] Built PhysProof.Foundations.InformationTheory.CompassionateDecision (2.5s)
+info: PhysProof/Foundations/InformationTheory/CompassionateDecision.lean:92:0: PhysProof.CompassionateDecision.policyRisk.{u_1, u_2, u_3} {E : Type u_1} {X : Type u_2} {A : Type u_3} [Fintype E]
+  [Fintype X] (q : FinDist (E × X)) (loss : X → A → ℝ) (policy : E → A) : ℝ
+info: PhysProof/Foundations/InformationTheory/CompassionateDecision.lean:93:0: PhysProof.CompassionateDecision.priorRisk.{u_1, u_2, u_3} {E : Type u_1} {X : Type u_2} {A : Type u_3} [Fintype E]
+  [Fintype X] (q : FinDist (E × X)) (loss : X → A → ℝ) (a : A) : ℝ
+info: PhysProof/Foundations/InformationTheory/CompassionateDecision.lean:94:0: PhysProof.CompassionateDecision.minRisk.{u_1} {A : Type u_1} [Fintype A] [Nonempty A] (risk : A → ℝ) : ℝ
+info: PhysProof/Foundations/InformationTheory/CompassionateDecision.lean:139:0: PhysProof.CompassionateDecision.expectation.{u_1} {X : Type u_1} [Fintype X] (p : FinDist X) (f : X → ℝ) : ℝ
+info: PhysProof/Foundations/InformationTheory/CompassionateDecision.lean:140:0: PhysProof.CompassionateDecision.totalVariation.{u_1} {X : Type u_1} [Fintype X] (p q : FinDist X) : ℝ
+info: PhysProof/Foundations/InformationTheory/CompassionateDecision.lean:273:0: PhysProof.CompassionateDecision.binaryJoint (r : ℝ) (hr₀ : 0 ≤ r) (hr₁ : r ≤ 1) : FinDist (Bool × Bool)
+info: PhysProof/Foundations/InformationTheory/CompassionateDecision.lean:274:0: PhysProof.CompassionateDecision.binaryLoss (h : ℝ) (danger protect : Bool) : ℝ
+info: PhysProof/Foundations/InformationTheory/CompassionateDecision.lean:332:0: PhysProof.CompassionateDecision.dominatedLoss (state action : Bool) : ℝ
+⚠ [2188/2188] Built PhysProof.Foundations.InformationTheory.CompassionateDecisionAudit (11s)
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED AUDIT: positive control detects sorryAx
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.belief_change_requires_mutual_information: 16158 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.threshold_crossing_requires_information: 16167 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.certain_belief_with_zero_information: 16078 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.minRisk_le: 6425 constants; axioms [Quot.sound, Classical.choice, propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.le_minRisk: 6425 constants; axioms [Quot.sound, Classical.choice, propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.minRisk_attained: 6878 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.policyRisk_const: 11843 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.value_of_information_nonneg: 12072 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.expectation_sub_le_totalVariation: 12505 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.robust_preference: 12506 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.totalVariation_symm: 6458 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.product_policyRisk_ge_minPrior: 11988 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.value_of_information_le_totalVariation: 13175 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.zero_information_zero_value: 16361 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.positive_value_requires_information: 16363 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.binary_fst_half: 12825 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.binary_snd_half: 12829 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.binary_information_pos: 16207 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.binary_prior_risk: 13161 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.binary_cue_risk: 13119 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.binary_cue_strict_improvement: 13213 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.binary_cue_advantage: 13169 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.positive_information_zero_decision_value: 16417 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.avoidable_harm_increases_expected_loss: 11447 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.history_dependent_response_requires_distinct_state: 12 constants; axioms []
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.CompassionateDecision.distinct_response_memory_card_bound: 3473 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.InformationTheory.Bayes.expected_bayesSurprise_eq_mutualInfo: 16085 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.InformationTheory.Bayes.mutualInfo_eq_zero_iff_indep: 16156 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.InformationTheory.CuriosityRewards.predictiveInfo_eq_expected_logLoss_saving: 16189 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.InformationTheory.CuriosityRewards.expected_logLoss_saving_bounds: 16220 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED PASS PhysProof.InformationTheory.CuriosityRewards.saving_negative_under_truth: 16491 constants; axioms [Quot.sound,
+ Classical.choice,
+ propext]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:69:0: UNCACHED AUDIT COMPLETE: 31 theorem roots; standard axioms only
+warning: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:68:0: Please, add a comment explaining the need for modifying the maxHeartbeat limit, as in
+set_option maxHeartbeats 0 in
+-- reason for change
+...
+
+Note: This linter can be disabled with `set_option linter.style.maxHeartbeats false`
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:88:0: 'PhysProof.CompassionateDecision.belief_change_requires_mutual_information' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:89:0: 'PhysProof.CompassionateDecision.threshold_crossing_requires_information' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:90:0: 'PhysProof.CompassionateDecision.certain_belief_with_zero_information' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:91:0: 'PhysProof.CompassionateDecision.minRisk_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:92:0: 'PhysProof.CompassionateDecision.le_minRisk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:93:0: 'PhysProof.CompassionateDecision.minRisk_attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:94:0: 'PhysProof.CompassionateDecision.policyRisk_const' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:95:0: 'PhysProof.CompassionateDecision.value_of_information_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:96:0: 'PhysProof.CompassionateDecision.expectation_sub_le_totalVariation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:97:0: 'PhysProof.CompassionateDecision.robust_preference' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:98:0: 'PhysProof.CompassionateDecision.totalVariation_symm' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:99:0: 'PhysProof.CompassionateDecision.product_policyRisk_ge_minPrior' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:100:0: 'PhysProof.CompassionateDecision.value_of_information_le_totalVariation' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:101:0: 'PhysProof.CompassionateDecision.zero_information_zero_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:102:0: 'PhysProof.CompassionateDecision.positive_value_requires_information' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:103:0: 'PhysProof.CompassionateDecision.binary_fst_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:104:0: 'PhysProof.CompassionateDecision.binary_snd_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:105:0: 'PhysProof.CompassionateDecision.binary_information_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:106:0: 'PhysProof.CompassionateDecision.binary_prior_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:107:0: 'PhysProof.CompassionateDecision.binary_cue_risk' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:108:0: 'PhysProof.CompassionateDecision.binary_cue_strict_improvement' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:109:0: 'PhysProof.CompassionateDecision.binary_cue_advantage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:110:0: 'PhysProof.CompassionateDecision.positive_information_zero_decision_value' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:111:0: 'PhysProof.CompassionateDecision.avoidable_harm_increases_expected_loss' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:112:0: 'PhysProof.CompassionateDecision.history_dependent_response_requires_distinct_state' does not depend on any axioms
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:113:0: 'PhysProof.CompassionateDecision.distinct_response_memory_card_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:114:0: 'PhysProof.InformationTheory.Bayes.expected_bayesSurprise_eq_mutualInfo' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:115:0: 'PhysProof.InformationTheory.Bayes.mutualInfo_eq_zero_iff_indep' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:116:0: 'PhysProof.InformationTheory.CuriosityRewards.predictiveInfo_eq_expected_logLoss_saving' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:117:0: 'PhysProof.InformationTheory.CuriosityRewards.expected_logLoss_saving_bounds' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+info: PhysProof/Foundations/InformationTheory/CompassionateDecisionAudit.lean:118:0: 'PhysProof.InformationTheory.CuriosityRewards.saving_negative_under_truth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Build completed successfully (2188 jobs).

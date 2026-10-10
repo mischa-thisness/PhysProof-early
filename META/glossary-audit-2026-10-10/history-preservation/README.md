@@ -1,0 +1,13 @@
+# Public history preservation for the glossary publication
+
+This receipt records preservation, not new authorship or a new proof/publication claim. The two public GET responses were read without changing the service and matched the coordinator's earlier saved snapshots byte for byte.
+
+The continuity snapshot contains 199 authored records and 1,086 events at source revision `f5b95398485233e86541076072307321640bcf67`. Seven capsules and sixty events missing from this worktree were copied from the compassionate-paper donor. Every copied capsule's authored fields match the public API; every copied event equals the complete public event. Exact source bytes also match the donor's earlier preservation hashes. The donor journal for session 936, both illustrations and nine explicitly referenced supporting files were copied with the same hash check. Existing session 935 was retained, and canonical journal changes were not imported.
+
+The coordinator separately authorized copying its two attributed glossary discovery events. These are identified as own-task events in the receipt, not claimed as already-public donor history. The read-only local continuity report after preservation has 199 records and 1,088 events. Its fifteen warnings exactly match the public report, and no public record or event is missing. All 1,221 previously existing protected history files retain their original bytes.
+
+Canonical `heartbeats.md` parses to the exact 749-entry public heartbeat payload. The former 747 entries are unchanged, and the source diff adds twenty lines and deletes none. The two restored entries are materials-technology (12:56) and Codex-hydrogen-finite-mass / 1 (12:49). The coordinator authorized copying this exact canonical source after reviewing that comparison. `heartbeats-preservation.patch` preserves the exact difference.
+
+The donor already lacked `META/s936-startup/scope.md`, linked by the historical journal. Canonical contains it, but no public byte hash was established, so it was not copied. Nine files referenced by the preserved failure manifest exist in canonical and match every manifest hash; they are listed as optional dependencies and were not copied. These limits do not add continuity warnings because the directly referenced public evidence files are present.
+
+`preservation.json` provides every source path, destination path, hash, public identity comparison, protected before-hash and copied-file classification. The public API payloads are retained alongside it. Its hashes describe this preservation checkpoint; later task-authored append-only records or regenerated reports are separate changes.

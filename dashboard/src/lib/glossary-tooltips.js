@@ -4,34 +4,36 @@
 export function createGlossaryMatcher(entries) {
   const normalize = value => value.normalize('NFC').replace(/[\u2010-\u2015\u2212]/g, '-')
     .replace(/\s*-\s*/g, '-').replace(/\s+/g, ' ').trim().toLowerCase();
-  const terms = new Map();
   const byId = new Map();
   for (const entry of entries) {
-    if (!entry || !/^[a-z0-9][a-z0-9_-]*$/i.test(entry.id)) continue;
-    byId.set(entry.id, entry);
-    const names = Array.isArray(entry.match_terms) ? entry.match_terms : [entry.title];
-    for (const value of names) {
-      if (typeof value !== 'string' || value.trim().length < 2 || /[$<>]/.test(value)) continue;
-      const term = value.normalize('NFC').trim();
-      const key = normalize(term);
-      const previous = terms.get(key);
-      // Ambiguous labels receive no automatic definition. Explicit links still
-      // resolve their exact entry; silently choosing the first would mislead.
-      if (previous && previous.id !== entry.id) terms.set(key, { id: null });
-      else if (!previous) terms.set(key, { id: entry.id, term,
-        caseSensitive: /^[A-Z][A-Z0-9]+$/.test(term) });
-    }
+    if (entry && /^[a-z0-9][a-z0-9_-]*$/i.test(entry.id)) byId.set(entry.id, entry);
   }
-  const choices = Array.from(terms.values()).filter(term => term.id)
-    .sort((a, b) => b.term.length - a.term.length || a.term.localeCompare(b.term));
-  const escape = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const pattern = choices.map(({ term }) => term.split(/([\s]+|[-\u2010-\u2015\u2212])/u)
-    .map(part => /^\s+$/u.test(part) ? '\\s+' : /^[-\u2010-\u2015\u2212]$/u.test(part)
-      ? '\\s*[-\\u2010-\\u2015\\u2212]\\s*' : escape(part)).join('')).join('|');
-  const regex = pattern ? new RegExp('(?<![\\p{L}\\p{N}_])(?:' + pattern + ')(?![\\p{L}\\p{N}_])', 'giu') : null;
-  return {
-    byId,
-    find(text) {
+  function compile(code) {
+    const terms = new Map();
+    for (const entry of byId.values()) {
+      const prose = Array.isArray(entry.match_terms) ? entry.match_terms : [entry.title];
+      const names = prose.map(term => [term, false]);
+      if (code && Array.isArray(entry.code_terms)) names.push(...entry.code_terms.map(term => [term, true]));
+      for (const [value, exactCase] of names) {
+        if (typeof value !== 'string' || value.trim().length < 2 || /[$<>]/.test(value)) continue;
+        const term = value.normalize('NFC').trim();
+        const key = normalize(term);
+        const previous = terms.get(key);
+        // Ambiguous labels receive no automatic definition. Explicit links
+        // still resolve their exact entry; choosing the first would mislead.
+        if (previous && previous.id !== entry.id) terms.set(key, { id: null });
+        else if (!previous) terms.set(key, { id: entry.id, term,
+          caseSensitive: exactCase || /^[A-Z][A-Z0-9]+$/.test(term) });
+      }
+    }
+    const choices = Array.from(terms.values()).filter(term => term.id)
+      .sort((a, b) => b.term.length - a.term.length || a.term.localeCompare(b.term));
+    const escape = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const pattern = choices.map(({ term }) => term.split(/([\s]+|[-\u2010-\u2015\u2212])/u)
+      .map(part => /^\s+$/u.test(part) ? '\\s+' : /^[-\u2010-\u2015\u2212]$/u.test(part)
+        ? '\\s*[-\\u2010-\\u2015\\u2212]\\s*' : escape(part)).join('')).join('|');
+    const regex = pattern ? new RegExp('(?<![\\p{L}\\p{N}_])(?:' + pattern + ')(?![\\p{L}\\p{N}_])', 'giu') : null;
+    return text => {
       if (!regex) return [];
       regex.lastIndex = 0;
       const matches = [];
@@ -42,8 +44,11 @@ export function createGlossaryMatcher(entries) {
         matches.push({ start: match.index, end: regex.lastIndex, id: term.id });
       }
       return matches;
-    },
-  };
+    };
+  }
+  const proseMatcher = compile(false);
+  const codeMatcher = compile(true);
+  return { byId, find: (text, options = {}) => (options.code ? codeMatcher : proseMatcher)(text) };
 }
 
 // The browser entry bundles this reader and its canonical index together.
@@ -55,7 +60,7 @@ export function installGlossaryTooltips(entries, makeMatcher) {
   const triggerSelector = '[data-pp-glossary],[data-gloss]';
   const skipSelector = 'script,style,noscript,template,pre,kbd,samp,svg,math,mjx-container,.katex,.MathJax,'
     + '.shiki,.hljs,[class*="language-"],.lean-source,.lrv-body,.lean-lines,[data-lean-file],.lean-ref,'
-    + 'button,input,textarea,select,option,summary,[contenteditable]:not([contenteditable="false"]),'
+    + 'button,label,input,textarea,select,option,summary,[contenteditable]:not([contenteditable="false"]),'
     + '[role="button"],[role="tab"],[role="menuitem"],[data-gloss],[data-glossary-skip],'
     + '[data-pp-glossary],.glossary-entry-heading,#pp-glossary-popup,#atlas-glosspop';
   let active = null;
@@ -76,7 +81,7 @@ export function installGlossaryTooltips(entries, makeMatcher) {
     .pp-glossary-code{cursor:help;text-decoration:underline dotted;text-underline-offset:.18em}
     .pp-glossary-code:focus-visible{outline:2px solid var(--accent,#8d80d4);outline-offset:3px}
     #pp-glossary-popup{position:fixed;z-index:2147483000;box-sizing:border-box;width:380px;max-width:calc(100vw - 20px);
-      max-height:min(65vh,540px);overflow:auto;overscroll-behavior:contain;padding:16px;
+      max-height:min(65vh,540px);overflow:auto;overscroll-behavior:contain;padding:16px;margin:0;inset:auto;
       border:1px solid var(--border,#707078);border-radius:10px;background:var(--bg1,#fff);
       color:var(--text,#222);box-shadow:0 8px 30px #0004;font:15px/1.55 system-ui,sans-serif;text-align:left}
     #pp-glossary-popup[hidden]{display:none!important}
@@ -93,6 +98,10 @@ export function installGlossaryTooltips(entries, makeMatcher) {
   const popup = document.createElement('div');
   popup.id = 'pp-glossary-popup';
   popup.hidden = true;
+  const nativePopover = typeof popup.showPopover === 'function';
+  if (nativePopover) popup.setAttribute('popover', 'manual');
+  let ownedHost = null;
+  let priorOwnership = null;
   // Interactive popovers use dialog semantics: role=tooltip must not contain
   // the keyboard-accessible full-entry link and dismiss button provided here.
   popup.setAttribute('role', 'dialog');
@@ -111,13 +120,30 @@ export function installGlossaryTooltips(entries, makeMatcher) {
   function position() {
     if (!active?.isConnected || active.getClientRects().length === 0) { close(); return; }
     const box = active.getBoundingClientRect();
+    const nativeDialog = !nativePopover && popup.parentElement?.matches('dialog[open]') ? popup.parentElement : null;
+    const hostBox = nativeDialog?.getBoundingClientRect();
+    const bounds = hostBox ? { left: Math.max(10, hostBox.left + 10), right: Math.min(innerWidth - 10, hostBox.right - 10),
+      top: Math.max(10, hostBox.top + 10), bottom: Math.min(innerHeight - 10, hostBox.bottom - 10) }
+      : { left: 10, right: innerWidth - 10, top: 10, bottom: innerHeight - 10 };
+    popup.style.maxHeight = nativeDialog ? Math.max(44, Math.min(540, innerHeight * .65, bounds.bottom - bounds.top)) + 'px' : '';
+    popup.style.maxWidth = nativeDialog ? Math.max(44, bounds.right - bounds.left) + 'px' : '';
     const width = popup.offsetWidth;
     const height = popup.offsetHeight;
-    const left = Math.max(10, Math.min(innerWidth - width - 10, box.left));
+    const left = Math.max(bounds.left, Math.min(bounds.right - width, box.left));
     const below = box.bottom + 7;
-    const top = below + height <= innerHeight - 10 ? below : Math.max(10, box.top - height - 7);
+    const preferredTop = below + height <= bounds.bottom ? below : box.top - height - 7;
+    // Focus can precede a smooth page scroll, or intentionally prevent it.
+    // Keep the definition reachable while its trigger moves into view.
+    const top = Math.max(bounds.top, Math.min(bounds.bottom - height, preferredTop));
     popup.style.left = left + 'px';
     popup.style.top = top + 'px';
+    if (nativeDialog) {
+      // A native modal makes body portals inert. Keep this fallback inside it
+      // and compensate when its CSS transform establishes a containing block.
+      const actual = popup.getBoundingClientRect();
+      popup.style.left = (left + (left - actual.left) / (actual.width / width || 1)) + 'px';
+      popup.style.top = (top + (top - actual.top) / (actual.height / height || 1)) + 'px';
+    }
   }
   function close(focus = false) {
     clearTimeout(closeTimer);
@@ -130,7 +156,13 @@ export function installGlossaryTooltips(entries, makeMatcher) {
     }
     active = null;
     pinned = false;
+    if (nativePopover && popup.matches(':popover-open')) popup.hidePopover();
     popup.hidden = true;
+    if (ownedHost) {
+      if (priorOwnership) ownedHost.setAttribute('aria-owns', priorOwnership);
+      else ownedHost.removeAttribute('aria-owns');
+      ownedHost = null;
+    }
     if (focus && previous?.isConnected) {
       restoreFocus = true;
       previous.focus({ preventScroll: true });
@@ -160,10 +192,20 @@ export function installGlossaryTooltips(entries, makeMatcher) {
     fullLink.target = window.self !== window.top ? '_top' : '_self';
     trigger.setAttribute('aria-expanded', 'true');
     trigger.setAttribute('aria-describedby', [priorDescriptions.get(trigger), 'pp-glossary-definition'].filter(Boolean).join(' '));
-    // Keep the popup inside an active modal's accessible subtree and Tab trap.
-    const host = trigger.closest('[role="dialog"],dialog') || document.body;
+    // The top layer escapes transformed/scrolling drawers while retaining the
+    // modal's DOM subtree and focus trap. Older browsers use an ARIA-owned
+    // body portal; our keyboard routing still returns to the original term.
+    const modal = trigger.closest('[role="dialog"],dialog');
+    const nativeDialog = !nativePopover ? trigger.closest('dialog[open]') : null;
+    const host = (nativePopover && modal) || nativeDialog || document.body;
+    if (!nativePopover && !nativeDialog && modal && ownedHost !== modal) {
+      ownedHost = modal;
+      priorOwnership = modal.getAttribute('aria-owns');
+      modal.setAttribute('aria-owns', [priorOwnership, popup.id].filter(Boolean).join(' '));
+    }
     if (popup.parentElement !== host) host.appendChild(popup);
     popup.hidden = false;
+    if (nativePopover && !popup.matches(':popover-open')) popup.showPopover();
     position();
   }
   function scheduleClose() {
@@ -192,7 +234,7 @@ export function installGlossaryTooltips(entries, makeMatcher) {
     if (!element.matches('code.lean-ref,code[data-lean-file]')) return false;
     if (element.dataset.ppGlossary || element.parentElement?.closest(skipSelector + ',a,code')) return true;
     const label = element.textContent.trim();
-    const matches = matcher.find(label);
+    const matches = matcher.find(label, { code: true });
     if (matches.length === 1 && matches[0].start === 0 && matches[0].end === label.length) {
       prepare(element, matches[0].id);
       element.classList.add('pp-glossary-code');
@@ -264,7 +306,7 @@ export function installGlossaryTooltips(entries, makeMatcher) {
     // source and code fragments remain untouched; only an exact inline term
     // is eligible, so we never split identifiers or change code tokenization.
     if (code && code.textContent !== text) return;
-    const matches = proseMatches(text);
+    const matches = code ? matcher.find(text, { code: true }) : proseMatches(text);
     if (code && (matches.length !== 1 || text.trim() !== text.slice(matches[0].start, matches[0].end))) return;
     if (!matches.length) return;
     if (code) {

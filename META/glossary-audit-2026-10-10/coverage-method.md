@@ -10,7 +10,7 @@ Session 936, 2026-10-10. This receipt describes the coverage guard and the cover
 
 ## Repeatable guard
 
-- `python3 scripts/check-glossary-coverage.py --self-test`: 23 regression tests, covering malformed markup and metadata, duplicate IDs, broken references, ambiguous precise terms, source path escape, source/editorial review separation, new corpus discovery and required concept IDs.
+- `python3 scripts/check-glossary-coverage.py --self-test`: 24 regression tests, covering malformed markup and metadata, duplicate IDs, broken references, ambiguous precise terms, source path escape, source/editorial review separation, new corpus discovery and required concept IDs.
 - `python3 scripts/check-glossary-semantic.py --self-test`: 8 synthetic fixtures, retaining the original wrong-target regression and checking complete-label matching rather than partial hyphenated words.
 - `python3 scripts/check-glossary-coverage.py --corpus --gate --output META/glossary-audit-2026-10-10/coverage-final.json`: structural and mapping gate with a hashed lexical corpus receipt.
 - `python3 scripts/check-glossary-semantic.py`: semantic target check for labels that precisely resolve through IDs, titles or explicit `match_terms`.
@@ -29,3 +29,17 @@ Findings were sent to the glossary content editor. They included missing hypothe
 ## Limits
 
 Authored concept requirements and lexical mentions provide a repeatable gap queue. They cannot prove that every relevant idea in an evolving research project has been recognized. Corpus mentions include historical journals and papers, which are kept immutable; they do not imply those old claims are current. Unknown descriptive link labels are not certified by the semantic linter. Actual reader tooltip behavior is validated by the dashboard runtime tests, separately from this corpus inventory.
+
+## Integrated final findings
+
+The final source contains **604 entries**, up from 540: 41 additions from the initial content/domain audit, two entries preserved from the concurrently published compassionate-intelligence paper, 16 further concepts needed by that paper and five workflow concepts. The precise vocabulary map contains **1,425 forms**. It mirrors the integrated entry source; the accompanying notes record deliberately suppressed generic forms and canonical owners for duplicate concepts.
+
+The authored mapping covers **47 paper/essay sources, 75 Lean source directories, 679 Lean modules and 45 current top-level manuals**. Its required lists refer to **300 distinct glossary concepts**. These are explicit reader-concept requirements, not a semantic census of every declaration. Generated Python caches and hidden tooling directories do not count as new papers; a new source-paper directory still fails the gate until mapped.
+
+The integrated gate reports **zero hard findings and one advisory category**: **504 entries remain pending source verification**. All **604** have dated editorial review records; **100** have source-review records. These metadata counts must not be read as 604 independently source-verified scientific definitions.
+
+The final lexical receipt reads **1351 files** across the selected paper, essay, manual, journal, heartbeat and Nature corpus. It records mentions of **550 concepts** and no lexical mention for **54 concepts** using the configured precise forms, with **84981 total occurrences**. A missing mention can reflect a dashboard-only concept, different wording or the chosen corpus boundary; it is a review queue rather than proof of missing glossary coverage. Code fences and script/style/SVG content are excluded. The prefix-trie matcher preserves longest complete matches and was cross-checked against the earlier flat matcher with identical counts and per-file inventories on the same corpus.
+
+Validation completed: **24 coverage regression tests**, **8 semantic-link fixtures**, strict semantic-link check, and the structural/concept gate all pass. Python syntax and the edited session-script shell syntax pass. The repository's `glossary-test` target runs both guards, generation parity/freshness and browser reader tests; `verify-checkout.py` invokes it after the dashboard build. `make glossary-semantic` now propagates findings instead of suppressing them. Browser and publication evidence remain in the coordinator's separate integration receipts.
+
+`coverage-final.json` includes exact hashes for the entry source, authored mapping, generated glossary and every scanned corpus file. These hashes identify its observed inputs even before the final source commit is named. Later source or corpus edits require a new receipt; neither this note nor a Git timestamp renews an old receipt.

@@ -611,9 +611,9 @@ VS_SUSPICIOUS=${VS_SUSPICIOUS:-0}
 VS_LIKELY_BUG=${VS_LIKELY_BUG:-0}
 GS_FAIL=$(grep -cE 'FAIL|drift' "$TMPDIR_END/glossary-semantic-end.log" 2>/dev/null || true); GS_FAIL=${GS_FAIL:-0}
 DF_STALE=$(grep -cE 'stale|drift' "$TMPDIR_END/doc-freshness-end.log" 2>/dev/null || true); DF_STALE=${DF_STALE:-0}
-# Glossary coverage: hard = UI->glossary links with no entry (the gate class);
-# advisory = unregistered new paper/essay + changelog staleness. Parse the JSON
-# the check writes (relative path; the script cd's to repo toplevel up top).
+# Glossary coverage: hard = schema/link/matcher defects, missing required concepts,
+# or unmapped papers/source domains. Source-review gaps, new modules/manuals and
+# changelog age are advisory. Parse stable JSON keys from the expanded checker.
 GC_LOG="$TMPDIR_END/glossary-coverage-end.log"
 if [ -f "$GC_LOG" ]; then
     GC_HARD=$(python3 -c "import json; print(json.load(open('$GC_LOG')).get('hard_findings',0))" 2>/dev/null || echo 0)

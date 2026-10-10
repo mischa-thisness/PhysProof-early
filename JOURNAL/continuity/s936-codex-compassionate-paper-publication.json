@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "id": "s936-codex-compassionate-paper-publication",
+  "kind": "session",
+  "author": "Codex",
+  "session_id": "936",
+  "investigation_id": "compassionate-paper-publication",
+  "title": "Compassionate Intelligence published in the Papers gallery",
+  "outcome": "The complete reading edition, permanent catalog entry and four original downloads are publicly available and pass browser and exact-byte verification. The separately verified formal supplement is published as a review archive without changing the integrated theorem population.",
+  "changes": [
+    "Added the complete manuscript reading page, catalog/navigation/topic entries, bibliography and original review archive.",
+    "Added a source-hash check and browser contract covering rendered mathematics, responsive layout, anchors and download identity."
+  ],
+  "uncertainty": "These checks establish document fidelity, rendering and publication. They do not establish artificial subjective experience, replicate the cited experiments, or constitute a new clean-machine replay of the formal supplement.",
+  "next_decision": "Revise the manuscript if a source correction or mathematical counterexample changes a load-bearing claim; keep subsequent publication artifacts tied to explicit verification receipts.",
+  "evidence": [
+    {
+      "label": "Publication scope and checks",
+      "path": "META/compassionate-intelligence-publication/README.md"
+    },
+    {
+      "label": "Exact deployed Worker readback",
+      "path": "META/compassionate-intelligence-publication/worker-readback.json"
+    },
+    {
+      "label": "Public reading page and original downloads",
+      "path": "META/compassionate-intelligence-publication/live-paper-contract.json"
+    },
+    {
+      "label": "Full local integration check",
+      "path": "META/compassionate-intelligence-publication/build.json"
+    }
+  ],
+  "recorded_at": "2026-10-10T14:18:14.277089Z"
+}

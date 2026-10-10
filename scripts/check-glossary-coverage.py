@@ -140,7 +140,8 @@ def discover(root: Path = ROOT) -> dict[str, list[str]]:
     # Include intermediate directories, so a new field cannot hide inside a known parent.
     domains = sorted(set(domains) | {str(parent) for p in modules for parent in Path(p).parents
                                     if parent not in {Path("."), Path("PhysProof")}})
-    papers = sorted(p.relative_to(root).as_posix() for p in (root / "Papers").iterdir() if p.is_dir()) if (root / "Papers").exists() else []
+    papers = sorted(p.relative_to(root).as_posix() for p in (root / "Papers").iterdir()
+                    if p.is_dir() and not p.name.startswith(".") and p.name not in {"__pycache__", "node_modules"}) if (root / "Papers").exists() else []
     papers += sorted(p.relative_to(root).as_posix() for p in (root / "dashboard/src/assets").glob("*.js")
                      if p.stem.endswith(("-paper", "-essay")))
     docs = sorted(p.relative_to(root).as_posix() for p in (root / "docs").glob("*.md"))
@@ -163,7 +164,7 @@ def audit_entries(entries: object, root: Path = ROOT) -> dict:
     if not isinstance(entries, list):
         return {"errors": [{"code": "entries-type", "term": "", "detail": "entries must be an array"}],
                 "warnings": [], "reviewed_entries": 0, "unreviewed_entries": [],
-                "pending_source_verification": [], "editorial_reviewed_entries": 0, "match_terms": 0}
+                "pending_source_verification": [], "editorial_reviewed_entries": 0, "match_terms": 0, "code_terms": 0}
     ids = Counter(e.get("id") for e in entries if isinstance(e, dict) and isinstance(e.get("id"), str))
     anchors = set(ids)
     template = root / "dashboard/src/html/glossary-template.html"
@@ -183,6 +184,8 @@ def audit_entries(entries: object, root: Path = ROOT) -> dict:
         if count > 1:
             error("duplicate-id", id, f"{count} entries share this ID")
     matches: dict[str, set[str]] = defaultdict(set)
+    prose_terms: set[str] = set()
+    code_terms: set[str] = set()
     unreviewed = []
     editorial_reviewed = 0
     categories: dict[str, str] = {}
@@ -204,18 +207,23 @@ def audit_entries(entries: object, root: Path = ROOT) -> dict:
             error("category-title-drift", str(id), category["id"])
         else:
             categories[category["id"]] = category["title"]
-        for field in ("aliases", "match_terms"):
-            values = entry.get(field)
+        for field in ("aliases", "match_terms", "code_terms"):
+            values = entry.get(field, [] if field == "code_terms" else None)
             if not isinstance(values, list) or any(not isinstance(x, str) or not x.strip() for x in values):
                 error("invalid-" + field, str(id), f"{field} must be an array of nonempty strings")
                 continue
-            if field == "match_terms":
+            if field in ("match_terms", "code_terms"):
                 for value in values:
                     normalized = normalize_term(value)
-                    if len(normalized) < 3 and not re.fullmatch(r"(?:[A-Z]{2}|\dσ)", value):
+                    if field == "match_terms" and len(normalized) < 3 and not re.fullmatch(r"(?:[A-Z]{2}|\dσ)", value):
                         error("short-match-term", str(id), value)
+                    if field == "code_terms" and len(normalized) < 2:
+                        error("short-code-term", str(id), value)
                     if re.search(r"[$<>]", value):
                         error("unsupported-match-term", str(id), value)
+                    (prose_terms if field == "match_terms" else code_terms).add(normalized)
+                    # Inline code enables both vocabularies, so a code-only
+                    # label must not ambiguously name another prose entry.
                     matches[normalized].add(str(id))
         if isinstance(entry.get("html"), str):
             markup = parse_html(entry["html"])
@@ -280,7 +288,8 @@ def audit_entries(entries: object, root: Path = ROOT) -> dict:
         warnings.append({"code": "pending-source-verification", "detail": f"{len(unreviewed)} entries have no valid source-verification record; editorial review is counted separately"})
     return {"errors": errors, "warnings": warnings, "reviewed_entries": len(entries) - len(unreviewed),
             "unreviewed_entries": unreviewed, "pending_source_verification": unreviewed,
-            "editorial_reviewed_entries": editorial_reviewed, "match_terms": len(matches)}
+            "editorial_reviewed_entries": editorial_reviewed, "match_terms": len(prose_terms),
+            "code_terms": len(code_terms)}
 
 
 def audit_mapping(mapping: object, ids: set[str], inventory: dict, root: Path = ROOT) -> dict:

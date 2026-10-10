@@ -5076,8 +5076,8 @@ Editorially reviewed 2026-10-10 · independent source verification pending
 
 ## $\mathbb{R}$ / $\mathbb{C}$ / RCLike {#rclike}
 
-<p class="entry-definition"><code>RCLike 𝕜</code> (formerly <code>IsROrC</code>) is the Mathlib typeclass abstracting the common structure of $\mathbb{R}$ and the <a href="#complex-numbers">complex numbers</a> $\mathbb{C}$ — a complete normed field with a conjugation, real part, and absolute value satisfying the expected laws. It lets a result proved for an abstract <code>RCLike</code> field instantiate to both scalar fields; the concrete fields are <a href="#lean-noncomputable">noncomputable</a> as analytic objects, and numeric goals over them are typically closed by <a href="#tactic-norm-num">norm_num</a>.</p>
-<!--P:rclike--><details><summary>Intuition and limits</summary><div class="plain"><div aria-hidden="true" class="plain-svg"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 80 80"><line stroke="var(--fg-dim)" stroke-width="1.6" x1="10" x2="34" y1="22" y2="22"></line><circle cx="22" cy="22" fill="currentColor" r="2.4" stroke="none"></circle><line stroke="var(--fg-dim)" stroke-width="1.4" x1="58" x2="58" y1="10" y2="34"></line><line stroke="var(--fg-dim)" stroke-width="1.4" x1="46" x2="70" y1="22" y2="22"></line><circle cx="63" cy="17" fill="var(--accent2)" r="2.4" stroke="none"></circle><path d="M22 30 L40 54" stroke="var(--ok)" stroke-width="1.6"></path><path d="M58 38 L40 54" stroke="var(--ok)" stroke-width="1.6"></path><circle cx="40" cy="60" fill="none" r="10" stroke="var(--heading)" stroke-width="1.8"></circle><path d="M36 60 L44 60 M40 56 L40 64" stroke="var(--heading)" stroke-width="1.4"></path></svg></div><p class="plain-text"><p>$\mathbb{R}$ and $\mathbb{C}$ are two different number systems, but for huge swaths of analysis they behave like fraternal twins — both are complete, both let you take norms and absolute values, both support the same calculus. <strong>RCLike</strong> (once called <code>IsROrC</code>) is a Lean typeclass that bottles up <em>exactly</em> the structure the two share and nothing more. The payoff is that a single theorem stated over an abstract <code>RCLike</code> field <code>𝕜</code> automatically covers both the real and the <a href="#complex-numbers">complex</a> case at once, instead of forcing two near-identical copies. PhysProof leans on it heavily so its Hilbert-space and operator results hold uniformly over $\mathbb{R}$ and $\mathbb{C}$.</p></p></div></details><!--/P-->
+<p class="entry-definition"><code>RCLike 𝕜</code> (formerly <code>IsROrC</code>) is the Mathlib typeclass abstracting the common structure of $\mathbb{R}$ and the <a href="#complex-numbers">complex numbers</a> $\mathbb{C}$ — a complete normed field with a conjugation, real part, and absolute value satisfying the expected laws. It lets a result proved for an abstract <code>RCLike</code> field instantiate to both scalar fields; some library constructions over these fields use <a href="#lean-noncomputable">noncomputable definitions</a>. That marker concerns executable-code availability, not inherent noncomputability of every represented object. Suitable numeric goals can be closed by <a href="#tactic-norm-num">norm_num</a>.</p>
+<!--P:rclike--><details><summary>Intuition and limits</summary><div class="plain"><div aria-hidden="true" class="plain-svg"><svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 80 80"><line stroke="var(--fg-dim)" stroke-width="1.6" x1="10" x2="34" y1="22" y2="22"></line><circle cx="22" cy="22" fill="currentColor" r="2.4" stroke="none"></circle><line stroke="var(--fg-dim)" stroke-width="1.4" x1="58" x2="58" y1="10" y2="34"></line><line stroke="var(--fg-dim)" stroke-width="1.4" x1="46" x2="70" y1="22" y2="22"></line><circle cx="63" cy="17" fill="var(--accent2)" r="2.4" stroke="none"></circle><path d="M22 30 L40 54" stroke="var(--ok)" stroke-width="1.6"></path><path d="M58 38 L40 54" stroke="var(--ok)" stroke-width="1.6"></path><circle cx="40" cy="60" fill="none" r="10" stroke="var(--heading)" stroke-width="1.8"></circle><path d="M36 60 L44 60 M40 56 L40 64" stroke="var(--heading)" stroke-width="1.4"></path></svg></div><div class="plain-text"><p>$\mathbb{R}$ and $\mathbb{C}$ are two different number systems, but for huge swaths of analysis they behave like fraternal twins — both are complete, both let you take norms and absolute values, both support the same calculus. <strong>RCLike</strong> (once called <code>IsROrC</code>) is a Lean typeclass that bottles up <em>exactly</em> the structure the two share and nothing more. The payoff is that a single theorem stated over an abstract <code>RCLike</code> field <code>𝕜</code> automatically covers both the real and the <a href="#complex-numbers">complex</a> case at once, instead of forcing two near-identical copies. PhysProof leans on it heavily so its Hilbert-space and operator results hold uniformly over $\mathbb{R}$ and $\mathbb{C}$.</p></div></div></details><!--/P-->
 
 
 
@@ -5693,3 +5693,213 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated sco
 
 
 Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.
+
+## Value of information {#value-of-information}
+
+<p class="entry-definition">The value of information is the reduction in optimal expected loss made possible by observing a signal before acting. In a finite decision problem, free optional information has nonnegative value because the agent can ignore it. Positive statistical dependence alone does not guarantee a useful decision: every observation may still favor the same action. The value depends on the probability model, available actions and chosen loss.</p>
+<!--P:value-of-information--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 58V20M12 58H68"/><path d="M19 30H63M19 46H63"/><path d="M55 31V44M50 39L55 45L60 39"/><circle cx="29" cy="30" r="3"/><circle cx="29" cy="46" r="3"/></svg></div><p class="plain-text">A weather forecast can help choose whether to carry an umbrella. Its value is the avoidable cost of getting that choice wrong, not the number of details in the forecast. If carrying an umbrella is already best in every possible case, an informative forecast may change no decision. This example illustrates a stated decision model; it does not establish that the forecast is accurate or decide whose welfare should matter.</p></div></details><!--/P-->
+<p><a href="/compassionate-intelligence#information-has-decision-value-only-relative-to-an-objective">Compassionate Intelligence, Section 5</a>, proves the finite result and its information bounds. The paper’s separate review archive supplies its Lean source and verification record; the supplement is not included in the dashboard’s global proof counts. See <a href="#mutual-information">mutual information</a>.</p>
+
+Source reviewed 2026-10-10 at revision d558cd5f94e2 · Compared with the published manuscript and its explicit model and normative limits; no new independent proof replay or empirical verification is claimed.
+
+## Functional care {#functional-care}
+
+<p class="entry-definition">Functional care is the paper’s proposed criterion for assistance: retain relevant encounters, estimate another’s condition with appropriate uncertainty, choose actions under an explicit commitment to welfare and agency, and respond to correction and outcomes. It can be evaluated through actual benefit, consent and responsive behavior. It does not assert that a system shares another’s felt experience or is itself a moral patient.</p>
+<!--P:functional-care--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="29" r="9"/><circle cx="60" cy="29" r="9"/><path d="M13 48H27M53 48H67M31 24H49L44 19M49 24L44 29M49 46H31L36 41M31 46L36 51"/><path d="M20 59C30 71 50 71 60 59"/></svg></div><p class="plain-text">A useful assistant remembers that a person refused one form of help, proposes another, and checks whether it actually helps. The test is what the interaction enables and how it respects correction, not whether the assistant produces comforting words. The example does not reveal the assistant’s private experience, and benefit must be measured rather than assumed.</p></div></details><!--/P-->
+<p><a href="/compassionate-intelligence">Compassionate Intelligence</a> connects this proposed framework to finite decision theory, biological and hardware evidence, and an explicitly prospective experiment. An ethical commitment supplies the welfare objective; physics alone does not supply it.</p>
+
+Source reviewed 2026-10-10 at revision d558cd5f94e2 · Compared with the published manuscript and its explicit model and normative limits; no new independent proof replay or empirical verification is claimed.
+
+## Loss function {#loss-function}
+
+<p class="entry-definition">A loss function assigns a numerical cost to an outcome and an action or prediction. Expected loss averages that cost under a specified probability law.</p>
+<p class="entry-scope">The choice of loss expresses the decision objective. A prediction score does not become a measure of welfare merely because its variables are given human meanings.</p>
+<!--P:loss-function--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 60H68M18 60V42H30V60M34 60V30H46V60M50 60V18H62V60"/></svg></div><p class="plain-text">An umbrella decision can count getting wet and carrying an unnecessary umbrella differently. The score makes those choices explicit; it does not decide which costs a person ought to accept.</p></div></details><!--/P-->
+<p>Source: <a href="/compassionate-intelligence">Compassionate Intelligence</a>.</p>
+
+Source reviewed 2026-10-10 at revision f5b953984852 · Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted.
+
+## Bayes risk {#bayes-risk}
+
+<p class="entry-definition">Bayes risk is the least expected loss achievable by the allowed decision rules under a specified probability model and information available to the decision maker.</p>
+<p class="entry-scope">Finite nonempty action and observation spaces ensure minima in the paper’s model. An optimal modeled decision need not be optimal under the actual outcome law, and an algorithm may fail to find that optimum.</p>
+<!--P:bayes-risk--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><circle cx="22" cy="40" r="12"/><circle cx="58" cy="40" r="12"/><path d="M34 40H46M40 34L46 40L40 46"/></svg></div><p class="plain-text">Choose the best umbrella rule using the forecast model and the costs you declared. It is best for that model; a badly calibrated forecast can still produce poor choices.</p></div></details><!--/P-->
+<p>Source: <a href="/compassionate-intelligence">Compassionate Intelligence</a>.</p>
+
+Source reviewed 2026-10-10 at revision f5b953984852 · Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted.
+
+## Logarithmic score / log loss {#logarithmic-score}
+
+<p class="entry-definition">Logarithmic loss penalizes a probability forecast q at outcome y by −log q(y). Lower expected loss is better; a forecast assigning zero probability to an outcome that occurs has infinite loss under the extended-real convention.</p>
+<p class="entry-scope">The paper uses natural logarithms and support restrictions. This loss is unbounded near zero, so bounded-loss robustness theorems require a probability floor or another separately justified assumption.</p>
+<!--P:logarithmic-score--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 64V16M12 64H68M18 54C30 54 40 26 64 24"/><circle cx="44" cy="36" r="4"/></svg></div><p class="plain-text">A confident wrong forecast receives a much larger penalty than a cautious one. This is a scoring convention for predictions, not a direct measurement of suffering.</p></div></details><!--/P-->
+<p>Source: <a href="/compassionate-intelligence">Compassionate Intelligence</a>.</p>
+
+Source reviewed 2026-10-10 at revision f5b953984852 · Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted.
+
+## Proper scoring rule {#proper-scoring-rule}
+
+<p class="entry-definition">A proper scoring rule is a forecast evaluation rule whose expected score is optimized by reporting the true probability law. For a loss convention, truthful reporting minimizes expected loss; strict propriety makes the optimum unique.</p>
+<p class="entry-scope">The expectation and optimization refer to the stated distribution and forecasting class. Propriety does not certify model calibration, causal interpretation or ethical adequacy.</p>
+<!--P:proper-scoring-rule--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 24H66M14 40H66M14 56H66"/><circle cx="26" cy="24" r="5"/><circle cx="52" cy="40" r="5"/><circle cx="36" cy="56" r="5"/></svg></div><p class="plain-text">The scoring rule rewards honest probabilities when outcomes follow the law used to evaluate it. It cannot make an inaccurate weather model accurate by itself.</p></div></details><!--/P-->
+<p>Source: <a href="/compassionate-intelligence">Compassionate Intelligence</a>.</p>
+
+Source reviewed 2026-10-10 at revision f5b953984852 · Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted.
+
+## Total variation distance {#total-variation-distance}
+
+<p class="entry-definition">Total variation distance between two probability laws is the largest difference they assign to the same measurable event. For finite laws P and Q it is one half of the sum of |P(x) − Q(x)|, and lies between zero and one.</p>
+<p class="entry-scope">A small numerical error is not necessarily small total variation: point masses at distinct outputs have distance one even when the outputs are very close in a numerical metric.</p>
+<!--P:total-variation-distance--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 60H68M18 60V42H30V60M34 60V30H46V60M50 60V18H62V60"/></svg></div><p class="plain-text">Two forecasters can be compared by finding the event on which their probability assignments disagree most. This compares probability laws, not the physical distance between outcomes.</p></div></details><!--/P-->
+<p>Source: <a href="/compassionate-intelligence">Compassionate Intelligence</a>.</p>
+
+Source reviewed 2026-10-10 at revision f5b953984852 · Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted.
+
+## Pinsker inequality {#pinsker-inequality}
+
+<p class="entry-definition">Pinsker’s inequality bounds total variation by relative entropy: TV(P,Q) ≤ √(D_KL(P∥Q)/2) when relative entropy uses natural logarithms and total variation has the half-L1 normalization.</p>
+<p class="entry-scope">For information in bits, the square root contains an additional factor ln 2. The Compassionate Intelligence paper cites this inequality; it does not claim its Pinsker step as a newly kernel-checked theorem.</p>
+<!--P:pinsker-inequality--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><circle cx="22" cy="40" r="12"/><circle cx="58" cy="40" r="12"/><path d="M34 40H46M40 34L46 40L40 46"/></svg></div><p class="plain-text">An information-based upper bound can limit how far two probability assignments differ. The bound does not identify the real-world variables or establish the correctness of either assignment.</p></div></details><!--/P-->
+<p>Source: <a href="/compassionate-intelligence">Compassionate Intelligence</a>.</p>
+
+Source reviewed 2026-10-10 at revision f5b953984852 · Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted.
+
+## Model misspecification {#model-misspecification}
+
+<p class="entry-definition">Model misspecification is a mismatch between a model’s assumptions or probability law and the process it is intended to represent. A theorem evaluated under model q therefore need not give the same performance guarantee under actual law P.</p>
+<p class="entry-scope">The paper also distinguishes model-averaged guarantees from guarantees for each fixed source. An update may worsen a source-specific prediction even when that source has positive prior support; that example is not by itself proof that the source was excluded from the model class.</p>
+<!--P:model-misspecification--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 64V16M12 64H68M18 54C30 54 40 26 64 24"/><circle cx="44" cy="36" r="4"/></svg></div><p class="plain-text">A forecast can optimize its internal score while systematically misunderstanding local weather. Having the right possibility on a list does not ensure that every update improves its prediction.</p></div></details><!--/P-->
+<p>Source: <a href="/compassionate-intelligence">Compassionate Intelligence</a>.</p>
+
+Source reviewed 2026-10-10 at revision f5b953984852 · Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted.
+
+## Coupling of probability distributions {#probability-coupling}
+
+<p class="entry-definition">A coupling is a joint probability distribution whose marginals are the two laws being compared. For finite laws on the same space, a maximal coupling can make the probability of unequal outcomes equal their total variation distance.</p>
+<p class="entry-scope">The paper constructs couplings to compare complete finite trajectories under explicit conditional error bounds. Choosing a joint mathematical comparison does not assert that two physical systems share a causal connection or an independent error mechanism.</p>
+<!--P:probability-coupling--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 24H66M14 40H66M14 56H66"/><circle cx="26" cy="24" r="5"/><circle cx="52" cy="40" r="5"/><circle cx="36" cy="56" r="5"/></svg></div><p class="plain-text">Two forecast simulations can share random choices so they agree as often as their individual probabilities allow. This is a comparison device; it does not physically connect the weather systems.</p></div></details><!--/P-->
+<p>Source: <a href="/compassionate-intelligence">Compassionate Intelligence</a>.</p>
+
+Source reviewed 2026-10-10 at revision f5b953984852 · Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted.
+
+## Pain and nociception {#pain-nociception}
+
+<p class="entry-definition">Pain refers to a personal aversive experience involving sensation and emotion, connected with actual or possible bodily damage or a similar experience. Nociception is neural encoding of potentially harmful stimuli; it need not produce pain.</p>
+<p class="entry-scope">IASP distinguishes the experience from sensory-neuron activity and recognizes that inability to communicate does not rule out pain. The paper uses this distinction to limit what neural, behavioral and machine measurements can establish.</p>
+<!--P:pain-nociception--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 60H68M18 60V42H30V60M34 60V30H46V60M50 60V18H62V60"/></svg></div><p class="plain-text">A withdrawal response and a person’s experience answer different questions. An alarm signal alone cannot tell the whole story of an experience; this comparison is not a diagnostic test.</p></div></details><!--/P-->
+<p>Source: <a href="/compassionate-intelligence">Compassionate Intelligence</a>; <a href="https://www.iasp-pain.org/resources/terminology/">IASP terminology</a>.</p>
+
+Source reviewed 2026-10-10 at revision f5b953984852 · Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted.
+
+## Cognitive and affective empathy {#cognitive-affective-empathy}
+
+<p class="entry-definition">Cognitive empathy concerns understanding or estimating another’s condition or perspective. Affective empathy concerns vicarious feeling. The paper distinguishes both from compassion expressed through attempts to improve another’s condition.</p>
+<p class="entry-scope">Information quantity, shared arousal, favorable language or helping behavior alone does not measure all of these constructs. Evidence that a system responds usefully does not establish shared subjective experience.</p>
+<!--P:cognitive-affective-empathy--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><circle cx="22" cy="40" r="12"/><circle cx="58" cy="40" r="12"/><path d="M34 40H46M40 34L46 40L40 46"/></svg></div><p class="plain-text">Understanding why someone is distressed, feeling distress with them and helping them are related but separable. One successful act does not show that all three occurred.</p></div></details><!--/P-->
+<p>Source: <a href="/compassionate-intelligence">Compassionate Intelligence</a>.</p>
+
+Source reviewed 2026-10-10 at revision f5b953984852 · Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted.
+
+## Moral uncertainty {#moral-uncertainty}
+
+<p class="entry-definition">Moral uncertainty concerns uncertainty about ethical judgments, principles or their application. It differs from empirical uncertainty about whether a being suffers or whether an intervention helps.</p>
+<p class="entry-scope">The paper exposes a normative premise and reports how action comparisons depend on assumptions. Its probability and information identities do not choose the welfare objective or settle competing moral theories.</p>
+<!--P:moral-uncertainty--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 64V16M12 64H68M18 54C30 54 40 26 64 24"/><circle cx="44" cy="36" r="4"/></svg></div><p class="plain-text">Uncertainty about what happened differs from disagreement about what matters. A careful decision can state both without pretending that a more accurate measurement resolves every ethical question.</p></div></details><!--/P-->
+<p>Source: <a href="/compassionate-intelligence">Compassionate Intelligence</a>.</p>
+
+Source reviewed 2026-10-10 at revision f5b953984852 · Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted.
+
+## Normative premise {#normative-premise}
+
+<p class="entry-definition">A normative premise states an evaluative or prescriptive commitment used in an argument. In the paper, giving avoidable suffering positive weight while holding other morally relevant consequences fixed supplies the ethical direction of the action comparison.</p>
+<p class="entry-scope">The algebra establishes consequences conditional on that premise and the modeled quantities. It does not derive the ethical commitment from descriptive physics or provide a complete moral theory.</p>
+<!--P:normative-premise--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 24H66M14 40H66M14 56H66"/><circle cx="26" cy="24" r="5"/><circle cx="52" cy="40" r="5"/><circle cx="36" cy="56" r="5"/></svg></div><p class="plain-text">A route planner can compute the shortest route only after a destination is chosen. The comparison illustrates the role of a stated objective; human welfare and rights are not exhausted by a single routing cost.</p></div></details><!--/P-->
+<p>Source: <a href="/compassionate-intelligence">Compassionate Intelligence</a>.</p>
+
+Source reviewed 2026-10-10 at revision f5b953984852 · Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted.
+
+## Bayesian posterior {#bayesian-posterior}
+
+<p class="entry-definition">A Bayesian posterior is a probability distribution updated after evidence using the prior and likelihood. In a finite model with positive evidence probability, posterior weights are proportional to prior weight times likelihood.</p>
+<p class="entry-scope">Conditioning requires the relevant support conditions. The resulting probabilities depend on the model; a posterior is not automatically an empirically calibrated estimate or proof of the hypothesis.</p>
+<!--P:bayesian-posterior--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 60H68M18 60V42H30V60M34 60V30H46V60M50 60V18H62V60"/></svg></div><p class="plain-text">New observations change the relative weights on possible explanations. The update follows the model’s rules, so checking the explanations and likelihoods remains necessary.</p></div></details><!--/P-->
+<p>Source: <a href="/compassionate-intelligence">Compassionate Intelligence</a>.</p>
+
+Source reviewed 2026-10-10 at revision f5b953984852 · Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted.
+
+## Stochastic kernel {#stochastic-kernel}
+
+<p class="entry-definition">A stochastic kernel assigns a probability law on next states or outputs to each input state, with measurable dependence on the input for each measurable output event. In a finite model it is a table of nonnegative conditional probabilities whose row sums are one.</p>
+<p class="entry-scope">This probabilistic meaning of kernel differs from a proof-assistant kernel, operating-system kernel or numerical compute kernel. A well-formed transition table does not show that the law fits a physical process.</p>
+<!--P:stochastic-kernel--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><circle cx="22" cy="40" r="12"/><circle cx="58" cy="40" r="12"/><path d="M34 40H46M40 34L46 40L40 46"/></svg></div><p class="plain-text">Each row describes the modeled chances of what happens next from one current state. The table is a specification that needs evidence before it describes a particular device or person.</p></div></details><!--/P-->
+<p>Source: <a href="/compassionate-intelligence">Compassionate Intelligence</a>.</p>
+
+Source reviewed 2026-10-10 at revision f5b953984852 · Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted.
+
+## Moral patienthood {#moral-patienthood}
+
+<p class="entry-definition">Moral patienthood concerns whether an entity’s interests or welfare count for its own sake in ethical consideration. It is distinct from moral agency, the capacity to bear relevant responsibilities for actions.</p>
+<p class="entry-scope">The paper leaves artificial moral patienthood open. Computational capability, a formal information relation or useful assistance alone does not establish subjective experience or settle that ethical status.</p>
+<!--P:moral-patienthood--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 64V16M12 64H68M18 54C30 54 40 26 64 24"/><circle cx="44" cy="36" r="4"/></svg></div><p class="plain-text">An entity may merit consideration without being able to make responsible choices. This distinction clarifies two questions; it does not decide the status of a particular artificial system.</p></div></details><!--/P-->
+<p>Source: <a href="/compassionate-intelligence">Compassionate Intelligence</a>.</p>
+
+Source reviewed 2026-10-10 at revision f5b953984852 · Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted.
+
+## Superintelligence {#superintelligence}
+
+<p class="entry-definition">Superintelligence names a prospective intelligence with capabilities substantially exceeding human capabilities in the relevant domains. The comparison depends on which cognitive and practical abilities are specified.</p>
+<p class="entry-scope">In the Compassionate Intelligence paper this is a motivating prospective capability, not a status certified for a system in its reviewed experiments. Greater capability does not by itself establish care, consciousness or moral patienthood.</p>
+<!--P:superintelligence--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 24H66M14 40H66M14 56H66"/><circle cx="26" cy="24" r="5"/><circle cx="52" cy="40" r="5"/><circle cx="36" cy="56" r="5"/></svg></div><p class="plain-text">A much stronger planner could find better ways to help or better ways to manipulate. Capability and the objective guiding its use remain separate questions.</p></div></details><!--/P-->
+<p>Source: <a href="/compassionate-intelligence">Compassionate Intelligence</a>.</p>
+
+Source reviewed 2026-10-10 at revision f5b953984852 · Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted.
+
+## Session journal {#journal}
+
+<p class="entry-definition">A session journal is the authored technical record of a work period: its outcome, substantive changes, supporting checks, remaining uncertainty and next decision.</p>
+<p class="entry-scope">PhysProof journals lead with the consequence and link detailed evidence. Historical text remains unchanged; corrections are attributed followups. A journal reports what was checked and does not itself establish a fresh build, kernel replay or verified publication.</p>
+<!--P:journal--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="18" width="22" height="44" rx="3"/><path d="M16 28H26M16 36H26M16 44H26M34 40H48M42 34L48 40L42 46"/><circle cx="60" cy="40" r="11"/></svg></div><p class="plain-text">A laboratory notebook connects an observation to the experiment and its limitations. The analogy concerns accountable records, not a claim that writing an observation proves it.</p></div></details><!--/P-->
+<p>Source: <code>docs/SESSION-CONTINUITY.md</code></p>
+
+
+Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and project workflow scope compared directly with the cited current manuals. No new build, replay or publication claimed.
+
+## Session capsule {#session-capsule}
+
+<p class="entry-definition">A session capsule is a short, separately authored account of a session or investigation, stating its outcome, changes, uncertainty, next decision and evidence links.</p>
+<p class="entry-scope">The capsule supplies the concise opening independently of the full journal. It does not replace the journal, heartbeat or verification. Missing historical capsules stay labeled legacy, and conflicting authored accounts remain visible for review.</p>
+<!--P:session-capsule--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="18" width="22" height="44" rx="3"/><path d="M16 28H26M16 36H26M16 44H26M34 40H48M42 34L48 40L42 46"/><circle cx="60" cy="40" r="11"/></svg></div><p class="plain-text">A research abstract helps a reader decide which detailed record to open. It summarizes the evidence rather than replacing the experiment or the full report.</p></div></details><!--/P-->
+<p>Source: <code>docs/SESSION-CONTINUITY.md</code></p>
+
+
+Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and project workflow scope compared directly with the cited current manuals. No new build, replay or publication claimed.
+
+## Provenance {#provenance}
+
+<p class="entry-definition">Provenance records where a claim or artifact came from and which people or processes, inputs and transformations produced it.</p>
+<p class="entry-scope">For PhysProof, useful provenance includes author and session identity, source revision, input hashes, tool versions and links to the actual evidence. A complete history makes a claim traceable; it does not establish that the claim is scientifically correct.</p>
+<!--P:provenance--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="18" width="22" height="44" rx="3"/><path d="M16 28H26M16 36H26M16 44H26M34 40H48M42 34L48 40L42 46"/><circle cx="60" cy="40" r="11"/></svg></div><p class="plain-text">A labeled sample carries its collection location and handling history. Those labels let a later investigator trace the sample, but do not determine the experiment’s result.</p></div></details><!--/P-->
+<p>Source: <code>docs/SESSION-CONTINUITY.md</code> · <code>docs/REPRODUCIBILITY.md</code></p>
+
+
+Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and project workflow scope compared directly with the cited current manuals. No new build, replay or publication claimed.
+
+## Citation {#citation}
+
+<p class="entry-definition">A citation is an identifiable reference to a source offered as support, context or attribution for a statement.</p>
+<p class="entry-scope">The cited passage must support the particular claim and its scope. A valid URL, existing repository path or mechanically accepted evidence field is not proof that the source was read or that it establishes the claim. PhysProof’s reading contract requires the relevant source itself, not a self-authored reading flag.</p>
+<!--P:citation--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="18" width="22" height="44" rx="3"/><path d="M16 28H26M16 36H26M16 44H26M34 40H48M42 34L48 40L42 46"/><circle cx="60" cy="40" r="11"/></svg></div><p class="plain-text">A citation is a direction to a shelf and page where the reader can inspect the evidence. A correct address alone does not guarantee that the page says what the writer claims.</p></div></details><!--/P-->
+<p>Source: <code>docs/SESSION-CONTINUITY.md</code> · <code>docs/DOCUMENTATION-CONTRACT.md</code></p>
+
+
+Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and project workflow scope compared directly with the cited current manuals. No new build, replay or publication claimed.
+
+## Reproducibility {#reproducibility}
+
+<p class="entry-definition">Reproducibility is the ability to repeat a stated check using identified inputs and a sufficiently specified procedure, then compare the resulting evidence.</p>
+<p class="entry-scope">PhysProof’s checkout procedure identifies the exact commit, dependencies, tools, commands and generated changes. Cache reuse, a clean public bootstrap, independent kernel replay and public-byte verification remain separate claims. A local success does not certify a remote run or scientific replication.</p>
+<!--P:reproducibility--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><rect x="10" y="18" width="22" height="44" rx="3"/><path d="M16 28H26M16 36H26M16 44H26M34 40H48M42 34L48 40L42 46"/><circle cx="60" cy="40" r="11"/></svg></div><p class="plain-text">A recipe with weighed ingredients and recorded oven settings helps another cook repeat a preparation. Matching those instructions and outputs does not independently establish the recipe’s nutritional claims.</p></div></details><!--/P-->
+<p>Source: <code>docs/REPRODUCIBILITY.md</code> · <code>docs/DOCUMENTATION-CONTRACT.md</code></p>
+
+
+Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and project workflow scope compared directly with the cited current manuals. No new build, replay or publication claimed.

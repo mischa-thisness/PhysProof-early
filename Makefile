@@ -773,7 +773,7 @@ proof-chain-lint:
 	@python3 scripts/proof-chain-lint.py || true
 
 glossary-semantic:
-	@python3 scripts/check-glossary-semantic.py || true
+	@python3 scripts/check-glossary-semantic.py
 
 # Glossary coverage: malformed entries, broken links, ambiguous automatic
 # phrases, missing mapped concepts and new unmapped papers/domains fail.
