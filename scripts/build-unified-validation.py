@@ -21,6 +21,7 @@ EVIDENCE_REVIEW = Path('data/validation-evidence-reviews.json')
 ANNOTATION_KEYS = 'name lean_def source_path value uncertainty unit theory_bound theory_bound_name pass lab year reference doi'.split()
 OUTPUT = Path('dashboard/src/data/unified-validation.json')
 RECEIPT = Path('META/hydrogen-correction-936/build.json')
+RECEIPT_INDEX = Path('data/validation-build-receipts.json')
 CHECKPOINT = Path('.state/stamps/unified-validation-build-input.json')
 
 
@@ -42,6 +43,19 @@ def fingerprint(root):
         ['PhysProof.lean', config, 'lake-manifest.json', 'lean-toolchain']]
     return hashlib.sha256(''.join(str(p.relative_to(root)) + ':' + sha(p) + '\n'
                                   for p in files).encode()).hexdigest()
+
+
+def build_receipt(root, source_hash):
+    paths = json.loads((root / RECEIPT_INDEX).read_text()) if (root / RECEIPT_INDEX).exists() else [str(RECEIPT)]
+    receipts = [(p, json.loads((root / p).read_text())) for p in paths if (root / p).exists()]
+    # Preserve historical receipts. Only a successful build of these sources
+    # with its retained log bytes may supply the current local-build label.
+    for path, receipt in sorted(receipts, key=lambda p: p[1].get('checked_at', ''), reverse=True):
+        log = root / receipt.get('log', '')
+        if (receipt.get('exit_code') == 0 and receipt.get('source_fingerprint') == source_hash
+                and log.is_file() and sha(log) == receipt.get('log_sha256')):
+            return path, receipt, True
+    return (*receipts[0], False) if receipts else (None, None, False)
 
 
 def review_current(root, review):
@@ -211,10 +225,7 @@ def build(root=ROOT):
         radius_theorem=anchor(certificate['file'], certificate['radius_theorem']),
         numerator=certificate['numerator'], denominator=certificate['denominator'])
     source_hash = fingerprint(root)
-    receipt = json.loads((root / RECEIPT).read_text()) if (root / RECEIPT).exists() else None
-    matching = bool(receipt and receipt.get('exit_code') == 0 and
-                    receipt.get('source_fingerprint') == source_hash and
-                    (root / receipt['log']).exists() and sha(root / receipt['log']) == receipt['log_sha256'])
+    receipt_path, receipt, matching = build_receipt(root, source_hash)
     return dict(schema_version=1, source_fingerprint=source_hash, hub=hub,
         scope='Registered comparisons and refutations, with derived CHSH, Mermin and classical-intensity bounds and logarithmic coding references, plus a hydrogen correction budget and a radial-equation derivation of a one-body Dirac correction that still fails the recorded intervals. Measurements remain external inputs. Universal physical derivation remains open.',
         chsh_certificate=certificate,
@@ -224,7 +235,7 @@ def build(root=ROOT):
             predictions=sum(not r.get('skipped') for r in scanned['predictions']),
             bands=len(scanned['bands']), refutations=len(scanned['refutations']),
             domains=dict(Counter(r['domain'] for r in rows))),
-        verification=dict(local_build=matching, receipt=str(RECEIPT) if receipt else None,
+        verification=dict(local_build=matching, receipt=receipt_path,
                           checked_at=receipt.get('checked_at') if matching else None,
                           scope='Local full Lean build; no independent replay attested.' if matching else
                           'Source snapshot. No matching local full-build receipt.'),

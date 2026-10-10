@@ -35,7 +35,7 @@ function ledgerLoadEvidence() {
     if (!r.ok) throw new Error('Catalogue unavailable');
     return r.json();
   }).then(function(d) {
-    if (d.schema_version !== 1 || !Array.isArray(d.rows)) throw new Error('Invalid catalogue');
+    if (d.schema_version !== 1 || !Array.isArray(d.rows) || !d.rows.length) throw new Error('Invalid catalogue');
     ledgerEvidence = {status:'ready', rows:d.rows};
   }).catch(function() { ledgerEvidence = {status:'error', rows:[]}; }).finally(function() {
     if (currentView === 'falsifiers') renderFalsifiersView();

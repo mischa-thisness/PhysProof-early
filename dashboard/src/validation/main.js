@@ -172,6 +172,11 @@ async function boot() {
     $('uv-theorem').href = sourceURL(data.hub);
     $('uv-scope').textContent = data.counts.predictions + ' prediction claims, ' + data.counts.bands + ' bespoke band claims and ' + data.counts.refutations + ' refutations. ' + data.scope + ' Counts are claims; a measurement may have several.';
     $('uv-receipt').textContent = data.verification.scope + ' Source ' + data.source_fingerprint.slice(0, 12) + (data.verification.checked_at ? ' · checked ' + data.verification.checked_at.slice(0, 10) : '');
+    if (data.verification.receipt) {
+      const receipt = node('a','Read the build receipt');
+      receipt.href = 'https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/main/item/' + data.verification.receipt.split('/').map(encodeURIComponent).join('/');
+      $('uv-receipt').append(document.createTextNode(' · '),receipt);
+    }
     Object.keys(data.counts.domains).sort().forEach(d => { const option = node('option', pretty(d)); option.value = d; $('uv-domain').append(option); });
     const initial = new URLSearchParams(location.search); for(const [key,id] of [['q','uv-search'],['domain','uv-domain'],['status','uv-status']]) { if(initial.has(key))$(id).value=initial.get(key); }
     drawMap(); filter(); drawCHSH();

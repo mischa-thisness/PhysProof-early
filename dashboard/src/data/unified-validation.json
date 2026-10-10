@@ -39,7 +39,7 @@
     "rows": 356,
     "registered": 261,
     "reviewed": 16,
-    "source_audited": 9,
+    "source_audited": 10,
     "predictions": 249,
     "bands": 60,
     "refutations": 87,
@@ -55,8 +55,8 @@
   },
   "verification": {
     "local_build": true,
-    "receipt": "META/hydrogen-correction-936/build.json",
-    "checked_at": "2026-10-10T03:49:27.177885+00:00",
+    "receipt": "META/ledger-publication-integration-2026-10-10/build.json",
+    "checked_at": "2026-10-10T04:39:16.552412+00:00",
     "scope": "Local full Lean build; no independent replay attested."
   },
   "rows": [
@@ -84,9 +84,9 @@
         "author": "Codex",
         "date": "2026-10-09",
         "title": "Passing formal witness check",
-        "finding": "The zero length belongs to the project’s chosen formal witness. It is checked against the design cap of 1000.",
-        "check": "The source locks the value to the witness’s code length and proves containment in [0, 1000].",
-        "limits": "This is a property of a constructed Lean object, without an instrument or an empirical consciousness measurement. It does not establish phenomenal experience, biological awareness, or a physical law.",
+        "finding": "The zero records the length of the empty code accepted by the stub classifier. It is checked against the design cap of 1000.",
+        "check": "The source proves that this classifier labels a code genuine exactly when its length equals the recorded zero, and separately proves containment in [0, 1000].",
+        "limits": "The lock does not identify the witness selected inside the capstone’s existential proof; another witness could satisfy that capstone without breaking this check. This constructed-object property has no instrument or empirical consciousness measurement and establishes no phenomenal experience or biological awareness.",
         "next_action": "Keep formal witness checks distinguishable from laboratory measurements when interpreting the catalogue total.",
         "annotation": {
           "name": "awareness_A1_witness_length",
@@ -110,7 +110,7 @@
             "name": "PhysProof.awareness_A1_witness_length_lock",
             "file": "PhysProof/Validation/AwarenessTest.lean",
             "line": 376,
-            "label": "Witness lock"
+            "label": "Stub-classifier length equivalence"
           },
           {
             "name": "PhysProof.awarenessA1Test_consistent",
@@ -12067,6 +12067,64 @@
       "witness_level": "intended",
       "source_path": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
       "id": "hydrogen_2s_6p_2026-9b448ff8",
+      "evidence_audit": {
+        "author": "Codex",
+        "date": "2026-10-10",
+        "title": "Hydrogen rejects a specified approximation",
+        "finding": "The false flag rejects a common-scale inverse-square spectrum at the recorded precision. The published paper reports agreement with its full Standard Model prediction; this flag does not reject QED.",
+        "check": "Lean derives the scale-independent transition ratio 8/27 and proves that no common real scale fits both encoded intervals. The newer one-body Coulomb–Dirac model still leaves a required additional correction between 1.062022 and 1.062026 GHz, conditional on the stated coupling and measurement intervals.",
+        "limits": "The recorded centroid is 730690248610790 ± 480 Hz, converted exactly from the paper’s kHz value. Interval separation alone assigns no joint confidence level. The radial polynomial model, coupling box and encoded observations are explicit premises; true two-body recoil, radiative and finite-size corrections and their uncertainty model remain open.",
+        "next_action": "Retain this rejection as a regression check while deriving the omitted corrections and their physical error bounds. Follow the separately reviewed derivation trail before interpreting the numerical residual.",
+        "annotation": {
+          "name": "hydrogen_2s_6p_2026",
+          "lean_def": "hydrogen_2s_6p_2026",
+          "source_path": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+          "value": 730690248610790.0,
+          "uncertainty": 480.0,
+          "unit": "Hz",
+          "theory_bound": "(8/27) times the Matveev 2013 1S–2S interval",
+          "theory_bound_name": "Pure inverse-square spectrum with any common Rydberg scale",
+          "pass": false,
+          "lab": "Max Planck Institute of Quantum Optics / collaborators",
+          "year": 2026,
+          "reference": "Maisenbacher et al., Nature (2026), Table 1; arXiv:2602.14980v1",
+          "doi": "10.1038/s41586-026-10124-3"
+        },
+        "current": true,
+        "primary_sources": [
+          {
+            "url": "https://arxiv.org/abs/2602.14980v1",
+            "label": "Maisenbacher et al. (2026), version 1",
+            "note": "The abstract records 730690248610.79(48) kHz and agreement with the full Standard Model prediction. The repository tests a more limited approximation."
+          }
+        ],
+        "steps": [
+          {
+            "name": "PhysProof.hydrogen_2s_6p_2026",
+            "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+            "line": 61,
+            "label": "Recorded centroid"
+          },
+          {
+            "name": "PhysProof.hydrogen2026_excludes_real_scale",
+            "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+            "line": 117,
+            "label": "Exclusion for every common scale"
+          },
+          {
+            "name": "PhysProof.hydrogen_additional_correction_required",
+            "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+            "line": 270,
+            "label": "Remaining correction requirement"
+          },
+          {
+            "name": "PhysProof.hydrogen_dirac_model_inhabited",
+            "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+            "line": 334,
+            "label": "Non-vacuity witness"
+          }
+        ]
+      },
       "measurement": {
         "name": "PhysProof.hydrogen_2s_6p_2026",
         "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",

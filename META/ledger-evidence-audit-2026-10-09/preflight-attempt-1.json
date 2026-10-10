@@ -1,0 +1,8 @@
+{
+  "exit_code": 1,
+  "phase": "source metrics refresh; before Atlas construction and before upload",
+  "cause": "Freshness gate rejected copied artifacts whose ilean timestamps predated worktree source timestamps.",
+  "log": "META/ledger-evidence-audit-2026-10-09/preflight-attempt-1.log",
+  "sha256": "3c0991e45191bca607400d333a42b10ff3c265f4589937c1ab3905b890efb054",
+  "remediation": "Removed only the isolated PhysProof package build outputs with lake clean PhysProof and launched a full wrapper build; dependency package caches retained."
+}

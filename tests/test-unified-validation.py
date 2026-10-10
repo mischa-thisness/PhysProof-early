@@ -14,6 +14,26 @@ spec.loader.exec_module(unified)
 
 
 class EvidenceBoundaries(unittest.TestCase):
+    def test_build_receipt_requires_matching_source_exit_and_log(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'data').mkdir()
+            (root / unified.RECEIPT_INDEX).write_text(json.dumps(['missing.json', 'build.json']))
+            (root / 'build.log').write_text('Build completed successfully')
+            receipt = dict(source_fingerprint='source', exit_code=0, checked_at='2026-10-09',
+                           log='build.log', log_sha256=unified.sha(root / 'build.log'))
+            def write(): (root / 'build.json').write_text(json.dumps(receipt))
+            write()
+            self.assertTrue(unified.build_receipt(root, 'source')[2])
+            self.assertFalse(unified.build_receipt(root, 'other-source')[2])
+            receipt['exit_code'] = 1
+            write()
+            self.assertFalse(unified.build_receipt(root, 'source')[2])
+            receipt['exit_code'] = 0
+            write()
+            (root / 'build.log').write_text('changed log')
+            self.assertFalse(unified.build_receipt(root, 'source')[2])
+
     def test_audit_invalidates_changed_annotation_and_source(self):
         authored = json.loads((ROOT / unified.EVIDENCE_REVIEW).read_text())
         audit = deepcopy(authored['reviews'][0])
@@ -47,11 +67,12 @@ class EvidenceBoundaries(unittest.TestCase):
     def test_source_audits_do_not_promote_derivation_reviews(self):
         data = json.loads((ROOT / unified.OUTPUT).read_text())
         audited = [r for r in data['rows'] if r.get('evidence_audit')]
-        self.assertEqual(len(audited), 9)
-        self.assertEqual(data['counts']['source_audited'], 9)
+        self.assertEqual(len(audited), 10)
+        self.assertEqual(data['counts']['source_audited'], 10)
         self.assertTrue(all(r['evidence_audit']['current'] for r in audited))
-        self.assertEqual(sum(r['metadata_pass'] is False for r in audited), 5)
-        self.assertTrue(all(r['review_status'] == 'unreviewed' for r in audited))
+        self.assertEqual(sum(r['metadata_pass'] is False for r in audited), 6)
+        self.assertTrue(all(r['review_status'] == 'unreviewed' for r in audited if r['name'] != 'hydrogen_2s_6p_2026'))
+        self.assertEqual(sum(r['review_status'] == 'reviewed_bound' for r in audited), 1)
         self.assertEqual(data['counts']['reviewed'], 16)
         for row in audited:
             for step in row['evidence_audit']['steps']:

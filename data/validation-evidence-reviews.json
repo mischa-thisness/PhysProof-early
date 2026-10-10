@@ -392,9 +392,9 @@
       "author": "Codex",
       "date": "2026-10-09",
       "title": "Passing formal witness check",
-      "finding": "The zero length belongs to the project’s chosen formal witness. It is checked against the design cap of 1000.",
-      "check": "The source locks the value to the witness’s code length and proves containment in [0, 1000].",
-      "limits": "This is a property of a constructed Lean object, without an instrument or an empirical consciousness measurement. It does not establish phenomenal experience, biological awareness, or a physical law.",
+      "finding": "The zero records the length of the empty code accepted by the stub classifier. It is checked against the design cap of 1000.",
+      "check": "The source proves that this classifier labels a code genuine exactly when its length equals the recorded zero, and separately proves containment in [0, 1000].",
+      "limits": "The lock does not identify the witness selected inside the capstone’s existential proof; another witness could satisfy that capstone without breaking this check. This constructed-object property has no instrument or empirical consciousness measurement and establishes no phenomenal experience or biological awareness.",
       "next_action": "Keep formal witness checks distinguishable from laboratory measurements when interpreting the catalogue total.",
       "annotation": {
         "name": "awareness_A1_witness_length",
@@ -421,7 +421,7 @@
         {
           "file": "PhysProof/Validation/AwarenessTest.lean",
           "name": "awareness_A1_witness_length_lock",
-          "label": "Witness lock"
+          "label": "Stub-classifier length equivalence"
         },
         {
           "file": "PhysProof/Validation/AwarenessTest.lean",
@@ -489,6 +489,73 @@
           "label": "Pitrou et al., tables VII and VIII",
           "url": "https://arxiv.org/pdf/1801.08023v3",
           "note": "Table VII varies nuclear and weak rates. Table VIII also includes baryon-density uncertainty; it quotes D/H = 2.460 ± 0.046 and lithium = 5.627 ± 0.259 in the corresponding scaled units."
+        }
+      ]
+    },
+    {
+      "source_path": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "name": "hydrogen_2s_6p_2026",
+      "lean_def": "hydrogen_2s_6p_2026",
+      "author": "Codex",
+      "date": "2026-10-10",
+      "title": "Hydrogen rejects a specified approximation",
+      "finding": "The false flag rejects a common-scale inverse-square spectrum at the recorded precision. The published paper reports agreement with its full Standard Model prediction; this flag does not reject QED.",
+      "check": "Lean derives the scale-independent transition ratio 8/27 and proves that no common real scale fits both encoded intervals. The newer one-body Coulomb–Dirac model still leaves a required additional correction between 1.062022 and 1.062026 GHz, conditional on the stated coupling and measurement intervals.",
+      "limits": "The recorded centroid is 730690248610790 ± 480 Hz, converted exactly from the paper’s kHz value. Interval separation alone assigns no joint confidence level. The radial polynomial model, coupling box and encoded observations are explicit premises; true two-body recoil, radiative and finite-size corrections and their uncertainty model remain open.",
+      "next_action": "Retain this rejection as a regression check while deriving the omitted corrections and their physical error bounds. Follow the separately reviewed derivation trail before interpreting the numerical residual.",
+      "annotation": {
+        "name": "hydrogen_2s_6p_2026",
+        "lean_def": "hydrogen_2s_6p_2026",
+        "source_path": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+        "value": 730690248610790.0,
+        "uncertainty": 480.0,
+        "unit": "Hz",
+        "theory_bound": "(8/27) times the Matveev 2013 1S–2S interval",
+        "theory_bound_name": "Pure inverse-square spectrum with any common Rydberg scale",
+        "pass": false,
+        "lab": "Max Planck Institute of Quantum Optics / collaborators",
+        "year": 2026,
+        "reference": "Maisenbacher et al., Nature (2026), Table 1; arXiv:2602.14980v1",
+        "doi": "10.1038/s41586-026-10124-3"
+      },
+      "inputs": {
+        "META/hydrogen-correction-936/research.md": "93e690577b7b8032f69d4ac57e4efef3ed42fc48cfc3c0ec9ba7592e9e208ad4",
+        "PhysProof/Computable/HydrogenDiracEnclosure.lean": "2010dd4c195bd984bd67ea1211872c82109120fe910f966671badb40b21f61c4",
+        "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean": "16bffde6a538542b1103da0b296190c722ea672be963da95328f9f87e532d837",
+        "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean": "3b9b49a3da4e52ae82572cd24baf7a27560114bd94f20952073337644c2f8654",
+        "PhysProof/Validation/FundamentalConstantsTest.lean": "ee33a548d0c77f2467bb885878f9028ad88641c165910135960b2eeecf63ffbc",
+        "PhysProof/Validation/Measurement.lean": "1dedd62f6e61ad4499addf4637167154bbcd24cbb5b7b8d76fdaee1937940e75",
+        "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean": "04d1b3cc32ff8c52fb4689447184715403ea35355afb254b667986dfb31264d7",
+        "PhysProof/Validation/ParticlePhysics/SpectralTest.lean": "63edd4db8971625cc29b82fce0ddacd9568f50598ebb7870225ab98eb876d295",
+        "PhysProof/Validation/TestablePrediction.lean": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577"
+      },
+      "steps": [
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+          "name": "hydrogen_2s_6p_2026",
+          "label": "Recorded centroid"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+          "name": "hydrogen2026_excludes_real_scale",
+          "label": "Exclusion for every common scale"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+          "name": "hydrogen_additional_correction_required",
+          "label": "Remaining correction requirement"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+          "name": "hydrogen_dirac_model_inhabited",
+          "label": "Non-vacuity witness"
+        }
+      ],
+      "primary_sources": [
+        {
+          "url": "https://arxiv.org/abs/2602.14980v1",
+          "label": "Maisenbacher et al. (2026), version 1",
+          "note": "The abstract records 730690248610.79(48) kHz and agreement with the full Standard Model prediction. The repository tests a more limited approximation."
         }
       ]
     }

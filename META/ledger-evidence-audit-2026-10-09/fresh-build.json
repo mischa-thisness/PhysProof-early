@@ -1,0 +1,14 @@
+{
+  "author": "Codex",
+  "session_id": "936",
+  "checked_at": "2026-10-10T04:23:15.350752+00:00",
+  "source_revision": "3c2285bbbf84bd6970faae3db76497c2eef81015",
+  "source_fingerprint": "c8d7362be0c1d0788bcea45b03797a5a602dc3bed3ba5ed676e8b21eb80bc9b1",
+  "exit_code": 0,
+  "jobs": 8989,
+  "command": "lake clean PhysProof; LAKE_QUIET=1 LAKE_NO_EMIT=1 PHYSPROOF_SESSION_ID=936 LAKE_BUILD_LOG=/tmp/physproof-ledger-deploy/fresh-project-build.log bash scripts/lake-build.sh",
+  "log": "META/ledger-evidence-audit-2026-10-09/fresh-build-tail.log",
+  "log_sha256": "b177ecfbb8930c824b87de961609f64b6b7936991a9f34f5e3c1c83bf1a1f35d",
+  "full_log_sha256": "6e096819c5eb66fda22b2ba75ab08cfbd73be5799d837187c48da06f4277e9de",
+  "scope": "Fresh local project compilation after removing only the PhysProof package build outputs. Mathlib/dependency caches retained. No independent clean dependency bootstrap or exact-commit replay attested."
+}

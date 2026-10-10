@@ -31,3 +31,9 @@ The generator tests cover source/annotation drift, name collisions, missing bind
 ## Follow-up boundary
 
 Before revising any physical input, agree the intended experiment, source version, uncertainty model and theorem scope. Keep the five metadata flags intact until a reviewed scientific change justifies changing the data. Expand review by discrimination power and provenance quality, not by turning audit badges green. The dated Nature essay remains editorial and gains no scientific authority from these checks.
+
+## Followup: fresh project build, 2026-10-10 UTC
+
+The first normal publication attempt stopped before upload because the copied compiler artifacts predated the isolated checkout's source timestamps. The [failed preflight receipt](preflight-attempt-1.json) preserves that result. After removing only the isolated PhysProof package build outputs, the full wrapper build passed all **8989 jobs**. [The fresh receipt](fresh-build.json) binds the source fingerprint and retained log bytes; Mathlib and other dependency caches were retained, and no independent dependency bootstrap or exact-commit replay is claimed. The catalogue now selects this matching receipt without rewriting the historical CHSH receipt.
+
+The final AWARENESS audit states the narrower fact precisely: the lock characterizes codes the stub classifier calls genuine by their zero length. It does not identify the witness selected inside the capstone's existential proof. The [nine generator tests](unit-check.log) and [83 browser assertions](final-browser-check.json) passed. The latter includes a real mocked empty catalogue response and verifies an explicit retry state. [Heartbeat readback](heartbeat-readback.json) confirms the authored audit reflection is public. Publication of the updated Worker is verified separately after deployment.
