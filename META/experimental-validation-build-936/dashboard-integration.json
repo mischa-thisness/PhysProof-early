@@ -1,0 +1,32 @@
+{
+  "checked_at": "2026-10-10T02:32:32.909489+00:00",
+  "integrated_commit": "71e12bc44",
+  "reason": "Preserve concurrently published Honest Ledger UI and document scope",
+  "lean_source_changed": false,
+  "checks": [
+    {
+      "name": "bundle",
+      "exit_code": 0,
+      "log": "META/experimental-validation-build-936/integrated-bundle.log",
+      "sha256": "eccbbca9f501a82fa1b0b94ef8688e28bb3b49d02932c4ce1329d67091a9672a"
+    },
+    {
+      "name": "js",
+      "exit_code": 0,
+      "log": "META/experimental-validation-build-936/integrated-js.log",
+      "sha256": "91586f93b6fa30b8cc814560f54f5005e82d7aa3858356bd414b025069252b9a"
+    },
+    {
+      "name": "browser",
+      "exit_code": 0,
+      "log": "META/experimental-validation-build-936/integrated-browser.log",
+      "sha256": "baa2f98da0f0dd41d079a98a67cab6ff43c0e838bf6359c2eda7e5750e04fcf6"
+    },
+    {
+      "name": "smoke",
+      "exit_code": 0,
+      "log": "META/experimental-validation-build-936/integrated-smoke.log",
+      "sha256": "838631c0355654199df99c70da5fb1c12c7cd5cf554fcbdd1d073b7050e0ffaa"
+    }
+  ]
+}

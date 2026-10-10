@@ -15,7 +15,11 @@ function sourceLink(anchor, label) { const a = node('a', label || anchor.name); 
 function drawCHSH() {
   const cert = data.chsh_certificate; if (!cert) return;
   $('uv-chsh').hidden = false;
-  const rows = cert.rows.map(id => data.rows.find(r => r.id === id));
+  const rows = (cert.rows || []).map(id => data.rows.find(r => r.id === id));
+  if (!rows.length || rows.some(r => !r || !Number.isFinite(r.value) || !Number.isFinite(r.uncertainty)) || !Number.isFinite(cert.numerator) || !(cert.denominator > 0)) { $('uv-radius-status').textContent = 'Certificate inputs are incomplete. The uncertainty demonstration is unavailable.'; $('uv-radius').disabled = true; return; }
+  const limit = cert.numerator / cert.denominator;
+  const limiting = rows.filter(r => r.uncertainty > 0 && Math.abs(Math.min((r.value - 2) / r.uncertainty, (2 * Math.sqrt(2) - r.value) / r.uncertainty) - limit) < 1e-6).map(r => r.lean_def.replace(/_chsh$/, '').replace(/(\d{4})/, ' $1').replaceAll('_', ' ').replace(/^./, c => c.toUpperCase())).join(', ');
+  const threshold = cert.numerator + '/' + cert.denominator + ' ≈ ' + (cert.numerator / cert.denominator).toFixed(3);
   const scale = x => (x - 1.6) / 1.5 * 600;
   const update = () => {
     const ticks = Number($('uv-radius').value), k = ticks / 100;
@@ -23,8 +27,8 @@ function drawCHSH() {
     const separated = ticks * cert.denominator < 100 * cert.numerator;
     const status = $('uv-radius-status'); status.dataset.separated = String(separated);
     status.textContent = !cert.current ? 'Source review is stale. The diagram is arithmetic only; refresh the certificate review.' :
-      separated ? 'All ten intervals remain inside (2, 2√2]. Sharp threshold: k < 35/18 ≈ 1.944. Hensen 2016 reaches 2 at the boundary.' :
-        'The common separation is lost. Hensen 2016 includes the classical ceiling once k ≥ 35/18. This does not establish a local-hidden-variable explanation.';
+      separated ? 'All ' + rows.length + ' recorded intervals remain inside (2, 2√2]. Certified threshold: k < ' + threshold + '.' + (limiting ? ' Limiting record: ' + limiting + '.' : '') :
+        'The common separation is lost at k ≥ ' + threshold + '.' + (limiting ? ' Limiting record: ' + limiting + '.' : '') + ' This does not establish a local-hidden-variable explanation.';
     $('uv-windows').replaceChildren(...rows.map(row => {
       const low = row.value - k * row.uncertainty, high = row.value + k * row.uncertainty;
       const good = low > 2 && high <= 2 * Math.sqrt(2), color = good ? colors.registered : colors.unregistered;
@@ -92,6 +96,7 @@ function choose(id, updateURL = true) {
   if (updateURL) { const url = new URL(location.href); url.searchParams.set('experiment', id); history.replaceState(null, '', url); }
   const el = $('uv-detail'); el.replaceChildren();
   const reviewed = row.review_status === 'reviewed_bound';
+  el.append(node('p', 'Benchmark annotation: ' + (row.metadata_pass === false ? 'flagged false' : row.metadata_pass === true ? 'true' : 'not recorded') + '. This metadata is distinct from the registered theorem and derivation review.', 'uv-note'));
   el.append(node('div', pretty(row.domain) + ' / ' + (row.year || 'undated'), 'uv-label'), node('h2', row.display_name || row.name));
   el.append(node('span', reviewed ? 'Reviewed bound trail' : row.review_status === 'stale_review' ? 'Review needs refresh' : 'Derivation trail unreviewed', 'uv-badge' + (reviewed ? '' : ' pending')));
   el.append(node('div', shortNumber(row.value) + ' ± ' + shortNumber(row.uncertainty), 'uv-reading'), node('div', row.unit || 'Unit not recorded', 'uv-dim'));
@@ -128,8 +133,11 @@ function filter() {
   const q = $('uv-search').value.toLowerCase().trim(), domain = $('uv-domain').value, status = $('uv-status').value;
   const rows = data.rows.filter(r => (!domain || r.domain === domain) &&
     (!q || [r.display_name, r.name, r.lean_def, r.reference, r.lab].join(' ').toLowerCase().includes(q)) &&
-    (!status || (status === 'registered' ? r.registered : status === 'unregistered' ? !r.registered : status === 'reviewed' ? r.review_status === 'reviewed_bound' : r.review_status !== 'reviewed_bound')));
-  visible = new Set(rows.map(r => r.id)); $('uv-showing').textContent = rows.length + ' / ' + data.rows.length + ' benchmark rows';
+    (!status || (status === 'flagged' ? r.metadata_pass === false : status === 'registered' ? r.registered : status === 'unregistered' ? !r.registered : status === 'reviewed' ? r.review_status === 'reviewed_bound' : r.review_status !== 'reviewed_bound')));
+  const url = new URL(location.href); for (const [key,id] of [['q','uv-search'],['domain','uv-domain'],['status','uv-status']]) { const value = $(id).value; if(value)url.searchParams.set(key,value);else url.searchParams.delete(key); } history.replaceState(null,'',url);
+  visible = new Set(rows.map(r => r.id));
+  const existing = $('uv-filter-note'); if(existing)existing.remove();
+  if(selected && !visible.has(selected)) { const note=node('p','The selected experiment is outside the current filters. Reset the filters to show its row.','uv-detail-filter-note');note.id='uv-filter-note';$('uv-detail').prepend(note); } $('uv-showing').textContent = rows.length + ' / ' + data.rows.length + ' benchmark rows';
   const body = $('uv-rows'); body.replaceChildren();
   for (const row of rows) {
     const tr = node('tr'); tr.dataset.id = row.id; tr.dataset.selected = String(row.id === selected);
@@ -150,15 +158,18 @@ async function boot() {
     $('uv-scope').textContent = data.counts.predictions + ' prediction claims, ' + data.counts.bands + ' bespoke band claims and ' + data.counts.refutations + ' refutations. ' + data.scope + ' Counts are claims; a measurement may have several.';
     $('uv-receipt').textContent = data.verification.scope + ' Source ' + data.source_fingerprint.slice(0, 12) + (data.verification.checked_at ? ' · checked ' + data.verification.checked_at.slice(0, 10) : '');
     Object.keys(data.counts.domains).sort().forEach(d => { const option = node('option', pretty(d)); option.value = d; $('uv-domain').append(option); });
+    const initial = new URLSearchParams(location.search); for(const [key,id] of [['q','uv-search'],['domain','uv-domain'],['status','uv-status']]) { if(initial.has(key))$(id).value=initial.get(key); }
     drawMap(); filter(); drawCHSH();
     const requested = new URLSearchParams(location.search).get('experiment');
-    choose(data.rows.some(r => r.id === requested) ? requested : (data.rows.find(r => r.review_status === 'reviewed_bound') || data.rows[0]).id, false);
+    choose(data.rows.some(r => r.id === requested) ? requested : (data.rows.find(r => visible.has(r.id) && r.review_status === 'reviewed_bound') || data.rows.find(r => visible.has(r.id)) || data.rows[0]).id, false);
+    filter();
     if (requested && !data.rows.some(r => r.id === requested)) $('uv-live').textContent = 'Requested experiment not found. Showing the first reviewed trail.';
+    $('uv-reset').addEventListener('click', () => { ['uv-search','uv-domain','uv-status'].forEach(id => $(id).value='');filter();$('uv-search').focus(); });
     $('uv-search').addEventListener('input', filter); $('uv-domain').addEventListener('change', filter); $('uv-status').addEventListener('change', filter);
     document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; document.querySelectorAll('[data-mode]').forEach(c => c.setAttribute('aria-pressed', String(c === b))); recolor(); }));
     window.__unifiedValidation = { counts: data.counts, selected: () => selected };
   } catch (error) {
-    $('uv-error').hidden = false; $('uv-error').textContent = 'The validation catalogue could not be loaded. Reload to retry. ' + error.message;
+    $('uv-error').hidden = false; $('uv-error').textContent = 'The validation catalogue could not be loaded. ' + error.message; const retry=node('button','Retry','uv-button');retry.type='button';retry.onclick=()=>location.reload();$('uv-error').append(retry);
     $('uv-detail').replaceChildren(node('p', 'The Lean theorem and methodology remain available through the links above.'));
   }
 }

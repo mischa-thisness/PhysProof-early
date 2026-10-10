@@ -105,3 +105,14 @@ from explicit finite-model premises and mathematical definitions. The broader
 physical bridge from foundational project axioms remains open.
 
 Publication and exact live readback follow this source-and-evidence checkpoint.
+
+## Concurrent dashboard integration
+
+While compilation ran, another chat published the Honest Ledger UI. Its signed
+commit `71e12bc44` is merged into this isolated branch to preserve the published
+work. The merge changed no Lean source or build configuration. Both validation
+changes merged automatically; the expanded theorem scope and new filtering
+behavior coexist. Rebuilt bundle and JavaScript validation passed, all 23
+validation browser checks passed, and dashboard smoke passed every hard
+assertion (one soft external-D3 fallback warning). Evidence is in
+`experimental-validation-build-936/dashboard-integration.json`.
