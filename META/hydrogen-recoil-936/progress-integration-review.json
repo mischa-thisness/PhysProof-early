@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-10T19:06:18.549785+00:00",
+  "author": "Codex research agent",
+  "session": 936,
+  "prior_review": "7cd4f5a64d8a50035fbac392732219ad84a55f08",
+  "reviewed_revision": "d9c07b698a025479c9021510ddaf3b3214dcf306",
+  "status": "pass",
+  "scope": "Progress source integration review only; no build, kernel census, independent replay, generated metrics or publication claim.",
+  "prior_55_reference_review": {
+    "file": "META/hydrogen-recoil-936/progress-relocation-review.json",
+    "sha256": "bfd94d63db18b4263abc417b63d3df0ce67b56d8aea60327c95cabca170e1c16",
+    "preserved": true
+  },
+  "earlier_review": {
+    "file": "META/hydrogen-recoil-936/progress-review.json",
+    "sha256": "e00751138fe8dd9a4c5bdec85995832ae310b19610f84fbde847a918d3044387",
+    "preserved": true
+  },
+  "method": "Used build-progress-observatory.py source_files/inventory/scan_source; compared every reference signature against the prior 55-reference receipt. Explicit historical references were rescanned at their recorded commits.",
+  "scanner_sha256": "d17065b77efb652ed5a3209f59caee63003b40352a4ab86326b9e1e596146be9",
+  "source_change": {
+    "files": [
+      "PhysProof.lean"
+    ],
+    "exact_added_text": "-- Keep the published forwarding import in the full-build and replay surface.\nimport PhysProof.Computable.HydrogenDiracEnclosure\n",
+    "only_root_import_and_comment": true,
+    "declaration_and_body_changes": 0,
+    "prior_root_sha256": "a119f43c524a4bc0a537f66396fb896daab6f1d283777fd9003277c2222ca55c",
+    "root_sha256": "3476563661385966640a16e2fd52c9d79ef7225fd3ffa863ddce991de3c09805"
+  },
+  "summary": {
+    "reference_occurrences": 55,
+    "current_reference_occurrences": 45,
+    "historical_reference_occurrences": 10,
+    "resolved": 55,
+    "missing": 0,
+    "ambiguous": 0,
+    "signature_changes": 0,
+    "resolved_line_changes": 0,
+    "working_lean_matches_commit": true,
+    "metadata_only_revision_changed": true
+  },
+  "source_fingerprints": {
+    "7cd4f5a64d8a50035fbac392732219ad84a55f08": "a9ba876ac3821660f6c147400d6e5b03539109e9964896fb1808738a103be932",
+    "d9c07b698a025479c9021510ddaf3b3214dcf306": "2db16c234ee79e232566ee6fa0ca32286890a9d6f654c14d87632a84fb7d1857"
+  },
+  "annotation_sha256_before": "6395bf29e25fa3048a5e1708f22157b92aaf00eb463cb4bf82461bf278f532c8",
+  "annotation_sha256_after": "87144498087db0da795666b89ca0f5b57eecbdb5b1d5cc8f97a135a9a460e765",
+  "limits": [
+    "The textual signature guard is not elaborated-type equivalence; exact archive comparison separately confirms no declaration or body edits.",
+    "Four pre-existing authored line hints remain as disclosed by the prior review; their scanner-resolved locations are unchanged.",
+    "The parent full build is separate and was not run or certified by this review."
+  ]
+}

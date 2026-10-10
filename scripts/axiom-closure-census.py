@@ -42,7 +42,7 @@ Sibling `.axiom-closure-pure.json` (gitignored):
 genuine-closure-check.py and build-proof-atlas.py read it. Both files carry
 query_scope = "declaring-module-v1", invalidating older namespace-only scans.
 
-Cache: keyed on the max mtime of PhysProof/**/*.lean (like .kernel-sorry-db)
+Cache: keyed on the max mtime of PhysProof.lean and PhysProof/**/*.lean
 AND on the build it measured (s920, R1 of META/s920-header-freshness/DESIGN.md).
 The census content comes from the oleans on disk (`lake env lean` links
 against whatever .olean is there and does not fail on a stale one), so a
@@ -141,6 +141,10 @@ open Lean in
 
 def lean_max_mtime() -> float:
     m = 0.0
+    try:
+        m = os.path.getmtime(ROOT_MODULE)
+    except OSError:
+        pass
     for root, _dirs, files in os.walk(LEAN_DIR):
         for f in files:
             if f.endswith(".lean"):

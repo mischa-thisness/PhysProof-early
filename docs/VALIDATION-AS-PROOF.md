@@ -45,17 +45,36 @@ the model or transcription is repaired with evidence. The benchmark rows in
 parameters, lattice computations and exact theoretical references; they are
 not a count of independent experiments or physical laws validated.
 
-The single theorem `PhysProof.unified_validation_with_hydrogen_corrections` collects the
-registered comparisons and refutations and named derived-model certificates.
+The single theorem `PhysProof.unified_validation_with_finite_mass` collects the
+registered comparisons and refutations and named model certificates.
 Registration, an authored source-to-derivation review, pure-kernel closure and
 dependence on a project axiom are separate evidence layers. In particular,
 a pure-kernel theorem may test a concrete model while depending on no project
-axiom at all. No finite registry establishes coverage of all known physics. The hydrogen extension derives the one-body
-Coulomb–Dirac energy condition from coupled radial polynomial equations,
-constructs all four required states, and exposes the exact measured residual,
-the numerical ratio enclosure, the relativistic correction range and the
-remaining correction budget as conjuncts. It preserves both failed model
-comparisons. Operator completeness and the omitted QED corrections remain open.
+axiom at all. No finite registry establishes coverage of all known physics.
+
+The hydrogen extension derives the one-body Coulomb–Dirac energy condition
+from coupled radial polynomial equations, constructs all four required states,
+and exposes the exact measured residual, numerical ratio enclosure, relativistic
+correction range and remaining correction budget as conjuncts. Its next
+certificate evaluates the displayed finite-mass terms of CODATA Eq. (30).
+The connection from radial energies to that expression and the resulting algebra
+are proved; the additional physical mass law is specified, not derived from the
+project axioms. Its angular term cancels in the 1:2 centroid, and its transition
+ratio decreases for every positive mass ratio on the coupling box. With the
+existing adjusted mass input inside [1836.15267, 1836.15268], the calibrated
+prediction shifts by −5.148 to −5.142 MHz, leaving a required omitted combination
+of 1.067167–1.067171 GHz.
+
+That requirement concerns `delta26 − ratio * delta12`, where both transition
+corrections are retained after eliminating the common scale. It is not a fitted
+prediction or an isolated Lamb shift. The interval width encloses input and
+numerical variation, not the physical remainder of the truncated energy formula.
+The theorem preserves all three failed approximation comparisons and a positive
+first-line fit; it adds no benchmark observation. Operator completeness,
+higher-order recoil, radiative and finite-size corrections, and the statistical
+measurement model remain open. See the
+[finite-mass source review](../META/hydrogen-recoil-936/research-recoil.md) for
+formula conventions and the remaining derivation obligations.
 
 The information-thermodynamic triangle (sessions 269–273) is the
 existence proof. Three separately-motivated validation files

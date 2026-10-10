@@ -20,7 +20,7 @@ REVIEW = Path('data/validation-trails.json')
 EVIDENCE_REVIEW = Path('data/validation-evidence-reviews.json')
 ANNOTATION_KEYS = 'name lean_def source_path value uncertainty unit theory_bound theory_bound_name pass lab year reference doi'.split()
 OUTPUT = Path('dashboard/src/data/unified-validation.json')
-RECEIPT = Path('META/hydrogen-correction-936/build.json')
+RECEIPT = Path('META/hydrogen-recoil-936/integration/build.json')
 RECEIPT_INDEX = Path('data/validation-build-receipts.json')
 CHECKPOINT = Path('.state/stamps/unified-validation-build-input.json')
 
@@ -168,7 +168,7 @@ def build(root=ROOT):
     if set(review_by_key) - actual_keys:
         raise ValueError('Authored review points to a missing benchmark row')
 
-    hub = anchor('PhysProof/Validation/Unified.lean', 'PhysProof.unified_validation_with_hydrogen_corrections')
+    hub = anchor('PhysProof/Validation/Unified.lean', 'PhysProof.unified_validation_with_finite_mass')
     for row in rows:
         audit = audits.get((row['source_path'], row['name'], row['lean_def']))
         if audit:
@@ -227,7 +227,7 @@ def build(root=ROOT):
     source_hash = fingerprint(root)
     receipt_path, receipt, matching = build_receipt(root, source_hash)
     return dict(schema_version=1, source_fingerprint=source_hash, hub=hub,
-        scope='Registered comparisons and refutations, with derived CHSH, Mermin and classical-intensity bounds and logarithmic coding references, plus a hydrogen correction budget and a radial-equation derivation of a one-body Dirac correction that still fails the recorded intervals. Measurements remain external inputs. Universal physical derivation remains open.',
+        scope='Registered comparisons and refutations, with derived CHSH, Mermin and classical-intensity bounds and logarithmic coding references, plus hydrogen correction budgets, a radial-equation derivation of the one-body Dirac correction, and a signed displayed finite-mass correction that still fails the recorded intervals. Measurements remain external inputs. Universal physical derivation remains open.',
         chsh_certificate=certificate,
         counts=dict(rows=len(rows), registered=sum(r['registered'] for r in rows),
             reviewed=sum(r['review_status'] == 'reviewed_bound' for r in rows),

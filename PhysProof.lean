@@ -386,6 +386,8 @@ import PhysProof.Foundations.CellularAutomata
 import PhysProof.Foundations.ReversibleComputation
 import PhysProof.Foundations.TrianglePattern
 import PhysProof.Computable.HydrogenSpectrum
+-- Keep the published forwarding import in the full-build and replay surface.
+import PhysProof.Computable.HydrogenDiracEnclosure
 import PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity
 import PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability
 import PhysProof.Foundations.InformationTheory.ShannonEntropy

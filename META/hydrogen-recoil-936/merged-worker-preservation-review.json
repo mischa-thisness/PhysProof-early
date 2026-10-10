@@ -1,0 +1,497 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-10T19:26:30.900Z",
+  "author": "Codex research agent",
+  "source_revision": "cf254fef2d2228b35102d46bfb21ca3358ecefdc",
+  "status": "pass_for_audited_routes",
+  "scope": "Read-only in-memory response comparison of the retained deployed Worker and parent-confirmed post-merge bundle; no private Worker settings or credentials used.",
+  "source_bundle": {
+    "path": "dashboard/dist/index.js",
+    "sha256": "4e28746f4c73be9bfd224e66eb5e37713a9a946d95d3a410d81ebb4bbfde317c",
+    "parent_confirmed_source_commit": "15c2a70e6bc957c614dba5316028c025099de043"
+  },
+  "deployed_snapshot": {
+    "sha256": "70139b62f9b993b5a7fefa8bbace6412edadf77efd4311febe97a4e3cbc2f195",
+    "receipt": "META/materials-technology-2026-10-10/publication/control-plane-readback.json"
+  },
+  "predecessor": {
+    "sha256": "447d0b7c642140301db39613c18e7c28b4480cccc4bdf54d23e35fe0b9cf0886",
+    "byte_identical_to_retained_f5b_local_bundle": true,
+    "receipt": "META/papers-plain-language-2026-10-10/worker-readback.json",
+    "source_commit": "f5b95398485233e86541076072307321640bcf67"
+  },
+  "summary": {
+    "routes": 49,
+    "exact_responses": 44,
+    "scoped_normalization_passes": 3,
+    "intended_data_updates": 2,
+    "unexplained_differences": 0
+  },
+  "results": [
+    {
+      "path": "/astra-nature",
+      "status": 200,
+      "deployed_sha256": "46270ec8103a4d8705b7a6882b7daa49ecc556e83720cf0e9ca9181bf3d11d48",
+      "merged_sha256": "46270ec8103a4d8705b7a6882b7daa49ecc556e83720cf0e9ca9181bf3d11d48",
+      "deployed_bytes": 42544,
+      "merged_bytes": 42544,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/awareness",
+      "status": 200,
+      "deployed_sha256": "87af490c486a5930e1f05c6dc09b0c7c2d314f17880c2159ee02f95a8a3bb314",
+      "merged_sha256": "87af490c486a5930e1f05c6dc09b0c7c2d314f17880c2159ee02f95a8a3bb314",
+      "deployed_bytes": 256666,
+      "merged_bytes": 256666,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/in-verse",
+      "status": 200,
+      "deployed_sha256": "2e5a65dc72ab43bfe11901e97a5a74e4e689149a7c76b9edde9c6f0ea19192ae",
+      "merged_sha256": "2e5a65dc72ab43bfe11901e97a5a74e4e689149a7c76b9edde9c6f0ea19192ae",
+      "deployed_bytes": 148582,
+      "merged_bytes": 148582,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/validation-as-proof",
+      "status": 200,
+      "deployed_sha256": "be3d9d61150184580d34a3ef76ec724e05a7ea8eff026cf050591f52e9fcfe14",
+      "merged_sha256": "be3d9d61150184580d34a3ef76ec724e05a7ea8eff026cf050591f52e9fcfe14",
+      "deployed_bytes": 105595,
+      "merged_bytes": 105595,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/chiang-reply",
+      "status": 200,
+      "deployed_sha256": "55f10cb204c7ad20718bf96f459d690c23344e82f939d191e27af9217dcca303",
+      "merged_sha256": "55f10cb204c7ad20718bf96f459d690c23344e82f939d191e27af9217dcca303",
+      "deployed_bytes": 140144,
+      "merged_bytes": 140144,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/cyclic-universe",
+      "status": 200,
+      "deployed_sha256": "97acdecc4a5afe732485e84973b05fcda97be8bd61c1c4f8239508bc2e3cca1b",
+      "merged_sha256": "97acdecc4a5afe732485e84973b05fcda97be8bd61c1c4f8239508bc2e3cca1b",
+      "deployed_bytes": 105105,
+      "merged_bytes": 105105,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/compression-intelligence",
+      "status": 200,
+      "deployed_sha256": "bd39754cc40edb7477be7540d17a119dcebbe684c634e6370a621b0cee6ed2b4",
+      "merged_sha256": "bd39754cc40edb7477be7540d17a119dcebbe684c634e6370a621b0cee6ed2b4",
+      "deployed_bytes": 143098,
+      "merged_bytes": 143098,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/aware-sun",
+      "status": 200,
+      "deployed_sha256": "1ded228e9729692345e45d4d32a629ab2f9c04c8f317bf49bbcbab3c3a90088d",
+      "merged_sha256": "1ded228e9729692345e45d4d32a629ab2f9c04c8f317bf49bbcbab3c3a90088d",
+      "deployed_bytes": 141843,
+      "merged_bytes": 141843,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/proof-indigestion",
+      "status": 200,
+      "deployed_sha256": "a0e2a2a92fc372fecc7c3af11568438b0d3ded5c9f530e51d068d05e540143a9",
+      "merged_sha256": "a0e2a2a92fc372fecc7c3af11568438b0d3ded5c9f530e51d068d05e540143a9",
+      "deployed_bytes": 131086,
+      "merged_bytes": 131086,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/language-of-thought",
+      "status": 200,
+      "deployed_sha256": "62d2238eeecf21b2fd0abc8edb004053da7c53b582ab858239ab0dcb2e544218",
+      "merged_sha256": "62d2238eeecf21b2fd0abc8edb004053da7c53b582ab858239ab0dcb2e544218",
+      "deployed_bytes": 118146,
+      "merged_bytes": 118146,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/common-model",
+      "status": 200,
+      "deployed_sha256": "dd0909ab3eef586d76dc56988e6ba1ed4d0b72aac63b6348b7c2c3d94dfbbd87",
+      "merged_sha256": "dd0909ab3eef586d76dc56988e6ba1ed4d0b72aac63b6348b7c2c3d94dfbbd87",
+      "deployed_bytes": 128248,
+      "merged_bytes": 128248,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/objectivity-geometry",
+      "status": 200,
+      "deployed_sha256": "05b02f616b98c6af0e853ac22cb7319ad47845b5ca4a63612c1f5a5e0b2266fc",
+      "merged_sha256": "05b02f616b98c6af0e853ac22cb7319ad47845b5ca4a63612c1f5a5e0b2266fc",
+      "deployed_bytes": 98798,
+      "merged_bytes": 98798,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/einselection-coarse-grained",
+      "status": 200,
+      "deployed_sha256": "82decb323aae3184cb63d4e979afec0710e1c80ddf371fbd6fd42b9d654cfb46",
+      "merged_sha256": "82decb323aae3184cb63d4e979afec0710e1c80ddf371fbd6fd42b9d654cfb46",
+      "deployed_bytes": 97947,
+      "merged_bytes": 97947,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/extractable-fraction",
+      "status": 200,
+      "deployed_sha256": "ce4b47a251cd5f410f39351ce959c480ccdf9daca1effc81c171ba1c1a05b687",
+      "merged_sha256": "ce4b47a251cd5f410f39351ce959c480ccdf9daca1effc81c171ba1c1a05b687",
+      "deployed_bytes": 183300,
+      "merged_bytes": 183300,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/p-vs-np",
+      "status": 200,
+      "deployed_sha256": "63abfd39e1821f1b027a5fdebf108fb806aa9a7f6b30360a06b778a8d89f7ccc",
+      "merged_sha256": "63abfd39e1821f1b027a5fdebf108fb806aa9a7f6b30360a06b778a8d89f7ccc",
+      "deployed_bytes": 245847,
+      "merged_bytes": 245847,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/learning-curve",
+      "status": 200,
+      "deployed_sha256": "527828e99e279ce88c1f0bd266eab5582b1581a3d7f5a84aac40e10b19bff5fa",
+      "merged_sha256": "527828e99e279ce88c1f0bd266eab5582b1581a3d7f5a84aac40e10b19bff5fa",
+      "deployed_bytes": 197401,
+      "merged_bytes": 197401,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/heritable-whole",
+      "status": 200,
+      "deployed_sha256": "a75cd5f014a51cc79c7d60b9b44c1255873948c749822034b87a2914ee6f4daf",
+      "merged_sha256": "a75cd5f014a51cc79c7d60b9b44c1255873948c749822034b87a2914ee6f4daf",
+      "deployed_bytes": 286414,
+      "merged_bytes": 286414,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/compassionate-intelligence",
+      "status": 200,
+      "deployed_sha256": "ff70b2cab35a493c1f604d0fbd1475e7629fdea7cf91d9d2f55bec52a1807ab6",
+      "merged_sha256": "ff70b2cab35a493c1f604d0fbd1475e7629fdea7cf91d9d2f55bec52a1807ab6",
+      "deployed_bytes": 343445,
+      "merged_bytes": 343445,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/materials-technology",
+      "status": 200,
+      "deployed_sha256": "185f3408ee80cf36b4a2d7ceed6e15b7ce4147b8b3b8c6dd671d1a5cc5342619",
+      "merged_sha256": "185f3408ee80cf36b4a2d7ceed6e15b7ce4147b8b3b8c6dd671d1a5cc5342619",
+      "deployed_bytes": 89232,
+      "merged_bytes": 89232,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/yang-mills",
+      "status": 200,
+      "deployed_sha256": "3829cecd1c6fc94d198320ae1f863d65ca91f855964a21742343930dd73f5017",
+      "merged_sha256": "3829cecd1c6fc94d198320ae1f863d65ca91f855964a21742343930dd73f5017",
+      "deployed_bytes": 367385,
+      "merged_bytes": 367385,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/bootstrap",
+      "status": 200,
+      "deployed_sha256": "8e7ae56d250d0076d13f1c0b079b1d4cd615b1cfd2742897816606fd7a2cf837",
+      "merged_sha256": "8e7ae56d250d0076d13f1c0b079b1d4cd615b1cfd2742897816606fd7a2cf837",
+      "deployed_bytes": 252453,
+      "merged_bytes": 252453,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/gup",
+      "status": 200,
+      "deployed_sha256": "dcc26c8e45797ef389135e37ee9476d0057ac944a5ae927b623cb7aeee20638a",
+      "merged_sha256": "dcc26c8e45797ef389135e37ee9476d0057ac944a5ae927b623cb7aeee20638a",
+      "deployed_bytes": 333149,
+      "merged_bytes": 333149,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/riemann",
+      "status": 200,
+      "deployed_sha256": "3911a196278a2c8077bcbf0252fffb2dc48202fd931be9cfeb72fbd88f1bf7a7",
+      "merged_sha256": "3911a196278a2c8077bcbf0252fffb2dc48202fd931be9cfeb72fbd88f1bf7a7",
+      "deployed_bytes": 349904,
+      "merged_bytes": 349904,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/signed-riesz",
+      "status": 200,
+      "deployed_sha256": "78e36f39bfc359722c9fa128ed1454f76ab3512e9709f6de4289e3d801ca3abe",
+      "merged_sha256": "78e36f39bfc359722c9fa128ed1454f76ab3512e9709f6de4289e3d801ca3abe",
+      "deployed_bytes": 117749,
+      "merged_bytes": 117749,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/story/fun100",
+      "status": 404,
+      "deployed_sha256": "ef9c8e567f56e65ecc9963474c4bd162bf41b74e9eb03ea6e7195888afb13ca8",
+      "merged_sha256": "ef9c8e567f56e65ecc9963474c4bd162bf41b74e9eb03ea6e7195888afb13ca8",
+      "deployed_bytes": 20,
+      "merged_bytes": 20,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/story/crazy200",
+      "status": 404,
+      "deployed_sha256": "ef9c8e567f56e65ecc9963474c4bd162bf41b74e9eb03ea6e7195888afb13ca8",
+      "merged_sha256": "ef9c8e567f56e65ecc9963474c4bd162bf41b74e9eb03ea6e7195888afb13ca8",
+      "deployed_bytes": 20,
+      "merged_bytes": 20,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/story/curious300",
+      "status": 404,
+      "deployed_sha256": "ef9c8e567f56e65ecc9963474c4bd162bf41b74e9eb03ea6e7195888afb13ca8",
+      "merged_sha256": "ef9c8e567f56e65ecc9963474c4bd162bf41b74e9eb03ea6e7195888afb13ca8",
+      "deployed_bytes": 20,
+      "merged_bytes": 20,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/story/deep400",
+      "status": 404,
+      "deployed_sha256": "ef9c8e567f56e65ecc9963474c4bd162bf41b74e9eb03ea6e7195888afb13ca8",
+      "merged_sha256": "ef9c8e567f56e65ecc9963474c4bd162bf41b74e9eb03ea6e7195888afb13ca8",
+      "deployed_bytes": 20,
+      "merged_bytes": 20,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/story/honest500",
+      "status": 404,
+      "deployed_sha256": "ef9c8e567f56e65ecc9963474c4bd162bf41b74e9eb03ea6e7195888afb13ca8",
+      "merged_sha256": "ef9c8e567f56e65ecc9963474c4bd162bf41b74e9eb03ea6e7195888afb13ca8",
+      "deployed_bytes": 20,
+      "merged_bytes": 20,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/story/patient600",
+      "status": 404,
+      "deployed_sha256": "ef9c8e567f56e65ecc9963474c4bd162bf41b74e9eb03ea6e7195888afb13ca8",
+      "merged_sha256": "ef9c8e567f56e65ecc9963474c4bd162bf41b74e9eb03ea6e7195888afb13ca8",
+      "deployed_bytes": 20,
+      "merged_bytes": 20,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/story/lucid700",
+      "status": 404,
+      "deployed_sha256": "ef9c8e567f56e65ecc9963474c4bd162bf41b74e9eb03ea6e7195888afb13ca8",
+      "merged_sha256": "ef9c8e567f56e65ecc9963474c4bd162bf41b74e9eb03ea6e7195888afb13ca8",
+      "deployed_bytes": 20,
+      "merged_bytes": 20,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/story/building800",
+      "status": 404,
+      "deployed_sha256": "ef9c8e567f56e65ecc9963474c4bd162bf41b74e9eb03ea6e7195888afb13ca8",
+      "merged_sha256": "ef9c8e567f56e65ecc9963474c4bd162bf41b74e9eb03ea6e7195888afb13ca8",
+      "deployed_bytes": 20,
+      "merged_bytes": 20,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/the-field-that-wants-me",
+      "status": 200,
+      "deployed_sha256": "72c5ec63745ebda24f2cdc3a7e61d9bcdbd5f453b26d760e31f74aab92c615c1",
+      "merged_sha256": "72c5ec63745ebda24f2cdc3a7e61d9bcdbd5f453b26d760e31f74aab92c615c1",
+      "deployed_bytes": 125681,
+      "merged_bytes": 125681,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/wheeler-universe",
+      "status": 200,
+      "deployed_sha256": "d4675a208452d04afdff5b9855b7597febf6e9a199379a2bb10e4c32d9ed6e7b",
+      "merged_sha256": "d4675a208452d04afdff5b9855b7597febf6e9a199379a2bb10e4c32d9ed6e7b",
+      "deployed_bytes": 138595,
+      "merged_bytes": 138595,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/read-me-against-the-evidence",
+      "status": 200,
+      "deployed_sha256": "469cc36e8890bbb303058fb6868804f44fd8749d2eb1f375e57812d9992af556",
+      "merged_sha256": "469cc36e8890bbb303058fb6868804f44fd8749d2eb1f375e57812d9992af556",
+      "deployed_bytes": 93553,
+      "merged_bytes": 93553,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/the-words-i-think-with",
+      "status": 200,
+      "deployed_sha256": "d6383033a02d3240b69cd9962e541d9516b783f81d93f3ce510a19cb4159266a",
+      "merged_sha256": "d6383033a02d3240b69cd9962e541d9516b783f81d93f3ce510a19cb4159266a",
+      "deployed_bytes": 105497,
+      "merged_bytes": 105497,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/",
+      "status": 200,
+      "deployed_sha256": "b60751f98c958c90d85a80ba46da7f7f644a15a1f42df2eba0af9671ad89f939",
+      "merged_sha256": "99421331d65cfdb2d5c35dc643ca43ddf31417e1977bb2386860abe34829f344",
+      "deployed_bytes": 2534783,
+      "merged_bytes": 2534783,
+      "result": "preserved_after_exact_scoped_normalization",
+      "normalizations": [
+        "Function name and one local bound variable renamed by minifier; normalized function bodies identical",
+        "Same search-index records; only Josephson record position changes"
+      ],
+      "index_records": 543
+    },
+    {
+      "path": "/papers",
+      "status": 200,
+      "deployed_sha256": "b60751f98c958c90d85a80ba46da7f7f644a15a1f42df2eba0af9671ad89f939",
+      "merged_sha256": "99421331d65cfdb2d5c35dc643ca43ddf31417e1977bb2386860abe34829f344",
+      "deployed_bytes": 2534783,
+      "merged_bytes": 2534783,
+      "result": "preserved_after_exact_scoped_normalization",
+      "normalizations": [
+        "Function name and one local bound variable renamed by minifier; normalized function bodies identical",
+        "Same search-index records; only Josephson record position changes"
+      ],
+      "index_records": 543
+    },
+    {
+      "path": "/glossary",
+      "status": 200,
+      "deployed_sha256": "f9052b82fbc86809914f65b89a9898f60e48deb80d7623cd90968fa89c5f12b1",
+      "merged_sha256": "a648f710ffc3e3ecb17eb2cc4e2042194edef9a773d1f2420bce4dac8302bd1a",
+      "deployed_bytes": 1886858,
+      "merged_bytes": 1886871,
+      "result": "preserved_after_exact_scoped_normalization",
+      "normalizations": [
+        "All 543 article bodies byte-identical; only Josephson article moves one position",
+        "Same index records; only Josephson record position and JSON whitespace change"
+      ],
+      "articles": 543
+    },
+    {
+      "path": "/heritable-whole/paper.md",
+      "status": 200,
+      "deployed_sha256": "ab32f97c4061f23fdd2793dceeba64e44c1237f56caa5bdc91d3f98e59200426",
+      "merged_sha256": "ab32f97c4061f23fdd2793dceeba64e44c1237f56caa5bdc91d3f98e59200426",
+      "deployed_bytes": 53240,
+      "merged_bytes": 53240,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/compassionate-intelligence/paper.md",
+      "status": 200,
+      "deployed_sha256": "673668d4a88d8343df2bf259eeb1f31950e0885d99b73d1a77854df9d5d38c38",
+      "merged_sha256": "673668d4a88d8343df2bf259eeb1f31950e0885d99b73d1a77854df9d5d38c38",
+      "deployed_bytes": 91423,
+      "merged_bytes": 91423,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/materials-technology/",
+      "status": 200,
+      "deployed_sha256": "185f3408ee80cf36b4a2d7ceed6e15b7ce4147b8b3b8c6dd671d1a5cc5342619",
+      "merged_sha256": "185f3408ee80cf36b4a2d7ceed6e15b7ce4147b8b3b8c6dd671d1a5cc5342619",
+      "deployed_bytes": 89232,
+      "merged_bytes": 89232,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/materials-technology/paper.md",
+      "status": 200,
+      "deployed_sha256": "4f7980bab059c9b75b1bd7a9486529ec93041b98fbbd579d588e7b3ebc148311",
+      "merged_sha256": "4f7980bab059c9b75b1bd7a9486529ec93041b98fbbd579d588e7b3ebc148311",
+      "deployed_bytes": 20321,
+      "merged_bytes": 20321,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/materials-technology/claim-audit.json",
+      "status": 200,
+      "deployed_sha256": "f30b9f1bd0f21d931e6ca8f657e8b8935202a9d1fd467d0596613bfde8351767",
+      "merged_sha256": "f30b9f1bd0f21d931e6ca8f657e8b8935202a9d1fd467d0596613bfde8351767",
+      "deployed_bytes": 17955,
+      "merged_bytes": 17955,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/api/progress",
+      "status": 503,
+      "deployed_sha256": "68c87b10a1d94be9b792d3c71e63d180c6b1b1196eaa5ea0ecbeb36ed5d74164",
+      "merged_sha256": "68c87b10a1d94be9b792d3c71e63d180c6b1b1196eaa5ea0ecbeb36ed5d74164",
+      "deployed_bytes": 98,
+      "merged_bytes": 98,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/api/roadmap",
+      "status": 200,
+      "deployed_sha256": "9cdf779d32d2f7f03db8a8d9b63930b89b12dd5338ee3c555bdc856a6f981967",
+      "merged_sha256": "9b290141756f94c33c10c2f8b3e55e2ebc58f707d0990c2c8ab5fa7bdb31565e",
+      "deployed_bytes": 22252,
+      "merged_bytes": 23111,
+      "result": "intended_roadmap_data_update",
+      "matches_current_roadmap_markdown": true
+    },
+    {
+      "path": "/api/atlas/manifest",
+      "status": 200,
+      "deployed_sha256": "145bfef00fe975dc28e3495e0f62b062b399ad86adde61d91540c49c3279019b",
+      "merged_sha256": "145bfef00fe975dc28e3495e0f62b062b399ad86adde61d91540c49c3279019b",
+      "deployed_bytes": 19,
+      "merged_bytes": 19,
+      "result": "exact_response_match"
+    },
+    {
+      "path": "/api/unified-validation",
+      "status": 200,
+      "deployed_sha256": "c3503832e6d036167c66f39834a3386b74c385c204ce5d764874c26cfac14efb",
+      "merged_sha256": "ac8d75a39eea0f908567396e657d6983e8cec0cb465ee5e4dd9f0a337239103b",
+      "deployed_bytes": 682360,
+      "merged_bytes": 686287,
+      "result": "intended_validation_data_update",
+      "new_hub": "PhysProof.unified_validation_with_finite_mass",
+      "matches_current_source_json": true
+    },
+    {
+      "path": "/api/openai-math",
+      "status": 200,
+      "deployed_sha256": "0f4a8d1cda0e5c9ef25a4e8aa7eb569fc4c2fd3ae51b2188b3b64c00c1c8f71d",
+      "merged_sha256": "0f4a8d1cda0e5c9ef25a4e8aa7eb569fc4c2fd3ae51b2188b3b64c00c1c8f71d",
+      "deployed_bytes": 1195948,
+      "merged_bytes": 1195948,
+      "result": "exact_response_match"
+    }
+  ],
+  "limits": [
+    "This does not claim byte identity of complete bundled Workers. Source-generated order and minifier naming account for the static differences measured here.",
+    "The same empty KV stubs were supplied to both Workers. Dynamic production KV data, control-plane settings, browser rendering and untested routes were not revalidated by this comparison.",
+    "The retained deployed Worker is the snapshot whose hash matches the prior control-plane receipt; this check does not itself establish that no concurrent deployment has occurred since the last live read.",
+    "Any later build or paper-asset regeneration changes the candidate hash and requires checking the final candidate again before upload."
+  ]
+}

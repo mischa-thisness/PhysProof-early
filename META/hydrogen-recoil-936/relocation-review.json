@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "author": "Codex recoil reviewer",
+  "session_id": "936",
+  "recorded_at": "2026-10-10T18:56:38.816926+00:00",
+  "base_commit": "4d170f26dc59669b2a34004d8aa95bce90c03770",
+  "title": "Hydrogen enclosure relocation preserves proof content and uses the existing validation layer policy",
+  "verdict": "No blocking finding. Implementations are preserved byte-for-byte modulo the intended import replacement.",
+  "scope": "Read-only source and architecture-policy review. No build, official graph regeneration, commit, kernel replay or publication check performed.",
+  "findings": [],
+  "checks": [
+    {
+      "name": "implementation preservation",
+      "status": "pass",
+      "old_path": "PhysProof/Computable/HydrogenDiracEnclosure.lean",
+      "new_path": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
+      "comparison": "Byte-identical after only the specified direct import-path replacement; public declarations, statements, proofs and metadata preserved."
+    },
+    {
+      "name": "implementation preservation",
+      "status": "pass",
+      "old_path": "PhysProof/Computable/HydrogenRecoilEnclosure.lean",
+      "new_path": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+      "comparison": "Byte-identical after only the specified direct import-path replacement; public declarations, statements, proofs and metadata preserved."
+    },
+    {
+      "name": "Hydrogen2026 consumer preservation",
+      "status": "pass",
+      "comparison": "Only the intended recoil-enclosure import path changed."
+    },
+    {
+      "name": "compatibility surface",
+      "status": "pass",
+      "detail": "Previously published Dirac path is import-only with explanatory comment; unpublished recoil path removed."
+    },
+    {
+      "name": "canonical dashboard IDs",
+      "status": "pass",
+      "detail": "Each existing node ID occurs exactly once, at the canonical implementation; shim carries no duplicate node."
+    },
+    {
+      "name": "active imports use canonical modules",
+      "status": "pass",
+      "legacy_import_consumers": []
+    },
+    {
+      "name": "existing architecture policy applied without weakening",
+      "status": "pass",
+      "detail": "Actual direct imports match expected relocation edges. Edges touching Validation are exempt by unchanged policy. The prior Computable-to-Physics edge still triggers the upward-edge checker as a positive control. No baseline or policy modification."
+    }
+  ],
+  "sources": [
+    {
+      "path": "PhysProof/Computable/HydrogenDiracEnclosure.lean",
+      "sha256": "7412926a423b522a132e16c4fe67c03e442c0c26c465dcf11834a954de505d89"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
+      "sha256": "2010dd4c195bd984bd67ea1211872c82109120fe910f966671badb40b21f61c4"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+      "sha256": "99760de3b216477898e1fadd7c48f906ef8568acc6f915b0554e972bb1ae8bad"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "sha256": "f58ba12c2824349be89f6b0d7b00ca2bd5d94455a527c780cc822c90ebcaa7f9"
+    },
+    {
+      "path": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+      "sha256": "79053c1101f7ddaa7ad8bd34a1075714a6ec1d204ac914bdfcf4969da500fe3b"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+      "sha256": "ff434e8c2e26f1bb10453122a0842d94751618c4ce6e1a96b1cfb166a34bf520"
+    },
+    {
+      "path": "PhysProof/Validation/Unified.lean",
+      "sha256": "9c6a377118082a2c3a21f7b76e809af7836ac4f3e8298410c101147fe7505959"
+    },
+    {
+      "path": "PhysProof/Validation/Omnibus.lean",
+      "sha256": "4a1ddf411c849cbf033abaa532452341a32b3567a8e7d44aef300c75ee649ace"
+    },
+    {
+      "path": "scripts/check-architecture-layers.py",
+      "sha256": "dbb8a3ae959d06919e3837f5e6c801ab04c2cbc3a323eb8f5a52fa929921023b"
+    },
+    {
+      "path": ".architecture-layers-baseline.json",
+      "sha256": "2f4b1d4134493fa0c765d9b2205d30a9fad528a422e744681275326a559b2efe"
+    }
+  ],
+  "removed_path": "PhysProof/Computable/HydrogenRecoilEnclosure.lean",
+  "expected_direct_import_edges": [
+    {
+      "from": "PhysProof.Computable.HydrogenDiracEnclosure",
+      "to": "PhysProof.Validation.ParticlePhysics.HydrogenDiracEnclosure"
+    },
+    {
+      "from": "PhysProof.Validation.ParticlePhysics.HydrogenDiracEnclosure",
+      "to": "PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness"
+    },
+    {
+      "from": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilEnclosure",
+      "to": "PhysProof.Physics.Quantum.CoulombFiniteMass"
+    },
+    {
+      "from": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilEnclosure",
+      "to": "PhysProof.Validation.ParticlePhysics.HydrogenDiracEnclosure"
+    },
+    {
+      "from": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
+      "to": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilEnclosure"
+    },
+    {
+      "from": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest",
+      "to": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test"
+    },
+    {
+      "from": "PhysProof.Validation.Unified",
+      "to": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest"
+    }
+  ],
+  "interpretation": "The specialized hydrogen parameter boxes and empirical-comparison enclosures now live in Validation. The old Computable Dirac module is explicitly a compatibility edge under the pre-existing Validation exemption; this is not described as a downward dependency.",
+  "remaining_verification": [
+    "Coordinator targeted and full Lean builds, including an explicit check of the otherwise-unused legacy compatibility import.",
+    "Regenerated compiler module DAG and Atlas source-path readback.",
+    "Current evidence JSON paths and hashes rebound by the research agent; historical review files remain immutable."
+  ],
+  "prior_reviews": [
+    "META/hydrogen-recoil-936/final-proof-review.json",
+    "META/hydrogen-recoil-936/implementation-review.md"
+  ]
+}

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_revision": "36014a716d72497687901dd1bd1ad13618a69b42",
+  "reviewed_revision": "d9c07b698a025479c9021510ddaf3b3214dcf306",
   "description": "Reviewed mathematical annotations. Counts, trust closures, dependency edges, and availability are computed from machine evidence; prose does not override missing or stale measurements.",
   "comparisons": [
     {
@@ -325,11 +325,56 @@
         },
         {
           "name": "PhysProof.CoulombDirac.transitionRatio_bounds",
-          "file": "PhysProof/Computable/HydrogenDiracEnclosure.lean",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
           "line": 155
         }
       ],
       "limits": "A non-vacuous, one-body point-nucleus radial polynomial model with external deterministic input intervals. Full operator construction, two-body recoil, radiative and finite-size corrections, covariance and a complete QED remainder remain open. The remaining budget is not an isolated Lamb shift. No extra experimental row or project-axiom discharge is counted."
+    },
+    {
+      "id": "hydrogen-finite-mass-correction",
+      "label": "A finite-mass model sharpens the missing hydrogen correction",
+      "session": 936,
+      "before": "The derived one-body Coulomb–Dirac model leaves 1.062022–1.062026 GHz unexplained after fitting the first transition. A common reduced-mass rescaling cannot change its ratio.",
+      "after": "The displayed CODATA finite-mass terms lower the ratio for every positive mass ratio on the coupling box. Their angular centroid term cancels; the remaining quadratic term shifts the calibrated prediction by −5.148 to −5.142 MHz on the input envelope. Both omitted transition corrections must then supply a combination of 1.067167–1.067171 GHz.",
+      "source": {
+        "name": "PhysProof.hydrogen_finite_mass_certificate",
+        "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+        "line": 171
+      },
+      "supporting_sources": [
+        {
+          "name": "PhysProof.CoulombFiniteMass.quadraticEnergy_eq_binding",
+          "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+          "line": 56
+        },
+        {
+          "name": "PhysProof.CoulombFiniteMass.angular_centroid_cancels",
+          "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+          "line": 67
+        },
+        {
+          "name": "PhysProof.CoulombFiniteMass.transitionRatio_lt_dirac",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+          "line": 129
+        },
+        {
+          "name": "PhysProof.CoulombFiniteMass.transitionRatio_bounds",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+          "line": 159
+        },
+        {
+          "name": "PhysProof.hydrogen_omitted_terms_must_meet_budget",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+          "line": 73
+        },
+        {
+          "name": "PhysProof.hydrogen_excludes_displayed_mass_model",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+          "line": 113
+        }
+      ],
+      "limits": "The finite-mass formula is specified from CODATA Eq. (30); the new proofs derive its algebraic consequences using the existing one-body energy. They do not derive that physical law from project axioms. The mass-ratio envelope [1836.15267, 1836.15268] contains the existing adjusted input. Higher-order recoil, radiation, nuclear size, covariance and a controlled physical remainder remain open. An existing observation gains one further failed comparison, not an extra benchmark row or project-axiom discharge. Source review, local compilation and independent replay are separate evidence."
     }
   ],
   "reuse_candidates": [

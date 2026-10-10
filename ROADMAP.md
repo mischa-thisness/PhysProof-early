@@ -14,11 +14,11 @@ was frozen at session 307 until the session-789 documentation audit.
 
 **Honest done: <!-- AUTO-STATE:counts:headline -->650 = 559 genuine + 21 specified + 70 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline -->**, of <!-- AUTO-STATE:counts:total -->865<!-- /AUTO-STATE:counts:total --> tracked declarations. Silent axiom-discharge count: 0.
 
-**Axioms: <!-- AUTO-STATE:axioms -->133 axioms<!-- /AUTO-STATE:axioms -->** at <!-- AUTO-STATE:axioms:levels -->L2 45 · L3 19 · L4 68 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Average trust level <!-- AUTO-STATE:axioms:trust-avg -->1.85<!-- /AUTO-STATE:axioms:trust-avg --> against a ≥ 2.20 target; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> occur in the uncached axiom closures of registered validation witnesses (proof dependence, not experimental confirmation; unregistered rows remain unmeasured).
+**Axioms: <!-- AUTO-STATE:axioms -->133 axioms<!-- /AUTO-STATE:axioms -->** at <!-- AUTO-STATE:axioms:levels -->L2 45 · L3 19 · L4 68 · L5 1<!-- /AUTO-STATE:axioms:levels -->. Average trust level <!-- AUTO-STATE:axioms:trust-avg -->1.84<!-- /AUTO-STATE:axioms:trust-avg --> against a ≥ 2.20 target; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> occur in the uncached axiom closures of registered validation witnesses (proof dependence, not experimental confirmation; unregistered rows remain unmeasured).
 
 **Validation benchmark rows: <!-- AUTO-STATE:experiments -->356<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->87<!-- /AUTO-STATE:validation-files --> files in 7 domains** (<!-- AUTO-STATE:experiments-passfail -->350 pass / 6 fail<!-- /AUTO-STATE:experiments-passfail -->). Every physics domain is past the ≥ 20 threshold.
 
-**Library: <!-- AUTO-STATE:lean-files -->679<!-- /AUTO-STATE:lean-files --> Lean files, <!-- AUTO-STATE:lean-loc -->387369<!-- /AUTO-STATE:lean-loc --> lines, <!-- AUTO-STATE:dashboard-nodes -->485<!-- /AUTO-STATE:dashboard-nodes --> dashboard nodes.**
+**Library: <!-- AUTO-STATE:lean-files -->683<!-- /AUTO-STATE:lean-files --> Lean files, <!-- AUTO-STATE:lean-loc -->387897<!-- /AUTO-STATE:lean-loc --> lines, <!-- AUTO-STATE:dashboard-nodes -->488<!-- /AUTO-STATE:dashboard-nodes --> dashboard nodes.**
 
 ---
 
@@ -45,19 +45,32 @@ Four-condition structural predicate: A1 alphabetization closure + A2 thermodynam
 
 ## Precision hydrogen: corrections selected by experiment
 
-The 2026 centroid now constrains an exact correction combination together with
+The 2026 centroid constrains an exact correction combination together with
 the stored 2013 1S–2S interval. Coupled radial Coulomb–Dirac equations, explicit
 polynomial solutions for all four levels and certified radical enclosures give
-a 4.323419–4.323422 GHz correction. A further 1.062022–1.062026 GHz is still
-required. The unified validation theorem retains both the Rydberg and Dirac-only
-failures, with source and compiler dependency paths visible in the graph.
+a 4.323419–4.323422 GHz correction, leaving 1.062022–1.062026 GHz unexplained by
+the one-body model.
 
-**Next:** derive state-dependent two-body recoil, radiative and finite-size
-contributions with a controlled physical remainder; then justify the measurement
-model and covariance used in the comparison. A common reduced-mass rescaling
-cannot repair the ratio. Operator-domain and completeness results remain separate.
-No new benchmark row is counted for these consequences of existing observations.
-[Derivation and source review](META/hydrogen-correction-936/research.md).
+The next model retains the displayed finite-mass terms of CODATA Eq. (30).
+Their algebra follows from a specified energy expression; the physical mass law
+is not derived from the current project axioms. The angular term cancels in the
+1:2 fine-structure centroid, and the remaining term lowers the transition ratio
+for every positive proton/electron mass ratio on the stated coupling box. Across
+the authored mass envelope [1836.15267, 1836.15268], it shifts the prediction
+calibrated to 1S–2S by −5.148 to −5.142 MHz. The required omitted combination is
+therefore 1.067167–1.067171 GHz. The unified theorem preserves the Rydberg,
+Dirac-only and retained finite-mass failures, with a positive first-line fit
+showing that the exclusion premise is achievable.
+
+**Next:** derive and bound the combination of omitted corrections to both
+transitions, including higher-order recoil, radiative and finite-size terms.
+The displayed numerical envelope covers input variation, not a physical
+remainder. A complete comparison also needs the measurement model and covariance.
+A common reduced-mass rescaling cannot repair the ratio. Operator-domain and
+completeness results remain separate. No new benchmark row is counted for these
+consequences of existing observations.
+[Radial derivation and source review](META/hydrogen-correction-936/research.md);
+[finite-mass conventions and remaining proof obligations](META/hydrogen-recoil-936/research-recoil.md).
 
 ---
 
@@ -122,7 +135,7 @@ repository will construct, not a ticket waiting on someone else.
 
 1. **In-house debt axioms (L2, currently <!-- AUTO-STATE:axioms:levels -->L2 45 · L3 19 · L4 68 · L5 1<!-- /AUTO-STATE:axioms:levels -->).** Tracked in `PhysProof/Axioms/MathLibDebt.lean` and inventoried in [docs/MATHLIB-BLOCKERS-REPORT.md](docs/MATHLIB-BLOCKERS-REPORT.md) — read that document as the build queue its charter banner says it is.
 2. **The L5 placeholder.** One axiom sits at L5: `KillingFormNegativeDefinite.placeholder` (`PhysProof/Algebra/LieGroup/CompactSimple.lean`). It exists *because* s648 removed a degenerate-witness fake proof and replaced it with an honest named debt axiom — the level went 0 → 1 as the tree got more honest. It matches the `opaque P : Prop; axiom P.placeholder : P` shape that `axiom-stratification.py`'s ledgers exempt, but was never registered in `frontierResearchItems` or `mathlibDebtItems`. Whether it is L2 (Knapp Cor. IV.4.29, textbook) or L4 (blocked on our own placeholder `LieAlgebraOf` type) is an open classification call.
-3. **Trust average below target.** <!-- AUTO-STATE:axioms:trust-avg -->1.85<!-- /AUTO-STATE:axioms:trust-avg --> against the ≥ 2.20 goal.
+3. **Trust average below target.** <!-- AUTO-STATE:axioms:trust-avg -->1.84<!-- /AUTO-STATE:axioms:trust-avg --> against the ≥ 2.20 goal.
 
 ## Open items from session 917
 

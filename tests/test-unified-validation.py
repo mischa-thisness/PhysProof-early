@@ -146,9 +146,10 @@ class EvidenceBoundaries(unittest.TestCase):
         self.assertFalse(row['registered'])
         self.assertEqual({c['kind'] for c in row['claims']}, {'refutation'})
         self.assertIn('PhysProof.hydrogen2026_refutes_dirac_band', {c['name'] for c in row['claims']})
+        self.assertIn('PhysProof.hydrogen_refutes_finite_mass_band', {c['name'] for c in row['claims']})
         self.assertEqual(row['review_status'], 'reviewed_bound')
         self.assertIn('not full QED', row['review']['limits'])
-        self.assertEqual(data['hub']['name'], 'PhysProof.unified_validation_with_hydrogen_corrections')
+        self.assertEqual(data['hub']['name'], 'PhysProof.unified_validation_with_finite_mass')
         self.assertEqual(row['trail'][-1]['name'], data['hub']['name'])
 
 

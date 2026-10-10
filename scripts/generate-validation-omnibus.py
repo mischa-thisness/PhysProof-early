@@ -727,7 +727,11 @@ def main() -> int:
               f"{stats['experiments_covered']}/{stats['experiments_total']} benchmark rows covered")
         return 0
 
-    OUT_LEAN.write_text(lean, encoding="utf-8")
+    # Preserve compiler freshness when regeneration has identical source bytes.
+    # Lake can reuse a content-identical artifact, while the publication guard
+    # correctly rejects source mtimes newer than the corresponding .ilean.
+    if not OUT_LEAN.exists() or OUT_LEAN.read_text(encoding="utf-8") != lean:
+        OUT_LEAN.write_text(lean, encoding="utf-8")
     OUT_JSON.parent.mkdir(parents=True, exist_ok=True)
     OUT_JSON.write_text(json.dumps(stats, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"wrote {OUT_LEAN.relative_to(ROOT)} ({stats['registered_predictions']} predictions, "

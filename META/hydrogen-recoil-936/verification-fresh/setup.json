@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-10T19:07:43.910488+00:00",
+  "clone": "/home/mischa/.codex/verification/physproof-hydrogen-recoil-936-rerun-20261010T190524Z-aa8375",
+  "verified_commit_to_run": "abbe530bb91313628fabf868ca479da9c7e73dcc",
+  "copied_paths": [
+    ".lake/packages",
+    "dashboard/node_modules",
+    "tests/node_modules",
+    ".lake/build",
+    ".lake/lean4checker"
+  ],
+  "main_build_copied_after_parent_9000_job_full_build": true,
+  "copy_command": "cp -a --reflink=auto",
+  "orphan_project_modules": [],
+  "external_cache_symlinks": [],
+  "shared_root_git_alternate": false,
+  "compared_root_git_object_files": 4728,
+  "shared_root_git_object_inodes": [],
+  "dependencies": [
+    {
+      "name": "quantumInfo",
+      "revision": "c5b75059d51f59d1e4ff6107ee1e6a35f0b17773",
+      "clean": true,
+      "matches_pin": true
+    },
+    {
+      "name": "mathlib",
+      "revision": "0c154d67103f74be3a0f2c509f72ccbf5be9f2a7",
+      "clean": true,
+      "matches_pin": true
+    },
+    {
+      "name": "plausible",
+      "revision": "f449eabb8f7e3feef0366856c20e28a6d2c97ee3",
+      "clean": true,
+      "matches_pin": true
+    },
+    {
+      "name": "LeanSearchClient",
+      "revision": "c5d5b8fe6e5158def25cd28eb94e4141ad97c843",
+      "clean": true,
+      "matches_pin": true
+    },
+    {
+      "name": "importGraph",
+      "revision": "86503d416c875fdcf3b6b6c54c22581e96c6bda7",
+      "clean": true,
+      "matches_pin": true
+    },
+    {
+      "name": "proofwidgets",
+      "revision": "82d457fb3bdd9efadbae06608ff337d689efdddf",
+      "clean": true,
+      "matches_pin": true
+    },
+    {
+      "name": "aesop",
+      "revision": "f74c7555aaa94eadd7b7bff9170f7983f92aac21",
+      "clean": true,
+      "matches_pin": true
+    },
+    {
+      "name": "Qq",
+      "revision": "7aa86cb20b8458748dc24d55dab2d7ea01161057",
+      "clean": true,
+      "matches_pin": true
+    },
+    {
+      "name": "batteries",
+      "revision": "bf597c77bf9b8e66720d724928207f5911533113",
+      "clean": true,
+      "matches_pin": true
+    },
+    {
+      "name": "Cli",
+      "revision": "f7d0ca7c926cdde0562af20394dd25d028b839a5",
+      "clean": true,
+      "matches_pin": true
+    }
+  ],
+  "initial_status": "clean",
+  "credentials_env_copied": false,
+  "port8787_available_at_preflight": true,
+  "claim": "Local dependency, npm and project build cache reuse; no fresh public bootstrap, remote CI or from-source Mathlib rebuild claim."
+}

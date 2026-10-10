@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-10T03:49:57.507942+00:00",
+  "generated": "2026-10-10T19:02:12.422106+00:00",
   "root": "PhysProof",
   "profile": {
     "counts": {
@@ -2598,7 +2598,7 @@
     {
       "name": "BandClaim",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 919,
+      "line": 921,
       "site_kind": "consistentWith",
       "measurement": "datum",
       "bound_raw": "band",
@@ -2612,7 +2612,7 @@
     {
       "name": "refutation_omnibus",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 1321,
+      "line": 1323,
       "site_kind": "consistentWith",
       "measurement": "r.datum",
       "bound_raw": "r.rivalBand",
@@ -2626,7 +2626,7 @@
     {
       "name": "band_omnibus",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 1326,
+      "line": 1328,
       "site_kind": "consistentWith",
       "measurement": "b.datum",
       "bound_raw": "b.band",
@@ -2701,6 +2701,36 @@
           "site_kind": "consistentWith"
         }
       ]
+    },
+    {
+      "name": "hydrogen_refutes_finite_mass_band",
+      "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "line": 405,
+      "site_kind": "consistentWith",
+      "measurement": "hydrogen_2s_6p_2026",
+      "bound_raw": "hydrogenFiniteMassBand",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:non-Set-bound-expression"
+    },
+    {
+      "name": "HydrogenFiniteMassCertificate",
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+      "line": 169,
+      "site_kind": "consistentWith",
+      "measurement": "hydrogen_2s_6p_2026",
+      "bound_raw": "hydrogenFiniteMassBand",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:non-Set-bound-expression"
     },
     {
       "name": "chshCorpus_in_window",
@@ -10498,7 +10528,7 @@
     {
       "name": "BandClaim",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 919,
+      "line": 921,
       "site_kind": "consistentWith",
       "measurement": "datum",
       "bound_raw": "band",
@@ -10512,7 +10542,7 @@
     {
       "name": "refutation_omnibus",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 1321,
+      "line": 1323,
       "site_kind": "consistentWith",
       "measurement": "r.datum",
       "bound_raw": "r.rivalBand",
@@ -10526,7 +10556,7 @@
     {
       "name": "band_omnibus",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 1326,
+      "line": 1328,
       "site_kind": "consistentWith",
       "measurement": "b.datum",
       "bound_raw": "b.band",
@@ -13582,6 +13612,21 @@
       ]
     },
     {
+      "name": "hydrogen_refutes_finite_mass_band",
+      "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "line": 405,
+      "site_kind": "consistentWith",
+      "measurement": "hydrogen_2s_6p_2026",
+      "bound_raw": "hydrogenFiniteMassBand",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:non-Set-bound-expression"
+    },
+    {
       "name": "HydrogenLadderRatioTest",
       "file": "PhysProof/Validation/ParticlePhysics/HydrogenLikeLadderTest.lean",
       "line": 421,
@@ -14194,6 +14239,21 @@
       "approach_margin": null,
       "binding_side": null,
       "klass": "HYPOTHESIS_POSITION"
+    },
+    {
+      "name": "HydrogenFiniteMassCertificate",
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+      "line": 169,
+      "site_kind": "consistentWith",
+      "measurement": "hydrogen_2s_6p_2026",
+      "bound_raw": "hydrogenFiniteMassBand",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:non-Set-bound-expression"
     },
     {
       "name": "LymanAlphaReducedMassTest",
@@ -22510,21 +22570,21 @@
     }
   ],
   "stats": {
-    "files_scanned": 679,
+    "files_scanned": 683,
     "measurements_indexed": 385,
-    "claims_total": 480,
+    "claims_total": 482,
     "claims_parsed": 435,
-    "claims_unparsed": 45,
-    "coverage_pct": 90.62,
+    "claims_unparsed": 47,
+    "coverage_pct": 90.25,
     "findings_count": 42,
     "suppressed_count": 6,
     "containment_violation_count": 0,
     "falsifier_contained_count": 0,
     "unparsed_reasons": {
       "measurement-not-resolved": 31,
+      "bound-unparsed:non-Set-bound-expression": 5,
       "bound-unparsed:unsupported-token:\u2016": 4,
       "bound-unparsed:unresolved-identifier:Real.logb": 4,
-      "bound-unparsed:non-Set-bound-expression": 3,
       "bound-unparsed:unbalanced-parentheses": 1,
       "bound-unparsed:unresolved-identifier:_": 1,
       "no-measurement-receiver": 1

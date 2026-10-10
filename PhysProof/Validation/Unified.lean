@@ -4,10 +4,10 @@ label: Unified Validation — comparisons and derived model tests
 phase: 10
 difficulty: easy
 blocks:
-blockedBy: validation_omnibus, chsh_corpus_test, chsh_prediction_certificate, mermin_corpus_test, antibunching_source_test, superdense_capacity_test, hydrogen_2026_test
+blockedBy: validation_omnibus, chsh_corpus_test, chsh_prediction_certificate, mermin_corpus_test, antibunching_source_test, superdense_capacity_test, hydrogen_2026_test, hydrogen_recoil_test
 witness_level: stub
 domain: other
-desc: The expanded single theorem preserves all three registries and the CHSH prediction certificate, then adds a quantified hydrogen correction budget and two Mermin observations, quantum-dot antibunching, fitted superdense-coding capacity and a 2026 hydrogen test that excludes the leading inverse-square approximation. The intended witness, a derivation of every benchmark prediction from physical principles and explicit measured inputs, remains open.
+desc: The expanded single theorem preserves all three registries and the CHSH prediction certificate, then adds a quantified hydrogen correction budget, a displayed finite-mass model with a signed correction and omitted-term requirement, and two Mermin observations, quantum-dot antibunching, fitted superdense-coding capacity and a 2026 hydrogen test that excludes the leading inverse-square approximation. The intended witness, a derivation of every benchmark prediction from physical principles and explicit measured inputs, remains open.
 relevance: Makes the scope of the single-proof project inspectable: registered comparisons and refutations are collected, and a concrete derived-bound example is included without treating all remaining bands as derived laws.
 diffRationale: Conjunction introduction from existing proofs. The scientific content remains in the constituents; no new physical law or experimental observation is proved.
 links:
@@ -21,7 +21,7 @@ import PhysProof.Validation.QuantumInfo.CHSHPrediction
 import PhysProof.Validation.QuantumInfo.MerminCorpusTest
 import PhysProof.Validation.QuantumInfo.AntibunchingSourceTest
 import PhysProof.Validation.QuantumInfo.SuperdenseCapacityTest
-import PhysProof.Validation.ParticlePhysics.Hydrogen2026Test
+import PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest
 
 /-! # A single, explicitly scoped validation theorem
 
@@ -118,4 +118,17 @@ theorem unified_validation_with_hydrogen_corrections :
 example : HydrogenCorrectionCertificate := unified_validation_with_hydrogen_corrections.2
 assert_no_sorry unified_validation_with_hydrogen_corrections
 assert_pure_kernel unified_validation_with_hydrogen_corrections
+/-- Retains every prior certificate and adds the explicitly truncated finite-mass
+model, its signed effect, its measured-input bridge and its required omitted terms. -/
+theorem unified_validation_with_finite_mass :
+    (((UnifiedValidation ∧ CHSHPredictionCertificate) ∧
+      MerminExpansionCertificate ∧ AntibunchingSourceCertificate ∧
+      SuperdenseCapacityCertificate ∧ Hydrogen2026Certificate) ∧
+      HydrogenCorrectionCertificate) ∧ HydrogenFiniteMassCertificate :=
+  ⟨unified_validation_with_hydrogen_corrections, hydrogen_finite_mass_certificate⟩
+
+#check unified_validation_with_finite_mass
+example : HydrogenFiniteMassCertificate := unified_validation_with_finite_mass.2
+assert_no_sorry unified_validation_with_finite_mass
+assert_pure_kernel unified_validation_with_finite_mass
 end PhysProof

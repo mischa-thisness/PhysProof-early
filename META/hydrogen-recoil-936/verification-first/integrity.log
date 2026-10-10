@@ -1,0 +1,121 @@
+============================================================
+  Dependency Graph Validation
+  866 entries — CLEAN: 0 actionable, 3288 info (category-label refs, by convention)
+============================================================
+
+
+### Dangling References (3288)
+
+   instance inst_CompactSimpleLieGroup.blocked_by references 'matrix_lie' — not found
+   instance inst_CompactSimpleLieGroup.blocks references 'digital_physics' — not found
+   instance inst_CompactSimpleLieGroup.blocks references 'principal_bundle' — not found
+   instance inst_CompactSimpleLieGroup.blocks references 'ym_mass_gap' — not found
+   theorem liealgebra_simple.blocked_by references 'matrix_lie' — not found
+   theorem liealgebra_simple.blocks references 'digital_physics' — not found
+   theorem liealgebra_simple.blocks references 'principal_bundle' — not found
+   theorem liealgebra_simple.blocks references 'ym_mass_gap' — not found
+   theorem killingForm_negative_definite.blocked_by references 'matrix_lie' — not found
+   theorem killingForm_negative_definite.blocks references 'digital_physics' — not found
+   theorem killingForm_negative_definite.blocks references 'principal_bundle' — not found
+   theorem killingForm_negative_definite.blocks references 'ym_mass_gap' — not found
+   theorem center_finite.blocked_by references 'matrix_lie' — not found
+   theorem center_finite.blocks references 'digital_physics' — not found
+   theorem center_finite.blocks references 'principal_bundle' — not found
+  ... and 3273 more
+
+modules under PhysProof/: 683
+reachable from root:      682
+
+✖ ORPHANED (1) — unreachable from PhysProof.lean, so never built/linted by CI:
+   - PhysProof.Computable.HydrogenDiracEnclosure
+
+Fix: add `import <Module>` to PhysProof.lean, or, if it is a deliberate standalone,
+add it to scripts/orphan-allowlist.txt with a one-line reason.
+make[1]: *** [Makefile:1277: orphan-check] Error 1
+make[1]: *** Waiting for unfinished jobs....
+compiler-trust-gate: clean (0 escape site(s), all registered with a reason; 38 native_decide uses)
+============================================================
+  Type Signature Drift Report
+  15849 signatures tracked
+  Previous snapshot: 2026-10-09T22:09:11.494098
+============================================================
+
+  No signature drift detected. All signatures stable.
+
+
+======================================================================
+  VACUOUS DECLARATION AUDIT — 1 findings
+======================================================================
+
+  [HIGH] Conclusion is True or existential with True body
+  ------------------------------------------------------------
+  HIGH     PhysProof/Linter.lean:119  hasTrueExistsBody  (exists_true: ∃ _ : Nat, True)
+
+======================================================================
+  Summary: 0 critical, 1 high, 0 medium, 0 low
+======================================================================
+
+Updated 0 .sorry-db entries with vacuous flag.
+============================================================
+  Axiom Contagion Report
+  0 sorry'd definitions, 0 downstream poisoned
+  Kernel transitive closure: 51 declarations depend on sorryAx
+============================================================
+
+
+Milestone theorem status:
+
+     yang_mills_existence_and_mass_gap: CLEAN
+     free_scalar_has_mass_gap: CLEAN
+     spectral_theoremB: CLEAN
+     stones_theorem: CLEAN
+     it_from_bit: CLEAN
+     lattice_to_wightman: CLEAN
+     ym_wightman_from_os: CLEAN
+     spectral_gap_hierarchy: CLEAN
+
+contagion-gate: clean (0 sorry'd defs, 0 allowlisted)
+============================================================
+  Sorry Documentation & Noncomputable Audit
+============================================================
+
+### Sorry Documentation
+
+  Total sorrys:       41
+  Exempt (paper-§8):  32  (self-documenting by design; not a coverage numerator)
+  Non-exempt:         9
+
+  ENFORCED convention  `-- SORRY STATUS:`
+    fully documented: 0
+    partially doc'd:  0
+    undocumented:     9
+    coverage:         0% of non-exempt
+
+  STATED convention    `-- NOTE:`  (CLAUDE.md § Sorry Documentation)
+    carry a NOTE:     9  (100% of non-exempt)
+
+  ⚠ CONVENTION DRIFT: 9 sorrys carry the
+    standard CLAUDE.md asks for and 0 carry the field this
+    scanner enforces. The old summary line reported the EXEMPT
+    fraction as "documented" and hid both numbers (s854).
+
+  Undocumented sorrys (top 15):
+
+    PhysProof/Foundations/Metatheory/Soundness.lean:596
+    PhysProof/Geometry/FiberBundle/Connection.lean:1607
+    PhysProof/Geometry/FiberBundle/Connection.lean:1630
+    PhysProof/Physics/QFT/Axioms/LCQFT.lean:600
+    PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2077
+    PhysProof/Physics/QFT/Constructive/LatticeLimit.lean:204
+    PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean:411
+    PhysProof/Physics/Quantum/HydrogenForm.lean:71
+    PhysProof/Targets/GridAreaLaw.lean:63
+
+### Noncomputable Creep
+
+  Computable-required files checked: 15
+  Violations:                        0
+
+sorry-docs GATE: green — 41 sorrys, 32 exempt, 9 NOTE-documented, 0 STATUS-documented, 0 bare.
+OMNIBUS IN SYNC: 249 predictions, 88 refutations, 261/356 benchmark rows covered
+make: *** [Makefile:389: integrity] Error 2

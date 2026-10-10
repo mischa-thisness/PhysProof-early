@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-09T22:53:14.521677Z",
-  "source_revision": "6ccd570f03a510645921e119a0442ab16acc21a4",
+  "generated_at": "2026-10-10T19:16:32.433441Z",
+  "source_revision": "87cb6529cb3d5eb119eb0c639c8f0d9f33bc5ad8",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -2260,6 +2260,531 @@
           "recorded_at": "2026-10-09T22:29:07.612906Z",
           "evidence_valid": true,
           "record_path": "JOURNAL/continuity/s934-codex-live-status-layout.json",
+          "conflict": false
+        }
+      ]
+    },
+    "935": {
+      "schema_version": 1,
+      "id": "s935-codex-coulomb-realization",
+      "kind": "session",
+      "author": "Codex",
+      "session_id": "935",
+      "investigation_id": "coulomb-selfadjoint",
+      "title": "A unique self-adjoint operator for the fixed Coulomb action",
+      "outcome": "Constructed the unique self-adjoint realization of the exact Coulomb action on L2(R3) for every real charge, and proved the Schwartz graph is a core. Sixteen modules are integrated at f9aa0878326e7e25cae863cf764d1ceb04be559e. The 8980-job full build, six linters, 110 pure-kernel guards and fresh sixteen-module replay pass.",
+      "changes": [
+        "Proved the Hardy potential and relative-kinetic bounds, constructed the free Fourier operator and its exact Schwartz core, and extended the potential to the full kinetic graph.",
+        "Used the explicit shift 1 + 32 Z^2 and contraction norm at most 3/4 to construct a self-adjoint Coulomb operator, then proved uniqueness through graph closure and maximality.",
+        "Proved charge injectivity and identified zero charge with the free operator; checked zero-shift failure and distinct-charge controls."
+      ],
+      "uncertainty": "The original named HydrogenForm sorry remains unchanged pending module-split proposal prop-2026-10-09-001. Whole-project replay is running, and publication remains unverified. Completed replay uses imported dependencies, not a clean public bootstrap. The general grid area law and crossing-gate entropy bridge remain open.",
+      "next_decision": "Apply the prepared unchanged-statement wiring only if the module-split proposal is approved; finish whole replay and quiet-tree publication. Continue the actual nested grid marginal bridge in isolation.",
+      "evidence": [
+        {
+          "label": "Technical journal",
+          "path": "JOURNAL/session-935.md"
+        },
+        {
+          "label": "Integrated build and scoped replay",
+          "path": "META/s935-coulomb-integration/integration.json"
+        },
+        {
+          "label": "Realization construction",
+          "path": "PhysProof/Physics/Quantum/CoulombRealization.lean"
+        },
+        {
+          "label": "Charge-family validation",
+          "path": "META/coulomb-charge-2026-10-09/validation.json"
+        },
+        {
+          "label": "Exact public heartbeat readback",
+          "path": "META/s935-coulomb-heartbeat-readback.json"
+        }
+      ],
+      "recorded_at": "2026-10-09T23:08:31.581492Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s935-codex-coulomb-realization.json",
+      "conflict": false,
+      "records": [
+        {
+          "schema_version": 1,
+          "id": "s935-codex-coulomb-realization",
+          "kind": "session",
+          "author": "Codex",
+          "session_id": "935",
+          "investigation_id": "coulomb-selfadjoint",
+          "title": "A unique self-adjoint operator for the fixed Coulomb action",
+          "outcome": "Constructed the unique self-adjoint realization of the exact Coulomb action on L2(R3) for every real charge, and proved the Schwartz graph is a core. Sixteen modules are integrated at f9aa0878326e7e25cae863cf764d1ceb04be559e. The 8980-job full build, six linters, 110 pure-kernel guards and fresh sixteen-module replay pass.",
+          "changes": [
+            "Proved the Hardy potential and relative-kinetic bounds, constructed the free Fourier operator and its exact Schwartz core, and extended the potential to the full kinetic graph.",
+            "Used the explicit shift 1 + 32 Z^2 and contraction norm at most 3/4 to construct a self-adjoint Coulomb operator, then proved uniqueness through graph closure and maximality.",
+            "Proved charge injectivity and identified zero charge with the free operator; checked zero-shift failure and distinct-charge controls."
+          ],
+          "uncertainty": "The original named HydrogenForm sorry remains unchanged pending module-split proposal prop-2026-10-09-001. Whole-project replay is running, and publication remains unverified. Completed replay uses imported dependencies, not a clean public bootstrap. The general grid area law and crossing-gate entropy bridge remain open.",
+          "next_decision": "Apply the prepared unchanged-statement wiring only if the module-split proposal is approved; finish whole replay and quiet-tree publication. Continue the actual nested grid marginal bridge in isolation.",
+          "evidence": [
+            {
+              "label": "Technical journal",
+              "path": "JOURNAL/session-935.md"
+            },
+            {
+              "label": "Integrated build and scoped replay",
+              "path": "META/s935-coulomb-integration/integration.json"
+            },
+            {
+              "label": "Realization construction",
+              "path": "PhysProof/Physics/Quantum/CoulombRealization.lean"
+            },
+            {
+              "label": "Charge-family validation",
+              "path": "META/coulomb-charge-2026-10-09/validation.json"
+            },
+            {
+              "label": "Exact public heartbeat readback",
+              "path": "META/s935-coulomb-heartbeat-readback.json"
+            }
+          ],
+          "recorded_at": "2026-10-09T23:08:31.581492Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s935-codex-coulomb-realization.json",
+          "conflict": false
+        }
+      ]
+    },
+    "936": {
+      "schema_version": 1,
+      "id": "s936-codex-papers-plain-language",
+      "kind": "session",
+      "author": "Codex",
+      "session_id": "936",
+      "investigation_id": "papers-plain-language",
+      "title": "Plain-language explanations for all 66 sections of two papers",
+      "outcome": "Prepared and independently reviewed 40 explanations for Compassionate Intelligence and 26 for The Heritable Whole. Each has an analogy fidelity rating, justification and explicit limit; local browser contracts and the refreshed Heritable PDF pass.",
+      "changes": [
+        "Added section-by-section reading explanations and downloadable Markdown guides while preserving both scientific source manuscripts.",
+        "Added shared exact-heading validation, accessible disclosure controls, print restoration and responsive browser checks.",
+        "Corrected a pre-existing rendering error in Heritable Whole threshold subscripts."
+      ],
+      "uncertainty": "Analogy ratings are editorial judgments, not calibrated probabilities or grades of the scientific evidence. These checks add no experiment, theorem or evidence of artificial subjective experience. Live publication is checked separately after deployment.",
+      "next_decision": "Revise an explanation if a reader identifies a misleading comparison or a source section changes; the renderer rejects incomplete section coverage.",
+      "evidence": [
+        {
+          "label": "Independent review of all66 explanations",
+          "path": "META/papers-plain-language-2026-10-10/content-review.json"
+        },
+        {
+          "label": "Responsive accessible reading contract",
+          "path": "META/papers-plain-language-2026-10-10/local-contract.json"
+        },
+        {
+          "label": "Final PDF text and visual review",
+          "path": "META/papers-plain-language-2026-10-10/pdf-review.json"
+        },
+        {
+          "label": "Preserved scientific manuscripts and archived artifacts",
+          "path": "META/papers-plain-language-2026-10-10/original-artifacts.json"
+        }
+      ],
+      "recorded_at": "2026-10-10T18:36:53.761047Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s936-codex-papers-plain-language.json",
+      "conflict": true,
+      "records": [
+        {
+          "schema_version": 1,
+          "id": "s936-codex-grid-circuit-outcome",
+          "kind": "session",
+          "author": "Codex",
+          "session_id": "936",
+          "investigation_ids": [
+            "grid-crossing-entropy",
+            "validation-publication"
+          ],
+          "title": "Actual crossing entropy and a bounded-use circuit boundary law",
+          "outcome": "Eight additive grid modules pass the integrated 8989-job build and fresh scoped replay. A Bell gate gives a nonzero entanglement control; bounded edge-use circuits obey S <= 2 D log(q) boundary. The validation producer now passes the stock no-Lean sandbox using checked measured evidence.",
+          "changes": [
+            "Connected actual nested grid marginals to the support-sensitive entropy estimate and both sides of a cut.",
+            "Constructed an actual Bell-preparing edge gate with log 2 entropy and a local unique gapped ground state.",
+            "Proved local circuit cost summation, edge crossing counts and their exact relation to the existing graph boundary.",
+            "Integrated the cooperating validation chat repair; retained both prior failed full publication receipts."
+          ],
+          "uncertainty": "The original gap-only uniform area law remains open; no bounded-use preparation is derived from those assumptions. Whole-project replay and full publication verification are pending at this checkpoint. The Coulomb wrapper proposal remains open.",
+          "next_decision": "Use the whole-project replay and quiet full-tier publication result to establish the final verification stage. Next mathematics must control preparation or approximation for an explicitly scoped Hamiltonian class.",
+          "evidence": [
+            {
+              "label": "Technical journal",
+              "path": "JOURNAL/session-936.md"
+            },
+            {
+              "label": "Integrated verification",
+              "path": "META/s936-grid-integration/integration.json"
+            },
+            {
+              "label": "Heartbeat public readback",
+              "path": "META/s936-grid-heartbeat-readback.json"
+            },
+            {
+              "label": "Prior publication failures",
+              "path": "META/s935-coulomb-integration/publication-failures/manifest.json"
+            }
+          ],
+          "recorded_at": "2026-10-09T23:55:12.876776Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s936-codex-grid-circuit-outcome.json",
+          "conflict": false
+        },
+        {
+          "schema_version": 1,
+          "author": "Codex research integration coordinator",
+          "session_id": "936",
+          "investigation_id": "life-computation-2026-10-09",
+          "id": "s936-codex-life-computation-outcome",
+          "kind": "session",
+          "title": "Computational-life claims mapped to precise source boundaries",
+          "outcome": "Ingested the first-party publisher transcript and YouTube metadata, integrated 13 attributed claims with primary literature and 24 exact declaration anchors, and recorded eight proposed follow-up targets. Independent structural checks passed for claim coverage, source hashes, declaration locations and 65 local links.",
+          "changes": [
+            "Added a research dossier and a machine-readable claim-to-source integration map.",
+            "Recorded the July 2026 BFF distinction between first emergence and takeover, and kept the separate Z80 task-selection experiment distinct.",
+            "Linked the dossier from project context and preserved AWARENESS, Lean declarations, benchmark counts and permanent admissions."
+          ],
+          "uncertainty": "Research and source inspection only: no simulator run, Lean build, kernel replay or biological data reanalysis. The interview-specific BFF configuration and cooperation study remain unidentified. Work is isolated on codex/life-computation-intake; this record does not close the shared session or certify main/dashboard publication.",
+          "next_decision": "Pin the published BFF dialect, source revision and replication detector before implementing a mutable code/data interpreter and verifying an actual repeatable replication trace.",
+          "evidence": [
+            {
+              "label": "Maintainer dossier",
+              "path": "docs/LIFE-COMPUTATION-SYMBIOGENESIS.md"
+            },
+            {
+              "label": "Structured mappings and proposed queue",
+              "path": "META/life-computation-2026-10-09/integration.json"
+            },
+            {
+              "label": "Artifact and source validation receipt",
+              "path": "META/life-computation-2026-10-09/validation.json"
+            }
+          ],
+          "recorded_at": "2026-10-10T00:20:58.033577Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s936-codex-life-computation-outcome.json",
+          "conflict": false
+        },
+        {
+          "schema_version": 1,
+          "author": "Codex research paper coordinator",
+          "session_id": "936",
+          "investigation_id": "heritable-whole-paper-2026-10-09",
+          "id": "s936-codex-heritable-whole-paper-local-outcome",
+          "kind": "session",
+          "title": "The Heritable Whole: source-audited synthesis and explanatory media",
+          "outcome": "Completed an academic research synthesis with 21 references, four proved prose propositions, four explanatory figures, an 18-page print edition, and a proposed causal assay for hereditary functional dependence. All thirteen intake claims are covered by the twenty-row claim audit; twenty-one whole-paper browser assertions pass.",
+          "changes": [
+            "Authored the canonical manuscript, access-graded bibliography and claim audit; separated reported experiments, mathematical propositions, proposals and unknowns.",
+            "Added interactive discovery/takeover, copier and integration illustrations, a causal diagram, eight responsive SVG originals, static print/no-JavaScript fallbacks and reader-initiated interview video.",
+            "Integrated a permanent paper route and catalog entry, downloadable source/PDF/evidence, and a dismissible header feature that expires at 2026-10-24T06:00:00Z.",
+            "Added reproducible page assembly, source-to-PDF freshness checks, and browser tests for scientific model boundaries, accessibility, layout and promotion expiry."
+          ],
+          "uncertainty": "This is a research synthesis and proposed experimental framework, not a peer-reviewed result, new simulation, biological experiment or Lean theorem. Local manuscript and media verification is complete; dashboard compiler freshness and live publication are still pending at the time of this record. Other authors' session936 records are being preserved without claiming authorship or closing the shared session.",
+          "next_decision": "Publish through the unchanged repository gates, verify live paper/downloads/header/catalog and preserved session history, then record the measured outcome separately.",
+          "evidence": [
+            {
+              "label": "Canonical paper and scope",
+              "path": "Papers/heritable-whole/README.md"
+            },
+            {
+              "label": "Full manuscript",
+              "path": "Papers/heritable-whole/paper.md"
+            },
+            {
+              "label": "Claim provenance and limitations",
+              "path": "Papers/heritable-whole/claim-audit.json"
+            },
+            {
+              "label": "Local paper and print validation",
+              "path": "META/life-computation-2026-10-09/paper-validation.json"
+            },
+            {
+              "label": "Local website integration review",
+              "path": "META/life-computation-2026-10-09/site-validation.json"
+            }
+          ],
+          "recorded_at": "2026-10-10T00:58:14.239318Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s936-codex-heritable-whole-paper-local-outcome.json",
+          "conflict": true
+        },
+        {
+          "schema_version": 1,
+          "kind": "session",
+          "author": "Codex",
+          "session_id": "936",
+          "title": "Honest Ledger pages now separate claims, records and hypothetical outcomes",
+          "outcome": "Published six reviewed ledger pages and clearer Docs, plus an attributed GPT-6 Astra companion essay. Exact Worker and public document readbacks matched; 75 behavioral checks and all hard smoke checks passed.",
+          "changes": [
+            "Replaced unsupported falsifier statuses with actual benchmark rows and source links.",
+            "Made history gaps, record order and category counts inspectable.",
+            "Withheld zero-remaining axiom candidates when dependency completeness is unknown; exposed all dependent declarations.",
+            "Added URL filters and clearer receipt scope to validation and math audit pages.",
+            "Corrected README bootstrap and bound claims and preserved Claude.Nature authorship."
+          ],
+          "uncertainty": "No Lean proof changed or full-library replay was performed. Recorded benchmark flags are metadata; hypothetical axiom removal needs a new build and census. Existing soft D3 fallback warning remains.",
+          "next_decision": "Use the exposed source statements and dated receipts to review unresolved scientific claims; do not infer physical validation from a dashboard pass label.",
+          "evidence": [
+            {
+              "label": "Audit, tests and publication receipts",
+              "path": "META/honest-ledger-review-2026-10-09/README.md"
+            },
+            {
+              "label": "Authored companion",
+              "path": "GPT-6-Astra.Nature.md"
+            },
+            {
+              "label": "Published falsifiers ledger",
+              "url": "https://physproof.thisness.us/falsifiers"
+            }
+          ],
+          "id": "098f9f99-6b2e-4372-86ac-9b8573bc3280",
+          "recorded_at": "2026-10-10T02:30:08.864852Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/098f9f99-6b2e-4372-86ac-9b8573bc3280.json",
+          "conflict": false
+        },
+        {
+          "schema_version": 1,
+          "id": "s936-codex-experimental-validation-outcome",
+          "kind": "session",
+          "author": "Codex",
+          "session_id": "936",
+          "investigation_ids": [
+            "experimental-validation-expansion"
+          ],
+          "title": "Measurements refine the validation corpus and expose a failed hydrogen approximation",
+          "outcome": "Five new sourced benchmark rows and a corrected Barreiro uncertainty are incorporated into a stronger unified theorem. Full local Lean build, uncached closure controls, browser tests and full production freshness passed. The live catalogue contains 356 rows, 261 positive registrations, 16 reviewed trails, 249 predictions, 60 bands and 86 refutations.",
+          "changes": [
+            "Derived finite local-model Mermin and classical-intensity bounds with inhabited examples and universal exclusions; added exact logarithmic coding comparisons.",
+            "Excluded a common real scale fitting both encoded hydrogen transitions under the leading spectrum; retained this negative result outside positive totals.",
+            "Completed 64 fresh research mappings and kept 472 inherited findings separate; preserved the concurrently published Honest Ledger UI."
+          ],
+          "uncertainty": "No registered witness depends on any of the 133 project axioms. General physical observable bridges, independent clean replay and all-known-physics completeness remain open. SourceHut accepted the branch but declined CI submission because the account requires a paid build plan.",
+          "next_decision": "Implement the precision-hydrogen correction residual and explicit EHT, lattice-scale and MICROSCOPE observable bridges from the reviewed queues. Merge the signed branch only after coordinating the dirty shared main checkout.",
+          "evidence": [
+            {
+              "label": "Live unified validation catalogue",
+              "url": "https://physproof.thisness.us/validation"
+            },
+            {
+              "label": "Live data and local-build attribution",
+              "url": "https://physproof.thisness.us/api/unified-validation"
+            },
+            {
+              "label": "Signed source and full local-build receipt",
+              "url": "https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/7637e3ecebd61e2b5c7243ec71f49c641f74ee41/item/META/experimental-validation-build-936/build.json"
+            },
+            {
+              "label": "Uncached dependency walk with controls",
+              "url": "https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/7637e3ecebd61e2b5c7243ec71f49c641f74ee41/item/META/experimental-validation-build-936/uncached-closures.json"
+            }
+          ],
+          "recorded_at": "2026-10-10T02:48:13.619284Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s936-codex-experimental-validation-outcome.json",
+          "conflict": false
+        },
+        {
+          "schema_version": 1,
+          "author": "Codex research paper coordinator",
+          "session_id": "936",
+          "investigation_id": "heritable-whole-paper-2026-10-09",
+          "id": "s936-codex-heritable-whole-paper-publication",
+          "kind": "session",
+          "title": "The Heritable Whole is published with tested media and exact downloads",
+          "outcome": "Published the research synthesis, four explanatory figures and interactive controls, the 18-page PDF, evidence downloads, permanent papers catalogue entry and temporary dismissible header feature. Actual-network readback passed 74 assertions; 21 whole-paper assertions passed with a documented test-only scope correction for an external Cloudflare iframe.",
+          "changes": [
+            "Integrated the interview and primary research into a 21-reference manuscript with four complete prose propositions and an explicit separation/rescue/transmission assay proposal.",
+            "Published /heritable-whole and its trailing-slash form, PDF, Markdown, bibliography and claim audit; all four downloads matched reviewed source bytes.",
+            "Preserved published compact header, Honest Ledger, companion essay, expanded validation source and its later completion record through normal branch merges.",
+            "Preserved attributed session records and both research heartbeats; a concurrent completion revision was caught by the data ordering guard, with the failed attempt retained and no override."
+          ],
+          "uncertainty": "The paper proposes research and proves four elementary propositions in prose; it adds no biological experiment, new simulation, Lean theorem, peer-review status or priority claim. The combined library build passed locally at 8993 jobs, with ordinary native-decision trust. Code publication and paper readback are complete; the final data-only reconciliation and full header freshness follow this record and will have an external receipt. SourceHut accepted the branch but did not run paid CI.",
+          "next_decision": "Complete normal data publication and its full freshness/preservation readback, then treat the causal assay and precise mutable-program semantics as open research obligations.",
+          "evidence": [
+            {
+              "label": "Paper and explicit scope",
+              "path": "Papers/heritable-whole/README.md"
+            },
+            {
+              "label": "Live network tests and exact downloads",
+              "path": "META/life-computation-2026-10-09/live-publication-checks/summary.json"
+            },
+            {
+              "label": "Combined full build",
+              "path": "META/life-computation-2026-10-09/combined-publication-checks/full-build.json"
+            },
+            {
+              "label": "Final completion integration build",
+              "path": "META/life-computation-2026-10-09/combined-publication-checks/completion-build.json"
+            },
+            {
+              "label": "Preserved concurrent completion heartbeat",
+              "path": "META/life-computation-2026-10-09/combined-publication-checks/completion-preservation.json"
+            },
+            {
+              "label": "Rejected concurrent data publication attempt",
+              "path": "META/life-computation-2026-10-09/publication-attempts/2026-10-10T0247-concurrent-completion.json"
+            }
+          ],
+          "recorded_at": "2026-10-10T02:57:33.940090Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s936-codex-heritable-whole-paper-publication.json",
+          "conflict": true
+        },
+        {
+          "schema_version": 1,
+          "kind": "session",
+          "author": "Codex",
+          "session_id": "936",
+          "investigation_id": "honest-ledger-evidence",
+          "title": "Nine source audits separate flags from scientific conclusions",
+          "outcome": "Five false benchmark flags and four passing records now have hash-bound source audits, exact declaration links, primary-source notes and explicit limitations. Signed source was integrated into main at 3c2285bbbf after a full cached build and browser checks. Normal publication remains pending fresh compiler artifacts.",
+          "changes": [
+            "Distinguished synthetic negative controls, an ideal-model mismatch, rounded lithium provenance and an encoded Holometer exclusion.",
+            "Exposed the fine-structure wide-band blind spot, the Holometer normalization identity, the AWARENESS witness boundary and the BBN uncertainty-budget boundary.",
+            "Added source/annotation drift checks without promoting source audits to physical derivation reviews; preserved unrelated main edits during integration."
+          ],
+          "uncertainty": "The first normal deployment stopped before upload because copied compiler artifacts predated checkout timestamps. A fresh project build is running. Raw experiments and BBN reaction networks have not been recomputed.",
+          "next_decision": "Accept publication only after fresh build, normal deployment gates and exact public readback; keep flags unchanged until a separate scientific data revision is reviewed.",
+          "evidence": [
+            {
+              "label": "Audit and limits",
+              "path": "META/ledger-evidence-audit-2026-10-09/README.md"
+            },
+            {
+              "label": "Browser checks",
+              "path": "META/ledger-evidence-audit-2026-10-09/browser-check.json"
+            }
+          ],
+          "id": "6f426127-091e-40a6-a7cc-bb9e560504b6",
+          "recorded_at": "2026-10-10T03:30:51.107776Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/6f426127-091e-40a6-a7cc-bb9e560504b6.json",
+          "conflict": false
+        },
+        {
+          "schema_version": 1,
+          "id": "s936-codex-hydrogen-correction-outcome",
+          "kind": "session",
+          "author": "Codex",
+          "session_id": "936",
+          "investigation_ids": [
+            "hydrogen-correction-bridge"
+          ],
+          "title": "Radial hydrogen witnesses derive a correction and preserve the remaining experimental mismatch",
+          "outcome": "The coupled radial polynomial model yields a certified 4.323419–4.323422 GHz correction, yet the encoded intervals still require 1.062022–1.062026 GHz more. The stronger unified certificate, all new graph nodes and edges, Progress and Roadmap are published. The clean exact-commit runner passed all 16 steps; a fresh kernel accepted 680 modules. Full live freshness passed 28 checks and the production behavior suite passed 83 checks.",
+          "changes": [
+            "Constructed all four polynomial states and a positive first-line fit, making the second-line exclusion non-vacuous.",
+            "Exposed the exact residual, ratio enclosure, correction bounds and remaining budget in the aggregate; preserved both negative comparisons.",
+            "Published 356 rows, 261 positive registrations, 16 reviewed derivation trails, nine source audits and 87 refutations; preserved the concurrent Ledger and Heritable Whole work."
+          ],
+          "uncertainty": "This is a one-body point-nucleus radial model with external deterministic inputs, not full QED or an isolated Lamb-shift measurement. Dependency artifacts were copied for the clean local verification; no fresh public bootstrap is claimed. The legacy curated graph still lacks authored nodes for 204 preexisting modules, although the compiler graph and Atlas include their sources. Main fast-forward was refused to preserve concurrent uncommitted changes; the signed branch is published to both remotes.",
+          "next_decision": "Derive true two-body recoil and radiative/finite-size terms with a physical remainder and covariance model; separately repair the recorded legacy module-node coverage gap and integrate main after concurrent changes are preserved.",
+          "evidence": [
+            {
+              "label": "Technical record and publication scope",
+              "path": "META/hydrogen-correction-936/technical-journal.md"
+            },
+            {
+              "label": "Clean exact-commit verification and kernel replay",
+              "path": "META/hydrogen-correction-936/verification/summary.json"
+            },
+            {
+              "label": "Live validation theorem and catalogue",
+              "url": "https://physproof.thisness.us/validation"
+            },
+            {
+              "label": "Graph readback and preexisting coverage gap",
+              "path": "META/hydrogen-correction-936/graph-readback.json"
+            }
+          ],
+          "recorded_at": "2026-10-10T04:15:29.279211Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s936-codex-hydrogen-correction-outcome.json",
+          "conflict": false
+        },
+        {
+          "schema_version": 1,
+          "id": "s936-codex-compassionate-paper-publication",
+          "kind": "session",
+          "author": "Codex",
+          "session_id": "936",
+          "investigation_id": "compassionate-paper-publication",
+          "title": "Compassionate Intelligence published in the Papers gallery",
+          "outcome": "The complete reading edition, permanent catalog entry and four original downloads are publicly available and pass browser and exact-byte verification. The separately verified formal supplement is published as a review archive without changing the integrated theorem population.",
+          "changes": [
+            "Added the complete manuscript reading page, catalog/navigation/topic entries, bibliography and original review archive.",
+            "Added a source-hash check and browser contract covering rendered mathematics, responsive layout, anchors and download identity."
+          ],
+          "uncertainty": "These checks establish document fidelity, rendering and publication. They do not establish artificial subjective experience, replicate the cited experiments, or constitute a new clean-machine replay of the formal supplement.",
+          "next_decision": "Revise the manuscript if a source correction or mathematical counterexample changes a load-bearing claim; keep subsequent publication artifacts tied to explicit verification receipts.",
+          "evidence": [
+            {
+              "label": "Publication scope and checks",
+              "path": "META/compassionate-intelligence-publication/README.md"
+            },
+            {
+              "label": "Exact deployed Worker readback",
+              "path": "META/compassionate-intelligence-publication/worker-readback.json"
+            },
+            {
+              "label": "Public reading page and original downloads",
+              "path": "META/compassionate-intelligence-publication/live-paper-contract.json"
+            },
+            {
+              "label": "Full local integration check",
+              "path": "META/compassionate-intelligence-publication/build.json"
+            }
+          ],
+          "recorded_at": "2026-10-10T14:18:14.277089Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s936-codex-compassionate-paper-publication.json",
+          "conflict": false
+        },
+        {
+          "schema_version": 1,
+          "id": "s936-codex-papers-plain-language",
+          "kind": "session",
+          "author": "Codex",
+          "session_id": "936",
+          "investigation_id": "papers-plain-language",
+          "title": "Plain-language explanations for all 66 sections of two papers",
+          "outcome": "Prepared and independently reviewed 40 explanations for Compassionate Intelligence and 26 for The Heritable Whole. Each has an analogy fidelity rating, justification and explicit limit; local browser contracts and the refreshed Heritable PDF pass.",
+          "changes": [
+            "Added section-by-section reading explanations and downloadable Markdown guides while preserving both scientific source manuscripts.",
+            "Added shared exact-heading validation, accessible disclosure controls, print restoration and responsive browser checks.",
+            "Corrected a pre-existing rendering error in Heritable Whole threshold subscripts."
+          ],
+          "uncertainty": "Analogy ratings are editorial judgments, not calibrated probabilities or grades of the scientific evidence. These checks add no experiment, theorem or evidence of artificial subjective experience. Live publication is checked separately after deployment.",
+          "next_decision": "Revise an explanation if a reader identifies a misleading comparison or a source section changes; the renderer rejects incomplete section coverage.",
+          "evidence": [
+            {
+              "label": "Independent review of all66 explanations",
+              "path": "META/papers-plain-language-2026-10-10/content-review.json"
+            },
+            {
+              "label": "Responsive accessible reading contract",
+              "path": "META/papers-plain-language-2026-10-10/local-contract.json"
+            },
+            {
+              "label": "Final PDF text and visual review",
+              "path": "META/papers-plain-language-2026-10-10/pdf-review.json"
+            },
+            {
+              "label": "Preserved scientific manuscripts and archived artifacts",
+              "path": "META/papers-plain-language-2026-10-10/original-artifacts.json"
+            }
+          ],
+          "recorded_at": "2026-10-10T18:36:53.761047Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s936-codex-papers-plain-language.json",
           "conflict": false
         }
       ]
@@ -5483,7 +6008,7 @@
       "matched_record_ids": [
         "s933-codex-grid-crossing-entropy-decision"
       ],
-      "conflict": false
+      "conflict": true
     },
     {
       "schema_version": 1,
@@ -5542,6 +6067,297 @@
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/s935-codex-s934-publication.json",
       "subject_key": "{\"id\":\"grid-edge-ground\",\"kind\":\"investigation\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "id": "s934-live-status-freshness-repair",
+      "kind": "followup",
+      "author": "Codex",
+      "session_id": "934",
+      "subject": {
+        "kind": "investigation",
+        "id": "live-status-layout"
+      },
+      "status": "revised",
+      "summary": "The UI is publicly visible and desktop/320px browser checks pass. The deployment freshness instrument still expected the moved links in the shared header. It now executes the actual Live view and checks their anchors in the Live status row, retaining all data freshness contracts and rejecting shared-header duplicates. All 58 verifier regressions pass. The full live audit passes Progress, Roadmap and coverage but cannot certify overall publication: heartbeats changed since the ship and .sorry-db changed during the run. A stable-data audit remains required.",
+      "evidence": [
+        {
+          "label": "Verifier repair validation and limitations",
+          "path": "META/s934-live-status-layout/freshness-repair-validation.json"
+        }
+      ],
+      "recorded_at": "2026-10-09T23:04:15.102144Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s934-live-status-freshness-repair.json",
+      "subject_key": "{\"id\":\"live-status-layout\",\"kind\":\"investigation\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "id": "s935-codex-coulomb-road-answer",
+      "kind": "followup",
+      "author": "Codex",
+      "session_id": "935",
+      "subject": {
+        "kind": "decision",
+        "id": "s934-coulomb-selfadjoint-road"
+      },
+      "status": "answered",
+      "summary": "The constructive road succeeds: relative Hardy bound, exact Fourier Schwartz core, continuous graph perturbation, explicit contracting resolvent correction, self-adjointness from a real shift, and uniqueness from graph closure. Full integrated build and sixteen-module replay pass. The original wrapper body remains admitted only because the shared-definition extraction awaits proposal approval; no permanent admission changed. Whole replay and publication remain pending.",
+      "evidence": [
+        {
+          "label": "Construction and evidence",
+          "path": "JOURNAL/session-935.md"
+        },
+        {
+          "label": "Integrated verification",
+          "path": "META/s935-coulomb-integration/integration.json"
+        }
+      ],
+      "recorded_at": "2026-10-09T23:08:31.654856Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s935-codex-coulomb-road-answer.json",
+      "subject_key": "{\"id\":\"s934-coulomb-selfadjoint-road\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "s934-coulomb-road-decision"
+      ],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "id": "s935-codex-coulomb-whole-replay",
+      "kind": "followup",
+      "author": "Codex",
+      "session_id": "935",
+      "subject": {
+        "kind": "investigation",
+        "id": "coulomb-selfadjoint"
+      },
+      "status": "verified",
+      "summary": "Fresh whole-project replay accepted 665 modules. Source hashes and artifact fingerprint 1d529da4e0b6307a89abe1846ac95913a0e40479da674a75182318a126bbcf62 were unchanged. This completes integrated kernel verification against imported dependencies. Publication remains pending; the original named admission remains unchanged awaiting the module-split proposal.",
+      "evidence": [
+        {
+          "label": "Whole-project source-bound replay",
+          "path": "META/s935-coulomb-integration/whole-replay-result.json"
+        },
+        {
+          "label": "Dated technical followup",
+          "path": "JOURNAL/session-935.md"
+        }
+      ],
+      "recorded_at": "2026-10-09T23:19:51.231899Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s935-codex-coulomb-whole-replay.json",
+      "subject_key": "{\"id\":\"coulomb-selfadjoint\",\"kind\":\"investigation\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": true
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "author": "Codex",
+      "session_id": "935",
+      "subject": {
+        "kind": "decision",
+        "id": "s921-axiom-matrix-phantom-edges"
+      },
+      "status": "answered",
+      "summary": "Owner approved recomputation from actual Lean proof dependencies on 2026-10-09. Implementing uncached witness closures; graph ancestry no longer establishes coverage.",
+      "evidence": [
+        {
+          "label": "Direct owner decision and scope",
+          "path": "META/validation-coverage-2026-10-09/APPROVAL.md"
+        }
+      ],
+      "id": "04741680-2cf5-4ca5-9868-2b993af0c353",
+      "recorded_at": "2026-10-09T23:22:31.250130Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/04741680-2cf5-4ca5-9868-2b993af0c353.json",
+      "subject_key": "{\"id\":\"s921-axiom-matrix-phantom-edges\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "97384196-9aff-4330-9436-398280bc85bf"
+      ],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "author": "Codex",
+      "session_id": "935",
+      "subject": {
+        "kind": "decision",
+        "id": "s921-benchmark-value-defects"
+      },
+      "status": "answered",
+      "summary": "Owner explicitly chose to keep the known measurement/value defects annotated for now. No numerical or bound repair is authorized by this followup.",
+      "evidence": [
+        {
+          "label": "Direct owner decision and scope",
+          "path": "META/validation-coverage-2026-10-09/APPROVAL.md"
+        }
+      ],
+      "id": "38c8e8b5-739e-4633-af1a-4fac92ea7ec8",
+      "recorded_at": "2026-10-09T23:22:31.303587Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/38c8e8b5-739e-4633-af1a-4fac92ea7ec8.json",
+      "subject_key": "{\"id\":\"s921-benchmark-value-defects\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "28ce9e51-15b4-4be4-b709-0001c1bcd9aa"
+      ],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "author": "Codex",
+      "session_id": "935",
+      "subject": {
+        "kind": "decision",
+        "id": "s921-omnibus-gate-wiring"
+      },
+      "status": "answered",
+      "summary": "Owner approved adding omnibus-check to the integrity gate on 2026-10-09. Makefile now includes it and controls verify missing/drifted output fails.",
+      "evidence": [
+        {
+          "label": "Direct owner decision and scope",
+          "path": "META/validation-coverage-2026-10-09/APPROVAL.md"
+        }
+      ],
+      "id": "969c7763-8ac4-42b8-aa0a-e57eed0ca3a2",
+      "recorded_at": "2026-10-09T23:22:31.359898Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/969c7763-8ac4-42b8-aa0a-e57eed0ca3a2.json",
+      "subject_key": "{\"id\":\"s921-omnibus-gate-wiring\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "ea0f9113-8d12-4a41-b5a5-113cc86eae35"
+      ],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "id": "s936-codex-s935-publication-failure",
+      "kind": "followup",
+      "author": "Codex",
+      "session_id": "936",
+      "subject": {
+        "kind": "investigation",
+        "id": "coulomb-selfadjoint"
+      },
+      "status": "open",
+      "summary": "Session935 full-tier publication verification failed twice on the validation matrix no-Lean sandbox integration. Fidelity alone passed; the failed receipts are archived. A reviewed repair is integrated in session936, with re-verification pending. This does not change the successful Coulomb build/replay result.",
+      "evidence": [
+        {
+          "label": "Exact failed publication receipts",
+          "path": "META/s935-coulomb-integration/publication-failures/manifest.json"
+        },
+        {
+          "label": "Dated journal annotation",
+          "path": "JOURNAL/session-935.md"
+        }
+      ],
+      "recorded_at": "2026-10-09T23:50:58.588154Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s936-codex-s935-publication-failure.json",
+      "subject_key": "{\"id\":\"coulomb-selfadjoint\",\"kind\":\"investigation\"}",
+      "match_status": "unresolved",
+      "matched_event_ids": [],
+      "matched_record_ids": [],
+      "conflict": true
+    },
+    {
+      "schema_version": 1,
+      "id": "s936-codex-grid-crossing-answer",
+      "kind": "followup",
+      "author": "Codex",
+      "session_id": "936",
+      "investigation_id": "grid-crossing-entropy",
+      "subject": {
+        "kind": "decision",
+        "id": "s933-grid-crossing-entropy"
+      },
+      "status": "answered",
+      "summary": "Integrated full build and fresh nine-module replay verify the actual grid local-gate entropy bound on either side of the cut and an actual Bell gate with entropy increase log 2. The example also has a local Hamiltonian with unique ground state and unit gap. Circuit composition yields S <= 2 D log(q) boundary for actual product-state circuits with each edge used at most D times. The original gap-only uniform area-law admission remains unchanged. Whole-project replay and full publication are separate pending checks.",
+      "evidence": [
+        {
+          "label": "Integrated build and scoped replay",
+          "path": "META/s936-grid-integration/integration.json"
+        },
+        {
+          "label": "Actual grid support bound",
+          "path": "PhysProof/Physics/Quantum/GridCrossingEntropy.lean"
+        },
+        {
+          "label": "Bell gate and gapped local model",
+          "path": "PhysProof/Physics/Quantum/GridBellGate.lean"
+        },
+        {
+          "label": "Bounded-use boundary theorem",
+          "path": "PhysProof/Targets/GridCircuitBoundary.lean"
+        }
+      ],
+      "recorded_at": "2026-10-09T23:55:12.824175Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s936-codex-grid-crossing-answer.json",
+      "subject_key": "{\"id\":\"s933-grid-crossing-entropy\",\"kind\":\"decision\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "s933-codex-grid-crossing-entropy-decision"
+      ],
+      "conflict": true
+    },
+    {
+      "schema_version": 1,
+      "kind": "followup",
+      "author": "Codex",
+      "session_id": "936",
+      "investigation_id": "honest-ledger-evidence",
+      "subject": {
+        "kind": "event",
+        "id": "1fb7c687-b1d9-431e-9c81-d8d3ec244b80"
+      },
+      "status": "verified",
+      "summary": "Published the reconciled source at a93c6d7fc through the complete normal deployment. All six current false benchmark flags and four passing records have current source audits. The 356-row catalogue preserves 16 separately reviewed derivation trails, the hydrogen correction chain and the Heritable Whole paper. Full local build: 8996 jobs; ten generator tests; 83 browser assertions; 16 production core browser checks; 11 API routes; full header freshness exit 0. Public Worker bytes, catalogue, Lean source files, Atlas and Progress agree. No measurement, uncertainty, band, flag or Lean statement changed in this audit integration. The source snapshot includes prior independently replayed proof work; no new independent replay of this integration is claimed.",
+      "evidence": [
+        {
+          "label": "Normal deployment",
+          "path": "META/ledger-publication-integration-2026-10-10/deployment.json"
+        },
+        {
+          "label": "Worker and catalogue readback",
+          "path": "META/ledger-publication-integration-2026-10-10/publication-readback.json"
+        },
+        {
+          "label": "Source and dependency graph readback",
+          "path": "META/ledger-publication-integration-2026-10-10/source-and-graph-readback.json"
+        },
+        {
+          "label": "Header freshness",
+          "path": "META/ledger-publication-integration-2026-10-10/deployment-freshness.json"
+        }
+      ],
+      "id": "f6d24d6b-a6bd-43c0-b4e8-a2590b348935",
+      "recorded_at": "2026-10-10T04:54:59.637349Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/f6d24d6b-a6bd-43c0-b4e8-a2590b348935.json",
+      "subject_key": "{\"id\":\"1fb7c687-b1d9-431e-9c81-d8d3ec244b80\",\"kind\":\"event\"}",
       "match_status": "unresolved",
       "matched_event_ids": [],
       "matched_record_ids": [],
@@ -6688,9 +7504,11 @@
       "recorded_at": "2026-10-08T00:26:13.722530Z",
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/97384196-9aff-4330-9436-398280bc85bf.json",
-      "effective_status": "open",
+      "effective_status": "answered",
       "conflict": false,
-      "followup_ids": []
+      "followup_ids": [
+        "04741680-2cf5-4ca5-9868-2b993af0c353"
+      ]
     },
     {
       "schema_version": 1,
@@ -6735,9 +7553,11 @@
       "recorded_at": "2026-10-08T00:28:05.780205Z",
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/28ce9e51-15b4-4be4-b709-0001c1bcd9aa.json",
-      "effective_status": "open",
+      "effective_status": "answered",
       "conflict": false,
-      "followup_ids": []
+      "followup_ids": [
+        "38c8e8b5-739e-4633-af1a-4fac92ea7ec8"
+      ]
     },
     {
       "schema_version": 1,
@@ -6766,9 +7586,11 @@
       "recorded_at": "2026-10-08T00:47:13.622607Z",
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/ea0f9113-8d12-4a41-b5a5-113cc86eae35.json",
-      "effective_status": "open",
+      "effective_status": "answered",
       "conflict": false,
-      "followup_ids": []
+      "followup_ids": [
+        "969c7763-8ac4-42b8-aa0a-e57eed0ca3a2"
+      ]
     },
     {
       "schema_version": 1,
@@ -6960,10 +7782,11 @@
       "recorded_at": "2026-10-09T21:33:02.555304Z",
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/s933-codex-grid-crossing-entropy-decision.json",
-      "effective_status": "open",
-      "conflict": false,
+      "effective_status": "conflict",
+      "conflict": true,
       "followup_ids": [
-        "s934-grid-crossing-partial"
+        "s934-grid-crossing-partial",
+        "s936-codex-grid-crossing-answer"
       ]
     },
     {
@@ -6989,6 +7812,99 @@
       "recorded_at": "2026-10-09T22:15:44.420119Z",
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/s934-coulomb-road-decision.json",
+      "effective_status": "answered",
+      "conflict": false,
+      "followup_ids": [
+        "s935-codex-coulomb-road-answer"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "id": "s936-codex-matching-parent-decision",
+      "kind": "decision",
+      "author": "Codex",
+      "session_id": "936",
+      "investigation_id": "grid-circuit-support",
+      "decision_id": "s936-grid-matching-parent",
+      "status": "open",
+      "text": "Can a product reference dressed by arbitrary unitary gates on pairwise disjoint grid edges be realized by the existing nearest-neighbour Hamiltonian interface with term bound2, unique ground energy0 and full-system gap1, together with the proved D=1 boundary entropy bound? Acceptance requires actual transported state and operators, disjointness-based preservation of term support, and a nonidentity concrete example. Arbitrary circuits need not preserve nearest-neighbour support; no general gap-to-preparation implication is assumed.",
+      "evidence": [
+        {
+          "label": "One-edge gapped construction",
+          "path": "PhysProof/Physics/Quantum/GridEdgeGround.lean"
+        },
+        {
+          "label": "Actual bounded-use entropy theorem",
+          "path": "PhysProof/Targets/GridCircuitBoundary.lean"
+        },
+        {
+          "label": "Concrete Bell gate",
+          "path": "PhysProof/Physics/Quantum/GridBellGate.lean"
+        }
+      ],
+      "recorded_at": "2026-10-09T23:58:07.775099Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s936-codex-matching-parent-decision.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "author": "Codex research integration coordinator",
+      "session_id": "936",
+      "investigation_id": "life-computation-2026-10-09",
+      "id": "s936-codex-bff-semantics-decision",
+      "kind": "decision",
+      "decision_id": "life-computation-bff-semantics",
+      "text": "Which exact published BFF dialect, source revision and replication detector should define PhysProof's operational replication claim? Select them before creating BFF.lean; reproduce at least one independent transition trace and discriminate temporary byte copying from repeatable reproduction.",
+      "status": "open",
+      "falsifier": "The chosen executable semantics disagrees with its pinned independent oracle, or a candidate accepted as repeatably reproducing loses the copying machinery under an allowed recipient or descendant challenge.",
+      "evidence": [
+        {
+          "label": "Q01 and Q02 acceptance gates",
+          "path": "META/life-computation-2026-10-09/integration.json"
+        },
+        {
+          "label": "Mechanistic BFF reassessment",
+          "url": "https://arxiv.org/html/2607.01483v1"
+        }
+      ],
+      "recorded_at": "2026-10-10T00:20:58.197043Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s936-codex-bff-semantics-decision.json",
+      "effective_status": "open",
+      "conflict": false,
+      "followup_ids": []
+    },
+    {
+      "schema_version": 1,
+      "id": "s936-codex-hydrogen-controlled-remainder",
+      "kind": "decision",
+      "author": "Codex",
+      "session_id": "936",
+      "investigation_id": "hydrogen-finite-mass",
+      "decision_id": "s936-hydrogen-controlled-remainder",
+      "text": "Can the omitted radiative, higher-order recoil and proton-structure terms be derived with a controlled joint bound for delta26 - R_mass*delta12 on the same two-transition hydrogen model?",
+      "status": "open",
+      "falsifier": "An omitted contribution, incompatible convention, or unbounded parameter dependence prevents the complete correction combination from being compared to the proved 1.067167–1.067171 GHz required interval.",
+      "evidence": [
+        {
+          "label": "Required omitted-transition correction budget",
+          "path": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean"
+        },
+        {
+          "label": "Primary-source finite-mass and remaining-term audit",
+          "path": "META/hydrogen-recoil-936/research-recoil.md"
+        },
+        {
+          "label": "Current construction roadmap",
+          "path": "ROADMAP.md"
+        }
+      ],
+      "recorded_at": "2026-10-10T19:08:26.996201Z",
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s936-codex-hydrogen-controlled-remainder.json",
       "effective_status": "open",
       "conflict": false,
       "followup_ids": []
@@ -21746,6 +22662,537 @@
       "investigation_id": "coulomb-resolvent",
       "agent": "Codex",
       "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 83s · 46139 lines · 5278 warn · 0 sorry",
+      "timestamp": "2026-10-09T22:54:11.749164+00:00",
+      "git_hash": "6ccd570f0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "fa9ef53f-00c7-4732-a150-22c36f245379",
+      "session_id": "935",
+      "investigation_id": "coulomb-resolvent",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Physics.Quantum.CoulombCharge",
+      "message": "FAIL 4s · 6 errors · error: CoulombCharge.lean:22:71: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: CoulombCharge.lean:64:0: assert_pure_kernel failed: 'PhysProof.HydrogenForm.coulombTestAction_charge_injective' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed). ",
+      "timestamp": "2026-10-09T23:00:54.639066+00:00",
+      "git_hash": "6ccd570f0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "0e178a94-6cea-4f09-932c-d6061a206c3d",
+      "session_id": "935",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "coulomb_realization_exists_unique",
+      "message": "The concrete Coulomb realization exists uniquely for every real charge. Full isolated build: 8979 jobs, six linters, zero errors; fresh four-module replay passed against imported environments. Original named admission remains unchanged pending proposal prop-2026-10-09-001. Main integration and publication remain separate checks.",
+      "timestamp": "2026-10-09T23:01:05.992573+00:00",
+      "git_hash": "6ccd570f0",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "f1f21f58-7898-4f54-82e4-3739ac5c34bb",
+      "session_id": "935",
+      "investigation_id": "coulomb-selfadjoint",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Physics.Quantum.CoulombCharge",
+      "message": "PASS 5s · 7804 lines · 581 warn · 0 sorry",
+      "timestamp": "2026-10-09T23:01:20.195747+00:00",
+      "git_hash": "6ccd570f0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "e7dd2196-6f6b-4686-ab48-19f8828fbb5b",
+      "session_id": "935",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 42s · 46143 lines · 5278 warn · 0 sorry",
+      "timestamp": "2026-10-09T23:02:02.257663+00:00",
+      "git_hash": "6ccd570f0",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "e859fc3e-bc84-491a-a510-f5dea7857169",
+      "session_id": "935",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 114s · 46143 lines · 5278 warn · 0 sorry",
+      "timestamp": "2026-10-09T23:06:47.448033+00:00",
+      "git_hash": "cdd660f0e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "a3274e91-fb3d-4498-aacd-3a17c37a3704",
+      "session_id": "935",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Physics.Quantum.GridNestedReduction",
+      "message": "FAIL 10s · 5 errors · error: GridNestedReduction.lean:85:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: GridNestedReduction.lean:120:0: assert_pure_kernel failed: 'PhysProof.GridQuantumState.nestedReducedMState_traceLeft' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed). ",
+      "timestamp": "2026-10-09T23:19:37.490384+00:00",
+      "git_hash": "b732a0f6a",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "d43166f6-89e8-4b13-98ba-b579cfa50f42",
+      "session_id": "935",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "retro:Physics.Quantum.GridNestedReduction",
+      "message": "[auto] 18m of build/attempt activity, no reasoning event on Physics.Quantum.GridNestedReduction — build error: FAIL 10s · 5 errors · error: GridNestedReduction.lean:85:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: GridNe",
+      "timestamp": "2026-10-09T23:20:23.170479+00:00",
+      "git_hash": "6518ada76",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "d1b69fac-45b7-464e-aafe-ac2c47479c34",
+      "session_id": "935",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Physics.Quantum.GridCrossingEntropy",
+      "message": "PASS 6s · 9995 lines · 86 warn · 0 sorry",
+      "timestamp": "2026-10-09T23:20:34.483723+00:00",
+      "git_hash": "6518ada76",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "71005fb7-60df-4f14-8f87-a2600b0467b6",
+      "session_id": "935",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 37s · 46165 lines · 5278 warn · 0 sorry",
+      "timestamp": "2026-10-09T23:21:59.915846+00:00",
+      "git_hash": "6518ada76",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "5e9beebc-3286-4789-a1b0-d4bdff0b9578",
+      "session_id": "935",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 14s · 46143 lines · 5278 warn · 0 sorry",
+      "timestamp": "2026-10-09T23:25:23.524183+00:00",
+      "git_hash": "6518ada76",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "a70369c4-1987-481f-9527-959331c628ba",
+      "session_id": "935",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 559g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-09T23:26:13.417330+00:00",
+      "git_hash": "6518ada76",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "21750f8e-8601-4d80-8d38-8056042ea856",
+      "session_id": "935",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "retro:full",
+      "message": "[auto] 24m of build/attempt activity, no reasoning event on full — build error: FAIL 10s · 5 errors · error: GridNestedReduction.lean:85:6: Tactic `rewrite` failed: Did not find an occurrence of the pattern error: GridNe",
+      "timestamp": "2026-10-09T23:26:14.645493+00:00",
+      "git_hash": "6518ada76",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "ecf62aca-9b1e-4396-a53c-2848eb26f34b",
+      "session_id": "935",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_a",
+      "message": "end: scan complete — 10 open, 650 done honest (+0), 664 raw, 9 ready",
+      "timestamp": "2026-10-09T23:26:19.555387+00:00",
+      "git_hash": "6518ada76",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "183c01c0-42c0-4259-8aa2-b81b58ca1e5b",
+      "session_id": "935",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_start",
+      "target": "session_936",
+      "message": "session 936 starting",
+      "timestamp": "2026-10-09T23:45:04.096786+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "975ca705-8229-43aa-964a-f24535211787",
+      "session_id": "936",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "axle:session/936",
+      "message": "AXLE advisory oracle ACTIVE — disprove pre-flight + sorry2lemma available (local build stays the gate)",
+      "timestamp": "2026-10-09T23:45:04.940403+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "20a128da-d667-4ea3-8781-25283b4ecdcf",
+      "session_id": "936",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "build",
+      "message": "session 936: build clean",
+      "timestamp": "2026-10-09T23:45:08.046357+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "a1f6ad25-a2e6-4534-85a2-44000a298fab",
+      "session_id": "936",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "honesty",
+      "message": "counts: 559g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)",
+      "timestamp": "2026-10-09T23:46:32.408766+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "36d4b671-f866-4453-b547-740562d86a89",
+      "session_id": "936",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "integrity",
+      "message": "session 936: all checks complete (0 failures)",
+      "timestamp": "2026-10-09T23:46:43.284499+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "522e7b05-5d12-4b6b-a2ca-1b2ad496218f",
+      "session_id": "936",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_936",
+      "message": "compose start",
+      "timestamp": "2026-10-09T23:46:43.492709+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "33a77212-f713-4528-ae7c-0180d04f3c34",
+      "session_id": "936",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_936",
+      "message": "warming helpers in parallel (QW-12)",
+      "timestamp": "2026-10-09T23:46:43.494290+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "e6f55fa8-e286-4437-b7d7-541760f58b08",
+      "session_id": "936",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_936",
+      "message": "tier: BRIEF (mandatory-docs · meta · budget · governance · diff · heartbeat · plays · effort)",
+      "timestamp": "2026-10-09T23:46:45.216516+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "5308d2aa-6d60-4b78-b9e0-0a0ad0a9e2d4",
+      "session_id": "936",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_936",
+      "message": "tier: AWARENESS (build · sorry · proof-kind · integrity · blockers)",
+      "timestamp": "2026-10-09T23:48:41.314250+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "1afea935-edb6-4998-b9fa-eac04cd1e428",
+      "session_id": "936",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_936",
+      "message": "tier: INVESTIGATIVE (priority · triage · sketches · axioms · digest · cheat)",
+      "timestamp": "2026-10-09T23:48:41.405587+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "8fc8ba12-19f4-408a-9fee-032b6067df1e",
+      "session_id": "936",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_936",
+      "message": "tier: REFERENCE (koans · docs · intelligence · history · git · index)",
+      "timestamp": "2026-10-09T23:48:41.559471+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "89a8d2e4-f7b7-4628-bd83-3bf90d306069",
+      "session_id": "936",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_936",
+      "message": "SELF-AUDIT tier → .session-briefing.self-audit.md (1KB, lazy)",
+      "timestamp": "2026-10-09T23:48:45.857406+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "7fe64ba0-b301-4d95-9d6a-2606c1503283",
+      "session_id": "936",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_936",
+      "message": "REFERENCE tier → .session-briefing.reference.md (115KB, lazy)",
+      "timestamp": "2026-10-09T23:48:45.857452+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "45336f56-b792-42a2-830f-36eafc2c18aa",
+      "session_id": "936",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_936",
+      "message": "tier: SELF-AUDIT (blind spots · instructions)",
+      "timestamp": "2026-10-09T23:48:45.857535+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "49bacb33-421b-4c72-80dc-c6086650c55f",
+      "session_id": "936",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "briefing",
+      "target": "session_936",
+      "message": "compose complete · 158KB · 47 sections",
+      "timestamp": "2026-10-09T23:48:45.859446+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "c553ad42-c1d7-445d-8ac9-a533dd2f06a4",
+      "session_id": "936",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "briefing",
+      "message": "session 936: briefing written (158KB)",
+      "timestamp": "2026-10-09T23:48:45.872960+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "bc7335c0-9868-43e3-86da-3a19bd1cf633",
+      "session_id": "936",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "build",
+      "target": "936",
+      "message": "session start: build clean (46143 lines, 0 sorry)",
+      "timestamp": "2026-10-09T23:50:06.087011+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "3bb9b53a-e4f4-4ec6-bd30-3a7f3b84bda4",
+      "session_id": "936",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "session_936",
+      "message": "session 936: briefing ingested; specific strategy events to follow as work begins",
+      "timestamp": "2026-10-09T23:50:13.374957+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "2d13e8f9-a7ac-4b30-9448-ab0b555b4ca8",
+      "session_id": "936",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_start",
+      "target": "session_936",
+      "message": "briefing ingested — session 936 active",
+      "timestamp": "2026-10-09T23:50:14.112352+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "f0540bd2-d001-445e-95cc-b971dae4e477",
+      "session_id": "936",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "figure",
+      "target": "session_936_briefing",
+      "message": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 900 122\" font-family=\"ui-monospace,Menlo,monospace\" role=\"img\" aria-label=\"NEXT GAP: horizontalLift_exists_unconditional. carrying a frame around a loop rotates it — that twist is the field\"><defs><linearGradient id=\"pn8b93fa\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#16203f\"/><stop offset=\"1\" stop-color=\"#0a0f1f\"/></linearGradient><linearGradient id=\"br8b93fa\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#8b93fa\"/><stop offset=\"1\" stop-color=\"#fabc8b\"/></linearGradient><radialGradient id=\"gl8b93fa\" cx=\"0.5\" cy=\"0.5\" r=\"0.5\"><stop offset=\"0\" stop-color=\"#fabc8b\" stop-opacity=\"0.32\"/><stop offset=\"1\" stop-color=\"#fabc8b\" stop-opacity=\"0\"/></radialGradient></defs><rect width=\"900\" height=\"122\" rx=\"4\" fill=\"url(#pn8b93fa)\"/><ellipse cx=\"745\" cy=\"58\" rx=\"154\" ry=\"54\" fill=\"url(#gl8b93fa)\"/><rect width=\"900\" height=\"4\" rx=\"2\" fill=\"url(#br8b93fa)\"/><g opacity=\"0.95\"><circle cx=\"743\" cy=\"64\" r=\"32.2\" fill=\"#ffffff\" opacity=\"0.16\"/><circle cx=\"743\" cy=\"64\" r=\"36\" fill=\"none\" stroke=\"#8b93fa\" stroke-width=\"2\" opacity=\"0.7\"/><polyline points=\"749,25 754,29 749,32\" fill=\"none\" stroke=\"#8b93fa\" stroke-width=\"1.1\" opacity=\"0.7\"/><circle cx=\"779\" cy=\"64\" r=\"2.4\" fill=\"#8b93fa\" opacity=\"0.9\"/><line x1=\"779\" y1=\"64\" x2=\"805\" y2=\"64\" stroke=\"#8b93fa\" stroke-width=\"1.5\" opacity=\"0.85\"/><polyline points=\"801,67 805,64 801,61\" fill=\"none\" stroke=\"#8b93fa\" stroke-width=\"1.5\" opacity=\"0.85\"/><line x1=\"779\" y1=\"64\" x2=\"799\" y2=\"47\" stroke=\"#fabc8b\" stroke-width=\"1.7\" opacity=\"0.95\"/><polyline points=\"798,51 799,47 794,47\" fill=\"none\" stroke=\"#fabc8b\" stroke-width=\"1.7\" opacity=\"0.95\"/><path d=\"M805 64 A26 26 0 0 0 799 47\" fill=\"none\" stroke=\"#fabc8b\" stroke-width=\"1\" opacity=\"0.6\"/><text x=\"711\" y=\"69\" fill=\"#8b93fa\" font-size=\"8\" opacity=\"0.7\">C</text><text x=\"807\" y=\"54\" fill=\"#fabc8b\" font-size=\"9\" opacity=\"0.95\">θ</text></g><g><rect x=\"14\" y=\"9\" width=\"58\" height=\"17\" rx=\"8\" fill=\"#7f93c8\" opacity=\"0.16\"/><text x=\"21\" y=\"19\" fill=\"#7f93c8\" font-size=\"9\" font-weight=\"700\" letter-spacing=\"0.04em\">NEXT GAP</text></g><text x=\"80\" y=\"19\" fill=\"#5b6aa0\" font-size=\"8.5\">session 936 · build CLEAN · 98% proved</text><text x=\"14\" y=\"40\" fill=\"#e8edff\" font-size=\"14\" font-weight=\"600\">horizontalLift_exists_unconditional</text><text x=\"14\" y=\"79\" fill=\"#ffffff\" font-size=\"10\" font-style=\"italic\" opacity=\"0.95\">carrying a frame around a loop rotates it — that twist is the field</text><text x=\"14\" y=\"101\" font-size=\"9\" data-lean-file=\"PhysProof/Geometry/FiberBundle/Connection.lean\" data-lean-line=\"1599\" style=\"cursor:pointer\" text-decoration=\"underline\" fill=\"#8fb4ff\">Connection.lean:1599 ↗</text></svg>",
+      "timestamp": "2026-10-09T23:50:14.951903+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "figure",
+      "depth": 2,
+      "event_id": "cb4f6eb3-4ebc-4681-9993-c0584839b21c",
+      "session_id": "936",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 72s · 46192 lines · 5278 warn · 0 sorry",
+      "timestamp": "2026-10-09T23:51:35.961787+00:00",
+      "git_hash": "d558cd5f9",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "e74099a8-c5d3-4f23-b829-6ef5902c6b3d",
+      "session_id": "936",
+      "investigation_id": "grid-crossing-entropy",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "grid-circuit-integration",
+      "message": "Eight additive modules connect actual grid marginals to a support-sensitive entropy bound, a Bell gate control and a bounded-use circuit boundary law. Main build and fresh replay are running; no gap-to-preparation theorem is claimed. || Only gates crossing a fence can add entanglement across it; repeated crossings carry the cost. This compares quantum states, not classical messages. (analogy confidence 82/100)",
+      "timestamp": "2026-10-09T23:52:03.544984+00:00",
+      "git_hash": "d558cd5f9",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Only gates crossing a fence can add entanglement across it; repeated crossings carry the cost. This compares quantum states, not classical messages. (analogy confidence 82/100)",
+      "event_id": "486dd26c-2f9a-41a0-a3e7-dc6e6cf05ddf",
+      "session_id": "936",
+      "investigation_id": "grid-crossing-entropy",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "matching-edge-parent",
+      "message": "Next isolated target: transport the product Hamiltonian along actual local gates, tracking support separately from the gap. Pairwise disjoint edge gates should retain nearest-neighbour terms; arbitrary circuits need not. The first circuit-support draft is queued behind whole-project replay. || Keeping the same spectrum does not keep the same wiring. Locality needs its own check. (analogy confidence 88/100)",
+      "timestamp": "2026-10-09T23:58:07.816596+00:00",
+      "git_hash": "d558cd5f9",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "analogy": "Keeping the same spectrum does not keep the same wiring. Locality needs its own check. (analogy confidence 88/100)",
+      "event_id": "0745c0ae-ed0b-4c86-9519-a0144dcfaf75",
+      "session_id": "936",
+      "investigation_id": "grid-circuit-support",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "experimental-validation-expansion",
+      "message": "Five observation records connect to four explicit model certificates. The new hydrogen comparison excludes the leading inverse-square approximation; measurements remain external inputs. Targeted Unified build passed; final full build and scientific review are running.",
+      "timestamp": "2026-10-10T00:24:32.296490+00:00",
+      "git_hash": "d558cd5f9",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "c79711dd-1b72-496f-b3e8-0bebb30b214a",
+      "session_id": "936",
+      "investigation_id": "experimental-validation-expansion",
+      "agent": "Codex",
+      "attribution": "explicit"
     }
   ],
   "events_omitted": 0,
@@ -21762,6 +23209,15 @@
         "s920-codex-smooth-frame-transport-20261008"
       ],
       "session_id": "920"
+    },
+    {
+      "code": "session_conflict",
+      "message": "Capsules disagree on investigation heritable-whole-paper-2026-10-09; all versions remain visible.",
+      "record_ids": [
+        "s936-codex-heritable-whole-paper-local-outcome",
+        "s936-codex-heritable-whole-paper-publication"
+      ],
+      "session_id": "936"
     },
     {
       "code": "decision_conflict",
@@ -21812,6 +23268,15 @@
         "3bab6644-dbda-445c-9b5a-6702037ef11a",
         "s930-codex-manifold-bridge-partial",
         "s931-codex-concrete-manifold-bridge-answer"
+      ]
+    },
+    {
+      "code": "decision_conflict",
+      "message": "Contradictory or ambiguous authored dispositions remain unresolved.",
+      "record_ids": [
+        "s933-codex-grid-crossing-entropy-decision",
+        "s934-grid-crossing-partial",
+        "s936-codex-grid-crossing-answer"
       ]
     },
     {
@@ -21880,6 +23345,22 @@
       "record_ids": [
         "s930-codex-manifold-bridge-partial",
         "s931-codex-concrete-manifold-bridge-answer"
+      ]
+    },
+    {
+      "code": "followup_conflict",
+      "message": "Multiple follow-ups disagree; read each dated account.",
+      "record_ids": [
+        "s934-grid-crossing-partial",
+        "s936-codex-grid-crossing-answer"
+      ]
+    },
+    {
+      "code": "followup_conflict",
+      "message": "Multiple follow-ups disagree; read each dated account.",
+      "record_ids": [
+        "s935-codex-coulomb-whole-replay",
+        "s936-codex-s935-publication-failure"
       ]
     }
   ]

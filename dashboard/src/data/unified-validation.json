@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "source_fingerprint": "517eff01352409bcae6904a2677ef905289da43dfd7c299f420c2be08702af41",
+  "source_fingerprint": "363bcd0ecf42a261fc74ddaee6536e6c0d248c7cd7148a93481d9d791332218f",
   "hub": {
-    "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+    "name": "PhysProof.unified_validation_with_finite_mass",
     "file": "PhysProof/Validation/Unified.lean",
-    "line": 110
+    "line": 123
   },
-  "scope": "Registered comparisons and refutations, with derived CHSH, Mermin and classical-intensity bounds and logarithmic coding references, plus a hydrogen correction budget and a radial-equation derivation of a one-body Dirac correction that still fails the recorded intervals. Measurements remain external inputs. Universal physical derivation remains open.",
+  "scope": "Registered comparisons and refutations, with derived CHSH, Mermin and classical-intensity bounds and logarithmic coding references, plus hydrogen correction budgets, a radial-equation derivation of the one-body Dirac correction, and a signed displayed finite-mass correction that still fails the recorded intervals. Measurements remain external inputs. Universal physical derivation remains open.",
   "chsh_certificate": {
     "title": "From operators to experimental scores",
     "rows": [
@@ -42,7 +42,7 @@
     "source_audited": 10,
     "predictions": 249,
     "bands": 60,
-    "refutations": 87,
+    "refutations": 88,
     "domains": {
       "information_theory": 47,
       "other": 74,
@@ -55,8 +55,8 @@
   },
   "verification": {
     "local_build": true,
-    "receipt": "META/ledger-publication-integration-2026-10-10/build.json",
-    "checked_at": "2026-10-10T04:39:16.552412+00:00",
+    "receipt": "META/hydrogen-recoil-936/integration/build.json",
+    "checked_at": "2026-10-10T19:05:42.725049+00:00",
     "scope": "Local full Lean build; no independent replay attested."
   },
   "rows": [
@@ -162,9 +162,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -239,9 +239,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -309,9 +309,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -379,9 +379,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -508,9 +508,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -732,9 +732,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1116,9 +1116,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1220,9 +1220,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1291,9 +1291,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1355,9 +1355,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1419,9 +1419,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1499,9 +1499,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1579,9 +1579,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1659,9 +1659,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1739,9 +1739,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1803,9 +1803,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1867,9 +1867,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1931,9 +1931,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -1995,9 +1995,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2059,9 +2059,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2148,9 +2148,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2223,9 +2223,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2298,9 +2298,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2368,9 +2368,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2438,9 +2438,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2508,9 +2508,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2578,9 +2578,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2679,9 +2679,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2759,9 +2759,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2846,9 +2846,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -2933,9 +2933,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3010,9 +3010,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3087,9 +3087,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3164,9 +3164,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3248,9 +3248,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3369,9 +3369,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3433,9 +3433,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3497,9 +3497,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3618,9 +3618,9 @@
           "label": "Registered refutation"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3695,9 +3695,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3765,9 +3765,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3835,9 +3835,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3919,9 +3919,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -3996,9 +3996,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4073,9 +4073,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4137,9 +4137,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4208,9 +4208,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4279,9 +4279,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4343,9 +4343,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4414,9 +4414,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4478,9 +4478,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4542,9 +4542,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4617,9 +4617,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4692,9 +4692,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4767,9 +4767,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4844,9 +4844,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4914,9 +4914,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -4978,9 +4978,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5042,9 +5042,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5106,9 +5106,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5170,9 +5170,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5234,9 +5234,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5298,9 +5298,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5362,9 +5362,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5426,9 +5426,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5490,9 +5490,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5554,9 +5554,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5618,9 +5618,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5682,9 +5682,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5746,9 +5746,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5810,9 +5810,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5874,9 +5874,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -5945,9 +5945,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -6009,9 +6009,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -6073,9 +6073,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -6137,9 +6137,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -6208,9 +6208,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -6283,9 +6283,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -6404,9 +6404,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -6536,9 +6536,9 @@
           "label": "Registered refutation"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -6892,9 +6892,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -6962,9 +6962,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7032,9 +7032,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7102,9 +7102,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7172,9 +7172,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7242,9 +7242,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7312,9 +7312,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7392,9 +7392,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7472,9 +7472,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7559,9 +7559,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7646,9 +7646,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7733,9 +7733,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7813,9 +7813,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7893,9 +7893,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -7963,9 +7963,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8040,9 +8040,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8110,9 +8110,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8217,9 +8217,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8317,9 +8317,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8417,9 +8417,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8492,9 +8492,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8567,9 +8567,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8751,9 +8751,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8855,9 +8855,9 @@
           "label": "Registered refutation"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -8978,9 +8978,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9055,9 +9055,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9125,9 +9125,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9195,9 +9195,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9265,9 +9265,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9335,9 +9335,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9405,9 +9405,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9475,9 +9475,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9545,9 +9545,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9615,9 +9615,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9746,9 +9746,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9842,9 +9842,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -9931,9 +9931,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -10020,9 +10020,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -10091,9 +10091,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -10162,9 +10162,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -10233,9 +10233,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -10346,9 +10346,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -10417,9 +10417,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -10481,9 +10481,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -10545,9 +10545,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -10780,9 +10780,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -10872,9 +10872,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -10964,9 +10964,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -11056,9 +11056,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -11148,9 +11148,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -11370,9 +11370,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -11434,9 +11434,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -11511,9 +11511,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -11627,9 +11627,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -11691,9 +11691,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -11835,9 +11835,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -11899,9 +11899,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -11969,9 +11969,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -12039,9 +12039,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -12072,9 +12072,9 @@
         "date": "2026-10-10",
         "title": "Hydrogen rejects a specified approximation",
         "finding": "The false flag rejects a common-scale inverse-square spectrum at the recorded precision. The published paper reports agreement with its full Standard Model prediction; this flag does not reject QED.",
-        "check": "Lean derives the scale-independent transition ratio 8/27 and proves that no common real scale fits both encoded intervals. The newer one-body Coulomb–Dirac model still leaves a required additional correction between 1.062022 and 1.062026 GHz, conditional on the stated coupling and measurement intervals.",
-        "limits": "The recorded centroid is 730690248610790 ± 480 Hz, converted exactly from the paper’s kHz value. Interval separation alone assigns no joint confidence level. The radial polynomial model, coupling box and encoded observations are explicit premises; true two-body recoil, radiative and finite-size corrections and their uncertainty model remain open.",
-        "next_action": "Retain this rejection as a regression check while deriving the omitted corrections and their physical error bounds. Follow the separately reviewed derivation trail before interpreting the numerical residual.",
+        "check": "Lean derives the scale-independent transition ratio 8/27 and proves that no common real scale fits both encoded intervals. The newer one-body Coulomb–Dirac model still leaves a required additional correction between 1.062022 and 1.062026 GHz, conditional on the stated coupling and measurement intervals. A further specified finite-mass model lowers the ratio for every positive mass ratio on that coupling box. Over mass ratio [1836.15267, 1836.15268], the calibrated change lies between −5.148 and −5.142 MHz, and the required omitted combination lies between 1.067167 and 1.067171 GHz.",
+        "limits": "The recorded centroid is 730690248610790 ± 480 Hz, converted exactly from the paper’s kHz value. Interval separation alone assigns no joint confidence level. The radial polynomial model, coupling box and encoded observations are explicit premises; the finite-mass extension specifies CODATA Eq. (30) rather than deriving that physical formula from project axioms. Its displayed terms are retained; higher-order recoil, radiative and finite-size corrections and their physical uncertainty model remain open. No new apparatus measurement is introduced. The uncertainty width bounds input/numerical variation, not the omitted physical terms. Photon recoil and hyperfine corrections already applied to the recorded centroid are not applied again.",
+        "next_action": "Retain all failed approximation tests. Derive and bound the omitted combination delta26 − ratio * delta12, keeping both transition corrections and their correlations explicit. A fitted correction is not a new prediction; source and build receipts remain distinct.",
         "annotation": {
           "name": "hydrogen_2s_6p_2026",
           "lean_def": "hydrogen_2s_6p_2026",
@@ -12096,6 +12096,21 @@
             "url": "https://arxiv.org/abs/2602.14980v1",
             "label": "Maisenbacher et al. (2026), version 1",
             "note": "The abstract records 730690248610.79(48) kHz and agreement with the full Standard Model prediction. The repository tests a more limited approximation."
+          },
+          {
+            "url": "https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1",
+            "label": "CODATA 2022, Eqs. (28)–(30) and Sec. III.1.2",
+            "note": "The displayed mass expression has total M = me + mp and an ellipsis. The finite-mass extension retains its displayed terms, not complete two-body recoil or QED."
+          },
+          {
+            "url": "https://physics.nist.gov/cgi-bin/cuu/Value?mpsme%7Csearch_for=mass+of+proton",
+            "label": "NIST CODATA 2022 proton–electron mass ratio",
+            "note": "The existing adjusted input 1836.152673426(32) is enclosed in the broader deterministic box; this is not an additional independent experiment."
+          },
+          {
+            "url": "https://arxiv.org/pdf/1607.00143",
+            "label": "Yerokhin and Shabaev (2016), recoil calculation",
+            "note": "Here M denotes nuclear mass. Higher-order recoil beyond the displayed finite-mass terms requires additional physical calculations; available state tables do not supply a certified 6P remainder."
           }
         ],
         "steps": [
@@ -12122,6 +12137,30 @@
             "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
             "line": 334,
             "label": "Non-vacuity witness"
+          },
+          {
+            "name": "PhysProof.CoulombFiniteMass.displayedEnergy",
+            "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+            "line": 45,
+            "label": "Specified finite-mass formula, not a derived physical axiom"
+          },
+          {
+            "name": "PhysProof.hydrogen_mass_input",
+            "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+            "line": 25,
+            "label": "Existing adjusted mass input inside the authored envelope"
+          },
+          {
+            "name": "PhysProof.hydrogen_omitted_terms_must_meet_budget",
+            "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+            "line": 73,
+            "label": "Required combination of both omitted transition corrections"
+          },
+          {
+            "name": "PhysProof.hydrogen_refutes_finite_mass_band",
+            "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+            "line": 404,
+            "label": "Additional failed comparison using the same centroid"
           }
         ]
       },
@@ -12144,6 +12183,13 @@
           "line": 312,
           "kind": "refutation",
           "bound": "hydrogenDiracBand"
+        },
+        {
+          "name": "PhysProof.hydrogen_refutes_finite_mass_band",
+          "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+          "line": 404,
+          "kind": "refutation",
+          "bound": "hydrogenFiniteMassBand"
         }
       ],
       "registered": false,
@@ -12194,7 +12240,7 @@
         },
         {
           "name": "PhysProof.CoulombDirac.transitionRatio_bounds",
-          "file": "PhysProof/Computable/HydrogenDiracEnclosure.lean",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
           "line": 155,
           "role": "prediction",
           "label": "Exact ratio enclosure across the coupling envelope"
@@ -12221,6 +12267,83 @@
           "label": "Additional correction required: 1.062022–1.062026 GHz"
         },
         {
+          "name": "PhysProof.CoulombFiniteMass.displayedEnergy",
+          "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+          "line": 45,
+          "role": "law",
+          "label": "Specified finite-mass energy expression: CODATA Eq. (30)"
+        },
+        {
+          "name": "PhysProof.CoulombFiniteMass.quadraticEnergy_eq_binding",
+          "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+          "line": 56,
+          "role": "bridge",
+          "label": "Mass-model algebra uses the derived one-body energy"
+        },
+        {
+          "name": "PhysProof.CoulombFiniteMass.angular_centroid_cancels",
+          "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+          "line": 67,
+          "role": "bridge",
+          "label": "Displayed angular mass term cancels in the 1:2 centroid"
+        },
+        {
+          "name": "PhysProof.CoulombFiniteMass.transitionRatio_lt_dirac",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+          "line": 129,
+          "role": "prediction",
+          "label": "Ratio decreases for every positive mass ratio on the coupling box"
+        },
+        {
+          "name": "PhysProof.hydrogen_mass_input",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+          "line": 25,
+          "role": "bridge",
+          "label": "Stored CODATA mass interval fits the authored envelope"
+        },
+        {
+          "name": "PhysProof.CoulombFiniteMass.transitionRatio_bounds",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+          "line": 159,
+          "role": "prediction",
+          "label": "Finite-mass ratio: [0.29629804737761, 0.29629804737852]"
+        },
+        {
+          "name": "PhysProof.hydrogen_quadratic_mass_shift",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+          "line": 46,
+          "role": "prediction",
+          "label": "Calibrated mass correction: −5.148 to −5.142 MHz"
+        },
+        {
+          "name": "PhysProof.hydrogen_omitted_terms_must_meet_budget",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+          "line": 73,
+          "role": "bridge",
+          "label": "Both omitted transition corrections must meet the 1.067167–1.067171 GHz budget"
+        },
+        {
+          "name": "PhysProof.hydrogen_excludes_displayed_mass_model",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+          "line": 113,
+          "role": "bridge",
+          "label": "Actual radial states enter the specified mass-model exclusion"
+        },
+        {
+          "name": "PhysProof.hydrogen_finite_mass_first_line_fittable",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+          "line": 102,
+          "role": "bridge",
+          "label": "A positive scale fits the first line for every positive mass ratio"
+        },
+        {
+          "name": "PhysProof.hydrogen_refutes_finite_mass_band",
+          "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+          "line": 404,
+          "role": "comparison",
+          "label": "The retained finite-mass model still fails the recorded interval"
+        },
+        {
           "name": "PhysProof.hydrogen_2s_6p_2026",
           "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
           "line": 61,
@@ -12237,9 +12360,9 @@
           "label": "Registered refutation"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -12247,9 +12370,9 @@
       "review": {
         "author": "Codex",
         "date": "2026-10-10",
-        "claim": "The two hydrogen intervals constrain a correction combination near 5.385444266 GHz. Finite polynomial solutions of both radial Coulomb–Dirac equations derive the relativistic energy formula; exact radical enclosures bound its contribution at 4.323419–4.323422 GHz. The one-body model still fails, requiring an additional 1.062022–1.062026 GHz. Both negative comparisons remain registered.",
-        "inputs_note": "The two hyperfine-centroid frequencies and encoded uncertainties, plus the recommended-constant input, remain external inputs. The coupled radial Dirac equations define a one-body point-nucleus model. All four required polynomial states are constructed. The authored coupling envelope is not fitted to the transition discrepancy, and the common scale is calibrated to the first line before testing the second.",
-        "limits": "This excludes the specified approximations, not full QED. Polynomial radial existence is not a proof of operator domains, angular separation, normalization or spectral completeness. Common reduced mass cancels; true two-body recoil, radiative, finite-size and residual convention corrections remain outside the model. The remaining budget is not an isolated Lamb shift. No joint confidence level or complete statistical independence is assigned. Primary sources and conventions are recorded in META/hydrogen-correction-936/research.md."
+        "claim": "The two hydrogen intervals constrain a correction combination near 5.385444266 GHz. Finite polynomial solutions of both radial Coulomb–Dirac equations derive the relativistic energy formula; exact radical enclosures bound its contribution at 4.323419–4.323422 GHz. The one-body model still fails, requiring an additional 1.062022–1.062026 GHz. Both negative comparisons remain registered. The extension evaluates the displayed finite-mass terms of CODATA Eq. (30): they lower the transition ratio for every positive mass ratio on the coupling box. The quantitative envelope gives a calibrated shift of −5.148 to −5.142 MHz and requires an omitted correction combination of 1.067167–1.067171 GHz. The additional failed comparison reuses the same observation.",
+        "inputs_note": "The two hyperfine-centroid frequencies and encoded uncertainties, plus the recommended-constant input, remain external inputs. The coupled radial Dirac equations define a one-body point-nucleus model. All four required polynomial states are constructed. The authored coupling envelope is not fitted to the transition discrepancy, and the common scale is calibrated to the first line before testing the second. The proton/electron mass ratio is the existing CODATA adjusted input, enclosed in the authored box [1836.15267, 1836.15268]. The finite-mass energy expression is a specified physical model. Its algebraic consequences are proved using the derived one-body energy; its physical law is not derived from the current project axioms.",
+        "limits": "This excludes the specified approximations, not full QED. Polynomial radial existence is not a proof of operator domains, angular separation, normalization or spectral completeness. Common reduced mass cancels. The extension includes only the displayed mass terms: their angular part cancels in the 1:2 centroid, while their quadratic part survives. Higher-order recoil, radiative, finite-size and residual convention corrections and a physical remainder bound remain open. The remaining budget is not an isolated Lamb shift. No joint confidence level or complete statistical independence is assigned. Primary sources and conventions are recorded in META/hydrogen-correction-936/research.md. Recoil source conventions and the distinction between the earlier narrow research box and the implemented broader mass envelope are recorded in META/hydrogen-recoil-936/research-recoil.md and META/hydrogen-recoil-936/dashboard-evidence-finalization.md. The already applied apparatus photon-recoil correction is not an extra level-energy term."
       }
     },
     {
@@ -12361,9 +12484,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -12478,9 +12601,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -12595,9 +12718,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -12712,9 +12835,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -12829,9 +12952,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -12914,9 +13037,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -12999,9 +13122,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13084,9 +13207,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13176,9 +13299,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13268,9 +13391,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13360,9 +13483,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13438,9 +13561,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13509,9 +13632,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13587,9 +13710,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13651,9 +13774,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13722,9 +13845,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13793,9 +13916,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13871,9 +13994,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13935,9 +14058,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -13999,9 +14122,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14063,9 +14186,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14134,9 +14257,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14198,9 +14321,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14262,9 +14385,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14326,9 +14449,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14390,9 +14513,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14520,9 +14643,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14689,9 +14812,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14760,9 +14883,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14824,9 +14947,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -14935,9 +15058,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15006,9 +15129,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15077,9 +15200,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15148,9 +15271,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15219,9 +15342,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15290,9 +15413,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15361,9 +15484,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15432,9 +15555,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15503,9 +15626,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15574,9 +15697,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15645,9 +15768,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15716,9 +15839,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15787,9 +15910,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -15858,9 +15981,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16213,9 +16336,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16302,9 +16425,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16377,9 +16500,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16459,9 +16582,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16523,9 +16646,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16587,9 +16710,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16657,9 +16780,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16727,9 +16850,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16797,9 +16920,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16867,9 +16990,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -16947,9 +17070,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17034,9 +17157,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17114,9 +17237,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17194,9 +17317,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17258,9 +17381,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17322,9 +17445,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17386,9 +17509,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17450,9 +17573,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17514,9 +17637,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17578,9 +17701,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17648,9 +17771,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17718,9 +17841,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17800,9 +17923,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17875,9 +17998,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -17950,9 +18073,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18014,9 +18137,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18078,9 +18201,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18142,9 +18265,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18206,9 +18329,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18270,9 +18393,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18334,9 +18457,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18398,9 +18521,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18462,9 +18585,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18526,9 +18649,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18590,9 +18713,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18654,9 +18777,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18718,9 +18841,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18782,9 +18905,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18853,9 +18976,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -18951,9 +19074,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -19077,9 +19200,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -19203,9 +19326,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -19329,9 +19452,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -19455,9 +19578,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -19581,9 +19704,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -19707,9 +19830,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -19833,9 +19956,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -19959,9 +20082,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20030,9 +20153,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20094,9 +20217,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20165,9 +20288,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20254,9 +20377,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20343,9 +20466,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20418,9 +20541,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20523,9 +20646,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20635,9 +20758,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20736,9 +20859,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20816,9 +20939,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20896,9 +21019,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -20973,9 +21096,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -21043,9 +21166,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -21113,9 +21236,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -21177,9 +21300,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -21241,9 +21364,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -21311,9 +21434,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -21381,9 +21504,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -21496,9 +21619,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -21583,9 +21706,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -21663,9 +21786,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -21755,9 +21878,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -21826,9 +21949,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -21930,9 +22053,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -22031,9 +22154,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -22111,9 +22234,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -22191,9 +22314,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -22255,9 +22378,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -22686,9 +22809,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -22801,9 +22924,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -22876,9 +22999,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -22958,9 +23081,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }
@@ -24542,9 +24665,9 @@
           "label": "Registered comparison"
         },
         {
-          "name": "PhysProof.unified_validation_with_hydrogen_corrections",
+          "name": "PhysProof.unified_validation_with_finite_mass",
           "file": "PhysProof/Validation/Unified.lean",
-          "line": 110,
+          "line": 123,
           "role": "assembly",
           "label": "Single theorem"
         }

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-10T04:09:04.052337+00:00",
+  "generated": "2026-10-10T19:16:06.828750+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -502,6 +502,7 @@
     "PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness",
     "PhysProof.Physics.Quantum.CoulombDiracQuantization",
     "PhysProof.Physics.Quantum.CoulombDomain",
+    "PhysProof.Physics.Quantum.CoulombFiniteMass",
     "PhysProof.Physics.Quantum.CoulombGraphExtension",
     "PhysProof.Physics.Quantum.CoulombGreen",
     "PhysProof.Physics.Quantum.CoulombRealization",
@@ -625,7 +626,10 @@
     "PhysProof.Validation.ParticlePhysics.GlueballTest",
     "PhysProof.Validation.ParticlePhysics.HiggsTest",
     "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
+    "PhysProof.Validation.ParticlePhysics.HydrogenDiracEnclosure",
     "PhysProof.Validation.ParticlePhysics.HydrogenLikeLadderTest",
+    "PhysProof.Validation.ParticlePhysics.HydrogenRecoilEnclosure",
+    "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest",
     "PhysProof.Validation.ParticlePhysics.HydrogenSpectrumTest",
     "PhysProof.Validation.ParticlePhysics.LambShiftTest",
     "PhysProof.Validation.ParticlePhysics.MuonGMinus2Test",
@@ -1661,7 +1665,7 @@
     },
     {
       "from": "PhysProof.Computable.HydrogenDiracEnclosure",
-      "to": "PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness"
+      "to": "PhysProof.Validation.ParticlePhysics.HydrogenDiracEnclosure"
     },
     {
       "from": "PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability",
@@ -4616,6 +4620,10 @@
       "to": "PhysProof.Physics.Quantum.HydrogenForm"
     },
     {
+      "from": "PhysProof.Physics.Quantum.CoulombFiniteMass",
+      "to": "PhysProof.Physics.Quantum.CoulombDiracQuantization"
+    },
+    {
       "from": "PhysProof.Physics.Quantum.CoulombGraphExtension",
       "to": "PhysProof.Physics.Quantum.FreeKineticCore"
     },
@@ -6189,11 +6197,15 @@
     },
     {
       "from": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
-      "to": "PhysProof.Computable.HydrogenDiracEnclosure"
+      "to": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilEnclosure"
     },
     {
       "from": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
       "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Validation.ParticlePhysics.HydrogenDiracEnclosure",
+      "to": "PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness"
     },
     {
       "from": "PhysProof.Validation.ParticlePhysics.HydrogenLikeLadderTest",
@@ -6218,6 +6230,18 @@
     {
       "from": "PhysProof.Validation.ParticlePhysics.HydrogenLikeLadderTest",
       "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilEnclosure",
+      "to": "PhysProof.Physics.Quantum.CoulombFiniteMass"
+    },
+    {
+      "from": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilEnclosure",
+      "to": "PhysProof.Validation.ParticlePhysics.HydrogenDiracEnclosure"
+    },
+    {
+      "from": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest",
+      "to": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test"
     },
     {
       "from": "PhysProof.Validation.ParticlePhysics.HydrogenSpectrumTest",
@@ -6725,7 +6749,7 @@
     },
     {
       "from": "PhysProof.Validation.Unified",
-      "to": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test"
+      "to": "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest"
     },
     {
       "from": "PhysProof.Validation.VericodingTest",
@@ -6829,12 +6853,12 @@
     }
   ],
   "stats": {
-    "node_count": 679,
-    "edge_count": 1536,
+    "node_count": 683,
+    "edge_count": 1541,
     "external_count": 419,
-    "total_bytes": 20333670,
-    "avg_bytes_per_module": 29946.5,
-    "root_count": 118,
+    "total_bytes": 20362426,
+    "avg_bytes_per_module": 29813.2,
+    "root_count": 119,
     "leaf_count": 60,
     "max_fan_in": 230,
     "max_fan_out": 88,
@@ -6851,11 +6875,11 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
-      "Physics": 123,
+      "Physics": 124,
       "Targets": 18,
       "Topology": 2,
       "Util": 5,
-      "Validation": 100,
+      "Validation": 103,
       "Wheeler": 8
     },
     "top_external_imports": [
@@ -7209,6 +7233,7 @@
     "PhysProof.Axioms.DegenerateStatements",
     "PhysProof.Bridge.QuantumInfoBridge",
     "PhysProof.Combinatorics.PlaneColoring.Bounds",
+    "PhysProof.Computable.HydrogenDiracEnclosure",
     "PhysProof.Foundations.Awareness.FixedPoint",
     "PhysProof.Foundations.Awareness.Independence",
     "PhysProof.Foundations.Awareness.Sun",

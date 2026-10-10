@@ -1,0 +1,39 @@
+theorem oneS_binding_bounds {x rho : ℝ} (hx : CoulombDirac.couplingBox x)
+    (hr : massRatioBox rho) :
+    (500006660217500209 / 1000000000000000000 : ℝ) ≤ binding x rho 0 1 ∧
+    binding x rho 0 1 ≤ (62500832527285981 / 125000000000000000 : ℝ) := by
+  have h := quadratic_binding_bounds (CoulombDirac.oneS_binding_bounds hx)
+    (massCoefficient_bounds hx hr) (by norm_num : (0 : ℝ) ≤ (250003328298075030898737 / 500000000000000000000000 : ℝ))
+    (by norm_num : (0 : ℝ) ≤ (1810626863 / 125000000000000000 : ℝ))
+  dsimp only [binding]
+  constructor <;> linarith [h.1, h.2]
+
+theorem twoS_binding_bounds {x rho : ℝ} (hx : CoulombDirac.couplingBox x)
+    (hr : massRatioBox rho) :
+    (125002080415486539 / 1000000000000000000 : ℝ) ≤ binding x rho 1 1 ∧
+    binding x rho 1 1 ≤ (25000416083112779 / 200000000000000000 : ℝ) := by
+  have h := quadratic_binding_bounds (CoulombDirac.twoS_binding_bounds hx)
+    (massCoefficient_bounds hx hr) (by norm_num : (0 : ℝ) ≤ (390631500591095778133 / 3125000000000000000000 : ℝ))
+    (by norm_num : (0 : ℝ) ≤ (1810626863 / 125000000000000000 : ℝ))
+  dsimp only [binding]
+  constructor <;> linarith [h.1, h.2]
+
+theorem sixP1_binding_bounds {x rho : ℝ} (hx : CoulombDirac.couplingBox x)
+    (hr : massRatioBox rho) :
+    (6944498376267603 / 500000000000000000 : ℝ) ≤ binding x rho 5 1 ∧
+    binding x rho 5 1 ≤ (13888996752537551 / 1000000000000000000 : ℝ) := by
+  have h := quadratic_binding_bounds (CoulombDirac.sixP1_binding_bounds hx)
+    (massCoefficient_bounds hx hr) (by norm_num : (0 : ℝ) ≤ (2777799349948197209049 / 200000000000000000000000 : ℝ))
+    (by norm_num : (0 : ℝ) ≤ (1810626863 / 125000000000000000 : ℝ))
+  dsimp only [binding]
+  constructor <;> linarith [h.1, h.2]
+
+theorem sixP3_binding_bounds {x rho : ℝ} (hx : CoulombDirac.couplingBox x)
+    (hr : massRatioBox rho) :
+    (6944467558554503 / 500000000000000000 : ℝ) ≤ binding x rho 4 2 ∧
+    binding x rho 4 2 ≤ (13888935117110309 / 1000000000000000000 : ℝ) := by
+  have h := quadratic_binding_bounds (CoulombDirac.sixP3_binding_bounds hx)
+    (massCoefficient_bounds hx hr) (by norm_num : (0 : ℝ) ≤ (13888935114314810489069 / 1000000000000000000000000 : ℝ))
+    (by norm_num : (0 : ℝ) ≤ (1810626863 / 125000000000000000 : ℝ))
+  dsimp only [binding]
+  constructor <;> linarith [h.1, h.2]
