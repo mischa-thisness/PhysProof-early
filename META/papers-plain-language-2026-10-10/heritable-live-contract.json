@@ -1,0 +1,52 @@
+{
+  "checked_at": "2026-10-10T18:44:17.146Z",
+  "url": "https://physproof.thisness.us/heritable-whole",
+  "checks": 22,
+  "errors": [],
+  "structure": {
+    "title": "The Heritable Whole · PhysProof",
+    "figures": 4,
+    "broken": [],
+    "duplicateIds": [],
+    "references": 21,
+    "thresholdStars": 3,
+    "iframes": 0,
+    "placeholders": false
+  },
+  "model": {
+    "zero": 0,
+    "initial": 0.02,
+    "half": 0.5,
+    "huge": 1,
+    "small": 0,
+    "immutable": true,
+    "final": 4,
+    "negative": -30,
+    "invalid": true
+  },
+  "status": "PASS",
+  "review_note": "The initial unmodified test failed its document-wide iframe assertion because of a hidden iframe outside the authored paper. Its log is preserved. The 22-assertion live rerun scoped only that count to .hw-publication iframe in memory; source tests were unchanged. A separate fresh public-page check additionally confirms no YouTube iframe anywhere before reader action.",
+  "test_adjustment": {
+    "source": "tests/heritable-whole.mjs",
+    "from": "document.querySelectorAll('iframe').length",
+    "to": "document.querySelectorAll('.hw-publication iframe').length",
+    "applied": "In-memory test variant only; no source or deployed-code changes",
+    "initial_log": "META/papers-plain-language-2026-10-10/heritable-live-initial.log",
+    "pass_log": "META/papers-plain-language-2026-10-10/heritable-live.log"
+  },
+  "privacy": {
+    "checked_at": "2026-10-10T18:44:50.653Z",
+    "authoredPaperIframes": 0,
+    "frames": [
+      {
+        "src": "",
+        "title": "",
+        "id": "",
+        "insidePaper": false,
+        "outer": "<iframe height=\"1\" width=\"1\" style=\"position: absolute; top: 0px; left: 0px; border: none; visibility: hidden;\"></iframe>"
+      }
+    ],
+    "youtubeIframes": 0
+  },
+  "scope": "Public paper structure, model interactions, responsive behavior, reduced motion, print, no-JS and pre-action video privacy. Dashboard data and header freshness are separate."
+}
