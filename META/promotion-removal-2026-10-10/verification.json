@@ -1,0 +1,108 @@
+{
+  "deploy-receipt.json": {
+    "recorded_at": "2026-10-10T18:35:18.668594+00:00",
+    "scope": "Disable Heritable Whole header promotion; preserve all other Worker bytes and bindings",
+    "source_commit": "522844f17",
+    "before_sha256": "1bcab2b609d605d8801c40cb966e2ddafdfc3981bea986d8e6f0cf0e360a48c8",
+    "after_sha256": "aec06e0e2f64c63627e094d730d67c7e9628a72a6e63fbe898f04ea004f9386f",
+    "cloudflare_success": true,
+    "deployment_id": "0140c6a6ab824284a06f5c8b41469178",
+    "deployed_worker_byte_match": true,
+    "settings_unchanged": true,
+    "readback_at": "2026-10-10T18:36:05.901298+00:00",
+    "initial_readback": "Propagation delay; immediate comparison differed, subsequent readback matched exactly"
+  },
+  "candidate-checks.json": {
+    "before_sha256": "1bcab2b609d605d8801c40cb966e2ddafdfc3981bea986d8e6f0cf0e360a48c8",
+    "after_sha256": "aec06e0e2f64c63627e094d730d67c7e9628a72a6e63fbe898f04ea004f9386f",
+    "edits": [
+      "disable promotion",
+      "require enabled flag",
+      "do not schedule disabled feature"
+    ],
+    "changed_only_feature": true,
+    "source_behavior_matches": true,
+    "inline_scripts_checked": 4,
+    "unchanged_routes": [
+      {
+        "path": "/api/unified-validation",
+        "status": 200,
+        "unchanged": true
+      },
+      {
+        "path": "/api/openai-math",
+        "status": 200,
+        "unchanged": true
+      },
+      {
+        "path": "/api/atlas/manifest",
+        "status": 200,
+        "unchanged": true
+      },
+      {
+        "path": "/api/roadmap",
+        "status": 200,
+        "unchanged": true
+      },
+      {
+        "path": "/api/progress",
+        "status": 503,
+        "unchanged": true
+      },
+      {
+        "path": "/heritable-whole",
+        "status": 200,
+        "unchanged": true
+      },
+      {
+        "path": "/heritable-whole/paper.md",
+        "status": 200,
+        "unchanged": true
+      },
+      {
+        "path": "/compassionate-intelligence",
+        "status": 200,
+        "unchanged": true
+      }
+    ]
+  },
+  "live-browser.json": {
+    "checked_at": "2026-10-10T18:35:49.781Z",
+    "base": "https://physproof.thisness.us",
+    "checks": [
+      {
+        "route": "/",
+        "width": 1440,
+        "promotion_absent": true,
+        "paper_catalogue_retained": false
+      },
+      {
+        "route": "/papers",
+        "width": 1440,
+        "promotion_absent": true,
+        "paper_catalogue_retained": true
+      },
+      {
+        "route": "/",
+        "width": 390,
+        "promotion_absent": true,
+        "paper_catalogue_retained": false
+      },
+      {
+        "route": "/papers",
+        "width": 390,
+        "promotion_absent": true,
+        "paper_catalogue_retained": true
+      }
+    ],
+    "paper_status": 200,
+    "uncaught_page_errors": 0
+  },
+  "validation": {
+    "feature_tests": "Passed: disabled promotion at five viewport sizes; enabled fixture lifecycle checks",
+    "dashboard_build": "Passed in normal pre-commit hook",
+    "syntax": "Passed source, Worker and four rendered inline scripts",
+    "dashboard_smoke_before_candidate_live": "All hard assertions passed; each retains one existing D3 soft warning",
+    "git_source_commit": "522844f178cf54969f49eedce43a4300bc7b58d4"
+  }
+}
