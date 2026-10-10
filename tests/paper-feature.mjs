@@ -8,13 +8,15 @@ import { PAPER_FEATURE, paperFeatureIsActive } from '../dashboard/src/html/paper
 import { buildSpaHtml } from '../dashboard/src/html/shell.js';
 
 const start = Date.parse(PAPER_FEATURE.startsAt), end = Date.parse(PAPER_FEATURE.expiresAt);
+assert.equal(paperFeatureIsActive(PAPER_FEATURE, start + 1, false), false, 'Published promotion is disabled');
+const enabledFeature = {...PAPER_FEATURE, enabled: true};
 assert.equal(paperFeatureIsActive(PAPER_FEATURE, start - 1, false), false);
-assert.equal(paperFeatureIsActive(PAPER_FEATURE, start, false), true);
-assert.equal(paperFeatureIsActive(PAPER_FEATURE, end - 1, false), true);
-assert.equal(paperFeatureIsActive(PAPER_FEATURE, end, false), false);
-assert.equal(paperFeatureIsActive(PAPER_FEATURE, start + 1, true), false);
-assert.equal(paperFeatureIsActive(PAPER_FEATURE, NaN, false), false);
-assert.equal(paperFeatureIsActive({...PAPER_FEATURE, expiresAt: 'invalid'}, start, false), false);
+assert.equal(paperFeatureIsActive(enabledFeature, start, false), true);
+assert.equal(paperFeatureIsActive(enabledFeature, end - 1, false), true);
+assert.equal(paperFeatureIsActive(enabledFeature, end, false), false);
+assert.equal(paperFeatureIsActive(enabledFeature, start + 1, true), false);
+assert.equal(paperFeatureIsActive(enabledFeature, NaN, false), false);
+assert.equal(paperFeatureIsActive({...enabledFeature, expiresAt: 'invalid'}, start, false), false);
 const html = buildSpaHtml();
 const server = http.createServer((req, res) => {
   if (req.url.startsWith('/api/')) {
@@ -44,6 +46,10 @@ try {
   for (const [width, height] of sizes) {
     await page.setViewport({width, height});
     await page.goto(base + '/papers', {waitUntil: 'domcontentloaded'});
+    await page.waitForSelector('[data-paper="/heritable-whole"]');
+    assert.equal(await page.$('#pp-paper-feature'), null, 'Disabled promotion must be absent at ' + width);
+    // Retain lifecycle coverage for a future explicitly enabled promotion.
+    await page.evaluate(() => { PP_PAPER_FEATURE.enabled = true; PPPaperFeature.refresh(); });
     await page.waitForSelector('#pp-paper-feature a');
     const bounds = await page.evaluate(() => {
       const feature = document.getElementById('pp-paper-feature');
@@ -63,14 +69,17 @@ try {
   }
   await page.setViewport({width: 1440, height: 900});
   await page.goto(base + '/papers', {waitUntil: 'domcontentloaded'});
+  await page.evaluate(() => { PP_PAPER_FEATURE.enabled = true; PPPaperFeature.refresh(); });
   await page.waitForSelector('#pp-paper-feature button');
   await page.click('#pp-paper-feature button');
   assert.equal(await page.$('#pp-paper-feature'), null);
   await page.reload({waitUntil: 'domcontentloaded'});
+  await page.evaluate(() => { PP_PAPER_FEATURE.enabled = true; PPPaperFeature.refresh(); });
   assert.equal(await page.$('#pp-paper-feature'), null, 'Dismissal must survive reload');
   assert.equal(await page.$$eval('[data-paper="/heritable-whole"]', els => els.length), 1);
   await page.evaluate(() => localStorage.clear());
   await page.reload({waitUntil: 'domcontentloaded'});
+  await page.evaluate(() => { PP_PAPER_FEATURE.enabled = true; PPPaperFeature.refresh(); });
   await page.waitForSelector('#pp-paper-feature');
   await page.evaluate(() => {
     const realNow = performance.timeOrigin + performance.now();
@@ -92,7 +101,7 @@ try {
   await page.click('#pp-paper-feature button');
   await page.evaluate(() => PPPaperFeature.refresh());
   assert.equal(await page.$('#pp-paper-feature'), null, 'In-memory dismissal works without storage');
-  console.log('PASS: date boundaries, five viewport layouts, persistent dismissal, open-page expiry, permanent listing, unavailable storage');
+  console.log('PASS: published promotion absent at five viewports; enabled fixture date boundaries, responsive layouts, persistent dismissal, open-page expiry, permanent listing, unavailable storage');
 } finally {
   if (browser) await browser.close();
   await new Promise(resolve => server.close(resolve));

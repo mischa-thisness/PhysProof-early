@@ -1,5 +1,6 @@
 // Temporary editorial feature. The permanent paper catalogue is independent.
 export const PAPER_FEATURE = Object.freeze({
+  enabled: false,
   id: 'heritable-whole-2026-10',
   href: '/heritable-whole',
   title: 'The Heritable Whole',
@@ -11,7 +12,7 @@ export const PAPER_FEATURE = Object.freeze({
 export function paperFeatureIsActive(feature, now, dismissed) {
   const start = Date.parse(feature.startsAt);
   const end = Date.parse(feature.expiresAt);
-  return !dismissed && Number.isFinite(now) && Number.isFinite(start)
+  return feature.enabled === true && !dismissed && Number.isFinite(now) && Number.isFinite(start)
     && Number.isFinite(end) && start <= now && now < end;
 }
 
@@ -32,7 +33,7 @@ var PPPaperFeature = (function() {
       if (existing) existing.remove();
       // Also handle a page opened before the promotion starts.
       var untilStart = Date.parse(PP_PAPER_FEATURE.startsAt) - now;
-      if (!dismissed() && untilStart > 0) timer = setTimeout(refresh, Math.min(untilStart, 2147483647));
+      if (PP_PAPER_FEATURE.enabled && !dismissed() && untilStart > 0) timer = setTimeout(refresh, Math.min(untilStart, 2147483647));
       return;
     }
     var slot = document.querySelector('#header .pp-header');

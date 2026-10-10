@@ -924,9 +924,10 @@ collapsed, including in the embedded and narrow layouts.
 
 ### Temporary paper feature (2026-10-09)
 
-The header promotes *The Heritable Whole* through October 23, 2026 in Denver
-(exclusive expiry `2026-10-24T06:00:00Z`). Metadata, styles and browser lifecycle
-live in `dashboard/src/html/paper-feature.js`. The browser checks the start and
+The header promotion for *The Heritable Whole* was disabled at the user's
+request on October 10, 2026. The `enabled` flag, original schedule, metadata,
+styles and browser lifecycle live in `dashboard/src/html/paper-feature.js`.
+An enabled promotion checks the start and
 expiry at every header render, schedules removal on open pages, and rechecks on
 visibility changes. Dismissal is stored per feature; unavailable storage falls
 back to the current page. The permanent `/papers` catalogue, command palette,
