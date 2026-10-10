@@ -1,17 +1,17 @@
 {
-  "generated": "2026-10-08T01:10:58.079598+00:00",
+  "generated": "2026-10-10T01:24:41.273827+00:00",
   "module": "PhysProof/Validation/Omnibus.lean",
-  "registered_predictions": 245,
-  "registered_refutations": 81,
-  "registered_band_claims": 59,
+  "registered_predictions": 249,
+  "registered_refutations": 86,
+  "registered_band_claims": 60,
   "skipped_predictions": [],
-  "experiments_total": 351,
-  "experiments_covered": 257,
-  "experiments_uncovered": 94,
-  "coverage_pct": 73.2,
+  "experiments_total": 356,
+  "experiments_covered": 261,
+  "experiments_uncovered": 95,
+  "coverage_pct": 73.3,
   "uncovered_by_reason": {
     "no TestablePrediction instance": 91,
-    "refutation-only": 3
+    "refutation-only": 4
   },
   "uncovered": [
     {
@@ -183,6 +183,11 @@
       "lean_def": "glueball_0mp",
       "source_file": "GlueballTest.lean",
       "reason": "no TestablePrediction instance"
+    },
+    {
+      "lean_def": "hydrogen_2s_6p_2026",
+      "source_file": "Hydrogen2026Test.lean",
+      "reason": "refutation-only"
     },
     {
       "lean_def": "rydbergFrequency",
@@ -550,14 +555,17 @@
     "PhysProof/Validation/QuantumGravity/MyrheimMeyerTest.lean",
     "PhysProof/Validation/QuantumGravity/SpinNetworkTest.lean",
     "PhysProof/Validation/QuantumInfo/AharonovBohmTest.lean",
+    "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
     "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
     "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
     "PhysProof/Validation/QuantumInfo/HOMDipTest.lean",
+    "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
     "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
     "PhysProof/Validation/QuantumInfo/QuantumAlgorithmBenchmarksTest.lean",
     "PhysProof/Validation/QuantumInfo/QuantumDarwinismTest.lean",
     "PhysProof/Validation/QuantumInfo/SorkinThreeSlitTest.lean",
     "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+    "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
     "PhysProof/Validation/QuantumInfo/TeleportationTest.lean",
     "PhysProof/Validation/QuantumSpeedLimitTest.lean",
     "PhysProof/Validation/SATHardnessTest.lean",
@@ -1974,6 +1982,13 @@
       "measurement": "aharonov_bohm_phase_ratio"
     },
     {
+      "theorem": "somaschi2016AntibunchingTest_consistent",
+      "alpha": "Somaschi2016AntibunchingTest",
+      "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+      "line": 135,
+      "measurement": "somaschi2016_g2"
+    },
+    {
       "theorem": "rosenfeld2017CHSHTest_consistent",
       "alpha": "Rosenfeld2017CHSHTest",
       "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
@@ -2072,6 +2087,20 @@
       "measurement": "hom_classical_ceiling"
     },
     {
+      "theorem": "erven2014MerminTest_consistent",
+      "alpha": "Erven2014MerminTest",
+      "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "line": 191,
+      "measurement": "erven2014_mermin"
+    },
+    {
+      "theorem": "hamel2014MerminTest_consistent",
+      "alpha": "Hamel2014MerminTest",
+      "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "line": 200,
+      "measurement": "hamel2014_mermin"
+    },
+    {
       "theorem": "merminGHZTest_consistent",
       "alpha": "MerminGHZTest",
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
@@ -2145,22 +2174,29 @@
       "theorem": "barreiro2008SDCTest_consistent",
       "alpha": "Barreiro2008SDCTest",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 323,
+      "line": 321,
       "measurement": "barreiro_2008_sdc_capacity"
     },
     {
       "theorem": "sdcLinearOpticsBoundTest_consistent",
       "alpha": "SDCLinearOpticsBoundTest",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 331,
+      "line": 329,
       "measurement": "sdc_linear_optics_classical_bound"
     },
     {
       "theorem": "sdcQuantumMaxTest_consistent",
       "alpha": "SDCQuantumMaxTest",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 338,
+      "line": 336,
       "measurement": "sdc_quantum_theoretical_maximum"
+    },
+    {
+      "theorem": "williams2017CapacityTest_consistent",
+      "alpha": "Williams2017CapacityTest",
+      "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+      "line": 76,
+      "measurement": "williams2017_sdc_capacity"
     },
     {
       "theorem": "teleportationTest_consistent",
@@ -2628,6 +2664,14 @@
       "line": 365
     },
     {
+      "theorem": "hydrogen2026_refutes_leading_band",
+      "measurement": "hydrogen_2s_6p_2026",
+      "bound": "hydrogenLeadingBand",
+      "module": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
+      "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "line": 126
+    },
+    {
       "theorem": "ladder_ratio_not_consistent_at_1e6",
       "measurement": "hydrogen_ladder_ratio_1s3s_1s2s",
       "bound": "(Set.Icc (37037 / 31250 : ℝ) (1000001 / 843750))",
@@ -2780,6 +2824,14 @@
       "line": 126
     },
     {
+      "theorem": "somaschi2016_refutes_classical_band",
+      "measurement": "somaschi2016_g2",
+      "bound": "(Set.Ici 1)",
+      "module": "PhysProof.Validation.QuantumInfo.AntibunchingSourceTest",
+      "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+      "line": 149
+    },
+    {
       "theorem": "rosenfeld2017_violates_lhv",
       "measurement": "rosenfeld2017_chsh",
       "bound": "(Set.Icc 0 2)",
@@ -2868,6 +2920,22 @@
       "line": 284
     },
     {
+      "theorem": "erven2014_mermin_refutes_classical",
+      "measurement": "erven2014_mermin",
+      "bound": "(Set.Iic 2)",
+      "module": "PhysProof.Validation.QuantumInfo.MerminCorpusTest",
+      "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "line": 234
+    },
+    {
+      "theorem": "hamel2014_mermin_refutes_classical",
+      "measurement": "hamel2014_mermin",
+      "bound": "(Set.Iic 2)",
+      "module": "PhysProof.Validation.QuantumInfo.MerminCorpusTest",
+      "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "line": 240
+    },
+    {
       "theorem": "lhv_interval_falsified",
       "measurement": "mermin_ghz_pan_2000",
       "bound": "(Set.Icc (0 : ℝ) 2)",
@@ -2889,7 +2957,15 @@
       "bound": "(Set.Ici (21/10 : ℝ))",
       "module": "PhysProof.Validation.QuantumInfo.SuperDenseCodingTest",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 344
+      "line": 342
+    },
+    {
+      "theorem": "williams2017_refutes_three_state_band",
+      "measurement": "williams2017_sdc_capacity",
+      "bound": "(Set.Iic (Real.logb 2 3))",
+      "module": "PhysProof.Validation.QuantumInfo.SuperdenseCapacityTest",
+      "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+      "line": 90
     },
     {
       "theorem": "sub_mandelstam_tamm_evolution_falsified",
@@ -3404,6 +3480,14 @@
       "module": "PhysProof.Validation.QuantumInfo.MerminGHZTest",
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
       "line": 232
+    },
+    {
+      "theorem": "barreiro2008_window_matches_derived",
+      "measurement": "barreiro_2008_sdc_capacity",
+      "bound": "(Set.Ioc (Real.logb 2 3) (Real.logb 2 4))",
+      "module": "PhysProof.Validation.QuantumInfo.SuperDenseCodingTest",
+      "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+      "line": 547
     }
   ]
 }

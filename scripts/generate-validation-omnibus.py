@@ -407,7 +407,8 @@ TEXTBOOK: Popper, "The Logic of Scientific Discovery", Routledge (1959)
 def render_lean(scanned: dict, cov: dict) -> str:
     preds = [p for p in scanned["predictions"] if not p["skipped"]]
     refs = scanned["refutations"]
-    modules = sorted({p["module"] for p in preds} | {r["module"] for r in refs})
+    modules = sorted({p["module"] for p in preds} | {r["module"] for r in refs} |
+                     {b["module"] for b in scanned.get("bands", [])})
     header = LEAN_HEADER.format(
         n_pred=len(preds), n_ref=len(refs), n_cov=cov["experiments_covered"],
         n_bench=cov["experiments_total"], n_unc=cov["experiments_uncovered"],
@@ -660,6 +661,13 @@ def self_test() -> int:
     preds = [p for p in got["predictions"] if not p["skipped"]]
     skipped = [p for p in got["predictions"] if p["skipped"]]
     checks = [
+        ("a module containing only a band claim is imported",
+         "import PhysProof.Validation.BandOnlyTest" in render_lean(
+             dict(predictions=[], refutations=[], bands=[dict(
+                 module="PhysProof.Validation.BandOnlyTest", measurement="datum",
+                 bound="Set.Icc 0 1", theorem="datum_in_band",
+                 file="PhysProof/Validation/BandOnlyTest.lean", line=1)]),
+             dict(experiments_covered=1, experiments_total=1, experiments_uncovered=0))),
         ("closed isConsistent + nested + instance-matched bespoke = 3 predictions",
          sorted(p["theorem"] for p in preds) == ["Nested.nested_consistent", "t1_consistent", "t2_bespoke"]),
         ("the nested theorem keeps its root-declared phantom type unqualified",

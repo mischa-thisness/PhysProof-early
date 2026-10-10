@@ -4,7 +4,7 @@
     {
       "author": "Codex",
       "date": "2026-10-09",
-      "claim": "Scalar predictions of every normalized finite-dimensional vector state obey the derived quantum ceiling. These recorded intervals exclude every formal local-hidden-variable score and lie inside (2, 2√2]. The ten-record corpus preserves this separation exactly for 0 ≤ k < 35/18 times the encoded uncertainties.",
+      "claim": "Scalar predictions of every normalized finite-dimensional vector state obey the derived quantum ceiling. These recorded intervals exclude every formal local-hidden-variable score and lie inside (2, 2\u221a2]. The ten-record corpus preserves this separation exactly for 0 \u2264 k < 35/18 times the encoded uncertainties.",
       "inputs_note": "Encoded measurements and uncertainties are external inputs. Self-adjoint involutions, cross-party commutation, and normalized vector states specify the quantum model; the mathematical constraints are inhabited by explicit Pauli observables.",
       "limits": "The state theorem concerns finite-dimensional vector states. It does not prove the devices realize that model or that a state realizes each recorded score. Interval scaling is deterministic arithmetic, not a confidence level, p-value, or proof of experimental loophole closure. The eight older corpus sources were not re-audited in this continuation.",
       "steps": [
@@ -24,13 +24,13 @@
           "file": "PhysProof/Physics/Quantum/CHSHExpectation.lean",
           "name": "PhysProof.Quantum.CHSH.Observables.score_mem_quantum",
           "role": "prediction",
-          "label": "Every normalized vector: |S| ≤ 2√2"
+          "label": "Every normalized vector: |S| \u2264 2\u221a2"
         },
         {
           "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
           "name": "PhysProof.Quantum.PauliCHSH.chsh_pauli_norm",
           "role": "law",
-          "label": "Pauli norm: 2√2"
+          "label": "Pauli norm: 2\u221a2"
         },
         {
           "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
@@ -70,7 +70,7 @@
     {
       "author": "Codex",
       "date": "2026-10-09",
-      "claim": "Scalar predictions of every normalized finite-dimensional vector state obey the derived quantum ceiling. These recorded intervals exclude every formal local-hidden-variable score and lie inside (2, 2√2]. The ten-record corpus preserves this separation exactly for 0 ≤ k < 35/18 times the encoded uncertainties.",
+      "claim": "Scalar predictions of every normalized finite-dimensional vector state obey the derived quantum ceiling. These recorded intervals exclude every formal local-hidden-variable score and lie inside (2, 2\u221a2]. The ten-record corpus preserves this separation exactly for 0 \u2264 k < 35/18 times the encoded uncertainties.",
       "inputs_note": "Encoded measurements and uncertainties are external inputs. Self-adjoint involutions, cross-party commutation, and normalized vector states specify the quantum model; the mathematical constraints are inhabited by explicit Pauli observables.",
       "limits": "The state theorem concerns finite-dimensional vector states. It does not prove the devices realize that model or that a state realizes each recorded score. Interval scaling is deterministic arithmetic, not a confidence level, p-value, or proof of experimental loophole closure. The eight older corpus sources were not re-audited in this continuation. Hensen 2015 central value and uncertainty were checked against the primary abstract: https://arxiv.org/abs/1508.05949. Its duplicate benchmark entry is not a second experimental record in this certificate.",
       "steps": [
@@ -90,13 +90,13 @@
           "file": "PhysProof/Physics/Quantum/CHSHExpectation.lean",
           "name": "PhysProof.Quantum.CHSH.Observables.score_mem_quantum",
           "role": "prediction",
-          "label": "Every normalized vector: |S| ≤ 2√2"
+          "label": "Every normalized vector: |S| \u2264 2\u221a2"
         },
         {
           "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
           "name": "PhysProof.Quantum.PauliCHSH.chsh_pauli_norm",
           "role": "law",
-          "label": "Pauli norm: 2√2"
+          "label": "Pauli norm: 2\u221a2"
         },
         {
           "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
@@ -129,7 +129,7 @@
     {
       "author": "Codex",
       "date": "2026-10-09",
-      "claim": "Scalar predictions of every normalized finite-dimensional vector state obey the derived quantum ceiling. These recorded intervals exclude every formal local-hidden-variable score and lie inside (2, 2√2]. The ten-record corpus preserves this separation exactly for 0 ≤ k < 35/18 times the encoded uncertainties.",
+      "claim": "Scalar predictions of every normalized finite-dimensional vector state obey the derived quantum ceiling. These recorded intervals exclude every formal local-hidden-variable score and lie inside (2, 2\u221a2]. The ten-record corpus preserves this separation exactly for 0 \u2264 k < 35/18 times the encoded uncertainties.",
       "inputs_note": "Encoded measurements and uncertainties are external inputs. Self-adjoint involutions, cross-party commutation, and normalized vector states specify the quantum model; the mathematical constraints are inhabited by explicit Pauli observables.",
       "limits": "The state theorem concerns finite-dimensional vector states. It does not prove the devices realize that model or that a state realizes each recorded score. Interval scaling is deterministic arithmetic, not a confidence level, p-value, or proof of experimental loophole closure. The eight older corpus sources were not re-audited in this continuation. Storz 2023 central value and uncertainty were checked against the primary abstract: https://www.nature.com/articles/s41586-023-05885-0. The paper uses a relabelled CHSH sign convention; applicability of that laboratory convention remains an external modeling step.",
       "steps": [
@@ -149,13 +149,13 @@
           "file": "PhysProof/Physics/Quantum/CHSHExpectation.lean",
           "name": "PhysProof.Quantum.CHSH.Observables.score_mem_quantum",
           "role": "prediction",
-          "label": "Every normalized vector: |S| ≤ 2√2"
+          "label": "Every normalized vector: |S| \u2264 2\u221a2"
         },
         {
           "file": "PhysProof/Physics/Quantum/PauliCHSH.lean",
           "name": "PhysProof.Quantum.PauliCHSH.chsh_pauli_norm",
           "role": "law",
-          "label": "Pauli norm: 2√2"
+          "label": "Pauli norm: 2\u221a2"
         },
         {
           "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
@@ -184,6 +184,187 @@
       "measurements": [
         "storz_chsh"
       ]
+    },
+    {
+      "author": "Codex",
+      "date": "2026-10-09",
+      "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "measurements": [
+        "erven2014_mermin",
+        "hamel2014_mermin"
+      ],
+      "claim": "Every normalized finite mixture of deterministic local \u00b11 outcomes has absolute Mermin correlation at most two. Both reported intervals lie above two and at most the derived Pauli operator norm four, and exclude every such finite model.",
+      "inputs_note": "Weights, normalization and local outcomes specify the formal model; the two published values and uncertainties are external inputs.",
+      "limits": "This does not establish detection-loophole closure or genuine tripartite nonlocality. The norm calculation is for the concrete Pauli operator, not a theorem that every state realizes each reported value. Erven reports one-standard-deviation Poisson errors; Hamel Table I reports counting uncertainty. https://arxiv.org/abs/1309.1379 and https://arxiv.org/abs/1404.7131.",
+      "steps": [
+        {
+          "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+          "name": "PhysProof.Quantum.MerminGHZ.mermin_lhv_le_two",
+          "role": "law",
+          "label": "Local deterministic ceiling"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+          "name": "PhysProof.Quantum.MerminGHZ.norm_merminOp_eq_four",
+          "role": "law",
+          "label": "Concrete Pauli norm: 4"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+          "name": "PhysProof.FiniteMerminModel.abs_correlation_le_two",
+          "role": "prediction",
+          "label": "Mixtures also obey |M| \u2264 2"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+          "name": "PhysProof.mermin_expansion_excludes_finite_local_models",
+          "role": "bridge",
+          "label": "Both intervals exclude the finite local models"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Physics/Quantum/MerminGHZ.lean": "885d8f834e03b9eb9f5878ca865688f4ca99e8722dde318620f6b17b418ae8cd",
+        "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean": "79015bc23d76c2104ecc202c96b892389a61b770cc310fd1fcbf0cfdc9f8f265"
+      }
+    },
+    {
+      "author": "Codex",
+      "date": "2026-10-09",
+      "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+      "measurements": [
+        "somaschi2016_g2"
+      ],
+      "claim": "Weighted nonnegative variance forces the classical normalized second intensity moment to be at least one. The entire recorded QD3 interval is nonnegative and below one, so it excludes every finite intensity mixture of positive mean.",
+      "inputs_note": "Normalized finite weights, nonnegative intensities and a positive mean specify the model. The measured coincidence ratio and reported width are external inputs.",
+      "limits": "The semiclassical intensity-to-photon-counting bridge and detector model remain applicability assumptions. The supplement derives g2 from fitted peak areas and includes Poisson noise, power fluctuations, reflectivity, transmission and imperfect interference in its errors; no sigma or coverage convention is specified. The measured impurity is not claimed to equal the ideal Fock value zero. Primary source: https://arxiv.org/abs/1510.06499, QD3 at 0.75 P_pi; Nature Photonics supplementary information pp. 3-4.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+          "name": "PhysProof.FiniteIntensityModel.one_le_g2",
+          "role": "law",
+          "label": "Classical floor from weighted variance"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean",
+          "name": "PhysProof.g2_fock_one_eq_zero",
+          "role": "law",
+          "label": "Ideal one-photon reference: 0"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+          "name": "PhysProof.somaschi2016_excludes_classical_intensity",
+          "role": "bridge",
+          "label": "Recorded interval excludes all finite intensity models"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean": "1fb0ff92fabe3f98c238e751378e8acad04c5e0779abf7c84cce4785286a7716",
+        "PhysProof/Validation/QuantumInfo/HBTCoherenceTest.lean": "52e366386c980c75e3863b326b17983c0808dbd83543f0891d5353f068a4c63b"
+      }
+    },
+    {
+      "author": "Codex",
+      "date": "2026-10-09",
+      "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+      "measurements": [
+        "williams2017_sdc_capacity"
+      ],
+      "claim": "The reported fitted capacity interval lies strictly above log2(3) and below log2(4)=2. The logarithms are derived in-house; the ideal four-state reference also has a separate Bell-state operator derivation.",
+      "inputs_note": "Fitted conditional channel probabilities and the reported capacity uncertainty are external inputs. Three outcome classes (two resolved Bell states and an unresolved pair) describe a restricted conventional analyzer. Williams uses time-polarization hyperentanglement as an extra resource.",
+      "limits": "The source fits channel capacity by maximum likelihood and includes accidental coincidences. Its \u00b1 convention was not established. The resource-restricted analyzer no-go and a general operational capacity theorem are not proved here. Primary source: https://arxiv.org/abs/1609.00713.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "name": "PhysProof.sdc_log2_three_bracket",
+          "role": "law",
+          "label": "Integer powers bracket log2(3)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "name": "PhysProof.sdc_quantum_max_matches_derived",
+          "role": "law",
+          "label": "Four orthogonal Bell states and log2(4)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+          "name": "PhysProof.williams2017_excludes_three_state_rates",
+          "role": "bridge",
+          "label": "Fitted interval exceeds the three-state reference"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean": "321f73f8712176b1a0d05b28e9e9597597c4467cef7bb0b6ab33df0f2363c1c7",
+        "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean": "b766f03bef61453e491b744a94cc68d715efe9c682a124d28dcf943c9d0109cc"
+      }
+    },
+    {
+      "author": "Codex",
+      "date": "2026-10-09",
+      "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "measurements": [
+        "hydrogen_2s_6p_2026"
+      ],
+      "claim": "A common inverse-square Rydberg spectrum fixes the 2S\u20136P to 1S\u20132S ratio to 8/27. No real common scale can place both transitions inside their recorded intervals. This is a failed approximation test with a proved exclusion.",
+      "inputs_note": "The 2026 centroid and combined one-standard-deviation uncertainty, and the older encoded 1S\u20132S record, are external inputs. The leading inverse-square energy law defines the tested approximation.",
+      "limits": "This excludes the leading approximation at these intervals, not full QED. Relativistic, recoil, radiative and finite-size corrections are absent. No joint confidence level is assigned to the deterministic interval calculation. The new centroid is from https://arxiv.org/abs/2602.14980, Table 1. The paired Matveev value 2466061413187018(11) Hz is corroborated by the primary abstract at https://doi.org/10.1103/PhysRevLett.110.230801; its estimator and joint covariance with the newer experiment are not rederived.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
+          "name": "PhysProof.rydbergTransition",
+          "role": "law",
+          "label": "Leading inverse-square transition formula"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+          "name": "PhysProof.rydberg_two_transition_ratio",
+          "role": "prediction",
+          "label": "Common-scale ratio: 8/27"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+          "name": "PhysProof.hydrogen2026_excludes_real_scale",
+          "role": "bridge",
+          "label": "No common scale fits both intervals"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean": "2026f17de30ab54dbc7c945f258e29babcdd6d5ad8e2eb0d11b20c7301e68317",
+        "PhysProof/Validation/ParticlePhysics/SpectralTest.lean": "63edd4db8971625cc29b82fce0ddacd9568f50598ebb7870225ab98eb876d295"
+      }
+    },
+    {
+      "author": "Codex",
+      "date": "2026-10-09",
+      "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+      "measurements": [
+        "barreiro_2008_sdc_capacity"
+      ],
+      "claim": "The measured 1.630(6) interval lies strictly above the in-house logarithm bracket for log2(3) and below log2(4)=2. The earlier stored width 0.02 confused the measured result with a separate modeled estimate 1.64(2); the corrected width is 0.006.",
+      "inputs_note": "Measured channel probabilities, fitted capacity and statistical uncertainty are external inputs. The conventional restricted analyzer has three outcome classes (two resolved Bell states and an unresolved pair). Polarization and orbital-angular-momentum hyperentanglement add resources beyond that model.",
+      "limits": "The primary paper uses Monte Carlo error propagation; Fig. 4 defines statistical errors as plus or minus one standard deviation. The exact interval comparison assigns no extra significance. The physical restricted-analyzer no-go and general operational channel-capacity upper bound are cited, not derived here. Source: https://arxiv.org/abs/1009.5128, p. 3 and Fig. 4; DOI 10.1038/nphys919.",
+      "steps": [
+        {
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "name": "PhysProof.sdc_log2_three_bracket",
+          "role": "law",
+          "label": "Exact powers bracket the three-message logarithm"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "name": "PhysProof.sdc_quantum_max_matches_derived",
+          "role": "law",
+          "label": "Four orthogonal Bell states and log2(4)"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+          "name": "PhysProof.barreiro2008_window_matches_derived",
+          "role": "bridge",
+          "label": "Corrected measured interval lies within the derived logarithms"
+        }
+      ],
+      "inputs": {
+        "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean": "321f73f8712176b1a0d05b28e9e9597597c4467cef7bb0b6ab33df0f2363c1c7"
+      }
     }
   ],
   "chsh_certificate": {

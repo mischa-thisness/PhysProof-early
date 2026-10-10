@@ -18,7 +18,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW = Path('data/validation-trails.json')
 OUTPUT = Path('dashboard/src/data/unified-validation.json')
-RECEIPT = Path('META/chsh-prediction-925/build.json')
+RECEIPT = Path('META/experimental-validation-build-936/build.json')
 CHECKPOINT = Path('.state/stamps/unified-validation-build-input.json')
 
 
@@ -126,7 +126,7 @@ def build(root=ROOT):
     if set(review_by_key) - actual_keys:
         raise ValueError('Authored review points to a missing benchmark row')
 
-    hub = anchor('PhysProof/Validation/Unified.lean', 'PhysProof.unified_validation_with_predictions')
+    hub = anchor('PhysProof/Validation/Unified.lean', 'PhysProof.unified_validation_expanded')
     for row in rows:
         try:
             row['measurement'] = anchor(row['source_path'], row['lean_def'])
@@ -181,7 +181,7 @@ def build(root=ROOT):
                     receipt.get('source_fingerprint') == source_hash and
                     (root / receipt['log']).exists() and sha(root / receipt['log']) == receipt['log_sha256'])
     return dict(schema_version=1, source_fingerprint=source_hash, hub=hub,
-        scope='Registered comparisons plus a CHSH state-prediction certificate: ten experimental records, classical-model exclusion, and a sharp common uncertainty radius. Universal physical derivation remains open.',
+        scope='Registered comparisons and refutations, with derived CHSH, Mermin and classical-intensity bounds and logarithmic coding references, plus a hydrogen test that excludes the leading inverse-square approximation. Measurements remain external inputs. Universal physical derivation remains open.',
         chsh_certificate=certificate,
         counts=dict(rows=len(rows), registered=sum(r['registered'] for r in rows),
             reviewed=sum(r['review_status'] == 'reviewed_bound' for r in rows),

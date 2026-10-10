@@ -147,7 +147,7 @@ async function boot() {
     data = await response.json(); if (data.schema_version !== 1 || !Array.isArray(data.rows) || !data.rows.length) throw new Error('Catalogue unavailable or incompatible');
     $('uv-total').textContent = data.counts.rows; $('uv-registered').textContent = data.counts.registered; $('uv-reviewed').textContent = data.counts.reviewed;
     $('uv-theorem').href = sourceURL(data.hub);
-    $('uv-scope').textContent = data.counts.predictions + ' prediction claims, ' + data.counts.bands + ' bespoke band claims and ' + data.counts.refutations + ' refutations are assembled with the CHSH state-prediction and uncertainty certificate. Counts are claims; a measurement may have several.';
+    $('uv-scope').textContent = data.counts.predictions + ' prediction claims, ' + data.counts.bands + ' bespoke band claims and ' + data.counts.refutations + ' refutations. ' + data.scope + ' Counts are claims; a measurement may have several.';
     $('uv-receipt').textContent = data.verification.scope + ' Source ' + data.source_fingerprint.slice(0, 12) + (data.verification.checked_at ? ' · checked ' + data.verification.checked_at.slice(0, 10) : '');
     Object.keys(data.counts.domains).sort().forEach(d => { const option = node('option', pretty(d)); option.value = d; $('uv-domain').append(option); });
     drawMap(); filter(); drawCHSH();
