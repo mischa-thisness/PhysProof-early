@@ -74,7 +74,6 @@ body {
 .pp-sync { font-size: 9px; color: var(--text3); }
 .srht-link { color: var(--text4); text-decoration: none; transition: color 0.2s; }
 .srht-link:hover { color: var(--amber); }
-.claude-spinner { display: inline-block; width: 13px; text-align: center; font-weight: bold; line-height: 13px; vertical-align: middle; }
 .pp-stats { display: flex; gap: 4px 8px; margin-top: 8px; align-items: baseline; flex-wrap: wrap; margin-left: 18px; }
 .pp-stat { display: flex; align-items: baseline; gap: 4px; white-space: nowrap; flex-shrink: 0; }
 .pp-stat-clickable { cursor: pointer; border-bottom: 1px dotted color-mix(in srgb, var(--text3) 55%, transparent); padding-bottom: 1px; transition: border-color .12s ease, background .12s ease; border-radius: 2px; padding: 0 3px 1px; margin: 0 -3px; }
@@ -208,44 +207,13 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
 .graph-wrap::-webkit-scrollbar-track { background: transparent; }
 .graph-wrap::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
 .graph-wrap svg { width: 100%; min-width: 320px; display: block; }
-/* Single-row layout:  [lens-icon (52x52)]  [Lens | Color | Filter | Overlay | Story]
-   The search bar sits on a second line below #graph-controls. Total 2 lines. */
+/* Graph controls and search wrap together across the available width. */
 .graph-controls { display: flex; flex-direction: row; gap: 10px; align-items: center; padding: 5px 10px; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, color-mix(in srgb, var(--bg2) 80%, transparent), var(--bg1)); position: sticky; top: 0; z-index: 5; }
 .graph-controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1 1 auto; min-width: 0; }
 .graph-controls button:hover { border-color: color-mix(in srgb, var(--text2) 35%, transparent) !important; background: color-mix(in srgb, var(--bg3) 70%, var(--bg2)) !important; }
 .graph-controls select:hover { border-color: color-mix(in srgb, var(--text2) 35%, transparent); }
 @media (max-width: 720px) { .graph-controls { padding: 4px 8px; gap: 8px; } .graph-controls-row { gap: 5px; } }
-/* Lens icon — base color matches the sysmetrics widget (#a68ee7 violet).
-   Per-COLOR-mode classes still override when the user picks a non-default
-   palette, but the default + status mode read as the sysmetrics tint. */
-.graph-wrap svg.lens-icon, svg.lens-icon { width: 52px !important; min-width: 0 !important; height: 52px !important; flex-shrink: 0; margin-right: 8px; color: #a68ee7; display: block; overflow: visible; filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 38%, transparent)); cursor: pointer; }
-.lens-icon.color-status   { color: #a68ee7; }
-.lens-icon.color-kind     { color: var(--cyan); }
-.lens-icon.color-trust    { color: var(--blue, #4588e8); }
-.lens-icon.color-heat     { color: var(--red); }
-.lens-icon.color-recency  { color: var(--green); }
-/* Body-shift: whole lens parallaxes a small amount toward cursor.
-   Pupil-track: sits on top of body-shift and travels further, so the
-   center symbol shows additional parallax depth relative to the body. */
-.lens-icon .lens-body-shift     { transition: transform 140ms cubic-bezier(.2,.7,.3,1); }
-.lens-icon .lens-pupil-track    { transition: transform 90ms cubic-bezier(.2,.7,.3,1); }
-.lens-icon .lens-pupil-breathe  { transform-origin: 16px 16px; transform-box: view-box; animation: lens-breathe 3.6s ease-in-out infinite; }
-.lens-icon .lens-glint          { animation: lens-glint 4.2s ease-in-out infinite; }
-.lens-icon .lens-iris-fill      { animation: lens-iris-fill 3.6s ease-in-out infinite; }
-.lens-icon.has-filter .lens-aperture-blades { stroke-dasharray: 1.6 1.1; }
-.lens-icon.has-filter .lens-filter-dot { fill: var(--green); opacity: 0.95; animation: lens-filter-pulse 1.6s ease-in-out infinite; }
-.lens-icon .lens-filter-dot { fill: currentColor; opacity: 0; transition: opacity 200ms; }
-@keyframes lens-breathe       { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.82); } }
-@keyframes lens-iris-fill     { 0%, 100% { opacity: 0.20; } 50% { opacity: 0.45; } }
-@keyframes lens-glint         { 0%, 80%, 100% { opacity: 0.85; } 40% { opacity: 0.30; } }
-@keyframes lens-filter-pulse  { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.45; } }
-@media (prefers-reduced-motion: reduce) {
-  .lens-icon .lens-pupil-breathe, .lens-icon .lens-glint, .lens-icon .lens-iris-fill, .lens-icon .lens-filter-dot { animation: none; }
-  .lens-icon .lens-pupil-track, .lens-icon .lens-body-shift { transition: none; }
-}
 .detail-panel { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; overflow-y: auto; max-height: 100%; }
-.sidebar-mascot { position: fixed; bottom: 32px; right: 0; width: 386px; pointer-events: none; z-index: 0; display: flex; justify-content: center; }
-.sidebar-mascot svg { width: 160%; max-width: none; display: block; height: auto; opacity: 0.85; }
 .detail-panel::-webkit-scrollbar { width: 4px; }
 .detail-panel::-webkit-scrollbar-track { background: transparent; }
 .detail-panel::-webkit-scrollbar-thumb { background: var(--border3); border-radius: 2px; }

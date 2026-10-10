@@ -8,6 +8,7 @@ DEFAULT_ROOT = Path('/home/mischa/.codex/worktrees/life-computation-intake/PhysP
 DEFAULT_SOURCE = Path('/home/mischa/projects/PhysProof')
 HB_FIELDS = ('n','label','subagent','date','time','session','title','authorship','body_md','svg','haiku')
 PATTERNS = ['.session-number','heartbeats.md','JOURNAL/session-935.md','JOURNAL/session-936.md','JOURNAL/session-936.svg','JOURNAL/session-936.mobile.svg','JOURNAL/continuity/*.json','JOURNAL/events/935/*.json','JOURNAL/events/936/*.json','META/s936-grid-integration/**/*','META/s936-grid-heartbeat-readback.json','META/s935-coulomb-integration/publication-failures/**/*','META/s936-startup/**/*']
+PATTERNS += ['META/graph-decoration-removal-2026-10-09/**/*', 'META/header-refinement-2026-10-09/**/*', 'META/compact-header-stats-2026-10-09/**/*', 'dashboard/src/html/client-app.js', 'dashboard/src/styles/base.js', 'dashboard/src/styles/design-system.js', 'dashboard/src/styles/responsive.js']
 def sha(b): return hashlib.sha256(b).hexdigest()
 def packed(x): return json.dumps(x,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()
 def head(root): return subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip()
@@ -78,5 +79,5 @@ def check(root,source,manifest,phase):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=DEFAULT_ROOT);p.add_argument('--source',type=Path,default=DEFAULT_SOURCE);p.add_argument('--manifest',type=Path);p.add_argument('--phase',choices=['pre','post'],default='pre');a=p.parse_args()
-    return check(a.root,a.source,json.loads((a.manifest or a.root/'META/life-computation-2026-10-09/publication-preservation.json').read_text()),a.phase)
+    return check(a.root,a.source,json.loads((a.manifest or a.root/'META/life-computation-2026-10-09/publication-preservation-2026-10-10.json').read_text()),a.phase)
 if __name__=='__main__':raise SystemExit(main())

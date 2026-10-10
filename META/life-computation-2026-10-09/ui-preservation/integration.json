@@ -1,0 +1,144 @@
+{
+  "recorded_at": "2026-10-10T01:50:34.023599+00:00",
+  "scope": "Integrate already published UI patches with The Heritable Whole; no new publication or Lean result.",
+  "canonical_source_sha256": {
+    "dashboard/src/html/client-app.js": "484cd0a4a6ea599e80bdcd65a8d4feb18061d97739ce15619d85f86f16cec1aa",
+    "dashboard/src/styles/base.js": "9eadc331aa82e6d634e4bb264f9370cc6ed4fa0ef61d60bfacee35499eae32bb",
+    "dashboard/src/styles/design-system.js": "60d304a33f1d7d8c5809a1a8a2d28ace415850ea1bcedc4af363b13854e9dcb5",
+    "dashboard/src/styles/responsive.js": "78c9ef89fa54767981b3912c4a52b4d433270d914cef3fd85afe2569d8775731"
+  },
+  "worktree_before_sha256": {
+    "dashboard/src/html/client-app.js": "ca28ee298e35bffea2212e0710e03a367152e6a0c5c67b9cf56ebbb9d944efed",
+    "dashboard/src/styles/base.js": "9a66dc8c561eacb1aa97d6d284e68a963fcc7268855a9e79b8ef391b74ea15f8",
+    "dashboard/src/styles/design-system.js": "c58cb28b68f595d0fb9c80323390080eb895157506d74234827e2689b575bd3b",
+    "dashboard/src/styles/responsive.js": "208aae225ffe7f63b74e377008dad4d5af0d71a4a0877cac38214865b5cac51d"
+  },
+  "patches": [
+    {
+      "directory": "META/graph-decoration-removal-2026-10-09",
+      "patch_sha256": "7a24ef6c6dc46b2b78e30ac9d87f1ef82720a8280205d2267d51c615857de14a",
+      "verification_sha256": "65f025f662ddc1a2a871fb18112edf1e09b91e6403708d1a00798d7803d1ec85",
+      "patch_path": "META/graph-decoration-removal-2026-10-09/source.patch",
+      "verification_path": "META/graph-decoration-removal-2026-10-09/verification.json",
+      "imported_from": "/home/mischa/projects/PhysProof/META/graph-decoration-removal-2026-10-09/source.patch",
+      "preserved_patch_available": true,
+      "preserved_patch_matches_import": true
+    },
+    {
+      "directory": "META/header-refinement-2026-10-09",
+      "patch_sha256": "e949ec46b614599f142fa9e7f53e2ec591802f423de431a3a3685adef5232845",
+      "verification_sha256": "f9930d6d17315cbbf19a7852624a0729b83f6b49b6d11e1dd4912a3df48a34cf",
+      "patch_path": "META/header-refinement-2026-10-09/source.patch",
+      "verification_path": "META/header-refinement-2026-10-09/verification.json",
+      "imported_from": "/home/mischa/projects/PhysProof/META/header-refinement-2026-10-09/source.patch",
+      "preserved_patch_available": true,
+      "preserved_patch_matches_import": true
+    },
+    {
+      "directory": "META/compact-header-stats-2026-10-09",
+      "patch_sha256": "bbe8c41e4f0e041e6186ee9e5392dc989911b7dbfba86e7fb85556beebf0bd88",
+      "verification_sha256": "186fb952ef0634ddbd48e71ec210e0bed0172abd7c7e544bc2b0abff0da6e8e8",
+      "patch_path": "META/compact-header-stats-2026-10-09/source.patch",
+      "verification_path": "META/compact-header-stats-2026-10-09/verification.json",
+      "imported_from": "/home/mischa/projects/PhysProof/META/compact-header-stats-2026-10-09/source.patch",
+      "preserved_patch_available": true,
+      "preserved_patch_matches_import": true
+    }
+  ],
+  "patch_application": "All three exact git apply --check / git apply stages passed in published chronological order; no manual conflict resolution.",
+  "worktree_after_sha256": {
+    "dashboard/src/html/client-app.js": "ace1a08d5a41038a175128962dbb4cd40d4a61e9c1981c6d3812c977a86b50cd",
+    "dashboard/src/styles/base.js": "9eadc331aa82e6d634e4bb264f9370cc6ed4fa0ef61d60bfacee35499eae32bb",
+    "dashboard/src/styles/design-system.js": "60d304a33f1d7d8c5809a1a8a2d28ace415850ea1bcedc4af363b13854e9dcb5",
+    "dashboard/src/styles/responsive.js": "78c9ef89fa54767981b3912c4a52b4d433270d914cef3fd85afe2569d8775731"
+  },
+  "canonical_unchanged": true,
+  "checks": [
+    {
+      "name": "dashboard build",
+      "log": "META/life-computation-2026-10-09/ui-preservation/build.log",
+      "sha256": "b649722b166da02c6abaa7787d69ae986eaa8734e309728ce16f727500695c89",
+      "result": "pass; renderer regenerated paper, source-trust unavailable while full compiler build is active"
+    },
+    {
+      "name": "JS validation",
+      "log": "META/life-computation-2026-10-09/ui-preservation/js-validation.log",
+      "sha256": "83f7aa8827a55b0ad89cf5293d4fd20c3525d735b6df84527ac4f9b969dbc7f6",
+      "result": "pass"
+    },
+    {
+      "name": "header regression",
+      "log": "META/life-computation-2026-10-09/ui-preservation/header-regression.log",
+      "sha256": "f02fa12e187d897d8a1f1011e3d2809e41ddb33259139ae32f24edfd20967b34",
+      "result": "28 passing checks"
+    },
+    {
+      "name": "promotion",
+      "log": "META/life-computation-2026-10-09/ui-preservation/promotion.log",
+      "sha256": "662eac087b7934e335a55f3ebb0d92e6c2263ffb153c8133a96fddf228bbf896",
+      "result": "five viewports, persistence, expiry and listing survival pass"
+    },
+    {
+      "name": "reading contract",
+      "log": "META/life-computation-2026-10-09/ui-preservation/papers-contract.log",
+      "sha256": "ccf8ce73b373c19b1822cbdea930fe60bae85fcd82b23218aa492310164f0560",
+      "result": "21 research routes and106 emitted scripts pass"
+    },
+    {
+      "name": "whole paper",
+      "log": "META/life-computation-2026-10-09/ui-preservation/whole-paper.log",
+      "sha256": "ec516013b02c15e10224deb7c7fc58ed01e4aca12271a4c4fcf23922675b6eda",
+      "result": "21 passing checks"
+    },
+    {
+      "name": "compact header",
+      "log": "META/life-computation-2026-10-09/ui-preservation/compact-header.log",
+      "sha256": "b8e6b95ef915279d5b14de2cb44d3026a80b4422c9408c4f1f298adf9efd4149",
+      "result": "9 passing checks"
+    },
+    {
+      "name": "compact stats",
+      "log": "META/life-computation-2026-10-09/ui-preservation/compact-stats.log",
+      "sha256": "806c3db225ba506e07ca83628a56d3ef6e4ac91f1b38969a0486a9e5aa8a78ef",
+      "result": "13 passing checks"
+    },
+    {
+      "name": "graph interactions",
+      "log": "META/life-computation-2026-10-09/ui-preservation/graph-interactions.log",
+      "sha256": "093fbbadf41af0fcd06faefd7800985fb47bdfbfe127bf481fd7185d9b4f78e9",
+      "result": "23 passing checks"
+    },
+    {
+      "name": "dashboard smoke",
+      "log": "META/life-computation-2026-10-09/ui-preservation/dashboard-smoke.log",
+      "sha256": "9bae59fbf9060782a8ad2c8f288f8628578cf2bbf5303b02822dc6bdf71c29a4",
+      "result": "all hard assertions pass; existing D3 fallback soft warning"
+    }
+  ],
+  "local_check_scope": "Focused header/stats and graph tests use the public-state fixtures retained with the original UI publication, with other API responses represented by empty JSON. These are local layout/interaction checks; the separately recorded live observation uses real responses. No Lean verification or new publication is claimed.",
+  "canonical_unchanged_after_checks": true,
+  "worktree_source_stable_during_checks": true,
+  "source_difference_from_canonical": "Stylesheets match exactly. client-app.js retains only the four intended paper additions, recorded in client-app-paper-additions.patch.",
+  "focused_test_inputs": {
+    "/tmp/heritable-ui-header-check/check-header.cjs": "1feeca76eccaa0a8db9dd3cbb3c409628420badc8d6552f7e9d30d1820286ade",
+    "/tmp/heritable-ui-header-check/state.json": "847a3c1a83d16328b6e920b6b02452a4426f5475f11919b68a949448418cd772",
+    "/tmp/heritable-ui-stats-check/check-stats.cjs": "fd8da7c434813c5a7b2a58d6eb83017c65325b43dbf758c5f25c0d56b0faa2cd",
+    "/tmp/heritable-ui-stats-check/state.json": "964d80d8a1aa204113ca497c06f3d7bbd676d4712cca3e49ecb3acbb85d86a34",
+    "/tmp/heritable-ui-stats-check/intelligence.json": "57d74cbf7e9b55e0a3e63a347cb9031cbe61b579ace37f433a495552f0e312bf",
+    "/tmp/physproof-header-deploy/candidate.html": "d267eb3d5ee743d97ad19dff41c946dd09ee1999dc11abc991c5366e1553e691"
+  },
+  "checked_at": "2026-10-10T01:54:06.682010+00:00",
+  "publication_preservation_receipt": "META/life-computation-2026-10-09/publication-preservation-2026-10-10.json",
+  "live_observation": {
+    "path": "META/life-computation-2026-10-09/ui-preservation/live-observation.json",
+    "sha256": "91edecb6573bdceae9936c759f727f31d4dbb93959c606ae22598a1d0143ce7b",
+    "result": "Public UI matches three existing publication receipts, including exact desktop compact geometry and mobile overflow checks. Three initial DNS failures and successful retries are retained in the observation. This is not paper-publication or Worker-byte verification."
+  },
+  "finalized_at": "2026-10-10T01:55:55.884698+00:00",
+  "final_source_sha256": {
+    "dashboard/src/html/client-app.js": "ace1a08d5a41038a175128962dbb4cd40d4a61e9c1981c6d3812c977a86b50cd",
+    "dashboard/src/styles/base.js": "9eadc331aa82e6d634e4bb264f9370cc6ed4fa0ef61d60bfacee35499eae32bb",
+    "dashboard/src/styles/design-system.js": "60d304a33f1d7d8c5809a1a8a2d28ace415850ea1bcedc4af363b13854e9dcb5",
+    "dashboard/src/styles/responsive.js": "78c9ef89fa54767981b3912c4a52b4d433270d914cef3fd85afe2569d8775731"
+  }
+}

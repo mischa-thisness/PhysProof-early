@@ -1,0 +1,34 @@
+--- /home/mischa/projects/PhysProof/dashboard/src/html/client-app.js	2026-10-09 19:25:52.210459294 -0600
++++ /home/mischa/.codex/worktrees/life-computation-intake/PhysProof/dashboard/src/html/client-app.js	2026-10-09 19:50:44.853923623 -0600
+@@ -31,6 +31,7 @@
+ import { ROADMAP_JS } from './roadmap.js';
+ import { SESSION_CONTINUITY_JS } from './session-continuity.js';
+ import { PAPERS_JS } from './papers.js';
++import { PAPER_FEATURE_JS } from './paper-feature.js';
+ import { GRAPH_RUNTIME_JS } from './graph-runtime.js';
+ import { GLOSSARY_INDEX } from '../lib/glossary-index.js';
+ import { ANALYTICS_VIEW_JS } from './analytics-view.js';
+@@ -44,6 +45,7 @@
+ ${ROADMAP_JS}
+ ${SESSION_CONTINUITY_JS}
+ ${PAPERS_JS}
++${PAPER_FEATURE_JS}
+ ${GRAPH_RUNTIME_JS}
+ ${SURFACE_REFRESH_JS}
+ ${PHYSICS_METRICS_JS}
+@@ -5601,6 +5603,7 @@
+   { href: '/extractable-fraction', label: 'The Extractable Fraction', date: 'September 2026 \\u00b7 V1.0', tip: 'The Tegmark IPAM 2026 lecture as theorems about clocks, starvation, gradients and specs; the checker certifies the proof, nothing certifies the spec' },
+   { href: '/p-vs-np', label: 'The Polynomial Haystack', date: 'September 2026 \\u00b7 V1.0', tip: 'P versus NP as the polynomial-budget verification asymmetry: P \\u2286 NP over Mathlib TM2, the 2^k haystack, the random-3-SAT first-moment bound, brute force leaving the universe at n \\u2265 399; the conjecture itself stays a permanent sorry' },
+   { href: '/learning-curve', label: 'The Steepness of the Learning Curve', date: 'October 2026 \\u00b7 V1.0', tip: 'Schmidhuber 2009 on compression progress as fifty checkable claims: four proved, each for one stated model (uncomputability for one numbering only, Mathlib Nat.Partrec.Code), one sign of beauty corrected as the author did in 2010; the third thesis, curiosity as a reinforcement learner, is formalised nowhere' },
++  { href: '/heritable-whole', label: 'The Heritable Whole', date: 'October 2026 \\u00b7 Research synthesis', tip: 'A causal framework for computational life: distinguish discovery, persistence and heritable integration through model derivations, interactive explanations and proposed experiments' },
+ ];
+ // Pillar/theorem papers + first-person essays (s873, MORE-audit P3): real
+ // routes the worker has served for months that were reachable only from deep
+@@ -6592,6 +6595,7 @@
+   }).join('');
+ 
+   document.getElementById('header').innerHTML = renderHeaderHtml(navHtml);
++  PPPaperFeature.refresh();
+ 
+   // (s873 P3b) The two header pills and their count auto-correctors are gone —
+   // the /papers gallery and the More menu render from the shared arrays, so

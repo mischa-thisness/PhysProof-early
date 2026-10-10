@@ -6575,19 +6575,15 @@ function renderHeader() {
     syncHtml = '&#9675; loading...';
   }
 
-  // s920 (C3): the dot sits in a .pp-live-dot holder so refreshLiveDot (30 s
-  // ticker, idle lite polls) can recompute it in place; isRecent above is the
-  // same rule as ppLiveRecent.
-  var liveDot = '<span class="pp-live-dot">' + ppLiveDotHtml(isRecent) + '</span>';
+  // Keep the color cycle in phase across header refreshes.
   var navHtml = navLinks.map(function(n) {
     var label = n.label;
-    if (n.id === 'live') label = liveDot + label;
     if (n.icon) label = n.icon + '<span class="nav-link-label">' + label + '</span>';
     // No id => a real page outside the SPA: plain href, never marked active
     // (currentView only ever names an in-app view).
     var navAttr = n.id ? ' data-nav="' + n.id + '"' : '';
-    var cls = 'nav-link' + (n.id && n.id === currentView ? ' active' : '') + (n.icon ? ' nav-link-icon' : '');
-    var style = n.icon ? ' style="gap:5px"' : '';
+    var cls = 'nav-link' + (n.id && n.id === currentView ? ' active' : '') + (n.icon ? ' nav-link-icon' : '') + (n.id === 'live' && isRecent ? ' is-live' : '');
+    var style = n.icon ? ' style="gap:5px"' : n.id === 'live' ? ' style="animation-delay:-' + (Date.now() % 12000) + 'ms"' : '';
     // The icon is decorative (aria-hidden); aria-label names the destination in
     // full, and .nav-link-label/.nav-link-icon name the parts so a tier rule can
     // hide the word later in one line. Measured before shipping: the chip is
@@ -6702,7 +6698,6 @@ function renderHeader() {
 
   bindNavHandlers();
   bindSearchBar();
-  initSpinner();
   initTooltips();
   initVideoPopups();
   initStickbug();
@@ -6972,7 +6967,6 @@ function renderHeaderHtml(navHtml) {
     + '</div>'
     + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-width:0;flex:1 1 0">'
     + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(&apos;PhysProof.lean&apos;);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span></h1>'
-    + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(&apos;wheeler-essay-modal&apos;,this);return false" title="Wheeler&apos;s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" rel="noopener noreferrer">Christopher Strachey</a></div></div></span> toward a tractable, constructive <button type="button" class="itfrombit-trigger" id="itfrombit-trigger" aria-haspopup="dialog" onclick="openSurfaceDialog(&apos;itfrombit-tooltip&apos;,this)" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--amber)" title="The Living Proof: click to see how this project demonstrates It from Bit">\\u201cit from bit\\u201d</span></div>'
     + '</div>'
     + '</div>'
     + '<nav aria-label="Primary navigation" class="pp-header-nav" style="display:flex;gap:8px;margin-left:auto;align-items:center;position:relative;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0">'
@@ -6987,6 +6981,7 @@ function renderHeaderHtml(navHtml) {
     + '<span class="nav-more-wrap"><button type="button" class="nav-link nav-more-btn" id="nav-more-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleNavMore(this);return false" title="More project tools and reference pages">Explore <span class="ps-caret">\u25be</span></button>'
     + '<div class="proof-stories-popover more-popover" id="nav-more-popover" role="menu">' + renderMoreMenuHtml(true) + '</div></span>'
     + '</nav>'
+    + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(&apos;wheeler-essay-modal&apos;,this);return false" title="Wheeler&apos;s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" rel="noopener noreferrer">Christopher Strachey</a></div></div></span> toward a tractable, constructive <button type="button" class="itfrombit-trigger" id="itfrombit-trigger" aria-haspopup="dialog" onclick="openSurfaceDialog(&apos;itfrombit-tooltip&apos;,this)" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--amber)" title="The Living Proof: click to see how this project demonstrates It from Bit">\\u201cit from bit\\u201d</button></div>'
     + '</div>'
     + '<div id="stats-inline" role="status" aria-live="polite" aria-atomic="false" aria-label="Project metrics"></div>';
 }
@@ -7139,20 +7134,6 @@ function bindNavHandlers() {
       navigateTo(viewId);
     });
   });
-}
-
-function initSpinner() {
-  var el = document.getElementById('claude-spinner');
-  if (!el) return;
-  var frames = ['\u00b7', '\u2722', '\u2733', '\u2217', '\u273b', '\u273d'];
-  var colors = ['var(--phase-1)', 'var(--phase-2)', 'var(--phase-3)', 'var(--phase-4)', 'var(--edge-critical)', 'var(--phase-5)'];
-  var i = 0;
-  if (window._claudeSpinnerTimer) clearInterval(window._claudeSpinnerTimer);
-  window._claudeSpinnerTimer = setInterval(function() {
-    i = (i + 1) % frames.length;
-    el.textContent = frames[i];
-    el.style.color = colors[i];
-  }, 140);
 }
 
 function initTooltips() {
@@ -8155,7 +8136,6 @@ function renderGraphView() {
     + '<div class="detail-panel" id="detail-panel">'
     + '<div class="detail-empty">Click a node to inspect</div>'
     + '</div>'
-    + '<div class="sidebar-mascot" id="sidebar-mascot"></div>'
     + '</div>'
     + '</div>';
 
@@ -8189,123 +8169,6 @@ function renderGraphView() {
   // this view) and the header stats row, whose pills read it (s920 C1).
   if (window.requestIdleCallback) window.requestIdleCallback(function() { loadIntelData(); }, { timeout: 3000 });
   else setTimeout(loadIntelData, 400);
-
-  // Load mascot SVG inline (preserves animations, no white background)
-  var mascotEl = document.getElementById('sidebar-mascot');
-  if (mascotEl) {
-    fetch('/mascot.svg').then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(function(svg) {
-      mascotEl.innerHTML = typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(svg, {USE_PROFILES: {svg: true, svgFilters: true}}) : '';
-      initMascotInteractions(mascotEl);
-    }).catch(function() { /* mascot SVG optional */ });
-  }
-}
-
-function initMascotInteractions(container) {
-  var svgEl = container.querySelector('svg');
-  if (!svgEl) return;
-
-  // Idempotent: cancel any prior mascot loops + mousemove listener before
-  // starting new ones. renderGraphView() can run again (e.g. a 30s data push),
-  // and without this each run would spawn a SECOND pair of 60fps rAF loops on
-  // the now-detached old mascot DOM — an unbounded CPU leak. Mirrors the
-  // window._sbAnim / _nodeSpinnerTimer clear-before-start idiom used elsewhere.
-  if (window._mascotRAF) {
-    cancelAnimationFrame(window._mascotRAF.w);
-    cancelAnimationFrame(window._mascotRAF.t);
-  }
-  if (window._mascotMouseHandler) {
-    document.removeEventListener('mousemove', window._mascotMouseHandler);
-  }
-  window._mascotRAF = { w: 0, t: 0 };
-
-  // --- Whiskers follow mouse ---
-  var wLeft = svgEl.querySelectorAll('.whiskers-left line');
-  var wRight = svgEl.querySelectorAll('.whiskers-right line');
-  // Store original positions
-  var wlOrig = [], wrOrig = [];
-  wLeft.forEach(function(l) {
-    wlOrig.push({ x2: parseFloat(l.getAttribute('x2')), y2: parseFloat(l.getAttribute('y2')) });
-  });
-  wRight.forEach(function(l) {
-    wrOrig.push({ x2: parseFloat(l.getAttribute('x2')), y2: parseFloat(l.getAttribute('y2')) });
-  });
-
-  var mouseX = 0.5, mouseY = 0.5; // normalized 0-1
-  var _lastMX = -1, _lastMY = -1;
-  window._mascotMouseHandler = function(e) {
-    mouseX = e.clientX / window.innerWidth;
-    mouseY = e.clientY / window.innerHeight;
-  };
-  document.addEventListener('mousemove', window._mascotMouseHandler);
-
-  function updateWhiskers() {
-    // Only touch the DOM when the cursor actually moved — the whiskers are a
-    // pure function of cursor position, so an idle cursor costs ~nothing.
-    if (mouseX !== _lastMX || mouseY !== _lastMY) {
-      _lastMX = mouseX; _lastMY = mouseY;
-      var dx = (mouseX - 0.5) * 24;  // -12 to +12 px offset
-      var dy = (mouseY - 0.5) * 14;  // -7 to +7 px offset
-      wLeft.forEach(function(l, i) {
-        if (wlOrig[i]) {
-          l.setAttribute('x2', (wlOrig[i].x2 + dx * 1.2).toFixed(1));
-          l.setAttribute('y2', (wlOrig[i].y2 + dy).toFixed(1));
-        }
-      });
-      wRight.forEach(function(l, i) {
-        if (wrOrig[i]) {
-          l.setAttribute('x2', (wrOrig[i].x2 + dx * 1.2).toFixed(1));
-          l.setAttribute('y2', (wrOrig[i].y2 + dy).toFixed(1));
-        }
-      });
-    }
-    window._mascotRAF.w = requestAnimationFrame(updateWhiskers);
-  }
-  window._mascotRAF.w = requestAnimationFrame(updateWhiskers);
-
-  // --- Tail sine-wave warp ---
-  var tailPaths = svgEl.querySelectorAll('.tail path');
-  var tailOrig = [];
-  tailPaths.forEach(function(p) {
-    tailOrig.push(p.getAttribute('d'));
-  });
-
-  function warpPoint(x, y, t, baseX, baseY) {
-    // Distance from tail base determines warp amplitude
-    var dist = Math.sqrt((x - baseX) * (x - baseX) + (y - baseY) * (y - baseY));
-    var factor = Math.min(dist / 120, 1);  // 0 at base, 1 at tip
-    var wave = Math.sin(t * 2.5 + dist * 0.03) * factor * 3;
-    return { x: x + wave * 0.4, y: y + wave };
-  }
-
-  function warpPath(d, t, baseX, baseY) {
-    // Literal char classes — \d / \. cook away inside the HTML_BODY template
-    // literal (the cooked regex never matched, so the tail never warped).
-    return d.replace(/(-?[0-9]+[.]?[0-9]*),(-?[0-9]+[.]?[0-9]*)/g, function(m, xs, ys) {
-      var x = parseFloat(xs), y = parseFloat(ys);
-      var w = warpPoint(x, y, t, baseX, baseY);
-      return w.x.toFixed(1) + ',' + w.y.toFixed(1);
-    });
-  }
-
-  var tailBaseX = 460, tailBaseY = 438;
-  var _tailLast = 0;
-  function animateTail() {
-    // Throttle to ~30fps: the sine warp is slow and the per-frame regex over
-    // each tail path 'd' (warpPath) is the costly part — halving the rate is
-    // imperceptible and halves the work.
-    var now = Date.now();
-    if (now - _tailLast >= 32) {
-      _tailLast = now;
-      var t = now / 1000;
-      tailPaths.forEach(function(p, i) {
-        if (tailOrig[i]) {
-          p.setAttribute('d', warpPath(tailOrig[i], t, tailBaseX, tailBaseY));
-        }
-      });
-    }
-    window._mascotRAF.t = requestAnimationFrame(animateTail);
-  }
-  window._mascotRAF.t = requestAnimationFrame(animateTail);
 }
 
 // Content signature of the data that drives the graph SVG: per-node id + status
@@ -12212,13 +12075,10 @@ var DETAIL_SECTIONS = [
 function renderDetail() {
   var panel = document.getElementById("detail-panel");
   if (!panel) return;
-  var mascotEl = document.getElementById('sidebar-mascot');
   if (!selectedNode) {
     panel.innerHTML = '<div class="detail-empty">Click a node to inspect</div>';
-    if (mascotEl) mascotEl.style.display = '';
     return;
   }
-  if (mascotEl) mascotEl.style.display = 'none';
   // On demand: a node is open, so the literature list and the plain-language
   // gloss are now on screen. No-op once loaded / in flight; re-renders this
   // panel when it lands.
@@ -13881,19 +13741,10 @@ function renderLegend() {
 function renderGraphControls() {
   var el = document.getElementById('graph-controls');
   if (!el) return;
-  // Chips are now compact: each row needs to fit within ~22px to pack two
-  // rows + 4px gap into the 52px lens-height budget.
+  // Compact controls wrap together across the available graph width.
   var groupStyle = 'display:flex;gap:3px;align-items:center;padding:2px 7px 2px 5px;border-radius:5px;background:color-mix(in srgb, var(--bg3) 55%, transparent);border:1px solid var(--border);';
   var labelStyle = 'font-size:10px;color:var(--text2);font-weight:700;letter-spacing:0.1em;margin-right:4px;text-transform:uppercase;';
   var btnStyle = 'font-size:10px;padding:2px 7px;border-radius:3px;cursor:pointer;font-family:inherit;line-height:1.3;transition:background 120ms,border-color 120ms;';
-  // Structure:
-  //   [lens-icon (standalone, spans both rows)]  [stack:
-  //                                                 [row 1: Lens chip | Color | Filter]
-  //                                                 [row 2: Overlay | Story]
-  //                                              ]
-  // Total height = lens height (52px). No dedicated icon slot inside the
-  // Lens chip — the button row carries the choices, the icon carries the
-  // visual identity + mouse tracking.
   var html = '';
   // --- Lens selector (primary control - amber) ---
   var lensChoices = [
@@ -13904,107 +13755,7 @@ function renderGraphControls() {
     {k:'cluster',  label:'Cluster',  title:'~30 fine-grained topic clusters from Lean file paths.'},
     {k:'frontier', label:'Frontier', title:'Only open/stuck nodes + 1-hop context. Active surface, no noise.'}
   ];
-  // Camera-lens icon (52x52) — realistic stack:
-  //   housing (anodized) -> focus ring (knurled) -> coating ring -> glass with
-  //   specular highlight -> 5 fixed pentagon aperture blades -> per-lens center
-  //   symbol. No rotating polygon. The whole lens body parallax-shifts toward
-  //   the cursor (small magnitude); the pupil/symbol shifts further so it reads
-  //   as a deeper layer. Anti-reflective coating + glass tint follow COLOR mode
-  //   via currentColor. FILTER active -> blades dashed + green dot pulses.
-  var lensColorClass = 'color-' + ((typeof GRAPH_COLOR_MODE === 'string' && GRAPH_COLOR_MODE) ? GRAPH_COLOR_MODE : 'status');
-  var anyFilterActive = !!(GRAPH_FILTERS && (GRAPH_FILTERS.hideProved || GRAPH_FILTERS.onlyFrontier || GRAPH_FILTERS.axiomOnly));
-  var lensFilterClass = anyFilterActive ? ' has-filter' : '';
-  var lensIcon = '<svg class="lens-icon ' + lensColorClass + lensFilterClass + '" viewBox="0 0 32 32" aria-label="Lens" role="img">'
-    + '<defs>'
-    // Housing: dark anodized metal with subtle highlight upper-left.
-    + '<radialGradient id="lensHousing" cx="0.35" cy="0.3" r="0.85">'
-    +   '<stop offset="0%" style="stop-color:#3d3742"/>'
-    +   '<stop offset="55%" style="stop-color:#1a1820"/>'
-    +   '<stop offset="100%" style="stop-color:#06060a"/>'
-    + '</radialGradient>'
-    // Focus ring: brushed-metal feel with directional gradient.
-    + '<linearGradient id="lensFocus" x1="0" y1="0" x2="0" y2="1">'
-    +   '<stop offset="0%" style="stop-color:#22202a"/>'
-    +   '<stop offset="48%" style="stop-color:#3d3a47"/>'
-    +   '<stop offset="100%" style="stop-color:#15131a"/>'
-    + '</linearGradient>'
-    // Glass: deep tinted optic with darker center, brighter near upper-left.
-    + '<radialGradient id="lensGlass" cx="0.35" cy="0.3" r="0.85">'
-    +   '<stop offset="0%" style="stop-color:color-mix(in srgb, currentColor 35%, white);stop-opacity:0.55"/>'
-    +   '<stop offset="35%" style="stop-color:color-mix(in srgb, currentColor 55%, black);stop-opacity:0.85"/>'
-    +   '<stop offset="100%" style="stop-color:#040408;stop-opacity:0.97"/>'
-    + '</radialGradient>'
-    // Anti-reflective coating ring — narrow band of currentColor at the glass edge.
-    + '<radialGradient id="lensCoating" cx="0.5" cy="0.5" r="0.5">'
-    +   '<stop offset="78%" style="stop-color:currentColor;stop-opacity:0"/>'
-    +   '<stop offset="92%" style="stop-color:currentColor;stop-opacity:0.55"/>'
-    +   '<stop offset="100%" style="stop-color:currentColor;stop-opacity:0.18"/>'
-    + '</radialGradient>'
-    // Specular catch-light — bright streak in the upper-left of the glass.
-    + '<radialGradient id="lensSpec" cx="0.32" cy="0.28" r="0.32">'
-    +   '<stop offset="0%" style="stop-color:white;stop-opacity:0.92"/>'
-    +   '<stop offset="55%" style="stop-color:white;stop-opacity:0.22"/>'
-    +   '<stop offset="100%" style="stop-color:white;stop-opacity:0"/>'
-    + '</radialGradient>'
-    + '</defs>'
-    // === Body-shift: whole lens parallaxes with cursor (smaller travel). ===
-    + '<g class="lens-body-shift" transform="translate(0 0)">'
-    // Outer housing
-    +   '<circle cx="16" cy="16" r="15.6" fill="url(#lensHousing)" stroke="#000" stroke-width="0.45" stroke-opacity="0.85"/>'
-    // Outer rim highlight
-    +   '<circle cx="16" cy="16" r="14.9" fill="none" stroke="white" stroke-width="0.35" stroke-opacity="0.07"/>'
-    // Focus ring (knurled) -- the knurl ticks are added below
-    +   '<circle cx="16" cy="16" r="13.6" fill="url(#lensFocus)"/>'
-    // Knurl ticks: 36 short radial lines on the focus ring
-    +   '<g stroke="#000" stroke-width="0.3" stroke-opacity="0.65">'
-    +     _lensKnurl(11.9, 13.5, 36)
-    +   '</g>'
-    // Knurl highlight ticks (lighter on top edge of each tick)
-    +   '<g stroke="white" stroke-width="0.18" stroke-opacity="0.18">'
-    +     _lensKnurl(12.0, 12.7, 36)
-    +   '</g>'
-    // Inner ring shadow (gap between focus ring and glass)
-    +   '<circle cx="16" cy="16" r="11.9" fill="#0a0a10" stroke="#000" stroke-width="0.45" stroke-opacity="0.7"/>'
-    // Glass element (large radial gradient — gives depth)
-    +   '<circle cx="16" cy="16" r="11.4" fill="url(#lensGlass)"/>'
-    // Anti-reflective coating ring (currentColor band at glass edge)
-    +   '<circle cx="16" cy="16" r="11.4" fill="url(#lensCoating)" class="lens-iris-fill"/>'
-    // 5 fixed pentagon aperture blades — drawn as dark wedges with hairlines.
-    // Pentagon vertices at radius 4.6 around center (16,16):
-    //   v1 (16, 11.4)  v2 (20.37, 14.58)  v3 (18.7, 19.78)
-    //   v4 (13.3, 19.78)  v5 (11.63, 14.58)
-    +   '<g class="lens-aperture-blades" stroke="rgba(255,255,255,0.05)" stroke-width="0.28" stroke-linejoin="round">'
-    // The dark pentagon "opening" (where the symbol sits)
-    +     '<polygon points="16,11.4 20.37,14.58 18.7,19.78 13.3,19.78 11.63,14.58" fill="#020205" fill-opacity="0.92"/>'
-    // 5 blade-divider lines extending from each pentagon vertex outward
-    +     '<line x1="16"    y1="11.4"  x2="16"    y2="6.5"  stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
-    +     '<line x1="20.37" y1="14.58" x2="25.0"  y2="11.05" stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
-    +     '<line x1="18.7"  y1="19.78" x2="22.0"  y2="24.5"  stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
-    +     '<line x1="13.3"  y1="19.78" x2="10.0"  y2="24.5"  stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
-    +     '<line x1="11.63" y1="14.58" x2="7.0"   y2="11.05" stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
-    // Subtle pentagon outline — picks up coating tint on the inside edge.
-    +     '<polygon points="16,11.4 20.37,14.58 18.7,19.78 13.3,19.78 11.63,14.58" fill="none" stroke="currentColor" stroke-width="0.35" stroke-opacity="0.55"/>'
-    +   '</g>'
-    // Specular catch-light over the upper-left of the glass.
-    +   '<ellipse cx="11.5" cy="10.8" rx="3.6" ry="1.9" fill="url(#lensSpec)" transform="rotate(-30 11.5 10.8)"/>'
-    // Pupil-track group: JS updates transform="translate(x y)" on mousemove
-    // (larger travel than body-shift). Inner group hosts the breathing scale.
-    +   '<g class="lens-pupil-track" transform="translate(0 0)">'
-    +     '<g class="lens-pupil-breathe">'
-    +       _lensCenterSymbol(GRAPH_LENS)
-    +     '</g>'
-    +   '</g>'
-    // Tiny secondary glints — small bright spots on the glass surface.
-    +   '<circle class="lens-glint" cx="12.5" cy="12.5" r="0.55" fill="white" opacity="0.92"/>'
-    +   '<circle cx="14.4" cy="11.4" r="0.28" fill="white" opacity="0.65"/>'
-    +   '<circle cx="20.4" cy="20.6" r="0.35" fill="white" opacity="0.4"/>'
-    + '</g>'
-    // Filter indicator dot stays at SVG root (not in body-shift) so it doesn't move.
-    + '<circle class="lens-filter-dot" cx="25.0" cy="25.0" r="1.4"/>'
-    + '</svg>';
-  // Emit standalone lens icon first, then open a single row with all chips.
-  html += lensIcon
-       + '<div class="graph-controls-row">'
+  html += '<div class="graph-controls-row">'
        + '<div style="' + groupStyle + '" title="Layout lens — choose how nodes are grouped"><span style="' + labelStyle + '">Lens</span>';
   lensChoices.forEach(function(c) {
     var act = GRAPH_LENS === c.k;
@@ -14077,112 +13828,6 @@ function renderGraphControls() {
   html += '<button onclick="clearGraphSearch()" title="Clear search" style="font-family:inherit;font-size:10px;padding:3px 8px;border:1px solid var(--border);border-radius:3px;background:var(--bg2);color:var(--text2);cursor:pointer">clear</button>';
   html += '</div>'; // close single row
   el.innerHTML = html;
-  setupLensMouseTracking();
-}
-
-// Per-lens center symbol drawn inside the camera-aperture. Symbols are
-// stroke-based (use currentColor) so they pick up the COLOR-mode tint.
-function _lensCenterSymbol(lens) {
-  var sw = 'stroke-width="1.35" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"';
-  switch (lens) {
-    case 'layer':
-      // 3 stacked horizontal lines = computation / bridge / physics layers
-      return '<line x1="11.5" y1="13" x2="20.5" y2="13" ' + sw + '/>'
-           + '<line x1="11.5" y1="16" x2="20.5" y2="16" ' + sw + '/>'
-           + '<line x1="11.5" y1="19" x2="20.5" y2="19" ' + sw + '/>';
-    case 'track':
-      // 4 vertical parallel lines = parallel build tracks
-      return '<line x1="12.2" y1="11.5" x2="12.2" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
-           + '<line x1="14.7" y1="11.5" x2="14.7" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
-           + '<line x1="17.3" y1="11.5" x2="17.3" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
-           + '<line x1="19.8" y1="11.5" x2="19.8" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>';
-    case 'pillar':
-      // 4 columns under a cap: attack-pillars
-      return '<line x1="11"   y1="11.5" x2="21"   y2="11.5" stroke-width="1.4" stroke="currentColor" stroke-linecap="round"/>'
-           + '<line x1="12.5" y1="11.5" x2="12.5" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
-           + '<line x1="15"   y1="11.5" x2="15"   y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
-           + '<line x1="17.5" y1="11.5" x2="17.5" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
-           + '<line x1="20"   y1="11.5" x2="20"   y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
-           + '<line x1="11"   y1="20.5" x2="21"   y2="20.5" stroke-width="1.4" stroke="currentColor" stroke-linecap="round"/>';
-    case 'cluster':
-      // Three small dotted clusters = grouped nodes
-      return '<circle cx="13" cy="13.5" r="0.9" fill="currentColor"/>'
-           + '<circle cx="15.2" cy="12.2" r="0.9" fill="currentColor"/>'
-           + '<circle cx="14.2" cy="15.1" r="0.9" fill="currentColor"/>'
-           + '<circle cx="19" cy="14.2" r="0.9" fill="currentColor"/>'
-           + '<circle cx="20.3" cy="16.5" r="0.9" fill="currentColor"/>'
-           + '<circle cx="17.5" cy="19.5" r="0.9" fill="currentColor"/>'
-           + '<circle cx="15.5" cy="20" r="0.9" fill="currentColor"/>'
-           + '<circle cx="13" cy="18.5" r="0.9" fill="currentColor"/>';
-    case 'frontier':
-      // Sun on horizon = the work-frontier
-      return '<circle cx="16" cy="14.6" r="2.4" fill="currentColor"/>'
-           + '<line x1="11" y1="19.6" x2="21" y2="19.6" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
-           + '<line x1="13" y1="21.4" x2="19" y2="21.4" stroke-width="1.0" stroke="currentColor" stroke-linecap="round" opacity="0.55"/>';
-    case 'phase':
-    default:
-      // Clock-like dial = phase-progression (0-9 sub-phases sweeping clockwise)
-      return '<circle cx="16" cy="16" r="3.2" stroke-width="1.2" stroke="currentColor" fill="none"/>'
-           + '<line x1="16" y1="16" x2="16" y2="13.4"  stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
-           + '<line x1="16" y1="16" x2="17.7" y2="17.2" stroke-width="1.05" stroke="currentColor" stroke-linecap="round"/>'
-           + '<circle cx="16" cy="16" r="0.6" fill="currentColor"/>';
-  }
-}
-
-// Knurl ticks for the focus ring: N short radial lines from r1 to r2 around
-// (16, 16), evenly spaced in angle. Returns an SVG fragment of <line> tags.
-function _lensKnurl(r1, r2, n) {
-  var s = '';
-  for (var i = 0; i < n; i++) {
-    var a = (i / n) * Math.PI * 2;
-    var c = Math.cos(a), si = Math.sin(a);
-    s += '<line x1="' + (16 + r1 * c).toFixed(2) + '" y1="' + (16 + r1 * si).toFixed(2)
-       + '" x2="' + (16 + r2 * c).toFixed(2) + '" y2="' + (16 + r2 * si).toFixed(2) + '"/>';
-  }
-  return s;
-}
-
-// Mouse tracking for the lens — installed once, idempotent on re-render.
-// Single document mousemove listener; rAF-throttled; updates two SVG transforms:
-//   .lens-body-shift  : whole lens parallaxes a small amount toward the cursor
-//   .lens-pupil-track : pupil/symbol shifts further (additive parallax depth)
-// Composes with the CSS breathing scale on the inner pupil group.
-var _lensMouseRaf = null;
-var _lensMouseLastEvt = null;
-function setupLensMouseTracking() {
-  if (typeof window === 'undefined') return;
-  if (window.__lensMouseInstalled) return;
-  window.__lensMouseInstalled = true;
-  document.addEventListener('mousemove', function(e) {
-    _lensMouseLastEvt = e;
-    if (_lensMouseRaf) return;
-    _lensMouseRaf = requestAnimationFrame(function() {
-      _lensMouseRaf = null;
-      var icon = document.querySelector('svg.lens-icon');
-      if (!icon || !_lensMouseLastEvt) return;
-      var pupil = icon.querySelector('.lens-pupil-track');
-      var body  = icon.querySelector('.lens-body-shift');
-      var rect = icon.getBoundingClientRect();
-      if (!rect.width) return;
-      var cx = rect.left + rect.width / 2;
-      var cy = rect.top + rect.height / 2;
-      var dx = _lensMouseLastEvt.clientX - cx;
-      var dy = _lensMouseLastEvt.clientY - cy;
-      var dist = Math.sqrt(dx*dx + dy*dy);
-      var nx = dist > 0.1 ? dx / dist : 0;
-      var ny = dist > 0.1 ? dy / dist : 0;
-      // Pupil: 4 SVG units, saturates fast (60px) — pronounced look-toward effect.
-      if (pupil) {
-        var sP = Math.min(1, dist / 60);
-        pupil.setAttribute('transform', 'translate(' + (nx * 4.0 * sP).toFixed(2) + ' ' + (ny * 4.0 * sP).toFixed(2) + ')');
-      }
-      // Body: 1.6 SVG units, saturates slower (220px) — subtle parallax shift.
-      if (body) {
-        var sB = Math.min(1, dist / 220);
-        body.setAttribute('transform', 'translate(' + (nx * 1.6 * sB).toFixed(2) + ' ' + (ny * 1.6 * sB).toFixed(2) + ')');
-      }
-    });
-  }, { passive: true });
 }
 
 function setGraphLens(lens) {
@@ -14220,8 +13865,6 @@ function toggleGraphFilter(key) {
     var label = b.getAttribute('data-label') + (on ? ' ✓' : '');
     if (b.textContent !== label) b.textContent = label;
   });
-  var icon = document.querySelector('#graph-controls .lens-icon');
-  if (icon) icon.classList.toggle('has-filter', !!(GRAPH_FILTERS.hideProved || GRAPH_FILTERS.onlyFrontier || GRAPH_FILTERS.axiomOnly));
   _applyGraphFilterOpacity();
 }
 // Session 308: per-node dimming via <g data-id="..."> wrappers at shell.js:5996.
@@ -15997,7 +15640,7 @@ function updateRelativeTimes() {
     el.textContent = relTime(iso);
     if (el.hasAttribute('data-age-band')) el.style.color = ppAgeBandColor(iso);
   });
-  refreshLiveDot();
+  refreshLiveActivity();
 }
 
 // Sync-age band, the thresholds of the last-sync report: under 30 min plain,
@@ -16009,10 +15652,9 @@ function ppAgeBandColor(iso) {
   return min >= 360 ? 'var(--red)' : (min >= 30 ? 'var(--amber)' : '');
 }
 
-// Nav live dot: lit while the newer of the last data sync and the last
-// activity (any event POST, the stats daemon's telemetry included) is under
-// two minutes old. renderHeader draws it; refreshLiveDot (30 s ticker, lite
-// polls) recomputes it in place, so a quiet tab does not stay lit.
+// Live colors cycle while the newer of the last data sync and the last
+// activity (including telemetry) is under two minutes old. The 30 s ticker
+// and lite polls stop the animation when a tab becomes quiet.
 function ppLiveRecent() {
   if (!appData) return false;
   var latest = appData.lastSync || (appData.state && appData.state.synced_at) || '';
@@ -16020,27 +15662,16 @@ function ppLiveRecent() {
   if (act && (!latest || new Date(act) > new Date(latest))) latest = act;
   return !!latest && (Date.now() - new Date(latest).getTime()) < 120000;
 }
-function ppLiveDotHtml(on) {
-  return on
-    ? '<span id="claude-spinner" style="font-size:13px;margin-right:2px;margin-left:-2px;vertical-align:middle" class="claude-spinner">·</span>'
-    : '<span style="color:var(--text-muted);font-size:10px;margin-right:2px;margin-left:-2px;vertical-align:middle">&bull;</span>';
-}
-function refreshLiveDot() {
+function refreshLiveActivity() {
   try {
     if (!appData) return;
     var on = ppLiveRecent();
     if (on === isSessionLive) return;
     isSessionLive = on;
-    var holder = document.querySelector('#header .pp-live-dot');
-    if (!holder) return;
-    holder.innerHTML = ppLiveDotHtml(on);
-    if (on) {
-      if (document.hidden) window._claudeSpinnerPaused = true; // resumed by the visibilitychange handler
-      else initSpinner();
-    } else {
-      if (window._claudeSpinnerTimer) { clearInterval(window._claudeSpinnerTimer); window._claudeSpinnerTimer = null; }
-      window._claudeSpinnerPaused = false;
-    }
+    var link = document.querySelector('#header [data-nav="live"]');
+    if (!link) return;
+    link.style.animationDelay = '-' + (Date.now() % 12000) + 'ms';
+    link.classList.toggle('is-live', on);
   } catch (_) {}
 }
 
@@ -20596,18 +20227,6 @@ function renderCurrentView() {
     disposeGraphRuntime();
     var stale = document.getElementById('welcome-card');
     if (stale) stale.remove();
-    // Stop the mascot animation loops when navigating away — the sidebar mascot
-    // and its SVG are destroyed by the next view's render, so the rAF loops would
-    // otherwise keep running on detached nodes until the user returns to /graph.
-    if (window._mascotRAF) {
-      cancelAnimationFrame(window._mascotRAF.w);
-      cancelAnimationFrame(window._mascotRAF.t);
-      window._mascotRAF = null;
-    }
-    if (window._mascotMouseHandler) {
-      document.removeEventListener('mousemove', window._mascotMouseHandler);
-      window._mascotMouseHandler = null;
-    }
   }
   if (currentView === 'graph') {
     // Remove any stale "living-lighthouse" hero panel that may have been
@@ -21044,9 +20663,9 @@ async function fetchData(retries) {
     renderStats();
     // On a data push to the (desktop) graph view, do NOT run the full
     // renderCurrentView() -> renderGraphView() path: that rebuilds content.innerHTML,
-    // re-fetches the mascot (a fresh rAF set), and re-binds every node handler — the
+    // and re-binds every node handler — the
     // visible "blink", lost hover/selection, and accumulated work. Instead refresh in
-    // place: keep the shell/controls/legend/mascot DOM and only rebuild the #graph-svg
+    // place: keep the shell/controls/legend DOM and only rebuild the #graph-svg
     // when the underlying node data actually changed. Mobile (<=1023) still falls
     // through to the full path so its list view stays fresh (the SVG is display:none).
     var _isDesktopGraph = false;
@@ -21820,7 +21439,6 @@ function resetPollInterval() {
 // Pause/resume spinners AND polling when tab hidden/visible
 document.addEventListener('visibilitychange', function() {
   if (document.hidden) {
-    if (window._claudeSpinnerTimer) { clearInterval(window._claudeSpinnerTimer); window._claudeSpinnerPaused = true; }
     if (window._nodeSpinnerTimer) { clearInterval(window._nodeSpinnerTimer); window._nodeSpinnerPaused = true; }
     // Freeze SMIL animations in the graph SVG (turbulence seed, particle motion).
     // Unlike rAF/CSS animations, SMIL is not throttled by the browser on a hidden
@@ -21831,7 +21449,6 @@ document.addEventListener('visibilitychange', function() {
     window._pollPaused = true;
   } else {
     syncGraphMotion();
-    if (window._claudeSpinnerPaused) { window._claudeSpinnerPaused = false; initSpinner(); }
     if (window._nodeSpinnerPaused) {
       window._nodeSpinnerPaused = false;
       initNodeSpinners();

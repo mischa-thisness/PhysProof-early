@@ -1,0 +1,1854 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-10-10T01:52:50.335Z",
+  "base_url": "https://physproof.thisness.us",
+  "audit": "Read-only live DOM and layout observation of three published UI patches; paper deployment excluded",
+  "method": {
+    "fresh_browser": true,
+    "fresh_context_per_case": true,
+    "real_network": true,
+    "request_interception": false,
+    "api_interception": false,
+    "cache_disabled": true,
+    "interactions": [
+      "Click stats toggle when visible to expand metrics"
+    ],
+    "scope_limits": [
+      "No Worker artifact byte readback",
+      "No deployment or KV writes",
+      "No proof/data freshness claim",
+      "No paper publication check",
+      "No forced activity state or clock mutation"
+    ],
+    "metric_visibility_definition": "visible_metrics counts non-hidden metric boxes with a CSS layout rectangle, not intersection with the viewport or a scroll clip; at 320 px the expanded metric area scrolls vertically."
+  },
+  "receipts": [
+    "META/graph-decoration-removal-2026-10-09/verification.json",
+    "META/header-refinement-2026-10-09/verification.json",
+    "META/compact-header-stats-2026-10-09/verification.json"
+  ],
+  "cases": [
+    {
+      "route": "/",
+      "width": 1208,
+      "observed_at": "2026-10-10T01:52:50.645Z",
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "responses": [
+        {
+          "url": "https://physproof.thisness.us/",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/speculation",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/source-sans-3-v20-latin-var.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/crimson-pro-v28-latin-var.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/jetbrains-mono-v21-latin-regular.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-md",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-nature-meta",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/state?include=sessions,events,sysmetrics",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/challenge-platform/[ephemeral-path-omitted]",
+          "status": 302,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/decl-index",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/challenge-platform/[ephemeral-path-omitted]",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/intelligence",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/challenge-platform/[ephemeral-path-omitted]",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/jetbrains-mono-v21-latin-600.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/jetbrains-mono-v21-latin-700.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/progress",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/narratives",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/references",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        }
+      ],
+      "main_status": 200,
+      "initial": {
+        "url": "https://physproof.thisness.us/",
+        "viewport": {
+          "width": 1208,
+          "height": 1000
+        },
+        "removed_selectors": {
+          "lens_icon": 0,
+          "sidebar_mascot": 0,
+          "claude_spinner": 0,
+          "pp_live_dot": 0
+        },
+        "graph_controls": true,
+        "detail_panel": true,
+        "live": {
+          "text": "Live",
+          "inner_html": "Live",
+          "classes": "nav-link is-live",
+          "rect": {
+            "x": 839.890625,
+            "y": 16,
+            "width": 44.640625,
+            "height": 38
+          },
+          "visible": true,
+          "animation_name": "live-nav-rainbow",
+          "animation_duration": "12s",
+          "color": "rgb(130, 204, 161)",
+          "border_color": "rgb(130, 204, 161)",
+          "text_and_border_match": true,
+          "is_recent": true,
+          "activity": {
+            "lastSync": "2026-10-09T23:49:55.855Z",
+            "synced_at": "2026-10-09T23:49:55.855Z",
+            "lastActivity": "2026-10-10T01:52:44.114Z"
+          },
+          "latest_age_ms": 10481,
+          "reduced_motion": false
+        },
+        "logo": {
+          "x": 24,
+          "y": 16,
+          "width": 30,
+          "height": 38
+        },
+        "identity_header": {
+          "x": 24,
+          "y": 16,
+          "width": 1160,
+          "height": 59.546875
+        },
+        "stats": {
+          "inline": {
+            "x": 24,
+            "y": 83.546875,
+            "width": 1160,
+            "height": 118.890625
+          },
+          "panel": {
+            "x": 24,
+            "y": 83.546875,
+            "width": 1160,
+            "height": 118.890625
+          },
+          "border_top": "0px",
+          "expanded": false,
+          "toggle_visible": false,
+          "toggle_text": "more",
+          "toggle_aria_expanded": "false",
+          "total_metrics": 19,
+          "visible_metrics": 19,
+          "metric_texts": [
+            "650\u2192599.8closed (trust-weighted)92%",
+            "2/9the work\u00b7Wightman_massGap_implies_OS_massGap\u2605\u2605\u2605\u260527\u00d7+8",
+            "2/6pillars shaped",
+            "3517 domains by benchmark record count\u25b25empirical",
+            "\u22a2 8944/96 validation files carry a derived boundderived",
+            "133Trust-level composition: 45 mathlib debt \u00b7 19 physics standard \u00b7 68 physics extended \u00b7 1 placeholderaxioms",
+            "32components",
+            "254effective modes",
+            "38with 5+ dependents",
+            "3.5\u00d7gzip compression",
+            "Unmeteredenergy model",
+            "10/10 \u2713honesty",
+            "43/9rigor",
+            "build \u2713",
+            "\u29d6 2h 2m ago",
+            "471sources",
+            "743 \u2665heartbeats",
+            "80/100plain-lang",
+            "936\u2192latest session"
+          ],
+          "inline_scroll_width": 1160,
+          "inline_client_width": 1160
+        },
+        "overflow": {
+          "document_scroll_width": 1208,
+          "document_client_width": 1208,
+          "body_scroll_width": 1208,
+          "horizontal": false
+        }
+      },
+      "screenshot": "live-observation-graph-1208.png"
+    },
+    {
+      "route": "/live",
+      "width": 1208,
+      "observed_at": "2026-10-10T01:52:54.838Z",
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "responses": [
+        {
+          "url": "https://physproof.thisness.us/live",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/speculation",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/source-sans-3-v20-latin-var.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-md",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/crimson-pro-v28-latin-var.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-nature-meta",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/state?include=sessions,events,sysmetrics",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/jetbrains-mono-v21-latin-regular.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/intelligence",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/challenge-platform/[ephemeral-path-omitted]",
+          "status": 302,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/jetbrains-mono-v21-latin-600.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/decl-index",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/challenge-platform/[ephemeral-path-omitted]",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/progress",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/heartbeats",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/session-continuity",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/challenge-platform/[ephemeral-path-omitted]",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/sessions",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/narratives",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/references",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        }
+      ],
+      "main_status": 200,
+      "initial": {
+        "url": "https://physproof.thisness.us/live",
+        "viewport": {
+          "width": 1208,
+          "height": 1000
+        },
+        "removed_selectors": {
+          "lens_icon": 0,
+          "sidebar_mascot": 0,
+          "claude_spinner": 0,
+          "pp_live_dot": 0
+        },
+        "graph_controls": false,
+        "detail_panel": false,
+        "live": {
+          "text": "Live",
+          "inner_html": "Live",
+          "classes": "nav-link active is-live",
+          "rect": {
+            "x": 828.890625,
+            "y": 16,
+            "width": 55.640625,
+            "height": 38
+          },
+          "visible": true,
+          "animation_name": "live-nav-rainbow",
+          "animation_duration": "12s",
+          "color": "rgb(187, 168, 219)",
+          "border_color": "rgb(187, 168, 219)",
+          "text_and_border_match": true,
+          "is_recent": true,
+          "activity": {
+            "lastSync": "2026-10-09T23:49:55.855Z",
+            "synced_at": "2026-10-09T23:49:55.855Z",
+            "lastActivity": "2026-10-10T01:52:44.114Z"
+          },
+          "latest_age_ms": 14162,
+          "reduced_motion": false
+        },
+        "logo": {
+          "x": 24,
+          "y": 16,
+          "width": 30,
+          "height": 38
+        },
+        "identity_header": {
+          "x": 24,
+          "y": 16,
+          "width": 1160,
+          "height": 59.546875
+        },
+        "stats": {
+          "inline": {
+            "x": 24,
+            "y": 83.546875,
+            "width": 1160,
+            "height": 36
+          },
+          "panel": {
+            "x": 24,
+            "y": 83.546875,
+            "width": 1160,
+            "height": 36
+          },
+          "border_top": "0px",
+          "expanded": false,
+          "toggle_visible": true,
+          "toggle_text": "more",
+          "toggle_aria_expanded": "false",
+          "total_metrics": 19,
+          "visible_metrics": 1,
+          "metric_texts": [
+            "650\u2192599.8closed (trust-weighted)92%"
+          ],
+          "inline_scroll_width": 1160,
+          "inline_client_width": 1160
+        },
+        "overflow": {
+          "document_scroll_width": 1208,
+          "document_client_width": 1208,
+          "body_scroll_width": 1208,
+          "horizontal": false
+        }
+      },
+      "expanded": {
+        "url": "https://physproof.thisness.us/live",
+        "viewport": {
+          "width": 1208,
+          "height": 1000
+        },
+        "removed_selectors": {
+          "lens_icon": 0,
+          "sidebar_mascot": 0,
+          "claude_spinner": 0,
+          "pp_live_dot": 0
+        },
+        "graph_controls": false,
+        "detail_panel": false,
+        "live": {
+          "text": "Live",
+          "inner_html": "Live",
+          "classes": "nav-link active is-live",
+          "rect": {
+            "x": 828.890625,
+            "y": 16,
+            "width": 55.640625,
+            "height": 38
+          },
+          "visible": true,
+          "animation_name": "live-nav-rainbow",
+          "animation_duration": "12s",
+          "color": "rgb(187, 168, 219)",
+          "border_color": "rgb(187, 168, 219)",
+          "text_and_border_match": true,
+          "is_recent": true,
+          "activity": {
+            "lastSync": "2026-10-09T23:49:55.855Z",
+            "synced_at": "2026-10-09T23:49:55.855Z",
+            "lastActivity": "2026-10-10T01:52:44.114Z"
+          },
+          "latest_age_ms": 14426,
+          "reduced_motion": false
+        },
+        "logo": {
+          "x": 24,
+          "y": 16,
+          "width": 30,
+          "height": 38
+        },
+        "identity_header": {
+          "x": 24,
+          "y": 16,
+          "width": 1160,
+          "height": 59.546875
+        },
+        "stats": {
+          "inline": {
+            "x": 24,
+            "y": 83.546875,
+            "width": 1160,
+            "height": 140.296875
+          },
+          "panel": {
+            "x": 24,
+            "y": 83.546875,
+            "width": 1145,
+            "height": 140.296875
+          },
+          "border_top": "0px",
+          "expanded": true,
+          "toggle_visible": true,
+          "toggle_text": "less",
+          "toggle_aria_expanded": "true",
+          "total_metrics": 19,
+          "visible_metrics": 19,
+          "metric_texts": [
+            "650\u2192599.8closed (trust-weighted)92%",
+            "2/9the work\u00b7Wightman_massGap_implies_OS_massGap\u2605\u2605\u2605\u260527\u00d7+8",
+            "2/6pillars shaped",
+            "3517 domains by benchmark record count\u25b25empirical",
+            "\u22a2 8944/96 validation files carry a derived boundderived",
+            "133Trust-level composition: 45 mathlib debt \u00b7 19 physics standard \u00b7 68 physics extended \u00b7 1 placeholderaxioms",
+            "32components",
+            "254effective modes",
+            "38with 5+ dependents",
+            "3.5\u00d7gzip compression",
+            "Unmeteredenergy model",
+            "10/10 \u2713honesty",
+            "43/9rigor",
+            "build \u2713",
+            "\u29d6 2h 2m ago",
+            "471sources",
+            "743 \u2665heartbeats",
+            "80/100plain-lang",
+            "936\u2192latest session"
+          ],
+          "inline_scroll_width": 1145,
+          "inline_client_width": 1145
+        },
+        "overflow": {
+          "document_scroll_width": 1208,
+          "document_client_width": 1208,
+          "body_scroll_width": 1208,
+          "horizontal": false
+        }
+      },
+      "screenshot": "live-observation-live-1208.png"
+    },
+    {
+      "route": "/live",
+      "width": 1288,
+      "observed_at": "2026-10-10T01:52:58.687Z",
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "responses": [
+        {
+          "url": "https://physproof.thisness.us/live",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/speculation",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/source-sans-3-v20-latin-var.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/state?include=sessions,events,sysmetrics",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/crimson-pro-v28-latin-var.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/jetbrains-mono-v21-latin-regular.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-nature-meta",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-md",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/progress",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/sessions",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/intelligence",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/jetbrains-mono-v21-latin-600.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/challenge-platform/[ephemeral-path-omitted]",
+          "status": 302,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/session-continuity",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/decl-index",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/narratives",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/heartbeats",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/references",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/challenge-platform/[ephemeral-path-omitted]",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/challenge-platform/[ephemeral-path-omitted]",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        }
+      ],
+      "main_status": 200,
+      "initial": {
+        "url": "https://physproof.thisness.us/live",
+        "viewport": {
+          "width": 1288,
+          "height": 1000
+        },
+        "removed_selectors": {
+          "lens_icon": 0,
+          "sidebar_mascot": 0,
+          "claude_spinner": 0,
+          "pp_live_dot": 0
+        },
+        "graph_controls": false,
+        "detail_panel": false,
+        "live": {
+          "text": "Live",
+          "inner_html": "Live",
+          "classes": "nav-link active is-live",
+          "rect": {
+            "x": 878.890625,
+            "y": 16,
+            "width": 61.640625,
+            "height": 38
+          },
+          "visible": true,
+          "animation_name": "live-nav-rainbow",
+          "animation_duration": "12s",
+          "color": "color(srgb 0.917647 0.656863 0.5)",
+          "border_color": "color(srgb 0.917647 0.656863 0.5)",
+          "text_and_border_match": true,
+          "is_recent": true,
+          "activity": {
+            "lastSync": "2026-10-09T23:49:55.855Z",
+            "synced_at": "2026-10-09T23:49:55.855Z",
+            "lastActivity": "2026-10-10T01:52:44.114Z"
+          },
+          "latest_age_ms": 17627,
+          "reduced_motion": false
+        },
+        "logo": {
+          "x": 24,
+          "y": 16,
+          "width": 30,
+          "height": 38
+        },
+        "identity_header": {
+          "x": 24,
+          "y": 16,
+          "width": 1240,
+          "height": 59.546875
+        },
+        "stats": {
+          "inline": {
+            "x": 24,
+            "y": 83.546875,
+            "width": 1240,
+            "height": 118.890625
+          },
+          "panel": {
+            "x": 24,
+            "y": 83.546875,
+            "width": 1240,
+            "height": 118.890625
+          },
+          "border_top": "0px",
+          "expanded": false,
+          "toggle_visible": false,
+          "toggle_text": "more",
+          "toggle_aria_expanded": "false",
+          "total_metrics": 19,
+          "visible_metrics": 19,
+          "metric_texts": [
+            "650\u2192599.8closed (trust-weighted)92%",
+            "2/9the work\u00b7Wightman_massGap_implies_OS_massGap\u2605\u2605\u2605\u260527\u00d7+8",
+            "2/6pillars shaped",
+            "3517 domains by benchmark record count\u25b25empirical",
+            "\u22a2 8944/96 validation files carry a derived boundderived",
+            "133Trust-level composition: 45 mathlib debt \u00b7 19 physics standard \u00b7 68 physics extended \u00b7 1 placeholderaxioms",
+            "32components",
+            "254effective modes",
+            "38with 5+ dependents",
+            "3.5\u00d7gzip compression",
+            "Unmeteredenergy model",
+            "10/10 \u2713honesty",
+            "43/9rigor",
+            "build \u2713",
+            "\u29d6 2h 3m ago",
+            "471sources",
+            "743 \u2665heartbeats",
+            "80/100plain-lang",
+            "936\u2192latest session"
+          ],
+          "inline_scroll_width": 1240,
+          "inline_client_width": 1240
+        },
+        "overflow": {
+          "document_scroll_width": 1288,
+          "document_client_width": 1288,
+          "body_scroll_width": 1288,
+          "horizontal": false
+        }
+      },
+      "screenshot": "live-observation-live-1288.png"
+    },
+    {
+      "route": "/",
+      "width": 390,
+      "observed_at": "2026-10-10T01:53:01.923Z",
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "responses": [
+        {
+          "url": "https://physproof.thisness.us/",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/speculation",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/source-sans-3-v20-latin-var.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/state?include=sessions,events,sysmetrics",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/crimson-pro-v28-latin-var.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-md",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-nature-meta",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/jetbrains-mono-v21-latin-regular.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/intelligence",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/narratives",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/jetbrains-mono-v21-latin-600.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/references",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/progress",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/challenge-platform/[ephemeral-path-omitted]",
+          "status": 302,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/decl-index",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/challenge-platform/[ephemeral-path-omitted]",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/challenge-platform/[ephemeral-path-omitted]",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        }
+      ],
+      "main_status": 200,
+      "initial": {
+        "url": "https://physproof.thisness.us/",
+        "viewport": {
+          "width": 390,
+          "height": 1000
+        },
+        "removed_selectors": {
+          "lens_icon": 0,
+          "sidebar_mascot": 0,
+          "claude_spinner": 0,
+          "pp_live_dot": 0
+        },
+        "graph_controls": true,
+        "detail_panel": true,
+        "live": {
+          "text": "Live",
+          "inner_html": "Live",
+          "classes": "nav-link is-live",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "visible": false,
+          "animation_name": "live-nav-rainbow",
+          "animation_duration": "12s",
+          "color": "color(srgb 0.917647 0.656863 0.5)",
+          "border_color": "color(srgb 0.917647 0.656863 0.5)",
+          "text_and_border_match": true,
+          "is_recent": true,
+          "activity": {
+            "lastSync": "2026-10-09T23:49:55.855Z",
+            "synced_at": "2026-10-09T23:49:55.855Z",
+            "lastActivity": "2026-10-10T01:52:44.114Z"
+          },
+          "latest_age_ms": 20372,
+          "reduced_motion": false
+        },
+        "logo": {
+          "x": 14,
+          "y": 12,
+          "width": 30,
+          "height": 38
+        },
+        "identity_header": {
+          "x": 14,
+          "y": 12,
+          "width": 362,
+          "height": 84.375
+        },
+        "stats": {
+          "inline": {
+            "x": 14,
+            "y": 104.375,
+            "width": 362,
+            "height": 36
+          },
+          "panel": {
+            "x": 14,
+            "y": 104.375,
+            "width": 362,
+            "height": 36
+          },
+          "border_top": "0px",
+          "expanded": false,
+          "toggle_visible": true,
+          "toggle_text": "more",
+          "toggle_aria_expanded": "false",
+          "total_metrics": 19,
+          "visible_metrics": 1,
+          "metric_texts": [
+            "650\u2192599.8closed (trust-weighted)92%"
+          ],
+          "inline_scroll_width": 362,
+          "inline_client_width": 362
+        },
+        "overflow": {
+          "document_scroll_width": 390,
+          "document_client_width": 390,
+          "body_scroll_width": 390,
+          "horizontal": false
+        }
+      },
+      "expanded": {
+        "url": "https://physproof.thisness.us/",
+        "viewport": {
+          "width": 390,
+          "height": 1000
+        },
+        "removed_selectors": {
+          "lens_icon": 0,
+          "sidebar_mascot": 0,
+          "claude_spinner": 0,
+          "pp_live_dot": 0
+        },
+        "graph_controls": true,
+        "detail_panel": true,
+        "live": {
+          "text": "Live",
+          "inner_html": "Live",
+          "classes": "nav-link is-live",
+          "rect": {
+            "x": 0,
+            "y": 0,
+            "width": 0,
+            "height": 0
+          },
+          "visible": false,
+          "animation_name": "live-nav-rainbow",
+          "animation_duration": "12s",
+          "color": "color(srgb 0.917647 0.656863 0.5)",
+          "border_color": "color(srgb 0.917647 0.656863 0.5)",
+          "text_and_border_match": true,
+          "is_recent": true,
+          "activity": {
+            "lastSync": "2026-10-09T23:49:55.855Z",
+            "synced_at": "2026-10-09T23:49:55.855Z",
+            "lastActivity": "2026-10-10T01:52:44.114Z"
+          },
+          "latest_age_ms": 20602,
+          "reduced_motion": false
+        },
+        "logo": {
+          "x": 14,
+          "y": 12,
+          "width": 30,
+          "height": 38
+        },
+        "identity_header": {
+          "x": 14,
+          "y": 12,
+          "width": 362,
+          "height": 84.375
+        },
+        "stats": {
+          "inline": {
+            "x": 14,
+            "y": 104.375,
+            "width": 362,
+            "height": 384.0625
+          },
+          "panel": {
+            "x": 14,
+            "y": 104.375,
+            "width": 347,
+            "height": 384.0625
+          },
+          "border_top": "0px",
+          "expanded": true,
+          "toggle_visible": true,
+          "toggle_text": "less",
+          "toggle_aria_expanded": "true",
+          "total_metrics": 19,
+          "visible_metrics": 19,
+          "metric_texts": [
+            "650\u2192599.8closed (trust-weighted)92%",
+            "2/9the work\u00b7Wightman_massGap_implies_OS_massGap\u2605\u2605\u2605\u260527\u00d7+8",
+            "2/6pillars shaped",
+            "3517 domains by benchmark record count\u25b25empirical",
+            "\u22a2 8944/96 validation files carry a derived boundderived",
+            "133Trust-level composition: 45 mathlib debt \u00b7 19 physics standard \u00b7 68 physics extended \u00b7 1 placeholderaxioms",
+            "32components",
+            "254effective modes",
+            "38with 5+ dependents",
+            "3.5\u00d7gzip compression",
+            "Unmeteredenergy model",
+            "10/10 \u2713honesty",
+            "43/9rigor",
+            "build \u2713",
+            "\u29d6 2h 3m ago",
+            "471sources",
+            "743 \u2665heartbeats",
+            "80/100plain-lang",
+            "936\u2192latest session"
+          ],
+          "inline_scroll_width": 347,
+          "inline_client_width": 347
+        },
+        "overflow": {
+          "document_scroll_width": 390,
+          "document_client_width": 390,
+          "body_scroll_width": 390,
+          "horizontal": false
+        }
+      },
+      "screenshot": "live-observation-graph-390.png"
+    },
+    {
+      "route": "/live",
+      "width": 390,
+      "observed_at": "2026-10-10T01:53:04.824Z",
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [
+        {
+          "url": "https://physproof.thisness.us/live",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        }
+      ],
+      "responses": [],
+      "error": "Error: net::ERR_NAME_NOT_RESOLVED at https://physproof.thisness.us/live"
+    },
+    {
+      "route": "/live",
+      "width": 320,
+      "observed_at": "2026-10-10T01:53:38.172Z",
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [
+        {
+          "url": "https://physproof.thisness.us/live",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        }
+      ],
+      "responses": [],
+      "error": "Error: net::ERR_NAME_NOT_RESOLVED at https://physproof.thisness.us/live"
+    },
+    {
+      "route": "/live",
+      "width": 768,
+      "observed_at": "2026-10-10T01:53:38.246Z",
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [
+        {
+          "url": "https://physproof.thisness.us/live",
+          "error": "net::ERR_NAME_NOT_RESOLVED"
+        }
+      ],
+      "responses": [],
+      "error": "Error: net::ERR_NAME_NOT_RESOLVED at https://physproof.thisness.us/live"
+    }
+  ],
+  "errors": [
+    {
+      "case": {
+        "route": "/live",
+        "width": 390
+      },
+      "error": "Error: net::ERR_NAME_NOT_RESOLVED at https://physproof.thisness.us/live"
+    },
+    {
+      "case": {
+        "route": "/live",
+        "width": 320
+      },
+      "error": "Error: net::ERR_NAME_NOT_RESOLVED at https://physproof.thisness.us/live"
+    },
+    {
+      "case": {
+        "route": "/live",
+        "width": 768
+      },
+      "error": "Error: net::ERR_NAME_NOT_RESOLVED at https://physproof.thisness.us/live"
+    }
+  ],
+  "browser_version": "Chrome/131.0.6778.204",
+  "launch_args": [
+    "--no-sandbox",
+    "--disable-setuid-sandbox",
+    "--disable-dev-shm-usage",
+    "--disable-gpu",
+    "--use-gl=swiftshader"
+  ],
+  "finished_at": "2026-10-10T01:54:47.796Z",
+  "retry_cases": [
+    {
+      "route": "/live",
+      "width": 390,
+      "observed_at": "2026-10-10T01:54:36.211Z",
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "responses": [
+        {
+          "url": "https://physproof.thisness.us/live",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/speculation",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/source-sans-3-v20-latin-var.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/crimson-pro-v28-latin-var.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-md",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/challenge-platform/[ephemeral-path-omitted]",
+          "status": 302,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/state?include=sessions,events,sysmetrics",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/intelligence",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-nature-meta",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/challenge-platform/[ephemeral-path-omitted]",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/challenge-platform/[ephemeral-path-omitted]",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/decl-index",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/progress",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/heartbeats",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/jetbrains-mono-v21-latin-600.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/session-continuity",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/sessions",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/narratives",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/jetbrains-mono-v21-latin-regular.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/references",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        }
+      ],
+      "main_status": 200,
+      "initial": {
+        "viewport": {
+          "width": 390,
+          "height": 1000
+        },
+        "removed_selectors": {
+          "lens_icon": 0,
+          "sidebar_mascot": 0,
+          "claude_spinner": 0,
+          "pp_live_dot": 0
+        },
+        "stats": {
+          "inline": {
+            "width": 362,
+            "height": 36
+          },
+          "panel": {
+            "width": 362,
+            "height": 36
+          },
+          "border_top": "0px",
+          "expanded": false,
+          "toggle_visible": true,
+          "toggle_aria_expanded": "false",
+          "total_metrics": 19,
+          "visible_metrics": 1,
+          "inline_scroll_width": 362,
+          "inline_client_width": 362
+        },
+        "overflow": {
+          "document_scroll_width": 390,
+          "document_client_width": 390,
+          "body_scroll_width": 390,
+          "horizontal": false
+        }
+      },
+      "expanded": {
+        "viewport": {
+          "width": 390,
+          "height": 1000
+        },
+        "removed_selectors": {
+          "lens_icon": 0,
+          "sidebar_mascot": 0,
+          "claude_spinner": 0,
+          "pp_live_dot": 0
+        },
+        "stats": {
+          "inline": {
+            "width": 362,
+            "height": 384.0625
+          },
+          "panel": {
+            "width": 347,
+            "height": 384.0625
+          },
+          "border_top": "0px",
+          "expanded": true,
+          "toggle_visible": true,
+          "toggle_aria_expanded": "true",
+          "total_metrics": 19,
+          "visible_metrics": 19,
+          "inline_scroll_width": 347,
+          "inline_client_width": 347
+        },
+        "overflow": {
+          "document_scroll_width": 390,
+          "document_client_width": 390,
+          "body_scroll_width": 390,
+          "horizontal": false
+        }
+      },
+      "screenshot": "live-observation-live-390-retry.png"
+    },
+    {
+      "route": "/live",
+      "width": 320,
+      "observed_at": "2026-10-10T01:54:40.482Z",
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "responses": [
+        {
+          "url": "https://physproof.thisness.us/live",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/speculation",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/source-sans-3-v20-latin-var.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/state?include=sessions,events,sysmetrics",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-nature-meta",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-md",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/crimson-pro-v28-latin-var.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/intelligence",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/challenge-platform/[ephemeral-path-omitted]",
+          "status": 302,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/decl-index",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/progress",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/jetbrains-mono-v21-latin-regular.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/jetbrains-mono-v21-latin-600.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/sessions",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/challenge-platform/[ephemeral-path-omitted]",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/session-continuity",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/heartbeats",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/challenge-platform/[ephemeral-path-omitted]",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/narratives",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/references",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        }
+      ],
+      "main_status": 200,
+      "initial": {
+        "viewport": {
+          "width": 320,
+          "height": 1000
+        },
+        "removed_selectors": {
+          "lens_icon": 0,
+          "sidebar_mascot": 0,
+          "claude_spinner": 0,
+          "pp_live_dot": 0
+        },
+        "stats": {
+          "inline": {
+            "width": 292,
+            "height": 36
+          },
+          "panel": {
+            "width": 292,
+            "height": 36
+          },
+          "border_top": "0px",
+          "expanded": false,
+          "toggle_visible": true,
+          "toggle_aria_expanded": "false",
+          "total_metrics": 19,
+          "visible_metrics": 1,
+          "inline_scroll_width": 292,
+          "inline_client_width": 292
+        },
+        "overflow": {
+          "document_scroll_width": 320,
+          "document_client_width": 320,
+          "body_scroll_width": 320,
+          "horizontal": false
+        }
+      },
+      "expanded": {
+        "viewport": {
+          "width": 320,
+          "height": 1000
+        },
+        "removed_selectors": {
+          "lens_icon": 0,
+          "sidebar_mascot": 0,
+          "claude_spinner": 0,
+          "pp_live_dot": 0
+        },
+        "stats": {
+          "inline": {
+            "width": 292,
+            "height": 420
+          },
+          "panel": {
+            "width": 277,
+            "height": 474.0625
+          },
+          "border_top": "0px",
+          "expanded": true,
+          "toggle_visible": true,
+          "toggle_aria_expanded": "true",
+          "total_metrics": 19,
+          "visible_metrics": 19,
+          "inline_scroll_width": 277,
+          "inline_client_width": 277
+        },
+        "overflow": {
+          "document_scroll_width": 320,
+          "document_client_width": 320,
+          "body_scroll_width": 320,
+          "horizontal": false
+        }
+      },
+      "screenshot": "live-observation-live-320-retry.png"
+    },
+    {
+      "route": "/live",
+      "width": 768,
+      "observed_at": "2026-10-10T01:54:44.106Z",
+      "page_errors": [],
+      "console_errors": [],
+      "failed_requests": [],
+      "responses": [
+        {
+          "url": "https://physproof.thisness.us/live",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/speculation",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/source-sans-3-v20-latin-var.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/state?include=sessions,events,sysmetrics",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/crimson-pro-v28-latin-var.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-md",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-nature-meta",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/jetbrains-mono-v21-latin-600.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/intelligence",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/sessions",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/session-continuity",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/heartbeats",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/challenge-platform/[ephemeral-path-omitted]",
+          "status": 302,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/fonts/jetbrains-mono-v21-latin-regular.woff2",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/challenge-platform/[ephemeral-path-omitted]",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/progress",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/cdn-cgi/challenge-platform/[ephemeral-path-omitted]",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/references",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/narratives",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        },
+        {
+          "url": "https://physproof.thisness.us/api/decl-index",
+          "status": 200,
+          "from_cache": false,
+          "from_service_worker": false
+        }
+      ],
+      "main_status": 200,
+      "initial": {
+        "viewport": {
+          "width": 768,
+          "height": 1000
+        },
+        "removed_selectors": {
+          "lens_icon": 0,
+          "sidebar_mascot": 0,
+          "claude_spinner": 0,
+          "pp_live_dot": 0
+        },
+        "stats": {
+          "inline": {
+            "width": 740,
+            "height": 36
+          },
+          "panel": {
+            "width": 740,
+            "height": 36
+          },
+          "border_top": "0px",
+          "expanded": false,
+          "toggle_visible": true,
+          "toggle_aria_expanded": "false",
+          "total_metrics": 19,
+          "visible_metrics": 1,
+          "inline_scroll_width": 740,
+          "inline_client_width": 740
+        },
+        "overflow": {
+          "document_scroll_width": 768,
+          "document_client_width": 768,
+          "body_scroll_width": 768,
+          "horizontal": false
+        }
+      },
+      "expanded": {
+        "viewport": {
+          "width": 768,
+          "height": 1000
+        },
+        "removed_selectors": {
+          "lens_icon": 0,
+          "sidebar_mascot": 0,
+          "claude_spinner": 0,
+          "pp_live_dot": 0
+        },
+        "stats": {
+          "inline": {
+            "width": 740,
+            "height": 241.59375
+          },
+          "panel": {
+            "width": 725,
+            "height": 241.59375
+          },
+          "border_top": "0px",
+          "expanded": true,
+          "toggle_visible": true,
+          "toggle_aria_expanded": "true",
+          "total_metrics": 19,
+          "visible_metrics": 19,
+          "inline_scroll_width": 725,
+          "inline_client_width": 725
+        },
+        "overflow": {
+          "document_scroll_width": 768,
+          "document_client_width": 768,
+          "body_scroll_width": 768,
+          "horizontal": false
+        }
+      },
+      "screenshot": "live-observation-live-768-retry.png"
+    }
+  ],
+  "comparisons": {
+    "graph_decorations_removed": {
+      "passed": true,
+      "graph_controls_and_inspect_panel_retained": true
+    },
+    "header_refinement": {
+      "passed": true,
+      "live_animation_observed": "live-nav-rainbow",
+      "text_and_border_match": true,
+      "identity_header_height_px": 59.546875,
+      "receipt_identity_header_height_rounded_px": 59.55
+    },
+    "compact_stats_1208": {
+      "passed": true,
+      "receipt_height_px": 140.296875,
+      "observed_height_px": 140.296875,
+      "receipt_width_px": 1160,
+      "observed_inline_width_px": 1160,
+      "observed_inner_panel_width_px": 1145,
+      "visible_metrics": 19
+    },
+    "horizontal_overflow": {
+      "passed": true,
+      "successful_widths_by_route": {
+        "/": [
+          390,
+          1208
+        ],
+        "/live": [
+          320,
+          390,
+          768,
+          1208,
+          1288
+        ]
+      }
+    }
+  },
+  "differences_and_limits": [
+    "No observed regression against the three supplied UI receipts.",
+    "At 1208 px the outer #stats-inline is 1160 px wide; expanded inner .pp-stats is 1145 px because the container reserves a 15 px scrollbar gutter. Height matches exactly.",
+    "At 1288 px all 19 metrics are shown by default, with height 118.890625 px; the toggle is hidden and the expanded CSS class is absent. This matches the README height while preserving the layout distinction.",
+    "At 320 px the expanded inner panel is 474.0625 px high inside a 420 px vertical scrolling container. All 19 metric boxes are non-hidden but not simultaneously inside the scroll clip.",
+    "The first mobile Live navigations at 390, 320 and 768 px failed with net::ERR_NAME_NOT_RESOLVED. One fresh-browser retry of each succeeded with HTTP 200, no page or console errors, and no horizontal overflow. Initial failures remain recorded.",
+    "Activity animation was active in the original desktop observations with live data under the existing 120000 ms freshness threshold. No activity data was injected.",
+    "This is live UI evidence only; it does not establish paper publication, current proof counts, data freshness or exact deployed Worker bytes."
+  ],
+  "screenshot_sha256": {
+    "live-observation-graph-1208.png": "f07448b09cbce4beac50271388447ab5eb78185469470c05d7d6d702ca0836a6",
+    "live-observation-live-1208.png": "49027c9f2514cd25ee58e9c36a7ec24bbe8ea1fac76479773da2697ccbdd54cd",
+    "live-observation-live-1288.png": "bdf02eb7fedb39d8e5d0411a281114186413b40fcbe5f9857861434c8fbc9144",
+    "live-observation-graph-390.png": "61d6f7a35059950a5e36c6476ff0950ad291638d190cd1211646e109aa629551",
+    "live-observation-live-390-retry.png": "96742608470ab7771519f1032bd978f6ae641fddb52f14898c5e8290782e2dbc",
+    "live-observation-live-320-retry.png": "6e5fcce22210c3fc6f983532e82f4b050507b161dea8ded78693f63713b5a185",
+    "live-observation-live-768-retry.png": "d422d6bb728662c75b58ab0051b44f1c3ad15d84bc0afa2b75147f0515444180"
+  },
+  "outcome": "PASS: observed live UI matches supplied UI receipts; initial transient DNS failures retained with successful bounded retries."
+}

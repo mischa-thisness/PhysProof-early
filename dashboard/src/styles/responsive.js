@@ -253,7 +253,6 @@ export const RESPONSIVE_CSS = `
   #stickbug-canvas, .stickbug-speech { display: none !important; }
   .search-bar input { width: 150px; }
   .main-3col { grid-template-columns: 1fr 300px; }
-  .sidebar-mascot { width: 300px; }
   .pp-stats { margin-left: 0; }
 }
 
