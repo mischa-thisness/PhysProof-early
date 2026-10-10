@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "id": "s936-codex-hydrogen-controlled-remainder",
+  "kind": "decision",
+  "author": "Codex",
+  "session_id": "936",
+  "investigation_id": "hydrogen-finite-mass",
+  "decision_id": "s936-hydrogen-controlled-remainder",
+  "text": "Can the omitted radiative, higher-order recoil and proton-structure terms be derived with a controlled joint bound for delta26 - R_mass*delta12 on the same two-transition hydrogen model?",
+  "status": "open",
+  "falsifier": "An omitted contribution, incompatible convention, or unbounded parameter dependence prevents the complete correction combination from being compared to the proved 1.067167–1.067171 GHz required interval.",
+  "evidence": [
+    {
+      "label": "Required omitted-transition correction budget",
+      "path": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean"
+    },
+    {
+      "label": "Primary-source finite-mass and remaining-term audit",
+      "path": "META/hydrogen-recoil-936/research-recoil.md"
+    },
+    {
+      "label": "Current construction roadmap",
+      "path": "ROADMAP.md"
+    }
+  ],
+  "recorded_at": "2026-10-10T19:08:26.996201Z"
+}

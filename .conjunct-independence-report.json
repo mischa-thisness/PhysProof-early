@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-10T03:49:49.666191+00:00",
+  "generated": "2026-10-10T19:02:03.061958+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -8335,6 +8335,117 @@
       "evidence_strength": "weak"
     },
     {
+      "name": "HydrogenFiniteMassCertificate",
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+      "line": 138,
+      "kind": "prop-def",
+      "advertised_arity": 9,
+      "top_level_arity": 9,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        "rho",
+        null,
+        "CoulombDirac.couplingBox",
+        null,
+        "CoulombDirac.couplingBox",
+        "CoulombDirac.couplingBox",
+        "CoulombDirac.couplingBox",
+        "CoulombDirac.couplingBox",
+        "hydrogen_2s_6p_2026.consistentWith"
+      ],
+      "conjuncts": [
+        "(\u2200 rho : \u211d, rho \u2208 proton_electron_mass_ratio.interval \u2192 CoulombFiniteMass.massRatioBox rho)",
+        "(\u2200 (a rho scale : \u211d), 0 < a \u2192 CoulombDirac.couplingBox (a ^ 2) \u2192 0 < rho \u2192 \u2200 (s1 : CoulombDirac.RegularPolynomialLevel a 0 (-1)) (s2 : CoulombDirac.RegularPolyn",
+        "(\u2200 x rho : \u211d, CoulombDirac.couplingBox x \u2192 0 < rho \u2192 CoulombFiniteMass.transitionRatio x rho < CoulombDirac.transitionRatio x)",
+        "(\u2200 x rho : \u211d, (CoulombFiniteMass.angularShift x rho 6 1 1 + 2 * CoulombFiniteMass.angularShift x rho 6 1 (-2)) / 3 = 0)",
+        "(\u2200 x rho nu12 : \u211d, CoulombDirac.couplingBox x \u2192 CoulombFiniteMass.massRatioBox rho \u2192 nu12 \u2208 hydrogen_1s_2s.interval \u2192 (-5148000 : \u211d) \u2264 (CoulombFiniteMass.transi",
+        "(\u2200 x rho scale delta12 delta26 : \u211d, CoulombDirac.couplingBox x \u2192 CoulombFiniteMass.massRatioBox rho \u2192 scale * CoulombFiniteMass.transition12 x rho + delta12 \u2208 h",
+        "(\u2200 x rho scale : \u211d, CoulombDirac.couplingBox x \u2192 0 < rho \u2192 scale * CoulombFiniteMass.transition12 x rho \u2208 hydrogen_1s_2s.interval \u2192 scale * CoulombFiniteMass.tr",
+        "(\u2200 x rho : \u211d, CoulombDirac.couplingBox x \u2192 0 < rho \u2192 \u2203 scale : \u211d, 0 < scale \u2227 scale * CoulombFiniteMass.transition12 x rho = (hydrogen_1s_2s.value : \u211d))",
+        "\u00ac hydrogen_2s_6p_2026.consistentWith hydrogenFiniteMassBand"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": "rho",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": "CoulombDirac.couplingBox",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 3,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 4,
+          "head": "CoulombDirac.couplingBox",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 5,
+          "head": "CoulombDirac.couplingBox",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 6,
+          "head": "CoulombDirac.couplingBox",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 7,
+          "head": "CoulombDirac.couplingBox",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 8,
+          "head": "hydrogen_2s_6p_2026.consistentWith",
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 6,
+          "witness": {
+            "name": "hydrogen2026_refutes_leading_band",
+            "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+            "line": 129,
+            "instance": "hydrogenLeadingBand"
+          }
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 1,
+        "searchable_conjuncts": 7,
+        "not_applicable": 2,
+        "verdict": "independence NOT established \u2014 1/7 conjuncts have a bare negation witness, none with the siblings established alongside"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak"
+    },
+    {
       "name": "FiniteIntensityModel",
       "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
       "line": 73,
@@ -10336,14 +10447,14 @@
     }
   ],
   "stats": {
-    "files_scanned": 679,
-    "declarations_scanned": 16477,
-    "predicates_with_arity_ge_3": 124,
+    "files_scanned": 683,
+    "declarations_scanned": 16516,
+    "predicates_with_arity_ge_3": 125,
     "arity_earned": 1,
     "arity_partially_earned": 0,
-    "arity_unaudited": 115,
+    "arity_unaudited": 116,
     "predicates_with_suspicious_pairs": 8,
-    "theorem_conjunctions_seen": 413,
+    "theorem_conjunctions_seen": 414,
     "theorem_conjunctions_flagged": 15,
     "instance_duplicate_components": 45,
     "total_findings": 68

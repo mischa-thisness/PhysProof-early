@@ -1,10 +1,34 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-10T04:16:31.206831+00:00",
-  "source_revision": "05df2e660423cef941f1eb5b840e4f02db01aa00",
+  "generated_at": "2026-10-10T19:16:32.179970+00:00",
+  "source_revision": "87cb6529cb3d5eb119eb0c639c8f0d9f33bc5ad8",
   "session_activity": {
     "status": "available",
     "items": [
+      {
+        "id": "s936-codex-papers-plain-language",
+        "session_id": "936",
+        "title": "Plain-language explanations for all 66 sections of two papers",
+        "outcome": "Prepared and independently reviewed 40 explanations for Compassionate Intelligence and 26 for The Heritable Whole. Each has an analogy fidelity rating, justification and explicit limit; local browser contracts and the refreshed Heritable PDF pass.",
+        "author": "Codex",
+        "recorded_at": "2026-10-10T18:36:53.761047Z",
+        "record_path": "JOURNAL/continuity/s936-codex-papers-plain-language.json",
+        "investigation_id": "papers-plain-language",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s936-codex-compassionate-paper-publication",
+        "session_id": "936",
+        "title": "Compassionate Intelligence published in the Papers gallery",
+        "outcome": "The complete reading edition, permanent catalog entry and four original downloads are publicly available and pass browser and exact-byte verification. The separately verified formal supplement is published as a review archive without changing the integrated theorem population.",
+        "author": "Codex",
+        "recorded_at": "2026-10-10T14:18:14.277089Z",
+        "record_path": "JOURNAL/continuity/s936-codex-compassionate-paper-publication.json",
+        "investigation_id": "compassionate-paper-publication",
+        "evidence_valid": true,
+        "conflict": false
+      },
       {
         "id": "s936-codex-hydrogen-correction-outcome",
         "session_id": "936",
@@ -14,6 +38,18 @@
         "recorded_at": "2026-10-10T04:15:29.279211Z",
         "record_path": "JOURNAL/continuity/s936-codex-hydrogen-correction-outcome.json",
         "investigation_id": null,
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "6f426127-091e-40a6-a7cc-bb9e560504b6",
+        "session_id": "936",
+        "title": "Nine source audits separate flags from scientific conclusions",
+        "outcome": "Five false benchmark flags and four passing records now have hash-bound source audits, exact declaration links, primary-source notes and explicit limitations. Signed source was integrated into main at 3c2285bbbf after a full cached build and browser checks. Normal publication remains pending fresh compiler artifacts.",
+        "author": "Codex",
+        "recorded_at": "2026-10-10T03:30:51.107776Z",
+        "record_path": "JOURNAL/continuity/6f426127-091e-40a6-a7cc-bb9e560504b6.json",
+        "investigation_id": "honest-ledger-evidence",
         "evidence_valid": true,
         "conflict": false
       },
@@ -108,6 +144,15 @@
         "status": "answered",
         "evidence_valid": true,
         "conflict": true
+      },
+      {
+        "id": "f6d24d6b-a6bd-43c0-b4e8-a2590b348935",
+        "author": "Codex",
+        "recorded_at": "2026-10-10T04:54:59.637349Z",
+        "summary": "Published the reconciled source at a93c6d7fc through the complete normal deployment. All six current false benchmark flags and four passing records have current source audits. The 356-row catalogue preserves 16 separately reviewed derivation trails, the hydrogen correction chain and the Heritable Whole paper. Full local build: 8996 jobs; ten generator tests; 83 browser assertions; 16 production core browser checks; 11 API routes; full header freshness exit 0. Public Worker bytes, catalogue, Lean source files, Atlas and Progress agree. No measurement, uncertainty, band, flag or Lean statement changed in this audit integration. The source snapshot includes prior independently replayed proof work; no new independent replay of this integration is claimed.",
+        "status": "verified",
+        "evidence_valid": true,
+        "conflict": false
       }
     ],
     "latest_session": "936",
@@ -1140,12 +1185,61 @@
           },
           {
             "name": "PhysProof.CoulombDirac.transitionRatio_bounds",
-            "file": "PhysProof/Computable/HydrogenDiracEnclosure.lean",
+            "file": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
             "line": 155
           }
         ],
         "limits": [
           "A non-vacuous, one-body point-nucleus radial polynomial model with external deterministic input intervals. Full operator construction, two-body recoil, radiative and finite-size corrections, covariance and a complete QED remainder remain open. The remaining budget is not an isolated Lamb shift. No extra experimental row or project-axiom discharge is counted."
+        ],
+        "status": "verified"
+      },
+      {
+        "id": "hydrogen-finite-mass-correction",
+        "label": "A finite-mass model sharpens the missing hydrogen correction",
+        "session": 936,
+        "before": "The derived one-body Coulomb–Dirac model leaves 1.062022–1.062026 GHz unexplained after fitting the first transition. A common reduced-mass rescaling cannot change its ratio.",
+        "after": "The displayed CODATA finite-mass terms lower the ratio for every positive mass ratio on the coupling box. Their angular centroid term cancels; the remaining quadratic term shifts the calibrated prediction by −5.148 to −5.142 MHz on the input envelope. Both omitted transition corrections must then supply a combination of 1.067167–1.067171 GHz.",
+        "source": {
+          "name": "PhysProof.hydrogen_finite_mass_certificate",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+          "line": 171,
+          "kind": "theorem"
+        },
+        "supporting_sources": [
+          {
+            "name": "PhysProof.CoulombFiniteMass.quadraticEnergy_eq_binding",
+            "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+            "line": 56
+          },
+          {
+            "name": "PhysProof.CoulombFiniteMass.angular_centroid_cancels",
+            "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+            "line": 67
+          },
+          {
+            "name": "PhysProof.CoulombFiniteMass.transitionRatio_lt_dirac",
+            "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+            "line": 129
+          },
+          {
+            "name": "PhysProof.CoulombFiniteMass.transitionRatio_bounds",
+            "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+            "line": 159
+          },
+          {
+            "name": "PhysProof.hydrogen_omitted_terms_must_meet_budget",
+            "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+            "line": 73
+          },
+          {
+            "name": "PhysProof.hydrogen_excludes_displayed_mass_model",
+            "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+            "line": 113
+          }
+        ],
+        "limits": [
+          "The finite-mass formula is specified from CODATA Eq. (30); the new proofs derive its algebraic consequences using the existing one-body energy. They do not derive that physical law from project axioms. The mass-ratio envelope [1836.15267, 1836.15268] contains the existing adjusted input. Higher-order recoil, radiation, nuclear size, covariance and a controlled physical remainder remain open. An existing observation gains one further failed comparison, not an extra benchmark row or project-axiom discharge. Source review, local compilation and independent replay are separate evidence."
         ],
         "status": "verified"
       }
@@ -1460,7 +1554,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "05df2e660423cef941f1eb5b840e4f02db01aa00",
+      "to_revision": "87cb6529cb3d5eb119eb0c639c8f0d9f33bc5ad8",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1472,7 +1566,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "05df2e660423cef941f1eb5b840e4f02db01aa00",
+          "to_revision": "87cb6529cb3d5eb119eb0c639c8f0d9f33bc5ad8",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1630,11 +1724,11 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "05df2e660423cef941f1eb5b840e4f02db01aa00",
+      "revision": "87cb6529cb3d5eb119eb0c639c8f0d9f33bc5ad8",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "353a62ecca3944e6fe8b5536fa0ea9c85d8f5025a661982222c5eeca9161a34e"
+      "fingerprint": "2db16c234ee79e232566ee6fa0ca32286890a9d6f654c14d87632a84fb7d1857"
     },
     "replay": {
       "status": "unavailable",
@@ -1656,7 +1750,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-10T03:49:26.101870+00:00",
+      "recorded_at": "2026-10-10T19:05:41.745325+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1666,21 +1760,21 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 680,
+      "modules_measured": 684,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 7752
+      "excluded_unresolved_consumers": 7765
     },
     "census_status": "available",
     "census_binding": "source-mtime",
     "annotation_status": "available",
-    "annotation_revision": "36014a716d72497687901dd1bd1ad13618a69b42",
-    "review_lag_commits": 1,
+    "annotation_revision": "d9c07b698a025479c9021510ddaf3b3214dcf306",
+    "review_lag_commits": 2,
     "fingerprints": {
-      "lean_sources": "353a62ecca3944e6fe8b5536fa0ea9c85d8f5025a661982222c5eeca9161a34e",
-      "census": "2c1a382c3aae9d7008b2eca366811dfe529082e6744dd27769f657e9cf08b005",
-      "annotations": "a965c0dbd31e069c10c3e2d493c35e71b7e9c9d38b95c257057b54a72d943e80"
+      "lean_sources": "2db16c234ee79e232566ee6fa0ca32286890a9d6f654c14d87632a84fb7d1857",
+      "census": "e860ed9d86057f424cc2b49952af4ba4c5184925e7ea00adeba28d5c6d4184d4",
+      "annotations": "2a1f0e4412e9786ce7a22aef0a2c3c69dd785f812f6e94d25dc2046f21473318"
     }
   }
 }

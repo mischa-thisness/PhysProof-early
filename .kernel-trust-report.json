@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-10T03:49:58.577294+00:00",
+  "generated": "2026-10-10T19:02:14.849818+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -2052,6 +2052,7 @@
     "PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness": "kernel-pure",
     "PhysProof.Physics.Quantum.CoulombDiracQuantization": "kernel-pure",
     "PhysProof.Physics.Quantum.CoulombDomain": "kernel-pure",
+    "PhysProof.Physics.Quantum.CoulombFiniteMass": "kernel-pure",
     "PhysProof.Physics.Quantum.CoulombGraphExtension": "kernel-pure",
     "PhysProof.Physics.Quantum.CoulombGreen": "kernel-pure",
     "PhysProof.Physics.Quantum.CoulombRealization": "kernel-pure",
@@ -2175,7 +2176,10 @@
     "PhysProof.Validation.ParticlePhysics.GlueballTest": "kernel-pure",
     "PhysProof.Validation.ParticlePhysics.HiggsTest": "kernel-pure",
     "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test": "kernel-pure",
+    "PhysProof.Validation.ParticlePhysics.HydrogenDiracEnclosure": "kernel-pure",
     "PhysProof.Validation.ParticlePhysics.HydrogenLikeLadderTest": "kernel-pure",
+    "PhysProof.Validation.ParticlePhysics.HydrogenRecoilEnclosure": "kernel-pure",
+    "PhysProof.Validation.ParticlePhysics.HydrogenRecoilTest": "kernel-pure",
     "PhysProof.Validation.ParticlePhysics.HydrogenSpectrumTest": "kernel-pure",
     "PhysProof.Validation.ParticlePhysics.LambShiftTest": "kernel-pure",
     "PhysProof.Validation.ParticlePhysics.MuonGMinus2Test": "kernel-pure",
@@ -2233,9 +2237,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 679,
-    "modules": 679,
-    "import_edges": 1536,
+    "files_scanned": 683,
+    "modules": 683,
+    "import_edges": 1541,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2254,12 +2258,12 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 605,
+      "kernel-pure": 609,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 68
     },
     "module_tier_pct": {
-      "kernel-pure": 89.1,
+      "kernel-pure": 89.2,
       "compiler-trusted-direct": 0.9,
       "compiler-trusted-transitive": 10.0
     },
