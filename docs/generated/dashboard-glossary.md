@@ -1642,6 +1642,15 @@ Legacy entry · wording and analogy fidelity need review
 
 Legacy entry · wording and analogy fidelity need review
 
+## Superconducting flux and Josephson metrology {#josephson-metrology}
+
+<p class="entry-definition">Superconducting metrology relates flux, voltage and frequency through the flux quantum <em>h</em>/(2<em>e</em>) and Josephson constant 2<em>e</em>/<em>h</em>. PhysProof proves integer winding from a single-valued phase, differentiates a specified constant-voltage phase law, and checks exact arithmetic on the chosen SI constants. The Cooper-pair charge and phase law are model inputs; this does not derive a junction from its microscopic material.</p>
+<!--P:josephson-metrology--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="25" cy="39" r="15"/><path d="M25 24V39L35 31"/><path d="M46 57H56V44H66V31H75" stroke="var(--ok)"/><path d="M44 20V62H76" stroke="var(--fg-dim)"/></svg></div><p class="plain-text">A phase that returns to its starting point counts whole turns; a phase that turns steadily acts like a clock. The analogy explains the winding and rate, while the coupling to flux or voltage remains a physical modelling assumption. Fidelity: 82/100.</p></div></details><!--/P-->
+<p><strong>Example.</strong> The idealized 10 GHz first Shapiro-step calculation gives about 20.678 microvolts. It is a model calculation, not a new measurement.</p>
+<p>Source: <code>PhysProof/Physics/CondensedMatter/JosephsonRelation.lean</code>, especially <code>flux_quantized</code>, <code>josephson_ac_voltage</code> and <code>shapiroStepMicroVolt</code>. Read the application and its scope in <a href="/materials-technology">From Proof to Prototype</a>.</p>
+
+Reviewed 2026-10-10 against source revision 48ee95d0d934
+
 ## Bekenstein bound {#bekenstein}
 
 <p class="entry-definition">Upper bound on the information $I$ that can be contained in a region of space with radius $R$ and energy $E$:</p>

@@ -85,6 +85,9 @@ KNOWN_PAPER_DIRS = {
     "learning-curve",
     # heritable-whole: symbiogenesis glossary entry distinguishes contact from inheritance.
     "heritable-whole",
+    # materials-technology: Josephson metrology plus existing Landauer, CHSH,
+    # Schmidt decomposition, tight-binding and falsifier entries.
+    "materials-technology",
     "modules",
     "language-of-thought", "objectivity-geometry", "proof-indigestion",
     "quantum-cyclic-universe",

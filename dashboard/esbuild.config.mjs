@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 // This paper has authored Markdown + interactive assets as canonical inputs.
 // Regenerate before bundling on every build/deploy; stale HTML must not ship.
 execFileSync('python3', [fileURLToPath(new URL('../Papers/heritable-whole/build.py', import.meta.url))], { stdio: 'inherit' });
+execFileSync('python3', [fileURLToPath(new URL('../Papers/materials-technology/build.py', import.meta.url))], { stdio: 'inherit' });
 
 execFileSync('node', [fileURLToPath(new URL('../scripts/build-astra-nature.mjs', import.meta.url))], { stdio: 'inherit' });
 

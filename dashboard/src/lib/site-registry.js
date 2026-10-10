@@ -134,6 +134,10 @@ export const SITE_PAGES = [
     href: '/heritable-whole', label: 'The Heritable Whole', section: 'paper', date: 'October 2026 · Research synthesis', ownPaperStyle: true, fixedTheme: 'light',
     thesis: 'A causal framework for computational life: separate discovery, persistence and heritable integration, with model derivations, interactive explanations and proposed experiments.',
   },
+  {
+    href: '/materials-technology', label: 'From Proof to Prototype', section: 'paper', date: 'October 2026 · Applications guide', ownPaperStyle: true, fixedTheme: 'light',
+    thesis: 'What PhysProof can predict for materials and technology: six applications connect formal bounds, model assumptions and measurements.',
+  },
 
   // ---- pillar / theorem papers (near-orphans until the /papers gallery) ---
   {
