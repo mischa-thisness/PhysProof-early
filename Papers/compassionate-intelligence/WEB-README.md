@@ -31,3 +31,21 @@ dashboard build. It checks four download hashes, all 27 reference anchors, both
 figures, rendered mathematics, unique IDs, internal links, shared navigation,
 and the searchable card at desktop, tablet and phone widths. An optional
 `--url https://physproof.thisness.us` repeats those checks against production.
+
+## Plain-language companion
+
+`plain-language.json` contains an authored explanation for every manuscript
+section and subsection, including the abstract, appendix and references. Each
+entry includes an analogy, an integer fidelity rating, a justification and an
+explicit limit. The rating is an editorial judgment about the analogy, not a
+probability or a grade of scientific evidence. The renderer uses the project's
+shared `scripts/plg_lib.py` confidence bands and rejects missing or reordered
+sections. The explanatory layer is separate from the frozen manuscript assets.
+
+`Papers/plain_language.py`, `plain-language.css` and `plain-language.js` render
+the accessible disclosure boxes and generate `plain-language.md`, served at
+`/compassionate-intelligence/plain-language.md`. All these inputs are included
+in the web receipt. Explanations start expanded, survive disabled JavaScript,
+and can be collapsed individually or together. `tests/papers-plain-language.mjs`
+checks section coverage, exact text, downloads, keyboard use, print state and
+desktop/mobile layout for both papers; it also accepts `--url` for live readback.

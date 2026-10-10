@@ -41,11 +41,13 @@ import { LEARNING_CURVE_PAPER_HTML } from './assets/learning-curve-paper.js';
 // Canonical, self-contained source: bundled directly so edits cannot leave a stale copy.
 import HERITABLE_WHOLE_PAPER_HTML from '../../Papers/heritable-whole/index.html';
 import HERITABLE_WHOLE_PAPER_MD from '../../Papers/heritable-whole/paper.md';
+import HERITABLE_WHOLE_PLAIN_LANGUAGE from '../../Papers/heritable-whole/plain-language.md';
 import HERITABLE_WHOLE_PAPER_PDF from '../../Papers/heritable-whole/paper.pdf';
 import HERITABLE_WHOLE_BIBLIOGRAPHY from '../../Papers/heritable-whole/bibliography.json';
 import HERITABLE_WHOLE_CLAIM_AUDIT from '../../Papers/heritable-whole/claim-audit.json';
 import COMPASSIONATE_INTELLIGENCE_HTML from '../../Papers/compassionate-intelligence/index.html';
 import COMPASSIONATE_INTELLIGENCE_MD from '../../Papers/compassionate-intelligence/paper.md';
+import COMPASSIONATE_INTELLIGENCE_PLAIN_LANGUAGE from '../../Papers/compassionate-intelligence/plain-language.md';
 import COMPASSIONATE_INTELLIGENCE_PDF from '../../Papers/compassionate-intelligence/compassionate-intelligence.pdf';
 import COMPASSIONATE_INTELLIGENCE_BIB from '../../Papers/compassionate-intelligence/refs.bib';
 import COMPASSIONATE_INTELLIGENCE_REVIEW from '../../Papers/compassionate-intelligence/compassionate-intelligence-review-bundle.zip';
@@ -671,6 +673,13 @@ export default {
           })
         });
       }
+      if (path === "/heritable-whole/plain-language.md") {
+        return new Response(HERITABLE_WHOLE_PLAIN_LANGUAGE, { headers: {
+          ...securityHeaders, "Content-Type": "text/markdown; charset=utf-8",
+          "Content-Disposition": 'attachment; filename="heritable-whole-in-plain-language.md"',
+          "Cache-Control": "public, max-age=300"
+        }});
+      }
       if (path === "/heritable-whole/paper.md") {
         return new Response(HERITABLE_WHOLE_PAPER_MD, {
           headers: withSecurityHeaders({
@@ -703,6 +712,7 @@ export default {
         });
       }
       const compassionateDownloads = {
+        "/compassionate-intelligence/plain-language.md": [COMPASSIONATE_INTELLIGENCE_PLAIN_LANGUAGE, "text/markdown; charset=utf-8", 'attachment; filename="compassionate-intelligence-in-plain-language.md"'],
         "/compassionate-intelligence/paper.pdf": [COMPASSIONATE_INTELLIGENCE_PDF, "application/pdf", 'inline; filename="compassionate-intelligence.pdf"'],
         "/compassionate-intelligence/paper.md": [COMPASSIONATE_INTELLIGENCE_MD, "text/markdown; charset=utf-8", 'attachment; filename="compassionate-intelligence.md"'],
         "/compassionate-intelligence/refs.bib": [COMPASSIONATE_INTELLIGENCE_BIB, "application/x-bibtex; charset=utf-8", 'attachment; filename="compassionate-intelligence.bib"'],

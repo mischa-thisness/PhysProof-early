@@ -10,6 +10,7 @@
 <style>{{STYLE}}</style>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
 <script>
+{{PLAIN_LANGUAGE_SCRIPT}}
 document.addEventListener('DOMContentLoaded', function () {
   if (window.matchMedia('(max-width:900px)').matches) {
     document.querySelector('.ci-contents details').open = false;
@@ -45,7 +46,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <aside class="ci-contents"><details open><summary>In this paper</summary><nav aria-label="Paper contents"><ol>{{CONTENTS}}</ol></nav></details><p class="ci-glossary"><a href="/glossary#value-of-information">Value of information</a><br><a href="/glossary#functional-care">Functional care</a></p></aside>
 <article id="manuscript" class="ci-manuscript" tabindex="-1">{{MANUSCRIPT}}</article>
 </div>
-<footer class="ci-footer"><p>The PDF, Markdown, bibliography and review archive retain the completed manuscript’s original bytes. The archive includes the formal overlay, source hashes, build and dependency-audit records, and technical reviews.</p><a href="/papers">Explore the paper collection</a></footer>
+<footer class="ci-footer"><p>The PDF, manuscript Markdown, bibliography and review archive retain the completed manuscript’s original bytes. The plain-language explanations are an editorial companion to that manuscript, available on this page and in their own download. The archive includes the formal overlay, source hashes, build and dependency-audit records, and technical reviews.</p><a href="/papers">Explore the paper collection</a></footer>
 </main>
 </body>
 </html>

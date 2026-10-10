@@ -14,11 +14,17 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import sys
 
 HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent))
+from plain_language import assets, attach_explanations, load_sections, markdown_guide, reader_intro
+
 INPUTS = ('paper.md', 'refs.bib', 'build_web.py', 'web-style.css',
           'web-template.html', 'figures/physical-care-loop.svg',
-          'figures/binary-information-value.svg')
+          'figures/binary-information-value.svg', 'plain-language.json',
+          '../plain_language.py', '../plain-language.css', '../plain-language.js',
+          '../../scripts/plg_lib.py')
 
 
 def digest(path):
@@ -30,12 +36,15 @@ def sources():
 
 
 def check():
+    entries = load_sections(HERE)
     receipt = json.loads((HERE / 'web-receipt.json').read_text())
     if receipt['source_sha256'] != sources():
         raise SystemExit('Reading edition inputs changed. Run build_web.py to regenerate.')
     if receipt['html_sha256'] != digest(HERE / 'index.html'):
         raise SystemExit('Reading edition HTML differs from its receipt.')
-    print('Compassionate intelligence: reading edition matches all seven source inputs.')
+    if (HERE / 'plain-language.md').read_text() != markdown_guide(HERE, entries):
+        raise SystemExit('Plain-language download is stale. Run build_web.py.')
+    print(f'Compassionate intelligence: all {len(INPUTS)} reading inputs and {len(entries)} explanations match.')
 
 
 def build():
@@ -78,18 +87,24 @@ def build():
     toc = ''.join('<li><a href="#' + html.escape(anchor, quote=True) + '">' +
                   re.sub('<[^>]+>', '', label) + '</a></li>' for anchor, label in headings)
     template = (HERE / 'web-template.html').read_text()
-    output = template.replace('{{STYLE}}', (HERE / 'web-style.css').read_text())
+    entries = load_sections(HERE)
+    rendered = reader_intro(len(entries), HERE.name) + attach_explanations(rendered, entries)
+    explanation_css, explanation_js = assets()
+    output = template.replace('{{STYLE}}', (HERE / 'web-style.css').read_text() + '\n' + explanation_css)
+    output = output.replace('{{PLAIN_LANGUAGE_SCRIPT}}', explanation_js)
     output = output.replace('{{CONTENTS}}', toc).replace('{{MANUSCRIPT}}', rendered)
     if '{{' in output or '}}' in output:
         # TeX contains braces; only named template placeholders are unresolved.
-        if re.search(r'\{\{(?:STYLE|CONTENTS|MANUSCRIPT)\}\}', output):
+        if re.search(r'\{\{(?:STYLE|CONTENTS|MANUSCRIPT|PLAIN_LANGUAGE_SCRIPT)\}\}', output):
             raise SystemExit('Unresolved reading-edition placeholder.')
     (HERE / 'index.html').write_text(output)
+    (HERE / 'plain-language.md').write_text(markdown_guide(HERE, entries))
     receipt = {'schema_version': 1, 'source_sha256': sources(),
                'html_sha256': digest(HERE / 'index.html'),
                'pandoc': subprocess.check_output([pandoc, '--version'], text=True).splitlines()[0],
                'figures_embedded': count, 'reference_entries': len(re.findall(r'id="ref-', rendered)),
-               'scope': 'Deterministic reading-edition conversion of the reviewed manuscript; no new proof or experimental validation.'}
+               'plain_language_sections': len(entries),
+               'scope': 'Reviewed manuscript with a separately authored, confidence-rated explanatory layer; no new proof or experimental validation.'}
     (HERE / 'web-receipt.json').write_text(json.dumps(receipt, indent=2) + '\n')
     check()
 
