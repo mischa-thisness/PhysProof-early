@@ -1,0 +1,121 @@
+Local full-build log excerpt; the receipt records the full log hash.
+info: PhysProof/Interactive/Explore.lean:189:0: true
+info: PhysProof/Interactive/Explore.lean:190:0: true
+info: PhysProof/Interactive/Explore.lean:204:0: PhysProof.z_boson_mass : Measurement
+info: PhysProof/Interactive/Explore.lean:208:0: PhysProof.z_boson_mass_consistent : z_boson_mass.consistentWith (Set.Icc 88 95)
+info: PhysProof/Interactive/Explore.lean:212:0: PhysProof.neutron_heavier_than_proton :
+  ↑proton_mass_mev.value + ↑proton_mass_mev.uncertainty < ↑neutron_mass_mev.value - ↑neutron_mass_mev.uncertainty
+info: PhysProof/Interactive/Explore.lean:216:0: PhysProof.lepton_mass_hierarchy :
+  ↑electron_mass_mev.value + ↑electron_mass_mev.uncertainty < ↑muon_mass_mev.value - ↑muon_mass_mev.uncertainty ∧
+    ↑muon_mass_mev.value + ↑muon_mass_mev.uncertainty < ↑tau_lepton_mass.value - ↑tau_lepton_mass.uncertainty
+info: PhysProof/Interactive/Explore.lean:225:0: PhysProof.alpha_inverse_codata2022 : Measurement
+info: PhysProof/Interactive/Explore.lean:229:0: PhysProof.alpha_codata_shift_detected : alpha_inverse_codata2018.disjointFrom alpha_inverse_codata2022
+info: PhysProof/Interactive/Explore.lean:233:0: PhysProof.alpha_s_mz : Measurement
+info: PhysProof/Interactive/Explore.lean:242:0: PhysProof.hensen2015 : Measurement
+info: PhysProof/Interactive/Explore.lean:246:0: PhysProof.hensen_violates_lhv : ¬hensen2015.consistentWith (Set.Icc 0 2)
+info: PhysProof/Interactive/Explore.lean:249:0: PhysProof.hensen_consistent_with_qm : hensen2015.consistentWith (Set.Icc 0 (2 * √2))
+info: PhysProof/Interactive/Explore.lean:252:0: PhysProof.lhv_falsified_by_hensen (T : Prop) (hT : T → hensen2015.consistentWith (Set.Icc 0 2)) : ¬T
+info: PhysProof/Interactive/Explore.lean:264:0: noether_conservation : ∀ (L : AutonomousLagrangian ℝ) (sym : ActionSymmetry L) (q : ℝ → ℝ),
+  isEulerLagrange L q →
+    ContDiff ℝ 2 q →
+      ContDiff ℝ 2 (Function.uncurry L.toFun) →
+        ∀ (t : ℝ), HasDerivAt (fun s ↦ NoetherCharge L sym (q s) (deriv q s)) 0 t
+info: PhysProof/Interactive/Explore.lean:268:0: translation_symmetry_implies_momentum_conservation : ∀ (L : AutonomousLagrangian ℝ) (q : ℝ → ℝ),
+  isEulerLagrange L q →
+    ContDiff ℝ 2 q →
+      ContDiff ℝ 2 (Function.uncurry L.toFun) →
+        (∀ (a x v : ℝ), L.toFun (x + a) v = L.toFun x v) →
+          ∀ (t : ℝ), HasDerivAt (fun s ↦ deriv (L.toFun (q s)) (deriv q s)) 0 t
+info: PhysProof/Interactive/Explore.lean:271:0: time_translation_implies_energy_conservation : ∀ (L : AutonomousLagrangian ℝ) (q : ℝ → ℝ),
+  isEulerLagrange L q →
+    ContDiff ℝ 2 q →
+      ContDiff ℝ 2 (Function.uncurry L.toFun) →
+        ∀ (t : ℝ),
+          HasDerivAt (fun s ↦ (fderiv ℝ (fun v ↦ L.toFun (q s) v) (deriv q s)) (deriv q s) - L.toFun (q s) (deriv q s))
+            0 t
+info: PhysProof/Interactive/Explore.lean:274:0: @rotation_symmetry_implies_angular_momentum_conservation : ∀ {n : ℕ}
+  (L : AutonomousLagrangian (EuclideanSpace ℝ (Fin n))) (q : ℝ → EuclideanSpace ℝ (Fin n)),
+  (∀ (R : Matrix (Fin n) (Fin n) ℝ),
+      R * R.transpose = 1 →
+        R.det = 1 →
+          ∀ (x v : EuclideanSpace ℝ (Fin n)),
+            L.toFun ((EuclideanSpace.equiv (Fin n) ℝ).symm (R.mulVec ((EuclideanSpace.equiv (Fin n) ℝ) x)))
+                ((EuclideanSpace.equiv (Fin n) ℝ).symm (R.mulVec ((EuclideanSpace.equiv (Fin n) ℝ) v))) =
+              L.toFun x v) →
+    ContDiff ℝ 2 q →
+      ContDiff ℝ 2 (Function.uncurry L.toFun) →
+        (∀ (t : ℝ),
+            HasDerivAt (fun s ↦ fderiv ℝ (L.toFun (q s)) (deriv q s)) (fderiv ℝ (fun x ↦ L.toFun x (deriv q t)) (q t))
+              t) →
+          (∀ (ξ : Matrix (Fin n) (Fin n) ℝ),
+              ξ.transpose = -ξ →
+                ∀ (x v : EuclideanSpace ℝ (Fin n)),
+                  (fderiv ℝ (fun x' ↦ L.toFun x' v) x)
+                        ((EuclideanSpace.equiv (Fin n) ℝ).symm (ξ.mulVec ((EuclideanSpace.equiv (Fin n) ℝ) x))) +
+                      (fderiv ℝ (L.toFun x) v)
+                        ((EuclideanSpace.equiv (Fin n) ℝ).symm (ξ.mulVec ((EuclideanSpace.equiv (Fin n) ℝ) v))) =
+                    0) →
+            ∀ (ξ : Matrix (Fin n) (Fin n) ℝ),
+              ξ.transpose = -ξ →
+                ∀ (t : ℝ),
+                  HasDerivAt
+                    (fun s ↦
+                      have qCoord := (EuclideanSpace.equiv (Fin n) ℝ) (q s);
+                      have _vCoord := (EuclideanSpace.equiv (Fin n) ℝ) (deriv q s);
+                      (fderiv ℝ (L.toFun (q s)) (deriv q s)) ((EuclideanSpace.equiv (Fin n) ℝ).symm (ξ.mulVec qCoord)))
+                    0 t
+info: PhysProof/Interactive/Explore.lean:282:0: ConstructorTheory.Task : Type u_1 → Type u_1
+info: PhysProof/Interactive/Explore.lean:285:0: @ConstructorTheory.Task.IsPossible : {S : Type u_1} → ConstructorTheory.Task S → Prop
+info: PhysProof/Interactive/Explore.lean:288:0: @ConstructorTheory.Task.compose : {S : Type u_1} →
+  ConstructorTheory.Task S → ConstructorTheory.Task S → ConstructorTheory.Task S
+info: PhysProof/Interactive/Explore.lean:295:0: fredkinGate_bijective : Function.Bijective fredkinGate
+info: PhysProof/Interactive/Explore.lean:298:0: toffoliGate_bijective : Function.Bijective toffoliGate
+info: PhysProof/Interactive/Explore.lean:301:0: @reversible_CA_information_conservation : ∀ {S : Type u_1} [inst : Fintype S] [inst_1 : DecidableEq S]
+  (ca : CellularAutomaton S), ca.IsReversible → ∀ (n : ℕ), Function.Injective fun x ↦ ca.evolve x n
+info: PhysProof/Interactive/Explore.lean:310:0: yang_mills_existence_and_mass_gap : ∀ (G : Type u_1) [inst : TopologicalSpace G] [inst_1 : Group G]
+  [inst_2 : CompactSimpleLieGroup G] (H_space : Type) [hnag : NormedAddCommGroup H_space]
+  [hips : InnerProductSpace ℂ H_space] [hcs : CompleteSpace H_space]
+  (qft : WightmanTheory (yangMillsFieldContent G) H_space) (classicalAction : (MinkowskiSpace → ℝ) → ℝ)
+  (eulerLagrangeOp : (MinkowskiSpace → ℝ) → MinkowskiSpace → ℝ),
+  qft.isNontrivial →
+    ∀ (Δ : ℝ),
+      0 < Δ →
+        qft.hasMassGap Δ →
+          qft.hasClassicalLimit classicalAction eulerLagrangeOp →
+            ∃ H_space x x_1,
+              ∃ (x_2 : CompleteSpace H_space),
+                ∃ qft,
+                  qft.isNontrivial ∧
+                    (∃ Δ, 0 < Δ ∧ qft.hasMassGap Δ) ∧ qft.hasClassicalLimit classicalAction eulerLagrangeOp
+warning: PhysProof/Interactive/Explore.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Interactive/Explore.lean:53:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Interactive/Explore.lean:55:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Interactive/Explore.lean:56:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Interactive/Explore.lean:77:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Interactive/Explore.lean:86:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8999/9000] Built PhysProof (28s)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/packages/Cli/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/packages/batteries/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/packages/Qq/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/packages/aesop/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/packages/proofwidgets/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/packages/importGraph/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/packages/plausible/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/packages/mathlib/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/packages/quantumInfo/.lake/build/lib/lean:/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/PhysProof.lean -o /home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/build/lib/lean/PhysProof.olean -i /home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/build/lib/lean/PhysProof.ilean -c /home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/build/ir/PhysProof.c --setup /home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.lake/build/ir/PhysProof.setup.json --json
+warning: PhysProof.lean:1216:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof.lean:1310:0: -- Found 0 errors in 18786 declarations (plus 20642 automatically generated ones) in PhysProof with 6 linters
+
+
+-- All linting checks passed!
+✔ [9000/9000] Ran PhysProof/PhysProof:default
+Build completed successfully (9000 jobs).

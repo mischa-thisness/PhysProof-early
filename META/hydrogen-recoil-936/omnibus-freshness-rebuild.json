@@ -1,0 +1,14 @@
+{
+  "recorded_at": "2026-10-10T19:03:25.096613+00:00",
+  "reason": "Byte-identical generated Omnibus source had newer mtime than compiler artifact; remove generated module artifacts and perform a real full wrapper build. No source or fingerprint change.",
+  "removed": [
+    ".lake/build/lib/lean/PhysProof/Validation/Omnibus.trace",
+    ".lake/build/lib/lean/PhysProof/Validation/Omnibus.olean",
+    ".lake/build/lib/lean/PhysProof/Validation/Omnibus.ilean",
+    ".lake/build/lib/lean/PhysProof/Validation/Omnibus.olean.hash",
+    ".lake/build/lib/lean/PhysProof/Validation/Omnibus.ilean.hash",
+    ".lake/build/ir/PhysProof/Validation/Omnibus.setup.json",
+    ".lake/build/ir/PhysProof/Validation/Omnibus.c",
+    ".lake/build/ir/PhysProof/Validation/Omnibus.c.hash"
+  ]
+}
