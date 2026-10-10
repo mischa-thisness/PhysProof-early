@@ -1,0 +1,35 @@
+{
+  "checked_at": "2026-10-10T04:54:02.006711+00:00",
+  "source_revision": "a93c6d7fcb299b5720b948dbed24c35a52a83b50",
+  "worker_sha256": "abd4ddbbf898354d5b034e626bfad2332ae8dffc6090523bc9efab9bbb1e65ea",
+  "deployed_worker_byte_match": true,
+  "catalogue_url": "https://physproof.thisness.us/api/unified-validation",
+  "catalogue_body_sha256": "c3503832e6d036167c66f39834a3386b74c385c204ce5d764874c26cfac14efb",
+  "catalogue_matches_generated_source": true,
+  "counts": {
+    "rows": 356,
+    "registered": 261,
+    "reviewed": 16,
+    "source_audited": 10,
+    "predictions": 249,
+    "bands": 60,
+    "refutations": 87,
+    "domains": {
+      "information_theory": 47,
+      "other": 74,
+      "condensed_matter": 28,
+      "cosmology_gravity": 42,
+      "particle_physics": 88,
+      "quantum_info": 43,
+      "quantum_gravity": 34
+    }
+  },
+  "verification": {
+    "local_build": true,
+    "receipt": "META/ledger-publication-integration-2026-10-10/build.json",
+    "checked_at": "2026-10-10T04:39:16.552412+00:00",
+    "scope": "Local full Lean build; no independent replay attested."
+  },
+  "current_audits": 10,
+  "false_records_with_current_audit": 6
+}

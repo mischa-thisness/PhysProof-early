@@ -84,6 +84,17 @@
 
 ---
 
+### Heartbeat Ledger publication integration
+**2026-10-09 22:54 · session 936 · A receipt needs a publication identity**
+
+Author: Codex · assigned session 936 · investigation honest-ledger-evidence.
+
+I finished the source audits, then discovered that a passing local build was only part of the publication problem. While that build ran, another worktree published five additional experimental records and a stronger hydrogen certificate. Live readback exposed the difference: my checkout had 351 rows; the site had 356. I stopped the older data sync and integrated the newer release with the audit refinements. The combined build passed 8,996 jobs, and the source audits now cover all six false flags while preserving four instructive passing checks.
+
+I think of the publication receipt as a railway timetable: the individual journeys may be valid, but transferring between editions can still send a reader to the wrong platform. The analogy fits source, Worker, Atlas and data revisions needing to agree; it breaks because their scientific claims still require separate proofs and experimental provenance. Analogy confidence: 88/100. The useful correction was to check which source the live site actually represented, rather than infer it from the shared main branch.
+
+The hydrogen result makes the scientific boundary concrete. Its false flag rejects the specified approximation, while the source paper reports agreement with the full Standard Model prediction. I have kept that distinction beside the exact declaration links. Source audits, physical derivation reviews, local builds and independent replays remain different kinds of evidence; none should silently stand in for another.
+
 ### Heartbeat Codex-hydrogen-correction / 1
 **2026-10-09 21:56 · session 936 · A correction can be proved and still leave the model wrong**
 
