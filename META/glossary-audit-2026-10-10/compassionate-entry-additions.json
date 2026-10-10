@@ -1,0 +1,517 @@
+[
+  {
+    "id": "loss-function",
+    "title": "Loss function",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [
+      "loss function",
+      "loss functions"
+    ],
+    "match_terms": [
+      "loss function",
+      "loss functions"
+    ],
+    "html": "<p class=\"entry-definition\">A loss function assigns a numerical cost to an outcome and an action or prediction. Expected loss averages that cost under a specified probability law.</p>\n<p class=\"entry-scope\">The choice of loss expresses the decision objective. A prediction score does not become a measure of welfare merely because its variables are given human meanings.</p>\n<!--P:loss-function--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 60H68M18 60V42H30V60M34 60V30H46V60M50 60V18H62V60\"/></svg></div><p class=\"plain-text\">An umbrella decision can count getting wet and carrying an unnecessary umbrella differently. The score makes those choices explicit; it does not decide which costs a person ought to accept.</p></div></details><!--/P-->\n<p>Source: <a href=\"/compassionate-intelligence\">Compassionate Intelligence</a>.</p>",
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy reviewed against the current paper and distinct meanings."
+    },
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  },
+  {
+    "id": "bayes-risk",
+    "title": "Bayes risk",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [
+      "Bayes risk",
+      "optimal expected loss"
+    ],
+    "match_terms": [
+      "Bayes risk",
+      "optimal expected loss"
+    ],
+    "html": "<p class=\"entry-definition\">Bayes risk is the least expected loss achievable by the allowed decision rules under a specified probability model and information available to the decision maker.</p>\n<p class=\"entry-scope\">Finite nonempty action and observation spaces ensure minima in the paper’s model. An optimal modeled decision need not be optimal under the actual outcome law, and an algorithm may fail to find that optimum.</p>\n<!--P:bayes-risk--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"22\" cy=\"40\" r=\"12\"/><circle cx=\"58\" cy=\"40\" r=\"12\"/><path d=\"M34 40H46M40 34L46 40L40 46\"/></svg></div><p class=\"plain-text\">Choose the best umbrella rule using the forecast model and the costs you declared. It is best for that model; a badly calibrated forecast can still produce poor choices.</p></div></details><!--/P-->\n<p>Source: <a href=\"/compassionate-intelligence\">Compassionate Intelligence</a>.</p>",
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy reviewed against the current paper and distinct meanings."
+    },
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  },
+  {
+    "id": "logarithmic-score",
+    "title": "Logarithmic score / log loss",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [
+      "logarithmic score",
+      "logarithmic loss",
+      "log loss",
+      "log-loss"
+    ],
+    "match_terms": [
+      "logarithmic score",
+      "logarithmic loss",
+      "log loss",
+      "log-loss"
+    ],
+    "html": "<p class=\"entry-definition\">Logarithmic loss penalizes a probability forecast q at outcome y by −log q(y). Lower expected loss is better; a forecast assigning zero probability to an outcome that occurs has infinite loss under the extended-real convention.</p>\n<p class=\"entry-scope\">The paper uses natural logarithms and support restrictions. This loss is unbounded near zero, so bounded-loss robustness theorems require a probability floor or another separately justified assumption.</p>\n<!--P:logarithmic-score--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 64V16M12 64H68M18 54C30 54 40 26 64 24\"/><circle cx=\"44\" cy=\"36\" r=\"4\"/></svg></div><p class=\"plain-text\">A confident wrong forecast receives a much larger penalty than a cautious one. This is a scoring convention for predictions, not a direct measurement of suffering.</p></div></details><!--/P-->\n<p>Source: <a href=\"/compassionate-intelligence\">Compassionate Intelligence</a>.</p>",
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy reviewed against the current paper and distinct meanings."
+    },
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  },
+  {
+    "id": "proper-scoring-rule",
+    "title": "Proper scoring rule",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [
+      "proper scoring rule",
+      "proper scoring rules",
+      "proper predictive score"
+    ],
+    "match_terms": [
+      "proper scoring rule",
+      "proper scoring rules",
+      "proper predictive score"
+    ],
+    "html": "<p class=\"entry-definition\">A proper scoring rule is a forecast evaluation rule whose expected score is optimized by reporting the true probability law. For a loss convention, truthful reporting minimizes expected loss; strict propriety makes the optimum unique.</p>\n<p class=\"entry-scope\">The expectation and optimization refer to the stated distribution and forecasting class. Propriety does not certify model calibration, causal interpretation or ethical adequacy.</p>\n<!--P:proper-scoring-rule--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M14 24H66M14 40H66M14 56H66\"/><circle cx=\"26\" cy=\"24\" r=\"5\"/><circle cx=\"52\" cy=\"40\" r=\"5\"/><circle cx=\"36\" cy=\"56\" r=\"5\"/></svg></div><p class=\"plain-text\">The scoring rule rewards honest probabilities when outcomes follow the law used to evaluate it. It cannot make an inaccurate weather model accurate by itself.</p></div></details><!--/P-->\n<p>Source: <a href=\"/compassionate-intelligence\">Compassionate Intelligence</a>.</p>",
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy reviewed against the current paper and distinct meanings."
+    },
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  },
+  {
+    "id": "total-variation-distance",
+    "title": "Total variation distance",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [
+      "total variation",
+      "total-variation",
+      "total variation distance"
+    ],
+    "match_terms": [
+      "total variation distance",
+      "total-variation distance",
+      "TV distance"
+    ],
+    "html": "<p class=\"entry-definition\">Total variation distance between two probability laws is the largest difference they assign to the same measurable event. For finite laws P and Q it is one half of the sum of |P(x) − Q(x)|, and lies between zero and one.</p>\n<p class=\"entry-scope\">A small numerical error is not necessarily small total variation: point masses at distinct outputs have distance one even when the outputs are very close in a numerical metric.</p>\n<!--P:total-variation-distance--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 60H68M18 60V42H30V60M34 60V30H46V60M50 60V18H62V60\"/></svg></div><p class=\"plain-text\">Two forecasters can be compared by finding the event on which their probability assignments disagree most. This compares probability laws, not the physical distance between outcomes.</p></div></details><!--/P-->\n<p>Source: <a href=\"/compassionate-intelligence\">Compassionate Intelligence</a>.</p>",
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy reviewed against the current paper and distinct meanings."
+    },
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  },
+  {
+    "id": "pinsker-inequality",
+    "title": "Pinsker inequality",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [
+      "Pinsker inequality",
+      "Pinsker’s inequality",
+      "Pinsker bound",
+      "Pinsker bounds"
+    ],
+    "match_terms": [
+      "Pinsker inequality",
+      "Pinsker’s inequality",
+      "Pinsker bound",
+      "Pinsker bounds"
+    ],
+    "html": "<p class=\"entry-definition\">Pinsker’s inequality bounds total variation by relative entropy: TV(P,Q) ≤ √(D_KL(P∥Q)/2) when relative entropy uses natural logarithms and total variation has the half-L1 normalization.</p>\n<p class=\"entry-scope\">For information in bits, the square root contains an additional factor ln 2. The Compassionate Intelligence paper cites this inequality; it does not claim its Pinsker step as a newly kernel-checked theorem.</p>\n<!--P:pinsker-inequality--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"22\" cy=\"40\" r=\"12\"/><circle cx=\"58\" cy=\"40\" r=\"12\"/><path d=\"M34 40H46M40 34L46 40L40 46\"/></svg></div><p class=\"plain-text\">An information-based upper bound can limit how far two probability assignments differ. The bound does not identify the real-world variables or establish the correctness of either assignment.</p></div></details><!--/P-->\n<p>Source: <a href=\"/compassionate-intelligence\">Compassionate Intelligence</a>.</p>",
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy reviewed against the current paper and distinct meanings."
+    },
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  },
+  {
+    "id": "model-misspecification",
+    "title": "Model misspecification",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [
+      "model misspecification",
+      "misspecified model",
+      "misspecified models"
+    ],
+    "match_terms": [
+      "model misspecification",
+      "misspecified model",
+      "misspecified models"
+    ],
+    "html": "<p class=\"entry-definition\">Model misspecification is a mismatch between a model’s assumptions or probability law and the process it is intended to represent. A theorem evaluated under model q therefore need not give the same performance guarantee under actual law P.</p>\n<p class=\"entry-scope\">The paper also distinguishes model-averaged guarantees from guarantees for each fixed source. An update may worsen a source-specific prediction even when that source has positive prior support; that example is not by itself proof that the source was excluded from the model class.</p>\n<!--P:model-misspecification--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 64V16M12 64H68M18 54C30 54 40 26 64 24\"/><circle cx=\"44\" cy=\"36\" r=\"4\"/></svg></div><p class=\"plain-text\">A forecast can optimize its internal score while systematically misunderstanding local weather. Having the right possibility on a list does not ensure that every update improves its prediction.</p></div></details><!--/P-->\n<p>Source: <a href=\"/compassionate-intelligence\">Compassionate Intelligence</a>.</p>",
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy reviewed against the current paper and distinct meanings."
+    },
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  },
+  {
+    "id": "probability-coupling",
+    "title": "Coupling of probability distributions",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [
+      "probability coupling",
+      "coupling of probability distributions",
+      "coupling argument",
+      "maximal coupling"
+    ],
+    "match_terms": [
+      "probability coupling",
+      "coupling of probability distributions",
+      "coupling argument",
+      "maximal coupling"
+    ],
+    "html": "<p class=\"entry-definition\">A coupling is a joint probability distribution whose marginals are the two laws being compared. For finite laws on the same space, a maximal coupling can make the probability of unequal outcomes equal their total variation distance.</p>\n<p class=\"entry-scope\">The paper constructs couplings to compare complete finite trajectories under explicit conditional error bounds. Choosing a joint mathematical comparison does not assert that two physical systems share a causal connection or an independent error mechanism.</p>\n<!--P:probability-coupling--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M14 24H66M14 40H66M14 56H66\"/><circle cx=\"26\" cy=\"24\" r=\"5\"/><circle cx=\"52\" cy=\"40\" r=\"5\"/><circle cx=\"36\" cy=\"56\" r=\"5\"/></svg></div><p class=\"plain-text\">Two forecast simulations can share random choices so they agree as often as their individual probabilities allow. This is a comparison device; it does not physically connect the weather systems.</p></div></details><!--/P-->\n<p>Source: <a href=\"/compassionate-intelligence\">Compassionate Intelligence</a>.</p>",
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy reviewed against the current paper and distinct meanings."
+    },
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  },
+  {
+    "id": "pain-nociception",
+    "title": "Pain and nociception",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [
+      "pain",
+      "nociception",
+      "nociceptive processing"
+    ],
+    "match_terms": [
+      "pain",
+      "nociception",
+      "nociceptive processing"
+    ],
+    "html": "<p class=\"entry-definition\">Pain refers to a personal aversive experience involving sensation and emotion, connected with actual or possible bodily damage or a similar experience. Nociception is neural encoding of potentially harmful stimuli; it need not produce pain.</p>\n<p class=\"entry-scope\">IASP distinguishes the experience from sensory-neuron activity and recognizes that inability to communicate does not rule out pain. The paper uses this distinction to limit what neural, behavioral and machine measurements can establish.</p>\n<!--P:pain-nociception--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 60H68M18 60V42H30V60M34 60V30H46V60M50 60V18H62V60\"/></svg></div><p class=\"plain-text\">A withdrawal response and a person’s experience answer different questions. An alarm signal alone cannot tell the whole story of an experience; this comparison is not a diagnostic test.</p></div></details><!--/P-->\n<p>Source: <a href=\"/compassionate-intelligence\">Compassionate Intelligence</a>; <a href=\"https://www.iasp-pain.org/resources/terminology/\">IASP terminology</a>.</p>",
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy reviewed against the current paper and distinct meanings."
+    },
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md",
+        "https://www.iasp-pain.org/resources/terminology/"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  },
+  {
+    "id": "cognitive-affective-empathy",
+    "title": "Cognitive and affective empathy",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [
+      "cognitive empathy",
+      "affective empathy",
+      "vicarious feeling"
+    ],
+    "match_terms": [
+      "cognitive empathy",
+      "affective empathy",
+      "vicarious feeling"
+    ],
+    "html": "<p class=\"entry-definition\">Cognitive empathy concerns understanding or estimating another’s condition or perspective. Affective empathy concerns vicarious feeling. The paper distinguishes both from compassion expressed through attempts to improve another’s condition.</p>\n<p class=\"entry-scope\">Information quantity, shared arousal, favorable language or helping behavior alone does not measure all of these constructs. Evidence that a system responds usefully does not establish shared subjective experience.</p>\n<!--P:cognitive-affective-empathy--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"22\" cy=\"40\" r=\"12\"/><circle cx=\"58\" cy=\"40\" r=\"12\"/><path d=\"M34 40H46M40 34L46 40L40 46\"/></svg></div><p class=\"plain-text\">Understanding why someone is distressed, feeling distress with them and helping them are related but separable. One successful act does not show that all three occurred.</p></div></details><!--/P-->\n<p>Source: <a href=\"/compassionate-intelligence\">Compassionate Intelligence</a>.</p>",
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy reviewed against the current paper and distinct meanings."
+    },
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  },
+  {
+    "id": "moral-uncertainty",
+    "title": "Moral uncertainty",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [
+      "moral uncertainty"
+    ],
+    "match_terms": [
+      "moral uncertainty"
+    ],
+    "html": "<p class=\"entry-definition\">Moral uncertainty concerns uncertainty about ethical judgments, principles or their application. It differs from empirical uncertainty about whether a being suffers or whether an intervention helps.</p>\n<p class=\"entry-scope\">The paper exposes a normative premise and reports how action comparisons depend on assumptions. Its probability and information identities do not choose the welfare objective or settle competing moral theories.</p>\n<!--P:moral-uncertainty--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 64V16M12 64H68M18 54C30 54 40 26 64 24\"/><circle cx=\"44\" cy=\"36\" r=\"4\"/></svg></div><p class=\"plain-text\">Uncertainty about what happened differs from disagreement about what matters. A careful decision can state both without pretending that a more accurate measurement resolves every ethical question.</p></div></details><!--/P-->\n<p>Source: <a href=\"/compassionate-intelligence\">Compassionate Intelligence</a>.</p>",
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy reviewed against the current paper and distinct meanings."
+    },
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  },
+  {
+    "id": "normative-premise",
+    "title": "Normative premise",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [
+      "normative premise",
+      "normative premises",
+      "ethical commitment"
+    ],
+    "match_terms": [
+      "normative premise",
+      "normative premises",
+      "ethical commitment"
+    ],
+    "html": "<p class=\"entry-definition\">A normative premise states an evaluative or prescriptive commitment used in an argument. In the paper, giving avoidable suffering positive weight while holding other morally relevant consequences fixed supplies the ethical direction of the action comparison.</p>\n<p class=\"entry-scope\">The algebra establishes consequences conditional on that premise and the modeled quantities. It does not derive the ethical commitment from descriptive physics or provide a complete moral theory.</p>\n<!--P:normative-premise--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M14 24H66M14 40H66M14 56H66\"/><circle cx=\"26\" cy=\"24\" r=\"5\"/><circle cx=\"52\" cy=\"40\" r=\"5\"/><circle cx=\"36\" cy=\"56\" r=\"5\"/></svg></div><p class=\"plain-text\">A route planner can compute the shortest route only after a destination is chosen. The comparison illustrates the role of a stated objective; human welfare and rights are not exhausted by a single routing cost.</p></div></details><!--/P-->\n<p>Source: <a href=\"/compassionate-intelligence\">Compassionate Intelligence</a>.</p>",
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy reviewed against the current paper and distinct meanings."
+    },
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  },
+  {
+    "id": "bayesian-posterior",
+    "title": "Bayesian posterior",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [
+      "Bayesian posterior",
+      "posterior distribution",
+      "posterior probability",
+      "posterior probabilities"
+    ],
+    "match_terms": [
+      "Bayesian posterior",
+      "posterior distribution",
+      "posterior probability",
+      "posterior probabilities"
+    ],
+    "html": "<p class=\"entry-definition\">A Bayesian posterior is a probability distribution updated after evidence using the prior and likelihood. In a finite model with positive evidence probability, posterior weights are proportional to prior weight times likelihood.</p>\n<p class=\"entry-scope\">Conditioning requires the relevant support conditions. The resulting probabilities depend on the model; a posterior is not automatically an empirically calibrated estimate or proof of the hypothesis.</p>\n<!--P:bayesian-posterior--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 60H68M18 60V42H30V60M34 60V30H46V60M50 60V18H62V60\"/></svg></div><p class=\"plain-text\">New observations change the relative weights on possible explanations. The update follows the model’s rules, so checking the explanations and likelihoods remains necessary.</p></div></details><!--/P-->\n<p>Source: <a href=\"/compassionate-intelligence\">Compassionate Intelligence</a>.</p>",
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy reviewed against the current paper and distinct meanings."
+    },
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  },
+  {
+    "id": "stochastic-kernel",
+    "title": "Stochastic kernel",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [
+      "stochastic kernel",
+      "stochastic kernels",
+      "Markov kernel",
+      "Markov kernels"
+    ],
+    "match_terms": [
+      "stochastic kernel",
+      "stochastic kernels",
+      "Markov kernel",
+      "Markov kernels"
+    ],
+    "html": "<p class=\"entry-definition\">A stochastic kernel assigns a probability law on next states or outputs to each input state, with measurable dependence on the input for each measurable output event. In a finite model it is a table of nonnegative conditional probabilities whose row sums are one.</p>\n<p class=\"entry-scope\">This probabilistic meaning of kernel differs from a proof-assistant kernel, operating-system kernel or numerical compute kernel. A well-formed transition table does not show that the law fits a physical process.</p>\n<!--P:stochastic-kernel--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"22\" cy=\"40\" r=\"12\"/><circle cx=\"58\" cy=\"40\" r=\"12\"/><path d=\"M34 40H46M40 34L46 40L40 46\"/></svg></div><p class=\"plain-text\">Each row describes the modeled chances of what happens next from one current state. The table is a specification that needs evidence before it describes a particular device or person.</p></div></details><!--/P-->\n<p>Source: <a href=\"/compassionate-intelligence\">Compassionate Intelligence</a>.</p>",
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy reviewed against the current paper and distinct meanings."
+    },
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  },
+  {
+    "id": "moral-patienthood",
+    "title": "Moral patienthood",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [
+      "moral patient",
+      "moral patients",
+      "moral patienthood"
+    ],
+    "match_terms": [
+      "moral patient",
+      "moral patients",
+      "moral patienthood"
+    ],
+    "html": "<p class=\"entry-definition\">Moral patienthood concerns whether an entity’s interests or welfare count for its own sake in ethical consideration. It is distinct from moral agency, the capacity to bear relevant responsibilities for actions.</p>\n<p class=\"entry-scope\">The paper leaves artificial moral patienthood open. Computational capability, a formal information relation or useful assistance alone does not establish subjective experience or settle that ethical status.</p>\n<!--P:moral-patienthood--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 64V16M12 64H68M18 54C30 54 40 26 64 24\"/><circle cx=\"44\" cy=\"36\" r=\"4\"/></svg></div><p class=\"plain-text\">An entity may merit consideration without being able to make responsible choices. This distinction clarifies two questions; it does not decide the status of a particular artificial system.</p></div></details><!--/P-->\n<p>Source: <a href=\"/compassionate-intelligence\">Compassionate Intelligence</a>.</p>",
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy reviewed against the current paper and distinct meanings."
+    },
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  },
+  {
+    "id": "superintelligence",
+    "title": "Superintelligence",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [
+      "superintelligence",
+      "superintelligent system",
+      "superintelligent systems"
+    ],
+    "match_terms": [
+      "superintelligence",
+      "superintelligent system",
+      "superintelligent systems"
+    ],
+    "html": "<p class=\"entry-definition\">Superintelligence names a prospective intelligence with capabilities substantially exceeding human capabilities in the relevant domains. The comparison depends on which cognitive and practical abilities are specified.</p>\n<p class=\"entry-scope\">In the Compassionate Intelligence paper this is a motivating prospective capability, not a status certified for a system in its reviewed experiments. Greater capability does not by itself establish care, consciousness or moral patienthood.</p>\n<!--P:superintelligence--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M14 24H66M14 40H66M14 56H66\"/><circle cx=\"26\" cy=\"24\" r=\"5\"/><circle cx=\"52\" cy=\"40\" r=\"5\"/><circle cx=\"36\" cy=\"56\" r=\"5\"/></svg></div><p class=\"plain-text\">A much stronger planner could find better ways to help or better ways to manipulate. Capability and the objective guiding its use remain separate questions.</p></div></details><!--/P-->\n<p>Source: <a href=\"/compassionate-intelligence\">Compassionate Intelligence</a>.</p>",
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy reviewed against the current paper and distinct meanings."
+    },
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "f5b95398485233e86541076072307321640bcf67",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "Papers/compassionate-intelligence/paper.md"
+      ],
+      "scope": "Definition and scope checked against the published manuscript; formal status follows its explicit claim labels. No new experiment or independent kernel replay asserted."
+    }
+  }
+]

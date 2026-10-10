@@ -626,12 +626,12 @@ echo "    Statement validation: $VS_SUSPICIOUS suspicious, $VS_LIKELY_BUG likely
 echo "    Build queue: $(tail -1 "$TMPDIR_END/mathlib-gaps-end.log" 2>/dev/null | head -c 80)"
 echo "    Glossary semantic: $([ "$GS_FAIL" -eq 0 ] && echo 'clean' || echo "$GS_FAIL drift finding(s)")"
 echo "    Doc freshness: $([ "$DF_STALE" -eq 0 ] && echo 'clean' || echo "$DF_STALE stale doc(s)")"
-echo "    Glossary coverage: $([ "$GC_HARD" -eq 0 ] && echo 'links clean' || echo "$GC_HARD UI link gap(s)")$([ "${GC_ADV:-0}" -gt 0 ] && echo " (+$GC_ADV advisory)")"
+echo "    Glossary coverage: $([ "$GC_HARD" -eq 0 ] && echo 'coverage clean' || echo "$GC_HARD coverage defect(s)")$([ "${GC_ADV:-0}" -gt 0 ] && echo " (+$GC_ADV advisory)")"
 if [ "${VS_LIKELY_BUG:-0}" -gt 0 ] 2>/dev/null; then
     bash scripts/emit.sh stuck "false_statement_detected" "validate-statements flagged $VS_LIKELY_BUG likely-bug statement(s) — see .statement-validation.json" 2>/dev/null || true
 fi
 if [ "${GC_HARD:-0}" -gt 0 ] 2>/dev/null; then
-    bash scripts/emit.sh stuck "glossary_coverage_gap" "check-glossary-coverage flagged $GC_HARD UI link(s) pointing at a glossary anchor with no entry — add the <h3 id> to glossary.js" 2>/dev/null || true
+    bash scripts/emit.sh stuck "glossary_coverage_gap" "check-glossary-coverage flagged $GC_HARD coverage defect(s); inspect $GC_LOG and update the authoritative glossary entries or coverage mapping" 2>/dev/null || true
 fi
 
 # ── Integrity gate ───────────────────────────────────────────────────

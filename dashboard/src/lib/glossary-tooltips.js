@@ -1,0 +1,442 @@
+// One glossary reader for every rendered prose surface. The source entries and
+// conservative match terms are generated together; search aliases are never
+// treated as definitions of the words that happen to occur in those aliases.
+export function createGlossaryMatcher(entries) {
+  const normalize = value => value.normalize('NFC').replace(/[\u2010-\u2015\u2212]/g, '-')
+    .replace(/\s*-\s*/g, '-').replace(/\s+/g, ' ').trim().toLowerCase();
+  const terms = new Map();
+  const byId = new Map();
+  for (const entry of entries) {
+    if (!entry || !/^[a-z0-9][a-z0-9_-]*$/i.test(entry.id)) continue;
+    byId.set(entry.id, entry);
+    const names = Array.isArray(entry.match_terms) ? entry.match_terms : [entry.title];
+    for (const value of names) {
+      if (typeof value !== 'string' || value.trim().length < 2 || /[$<>]/.test(value)) continue;
+      const term = value.normalize('NFC').trim();
+      const key = normalize(term);
+      const previous = terms.get(key);
+      // Ambiguous labels receive no automatic definition. Explicit links still
+      // resolve their exact entry; silently choosing the first would mislead.
+      if (previous && previous.id !== entry.id) terms.set(key, { id: null });
+      else if (!previous) terms.set(key, { id: entry.id, term,
+        caseSensitive: /^[A-Z][A-Z0-9]+$/.test(term) });
+    }
+  }
+  const choices = Array.from(terms.values()).filter(term => term.id)
+    .sort((a, b) => b.term.length - a.term.length || a.term.localeCompare(b.term));
+  const escape = value => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pattern = choices.map(({ term }) => term.split(/([\s]+|[-\u2010-\u2015\u2212])/u)
+    .map(part => /^\s+$/u.test(part) ? '\\s+' : /^[-\u2010-\u2015\u2212]$/u.test(part)
+      ? '\\s*[-\\u2010-\\u2015\\u2212]\\s*' : escape(part)).join('')).join('|');
+  const regex = pattern ? new RegExp('(?<![\\p{L}\\p{N}_])(?:' + pattern + ')(?![\\p{L}\\p{N}_])', 'giu') : null;
+  return {
+    byId,
+    find(text) {
+      if (!regex) return [];
+      regex.lastIndex = 0;
+      const matches = [];
+      let match;
+      while ((match = regex.exec(text))) {
+        const term = terms.get(normalize(match[0]));
+        if (!term?.id || (term.caseSensitive && match[0] !== term.term)) continue;
+        matches.push({ start: match.index, end: regex.lastIndex, id: term.id });
+      }
+      return matches;
+    },
+  };
+}
+
+// The browser entry bundles this reader and its canonical index together.
+// Do not serialize function.toString(): Wrangler adds closure helpers such as
+// __name, which would become unresolved names in the separately served script.
+export function installGlossaryTooltips(entries, makeMatcher) {
+  if (window.PPGlossary) return;
+  const matcher = makeMatcher(entries);
+  const triggerSelector = '[data-pp-glossary],[data-gloss]';
+  const skipSelector = 'script,style,noscript,template,pre,kbd,samp,svg,math,mjx-container,.katex,.MathJax,'
+    + '.shiki,.hljs,[class*="language-"],.lean-source,.lrv-body,.lean-lines,[data-lean-file],.lean-ref,'
+    + 'button,input,textarea,select,option,summary,[contenteditable]:not([contenteditable="false"]),'
+    + '[role="button"],[role="tab"],[role="menuitem"],[data-gloss],[data-glossary-skip],'
+    + '[data-pp-glossary],.glossary-entry-heading,#pp-glossary-popup,#atlas-glosspop';
+  let active = null;
+  let pinned = false;
+  let closeTimer;
+  let pointerType = 'mouse';
+  let restoreFocus = false;
+  const priorDescriptions = new WeakMap();
+  const style = document.createElement('style');
+  style.id = 'pp-glossary-style';
+  style.textContent = `
+    .pp-glossary-term{display:inline!important;padding:0!important;margin:0!important;border:0!important;
+      border-radius:0!important;background:none!important;color:inherit!important;font:inherit!important;
+      letter-spacing:inherit!important;text-transform:inherit!important;line-height:inherit!important;
+      text-align:inherit!important;box-shadow:none!important;cursor:help;text-decoration:underline dotted;
+      text-decoration-color:var(--text3,#888);text-underline-offset:.18em;white-space:normal!important}
+    .pp-glossary-term:focus-visible{outline:2px solid var(--accent,#8d80d4)!important;outline-offset:3px}
+    .pp-glossary-code{cursor:help;text-decoration:underline dotted;text-underline-offset:.18em}
+    .pp-glossary-code:focus-visible{outline:2px solid var(--accent,#8d80d4);outline-offset:3px}
+    #pp-glossary-popup{position:fixed;z-index:2147483000;box-sizing:border-box;width:380px;max-width:calc(100vw - 20px);
+      max-height:min(65vh,540px);overflow:auto;overscroll-behavior:contain;padding:16px;
+      border:1px solid var(--border,#707078);border-radius:10px;background:var(--bg1,#fff);
+      color:var(--text,#222);box-shadow:0 8px 30px #0004;font:15px/1.55 system-ui,sans-serif;text-align:left}
+    #pp-glossary-popup[hidden]{display:none!important}
+    #pp-glossary-title{font:600 17px/1.4 system-ui,sans-serif;margin:0 35px 9px 0;padding:0;border:0;color:inherit;counter-increment:none}
+    #pp-glossary-title::before,#pp-glossary-title::after{content:none}
+    #pp-glossary-definition{font:inherit;text-align:left;margin:0 0 12px;overflow-wrap:anywhere;white-space:pre-line}
+    #pp-glossary-popup a{color:var(--accent,#5346a0);text-decoration:underline;font:inherit}
+    #pp-glossary-close{position:absolute;right:2px;top:1px;width:44px;height:44px;min-width:44px;
+      padding:0;border:0;border-radius:4px;background:transparent;color:inherit;font:24px/1 system-ui;cursor:pointer}
+    #pp-glossary-popup :focus-visible{outline:2px solid var(--accent,#8d80d4);outline-offset:2px}
+    @media print{#pp-glossary-popup{display:none!important}.pp-glossary-term{text-decoration:none}}
+  `;
+  document.head.appendChild(style);
+  const popup = document.createElement('div');
+  popup.id = 'pp-glossary-popup';
+  popup.hidden = true;
+  // Interactive popovers use dialog semantics: role=tooltip must not contain
+  // the keyboard-accessible full-entry link and dismiss button provided here.
+  popup.setAttribute('role', 'dialog');
+  popup.setAttribute('aria-modal', 'false');
+  popup.setAttribute('aria-labelledby', 'pp-glossary-title');
+  popup.setAttribute('aria-describedby', 'pp-glossary-definition');
+  popup.innerHTML = '<button id="pp-glossary-close" type="button" aria-label="Close glossary definition">×</button>'
+    + '<div id="pp-glossary-title" role="heading" aria-level="2"></div><div id="pp-glossary-definition"></div>'
+    + '<a id="pp-glossary-full">Read the full glossary entry →</a>';
+  document.body.appendChild(popup);
+  const title = popup.querySelector('#pp-glossary-title');
+  const definition = popup.querySelector('#pp-glossary-definition');
+  const fullLink = popup.querySelector('a');
+  const closeButton = popup.querySelector('button');
+
+  function position() {
+    if (!active?.isConnected || active.getClientRects().length === 0) { close(); return; }
+    const box = active.getBoundingClientRect();
+    const width = popup.offsetWidth;
+    const height = popup.offsetHeight;
+    const left = Math.max(10, Math.min(innerWidth - width - 10, box.left));
+    const below = box.bottom + 7;
+    const top = below + height <= innerHeight - 10 ? below : Math.max(10, box.top - height - 7);
+    popup.style.left = left + 'px';
+    popup.style.top = top + 'px';
+  }
+  function close(focus = false) {
+    clearTimeout(closeTimer);
+    const previous = active;
+    if (previous) {
+      previous.setAttribute('aria-expanded', 'false');
+      const description = priorDescriptions.get(previous);
+      if (description) previous.setAttribute('aria-describedby', description);
+      else previous.removeAttribute('aria-describedby');
+    }
+    active = null;
+    pinned = false;
+    popup.hidden = true;
+    if (focus && previous?.isConnected) {
+      restoreFocus = true;
+      previous.focus({ preventScroll: true });
+      restoreFocus = false;
+    }
+  }
+  function open(trigger, pin = false) {
+    const entry = matcher.byId.get(trigger?.dataset.ppGlossary);
+    if (!entry) return;
+    clearTimeout(closeTimer);
+    if (active !== trigger) close();
+    if (!active) priorDescriptions.set(trigger, trigger.getAttribute('aria-describedby'));
+    active = trigger;
+    pinned = pinned || pin;
+    title.textContent = entry.title;
+    definition.textContent = entry.popup_definition || entry.definition || 'Read the full entry for the definition and its scope.';
+    if (typeof window.renderMathInElement === 'function') {
+      try {
+        window.renderMathInElement(definition, { throwOnError: false, trust: false,
+          delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false },
+            { left: '\\(', right: '\\)', display: false }, { left: '\\[', right: '\\]', display: true }] });
+      } catch (_) { /* Plain definition text remains available without KaTeX. */ }
+    }
+    fullLink.href = '/glossary#' + encodeURIComponent(entry.id);
+    // A glossary shown inside the dashboard opens its full entry in the top
+    // reader instead of navigating the tiny embedded dictionary unexpectedly.
+    fullLink.target = window.self !== window.top ? '_top' : '_self';
+    trigger.setAttribute('aria-expanded', 'true');
+    trigger.setAttribute('aria-describedby', [priorDescriptions.get(trigger), 'pp-glossary-definition'].filter(Boolean).join(' '));
+    // Keep the popup inside an active modal's accessible subtree and Tab trap.
+    const host = trigger.closest('[role="dialog"],dialog') || document.body;
+    if (popup.parentElement !== host) host.appendChild(popup);
+    popup.hidden = false;
+    position();
+  }
+  function scheduleClose() {
+    clearTimeout(closeTimer);
+    closeTimer = setTimeout(() => {
+      if (!pinned && !popup.matches(':hover') && !active?.matches(':hover')
+          && !popup.contains(document.activeElement) && document.activeElement !== active) close();
+    }, 220);
+  }
+  function prepare(trigger, id) {
+    trigger.dataset.ppGlossary = id;
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    trigger.setAttribute('aria-controls', popup.id);
+    trigger.setAttribute('aria-expanded', 'false');
+    if (!trigger.matches('a,button,[role]')) trigger.setAttribute('role', 'button');
+    if (!trigger.matches('a,button') && trigger.tabIndex < 0) trigger.tabIndex = 0;
+  }
+  function enhanceCurated(element) {
+    if (element.dataset.ppGlossary) return element;
+    const id = element.dataset.gloss;
+    if (!matcher.byId.has(id)) return null;
+    prepare(element, id);
+    return element;
+  }
+  function enhanceSourceTerm(element) {
+    if (!element.matches('code.lean-ref,code[data-lean-file]')) return false;
+    if (element.dataset.ppGlossary || element.parentElement?.closest(skipSelector + ',a,code')) return true;
+    const label = element.textContent.trim();
+    const matches = matcher.find(label);
+    if (matches.length === 1 && matches[0].start === 0 && matches[0].end === label.length) {
+      prepare(element, matches[0].id);
+      element.classList.add('pp-glossary-code');
+    }
+    return true;
+  }
+  function enhanceLink(link) {
+    if (link.dataset.ppGlossary || link.closest('[data-gloss],#pp-glossary-popup,[data-glossary-skip]')) return;
+    try {
+      const url = new URL(link.getAttribute('href'), location.href);
+      if (url.origin === location.origin && url.pathname.replace(/\/$/, '') === '/glossary') {
+        const id = decodeURIComponent(url.hash.slice(1));
+        if (matcher.byId.has(id)) prepare(link, id);
+      } else if (!link.matches('[aria-controls],[aria-haspopup],[role]')) {
+        const label = link.textContent.trim();
+        const matches = matcher.find(label);
+        if (matches.length === 1 && matches[0].start === 0 && matches[0].end === label.length) prepare(link, matches[0].id);
+      }
+    } catch (_) { /* malformed links remain unchanged */ }
+  }
+  function proseMatches(text) {
+    const math = Array.from(text.matchAll(/\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\]|\$\$[\s\S]*?\$\$|(?<!\\)\$(?:\\.|[^$])+\$/g),
+      match => [match.index, match.index + match[0].length]);
+    return matcher.find(text).filter(match => !math.some(([start, end]) => match.start < end && match.end > start));
+  }
+  function termButton(id) {
+    const term = document.createElement('button');
+    term.type = 'button';
+    term.className = 'pp-glossary-term';
+    prepare(term, id);
+    return term;
+  }
+  const blockSelector = 'p,h1,h2,h3,h4,h5,h6,li,dt,dd,figcaption,td,th';
+  function isInlineBlock(element) {
+    // Join phrases split only by authored emphasis ("mass <em>gap</em>").
+    // Links, code, mathematics, controls and nested blocks remain boundaries.
+    return element.matches(blockSelector)
+      && !element.querySelector(skipSelector + ',a,code,br,' + blockSelector);
+  }
+  function annotateBlock(element) {
+    const matches = proseMatches(element.textContent);
+    if (!matches.length) return;
+    const walker = document.createTreeWalker(element, NodeFilter.SHOW_TEXT);
+    const leaves = [];
+    let node;
+    let offset = 0;
+    while ((node = walker.nextNode())) {
+      leaves.push({ node, start: offset, end: offset + node.length });
+      offset += node.length;
+    }
+    // Right-to-left preserves the original offsets in the remaining nodes.
+    for (const match of matches.reverse()) {
+      const first = leaves.find(leaf => leaf.start <= match.start && leaf.end > match.start);
+      const last = leaves.find(leaf => leaf.start < match.end && leaf.end >= match.end);
+      if (!first || !last) continue;
+      const range = document.createRange();
+      range.setStart(first.node, match.start - first.start);
+      range.setEnd(last.node, match.end - last.start);
+      const term = termButton(match.id);
+      term.appendChild(range.extractContents());
+      range.insertNode(term);
+    }
+  }
+  function annotateText(node) {
+    if (!node.parentElement || node.parentElement.closest(skipSelector + ',a')) return;
+    const text = node.nodeValue;
+    const code = node.parentElement.closest('code');
+    // Inline vocabulary such as `sorryAx` is still prose. Syntax-highlighted
+    // source and code fragments remain untouched; only an exact inline term
+    // is eligible, so we never split identifiers or change code tokenization.
+    if (code && code.textContent !== text) return;
+    const matches = proseMatches(text);
+    if (code && (matches.length !== 1 || text.trim() !== text.slice(matches[0].start, matches[0].end))) return;
+    if (!matches.length) return;
+    if (code) {
+      // Enhance the code element itself. The source-reference scanner may
+      // later turn it into a source link; this avoids nested interactive nodes
+      // and keeps that click action available alongside the definition.
+      prepare(code, matches[0].id);
+      code.classList.add('pp-glossary-code');
+      code.setAttribute('role', 'button');
+      code.setAttribute('tabindex', '0');
+      return;
+    }
+    const fragment = document.createDocumentFragment();
+    let offset = 0;
+    for (const match of matches) {
+      fragment.appendChild(document.createTextNode(text.slice(offset, match.start)));
+      const term = termButton(match.id);
+      term.textContent = text.slice(match.start, match.end);
+      fragment.appendChild(term);
+      offset = match.end;
+    }
+    fragment.appendChild(document.createTextNode(text.slice(offset)));
+    node.replaceWith(fragment);
+  }
+  function triggerAt(target) {
+    const trigger = target instanceof Element ? target.closest(triggerSelector) : null;
+    return trigger?.dataset.gloss ? enhanceCurated(trigger) : trigger;
+  }
+  document.addEventListener('pointerdown', event => { pointerType = event.pointerType || 'mouse'; }, true);
+  document.addEventListener('pointerover', event => {
+    if (event.pointerType === 'touch') return;
+    const trigger = triggerAt(event.target);
+    if (trigger && !trigger.contains(event.relatedTarget)) open(trigger);
+    if (popup.contains(event.target)) clearTimeout(closeTimer);
+  });
+  document.addEventListener('pointerout', event => {
+    if (triggerAt(event.target) || popup.contains(event.target)) scheduleClose();
+  });
+  document.addEventListener('focusin', event => {
+    const trigger = triggerAt(event.target);
+    if (trigger && !restoreFocus) open(trigger);
+    else if (active && !popup.contains(event.target)) close();
+  });
+  document.addEventListener('focusout', scheduleClose);
+  document.addEventListener('click', event => {
+    const trigger = triggerAt(event.target);
+    if (!trigger) { if (!popup.contains(event.target)) close(); return; }
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    // Mouse activation of an authored link retains its normal destination.
+    // First touch previews; its next tap (or the popup's full-entry link) follows.
+    const navigates = trigger.tagName === 'A' || trigger.matches('.lean-ref,[data-lean-file],[data-gloss]');
+    if (navigates && (pointerType !== 'touch' || event.detail === 0 || (active === trigger && pinned))) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (active === trigger && pinned) close();
+    else open(trigger, true);
+  }, true);
+  document.addEventListener('keydown', event => {
+    if (!active) return;
+    if (event.target === active && !active.matches('button,a,.lean-ref,[data-lean-file]')
+        && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      event.stopPropagation();
+      open(active, true);
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      event.stopPropagation();
+      close(popup.contains(document.activeElement));
+    } else if (event.target === active && (event.key === 'ArrowDown' || (event.key === 'Tab' && !event.shiftKey))) {
+      event.preventDefault();
+      event.stopPropagation();
+      pinned = true;
+      closeButton.focus();
+    } else if (event.target === closeButton && event.key === 'Tab' && event.shiftKey) {
+      event.preventDefault();
+      event.stopPropagation();
+      active.focus();
+    } else if (event.target === fullLink && event.key === 'Tab' && !event.shiftKey) {
+      // Resume the document's normal tab order immediately after the trigger.
+      const trigger = active;
+      close(true);
+      if (trigger) trigger.focus({ preventScroll: true });
+    }
+  }, true);
+  closeButton.addEventListener('click', () => close(true));
+  fullLink.addEventListener('click', event => {
+    if (typeof window.openGlossary !== 'function' || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    event.stopPropagation();
+    const trigger = active;
+    const id = trigger?.dataset.ppGlossary;
+    close();
+    // The modal must return focus to the visible term, not this popup's hidden
+    // link when it closes. Standalone pages retain ordinary link navigation.
+    window.openGlossary(id, trigger);
+  });
+  addEventListener('resize', () => { if (active) position(); }, { passive: true });
+  addEventListener('scroll', () => { if (active) position(); }, { passive: true, capture: true });
+
+  // A bounded queue processes only changed subtrees, yielding between slices.
+  // Disconnect around our own inserts so annotation never triggers itself.
+  const pending = new Set();
+  let work = null;
+  let timer = null;
+  const observerOptions = { childList: true, subtree: true, characterData: true };
+  const observer = new MutationObserver(records => {
+    if (active && !active.isConnected) close();
+    for (const record of records) {
+      if (record.type === 'characterData') enqueue(record.target);
+      else for (const node of record.addedNodes) enqueue(node);
+    }
+  });
+  function enqueue(node) {
+    if (!node?.isConnected || ![1, 3].includes(node.nodeType)) return;
+    const element = node.nodeType === 1 ? node : node.parentElement;
+    const curated = element?.closest('[data-gloss]');
+    if (curated) { enhanceCurated(curated); return; }
+    if (element && enhanceSourceTerm(element.closest('code') || element)) return;
+    if (!element || element.closest(skipSelector)) return;
+    const link = element.closest('a');
+    if (link) { enhanceLink(link); return; }
+    for (const root of pending) if (root.contains(node)) return;
+    for (const root of pending) if (node.contains(root)) pending.delete(root);
+    pending.add(node);
+    if (pending.size > 128) { pending.clear(); pending.add(document.body); }
+    if (timer === null) timer = setTimeout(flush, 32);
+  }
+  function nextWork(root) {
+    if (root.nodeType === 3) return { node: root, walker: null };
+    if (root.matches('a')) { enhanceLink(root); return null; }
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT, {
+      acceptNode(node) {
+        if (node.nodeType === 3) return NodeFilter.FILTER_ACCEPT;
+        if (node.matches('[data-gloss]')) { enhanceCurated(node); return NodeFilter.FILTER_REJECT; }
+        if (node.matches('a')) { enhanceLink(node); return NodeFilter.FILTER_REJECT; }
+        if (enhanceSourceTerm(node)) return NodeFilter.FILTER_REJECT;
+        if (node.matches(skipSelector)) return NodeFilter.FILTER_REJECT;
+        return isInlineBlock(node) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+      },
+    });
+    return { node: isInlineBlock(root) ? root : walker.nextNode(), walker };
+  }
+  function flush() {
+    timer = null;
+    observer.disconnect();
+    const start = performance.now();
+    let count = 0;
+    while (count < 180 && performance.now() - start < 8) {
+      if (!work?.node) {
+        const root = pending.values().next().value;
+        if (!root) { work = null; break; }
+        pending.delete(root);
+        work = root.isConnected ? nextWork(root) : null;
+        if (!work?.node) continue;
+      }
+      const node = work.node;
+      if (node.nodeType === 1) {
+        if (node.isConnected) annotateBlock(node);
+        work.node = work.walker ? work.walker.nextNode() : null;
+      } else {
+        // Advance before replacement detaches the current text node.
+        work.node = work.walker ? work.walker.nextNode() : null;
+        if (node.isConnected) annotateText(node);
+      }
+      count++;
+    }
+    observer.observe(document.body, observerOptions);
+    if (work?.node || pending.size) timer = setTimeout(flush, 16);
+  }
+  window.PPGlossary = { annotate: enqueue, close, get pending() { return pending.size + (work?.node ? 1 : 0); }, version: 1 };
+  observer.observe(document.body, observerOptions);
+  enqueue(document.body);
+}
+
+export const GLOSSARY_TOOLTIP_LOADER = '<script defer src="/glossary-tooltips.js"></script>';

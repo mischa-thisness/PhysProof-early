@@ -48,6 +48,9 @@ const validation = await build({ entryPoints: ['src/validation/main.js'], bundle
   format: 'iife', write: false, charset: 'ascii', target: 'es2022', minify: true });
 const VALIDATION_JS = validation.outputFiles[0].text;
 const VALIDATION_HASH = createHash('sha256').update(VALIDATION_JS).digest('hex').slice(0, 12);
+const glossary = await build({ entryPoints: ['src/glossary/main.js'], bundle: true,
+  format: 'iife', write: false, charset: 'ascii', target: 'es2022', minify: true });
+const GLOSSARY_JS = glossary.outputFiles[0].text;
 mkdirSync('dist/atlas', { recursive: true });
 writeFileSync('dist/atlas/atlas.js', ATLAS_JS);
 writeFileSync('dist/atlas/atlas.hash', ATLAS_HASH + '\n');
@@ -55,6 +58,8 @@ writeFileSync('dist/atlas/atlas.hash', ATLAS_HASH + '\n');
 const atlasVirtualModules = {
   name: 'atlas-virtual-modules',
   setup(b) {
+    b.onResolve({ filter: /^glossary:client$/ }, (args) => ({ path: args.path, namespace: 'glossary-virtual' }));
+    b.onLoad({ filter: /.*/, namespace: 'glossary-virtual' }, () => ({ contents: GLOSSARY_JS, loader: 'text' }));
     b.onResolve({ filter: /^validation:(client|hash)$/ }, (args) => ({ path: args.path, namespace: 'validation-virtual' }));
     b.onLoad({ filter: /.*/, namespace: 'validation-virtual' }, (args) => ({
       contents: args.path === 'validation:client' ? VALIDATION_JS : VALIDATION_HASH, loader: 'text',

@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Glossary semantic-link linter.
 
-Catches the class of drift where a link's visible text is a slug-like
-phrase (e.g. "witness-depth") that differs from the href anchor (e.g.
-"#proof-kind"), even when both text and anchor are individually valid.
+Catches drift where a link's complete visible text precisely identifies one
+glossary concept but the href targets another (e.g. "witness-depth" links to
+"#proof-kind"). Catalog IDs, titles and explicit match_terms identify concepts;
+broad search aliases and partial hyphenated words do not. Unrecognized prose
+labels still need editorial review and are not certified by this check.
 Structural integrity audits (id-exists, href-resolves) miss this
 because the target IS valid — just wrong.
 
@@ -28,6 +30,10 @@ Exit codes:
 from __future__ import annotations
 
 import re
+import json
+import unicodedata
+from html.parser import HTMLParser
+from urllib.parse import urlsplit
 import sys
 import tempfile
 from pathlib import Path
@@ -39,14 +45,49 @@ MD_LINK_RE = re.compile(r'\[([^\]]+)\]\(#([^\)]+)\)')
 MD_HEAD_RE = re.compile(r'\{#([^}]+)\}')
 
 
+class LinkText(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.target = None
+        self.parts = []
+        self.pairs = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            href = dict(attrs).get("href", "")
+            parsed = urlsplit(href)
+            if href.startswith("#") or (not parsed.netloc and parsed.path in {"glossary", "/glossary"}):
+                self.target, self.parts = parsed.fragment, []
+
+    def handle_data(self, data):
+        if self.target is not None:
+            self.parts.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.target is not None:
+            self.pairs.append(("".join(self.parts).strip(), self.target))
+            self.target, self.parts = None, []
+
+
 def extract_pairs(content: str) -> list[tuple[str, str]]:
-    """Extract (link_text, href_target) pairs from HTML and markdown."""
-    pairs: list[tuple[str, str]] = []
-    for m in ANCHOR_RE.finditer(content):
-        pairs.append((m.group(2).strip(), m.group(1).strip()))
-    for m in MD_LINK_RE.finditer(content):
-        pairs.append((m.group(1).strip(), m.group(2).strip()))
-    return pairs
+    """Extract full visible link text, including inline code/emphasis."""
+    parser = LinkText()
+    parser.feed(content)
+    return parser.pairs + [(m[1].strip(), m[2].strip()) for m in MD_LINK_RE.finditer(content)]
+
+
+def normalized_label(value: str) -> str:
+    value = unicodedata.normalize("NFKC", value).casefold()
+    return " ".join(re.sub(r"[-‐‑‒–—−]", " ", value).split()).strip(" .,:;¶")
+
+
+def catalog_terms(entries: list[dict]) -> dict[str, set[str]]:
+    """Only precise vocabulary is evidence of a wrong target; search aliases are broad."""
+    catalog: dict[str, set[str]] = {}
+    for entry in entries:
+        for value in [entry["id"], entry["title"], *entry.get("match_terms", [])]:
+            catalog.setdefault(normalized_label(value), set()).add(entry["id"])
+    return catalog
 
 
 def extract_ids(content: str) -> set[str]:
@@ -62,17 +103,28 @@ def slug_tokens(text: str) -> list[str]:
     return SLUG_RE.findall(text.lower())
 
 
-def lint_file(path: str) -> list[tuple[str, str, str, str]]:
-    """Return findings: (link_text, href, mismatch_slug, severity)."""
+def lint_file(path: str, catalog: dict[str, set[str]] | None = None) -> list[tuple[str, str, str, str]]:
+    """Resolve whole link labels, so `self-adjoint operator` is not split into slugs.
+
+    Unknown descriptive link labels are not judged scientifically correct by this
+    check. The structural checker separately verifies their destination exists.
+    Ad-hoc documents without a catalogue retain the original slug regression rule.
+    """
     content = Path(path).read_text()
     ids = extract_ids(content)
-    pairs = extract_pairs(content)
+    if catalog is None:
+        source = Path(__file__).resolve().parent.parent / "dashboard/src/data/glossary-entries.json"
+        catalog = catalog_terms(json.loads(source.read_text())) if source.exists() else {}
     findings: list[tuple[str, str, str, str]] = []
-    for text, href in pairs:
-        for slug in slug_tokens(text):
-            if slug != href.lower():
-                severity = "high" if slug in ids else "medium"
-                findings.append((text, href, slug, severity))
+    for text, href in extract_pairs(content):
+        destinations = catalog.get(normalized_label(text), set())
+        if destinations:
+            if href not in destinations:
+                findings.append((text, href, ", ".join(sorted(destinations)), "high"))
+        elif not catalog:
+            for slug in slug_tokens(text):
+                if slug != href.lower():
+                    findings.append((text, href, slug, "high" if slug in ids else "medium"))
     return findings
 
 
@@ -131,7 +183,7 @@ def self_test() -> int:
             f.write(content)
             tmp = f.name
         try:
-            findings = lint_file(tmp)
+            findings = lint_file(tmp, catalog={})
             if len(findings) != expected:
                 failures.append(
                     f"{name}: expected {expected} findings, got "
@@ -139,12 +191,27 @@ def self_test() -> int:
                 )
         finally:
             Path(tmp).unlink(missing_ok=True)
+    catalogue = catalog_terms([
+        {"id": "self-adjoint-operator", "title": "self-adjoint operator", "match_terms": ["self-adjointness"], "aliases": ["operator"]},
+        {"id": "essential-self-adjointness", "title": "essential self-adjointness", "match_terms": []},
+        {"id": "mass-gap", "title": "mass gap", "match_terms": ["Yang–Mills"]},
+        {"id": "yang-mills-2d", "title": "2D Yang–Mills", "match_terms": []},
+    ])
+    with tempfile.TemporaryDirectory() as folder:
+        p = Path(folder) / "links.html"
+        p.write_text('<a href="#self-adjoint-operator"><code>self-adjoint operator</code></a>'
+                     '<a href="#essential-self-adjointness">essential self-adjointness</a>'
+                     '<a href="#yang-mills-2d">Yang-Mills</a>'
+                     '<a href="#mass-gap">operator</a>')
+        found = lint_file(str(p), catalogue)
+        if len(found) != 1 or found[0][0] != "Yang-Mills":
+            failures.append(f"catalogue resolution expected only wrong 2D Yang-Mills target: {found}")
     if failures:
         print("SELF-TEST FAILURES:")
         for f in failures:
             print(f"  - {f}")
         return 2
-    print(f"SELF-TEST: {len(SELF_TEST_FIXTURES)} fixtures PASS")
+    print(f"SELF-TEST: {len(SELF_TEST_FIXTURES) + 1} fixtures PASS")
     return 0
 
 
@@ -168,7 +235,7 @@ def main(argv: list[str]) -> int:
             for text, href, slug, severity in findings:
                 print(
                     f'  [{severity}] text "{text}" -> #{href}  '
-                    f'(slug "{slug}" differs from href)'
+                    f'(expected target: {slug})'
                 )
             total += len(findings)
         else:

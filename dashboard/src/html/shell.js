@@ -20,6 +20,7 @@ import { PAPER_FEATURE_CSS } from './paper-feature.js';
 import { CLIENT_APP_JS } from './client-app.js';
 import { SESSION_CONTINUITY_CSS } from './session-continuity.js';
 import { LEAN_REFS_JS, LEAN_REFS_CSS } from '../lib/lean-refs.js';
+import { GLOSSARY_TOOLTIP_LOADER } from '../lib/glossary-tooltips.js';
 
 // HTML head section (before <style> tag)
 const HTML_HEAD = `<!DOCTYPE html>
@@ -783,5 +784,5 @@ export function buildSpaHtml(opts) {
     + PAPER_FEATURE_CSS + '\n'
     + '</style>\n'
     + '</head>\n'
-    + HTML_BODY;
+    + HTML_BODY.replace('</body>', GLOSSARY_TOOLTIP_LOADER + '</body>');
 }

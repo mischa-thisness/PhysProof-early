@@ -14,7 +14,7 @@ Live at **https://physproof.thisness.us/**
 | `/` | **Graph** | Interactive dependency graph of every `.sorry-db` node across phases 0-11 (431 as of 2026-09-07; the figure moves with the tree, so read it from `.sorry-db` rather than from this table -- the "~360" printed here until the 2026-09-07 audit had been stale by ~70 nodes). Click to inspect. Top of view carries the **Living Lighthouse** rotating hero card (today's proof / open question / honest count today / session trajectory; auto-rotates 30 s). |
 | `/live` | **Live** | Real-time session activity feed with event filtering. |
 | `/sorrys` | **Sorrys** (More menu + bottom-tab) | **Wall of Open Sorrys** (audit follow-up F2). Masonry card grid of every open/stuck sorry with priority/cascade/triage badges. Filter by pillar, difficulty, status. Includes a **Good-First-Sorrys lane** (filter chip): trivial/easy + not poisoned + not vacuous, **excluding** any sorry whose sketch is below 30% complete. A sketch is not *required* -- with `.sketch-db.json` empty (as it has been since ~s251) every trivial/easy, non-poisoned, non-vacuous open sorry qualifies. Before 2026-09-07 the exclusion could not fire at all: the view read `sk.completion`/`sk.proved`/`sk.steps` while the generator emits `progress`/`proved_steps`/`total_steps`. Click navigates to graph and opens the detail panel. |
-| `/glossary` | (More menu) | Deep-linkable glossary page (mirrors `docs/DASHBOARD-GLOSSARY.md`); Cmd-K searchable. |
+| `/glossary` | (More menu) | Deep-linkable glossary page generated from `dashboard/src/data/glossary-entries.json`; Cmd-K searchable. |
 | `/openai-math` | **OpenAI math sidequest** (More menu / Cmd-K / stick-bug hint) | Searchable 372-family source audit, ranked integration actions, stale-claim dispositions and downloadable verification receipts. Original audit and authored status live in `META/openai-math-review-2026-10-06/`; `scripts/build-openai-math-dashboard.py` generates `/api/openai-math` data on every dashboard build. Source inspection, local builds and independent replay remain separate evidence grades. |
 | `/atlas` | **Proof Atlas** (More menu / Cmd-K / Graph controls) | **Proof Atlas (s851).** Standalone GPU (WebGL2) page — every module *and every declaration* of the Lean source on one polar map: radius = dependency depth above the Mathlib bedrock, angle = curated continent, colour = honest-count status / trust level, size = fan-in, edges = the compiler's own `.ilean` reference index. Three semantic-zoom bands, inspect panel per declaration, ancestry pulse, session time-lapse. Not an SPA view — its own shell + script (`dashboard/src/atlas/`), see the **Proof Atlas** section below. |
 | `/awareness` | **Awareness** (More menu) | The Participatory Proof paper (April 2026). |
@@ -741,14 +741,42 @@ All write endpoints require `X-Sync-Key` auth header and enforce 120 req/min rat
 - **CSS precision:** When user specifies exact CSS properties, apply precisely and show computed CSS.
 - Run `node tests/dashboard-smoke.js` before and after every edit.
 
-### Glossary coverage contract (s667)
+### Glossary coverage contract (s936)
 
-When you add a **user-facing jargon term** — a stat pill, a modal, a node-inspect field, or a published paper/essay — add its glossary entry (`dashboard/src/html/glossary.js`) in the **same commit**. Two companion guards back this:
+Edit `dashboard/src/data/glossary-entries.json`, then run
+`python3 scripts/build-glossary.py`; `--check` verifies generated freshness.
+Each entry has a nonempty definition, stable ID, precise `match_terms` for
+reader popups, and separate broad search aliases. Reviewed entries cite sources
+and a source revision. Editorial review has separate dated scope metadata;
+entries without a source-verification record remain visibly pending.
 
-- `check-glossary-semantic.py` (`make glossary-semantic`) — link *targets*: a visible link text must match its `href` anchor (the s289 `witness-depth`→`#proof-kind` class of drift).
-- `check-glossary-coverage.py` (`make glossary-coverage`) — *coverage*. **Hard gate** (`--gate`, in `INTEGRITY_CHECKS`, no `|| true`): every `glossary#SLUG` the dashboard UI links to must resolve to an `<h3 id="SLUG">` in `glossary.js`, or the integrity suite goes red. **Advisory** (exit 0, never blocks): a `Papers/<slug>/` directory or `*-paper.js` / `*-essay.js` asset not registered in the script's `KNOWN_PAPER_*` sets (a new paper means "decide its glossary terms"), plus changelog staleness. The advisory feeds `regime-detect.py` as a HOUSEKEEPING signal — so the autonomous loop won't LAND while a real gap is open — and `make end` prints a "Glossary coverage" line.
+`dashboard/src/data/glossary-coverage.json` maps every current paper/essay,
+Lean source directory and top-level manual to required concept IDs and an
+explicit scope. Add the appropriate entry and mapping together when introducing
+reader-facing jargon. The module inventory is a baseline for discovering new
+source files, not a claim that every declaration has been semantically audited.
 
-Practical rule: ship a paper → add its glossary term(s) **and** register it in `KNOWN_PAPER_*`; link a new term from a modal → add its `<h3 id>` first. The link gate runs at session start (via the briefing's regime signal), at close-out (`make end`), and in `make integrity`.
+- `make glossary-coverage` validates the source schema, duplicate IDs, definition
+  markup, internal links, source-path existence, automatic matching collisions,
+  generated IDs, and required mapped concepts. New papers and source domains
+  fail the gate until their concept mappings are supplied. New modules within
+  known domains and new manuals enter an advisory review queue. Entries pending
+  source verification remain a separate, visible advisory inventory; dated
+  editorial review and source-reference locators do not clear that status.
+- `make glossary-semantic` compares full visible link labels with glossary IDs,
+  titles and precise match terms. It catches known terms linked to the wrong
+  entry without interpreting fragments of hyphenated labels as complete terms.
+  Unrecognized descriptive labels still require editorial review.
+- `python3 scripts/check-glossary-coverage.py --corpus --output REPORT.json`
+  adds a repeatable lexical inventory across papers, essays, manuals, journals,
+  heartbeats and Nature prose, with source hashes and term occurrences. It reads
+  historical records without modifying them. This measures lexical mentions;
+  it cannot prove that every scientifically relevant idea has been covered.
+
+The guard remains in `INTEGRITY_CHECKS`; its stable JSON/summary keys feed the
+session-end report and `regime-detect.py`. Regression fixtures run with
+`python3 scripts/check-glossary-coverage.py --self-test` and
+`python3 scripts/check-glossary-semantic.py --self-test`.
 
 ## Known Failure Modes & Incident History
 
@@ -881,10 +909,45 @@ Managed via `.sysmetrics.pid`:
 Edit glossary entries in `dashboard/src/data/glossary-entries.json`; run
 `python3 scripts/build-glossary.py`. This generates the browser glossary,
 command-palette index, and `docs/generated/dashboard-glossary.md` from the same
-539-entry source. Layout lives in `glossary-template.html`,
+entry source. Layout lives in `glossary-template.html`,
 `glossary-runtime.js`, and `styles/glossary-refresh.css`. Legacy scientific
 entries retain an explicit review label; changing presentation does not certify
 their claims. Reviewed entries record the source revision and analogy limits.
+
+### Definitions beside the text (2026-10-10)
+
+The dashboard shell, standalone papers and essays, glossary reader and Proof
+Atlas load the same glossary browser client from `/glossary-tooltips.js`.
+`src/lib/glossary-tooltips.js` matches explicit `match_terms` with whole-word
+boundaries and prefers the longest phrase. Search-only `aliases` never trigger
+popups. Author exact phrases and acronyms; use an empty `match_terms` list for
+ambiguous words whose sense needs an explicit glossary link. Duplicate automatic
+phrases fail the coverage gate. Uppercase acronyms and names match case-sensitively.
+
+Hover or keyboard focus opens the full definition and its scope qualifications.
+A tap pins it; Escape, the close button or an outside tap dismisses it. The
+full-entry link opens the dashboard glossary reader, or navigates to the standalone
+entry on a paper. Existing source and ordinary link actions remain available;
+touch previews an annotated link before following it on a second tap.
+
+A bounded mutation observer handles later journal, heartbeat, activity and modal
+renders without rewriting their source files. Exact inline-code vocabulary can
+receive a definition; code blocks, mathematics, editable text and controls are
+excluded from automatic text rewriting. Explicit Atlas glossary controls retain
+their intended entry. `data-glossary-skip` opts a subtree out when its presentation
+cannot safely accept inline controls. Printed exports and external Markdown/PDF
+viewers cannot run this web behavior.
+
+The generated `popup_definition` preserves all non-analogy definition paragraphs
+and scope notes. The shorter `definition` field is a search excerpt only. Atlas's
+offline fallback uses the same full text. The browser endpoint revalidates its
+content-derived ETag so deploying revised definitions does not retain an older
+cached dictionary. Generation and runtime regressions live in
+`tests/glossary-generation.mjs` and `tests/glossary-tooltips.mjs`;
+`tests/glossary-tooltips-pages.mjs` exercises the built Worker and accepts
+`--url https://physproof.thisness.us` for a live readback.
+Run `make glossary-test` after the dashboard build; the public-checkout verifier
+runs this same suite before its dashboard smoke check.
 
 The It from Bit dialog derives its build claim from a source-hash receipt in
 `META/dashboard-surface-review-2026-10-08/detector-build.json`. The bundler runs

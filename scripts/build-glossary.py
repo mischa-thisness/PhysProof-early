@@ -1,13 +1,44 @@
 #!/usr/bin/env python3
 """Generate standalone/modal HTML, palette index and documentation from one entry source."""
-import ast,html,json,pathlib,re
+import ast,hashlib,html,json,pathlib,re,sys
 from html.parser import HTMLParser
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 class Text(HTMLParser):
     def __init__(self):super().__init__();self.parts=[]
     def handle_data(self,data):self.parts.append(data)
+    def handle_starttag(self,tag,attrs):
+        if tag in ('p','div','li','ul','ol','br','details','summary'): self.parts.append(' ')
+        elif tag=='sub': self.parts.append('_(')
+        elif tag=='sup': self.parts.append('^(')
+    def handle_endtag(self,tag):
+        if tag in ('sub','sup'): self.parts.append(')')
+        elif tag in ('p','div','li','ul','ol','details','summary'): self.parts.append(' ')
 def plain(markup):
-    p=Text();p.feed(markup);return ' '.join(' '.join(p.parts).split())
+    p=Text();p.feed(markup);return ' '.join(''.join(p.parts).split())
+
+def definition_text(markup):
+    """Keep the entire definition, including its scope limits, in the popup.
+
+    The search excerpt may be shortened, but truncating a tooltip at 350
+    characters previously discarded qualifiers and blended in SVG/analogy text.
+    """
+    if not re.search(r'<p\b[^>]*class="[^"]*\bentry-definition\b[^"]*"',markup):
+        raise ValueError('Glossary entry needs an entry-definition paragraph')
+    # Some entries finish their definition in a list or a scope paragraph
+    # after the collapsible intuition. Retain those, especially admissions.
+    main=re.sub(r'<!--P:[^>]*-->.*?<!--/P-->','',markup,flags=re.S)
+    return plain(main)
+
+def script_json(value):
+    """JSON safe in HTML script elements as well as generated JS modules."""
+    return json.dumps(value,ensure_ascii=False).replace('<','\\u003c').replace('>','\\u003e').replace('&','\\u0026').replace('\u2028','\\u2028').replace('\u2029','\\u2029')
+
+def write_output(path,content):
+    if '--check' in sys.argv:
+        if not path.exists() or path.read_text()!=content:
+            raise SystemExit('Stale generated glossary file: '+str(path.relative_to(ROOT)))
+    else:
+        path.write_text(content)
 tree=ast.parse((ROOT/'scripts/classify-proof-kind.py').read_text())
 counts=next(n.value for n in ast.walk(tree) if isinstance(n,ast.Assign) and any(isinstance(t,ast.Name) and t.id=='counts' for t in n.targets) and isinstance(n.value,ast.Dict) and any(isinstance(k,ast.Constant) and k.value=='genuine' for k in n.value.keys))
 labels=[k.value.replace('_','-') for k in counts.keys if isinstance(k,ast.Constant)]
@@ -15,13 +46,23 @@ labels=labels[:labels.index('stale')]
 integrity_match=re.search(r'^INTEGRITY_CHECKS\s*:?=\s*((?:.*\\\n)*.*)$',(ROOT/'Makefile').read_text(),re.M)
 assert integrity_match, 'Makefile integrity targets not found'
 integrity_count=len(integrity_match.group(1).replace('\\\n',' ').split())
-entries=json.loads((ROOT/'dashboard/src/data/glossary-entries.json').read_text())
+source=(ROOT/'dashboard/src/data/glossary-entries.json').read_text()
+entries=json.loads(source)
+version=hashlib.sha256(source.encode()).hexdigest()[:16]
 assert len({e['id'] for e in entries})==len(entries)
 categories={e['category']['id']:e['category']['title'] for e in entries}
-index=[];articles=[];doc=['# Dashboard glossary','', 'Generated from `dashboard/src/data/glossary-entries.json`. Legacy entries retain unreviewed wording; review notes identify the audited entries.','']
+index=[];articles=[];doc=['# Dashboard glossary','', 'Generated from `dashboard/src/data/glossary-entries.json`. Source reviews and broader editorial inspection have separate scopes; review notes identify the evidence available for each entry.','']
 for e in entries:
     body=e['html'].replace('{{integrity-checks}}',str(integrity_count)).replace('{{proof-kind-labels}}',', '.join(labels[:-1])+' and '+labels[-1])
-    review=e['review'];meta=('Reviewed '+review['date']+' against source revision '+review['source_revision'][:12]) if review else 'Legacy entry · wording and analogy fidelity need review'
+    review=e['review']
+    editorial=e.get('editorial_review')
+    if review:
+        meta='Source reviewed '+review['date']+' at revision '+review['source_revision'][:12]
+        if review.get('scope'): meta+=' · '+review['scope']
+    elif editorial:
+        meta='Editorially reviewed '+editorial['date']+' · independent source verification pending'
+    else:
+        meta='Legacy entry · wording and analogy fidelity need review'
     title=html.escape(e['title']);id=html.escape(e['id'],quote=True)
     # Keep the authored pictograph visible while intuition prose is collapsed.
     icon=re.search(r'<div\b[^>]*class="plain-svg"[^>]*>.*?</svg></div>',body,re.S)
@@ -29,17 +70,20 @@ for e in entries:
     display_body=body.replace(pictograph,'',1) if pictograph else body
     # Keep literal h3/PLAIN markers for existing coverage and Atlas generators.
     articles.append('<article class="glossary-entry" data-entry="'+id+'"><div class="glossary-entry-heading">'+pictograph+'<h3 id="'+id+'">'+title+' <a class="anchor" href="#'+id+'">¶</a></h3><button class="copy-link" data-copy="'+id+'">Copy link</button></div>'+display_body+'<p class="entry-meta">'+html.escape(meta)+'</p></article>')
-    index.append({'id':e['id'],'title':e['title'],'category':e['category']['id'],'aliases':e['aliases'],'definition':plain(body)[:350]})
+    definition=definition_text(body)
+    index.append({'id':e['id'],'title':e['title'],'category':e['category']['id'],'aliases':e['aliases'],'definition':definition[:350],
+                  'popup_definition':definition,'match_terms':e.get('match_terms',[e['title']]),'review':review,'editorial_review':editorial})
     doc.extend(['## '+e['title']+' {#'+e['id']+'}', '',body, '',meta,''])
 nav='<aside class="glossary-categories" aria-label="Glossary categories"><button data-category="">All terms</button>'+''.join('<button data-category="'+html.escape(k)+'">'+html.escape(v)+'</button>' for k,v in categories.items())+'</aside>'
 select='<select id="glossary-category" aria-label="Category"><option value="">All categories</option>'+''.join('<option value="'+html.escape(k)+'">'+html.escape(v)+'</option>' for k,v in categories.items())+'</select>'
 body='<div class="glossary-top"><a href="/">← Dashboard</a><h1>Dashboard glossary</h1><p>Definitions, examples and their limits.</p><a href="#changelog-heading">Changelog ↓</a></div><div class="search-box"><input id="glossary-search" aria-label="Search glossary terms" type="search" placeholder="Find a term or idea…" autocomplete="off"><span id="glossary-search-count" class="search-count" role="status"></span><button id="glossary-search-clear">Clear</button><button id="glossary-back-results" hidden>Back to results</button>'+select+'</div><p id="glossary-search-empty" hidden>No matching terms. Try another word or clear the filters.</p><div class="glossary-layout">'+nav+'<main id="glossary-entries">'+''.join(articles)+'</main></div>'
-body+='<script type="application/json" id="glossary-index-data">'+json.dumps(index,ensure_ascii=False).replace('</','<\\/')+'</script>'
-runtime=(ROOT/'dashboard/src/html/glossary-runtime.js').read_text()
+body+='<script type="application/json" id="glossary-index-data">'+script_json(index)+'</script>'
+runtime=(ROOT/'dashboard/src/html/glossary-runtime.js').read_text().replace('{{GLOSSARY_VERSION}}',version)
 template=(ROOT/'dashboard/src/html/glossary-template.html').read_text()
 output=template.replace('</head>','<style>'+(ROOT/'dashboard/src/styles/glossary-refresh.css').read_text()+'</style></head>').replace('{{GLOSSARY_BODY}}',body).replace('{{GLOSSARY_RUNTIME}}',runtime)
 escaped=output.replace('\\','\\\\').replace('`','\\`').replace('${','\\${').replace('</script>','<\\/script>')
-(ROOT/'dashboard/src/html/glossary.js').write_text('// GENERATED by scripts/build-glossary.py. Edit data/glossary-entries.json or glossary-template.html.\nexport const GLOSSARY_HTML = `'+escaped+'`;\n')
-(ROOT/'dashboard/src/lib/glossary-index.js').write_text('// GENERATED by scripts/build-glossary.py\nexport const GLOSSARY_INDEX = '+json.dumps(index,ensure_ascii=False)+';\n')
-(ROOT/'docs/generated/dashboard-glossary.md').write_text('\n'.join(doc).rstrip()+'\n')
-print('Glossary:',len(entries),'shared entries;',len(labels),'classifier categories; HTML, palette and documentation generated')
+write_output(ROOT/'dashboard/src/html/glossary.js','// GENERATED by scripts/build-glossary.py. Edit data/glossary-entries.json or glossary-template.html.\nexport const GLOSSARY_HTML = `'+escaped+'`;\n')
+popups=[{k:e[k] for k in ('id','title','match_terms','popup_definition')} for e in index]
+write_output(ROOT/'dashboard/src/lib/glossary-index.js','// GENERATED by scripts/build-glossary.py\nexport const GLOSSARY_INDEX = '+script_json(index)+';\nexport const GLOSSARY_POPUPS = '+script_json(popups)+';\n')
+write_output(ROOT/'docs/generated/dashboard-glossary.md','\n'.join(doc).rstrip()+'\n')
+print('Glossary:',len(entries),'shared entries;',len(labels),'classifier categories; HTML, palette and documentation', 'verified' if '--check' in sys.argv else 'generated')

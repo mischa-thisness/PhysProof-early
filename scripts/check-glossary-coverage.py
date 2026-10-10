@@ -1,310 +1,476 @@
 #!/usr/bin/env python3
-"""check-glossary-coverage.py — glossary COVERAGE drift guard.
+"""Audit glossary structure, explicit concept coverage, and corpus growth.
 
-Companion to ``check-glossary-semantic.py``. That script checks link
-*targets* (visible-text-vs-anchor drift). This one checks that the
-glossary stays *complete* as the project grows — the gap that let the
-glossary changelog drift in sporadic batches (s257, 290, 320, 574, 605…)
-instead of tracking every session.
-
-Two layers, by increasing strength:
-
-  HARD GATE (with --gate, exit 1):
-    Every ``glossary#SLUG`` anchor the dashboard UI links to MUST resolve
-    to an ``<h3 id="SLUG">`` in glossary.js. A pill/modal that links a
-    term with no entry is exactly the bug the glossary footer promises
-    never happens ("If a term on a stat modal isn't here, that's a bug").
-    Wired into the INTEGRITY_CHECKS battery with --gate so it runs at
-    session start AND end and blocks a clean close on a broken link.
-
-  ADVISORY (exit 0 always):
-    * NEW-PAPER DETECTOR — a published Papers/<slug>/ directory or a
-      dashboard *-paper.js / *-essay.js asset that is NOT in the known
-      set below. Shipping a paper is the #1 occasion new glossary terms
-      are needed; an unknown paper means "decide its glossary terms, then
-      register it here." (The check-pillar-links.py known-set idiom.)
-    * CHANGELOG STALENESS — how many sessions since the most recent
-      glossary changelog card, reported as a nudge to sweep for new
-      concepts. Informational; never a gate.
-
-regime-detect.py consumes ``--summary`` and turns any finding into a
-HOUSEKEEPING signal, so the autonomous loop won't LAND while a real gap
-is open.
-
-Usage:
-  python3 scripts/check-glossary-coverage.py            # advisory report (exit 0)
-  python3 scripts/check-glossary-coverage.py --gate     # exit 1 on unresolved UI links
-  python3 scripts/check-glossary-coverage.py --summary  # one line, for regime-detect
-  python3 scripts/check-glossary-coverage.py --json
-  python3 scripts/check-glossary-coverage.py --self-test
-
-Exit codes:
-  0 — no HARD findings (advisory items may still be reported)
-  1 — one or more unresolved UI->glossary links (only meaningful with --gate)
-  2 — self-test failure
+--gate fails on malformed entries, broken references, ambiguous automatic
+match terms, missing required concepts, and unregistered papers/source domains.
+New modules within mapped domains and new manuals are advisory review queues.
+--corpus additionally inventories prose occurrences (not semantic completeness).
+The stable legacy result keys are retained for regime/end-session consumers.
 """
 from __future__ import annotations
 
+import argparse
+from collections import Counter, defaultdict
+from datetime import date
+import hashlib
+from html.parser import HTMLParser
 import json
+from pathlib import Path
 import re
 import sys
-from pathlib import Path
+import unicodedata
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
-GLOSSARY = ROOT / "dashboard" / "src" / "html" / "glossary.js"
-DASH_SRC = ROOT / "dashboard" / "src"
-JOURNAL = ROOT / "JOURNAL"
-
-# Anchors that appear in the literal text "glossary#word" but are NOT real
-# slugs (e.g. a code comment "/glossary or /glossary#anchor"). Document each.
-KNOWN_NON_SLUGS = {
-    "anchor",  # shell.js comment placeholder: "/glossary or /glossary#anchor"
-}
-
-# Known published papers/essays. A Papers/<dir> or a dashboard
-# *-paper.js / *-essay.js asset NOT listed here is flagged as a NEW paper
-# whose glossary terms have not been decided. When you ship a paper:
-#   1. add its concept(s) to dashboard/src/html/glossary.js, then
-#   2. register the paper here (Papers dir name and/or asset basename).
-# Infra dirs (modules/, theorem-shorts/) carry no single concept term.
-KNOWN_PAPER_DIRS = {
-    "awareness", "aware-sun", "bootstrap", "chiang-reply",
-    "common-model", "compression-intelligence",
-    # einselection-coarse-grained (s859): glossary term
-    # einselection-pointer-states (landed with the QD/CAS arc).
-    "einselection-coarse-grained",
-    # extractable-fraction (s902): glossary terms extractable-fraction +
-    # vericoding (landed with the Tegmark IPAM arc).
-    "extractable-fraction",
-    "gup", "in-verse-elephant",
-    # p-vs-np (s904): glossary terms p-vs-np + np-completeness +
-    # phase-transition (landed with the Polynomial Haystack arc).
-    "p-vs-np",
-    # learning-curve (s917): glossary terms compression-progress +
-    # bayesian-surprise (landed with the Schmidhuber 2009 arc).
-    "learning-curve",
-    # heritable-whole: symbiogenesis glossary entry distinguishes contact from inheritance.
-    "heritable-whole",
-    "modules",
-    "language-of-thought", "objectivity-geometry", "proof-indigestion",
-    "quantum-cyclic-universe",
-    "riemann", "theorem-shorts",
-    "validation-as-proof", "yang-mills",
-}
-KNOWN_PAPER_ASSETS = {
-    "awareness-paper", "aware-sun-paper", "bootstrap-paper",
-    "cardreader-essay", "chiang-reply-paper", "common-model-paper",
-    "compression-intelligence-paper",
-    "cyclic-universe-paper",
-    "einselection-coarse-grained-paper",
-    "extractable-fraction-paper",
-    "field-essay", "gup-paper", "in-verse-paper",
-    "language-of-thought-paper", "learning-curve-paper",
-    "objectivity-geometry-paper",
-    "p-vs-np-paper", "proof-indigestion-paper", "riemann-paper",
-    "signed-riesz-paper",
-    "validation-as-proof-paper",
-    "wheeler-essay", "workspace-essay", "yang-mills-paper",
-}
-
-# Sessions-behind threshold above which the changelog staleness is called out.
+ENTRY_PATH = "dashboard/src/data/glossary-entries.json"
+MAP_PATH = "dashboard/src/data/glossary-coverage.json"
+GLOSSARY_PATH = "dashboard/src/html/glossary.js"
 STALENESS_SESSIONS = 60
-
+KNOWN_NON_SLUGS = {"anchor"}  # shell.js route-comment placeholder, not a link
 H3_ID_RE = re.compile(r'<h3\s+id="([^"]+)"')
 UI_REF_RE = re.compile(r'glossary#([a-z0-9][a-z0-9-]*)')
-# Changelog session numbers live in the card tags, e.g.
-#   <span class="cl-tag">Session 605</span>
-#   <span class="cl-tag">Sessions 272 / 276 / 280</span>   (take the max)
 CL_TAG_RE = re.compile(r'<span class="cl-tag">([^<]+)</span>')
-INT_RE = re.compile(r'\d+')
-JOURNAL_SESSION_RE = re.compile(r'session-(\d+)\.md$')
+SLUG_RE = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
+LIMITS = (
+    "Concept mappings are authored coverage requirements, not a proof that every "
+    "idea has a glossary entry. Source inventory discovers additions; occurrence "
+    "counts measure lexical mentions only. Scientific accuracy and analogy "
+    "fidelity require source review; source-path existence is not that review."
+)
 
 
-def glossary_ids(text: str | None = None) -> set[str]:
-    """Set of <h3 id="..."> slugs defined in the glossary."""
+def normalize_prose(value: str) -> str:
+    value = unicodedata.normalize("NFC", value)
+    value = re.sub(r"[‐‑‒–—−]", "-", value)
+    return " ".join(re.sub(r"\s*-\s*", "-", value).split())
+
+
+def normalize_term(value: str) -> str:
+    # Keep collision detection aligned with createGlossaryMatcher in the browser.
+    return normalize_prose(value).lower()
+
+
+class EntryHTML(HTMLParser):
+    """Extract definitions and links, and reject malformed definition markup."""
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.definitions: list[list[str]] = []
+        self.links: list[str] = []
+        self.ids: list[str] = []
+        self.definition_open = False
+        self.errors: list[str] = []
+        self.excluded = 0
+        self.text: list[str] = []
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if a.get("id"):
+            self.ids.append(a["id"])
+        if tag == "a" and "href" in a:
+            self.links.append(a["href"])
+        if tag in {"script", "style", "svg"}:
+            self.excluded += 1
+        if "entry-definition" in a.get("class", "").split():
+            if tag != "p":
+                self.errors.append("entry-definition must be a paragraph")
+            if self.definition_open:
+                self.errors.append("nested entry-definition")
+            self.definitions.append([])
+            self.definition_open = True
+        elif tag == "p" and self.definition_open:
+            self.errors.append("unclosed entry-definition paragraph")
+            self.definition_open = False
+
+    def handle_endtag(self, tag):
+        if tag == "p":
+            self.definition_open = False
+        if tag in {"script", "style", "svg"} and self.excluded:
+            self.excluded -= 1
+
+    def handle_data(self, data):
+        if not self.excluded:
+            self.text.append(data)
+            if self.definition_open and self.definitions:
+                self.definitions[-1].append(data)
+
+    def close(self):
+        super().close()
+        if self.definition_open:
+            self.errors.append("unclosed entry-definition paragraph")
+
+
+def parse_html(text: str) -> EntryHTML:
+    parser = EntryHTML()
+    parser.feed(text)
+    parser.close()
+    return parser
+
+
+def glossary_ids(text: str | None = None, root: Path = ROOT) -> set[str]:
+    return set(H3_ID_RE.findall(text if text is not None else (root / GLOSSARY_PATH).read_text()))
+
+
+def latest_changelog_session(text: str | None = None, root: Path = ROOT) -> int | None:
     if text is None:
-        text = GLOSSARY.read_text(encoding="utf-8", errors="replace")
-    return set(H3_ID_RE.findall(text))
+        text = (root / GLOSSARY_PATH).read_text()
+    nums = [int(n) for tag in CL_TAG_RE.findall(text) for n in re.findall(r"\d+", tag)]
+    return max(nums) if nums else None
 
 
-def ui_anchor_refs() -> dict[str, list[str]]:
-    """slug -> [relative files] for every glossary#SLUG referenced by the
-    dashboard UI (everything under dashboard/src except glossary.js itself).
-    Known-non-slug tokens are dropped."""
-    refs: dict[str, list[str]] = {}
-    for p in sorted(DASH_SRC.rglob("*.js")):
-        if p.resolve() == GLOSSARY.resolve():
+def current_session(root: Path = ROOT) -> int | None:
+    nums = [int(m[1]) for p in (root / "JOURNAL").glob("session-*.md")
+            if (m := re.fullmatch(r"session-(\d+)\.md", p.name))]
+    return max(nums) if nums else None
+
+
+def ui_anchor_refs(root: Path = ROOT) -> dict[str, list[str]]:
+    refs: dict[str, list[str]] = defaultdict(list)
+    for path in sorted((root / "dashboard/src").rglob("*.js")):
+        if path == root / GLOSSARY_PATH:
             continue
-        try:
-            txt = p.read_text(encoding="utf-8", errors="replace")
-        except Exception:
+        for slug in sorted(set(UI_REF_RE.findall(path.read_text())) - KNOWN_NON_SLUGS):
+            refs[slug].append(path.relative_to(root).as_posix())
+    return dict(refs)
+
+
+def discover(root: Path = ROOT) -> dict[str, list[str]]:
+    """Inventory every paper container, source directory/module, and current manual."""
+    modules = sorted(p.relative_to(root).as_posix() for p in (root / "PhysProof").rglob("*.lean"))
+    domains = sorted({str(Path(p).parent) for p in modules if Path(p).parent != Path("PhysProof")})
+    # Include intermediate directories, so a new field cannot hide inside a known parent.
+    domains = sorted(set(domains) | {str(parent) for p in modules for parent in Path(p).parents
+                                    if parent not in {Path("."), Path("PhysProof")}})
+    papers = sorted(p.relative_to(root).as_posix() for p in (root / "Papers").iterdir() if p.is_dir()) if (root / "Papers").exists() else []
+    papers += sorted(p.relative_to(root).as_posix() for p in (root / "dashboard/src/assets").glob("*.js")
+                     if p.stem.endswith(("-paper", "-essay")))
+    docs = sorted(p.relative_to(root).as_posix() for p in (root / "docs").glob("*.md"))
+    return {"papers": papers, "domains": domains, "modules": modules, "documents": docs}
+
+
+def safe_source(root: Path, value: str) -> bool:
+    """Require a repository-relative existing source, or an explicit HTTPS citation."""
+    if value.startswith("https://"):
+        return bool(urlsplit(value).netloc)
+    path = Path(value)
+    return not path.is_absolute() and root.resolve() in (root / path).resolve().parents and (root / path).exists()
+
+
+def audit_entries(entries: object, root: Path = ROOT) -> dict:
+    errors: list[dict] = []
+    warnings: list[dict] = []
+    def error(code, term, detail):
+        errors.append({"code": code, "term": term, "detail": detail})
+    if not isinstance(entries, list):
+        return {"errors": [{"code": "entries-type", "term": "", "detail": "entries must be an array"}],
+                "warnings": [], "reviewed_entries": 0, "unreviewed_entries": [],
+                "pending_source_verification": [], "editorial_reviewed_entries": 0, "match_terms": 0}
+    ids = Counter(e.get("id") for e in entries if isinstance(e, dict) and isinstance(e.get("id"), str))
+    anchors = set(ids)
+    template = root / "dashboard/src/html/glossary-template.html"
+    if template.exists():
+        anchors.update(parse_html(template.read_text()).ids)
+    for e in entries:
+        if isinstance(e, dict) and isinstance(e.get("category"), dict) and isinstance(e["category"].get("id"), str):
+            anchors.add(e["category"]["id"])  # revealGlossaryEntry handles category hashes.
+        if isinstance(e, dict) and isinstance(e.get("html"), str):
+            anchors.update(parse_html(e["html"]).ids)
+    if template.exists():
+        for href in parse_html(template.read_text()).links:
+            parsed = urlsplit(href)
+            if href.startswith("#") and parsed.fragment not in anchors:
+                error("broken-template-reference", "glossary-template", href)
+    for id, count in ids.items():
+        if count > 1:
+            error("duplicate-id", id, f"{count} entries share this ID")
+    matches: dict[str, set[str]] = defaultdict(set)
+    unreviewed = []
+    editorial_reviewed = 0
+    categories: dict[str, str] = {}
+    for i, entry in enumerate(entries):
+        if not isinstance(entry, dict):
+            error("entry-type", str(i), "entry must be an object")
+            unreviewed.append(f"row-{i}")
             continue
-        for slug in UI_REF_RE.findall(txt):
-            if slug in KNOWN_NON_SLUGS:
+        id = entry.get("id", f"row-{i}")
+        if not isinstance(id, str) or not SLUG_RE.fullmatch(id):
+            error("invalid-id", str(id), "expected a nonempty lowercase hyphenated ID")
+        for field in ("title", "html"):
+            if not isinstance(entry.get(field), str) or not entry[field].strip():
+                error("empty-field", str(id), f"{field} must be a nonempty string")
+        category = entry.get("category")
+        if not isinstance(category, dict) or not all(isinstance(category.get(k), str) and category[k].strip() for k in ("id", "title")):
+            error("invalid-category", str(id), "category requires id and title")
+        elif category["id"] in categories and categories[category["id"]] != category["title"]:
+            error("category-title-drift", str(id), category["id"])
+        else:
+            categories[category["id"]] = category["title"]
+        for field in ("aliases", "match_terms"):
+            values = entry.get(field)
+            if not isinstance(values, list) or any(not isinstance(x, str) or not x.strip() for x in values):
+                error("invalid-" + field, str(id), f"{field} must be an array of nonempty strings")
                 continue
-            refs.setdefault(slug, [])
-            rel = str(p.relative_to(ROOT))
-            if rel not in refs[slug]:
-                refs[slug].append(rel)
-    return refs
+            if field == "match_terms":
+                for value in values:
+                    normalized = normalize_term(value)
+                    if len(normalized) < 3 and not re.fullmatch(r"(?:[A-Z]{2}|\dσ)", value):
+                        error("short-match-term", str(id), value)
+                    if re.search(r"[$<>]", value):
+                        error("unsupported-match-term", str(id), value)
+                    matches[normalized].add(str(id))
+        if isinstance(entry.get("html"), str):
+            markup = parse_html(entry["html"])
+            if len(markup.definitions) != 1 or not any("".join(d).strip() for d in markup.definitions):
+                error("definition-count", str(id), "expected exactly one nonempty entry-definition paragraph")
+            for detail in markup.errors:
+                error("definition-markup", str(id), detail)
+            for href in markup.links:
+                target = urlsplit(href)
+                if href.startswith("#") or (not target.netloc and target.path in ("/glossary", "glossary")):
+                    if target.fragment and unquote(target.fragment) not in anchors:
+                        error("broken-cross-reference", str(id), href)
+            if re.search(r"\{\{(?!integrity-checks\}\}|proof-kind-labels\}\})", entry["html"]):
+                error("unknown-template-token", str(id), "unrecognized generator placeholder")
+        editorial = entry.get("editorial_review")
+        if editorial is not None:
+            before = len(errors)
+            if not isinstance(editorial, dict):
+                error("invalid-editorial-review", str(id), "editorial_review must be an object or null")
+            else:
+                try:
+                    date.fromisoformat(editorial.get("date", ""))
+                except (ValueError, TypeError):
+                    error("invalid-editorial-date", str(id), str(editorial.get("date")))
+                if not isinstance(editorial.get("scope"), str) or not editorial["scope"].strip():
+                    error("invalid-editorial-scope", str(id), "scope must describe the editorial work")
+            editorial_reviewed += len(errors) == before
+        references = entry.get("source_references", [])
+        if not isinstance(references, list):
+            error("invalid-source-references", str(id), "source_references must be an array")
+        else:
+            for source in references:
+                if not isinstance(source, str) or not safe_source(root, source):
+                    error("missing-source-reference", str(id), str(source))
+        review = entry.get("review")
+        if review is None:
+            unreviewed.append(str(id))
+        elif not isinstance(review, dict):
+            unreviewed.append(str(id))
+            error("invalid-review", str(id), "review must be an object or null")
+        else:
+            before = len(errors)
+            try:
+                date.fromisoformat(review.get("date", ""))
+            except (ValueError, TypeError):
+                error("invalid-review-date", str(id), str(review.get("date")))
+            if not re.fullmatch(r"[0-9a-f]{7,40}", str(review.get("source_revision", ""))):
+                error("invalid-review-revision", str(id), "source_revision must identify a Git revision")
+            sources = review.get("sources", [])
+            if not isinstance(sources, list):
+                error("invalid-review-sources", str(id), "sources must be an array")
+                sources = []
+            for source in [review.get("source")] + sources:
+                if not isinstance(source, str) or not safe_source(root, source):
+                    error("missing-review-source", str(id), str(source))
+            if len(errors) != before:
+                unreviewed.append(str(id))
+    for term, targets in sorted(matches.items()):
+        if len(targets) > 1:
+            error("ambiguous-match-term", ", ".join(sorted(targets)), term)
+    if unreviewed:
+        warnings.append({"code": "pending-source-verification", "detail": f"{len(unreviewed)} entries have no valid source-verification record; editorial review is counted separately"})
+    return {"errors": errors, "warnings": warnings, "reviewed_entries": len(entries) - len(unreviewed),
+            "unreviewed_entries": unreviewed, "pending_source_verification": unreviewed,
+            "editorial_reviewed_entries": editorial_reviewed, "match_terms": len(matches)}
 
 
-def new_papers() -> list[str]:
-    """Papers dirs / assets not in the known set — candidates needing
-    glossary terms."""
-    found: list[str] = []
-    papers_dir = ROOT / "Papers"
-    if papers_dir.is_dir():
-        for d in sorted(papers_dir.iterdir()):
-            if d.is_dir() and d.name not in KNOWN_PAPER_DIRS:
-                found.append(f"Papers/{d.name}/")
-    assets_dir = DASH_SRC / "assets"
-    if assets_dir.is_dir():
-        for f in sorted(assets_dir.glob("*.js")):
-            base = f.stem
-            if (base.endswith("-paper") or base.endswith("-essay")) and base not in KNOWN_PAPER_ASSETS:
-                found.append(f"dashboard/src/assets/{f.name}")
-    return found
+def audit_mapping(mapping: object, ids: set[str], inventory: dict, root: Path = ROOT) -> dict:
+    errors, warnings = [], []
+    result = {"errors": errors, "warnings": warnings, "new_papers": [], "new_domains": [], "new_modules": [], "new_documents": []}
+    if not isinstance(mapping, dict) or mapping.get("schema_version") != 1:
+        errors.append({"code": "invalid-coverage-map", "detail": "expected coverage map schema_version 1"})
+        return result
+    for kind, section in (("papers", "papers"), ("domains", "source_domains"), ("documents", "documents")):
+        rows = mapping.get(section, {})
+        if not isinstance(rows, dict):
+            errors.append({"code": "invalid-coverage-section", "detail": section})
+            rows = {}
+        for path, record in rows.items():
+            if not safe_source(root, path):
+                errors.append({"code": "missing-coverage-source", "detail": path})
+            terms = record.get("terms") if isinstance(record, dict) else None
+            if not isinstance(terms, list) or not terms or any(not isinstance(t, str) for t in terms):
+                errors.append({"code": "empty-concept-map", "detail": path})
+                continue
+            for term in terms:
+                if term not in ids:
+                    errors.append({"code": "missing-required-concept", "detail": path, "term": term})
+            if not isinstance(record.get("scope"), str) or not record["scope"].strip():
+                errors.append({"code": "missing-map-scope", "detail": path})
+        new = sorted(set(inventory[kind]) - set(rows))
+        result["new_" + kind] = new
+        for path in new:
+            issue = {"code": "unmapped-" + kind.rstrip("s"), "detail": path}
+            (warnings if kind == "documents" else errors).append(issue)
+    old_modules = mapping.get("module_inventory", [])
+    if not isinstance(old_modules, list) or any(not isinstance(x, str) for x in old_modules):
+        errors.append({"code": "invalid-module-inventory", "detail": "expected an array of source module paths"})
+        old_modules = []
+    result["new_modules"] = sorted(set(inventory["modules"]) - set(old_modules))
+    for path in result["new_modules"]:
+        warnings.append({"code": "new-module-review", "detail": path})
+    result["retired_modules"] = sorted(set(old_modules) - set(inventory["modules"]))
+    return result
 
 
-def latest_changelog_session(text: str | None = None) -> int | None:
-    """Max session number across all changelog card tags. A multi-session
-    tag ("Sessions 272 / 276 / 280") contributes its largest number; a
-    text-only tag ("Initial cut") contributes none."""
-    if text is None:
-        text = GLOSSARY.read_text(encoding="utf-8", errors="replace")
-    nums: list[int] = []
-    for tag in CL_TAG_RE.findall(text):
-        nums.extend(int(n) for n in INT_RE.findall(tag))
-    return max(nums) if nums else None
+def term_pattern(terms: list[str]) -> re.Pattern | None:
+    """Compile precise terms as a prefix trie, longest first at every branch.
 
-
-def current_session() -> int | None:
-    """Best-effort latest session number from JOURNAL/session-NNN.md."""
-    if not JOURNAL.is_dir():
+    A flat thousand-term alternation tests every term at each prose boundary.
+    The trie keeps a full historical corpus scan practical without changing the
+    longest-match rule used to avoid double-counting nested vocabulary.
+    """
+    if not terms:
         return None
-    nums = []
-    for p in JOURNAL.glob("session-*.md"):
-        m = JOURNAL_SESSION_RE.search(p.name)
-        if m:
-            nums.append(int(m.group(1)))
-    return max(nums) if nums else None
+    trie: dict = {}
+    for term in terms:
+        node = trie
+        for char in term:
+            node = node.setdefault(char, {})
+        node[""] = {}
+    def expression(node):
+        branches = [re.escape(char) + expression(child) for char, child in sorted(node.items()) if char]
+        if "" in node:
+            branches.append("")
+        return branches[0] if len(branches) == 1 else "(?:" + "|".join(branches) + ")"
+    return re.compile(r"(?<!\w)" + expression(trie) + r"(?!\w)", re.I)
 
 
-def analyze() -> dict:
-    ids = glossary_ids()
-    refs = ui_anchor_refs()
-    missing_links = {s: f for s, f in sorted(refs.items()) if s not in ids}
-    papers = new_papers()
-    last_cl = latest_changelog_session()
-    cur = current_session()
-    behind = (cur - last_cl) if (cur is not None and last_cl is not None) else None
+def corpus_report(entries: list, root: Path = ROOT) -> dict:
+    """Lexical discovery receipt; read-only and never an assertion of universal coverage."""
+    paths = set((root / "JOURNAL").rglob("*.md")) | set((root / "docs").rglob("*.md"))
+    paths |= set((root / "Papers").rglob("*.md")) | set((root / "Papers").rglob("*.html"))
+    paths |= {p for p in root.glob("*.md") if p.name in {"heartbeats.md", "Claude.Nature.md", "GPT-6-Astra.Nature.md", "README.md", "ROADMAP.md"}}
+    paths |= {p for p in (root / "dashboard/src/assets").glob("*.js") if p.stem.endswith(("-paper", "-essay"))}
+    paths = sorted(p for p in paths if "generated" not in p.parts)
+    terms: dict[str, set[str]] = defaultdict(set)
+    acronym_spellings: dict[str, set[str]] = defaultdict(set)
+    for entry in entries:
+        if not isinstance(entry, dict) or not isinstance(entry.get("id"), str) or not isinstance(entry.get("match_terms"), list):
+            continue
+        for value in entry["match_terms"]:
+            if not isinstance(value, str) or not value.strip():
+                continue
+            terms[normalize_term(value)].add(entry["id"])
+            if re.fullmatch(r"[A-Z][A-Z0-9]+", value):
+                acronym_spellings[normalize_term(value)].add(value)
+    pattern = term_pattern(list(terms))
+    counts: Counter = Counter()
+    rows = []
+    for path in paths:
+        data = path.read_bytes()
+        text = data.decode("utf-8", errors="replace")
+        # Strip script/style/SVG and Markdown code fences; do not classify code identifiers as prose.
+        text = re.sub(r"```.*?```|~~~.*?~~~", " ", text, flags=re.S)
+        prose = normalize_prose(" ".join(parse_html(text).text))
+        mentioned = set()
+        if pattern:
+            for match in pattern.finditer(prose):
+                key = normalize_term(match[0])
+                if key in acronym_spellings and match[0] not in acronym_spellings[key]:
+                    continue
+                for id in terms[key]:
+                    counts[id] += 1
+                    mentioned.add(id)
+        rows.append({"path": path.relative_to(root).as_posix(), "sha256": hashlib.sha256(data).hexdigest(), "mentioned_terms": sorted(mentioned)})
+    return {"method": "Unicode-normalized explicit match_terms with case-sensitive uppercase acronyms; code fences and HTML script/style/SVG excluded. Mentions include historical prose and are not definition review.",
+            "files": rows, "file_count": len(rows), "term_occurrences": dict(sorted(counts.items())),
+            "terms_without_corpus_mention": sorted(e["id"] for e in entries if isinstance(e, dict) and isinstance(e.get("id"), str) and not counts[e["id"]])}
+
+
+def analyze(root: Path = ROOT, include_corpus: bool = False) -> dict:
+    inputs = {p: (root / p).read_bytes() for p in (ENTRY_PATH, MAP_PATH, GLOSSARY_PATH)}
+    entries = json.loads(inputs[ENTRY_PATH])
+    mapping = json.loads(inputs[MAP_PATH])
+    generated_text = inputs[GLOSSARY_PATH].decode("utf-8")
+    ids = {e["id"] for e in entries if isinstance(e, dict) and isinstance(e.get("id"), str)} if isinstance(entries, list) else set()
+    structural = audit_entries(entries, root)
+    inventory = discover(root)
+    coverage = audit_mapping(mapping, ids, inventory, root)
+    refs = ui_anchor_refs(root)
+    generated_ids = glossary_ids(generated_text)
+    missing_links = {s: paths for s, paths in sorted(refs.items()) if s not in ids or s not in generated_ids}
+    generated_drift = sorted(ids ^ generated_ids)
+    last_cl, cur = latest_changelog_session(generated_text), current_session(root)
+    behind = cur - last_cl if cur is not None and last_cl is not None else None
     stale = behind is not None and behind > STALENESS_SESSIONS
-    return {
-        "glossary_entries": len(ids),
-        "ui_anchor_refs": len(refs),
-        "missing_ui_links": missing_links,        # slug -> [files] (HARD)
-        "new_papers": papers,                     # advisory
-        "last_changelog_session": last_cl,
-        "current_session": cur,
-        "sessions_behind": behind,
-        "changelog_stale": stale,                 # advisory
-        "hard_findings": len(missing_links),
-        "advisory_findings": len(papers) + (1 if stale else 0),
+    result = {
+        "glossary_entries": len(ids), "ui_anchor_refs": len(refs), "missing_ui_links": missing_links,
+        "new_papers": coverage["new_papers"], "last_changelog_session": last_cl, "current_session": cur,
+        "sessions_behind": behind, "changelog_stale": stale,
+        "hard_findings": len(missing_links) + len(structural["errors"]) + len(coverage["errors"]) + bool(generated_drift),
+        "advisory_findings": len(structural["warnings"]) + len(coverage["warnings"]) + int(stale),
+        "structural": structural, "coverage": coverage, "generated_id_drift": generated_drift,
+        "inventory": inventory, "limits": LIMITS,
+        "input_sha256": {p: hashlib.sha256(raw).hexdigest() for p, raw in inputs.items()},
     }
+    if include_corpus and isinstance(entries, list):
+        result["corpus"] = corpus_report(entries, root)
+    return result
 
 
 def render_report(a: dict) -> str:
-    lines: list[str] = []
-    lines.append("Glossary coverage:")
-    lines.append(f"  entries: {a['glossary_entries']} | UI anchor refs: {a['ui_anchor_refs']}")
-    if a["missing_ui_links"]:
-        lines.append("")
-        lines.append(f"  HARD — {len(a['missing_ui_links'])} UI link(s) point at a glossary anchor that does NOT exist:")
-        for slug, files in a["missing_ui_links"].items():
-            lines.append(f"    #{slug}  <- {', '.join(files)}")
-        lines.append("    -> add an <h3 id=\"SLUG\"> entry in dashboard/src/html/glossary.js")
-    else:
-        lines.append("  HARD — every UI->glossary link resolves. clean.")
-    if a["new_papers"]:
-        lines.append("")
-        lines.append(f"  ADVISORY — {len(a['new_papers'])} unregistered paper/essay (decide glossary terms, then add to KNOWN_PAPER_* in this script):")
-        for p in a["new_papers"]:
-            lines.append(f"    {p}")
+    lines = ["Glossary coverage:", f"  entries: {a['glossary_entries']} | UI anchor refs: {a['ui_anchor_refs']}",
+             f"  inventory: {len(a['inventory']['papers'])} paper/essay sources; {len(a['inventory']['domains'])} source domains; {len(a['inventory']['modules'])} Lean modules; {len(a['inventory']['documents'])} current manuals",
+             f"  review records: {a['structural']['reviewed_entries']} source; {a['structural']['editorial_reviewed_entries']} editorial; {len(a['structural']['pending_source_verification'])} pending source verification",
+             f"  findings: {a['hard_findings']} hard; {a['advisory_findings']} advisory"]
+    for slug, paths in a["missing_ui_links"].items():
+        lines.append(f"  HARD broken UI glossary link #{slug}: {', '.join(paths)}")
+    if a["generated_id_drift"]:
+        lines.append("  HARD generated glossary IDs differ: " + ", ".join(a["generated_id_drift"]))
+    for layer in ("structural", "coverage"):
+        for level in ("errors", "warnings"):
+            for issue in a[layer][level]:
+                lines.append(f"  {'HARD' if level == 'errors' else 'ADVISORY'} {issue['code']}: {issue.get('term', '')} {issue['detail']}")
     if a["changelog_stale"]:
-        lines.append("")
-        lines.append(
-            f"  ADVISORY — glossary changelog is {a['sessions_behind']} sessions behind "
-            f"(last card: s{a['last_changelog_session']}, now ~s{a['current_session']}). "
-            "Sweep for new concepts (e.g. `make` the coverage workflow)."
-        )
+        lines.append(f"  ADVISORY changelog is {a['sessions_behind']} sessions behind")
+    lines.append("  Scope: " + LIMITS)
     return "\n".join(lines)
 
 
 def render_summary(a: dict) -> str:
-    """One line for regime-detect.py. Includes the word 'gap'/'drift' so a
-    word-match consumer also catches it."""
-    parts = []
-    if a["missing_ui_links"]:
-        parts.append(f"{len(a['missing_ui_links'])} UI link gap(s)")
-    if a["new_papers"]:
-        parts.append(f"{len(a['new_papers'])} unregistered paper(s)")
-    if a["changelog_stale"]:
-        parts.append(f"changelog drift ({a['sessions_behind']} sessions behind)")
-    if not parts:
+    if not a["hard_findings"] and not a["advisory_findings"]:
         return "glossary coverage: clean"
-    return "glossary coverage gap: " + "; ".join(parts)
+    return f"glossary coverage gap: {a['hard_findings']} hard; {a['advisory_findings']} advisory (source/concept review)"
 
 
 def self_test() -> int:
-    """Synthetic glossary + reference text exercising each finding class."""
-    ok = True
-
-    gloss = '<h3 id="alpha">Alpha</h3>\n<h3 id="beta">Beta</h3>\n' \
-            '<div id="changelog">\n<span class="cl-tag">Session 100</span>\n</div>'
-    ids = glossary_ids(gloss)
-    if ids != {"alpha", "beta"}:
-        print(f"  FAIL: glossary_ids -> {ids}"); ok = False
-
-    refs = {"alpha": ["a.js"], "gamma": ["b.js"], "anchor": ["c.js"]}
-    # simulate the missing-link computation against ids
-    missing = {s: f for s, f in refs.items() if s not in ids and s not in KNOWN_NON_SLUGS}
-    if set(missing) != {"gamma"}:
-        print(f"  FAIL: missing-link calc -> {set(missing)} (expected {{'gamma'}}; 'anchor' must be excluded)"); ok = False
-
-    if latest_changelog_session(gloss) != 100:
-        print(f"  FAIL: latest_changelog_session -> {latest_changelog_session(gloss)}"); ok = False
-
-    # multi-number card ("Sessions 272 / 276 / 280") must take the max
-    gloss2 = '<div id="changelog"><span class="cl-tag">Sessions 272 / 276 / 280</span>' \
-             '<span class="cl-tag">Session 100</span></div>'
-    if latest_changelog_session(gloss2) != 280:
-        print(f"  FAIL: multi-session card max -> {latest_changelog_session(gloss2)}"); ok = False
-
-    if ok:
-        print("  self-test OK")
-        return 0
-    return 2
+    import unittest
+    suite = unittest.defaultTestLoader.discover(str(ROOT / "tests"), pattern="test_glossary_coverage.py")
+    result = unittest.TextTestRunner(verbosity=1).run(suite)
+    return 0 if result.wasSuccessful() and result.testsRun else 2
 
 
 def main(argv: list[str]) -> int:
-    args = set(argv[1:])
-    if "--self-test" in args:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--gate", action="store_true")
+    parser.add_argument("--summary", action="store_true")
+    parser.add_argument("--json", action="store_true")
+    parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--corpus", action="store_true")
+    parser.add_argument("--output", type=Path, help="save the complete JSON receipt")
+    args = parser.parse_args(argv[1:])
+    if args.self_test:
         return self_test()
-
-    a = analyze()
-
-    if "--json" in args:
-        print(json.dumps(a, indent=2))
-    elif "--summary" in args:
-        print(render_summary(a))
-    else:
-        print(render_report(a))
-
-    # --gate: only the HARD class (unresolved UI links) fails the build.
-    if "--gate" in args and a["hard_findings"] > 0:
+    try:
+        a = analyze(include_corpus=args.corpus)
+    except (OSError, ValueError, TypeError) as exc:
+        print(f"glossary coverage gap: cannot audit inputs: {exc}", file=sys.stderr)
         return 1
-    return 0
+    if args.output:
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(json.dumps(a, indent=2, ensure_ascii=False) + "\n")
+    print(json.dumps(a, indent=2, ensure_ascii=False) if args.json else render_summary(a) if args.summary else render_report(a))
+    return int(args.gate and a["hard_findings"] > 0)
 
 
 if __name__ == "__main__":

@@ -33,7 +33,7 @@ assert.match(ui.analyticsDelta(5,0),/undefined/);assert.equal(ui.analyticsDelta(
 assert.match(ui.analyticsRows('Countries',account.topCountries,'countryName',500,false),/4.0%/);assert.match(ui.analyticsRows('Countries',account.topCountries,'countryName',500,false),/Other \/ unlisted/);
 for(const m of GLOSSARY_HTML.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g)){if(m[0].includes('application/json'))continue;new vm.Script(m[1]);}
 assert.equal((GLOSSARY_HTML.match(/id="glossary-search"/g)||[]).length,1);
-assert.equal((GLOSSARY_HTML.match(/<article class="glossary-entry"/g)||[]).length,539);
+assert.equal((GLOSSARY_HTML.match(/<article class="glossary-entry"/g)||[]).length,JSON.parse(fs.readFileSync('dashboard/src/data/glossary-entries.json','utf8')).length);
 assert.ok(!GLOSSARY_HTML.includes('{{proof-kind-labels}}'));
 assert.ok(fs.readFileSync('docs/generated/dashboard-glossary.md','utf8').includes('sorry-transitive'));
 console.log('PASS: telemetry freshness/null/zero/gaps, 30 complete UTC buckets, >10 countries, referrer separation, top-N denominators, missing upstream data, capability failure, zero baseline, glossary syntax and shared generation.');

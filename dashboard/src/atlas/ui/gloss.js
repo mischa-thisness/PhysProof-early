@@ -40,6 +40,7 @@ export function createGloss(root) {
 
   let showTimer = 0, hideTimer = 0, openFor = null;
   function show(el) {
+    if (window.PPGlossary) { hide(); return; }
     const id = el.dataset.gloss; const e = GLOSS[id]; if (!e) return;
     openFor = el;
     t.textContent = e.t; p.textContent = e.p; a.href = '/glossary#' + id;
@@ -62,6 +63,7 @@ export function createGloss(root) {
     openFor = null; pop.hidden = true;
   }
   root.addEventListener('pointerover', (ev) => {
+    if (window.PPGlossary) { hide(); return; }
     const el = ev.target && ev.target.closest && ev.target.closest('[data-gloss]');
     if (el) { clearTimeout(showTimer); clearTimeout(hideTimer); showTimer = setTimeout(() => show(el), 250); return; }
     if (pop.contains(ev.target)) { clearTimeout(hideTimer); return; }   // popover is hoverable (its link is clickable)
@@ -69,12 +71,14 @@ export function createGloss(root) {
     clearTimeout(showTimer);
   });
   root.addEventListener('focusin', (ev) => {
+    if (window.PPGlossary) { hide(); return; }
     const el = ev.target && ev.target.closest && ev.target.closest('[data-gloss]');
     if (el) show(el); else if (!pop.contains(ev.target)) hide();
   });
   // touch: first tap opens (and, on a link/button, still activates — the
   // popover is additive, never a click trap); tapping elsewhere closes
   root.addEventListener('pointerdown', (ev) => {
+    if (window.PPGlossary) { hide(); return; }
     if (ev.pointerType !== 'touch') return;
     const el = ev.target && ev.target.closest && ev.target.closest('[data-gloss]');
     if (el) { if (openFor === el) hide(); else show(el); }

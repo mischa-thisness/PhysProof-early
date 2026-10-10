@@ -27,6 +27,7 @@ import { FONT_HEAD } from '../styles/typography.js';
 import { FOUNDATION_CSS, SATELLITE_DESIGN_CSS } from '../styles/design-system.js';
 import { sitePage, siteSiblings, SITE_SECTIONS } from './site-registry.js';
 import { PAPER_GUIDES, READING_PATHS } from './reading-guide.js';
+import { GLOSSARY_TOOLTIP_LOADER } from './glossary-tooltips.js';
 
 // Copied VERBATIM from html/shell.js (same contract as atlas/shell.js): the
 // pre-paint theme attribute must read the same localStorage key everywhere.
@@ -320,7 +321,7 @@ export function withChrome(html, href) {
     + (page.ownPaperStyle ? '' : '@media screen {' + FOUNDATION_CSS + '}' + SATELLITE_DESIGN_CSS)
     + '</style></head>');
   // toggle/iframe script before </body> (append if the tag is missing).
-  const tailBlock = readingNextHtml(page) + CHROME_SCRIPT + (usePaperProfile ? PAPER_TOC_SCRIPT : '');
+  const tailBlock = readingNextHtml(page) + CHROME_SCRIPT + (usePaperProfile ? PAPER_TOC_SCRIPT : '') + GLOSSARY_TOOLTIP_LOADER;
   if (out.indexOf('</body>') !== -1) {
     out = out.replace('</body>', tailBlock + '</body>');
   } else {

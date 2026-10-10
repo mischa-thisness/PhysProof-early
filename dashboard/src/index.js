@@ -6,6 +6,8 @@ import { buildSpaHtml } from './html/shell.js';
 import { GLOSSARY_HTML } from './html/glossary.js';
 import { injectLeanRefs } from './lib/lean-refs.js';
 import { withChrome } from './lib/satellite-chrome.js';
+import { GLOSSARY_TOOLTIP_LOADER } from './lib/glossary-tooltips.js';
+import GLOSSARY_JS from 'glossary:client';
 import { renderMd } from './lib/render-md.js';
 import { sitePage } from './lib/site-registry.js';
 import { CHSH_HTML } from './html/chsh.js';
@@ -110,6 +112,8 @@ function withLeanRefs(html) {
 // Bounded so a pathological ogDesc churn can't grow worker memory unbounded.
 const SPA_SHELL_CACHE = new Map();
 const SPA_SHELL_CACHE_MAX = 16;
+let glossaryTooltipBundle;
+let glossaryTooltipEtag;
 
 // Decode the pre-generated og:image PNG once per isolate (~32 KB).
 const OG_IMAGE_PNG = Uint8Array.from(atob(OG_IMAGE_PNG_BASE64), function (c) { return c.charCodeAt(0); });
@@ -197,6 +201,19 @@ export default {
     }
 
     try {
+      if (path === '/glossary-tooltips.js') {
+        if (!glossaryTooltipBundle) {
+          glossaryTooltipBundle = GLOSSARY_JS;
+          glossaryTooltipEtag = '"' + glossaryTooltipBundle.length.toString(16) + '-' + fnv1aHex(glossaryTooltipBundle) + '"';
+        }
+        const headers = withSecurityHeaders({
+          'Content-Type': 'application/javascript; charset=utf-8',
+          'Cache-Control': 'public, max-age=0, must-revalidate',
+          'ETag': glossaryTooltipEtag,
+        });
+        return etagMatches(request.headers.get('If-None-Match'), glossaryTooltipEtag)
+          ? new Response(null, { status: 304, headers }) : new Response(glossaryTooltipBundle, { headers });
+      }
       // API routes + RSS/ATOM feeds
       if (path === '/api/unified-validation') {
         return new Response(JSON.stringify(VALIDATION_DATA), {
@@ -315,7 +332,8 @@ export default {
               if (atlasBinM) atlasBinHash = atlasBinM[1];
             }
           } catch (e) { atlasBinHash = ""; }
-          atlasPageMemo = { at: atlasNow, binHash: atlasBinHash, body: withLeanRefs(atlasHtmlWithBin(atlasBinHash)) };
+          atlasPageMemo = { at: atlasNow, binHash: atlasBinHash, body: withLeanRefs(
+            atlasHtmlWithBin(atlasBinHash).replace('</body>', GLOSSARY_TOOLTIP_LOADER + '</body>')) };
         }
         var atlasBody = atlasPageMemo.body;
         var atlasEtag = '"' + atlasBody.length.toString(16) + '-' + fnv1aHex(atlasBody) + '-' + ATLAS_HASH + '-' + (atlasPageMemo.binHash || 'nobin') + '"';

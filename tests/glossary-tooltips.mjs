@@ -1,0 +1,196 @@
+#!/usr/bin/env node
+// Matcher + real-browser interaction regressions. The browser executes the
+// esbuild-minified runtime, including the helper naming used by Wrangler.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import { createRequire } from 'node:module';
+import puppeteer from 'puppeteer';
+import { createGlossaryMatcher } from '../dashboard/src/lib/glossary-tooltips.js';
+const require = createRequire(import.meta.url);
+const { build } = require('../dashboard/node_modules/esbuild');
+const fixtureEntries = [
+  { id: 'gap', title: 'mass gap', match_terms: ['mass gap', 'mass gaps'], definition: 'Short excerpt.',
+    popup_definition: 'An interval above the vacuum without excited spectral values. This does not prove the Yang–Mills mass gap.' },
+  { id: 'gap-long', title: 'positive mass gap', match_terms: ['positive mass gap'], definition: 'A strictly positive lower separation.' },
+  { id: 'yang-mills', title: 'Yang–Mills', match_terms: ['Yang–Mills'], definition: 'Gauge field theory.' },
+  { id: 'awareness', title: 'AWARENESS', match_terms: ['AWARENESS'], definition: 'Technical project anchor.' },
+  { id: 'sat', title: 'SAT', match_terms: ['SAT'], definition: 'Boolean satisfiability.' },
+  { id: 'sorryax', title: 'sorryAx', match_terms: ['sorryAx'], definition: 'The axiom used by unfinished proofs.' },
+  { id: 'hilbert', title: 'Hilbert space', aliases: ['complete', 'space'], match_terms: ['Hilbert space'], definition: 'A complete inner product space.' },
+  { id: 'cafe', title: 'café', match_terms: ['café'], definition: 'Unicode boundary fixture.' },
+  { id: 'disabled', title: 'ordinary', match_terms: [], definition: 'Must never match automatically.' },
+  { id: 'ambiguous-one', title: 'shared word', match_terms: ['shared word'], definition: 'One sense.' },
+  { id: 'ambiguous-two', title: 'shared word', match_terms: ['shared word'], definition: 'Another sense.' },
+  { id: 'literal', title: 'literal', match_terms: ['literal'], definition: '<img src=x onerror=alert(1)> is only text.' },
+];
+const matcher = createGlossaryMatcher(fixtureEntries);
+const ids = text => matcher.find(text).map(match => match.id);
+assert.deepEqual(ids('positive mass gap; mass gaps; mass gapless; premass gap'), ['gap-long', 'gap']);
+assert.deepEqual(ids('Yang-Mills Yang – Mills Yang—Mills'), ['yang-mills', 'yang-mills', 'yang-mills']);
+assert.deepEqual(ids('AWARENESS awareness Awareness'), ['awareness']);
+assert.deepEqual(ids('Hilbert\n\u00a0space SAT sat Sat'), ['hilbert', 'sat']);
+assert.deepEqual(ids('café décafé caféine 2café café_'), ['cafe']);
+assert.deepEqual(ids('ordinary space complete shared word'), []);
+assert.deepEqual(ids('mass gap mass gap'), ['gap', 'gap']);
+console.log('PASS: longest terms, Unicode boundaries, whitespace/dash variants, case-sensitive acronyms, aliases excluded, ambiguity suppressed.');
+
+const compiled = await build({ stdin: {
+  contents: 'import { createGlossaryMatcher, installGlossaryTooltips } from "./dashboard/src/lib/glossary-tooltips.js";'
+    + 'installGlossaryTooltips(' + JSON.stringify(fixtureEntries) + ',createGlossaryMatcher);',
+  resolveDir: new URL('..', import.meta.url).pathname,
+}, bundle: true, minify: true, keepNames: true, format: 'iife', target: 'es2022', write: false });
+const runtime = compiled.outputFiles[0].text;
+const fixture = `<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"></head><body>
+<main style="margin:30px;max-width:700px;font:18px/1.6 system-ui">
+<p id="prose">The positive mass gap, mass gap and Yang–Mills theory. SAT sat. ordinary space complete shared word.</p>
+<p id="mixed"><strong>mass gap</strong>, café, literal.</p>
+<p id="inline">A positive <em>mass</em> <strong>gap</strong> and mass <i>gap</i>.</p>
+<p id="code"><code>sorryAx</code> and <code>mass gap + source</code>.</p>
+<p id="early-source"><code class="lean-ref" data-lean-file="PhysProof/Example.lean">sorryAx</code></p>
+<pre id="source">mass gap sorryAx <code class="lean-ref" data-lean-file="PhysProof/Example.lean">sorryAx</code></pre><div class="katex" id="math">mass gap</div>
+<p id="raw-math">$mass gap$ and \\(mass gap\\) and $$mass gap$$.</p>
+<svg id="svg"><text>mass gap</text></svg><button id="control">mass gap</button>
+<p contenteditable="true" id="editable">mass gap</p>
+<p><a id="existing" href="/destination">mass gap</a> <a id="explicit" href="/glossary#gap" aria-describedby="help">Authored glossary link</a></p>
+<span id="help">Original link description.</span><p data-gloss="gap" id="atlas">mass gap</p>
+<a data-gloss="gap" id="atlas-link" href="/destination">Curated Atlas link</a>
+<article class="glossary-entry"><div class="glossary-entry-heading"><h3>mass gap</h3></div><p class="entry-definition">A Hilbert space can have a mass gap.</p></article>
+<section id="dynamic"></section><button id="after">After text</button>
+<div role="dialog" aria-modal="true" id="modal" style="border:1px solid;padding:10px"><p>mass gap</p><button id="modal-last">Last modal control</button></div>
+</main><script defer src="/glossary-tooltips.js"></script></body></html>`;
+const server = http.createServer((req, res) => {
+  res.setHeader('Content-Type', (req.url === '/glossary-tooltips.js' ? 'application/javascript' : 'text/html') + '; charset=utf-8');
+  res.end(req.url === '/glossary-tooltips.js' ? runtime : fixture);
+});
+await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+const base = 'http://127.0.0.1:' + server.address().port;
+let browser;
+try {
+  const launch = { headless: true, args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--disable-gpu', '--use-gl=swiftshader'] };
+  const config = puppeteer.configuration;
+  if (!config.executablePath && config.defaultBrowser === 'chrome' && !config.chrome?.version && !fs.existsSync(puppeteer.executablePath())) {
+    launch.executablePath = puppeteer.executablePath('chrome');
+  }
+  browser = await puppeteer.launch(launch);
+  const page = await browser.newPage();
+  const errors = [];
+  page.on('pageerror', error => errors.push(String(error)));
+  await page.setViewport({ width: 1050, height: 900 });
+  await page.goto(base, { waitUntil: 'networkidle0' });
+  await page.waitForSelector('#prose [data-pp-glossary]');
+  assert.deepEqual(await page.$$eval('#prose [data-pp-glossary]', nodes => nodes.map(node => node.dataset.ppGlossary)), ['gap-long', 'gap', 'yang-mills', 'sat']);
+  assert.equal(await page.$eval('#prose', node => node.textContent), 'The positive mass gap, mass gap and Yang–Mills theory. SAT sat. ordinary space complete shared word.');
+  for (const selector of ['#source', '#math', '#raw-math', '#svg', '#control', '#editable', '#atlas', '#existing']) {
+    assert.equal(await page.$$eval(selector + ' [data-pp-glossary]', nodes => nodes.length), 0, selector);
+  }
+  assert.equal(await page.$eval('#early-source code', node => node.dataset.ppGlossary), 'sorryax', 'existing inline source link has a popup');
+  assert.equal(await page.$eval('#code code', node => node.dataset.ppGlossary), 'sorryax');
+  assert.equal(await page.$$eval('#code code [data-pp-glossary]', nodes => nodes.length), 0, 'inline code must not gain nested controls');
+  assert.equal(await page.$eval('#explicit', node => node.dataset.ppGlossary), 'gap');
+  assert.equal(await page.$eval('#atlas', node => node.dataset.ppGlossary), 'gap', 'curated Atlas element uses shared popup without a wrapper');
+  assert.equal(await page.$eval('#existing', node => node.getAttribute('href')), '/destination');
+  assert.equal(await page.$eval('#existing', node => node.dataset.ppGlossary), 'gap', 'exact authored link labels have definitions without wrappers');
+  assert.deepEqual(await page.$$eval('#inline [data-pp-glossary]', nodes => nodes.map(node => node.dataset.ppGlossary)), ['gap-long', 'gap']);
+  assert.equal(await page.$eval('#inline', node => node.textContent), 'A positive mass gap and mass gap.');
+  assert.equal(await page.$$eval('#inline button em, #inline button strong, #inline button i', nodes => nodes.length), 3);
+  console.log('PASS: original text, inline code and authored links preserved; source, math, forms, editable text and Atlas triggers exempt.');
+
+  await page.hover('#prose [data-pp-glossary="gap"]');
+  await page.waitForSelector('#pp-glossary-popup:not([hidden])');
+  assert.match(await page.$eval('#pp-glossary-definition', node => node.textContent), /does not prove/);
+  await page.hover('#pp-glossary-full');
+  await new Promise(resolve => setTimeout(resolve, 300));
+  assert.equal(await page.$eval('#pp-glossary-popup', node => node.hidden), false, 'popup remains pointer reachable');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.$eval('#pp-glossary-popup', node => node.hidden), true);
+  await page.focus('#explicit');
+  assert.equal(await page.$eval('#explicit', node => node.getAttribute('aria-describedby')), 'help pp-glossary-definition');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'pp-glossary-close');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'pp-glossary-full');
+  await page.keyboard.press('Escape');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'explicit');
+  assert.equal(await page.$eval('#explicit', node => node.getAttribute('aria-describedby')), 'help');
+  assert.equal(await page.$eval('#pp-glossary-popup', node => node.hidden), true);
+  await page.focus('#modal [data-pp-glossary]');
+  assert.equal(await page.$eval('#pp-glossary-popup', node => node.parentElement.id), 'modal');
+  await page.keyboard.press('Tab');
+  assert.equal(await page.evaluate(() => document.activeElement.id), 'pp-glossary-close');
+  await page.keyboard.press('Escape');
+  console.log('PASS: hover to popup, full qualified definition, keyboard traversal, Escape, description restoration and modal accessibility subtree.');
+
+  await page.evaluate(() => {
+    document.querySelector('#dynamic').innerHTML = '<p id="journal">New journal: mass gap.</p><p id="heartbeat">Heartbeat: Hilbert space.</p>';
+  });
+  await page.waitForSelector('#heartbeat [data-pp-glossary="hilbert"]');
+  await page.evaluate(() => {
+    document.querySelector('#dynamic').appendChild(document.createTextNode(' mass gap'));
+    window.PPGlossary.annotate(document.body);
+    window.PPGlossary.annotate(document.body);
+  });
+  await page.waitForFunction(() => document.querySelectorAll('#dynamic [data-pp-glossary]').length === 3);
+  assert.equal(await page.$$eval('[data-pp-glossary] [data-pp-glossary]', nodes => nodes.length), 0);
+  await page.evaluate(() => { document.querySelector('#journal').textContent = 'Updated journal: Yang-Mills.'; });
+  await page.waitForSelector('#journal [data-pp-glossary="yang-mills"]');
+  await page.focus('#mixed [data-pp-glossary="literal"]');
+  assert.equal(await page.$$eval('#pp-glossary-definition img', nodes => nodes.length), 0);
+  assert.match(await page.$eval('#pp-glossary-definition', node => node.textContent), /<img/);
+  await page.evaluate(() => {
+    const code = document.querySelector('#code code');
+    code.classList.add('lean-ref'); code.dataset.leanFile = 'PhysProof/Example.lean';
+    code.addEventListener('click', () => { window.sourceClicked = true; });
+  });
+  await page.evaluate(() => document.querySelector('#early-source code').addEventListener('click', () => { window.earlySourceClicked = true; }));
+  await page.click('#early-source code');
+  assert.equal(await page.evaluate(() => window.earlySourceClicked), true, 'existing source-reference action remains available');
+  await page.click('#code code');
+  assert.equal(await page.evaluate(() => window.sourceClicked), true, 'late source-reference enhancement retains source action');
+  console.log('PASS: late journal/heartbeat renders, text changes, idempotence, literal definition safety and late source-reference click.');
+
+  // Model a long activity stream: all matches complete across bounded slices.
+  await page.evaluate(() => { document.querySelector('#dynamic').innerHTML = Array.from({ length: 600 }, () => '<p>mass gap</p>').join(''); });
+  await page.waitForFunction(() => document.querySelectorAll('#dynamic [data-pp-glossary]').length === 600);
+  assert.equal(await page.$$eval('[data-pp-glossary] [data-pp-glossary]', nodes => nodes.length), 0);
+  await page.goto(base + '/glossary', { waitUntil: 'networkidle0' });
+  assert.equal(await page.$$eval('.glossary-entry-heading .pp-glossary-term', nodes => nodes.length), 0, 'dictionary headings do not gain self triggers');
+  assert.equal(await page.$$eval('.entry-definition [data-pp-glossary]', nodes => nodes.length), 2, 'dictionary definition prose has cross-concept popups');
+  assert.equal(await page.$eval('#explicit', node => node.dataset.ppGlossary), 'gap');
+  console.log('PASS: bounded processing completes long content; dictionary definitions and entry links annotate while headings stay intact.');
+
+  const touch = await browser.newPage();
+  touch.on('pageerror', error => errors.push(String(error)));
+  await touch.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 1 });
+  await touch.goto(base, { waitUntil: 'networkidle0' });
+  await touch.tap('#prose [data-pp-glossary="gap"]');
+  await touch.waitForSelector('#pp-glossary-popup:not([hidden])');
+  assert.equal(await touch.$eval('#pp-glossary-popup', node => {
+    const r = node.getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.top >= 0 && r.bottom <= innerHeight;
+  }), true, 'popup fits mobile viewport');
+  await touch.tap('#pp-glossary-close');
+  assert.equal(await touch.$eval('#pp-glossary-popup', node => node.hidden), true);
+  await touch.tap('#explicit');
+  await touch.waitForSelector('#pp-glossary-popup:not([hidden])');
+  assert.equal(new URL(touch.url()).pathname, '/', 'first touch previews authored glossary link');
+  await Promise.all([touch.waitForNavigation(), touch.tap('#pp-glossary-full')]);
+  assert.equal(new URL(touch.url()).pathname, '/glossary');
+  assert.equal(new URL(touch.url()).hash, '#gap');
+  await touch.goto(base, { waitUntil: 'networkidle0' });
+  await touch.tap('#atlas-link');
+  await touch.waitForSelector('#pp-glossary-popup:not([hidden])');
+  assert.equal(new URL(touch.url()).pathname, '/', 'first Atlas touch previews instead of immediately following');
+  await Promise.all([touch.waitForNavigation(), touch.tap('#atlas-link')]);
+  assert.equal(new URL(touch.url()).pathname, '/destination', 'second Atlas touch retains authored action');
+  await touch.goto(base, { waitUntil: 'networkidle0' });
+  await touch.tap('#prose [data-pp-glossary="gap"]');
+  await touch.keyboard.press('Escape');
+  await touch.focus('#existing');
+  await Promise.all([touch.waitForNavigation(), touch.keyboard.press('Enter')]);
+  assert.equal(new URL(touch.url()).pathname, '/destination', 'keyboard link activation works after touch input');
+  assert.deepEqual(errors, []);
+  console.log('PASS: touch previews, accessible dismiss, viewport geometry, full-entry navigation and zero browser errors.');
+} finally {
+  if (browser) await browser.close();
+  await new Promise(resolve => server.close(resolve));
+}

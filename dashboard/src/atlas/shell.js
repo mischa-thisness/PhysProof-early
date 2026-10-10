@@ -478,7 +478,7 @@ kbd { font: inherit; padding: 0 5px; border: 1px solid var(--border2); border-ra
 /* ---- glossary rollovers: dotted terms; one shared popover with the PLAIN
    excerpt. The underline invites, the popover explains, the link commits. */
 .a-glossable { text-decoration: underline dotted 1px; text-underline-offset: 2px; cursor: help; }
-#atlas-glosspop { position: absolute; z-index: 40; max-width: 300px; background: var(--a-mg-bg); border: 1px solid var(--a-mg-line); border-radius: var(--radius-sm); padding: 8px 10px; font-size: 12px; line-height: 1.5; color: var(--a-mg-fg); box-shadow: 0 6px 24px rgba(0,0,0,0.45); pointer-events: auto; }
+#atlas-glosspop { position: absolute; z-index: 40; max-width: 360px; max-height: min(65vh, 540px); overflow: auto; background: var(--a-mg-bg); border: 1px solid var(--a-mg-line); border-radius: var(--radius-sm); padding: 8px 10px; font-size: 12px; line-height: 1.5; color: var(--a-mg-fg); box-shadow: 0 6px 24px rgba(0,0,0,0.45); pointer-events: auto; }
 #atlas-glosspop[hidden] { display: none; }
 #atlas-glosspop strong { display: block; color: var(--a-mg-strong); margin-bottom: 2px; font-size: 12px; }
 #atlas-glosspop p { margin: 0 0 4px; }

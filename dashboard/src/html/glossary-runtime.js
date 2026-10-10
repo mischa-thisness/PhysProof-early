@@ -21,7 +21,7 @@ document.addEventListener('DOMContentLoaded',function(){
   document.addEventListener('keydown',function(e){
     if(e.key==='Tab'&&embedded){var controls=Array.from(document.querySelectorAll('a[href],button:not([disabled]),input,select,summary,[tabindex]:not([tabindex="-1"])')).filter(function(el){return el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden';});var boundary=e.shiftKey?controls[0]:controls[controls.length-1];if(document.activeElement===boundary){e.preventDefault();window.parent.postMessage({type:'glossary-focus-edge',direction:e.shiftKey?'previous':'next'},location.origin);}}
     if(e.key==='Escape'&&embedded){window.parent.postMessage({type:'glossary-close'},location.origin);}if(e.key==='/'&&document.activeElement!==input){e.preventDefault();input.focus();}});
-  if(embedded){document.querySelectorAll('a[href^="/"]').forEach(function(a){a.target='_top';});window.parent.postMessage({type:'glossary-version',version:'2026-10-08 · source-bound entries',entries:entries.length},location.origin);}
+  if(embedded){document.querySelectorAll('a[href^="/"]').forEach(function(a){a.target='_top';});window.parent.postMessage({type:'glossary-version',version:'{{GLOSSARY_VERSION}}',entries:entries.length},location.origin);}
   try{query=sessionStorage.getItem('pp-glossary-query')||'';input.value=query;}catch(_){}render();if(location.hash)reveal(location.hash.slice(1));
   window.addEventListener('load',function(){if(location.hash)requestAnimationFrame(function(){reveal(location.hash.slice(1));});});
   if(typeof renderMathInElement==='function')renderMathInElement(list,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false});

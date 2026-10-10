@@ -505,6 +505,7 @@ test-bound-widening:
 # the first red test; honesty-self-test is defined under Honest-count.
 test: test-bound-widening honesty-self-test
 	@python3 scripts/check-glossary-coverage.py --self-test
+	@python3 scripts/check-glossary-semantic.py --self-test
 	@python3 scripts/check-doc-freshness.py --self-test
 	@python3 scripts/detect-phantom-params.py --self-test
 	@python3 scripts/verify-docs-read.py --self-test
@@ -774,16 +775,23 @@ proof-chain-lint:
 glossary-semantic:
 	@python3 scripts/check-glossary-semantic.py || true
 
-# Glossary COVERAGE gate — companion to glossary-semantic (which checks link
-# *targets*). HARD class: every glossary#SLUG the dashboard UI links to MUST
-# resolve to an <h3 id> in glossary.js. Run with --gate so a broken
-# UI->glossary link fails the suite (no `|| true` — this is a gate, like
-# honesty-self-test / test-bound-widening). The advisory class (unregistered
-# new paper/essay, changelog staleness) exits 0 and only surfaces in the
-# report + feeds regime-detect.py as a HOUSEKEEPING signal. Contract in
-# docs/DASHBOARD-GUIDE.md: a user-facing term ships with its glossary entry.
+# Glossary coverage: malformed entries, broken links, ambiguous automatic
+# phrases, missing mapped concepts and new unmapped papers/domains fail.
+# Pending source review, new modules/manuals and changelog age stay advisory.
+# Contract: docs/DASHBOARD-GUIDE.md. Historical source prose is read, not edited.
 glossary-coverage:
 	@python3 scripts/check-glossary-coverage.py --gate
+
+# Run after the dashboard build: generation, guard regressions and real readers.
+.PHONY: glossary-test
+glossary-test:
+	@python3 scripts/check-glossary-coverage.py --self-test
+	@python3 scripts/check-glossary-semantic.py --self-test
+	@python3 scripts/check-glossary-coverage.py --gate
+	@python3 scripts/check-glossary-semantic.py
+	@node tests/glossary-generation.mjs
+	@node tests/glossary-tooltips.mjs
+	@node tests/glossary-tooltips-pages.mjs
 
 # Drift findings (rc=1) stay advisory; a BROKEN scan (rc=2: zero files
 # scanned) fails the target — `|| true` used to make this entry unfailable

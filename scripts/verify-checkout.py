@@ -93,6 +93,7 @@ def planned_steps(bootstrap=True):
         ("state-policy", ["python3", "scripts/repo_state.py", "--check"]),
         ("dashboard-build", ["npm", "run", "build", "--prefix", "dashboard"]),
         ("dashboard-syntax", ["node", "scripts/validate-dashboard-js.js"]),
+        ("glossary-readers", ["make", "glossary-test"]),
         ("dashboard-smoke", ["node", "tests/dashboard-smoke.js"]),
     ]
 
