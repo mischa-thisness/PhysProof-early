@@ -1,5 +1,5 @@
 <!-- Generated text edition from template.html and content.json. -->
-[PhysProof / Papers](https://physproof.thisness.us/papers) Field guide · October 2026 
+[PhysProof / Papers](https://physproof.thisness.us/papers) Field guide · October 2026
 
 Materials · information · machines
 
@@ -14,11 +14,11 @@ Six applications. Three interactive laboratories.
 
 Illustration / count the gates that cross the cut
 
-**Constrain** Put a ceiling on a device claim. 
+**Constrain** Put a ceiling on a device claim.
 
-**Compare** Carry units and uncertainty honestly. 
+**Compare** Carry units and uncertainty honestly.
 
-**Challenge** Name the observation that breaks a model. 
+**Challenge** Name the observation that breaks a model.
 
 01 / What is new here?
 
@@ -28,7 +28,9 @@ Illustration / count the gates that cross the cut
 
 Landauer erasure, flux quantization, confined modes and quantum speed limits are established physics. PhysProof's contribution is a reusable checked derivation or accounting chain. That can improve a model's reliability before it reaches the test bench.
 
-The inspected results do not establish a newly discovered material or an independently confirmed physical prediction unique to PhysProof. The opportunity today is **proof-backed model testing** .[The applications](#applications) [Try the bounds](#laboratories) [Predictive power](#prediction) [Open frontier](#frontier) [Next experiments](#experiments) 
+The inspected results do not establish a newly discovered material or an independently confirmed physical prediction unique to PhysProof. The opportunity today is **proof-backed model testing**.
+
+[The applications](#applications) [Try the bounds](#laboratories) [Predictive power](#prediction) [Open frontier](#frontier) [Next experiments](#experiments)
 
 02 / Six routes to the bench
 
@@ -36,7 +38,7 @@ The inspected results do not establish a newly discovered material or an indepen
 
 Each card separates the result from its proposed use. Open the evidence panel to inspect assumptions, a test and a Lean source.
 
-Quantum materials 01 
+Quantum materials 01
 
 ### An entanglement budget
 
@@ -54,9 +56,9 @@ Assumptions, test and source
 
 **Boundary.**  The general gap-only area law remains open. This theorem supplies neither a ground-state preparation algorithm for every material nor an efficient tensor-network simulation guarantee.
 
-[`entropy_edge_circuit_le_boundary` ↗](https://physproof.thisness.us/?file=PhysProof%2FTargets%2FGridCircuitBoundary.lean#L139) [Area laws and quantum materials ↗](https://arxiv.org/abs/0808.3773) 
+[`entropy_edge_circuit_le_boundary` ↗](https://physproof.thisness.us/?file=PhysProof%2FTargets%2FGridCircuitBoundary.lean#L139) [Area laws and quantum materials ↗](https://arxiv.org/abs/0808.3773)
 
-Quantum devices 02 
+Quantum devices 02
 
 ### How much uncertainty fits?
 
@@ -74,9 +76,9 @@ Assumptions, test and source
 
 **Boundary.**  This is deterministic interval arithmetic on published records, not a p-value, ten independent experiments, a prediction of every device's score, or a cryptographic security proof. General quantum scores lie in [−2√2, 2√2]; only these measured intervals sit above 2.
 
-[`chsh_prediction_certificate` ↗](https://physproof.thisness.us/?file=PhysProof%2FValidation%2FQuantumInfo%2FCHSHPrediction.lean#L136) [Bell violation in superconducting circuits ↗](https://www.nature.com/articles/s41586-023-05885-0) 
+[`chsh_prediction_certificate` ↗](https://physproof.thisness.us/?file=PhysProof%2FValidation%2FQuantumInfo%2FCHSHPrediction.lean#L136) [Bell violation in superconducting circuits ↗](https://www.nature.com/articles/s41586-023-05885-0)
 
-Memory and computation 03 
+Memory and computation 03
 
 ### Price the irreversible bit
 
@@ -94,9 +96,9 @@ Assumptions, test and source
 
 **Boundary.**  The physical Landauer inequality is a model/empirical premise here. The ratio theorem rescales that premise; it does not derive thermodynamics from logic. Reversible computation, biased inputs, finite-time costs and side information require their own accounting.
 
-[`landauer_ladder_floor_matches_derived` ↗](https://physproof.thisness.us/?file=PhysProof%2FValidation%2FLandauerLadderTest.lean#L320) [Bérut et al. on one-bit erasure ↗](https://www.nature.com/articles/nature10872) 
+[`landauer_ladder_floor_matches_derived` ↗](https://physproof.thisness.us/?file=PhysProof%2FValidation%2FLandauerLadderTest.lean#L320) [Bérut et al. on one-bit erasure ↗](https://www.nature.com/articles/nature10872)
 
-Superconducting metrology 04 
+Superconducting metrology 04
 
 ### A quantum ruler for a circuit
 
@@ -114,9 +116,9 @@ Assumptions, test and source
 
 **Boundary.**  The file assumes the phase–flux coupling and pair charge. Its AC result differentiates a supplied linear phase law; it does not derive microscopic tunneling. The 10 GHz example is an illustrative calculation, not Shapiro's historical measurement.
 
-[`flux_quantized` ↗](https://physproof.thisness.us/?file=PhysProof%2FPhysics%2FCondensedMatter%2FJosephsonRelation.lean#L133) [NIST on Josephson voltage metrology ↗](https://www.nist.gov/publications/application-josephson-effect-electrical-metrology) 
+[`flux_quantized` ↗](https://physproof.thisness.us/?file=PhysProof%2FPhysics%2FCondensedMatter%2FJosephsonRelation.lean#L133) [NIST on Josephson voltage metrology ↗](https://www.nist.gov/publications/application-josephson-effect-electrical-metrology)
 
-Confinement and resonators 05 
+Confinement and resonators 05
 
 ### Let the walls choose the modes
 
@@ -134,9 +136,9 @@ Assumptions, test and source
 
 **Boundary.**  There is no registered laboratory validation attached to this derivation in the inspected tree. Finite barriers, losses, disorder and a fitted effective mass are outside its present scope.
 
-[`dirichlet_mode_quantized` ↗](https://physproof.thisness.us/?file=PhysProof%2FPhysics%2FQuantum%2FDirichletBox.lean#L112) 
+[`dirichlet_mode_quantized` ↗](https://physproof.thisness.us/?file=PhysProof%2FPhysics%2FQuantum%2FDirichletBox.lean#L112)
 
-Quantum control 06 
+Quantum control 06
 
 ### A speed limit for state change
 
@@ -154,7 +156,7 @@ Assumptions, test and source
 
 **Boundary.**  This is not a T₂ prediction or a fault-tolerance threshold. The repository's quantum-speed-limit benchmark entries include rounded theoretical constants, so those entries do not supply independent laboratory confirmation.
 
-[`orthogonalization_time_bound` ↗](https://physproof.thisness.us/?file=PhysProof%2FPhysics%2FQuantum%2FHilbertSpaceQM.lean#L1294) 
+[`orthogonalization_time_bound` ↗](https://physproof.thisness.us/?file=PhysProof%2FPhysics%2FQuantum%2FHilbertSpaceQM.lean#L1294)
 
 03 / Work with the numbers
 
@@ -164,7 +166,7 @@ The formulas and certificate have Lean anchors. These browser calculations and d
 
 ### Count the boundary crossings
 
-Conditional theorem → illustrative budget 
+Conditional theorem → illustrative budget
 
 Start from the theorem’s pure basis product input. Choose a local dimension, a number of boundary edges and a maximum use count per edge. Divide the natural-log entropy by ln 2 to read the budget in bits.
 
@@ -172,7 +174,7 @@ States per site q 2Boundary edges |∂A| 4Maximum uses of each edge D 1
 
 Default example: q = 2, four boundary edges, one use per edge.
 
-Prepared-state entropy ceiling 
+Prepared-state entropy ceiling
 
 8 bits
 
@@ -184,7 +186,7 @@ A Bell pair across one cut has **1 bit**  of entropy. The crossing-gate theorem 
 
 ### Stretch the Bell-test intervals
 
-Recorded observations + exact threshold 
+Recorded observations + exact threshold
 
 Each line is S ± k·u, where u is the uncertainty encoded for that record. The shaded region is (2, 2√2]. At k = 1, all ten intervals fit. Increase k to find the first loss of strict separation from 2.
 
@@ -192,33 +194,33 @@ Common interval multiplier k 1.000
 
 Original intervalsExact boundary 35/18Try k = 2
 
-CHSH score S 
+CHSH score S
 
-2 2.5 2√2 
+2 2.5 2√2
 
-[Rosenfeld 2017](https://doi.org/10.1103/PhysRevLett.119.010402) 
+[Rosenfeld 2017](https://doi.org/10.1103/PhysRevLett.119.010402)
 
-[Weihs 1998](https://doi.org/10.1103/PhysRevLett.81.5039) 
+[Weihs 1998](https://doi.org/10.1103/PhysRevLett.81.5039)
 
-[Nadlinger 2022](https://doi.org/10.1038/s41586-022-04941-5) 
+[Nadlinger 2022](https://doi.org/10.1038/s41586-022-04941-5)
 
-[Hensen 2016](https://doi.org/10.1038/srep30289) 
+[Hensen 2016](https://doi.org/10.1038/srep30289)
 
-[Zhang 2022](https://doi.org/10.1038/s41586-022-04891-y) 
+[Zhang 2022](https://doi.org/10.1038/s41586-022-04891-y)
 
-[BIG Bell ETH 2018](https://doi.org/10.1038/s41586-018-0085-3) 
+[BIG Bell ETH 2018](https://doi.org/10.1038/s41586-018-0085-3)
 
-[Matsukevich 2008](https://doi.org/10.1103/PhysRevLett.100.150404) 
+[Matsukevich 2008](https://doi.org/10.1103/PhysRevLett.100.150404)
 
-[Ansmann 2009](https://doi.org/10.1038/nature08363) 
+[Ansmann 2009](https://doi.org/10.1038/nature08363)
 
-[Hensen 2015](https://doi.org/10.1038/nature15759) 
+[Hensen 2015](https://doi.org/10.1038/nature15759)
 
-[Storz 2023](https://doi.org/10.1038/s41586-023-05885-0) 
+[Storz 2023](https://doi.org/10.1038/s41586-023-05885-0)
 
 All ten encoded intervals fit the window at k = 1.
 
-The limiting record is Hensen 2016: 2.35 − (35/18) × 0.18 = 2 exactly. Touching 2 fails the strict lower bound. This arithmetic does not reproduce the experiments' statistical tests or close their laboratory loopholes. The records are distinct, not asserted independent. [Primary source for the limiting record ↗](https://arxiv.org/abs/1603.05705) 
+The limiting record is Hensen 2016: 2.35 − (35/18) × 0.18 = 2 exactly. Touching 2 fails the strict lower bound. This arithmetic does not reproduce the experiments' statistical tests or close their laboratory loopholes. The records are distinct, not asserted independent. [Primary source for the limiting record ↗](https://arxiv.org/abs/1603.05705)
 
 Read the plotted values and sources
 
@@ -246,7 +248,7 @@ Read the plotted values and sources
 
 ### The cost of forgetting
 
-Established model → illustrative SI calculation 
+Established model → illustrative SI calculation
 
 For ideal erasure of an initially unbiased classical bit under the usual isothermal Landauer assumptions, the mean heat floor is kBT ln 2. Move the temperature and the erasure rate to see how that floor scales.
 
@@ -254,7 +256,7 @@ Temperature 300 KErased bits per second10⁹ bits/s10¹² bits/s10¹⁵ bits/s10
 
 Default: 300 K, 10¹² erased bits per second.
 
-Ideal mean erasure floor 
+Ideal mean erasure floor
 
 2.871 zJ
 
@@ -282,25 +284,25 @@ Lean checks an implication: **if this model applies, then this consequence follo
 
 PhysProof is strongest at proving consequences inside a model, enclosing numerical calculations and checking encoded data. Its retrospective certificates become prospective tests when the bounds, input provenance and rejection rule are fixed before new data arrive.
 
-**1. Specify** 
+**1. Specify**
 
 Name the material, state, interactions, boundary conditions and observable.
 
-**2. Derive** 
+**2. Derive**
 
 Prove a bound or relation without importing the desired answer as a premise.
 
-**3. Measure** 
+**3. Measure**
 
 Calibrate inputs separately; retain raw data, uncertainty and protocol.
 
-**4. Compare** 
+**4. Compare**
 
 State whether the result fits, overlaps, excludes, or leaves the test inconclusive.
 
 **Containment is a precise arithmetic claim.**  In the validation framework it means the entire encoded interval lies inside the stated bound. Failure of containment alone is not automatic physical falsification: an interval can merely straddle an edge. A theorem called `TestablePrediction.falsify` also needs a premise that the theory implies that exact consistency criterion.
 
-The generated omnibus gathers registered results. It does not derive all physics, certify every citation, or turn retrospective agreement into discovery. [Read Validation as Proof ↗](https://physproof.thisness.us/validation-as-proof) 
+The generated omnibus gathers registered results. It does not derive all physics, certify every citation, or turn retrospective agreement into discovery. [Read Validation as Proof ↗](https://physproof.thisness.us/validation-as-proof)
 
 05 / The frontier stays visible
 
@@ -308,13 +310,13 @@ The generated omnibus gathers registered results. It does not derive all physics
 
 **Silicon is the instructive example.**  The current `silicon_has_band_gap` statement uses a generic two-site SSH witness. It does not model the diamond lattice or predict silicon's approximately 1.1 eV gap. The finite-chain SSH theorem establishes an existential positive spectral gap, not a calibrated material band structure.
 
-[Inspect the explicit silicon scope disclosure ↗](https://physproof.thisness.us/?file=PhysProof%2FPhysics%2FCondensedMatter%2FBandGap.lean#L1129) 
+[Inspect the explicit silicon scope disclosure ↗](https://physproof.thisness.us/?file=PhysProof%2FPhysics%2FCondensedMatter%2FBandGap.lean#L1129)
 
 **Superconducting discovery is another open bridge.**  Enclosing a known weak-coupling BCS constant does not predict a new compound's critical temperature. A certificate for phase winding does not decide which material superconducts.
 
 For batteries, catalysts, alloys, thermal transport or device lifetime, the inspected results supply no validated composition-to-property predictor. Such a predictor would need an appropriate microscopic model, parameters and prospective experimental evidence.
 
-Likewise, an area-law bound alone is insufficient to guarantee efficient simulation in higher dimensions. [Ge and Eisert explain that limitation ↗](https://arxiv.org/abs/1411.2995) 
+Likewise, an area-law bound alone is insufficient to guarantee efficient simulation in higher dimensions. [Ge and Eisert explain that limitation ↗](https://arxiv.org/abs/1411.2995)
 
 06 / A practical research agenda
 
@@ -352,12 +354,12 @@ Fix CHSH settings, sampling and loophole controls before collecting an independe
 
 The application cards link to the relevant Lean declarations and experimental or background sources. The claim audit records the reviewed source revision, exact files and source hashes. Suggested device uses are identified as applications of a model, not demonstrated engineering outcomes.
 
-[Download the claim audit (JSON)](https://physproof.thisness.us/materials-technology/claim-audit.json)  · [Read the text edition](https://physproof.thisness.us/materials-technology/paper.md)  · [Explore the validation catalogue](https://physproof.thisness.us/validation) 
+[Download the claim audit (JSON)](https://physproof.thisness.us/materials-technology/claim-audit.json)  · [Read the text edition](https://physproof.thisness.us/materials-technology/paper.md)  · [Explore the validation catalogue](https://physproof.thisness.us/validation)
 
 Reviewed source: `48ee95d0d934b59251b297033da35e2d4607a167`. The page adds no Lean theorem and changes no proof or experimental count. Existing proof guards and historical receipts describe their own scope; browser self-checks verify only the numerical presentation.
 
 **PhysProof**  · From Proof to Prototype
 A bridge from formal statements to useful questions.
 
-[Back to all papers](https://physproof.thisness.us/papers) 
+[Back to all papers](https://physproof.thisness.us/papers)
 [Return to the argument ↑](#contribution)

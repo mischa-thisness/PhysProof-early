@@ -84,10 +84,12 @@ class TextEdition(HTMLParser):
         elif tag=='strong':self.out.append('** ')
         elif tag=='span':self.out.append(' ')
         elif tag in ('h1','h2','h3'):self.heading=False;self.out.append('\n\n')
+        elif tag in ('p','nav'):self.out.append('\n\n')
         elif tag=='main':self.started=False
     def handle_data(self,text):
         if not self.skip and self.started:self.out.append(text)
 p=TextEdition();p.feed(html)
 text=re.sub(r'\n[ \t]*\n(?:[ \t]*\n)+','\n\n',''.join(p.out))
+text='\n'.join(line.rstrip() for line in text.splitlines()).replace('** .','**.')
 (HERE/'paper.md').write_text('<!-- Generated text edition from template.html and content.json. -->\n'+text.strip()+'\n')
 print(f'Built {len(cards)} application cards; verified {len(rows)} CHSH transcriptions; generated HTML, claim audit and text edition.')

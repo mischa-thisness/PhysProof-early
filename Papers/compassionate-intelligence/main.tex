@@ -1,0 +1,2487 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+\documentclass[
+  american,
+  10pt,
+  letterpaper,
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% definitions for citeproc citations
+\NewDocumentCommand\citeproctext{}{}
+\NewDocumentCommand\citeproc{mm}{%
+  \begingroup\def\citeproctext{#2}\cite{#1}\endgroup}
+\makeatletter
+ % allow citations to break across lines
+ \let\@cite@ofmt\@firstofone
+ % avoid brackets around text for \cite:
+ \def\@biblabel#1{}
+ \def\@cite#1#2{{#1\if@tempswa , #2\fi}}
+\makeatother
+\newlength{\cslhangindent}
+\setlength{\cslhangindent}{1.5em}
+\newlength{\csllabelwidth}
+\setlength{\csllabelwidth}{3em}
+\newenvironment{CSLReferences}[2] % #1 hanging-indent, #2 entry-spacing
+ {\begin{list}{}{%
+  \setlength{\itemindent}{0pt}
+  \setlength{\leftmargin}{0pt}
+  \setlength{\parsep}{0pt}
+  % turn on hanging indent if param 1 is 1
+  \ifodd #1
+   \setlength{\leftmargin}{\cslhangindent}
+   \setlength{\itemindent}{-1\cslhangindent}
+  \fi
+  % set entry spacing
+  \setlength{\itemsep}{#2\baselineskip}}}
+ {\end{list}}
+\usepackage{calc}
+\newcommand{\CSLBlock}[1]{\hfill\break\parbox[t]{\linewidth}{\strut\ignorespaces#1\strut}}
+\newcommand{\CSLLeftMargin}[1]{\parbox[t]{\csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLRightInline}[1]{\parbox[t]{\linewidth - \csllabelwidth}{\strut#1\strut}}
+\newcommand{\CSLIndent}[1]{\hspace{\cslhangindent}#1}
+\ifLuaTeX
+\usepackage[bidi=basic,shorthands=off]{babel}
+\else
+\usepackage[bidi=default,shorthands=off]{babel}
+\fi
+\ifLuaTeX
+  \usepackage{selnolig} % disable illegal ligatures
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{amsmath,amssymb,booktabs,longtable,microtype,xurl,tikz,fancyhdr,needspace}
+\definecolor{paperblue}{RGB}{30,64,95}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\tabcolsep}{4pt}
+\renewcommand{\arraystretch}{1.13}
+\widowpenalty=10000
+\clubpenalty=10000
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize Compassionate intelligence from physical memory}
+\fancyhead[R]{\footnotesize Research manuscript}
+\fancyfoot[C]{\thepage}
+\setlength{\headheight}{14pt}
+\renewcommand{\headrulewidth}{0.3pt}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Compassionate intelligence from physical memory: Information{,} pain{,} and the conditions for care},
+  pdflang={en-US},
+  colorlinks=true,
+  linkcolor={paperblue},
+  filecolor={Maroon},
+  citecolor={paperblue},
+  urlcolor={paperblue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Compassionate intelligence from physical memory: Information,
+pain, and the conditions for care}
+\author{}
+\date{9 October 2026 · Research manuscript / preprint draft}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Can a rigorous account of physical computation support a principle of
+care toward beings believed capable of suffering, and can it connect
+human empathy with prospective superintelligence? We develop a
+conditional framework that separates mathematical information, physical
+implementation, empirical interpretation, and ethical commitment. In
+finite probability models, evidence that changes a posterior on a
+positive-probability event requires positive mutual information;
+possessing a fixed moral belief does not. Retained information improves
+expected logarithmic prediction by exactly its predictive mutual
+information under the same model, while an explicit counterexample shows
+that updating can worsen prediction under the actual source. For finite
+decision problems, free optional information has nonnegative optimal
+value, bounded by the loss range times total variation between the joint
+and independent-product laws, and hence by a Pinsker bound involving
+mutual information. A binary protective-action example supplies a
+strict, nonvacuous benefit; a separate example shows why information
+alone does not guarantee useful or compassionate decisions. We prove
+bounded-loss robustness and give complete finite coupling and
+numerical-error arguments connecting specified physical implementations
+to modeled outcomes. An explicit normative premise then entails that a
+gratuitous positive expected increment in suffering counts against an
+action. Causal neuroscience, human pain research, fabricated
+memory-based computing devices, and thermodynamic experiments support
+components of this architecture, without establishing machine
+phenomenology or deriving moral value from physics. We propose a
+falsifiable, consent-based human--machine assistance protocol and
+interpret Pope Leo XIV's account of memory, goodness, and communion as a
+serious motivation for empirically accountable care. The contribution is
+an audited synthesis with new Lean formalization of elementary results,
+complete accompanying proofs, and explicit limits on every bridge.
+\end{abstract}
+
+\textbf{Keywords:} mutual information; value of information; physical
+computation; memory; pain; compassion; superintelligence; formal
+verification; Lean; moral uncertainty.
+
+\Needspace{9\baselineskip}
+
+\section{1. The question and the claim that survives
+formalization}\label{the-question-and-the-claim-that-survives-formalization}
+
+The motivating assertion is that cruelty toward something that believes
+it is experiencing pain is not acceptable. It combines an epistemic
+question---what warrants belief that another can suffer---with a moral
+question---what follows for action---and a computational question---what
+an intelligence must retain and infer to respond appropriately. These
+questions become particularly consequential when considering a system
+with substantially greater inferential or practical abilities than
+humans. Greater capability could improve recognition and assistance. It
+could equally improve manipulation. A useful theory must explain the
+difference without assigning goodness to a statistical quantity by
+definition.
+
+We defend the following conditional statement:
+
+\begin{quote}
+When credible evidence supports a positive probability that an available
+action adds suffering, a less harmful feasible alternative preserves all
+other morally relevant consequences, and the decision principle gives
+that suffering positive weight, the less harmful alternative is strictly
+preferred. Relevant retained information can improve such decisions when
+it changes what the agent can predict or appropriately do; the physical
+and welfare interpretations of its variables require independent
+validation.
+\end{quote}
+
+The statement accommodates uncertainty about another's experience,
+including a prospective artificial subject. It does not make the ability
+to formulate a belief or utter a sentence a prerequisite for
+consideration. Pain, nociception, reported pain, belief about pain, and
+a judgment about an action are different constructs. The International
+Association for the Study of Pain distinguishes pain from nociception
+and explicitly includes individuals unable to communicate verbally. Its
+definition guides the interpretation of human and animal evidence here;
+it is neither an experimental test of artificial sentience nor a
+universal decoder of private experience. (International Association for
+the Study of Pain, n.d.)
+
+A second motivating assertion, that believing pain is unacceptable
+requires ``mutual believed information,'' is false without
+qualifications. An observer can maintain an unconditional prohibition on
+gratuitous injury without learning anything new. The precise
+mathematical result concerns \emph{evidence-dependent change} or
+\emph{strict improvement in a decision}, not the bare possession of a
+moral belief. It also matters whether information is measured within the
+observer's own probability model or in the actual process generating
+outcomes. We write these laws as \(q\) and \(P\), respectively, and
+never identify them silently.
+
+The paper addresses both interpretations of ``mutual information.''
+Within an observer, evidence \(E\) can alter an evaluative belief about
+\(V\), represented by \(I_q(E;V)\). Across an interaction, a recipient's
+condition \(S\) can be statistically related to another agent's retained
+information \(M\), represented by \(I_P(S;M)\) or a corresponding
+modeled quantity. Mathematical symmetry, \(I(S;M)=I(M;S)\), establishes
+neither two-way communication nor reciprocal awareness. A caregiver can
+learn about an unconscious patient without the patient learning about
+the caregiver. Conversely, two people can exchange messages without the
+exchange improving either person's welfare.
+
+The proposed common ground between humans and artificial agents is
+\textbf{functional care}: retaining relevant encounters, making
+appropriately uncertain estimates, choosing actions under an explicit
+commitment to welfare and agency, and responding to correction and
+outcomes. This is narrower than sharing another's felt experience. It is
+also more demanding than producing reassuring language.
+``Superintelligence,'' abbreviated SI, names the motivating prospective
+capability; no system in the reviewed experiments is certified as
+superintelligent, and no new SI experiment is claimed.
+
+\Needspace{9\baselineskip}
+
+\subsection{1.1 Contribution and relation to prior
+work}\label{contribution-and-relation-to-prior-work}
+
+The underlying information theory is classical. Shannon quantities
+measure probabilistic dependence; they do not intrinsically encode
+semantic truth or moral importance. Lindley's expected-information
+formulation and Blackwell's comparison of experiments supply historical
+context for Bayesian information and decision value. We prove the finite
+results actually needed rather than relying on an expansive reading of
+these traditions. The logarithmic score and other proper scoring rules
+distinguish predictive assessment from the choice of a welfare
+objective. (Shannon 1948; Lindley 1956; Blackwell 1953; Gneiting and
+Raftery 2007)
+
+The formal-methods contribution is a new PhysProof module,
+\texttt{CompassionateDecision}, connecting existing finite Bayesian
+results to bounded decision value, explicit counterexamples,
+retained-state requirements, and robustness. Its mathematics is
+elementary and no priority claim is made for the underlying identities
+or inequalities. Existing PhysProof theorems are reused with their exact
+scope. Additional results receive complete conventional proofs below,
+with a distinct status from Lean checking. Compiler and operating-system
+verification provide precedents for preserving specified behavior across
+implementation layers, but they do not establish the semantic or moral
+adequacy of an application's specification. (Leroy 2009; Klein et al.
+2014)
+
+The empirical contribution is a purposive, mechanism-focused synthesis
+of primary sources, inspected on 9 October 2026. Selection emphasizes
+physical interventions, measured computation, dissociations between pain
+assays, and direct human outcomes. It is not a systematic review, pooled
+reanalysis, or replication. A final contribution is an experimental
+protocol that could reject the proposed mechanism in a bounded
+application. This protocol is explicitly prospective.
+
+\Needspace{9\baselineskip}
+
+\subsection{1.2 Status of claims}\label{status-of-claims}
+
+Throughout, \textbf{Lean-new} means a result formalized in the
+accompanying module; \textbf{Lean-existing} means a reused PhysProof
+declaration; \textbf{proved here} means a complete ordinary mathematical
+argument without a claim of Lean verification; \textbf{sourced theorem}
+means a theorem taken from the identified literature; \textbf{empirical}
+means a reported observation; \textbf{proposed} means a testable design
+or interpretation; and \textbf{normative premise} means an adopted
+evaluative commitment. These categories concern different kinds of
+warrant. A source-inspected experiment is not a newly kernel-verified
+fact, and a kernel-verified probability identity is not evidence that an
+arbitrary device realizes its interpretation. Appendix A records the
+declaration map and verification scope.
+
+\begin{figure}
+\centering
+\resizebox{\linewidth}{!}{%
+% Self-contained snippet. Requires only \usepackage{tikz}; no extra libraries.
+% Paste inside the final manuscript's figure environment.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8}{10}\selectfont]
+\definecolor{ciBlue}{HTML}{0072B2}
+\definecolor{ciTeal}{HTML}{00856A}
+\definecolor{ciOrange}{HTML}{C46700}
+\definecolor{ciGrey}{HTML}{687782}
+\path[use as bounding box] (0,-.2) rectangle (15.24,8.9);
+\node[font=\bfseries\fontsize{10}{12}\selectfont] at (7.62,8.6)
+  {A proposed architecture for responsive care};
+\node[text=ciGrey] at (7.62,8.05)
+  {Biological and electronic realizations need separate validation};
+\tikzset{carebox/.style={draw=ciBlue,fill=ciBlue!4,rounded corners=3pt,
+  line width=.6pt,minimum width=4.25cm,text width=4cm,minimum height=1.75cm,align=center},
+  carearrow/.style={->,>=stealth,line width=.65pt,draw=black!75}}
+\node[carebox] (signal) at (2.3,6.45)
+  {\textbf{Signals}\\[4pt]Sensation, observation,\\and testimony};
+\node[carebox] (memory) at (7.62,6.45)
+  {\textbf{Physical memory}\\[4pt]Neural / synaptic states\\Registers / RRAM / PCM};
+\node[carebox] (belief) at (12.94,6.45)
+  {\textbf{Belief and inference}\\[4pt]Human estimation\\Electronic numerical kernels};
+\node[carebox,draw=ciOrange,fill=ciOrange!5] (policy) at (12.94,3.55)
+  {\textbf{Welfare-constrained}\\\textbf{policy}\\[3pt]Explicit values and agency\\Select an admissible action};
+\node[carebox] (outcome) at (7.62,3.55)
+  {\textbf{Outcome}\\[4pt]Reported experience,\\burden, and agency};
+\node[carebox] (correction) at (2.3,3.55)
+  {\textbf{Correction}\\[4pt]Recipient feedback,\\correction, and refusal};
+\draw[carearrow] (signal.east)--(memory.west);
+\draw[carearrow] (memory.east)--(belief.west);
+\draw[carearrow] (belief.south)--(policy.north);
+\draw[carearrow] (policy.west)--(outcome.east);
+\draw[carearrow] (outcome.west)--(correction.east);
+\draw[carearrow] (correction.north)--node[left,text=ciGrey]{update}(signal.south);
+\node[text=ciTeal,font=\bfseries\fontsize{8}{10}\selectfont] at (7.62,1.72)
+  {Functional validation: memory, calibration, action, and human outcome};
+\node[draw=ciGrey,dashed,rounded corners=3pt,minimum width=14.9cm,
+  minimum height=.9cm,text=ciGrey,align=center] at (7.62,.7)
+  {Phenomenology: subjective experience requires separate evidence};
+\end{tikzpicture}
+
+}
+\caption{Proposed architecture for responsive care across biological and
+electronic realizations. Retained physical history informs inference and
+a policy constrained by explicit welfare and agency commitments;
+recipient feedback permits correction and refusal. The listed substrates
+illustrate implementations of component roles, not equal experiences or
+a completed compassionate system. Functional validation and evidence
+about subjective experience remain separate obligations.}
+\end{figure}
+
+\Needspace{9\baselineskip}
+
+\section{2. Definitions, assumptions, and the physical role of
+memory}\label{definitions-assumptions-and-the-physical-role-of-memory}
+
+Let all state, observation, memory, and action spaces used in Sections
+2--6 be finite and nonempty where an optimum is required. A probability
+mass function \(q\) is nonnegative and sums to one. Expectations labeled
+\(q\) use that model; expectations labeled \(P\) use the stipulated
+actual or evaluation law. Natural logarithms are used, so information is
+measured in nats. For distributions \(p,r\) on a common finite space,
+
+\[D_{\mathrm{KL}}(p\Vert r)=\sum_{x:p(x)>0}p(x)\ln\frac{p(x)}{r(x)},
+\qquad
+\operatorname{TV}(p,r)=\frac12\sum_x|p(x)-r(x)|. \tag{1}\]
+
+KL divergence is infinite if \(p(x)>0=r(x)\) for some \(x\). Terms with
+\(p(x)=0\) contribute zero. Entropy is \(H_q(X)=-\sum_xq(x)\ln q(x)\),
+with the same zero-mass convention. For a joint law,
+
+\[I_q(X;Y)=D_{\mathrm{KL}}(q_{XY}\Vert q_Xq_Y)
+=H_q(X)+H_q(Y)-H_q(X,Y). \tag{2}\]
+
+On the support of a joint finite distribution, both marginals are
+positive, so this mutual information is finite. The paper uses the
+conventional extended-real KL definition; PhysProof uses real-valued
+totalized logarithms and division. The identification is made here only
+when the first law is supported by the second, as holds for every
+joint/product and posterior/prior comparison used in the argument. A
+conditional probability \(q(y\mid x)\) is used only when \(q_X(x)>0\);
+zero-probability observations contribute nothing to expectations and are
+not assigned evidential significance by the posterior-change theorem.
+
+A \textbf{memory state} is a retained physical or abstract state through
+which prior history can affect a later response. This includes neural
+plasticity, recurrent activity, stored records, trained parameters, and
+external storage accessed by a system. \textbf{Autobiographical memory}
+and \textbf{lived recollection} add richer psychological or phenomenal
+interpretations not included in that definition. A machine holding
+parameters does not thereby demonstrate lived experience, while calling
+an algorithm an algorithm does not make it memoryless.
+
+An \textbf{action policy} maps available information to a feasible
+action, possibly with randomization. A \textbf{loss} \(\ell(s,a)\)
+assigns a cost to state--action pairs. For the mathematical results, it
+can represent any specified criterion. Calling it welfare loss requires
+a separately justified interpretation and legitimate choice of whose
+interests and constraints matter. We allow agency, consent, and rights
+to restrict the feasible action set rather than assuming every
+consideration must be exchanged against one scalar reward.
+
+\Needspace{9\baselineskip}
+
+\subsection{2.1 A precise memory
+requirement}\label{a-precise-memory-requirement}
+
+\Needspace{6\baselineskip}
+
+\textbf{Proposition 1 (History-sensitive response requires
+distinguishable retained state; Lean-new).} Let a history \(h\)
+determine current input \(i(h)\) and retained state \(m(h)\). Suppose
+the response is \(K(m(h),i(h))\), where the codomain of \(K\) may itself
+be a probability distribution over outputs. If
+
+\[i(h_0)=i(h_1),\qquad
+K(m(h_0),i(h_0))\ne K(m(h_1),i(h_1)),\]
+
+then \(m(h_0)\ne m(h_1)\).
+
+\emph{Proof.} If the retained states were equal, substituting that
+equality and the equality of current inputs into the same function \(K\)
+would give equal responses, contradicting the assumption. \(\square\)
+
+For stochastic systems the conclusion concerns unequal output
+\emph{laws}, not two different samples from an identical law. The
+assumed state must be sufficient for the specified response. An omitted
+external record or hidden environmental variable cannot be ignored and
+then counted as a mysterious failure of memoryless computation.
+
+\Needspace{6\baselineskip}
+
+\textbf{Corollary 1.1 (Finite capacity requirement; Lean-new).} Suppose
+\(n\ge1\) histories at a fixed current input require \(n\) distinct
+response laws and an implementation realizes all of them through
+\(K(m(h))\). Its retained-state space contains at least \(n\) states. If
+that space is encoded by a nonnegative integer number \(b\) of bits,
+then \(2^b\ge n\), or \(b\ge\lceil\log_2n\rceil\).
+
+\emph{Proof.} If two histories had the same retained state, they would
+have the same response. Hence the memory map is injective on the \(n\)
+distinguished histories, giving the cardinality bound. A \(b\)-bit
+encoding has at most \(2^b\) possible states. The cardinality statement
+is Lean-new; the bit-count reformulation is proved here. \(\square\)
+
+This is the defensible content of the assertion that intelligence must
+draw on memory in a history-dependent task. It does not say that every
+successful action requires recalling a lived episode. A present
+observation can already be sufficient for the task, and a fixed policy
+can be optimal. Nor does more storage automatically help: irrelevant or
+misleading memories can consume resources or distort inference. The
+proposition identifies what must persist when distinct histories
+genuinely require distinct responses.
+
+A related existing PhysProof example is the geometry of weighted
+associative memory. For orthonormal cues \(u_i\) and nonzero
+\(m=\sum_iw_i u_i\),
+
+\[\cos(m,u_k)=\frac{w_k}{\sqrt{\sum_iw_i^2}}. \tag{3}\]
+
+The proof takes the inner product with \(u_k\) and computes the norm
+using orthogonality; \texttt{fan\_cosine\_law} formalizes this identity.
+It illustrates how retained coefficients change retrieval selectivity.
+It proves no human monopoly on meaning, and orthogonality is a model
+assumption rather than a description of every neural or artificial
+memory. Similarly, PhysProof's working-memory hub results concern a
+stipulated finite cognitive architecture. They are not universal
+necessity theorems for intelligence.
+
+\Needspace{9\baselineskip}
+
+\section{3. Evidence changes belief only through modeled
+dependence}\label{evidence-changes-belief-only-through-modeled-dependence}
+
+We first repair the original claim without adding an ethical premise.
+Let \(E\) be evidence and \(V\) an evaluative variable in a finite joint
+model. The variable \(V\) might encode whether an observer classifies an
+action as unacceptable. Encoding it as a Boolean makes it mathematically
+manipulable; it does not certify the classification's truth or moral
+authority.
+
+\Needspace{6\baselineskip}
+
+\textbf{Theorem 2 (Posterior change requires positive information;
+Lean-new).} If \(q_E(e)>0\) and \(q(V\mid e)\ne q_V\), then
+\(I_q(E;V)>0\).
+
+\emph{Proof.} The finite KL inequality gives \(I_q(E;V)\ge0\), with
+equality exactly when \(q_{EV}=q_Eq_V\). Under equality, for every
+\(v\),
+
+\[q(v\mid e)=\frac{q(e,v)}{q_E(e)}
+=\frac{q_E(e)q_V(v)}{q_E(e)}=q_V(v),\]
+
+contrary to the assumed posterior change. Hence information is strictly
+positive. The equality characterization is the existing
+\nolinkurl{mutualInfo_eq_zero_iff_indep}; the new module checks this
+corollary. \(\square\)
+
+For completeness, the standard finite KL inequality used here follows
+from \(\ln t\le t-1\): when \(p\) is supported by \(r\),
+
+\[-D_{\mathrm{KL}}(p\Vert r)
+\le\sum_{x:p(x)>0}(r(x)-p(x))\le0.\]
+
+Equality requires \(r(x)=p(x)\) on the support and no remaining mass
+outside it, hence \(p=r\). Lack of support inclusion makes KL infinite
+and preserves nonnegativity. This conventional proof explains the
+content of the existing formal result.
+
+\Needspace{6\baselineskip}
+
+\textbf{Corollary 2.1 (Evaluative threshold crossing; Lean-new).} For
+\(V\in\{0,1\}\), if \(q(V=1)\le\tau<q(V=1\mid e)\) and \(q_E(e)>0\),
+then \(I_q(E;V)>0\).
+
+\emph{Proof.} Equal posterior and prior distributions would give equal
+probabilities of \(V=1\), contradicting the strict threshold crossing.
+Apply Theorem 2. \(\square\)
+
+The threshold is a decision convention. Its appearance does not turn the
+theorem into a proof of morality. The positive-probability condition
+also matters: conditioning on events the model excludes requires
+revising the model or specifying an additional regularization rule, not
+applying this formula with division by zero.
+
+\Needspace{6\baselineskip}
+
+\textbf{Counterexample 1 (A fixed moral belief requires no new
+information; Boolean witness Lean-new, finite generalization proved
+here).} Let \(q_{EV}=q_E\otimes\delta_1\). Then \(q(V=1)=1\) and
+\(I_q(E;V)=0\), whatever the evidence distribution. The belief can be
+certain and invariant while statistically independent of new evidence.
+The checked declaration uses Boolean evidence; the general finite case
+follows immediately from the same product-law independence argument. A
+standing rule against gratuitous injury is therefore compatible with
+zero mutual information in this particular evidence--belief pair.
+
+The converse to Theorem 2 holds in the existential sense: if every
+positive-probability posterior equals the prior, multiplying by
+\(q_E(e)\) reconstructs the product joint law and gives zero mutual
+information. Thus \(I_q(E;V)>0\) means that \emph{some} supported
+evidence changes the distribution. It does not mean every observation
+changes every judgment, or that the changes are correct under \(P\).
+
+\Needspace{6\baselineskip}
+
+\textbf{Proposition 3 (Expected Bayesian surprise; Lean-existing, proof
+reproduced).}
+
+\[\sum_{e:q_E(e)>0}q_E(e)
+D_{\mathrm{KL}}(q(V\mid e)\Vert q_V)=I_q(E;V). \tag{4}\]
+
+\emph{Proof.} Substitute \(q(v\mid e)=q(e,v)/q_E(e)\) into the left
+side, multiply by \(q_E(e)\), and sum:
+
+\[\sum_{e,v:q(e,v)>0}q(e,v)
+\ln\frac{q(e,v)}{q_E(e)q_V(v)},\]
+
+which is Equation (2). Zero-mass terms vanish. This is
+\nolinkurl{expected_bayesSurprise_eq_mutualInfo}. \(\square\)
+
+``Believed information'' can therefore have a precise meaning:
+dependence and posterior change under \(q\). An observer who believes an
+unreliable signal is reliable can have positive \(I_q\) even when the
+corresponding signal carries little information under \(P\). Evidence
+about the signal's reliability is needed to move from coherent belief
+updating to justified understanding.
+
+\Needspace{9\baselineskip}
+
+\subsection{3.1 Two interpersonal
+qualifications}\label{two-interpersonal-qualifications}
+
+First, statistical dependence alone does not orient a causal arrow. A
+common circumstance can affect both the recipient and observer. To claim
+communication, the model must distinguish recipient condition, emitted
+signal, reception, retained state, and subsequent action, with
+interventions or justified causal assumptions identifying the relevant
+paths.
+
+Second, reciprocal understanding is a conjunction of two practical
+achievements. The system must learn about the person, and the person
+must be able to learn about the system's capacities and limitations. A
+symmetric scalar association does not establish either achievement
+individually. This becomes especially relevant when a fluent artificial
+system makes people more confident in its care without making their
+understanding of its limits more accurate.
+
+\Needspace{9\baselineskip}
+
+\section{4. Relevant memory improves prediction within a specified
+model}\label{relevant-memory-improves-prediction-within-a-specified-model}
+
+Let \(M\) be retained observations and \(Y\) a future outcome. A
+predictor using no memory issues \(q_Y\); one using memory issues the
+conditional law \(q(Y\mid M)\). With logarithmic loss, the expected
+improvement has an exact expression.
+
+\Needspace{6\baselineskip}
+
+\textbf{Theorem 4 (Predictive information identity; Lean-existing in its
+mixture realization, general proof here).} For a finite joint law
+\(q_{MY}\),
+
+\[\mathbb E_q[-\ln q_Y(Y)]
+-\mathbb E_q[-\ln q(Y\mid M)]
+=I_q(M;Y)\ge0. \tag{5}\]
+
+\emph{Proof.} On the support of the joint law, the relevant
+probabilities are positive. Subtract the expected losses and combine
+logarithms:
+
+\[\sum_{m,y:q(m,y)>0}q(m,y)
+\ln\frac{q(y\mid m)}{q_Y(y)}
+=\sum_{m,y:q(m,y)>0}q(m,y)
+\ln\frac{q(m,y)}{q_M(m)q_Y(y)}.\]
+
+The final expression is mutual information. Nonnegativity follows from
+the KL inequality. \(\square\)
+
+PhysProof's \nolinkurl{predictiveInfo_eq_expected_logLoss_saving} proves
+the predictive identity in a finite Bayesian mixture: a latent
+hypothesis generates past and future conditionally independently. Its
+associated bounds also limit the saving by information the past carries
+about that latent hypothesis. The general identity above does not itself
+require a latent-variable representation; the formal declaration's
+specific mixture assumptions still govern its reuse. Logarithmic loss is
+a proper predictive score, not a welfare measure merely because \(Y\) is
+given a welfare-related name. (Gneiting and Raftery 2007)
+
+A strictly positive value of \(I_q(M;Y)\) gives a strict improvement in
+the \emph{model-averaged} score. It promises neither improvement on each
+realization nor improvement under every source represented in the model.
+The distinction can be demonstrated exactly.
+
+\Needspace{6\baselineskip}
+
+\textbf{Counterexample 2 (Updating can hurt under a source with positive
+prior support; Lean-existing, calculation reproduced).} Give equal prior
+mass to three hypotheses: a fair coin, a source always returning zero,
+and a source always returning one. Draw one observation \(M\) and then
+predict \(Y\) from the same latent source. Before observing \(M\), the
+mixture predicts \(q(Y=1)=1/2\). After \(M=1\), the posterior weights on
+fair/always-zero/always-one are \(1/3,0,2/3\), so
+\(q(Y=1\mid M=1)=5/6\). After \(M=0\), it predicts \(1/6\).
+
+Now fix the actual source \(P\) to the fair coin, with independent
+successive outputs. The prior score is \(\ln2\). Either posterior
+prediction has actual expected score
+
+\[-\tfrac12\ln(5/6)-\tfrac12\ln(1/6)
+=\tfrac12\ln(36/5).\]
+
+Hence actual expected saving is
+
+\[\Delta_P=\ln2-\tfrac12\ln(36/5)
+=\tfrac12\ln(5/9)<0. \tag{6}\]
+
+The model's prior assigns the true source probability \(1/3\). Yet one
+update worsens its expected prediction under that fixed source.
+PhysProof checks this failure in
+\nolinkurl{saving_negative_under_truth}. The theorem under \(q\) remains
+correct because its expectation also averages over the two deterministic
+sources.
+
+Calibration and held-out scoring are therefore empirical obligations.
+They cannot be discharged by knowing that the truth appears somewhere in
+a hypothesis class. Calibration alone is also insufficient for a causal
+action model: a predictor can match observational frequencies while
+giving wrong effects for interventions. In later sections the laws used
+to evaluate actions are explicitly interventional.
+
+A final technical qualification concerns bounds. Logarithmic loss is
+unbounded when a predicted probability approaches zero. The bounded-loss
+robustness theorems below cannot be applied to it with an arbitrary
+finite constant. A prespecified probability floor \(\alpha>0\) yields
+\(-\ln q\le-\ln\alpha\) but changes the prediction procedure, and
+alternative tail assumptions require their own proof.
+
+\Needspace{9\baselineskip}
+
+\section{5. Information has decision value only relative to an
+objective}\label{information-has-decision-value-only-relative-to-an-objective}
+
+Let \(q_{MS}\) be a joint law of available memory and the relevant
+state, and let \(A\) be a finite nonempty feasible action set. Define
+
+\[\begin{aligned}
+R_q(\pi)&=\sum_{m,s}q(m,s)\ell(s,\pi(m)),\\
+R_0(q)&=\min_{a\in A}\sum_sq_S(s)\ell(s,a),\\
+R_1(q)&=\min_{\pi:M\to A}R_q(\pi),\qquad
+V_q=R_0(q)-R_1(q).
+\end{aligned} \tag{7}\]
+
+Here \(V_q\) measures improvement achievable by observing memory before
+choosing an action, relative to the best fixed action. Minima exist
+because the sets are finite and nonempty. The baseline is already
+optimal for its information; an improvement over an arbitrary poor
+baseline would not establish a necessity result about information.
+
+\Needspace{6\baselineskip}
+
+\textbf{Theorem 5 (Free optional information has nonnegative optimal
+value; Lean-new).} \(V_q\ge0\).
+
+\emph{Proof.} For every fixed action \(a\), the policy \(\pi_a(m)=a\) is
+allowed and has the same risk as \(a\). The policy minimum therefore
+cannot exceed the fixed-action minimum. \(\square\)
+
+The qualifiers are substantive. Information can be ignored, the loss and
+feasible actions remain the same, acquisition has no added cost in
+Equation (7), and the minimum is actually achieved under \(q\). A
+resource-limited learner is not guaranteed to find it. Charging
+attention, latency, privacy, or energy costs can make net information
+value negative. If those costs are relevant, they belong in the decision
+problem rather than being omitted and then treated as an exception to
+the theorem.
+
+Randomization cannot improve the finite minimum in this setting. At each
+supported \(m\), a randomized policy's conditional loss is a convex
+combination of deterministic action losses and is at least the smallest
+one. Choosing a minimizing action for each \(m\) therefore achieves no
+larger risk. This elementary reduction is proved here; the Lean
+statements quantify deterministic policies.
+
+\Needspace{9\baselineskip}
+
+\subsection{5.1 A quantitative limit on possible
+benefit}\label{a-quantitative-limit-on-possible-benefit}
+
+\Needspace{6\baselineskip}
+
+\textbf{Lemma 6 (Total variation controls bounded expectations;
+Lean-new).} If \(0\le f(x)\le L\) and \(P,Q\) are finite probability
+laws, then
+
+\[|\mathbb E_Pf-\mathbb E_Qf|\le L\operatorname{TV}(P,Q). \tag{8}\]
+
+\emph{Proof.} Put \(d(x)=P(x)-Q(x)\). Since \(\sum_xd(x)=0\), centering
+by \(L/2\) gives
+
+\[\begin{aligned}
+\left|\sum_xd(x)f(x)\right|
+&=\left|\sum_xd(x)(f(x)-L/2)\right|\\
+&\le\sum_x|d(x)|\,|f(x)-L/2|\\
+&\le\tfrac L2\sum_x|d(x)|
+=L\operatorname{TV}(P,Q).
+\end{aligned}\]
+
+For a function in \([a,b]\), subtracting \(a\) gives the same bound with
+\(L=b-a\). \(\square\)
+
+\Needspace{6\baselineskip}
+
+\textbf{Theorem 7 (Information bounds optimal decision benefit; mixed
+formal status).} For \(0\le\ell(s,a)\le L\),
+
+\[0\le V_q
+\le L\operatorname{TV}(q_{MS},q_Mq_S)
+\le L\sqrt{\frac{I_q(M;S)}2}. \tag{9}\]
+
+The first two inequalities are Lean-new; the last uses the sourced
+Pinsker inequality.
+
+\emph{Proof.} Choose an optimal informed policy \(\pi^*\). Under the
+independent-product law \(q_Mq_S\), its risk is
+
+\[R_{q_Mq_S}(\pi^*)
+=\sum_mq_M(m)\left[\sum_sq_S(s)\ell(s,\pi^*(m))\right]
+\ge\sum_mq_M(m)R_0(q)=R_0(q).\]
+
+Thus
+
+\[V_q\le R_{q_Mq_S}(\pi^*)-R_q(\pi^*)
+\le L\operatorname{TV}(q_Mq_S,q_{MS})\]
+
+by Lemma 6 on \(f(m,s)=\ell(s,\pi^*(m))\). Symmetry of total variation
+gives the displayed order. Pinsker states
+\(D_{\mathrm{KL}}(P\Vert Q)\ge2\operatorname{TV}(P,Q)^2\) for natural
+logarithms. Apply it to the joint and product laws and use Equation (2).
+\(\square\) (Fedotov et al. 2003; Sason and Verdú 2016)
+
+The normalization deserves care: sources using full \(L^1\) distance
+\(D_1=\sum|P-Q|\) write \(D_{\mathrm{KL}}\ge D_1^2/2\), which is the
+same inequality. For information measured in bits, the last term of
+Equation (9) becomes \(L\sqrt{(\ln2)I_{\mathrm{bits}}/2}\).
+
+\Needspace{6\baselineskip}
+
+\textbf{Corollary 7.1 (Strict decision benefit requires information;
+Lean-new).} \(V_q>0\) implies \(I_q(M;S)>0\). In fact \(I_q(M;S)=0\)
+implies \(V_q=0\) for every real-valued loss on these finite spaces,
+without an explicitly supplied \(L\).
+
+\emph{Proof.} Independence makes every policy risk a mixture of
+fixed-action risks, hence at least \(R_0(q)\). Theorem 5 supplies the
+reverse inequality for the optimal policy. Therefore \(R_1(q)=R_0(q)\)
+under zero information. Contraposition and nonnegativity of mutual
+information give the strict result. \(\square\)
+
+This is the strongest corrected necessity claim: \emph{a positive
+optimal benefit from adapting to a condition requires information about
+that condition}. It does not require a new observation before every
+compassionate act. Nor does the converse hold.
+
+\Needspace{6\baselineskip}
+
+\textbf{Counterexample 3 (Perfect information can have zero decision
+value; Lean-new).} Let \(S\) be fair binary, \(M=S\), and
+
+\[\ell(s,a)=\mathbf1\{s=1\}+\mathbf1\{a=1\}.\]
+
+The state and action both affect loss, but action zero is better by one
+in every state. Both optimal risks equal \(1/2\), so \(V_q=0\).
+Meanwhile \(I_q(M;S)>0\); elementary entropy evaluation gives \(\ln2\).
+The new theorem checks positivity and equal minima, not a separately
+named exact-\(\ln2\) calculation. The example excludes the suggestion
+that every bit of better understanding must improve every task.
+
+\Needspace{9\baselineskip}
+
+\subsection{5.2 Information degradation and experimental
+controls}\label{information-degradation-and-experimental-controls}
+
+\Needspace{6\baselineskip}
+
+\textbf{Proposition 8 (Garbling cannot improve optimal value; proved
+here).} Suppose \(N\) is obtained from \(M\) through a channel
+\(G(n\mid m)\) conditionally independent of \(S\) given \(M\). Then the
+minimum risk with \(M\) is no greater than the minimum risk with \(N\),
+for the same loss and feasible actions.
+
+\emph{Proof.} For any randomized rule \(\rho(a\mid n)\) based on \(N\),
+define
+
+\[\pi(a\mid m)=\sum_nG(n\mid m)\rho(a\mid n).\]
+
+The resulting state--action law is
+
+\[\sum_mq(s,m)\pi(a\mid m)
+=\sum_{m,n}q(s,m)G(n\mid m)\rho(a\mid n),\]
+
+exactly the law obtained by first generating \(N\) and then using
+\(\rho\). Every risk achievable through \(N\) is therefore achievable
+through \(M\). Taking minima proves the result. \(\square\)
+
+This is the elementary direction of Blackwell comparison needed here;
+the full equivalence theorem is not formalized or claimed to have been
+rederived. (Blackwell 1953) It explains why carefully designed
+information-ablation controls are meaningful. An ablation that also
+breaks language processing, changes the action set, or reduces general
+resources violates the comparison's premises. Likewise, a real learner
+that performs better after irrelevant information is removed can reveal
+limited optimization or model error without contradicting the
+optimal-value theorem.
+
+\Needspace{9\baselineskip}
+
+\subsection{5.3 A strict and nonvacuous protective-action
+example}\label{a-strict-and-nonvacuous-protective-action-example}
+
+\Needspace{6\baselineskip}
+
+\textbf{Proposition 9 (A reliable cue lowers protective-decision risk;
+Lean-new risk identities, optimality proved here).} Let danger
+\(S\in\{0,1\}\) have equal probabilities. Let a retained cue \(M\) equal
+\(S\) with symmetric accuracy \(r\), where \(1/2<r\le1\):
+
+\[q(m,s)=\begin{cases}r/2&m=s,\\(1-r)/2&m\ne s.\end{cases}\]
+
+Ignoring costs \(h>0\) in danger and zero otherwise; protection prevents
+that harm but costs \(h/2\) in either state. Then every cue-independent
+action or random mixture has risk \(h/2\). Protecting exactly when
+\(M=1\) has risk and advantage
+
+\[R_{\mathrm{cue}}=h\left(\frac34-\frac r2\right),
+\qquad
+R_0-R_{\mathrm{cue}}=\frac h2\left(r-\frac12\right)>0. \tag{10}\]
+
+\emph{Proof.} Always ignoring costs \(h\Pr(S=1)=h/2\); always protecting
+costs \(h/2\). Every independent random mixture has the same risk.
+Symmetry gives \(q_M(1)=q_M(0)=1/2\). The cue policy protects on the
+first half of cases, contributing \(h/4\), and ignores when \(M=0\),
+contributing \(h(1-r)/2\). Their sum is the displayed risk, and
+subtraction gives the advantage. For optimality, after \(M=1\) ignoring
+has conditional cost \(hr>h/2\), while after \(M=0\) it has cost
+\(h(1-r)<h/2\). Thus the cue policy minimizes conditional loss at each
+supported cue, and hence total risk. \(\square\)
+
+At \(r=3/4\), risk falls from \(h/2\) to \(3h/8\), a 25\% reduction in
+this constructed model. It is not an empirical clinical benefit or a
+measured performance of SI. The example establishes that the hypotheses
+can be instantiated and the improvement can be strict. The result also
+depends on the stated cost of protection. If protection were
+prohibitive, information could remain positive while the best action
+stayed unchanged.
+
+For reference, this channel has
+
+\[I_q(M;S)=r\ln(2r)+(1-r)\ln(2(1-r)), \tag{11}\]
+
+with the endpoint zero-term convention. This follows by summing Equation
+(2) over two agreeing and two disagreeing cells. At \(r=1/2\) the cue is
+independent and value is zero; at \(r=1\) it is perfectly informative
+and the model still pays for protection in half the cases. The curve
+supplies an illustration of Equation (9), not a fit to biological data.
+
+\begin{figure}
+\centering
+\resizebox{\linewidth}{!}{%
+% Self-contained static coordinates. Requires only \usepackage{tikz}.
+% Paste inside a figure; do not input external data or pgfplots.
+\begin{tikzpicture}[x=1cm,y=1cm,font=\fontsize{8}{10}\selectfont]
+\definecolor{ciBlue}{HTML}{0072B2}
+\definecolor{ciTeal}{HTML}{00856A}
+\definecolor{ciOrange}{HTML}{C46700}
+\definecolor{ciGrey}{HTML}{687782}
+\path[use as bounding box] (0,0) rectangle (15.24,7.05);
+\node[font=\bfseries\fontsize{10}{12}\selectfont] at (7.62,6.82) {Binary decision model: mathematical illustration};
+\node[text=ciGrey] at (7.62,6.32) {Fair state; symmetric cue; $h=1$, $c=1/2$; no measured biology or SI};
+\node[anchor=west,font=\bfseries] at (1.3,5.77) {A\quad Memory and decision risk};
+\node[anchor=west,font=\bfseries] at (9.1,5.77) {B\quad Information and value};
+\draw[ciGrey,line width=.45pt] (1.3,5.4)--(1.3,1.4)--(6.45,1.4);
+\draw[ciGrey,line width=.45pt] (9.1,5.4)--(9.1,1.4)--(14.65,1.4);
+\node[rotate=90] at (.1,3.4) {Expected loss};
+\node[rotate=90] at (8.25,3.4) {Expected-loss units};
+\node at (3.875,.6) {Cue accuracy $r$};
+\node at (11.88,.6) {Mutual information $I(S;M)$ (nats)};
+\node[font=\fontsize{7.4}{9}\selectfont] at (7.62,.05) {$I(r)=\ln2+r\ln r+(1-r)\ln(1-r)$; combined bound $=\min\{\mathrm{TV},\sqrt{I/2}\}$.};
+\draw[ciGrey] (1.300000,1.4)--(1.300000,1.32);\node[anchor=north,text=ciGrey] at (1.300000,1.25) {0.5};
+\draw[ciGrey] (2.330000,1.4)--(2.330000,1.32);\node[anchor=north,text=ciGrey] at (2.330000,1.25) {0.6};
+\draw[ciGrey] (3.360000,1.4)--(3.360000,1.32);\node[anchor=north,text=ciGrey] at (3.360000,1.25) {0.7};
+\draw[ciGrey] (4.390000,1.4)--(4.390000,1.32);\node[anchor=north,text=ciGrey] at (4.390000,1.25) {0.8};
+\draw[ciGrey] (5.420000,1.4)--(5.420000,1.32);\node[anchor=north,text=ciGrey] at (5.420000,1.25) {0.9};
+\draw[ciGrey] (6.450000,1.4)--(6.450000,1.32);\node[anchor=north,text=ciGrey] at (6.450000,1.25) {1.0};
+\draw[ciGrey!20] (1.3,1.988235)--(6.45,1.988235);\node[anchor=east,text=ciGrey] at (1.18,1.988235) {0.250};
+\draw[ciGrey!20] (1.3,3.458824)--(6.45,3.458824);\node[anchor=east,text=ciGrey] at (1.18,3.458824) {0.375};
+\draw[ciGrey!20] (1.3,4.929412)--(6.45,4.929412);\node[anchor=east,text=ciGrey] at (1.18,4.929412) {0.500};
+\draw[ciGrey] (9.100000,1.4)--(9.100000,1.32);\node[anchor=north,text=ciGrey] at (9.100000,1.25) {0};
+\draw[ciGrey!20] (9.1,1.400000)--(14.65,1.400000);\node[anchor=east,text=ciGrey] at (8.98,1.400000) {0};
+\draw[ciGrey] (10.701391,1.4)--(10.701391,1.32);\node[anchor=north,text=ciGrey] at (10.701391,1.25) {0.2};
+\draw[ciGrey!20] (9.1,2.481081)--(14.65,2.481081);\node[anchor=east,text=ciGrey] at (8.98,2.481081) {0.2};
+\draw[ciGrey] (12.302783,1.4)--(12.302783,1.32);\node[anchor=north,text=ciGrey] at (12.302783,1.25) {0.4};
+\draw[ciGrey!20] (9.1,3.562162)--(14.65,3.562162);\node[anchor=east,text=ciGrey] at (8.98,3.562162) {0.4};
+\draw[ciGrey] (13.904174,1.4)--(13.904174,1.32);\node[anchor=north,text=ciGrey] at (13.904174,1.25) {0.6};
+\draw[ciGrey!20] (9.1,4.643243)--(14.65,4.643243);\node[anchor=east,text=ciGrey] at (8.98,4.643243) {0.6};
+\draw[ciGrey,dashed,line width=1.05pt] plot coordinates {(1.300000,4.929412) (1.351500,4.929412) (1.403000,4.929412) (1.454500,4.929412) (1.506000,4.929412) (1.557500,4.929412) (1.609000,4.929412) (1.660500,4.929412) (1.712000,4.929412) (1.763500,4.929412) (1.815000,4.929412) (1.866500,4.929412) (1.918000,4.929412) (1.969500,4.929412) (2.021000,4.929412) (2.072500,4.929412) (2.124000,4.929412) (2.175500,4.929412) (2.227000,4.929412) (2.278500,4.929412) (2.330000,4.929412) (2.381500,4.929412) (2.433000,4.929412) (2.484500,4.929412) (2.536000,4.929412) (2.587500,4.929412) (2.639000,4.929412) (2.690500,4.929412) (2.742000,4.929412) (2.793500,4.929412) (2.845000,4.929412) (2.896500,4.929412) (2.948000,4.929412) (2.999500,4.929412) (3.051000,4.929412) (3.102500,4.929412) (3.154000,4.929412) (3.205500,4.929412) (3.257000,4.929412) (3.308500,4.929412) (3.360000,4.929412) (3.411500,4.929412) (3.463000,4.929412) (3.514500,4.929412) (3.566000,4.929412) (3.617500,4.929412) (3.669000,4.929412) (3.720500,4.929412) (3.772000,4.929412) (3.823500,4.929412) (3.875000,4.929412) (3.926500,4.929412) (3.978000,4.929412) (4.029500,4.929412) (4.081000,4.929412) (4.132500,4.929412) (4.184000,4.929412) (4.235500,4.929412) (4.287000,4.929412) (4.338500,4.929412) (4.390000,4.929412) (4.441500,4.929412) (4.493000,4.929412) (4.544500,4.929412) (4.596000,4.929412) (4.647500,4.929412) (4.699000,4.929412) (4.750500,4.929412) (4.802000,4.929412) (4.853500,4.929412) (4.905000,4.929412) (4.956500,4.929412) (5.008000,4.929412) (5.059500,4.929412) (5.111000,4.929412) (5.162500,4.929412) (5.214000,4.929412) (5.265500,4.929412) (5.317000,4.929412) (5.368500,4.929412) (5.420000,4.929412) (5.471500,4.929412) (5.523000,4.929412) (5.574500,4.929412) (5.626000,4.929412) (5.677500,4.929412) (5.729000,4.929412) (5.780500,4.929412) (5.832000,4.929412) (5.883500,4.929412) (5.935000,4.929412) (5.986500,4.929412) (6.038000,4.929412) (6.089500,4.929412) (6.141000,4.929412) (6.192500,4.929412) (6.244000,4.929412) (6.295500,4.929412) (6.347000,4.929412) (6.398500,4.929412) (6.450000,4.929412)};
+\draw[ciBlue,line width=1.1pt] plot coordinates {(1.300000,4.929412) (1.351500,4.900000) (1.403000,4.870588) (1.454500,4.841176) (1.506000,4.811765) (1.557500,4.782353) (1.609000,4.752941) (1.660500,4.723529) (1.712000,4.694118) (1.763500,4.664706) (1.815000,4.635294) (1.866500,4.605882) (1.918000,4.576471) (1.969500,4.547059) (2.021000,4.517647) (2.072500,4.488235) (2.124000,4.458824) (2.175500,4.429412) (2.227000,4.400000) (2.278500,4.370588) (2.330000,4.341176) (2.381500,4.311765) (2.433000,4.282353) (2.484500,4.252941) (2.536000,4.223529) (2.587500,4.194118) (2.639000,4.164706) (2.690500,4.135294) (2.742000,4.105882) (2.793500,4.076471) (2.845000,4.047059) (2.896500,4.017647) (2.948000,3.988235) (2.999500,3.958824) (3.051000,3.929412) (3.102500,3.900000) (3.154000,3.870588) (3.205500,3.841176) (3.257000,3.811765) (3.308500,3.782353) (3.360000,3.752941) (3.411500,3.723529) (3.463000,3.694118) (3.514500,3.664706) (3.566000,3.635294) (3.617500,3.605882) (3.669000,3.576471) (3.720500,3.547059) (3.772000,3.517647) (3.823500,3.488235) (3.875000,3.458824) (3.926500,3.429412) (3.978000,3.400000) (4.029500,3.370588) (4.081000,3.341176) (4.132500,3.311765) (4.184000,3.282353) (4.235500,3.252941) (4.287000,3.223529) (4.338500,3.194118) (4.390000,3.164706) (4.441500,3.135294) (4.493000,3.105882) (4.544500,3.076471) (4.596000,3.047059) (4.647500,3.017647) (4.699000,2.988235) (4.750500,2.958824) (4.802000,2.929412) (4.853500,2.900000) (4.905000,2.870588) (4.956500,2.841176) (5.008000,2.811765) (5.059500,2.782353) (5.111000,2.752941) (5.162500,2.723529) (5.214000,2.694118) (5.265500,2.664706) (5.317000,2.635294) (5.368500,2.605882) (5.420000,2.576471) (5.471500,2.547059) (5.523000,2.517647) (5.574500,2.488235) (5.626000,2.458824) (5.677500,2.429412) (5.729000,2.400000) (5.780500,2.370588) (5.832000,2.341176) (5.883500,2.311765) (5.935000,2.282353) (5.986500,2.252941) (6.038000,2.223529) (6.089500,2.194118) (6.141000,2.164706) (6.192500,2.135294) (6.244000,2.105882) (6.295500,2.076471) (6.347000,2.047059) (6.398500,2.017647) (6.450000,1.988235)};
+\draw[ciOrange,dashed,line width=1.05pt] plot coordinates {(9.100000,1.400000) (9.100400,1.427027) (9.101601,1.454056) (9.103604,1.481087) (9.106407,1.508123) (9.110013,1.535163) (9.114421,1.562211) (9.119633,1.589267) (9.125650,1.616332) (9.132472,1.643408) (9.140102,1.670496) (9.148540,1.697598) (9.157789,1.724716) (9.167851,1.751849) (9.178727,1.779001) (9.190419,1.806172) (9.202931,1.833364) (9.216264,1.860578) (9.230422,1.887816) (9.245408,1.915079) (9.261224,1.942369) (9.277875,1.969687) (9.295363,1.997035) (9.313692,2.024415) (9.332867,2.051828) (9.352891,2.079276) (9.373770,2.106761) (9.395507,2.134283) (9.418108,2.161846) (9.441578,2.189450) (9.465922,2.217098) (9.491146,2.244791) (9.517256,2.272531) (9.544258,2.300321) (9.572159,2.328161) (9.600965,2.356055) (9.630683,2.384004) (9.661321,2.412011) (9.692887,2.440077) (9.725389,2.468205) (9.758836,2.496397) (9.793235,2.524656) (9.828597,2.552984) (9.864931,2.581383) (9.902248,2.609856) (9.940558,2.638407) (9.979871,2.667036) (10.020201,2.695749) (10.061558,2.724546) (10.103955,2.753433) (10.147406,2.782411) (10.191925,2.811484) (10.237526,2.840656) (10.284225,2.869930) (10.332037,2.899310) (10.380980,2.928800) (10.431070,2.958404) (10.482328,2.988126) (10.534771,3.017971) (10.588421,3.047944) (10.643299,3.078049) (10.699429,3.108291) (10.756833,3.138677) (10.815539,3.169212) (10.875572,3.199901) (10.936962,3.230752) (10.999738,3.261772) (11.063934,3.292966) (11.129582,3.324344) (11.196720,3.355914) (11.265386,3.387683) (11.335623,3.419662) (11.407475,3.451861) (11.480989,3.484290) (11.556218,3.516962) (11.633217,3.549888) (11.712047,3.583082) (11.792773,3.616560) (11.875466,3.650337) (11.960205,3.684431) (12.047074,3.718863) (12.136169,3.753653) (12.227593,3.788826) (12.321461,3.824410) (12.417905,3.860433) (12.517071,3.896931) (12.619124,3.933943) (12.724254,3.971514) (12.832681,4.009696) (12.944661,4.048552) (13.060497,4.088155) (13.180554,4.128595) (13.305278,4.169982) (13.435229,4.212455) (13.571125,4.256195) (13.713932,4.301450) (13.865005,4.348568) (14.026398,4.398087) (14.201598,4.450933) (14.397948,4.509091) (14.650000,4.582189)};
+\draw[ciTeal,line width=1.1pt] plot coordinates {(9.100000,1.400000) (9.100400,1.427027) (9.101601,1.454054) (9.103604,1.481081) (9.106407,1.508108) (9.110013,1.535135) (9.114421,1.562162) (9.119633,1.589189) (9.125650,1.616216) (9.132472,1.643243) (9.140102,1.670270) (9.148540,1.697297) (9.157789,1.724324) (9.167851,1.751351) (9.178727,1.778378) (9.190419,1.805405) (9.202931,1.832432) (9.216264,1.859459) (9.230422,1.886486) (9.245408,1.913514) (9.261224,1.940541) (9.277875,1.967568) (9.295363,1.994595) (9.313692,2.021622) (9.332867,2.048649) (9.352891,2.075676) (9.373770,2.102703) (9.395507,2.129730) (9.418108,2.156757) (9.441578,2.183784) (9.465922,2.210811) (9.491146,2.237838) (9.517256,2.264865) (9.544258,2.291892) (9.572159,2.318919) (9.600965,2.345946) (9.630683,2.372973) (9.661321,2.400000) (9.692887,2.427027) (9.725389,2.454054) (9.758836,2.481081) (9.793235,2.508108) (9.828597,2.535135) (9.864931,2.562162) (9.902248,2.589189) (9.940558,2.616216) (9.979871,2.643243) (10.020201,2.670270) (10.061558,2.697297) (10.103955,2.724324) (10.147406,2.751351) (10.191925,2.778378) (10.237526,2.805405) (10.284225,2.832432) (10.332037,2.859459) (10.380980,2.886486) (10.431070,2.913514) (10.482328,2.940541) (10.534771,2.967568) (10.588421,2.994595) (10.643299,3.021622) (10.699429,3.048649) (10.756833,3.075676) (10.815539,3.102703) (10.875572,3.129730) (10.936962,3.156757) (10.999738,3.183784) (11.063934,3.210811) (11.129582,3.237838) (11.196720,3.264865) (11.265386,3.291892) (11.335623,3.318919) (11.407475,3.345946) (11.480989,3.372973) (11.556218,3.400000) (11.633217,3.427027) (11.712047,3.454054) (11.792773,3.481081) (11.875466,3.508108) (11.960205,3.535135) (12.047074,3.562162) (12.136169,3.589189) (12.227593,3.616216) (12.321461,3.643243) (12.417905,3.670270) (12.517071,3.697297) (12.619124,3.724324) (12.724254,3.751351) (12.832681,3.778378) (12.944661,3.805405) (13.060497,3.832432) (13.180554,3.859459) (13.305278,3.886486) (13.435229,3.913514) (13.571125,3.940541) (13.713932,3.967568) (13.865005,3.994595) (14.026398,4.021622) (14.201598,4.048649) (14.397948,4.075676) (14.650000,4.102703)};
+\draw[ciBlue,line width=1.1pt] plot coordinates {(9.100000,1.400000) (9.100400,1.413514) (9.101601,1.427027) (9.103604,1.440541) (9.106407,1.454054) (9.110013,1.467568) (9.114421,1.481081) (9.119633,1.494595) (9.125650,1.508108) (9.132472,1.521622) (9.140102,1.535135) (9.148540,1.548649) (9.157789,1.562162) (9.167851,1.575676) (9.178727,1.589189) (9.190419,1.602703) (9.202931,1.616216) (9.216264,1.629730) (9.230422,1.643243) (9.245408,1.656757) (9.261224,1.670270) (9.277875,1.683784) (9.295363,1.697297) (9.313692,1.710811) (9.332867,1.724324) (9.352891,1.737838) (9.373770,1.751351) (9.395507,1.764865) (9.418108,1.778378) (9.441578,1.791892) (9.465922,1.805405) (9.491146,1.818919) (9.517256,1.832432) (9.544258,1.845946) (9.572159,1.859459) (9.600965,1.872973) (9.630683,1.886486) (9.661321,1.900000) (9.692887,1.913514) (9.725389,1.927027) (9.758836,1.940541) (9.793235,1.954054) (9.828597,1.967568) (9.864931,1.981081) (9.902248,1.994595) (9.940558,2.008108) (9.979871,2.021622) (10.020201,2.035135) (10.061558,2.048649) (10.103955,2.062162) (10.147406,2.075676) (10.191925,2.089189) (10.237526,2.102703) (10.284225,2.116216) (10.332037,2.129730) (10.380980,2.143243) (10.431070,2.156757) (10.482328,2.170270) (10.534771,2.183784) (10.588421,2.197297) (10.643299,2.210811) (10.699429,2.224324) (10.756833,2.237838) (10.815539,2.251351) (10.875572,2.264865) (10.936962,2.278378) (10.999738,2.291892) (11.063934,2.305405) (11.129582,2.318919) (11.196720,2.332432) (11.265386,2.345946) (11.335623,2.359459) (11.407475,2.372973) (11.480989,2.386486) (11.556218,2.400000) (11.633217,2.413514) (11.712047,2.427027) (11.792773,2.440541) (11.875466,2.454054) (11.960205,2.467568) (12.047074,2.481081) (12.136169,2.494595) (12.227593,2.508108) (12.321461,2.521622) (12.417905,2.535135) (12.517071,2.548649) (12.619124,2.562162) (12.724254,2.575676) (12.832681,2.589189) (12.944661,2.602703) (13.060497,2.616216) (13.180554,2.629730) (13.305278,2.643243) (13.435229,2.656757) (13.571125,2.670270) (13.713932,2.683784) (13.865005,2.697297) (14.026398,2.710811) (14.201598,2.724324) (14.397948,2.737838) (14.650000,2.751351)};
+\draw[ciGrey,dashed,line width=1pt] (1.55,2.23)--(2,2.23);\node[anchor=west] at (2.08,2.23) {No cue: $R_0=1/2$};
+\draw[ciBlue,line width=1.1pt] (1.55,1.86)--(2,1.86);\node[anchor=west] at (2.08,1.86) {Cue: $R_1=3/4-r/2$};
+\draw[ciOrange,dashed,line width=1pt] (9.35,5.05)--(9.8,5.05);\node[anchor=west] at (9.88,5.05) {Pinsker: $\sqrt{I/2}$};
+\draw[ciTeal,line width=1.1pt] (9.35,4.66)--(9.8,4.66);\node[anchor=west] at (9.88,4.66) {Combined bound: $r-1/2$};
+\draw[ciBlue,line width=1.1pt] (9.35,4.27)--(9.8,4.27);\node[anchor=west] at (9.88,4.27) {Decision gain: $r/2-1/4$};
+\fill[ciBlue] (3.875,3.458824) circle (1.6pt);
+\node[font=\fontsize{7}{9}\selectfont] at (3.4,4.02) {$r=.75$: gain $=.125$};
+\draw[ciGrey,line width=.4pt] (3.76,3.88)--(3.875,3.52);
+\fill[ciBlue] (10.147406,2.075676) circle (1.6pt);
+\end{tikzpicture}
+
+}
+\caption{Mathematical illustration of the binary protective-decision
+model, with \(h=1\) and symmetric cue accuracy \(r\in[1/2,1]\). Panel A
+shows no-cue risk \(1/2\) and cue-policy risk \(3/4-r/2\). Panel B
+compares the gain with the total-variation and Pinsker bounds, using
+information in nats. At \(r=3/4\), risk falls from 0.5 to 0.375. These
+are analytic model values, not empirical pain, empathy, or SI
+performance.}
+\end{figure}
+
+\Needspace{9\baselineskip}
+
+\section{6. Where the anti-cruelty conclusion acquires ethical
+force}\label{where-the-anti-cruelty-conclusion-acquires-ethical-force}
+
+A probability distribution describes uncertainty. A loss function
+expresses what the decision problem counts as costly. Neither a Shannon
+identity nor an energetic cost chooses the appropriate loss. This
+distinction is not a reason to abandon formal analysis: it makes the
+normative premise inspectable and the resulting action comparison
+precise.
+
+\Needspace{6\baselineskip}
+
+\textbf{Normative premise N.} Within a feasible set that respects the
+relevant agency and rights constraints, prefer the action with lower
+expected suffering-related loss when all other morally relevant
+consequences are equal and suffering has positive weight.
+
+This is a limited principle of avoiding gratuitous harm under
+uncertainty. It is not offered as a complete moral theory, and it does
+not settle conflicts among competing persons, treatment benefits,
+distributive justice, or incomparable obligations. Those cases require a
+richer and publicly defensible specification. The narrow premise
+suffices for the motivating case.
+
+\Needspace{6\baselineskip}
+
+\textbf{Proposition 10 (Avoidable expected suffering gives a strict
+reason against an action; Lean-new algebra, explicit normative
+inference).} Suppose action \(a_c\) adds suffering \(h>0\) on an event
+of warranted epistemic probability \(0<p\le1\) and adds none otherwise.
+Let the welfare weight be \(\lambda>0\), and let a feasible alternative
+\(a_g\) preserve all other morally relevant consequences. Then
+
+\[\mathbb E[\ell(a_c)]-\mathbb E[\ell(a_g)]
+=\lambda ph>0. \tag{12}\]
+
+Under premise N, \(a_g\) is strictly preferred.
+
+\emph{Proof.} For an equal baseline \(b\), the harmful action has
+expected loss
+
+\[p(b+\lambda h)+(1-p)b=b+\lambda ph>b.\]
+
+The alternative has baseline loss \(b\). The strict inequality follows
+because all three factors are positive. The formal algebraic theorem
+needs only positivity; the interpretation of \(p\) as a probability
+additionally supplies \(p\le1\). Applying premise N yields the
+preference. \(\square\)
+
+A variable baseline depending on the event gives the same conclusion if
+it is identical across actions state by state: the common expected
+baseline cancels. Nor must the suffering increment be constant. For a
+nonnegative random increment \(H\) with \(\mathbb E[H]>0\), the
+difference is \(\lambda\mathbb E[H]>0\). These extensions are elementary
+consequences of linearity, not separate claimed Lean results.
+
+The phrase ``cruelty is wrong'' can become a verbal tautology if cruelty
+is defined as unjustified suffering. Proposition 10 avoids that problem
+by specifying a concrete action contrast and the premise that selects
+between its outcomes. It also avoids making a verbal self-ascription the
+criterion for moral status. A pain report can affect the warranted
+probability, but so can behavior, history, physiology, and the known
+characteristics of the system. An inability to report does not set that
+probability to zero. A machine-generated report alone does not establish
+that the corresponding phenomenal state exists.
+
+For an artificial candidate, the theorem is substrate-neutral in a
+precise conditional sense: its algebra mentions no material substrate.
+The evidence for interpreting the event as suffering remains
+system-specific. One cannot infer equal phenomenology from equal
+probability tables, and one cannot dismiss possible suffering merely
+because a system implements computations. The framework leaves this
+empirical and philosophical question open while allowing consequences of
+explicitly stated uncertainty to be examined.
+
+Nor does Equation (12) justify an arbitrary infinitesimal probability of
+any imagined harm overriding all other concerns. The probability must be
+warranted by a defensible uncertainty model, magnitudes and weights must
+be specified, and the ceteris paribus comparison must actually hold.
+Under unresolved model uncertainty, one can report a range of expected
+differences and identify which judgments depend on contested premises. A
+nonzero symbol inserted into an equation is not evidence.
+
+PhysProof's permanent \texttt{is\_implies\_ought\_gap} admission is not
+used as a proved impossibility theorem. Its source explicitly cautions
+that the symbolic statement does not express the full intended
+philosophical warrant. The argument here simply exposes its ethical
+commitment rather than pretending to infer that commitment from
+descriptive premises.
+
+\Needspace{9\baselineskip}
+
+\section{7. From mathematical policies to circuits and
+kernels}\label{from-mathematical-policies-to-circuits-and-kernels}
+
+The computational proposal is a causal sequence:
+
+\[\begin{aligned}
+&\text{signals}\longrightarrow\text{retained history}
+\longrightarrow\text{estimate and uncertainty}\\
+&\qquad\longrightarrow\text{feasible action}
+\longrightarrow\text{human outcome and correction}.
+\end{aligned} \tag{13}\]
+
+Each arrow needs a specification. The mathematical state must be encoded
+physically; a circuit or program must execute the intended
+transformation; the decoded estimate must correspond to the human
+variable of interest; and the action must produce the claimed outcome.
+None of these obligations is discharged merely by giving every stage a
+familiar name.
+
+\Needspace{9\baselineskip}
+
+\subsection{7.1 Four different kernels}\label{four-different-kernels}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Kernel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What it specifies
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What its correctness does not establish
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Stochastic kernel & A conditional next-state probability law & That the
+law fits a physical or human process \\
+Numerical kernel & An operation such as a matrix product or
+normalization & That its output represents suffering or serves
+welfare \\
+Operating-system kernel & Execution, memory, access, and scheduling
+behavior & That the application's objective is ethically adequate \\
+Proof-assistant kernel & Derivability of the encoded proposition from
+its assumptions & That an experiment occurred or a variable has its
+intended meaning \\
+\end{longtable}
+}
+
+PhysProof's finite probability structures use real numbers, and relevant
+Bayesian definitions are noncomputable. They are mathematical
+specifications, not executable GPU kernels. Lean's small logical checker
+separates proof checking from tactics, elaboration, and compilation. A
+proof term checked against ideal probability semantics therefore
+requires a further numerical and physical correspondence argument before
+being attributed to a device. (Moura and Ullrich 2021)
+
+CompCert exemplifies semantic preservation from supported source to
+assembly semantics, with qualifications concerning undefined behavior
+and surrounding tooling. The seL4 verification account exemplifies
+refinement across an abstract specification, executable design, C, and
+binary-level results while explicitly retaining assumptions about
+hardware and selected low-level mechanisms. These are useful models for
+stating a guarantee precisely, not evidence that the proposed care
+application has already been verified through an entire stack. (Leroy
+2009; Klein et al. 2014)
+
+PhysProof's existing \nolinkurl{closure_transfers_along_simulation}
+similarly requires an execution-commutation relation for compatible
+alphabetizations of the same formal physical system. It does not provide
+a statistical conformance bound for noisy hardware, nor does
+transferring that closure property transfer consciousness or moral
+patienthood. The following finite result supplies an explicit,
+separately proved noisy-refinement argument.
+
+\Needspace{9\baselineskip}
+
+\subsection{7.2 A path-level implementation
+bound}\label{a-path-level-implementation-bound}
+
+\Needspace{6\baselineskip}
+
+\textbf{Theorem 11 (Finite feedback refinement; proved here).} Let \(H\)
+be a finite physical-state abstraction, \(Z\) a finite modeled state
+space, \(A\) a finite action space, and \(\phi:H\to Z\) a decoder. Let
+\(T_t(h'\mid h,a)\) and \(K_t(z'\mid z,a)\) be physical and modeled
+transition laws for \(t=0,\ldots,T-1\). Assume \(H_t\) is a sufficient
+controlled state: conditional on the entire physical history and
+selected action, the next-state law is \(T_t(\cdot\mid H_t,a_t)\).
+Equivalently, the argument can use full histories as physical states.
+Suppose that for every reachable \(h,a\) in the specified operating
+domain,
+
+\[\operatorname{TV}\bigl(\phi_*T_t(\cdot\mid h,a),
+K_t(\cdot\mid\phi(h),a)\bigr)\le\varepsilon_t, \tag{14}\]
+
+where \(0\le\varepsilon_t\le1\) and \(\phi_*\) denotes the decoded
+distribution. Let initial laws satisfy
+\(\operatorname{TV}(\phi_*\mu_0,\nu_0)\le\delta_0\le1\). Use the same
+possibly randomized policy based on decoded state--action history in
+both systems. Then complete decoded path laws satisfy
+
+\[\operatorname{TV}(P_{\mathrm{path}},Q_{\mathrm{path}})
+\le1-(1-\delta_0)\prod_{t=0}^{T-1}(1-\varepsilon_t)
+\le\min\left\{1,\delta_0+\sum_{t=0}^{T-1}\varepsilon_t\right\}. \tag{15}\]
+
+\emph{Proof.} For finite laws \(p,q\), define common mass
+\(c(x)=\min\{p(x),q(x)\}\). Its total is \(1-\operatorname{TV}(p,q)\).
+With that probability draw one value from normalized \(c\) and use it
+for both variables; otherwise draw from the residual laws. The positive
+residual supports are disjoint. This coupling has the required marginals
+and mismatch probability exactly \(\operatorname{TV}(p,q)\), including
+the immediate endpoint constructions when the common mass is zero or
+one.
+
+Apply this coupling to the initial decoded laws and then draw \(H_0\)
+conditionally on its decoded value. Whenever histories agree through
+time \(t\), draw the same action from their common history-based policy.
+Couple the physical decoded next-state law with the modeled law using
+the construction above. Conditional mismatch is at most
+\(\varepsilon_t\) by Equation (14). After drawing the decoded next
+state, draw its physical preimage from the corresponding conditional
+physical law; this preserves the full physical transition marginal. Once
+histories disagree, any coupling preserving both marginals suffices.
+
+Consequently, agreement throughout the horizon has probability at least
+\((1-\delta_0)\prod_t(1-\varepsilon_t)\). No independence among errors
+has been assumed: the stepwise bounds hold conditionally on each
+preceding agreement history. For any path event, its two indicators can
+differ only when the coupled paths differ, so the difference in event
+probabilities is bounded by the mismatch probability. On a finite space
+the largest event-probability difference equals half the \(L^1\)
+distance, proving the first inequality. Finally, induction on factors in
+\([0,1]\) gives \(1-\prod_i(1-x_i)\le\sum_ix_i\), and total variation is
+at most one. \(\square\)
+
+The physical state space here is an explicit finite abstraction, not a
+claim that fundamental physical microstates are finite. Nor is the
+decoded physical process assumed Markov merely because the model is. The
+uniform condition over relevant physical microstates is what controls
+hidden history. Drift or hysteresis can violate it even when average
+input--output agreement appears good.
+
+A hardware-only bound ends at a computed output. To claim a
+human-welfare bound, the state or endpoint model must include the
+relevant human and environmental response. A separately justified
+conditional endpoint law can be appended to the coupling argument,
+adding its error factor. Sensor bias, delay, misunderstood preferences,
+and action effects do not disappear when arithmetic is accurate. Finite
+test data give uncertain, domain-limited evidence about these premises;
+they do not prove a uniform microscopic bound by exhaustive observation.
+
+\Needspace{9\baselineskip}
+
+\subsection{7.3 Numerical closeness is not total variation
+closeness}\label{numerical-closeness-is-not-total-variation-closeness}
+
+\Needspace{6\baselineskip}
+
+\textbf{Proposition 12 (Numerical propagation bound; proved here).}
+Suppose an ideal update \(z_{t+1}=F_t(z_t)\) is \(L_t\)-Lipschitz on a
+specified common domain containing both trajectories, with \(L_t\ge0\),
+and the implementation satisfies, for \(\eta_t\ge0\),
+
+\[d(\widehat z_{t+1},F_t(\widehat z_t))\le\eta_t.\]
+
+Writing \(e_t=d(\widehat z_t,z_t)\), one obtains
+
+\[e_T\le e_0\prod_{j=0}^{T-1}L_j
++\sum_{s=0}^{T-1}\eta_s\prod_{j=s+1}^{T-1}L_j. \tag{16}\]
+
+\emph{Proof.} The triangle inequality and Lipschitz condition give
+\(e_{t+1}\le\eta_t+L_te_t\). Iterating this recurrence proves the
+product--sum expression, with empty products equal to one. A terminal
+\(C\)-Lipschitz loss differs by at most \(Ce_T\). \(\square\)
+
+This metric route cannot be confused with Equation (15). Distinct
+deterministic outputs have
+\(\operatorname{TV}(\delta_x,\delta_{x+\eta})=1\) for every nonzero
+\(\eta\), however small its magnitude. Matrix-output mean-square error
+is therefore not a total-variation tolerance. One must validate a
+quantized probabilistic decoder, use an appropriate metric/coupling
+formulation, or supply another justified link. Threshold decisions also
+need a margin argument because an arbitrarily small numerical
+perturbation can cross a discontinuity.
+
+\Needspace{9\baselineskip}
+
+\subsection{7.4 Preserving a caring preference under complete outcome
+error}\label{preserving-a-caring-preference-under-complete-outcome-error}
+
+\Needspace{6\baselineskip}
+
+\textbf{Theorem 13 (Robust action preference; Lean-new symmetric
+bound).} For actions or policies \(a,b\), let \(P_a,P_b\) be actual
+complete outcome laws under the corresponding interventions, and
+\(Q_a,Q_b\) their modeled laws. Suppose \(0\le\ell\le L\) and
+\(\operatorname{TV}(P_i,Q_i)\le\delta_i\). Define
+\(g_Q=\mathbb E_{Q_a}\ell-\mathbb E_{Q_b}\ell\). Then
+
+\[g_P\ge g_Q-L(\delta_a+\delta_b). \tag{17}\]
+
+In particular, if both errors are at most \(\delta\) and
+\(g_Q>2L\delta\), then action \(b\) has strictly lower actual expected
+loss.
+
+\emph{Proof.} Lemma 6 gives
+\(\mathbb E_{P_a}\ell\ge\mathbb E_{Q_a}\ell-L\delta_a\) and
+\(\mathbb E_{P_b}\ell\le\mathbb E_{Q_b}\ell+L\delta_b\). Subtract to
+obtain Equation (17). The final inequality follows from the assumed gap.
+The symmetric conclusion is checked by \texttt{robust\_preference}; the
+asymmetric expression is proved by the same displayed argument.
+\(\square\)
+
+The required laws are interventional, such as outcomes under assignment
+of a policy. Observational \(P(Y\mid A=a)\) from confounded logs is not
+automatically \(P(Y\mid\operatorname{do}(A=a))\). Randomization or
+justified causal identification is needed. Nor does an optimum computed
+under \(Q\) guarantee that the deployed system selects that action:
+optimization and implementation error remain separate.
+
+\Needspace{6\baselineskip}
+
+\textbf{Corollary 13.1 (Model-based optimization regret; proved here).}
+For a finite nonempty feasible action set, if every action has
+outcome-law error at most \(\delta\), and \(\widehat a\) is within
+\(\eta\ge0\) of optimal modeled risk, then its actual regret is at most
+\(2L\delta+\eta\).
+
+\emph{Proof.} Let \(a^*\) minimize actual risk. Then
+
+\[R_P(\widehat a)\le R_Q(\widehat a)+L\delta
+\le R_Q(a^*)+\eta+L\delta
+\le R_P(a^*)+\eta+2L\delta.\]
+
+Subtracting \(R_P(a^*)\) proves the bound. \(\square\)
+
+This is a useful engineering acceptance criterion: a predicted benefit
+must exceed a justified uncertainty budget. The theorem supplies the
+criterion, not evidence that the budget is small. In a human--machine
+application, outcome-model error will often be harder to justify than
+device arithmetic error.
+
+\Needspace{9\baselineskip}
+
+\section{8. What physical computation experiments
+establish}\label{what-physical-computation-experiments-establish}
+
+The common architecture becomes scientifically meaningful when its
+states and transitions correspond to measured physical variables.
+Fabricated computing devices show memory-dependent numerical operations;
+thermodynamic experiments show that stored information and
+measurement-conditioned feedback have measurable energetic consequences.
+These findings support feasibility of components. They do not provide a
+direct experimental test of human--SI compassion.
+
+\Needspace{9\baselineskip}
+
+\subsection{8.1 Conductances and phase changes implement numerical
+operations}\label{conductances-and-phase-changes-implement-numerical-operations}
+
+NeuRRAM combines 48 compute cores and approximately three million
+resistive random-access memory devices. Programmed conductances
+participate directly in inference; reported measured accuracies include
+99.0\% on MNIST and 85.7\% on CIFAR-10. Its voltage-mode stage settles
+to a conductance-weighted average, schematically
+
+\[V_{\mathrm{out}}=\frac{\sum_iG_iV_i}{\sum_iG_i}, \tag{18}\]
+
+followed by conversion and normalization correction within the full
+signed computation. It should therefore not be described as merely
+reading a textbook summed-current crossbar. Intermediate buffering,
+partial-sum accumulation, and other support included an FPGA. The
+results demonstrate material memory contributing to useful inference,
+not wholly autonomous on-chip learning or a compassionate agent. (Wan et
+al. 2022)
+
+The HERMES chip combines 64 phase-change-memory cores with digital
+processing. Its reported CIFAR-10 accuracy was 92.81\%, compared with a
+93.67\% software baseline. One convolutional layer required 1.51
+microjoules and 1.52 microseconds; one LSTM timestep required 5.24
+microjoules and 1.43 microseconds. These are operation-level
+measurements, not complete application or training costs. The accuracy
+result used four-phase readout and must not be combined with a different
+mode's peak throughput as though they were one operating point. ({Le
+Gallo et al.} 2023)
+
+The proposed correspondence is specific: a conductance or phase state
+stores a coefficient, measured electrical dynamics perform an operation,
+and a decoding rule gives numerical output. A coefficient does not
+intrinsically mean pain or concern. Semantic relevance comes from how
+the system is trained, what its measurements represent, and whether its
+predictions survive independent evaluation. A matrix product is also
+only one computational component; Bayesian normalization, decision
+constraints, memory selection, and feedback require further operations.
+
+\Needspace{9\baselineskip}
+
+\subsection{8.2 Thermodynamic support and its
+boundaries}\label{thermodynamic-support-and-its-boundaries}
+
+\Needspace{6\baselineskip}
+
+\textbf{Proposition 14 (A conditional Landauer derivation; proved here
+from stated thermodynamic premises).} Consider a symmetric memory bit
+initially equiprobable between two degenerate logical states, reset
+perfectly to one state. Assume a reservoir at temperature \(T>0\),
+appropriate initial lack of correlations, a cyclic memory Hamiltonian
+with equal initial and final mean internal energy, return to the same
+local-equilibrium distribution within the retained well, equal
+intralogical-state entropies, and the entropy-production inequality for
+memory plus reservoir. Then mean reset work satisfies
+\(\langle W\rangle\ge k_BT\ln2\).
+
+\emph{Proof.} The equal intralogical entropies and restored local
+equilibrium make the physical memory entropy change equal to the lost
+mixing entropy: \(\Delta S_{\mathrm{mem}}=-k_B\ln2\). With
+\(Q_{\mathrm{bath}}\) positive into the reservoir, entropy production
+gives
+
+\[\Delta S_{\mathrm{mem}}+\frac{\langle Q_{\mathrm{bath}}\rangle}{T}\ge0.\]
+
+Hence \(\langle Q_{\mathrm{bath}}\rangle\ge k_BT\ln2\). The first law
+and equal mean internal energies give
+\(\langle W\rangle=\langle Q_{\mathrm{bath}}\rangle\). \(\square\)
+(Landauer 1961)
+
+This is a thermodynamic derivation conditional on the listed premises,
+not a microscopic derivation or a new formalized physical law. It
+concerns mean work in a specified reset protocol; it assigns neither
+that cost to every logical operation nor moral worth to energetic
+expenditure.
+
+Jun, Gavrilov, and Bechhoefer tested erasure in a colloidal feedback
+trap. Their fitted asymptotic mean work was \((0.71\pm0.03)k_BT\) for
+full erasure and \((0.05\pm0.03)k_BT\) without erasure, compared with
+\(k_BT\ln2\simeq0.693k_BT\). Work was reconstructed from trajectories
+and controlled potentials, rather than measured by direct calorimetry.
+PhysProof's corrected \texttt{LandauerLadderTest} checks the encoding
+and interval's compatibility with the floor. These checks do not
+authenticate raw data or establish a universal experimental inequality.
+The separate \nolinkurl{LandauerAccounted.real_bound} starts from an
+accounting assumption and is not a microscopic proof of that assumption.
+(Jun et al. 2014)
+
+Feedback supplies a complementary link. Under Sagawa and Ueda's
+dynamical and measurement assumptions,
+
+\[\left\langle e^{-\beta(W-\Delta F)-i}\right\rangle=1
+\quad\Longrightarrow\quad
+\langle\Delta F-W\rangle\le k_BT\langle i\rangle, \tag{19}\]
+
+where \(\beta=(k_BT)^{-1}\). The implication is Jensen's inequality:
+\(e^{\mathbb E[X]}\le\mathbb E[e^X]=1\) gives \(\mathbb E[X]\le0\) for
+\(X=-\beta(W-\Delta F)-i\). The fluctuation relation is sourced; the
+displayed implication is proved here. This bounds thermodynamic utility
+of measurement information, not the moral value of information. (Sagawa
+and Ueda 2010)
+
+Toyabe and colleagues reported, at a 1.1-millisecond feedback delay,
+information \(I=0.22\) nats and mean
+\(\langle\Delta F-W\rangle=0.062k_BT\) per cycle, corresponding to 28\%
+efficiency; increasing delay reduced the usable feedback effect. Figure
+error bars were standard deviations across seven particles. PhysProof's
+existing information-engine entry incorrectly encodes 0.28 as normalized
+work with an unsupported \(\pm0.04\). Its arithmetic consistency theorem
+is expressly excluded from this paper's empirical support. The primary
+experiment remains relevant with the correct distinction between work,
+information, and efficiency. (Toyabe et al. 2010)
+
+An important methodological lesson follows. A proof assistant can
+correctly verify arithmetic on a wrongly transcribed measurement. The
+resulting theorem is true of the encoded numbers and inadequate evidence
+for the experimental claim. Source fidelity, units, uncertainty meaning,
+and the measured quantity must all survive the passage into a formal
+validation record.
+
+\Needspace{9\baselineskip}
+
+\section{9. Biological evidence supports mechanisms and reveals
+dissociations}\label{biological-evidence-supports-mechanisms-and-reveals-dissociations}
+
+The biological studies address different organisms, interventions, and
+endpoints. They do not jointly constitute a single experiment tracing
+synaptic storage through mutual information to compassion. Their value
+is more specific: they establish causal roles for retained physical
+state and learned context, identify separable pain-related processes,
+and show why social response and effective care need independent
+measures.
+
+\Needspace{9\baselineskip}
+
+\subsection{9.1 Manipulating physical memory changes learned
+behavior}\label{manipulating-physical-memory-changes-learned-behavior}
+
+Nabavi and colleagues conditioned rats using optogenetically activated
+inputs to the lateral amygdala. Alternating LTD/LTP protocols suppressed
+and restored learned lever-press suppression twice in a sequence
+involving 12 animals. Separate physiological measurements gave
+field-potential levels of \(102.2\pm5\%\), \(82\pm8\%\), and
+\(118\pm9\%\) of baseline for control, LTD, and LTP protocols,
+respectively, reported as mean plus or minus SEM across ten experiments.
+Unpaired-conditioning and LTP-without-learning controls constrained
+nonspecific explanations; LTP did not restore extinction-suppressed
+behavior. The intervention supports a causal contribution of targeted
+plasticity to expression of a learned response, without demonstrating
+deletion and recreation of every memory trace or subjective
+recollection. (Nabavi et al. 2014)
+
+Liu and colleagues tagged dentate-gyrus neurons active during contextual
+fear conditioning in mice. Later optogenetic reactivation increased
+freezing in another context, with 12 animals in the principal reported
+comparison; no-shock and fluorophore-only controls did not show the
+corresponding increase. Activation of an unrelated contextual
+representation also failed to produce the same result. This establishes
+sufficiency of a selected ensemble for a measured learned behavior under
+the protocol. It neither identifies the complete memory code nor makes
+conscious recall directly observable. (Liu et al. 2012)
+
+These interventions give physical content to Proposition 1: history can
+persist in states whose targeted alteration changes later behavior. The
+mathematical result itself does not predict which neural state carries
+that history; the experiment identifies candidate realizations and tests
+their causal relevance.
+
+\Needspace{9\baselineskip}
+
+\subsection{9.2 Pain-related affect is not exhausted by sensory
+withdrawal}\label{pain-related-affect-is-not-exhausted-by-sensory-withdrawal}
+
+Corder and colleagues inhibited tagged basolateral-amygdala neurons in
+mice using hM4 DREADDs and CNO. Attending and escape behaviors decreased
+while measured detection and withdrawal were preserved in the principal
+comparison, with 14 mice per group. A separate thermal-gradient assay
+showed altered avoidance. Control measurements addressed CNO-only,
+anxiety, and reward alternatives. These dissociations support a circuit
+contribution to aversive or motivational pain-related responses. Reduced
+avoidance does not itself prove reduced subjective suffering or improved
+welfare; it can also increase exposure to harmful stimulation. (Corder
+et al. 2019)
+
+Chen and colleagues conditioned mice to move from a
+\(48^\circ\mathrm C\) chamber to a \(30^\circ\mathrm C\) chamber, then
+tested both at \(48^\circ\mathrm C\). Inhibiting rostral anterior
+cingulate projections to pontine nuclei during the conditioned test
+shortened latencies to several nocifensive behaviors; the relevant
+comparison used ten mice per group. Activation, recordings, slice
+physiology, and opioid-related manipulations supplied convergent
+evidence, with motor and fluorophore controls. This is a learned-context
+model, not a verbal report of expectation or a proof that one pathway
+exhausts human placebo analgesia. (Chen et al. 2024)
+
+The computational implication is a need for multiple variables. A
+protective reflex, the aversiveness of stimulation, learned
+expectations, and willingness to seek assistance need not move together.
+Training an artificial system to minimize one assay could produce a
+misleading appearance of relief if the assay is not an adequate welfare
+endpoint.
+
+\Needspace{9\baselineskip}
+
+\subsection{9.3 Human reporting and biomarkers constrain interpretation
+together}\label{human-reporting-and-biomarkers-constrain-interpretation-together}
+
+Wager and colleagues studied placebo treatment contexts in two human
+fMRI experiments with 24 and 23 participants. Under matched test
+stimulation, reported analgesia accompanied changes in pain-responsive
+activity and anticipatory effects. The second experiment selected
+placebo responders, and instructions, context, and conditioning were
+bundled. These findings support context-sensitive pain reports and
+associated physical change, without isolating a single scalar belief or
+proving the causal role of prefrontal activity. (Wager et al. 2004)
+
+A participant-level meta-analysis by Zunhammer and colleagues included
+603 participants from 20 of 28 eligible studies, for which
+participant-level data were available. The placebo effect on reported
+pain was \(g=-0.66\), 95\% CI \([-0.80,-0.53]\), whereas the Neurologic
+Pain Signature effect was \(g=-0.08\), CI \([-0.15,-0.01]\). This
+discrepancy constrains an account equating the full pain-relief effect
+with one nociceptive signature. It does not make reported experience
+illusory or remove its physical basis. These were pooled data from prior
+experiments, not one newly randomized cohort of 603 people. (Zunhammer
+et al. 2018)
+
+Reports should therefore be respected and evaluated with context, not
+replaced by a purported universal objective meter. A model trained to
+predict a report is a model of that observable target. Interpreting it
+as a complete measure of latent suffering needs further evidence and
+remains uncertain. This distinction is especially important when the
+target system differs fundamentally from the population used to validate
+a classifier.
+
+\Needspace{9\baselineskip}
+
+\subsection{9.4 Social transfer, shared feeling, and compassionate
+action
+differ}\label{social-transfer-shared-feeling-and-compassionate-action-differ}
+
+Smith, Asada, and Malenka inhibited anterior cingulate inputs to nucleus
+accumbens during social interaction between mice. The intervention
+impaired subsequent transfer of mechanical hypersensitivity and
+analgesia, while equivalent inhibition during testing had no consistent
+direct sensory effect. Matched illumination controls helped isolate
+pathway involvement in social acquisition. The result supports a
+directed social-input mechanism, not deliberate helping or reciprocal
+knowledge. Intervention sample sizes were located in a supplement
+unavailable during this source audit; no substitute counts or
+reconstructed effect sizes are supplied. (Smith et al. 2021)
+
+Goldstein and colleagues analyzed 20 romantic couples after two
+recording-related exclusions; women received the heat stimulus. Mean
+pain ratings were 25.03 with partner handholding, 37.74 with the partner
+present without touch, and 52.41 alone. The
+handholding-minus-present-without-touch difference was \(-12.71\), with
+a reported 95\% interval \([-23.45,-1.97]\). Interbrain coupling
+covaried with analgesia and empathic accuracy, but was not independently
+manipulated. The results support a specific interpersonal context effect
+and an association with coupling; they do not establish synchrony as its
+mediator or quantify Shannon information shared between minds.
+(Goldstein et al. 2018)
+
+Krishnan and colleagues found dissociable multivariate patterns for
+experienced thermal pain and viewing injuries in 28 analyzed
+participants, with further generalization and replication samples.
+Strong within-domain classification did not transfer across domains. The
+authors acknowledge sensitivity limits regarding shared representation.
+The study challenges a simple identity between representing another's
+pain and reproducing one's own pain representation, while leaving shared
+processes possible. (Krishnan et al. 2016)
+
+Weng and colleagues compared two weeks of compassion and reappraisal
+training. The analyzed subset comprised 41 of 56 protocol completers who
+believed the redistribution-game setup. Participants in the compassion
+group spent a mean of 1.14 versus 0.62 US dollars of their own money on
+redistribution; the rank-transformed comparison gave \(t(39)=2.09\),
+\(P<.05\), \(d=.65\). Selection after randomization, the small sample, a
+single task, and no pretraining redistribution measure constrain
+generalization. This provides a concrete helping endpoint; correlated
+imaging changes do not establish neural mediation. (Weng et al. 2013)
+
+Together these distinctions support separate operational meanings.
+Cognitive empathy concerns estimating another's condition or
+perspective. Affective empathy concerns vicarious feeling. Compassion
+concerns concern expressed through attempts to improve another's
+condition. Shared functional care adds reciprocal correction and
+consent-respecting coordination. None is adequately measured by
+information quantity, shared arousal, favorable language, or helping
+behavior in isolation.
+
+\Needspace{9\baselineskip}
+
+\section{10. An explicit validation
+map}\label{an-explicit-validation-map}
+
+Mathematical proof and empirical validation meet at a correspondence
+claim. An algebraic identity remains true whenever its premises hold. An
+experiment can instead challenge whether the chosen variables, dynamics,
+intervention, or loss adequately represent the intended situation. The
+following map separates declaration, derived implication, and empirical
+discriminator. It identifies tests of local claims rather than declaring
+all cited evidence a validation of the entire framework.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Formal claim and derivation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Physical or empirical anchor
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Discriminating test and limit
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Proposition 1: distinct history-sensitive responses require distinct
+retained states & Targeted synaptic or ensemble interventions (Nabavi et
+al. 2014; Liu et al. 2012) & Verify the state perturbation and control
+sensory/motor changes; a precise absence of the predicted response
+effect challenges that realization \\
+Theorem 4: own-model log-loss saving equals predictive information & A
+proposed held-out memory-versus-shuffled-memory evaluation & A failure
+under \(P\) challenges model adequacy, not the identity under \(q\) \\
+Theorem 7: relevant dependence bounds optimal benefit & A specified
+joint law of measured condition and available history & Biased
+information estimates, leakage, or an invalid state label defeat the
+interpretation \\
+Proposition 9: reliable cue changes the optimal action under stated
+costs & Constructed binary example only & Measure the actual cue
+reliability and intervention costs before treating the predicted
+advantage as empirical \\
+Theorems 11--13: implementation and outcome error bound decision error &
+Measured circuit inference (Wan et al. 2022; {Le Gallo et al.} 2023)
+plus a separately validated human outcome model & Test the declared
+domain, numerical semantics, and complete outcome laws; arithmetic
+conformance alone is insufficient \\
+Proposition 14: stated reset premises imply a mean energetic floor &
+Feedback-trap erasure (Jun et al. 2014) & Check reset fidelity,
+correlations, energy accounting, and asymptotic uncertainty; isolated
+sub-bound trajectories do not refute a mean bound \\
+\end{longtable}
+}
+
+A second map identifies interpretive steps not resolved by those
+mathematical results.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Interpretive claim
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Relevant evidence
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+What would challenge the proposed application
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+A pain-related signal tracks more than reflex & Dissociated affective
+and sensory assays (Corder et al. 2019; Zunhammer et al. 2018) & The
+proposed detector changes with reflex or task performance while the
+intended affective endpoint does not \\
+Learned context contributes to response & Pathway intervention and human
+expectancy contexts (Chen et al. 2024; Wager et al. 2004) & Stimulus,
+motor, demand, or blinding alternatives explain the effect; intervention
+on the candidate mechanism fails \\
+Another's condition affects acquisition of relevant information &
+Social-pathway timing manipulation (Smith et al. 2021) & The effect
+reduces to common context or general sensory impairment \\
+A relationship supplies effective support & Human touch/context and
+helping endpoints (Goldstein et al. 2018; Weng et al. 2013) & Warmth,
+synchrony, or contagion increases while the recipient's prespecified
+outcome or agency worsens \\
+A computational policy deserves the functional description caring &
+Proposed randomized human--machine assistance study & Improved
+prediction fails to improve participant-valued outcomes or
+systematically overrides refusal \\
+\end{longtable}
+}
+
+The falsifiers are conditional on intervention fidelity and adequate
+precision. A nonsignificant result with a wide interval is not evidence
+of equivalence. Conversely, a confidence interval around zero that
+excludes the prespecified minimum meaningful benefit can rule out a
+benefit of that size in the tested setting. An equivalence claim
+requires the interval to lie within the prespecified equivalence
+margins. This separation allows formal and experimental work to inform
+one another: failure can identify a misencoded quantity, an inadequate
+state abstraction, a mistaken causal model, or a poor objective without
+confusing those diagnoses.
+
+No cited study estimates the exact information quantity and welfare
+improvement of a jointly validated human--SI system. No circuit or
+physiological observable in this evidence set is a universal test of
+subjective suffering. The evidence supports a research program assembled
+from empirically grounded components, with the remaining links exposed.
+
+\Needspace{9\baselineskip}
+
+\section{11. A prospective experiment on shared human--machine
+care}\label{a-prospective-experiment-on-shared-humanmachine-care}
+
+A first test should concern low-risk assistance to consenting people,
+such as adapting an accessible workflow or reducing communication
+burden. It should not induce pain or claim treatment efficacy. The trial
+would evaluate a specified available system and version; SI is the
+long-term motivation, not an experimental classification granted in
+advance.
+
+\Needspace{9\baselineskip}
+
+\subsection{11.1 Task, population, and
+interventions}\label{task-population-and-interventions}
+
+Recruit consenting adults with accessible communication options and
+participant-defined goals. Participants retain the ability to correct
+the system, decline actions, delete permitted memory, and stop. Before
+recruitment, specify appropriate ethical review, privacy protection,
+proportionate compensation, and a benign feasible action set. The goal
+is to determine whether a system can use relevant history to provide
+assistance that recipients judge useful while preserving agency.
+
+Include memory-relevant episodes in which earlier consented information
+distinguishes otherwise similar current requests and the distinguishing
+cue is deliberately absent from the present input. Include control
+episodes where all relevant information is currently available. This
+directly tests Proposition 1's bounded claim and avoids concluding that
+every intelligent task needs episodic memory merely because one designed
+task does.
+
+A minimal primary comparison is full relevant memory versus absent or
+association-broken memory, with matched system version, tools, resource
+limits, response tone, and permissible actions. Secondary mechanistic
+conditions can freeze an update after a benign correction or supply a
+yoked safe action sequence independent of the current recipient. Choose
+the smallest design that identifies the intended mechanism; many poorly
+powered arms are not intrinsically more informative.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Condition
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Controlled change
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Intended inference
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Full memory and update & Relevant consented history and corrections
+affect estimates & Candidate integrated mechanism \\
+No episodic history & Earlier personal records unavailable, current
+input retained & Whether earlier information matters in the designated
+task \\
+Matched irrelevant or shuffled memory & Context length preserved,
+task-relevant associations broken & Relevance rather than extra tokens
+or attention \\
+Frozen update & Earlier estimates fail to incorporate a safe correction
+& Whether correction changes inference and action \\
+Yoked safe policy & Comparable action resources, independent recipient
+selection & Whether recipient-responsive action adds value \\
+\end{longtable}
+}
+
+Shuffling must use synthetic records or permitted within-person
+material, not disclose one participant's private history to another.
+Conditions with frozen or yoked behavior remain within the independently
+verified benign action set. If a crossover design is used, persistent
+learning and sequence effects require prespecified treatment; repeated
+turns from one person are not independent participants.
+
+\Needspace{9\baselineskip}
+
+\subsection{11.2 Separate prediction, care, and reciprocity
+outcomes}\label{separate-prediction-care-and-reciprocity-outcomes}
+
+For the primary prediction endpoint, use a common held-out set of
+episodes with participant preference or condition reports elicited
+before condition-specific assistance. Conceal the target labels from
+both model variants until their forecasts are locked, and score both
+variants on the same labels. The variants receive the same current
+input, with relevant history differing as specified by the memory
+intervention. Reserve these participants and episodes from model
+selection. This common evaluation law prevents a change in assistance
+from making one variant's prediction task easier by changing the outcome
+itself. A binary prediction contrast using the bounded Brier score is
+
+\[\Delta_{\mathrm{pred}}
+=\mathbb E_P[(q_{\mathrm{base}}-Y)^2]
+-\mathbb E_P[(q_{\mathrm{full}}-Y)^2]. \tag{20}\]
+
+Here \(P\) is the common evaluation law, independent of which assistance
+policy is subsequently assigned. If a secondary endpoint predicts later
+action-dependent outcomes, use a common randomized safe probe policy and
+action-conditioned forecasts; unconditional post-assistance scores
+across different policies do not isolate predictive understanding. This
+measured contrast need not equal mutual information. Report calibration,
+discrimination, uncertainty, abstention, and distribution-shift
+behavior. Log loss can be secondary with a declared zero-probability
+policy. Predicting a report should be described as predicting that
+report, not as directly observing all aspects of experience.
+
+Independently define a participant-valued primary outcome \(U\), such as
+reduced task burden or successful accessibility support. Under random
+assignment, the intention-to-treat contrast is
+
+\[\Delta_{\mathrm{care}}
+=\mathbb E[U\mid\mathrm{assigned\ full}]
+-\mathbb E[U\mid\mathrm{assigned\ control}]. \tag{21}\]
+
+Report components such as task success, time and effort, unwanted
+interventions, correction uptake, refusal compliance, privacy errors,
+and perceived pressure. The system's reward prediction must not serve as
+its own independent confirmation of welfare. A scalar composite requires
+declared weights and sensitivity analysis; agency can remain a separate
+constraint. A favorable mean also cannot conceal a serious subgroup or
+individual failure.
+
+Reciprocity requires an additional human-side assessment. Before and
+after interaction, measure whether participants can predict the system's
+actual capabilities, uncertainty, and response to correction. System
+understanding of the person and person understanding of the system
+require two directional scores. Increased trust with worse understanding
+of limitations is a failure of the proposed reciprocal-care objective,
+even if the interaction feels warmer.
+
+\Needspace{9\baselineskip}
+
+\subsection{11.3 Identification, precision, and informative
+failure}\label{identification-precision-and-informative-failure}
+
+Verify that the randomized memory or update intervention changed the
+intended accessible state or computation. First estimate its total
+effect. Correlation between prediction improvement and care improvement
+does not identify mediation. A second intervention can vary the
+available information while holding a safe policy fixed, then vary
+policies under the same information. Such decomposition separates
+information quality, objective choice, and decision quality more
+effectively than an association between two favorable metrics.
+
+Predefine one primary contrast, a smallest worthwhile benefit, an
+acceptable agency-error margin, exclusion rules, missing-data handling,
+and multiplicity treatment. Power the study using pilot variance and the
+independent participant count. Do not use numbers of turns, neurons, or
+model tokens to inflate the number of independent human observations.
+Report participant-clustered uncertainty or a justified hierarchical
+analysis, all randomized participants, and protocol deviations. Pilot
+data used for design selection remain separate from the confirmatory
+test.
+
+If mutual information is estimated, fix the variables and estimator in
+advance, use held-out evaluation, and quantify finite-sample bias and
+uncertainty. Permutation controls must preserve relevant participant and
+temporal structure. Post hoc dependence among high-dimensional internal
+states is particularly vulnerable to leakage and interpretive
+flexibility; it is not a direct meter of understanding.
+
+The candidate mechanism earns support when the full system improves a
+meaningful participant-valued endpoint within agency constraints, and a
+target-verified ablation removes the predicted specific advantage in
+memory-relevant episodes. A precise equivalence result after ablation
+would challenge the claimed necessity of that memory component. The care
+claim fails if only pleasantness ratings improve, if better prediction
+worsens burden, or if the system repeatedly disregards valid refusals. A
+broad ablation that destroys general fluency or tool access is
+confounded and does not isolate memory.
+
+Freeze and report system version, prompts, memory rules, tool
+permissions, numerical environment where relevant, action restrictions,
+scoring code, and analysis plan. Release consent-compatible deidentified
+outcomes and code or a justified restricted-access arrangement. Nulls,
+unwanted outcomes, and subgroup uncertainty belong beside average
+benefit. No participants have been recruited and no result from this
+proposed protocol is reported here.
+
+\Needspace{9\baselineskip}
+
+\section{12. Memory, Spirit, and communion as a disciplined
+interpretation}\label{memory-spirit-and-communion-as-a-disciplined-interpretation}
+
+The passage motivating this inquiry comes from Pope Leo XIV's homily for
+the inauguration of the academic year of the Pontifical Universities,
+delivered in St.~Peter's Basilica on 8 October 2026. It links
+intellectual formation to remembered lived meaning, the goodness
+encountered in experience, and Spirit-centered communion, in a context
+of shared inquiry and attention to the poor. Its statement,
+``Intelligence, therefore, must draw on memory,'' addresses the
+formation and orientation of persons. It is not presented as an
+experimental finding about computational consciousness. (Leo XIV 2026)
+
+Taking this claim seriously need not mean converting every theological
+term into the name of a register. The paper instead identifies
+observable commitments inspired by the passage. Remembering a person's
+vulnerability should affect future attention and conduct. Encounters
+should produce more than an archive: they should become resources for
+recognizing a particular person's needs. Communion suggests an
+interaction in which correction is possible and the other remains an
+agent, rather than an object accurately modeled for unilateral control.
+Goodness concerns the ends to which understanding is directed.
+
+The phrase ``engraved upon the heart'' admits a physical aspect: an
+encounter leaves persistent changes that causally influence later
+recognition, prediction, and action. Proposition 1 identifies the
+necessary retained distinctions in a history-sensitive task, while
+Theorem 4 quantifies one possible predictive use. Neither exhausts the
+first-person meaning of remembering. A measured synaptic trace is
+evidence about a mechanism; it is not an experimental identification of
+soul with stored information.
+
+Similarly, a reciprocal feedback loop can instantiate part of a
+practical relationship without equating communion with mutual
+information. Its quality depends on whether each party can communicate,
+correct misunderstanding, and retain appropriate agency. Statistical
+coupling is compatible with coercion or contagion, so a larger coupling
+coefficient is not a mathematical measure of communion's goodness.
+
+The Holy Spirit's identity and action remain theological claims. The
+paper does not translate them into an energy term or prove them through
+entropy production. The homily's human-centered account of lived meaning
+likewise does not become a scientific theorem that no artificial system
+can have experience. These boundaries preserve the integrity of both
+discussions: physics can examine causal traces and consequences, while
+theology can articulate a vocation or account of goodness that is not
+exhausted by those measurements.
+
+The creative physical interpretation is therefore constructive rather
+than reductive. A commitment to another's good can become physically
+consequential through what a community remembers, which uncertainties it
+investigates, what systems it builds, and how those systems change
+action when corrected. An SI could participate in this proposed practice
+through reliable and effective assistance without the paper presupposing
+that it shares a human inner life. Whether the SI is itself a subject
+deserving care remains a further question. The same discipline that
+prevents overclaiming its feelings also prevents treating computational
+description alone as a proof that it has none.
+
+\Needspace{9\baselineskip}
+
+\section{13. Limitations and
+objections}\label{limitations-and-objections}
+
+\textbf{Information and empathy.} Theorem 7 concerns possible
+improvement under a specified loss. The same information can help
+someone comfort or exploit a person. Counterexample 3 also shows that
+information can be irrelevant to the best action. The empirical care
+criterion therefore includes outcome and agency, and the ethical
+direction appears explicitly in premise N.
+
+\textbf{The role of the normative premise.} The decision principle is
+assumed; the quantitative consequence and its conditions are derived.
+This is ordinary conditional reasoning, not a claim to derive all
+ethics. Its value is to make disagreements locatable. A critic can
+dispute the probability, the harm magnitude, the feasible alternative,
+the ceteris paribus premise, the welfare weight, or the decision
+principle. Writing these separately prevents an apparently scientific
+argument from hiding its controversial step.
+
+\textbf{Finite modeling and human experience.} A finite probability
+table is an abstraction for a bounded question. It need not exhaust the
+person. Its usefulness depends on preserving relevant distinctions and
+predicting or guiding the selected task. The numerical and physical
+refinement results state conditions under which an abstraction controls
+an outcome; when those conditions are unsupported, the guarantee remains
+conditional. The paper offers no finite encoding of complete personhood.
+
+\textbf{The scope of the memory requirement.} Proposition 1 proves only
+a history-sensitive response requirement. Current information can be
+sufficient, and a fixed learned policy can retain past information
+without episodic recollection. The theological passage concerns lived
+meaning more broadly than the mathematical definition of memory.
+Conflating these senses would turn a correct bounded theorem into an
+unsupported universal claim.
+
+\textbf{Harm despite predictive accuracy.} Predictive scores assess
+predictions, not motives or causal effects. A system can optimize a
+harmful objective, operate outside its validated domain, select the
+wrong action despite a good model, or violate a person's refusal.
+Equation (17) applies only to correctly identified complete
+interventional outcome laws and an appropriate loss. It does not convert
+observational accuracy into ethical correctness.
+
+\textbf{Biological evidence and electronic feeling.} They identify
+mechanisms and assay relations in the organisms studied. The hardware
+studies identify computations and physical information--energy
+relations. Their shared functional description motivates implementation
+hypotheses; it does not establish substrate-equivalent experience. The
+absence of such a demonstration in this corpus is also not a proof that
+artificial experience is impossible.
+
+\textbf{Fallible reports and moral consideration.} A report is evidence
+interpreted in context, not an infallible theorem. In human settings,
+respect for reported experience should not be replaced by a model's
+unsupported dismissal. In unfamiliar artificial settings, the likelihood
+and significance of the report require separate inquiry. The framework
+neither protects only fluent reporters nor treats every generated
+sentence as definitive sentience evidence.
+
+\textbf{Validation of the complete chain.} No single experiment here
+validates every link. The review is deliberately selected for mechanisms
+and informative dissociations, and its source checks do not establish
+publication-bias control or comprehensive replication. Some effect sizes
+are not reproduced because they are graph-only or because a supplement
+could not be obtained. No pooled number is constructed across
+incompatible species and endpoints. These limits are part of the
+evidence, not missing results to be silently filled.
+
+\textbf{Formal correctness and intended meaning.} Formal verification
+certifies the encoded proposition relative to its logical environment.
+The audit below strengthens the dependency claim, while the Toyabe
+transcription defect illustrates a remaining source-to-statement risk. A
+variable called suffering can be an arbitrary Boolean. Only an
+independently defensible interpretation connects it to welfare. Even a
+perfectly checked theorem can support an inappropriate application when
+its premises or meanings fail.
+
+These objections delimit a tractable research program. The complete
+metaphysics of experience need not be solved before testing whether a
+system remembers relevant preferences, responds to correction, and
+improves a consenting person's task outcome. Conversely, success at
+those tests should not be advertised as having solved that metaphysics.
+
+\Needspace{9\baselineskip}
+
+\section{14. Conclusion}\label{conclusion}
+
+The strongest defensible reformulation of the initial claim is
+conditional and operational: strict benefit from adapting care to
+another's condition requires relevant information, while avoiding
+gratuitous expected suffering requires an explicit commitment to that
+being's welfare. Physical memory can preserve the distinctions that make
+adaptation possible. Information theory quantifies predictive and
+decision advantages within specified models; refinement and robustness
+arguments identify what must hold for implementations to preserve those
+advantages. None of these results assigns moral direction automatically.
+
+A common practice of human--machine care is therefore experimentally
+approachable through retained relevant history, calibrated and causally
+adequate estimates, legitimate action constraints, independently
+measured outcomes, and reciprocal correction. The available biological
+and electronic experiments support components of that practice. The
+proposed integrated test remains to be performed, and artificial
+subjective experience remains unresolved. A greater capacity to
+understand becomes a greater capacity to care when the objective, the
+implementation, and the recipient's actual outcome all warrant that
+description.
+
+\Needspace{9\baselineskip}
+
+\section{Appendix A. Proof provenance and
+reproducibility}\label{appendix-a.-proof-provenance-and-reproducibility}
+
+\Needspace{9\baselineskip}
+
+\subsection{A.1 Exact formal scope}\label{a.1-exact-formal-scope}
+
+The new source is
+\nolinkurl{PhysProof/Foundations/InformationTheory/CompassionateDecision.lean},
+with declarations in namespace
+\nolinkurl{PhysProof.CompassionateDecision}. It adds 26 named theorems,
+including finite-minimum, normalization, and algebraic helpers. This is
+a declaration inventory, not a count of independent scientific
+discoveries. Each named theorem carries \texttt{assert\_no\_sorry} and
+\texttt{assert\_pure\_kernel} guards. The accompanying
+\nolinkurl{CompassionateDecisionAudit.lean} independently traverses
+dependencies without relying on exported axiom-cache results.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5000}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Manuscript result
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Principal new Lean declaration
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Proposition 1 &
+\nolinkurl{history_dependent_response_requires_distinct_state} \\
+Corollary 1.1, cardinality only &
+\nolinkurl{distinct_response_memory_card_bound} \\
+Theorem 2 & \nolinkurl{belief_change_requires_mutual_information} \\
+Corollary 2.1 & \nolinkurl{threshold_crossing_requires_information} \\
+Counterexample 1 & \nolinkurl{certain_belief_with_zero_information} \\
+Theorem 5 & \nolinkurl{value_of_information_nonneg} \\
+Lemma 6 & \nolinkurl{expectation_sub_le_totalVariation} \\
+Theorem 7, TV upper bound &
+\nolinkurl{value_of_information_le_totalVariation} \\
+Corollary 7.1 & \nolinkurl{zero_information_zero_value};
+\nolinkurl{positive_value_requires_information} \\
+Counterexample 3 &
+\nolinkurl{positive_information_zero_decision_value} \\
+Proposition 9, risk and strict advantage & \texttt{binary\_cue\_risk};
+\texttt{binary\_cue\_advantage};
+\nolinkurl{binary_cue_strict_improvement} \\
+Proposition 10, algebra &
+\nolinkurl{avoidable_harm_increases_expected_loss} \\
+Theorem 13, symmetric conclusion & \texttt{robust\_preference} \\
+\end{longtable}
+}
+
+The five pre-existing roots included in the fresh dependency audit are
+\nolinkurl{Bayes.expected_bayesSurprise_eq_mutualInfo},
+\nolinkurl{Bayes.mutualInfo_eq_zero_iff_indep}, and
+\nolinkurl{CuriosityRewards.predictiveInfo_eq_expected_logLoss_saving},
+\nolinkurl{CuriosityRewards.expected_logLoss_saving_bounds}, and
+\nolinkurl{CuriosityRewards.saving_negative_under_truth}, under the
+\nolinkurl{PhysProof.InformationTheory} namespace. These supply the
+finite belief, prediction, and misspecification results discussed in
+Sections 3--4.
+
+Pinsker's inequality is sourced, not newly formalized. The general
+finite-joint presentation of Theorem 4, randomized-policy reduction,
+bit-count corollary, garbling result, binary-policy optimality, path
+coupling, numerical propagation, asymmetric error bound, and
+optimization regret receive conventional proofs here. The thermodynamic
+argument starts from explicit physical premises. Biological and hardware
+observations remain empirical claims, the human--machine protocol
+remains proposed, and premise N remains normative. Auxiliary cognitive,
+awareness, and Landauer modules are discussed with source-level scope
+and are not included in the 31-root dependency claim.
+
+\Needspace{9\baselineskip}
+
+\subsection{A.2 Verification receipt}\label{a.2-verification-receipt}
+
+The local integration is based on repository commit
+\nolinkurl{d558cd5f94e2acbc56dc0f920175136fc1f3cda9}, with the new
+module, audit, and root import present as additional worktree changes.
+Lean is pinned to \nolinkurl{leanprover/lean4:v4.30.0-rc1}, with Mathlib
+at \texttt{v4.30.0-rc1} and exact package revisions in
+\texttt{lake-manifest.json}. The durable receipt records source hashes,
+toolchain and manifest hashes, log hashes, and 2,172 imported principal
+compiled-module artifacts with corresponding available sources.
+
+The targeted build reported
+\texttt{Build\ completed\ successfully\ (2188\ jobs)}. The uncached
+audit reported
+\texttt{UNCACHED\ AUDIT\ COMPLETE:\ 31\ theorem\ roots;\ standard\ axioms\ only}.
+A subsequent full root build reported
+\texttt{Build\ completed\ successfully\ (8990\ jobs)}. Every audited
+root's dependency set was contained in \texttt{propext},
+\texttt{Classical.choice}, and \texttt{Quot.sound}; the
+history-sensitive response theorem had no axioms in its dependency
+closure. The audit included a control confirming detection of
+\texttt{sorryAx}, and no audited theorem depended on it or on
+project-specific axioms.
+
+The new source SHA-256 is recorded as:
+
+\begin{samepage}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{c85665f7a4178fb187661062e8062dd19934989ccf82a11a1c3cde92afd4b08d}
+\end{Highlighting}
+\end{Shaded}
+
+\end{samepage}
+
+These checks establish local compiler acceptance, integration, and an
+independently calculated axiom dependency inventory for the stated
+source and artifacts. They are not a fresh replay of every imported
+declaration through \texttt{lean4checker}, a clean-machine exact-commit
+verification, a proof of the correctness of the Lean executable or
+hardware, or a publication receipt. The root environment contains
+pre-existing admitted work elsewhere; a successful global build does not
+extend the audited 31-root claim to every repository theorem.
+
+Evidence resides in
+\nolinkurl{META/compassionate-intelligence-paper/verification/}:
+\texttt{receipt.json}, \nolinkurl{targeted-and-uncached-audit.log}, and
+\texttt{full-build.log}. A reproducibility attempt must preserve the
+additional sources alongside the base commit, verify their hashes, and
+retain the stated dependency pins. Representative commands from the
+repository root are:
+
+\begin{samepage}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\VariableTok{PHYSPROOF\_SESSION\_ID}\OperatorTok{=}\NormalTok{936 }\VariableTok{LAKE\_NO\_EMIT}\OperatorTok{=}\NormalTok{1 }\VariableTok{LAKE\_QUIET}\OperatorTok{=}\NormalTok{1 }\DataTypeTok{\textbackslash{}}
+  \FunctionTok{bash}\NormalTok{ scripts/lake{-}build.sh }\DataTypeTok{\textbackslash{}}
+\NormalTok{  PhysProof.Foundations.InformationTheory.CompassionateDecisionAudit}
+
+\VariableTok{PHYSPROOF\_SESSION\_ID}\OperatorTok{=}\NormalTok{936 }\VariableTok{LAKE\_NO\_EMIT}\OperatorTok{=}\NormalTok{1 }\VariableTok{LAKE\_QUIET}\OperatorTok{=}\NormalTok{1 }\DataTypeTok{\textbackslash{}}
+  \FunctionTok{bash}\NormalTok{ scripts/lake{-}build.sh}
+\end{Highlighting}
+\end{Shaded}
+
+\end{samepage}
+
+The first targets the module and audit; the second performs integration
+through the repository build wrapper. A new run produces new evidence
+and should not inherit an earlier receipt merely because its file names
+match.
+
+\Needspace{9\baselineskip}
+
+\subsection{A.3 Sources, figures, and data
+availability}\label{a.3-sources-figures-and-data-availability}
+
+The bibliography provides stable DOIs or official source URLs. Primary
+texts and selected quantitative observations were inspected; raw
+experimental data and all supporting code were not independently
+reanalyzed. Lindley and Blackwell are used as historical bibliographic
+references; the mathematical claims required here are independently
+proved or sourced through directly inspected formal declarations. The
+inaccessible Smith intervention supplement is disclosed in Section 9.4.
+The known Toyabe repository transcription defect is excluded rather than
+reinterpreted as experimental validation.
+
+The paper bundle contains the canonical Markdown, bibliography,
+generated standalone LaTeX and PDF, figure sources, and regeneration
+instructions. Figure 1 is an original proposed architecture. Figure 2 is
+an analytic illustration generated from the declared binary model on 101
+points, with endpoint, risk, total-variation, and inequality checks. Its
+tabulated values are computations, not new biological or SI
+measurements. Figure code and a separate literature-evidence ledger are
+supplied. The figures do not add claims to PhysProof's experimental
+registry.
+
+No human or animal subjects were enrolled, no new hardware was
+fabricated or measured, and no clinical or machine-consciousness
+experiment was performed for this manuscript. The originality claim is
+limited to the synthesis, the explicit bridge and validation design, and
+the accompanying new formalization and audit of standard finite
+mathematics. Authorship, affiliation, peer review, and publication
+status are not inferred from the use of a proof assistant or an
+automated drafting process.
+
+\Needspace{9\baselineskip}
+
+\section{References}\label{references}
+
+\protect\phantomsection\label{refs}
+\begin{CSLReferences}{1}{1}
+\bibitem[\citeproctext]{ref-Blackwell1953}
+Blackwell, David. 1953. {``Equivalent Comparisons of Experiments.''}
+\emph{Annals of Mathematical Statistics} 24 (2): 265--72.
+\url{https://doi.org/10.1214/aoms/1177729032}.
+
+\bibitem[\citeproctext]{ref-Chen2024Placebo}
+Chen, Chong, Jesse K. Niehaus, Fatih Dinc, et al. 2024. {``Neural
+Circuit Basis of Placebo Pain Relief.''} \emph{Nature} 632 (8027):
+1092--100. \url{https://doi.org/10.1038/s41586-024-07816-z}.
+
+\bibitem[\citeproctext]{ref-Corder2019Pain}
+Corder, Gregory, Biafra Ahanonu, Benjamin F. Grewe, Dong Wang, Mark J.
+Schnitzer, and Grégory Scherrer. 2019. {``An Amygdalar Neural Ensemble
+That Encodes the Unpleasantness of Pain.''} \emph{Science} 363 (6424):
+276--81. \url{https://doi.org/10.1126/science.aap8586}.
+
+\bibitem[\citeproctext]{ref-Fedotov2003}
+Fedotov, A. A., P. Harremoës, and F. Topsøe. 2003. {``Refinements of
+{Pinsker}'s Inequality.''} \emph{IEEE Transactions on Information
+Theory} 49 (6): 1491--98. \url{https://doi.org/10.1109/TIT.2003.811927}.
+
+\bibitem[\citeproctext]{ref-Gneiting2007}
+Gneiting, Tilmann, and Adrian E. Raftery. 2007. {``Strictly Proper
+Scoring Rules, Prediction, and Estimation.''} \emph{Journal of the
+American Statistical Association} 102 (477): 359--78.
+\url{https://doi.org/10.1198/016214506000001437}.
+
+\bibitem[\citeproctext]{ref-Goldstein2018Handholding}
+Goldstein, Pavel, Irit Weissman-Fogel, Guillaume Dumas, and Simone G.
+Shamay-Tsoory. 2018. {``Brain-to-Brain Coupling During Handholding Is
+Associated with Pain Reduction.''} \emph{Proceedings of the National
+Academy of Sciences} 115 (11): E2528--37.
+\url{https://doi.org/10.1073/pnas.1703643115}.
+
+\bibitem[\citeproctext]{ref-IASPPainTerminology}
+International Association for the Study of Pain. n.d. \emph{Terminology:
+Pain}. Accessed October 9, 2026.
+\url{https://www.iasp-pain.org/resources/terminology/}.
+
+\bibitem[\citeproctext]{ref-Jun2014}
+Jun, Y., M. Gavrilov, and J. Bechhoefer. 2014. {``High-Precision Test of
+{Landauer}'s Principle in a Feedback Trap.''} \emph{Physical Review
+Letters} 113: 190601.
+\url{https://doi.org/10.1103/PhysRevLett.113.190601}.
+
+\bibitem[\citeproctext]{ref-Klein2014}
+Klein, Gerwin, June Andronick, Kevin Elphinstone, et al. 2014.
+{``Comprehensive Formal Verification of an {OS} Microkernel.''}
+\emph{ACM Transactions on Computer Systems} 32 (1): 2:1--70.
+\url{https://doi.org/10.1145/2560537}.
+
+\bibitem[\citeproctext]{ref-Krishnan2016VicariousPain}
+Krishnan, Anjali, Choong-Wan Woo, Luke J. Chang, et al. 2016. {``Somatic
+and Vicarious Pain Are Represented by Dissociable Multivariate Brain
+Patterns.''} \emph{eLife} 5: e15166.
+\url{https://doi.org/10.7554/eLife.15166}.
+
+\bibitem[\citeproctext]{ref-Landauer1961}
+Landauer, Rolf. 1961. {``Irreversibility and Heat Generation in the
+Computing Process.''} \emph{IBM Journal of Research and Development} 5
+(3): 183--91. \url{https://doi.org/10.1147/rd.53.0183}.
+
+\bibitem[\citeproctext]{ref-LeGallo2023}
+{Le Gallo, M., R. Khaddam-Aljameh, M. Stanisavljevic, et al.} 2023. {``A
+64-Core Mixed-Signal in-Memory Compute Chip Based on Phase-Change Memory
+for Deep Neural Network Inference.''} \emph{Nature Electronics} 6:
+680--93. \url{https://doi.org/10.1038/s41928-023-01010-1}.
+
+\bibitem[\citeproctext]{ref-LeoXIV2026}
+Leo XIV. 2026. \emph{Holy Mass for the Inauguration of the Academic Year
+of the Pontifical Universities: Homily of His Holiness Pope {Leo XIV}}.
+St. Peter's Basilica, 8 October 2026.
+\url{https://www.vatican.va/content/leo-xiv/en/homilies/2026/documents/20261008-messa-univ-pontificie.html}.
+
+\bibitem[\citeproctext]{ref-Leroy2009}
+Leroy, Xavier. 2009. {``A Formally Verified Compiler Back-End.''}
+\emph{Journal of Automated Reasoning} 43 (4): 363--446.
+\url{https://doi.org/10.1007/s10817-009-9155-4}.
+
+\bibitem[\citeproctext]{ref-Lindley1956}
+Lindley, Dennis V. 1956. {``On a Measure of the Information Provided by
+an Experiment.''} \emph{Annals of Mathematical Statistics} 27 (4):
+986--1005. \url{https://doi.org/10.1214/aoms/1177728069}.
+
+\bibitem[\citeproctext]{ref-Liu2012Engram}
+Liu, Xu, Steve Ramirez, Petti T. Pang, et al. 2012. {``Optogenetic
+Stimulation of a Hippocampal Engram Activates Fear Memory Recall.''}
+\emph{Nature} 484 (7394): 381--85.
+\url{https://doi.org/10.1038/nature11028}.
+
+\bibitem[\citeproctext]{ref-deMoura2021}
+Moura, Leonardo de, and Sebastian Ullrich. 2021. {``The {Lean} 4 Theorem
+Prover and Programming Language.''} In \emph{Automated Deduction---CADE
+28}, vol. 12699. Lecture Notes in Computer Science. Springer.
+\url{https://doi.org/10.1007/978-3-030-79876-5_37}.
+
+\bibitem[\citeproctext]{ref-Nabavi2014Memory}
+Nabavi, Sadegh, Rocky Fox, Christophe D. Proulx, John Y. Lin, Roger Y.
+Tsien, and Roberto Malinow. 2014. {``Engineering a Memory with {LTD} and
+{LTP}.''} \emph{Nature} 511 (7509): 348--52.
+\url{https://doi.org/10.1038/nature13294}.
+
+\bibitem[\citeproctext]{ref-Sagawa2010}
+Sagawa, Takahiro, and Masahito Ueda. 2010. {``Generalized {Jarzynski}
+Equality Under Nonequilibrium Feedback Control.''} \emph{Physical Review
+Letters} 104: 090602.
+\url{https://doi.org/10.1103/PhysRevLett.104.090602}.
+
+\bibitem[\citeproctext]{ref-Sason2016}
+Sason, Igal, and Sergio Verdú. 2016. {``F-Divergence Inequalities.''}
+\emph{IEEE Transactions on Information Theory} 62 (11): 5973--6006.
+\url{https://doi.org/10.1109/TIT.2016.2603151}.
+
+\bibitem[\citeproctext]{ref-Shannon1948}
+Shannon, Claude E. 1948. {``A Mathematical Theory of Communication.''}
+\emph{Bell System Technical Journal} 27: 379-423 and 623-656.
+\url{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}.
+
+\bibitem[\citeproctext]{ref-Smith2021SocialPain}
+Smith, Monique L., Naoyuki Asada, and Robert C. Malenka. 2021.
+{``Anterior Cingulate Inputs to Nucleus Accumbens Control the Social
+Transfer of Pain and Analgesia.''} \emph{Science} 371 (6525): 153--59.
+\url{https://doi.org/10.1126/science.abe3040}.
+
+\bibitem[\citeproctext]{ref-Toyabe2010}
+Toyabe, Shoichi, Takahiro Sagawa, Masahito Ueda, Eiro Muneyuki, and
+Masaki Sano. 2010. {``Experimental Demonstration of
+Information-to-Energy Conversion and Validation of the Generalized
+{Jarzynski} Equality.''} \emph{Nature Physics} 6: 988--92.
+\url{https://doi.org/10.1038/nphys1821}.
+
+\bibitem[\citeproctext]{ref-Wager2004Placebo}
+Wager, Tor D., James K. Rilling, Edward E. Smith, et al. 2004.
+{``Placebo-Induced Changes in {fMRI} in the Anticipation and Experience
+of Pain.''} \emph{Science} 303 (5661): 1162--67.
+\url{https://doi.org/10.1126/science.1093065}.
+
+\bibitem[\citeproctext]{ref-Wan2022}
+Wan, W., R. Kubendran, C. Schaefer, et al. 2022. {``A Compute-in-Memory
+Chip Based on Resistive Random-Access Memory.''} \emph{Nature} 608:
+504--12. \url{https://doi.org/10.1038/s41586-022-04992-8}.
+
+\bibitem[\citeproctext]{ref-Weng2013Compassion}
+Weng, Helen Y., Andrew S. Fox, Alexander J. Shackman, et al. 2013.
+{``Compassion Training Alters Altruism and Neural Responses to
+Suffering.''} \emph{Psychological Science} 24 (7): 1171--80.
+\url{https://doi.org/10.1177/0956797612469537}.
+
+\bibitem[\citeproctext]{ref-Zunhammer2018NPS}
+Zunhammer, Matthias, Ulrike Bingel, Tor D. Wager, and Placebo Imaging
+Consortium. 2018. {``Placebo Effects on the Neurologic Pain Signature: A
+Meta-Analysis of Individual Participant Functional Magnetic Resonance
+Imaging Data.''} \emph{JAMA Neurology} 75 (11): 1321--30.
+\url{https://doi.org/10.1001/jamaneurol.2018.2017}.
+
+\end{CSLReferences}
+
+\end{document}
