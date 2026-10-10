@@ -1,0 +1,32 @@
+{
+  "started_at": "2026-10-10T18:54:50.878209+00:00",
+  "uploaded_at": "2026-10-10T18:54:59.792558+00:00",
+  "endpoint": "PUT /workers/scripts/physproof-dash/content",
+  "scope": "New materials paper, Papers metadata and Josephson glossary additions; existing code otherwise preserved",
+  "before_sha256": "447d0b7c642140301db39613c18e7c28b4480cccc4bdf54d23e35fe0b9cf0886",
+  "after_sha256": "70139b62f9b993b5a7fefa8bbace6412edadf77efd4311febe97a4e3cbc2f195",
+  "predecessor_deployment": {
+    "id": "94501fe3-d6e9-45b3-b86d-5534ab079199",
+    "source": "api",
+    "strategy": "percentage",
+    "annotations": {
+      "workers/message": "Automatic deployment on upload.",
+      "workers/triggered_by": "upload"
+    },
+    "versions": [
+      {
+        "version_id": "a40cd589-028e-42bc-994e-402cb17449b5",
+        "percentage": 100
+      }
+    ],
+    "created_on": "2026-10-10T18:42:57.528543Z"
+  },
+  "cloudflare_success": true,
+  "upload_result": {
+    "id": "physproof-dash",
+    "etag": "24921655120bc57dc3eff25f4f28d9880e189f90696f818d67548f24babe3ff0",
+    "modified_on": "2026-10-10T18:54:56.99664Z",
+    "deployment_id": "3d0f43fcd6a5481da70ebde24ebb9e84"
+  },
+  "concurrency_guard": "Exact bytes, settings, ETag and active deployment checked; API provides no documented atomic CAS"
+}

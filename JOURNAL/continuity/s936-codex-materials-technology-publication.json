@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "author": "Codex",
+  "session_id": "936",
+  "investigation_id": "materials-technology-paper",
+  "recorded_at": "2026-10-10T18:57:18.653208Z",
+  "id": "s936-codex-materials-technology-publication",
+  "kind": "followup",
+  "subject": {
+    "kind": "investigation",
+    "id": "materials-technology-paper"
+  },
+  "status": "verified",
+  "summary": "Published From Proof to Prototype and its Papers catalogue entry. Exact Worker readback matched the reviewed candidate; public HTML matched after removing the documented Cloudflare challenge injection, and Markdown/JSON downloads matched exactly. Production passed 20 page checks, 7 gallery checks and all hard dashboard smoke assertions. Existing routes and settings were preserved. No Lean theorem was changed and no new physical experiment was performed.",
+  "evidence": [
+    {
+      "label": "Public page",
+      "url": "https://physproof.thisness.us/materials-technology"
+    },
+    {
+      "label": "Exact control-plane readback",
+      "path": "META/materials-technology-2026-10-10/publication/control-plane-readback.json"
+    },
+    {
+      "label": "Public route readback",
+      "path": "META/materials-technology-2026-10-10/publication/production-public-readback.json"
+    },
+    {
+      "label": "Production interactions",
+      "path": "META/materials-technology-2026-10-10/publication/production-materials-test.log"
+    },
+    {
+      "label": "Heartbeat preserving prior entries",
+      "path": "META/materials-technology-2026-10-10/heartbeat-readback.json"
+    }
+  ]
+}
