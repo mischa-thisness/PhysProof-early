@@ -10,9 +10,8 @@ experiment was performed for this paper.
 
 The reading edition is published at
 [physproof.thisness.us/heritable-whole](https://physproof.thisness.us/heritable-whole).
-The permanent catalog entry is on the papers page. The dismissible dashboard
-header feature runs through 23 October 2026 in America/Denver and expires at
-`2026-10-24T06:00:00Z`; expiry does not remove the paper or catalog entry.
+The permanent catalog entry is on the papers page. The temporary dashboard
+header promotion was disabled at the user’s request on 10 October 2026.
 
 ## Sources and build
 

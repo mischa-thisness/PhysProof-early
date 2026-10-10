@@ -50,6 +50,14 @@ The guides explain the papers' claims; they add no experiment, proof, or evidenc
 of artificial subjective experience. Publication receipts are recorded separately
 after the normal deployment and live readback.
 
+## Concurrent release preserved
+
+Before publication, the live Worker and remote main changed through the separate
+header-promotion removal (`522844f17`, receipt `c570ee1ca`). The source branch was
+merged normally at `c432935a8`; the removed promotion remains disabled. The merged
+dashboard build, feature regression suite, plain-language reader contract and
+general browser smoke were rerun. No prior published work was overwritten.
+
 ## In plain language
 
 The explanations act like signs beside exhibits in a museum: each identifies
