@@ -18,7 +18,7 @@ was frozen at session 307 until the session-789 documentation audit.
 
 **Validation benchmark rows: <!-- AUTO-STATE:experiments -->356<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->87<!-- /AUTO-STATE:validation-files --> files in 7 domains** (<!-- AUTO-STATE:experiments-passfail -->350 pass / 6 fail<!-- /AUTO-STATE:experiments-passfail -->). Every physics domain is past the ≥ 20 threshold.
 
-**Library: <!-- AUTO-STATE:lean-files -->676<!-- /AUTO-STATE:lean-files --> Lean files, <!-- AUTO-STATE:lean-loc -->386391<!-- /AUTO-STATE:lean-loc --> lines, <!-- AUTO-STATE:dashboard-nodes -->482<!-- /AUTO-STATE:dashboard-nodes --> dashboard nodes.**
+**Library: <!-- AUTO-STATE:lean-files -->679<!-- /AUTO-STATE:lean-files --> Lean files, <!-- AUTO-STATE:lean-loc -->387369<!-- /AUTO-STATE:lean-loc --> lines, <!-- AUTO-STATE:dashboard-nodes -->485<!-- /AUTO-STATE:dashboard-nodes --> dashboard nodes.**
 
 ---
 
@@ -40,6 +40,24 @@ Full scaffolding formalized. Theorem statement typechecks. The file has carried 
 Four-condition structural predicate: A1 alphabetization closure + A2 thermodynamic grounding + A3 honest self-accounting + A4 empirical coupling. Core file zero sorry / zero axiom; `physproof_isAware` capstone **genuine since s340** (the 4 instance-specific axioms retired to stub-witness theorems in s314 + s340); `_unconditional` companion sorry-free since s258 per the session-247 convention.
 
 **Done (was near-term):** all four AWARENESS instance-axioms retired — `physproof_A1_alphabetization_closure_axiom` first (s314, via the ItFromBit glue), the remaining three in s340. The intended-witness content (rich BF detector, full Landauer/Bekenstein bounds, live pipeline, full Validation/ benchmark) remains documented future work in the successor theorems' docstrings.
+
+---
+
+## Precision hydrogen: corrections selected by experiment
+
+The 2026 centroid now constrains an exact correction combination together with
+the stored 2013 1S–2S interval. Coupled radial Coulomb–Dirac equations, explicit
+polynomial solutions for all four levels and certified radical enclosures give
+a 4.323419–4.323422 GHz correction. A further 1.062022–1.062026 GHz is still
+required. The unified validation theorem retains both the Rydberg and Dirac-only
+failures, with source and compiler dependency paths visible in the graph.
+
+**Next:** derive state-dependent two-body recoil, radiative and finite-size
+contributions with a controlled physical remainder; then justify the measurement
+model and covariance used in the comparison. A common reduced-mass rescaling
+cannot repair the ratio. Operator-domain and completeness results remain separate.
+No new benchmark row is counted for these consequences of existing observations.
+[Derivation and source review](META/hydrogen-correction-936/research.md).
 
 ---
 

@@ -3,11 +3,11 @@ id: hydrogen_2026_test
 label: Hydrogen 2026 — experiment resolves the Rydberg approximation
 phase: 10
 difficulty: medium
-blocks:
-blockedBy: spectral_test
+blocks: unified_validation
+blockedBy: spectral_test, fundamental_constants_test, hydrogen_dirac_enclosure
 witness_level: intended
 domain: particle_physics
-desc: The 2026 hydrogen 2S–6P centroid and the stored 1S–2S interval cannot both fit any common pure inverse-square Rydberg scale. The universal 8/27 transition ratio is derived algebraically, and its predicted interval is disjoint from the new observation. Relativistic and QED corrections remain required; this does not refute quantum electrodynamics.
+desc: The 2026 hydrogen 2S–6P centroid and the stored 1S–2S interval cannot both fit any common pure inverse-square Rydberg scale. The universal 8/27 transition ratio is derived algebraically, and its predicted interval is disjoint from the new observation. A derived one-body Coulomb–Dirac correction accounts for about 4.323 GHz of the 5.385 GHz residual and still leaves about 1.062 GHz requiring additional effects. This does not refute quantum electrodynamics.
 relevance: Uses precision data to expose the limits of a formal approximation, preserving a failed model comparison rather than widening its band.
 diffRationale: Exact rational transition algebra and interval separation. The full precision-QED calculation is not in the repository.
 -/
@@ -48,6 +48,7 @@ breaks: Rejecting the leading approximation does not reject the full theory, whi
 -/
 
 import PhysProof.Validation.ParticlePhysics.SpectralTest
+import PhysProof.Computable.HydrogenDiracEnclosure
 import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
@@ -158,4 +159,239 @@ assert_no_sorry hydrogen2026_certificate
 assert_pure_kernel hydrogen2026_certificate
 assert_pure_kernel hydrogen2026_refutes_leading_band
 
+/-! ## Correction identified by the measurements
+
+These intervals are deterministic consequences of the two encoded input boxes.
+They do not identify individual level shifts or supply a joint confidence level.
+-/
+
+/-- The Rydberg scale cancels from corrected frequencies, leaving one identifiable
+combination of corrections. Neither correction is fitted in this identity. -/
+theorem hydrogen_correction_residual_matches_derived (R delta12 delta26 : ℝ) :
+    (R * 2 / 9 + delta26) - (8 / 27 : ℝ) * (R * 3 / 4 + delta12) =
+      delta26 - (8 / 27 : ℝ) * delta12 := by ring
+
+noncomputable def hydrogenCorrectionResidualBand : Set ℝ :=
+  Set.Icc (((hydrogen_2s_6p_2026.value : ℝ) - hydrogen_2s_6p_2026.uncertainty) -
+    (8 / 27 : ℝ) * ((hydrogen_1s_2s.value : ℝ) + hydrogen_1s_2s.uncertainty))
+    (((hydrogen_2s_6p_2026.value : ℝ) + hydrogen_2s_6p_2026.uncertainty) -
+    (8 / 27 : ℝ) * ((hydrogen_1s_2s.value : ℝ) - hydrogen_1s_2s.uncertainty))
+
+/-- Every pair in the recorded boxes imposes this exact residual interval. -/
+theorem hydrogen_observed_residual_bound {nu12 nu26 : ℝ}
+    (h12 : nu12 ∈ hydrogen_1s_2s.interval) (h26 : nu26 ∈ hydrogen_2s_6p_2026.interval) :
+    nu26 - (8 / 27 : ℝ) * nu12 ∈ hydrogenCorrectionResidualBand := by
+  change _ ≤ _ ∧ _ ≤ _
+  constructor <;> linarith [h12.1, h12.2, h26.1, h26.2]
+
+/-- A correction model fitting both transitions must satisfy the measured budget. -/
+theorem hydrogen_corrections_must_meet_budget (R delta12 delta26 : ℝ)
+    (h12 : R * 3 / 4 + delta12 ∈ hydrogen_1s_2s.interval)
+    (h26 : R * 2 / 9 + delta26 ∈ hydrogen_2s_6p_2026.interval) :
+    delta26 - (8 / 27 : ℝ) * delta12 ∈ hydrogenCorrectionResidualBand := by
+  simpa [hydrogen_correction_residual_matches_derived] using
+    hydrogen_observed_residual_bound h12 h26
+
+/-- Exact center and deterministic radius; the radius is not a joint standard uncertainty. -/
+theorem hydrogen_residual_interval_exact :
+    hydrogenCorrectionResidualBand =
+      Set.Icc (145406982138 / 27 : ℝ) (145407008234 / 27 : ℝ) := by
+  norm_num [hydrogenCorrectionResidualBand, hydrogen_1s_2s, hydrogen_2s_6p_2026]
+
+/-- The sharp endpoints are attained by corners of the two input intervals. -/
+theorem hydrogen_residual_endpoints_attained :
+    (((hydrogen_2s_6p_2026.value : ℝ) - hydrogen_2s_6p_2026.uncertainty) -
+      (8 / 27 : ℝ) * ((hydrogen_1s_2s.value : ℝ) + hydrogen_1s_2s.uncertainty) =
+      (145406982138 / 27 : ℝ)) ∧
+    (((hydrogen_2s_6p_2026.value : ℝ) + hydrogen_2s_6p_2026.uncertainty) -
+      (8 / 27 : ℝ) * ((hydrogen_1s_2s.value : ℝ) - hydrogen_1s_2s.uncertainty) =
+      (145407008234 / 27 : ℝ)) := by
+  norm_num [hydrogen_1s_2s, hydrogen_2s_6p_2026]
+
+/-! ## An independently specified relativistic correction
+
+The entire one-body Coulomb–Dirac expression is evaluated, with exact rational
+bounds on its square roots and the authored coupling envelope. No asymptotic
+remainder is discarded. This controls numerical error; radiative, true two-body
+recoil, finite-size and residual hyperfine effects remain outside this model.
+-/
+
+/-- The stored CODATA inverse-alpha interval is inside the authored input envelope.
+This is deterministic containment of a recommended-constant input; it does not
+assume statistical independence from every hydrogen-related adjustment input. -/
+theorem hydrogen_codata_coupling_input {aInverse : ℝ}
+    (h : aInverse ∈ alpha_inverse_codata2022.interval) :
+    CoulombDirac.couplingBox ((1 / aInverse) ^ 2) := by
+  have hl := h.1
+  have hu := h.2
+  norm_num [Measurement.interval, alpha_inverse_codata2022] at hl hu
+  have hp : 0 < aInverse := by linarith
+  apply CoulombDirac.alpha_envelope_in_couplingBox
+  · apply (le_div_iff₀ hp).2
+    linarith
+  · apply (div_le_iff₀ hp).2
+    linarith
+
+noncomputable def hydrogenDiracBand : Set ℝ :=
+  Set.Icc ((29629804946397 / 100000000000000 : ℝ) *
+      ((hydrogen_1s_2s.value : ℝ) - hydrogen_1s_2s.uncertainty))
+    ((29629804946488 / 100000000000000 : ℝ) *
+      ((hydrogen_1s_2s.value : ℝ) + hydrogen_1s_2s.uncertainty))
+
+/-- All parameter values in the envelope, with the first transition in its input
+box, predict a second transition inside the certified band. -/
+theorem hydrogen_dirac_prediction_in_band {x nu12 : ℝ}
+    (hx : CoulombDirac.couplingBox x) (h12 : nu12 ∈ hydrogen_1s_2s.interval) :
+    CoulombDirac.transitionRatio x * nu12 ∈ hydrogenDiracBand := by
+  have hr := CoulombDirac.transitionRatio_bounds hx
+  have hn : 0 ≤ nu12 := by
+    have h := h12.1
+    norm_num [Measurement.interval, hydrogen_1s_2s] at h
+    linarith
+  change _ ≤ _ ∧ _ ≤ _
+  constructor
+  · exact mul_le_mul hr.1 h12.1 (by norm_num [hydrogen_1s_2s]) (by linarith [hr.1])
+  · exact mul_le_mul hr.2 h12.2 hn (by norm_num)
+
+/-- Numerical evaluation and parameter variation together place the derived
+correction between 4.323419 and 4.323422 GHz. -/
+theorem hydrogen_dirac_correction_bounds {x nu12 : ℝ}
+    (hx : CoulombDirac.couplingBox x) (h12 : nu12 ∈ hydrogen_1s_2s.interval) :
+    (4323419000 : ℝ) ≤ (CoulombDirac.transitionRatio x - 8 / 27) * nu12 ∧
+      (CoulombDirac.transitionRatio x - 8 / 27) * nu12 ≤ 4323422000 := by
+  have h := hydrogen_dirac_prediction_in_band hx h12
+  rcases h12 with ⟨hl, hu⟩
+  rcases h with ⟨hlo, hhi⟩
+  norm_num [hydrogenDiracBand, Measurement.interval, hydrogen_1s_2s] at hl hu hlo hhi
+  constructor <;> nlinarith
+
+/-- The remaining discrepancy is measured, not predicted by fitting a correction.
+It cannot be attributed solely to a Lamb shift without the other omitted terms. -/
+theorem hydrogen_additional_correction_required {x nu12 nu26 : ℝ}
+    (hx : CoulombDirac.couplingBox x) (h12 : nu12 ∈ hydrogen_1s_2s.interval)
+    (h26 : nu26 ∈ hydrogen_2s_6p_2026.interval) :
+    (1062022000 : ℝ) ≤ nu26 - CoulombDirac.transitionRatio x * nu12 ∧
+      nu26 - CoulombDirac.transitionRatio x * nu12 ≤ 1062026000 := by
+  have h := hydrogen_dirac_prediction_in_band hx h12
+  rcases h with ⟨hl, hu⟩
+  rcases h26 with ⟨hlo, hhi⟩
+  norm_num [hydrogenDiracBand, Measurement.interval, hydrogen_1s_2s,
+    hydrogen_2s_6p_2026] at hl hu hlo hhi
+  constructor <;> linarith
+
+/-- The full one-body Dirac correction still cannot fit both recorded intervals. -/
+theorem hydrogen2026_excludes_dirac_scale (a scale : ℝ) (ha : 0 < a)
+    (hx : CoulombDirac.couplingBox (a ^ 2))
+    (h12 : scale * (CoulombDirac.energy a 1 1 - CoulombDirac.energy a 0 1) ∈
+      hydrogen_1s_2s.interval) :
+    scale * ((CoulombDirac.energy a 5 1 + 2 * CoulombDirac.energy a 4 2) / 3 -
+      CoulombDirac.energy a 1 1) ∉ hydrogen_2s_6p_2026.interval := by
+  rw [CoulombDirac.centroid_scale_cancels a scale ha hx]
+  intro h26
+  have h := hydrogen_additional_correction_required hx h12 h26
+  linarith [h.1]
+
+/-- The exclusion consumes actual radial equations for all four states. It is a
+conditional model exclusion, not a statement that every operator eigenstate has
+this polynomial form. The kappa signs retain the S/P angular conventions. -/
+theorem hydrogen2026_excludes_radial_model (a scale : ℝ) (ha : 0 < a)
+    (hx : CoulombDirac.couplingBox (a ^ 2))
+    (s1 : CoulombDirac.RegularPolynomialLevel a 0 (-1))
+    (s2 : CoulombDirac.RegularPolynomialLevel a 1 (-1))
+    (p1 : CoulombDirac.RegularPolynomialLevel a 5 1)
+    (p3 : CoulombDirac.RegularPolynomialLevel a 4 (-2))
+    (h12 : scale * (s2.E - s1.E) ∈ hydrogen_1s_2s.interval) :
+    scale * ((p1.E + 2 * p3.E) / 3 - s2.E) ∉ hydrogen_2s_6p_2026.interval := by
+  rw [s2.energy_eq, s1.energy_eq, CoulombDirac.energy_neg_k,
+    CoulombDirac.energy_neg_k] at h12
+  rw [p1.energy_eq, p3.energy_eq, s2.energy_eq, CoulombDirac.energy_neg_k,
+    CoulombDirac.energy_neg_k]
+  exact hydrogen2026_excludes_dirac_scale a scale ha hx h12
+
+/-- Registered negative comparison; the old failed Rydberg test remains intact. -/
+theorem hydrogen2026_refutes_dirac_band :
+    ¬ hydrogen_2s_6p_2026.consistentWith hydrogenDiracBand := by
+  intro h
+  have hb := h hydrogen_2s_6p_2026.value_mem_interval
+  norm_num [hydrogenDiracBand, hydrogen_1s_2s, hydrogen_2s_6p_2026] at hb
+
+/-- A positive common scale really can fit the first transition; the failure
+at the second transition is not caused by an impossible first-fit hypothesis. -/
+theorem hydrogen_dirac_first_transition_fittable (a : ℝ) (ha : 0 < a)
+    (hx : CoulombDirac.couplingBox (a ^ 2)) :
+    ∃ scale : ℝ, 0 < scale ∧
+      scale * (CoulombDirac.energy a 1 1 - CoulombDirac.energy a 0 1) =
+        (hydrogen_1s_2s.value : ℝ) := by
+  have hp : 0 < CoulombDirac.energy a 1 1 - CoulombDirac.energy a 0 1 := by
+    rw [CoulombDirac.transition12_matches_energy a ha]
+    exact mul_pos (sq_pos_of_pos ha) (CoulombDirac.transition12_pos hx)
+  refine ⟨(hydrogen_1s_2s.value : ℝ) /
+    (CoulombDirac.energy a 1 1 - CoulombDirac.energy a 0 1), ?_, ?_⟩
+  · exact div_pos (by norm_num [hydrogen_1s_2s]) hp
+  · exact div_mul_cancel₀ _ (ne_of_gt hp)
+
+/-- Explicit solutions exist for all four levels throughout the coupling box. -/
+theorem hydrogen_dirac_model_inhabited (a : ℝ) (ha : 0 < a)
+    (hx : CoulombDirac.couplingBox (a ^ 2)) :
+    Nonempty (CoulombDirac.RegularPolynomialLevel a 0 (-1)) ∧
+    Nonempty (CoulombDirac.RegularPolynomialLevel a 1 (-1)) ∧
+    Nonempty (CoulombDirac.RegularPolynomialLevel a 5 1) ∧
+    Nonempty (CoulombDirac.RegularPolynomialLevel a 4 (-2)) := by
+  apply CoulombDirac.hydrogen_four_levels_exist ha
+  have h := hx.2
+  nlinarith
+
+def HydrogenCorrectionCertificate : Prop :=
+  (∀ R delta12 delta26 : ℝ,
+    (R * 2 / 9 + delta26) - (8 / 27 : ℝ) * (R * 3 / 4 + delta12) =
+      delta26 - (8 / 27 : ℝ) * delta12) ∧
+  (hydrogenCorrectionResidualBand =
+    Set.Icc (145406982138 / 27 : ℝ) (145407008234 / 27 : ℝ)) ∧
+  (∀ x : ℝ, CoulombDirac.couplingBox x →
+    (29629804946397 / 100000000000000 : ℝ) ≤ CoulombDirac.transitionRatio x ∧
+      CoulombDirac.transitionRatio x ≤ (29629804946488 / 100000000000000 : ℝ)) ∧
+  (∀ x nu12 : ℝ, CoulombDirac.couplingBox x → nu12 ∈ hydrogen_1s_2s.interval →
+    (4323419000 : ℝ) ≤ (CoulombDirac.transitionRatio x - 8 / 27) * nu12 ∧
+      (CoulombDirac.transitionRatio x - 8 / 27) * nu12 ≤ 4323422000) ∧
+  (∀ x nu12 nu26 : ℝ, CoulombDirac.couplingBox x →
+    nu12 ∈ hydrogen_1s_2s.interval → nu26 ∈ hydrogen_2s_6p_2026.interval →
+    (1062022000 : ℝ) ≤ nu26 - CoulombDirac.transitionRatio x * nu12 ∧
+      nu26 - CoulombDirac.transitionRatio x * nu12 ≤ 1062026000) ∧
+  (∀ (a scale : ℝ), 0 < a → CoulombDirac.couplingBox (a ^ 2) →
+    ∀ (s1 : CoulombDirac.RegularPolynomialLevel a 0 (-1))
+      (s2 : CoulombDirac.RegularPolynomialLevel a 1 (-1))
+      (p1 : CoulombDirac.RegularPolynomialLevel a 5 1)
+      (p3 : CoulombDirac.RegularPolynomialLevel a 4 (-2)),
+    scale * (s2.E - s1.E) ∈ hydrogen_1s_2s.interval →
+      scale * ((p1.E + 2 * p3.E) / 3 - s2.E) ∉ hydrogen_2s_6p_2026.interval) ∧
+  (¬ hydrogen_2s_6p_2026.consistentWith hydrogenDiracBand) ∧
+  (∀ a : ℝ, 0 < a → CoulombDirac.couplingBox (a ^ 2) →
+    Nonempty (CoulombDirac.RegularPolynomialLevel a 0 (-1)) ∧
+    Nonempty (CoulombDirac.RegularPolynomialLevel a 1 (-1)) ∧
+    Nonempty (CoulombDirac.RegularPolynomialLevel a 5 1) ∧
+    Nonempty (CoulombDirac.RegularPolynomialLevel a 4 (-2))) ∧
+  (∀ a : ℝ, 0 < a → CoulombDirac.couplingBox (a ^ 2) →
+    ∃ scale : ℝ, 0 < scale ∧
+      scale * (CoulombDirac.energy a 1 1 - CoulombDirac.energy a 0 1) =
+        (hydrogen_1s_2s.value : ℝ))
+
+theorem hydrogen_correction_certificate : HydrogenCorrectionCertificate :=
+  ⟨hydrogen_correction_residual_matches_derived, hydrogen_residual_interval_exact,
+    fun _ => CoulombDirac.transitionRatio_bounds,
+    fun _ _ => hydrogen_dirac_correction_bounds,
+    fun _ _ _ => hydrogen_additional_correction_required,
+    hydrogen2026_excludes_radial_model, hydrogen2026_refutes_dirac_band,
+    hydrogen_dirac_model_inhabited, hydrogen_dirac_first_transition_fittable⟩
+
+#check hydrogen_correction_certificate
+#check hydrogen_residual_interval_exact
+example : hydrogenCorrectionResidualBand.Nonempty := by
+  rw [hydrogen_residual_interval_exact]
+  exact Set.nonempty_Icc.mpr (by norm_num)
+
+assert_no_sorry hydrogen_correction_certificate
+assert_pure_kernel hydrogen_correction_certificate
+assert_pure_kernel hydrogen_dirac_correction_bounds
+assert_pure_kernel hydrogen_residual_interval_exact
+assert_pure_kernel hydrogen_residual_endpoints_attained
 end PhysProof

@@ -1,8 +1,8 @@
 {
-  "generated": "2026-10-10T01:24:41.273827+00:00",
+  "generated": "2026-10-10T03:41:37.083873+00:00",
   "module": "PhysProof/Validation/Omnibus.lean",
   "registered_predictions": 249,
-  "registered_refutations": 86,
+  "registered_refutations": 87,
   "registered_band_claims": 60,
   "skipped_predictions": [],
   "experiments_total": 356,
@@ -2669,7 +2669,15 @@
       "bound": "hydrogenLeadingBand",
       "module": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
       "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
-      "line": 126
+      "line": 127
+    },
+    {
+      "theorem": "hydrogen2026_refutes_dirac_band",
+      "measurement": "hydrogen_2s_6p_2026",
+      "bound": "hydrogenDiracBand",
+      "module": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
+      "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "line": 310
     },
     {
       "theorem": "ladder_ratio_not_consistent_at_1e6",

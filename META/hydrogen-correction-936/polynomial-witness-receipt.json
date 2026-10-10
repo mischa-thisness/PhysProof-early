@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "session_id": 936,
+  "investigation_id": "hydrogen-correction-bridge",
+  "author": "Codex research/proof subagent",
+  "checked_at": "2026-10-10T03:44:17.858562+00:00",
+  "validation": "targeted local wrapper build and in-module pure-kernel guards",
+  "command": "bash scripts/lake-build.sh PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness",
+  "exit_code": 0,
+  "lake_jobs": 1576,
+  "new_module_warnings": 0,
+  "supported_degrees": [
+    0,
+    1,
+    4,
+    5
+  ],
+  "roots": [
+    "PhysProof.CoulombDirac.hydrogen_four_levels_exist",
+    "PhysProof.CoulombDirac.finitePolynomialLevel",
+    "PhysProof.CoulombDirac.finitePolynomialLevel_degree"
+  ],
+  "guards": {
+    "assert_no_sorry": [
+      "PhysProof.CoulombDirac.hydrogen_four_levels_exist"
+    ],
+    "assert_pure_kernel": [
+      "PhysProof.CoulombDirac.hydrogen_four_levels_exist",
+      "PhysProof.CoulombDirac.finitePolynomialLevel",
+      "PhysProof.CoulombDirac.finitePolynomialLevel_degree"
+    ]
+  },
+  "limits": [
+    "Polynomial radial model only",
+    "No operator-domain, normalization or spectral-completeness theorem",
+    "No experimental input or fitted correction in witnesses",
+    "No project axiom discharged",
+    "Full integration and independent replay belong to the coordinator"
+  ],
+  "files": [
+    {
+      "path": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
+      "bytes": 13862,
+      "sha256": "16bffde6a538542b1103da0b296190c722ea672be963da95328f9f87e532d837"
+    },
+    {
+      "path": "META/hydrogen-correction-936/polynomial-witness-build.log",
+      "bytes": 4252,
+      "sha256": "d289bbb82411d8d02facad87c42784279a0948dc927206e941bed73341997a69"
+    },
+    {
+      "path": "META/hydrogen-correction-936/polynomial-witness-notes.md",
+      "bytes": 4183,
+      "sha256": "434b07ae9eb7e3a8479d4ff0f9cecfd38628e7807f07057b081e6f43118ac82b"
+    }
+  ],
+  "compiler_artifact": {
+    "path": ".lake/build/lib/lean/PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.olean",
+    "bytes": 2284200,
+    "sha256": "8224349eb4d254b2b819dfe8b9844500f8b616a5070a2d4f5df79748a8e68686"
+  },
+  "imported_quantization_artifact": {
+    "path": ".lake/build/lib/lean/PhysProof/Physics/Quantum/CoulombDiracQuantization.olean",
+    "bytes": 889872,
+    "sha256": "4b1b8f8eb84f353270731988bb5791fe94989a16228296db220f8ba0afdf2137"
+  }
+}

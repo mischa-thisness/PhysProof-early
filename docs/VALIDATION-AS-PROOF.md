@@ -45,12 +45,17 @@ the model or transcription is repaired with evidence. The benchmark rows in
 parameters, lattice computations and exact theoretical references; they are
 not a count of independent experiments or physical laws validated.
 
-The single theorem `PhysProof.unified_validation_expanded` collects the
+The single theorem `PhysProof.unified_validation_with_hydrogen_corrections` collects the
 registered comparisons and refutations and named derived-model certificates.
 Registration, an authored source-to-derivation review, pure-kernel closure and
 dependence on a project axiom are separate evidence layers. In particular,
 a pure-kernel theorem may test a concrete model while depending on no project
-axiom at all. No finite registry establishes coverage of all known physics.
+axiom at all. No finite registry establishes coverage of all known physics. The hydrogen extension derives the one-body
+Coulomb–Dirac energy condition from coupled radial polynomial equations,
+constructs all four required states, and exposes the exact measured residual,
+the numerical ratio enclosure, the relativistic correction range and the
+remaining correction budget as conjuncts. It preserves both failed model
+comparisons. Operator completeness and the omitted QED corrections remain open.
 
 The information-thermodynamic triangle (sessions 269–273) is the
 existence proof. Three separately-motivated validation files

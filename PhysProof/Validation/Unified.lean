@@ -7,7 +7,7 @@ blocks:
 blockedBy: validation_omnibus, chsh_corpus_test, chsh_prediction_certificate, mermin_corpus_test, antibunching_source_test, superdense_capacity_test, hydrogen_2026_test
 witness_level: stub
 domain: other
-desc: The expanded single theorem preserves all three registries and the CHSH prediction certificate, then adds two Mermin observations, quantum-dot antibunching, fitted superdense-coding capacity and a 2026 hydrogen test that excludes the leading inverse-square approximation. The intended witness, a derivation of every benchmark prediction from physical principles and explicit measured inputs, remains open.
+desc: The expanded single theorem preserves all three registries and the CHSH prediction certificate, then adds a quantified hydrogen correction budget and two Mermin observations, quantum-dot antibunching, fitted superdense-coding capacity and a 2026 hydrogen test that excludes the leading inverse-square approximation. The intended witness, a derivation of every benchmark prediction from physical principles and explicit measured inputs, remains open.
 relevance: Makes the scope of the single-proof project inspectable: registered comparisons and refutations are collected, and a concrete derived-bound example is included without treating all remaining bands as derived laws.
 diffRationale: Conjunction introduction from existing proofs. The scientific content remains in the constituents; no new physical law or experimental observation is proved.
 links:
@@ -104,4 +104,18 @@ example : Hydrogen2026Certificate := unified_validation_expanded.2.2.2.2
 assert_no_sorry unified_validation_expanded
 assert_pure_kernel unified_validation_expanded
 
+/-- The stronger aggregate retains every previous claim and adds the correction
+budget, the all-orders numerical enclosure, and exclusion derived from actual
+radial equations. It does not assert a complete physical theory or all known physics. -/
+theorem unified_validation_with_hydrogen_corrections :
+    ((UnifiedValidation ∧ CHSHPredictionCertificate) ∧
+      MerminExpansionCertificate ∧ AntibunchingSourceCertificate ∧
+      SuperdenseCapacityCertificate ∧ Hydrogen2026Certificate) ∧
+    HydrogenCorrectionCertificate :=
+  ⟨unified_validation_expanded, hydrogen_correction_certificate⟩
+
+#check unified_validation_with_hydrogen_corrections
+example : HydrogenCorrectionCertificate := unified_validation_with_hydrogen_corrections.2
+assert_no_sorry unified_validation_with_hydrogen_corrections
+assert_pure_kernel unified_validation_with_hydrogen_corrections
 end PhysProof
