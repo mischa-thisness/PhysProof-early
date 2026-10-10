@@ -37,6 +37,12 @@ import { EINSELECTION_COARSE_GRAINED_PAPER_HTML } from './assets/einselection-co
 import { EXTRACTABLE_FRACTION_PAPER_HTML } from './assets/extractable-fraction-paper.js';
 import { P_VS_NP_PAPER_HTML } from './assets/p-vs-np-paper.js';
 import { LEARNING_CURVE_PAPER_HTML } from './assets/learning-curve-paper.js';
+// Canonical, self-contained source: bundled directly so edits cannot leave a stale copy.
+import HERITABLE_WHOLE_PAPER_HTML from '../../Papers/heritable-whole/index.html';
+import HERITABLE_WHOLE_PAPER_MD from '../../Papers/heritable-whole/paper.md';
+import HERITABLE_WHOLE_PAPER_PDF from '../../Papers/heritable-whole/paper.pdf';
+import HERITABLE_WHOLE_BIBLIOGRAPHY from '../../Papers/heritable-whole/bibliography.json';
+import HERITABLE_WHOLE_CLAIM_AUDIT from '../../Papers/heritable-whole/claim-audit.json';
 import { LANGUAGE_OF_THOUGHT_PAPER_HTML, LANGUAGE_OF_THOUGHT_FIGURES } from './assets/language-of-thought-paper.js';
 import { CYCLIC_UNIVERSE_PAPER_HTML, CYCLIC_UNIVERSE_FIGURES } from './assets/cyclic-universe-paper.js';
 import { YANG_MILLS_PAPER_HTML, YANG_MILLS_FIGURES } from './assets/yang-mills-paper.js';
@@ -631,6 +637,50 @@ export default {
         return new Response(withChrome(withLeanRefs(LEARNING_CURVE_PAPER_HTML), "/learning-curve"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+
+      // Research synthesis with explicitly scoped models and proposed experiments.
+      if (path === "/heritable-whole" || path === "/heritable-whole/") {
+        return new Response(withChrome(withLeanRefs(HERITABLE_WHOLE_PAPER_HTML), "/heritable-whole"), {
+          headers: { ...withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          }),
+          // The interview is loaded only after the reader chooses Play.
+          "Content-Security-Policy": securityHeaders["Content-Security-Policy"].replace(
+            "frame-src 'self' https://www.youtube.com;",
+            "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com;"
+          ) }
+        });
+      }
+      if (path === "/heritable-whole/paper.pdf") {
+        return new Response(HERITABLE_WHOLE_PAPER_PDF, {
+          headers: withSecurityHeaders({
+            "Content-Type": "application/pdf",
+            "Content-Disposition": 'inline; filename="the-heritable-whole.pdf"',
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path === "/heritable-whole/paper.md") {
+        return new Response(HERITABLE_WHOLE_PAPER_MD, {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/markdown; charset=utf-8",
+            "Content-Disposition": 'attachment; filename="the-heritable-whole.md"',
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+      if (path === "/heritable-whole/bibliography.json" || path === "/heritable-whole/claim-audit.json") {
+        const filename = path.endsWith('/bibliography.json') ? 'bibliography.json' : 'claim-audit.json';
+        const data = filename === 'bibliography.json' ? HERITABLE_WHOLE_BIBLIOGRAPHY : HERITABLE_WHOLE_CLAIM_AUDIT;
+        return new Response(JSON.stringify(data, null, 2) + '\n', {
+          headers: withSecurityHeaders({
+            "Content-Type": "application/json; charset=utf-8",
+            "Content-Disposition": 'attachment; filename="' + filename + '"',
             "Cache-Control": "public, max-age=300"
           })
         });

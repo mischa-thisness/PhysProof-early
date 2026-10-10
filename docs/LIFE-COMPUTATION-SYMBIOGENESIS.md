@@ -4,6 +4,18 @@ This dossier integrates the October 9, 2026 Big Think interview through source a
 
 Read the [research report](<../reports/Life computation and symbiogenesis.md>), [video claims C01–C13](../META/life-computation-2026-10-09/claims.json), [source-access receipt](../META/life-computation-2026-10-09/source-receipt.json), and [machine-readable mappings and queue](../META/life-computation-2026-10-09/integration.json). The integration ledger binds 13 ordinary source files to SHA-256 hashes and exact declaration lines. Their bytes match the isolated worktree based on `d558cd5f94e2acbc56dc0f920175136fc1f3cda9`; this is not a build or kernel-replay receipt.
 
+## Companion paper
+
+[The Heritable Whole: A causal framework for computational life](../Papers/heritable-whole/paper.md)
+synthesizes this intake into a proposed separation–rescue–transmission assay,
+four elementary prose proofs, and falsifiable experimental protocols. Its
+[interactive reading edition](https://physproof.thisness.us/heritable-whole)
+includes four explanatory figures; the
+[claim audit](../Papers/heritable-whole/claim-audit.json) maps all thirteen intake
+claims. The assay requires explicit resources, lineage rules and controls for
+environmental reconstruction and nonspecific viability damage. The paper adds
+no simulation results, biological measurements or Lean theorems.
+
 ## Evidence that changes the integration
 
 The [July 2026 BFF reassessment](https://arxiv.org/html/2607.01483v1) separates first emergence from takeover, compares pair interactions with tuned mutation, and documents detector failures. It is an overlapping-team preprint, not an independent reproduction. Preserve that distinction whenever citing the [2024 experiments](https://arxiv.org/html/2406.19108v1). The interview's four-byte initialization, the paper's fixed 64-byte baseline and the [task-gated 32-byte Z80 study](https://arxiv.org/html/2607.09211v2) remain different configurations. No upstream simulator was pinned or run during this intake.

@@ -62,6 +62,7 @@ const CHROME_CSS = `<style>
 @media (max-width: 640px) { .pp-sat-sib { display: none; } }
 /* The masthead's wordmark replaces the pages' own back link. */
 a.back { display: none !important; }
+@media print { .hw-paper .pp-sat-mast { display:none!important; } }
 </style>`;
 
 const CHROME_SCRIPT = `<script>
@@ -233,7 +234,7 @@ function mastheadHtml(page) {
     + '<span class="pp-sat-sibs">'
     + (sibs.prev ? '<a class="pp-sat-sib" href="' + esc(sibs.prev.href) + '" title="' + esc(sibs.prev.thesis || '') + '">&#8592; ' + esc(sibs.prev.label) + '</a>' : '')
     + (sibs.next ? '<a class="pp-sat-sib" href="' + esc(sibs.next.href) + '" title="' + esc(sibs.next.thesis || '') + '">' + esc(sibs.next.label) + ' &#8594;</a>' : '')
-    + (page.darkOnly ? '' : '<button class="pp-sat-theme" id="pp-sat-theme" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">&#9681;</button>')
+    + (page.darkOnly || page.ownPaperStyle ? '' : '<button class="pp-sat-theme" id="pp-sat-theme" type="button" title="Toggle light/dark theme" aria-label="Toggle theme">&#9681;</button>')
     + '</span>'
     + '</div>';
 }
@@ -265,6 +266,7 @@ function readingNextHtml(page) {
 // hardcoded-dark body; the bootstrap above may have set 'light' from
 // localStorage, so the pin must run after it.
 const DARK_PIN = `<script>document.documentElement.setAttribute('data-theme','dark');</script>`;
+const LIGHT_PIN = `<script>document.documentElement.setAttribute('data-theme','light');</script>`;
 
 const CHROME_CACHE = new Map();
 
@@ -275,11 +277,14 @@ export function withChrome(html, href) {
   const page = sitePage(href);
   if (!page) { CHROME_CACHE.set(key, html); return html; }
   const isPaper = !!PAPER_SECTIONS[page.section];
-  const isShortPaper = !!PAPER_SHORT_SECTIONS[page.section];
+  const usePaperProfile = isPaper && !page.ownPaperStyle;
+  const isShortPaper = !!PAPER_SHORT_SECTIONS[page.section] && !page.ownPaperStyle;
   const headBlock = THEME_BOOTSTRAP
     + (page.darkOnly ? DARK_PIN : '')
+    + (page.fixedTheme === 'light' ? LIGHT_PIN : '')
     + FONT_HEAD
-    + (isPaper ? PAPER_DARK_CSS + PAPER_TOC_CSS : '')
+    + (usePaperProfile ? PAPER_DARK_CSS : '')
+    + (isPaper ? PAPER_TOC_CSS : '')
     + CHROME_CSS
     + (isShortPaper ? PAPER_SHORT_CSS : '')
     + (/property="og:title"/.test(html) ? '' : ogMetaHtml(page));
@@ -303,7 +308,7 @@ export function withChrome(html, href) {
   const bm = out.match(/<body[^>]*>/);
   if (bm) {
     let bodyTag = bm[0];
-    if (isPaper) {
+    if (usePaperProfile) {
       bodyTag = /\bclass="/.test(bodyTag)
         ? bodyTag.replace('class="', 'class="pp-reading ')
         : bodyTag.replace('>', ' class="pp-reading">');
@@ -311,9 +316,11 @@ export function withChrome(html, href) {
     out = out.replace(bm[0], bodyTag + (page.ownChrome ? '' : mastheadHtml(page)));
   }
   // Shared screen styles leave authored content and print geometry intact.
-  out = out.replace('</head>', '<style>' + THEME_CSS + '@media screen {' + FOUNDATION_CSS + '}' + SATELLITE_DESIGN_CSS + '</style></head>');
+  out = out.replace('</head>', '<style>' + THEME_CSS
+    + (page.ownPaperStyle ? '' : '@media screen {' + FOUNDATION_CSS + '}' + SATELLITE_DESIGN_CSS)
+    + '</style></head>');
   // toggle/iframe script before </body> (append if the tag is missing).
-  const tailBlock = readingNextHtml(page) + CHROME_SCRIPT + (isPaper ? PAPER_TOC_SCRIPT : '');
+  const tailBlock = readingNextHtml(page) + CHROME_SCRIPT + (usePaperProfile ? PAPER_TOC_SCRIPT : '');
   if (out.indexOf('</body>') !== -1) {
     out = out.replace('</body>', tailBlock + '</body>');
   } else {

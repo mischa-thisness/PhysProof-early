@@ -5977,5 +5977,24 @@
     "aliases": [],
     "html": "<p class=\"entry-definition\"><code>notation</code> and fixity commands (<code>infixl</code>, <code>infixr</code>, <code>prefix</code>, <code>postfix</code>) attach parsing/printing rules and precedence to a symbol that expands to an existing term, e.g. the <a href=\"#kronecker-product\">Kronecker product</a> $\\otimes_k$; <code>macro</code> registers a syntax-to-syntax rewrite applied before elaboration. They affect surface syntax only — the elaborated term, and any <a href=\"#coercion\">coercion</a> it triggers, is unchanged.</p>\n<!--P:lean-notation--><details><summary>Intuition and limits</summary><div class=\"plain\"><div aria-hidden=\"true\" class=\"plain-svg\"><svg fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"2\" viewbox=\"0 0 80 80\"><text fill=\"var(--fg-dim)\" font-size=\"15\" stroke=\"none\" x=\"14\" y=\"30\">a</text><text fill=\"var(--heading)\" font-size=\"16\" stroke=\"none\" x=\"34\" y=\"31\">⊗</text><text fill=\"var(--fg-dim)\" font-size=\"15\" stroke=\"none\" x=\"54\" y=\"30\">b</text><path d=\"M14 42 h52\" stroke=\"var(--rule)\"></path><path d=\"M20 56 h12 l-4 -4 m4 4 l-4 4\" stroke=\"var(--accent2)\"></path><rect height=\"14\" rx=\"2\" stroke=\"var(--ok)\" width=\"26\" x=\"40\" y=\"50\"></rect><path d=\"M45 57 h16\" stroke=\"var(--ok)\"></path></svg></div><p class=\"plain-text\">Imagine teaching a calculator a new button so that pressing it spells out a long built-in formula for you — you write the friendly symbol, the machine reads the real operation. The <strong>notation</strong> command and the fixity declarations (<code>infixl</code>, <code>prefix</code>) do this for Lean: they introduce readable operators like $\\otimes_k$, $\\to L$, and $\\langle \\cdot, \\cdot \\rangle$ that unfold to the underlying definitions. A <strong>macro</strong> goes further, rewriting surface syntax into other syntax before elaboration even begins. In PhysProof this is how the math notation in the source files stays close to how the mathematics is actually written on paper, while still meaning something precise to the kernel.</p></div></details><!--/P-->\n\n",
     "review": null
+  },
+  {
+    "id": "symbiogenesis",
+    "title": "symbiogenesis",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [
+      "endosymbiosis",
+      "computational life",
+      "heritable whole"
+    ],
+    "html": "<p class=\"entry-definition\">Symbiogenesis is evolutionary innovation through the integration of previously separate organisms or lineages. A persistent partnership becomes a stronger candidate for a new evolutionary unit when its organization is inherited and its components have causally demonstrable roles in reproduction. Mitochondrial endosymbiosis supplies biological evidence for integration; an interaction between computer programs is not by itself equivalent evidence.</p>\n<!--P:symbiogenesis--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\"><circle cx=\"21\" cy=\"24\" r=\"10\"/><circle cx=\"59\" cy=\"24\" r=\"10\"/><path d=\"M26 35L33 44M54 35L47 44\"/><rect x=\"21\" y=\"44\" width=\"38\" height=\"27\" rx=\"10\"/><circle cx=\"32\" cy=\"57\" r=\"5\"/><circle cx=\"48\" cy=\"57\" r=\"5\"/><path d=\"M37 57h6\"/></svg></div><p class=\"plain-text\">Two workshops can trade parts; a new kind of factory emerges only when their cooperation is rebuilt in each new factory. The analogy shows the distinction between contact and inherited organization. It does not establish an evolutionary transition or define life. Fidelity: 80/100.</p></div></details><!--/P-->\n<p><strong>Example.</strong> When evaluating an interacting-program experiment, measure first discovery, later population takeover and inheritance of the partnership separately.</p>\n<p><a href=\"/heritable-whole\">The Heritable Whole</a> develops a proposed causal framework and experiments. Its model calculations are not new Lean theorems or empirical confirmation. <a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/52efde1cba679441babfec1de1eb181d41dcdd0e/item/docs/LIFE-COMPUTATION-SYMBIOGENESIS.md\" target=\"_blank\" rel=\"noopener\">Source audit and scope</a>.</p>",
+    "review": {
+      "date": "2026-10-09",
+      "source_revision": "52efde1cba679441babfec1de1eb181d41dcdd0e",
+      "source": "docs/LIFE-COMPUTATION-SYMBIOGENESIS.md"
+    }
   }
 ]

@@ -16,6 +16,7 @@ import { RESPONSIVE_CSS } from '../styles/responsive.js';
 import { ANALYTICS_VIEW_CSS } from './analytics-view.js';
 import { SURFACE_REFRESH_CSS } from './surface-refresh.js';
 import { PHYSICS_METRICS_CSS } from './physics-metrics.js';
+import { PAPER_FEATURE_CSS } from './paper-feature.js';
 import { CLIENT_APP_JS } from './client-app.js';
 import { SESSION_CONTINUITY_CSS } from './session-continuity.js';
 import { LEAN_REFS_JS, LEAN_REFS_CSS } from '../lib/lean-refs.js';
@@ -779,6 +780,7 @@ export function buildSpaHtml(opts) {
     + '</style>\n<style id="pp-design-system">\n'
     + FOUNDATION_CSS + '\n'
     + APP_DESIGN_CSS + '\n'
+    + PAPER_FEATURE_CSS + '\n'
     + '</style>\n'
     + '</head>\n'
     + HTML_BODY;

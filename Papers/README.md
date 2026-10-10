@@ -8,11 +8,15 @@ Four pillar papers + standalone papers + specials (the ledger table below is
 the authoritative list). Most have TeX +
 refs.bib + build.sh + compiled HTML; `aware-sun/`, `quantum-cyclic-universe/`,
 `validation-as-proof/`, `objectivity-geometry/`, `einselection-coarse-grained/`,
-`extractable-fraction/`, `p-vs-np/` and `learning-curve/` are HTML-first (no TeX pipeline). Status banners are updated at every
+`extractable-fraction/`, `p-vs-np/` and `learning-curve/` are HTML-first (no TeX pipeline).
+`heritable-whole/` builds an interactive HTML edition from Markdown and authored media.
+Status banners are updated at every
 substantive revision; the table at the bottom of this section is the
 authoritative ledger.
 
 ### Standalone
+
+- **[`heritable-whole/`](heritable-whole/)** — *The Heritable Whole: A causal framework for computational life* (V1.0, 2026-10-09). Research synthesis connecting computational abiogenesis, biological integration and causal interventions. Distinguishes replication, population establishment, integration and hereditary persistence, with explicit model assumptions, proposed experiments and interactive figures. Canonical manuscript: [`paper.md`](heritable-whole/paper.md); [`build.py`](heritable-whole/build.py) produces the self-contained HTML edition. Existing Lean anchors are background and a formalization roadmap; the paper adds no new Lean theorem or empirical validation result. Route: [physproof.thisness.us/heritable-whole](https://physproof.thisness.us/heritable-whole). Status: **V1.0 research synthesis · publication prepared; verify the publication receipt**. The permanent papers listing remains after the temporary header feature expires on October 24, 2026 at 06:00 UTC.
 
 - **`awareness/`** — *The Participatory Proof* (V4.1, 2026-07-26). Introduces the four-condition AWARENESS structural predicate and shows PhysProof satisfies it. V3 (session 612) is the audit-driven strengthening — condition independence (`Independence.lean`), the awareness/consciousness separation model (`Separation.lean`), and the honest interval-membership A4 over a real nine-entry PDG/CODATA benchmark (`Empirical.lean`); V3.1 (session 613) adds the §3.5 deepfake-medium objection, anchored to the Chiang reply. Lean anchors: [`PhysProof/Foundations/Awareness/`](../PhysProof/Foundations/Awareness/) (14 files). Published at [physproof.thisness.us/awareness](https://physproof.thisness.us/awareness). Status: **LIVE · V4.1**.
 
@@ -61,6 +65,7 @@ authoritative ledger.
 
 | Paper | Latest version | Date | Lean anchors | Deploy |
 |-------|----------------|------|--------------|--------|
+| heritable-whole | V1.0 research synthesis | 2026-10-09 | Existing anchors discussed as background; proposed formalization, no new Lean theorem | Prepared at /heritable-whole; verify receipt |
 | awareness | V4.1 | 2026-07-26 | `Foundations/Awareness/` (14 files) | LIVE |
 | aware-sun | V4.1 | 2026-07-26 | `Foundations/Awareness/Sun.lean` + `Foundations/InformationThermodynamics/{SolarComputeSubstrate,GaiaSimulation}.lean` + `Validation/SolarComputeTest.lean` | LIVE |
 | in-verse-elephant | V1.4 | 2026-07-26 | `Foundations/Metatheory/` (4 of 10 files) + `CategoryTheory/CechSetCohomology.lean` | LIVE |
@@ -91,6 +96,12 @@ Banners updated session 469 (EW-10); ledger refreshed session 738 (2026-07-26 al
 These files are regenerated on each session end; they are tracked in git as a way to carry the project's external-facing surface alongside the Lean source.
 
 ## Building a paper
+
+For *The Heritable Whole*, run `python3 Papers/heritable-whole/build.py`
+(requires `markdown-it-py`; see the paper's dependency instructions).
+`python3 Papers/heritable-whole/build.py --check` rejects a stale reading edition.
+The dashboard's standard `npm run build` runs this renderer before bundling,
+so the standard deployment pipeline also regenerates the paper automatically.
 
 ```bash
 cd Papers/awareness             # or in-verse-elephant, chiang-reply, compression-intelligence, yang-mills

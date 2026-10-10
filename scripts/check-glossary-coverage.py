@@ -83,6 +83,8 @@ KNOWN_PAPER_DIRS = {
     # learning-curve (s917): glossary terms compression-progress +
     # bayesian-surprise (landed with the Schmidhuber 2009 arc).
     "learning-curve",
+    # heritable-whole: symbiogenesis glossary entry distinguishes contact from inheritance.
+    "heritable-whole",
     "modules",
     "language-of-thought", "objectivity-geometry", "proof-indigestion",
     "quantum-cyclic-universe",

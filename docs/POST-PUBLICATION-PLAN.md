@@ -46,6 +46,7 @@ re-auditing the earlier rows:
 | extractable-fraction | V1.0 | HTML-only (no LaTeX source); not yet deposited; LIVE at /extractable-fraction | 2026-09-03 (s902 first publication) |
 | p-vs-np | V1.0 | HTML-only (no LaTeX source); not yet deposited; LIVE at /p-vs-np | 2026-09-11 (s904 first publication) |
 | learning-curve | V1.0 | HTML-only (no LaTeX source); not yet deposited; LIVE at /learning-curve | 2026-10-05 (s917 first publication) |
+| heritable-whole | V1.0 research synthesis | not deposited; dashboard publication prepared at /heritable-whole; verify against the publication receipt | 2026-10-09 (first manuscript; conditional models and proposed experiments, no new Lean theorem) |
 
 The arXiv deposits (EW-14, EW-15) are blocked on `requires_mischa_approval=true`
 per AUTONOMY.md. This plan documents what happens *after* those

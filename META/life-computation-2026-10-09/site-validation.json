@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-10T00:45:52.170854+00:00",
+  "author": "Codex paper_site subagent",
+  "scope": "Local site integration verification; not a publication receipt",
+  "feature": {
+    "route": "/heritable-whole",
+    "expires_at": "2026-10-24T06:00:00Z",
+    "local_end": "End of October 23, 2026, America/Denver",
+    "permanent_listing": "/papers"
+  },
+  "checks": [
+    {
+      "command": "npm run build (dashboard/)",
+      "status": "pass",
+      "notes": "Final bounded followup: standard build regenerated the reading edition first (196344 bytes), then completed all existing build stages. Source-trust receipt unavailable and unified-validation local build false while parent regenerates compiler metadata; final publication verification remains with parent."
+    },
+    {
+      "command": "node tests/paper-feature.mjs",
+      "status": "pass",
+      "notes": "Date boundaries, persistent dismissal, automatic open-page expiry, unavailable localStorage, permanent listing survives; five viewport layouts."
+    },
+    {
+      "command": "node tests/header-stats-regression.mjs",
+      "status": "pass",
+      "notes": "28 existing header/stat regression checks."
+    },
+    {
+      "command": "node tests/papers-reading-contract.mjs",
+      "status": "pass",
+      "notes": "21 research routes, complete topic/scope coverage, reading links, 106 emitted scripts parse."
+    },
+    {
+      "command": "node scripts/validate-dashboard-js.js",
+      "status": "pass",
+      "notes": "Source checks and compiled V8 syntax passed."
+    },
+    {
+      "command": "node tests/dashboard-smoke.js",
+      "status": "pass",
+      "notes": "All hard assertions passed. One existing soft D3 fallback warning with CDN mocked."
+    },
+    {
+      "command": "python3 scripts/check-glossary-coverage.py --gate",
+      "status": "pass",
+      "notes": "540 shared entries; all40 UI glossary anchors resolve."
+    },
+    {
+      "command": "python3 scripts/check-glossary-semantic.py",
+      "status": "pre-existing findings",
+      "notes": "111 findings; exact finding tuples identical to HEAD before this change."
+    },
+    {
+      "command": "Worker route assertions",
+      "status": "pass",
+      "notes": "Main/trailing slash pages200, scoped youtube-nocookie CSP, own authored style retained, related links, exact Markdown bytes and matching parsed JSON downloads."
+    },
+    {
+      "command": "python3 Papers/heritable-whole/build.py --check",
+      "status": "pass",
+      "notes": "After the standard dashboard build: reading edition matches manuscript and visual assets. Papers reading contract and dashboard JS validation also rerun on the new bundle."
+    }
+  ],
+  "source_sha256": {
+    "dashboard/src/html/paper-feature.js": "7d68919464ddef46fe43e9adb33b4fc060711740a92ae0a26b51a7a6f6803721",
+    "dashboard/src/html/client-app.js": "ca28ee298e35bffea2212e0710e03a367152e6a0c5c67b9cf56ebbb9d944efed",
+    "dashboard/src/html/shell.js": "10d2490f9d647bcbda91059380bd03d4f4f0467a7db7e979020450b69446ec60",
+    "dashboard/src/index.js": "7f007d5a47ad13d2e769ffeeaee0edb89b42db1a4a8ae221ecaf59d03eea6a95",
+    "dashboard/src/lib/site-registry.js": "eb2a5210663582ed639bc9be4e0687eaef0378adbb2b80e324945269257bf8ed",
+    "dashboard/src/lib/reading-guide.js": "1b332ad6e3fc77403f77db2e5396024345a0bef9f062c7e0e833c4890b1f592a",
+    "dashboard/src/lib/satellite-chrome.js": "728d54d89004eddcbf63e5b9f54609a6c74e7c8ec0bc69c6826d7a1f3e108b3a",
+    "dashboard/esbuild.config.mjs": "e789d8ba855c51e9f1f76c7067d3e4b49db31c39e6adc4197b4ef173b6ec08b6",
+    "dashboard/src/data/glossary-entries.json": "30eb0dad7f8c34ffe174275bed524526dea9e0f8377214cb5653c59c9ff339b3",
+    "tests/paper-feature.mjs": "8999df89a0bfcd0c83ab9afc9e16236344046de6fe6361dab25e704734e61811",
+    "Papers/heritable-whole/index.html": "634a8d4dcc2d4bd3e85aac1d50100c33671b52f3d4406166a23b3d65b94d6f47",
+    "Papers/heritable-whole/paper.md": "18180317b26f0d20dd7651bd4e9ef857e16f2f8265e937cfac6f724b492e0a68",
+    "Papers/heritable-whole/bibliography.json": "2409e1f9b2def20b708b866e390801beb8b9d9df46142a406a75ba25c00c732a",
+    "Papers/heritable-whole/claim-audit.json": "e56d011f24b72872947f2ba4b6c2e46b168a5a4cba22a01c0c3d66af7068eefe",
+    "Papers/README.md": "68ddc426df1c5e97252f64a1f28af104f7b723907e842572325200f6e93c5fbb",
+    "docs/DASHBOARD-GUIDE.md": "c4e6e5d261ff1dee24e2554a4a60a1a7099cae7a86b3dae54db1d3f1e544a50b"
+  },
+  "screenshots": [
+    ".render-out/heritable-whole/header-1440x900.png",
+    ".render-out/heritable-whole/header-768x1024.png",
+    ".render-out/heritable-whole/header-390x844.png",
+    ".render-out/heritable-whole/header-320x640.png",
+    ".render-out/heritable-whole/header-844x390.png"
+  ],
+  "limitations": [
+    "No deployment performed by this subagent.",
+    "Paper source may be revised after this snapshot; parent must rebuild and verify final public bytes.",
+    "Canonical main checkout contains concurrent uncommitted work; no canonical checkout file was changed by this subagent."
+  ]
+}

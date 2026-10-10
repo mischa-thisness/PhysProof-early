@@ -21,6 +21,9 @@
 //              pins data-theme=dark so tokens resolve to match, and hides the
 //              theme toggle (flipping it would relight only the masthead)
 //
+//   ownPaperStyle true for an authored reading layout: retain navigation and
+//              related reading, without generic content typography/dark styles
+//   fixedTheme 'light' for an authored light-only document and matching chrome
 // Ordering within a section is the prev/next ordering.
 
 export const SITE_SECTIONS = {
@@ -124,6 +127,11 @@ export const SITE_PAGES = [
   {
     href: '/learning-curve', label: 'The Steepness of the Learning Curve', section: 'paper', date: 'October 2026 · V1.0',
     thesis: 'Schmidhuber’s 2009 compression-progress essay sorted into fifty checkable claims: four proved, each for one stated model (uncomputability only for Mathlib’s Nat.Partrec.Code numbering), one sign of beauty corrected as its author did in 2010, sixteen holding inside one model only, and the third thesis, curiosity as a reinforcement learner, formalised nowhere. No new mathematics.',
+  },
+
+  {
+    href: '/heritable-whole', label: 'The Heritable Whole', section: 'paper', date: 'October 2026 · Research synthesis', ownPaperStyle: true, fixedTheme: 'light',
+    thesis: 'A causal framework for computational life: separate discovery, persistence and heritable integration, with model derivations, interactive explanations and proposed experiments.',
   },
 
   // ---- pillar / theorem papers (near-orphans until the /papers gallery) ---

@@ -1,0 +1,357 @@
+{
+  "schema_version": 1,
+  "paper": "The Heritable Whole",
+  "version": "1.0",
+  "client_date": "2026-10-09",
+  "intake_commit": "52efde1cb",
+  "source_audit_base_commit": "d558cd5f94e2acbc56dc0f920175136fc1f3cda9",
+  "claim_scope": "Synthesis and research proposal; four complete elementary prose proofs, not Lean theorems.",
+  "counts": {
+    "bibliography_records": 21,
+    "claim_rows": 20,
+    "elementary_prose_propositions": 4,
+    "new_lean_theorems": 0,
+    "new_bff_runs": 0,
+    "new_biological_experiments": 0
+  },
+  "intake_paths": [
+    "META/life-computation-2026-10-09/claims.json",
+    "META/life-computation-2026-10-09/integration.json",
+    "META/life-computation-2026-10-09/source-receipt.json",
+    "research_notes/Life computation and symbiogenesis/formal_mapping.md"
+  ],
+  "claims": [
+    {
+      "id": "HW01",
+      "claim": "Discovery and takeover are distinct outcomes in the inspected BFF reassessment.",
+      "classification": "reported_computational_evidence",
+      "section": "2. The computational evidence changes the question",
+      "reference_numbers": [
+        4
+      ],
+      "intake_claim_ids": [
+        "C07",
+        "C08"
+      ],
+      "limits": "Version-specific overlapping-team preprint, not independent replication.",
+      "verification_or_next_evidence": "Independent detector-based emergence and seeded-establishment experiments.",
+      "kernel_verified": false
+    },
+    {
+      "id": "HW02",
+      "claim": "Published baseline BFF uses 64-byte programs; the four-byte interview configuration remains unmatched.",
+      "classification": "source_comparison",
+      "section": "2. The computational evidence changes the question",
+      "reference_numbers": [
+        2,
+        3,
+        6
+      ],
+      "intake_claim_ids": [
+        "C07",
+        "C08"
+      ],
+      "limits": "No executable dialect or source revision was pinned or run.",
+      "verification_or_next_evidence": "Exact code/configuration bridge with interpreter tests.",
+      "kernel_verified": false
+    },
+    {
+      "id": "HW03",
+      "claim": "Z80 task success increases interaction opportunity; supplied copying can outperform emergent copying on harder tasks.",
+      "classification": "reported_computational_evidence",
+      "section": "2. The computational evidence changes the question",
+      "reference_numbers": [
+        5
+      ],
+      "intake_claim_ids": [
+        "C08"
+      ],
+      "limits": "Distinct 32-byte model with explicit task-dependent selection.",
+      "verification_or_next_evidence": "Task-gate and supplied-copy ablations under declared cost conventions.",
+      "kernel_verified": false
+    },
+    {
+      "id": "HW04",
+      "claim": "The hereditary integration profile consists of controlled separation loss, reassembly rescue and finite-horizon transmission persistence.",
+      "classification": "proposed_operational_definition",
+      "section": "3. An intervention-defined integration profile",
+      "reference_numbers": [],
+      "intake_claim_ids": [
+        "C01",
+        "C02",
+        "C03"
+      ],
+      "limits": "Definition supplies no existence or empirical result. Relative to function, environment, resource budget, lineage rule and bottleneck.",
+      "verification_or_next_evidence": "Randomized feasible intervention arms with sham, resource and interference controls.",
+      "kernel_verified": false
+    },
+    {
+      "id": "HW05",
+      "claim": "A hereditary integration attribution requires transmission-ablation evidence with specificity controls beyond high persistence or a positive null contrast.",
+      "classification": "proposed_identification_requirement",
+      "section": "3.2 Loss, rescue, and transmission",
+      "reference_numbers": [],
+      "intake_claim_ids": [
+        "C02",
+        "C03"
+      ],
+      "limits": "Whole-state scrambling can destroy viability. Without selective perturbation, sham, restoration and baseline reproduction/function controls, a positive contrast supports only a transmitted-state contribution to the composite endpoint, not inheritance of the nominated dependency.",
+      "verification_or_next_evidence": "Positive preregistered H_g minus H_g_null margin with uncertainty, matched resources/environment, selective perturbation and information restoration, baseline viability/independent function checks in every assigned arm, and extinction-inclusive analysis.",
+      "kernel_verified": false
+    },
+    {
+      "id": "HW06",
+      "claim": "Nested success probabilities factor without independence when denominators are positive.",
+      "classification": "elementary_prose_proof",
+      "section": "Proposition 1",
+      "reference_numbers": [],
+      "intake_claim_ids": [],
+      "limits": "Staged events are defined as nested; not a universal temporal sequence; zero-probability conditionals undefined.",
+      "verification_or_next_evidence": "Complete cancellation proof in manuscript; no Lean formalization claimed.",
+      "kernel_verified": false
+    },
+    {
+      "id": "HW07",
+      "claim": "Two hidden organizations can have identical abundance path laws and different coupling-intervention responses.",
+      "classification": "elementary_prose_proof",
+      "section": "Proposition 2",
+      "reference_numbers": [],
+      "intake_claim_ids": [
+        "C03",
+        "C08"
+      ],
+      "limits": "Constructed finite birth process; no fitted biological or BFF model.",
+      "verification_or_next_evidence": "Identical transition kernels imply identical finite path probabilities; intervention changes only one model.",
+      "kernel_verified": false
+    },
+    {
+      "id": "HW08",
+      "claim": "Exact cloning preserves any fixed genotype-only metric while abundance grows.",
+      "classification": "elementary_prose_proof",
+      "section": "Proposition 3",
+      "reference_numbers": [],
+      "intake_claim_ids": [
+        "C03"
+      ],
+      "limits": "Ideal externally supplied copying transition; not an implemented BFF replication theorem.",
+      "verification_or_next_evidence": "Singleton genotype set and explicit mean calculation.",
+      "kernel_verified": false
+    },
+    {
+      "id": "HW09",
+      "claim": "N labeled tapes of L bytes have exactly 256^(NL) raw configurations.",
+      "classification": "elementary_prose_proof",
+      "section": "Proposition 4",
+      "reference_numbers": [],
+      "intake_claim_ids": [
+        "C03",
+        "C08"
+      ],
+      "limits": "Finite-state recurrence additionally requires complete finite control state and deterministic closed update.",
+      "verification_or_next_evidence": "Product counting and pigeonhole proof.",
+      "kernel_verified": false
+    },
+    {
+      "id": "HW10",
+      "claim": "Factorial additive interaction can be negative while controlled separation loss and rescue are positive.",
+      "classification": "constructed_counterexample",
+      "section": "3.3 Integration is not the same as statistical synergy",
+      "reference_numbers": [],
+      "intake_claim_ids": [
+        "C03"
+      ],
+      "limits": "Scale-dependent hypothetical scores; not measured data; factorial and separation arms differ.",
+      "verification_or_next_evidence": "Q00=0,Q10=Q01=0.6,Q11=0.9 gives eta=-0.3; specified separation/rescue gives positive contrasts.",
+      "kernel_verified": false
+    },
+    {
+      "id": "HW11",
+      "claim": "Mitochondrial branching studies and archaeal cultivation address distinct historical and mechanistic questions.",
+      "classification": "reported_biological_evidence",
+      "section": "6.1 Organelle integration joins present organization to history",
+      "reference_numbers": [
+        7,
+        8,
+        9
+      ],
+      "intake_claim_ids": [
+        "C04"
+      ],
+      "limits": "Indexed primary abstracts; no tree or culture reproduction; proposed eukaryogenesis mechanism remains hypothetical.",
+      "verification_or_next_evidence": "Broader taxon/model analysis and interventions would be separate work.",
+      "kernel_verified": false
+    },
+    {
+      "id": "HW12",
+      "claim": "UCYN-A study reports cellular/division coordination and host-encoded protein import.",
+      "classification": "reported_biological_evidence",
+      "section": "6.1 Organelle integration joins present organization to history",
+      "reference_numbers": [
+        10,
+        11
+      ],
+      "intake_claim_ids": [
+        "C04"
+      ],
+      "limits": "Primary abstract and deposition description/README; no comprehensive Science full-text audit or raw-data analysis.",
+      "verification_or_next_evidence": "Pinned files, provenance/contamination checks, quantitative reanalysis; separation-rescue remains additional.",
+      "kernel_verified": false
+    },
+    {
+      "id": "HW13",
+      "claim": "Arc/dArc1 studies identify scoped domestication and transport functions.",
+      "classification": "reported_biological_evidence",
+      "section": "6.2 Genetic domestication is a different kind of integration",
+      "reference_numbers": [
+        12,
+        13,
+        14
+      ],
+      "intake_claim_ids": [
+        "C04"
+      ],
+      "limits": "Pastuzyn access incomplete, correction inspected; Ashley accessible full paper; no universal memory/consciousness inference.",
+      "verification_or_next_evidence": "Species-specific perturbation and rescue studies.",
+      "kernel_verified": false
+    },
+    {
+      "id": "HW14",
+      "claim": "Murine syncytin-A knockout supports present placental dependence in that lineage.",
+      "classification": "reported_biological_evidence",
+      "section": "6.2 Genetic domestication is a different kind of integration",
+      "reference_numbers": [
+        15
+      ],
+      "intake_claim_ids": [
+        "C04"
+      ],
+      "limits": "Does not establish historical uniqueness or necessity of the same gene in all mammals.",
+      "verification_or_next_evidence": "Replicated lineage-specific intervention and functional readouts.",
+      "kernel_verified": false
+    },
+    {
+      "id": "HW15",
+      "claim": "The proposed framework builds on established selection, information-transmission and organismality questions.",
+      "classification": "related_work",
+      "section": "1. When does an association become a whole?",
+      "reference_numbers": [
+        16,
+        17,
+        18
+      ],
+      "intake_claim_ids": [
+        "C01",
+        "C03"
+      ],
+      "limits": "Not a claim to originate these fields; targeted reading rather than systematic review.",
+      "verification_or_next_evidence": "Independent expert assessment of conceptual added value.",
+      "kernel_verified": false
+    },
+    {
+      "id": "HW16",
+      "claim": "Avida provides an alternative mutation-selection route to complex task functions.",
+      "classification": "reported_computational_evidence",
+      "section": "2. The computational evidence changes the question",
+      "reference_numbers": [
+        21
+      ],
+      "intake_claim_ids": [
+        "C03"
+      ],
+      "limits": "Primary abstract inspected; provided replication machinery means a different origin question.",
+      "verification_or_next_evidence": "No independent reproduction performed.",
+      "kernel_verified": false
+    },
+    {
+      "id": "HW17",
+      "claim": "Thermodynamic extension requires operation-specific physical accounting.",
+      "classification": "scope_boundary",
+      "section": "7. Computation, construction, and consciousness",
+      "reference_numbers": [
+        19,
+        20
+      ],
+      "intake_claim_ids": [
+        "C09"
+      ],
+      "limits": "Primary abstracts/indexed original passages; no new thermodynamic derivation or universal energy number.",
+      "verification_or_next_evidence": "Specify reset, encoding, reservoir, correlations and speed before asserting a bound.",
+      "kernel_verified": false
+    },
+    {
+      "id": "HW18",
+      "claim": "Existing PhysProof source interfaces do not supply the BFF, manufacturing or consciousness bridges asserted by stronger readings.",
+      "classification": "source_audit_boundary",
+      "section": "8. What PhysProof supplies, and what remains to build",
+      "reference_numbers": [],
+      "intake_claim_ids": [
+        "C02",
+        "C05",
+        "C06",
+        "C11",
+        "C13"
+      ],
+      "limits": "Intake source inspection and hashes, no new build or kernel replay.",
+      "verification_or_next_evidence": "Pinned BFF semantics, nontrivial replication trace, model-to-measurement correspondence.",
+      "kernel_verified": false
+    },
+    {
+      "id": "HW19",
+      "claim": "Assistance, generality and phenomenal experience require distinct studies and theoretical bridges.",
+      "classification": "scope_boundary",
+      "section": "7. Computation, construction, and consciousness",
+      "reference_numbers": [
+        1,
+        2
+      ],
+      "intake_claim_ids": [
+        "C05",
+        "C06",
+        "C10",
+        "C11",
+        "C12",
+        "C13"
+      ],
+      "limits": "Specific multi-agent cooperation paper remains unidentified; no AGI consensus or consciousness result asserted.",
+      "verification_or_next_evidence": "Held-out capabilities, assistance/retention study and explicit theory-specific bridges.",
+      "kernel_verified": false
+    },
+    {
+      "id": "HW20",
+      "claim": "The paper provides synthesis, definitions, elementary arguments and proposed experiments.",
+      "classification": "publication_scope",
+      "section": "9. Discussion and limitations",
+      "reference_numbers": [],
+      "intake_claim_ids": [],
+      "limits": "No original BFF run, biological experiment, independent replication, new Lean result or external peer review.",
+      "verification_or_next_evidence": "Future empirical and formal receipts must be attached to exact versions.",
+      "kernel_verified": false
+    }
+  ],
+  "figure_contracts": [
+    {
+      "id": "causal-map",
+      "number": 1,
+      "grade": "conceptual diagram",
+      "limits": "Not a mandatory sequence or biological claim."
+    },
+    {
+      "id": "replication",
+      "number": 2,
+      "grade": "abstract copying model",
+      "limits": "External rule and resources; no BFF semantics, emergence or robustness result."
+    },
+    {
+      "id": "integration",
+      "number": 3,
+      "grade": "hypothetical intervention illustration",
+      "limits": "Profile thresholds alone do not establish hereditary causation; null control additionally required."
+    },
+    {
+      "id": "discovery-takeover",
+      "number": 4,
+      "grade": "illustrative hazard/logistic model",
+      "limits": "Not published BFF data or the Proposition 2 finite Markov construction."
+    }
+  ]
+}

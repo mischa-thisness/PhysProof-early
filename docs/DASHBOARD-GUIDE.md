@@ -921,3 +921,21 @@ papers, proof stories and gallery reading tools keep their existing homes.
 `PP_READING_TOOL_HREFS` supplies both the gallery and Explore's exclusions.
 Glossary pictographs remain visible beside headings while intuition prose is
 collapsed, including in the embedded and narrow layouts.
+
+### Temporary paper feature (2026-10-09)
+
+The header promotes *The Heritable Whole* through October 23, 2026 in Denver
+(exclusive expiry `2026-10-24T06:00:00Z`). Metadata, styles and browser lifecycle
+live in `dashboard/src/html/paper-feature.js`. The browser checks the start and
+expiry at every header render, schedules removal on open pages, and rechecks on
+visibility changes. Dismissal is stored per feature; unavailable storage falls
+back to the current page. The permanent `/papers` catalogue, command palette,
+reading guide and standalone route are independent of the promotion.
+
+The Worker imports `Papers/heritable-whole/index.html` directly; `build.py` in
+that directory produces it from the manuscript and assets on every standard
+dashboard build and deployment. It also serves
+`/heritable-whole/paper.md`, `/heritable-whole/bibliography.json` and
+`/heritable-whole/claim-audit.json`. The renderer fails the build if its required
+inputs or dependency are missing. No copied proof counts or changes to the
+metrics producer are involved.
