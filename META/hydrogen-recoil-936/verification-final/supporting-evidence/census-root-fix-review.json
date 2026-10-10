@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-10T19:14:27.292512+00:00",
+  "reviewed_commit": "87cb6529cb3d5eb119eb0c639c8f0d9f33bc5ad8",
+  "reviewer": "Codex recoil_review",
+  "source_sha256": {
+    "scripts/axiom-closure-census.py": "ac7e278b12ba9827741c3949e164f7b389635b60aa061ad63a531e4b1cc8f23a",
+    "tests/test-axiom-census-cache.py": "699c8bf857ce47857d329d83403c77554f3ffca44e6357cbc15a475510b43a39"
+  },
+  "blocking_findings": [],
+  "findings": [
+    "The source mtime key now includes the umbrella module PhysProof.lean, matching the source set already used by Progress and the existing ilean freshness guard. The maximum still includes all subordinate Lean modules.",
+    "The new regression uses a temporary filesystem and actual os.utime changes. It first accepts an unchanged cache, then changes only the root source mtime and verifies cache invalidation. It does not mock the probe under test.",
+    "No Lean source, theorem, toolchain pin, or gate acceptance policy changes in this commit. Existing missing-file handling is preserved."
+  ],
+  "verification_status": "Source review only; the exact-commit runner will be executed after the current abbe verification completes."
+}
