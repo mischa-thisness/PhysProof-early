@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-10-10T19:22:17.892614+00:00",
+  "author": "Codex independent verifier, recoil_review",
+  "session": "936",
+  "commit": "abbe530bb91313628fabf868ca479da9c7e73dcc",
+  "tree": "86c5f4ef20ecba4d698830e79fff023b9eeacaf6",
+  "source_fingerprint": "363bcd0ecf42a261fc74ddaee6536e6c0d248c7cd7148a93481d9d791332218f",
+  "clone": "/home/mischa/.codex/verification/physproof-hydrogen-recoil-936-rerun-20261010T190524Z-aa8375",
+  "verification_output": "/home/mischa/.codex/verification/hydrogen-recoil-936-abbe530bb-20261010T190524Z-aa8375",
+  "receipt_sha256": "299b01a1ac082c4006a91bb3921b477c3fbf72518fcbfc105890a8f4e1db7dbe",
+  "setup_receipt": "/home/mischa/.codex/verification/hydrogen-recoil-936-rerun-20261010T190524Z-aa8375-setup/final-preparation.json",
+  "setup_receipt_sha256": "812457c48ddb2a739605d40b6dda70c4d194b8cc7468c2c356d88cf5db59ac64",
+  "passed": true,
+  "all_16_steps_pass": true,
+  "steps": [
+    {
+      "name": "lean-version",
+      "exit_code": 0,
+      "log": "lean-version.log",
+      "log_sha256": "9d14c431ba3728fd5eac45b844f65dc481167eb42bf83583e20508a0ff6d4691"
+    },
+    {
+      "name": "node-version",
+      "exit_code": 0,
+      "log": "node-version.log",
+      "log_sha256": "ff9f714664f5d87ac6548bb3700b0c18bd57add52ac986b01d4aec21543ccfda"
+    },
+    {
+      "name": "npm-version",
+      "exit_code": 0,
+      "log": "npm-version.log",
+      "log_sha256": "4211530c8fb0d148aab950b0005433a64dd6f19f26460831515c07d12fc826a9"
+    },
+    {
+      "name": "python-version",
+      "exit_code": 0,
+      "log": "python-version.log",
+      "log_sha256": "0366d77cc1f1ac88ea458231ba4f639323d5caf34de0d50b7618277fd4395f1f"
+    },
+    {
+      "name": "build",
+      "exit_code": 0,
+      "log": "build.log",
+      "log_sha256": "c59a2d90281f584ed3f5d8780d68ff50f50a8b2f246bc9daf9b581d7df2997de"
+    },
+    {
+      "name": "statement-regressions",
+      "exit_code": 0,
+      "log": "statement-regressions.log",
+      "log_sha256": "4a5aac04ca73867b1ec3a279eb3e88b835b6290ccf0843f578048d5002d3b421"
+    },
+    {
+      "name": "catalogue-scan",
+      "exit_code": 0,
+      "log": "catalogue-scan.log",
+      "log_sha256": "0517eff2a8c03ec8a53e86ee0082510858016031cf01eba645333800a96bf5a3"
+    },
+    {
+      "name": "catalogue-classification",
+      "exit_code": 0,
+      "log": "catalogue-classification.log",
+      "log_sha256": "f8182cd3ffef19cfa09e440388c3e7dcd83356b335c1b728e892ae1ddb18c752"
+    },
+    {
+      "name": "integrity",
+      "exit_code": 0,
+      "log": "integrity.log",
+      "log_sha256": "2df375ec075d297c80b767e4ced9df709048dda5d10fe1eac1ad27f47bbb8923"
+    },
+    {
+      "name": "tooling-tests",
+      "exit_code": 0,
+      "log": "tooling-tests.log",
+      "log_sha256": "0eff4a97670a65fdaaacc12b7942159f7295478717899a79122ba9a261cb0363"
+    },
+    {
+      "name": "replay-wrapper-tests",
+      "exit_code": 0,
+      "log": "replay-wrapper-tests.log",
+      "log_sha256": "9f4a8734937f269f00f5944740833708e8824063ab62c80e55a72c929f4f2c15"
+    },
+    {
+      "name": "docs-verifier",
+      "exit_code": 0,
+      "log": "docs-verifier.log",
+      "log_sha256": "16e457cc260fb40fd08bb45010274ddd16b2ed6fee59360a29fe41fb3ecf89a9"
+    },
+    {
+      "name": "state-policy",
+      "exit_code": 0,
+      "log": "state-policy.log",
+      "log_sha256": "588b873cd718eb541aec3dce722f045fcd68860ccd8e3335d75fae80c9967968"
+    },
+    {
+      "name": "dashboard-build",
+      "exit_code": 0,
+      "log": "dashboard-build.log",
+      "log_sha256": "e1fcff42c32d2a4f09b02cc6b155bbed54278b389a25c3496b181078c11bebde"
+    },
+    {
+      "name": "dashboard-syntax",
+      "exit_code": 0,
+      "log": "dashboard-syntax.log",
+      "log_sha256": "31f2a9b4b12c35f0c2185b7684371d997deeb7e5637f8000ce7d050a1fd8da11"
+    },
+    {
+      "name": "dashboard-smoke",
+      "exit_code": 0,
+      "log": "dashboard-smoke.log",
+      "log_sha256": "c0491f683c992bf2ae0b3b4126e4208a34bf63ed15f2a436f9fbefa70ae0924b"
+    }
+  ],
+  "initial_checkout_clean": true,
+  "source_unchanged": true,
+  "dependency_pins_match": 10,
+  "checker": {
+    "expected_revision": "91a7f0e8e9dffe927089f5a6edcfeeb8a0e07709",
+    "actual_revision": "91a7f0e8e9dffe927089f5a6edcfeeb8a0e07709",
+    "patch": "diff --git a/lean-toolchain b/lean-toolchain\nindex ccec351..2210cba 100644\n--- a/lean-toolchain\n+++ b/lean-toolchain\n@@ -1 +1 @@\n-leanprover/lean4:v4.29.0-rc8\n+leanprover/lean4:v4.30.0-rc1"
+  },
+  "fresh_kernel_replay": {
+    "fingerprint": "7955cbcb888834791b9b720c88293ab85755429b4b5b7d1f8e6b4dcc35e724e5",
+    "completed_at": "2026-10-10T19:21:35Z",
+    "verdict": "Environment replay: CLEAN (684 modules verified)",
+    "current_artifact_fingerprint_matches": true,
+    "cached_verdict_used": false,
+    "result_sha256": "c0075f937cf0729d8acf09543d099d1499aa2f8df6db3a3223115647d534734f"
+  },
+  "source_sha256": {
+    "PhysProof/Physics/Quantum/CoulombFiniteMass.lean": "79053c1101f7ddaa7ad8bd34a1075714a6ec1d204ac914bdfcf4969da500fe3b",
+    "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean": "2010dd4c195bd984bd67ea1211872c82109120fe910f966671badb40b21f61c4",
+    "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean": "99760de3b216477898e1fadd7c48f906ef8568acc6f915b0554e972bb1ae8bad",
+    "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean": "f58ba12c2824349be89f6b0d7b00ca2bd5d94455a527c780cc822c90ebcaa7f9",
+    "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean": "ff434e8c2e26f1bb10453122a0842d94751618c4ce6e1a96b1cfb166a34bf520",
+    "PhysProof/Validation/Unified.lean": "9c6a377118082a2c3a21f7b76e809af7836ac4f3e8298410c101147fe7505959",
+    "PhysProof/Validation/Omnibus.lean": "4a1ddf411c849cbf033abaa532452341a32b3567a8e7d44aef300c75ee649ace",
+    "PhysProof/Computable/HydrogenDiracEnclosure.lean": "7412926a423b522a132e16c4fe67c03e442c0c26c465dcf11834a954de505d89",
+    "PhysProof.lean": "3476563661385966640a16e2fd52c9d79ef7225fd3ffa863ddce991de3c09805",
+    "scripts/generate-validation-omnibus.py": "0659eba7e7c5db7c5f5ab8439c38d409b0df63f104cd51d93f6fbe0d63be8f04"
+  },
+  "changed_tracked_inputs": {
+    ".allsets-quantification-report.json": "report",
+    ".audit-db": "research-state",
+    ".axiom-discharge-report.json": "report",
+    ".conclusion-defeq-report.json": "report",
+    ".conditional-form-report.json": "report",
+    ".construction-tautology-report.json": "report",
+    ".contagion-db": "research-state",
+    ".degenerate-witness-report.json": "report",
+    ".dimensional-consistency-report.json": "report",
+    ".exfalso-vacuous-report.json": "report",
+    ".honesty-self-test.json": "report",
+    ".kernel-trust-report.json": "report",
+    ".measurement-hygiene-report.json": "report",
+    ".name-claim-report.json": "report",
+    ".name-existence-report.json": "report",
+    ".phantom-enforcement-report.json": "report",
+    ".plg-confidence.json": "report",
+    ".proof-kind-summary.json": "report",
+    ".proof-metrics-db": "research-state",
+    ".signature-drift.json": "report",
+    ".signature-registry": "research-state",
+    ".sorry-db": "research-state",
+    ".totalised-operator-axiom-report.json": "report",
+    ".trust-factors.json": "report",
+    ".unfalsifiable-prediction-report.json": "report"
+  },
+  "untracked_after": [],
+  "limitations": [
+    "Local exact-commit verification with copied dependency, npm and project build caches; bootstrap skipped explicitly.",
+    "No claim of from-source Mathlib rebuild, independent kernel implementation, fresh public bootstrap, hosted CI, or dashboard publication.",
+    "Integrity contains advisory scientific and documentation findings; successful command exit is not a zero-finding claim."
+  ],
+  "prior_failed_verification": {
+    "commit": "d682bab15ce8046db01c30d484d1fb0d69483bab",
+    "failed_step": "integrity",
+    "cause": "Published legacy import shim was unreachable from PhysProof.lean; corrected in this revision.",
+    "output_preserved": "/home/mischa/.codex/verification/hydrogen-recoil-936-d682bab15-20261010T185908Z-d0f2ca"
+  }
+}

@@ -1,0 +1,1885 @@
+============================================================
+  Dependency Graph Validation
+  866 entries — CLEAN: 0 actionable, 3288 info (category-label refs, by convention)
+============================================================
+
+
+### Dangling References (3288)
+
+   instance inst_CompactSimpleLieGroup.blocked_by references 'matrix_lie' — not found
+   instance inst_CompactSimpleLieGroup.blocks references 'digital_physics' — not found
+   instance inst_CompactSimpleLieGroup.blocks references 'principal_bundle' — not found
+   instance inst_CompactSimpleLieGroup.blocks references 'ym_mass_gap' — not found
+   theorem liealgebra_simple.blocked_by references 'matrix_lie' — not found
+   theorem liealgebra_simple.blocks references 'digital_physics' — not found
+   theorem liealgebra_simple.blocks references 'principal_bundle' — not found
+   theorem liealgebra_simple.blocks references 'ym_mass_gap' — not found
+   theorem killingForm_negative_definite.blocked_by references 'matrix_lie' — not found
+   theorem killingForm_negative_definite.blocks references 'digital_physics' — not found
+   theorem killingForm_negative_definite.blocks references 'principal_bundle' — not found
+   theorem killingForm_negative_definite.blocks references 'ym_mass_gap' — not found
+   theorem center_finite.blocked_by references 'matrix_lie' — not found
+   theorem center_finite.blocks references 'digital_physics' — not found
+   theorem center_finite.blocks references 'principal_bundle' — not found
+  ... and 3273 more
+
+modules under PhysProof/: 683
+reachable from root:      683
+
+✓ no orphaned modules — every module is reachable from the root build.
+compiler-trust-gate: clean (0 escape site(s), all registered with a reason; 38 native_decide uses)
+
+======================================================================
+  VACUOUS DECLARATION AUDIT — 1 findings
+======================================================================
+
+  [HIGH] Conclusion is True or existential with True body
+  ------------------------------------------------------------
+  HIGH     PhysProof/Linter.lean:119  hasTrueExistsBody  (exists_true: ∃ _ : Nat, True)
+
+======================================================================
+  Summary: 0 critical, 1 high, 0 medium, 0 low
+======================================================================
+
+Updated 0 .sorry-db entries with vacuous flag.
+==============================================================
+  Compiler-Trust Scan — where machine-checked stops meaning
+  kernel-checked
+==============================================================
+
+  No @[csimp] / @[implemented_by] / @[extern] escape sites. ✓
+
+  registered with a reason : 0
+  UNREGISTERED             : 0
+  native_decide uses       : 38
+
+  Comments and docstrings are blanked before scanning, and both
+  `@[attr ...]` and `attribute [attr ...] name` are recognised —
+  the shell version this replaced did neither (session 853).
+============================================================
+  Type Signature Drift Report
+  15849 signatures tracked
+  Previous snapshot: 2026-10-09T22:09:11.494098
+============================================================
+
+  No signature drift detected. All signatures stable.
+
+architecture-layers GATE: green — 16 upward edge(s), all registered debt
+Installing lean4checker for toolchain leanprover/lean4:v4.30.0-rc1...
+From https://github.com/leanprover/lean4checker
+ * branch            91a7f0e8e9dffe927089f5a6edcfeeb8a0e07709 -> FETCH_HEAD
+HEAD is now at 91a7f0e doc: deprecation notice — leanchecker is now built into Lean
+Running #lint in PhysProof (all env_linters)...
+contagion-gate: clean (0 sorry'd defs, 0 allowlisted)
+Computing proof term metrics...
+============================================================
+  Axiom Contagion Report
+  0 sorry'd definitions, 0 downstream poisoned
+  Kernel transitive closure: 51 declarations depend on sorryAx
+============================================================
+
+
+Milestone theorem status:
+
+     yang_mills_existence_and_mass_gap: CLEAN
+     free_scalar_has_mass_gap: CLEAN
+     spectral_theoremB: CLEAN
+     stones_theorem: CLEAN
+     it_from_bit: CLEAN
+     lattice_to_wightman: CLEAN
+     ym_wightman_from_os: CLEAN
+     spectral_gap_hierarchy: CLEAN
+
+============================================================
+  Sorry Documentation & Noncomputable Audit
+============================================================
+
+### Sorry Documentation
+
+  Total sorrys:       41
+  Exempt (paper-§8):  32  (self-documenting by design; not a coverage numerator)
+  Non-exempt:         9
+
+  ENFORCED convention  `-- SORRY STATUS:`
+    fully documented: 0
+    partially doc'd:  0
+    undocumented:     9
+    coverage:         0% of non-exempt
+
+  STATED convention    `-- NOTE:`  (CLAUDE.md § Sorry Documentation)
+    carry a NOTE:     9  (100% of non-exempt)
+
+  ⚠ CONVENTION DRIFT: 9 sorrys carry the
+    standard CLAUDE.md asks for and 0 carry the field this
+    scanner enforces. The old summary line reported the EXEMPT
+    fraction as "documented" and hid both numbers (s854).
+
+  Undocumented sorrys (top 15):
+
+    PhysProof/Foundations/Metatheory/Soundness.lean:596
+    PhysProof/Geometry/FiberBundle/Connection.lean:1607
+    PhysProof/Geometry/FiberBundle/Connection.lean:1630
+    PhysProof/Physics/QFT/Axioms/LCQFT.lean:600
+    PhysProof/Physics/QFT/Axioms/Reconstruction.lean:2077
+    PhysProof/Physics/QFT/Constructive/LatticeLimit.lean:204
+    PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean:411
+    PhysProof/Physics/Quantum/HydrogenForm.lean:71
+    PhysProof/Targets/GridAreaLaw.lean:63
+
+### Noncomputable Creep
+
+  Computable-required files checked: 15
+  Violations:                        0
+
+============================================================
+  PhysProof Noncomputable Audit
+  'Favor constructive bits!'
+============================================================
+
+  Total noncomputable declarations: 1858
+
+  Layer breakdown:
+    ✓ Layer 1 (Computation (MUST be computable)): 0
+    ⚠ Layer 2 (Information Bridge (SHOULD favor computable)): 93
+    ✓ Layer 3 (Physics (expected noncomputable)): 1765
+
+  Reason breakdown:
+    1441  Analysis types (ℝ, ℂ, norms, integrals)
+     378  Transitive (from dependencies)
+      21  Potentially removable type alias
+      13  Classical.choice / dec usage
+       4  Instance (inherits from base type)
+       1  Sorry'd dependency
+
+------------------------------------------------------------
+  CONSTRUCTIVE OPPORTUNITIES (Layer 2 — Information Bridge)
+  These work but could favor constructive approaches
+------------------------------------------------------------
+    Foundations/AlgorithmicInfo/AlgorithmicProbability.lean:384  def solomonoffPrior
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/Probability/BornRuleFromBits.lean:195  def bornProbability
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/BroadcastCircuit.lean:127  def qubitBasis
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/BroadcastCircuit.lean:139  def envPair
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/BroadcastCircuit.lean:144  def ghzBranch
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/BroadcastCircuit.lean:152  def ghzVec
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/BroadcastCircuit.lean:214  def ghzDensity
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/BroadcastCircuit.lean:323  def ghzEnvMixture
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/ClassicalBroadcast.lean:174  def casBroadcastSetup
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DensityOperator.lean:218  def pureStateDensity
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DensityOperator.lean:284  def vonNeumannEntropy
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DensityOperator.lean:446  def partialTraceRight
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DensityOperator.lean:573  def DensityOperator.traceRight
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DensityOperator.lean:638  def partialTraceLeft
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DensityOperator.lean:753  def DensityOperator.traceLeft
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DensityOperator.lean:994  def trivialTripartiteEntropy
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DensityOperator.lean:1158  def toMState
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DiagonalEnergy.lean:93  def diagRealOp
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DiagonalEnergy.lean:122  def energyExp
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DiagonalEntropy.lean:114  def diagonalOp
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DiagonalEntropy.lean:157  def diagonalDensityOperator
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DiagonalEntropy.lean:251  def casBroadcastSetupH
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/DiagonalEntropy.lean:379  def uniformTwo
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Einselection.lean:491  def partialTraceE
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Einselection.lean:531  def envSlice
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Einselection.lean:551  def reducedDensityOp
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Einselection.lean:612  def predictabilitySieveEntropy
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/EmergenceChain.lean:168  def flatVacuumData
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/EmergenceChain.lean:185  def flatChainProbe
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Envariance.lean:230  def SchmidtDecomposition.toState
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Envariance.lean:283  def uniformSchmidtDecomposition
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Envariance.lean:327  def tensorToLinearMap
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Envariance.lean:527  def pureStateProjector
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Envariance.lean:534  def reducedDensityE
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/ObjectivityBound.lean:431  def mixedQubit
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/ObjectivityBound.lean:474  def broadcastQubitSetup
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/ObjectivityBound.lean:517  def broadcastQubitPure
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/ObjectivitySharpness.lean:340  def mixedTwoQubit
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/ObjectivitySharpness.lean:401  def bellPairSetup
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/ObjectivitySharpness.lean:438  def bellPairPure
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/QuantumInfoBridge.lean:233  def densityOperator_equiv_MState
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Redundancy.lean:273  def minSufficientFraction
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/Redundancy.lean:288  def redundancy
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:215  def SingleRail.ω
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:240  def DualRail.ham
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:269  def occupationHam
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:278  def singleRailEnergy
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:298  def dualRailEnergy
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:537  def gibbsTwo
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:634  def chordResonator
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:638  def chordSingle
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:643  def chordDual
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:663  def diameterResonator
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:668  def diameterSingle
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/RegionCapacity.lean:698  def diluteDist
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/SpectrumBroadcast.lean:257  def measOutcomeProb
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/SpectrumBroadcast.lean:302  def classicalCorrelation
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/SpectrumBroadcast.lean:352  def quantumDiscord
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/SynergyBroadcast.lean:117  def synergyBroadcastSetup
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Foundations/QuantumDarwinism/SynergyBroadcast.lean:262  def synergyBroadcastZeroPure
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Physics/Quantum/BekensteinBound.lean:203  def bekensteinBound
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Physics/Quantum/BekensteinBound.lean:256  def bekensteinMaxStates
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/DigitalPhysicsBootstrap.lean:467  def landauerBound
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/NeuralVerification.lean:362  def cybenkoSlope
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/NeuralVerification.lean:366  def cybenkoSlopeDelta
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/NeuralVerification.lean:373  def cybenkoMLP
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/NeuralVerification.lean:382  def cybenkoPL
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/NeuralVerification.lean:398  def cybenkoSegment
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/NeuralVerification.lean:504  def cybenkoW₁
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/NeuralVerification.lean:507  def cybenkoB₁
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/NeuralVerification.lean:513  def cybenkoW₂
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/NeuralVerification.lean:520  def cybenkoB₂
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/NeuralVerification.lean:946  def spectralGapMatrix
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/SpectralGapUndecidability.lean:338  def LatticeHamiltonianDesc.interaction
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/SpectralGapUndecidability.lean:386  def embedBondInteraction
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/SpectralGapUndecidability.lean:482  def LatticeHamiltonianDesc.finiteVolumeHamiltonian
+      Reason: Depends on analysis types (ℝ, ℂ, norms, integrals)
+      Suggestion: Layer 2 — analysis types force noncomputable. Consider a parallel computable approximation.
+
+    Targets/SpectralGapUndecidability.lean:522  def LatticeHamiltonianDesc.finiteVolumeGap
+      Reason: Uses Classical.choice/dec directly
+      Suggestion: Layer 2 — uses Classical.choice. Consider providing explicit Decidable instances.
+
+
+------------------------------------------------------------
+  POTENTIALLY REMOVABLE (Layer 3 — type aliases)
+------------------------------------------------------------
+    Algebra/LieGroup/CompactSimple.lean:885  def lieDim
+    Analysis/FunctionalIntegral/ReflectionPositivity.lean:475  def OSHilbertSpace
+    Foundations/Complexity/FiniteAlphabet.lean:326  def restrictPolyTime
+    Foundations/Complexity/FiniteComposition.lean:690  def tm2PolyTimeComp
+    Foundations/Complexity/CookLevin/BoundedMachine.lean:112  def supportedComputation
+    Foundations/Complexity/CookLevin/BoundedMachine.lean:204  def realizes
+    Foundations/Complexity/CookLevin/ContextClosure.lean:28  def swap
+    Foundations/Complexity/CookLevin/ContextClosure.lean:33  def mapSecond
+    Foundations/Complexity/CookLevin/ContextClosure.lean:40  def mapFirst
+    Foundations/Complexity/CookLevin/ContextClosure.lean:47  def duplicate
+    Foundations/Complexity/CookLevin/ContextClosure.lean:53  def fanout
+    Foundations/Complexity/CookLevin/ContextClosure.lean:91  def conjunction
+    Foundations/Complexity/CookLevin/NPTableau.lean:766  def oneHotCodec
+    Foundations/Complexity/CookLevin/NPTableau.lean:817  def LocalCSP.pad
+    Foundations/Complexity/CookLevin/StackDSL.lean:232  def computation
+    Foundations/Pregeometry/BenincasaDowkerAction.lean:136  def orderIntervalCount
+    Foundations/Pregeometry/DimensionalEmergence.lean:110  def graphBallSize
+    Foundations/Pregeometry/SpinNetwork.lean:167  def SpinNetwork.valence
+    Foundations/Pregeometry/SpinNetwork.lean:172  def SpinNetwork.incidentSpins
+    Foundations/Pregeometry/TensorNetwork.lean:135  def TensorNetwork.totalBondDim
+    Targets/MassGapFromOS.lean:462  def ymOSTheory
+
+------------------------------------------------------------
+  Top 15 files by noncomputable count
+------------------------------------------------------------
+     49  Physics/QFT/FreeField/FockSpace.lean
+     33  Foundations/ComputableAnalysis/NeuralApproximation.lean
+     30  Analysis/UnboundedOperator/AnalyticVector.lean
+     26  Foundations/Complexity/CookLevin/PolynomialMachine.lean
+     25  Physics/Quantum/GridState.lean
+     24  Analysis/SpectralTheory/RMKSpectralConstruction.lean
+     20  Analysis/UnboundedOperator/SpectralMeasure.lean
+     19  Physics/QFT/Axioms/PoincareGroup.lean
+     18  Analysis/UnboundedOperator/PVMIntegration.lean
+     18  Targets/MassGapFromLattice.lean
+     16  Foundations/Computability/CounterUniversality/TuringSimulation.lean
+     16  Physics/QFT/FreeField/ScalarField.lean
+     15  Foundations/InformationTheory/BayesLearnerProgress.lean
+     15  Geometry/FiberBundle/Curvature.lean
+     15  Mathlib/IteratedTensor.lean
+
+============================================================
+No True placeholder structure fields found.
+============================================================
+  Import Hygiene Check
+============================================================
+
+  Files scanned: 683
+  Total imports: 2883
+  Average imports/file: 4
+
+  !! Nuclear imports ('import Mathlib' — imports entire library):
+    PhysProof/Algebra/LieGroup/CompactSimple.lean:91:import Mathlib
+    PhysProof/Algebra/LieGroup/MatrixLieGroup.lean:134:import Mathlib
+    PhysProof/Algebra/LieGroup/Representations.lean:66:import Mathlib
+    PhysProof/Foundations/Convention.lean:76:import Mathlib
+    PhysProof/Foundations/PhysicalConstants.lean:117:import Mathlib
+    PhysProof/Foundations/QuantumDarwinism/CausalRecords.lean:79:import Mathlib
+    PhysProof/Foundations/QuantumDarwinism/DensityOperator.lean:96:import Mathlib
+    PhysProof/Foundations/QuantumDarwinism/Einselection.lean:104:import Mathlib
+    PhysProof/Foundations/QuantumDarwinism/EmergenceChain.lean:82:import Mathlib
+    PhysProof/Foundations/QuantumDarwinism/Envariance.lean:113:import Mathlib
+    PhysProof/Foundations/QuantumDarwinism/ObjectivityBound.lean:93:import Mathlib
+    PhysProof/Foundations/QuantumDarwinism/ObjectivitySharpness.lean:102:import Mathlib
+    PhysProof/Foundations/QuantumDarwinism/Redundancy.lean:85:import Mathlib
+    PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean:90:import Mathlib
+    PhysProof/Foundations/Units.lean:79:import Mathlib
+    PhysProof/Geometry/FiberBundle/AssociatedBundle.lean:88:import Mathlib
+    PhysProof/Geometry/FiberBundle/Connection.lean:136:import Mathlib
+    PhysProof/Geometry/FiberBundle/Curvature.lean:101:import Mathlib
+    PhysProof/Geometry/FiberBundle/ExteriorDerivative.lean:89:import Mathlib
+    PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:73:import Mathlib
+    PhysProof/Geometry/FiberBundle/KillingForm.lean:104:import Mathlib
+    PhysProof/Geometry/FiberBundle/PrincipalBundle.lean:93:import Mathlib
+    PhysProof/Physics/Classical/Hamiltonian.lean:155:import Mathlib
+    PhysProof/Physics/Classical/Lagrangian.lean:144:import Mathlib
+    PhysProof/Physics/Classical/Maxwell.lean:138:import Mathlib
+    PhysProof/Physics/Classical/Noether.lean:150:import Mathlib
+    PhysProof/Physics/Classical/YangMillsClassical.lean:203:import Mathlib
+    PhysProof/Physics/GUT/AnomalyCancellation.lean:140:import Mathlib
+    PhysProof/Physics/GUT/CouplingUnification.lean:133:import Mathlib
+    PhysProof/Physics/GUT/GeorgiGlashow.lean:110:import Mathlib
+    PhysProof/Physics/GUT/PatiSalam.lean:103:import Mathlib
+    PhysProof/Physics/GUT/Spin10Model.lean:103:import Mathlib
+    PhysProof/Physics/GUT/StandardModelGroup.lean:97:import Mathlib
+    PhysProof/Physics/GUT/SymmetryBreaking.lean:119:import Mathlib
+    PhysProof/Physics/QFT/Axioms/HaagKastler.lean:186:import Mathlib
+    PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean:159:import Mathlib
+    PhysProof/Physics/QFT/Axioms/Reconstruction.lean:198:import Mathlib
+    PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean:270:import Mathlib
+    PhysProof/Physics/QFT/Constructive/WickRotation.lean:168:import Mathlib
+    PhysProof/Physics/QFT/FreeField/FockSpace.lean:197:import Mathlib
+    PhysProof/Physics/QFT/FreeField/FockSpaceContinuityHarness.lean:81:import Mathlib
+    PhysProof/Physics/QFT/FreeField/ScalarField.lean:263:import Mathlib
+    PhysProof/Physics/Quantum/HarmonicOscillator.lean:207:import Mathlib
+    PhysProof/Physics/Quantum/HilbertSpaceQM.lean:125:import Mathlib
+    PhysProof/Physics/Quantum/SchrodingerEquation.lean:144:import Mathlib
+    PhysProof/Targets/GrandUnification.lean:98:import Mathlib
+    PhysProof/Targets/MassGapFromLattice.lean:198:import Mathlib
+    PhysProof/Targets/MassGapFromOS.lean:157:import Mathlib
+    PhysProof/Targets/RiemannHypothesis.lean:173:import Mathlib
+    PhysProof/Targets/YangMillsMassGap.lean:198:import Mathlib
+  These should be narrowed to specific submodules.
+
+  Heavy import files (>8 imports):
+
+    PhysProof/Analysis/ComplexAnalysis/Hadamard/CartanBounds.lean: 9 imports
+    PhysProof/Analysis/CoulombForm/FieldAnalysis/HardyField.lean: 10 imports
+    PhysProof/Analysis/CoulombForm/FormDomain/TrialSmoothTest.lean: 9 imports
+    PhysProof/Analysis/CoulombForm/Ionization/IntegratedStability.lean: 12 imports
+    PhysProof/Analysis/CoulombForm/RadialBounds/SquareCompletion.lean: 10 imports
+    PhysProof/Analysis/CoulombForm/Variational/WeightedVariance.lean: 10 imports
+    PhysProof/Analysis/FunctionalIntegral/GaussianMeasure.lean: 16 imports
+    PhysProof/Analysis/HilbertSchmidt.lean: 12 imports
+    PhysProof/Analysis/Measure/Cylindrical.lean: 13 imports
+    PhysProof/Analysis/Measure/SignedRiesz.lean: 14 imports
+    PhysProof/Analysis/SpectralTheory/PVMBridge.lean: 11 imports
+    PhysProof/Analysis/SpectralTheory/SpectralUniqueness.lean: 10 imports
+    PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean: 15 imports
+    PhysProof/Analysis/UnboundedOperator/HilleYosida.lean: 9 imports
+    PhysProof/Analysis/UnboundedOperator/Semigroup.lean: 10 imports
+    PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean: 16 imports
+    PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean: 10 imports
+    PhysProof/Axioms/MathLibDebt.lean: 9 imports
+    PhysProof/Foundations/Awareness/Rich.lean: 9 imports
+    PhysProof/Foundations/ComputableAnalysis/CybenkoLemma1.lean: 9 imports
+    PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean: 11 imports
+    PhysProof/Foundations/Interpretability/ModularitySignature.lean: 9 imports
+    PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean: 10 imports
+    PhysProof/Foundations/Metatheory/TegmarkIPAM.lean: 10 imports
+    PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean: 10 imports
+    PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean: 17 imports
+    PhysProof/Interactive/Explore.lean: 10 imports
+    PhysProof/Physics/CondensedMatter/BandGap.lean: 10 imports
+    PhysProof/Physics/QFT/Axioms/PoincareGroup.lean: 9 imports
+    PhysProof/Physics/QFT/Axioms/WightmanAxioms.lean: 11 imports
+    PhysProof/Physics/QFT/Constructive/ClusterExpansion.lean: 11 imports
+    PhysProof/Physics/QFT/Constructive/TransferMatrix.lean: 10 imports
+    PhysProof/Physics/QFT/Constructive/WickRotation.lean: 9 imports
+    PhysProof/Physics/QFT/FreeField/ScalarField.lean: 9 imports
+    PhysProof/Physics/Quantum/CoulombDiracQuantization.lean: 9 imports
+    PhysProof/Targets/ConstructiveProofChain.lean: 10 imports
+    PhysProof/Targets/DigitalPhysicsBootstrap.lean: 9 imports
+    PhysProof/Targets/GrandUnification.lean: 14 imports
+    PhysProof/Targets/MassGapFromLattice.lean: 10 imports
+    PhysProof/Targets/PregeometryTarget.lean: 19 imports
+    PhysProof/Targets/SpectralGapUndecidability.lean: 9 imports
+    PhysProof/Targets/YangMillsMassGap.lean: 10 imports
+    PhysProof/Topology/SphereCover.lean: 11 imports
+    PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean: 9 imports
+    PhysProof/Validation/Omnibus.lean: 89 imports
+    PhysProof/Wheeler/Catalogue.lean: 9 imports
+
+  Import check complete.
+imports GATE: green — 50 nuclear imports, at baseline.
+No sorry'd typeclass instances found.
+============================================================
+  Vacuous Axiom Audit (18th integrity dimension)
+============================================================
+
+  [HIGH] structure SheafOfSorriesAgenda (PhysProof/Foundations/Metatheory/SheafOfSorries.lean:493)
+    3 bare Prop fields / 5 total fields
+      L499: H0_claim : Prop := H0GlobalSections graph classify
+      L501: H1_claim : Prop := H1CechBlocked graph classify
+      L503: H2_claim : Prop := H2CechCornucopia graph classify
+
+------------------------------------------------------------
+  Total: 1 structures, 3 bare Prop + 0 forall Prop fields
+  Severity: 1 high
+  Tainted done: 3 proofs in affected files
+============================================================
+  info: Lean4CheckerTests/QuotEq.lean:17:0: Constants to replay: 4
+  Replay succeeded!
+  ✔ [22/23] Built Main:c.o (518ms)
+  ✔ [23/23] Built lean4checker:exe (1.1s)
+  Build completed successfully (23 jobs).
+lean4checker installed successfully.
+sorry-docs GATE: green — 41 sorrys, 32 exempt, 9 NOTE-documented, 0 STATUS-documented, 0 bare.
+Replaying PhysProof environment through lean4checker (timeout 1200s, workers 2)...
+
+======================================================================
+  TAUTOLOGY AUDIT — 592 tautological proofs
+======================================================================
+
+  [33m[MEDIUM][0m Definitional rfl or trivial existence
+  ------------------------------------------------------------
+  [33mMEDIUM  [0m PhysProof/Algebra/LieGroup/Representations.lean:474  lieAlg_zero_coords  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Algebra/LieGroup/Representations.lean:478  lieAlg_add_coords  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Algebra/LieGroup/Representations.lean:482  lieAlg_neg_coords  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Algebra/LieGroup/Representations.lean:486  lieAlg_sub_coords  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Algebra/LieGroup/Representations.lean:519  lieAlg_smulR_coords  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Algebra/LieGroup/Representations.lean:550  lieAlgJ_coords  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Algebra/LieGroup/Representations.lean:567  lieAlg_smulC_coords  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Algebra/LieGroup/Representations.lean:696  SpecialUnitaryGroup.one_val'  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Algebra/LieGroup/Representations.lean:698  SpecialUnitaryGroup.mul_val'  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Algebra/LieGroup/Representations.lean:1613  gluonRep_dim  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Algebra/LieGroup/SOConnectivity.lean:1361  givensRotation_entry  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Algebra/LieGroup/SU2Irreps.lean:143  spinDim_zero  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Algebra/LieGroup/SU2Irreps.lean:146  spinDim_fundamental  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Algebra/LieGroup/SU2Irreps.lean:149  spinDim_adjoint  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Algebra/LieGroup/SpecialOrthogonalGroup.lean:2228  logSobolevConstant_eq_curvature  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean:48  ContinuousLinearEquiv.coe_toLinearEquiv_symm  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/CoulombForm/FormDomain/WeakDerivative.lean:204  weakGraphValue_smoothGraph  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/Distribution/OVDAdjointCounterexample.lean:191  A_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/Hermitian/CauchyInterlacing.lean:115  lastCoord_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/Measure/SignedRiesz.lean:504  posPart_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/Measure/SignedRiesz.lean:507  negPart_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/Measure/SignedRiesz.lean:541  posPart_neg  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/Measure/SignedRiesz.lean:795  bddPosPartExtCLM_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/Measure/SignedRiesz.lean:950  bddPosPartExtPLM_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/CanonicalCalculus.lean:114  weightedPullback_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/CanonicalGraph.lean:162  swapR_pair  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/CanonicalGraph.lean:186  twistR_pair  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/CanonicalGraph.lean:233  projection_inl  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/CanonicalGraph.lean:298  A_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/CanonicalGraph.lean:299  B_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/CanonicalPolar.lean:40  realRestriction_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/CanonicalPolar.lean:193  Banti_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/Commutant.lean:132  spectralReflection_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/ErgodicAverages.lean:381  sigmaLinear_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/ErgodicAverages.lean:391  state_eq_vectorState  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/FourierLocalization.lean:166  bumpSchwartz_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/FourierLocalization.lean:201  bandMultiplier_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/GaussianAverages.lean:97  kernelAverage_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/KernelContinuity.lean:118  translatedKernel_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/Mean.lean:171  meanCLM_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/Mean.lean:205  translateBCF_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/Mean.lean:276  orbitDefect_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/ModularCovariance.lean:34  jConjugate_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/PositiveKernels.lean:376  modularGram_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/PositiveKernels.lean:504  kernelMatrix_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/RealGraph.lean:44  inl_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/RealGraph.lean:46  inr_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/RealGraph.lean:49  fst_inl  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/RealGraph.lean:51  snd_inl  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/RealGraph.lean:53  fst_inr  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/RealGraph.lean:55  snd_inr  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/RealGraph.lean:63  pair_add  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/RealGraph.lean:65  pair_smul  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/SpectralCalculus.lean:29  spectralCharacter_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/SpectralCalculus.lean:106  calculusCLM_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/StrongIntegrals.lean:78  strongIntegral_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:42  halfResolvent_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:354  realMultiplier_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/ModularTheory/TomitaResolvent.lean:473  centeredHalfResolvent_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/SpectralTheory/BorelSpectralMeasure.lean:250  ProjectionValuedMeasure4.toBorelPVM4_proj  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/SpectralTheory/BoundedTransformLift.lean:181  spectralBorelPVMUnbounded_proj  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/SpectralTheory/PVMBridge.lean:311  cfcApply_toClm  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/SpectralTheory/PVMBridge.lean:2063  boundedTransformClm_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:164  coe_ccMul  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:194  diagFunctionalAux_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:233  diagPLM_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:946  spectralFormRight_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:965  spectralFormBilin_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:1827  formIntegralOf_coe  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:2482  borelSpectralProj_toClm  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/SpectralTheory/RMKSpectralConstruction.lean:2506  spectralBorelPVM_proj  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:502  analyticSubmodule_coe  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:1470  AnalyticOrbit.shift_seq_zero  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:1477  AnalyticOrbit.shift_seq  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:1484  AnalyticOrbit.shift_radius  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:2404  AnalyticOrbit.kthExpOrbit_zero  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:2409  AnalyticOrbit.kthExpOrbit_succ  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:2415  AnalyticOrbit.kthExpOrbit_one  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:2422  AnalyticOrbit.kthExpOrbit_two  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:3720  candidateU_LinearMap_compatible  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:3947  uniformAnalyticSubmodule_coe  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:3970  uniformAnalyticSubmodule_proof_irrelevance  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:4046  candidateU_LinearMap_apply_eq  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:6495  candidateU_pmapAt_domain  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/AnalyticVector.lean:7032  ofContinuousLinearMap_toFun  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/AntiunitaryBorelConjugation.lean:136  conjBorelPVM_proj  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean:160  addHom_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean:213  conjCLM_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean:243  conjProj_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/AntiunitaryConjugation.lean:310  conjPVM_proj  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:371  offDiagRightHomB_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:623  offDiagRightCLMB_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/BorelGradeCalculus.lean:664  offDiagSesqB_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:1309  SpectralMeasure.ofBorelCalculus_pvm  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/BorelGradeUnbounded.lean:1465  yC_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/BorelPVM.lean:137  proj_proof_irrel  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/BorelPVM.lean:1037  pushforward_proj  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/BorelPVM.lean:1165  ProjectionValuedMeasure.toBorelPVM_proj  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/BoundedMultiplication.lean:134  mulLp_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/Closure.lean:99  ofLinearPMap_domain  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/Closure.lean:102  ofLinearPMap_toFun  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/DiagonalCPTInstance.lean:150  coordCLM_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/DiagonalOnHilbertBasis.lean:105  diagOnBasis_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean:182  diagScale_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/DiagonalOperator.lean:207  diagOp_toFun_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean:129  maxMulToFun_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/DiagonalOperatorMaximal.lean:142  diagOpMax_toFun_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean:589  mulℓ2_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/DiagonalPVMOnHilbertBasis.lean:467  diagPVM_proj  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean:152  stdHilbertBasis_repr_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean:155  stdHilbertBasis_repr_symm_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean:160  diagOnBasis_std_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/DiagonalRepresents.lean:176  maxImage_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/MomentumOperatorSpectrum.lean:110  momentumOperator_def  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/OffDiagOperator.lean:564  offDiagForm_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:2217  offDiagRightHom_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:2519  offDiagRightCLM_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:4237  pvmUnbOperator_domain  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:4240  pvmUnbOperator_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/SpectralMeasure.lean:4395  stepSymbol_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1167  tfc_eq_symTrunc  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/SpectralTheorem.lean:1170  truncFun_eq_symTrunc  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:3050  stoneOpB_def  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:3103  stoneUnitaryB_toClm  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:3168  stoneGroupB_U  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:3170  stoneGroupB_U_toClm  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:3175  stoneGroupB_U_toClm_eq_offDiagOpB  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:3686  stonesEquivB_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:3689  stonesEquivB_symm_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:4287  expOp_eq_stoneOpB  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean:4290  unitaryGroup_eq_stoneGroupB  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationOnL2.lean:332  unbdMulOp_domain  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/UnboundedMultiplicationSpectrum.lean:116  unbdMulUO_domain  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/UnitaryConjugation.lean:151  conjugateMk_coe  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Analysis/UnboundedOperator/UnitaryConjugation.lean:159  conjugate_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Combinatorics/MoserSpindle.lean:224  moserEdges_length  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Combinatorics/PlaneColoring/Metric.lean:21  triangularLattice_zero  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Combinatorics/PlaneColoring/Metric.lean:24  triangularLattice_one  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Awareness/AlphabetRelativity.lean:283  exec_inert_same_enc  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Awareness/AlphabetRelativity.lean:292  exec_inert_same_target  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/CellularAutomata.lean:197  CA_deterministic  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Cognition/BisimUndecidable.lean:84  bisimilar_refl  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Cognition/CognitiveCycle.lean:255  all_length  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Cognition/CommonModel.lean:249  all_length  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Cognition/SuperTuring.lean:256  rational_deterministic_is_UTM  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Cognition/SuperTuring.lean:271  stochasticity_alone_insufficient  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean:30  multiplySlots_zero  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean:31  multiplySlots_one  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean:32  multiplySlots_two  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean:33  multiplySlots_three  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean:34  multiplySlots_four  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean:264  radixSlots_base  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean:266  radixSlots_acc  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean:268  radixSlots_digit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean:270  radixSlots_out  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean:272  radixSlots_counter  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/HornerMachine.lean:274  radixSlots_scratch  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean:31  tapes_inl  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean:34  tapes_inr  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/MachineEmbedding.lean:203  liftExecutionInTime_steps  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/MachinePrimitives.lean:18  advance_none  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/MachinePrimitives.lean:21  advance_some  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/StackDSL.lean:134  advance_some  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/StackDSL.lean:222  machine_init  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/StackDSL.lean:228  machine_halt  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean:27  put_state  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean:29  flag_state  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean:31  flag_tape  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean:38  flag_flag  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/CookLevin/StackDSLOps.lean:41  put_flag  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/FiniteAlphabet.lean:360  restrictPolyTime_time  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/FiniteComposition.lean:293  code_left  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/FiniteComposition.lean:296  code_right  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/PolyTime.lean:395  flip_bind_some  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/PolyTime.lean:468  map_refl_invFun_out  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/QMAClassical.lean:144  qmaCNOTPermutation_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Complexity/QMAReversible.lean:50  notGates_length  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Computability/CounterUniversality/CounterMachine.lean:41  run_zero  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Computability/CounterUniversality/MacroMachine.lean:275  mod5_val  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean:46  symbol_zero  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean:53  pack_nil  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean:54  pack_cons  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean:95  values_inl  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean:96  values_inr  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean:197  initValues_main  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean:198  initValues_rev  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Computability/CounterUniversality/TuringSimulation.lean:199  initValues_input  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:1340  eigApprox_eq  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:1346  computableEigenvalues_approx  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:1977  prefixChanges_n  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:1980  prefixChanges_zero  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ComputableAnalysis/FiniteDimSpectral.lean:1998  countEigsBelow_eq_prefixChanges  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean:465  coordProj_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean:823  cosRidge_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean:1560  toothIter_zero  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean:1562  toothIter_succ  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean:3818  uniformPLApprox_eq_plReluSum  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ComputableAnalysis/NeuralApproximation.lean:5379  multiplyViaYarotskyDeep_eq_polarisation  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ComputableAnalysis/SturmCount.lean:98  blockHerm_submatrix_eigenvalues  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ComputableAnalysis/SturmCount.lean:118  blockCount_n  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean:218  canonicalImpossibilityTriangle_no_cloning  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean:224  canonicalImpossibilityTriangle_no_signaling  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ConstructorTheory/ImpossibilityTriangle.lean:230  canonicalImpossibilityTriangle_mass_gap  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ConstructorTheory/Task.lean:221  task_compose_id_left  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ConstructorTheory/Task.lean:226  task_compose_id_right  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Holography/BekensteinBousso.lean:220  canonicalBekensteinBoussoTriangle_bekenstein  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Holography/BekensteinBousso.lean:225  canonicalBekensteinBoussoTriangle_bousso  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Holography/BekensteinBousso.lean:231  canonicalBekensteinBoussoTriangle_saturation  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Holography/BekensteinBousso.lean:375  canonicalTetrahedron_toTriangle  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Holography/BekensteinBousso.lean:381  canonicalTetrahedron_dynamic  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Holography/BekensteinBousso.lean:472  face_static_triangle_eq  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/InformationTheory/BayesMixture.lean:294  fst_mixJoint_prob  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/InformationTheory/JointDistribution.lean:121  fst_prob  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/InformationTheory/JointDistribution.lean:124  snd_prob  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/InformationTheory/JointDistribution.lean:149  prod_prob  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/InformationTheory/PrequentialProgress.lean:573  darkStream_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/InformationTheory/ShannonEntropy.lean:239  dirac_prob  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean:206  canonicalTriangle_landauer  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean:211  canonicalTriangle_szilard  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean:216  canonicalTriangle_speed_limit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean:412  canonicalTetrahedron_toTriangle  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean:417  canonicalTetrahedron_operational  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/InformationThermodynamics/ThermoTriangle.lean:524  face_theoretical_triangle_eq  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/InformationThermodynamics/UltimateLaptop.lean:290  liter_laptop_lloyd_ceiling  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/InformationThermodynamics/UltimateLaptop.lean:296  black_hole_computer_lloyd_ceiling  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/InformationThermodynamics/UltimateLaptop.lean:310  liter_and_black_hole_share_ops_ceiling  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Interpretability/FuelBoundedAgreeBF.lean:434  gapOracle_isSome  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Interpretability/HiddenSymmetry.lean:282  schwarzschild_rr_entry  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Interpretability/ParetoMDL.lean:304  fitDescriptionLength_eq_mdl  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ItFromBit/TuringComplete.lean:3814  mkBFState_tape  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/AwarenessRevElephantBridge.lean:203  P_to_Q_partial_closure_via_awareness  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/ChiangTest.lean:234  transcriptIsFiction_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/ChiangTest.lean:251  wordDocumentReductio_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/ChiangTest.lean:264  textIsDeepfakeMedium_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/ChiangTest.lean:275  firstPersonIsDishonest_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/ChiangTest.lean:286  embodimentRequired_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/ChiangTest.lean:296  moralReasoningIsSubjective_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/ChiangTest.lean:304  moralAgencyNeedsLiability_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/ChiangTest.lean:315  thoughtExperimentMustFollowImplications_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/CompressionIntelligence.lean:299  entropyIsExpectedSurprisal_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/CompressionIntelligence.lean:308  entropyIsCompressionLimit_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/CompressionIntelligence.lean:317  kraftBoundsCodeLengths_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/CompressionIntelligence.lean:324  crossEntropyUpperBoundsEntropy_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/CompressionIntelligence.lean:333  crossEntropyIsPretrainingLoss_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/CompressionIntelligence.lean:350  compressionIsIntelligence_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/CompressionIntelligence.lean:362  optimalCompressorIsIdeal_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/CompressionIntelligence.lean:373  scalingApproachesEntropyFloor_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/CompressionIntelligence.lean:707  zippingRecoversLanguageTrees_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/CompressionIntelligence.lean:718  crossEntropyIsMismatchedCodeCost_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/CompressionIntelligence.lean:729  crossEntropyMinimizedAtTruth_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/CompressionIntelligence.lean:739  crossEntropyIsAsymmetric_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/CompressionIntelligence.lean:753  pretrainingLossIsAvgSurprisal_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/CompressionIntelligence.lean:766  onlyLogMakesTruthOptimal_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/CompressionIntelligence.lean:778  distillationSoftensTheTarget_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/CompressionIntelligence.lean:789  klIsWastedBits_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/CompressionIntelligence.lean:807  trainingLLMsIsCompression_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/GlobalWorkspace.lean:317  verbalReportCausal_reception  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/GlobalWorkspace.lean:327  directedModulation_reception  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/GlobalWorkspace.lean:335  internalReasoningMediated_reception  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/GlobalWorkspace.lean:344  flexibleBroadcast_reception  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/GlobalWorkspace.lean:355  automaticBypass_reception  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/GlobalWorkspace.lean:368  smallVariancePrivileged_reception  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/GlobalWorkspace.lean:378  layerBandedRegimes_reception  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/GlobalWorkspace.lean:389  evalAwarenessConcealed_reception  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/GlobalWorkspace.lean:404  assistantSelfMonitoring_reception  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/GlobalWorkspace.lean:416  reflectionShapesBehavior_reception  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/GlobalWorkspace.lean:426  jlensApproximatesWorkspace_reception  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/GlobalWorkspace.lean:438  phenomenalUnderdetermination_reception  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/GlobalWorkspace.lean:450  monitoringSufficiency_reception  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/LanguageOfThought.lean:299  languageNetworkSilentInDeduction_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/LanguageOfThought.lean:309  aphasicsReasonAtControlLevel_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/LanguageOfThought.lean:319  inductionRecruitsMultipleDemand_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/LanguageOfThought.lean:329  deductionDissociatesFromMultipleDemand_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/LanguageOfThought.lean:345  reportMediumNeedNotBeThoughtMedium_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/LanguageOfThought.lean:355  dissociationIsNotEncapsulation_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/LanguageOfThought.lean:365  closureIsExecutionNotExpression_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/LanguageOfThought.lean:375  faithfulRelabellingIsFree_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/LanguageOfThought.lean:391  formalizationImprovesReasoning_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/LanguageOfThought.lean:402  linguisticVaguenessObstructsInference_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/LanguageOfThought.lean:415  singleChannelReportIsNotIndependentEvidence_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/LanguageOfThought.lean:426  logicalFormatPositivelyCharacterized_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/LanguageOfThought.lean:437  languageIsSpecialAmongCompressionTools_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/LanguageOfThought.lean:447  developmentalOriginOfTheDissociation_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean:165  toVExprCtx_nil  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/Lean4LeanAdapter.lean:167  toVExprCtx_cons  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:529  pSubsetNP_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:533  pEqNPIffNPSubsetP_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:539  pNeNP_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:546  cookLevin_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:551  karpThreeSat_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:557  modelRobustness_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:564  closureProperties_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:583  unboundedAsymmetry_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:588  boundedSearchIsFinite_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:594  finiteDataDoesNotFixGrowth_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:599  polynomialBelowExponential_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:604  clauseFalsifiedOneEighth_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:609  firstMomentBound_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:614  firstMomentThreshold_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:623  rigorousBracket_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:629  cavityPrediction_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:637  thresholdConstantExists_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:644  easyHardEasy_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:651  firstMomentCellN60_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:659  searchVerifyRatio_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:664  bruteForceExceedsUniverse_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:670  bruteForceExceedsLaptop_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:677  groverOptimal_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/PvsNPCompiled.lean:682  physicalNPHardness_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean:188  anamorphosis_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean:198  blocked_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean:209  cornucopia_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean:227  diagonalisation_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/RevElephantTaxonomy.lean:241  phantom_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1040  universeHistoryComputable_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1058  shortestProgramNotFindable_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1075  incrementalCompressionSearch_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1084  newtonCompressesFallingApples_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1101  relativityYieldsFurtherProgress_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1115  lifelongStreamFitsInBrain_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1125  storeEverything_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1139  predictorsAreCompressors_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1151  rewardIsBitsSaved_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1167  oldCompressorOnGrownHistory_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1178  rewardInsideItsOwnHistory_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1197  controllerMaximisesExpectedProgress_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1211  maximizeLearningCurveSteepness_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1225  universalMethodsAndConstantSlowdowns_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1244  resourceChargedMeasure_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1257  pastExplanationHelpsFuture_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1271  curiosityMayKillTheCat_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1286  symbolsAreByproducts_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1298  selfSymbolProfits_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1310  selfSymbolCalledConscious_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1324  beautyProportionalToBits_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1337  prototypeFaceIsBeautiful_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1353  mostBeautifulIsShortest_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1363  interestingnessIsDerivative_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1373  beautifulNotNecessarilyInteresting_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1384  interestingWhileProcessNotOver_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1398  darkRoomIsBoring_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1411  whiteNoiseIsBoring_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1426  traditionalSurpriseRejected_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1439  boredByApparentlyIncompressible_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1446  discoveryIsLargeBreakthrough_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1459  observerIsAParameter_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1470  musicNeitherFamiliarNorWeird_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1478  twelveToneRatios_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1491  wholeShorterThanParts_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1507  knownJokeNotFunny_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1523  unsupervisedLearningIsCompression_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1539  improvementNotError_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1560  noiseLeavesParametersUnchanged_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1574  klRewardIsInformationGain_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1584  ittiBaldiExplainsAttention_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1595  s4CitationRecords_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1603  algorithmicZeroSumGames_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1611  intrinsicSpeedsExternal_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1629  progressMeasureExamples_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1641  figuresNeedFewBits_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1655  computableProgressMeasure_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1666  rewardStrongestAtFastestImprovement_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1678  rewardVanishesAtPerfection_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean:1706  interpretiveAndHistoricalRemarks_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/Soundness.lean:640  bf_echo_reproduces_byte  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TaoICM.lean:530  crisisInValuesMirrorsFoundations_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TaoICM.lean:539  capabilityConjectureIsAFamily_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TaoICM.lean:550  analysisIsOrthogonalToCapability_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TaoICM.lean:560  goalsWereCorrelatedThenDiverge_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TaoICM.lean:571  goodhartAppliesToProofMetrics_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TaoICM.lean:581  problemSolvingIsAFlowNetwork_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TaoICM.lean:590  accelerationSaturatesAtTheBottleneck_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TaoICM.lean:597  backlogsAccumulateAtOverfedStages_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TaoICM.lean:606  scarcityToAbundanceIsARegimeChange_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TaoICM.lean:622  aiExpositionInvertsEmphasis_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TaoICM.lean:635  frictionIsInformationNotNoise_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TaoICM.lean:647  verificationCanOutrunUnderstanding_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TaoICM.lean:661  digestionIsUnderweightedVsGeneration_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TaoICM.lean:667  communityAcceptanceIsExternal_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TaoICM.lean:675  expertTalkGateIsTheRightRule_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TaoICM.lean:682  valuesMustBeCodified_exhibit  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:463  modularAdditionIsACircle_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:474  phaseDiagramHasAGoldilocksZone_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:484  descriptionLengthPredictsTheEurekaPoint_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:492  notAllFeaturesAreLinear_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:503  numbersLiveOnAHelix_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:511  familyTreesEmbedAsCones_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:523  hiddenSymmetryRediscovered_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:530  modularTrainingRevealsStructure_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:539  conceptsFormCrystalsAndLobes_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:547  latentSpacesHaveTypes_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:557  generalizationFromStarvation_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:566  algorithmsCanBeDistilledToCode_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:573  interpretabilityWillNotScale_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:584  modularityHasAGradientSignature_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:595  simplicityIsAScalarization_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:603  aiFeynmanRediscoversPhysics_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:613  extractableFractionRisesWithIntelligence_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:621  extractableDenominatorIsMeasurable_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:632  asymptoticInternalTransparency_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:642  autoverificationNearsSaturation_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:652  verificationIsEasierThanSearch_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:665  trustOnlyTheSpecAndTheChecker_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:670  untrustedAiCanBeAirGapped_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:678  verifiedToolsAreArriving_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Metatheory/TegmarkIPAM.lean:692  deployTheToolNotTheMind_verdict  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Pregeometry/FaithfulEmbedding.lean:420  pointSpacetime_volume_zero  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Pregeometry/Triangle.lean:189  canonicalTriangle_causal_set  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Pregeometry/Triangle.lean:194  canonicalTriangle_spin_network  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Pregeometry/Triangle.lean:199  canonicalTriangle_lqc_bounce  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Pregeometry/Triangle.lean:324  canonicalTetrahedron_toTriangle  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Pregeometry/Triangle.lean:329  canonicalTetrahedron_operational  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Probability/BornRuleFromBits.lean:205  bornProbability_self  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Probability/BornRuleFromBits.lean:385  born_probability_consistent_with_QM  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ProofEconomy/LiveRoad.lean:273  remaining_def  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ProofEconomy/LiveRoad.lean:313  stageNet_capacity  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ProofEconomy/LiveRoad.lean:351  liveRoadNet_stageCaps  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ProofEconomy/LiveRoad.lean:356  liveRoadNet_capacity  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ProofEconomy/LiveRoad.lean:364  liveRoadDownstream_capacity  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ProofEconomy/Pipeline.lean:311  Net.parallel_capacity  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ProofEconomy/Pipeline.lean:426  taoChain_capacity  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/ProofEconomy/Pipeline.lean:455  taoNet_capacity  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/QuantumDarwinism/BroadcastCircuit.lean:158  ghzVec_literal  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/QuantumDarwinism/DiagonalEnergy.lean:99  diagRealOp_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/QuantumDarwinism/DiagonalEnergy.lean:104  diagonalOp_eq_diagRealOp  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean:125  diagonalOp_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean:181  diagonalDensityOperator_op  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/QuantumDarwinism/DiagonalEntropy.lean:384  uniformTwo_prob  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/QuantumDarwinism/RegionCapacity.lean:293  casBroadcastSetupH_ρ_S  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/TrianglePattern.lean:157  rho1_eq_commonRole  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/TrianglePattern.lean:247  infoThermoFamilyAbstract_commonRole  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/TrianglePattern.lean:289  holographicFamilyAbstract_commonRole  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/TrianglePattern.lean:334  pregeometricFamilyAbstractAtMin_commonRole  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:180  Dimension.add_length  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:181  Dimension.add_mass  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:182  Dimension.add_time  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:183  Dimension.add_current  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:184  Dimension.add_temperature  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:185  Dimension.add_amount  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:186  Dimension.add_luminosity  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:187  Dimension.neg_length  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:188  Dimension.neg_mass  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:189  Dimension.neg_time  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:190  Dimension.neg_current  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:191  Dimension.neg_temperature  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:192  Dimension.neg_amount  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:193  Dimension.neg_luminosity  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:194  Dimension.zero_length  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:195  Dimension.zero_mass  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:196  Dimension.zero_time  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:197  Dimension.zero_current  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:198  Dimension.zero_temperature  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:199  Dimension.zero_amount  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:200  Dimension.zero_luminosity  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:201  Dimension.nsmul_length  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:202  Dimension.nsmul_mass  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:203  Dimension.nsmul_time  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:204  Dimension.nsmul_current  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:205  Dimension.nsmul_temperature  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:206  Dimension.nsmul_amount  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:207  Dimension.nsmul_luminosity  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:208  Dimension.zsmul_length  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:209  Dimension.zsmul_mass  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:210  Dimension.zsmul_time  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:211  Dimension.zsmul_current  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:212  Dimension.zsmul_temperature  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:213  Dimension.zsmul_amount  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:214  Dimension.zsmul_luminosity  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:215  Dimension.sub_length  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:216  Dimension.sub_mass  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:217  Dimension.sub_time  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:218  Dimension.sub_current  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:219  Dimension.sub_temperature  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:220  Dimension.sub_amount  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:221  Dimension.sub_luminosity  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:277  Dimension.temperature_length  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:279  Dimension.temperature_mass  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:281  Dimension.temperature_time  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:283  Dimension.temperature_current  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:285  Dimension.temperature_temperature  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:287  Dimension.temperature_amount  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:289  Dimension.temperature_luminosity  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:292  Dimension.frequency_length  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:294  Dimension.frequency_mass  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:296  Dimension.frequency_time  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:298  Dimension.frequency_current  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:300  Dimension.frequency_temperature  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:302  Dimension.frequency_amount  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:304  Dimension.frequency_luminosity  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:433  val_ofReal  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:453  val_zero  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:454  val_add  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:456  val_neg  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:458  val_sub  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:460  val_smul  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:468  val_mul  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:476  val_div  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:484  val_zpow  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Foundations/Units.lean:493  val_cast  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/ChartedPathTransport.lean:78  equiv_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/Connection.lean:926  pathVelocity_const_basePoint  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/CrossChartLift.lean:147  chartPoint_def  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean:193  sqrtShear_bottom  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean:196  sqrtShear_top  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean:199  sqrtShear_right  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/CubicRateRefuted.lean:202  sqrtShear_left  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:974  doubling_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:975  doubling_inv_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/GaugeTransformation.lean:976  unitShift_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/HorizontalLiftPicard.lean:409  linearDrift_drift  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/LocalTriviality.lean:340  coord_def  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/LocalTriviality.lean:343  sect_def  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/LocalTriviality.lean:440  restrict_coord  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/LocalTriviality.lean:444  restrict_sect  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/MatrixHorizontalLift.lean:849  entryL_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/NormedBaseFrame.lean:57  gaugeForm_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/NormedBasePullback.lean:53  pullback_form  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/ParallelTransportAlong.lean:236  fibreCoordPath_const  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/QuaternionBaseManifold.lean:43  ambientForm_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/QuaternionBaseManifold.lean:67  connectionForm_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/QuaternionSphere.lean:49  coe_unitaryEquiv  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/QuaternionSphere.lean:136  connectionForm_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/SmoothPlanarConnection.lean:48  baseForm_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/SmoothPlanarConnection.lean:66  form_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/SmoothPlanarConnection.lean:156  form_along  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/SmoothPlanarConnection.lean:235  gaugeForm_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean:1358  quatI_re  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean:1359  quatJ_re  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Geometry/FiberBundle/UnitaryBundleLift.lean:3062  squareHolonomy_bound_eq  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Mathlib/ULiftInnerProduct.lean:95  ULift.inner_def  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Mathlib/ULiftInnerProduct.lean:99  ULift.inner_up  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/CondensedMatter/TightBinding.lean:352  ofCLM_shift_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean:118  entropy_eq_area_div_four  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean:136  temperature_eq  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean:195  dimension_determined_by_Lambda  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/GUT/CouplingUnification.lean:402  protonLifetime_scaling_eq_from_gut  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/GUT/StandardModelGroup.lean:503  weinbergAngle_GUT_value  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/Axioms/CausalMixin.lean:283  minkowskiGlobHyp_causal_order_is_minkowskiPrecedes  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/Axioms/CausalMixin.lean:320  minkowskiRegionIncl_refl  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/Axioms/CausalMixin.lean:325  minkowskiRegionIncl_trans  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/Axioms/CausalMixin.lean:332  minkowskiRegionEmbed_incl  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/Axioms/CausalMixin.lean:425  causalSymmetry_embed_comm  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/Axioms/MinkowskiCausal.lean:240  isLorentzMap_id  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/Axioms/PoincareGroup.lean:320  RestrictedLorentzGroup.mul_val  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/Axioms/PoincareGroup.lean:322  RestrictedLorentzGroup.one_val  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/Axioms/PoincareGroup.lean:324  RestrictedLorentzGroup.inv_val  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:46  translate_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/Axioms/SchwartzTestFunctions.lean:73  integral_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/Constructive/HaarPointExpectation.lean:92  coe_negOneSU2  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:324  loopHolonomy_nil  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/Constructive/LatticeRectangle.lean:327  loopHolonomy_cons  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/Constructive/RectangleHaarPoint.lean:99  hits_nil  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean:174  halvingSteps_coupling_in  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean:177  halvingSteps_coupling_out  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean:364  oneLoopSteps_coupling_in  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/Constructive/RenormalizationGroupStatementAudit.lean:367  oneLoopSteps_coupling_out  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/FreeField/FockSpace.lean:1533  BosonNParticleSpaceAlg.inner_succ_eq  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/FreeField/FockSpace.lean:1544  BosonNParticleSpaceAlg.inner_zero_eq  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/FreeField/FockSpace.lean:3441  prependCons_eq_cons  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/FreeField/FockSpace.lean:3444  prependCons_zero  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/QFT/FreeField/FockSpace.lean:3447  prependCons_succ  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/Quantum/CHSHExpectation.lean:98  pauliObservables_operator  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/Quantum/CoulombGreen.lean:26  conjugatePairing_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/Quantum/GridEntropy.lean:71  reducedMState_matrix  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/Quantum/GridEntropy.lean:75  vonNeumannEntropy_eq_library  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/Quantum/GridLocalAction.lean:23  asMap_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/Quantum/GridLocalOperator.lean:37  splitOperator_zero  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/Quantum/GridLocalOperator.lean:44  splitOperator_add  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/Quantum/GridLocalOperator.lean:47  splitOperator_smul  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/Quantum/GridLocalOperator.lean:55  splitOperator_conjTranspose  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/Quantum/GridUnitaryGround.lean:40  unitaryStateEquiv_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/Quantum/HarmonicOscillator.lean:1266  hermiteFunction_succ_eq  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Physics/Quantum/MerminGHZ.lean:205  vKron_apply  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Targets/ConstructiveProofChain.lean:520  chain_has_ten_steps  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Targets/ConstructiveProofChain.lean:542  three_steps_proved  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Targets/ConstructiveProofChain.lean:551  three_steps_sorry  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Targets/ConstructiveProofChain.lean:565  four_steps_partial  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Targets/ConstructiveProofChain.lean:598  toyModel_proved  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Targets/ConstructiveProofChain.lean:603  bakryEmery_proved  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Targets/HolographicEntropyCone.lean:307  EntropyVector.add_S  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Targets/HolographicEntropyCone.lean:310  EntropyVector.smul_S  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Targets/HolographicEntropyCone.lean:520  ghzModel_S  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Topology/PresentationVanKampen.lean:111  fundamentalGroup_mul_def  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Util/AssertNotVacuous.lean:189  _anv_refl_eq  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Util/AssertNotVacuous.lean:201  _anv_real_eq  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Validation/CosmologyGravity/CyclicUniverseTest.lean:492  derived_dS_temperature_eV_eq  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean:633  chshCorpus_length  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Validation/QuantumInfo/CHSHPrediction.lean:40  chshPredictionCorpus_length  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean:213  merminExpansionCorpus_length  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Validation/SATHardnessTest.lean:684  sat3_popper_cell_observed_zero  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Validation/SATHardnessTest.lean:748  sat3_verify_n60_a426  (definitional_rfl: proved by rfl (unfolds definition to itself))
+  [33mMEDIUM  [0m PhysProof/Wheeler/Architecture.lean:193  ofParallel_globalStep  (definitional_rfl: proved by rfl (unfolds definition to itself))
+
+  [36mTRACKED-VACUOUS: 1 tautological proofs are honestly demoted (proof_kind=vacuous):[0m
+    gluonRep_dim (PhysProof/Algebra/LieGroup/Representations.lean:1613)
+
+======================================================================
+  Summary: 0 critical, 0 high, 592 medium, 0 low
+    definitional_rfl: 592
+  Tracked-vacuous in sorry-db: 1
+======================================================================
+
+=== Proof Chain Lint (14 steps) ===
+
+No mismatches found.
+
+ADVISORIES (3) — sorry-free and genuine, but axiom-backed:
+------------------------------------------------------------------------
+  Lattice Gauge Theory (Physics.QFT.Constructive.LatticeGaugeTheory)
+    `proved` via genuine `wilsonAction_gauge_invariant`, but the node's axiom closure holds 1: transferMatrix_spectral_square_root_exists
+  Cluster Expansion (Physics.QFT.Constructive.ClusterExpansion)
+    status `partial` while `cluster_expansion_convergence` is genuine, the file is sorry-free and the axiom closure is empty — confirm the modesty is about unproved CONTENT, not stale bookkeeping
+  Bakry-Emery Curvature (Algebra.LieGroup.MatrixLieGroup)
+    `proved` via genuine `bakryEmeryCurvature_SUN`, but the node's axiom closure holds 1: su_n_simply_connected_axiom
+
+CONSISTENT (14):
+  Lattice Gauge Theory
+  Transfer Matrix
+  Cluster Expansion
+  Thermodynamic Limit
+  Renormalization Group
+  Continuum Limit
+  Wick Rotation
+  OS Reconstruction
+  Non-Triviality
+  Mass Gap
+  2D Yang-Mills Validation
+  Bakry-Emery Curvature
+  KP Margin
+  Split Property + Petz Recovery
+
+Total: 0 mismatches, 14 consistent, 3 advisory
+dashboard/src/html/glossary.js:
+  [medium] text "spectral-bridge" -> #berry-keating  (slug "spectral-bridge" differs from href)
+  [medium] text "Yang-Mills" -> #mass-gap  (slug "yang-mills" differs from href)
+  [medium] text "digital-physics bootstrap" -> #digital-physics-bootstrap  (slug "digital-physics" differs from href)
+  [medium] text "information-theoretic laws" -> #wheeler-universe  (slug "information-theoretic" differs from href)
+  [medium] text "information-physics" -> #wheeler-universe  (slug "information-physics" differs from href)
+  [medium] text "first-person voice" -> #first-person-voice-tension  (slug "first-person" differs from href)
+  [medium] text "permanent-by-design" -> #permanent-admission  (slug "permanent-by-design" differs from href)
+  [medium] text "first-person voice" -> #first-person-voice-tension  (slug "first-person" differs from href)
+  [medium] text "CANDOR-disclosed" -> #candor-degenerate-witness  (slug "candor-disclosed" differs from href)
+  [medium] text "permanent-by-design" -> #permanent-admission  (slug "permanent-by-design" differs from href)
+  [medium] text "first-person voice tension" -> #first-person-voice-tension  (slug "first-person" differs from href)
+  [medium] text "self-adjoint operator" -> #self-adjoint-operator  (slug "self-adjoint" differs from href)
+  [medium] text "self-adjointness" -> #self-adjoint-operator  (slug "self-adjointness" differs from href)
+  [medium] text "self-adjoint" -> #self-adjoint-operator  (slug "self-adjoint" differs from href)
+  [medium] text "essential self-adjointness" -> #essential-self-adjointness  (slug "self-adjointness" differs from href)
+  [medium] text "essential self-adjointness" -> #essential-self-adjointness  (slug "self-adjointness" differs from href)
+  [medium] text "essential self-adjointness" -> #essential-self-adjointness  (slug "self-adjointness" differs from href)
+  [medium] text "self-adjoint" -> #self-adjoint-operator  (slug "self-adjoint" differs from href)
+  [medium] text "self-adjoint" -> #self-adjoint-operator  (slug "self-adjoint" differs from href)
+  [medium] text "self-adjoint" -> #self-adjoint-operator  (slug "self-adjoint" differs from href)
+  [medium] text "projection-valued measure" -> #pvm  (slug "projection-valued" differs from href)
+  [medium] text "projection-valued measure" -> #pvm  (slug "projection-valued" differs from href)
+  [medium] text "self-adjoint" -> #self-adjoint-operator  (slug "self-adjoint" differs from href)
+  [medium] text "grand-unification" -> #gut  (slug "grand-unification" differs from href)
+  [medium] text "projection-valued measure" -> #pvm  (slug "projection-valued" differs from href)
+  [medium] text "projection-valued measure" -> #pvm  (slug "projection-valued" differs from href)
+  [medium] text "Osterwalder-Schrader reconstruction" -> #os-reconstruction  (slug "osterwalder-schrader" differs from href)
+  [medium] text "projection-valued measure" -> #pvm  (slug "projection-valued" differs from href)
+  [medium] text "adjoint / self-adjointness" -> #essential-self-adjointness  (slug "self-adjointness" differs from href)
+  [medium] text "2D Yang-Mills" -> #yang-mills-2d  (slug "yang-mills" differs from href)
+  [medium] text "grand-unification" -> #gut  (slug "grand-unification" differs from href)
+  [medium] text "Yang-Mills" -> #yang-mills-2d  (slug "yang-mills" differs from href)
+  [medium] text "2D Yang-Mills" -> #yang-mills-2d  (slug "yang-mills" differs from href)
+  [medium] text "2D Yang-Mills" -> #yang-mills-2d  (slug "yang-mills" differs from href)
+  [medium] text "Lawvere fixed-point theorem" -> #lawvere-fixed-point  (slug "fixed-point" differs from href)
+  [medium] text "Lawvere fixed-point theorem" -> #lawvere-fixed-point  (slug "fixed-point" differs from href)
+  [medium] text "Lawvere fixed-point theorem" -> #lawvere-fixed-point  (slug "fixed-point" differs from href)
+  [medium] text "self-adjoint operator" -> #self-adjoint-operator  (slug "self-adjoint" differs from href)
+  [medium] text "essential self-adjointness" -> #essential-self-adjointness  (slug "self-adjointness" differs from href)
+  [medium] text "Yang-Mills prize problem" -> #mass-gap  (slug "yang-mills" differs from href)
+  [medium] text "Yang-Mills theory" -> #yang-mills-2d  (slug "yang-mills" differs from href)
+  [medium] text "Osterwalder-Schrader reconstruction" -> #os-reconstruction  (slug "osterwalder-schrader" differs from href)
+  [medium] text "curvature 2-form" -> #curvature-2form  (slug "2-form" differs from href)
+  [medium] text "SU(2) spin-j irreps" -> #su2-irrep  (slug "spin-j" differs from href)
+  [medium] text "SU(2) spin-j irreps" -> #su2-irrep  (slug "spin-j" differs from href)
+  [medium] text "curvature 2-form" -> #curvature-2form  (slug "2-form" differs from href)
+  [medium] text "path-integral action" -> #path-integral-action  (slug "path-integral" differs from href)
+  [medium] text "A3 honest self-accounting" -> #a3-honest-self-accounting  (slug "self-accounting" differs from href)
+  [medium] text "A3 honest self-accounting" -> #a3-honest-self-accounting  (slug "self-accounting" differs from href)
+  [medium] text "Bekenstein-Hawking entropy" -> #bekenstein-hawking-entropy  (slug "bekenstein-hawking" differs from href)
+  [medium] text "Ryu-Takayanagi" -> #holographic-entropy  (slug "ryu-takayanagi" differs from href)
+  [medium] text "one-parameter unitary group" -> #one-parameter-unitary-group  (slug "one-parameter" differs from href)
+  [medium] text "Wightman-axiom" -> #wightman  (slug "wightman-axiom" differs from href)
+  [medium] text "essential self-adjointness" -> #essential-self-adjointness  (slug "self-adjointness" differs from href)
+  [medium] text "non-local realism" -> #nonlocal-realism  (slug "non-local" differs from href)
+  [medium] text "grand-unification" -> #gut  (slug "grand-unification" differs from href)
+  [medium] text "grand-unification" -> #gut  (slug "grand-unification" differs from href)
+  [medium] text "2D Yang-Mills" -> #yang-mills-2d  (slug "yang-mills" differs from href)
+  [medium] text "the self-excited circuit" -> #wheeler-universe  (slug "self-excited" differs from href)
+  [medium] text "state-vector realism" -> #state-vector-realism  (slug "state-vector" differs from href)
+  [medium] text "Bekenstein-Hawking entropy" -> #bekenstein-hawking-entropy  (slug "bekenstein-hawking" differs from href)
+  [medium] text "compression-is-intelligence" -> #compression-intelligence  (slug "compression-is-intelligence" differs from href)
+  [medium] text "source-coding theorem" -> #source-coding-theorem  (slug "source-coding" differs from href)
+  [medium] text "prefix-free" -> #prefix-free-code  (slug "prefix-free" differs from href)
+  [medium] text "up-to-$O(1)$" -> #asymptotic-additive-constant  (slug "up-to" differs from href)
+  [medium] text "prefix-free" -> #prefix-free-code  (slug "prefix-free" differs from href)
+  [medium] text "register-machine" -> #register-machine-model  (slug "register-machine" differs from href)
+  [medium] text "self-verification chain" -> #self-verification-chain  (slug "self-verification" differs from href)
+  [medium] text "In-Verse Elephant" -> #revelephant  (slug "in-verse" differs from href)
+  [medium] text "self-verification chain" -> #self-verification-chain  (slug "self-verification" differs from href)
+  [high] text "spectral-gap undecidability" -> #spectral-gap-undecidability  (slug "spectral-gap" differs from href)
+  [medium] text "register-machine model" -> #register-machine-model  (slug "register-machine" differs from href)
+  [medium] text "source-coding" -> #kraft  (slug "source-coding" differs from href)
+  [high] text "honest-count" -> #proof-kind  (slug "honest-count" differs from href)
+  [medium] text "Yang-Mills Construction Charter" -> #charter  (slug "yang-mills" differs from href)
+  [medium] text "axiom-discharged" -> #proof-kind  (slug "axiom-discharged" differs from href)
+  [medium] text "22-dimension integrity audit" -> #integrity  (slug "22-dimension" differs from href)
+  [medium] text "axiom-discharged" -> #axiom-discharge  (slug "axiom-discharged" differs from href)
+  [medium] text "file-confidence" -> #confidence  (slug "file-confidence" differs from href)
+  [medium] text "permanent-by-design" -> #permanent-admission  (slug "permanent-by-design" differs from href)
+  [medium] text "statement-verification" -> #conditional-form  (slug "statement-verification" differs from href)
+  [medium] text "Yang-Mills Construction Charter" -> #charter  (slug "yang-mills" differs from href)
+  [medium] text "BF-computable" -> #it-from-bit  (slug "bf-computable" differs from href)
+  [medium] text "essentially self-adjoint" -> #essential-self-adjointness  (slug "self-adjoint" differs from href)
+  [medium] text "Bekenstein-Hawking entropy" -> #bekenstein-hawking-entropy  (slug "bekenstein-hawking" differs from href)
+  [medium] text "weak-gravity bound" -> #weak-gravity-bound  (slug "weak-gravity" differs from href)
+  [medium] text "Ryu-Takayanagi entropy" -> #holographic-entropy  (slug "ryu-takayanagi" differs from href)
+  [medium] text "Myrheim-Meyer" -> #myrheim-meyer-dimension  (slug "myrheim-meyer" differs from href)
+  [medium] text "In-Verse Elephant" -> #revelephant  (slug "in-verse" differs from href)
+  [medium] text "instance-implicit arguments" -> #implicit-arguments  (slug "instance-implicit" differs from href)
+  [medium] text "non-effective" -> #computable-real  (slug "non-effective" differs from href)
+  [medium] text "definitional-equality" -> #rfl-defeq  (slug "definitional-equality" differs from href)
+  [medium] text "shaped-not-proven" -> #shaped-vs-proven  (slug "shaped-not-proven" differs from href)
+  [medium] text "fuel-bounded execution" -> #fuel-bounded-execution  (slug "fuel-bounded" differs from href)
+  [medium] text "self-reference / diagonalization" -> #self-reference-diagonalization  (slug "self-reference" differs from href)
+  [medium] text "type-class" -> #lean-class  (slug "type-class" differs from href)
+  [medium] text "proof-irrelevant" -> #proof-irrelevance  (slug "proof-irrelevant" differs from href)
+  [medium] text "candor-degenerate witness" -> #candor-degenerate-witness  (slug "candor-degenerate" differs from href)
+  [high] text "inner-product (Hilbert) spaces" -> #inner-product-space  (slug "inner-product" differs from href)
+  [high] text "inner-product space" -> #inner-product-space  (slug "inner-product" differs from href)
+  [high] text "inner-product space" -> #inner-product-space  (slug "inner-product" differs from href)
+  [medium] text "tensor-product space" -> #hilbert-tensor-product  (slug "tensor-product" differs from href)
+  [medium] text "self-adjoint operators" -> #self-adjoint-operator  (slug "self-adjoint" differs from href)
+  [medium] text "self-adjoint operators" -> #self-adjoint-operator  (slug "self-adjoint" differs from href)
+  [medium] text "degenerate-witness" -> #candor-degenerate-witness  (slug "degenerate-witness" differs from href)
+  [medium] text "degenerate-witness" -> #candor-degenerate-witness  (slug "degenerate-witness" differs from href)
+  [medium] text "empty-type" -> #pempty-punit  (slug "empty-type" differs from href)
+  [medium] text "essential self-adjointness" -> #essential-self-adjointness  (slug "self-adjointness" differs from href)
+  [medium] text "2D Yang-Mills" -> #yang-mills-2d  (slug "yang-mills" differs from href)
+  [medium] text "Bekenstein-Hawking entropy" -> #bekenstein-hawking-entropy  (slug "bekenstein-hawking" differs from href)
+  [medium] text "Ryu-Takayanagi" -> #holographic-entropy  (slug "ryu-takayanagi" differs from href)
+docs/DASHBOARD-GLOSSARY.md: clean
+
+111 semantic-link finding(s) — review each for wrong-target drift (see session 289)
+Glossary coverage:
+  entries: 542 | UI anchor refs: 40
+  HARD — every UI->glossary link resolves. clean.
+=== Citation Lint ===
+
+Sorry tokens scanned: 68
+  With REFERENCE:     11 (16%)
+  With SORRY STATUS:  0 (0%)
+  Missing citation:   57
+
+FILES WITH UNCITED SORRYS:
+-
+
+8 uncited in PhysProof/Foundations/Metatheory/CompressionIntelligence.lean
+4 uncited in PhysProof/Foundations/Metatheory/LanguageOfThought.lean
+4 uncited in PhysProof/Foundations/Metatheory/HonestGaps.lean
+3 uncited in PhysProof/Foundations/Metatheory/TegmarkIPAM.lean
+3 uncited in PhysProof/Foundations/Metatheory/SchmidhuberCompiled.lean
+3 uncited in PhysProof/Foundations/Metatheory/ChiangTest.lean
+3 uncited in PhysProof/Foundations/Cognition/AwarenessBridge.lean
+3 uncited in PhysProof/Foundations/Awareness/Sun.lean
+2 uncited in PhysProof/Geometry/FiberBundle/Connection.lean
+2 uncited in PhysProof/Foundations/Metatheory/SheafOfSorries.lean
+2 uncited in PhysProof/Foundations/Metatheory/GlobalWorkspace.lean
+2 uncited in PhysProof/Foundations/InformationThermodynamics/GaiaSimulation.lean
+1 uncited in PhysProof/Util/AssertNotVacuous.lean
+1 uncited in PhysProof/Targets/YangMillsMassGap.lean
+1 uncited in PhysProof/Targets/GridAreaLaw.lean
+1 uncited in PhysProof/Physics/Quantum/HydrogenForm.lean
+1 uncited in PhysProof/Physics/Quantum/HarmonicOscillator.lean
+1 uncited in PhysProof/Physics/QFT/Constructive/WickRotation.lean
+1 uncited in PhysProof/Physics/QFT/Constructive/RenormalizationGroup.lean
+1 uncited in PhysProof/Physics/QFT/Constructive/LatticeLimit.lean
+1 uncited in PhysProof/Physics/QFT/Axioms/LCQFT.lean
+1 uncited in PhysProof/Physics/QFT/Axioms/HaagKastler.lean
+1 uncited in PhysProof/Linter.lean
+1 uncited in PhysProof/Interactive/Explore.lean
+1 uncited in PhysProof/Foundations/ProofEconomy/LiveRoad.lean
+1 uncited in PhysProof/Foundations/Metatheory/Soundness.lean
+1 uncited in PhysProof/Foundations/Metatheory/PvsNPCompiled.lean
+1 uncited in PhysProof/Foundations/ItFromBit/HardwareInTheLoop.lean
+1 uncited in PhysProof/Foundations/ConstructorTheory/InformationMedium.lean
+1 uncited in PhysProof/Analysis/FunctionalIntegral/ReflectionPositivity.lean
+
+WARNING: Citation coverage below 50%
+Current state: session=936, genuine=559, stuck=0, done=650
+
+No doc staleness detected — all cited values within tolerance.
+Pillar-link reconciliation (UI PILLAR_LINKS  vs  pillar-criteria.json)
+
+  yang-mills: 11 UI prefix(es), 10 criteria scope_path(s) — OK
+  bootstrap: 8 UI prefix(es), 5 criteria scope_path(s) — OK
+  gup: 3 UI prefix(es), 2 criteria scope_path(s) — OK
+  riemann: 4 UI prefix(es), 1 criteria scope_path(s) — OK
+  signed-riesz: no criteria entry by design (theorem-short) — 1 prefix(es) OK
+
+All pillar links reconcile with criteria (or are documented UI-only). ✓
+nolint audit: 19 current, 19 registered
+  No new suppressions
+Bound-widening check  (HEAD → index)
+  examined 0 validation file(s), compared 0 changed bound(s)
+  no bound widenings ✓
+AGENTS.md: fresh
+CLAUDE.md: fresh
+docs/PROJECT-CONTEXT.md: fresh
+README.md: fresh
+ROADMAP.md: fresh
+AUTONOMY.md: fresh
+DIRECTIVES.md: fresh
+PROTOCOLS.md: fresh
+OPERATIONS.md: fresh
+CONTRIBUTING.md: fresh
+docs/ARCHITECTURE.md: fresh
+docs/SESSION-PROTOCOL.md: fresh
+docs/VALIDATION-AS-PROOF.md: fresh
+docs/STRATEGY.md: fresh
+docs/AUDIT-PROTOCOL.md: fresh
+docs/QUICKSTART.md: fresh
+docs/WITNESS-DEPTH.md: fresh
+docs/FRONTIER-RESEARCH.md: fresh
+docs/DASHBOARD-GUIDE.md: fresh
+docs/DASHBOARD-GLOSSARY.md: fresh
+docs/PITCHES.md: fresh
+dashboard/src/html/client-app.js: fresh
+dashboard/src/html/glossary.js: fresh
+dashboard/src/lib/bundled-data.js: fresh
+
+{scanned: 24} of 24 listed doc files
+All doc files pass numeric-freshness check
+test-bound-widening: /tmp/tmp.RZOBz7lXdD
+
+Case A — widen one bound (expect exit 1):
+  ok   — exit code is 1
+  ok   — names the widened bound
+  ok   — does not flag the tightened bound
+  ok   — does not flag the unchanged bound
+  ok   — reports an upper-bound widening
+
+Case B — tighten one bound only (expect exit 0):
+  ok   — exit code is 0
+  ok   — reports no widenings
+
+Case C — changed bound is not a rational literal (expect exit 2):
+  ok   — exit code is 2
+  ok   — reports a parse error
+  ok   — names the offending bound
+
+Case D — widen theoreticalBound:= and ⊆ Set.Icc forms (expect exit 1):
+  ok   — exit code is 1
+  ok   — names the widened field bound
+  ok   — names the widened subset bound
+  ok   — reports a lower-bound widening
+  ok   — reports an upper-bound widening
+
+Case E — insert an anonymous instance above another (expect exit 0):
+  ok   — exit code is 0
+  ok   — reports no widenings
+
+PASS — all assertions held.
+  wrote .plg-confidence.json: 1505 analogies, mean 78.9/100
+================================================================
+HONESTY MACHINERY SELF-TEST — 10/10 detectors pass
+================================================================
+  [PASS] conditional-form       flagged=4
+  [PASS] axiom-discharge        flagged=7
+  [PASS] exfalso-vacuous        flagged=4
+  [PASS] vacuous                flagged=38
+  [PASS] unused-hypothesis      flagged=3
+  [PASS] totalised-operator-axiom flagged=2
+  [PASS] tautology              flagged=22
+  [PASS] degenerate-witness     flagged=6
+  [PASS] name-claim             flagged=3
+  [PASS] trust-factor           flagged=5
+================================================================
+Report: .honesty-self-test.json
+check-admission-tags: OK — 32 marked sorrys bound, 65 in-file markers, both directions clean
+=== Dashboard YAML Lint (478 files) ===
+
+WARNINGS (21):
+--------
+  WARN  [Analysis/Hermitian/CauchyInterlacing.lean]: missing recommended field 'ref'
+  WARN  [Analysis/Matrix/DeterminantDerivative.lean]: missing recommended field 'blocks'
+  WARN  [Analysis/UnboundedOperator/BorelGradeCalculus.lean]: missing recommended field 'ref'
+  WARN  [Analysis/UnboundedOperator/BorelSpectralSupport.lean]: missing recommended field 'ref'
+  WARN  [Analysis/UnboundedOperator/CalculusIdentification.lean]: missing recommended field 'ref'
+  WARN  [Foundations/ComputableAnalysis/SturmCount.lean]: missing recommended field 'ref'
+  WARN  [Foundations/QuantumDarwinism/ObjectivitySharpness.lean]: missing recommended field 'blocks'
+  WARN  [Geometry/FiberBundle/GeneralC1Assembly.lean]: missing recommended field 'blocks'
+  WARN  [Geometry/FiberBundle/MatrixHorizontalLift.lean]: missing recommended field 'blocks'
+  WARN  [Geometry/FiberBundle/UnitaryBundleLift.lean]: missing recommended field 'blocks'
+  WARN  [Physics/Quantum/CHSHExpectation.lean]: missing recommended field 'ref'
+  WARN  [Physics/Quantum/CoulombDiracPolynomialWitness.lean]: missing recommended field 'ref'
+  WARN  [Physics/Quantum/CoulombDiracQuantization.lean]: missing recommended field 'ref'
+  WARN  [Physics/Quantum/CoulombFiniteMass.lean]: missing recommended field 'ref'
+  WARN  [Validation/ParticlePhysics/Hydrogen2026Test.lean]: missing recommended field 'ref'
+  WARN  [Validation/ParticlePhysics/HydrogenDiracEnclosure.lean]: missing recommended field 'ref'
+  WARN  [Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean]: missing recommended field 'ref'
+  WARN  [Validation/ParticlePhysics/HydrogenRecoilTest.lean]: missing recommended field 'ref'
+  WARN  [Validation/QuantumInfo/CHSHPrediction.lean]: missing recommended field 'ref'
+  WARN  [Validation/QuantumInfo/SuperdenseCapacityTest.lean]: missing recommended field 'ref'
+  WARN  [Validation/Unified.lean]: missing recommended field 'ref'
+
+SUMMARY: 478/478 files fully valid
+  Errors:   0
+  Warnings: 21
+Degenerate-witness: mode-b (done, GATE) 27 [0 critical] / mode-a (open, advisory) 5 / registry violations 0 (registry entries: 5)
+  PLG: 439/478 node files have a plain-language analogy — 39 gap(s); 35 text-only (no metaphor SVG)
+  heartbeats: PLG 4 PLG-missing
+  emissions: cognitive events missing a plain-language analogy
+  journal: session-935.md — In-plain-language gloss ✓
+TRUST-FACTOR SUMMARY
+  declarations scored : 709 (+157 stale excluded)
+  mean / median       : 59.28 / 72.2
+  below 50            : 333 (done-only: 291)
+  decile histogram    : [83, 113, 71, 8, 58, 0, 14, 17, 28, 317]  [▂▃▂ ▁   ▁█]
+  delta vs prev       : mean +0.0; 0 changed, 0 new, 0 removed
+  ten lowest (done):
+       0.0  Wightman_to_OS  ← base(proof_kind=inhabitation_only)
+       0.0  geometry_to_gravity_unconditional  ← base(proof_kind=inhabitation_only)
+       0.0  gluonRep_dim  ← base(proof_kind=vacuous)
+       0.0  gravity_to_matter_unconditional  ← base(proof_kind=inhabitation_only)
+       0.0  quantumDiscord_nonneg  ← base(proof_kind=vacuous)
+       1.6  killingForm_negative_definite  ← axiom_closure_min_level
+       4.1  OS_massGap_implies_Wightman_massGap  ← axiom_closure_min_level
+       4.1  OS_reconstruction  ← axiom_closure_min_level
+       4.1  gribov_no_global_gauge  ← axiom_closure_min_level
+       4.1  neural_extends_bf_gap_detection  ← axiom_closure_min_level
+  report: .trust-factors.json
+============================================================
+  Proof Term Metrics
+============================================================
+
+  Theorem declarations:    22159
+    ...carrying a sorry:   41
+    (s854: this is every `.thmInfo` under `PhysProof`, including
+     auto-generated ones and sorry-bearing bodies. The honest-count
+     'proved' is a different, much smaller number -- see `make honest`.)
+  Average proof depth:     30
+  Maximum proof depth:     255 (PhysProof.dispatchBlock_matching_decBranch)
+  Noncomputable defs:      87
+
+proof-metrics GATE: green — kernel 41 == source 41 (open 9 + permanent 32), two independent instruments agreeing to the unit.
+============================================================
+  Full Axiom Audit (36221 declarations)
+============================================================
+
+  Declarations with sorry in proof term:  41
+  Noncomputable definitions:              87
+
+  No false-done entries detected.
+
+======================================================================
+PRE-ATTEMPT AXIOM GATE — totalised-operator identity scan
+  Axioms scanned:        136
+  Totalised operators:   2 (annihilation, creation)
+  Flagged:               0  (0 SUSPECT, 0 REVIEW)
+======================================================================
+  ✓ no totalised-operator-identity axioms — class is clear (the gate stands guard against reintroduction).
+
+======================================================================
+phantom-params: 8 sites [0 NEW / 3 gated / 5 by-design] over 296 structures
+ALL-SETS QUANTIFICATION LINT
+  known (disclosed legacy family): 2 structures, 2 axioms
+  triaged (s739, disposition recorded): 4 structures, 6 axioms
+  NEW findings: 1 structures, 0 axioms
+Name-claim findings: 18 (0 high / 9 medium / 9 info) over 683 files
+Construction tautologies: 428 (136 undisclosed [0 high] / 292 disclosed; 68% disclosed) — 0 suppressed, 91 unfolding-lemma names excluded
+make[1]: Nothing to be done for 'orphan-check'.
+Dimensional homogeneity: 133 findings [0 critical / 17 high / 41 medium / 75 info] over 386 Measurements (73.8% tagged dimensionless)
+Measurement hygiene: 75 findings [0 critical / 7 high / 0 medium / 44 low / 24 info] over 383/392 parsed records (97.7%)
+OMNIBUS IN SYNC: 249 predictions, 88 refutations, 261/356 benchmark rows covered
+kind index built from detector reports: 96 classified declaration(s)
+======================================================================
+docstring proof-kind claims disagreeing with the ledger: 0
+======================================================================
+  (none)
+SUMMARY: 24 conditional-form, 3 tautological / 11529 total theorems
+WARNING: 21 theorems counted as 'done' are conditional-form (0 undisclosed, 1 allowlisted, 20 self-annotated)
+Report: .conditional-form-report.json
+Audit database updated: 40 findings across 15 files, 488 nodes
+
+Kernel-trust: 37 escape sites ({'native_decide': 37}) / 29 findings [0 critical] / headline: 0 direct, 4 transitive-possible, 2 refuted, 13 clear / modules: 89.2% kernel-pure, 0.9% direct, 10.0% transitive
+Conclusion-defeq-to-axiom: 8 obtain-rebuild (high) + 0 axiom-branch (medium) over {scanned: 11517} theorems / 133 known axioms
+gate: no high finding is classified genuine — consistent
+Unfalsifiable-prediction: 26 findings [0 critical / 2 high / 23 medium / 1 low] + 32 informational over 245 TestablePrediction instances
+==================================================
+  PhysProof Audit Summary
+==================================================
+  Files scanned:       683
+  Files with findings: 15
+  Files clean:         668
+  Average integrity:   97%
+--------------------------------------------------
+  Total findings:      40
+    CRITICAL:          0
+    HIGH:              0
+    MEDIUM:            0
+    WEAK:              0
+    LOW:               0
+    (unsevered):       40  — axiom-trace records, informational by design
+==================================================
+============================================================
+  #lint Report (All Env Linters)
+============================================================
+
+  Found 1509 errors in 18786 declarations (plus 20642 automatically generated ones) in PhysProof with 19 linters
+
+/tmp/physproof-lint-pTLFy5/probe.lean:4:0: error: -- Found 1509 errors in 18786 declarations (plus 20642 automatically generated ones) in PhysProof with 19 linters
+
+/- The `defLemma` linter reports:
+INCORRECT DEF/LEMMA: -/
+-- PhysProof.Analysis.SpectralTheory.RMKSpectralConstruction
+#check @PhysProof.RMKSpectral.cutoffSpec /- is a def, should be lemma/theorem -/
+
+-- PhysProof.Foundations.QuantumDarwinism.ObjectivityBound
+#check PhysProof.QuantumDarwinism.broadcastQubitPure /- is a def, should be lemma/theorem -/
+#check PhysProof.QuantumDarwinism.broadcastQubit_strongQD /- is a def, should be lemma/theorem -/
+
+-- PhysProof.Foundations.QuantumDarwinism.ObjectivitySharpness
+#check PhysProof.QuantumDarwinism.bellPairPure /- is a def, should be lemma/theorem -/
+
+-- PhysProof.Foundations.QuantumDarwinism.SynergyBroadcast
+#check PhysProof.QuantumDarwinism.synergyBroadcastZeroPure /- is a def, should be lemma/theorem -/
+
+/- The `docBlame` linter reports:
+DEFINITIONS ARE MISSING DOCUMENTATION STRINGS: -/
+-- PhysProof.Algebra.LieGroup.MatrixLieGroup
+#check PhysProof.soLinearEquiv' /- definition missing documentation string -/
+
+-- PhysProof.Analysis.ComplexAnalysis.Hadamard.CartanBounds
+#check PhysProof.ComplexAnalysis.HadamardSupport.Complex.CartanBound.φ /- definition missing documentation string -/
+#check PhysProof.ComplexAnalysis.HadamardSupport.Complex.CartanBound.K /- definition missing documentation string -/
+#check PhysProof.ComplexAnalysis.HadamardSupport.Complex.CartanBound.Cφ /- definition missing documentation string -/
+
+-- PhysProof.Analysis.ComplexAnalysis.Hadamard.Counting
+#check @PhysProof.ComplexAnalysis.HadamardSupport.Function.locallyFinsuppWithin.massClosedBall₀ /- definition missing documentation string -/
+
+-- PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorBasics
+#check PhysProof.ComplexAnalysis.HadamardSupport.Complex.Hadamard.divisorZeroIndex /- definition missing documentation string -/
+#check PhysProof.ComplexAnalysis.HadamardSupport.Complex.Hadamard.divisorZeroIndex₀ /- definition missing documentation string -/
+#check @PhysProof.ComplexAnalysis.HadamardSupport.Complex.Hadamard.divisorZeroIndex₀Val /- definition missing documentation string -/
+#check PhysProof.ComplexAnalysis.HadamardSupport.Complex.Hadamard.divisorCanonicalProduct /- definition missing documentation string -/
+#check PhysProof.ComplexAnalysis.HadamardSupport.Complex.Hadamard.divisorZeroIndex₀FiberFinset /- definition missing documentation string -/
+
+-- PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorProducts
+#check PhysProof.ComplexAnalysis.HadamardSupport.Complex.Hadamard.divisorComplementFactor /- definition missing documentation string -/
+#check PhysProof.ComplexAnalysis.HadamardSupport.Complex.Hadamard.divisorPartialProduct /- definition missing documentation string -/
+#check PhysProof.ComplexAnalysis.HadamardSupport.Complex.Hadamard.divisorComplementPartialProduct /- definition missing documentation string -/
+#check PhysProof.ComplexAnalysis.HadamardSupport.Complex.Hadamard.divisorComplementCanonicalProduct /- definition missing documentation string -/
+
+-- PhysProof.Analysis.ComplexAnalysis.Hadamard.Factorization
+#check PhysProof.ComplexAnalysis.HadamardSupport.Complex.Hadamard.hadamardDenom /- definition missing documentation string -/
+
+-- PhysProof.Analysis.ComplexAnalysis.Hadamard.ProductBounds
+#check PhysProof.ComplexAnalysis.HadamardSupport.Complex.Hadamard.cartanProductConstant /- definition missing documentation string -/
+
+-- PhysProof.Analysis.ComplexAnalysis.Hadamard.Products
+#check PhysProof.ComplexAnalysis.HadamardSupport.Complex.partialLogSum /- definition missing documentation string -/
+#check PhysProof.ComplexAnalysis.HadamardSupport.Complex.logTail /- definition missing documentation string -/
+#check PhysProof.ComplexAnalysis.HadamardSupport.Complex.weierstrassFactor /- definition missing documentation string -/
+
+-- PhysProof.Analysis.ComplexAnalysis.Hadamard.Summability
+#check PhysProof.ComplexAnalysis.HadamardSupport.Complex.Hadamard.divisorMassClosedBall₀ /- definition missing documentation string -/
+
+-- PhysProof.Analysis.ComplexAnalysis.Residues.Rectangle
+#check PhysProof.ComplexAnalysis.RectangleResidues.RectangleBorder /- definition missing documentation string -/
+#check PhysProof.ComplexAnalysis.RectangleResidues.Square /- definition missing documentation string -/
+
+-- PhysProof.Analysis.ComplexAnalysis.Residues.ResidueCalcOnRectangles
+#check @PhysProof.ComplexAnalysis.RectangleResidues.HIntegral /- definition missing documentation string -/
+#check @PhysProof.ComplexAnalysis.RectangleResidues.VIntegral /- definition missing documentation string -/
+#check @PhysProof.ComplexAnalysis.RectangleResidues.HIntegral' /- definition missing documentation string -/
+#check @PhysProof.ComplexAnalysis.RectangleResidues.VIntegral' /- definition missing documentation string -/
+#check @PhysProof.ComplexAnalysis.RectangleResidues.RectangleIntegral /- definition missing documentation string -/
+#check @PhysProof.ComplexAnalysis.RectangleResidues.RectangleIntegral' /- definition missing documentation string -/
+#check @PhysProof.ComplexAnalysis.RectangleResidues.UpperUIntegral /- definition missing documentation string -/
+#check @PhysProof.ComplexAnalysis.RectangleResidues.LowerUIntegral /- definition missing documentation string -/
+#check @PhysProof.ComplexAnalysis.RectangleResidues.VerticalIntegral /- definition missing documentation string -/
+#check @PhysProof.ComplexAnalysis.RectangleResidues.VerticalIntegral' /- definition missing documentation string -/
+#check @PhysProof.ComplexAnalysis.RectangleResidues.HolomorphicOn /- definition missing documentation string -/
+#check @PhysProof.ComplexAnalysis.RectangleResidues.RectangleBorderIntegrable /- definition missing documentation string -/
+#check PhysProof.ComplexAnalysis.RectangleResidues.HasSimplePolesOn /- definition missing documentation string -/
+#check PhysProof.ComplexAnalysis.RectangleResidues.residue /- definition missing documentation string -/
+#check PhysProof.ComplexAnalysis.RectangleResidues.sumResiduesIn /- definition missing documentation string -/
+
+-- PhysProof.Analysis.CoulombForm.FieldAnalysis.HardyField
+#check PhysProof.CoulombAtom.hardyDenom /- definition missing documentation string -/
+#check PhysProof.CoulombAtom.hardyField /- definition missing documentation string -/
+
+-- PhysProof.Analysis.CoulombForm.FormDomain.TrialSmoothTest
+#check @PhysProof.CoulombAtom.smoothForm /- definition missing documentation string -/
+#check @PhysProof.CoulombAtom.antisymmetrize /- definition missing documentation string -/
+#check @PhysProof.CoulombAtom.permuteConfig /- definition missing documentation string -/
+#check PhysProof.CoulombAtom.trialCenter /- definition missing documentation string -/
+#check PhysProof.CoulombAtom.trialBump /- definition missing documentation string -/
+#check PhysProof.CoulombAtom.trialSeed /- definition missing documentation string -/
+
+-- PhysProof.Analysis.CoulombForm.FormDomain.WeakDerivative
+#check @PhysProof.CoulombAtom.IsWeakDerivative /- definition missing documentation string -/
+#check @PhysProof.CoulombAtom.l2Test /- definition missing documentation string -/
+#check PhysProof.CoulombAtom.WeakGraphAmbient /- definition missing documentation string -/
+#check @PhysProof.CoulombAtom.weakGraphTest /- definition missing documentation string -/
+#check @PhysProof.CoulombAtom.weakGraph /- definition missing documentation string -/
+#check @PhysProof.CoulombAtom.weakGraphValue /- definition missing documentation string -/
+#check @PhysProof.CoulombAtom.smoothGraph /- definition missing documentation string -/
+
+-- PhysProof.Analysis.CoulombForm.Model
+#check PhysProof.CoulombAtom.Space /- definition missing documentation string -/
+#check PhysProof.CoulombAtom.Configuration /- definition missing documentation string -/
+#check PhysProof.CoulombAtom.Spins /- definition missing documentation string -/
+#check PhysProof.CoulombAtom.FormVector /- inductive missing documentation string -/
+#check @PhysProof.CoulombAtom.FormVector.value /- definition missing documentation string -/
+#check @PhysProof.CoulombAtom.FormVector.gradient /- definition missing documentation string -/
+#check @PhysProof.CoulombAtom.direction /- definition missing documentation string -/
+#check @PhysProof.CoulombAtom.FormAdmissible /- definition missing documentation string -/
+#check @PhysProof.CoulombAtom.formEnergy /- definition missing documentation string -/
+#check PhysProof.CoulombAtom.energy /- definition missing documentation string -/
+
+-- PhysProof.Analysis.CoulombForm.RadialBounds.SquareCompletion
+#check PhysProof.CoulombAtom.regularizedRadius /- definition missing documentation string -/
+#check PhysProof.CoulombAtom.radialField /- definition missing documentation string -/
+#check PhysProof.CoulombAtom.regularizedCoulomb /- definition missing documentation string -/
+
+-- PhysProof.Analysis.CoulombForm.Variational.Electrostatic
+#check @PhysProof.CoulombAtom.pairPotential /- definition missing documentation string -/
+
+-- PhysProof.Analysis.CoulombForm.Variational.WeightedVariance
+#check @PhysProof.CoulombAtom.shrinkingBump /- definition missing documentation string -/
+
+-- PhysProof.Analysis.ModularTheory.CanonicalCalculus
+#check PhysProof.ModularTheory.BoundedRecovery.UnitInterval /- definition missing documentation string -/
+#check PhysProof.ModularTheory.BoundedRecovery.intervalCoordinate /- definition missing documentation string -/
+#check PhysProof.ModularTheory.BoundedRecovery.intervalWeight /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.intervalCalculus /- definition missing documentation string -/
+#check PhysProof.ModularTheory.BoundedRecovery.intervalLogit /- definition missing documentation string -/
+#check PhysProof.ModularTheory.BoundedRecovery.weightedPullback /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.weightedCalculus /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.logCalculusOp /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.logCalculus /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.D /- definition missing documentation string -/
+
+-- PhysProof.Analysis.ModularTheory.CanonicalGraph
+#check PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData /- inductive missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.M /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.xi /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.instInnerProductSpaceReal /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.coreMap /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.graph /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.instInnerProductSpaceReal_physProof /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.HilbertPair.swapR /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.HilbertPair.twistR /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.diagonalBlock /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.offDiagonalBlock /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.instInnerProductSpaceReal_physProof_1 /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.A /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.B /- definition missing documentation string -/
+
+-- PhysProof.Analysis.ModularTheory.CanonicalPolar
+#check @PhysProof.ModularTheory.BoundedRecovery.instInnerProductSpaceReal_physProof_2 /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.realRestriction /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.instInnerProductSpaceReal_physProof_3 /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.K /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.Q /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.Banti /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.Jcl /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.J /- definition missing documentation string -/
+
+-- PhysProof.Analysis.ModularTheory.CanonicalTomita
+#check PhysProof.ModularTheory.BoundedRecovery.intervalRoot /- definition missing documentation string -/
+#check PhysProof.ModularTheory.BoundedRecovery.intervalCoRoot /- definition missing documentation string -/
+#check PhysProof.ModularTheory.BoundedRecovery.intervalHalfRes /- definition missing documentation string -/
+#check PhysProof.ModularTheory.BoundedRecovery.intervalRootSumInv /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.rootA /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.coRootA /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.instInnerProductSpaceReal_physProof_4 /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.CyclicSeparatingData.toStandardModularData /- definition missing documentation string -/
+
+-- PhysProof.Analysis.ModularTheory.Commutant
+#check PhysProof.ModularTheory.BoundedRecovery.spectralReflection /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.RealSpectralCalculus.reverse /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.StandardModularData.commutantData /- definition missing documentation string -/
+
+-- PhysProof.Analysis.ModularTheory.ErgodicAverages
+#check @PhysProof.ModularTheory.BoundedRecovery.StandardModularData.sigmaLinear /- definition missing documentation string -/
+
+-- PhysProof.Analysis.ModularTheory.FiniteMoments
+#check @PhysProof.ModularTheory.BoundedRecovery.StandardModularData.modularAverage /- definition missing documentation string -/
+
+-- PhysProof.Analysis.ModularTheory.FourierKernels
+#check PhysProof.ModularTheory.BoundedRecovery.kernelMass /- definition missing documentation string -/
+#check PhysProof.ModularTheory.BoundedRecovery.kernelFourier /- definition missing documentation string -/
+#check PhysProof.ModularTheory.BoundedRecovery.kernelCutoffError /- definition missing documentation string -/
+
+-- PhysProof.Analysis.ModularTheory.FourierLocalization
+#check @PhysProof.ModularTheory.BoundedRecovery.RealSpectralCalculus.integratedUnitary /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.StandardModularData.fourierFilter /- definition missing documentation string -/
+#check PhysProof.ModularTheory.BoundedRecovery.bump0 /- definition missing documentation string -/
+#check PhysProof.ModularTheory.BoundedRecovery.bumpSchwartz /- definition missing documentation string -/
+#check PhysProof.ModularTheory.BoundedRecovery.baseKernel /- definition missing documentation string -/
+#check PhysProof.ModularTheory.BoundedRecovery.bandMultiplier /- definition missing documentation string -/
+#check PhysProof.ModularTheory.BoundedRecovery.bandKernel /- definition missing documentation string -/
+#check PhysProof.ModularTheory.BoundedRecovery.filterL1 /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.StandardModularData.bandFilter /- definition missing documentation string -/
+
+-- PhysProof.Analysis.ModularTheory.FourierOperators
+#check @PhysProof.ModularTheory.BoundedRecovery.StandardModularData.fourierKernel /- definition missing documentation string -/
+#check @PhysProof.ModularTheory.BoundedRecovery.StandardModularData.normalizedFourier /- definition missing documentation string -/
+
+  ... (2270 more lines — run `lake env lean <tmpfile>` for full output)
+Kernel-trust: 37 escape sites ({'native_decide': 37}) / 29 findings [0 critical] / headline: 0 direct, 4 transitive-possible, 2 refuted, 13 clear / modules: 89.2% kernel-pure, 0.9% direct, 10.0% transitive
+Phantom-enforcement: 0 critical · 1 high · 18 medium · 17 info  (8 decorative type formers / 705 formers, 28 enforcement claims, 683 files, 178 unparsed bodies, of which 6 could be type formers)
+make[2]: *** [Makefile:1628: rigor-gate] Error 1
+  (rigor-gate ADVISORY: findings above do not fail integrity yet — clear the high queue, then wire strict)
+name-existence: 122 critical (89 name, 33 path), 264 advisory, 141 planned, 4 allowlisted (14960 referents checked)
+============================================================
+  Environment Replay (lean4checker)
+============================================================
+
+  CLEAN — all declarations accepted by fresh kernel.
+  684 modules
+
+
+Full integrity suite complete (49 standalone checks + axiom trace in session).
