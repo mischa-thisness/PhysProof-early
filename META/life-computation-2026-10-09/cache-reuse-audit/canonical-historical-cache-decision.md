@@ -1,0 +1,13 @@
+# Canonical historical-cache assessment and final decision
+
+The canonical target cache is content-compatible with the recipient at the inspection timestamps recorded in `canonical-historical-cache-manifest.json.gz`. All 847 imported source files, all 3,367 imported artifact bytes, the target source, root configuration and package configurations match by SHA-256. Normalized actual setup files match. Canonical package checkouts are clean. The target's historical non-synthetic Lake trace has dependency hash `7932655e19808a64`, no error log entries, and declares a complete legacy output set: `.olean`, `.ilean`, `.c`. Their Lake hash sidecars agree with the trace output descriptors. All target artifact SHA-256 values and original mtimes are retained in the manifest.
+
+The canonical source SHA-256 is `a016b8da22c660317a711a54d5884ef4118070498192a6a6e0b2a0862960f48f`. Its original mtime is earlier than the historical compiler outputs. The recipient has the identical source bytes but a later checkout-created mtime.
+
+**Scientific/content finding:** Reusing the matching historical compiled module as an ordinary Lake cache entry would preserve the existing compiled evidence and its existing native_decide compiler-trust limitation. Cache reuse is not fresh compilation and not independent kernel replay. Lake's normal content/dependency hash contract can legitimately recognize unchanged inputs despite different checkout paths or timestamps.
+
+**Freshness decision:** Replacing only the recipient source with a byte-identical canonical copy specifically to lower its mtime is not required by Lake. Its practical effect would be to make the separate mtime-based publication preflight accept the historical output as current for this checkout. Even though the compiled-content evidence remains compatible, this would alter the freshness evidence supplied to that conservative gate. The coordinator explicitly accepted retaining the no-backdating/no-bypass restriction. The timestamp maneuver is therefore rejected. No source or cache copy, timestamp adjustment, process signal, override flag or checker edit was performed.
+
+The recipient's already-running full build remains responsible for producing the fresh local artifacts required by the unchanged preflight. Its completion and the subsequent compiler-census/Atlas gates are outside this read-only audit's success claims.
+
+The earlier experimental-validation donor process disappeared without target outputs or an exit receipt; this is preserved separately in `donor-disappeared-no-artifacts.json`. Later donor successor Lean/Lake processes appeared, but no completed donor output was observed before this audit concluded. There is no donor-success receipt because success was not observed.

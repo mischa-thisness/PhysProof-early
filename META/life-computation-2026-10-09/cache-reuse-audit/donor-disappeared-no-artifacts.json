@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-10-10T01:23:41.903695+00:00",
+  "verdict": "donor_process_disappeared_without_success_artifacts; reuse NOT established",
+  "evidence_grade": "read-only observation; no build or kernel replay",
+  "donor_lean_pid_present": false,
+  "donor_lake_pid_present": false,
+  "recipient_lean_pid_present": true,
+  "donor_successor_lean_lake_processes": [],
+  "target_artifact_exists": {
+    "olean": false,
+    "ilean": false,
+    "c": false
+  },
+  "target_trace": {
+    "sha256": "5e0dc4bca04633d25f4484fa951fed72726962ec5822678cb7db123d1fdce593",
+    "mtime_ns": 1789756666010895427,
+    "depHash": "7932655e19808a64"
+  },
+  "build_exit_sidecar_exists": false,
+  "build_status": {
+    "state": "running",
+    "pid": 1928115,
+    "process_started_at": 1791591958.39,
+    "log": "/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/.last-build-output",
+    "target": "",
+    "started_at": "2026-10-10T00:25:58.913138+00:00",
+    "revision": "d558cd5f94e2acbc56dc0f920175136fc1f3cda9",
+    "source_fingerprint": "18dcd9954260946ce336994b1a465e60e573a4597c217cae4bd2faca7e7063d5",
+    "sources_clean": false
+  },
+  "reason_unknown": true,
+  "no_process_signals_or_artifact_copies_performed": true
+}
