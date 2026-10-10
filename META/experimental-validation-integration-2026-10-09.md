@@ -116,3 +116,20 @@ behavior coexist. Rebuilt bundle and JavaScript validation passed, all 23
 validation browser checks passed, and dashboard smoke passed every hard
 assertion (one soft external-D3 fallback warning). Evidence is in
 `experimental-validation-build-936/dashboard-integration.json`.
+
+## Verified publication: 2026-10-10
+
+Signed integrated source commit `7637e3ece` was pushed to origin and sourcehut.
+`make deploy` exited 0: valid served JavaScript, 16/16 production browser checks,
+11/11 API routes, all 677 Lean source files synced, and the full freshness gate
+green. Every measured header stat, the Progress line and Roadmap page matched
+live versus shipped versus fresh; there were zero stale, fidelity, regression,
+inconclusive or instrument failures. The live catalogue exactly matches local
+JSON and points to `PhysProof.unified_validation_expanded` at Unified.lean:92.
+
+See `experimental-validation-build-936/publication.json` for timestamped live
+readbacks, hashes and the published revision, and `live-freshness.json` for the
+complete comparison. SourceHut accepted the branch but declined CI submission
+because that account requires a paid build plan. Local verification and live
+publication do not establish an independent clean kernel replay. Main remains
+untouched because its shared checkout contains concurrent work.

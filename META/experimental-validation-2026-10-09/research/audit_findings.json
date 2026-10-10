@@ -12,8 +12,8 @@
   "polish_escalations": 0,
   "polish_net_char_delta": -410,
   "readability_recommendations_applied": 2,
-  "final_word_count": 3267,
-  "final_report_sha256": "f64f20bccc827a824a40aab7fd196e67ddc2745d66fea87e11b340af94e5eca3",
+  "final_word_count": 3344,
+  "final_report_sha256": "fddb13e7e8424e53e643d6526e6d6a59e4c9e77a6dbdf1ce8fa2606c28a7bf80",
   "integrity": {
     "required_artifacts_valid": true,
     "exact_six_h2": true,
@@ -24,7 +24,7 @@
     "four_lint_rules_errors": 0,
     "four_lint_rules_warnings": 0
   },
-  "scope": "Research source/type audit complete. No independent Lean build or live dashboard verification performed by this agent. Integration status is timestamped and provisional. All-known-physics coverage is not established.",
+  "scope": "Research source/type audit, local proof verification and publication receipts complete. This research agent verified archived receipt hashes; no independent clean or remote Lean replay is claimed. All-known-physics completeness and project-axiom-to-observable derivations remain open.",
   "bounded_followup": {
     "reviewed_at_utc": "2026-10-10T01:18:03+00:00",
     "changes": "Renamed Measurement rows to Benchmark rows in report and status; numerical claims and provisional verification status preserved.",
@@ -48,6 +48,13 @@
       "completed": "Seven postbuild stages, six catalogue tests, 23 browser checks, desktop/phone visual inspection, and current 395-witness census (0/133 project axioms). Receipt and seven log hashes verified.",
       "pending": "Publication and live readback.",
       "scope": "64 freshly reviewed mappings and 472 inherited findings preserved. Mathematical model premises are not project-axiom derivations."
+    },
+    {
+      "recorded_at_utc": "2026-10-10T02:49:41+00:00",
+      "completed": "Deployment exit 0; production browser 16/16; API 11/11; full freshness all 28 groups OK; live catalogue matches local JSON and source fingerprint. Publication receipt and referenced log hashes verified.",
+      "pending_operational": [],
+      "scientific_open": "0/133 project-axiom witness coverage; remaining physical bridges and universal scope.",
+      "scope": "64 fresh mappings and 472 inherited findings retained; no independent remote replay."
     }
   ]
 }
