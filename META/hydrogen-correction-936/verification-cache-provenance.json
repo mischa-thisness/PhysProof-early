@@ -1,0 +1,31 @@
+{
+  "commit": "36014a716d72497687901dd1bd1ad13618a69b42",
+  "method": "git clone --local --no-hardlinks; cp -a --reflink=auto for .lake and the two node_modules directories",
+  "cache_reused": true,
+  "bootstrap": false,
+  "cache_owner": "/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof",
+  "clone": "/home/mischa/.codex/verification/physproof-hydrogen-936-36014a716",
+  "probes": [
+    {
+      "path": ".lake/build/lib/lean/PhysProof/Validation/Unified.olean",
+      "separate_inodes": true,
+      "same_bytes": true
+    },
+    {
+      "path": ".lake/packages/mathlib/Mathlib.lean",
+      "separate_inodes": true,
+      "same_bytes": true
+    },
+    {
+      "path": "dashboard/node_modules/esbuild/package.json",
+      "separate_inodes": true,
+      "same_bytes": true
+    },
+    {
+      "path": "tests/node_modules/puppeteer/package.json",
+      "separate_inodes": true,
+      "same_bytes": true
+    }
+  ],
+  "limits": "Reuses local dependency/build artifacts. Not a fresh public bootstrap or from-source Mathlib build. A fresh whole-project kernel replay runs through the pinned helper in the clone."
+}

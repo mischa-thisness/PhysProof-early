@@ -63,3 +63,36 @@ A clean disposable clone of the integration commit is being verified using
 `verify-checkout.py --skip-bootstrap`. Physically copied local Lean and npm
 caches are disclosed; this is not a fresh public dependency bootstrap. The
 receipt and publication outcome will be recorded after those checks finish.
+
+## Verification follow-up — 2026-10-10T04:14:10.721822+00:00
+
+The clean exact-commit runner passed all 16 steps with no errors. All ten
+dependency revisions match their clean pinned checkouts; source_changed is
+false. The freshly built pinned replay helper accepted all 680 modules.
+The receipt, checksum and complete log/report archive are preserved under
+`verification/`. Copied local dependency artifacts remain explicitly disclosed.
+The integrity exit includes advisory targets and does not erase their findings.
+Live checks also confirmed all five hydrogen-chain source files byte for byte,
+the module import graph, the strengthened catalogue and the verified Progress
+gain. The 83-check production behavior suite passed without runtime errors.
+
+The safe canonical fast-forward was refused because it would overwrite
+concurrent uncommitted files; no stash, reset or forced merge was used.
+The signed integration and generated evidence are pushed on
+`codex/experimental-validation-2026-10-09`. The 204-module legacy curated-graph
+coverage gap remains explicitly open; the new chain is complete.
+
+## Publication follow-up — 2026-10-10T04:15:29.232946+00:00
+
+The deployment completed all five verification layers. Full header freshness
+reported 28 OK checks, zero stale, fidelity, regressed or inconclusive rows and
+zero instrument failures. The worker, seven changed Lean files, declaration
+index, Atlas, metadata and all 879 journals were read back successfully.
+`initial-live-freshness.json` preserves that receipt for release 05df2e660.
+Only generated paper-bundle mtime comments were restored after proving that
+all other bytes were identical; no paper content was changed.
+
+The required session-wide continuity check remains nonzero for the existing
+Heritable Whole local/publication capsule pair. Both historical records are
+preserved. The hydrogen capsule itself has valid evidence and no conflict;
+`session-check-scope.json` records that distinction.

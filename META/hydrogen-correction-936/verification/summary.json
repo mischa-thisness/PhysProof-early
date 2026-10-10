@@ -1,0 +1,87 @@
+{
+  "commit": "36014a716d72497687901dd1bd1ad13618a69b42",
+  "tree": "fce80eb3108bf0e4ad4fefe57d1dc4e65f28daa3",
+  "started_at": "2026-10-10T03:59:28.607032+00:00",
+  "finished_at": "2026-10-10T04:13:16.746592+00:00",
+  "passed": true,
+  "errors": [],
+  "bootstrap": false,
+  "preexisting_lake": true,
+  "source_changed": false,
+  "checker": {
+    "expected_revision": "91a7f0e8e9dffe927089f5a6edcfeeb8a0e07709",
+    "actual_revision": "91a7f0e8e9dffe927089f5a6edcfeeb8a0e07709",
+    "patch": "diff --git a/lean-toolchain b/lean-toolchain\nindex ccec351..2210cba 100644\n--- a/lean-toolchain\n+++ b/lean-toolchain\n@@ -1 +1 @@\n-leanprover/lean4:v4.29.0-rc8\n+leanprover/lean4:v4.30.0-rc1"
+  },
+  "steps": [
+    {
+      "name": "lean-version",
+      "exit_code": 0
+    },
+    {
+      "name": "node-version",
+      "exit_code": 0
+    },
+    {
+      "name": "npm-version",
+      "exit_code": 0
+    },
+    {
+      "name": "python-version",
+      "exit_code": 0
+    },
+    {
+      "name": "build",
+      "exit_code": 0
+    },
+    {
+      "name": "statement-regressions",
+      "exit_code": 0
+    },
+    {
+      "name": "catalogue-scan",
+      "exit_code": 0
+    },
+    {
+      "name": "catalogue-classification",
+      "exit_code": 0
+    },
+    {
+      "name": "integrity",
+      "exit_code": 0
+    },
+    {
+      "name": "tooling-tests",
+      "exit_code": 0
+    },
+    {
+      "name": "replay-wrapper-tests",
+      "exit_code": 0
+    },
+    {
+      "name": "docs-verifier",
+      "exit_code": 0
+    },
+    {
+      "name": "state-policy",
+      "exit_code": 0
+    },
+    {
+      "name": "dashboard-build",
+      "exit_code": 0
+    },
+    {
+      "name": "dashboard-syntax",
+      "exit_code": 0
+    },
+    {
+      "name": "dashboard-smoke",
+      "exit_code": 0
+    }
+  ],
+  "kernel_replay": "CLEAN (680 modules verified)",
+  "cache_reuse_disclosed": true,
+  "all_ten_dependency_pins_match": true,
+  "source_forward_check": "Lean sources, build configuration, scripts and tests are unchanged from the verified commit through 05df2e660. Later differences are authored progress/history and generated reports.",
+  "limits": "Integrity includes advisory findings. This is a clean local exact-commit verification with copied dependencies, not a fresh public bootstrap or a proof of physical truth."
+}
