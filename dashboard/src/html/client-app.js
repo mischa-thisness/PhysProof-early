@@ -27,6 +27,7 @@
 import { LOGO_SVG, ALFFA_SVG } from '../lib/svg-assets.js';
 import { BUNDLED_DATA, MASSGAP_PIPELINE } from '../lib/bundled-data.js';
 import { ICON_MASS_GAP, ICON_NONLOCALITY, ICON_BEKENSTEIN, ICON_SPECTRAL, ICON_GUT, ICON_DIGITAL } from '../assets/claim-icons.js';
+import { LEDGER_JS } from './honest-ledger.js';
 import { PROGRESS_JS } from './progress.js';
 import { ROADMAP_JS } from './roadmap.js';
 import { SESSION_CONTINUITY_JS } from './session-continuity.js';
@@ -5648,13 +5649,13 @@ var PP_MORE_GROUPS = [
 ];
 var PP_MORE_ROUTES = [
   { href: '/validation', label: 'Unified Validation', group: 'honesty', desc: 'One theorem, the experimental constellation, and reviewed derivation trails into the Atlas' },
-  { href: '/openai-math', label: 'OpenAI math sidequest', group: 'honesty', desc: 'New: the full family audit, integration queue, scope gaps and local build receipts' },
+  { href: '/openai-math', label: 'OpenAI math sidequest', group: 'honesty', desc: 'Pinned family audit, integration queue, scope gaps and dated build receipts' },
   { href: '/progress', view: 'progress', label: 'Mathematical progress', group: 'honesty', desc: 'Assumptions retired, scope gained, reuse, frontier movement, and verified dead ends' },
   { href: '/roadmap', view: 'roadmap', label: 'Roadmap', group: 'honesty', desc: 'Open items from ROADMAP.md, each with the current status of its decision record' },
-  { href: '/sorrys', view: 'sorrys', label: 'Wall of Open Sorrys', group: 'honesty', desc: 'Every open sorry, plus the 26 permanent admissions' },
-  { href: '/falsifiers', view: 'falsifiers', label: 'How would PhysProof be wrong?', group: 'honesty', desc: 'The claims, and exactly what would kill them' },
+  { href: '/sorrys', view: 'sorrys', label: 'Wall of Open Sorrys', group: 'honesty', desc: 'Open proof work and the separately preserved paper admissions' },
+  { href: '/falsifiers', view: 'falsifiers', label: 'How would PhysProof be wrong?', group: 'honesty', desc: 'Recorded comparisons, flagged rows, and the limits of each test' },
   { href: '/honest-history', view: 'honest-history', label: 'Honest-count history', group: 'honesty', desc: 'The graph that is allowed to go down' },
-  { href: '/axiom-simulator', view: 'axiom-sim', label: 'Axiom-discharge simulator', group: 'honesty', desc: 'Every axiom, its trust level, what discharge unlocks' },
+  { href: '/axiom-simulator', view: 'axiom-sim', label: 'Axiom-discharge simulator', group: 'honesty', desc: 'Inspect assumptions and simulate changes to recorded dependencies' },
   { href: '/paper-manifests', label: 'Paper manifests (honest debt)', external: true, group: 'honesty', desc: 'Per-paper honest-debt manifests' },
   { href: '/atlas', label: 'Proof Atlas', group: 'physics', desc: 'Every declaration of the Lean source on one GPU map', tip: 'Standalone GPU view: every module and declaration of the Lean source on one polar map' },
   { href: '/chsh', label: 'CHSH explorer', external: true, group: 'physics', desc: 'Drag the angles past the classical bound' },
@@ -5685,9 +5686,10 @@ var PP_ESSAYS = [
   { href: '/wheeler-universe', label: 'It from Bit', desc: 'Wheeler\\u2019s thesis, the project\\u2019s spine' },
 ];
 var PP_DOCS = [
-  { key: 'claudemd', label: 'CLAUDE.md' },
-  { key: 'nature', label: 'Claude.Nature' },
-  { key: 'readme', label: 'README' },
+  { key: 'claudemd', label: 'CLAUDE.md', desc: 'Agent entry point and a dated, generated project snapshot' },
+  { key: 'nature', label: 'Claude.Nature', desc: 'An authored journal of working methods, metaphors and revisions' },
+  { href: '/astra-nature', label: 'GPT-6 Astra · Nature', desc: 'A companion essay: claims, evidence, and accountable collaboration' },
+  { key: 'readme', label: 'README', desc: 'Start here: aims, scope, reading paths and reproducibility' },
   { href: 'https://git.sr.ht/~thisness-us/PhysProof-alpha', label: 'Source (sr.ht)', external: true },
   { key: 'analytics', label: 'Analytics' },
   { key: 'privacy', label: 'Privacy' },
@@ -5700,7 +5702,7 @@ function _moreStat(href) {
     var sb = appData && appData.state && appData.state.sorry_db;
     var intel = (typeof intelData !== 'undefined' && intelData) || null;
     if (href === '/sorrys' && sb && sb.stats && sb.stats.open != null) {
-      return sb.stats.open + ' open \\u00b7 ' + (sb.stats.permanent || 0) + ' permanent';
+      return sb.stats.open + ' open \\u00b7 ' + (sb.stats.permanent == null ? '?' : sb.stats.permanent) + ' permanent';
     }
     if (href === '/honest-history' && intel && intel.proof_kind && intel.proof_kind.history && intel.proof_kind.history.length) {
       var hh = intel.proof_kind.history;
@@ -5711,7 +5713,7 @@ function _moreStat(href) {
     }
     if (href === '/falsifiers' && intel && intel.experiment_benchmark && intel.experiment_benchmark.stats && intel.experiment_benchmark.stats.pass_count != null) {
       var bs = intel.experiment_benchmark.stats;
-      return bs.pass_count + ' pass / ' + bs.fail_count + ' fail';
+      return bs.pass_count + ' true / ' + (bs.fail_count == null ? '?' : bs.fail_count) + ' flagged';
     }
     if (href === '/chsh') return 'S = 2\\u221a2 > 2';
     if (href === '/darwinism') return 'R\\u2081 \\u2026 R\\u2099';
@@ -16016,9 +16018,12 @@ function _surfaceShell(title, lede, bodyHtml, maxW) {
     + '<header class="pp-surface-header"><div class="pp-eyebrow">PhysProof / Research observatory</div>'
     + '<h1>' + esc(title) + '</h1>'
     + (lede ? '<p class="pp-surface-lede">' + lede + '</p>' : '') + '</header>'
+    + (['sorrys','falsifiers','honest-history','axiom-sim'].includes(currentView) ? ledgerNav() : '')
     + bodyHtml
     + '</div>';
 }
+
+${LEDGER_JS}
 
 // ---- F2: Wall of Open Sorrys ---------------------------------------------
 function renderSorrysView() {
@@ -16028,7 +16033,8 @@ function renderSorrysView() {
   }
   var db = appData.state && appData.state.sorry_db;
   var sorrys = (db && db.sorrys) || [];
-  var open = sorrys.filter(function(s) { return s.status === 'open' || s.status === 'stuck'; });
+  if (!db || !Array.isArray(db.sorrys)) { _surfaceShell('Wall of Open Sorrys', '', '<p>The sorry database is unavailable. No open count can be inferred. <a href="/sorrys">Retry</a>.</p>'); return; }
+  var open = sorrys.filter(function(s) { return ['open','stuck','ready','blocked'].includes(s.status); });
   var triage = (typeof intelData !== 'undefined' && intelData && intelData.triage) || {};
   var priority = (typeof intelData !== 'undefined' && intelData && intelData.priority) || {};
   // Payload key is "sketches" (push-dashboard.sh); the old read of
@@ -16231,7 +16237,7 @@ function renderSorrysView() {
       + '<span style="display:inline-flex;gap:2px;align-items:center;flex-wrap:wrap;max-width:420px">' + (ticks || '<span class="sd-micro" style="font-style:italic">no logged attempts yet</span>') + '</span>'
       + '<span class="sd-micro">' + ah.length + ' attempt' + (ah.length === 1 ? '' : 's')
       + (ah.length ? ' \\u00b7 s' + (ah[0].session || '?') + '\\u2192s' + (ah[ah.length-1].session || '?') : '') + '</span>'
-      + (e.cascade > 0 ? '<span class="sorry-card-cascade">unblocks <strong>' + e.cascade + '</strong></span>' : '')
+      + (e.cascade > 0 ? '<span class="sorry-card-cascade">recorded downstream <strong>' + e.cascade + '</strong></span>' : '')
       + '</div>'
       + (famChips ? '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:7px">' + famChips + '</div>' : '')
       + lastNote
@@ -16261,7 +16267,7 @@ function renderSorrysView() {
         '<div class="sorry-card' + (e.goodFirst ? ' good-first' : '') + '" data-name="' + esc(s.name || '') + '" data-file="' + esc(s.file || '') + '" tabindex="0" role="button" aria-label="' + esc(s.name) + '">'
         + '<div class="sorry-card-title" title="' + esc(s.name) + '">' + esc(s.name) + '</div>'
         + '<div class="sorry-card-file" title="' + esc(s.file || '') + '">' + esc(fileShort) + '</div>'
-        + '<div class="sorry-card-row">' + badges + (e.cascade > 0 ? '<span class="sorry-card-cascade">unblocks <strong>' + e.cascade + '</strong></span>' : '') + '</div>'
+        + '<div class="sorry-card-row">' + badges + (e.cascade > 0 ? '<span class="sorry-card-cascade">recorded downstream <strong>' + e.cascade + '</strong></span>' : '') + '</div>'
         + '<div style="font-size:9px;color:' + pillarColor(e.pillar) + ';margin-top:6px;text-transform:uppercase;letter-spacing:0.5px">' + esc(e.pillar.replace('_',' ')) + '</div>'
         + '</div>';
     });
@@ -16271,7 +16277,7 @@ function renderSorrysView() {
     }
   }
   var lede = 'Every <code style="background:var(--bg2);padding:1px 4px;border-radius:3px">sorry</code> is open work \\u2014 explicitly admitted, not hidden. Filter to find one to work on, or jump straight to the <strong style="color:var(--green)">Good-First lane</strong> (' + goodFirstCount + ' candidates: trivial/easy, sketched, not poisoned, not vacuous).';
-  // The 26 permanent-by-design admissions are deliberately OUTSIDE the open
+  // Permanent-by-design admissions are deliberately OUTSIDE the open
   // wall (project policy forbids discharging them — the sorry IS the content
   // of a published paper admission), but hiding them entirely made the page
   // under-report what a sorry can be. Rendered as a native <details> so the
@@ -16305,7 +16311,7 @@ function renderSorrysView() {
       }).join('')
       + '</div></details>';
   }
-  _surfaceShell('Wall of Open Sorrys', lede, filterRow + grid + permHtml, 'min(96vw,1800px)');
+  _surfaceShell('Wall of Open Sorrys', lede, ledgerReceipt('Sorry database generated', db.generated, db.publish || {}) + '<p class="ledger-receipt">Open work: ' + open.length + '. Permanent admissions: ' + permanent.length + '. Orphaned records: ' + sorrys.filter(function(s){return s.status === 'orphaned';}).length + '. Orphaned records have no matched live declaration and are excluded from the work list. Difficulty, sketches and downstream links are planning aids, not proof receipts.</p>' + filterRow + grid + permHtml, 'min(96vw,1800px)');
   document.querySelectorAll('.perm-sorry').forEach(function(b) {
     b.addEventListener('click', function() {
       var f = b.getAttribute('data-file');
@@ -16553,135 +16559,6 @@ function renderAwarenessLiveView() {
 }
 
 // ---- F5: Falsifiers ------------------------------------------------------
-function renderFalsifiersView() {
-  var bench = (typeof intelData !== 'undefined' && intelData && intelData.experiment_benchmark) || null;
-  // Shipped shape nests counts under stats (see push-dashboard.sh).
-  var fStats = (bench && bench.stats) || {};
-  var domains = fStats.domains || (bench && (bench.by_domain || bench.domains)) || {};
-  var total = fStats.total_experiments || (bench && bench.experiments ? bench.experiments.length : 0) || 235;
-  var passCount = fStats.pass_count, failCount = fStats.fail_count;
-  // The intelligence payload loads lazily; without this hook the page kept its
-  // first render forever and the benchmark line showed fallback zeros.
-  if (!bench && typeof loadIntelData === 'function') {
-    loadIntelData().then(function(data) {
-      if (data && data.experiment_benchmark && currentView === 'falsifiers') renderFalsifiersView();
-    });
-  }
-  var SEED = [
-    { pillar: 'yang-mills', claim: 'A mass gap exists for SU(N) Yang-Mills on R^4', falsifier: 'A lattice simulation extrapolating to a -> 0 with beta-functions matching standard QCD shows the spectral gap -> 0', status: 'untested', anchors: ['Validation/ParticlePhysics/QCDTest.lean','docs/YANG-MILLS-CONSTRUCTION.md'] },
-    { pillar: 'yang-mills', claim: 'Glueball spectrum: lightest state >= 1 GeV', falsifier: 'Direct lattice glueball measurement below 1 GeV at physical lattice spacing', status: 'unfalsified', anchors: ['Validation/ParticlePhysics/GlueballTest.lean'] },
-    { pillar: 'bootstrap', claim: 'Born rule: P = |amplitude|^2 is the unique consistent assignment', falsifier: "Experimentally verified probability assignment that violates Gleason's theorem in dim >= 3", status: 'unfalsified', anchors: ['Validation/ParticlePhysics/BellTest.lean','Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean'] },
-    { pillar: 'bootstrap', claim: 'Bekenstein bound: information <= A k ln2 / (4 hbar G)', falsifier: 'Black-hole entropy measured below the area-law constant in any astrophysical observation', status: 'unfalsified', anchors: ['Foundations/Holography/BekensteinBousso.lean','Foundations/Holography/AreaTheorem.lean'] },
-    { pillar: 'bootstrap', claim: 'Hawking area theorem: black hole horizon area never decreases (classical)', falsifier: 'A merger event with final-horizon area smaller than initial Sigma areas', status: 'unfalsified', anchors: ['Foundations/Holography/AreaTheorem.lean'] },
-    { pillar: 'awareness', claim: 'A4 (empirical coupling): predictions agree with PDG/CODATA within epsilon', falsifier: 'Any single Validation experiment falling outside its declared epsilon on a verified-precision measurement', status: 'unfalsified', anchors: ['Validation/FundamentalConstantsTest.lean','Validation/ParticleZooTest.lean'] },
-    { pillar: 'gut', claim: 'GUT scale unification ~ 10^16 GeV (Spin(10))', falsifier: 'Proton decay observed at a rate inconsistent with all SU(5)/SO(10) embeddings', status: 'unfalsified', anchors: ['Physics/GUT/'] }
-  ];
-  function statusColor(s) { return s === 'falsified' ? 'var(--red)' : s === 'tested-passed' ? 'var(--green)' : s === 'unfalsified' ? 'var(--green)' : 'var(--amber)'; }
-  function statusLabel(s) { return s === 'falsified' ? 'WOULD FALSIFY' : s === 'tested-passed' ? 'TESTED PASSED' : s === 'unfalsified' ? 'UNFALSIFIED' : 'UNTESTED'; }
-  var rows = SEED.map(function(f) {
-    return '<div style="background:var(--bg1);border:1px solid var(--border);border-left:3px solid ' + statusColor(f.status) + ';border-radius:6px;padding:12px 14px;margin-bottom:8px">'
-      + '<div style="display:flex;justify-content:flex-start;align-items:baseline;gap:10px;flex-wrap:wrap">'
-      + statusPill(statusLabel(f.status), statusColor(f.status))
-      + '<div style="font-size:12px;color:var(--text-bright);font-weight:600;flex:1 1 200px">' + esc(f.claim) + '</div>'
-      + '</div>'
-      + '<div style="margin-top:6px;color:var(--text2);font-size:11px;line-height:1.5"><span style="color:var(--text3);text-transform:uppercase;font-size:9px;letter-spacing:0.5px;margin-right:6px">would be wrong if</span>' + esc(f.falsifier) + '</div>'
-      + '<div style="margin-top:6px;font-size:10px;color:var(--text3)">'
-      + 'Pillar: <strong style="color:var(--text2)">' + esc(f.pillar) + '</strong>  \\u00b7  Anchors: ' + f.anchors.map(function(a) { return '<code style="background:var(--bg2);padding:1px 4px;border-radius:3px">' + esc(a) + '</code>'; }).join(' ')
-      + '</div>'
-      + '</div>';
-  }).join('');
-  var benchHtml = '<div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:10px 14px;margin-top:24px;font-size:11px;color:var(--text2)">'
-    + '<strong style="color:var(--text-bright)">Benchmark coverage:</strong> '
-    + (bench
-      ? total + ' experiments across <strong>' + Object.keys(domains).length + '</strong> domains'
-      : total + ' experiments (domain breakdown loading\\u2026)')
-    + (typeof passCount === 'number' && typeof failCount === 'number'
-        ? ' \\u00b7 <strong style="color:var(--green)">' + passCount + ' pass</strong> / <strong style="color:' + (failCount > 0 ? 'var(--amber)' : 'var(--text3)') + '">' + failCount + ' fail</strong>'
-          + (failCount > 0 ? ' <span style="color:var(--text3)">(see the flagged comparisons below)</span>' : '')
-        : '')
-    + '<div style="font-size:10px;color:var(--text3);margin-top:6px">Each <code>Validation/*.lean</code> file follows the <code>TestablePrediction</code> scaffold: measurement + theoretical bound + consistency proof + Popper falsifier + cross-reference.</div>'
-    + '</div>';
-  // ---- s873 (MORE-audit P5.4): currently-in-tension strip -------------------
-  // Reuse the provenance-based explanation used by the empirical report.
-  var tensionHtml = '';
-  if (bench && bench.experiments) {
-    var fails = bench.experiments.filter(function(e) { return e.pass === false; });
-    if (fails.length) {
-      tensionHtml = '<h2 style="font-size:14px;color:var(--text-bright);margin:26px 0 8px">Flagged comparisons \\u00b7 ' + fails.length + '</h2>'
-        + '<div style="display:flex;flex-direction:column;gap:6px">'
-        + fails.map(function(e) {
-          var flag = experimentFlagInfo(e);
-          var tk = [esc(flag.label), flag.color];
-          return '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;background:color-mix(in srgb,var(--amber) 6%,var(--bg1));border:1px solid var(--border);border-left:3px solid ' + tk[1] + ';border-radius:6px;padding:8px 12px">'
-            + '<span style="font-family:var(--font-mono);font-size:11px;color:var(--text)">' + esc(e.name || '') + '</span>'
-            + '<span style="font-size:10px;color:' + tk[1] + '">' + tk[0] + '</span>'
-            + (e.domain ? '<span style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.4px">' + esc(e.domain) + '</span>' : '')
-            + '</div>';
-        }).join('')
-        + '</div>';
-    }
-  }
-  // ---- s873 (MORE-audit P5.4): the risk board -------------------------------
-  // Every validation claim ranked by how close it stands to falsification:
-  // approach margin in decades from the empirical-slack detector. Negative
-  // margin = the datum sits within one measurement-width of the bound (the
-  // razor tests); huge margin = a test that could hardly have failed.
-  var slack = (typeof intelData !== 'undefined' && intelData && intelData.empirical_slack) || null;
-  var boardHtml = '';
-  if (slack && slack.claims && slack.claims.length) {
-    var RISK_KLASSES = { DISCRIMINATING: 1, WEAK: 1, NON_DISCRIMINATING: 1, UNFALSIFIABLE_BY_WIDTH: 1 };
-    var showAll = !!window._falsShowAll;
-    var claims = slack.claims.filter(function(c) {
-      return typeof c.approach_margin === 'number' && (showAll || RISK_KLASSES[c.klass]);
-    });
-    claims.sort(function(a, b) { return a.approach_margin - b.approach_margin; });
-    var CAP = 60;
-    function marginColor(m) { return m < 0.5 ? 'var(--red)' : m < 2 ? 'var(--amber)' : 'var(--green)'; }
-    function marginBar(m) {
-      // map [-1.5 .. 12] decades onto [4 .. 100] % width
-      var pct = Math.max(4, Math.min(100, ((m + 1.5) / 13.5) * 100));
-      return '<span style="display:inline-block;width:90px;height:7px;background:var(--bg2);border-radius:4px;vertical-align:middle;overflow:hidden"><span style="display:block;height:100%;width:' + pct.toFixed(0) + '%;background:' + marginColor(m) + ';border-radius:4px"></span></span>';
-    }
-    var shown = claims.slice(0, CAP);
-    boardHtml = '<h2 style="font-size:14px;color:var(--text-bright);margin:26px 0 4px">The risk board \\u2014 every claim, ranked by distance from death</h2>'
-      + '<div style="font-size:11px;color:var(--text2);margin:0 0 10px;line-height:1.5">Approach margin in <strong>decades</strong>: how many factors of ten of room the measurement had before the bound would have broken. Narrow margins are the claims doing real falsification work; a huge margin is a test that could hardly have failed. From the empirical-slack detector (<code>make empirical-slack</code>).</div>'
-      + '<div style="background:color-mix(in srgb,var(--blue) 6%,var(--bg1));border:1px solid color-mix(in srgb,var(--blue) 25%,transparent);border-radius:6px;padding:9px 12px;margin:0 0 10px;font-size:11px;color:var(--text2);line-height:1.5"><strong style="color:var(--blue);font-size:10px;text-transform:uppercase;letter-spacing:0.5px">In plain words</strong> \\u2014 think of each claim as a tightrope walker and the bound as the edge of the canyon: the margin is how far from the edge they walked. The walkers nearest the edge are the ones actually being tested by gravity. <span style="color:var(--text3)">(Analogy confidence 72/100 \\u2014 it leaks where a wide margin can be the honest shape of a one-sided bound rather than a timid test.)</span></div>'
-      + '<div style="display:flex;flex-direction:column;gap:3px">'
-      + shown.map(function(c) {
-        var m = c.approach_margin;
-        return '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:5px 8px;border-bottom:1px solid color-mix(in srgb,var(--border) 55%,transparent)">'
-          + marginBar(m)
-          + '<span style="font-family:var(--font-mono);font-size:10px;color:' + marginColor(m) + ';min-width:74px">' + (m >= 0 ? '+' : '') + m.toFixed(2) + ' dec</span>'
-          + '<button type="button" class="fals-claim" data-file="' + esc(c.file || '') + '" data-line="' + esc(String(c.line || '')) + '" style="background:none;border:0;padding:0;font-family:var(--font-mono);font-size:11px;color:var(--text);cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:340px" title="Open in the Lean source viewer">' + esc(c.name || '') + '</button>'
-          + '<span style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.4px">' + esc(c.klass || '') + '</span>'
-          + (c.measurement ? '<span style="font-size:10px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px">vs ' + esc(c.measurement) + '</span>' : '')
-          + '</div>';
-      }).join('')
-      + '</div>'
-      + '<div style="display:flex;gap:14px;align-items:baseline;margin-top:8px;font-size:10px;color:var(--text3)">'
-      + '<span>Showing ' + shown.length + ' of ' + claims.length + (showAll ? ' (all classes)' : ' falsifiability-relevant claims') + '</span>'
-      + '<button type="button" id="fals-showall" style="background:none;border:1px solid var(--border);color:var(--text2);border-radius:9px;padding:2px 9px;cursor:pointer;font-family:inherit;font-size:10px">' + (showAll ? 'Show the core classes only' : 'Include every class (negated, hypothesis-position, zero-width\\u2026)') + '</button>'
-      + '</div>';
-  } else if (!slack) {
-    boardHtml = '<div style="margin-top:24px;font-size:11px;color:var(--text3)">Risk board loading \\u2014 the empirical-slack profile arrives with the intelligence payload\\u2026</div>';
-  }
-  _surfaceShell('How Would PhysProof Be Wrong?', 'A library that tells you exactly what would falsify it. The headline claims below are paired with the measurements that would prove them false \\u2014 and under them, <strong>every</strong> validation claim in the tree, ranked by how close it actually stands to falsification.', rows + tensionHtml + boardHtml + benchHtml);
-  document.querySelectorAll('.fals-claim').forEach(function(b) {
-    b.addEventListener('click', function() {
-      var f = b.getAttribute('data-file');
-      var ln = parseInt(b.getAttribute('data-line') || '0', 10) || 0;
-      if (f && typeof openLeanFile === 'function') openLeanFile(f, ln);
-    });
-  });
-  var showAllBtn = document.getElementById('fals-showall');
-  if (showAllBtn) {
-    showAllBtn.addEventListener('click', function() {
-      window._falsShowAll = !window._falsShowAll;
-      renderFalsifiersView();
-    });
-  }
-}
-
 // ---- F10: Lessons learned ------------------------------------------------
 // s873 (MORE-audit P6): /lessons reads the DURABLE store — the lessons-index
 // KV key built at sync from every session journal's "What worked" /
@@ -16884,170 +16761,6 @@ function renderLessonsView() {
 }
 
 // ---- F6: Honest-count time series ----------------------------------------
-function renderHonestHistoryView() {
-  var sessions = (appData && appData.sessions) || [];
-  var history = (appData && appData.history) || [];
-  var pk = (typeof intelData !== 'undefined' && intelData && intelData.proof_kind) || null;
-  // Prefer the session-indexed proof-kind history (raw + trust-weighted honest
-  // count per session) over /api/history's date-keyed sorry-scan snapshots:
-  // it is the series this page's own question is about, and it carries the
-  // session axis the inflection annotations need. Fall back to /api/history
-  // when the intelligence payload has not arrived.
-  var pkHist = (pk && pk.history && pk.history.length > 1) ? pk.history : null;
-  if (pkHist) {
-    history = pkHist.map(function(r) {
-      return { session: r.session, timestamp: r.date, done: r.raw,
-               trust: (typeof r.trust_weighted === 'number' ? r.trust_weighted : null) };
-    });
-  } else if (typeof loadIntelData === 'function') {
-    // On a direct page load the intelligence payload arrives after first
-    // render; without this hook the page kept the date-keyed fallback chart
-    // (and no bucket bar) forever.
-    loadIntelData().then(function(data) {
-      if (data && data.proof_kind && currentView === 'honest-history') renderHonestHistoryView();
-    });
-  }
-  if (!history.length) {
-    _surfaceShell('Honest-Count Trajectory', '', '<div class="state-loading"><div class="state-headline">No session history loaded</div></div>');
-    return;
-  }
-  // /api/history records carry { timestamp, done, total, ready, blocked, stuck };
-  // there is no "session"/"proved" field, so the old r.session/r.proved reads
-  // collapsed every point to (x=0, y=0) — a flat degenerate line. Plot the real
-  // shape: x by record index (date-labelled), y by the proved (done) count.
-  // (mobile-audit P1)
-  var w = 1000, h = 300, padX = 56, padY = 24;
-  function val(r) { return r.done != null ? r.done : (r.proved || 0); }
-  var hasSession = history.some(function(r) { return r.session != null; });
-  var vals = history.map(val);
-  var trustVals = history.map(function(r) { return r.trust; }).filter(function(v) { return v != null; });
-  var maxN = Math.max.apply(null, vals.concat([1]));
-  var minN = Math.min.apply(null, vals.concat(trustVals.length ? [Math.min.apply(null, trustVals)] : []));
-  // Zoom the y-domain to the data range (the recent window is a near-plateau:
-  // a 0-anchored axis would hide all motion). Real endpoint values are printed
-  // on the axis so the slope is never misread.
-  var domLo = (minN === maxN) ? Math.max(0, minN - 1) : minN;
-  var domHi = (minN === maxN) ? minN + 1 : maxN;
-  function x(i) { return padX + (history.length <= 1 ? 0 : i / (history.length - 1) * (w - padX*2)); }
-  function y(n) { return h - padY - ((n - domLo) / (domHi - domLo)) * (h - padY*2); }
-  var path = history.map(function(r, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(val(r)).toFixed(1); }).join(' ');
-  function shortDate(ts) { if (!ts) return ''; var d = new Date(ts); return isNaN(d.getTime()) ? '' : ((d.getMonth()+1) + '/' + d.getDate()); }
-  var firstDate = shortDate(history[0].timestamp);
-  var lastDate = shortDate(history[history.length-1].timestamp);
-  // Descent-inflection annotations, session-indexed. These are the sessions
-  // where the recorded raw count actually FELL — each drop is an honesty event
-  // (measured from .proof-kind-history.jsonl deltas, 2026-08-21), which is the
-  // whole point of this page: the graph goes down when the detectors win.
-  var ANNOT = [
-    { s: 648, label: 'degenerate-witness proof removed' },
-    { s: 665, label: 'provenance recount: 142 stale done excluded (\\u2212135)' },
-    { s: 798, label: 'refuted-axiom retirements' },
-    { s: 839, label: 'published count corrected; false axiom pair deleted' }
-  ];
-  var annotMarks = '';
-  if (hasSession) {
-    annotMarks = ANNOT.map(function(a) {
-      var idx = -1;
-      for (var k = 0; k < history.length; k++) { if (history[k].session === a.s) { idx = k; break; } }
-      if (idx < 0) return '';
-      var ax = x(idx);
-      return '<g><title>s' + a.s + ' \\u2014 ' + esc(a.label) + '</title>'
-        + '<line x1="' + ax + '" y1="' + padY + '" x2="' + ax + '" y2="' + (h-padY) + '" stroke="var(--amber)" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.5"/>'
-        + '<text x="' + ax + '" y="' + (padY-4) + '" font-size="9" fill="var(--amber)" text-anchor="middle">s' + a.s + '</text></g>';
-    }).join('');
-  }
-  var annotLedger = '';
-  if (hasSession) {
-    var present = ANNOT.filter(function(a) {
-      return history.some(function(r) { return r.session === a.s; });
-    });
-    if (present.length) {
-      annotLedger = '<div style="display:flex;flex-direction:column;gap:3px;margin-top:10px">'
-        + present.map(function(a) {
-          return '<div style="font-size:10px;color:var(--text2)"><span style="color:var(--amber);font-family:var(--font-mono)">s' + a.s + '</span> \\u2014 ' + esc(a.label) + '</div>';
-        }).join('')
-        + '</div>';
-    }
-  }
-  var bucketHtml = '';
-  if (pk) {
-    var c = pk.counts || {};
-    var buckets = [
-      ['genuine', c.genuine || pk.genuine || 0, 'var(--green)'],
-      ['conditional-form', c.specified || pk.specified || 0, 'var(--cyan)'],
-      ['axiom-discharged', c.axiom_discharged || pk.axiom_discharged || 0, 'var(--purple)'],
-      ['vacuous', c.vacuous || pk.vacuous || 0, 'var(--red)'],
-      ['stuck', c.stuck || pk.stuck || 0, 'var(--amber)']
-    ];
-    var totalB = buckets.reduce(function(a, b) { return a + b[1]; }, 0) || 1;
-    bucketHtml = '<div style="margin-top:24px"><h2 style="font-size:14px;color:var(--text-bright);margin:0 0 10px">Today&#39;s bucket composition</h2>'
-      + '<div style="display:flex;height:32px;border-radius:4px;overflow:hidden;border:1px solid var(--border)">'
-      + buckets.map(function(b) {
-        var pct = (b[1] / totalB) * 100;
-        return '<div title="' + esc(b[0]) + ' \\u2014 ' + b[1] + ' (' + pct.toFixed(1) + '%)" style="background:' + b[2] + ';width:' + pct + '%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:600">' + (pct > 5 ? b[1] : '') + '</div>';
-      }).join('')
-      + '</div>'
-      + '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:8px">'
-      + buckets.map(function(b) { return '<span style="font-size:10px;color:var(--text2)"><span style="display:inline-block;width:8px;height:8px;background:' + b[2] + ';border-radius:2px;margin-right:4px;vertical-align:middle"></span>' + esc(b[0]) + ' <strong style="color:var(--text-bright)">' + b[1] + '</strong></span>'; }).join('')
-      + '</div></div>';
-  }
-  // Gridlines + y-ticks + dated x-ticks (desktop UI/UX audit P3): the chart had
-  // only two endpoint labels, so the dip's date and value could not be read.
-  var yTicks = '';
-  var NT = 4;
-  for (var _t = 0; _t <= NT; _t++) {
-    var _yv = domLo + (_t / NT) * (domHi - domLo);
-    var _yy = y(_yv);
-    yTicks += '<line x1="' + padX + '" y1="' + _yy.toFixed(1) + '" x2="' + (w - padX) + '" y2="' + _yy.toFixed(1) + '" stroke="var(--border)" stroke-width="0.5" opacity="0.5"/>'
-      + '<text x="' + (padX - 6) + '" y="' + (_yy + 3).toFixed(1) + '" font-size="9" fill="var(--text3)" text-anchor="end">' + Math.round(_yv) + '</text>';
-  }
-  var xTicks = '';
-  if (history.length > 1) {
-    var NX = Math.min(5, history.length);
-    for (var _xi = 0; _xi < NX; _xi++) {
-      var _idx = Math.round(_xi / (NX - 1) * (history.length - 1));
-      var _xx = x(_idx);
-      // Session numbers when the series carries them (the proof-kind history
-      // does); dates only as the fallback axis.
-      var _dt = history[_idx].session != null ? ('s' + history[_idx].session) : shortDate(history[_idx].timestamp);
-      if (!_dt) continue;
-      xTicks += '<line x1="' + _xx.toFixed(1) + '" y1="' + (h-padY) + '" x2="' + _xx.toFixed(1) + '" y2="' + (h-padY+4) + '" stroke="var(--text3)" stroke-width="0.5"/>'
-        + '<text x="' + _xx.toFixed(1) + '" y="' + (h-4) + '" font-size="9" fill="var(--text3)" text-anchor="middle">' + _dt + '</text>';
-    }
-  }
-  var trustPath = '';
-  if (trustVals.length > 1) {
-    var tp = [];
-    history.forEach(function(r, i) {
-      if (r.trust == null) return;
-      tp.push((tp.length ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(r.trust).toFixed(1));
-    });
-    trustPath = '<path d="' + tp.join(' ') + '" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="5 3" vector-effect="non-scaling-stroke" opacity="0.85"/>';
-  }
-  var chart =
-    '<svg class="honest-chart" viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;max-width:1000px;height:auto;background:var(--bg1);border:1px solid var(--border);border-radius:6px;padding:8px">'
-    + yTicks
-    + xTicks
-    + annotMarks
-    + '<path d="' + path + '" fill="none" stroke="var(--green)" stroke-width="2" vector-effect="non-scaling-stroke"/>'
-    + trustPath
-    + '</svg>'
-    + (pkHist
-      ? '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:10px;color:var(--text2)">'
-        + '<span><span style="display:inline-block;width:14px;height:2px;background:var(--green);margin-right:5px;vertical-align:middle"></span>headline done (raw)</span>'
-        + (trustPath ? '<span><span style="display:inline-block;width:14px;height:0;border-top:2px dashed var(--blue);margin-right:5px;vertical-align:middle"></span>trust-weighted honest count</span>' : '')
-        + '<span style="color:var(--amber)">\\u2502 amber lines: sessions where the count FELL \\u2014 honesty events, hover for what happened</span>'
-        + '</div>'
-      : '')
-    + annotLedger
-    + '<div style="font-size:10px;color:var(--text3);margin-top:8px">'
-    + (pkHist
-      ? 'Per-session honest count over ' + history.length + ' recorded sessions (s' + history[0].session + '\\u2013s' + history[history.length-1].session + '), from the proof-kind classifier history. Range ' + Math.round(domLo) + '\\u2013' + Math.round(maxN) + ' \\u2014 the descent is deliberate: each drop is a correction the honesty detectors forced.'
-      : 'Proved (done) declarations over the last ' + history.length + ' recorded snapshots' + (firstDate && lastDate ? ' (' + firstDate + '\\u2013' + lastDate + ')' : '') + ', sourced from <code>/api/history</code>. Range ' + domLo + '\\u2013' + maxN + '.')
-    + '</div>';
-  _surfaceShell('Honest-Count Trajectory', 'The graph that is allowed to go down. Watching the honest count over the recorded window: are we proving more <em>genuinely</em>, or just shuffling buckets? When a detector catches an inflated count, this line falls \\u2014 and that is the feature.', chart + bucketHtml);
-}
-
 // ---- F7: Axiom-discharge simulator ---------------------------------------
 function renderAxiomSimulatorView() {
   var ax = (typeof intelData !== 'undefined' && intelData && (intelData.axiom_stratification || intelData.axioms)) || null;
@@ -17055,7 +16768,7 @@ function renderAxiomSimulatorView() {
     // Guard: only re-render once the axiom payload arrives. Without the data check,
     // a /api/intelligence response missing axiom_stratification would microtask-loop.
     if (typeof loadIntelData === 'function') loadIntelData().then(function(data) {
-      if (data && (data.axiom_stratification || data.axioms)) renderAxiomSimulatorView();
+      if (currentView === 'axiom-sim' && data && (data.axiom_stratification || data.axioms)) renderAxiomSimulatorView();
     });
     _surfaceShell('Axiom-Discharge Simulator', '', '<div class="state-loading"><div class="state-headline">Loading axiom stratification\\u2026</div></div>');
     return;
@@ -17072,7 +16785,7 @@ function renderAxiomSimulatorView() {
     });
   }
   if (!axioms.length) {
-    _surfaceShell('Axiom-Discharge Simulator', '', '<div class="state-empty"><div class="state-headline">No axiom data loaded</div><div>Run <code>make axiom-stratification</code> then push.</div></div>');
+    _surfaceShell('Axiom-Discharge Simulator', '', '<div class="state-empty"><div class="state-headline">No axiom data loaded</div><div>The published record has no entries. No project axiom count or dependency conclusion is inferred.</div></div>');
     return;
   }
   // Sort axioms for the list + default selection (desktop UI/UX audit P2/P3):
@@ -17090,10 +16803,10 @@ function renderAxiomSimulatorView() {
   function findAxiom(name) {
     return axioms.find(function(a) { return (a.name || a.axiom) === name; }) || null;
   }
-  var sel = findAxiom(selected) || axioms[0];
+  var sel = findAxiom(selected) || sortedAxioms[0];
   var deps = (sel && (sel.dependents || sel.unblocks || sel.affects)) || [];
   var depCount = Array.isArray(deps) ? deps.length : 0;
-  var levelLabel = ['kernel','mathlib-debt','physics-standard','physics-extended','placeholder'];
+  var levelLabel = ['unknown','kernel','Mathlib debt','standard physics','extended physics','placeholder'];
   function lvlColor(l) {
     var n = parseInt(l, 10);
     if (n <= 1) return 'var(--green)';
@@ -17106,7 +16819,9 @@ function renderAxiomSimulatorView() {
   // page finally simulates. Selection state survives re-renders in
   // window._axSimPicks.
   var picks = window._axSimPicks || (window._axSimPicks = {});
-  var listHtml = sortedAxioms.slice(0, 200).map(function(a) {
+  Object.keys(picks).forEach(function(n){if(!findAxiom(n))delete picks[n];});
+  var complete = !!intelData.axiom_carriers_meta && intelData.axiom_carriers_meta.attached === axioms.length && axioms.every(function(a){return Array.isArray(a.dependents) && a.dependents_total === a.dependents.length && a.dependents_source === 'collectAxioms' && a.dependents.every(function(d){return typeof d === 'string';});});
+  var listHtml = sortedAxioms.map(function(a) {
     var n = a.name || a.axiom || '';
     var l = a.level != null ? a.level : (a.trust_level != null ? a.trust_level : 4);
     var d = (a.dependents || a.unblocks || a.affects || []).length || 0;
@@ -17132,13 +16847,12 @@ function renderAxiomSimulatorView() {
     // axiom) so the landing pane is informative even when dependency data is
     // not yet populated. (desktop UI/UX audit P2 — empty-pane follow-up)
     + (sel.reason ? '<div style="font-size:11px;color:var(--text2);margin:8px 0;line-height:1.5"><strong style="color:var(--text-bright);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">Why it is an axiom</strong>' + esc(sel.reason) + '</div>' : '')
-    + (sel.file ? '<div style="font-size:10px;color:var(--text3);margin:4px 0 0;font-family:var(--font-mono);word-break:break-all">' + esc(sel.file) + (sel.line ? ':' + esc(String(sel.line)) : '') + '</div>' : '')
+    + (sel.file ? '<div style="font-size:10px;color:var(--text3);margin:4px 0 0;font-family:var(--font-mono);word-break:break-all">' + ledgerSource(sel.file, sel.line, sel.file + (sel.line ? ':' + sel.line : '')) + '</div>' : '')
     + (sel.retirement_plan ? '<div style="background:var(--bg2);border-left:2px solid var(--green);padding:8px 12px;margin:8px 0;font-size:11px;color:var(--text2);border-radius:0 4px 4px 0"><strong style="color:var(--green);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">retirement plan</strong>' + esc(sel.retirement_plan) + '</div>' : '')
     + (sel.justification ? '<div style="font-size:11px;color:var(--text2);margin:8px 0;line-height:1.5"><strong style="color:var(--text-bright);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">justification</strong>' + esc(sel.justification) + '</div>' : '')
     + '<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">'
-    + '<div style="font-size:11px;color:var(--text);font-weight:600;margin-bottom:8px">If discharged today, this would unblock:</div>'
-    + (depCount ? '<ul style="margin:0;padding-left:20px;font-family:var(--font-mono);font-size:11px;color:var(--green)">' + (Array.isArray(deps) ? deps : []).slice(0, 12).map(function(d) { var dn = (typeof d === 'string' ? d : (d.name || d.id || '')); return '<li style="margin-bottom:2px"><button type="button" class="ax-dep" data-name="' + esc(dn) + '" style="background:none;border:0;padding:0;color:var(--green);font-family:inherit;font-size:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px" title="Open in the Lean source viewer">' + esc(dn) + '</button></li>'; }).join('') + '</ul>' : '<div style="font-size:11px;color:var(--text3);font-style:italic">No tracked dependents \\u2014 axiom is leaf-level (or graph not yet populated).</div>')
-    + (depCount > 12 ? '<div style="font-size:10px;color:var(--text3);margin-top:6px">\\u2026 and ' + (depCount - 12) + ' more</div>' : '')
+    + '<div style="font-size:11px;color:var(--text);font-weight:600;margin-bottom:8px">Recorded dependent declarations:</div>'
+    + (depCount ? '<ul style="margin:0;padding-left:20px;max-height:40vh;overflow:auto;font-family:var(--font-mono);font-size:12px;color:var(--green)">' + (Array.isArray(deps) ? deps : []).map(function(d) { var dn = (typeof d === 'string' ? d : (d.name || d.id || '')); return '<li style="margin-bottom:2px"><button type="button" class="ax-dep" data-name="' + esc(dn) + '" style="background:none;border:0;padding:0;color:var(--green);font-family:inherit;font-size:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px" title="Open in the Lean source viewer">' + esc(dn) + '</button></li>'; }).join('') + '</ul>' : '<div style="font-size:11px;color:var(--text3);font-style:italic">No tracked dependents \\u2014 dependency coverage may be incomplete.</div>')
     + '</div>'
     + '</div>';
   // Curated graveyard — retired and refuted axioms with their causes of
@@ -17148,7 +16862,7 @@ function renderAxiomSimulatorView() {
     { name: 'gribov_no_global_gauge_axiom', span: 's239\\u2013s787', epitaph: 'Quantified over ARBITRARY topologies; instantiating the discrete topology made False derivable. Lived 548 sessions. Repaired as a theorem exhibiting the offending slice \\u2014 the necessity of the hypothesis is now the result.' },
     { name: 'stepFun_tendsto_ae_of_finite_borel_measure', span: 's253\\u2013s402', epitaph: 'Proved FALSE by counterexample (the indicator of the dyadic rationals). Retired by demonstration, not by proof of the claim.' },
     { name: 'horizontalLift_ode_existence + _uniqueness', span: 's~230\\u2013s840', epitaph: 'The pair jointly derived False. Deleted in favor of honest open sorrys \\u2014 holes are honest; an inconsistency is not. The published done count fell, deliberately.' },
-    { name: 'weighted_stepFun_L2_convergence', span: 'REFUTED s800\\u2013s801, retirement road in progress', epitaph: 'False is derivable from it; every carrier is warrant-empty rather than merely unproved. The standing authorization to clear its whole road is a directive.' },
+    { name: 'weighted_stepFun_L2_convergence', span: 'Refuted s800–s801; retirement completed s906', epitaph: 'The false assumption was retired; the standing directive records completion in session 906. Historical carriers were warrant-empty. Removal of the assumption does not establish every replacement theorem.' },
     { name: 'physproof_A1\\u2013A4 instance axioms', span: 's257\\u2013s340', epitaph: 'The good death: all four retired to theorems, flipping the AWARENESS capstone from axiom-discharged to genuine.' }
   ];
   var graveHtml = '<details style="margin-top:18px;border:1px dashed var(--border);border-radius:8px;background:var(--bg1)">'
@@ -17163,11 +16877,11 @@ function renderAxiomSimulatorView() {
         + '</div>';
     }).join('')
     + '</div></details>';
-  var html = '<div id="axsim-whatif"></div>'
+  var html = ledgerReceipt('Dependency census generated', intelData.axiom_carriers_meta && intelData.axiom_carriers_meta.generated) + '<p class="ledger-receipt">' + (complete ? 'All loaded dependent lists match their declared sizes and cite collectAxioms.' : 'Some dependent lists lack completeness evidence; zero-remaining results are withheld.') + ' A new proof can introduce different dependencies. Any discharge requires rebuilding and checking a fresh kernel closure.</p><div class="ledger-controls"><label>Find an axiom<input id="ax-search" type="search" placeholder="Name or trust level" value="' + esc(window._axSimQuery || '') + '"></label><button id="ax-reset" type="button">Clear selections</button></div><p id="ax-filter-count" role="status"></p><div id="axsim-whatif" aria-live="polite"></div>'
     + '<div class="axsim-grid" style="display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:18px;align-items:start">'
     + '<div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;max-height:70vh;overflow-y:auto">'
     + '<div style="padding:8px 12px;border-bottom:1px solid var(--border);background:var(--bg1);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
-    +   '<span style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.6px">' + axioms.length + ' axioms' + (axioms.length > 200 ? ' \\u00b7 showing 200' : '') + '</span>'
+    +   '<span style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.6px">' + axioms.length + ' axioms' + '</span>'
     +   '<span style="display:flex;gap:2px" role="group" aria-label="Sort axioms">'
     +   ['deps','trust','name'].map(function(m){ var lbl = {deps:'dependents',trust:'trust',name:'name'}[m]; var on = (sortMode===m); return '<button type="button" class="ax-sort-btn" data-sort="'+m+'" aria-pressed="'+on+'" title="Sort by '+lbl+'" style="font-family:inherit;font-size:9px;text-transform:uppercase;letter-spacing:0.4px;padding:2px 7px;border-radius:9px;cursor:pointer;border:1px solid '+(on?'var(--amber)':'var(--border)')+';background:'+(on?'color-mix(in srgb,var(--amber) 14%,transparent)':'transparent')+';color:'+(on?'var(--amber)':'var(--text3)')+'">'+lbl+'</button>'; }).join('')
     +   '</span>'
@@ -17176,34 +16890,36 @@ function renderAxiomSimulatorView() {
     + '</div>'
     + '<div>' + detail + '</div>'
     + '</div>';
-  _surfaceShell('Axiom-Discharge Simulator', 'Pick any open axiom to see what discharging it would unlock \\u2014 or tick several and simulate the whole retirement: the what-if panel computes exactly which declarations would shed their tracked project axioms. Each axiom is an honest admission paired with a retirement plan.', html + graveHtml);
+  _surfaceShell('Axiom-Discharge Simulator', 'Explore the assumptions carried by recorded declarations. Tick axioms to simulate removing those dependencies from the loaded lists; this planning exercise neither proves an axiom nor changes the published counts.', html + graveHtml);
+  function filterAxioms() {
+    var q = (window._axSimQuery || '').toLowerCase(), n = 0;
+    document.querySelectorAll('.ax-row').forEach(function(b){var show = b.textContent.toLowerCase().includes(q); b.parentElement.hidden = !show; if(show)n++;});
+    document.getElementById('ax-filter-count').textContent = n + ' of ' + axioms.length + ' axioms shown';
+  }
+  document.getElementById('ax-search').oninput = function(e){window._axSimQuery=e.target.value;filterAxioms();};
+  document.getElementById('ax-reset').onclick = function(){Object.keys(picks).forEach(function(k){delete picks[k];});document.querySelectorAll('.ax-pick').forEach(function(c){c.checked=false;});_axSimRecompute();};
+  filterAxioms();
   // ---- the what-if computation (s873 P5.3) --------------------------------
-  // Exact over every tracked project axiom in the loaded list (the panel prints
-  // axioms.length live; s918 removed a hard-coded 158): the shipped dependents lists
-  // are complete (dependents_total == shipped length for every axiom), so the
-  // inverse map decl -> {tracked axioms it carries} is exact. Kernel purity
-  // additionally requires no sorryAx / native_decide, so the panel claims
-  // "sheds its last tracked project axiom", never "kernel-pure" — the census
-  // owns that word.
+  // Completeness is checked above; unknown lists never earn a zero-remaining claim.
   function _axSimRecompute() {
     var box = document.getElementById('axsim-whatif');
     if (!box) return;
-    var picked = Object.keys(picks).filter(function(k) { return picks[k]; });
+    var picked = Object.keys(picks).filter(function(k) { return picks[k] && findAxiom(k); });
     if (!picked.length) { box.innerHTML = ''; return; }
     var inverse = {};
     axioms.forEach(function(a) {
       var an = a.name || a.axiom || '';
-      (a.dependents || []).forEach(function(dn) {
+      (Array.isArray(a.dependents) ? a.dependents : []).filter(function(d){return typeof d === 'string';}).forEach(function(dn) {
         (inverse[dn] = inverse[dn] || []).push(an);
       });
     });
     var affected = {};
     picked.forEach(function(pn) {
       var a = findAxiom(pn);
-      ((a && a.dependents) || []).forEach(function(dn) { affected[dn] = 1; });
+      (a && Array.isArray(a.dependents) ? a.dependents : []).filter(function(d){return typeof d === 'string';}).forEach(function(dn) { affected[dn] = 1; });
     });
     var affectedList = Object.keys(affected);
-    var freed = affectedList.filter(function(dn) {
+    var freed = (complete ? affectedList : []).filter(function(dn) {
       return (inverse[dn] || []).every(function(an) { return picks[an]; });
     });
     freed.sort();
@@ -17211,14 +16927,14 @@ function renderAxiomSimulatorView() {
     box.innerHTML = '<div style="background:color-mix(in srgb,var(--green) 7%,var(--bg1));border:1px solid color-mix(in srgb,var(--green) 30%,transparent);border-radius:8px;padding:13px 16px;margin-bottom:16px">'
       + '<div style="font-size:12px;font-weight:600;color:var(--text-bright)">What-if: discharge ' + picked.length + ' axiom' + (picked.length === 1 ? '' : 's') + ' today</div>'
       + '<div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:8px;font-family:var(--font-mono)">'
-      + '<span style="font-size:12px;color:var(--text)"><strong style="color:var(--blue);font-size:16px">' + affectedList.length + '</strong> declarations shed at least one axiom</span>'
-      + '<span style="font-size:12px;color:var(--text)"><strong style="color:var(--green);font-size:16px">' + freed.length + '</strong> would carry ZERO remaining tracked axioms</span>'
-      + (stillCarrying ? '<span style="font-size:12px;color:var(--text3)">' + stillCarrying + ' still carry others</span>' : '')
+      + '<span style="font-size:12px;color:var(--text)"><strong style="color:var(--blue);font-size:16px">' + affectedList.length + '</strong> recorded declarations affected</span>'
+      + '<span style="font-size:12px;color:var(--text)"><strong style="color:var(--green);font-size:16px">' + (complete ? freed.length : 'unknown') + '</strong> candidates with no remaining listed project axioms</span>'
+      + (complete && stillCarrying ? '<span style="font-size:12px;color:var(--text3)">' + stillCarrying + ' still carry others</span>' : '')
       + '</div>'
-      + (freed.length ? '<div style="margin-top:9px;font-size:10px;color:var(--text2);line-height:1.7">' + freed.slice(0, 24).map(function(dn) {
+      + (freed.length ? '<div style="margin-top:9px;max-height:30vh;overflow:auto;font-size:12px;color:var(--text2);line-height:1.7">' + freed.map(function(dn) {
           return '<button type="button" class="ax-dep" data-name="' + esc(dn) + '" style="background:none;border:0;padding:0;margin-right:10px;color:var(--green);font-family:var(--font-mono);font-size:10px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px">' + esc(dn.replace(/^PhysProof\\./, '')) + '</button>';
-        }).join('') + (freed.length > 24 ? ' \\u2026 and ' + (freed.length - 24) + ' more' : '') + '</div>' : '')
-      + '<div style="margin-top:8px;font-size:9px;color:var(--text3)">Exact over the ' + axioms.length + ' tracked project axioms (complete kernel-closure census). \\u201cZero remaining tracked axioms\\u201d is not yet kernel-pure \\u2014 sorryAx and compiler trust are counted separately by the census.</div>'
+        }).join('')  + '</div>' : '')
+      + '<div style="margin-top:8px;font-size:9px;color:var(--text3)">Simulation over ' + axioms.length + ' loaded project axioms. Completeness checks: ' + (complete ? 'passed for the shipped lists' : 'unavailable or incomplete') + '. These are candidates for rechecking, not newly proved declarations. sorryAx, compiler trust and replacement-proof dependencies require a fresh census.</div>'
       + '</div>';
     box.querySelectorAll('.ax-dep').forEach(function(b) {
       b.addEventListener('click', function() {

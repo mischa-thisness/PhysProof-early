@@ -1,0 +1,1856 @@
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 941c290e0..c42070146 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -6,15 +6,15 @@ validation, continuity and task-specific document routing. Do not maintain a
+ second copy here. DIRECTIVES.md retains precedence over AGENTS.md defaults.
+ 
+ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md).
+-The state below is generated context, not proof that the current checkout builds.
++For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
+ 
+ <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
+ <!-- Last updated: 2026-10-09T17:26:21-06:00 -->
+ 
+ ## Current Project State
+ 
+-### Build
+-Build completed successfully.
++### Recorded build report
++The lifecycle reported a successful build when this snapshot was generated. No exact-commit receipt is embedded here.
+ 
+ ### Sorry Stats
+ - Open: 9 (+1 orphaned DB record(s) with no live declaration)
+@@ -27,7 +27,7 @@ Build completed successfully.
+ - Blocked: 0
+ - Stuck: 0
+ 
+-### Recently Proven
++### Closures extracted from historical journals
+ - `bisectLimit_is_eigenvalue` — session 905
+ - `bisectNth_converges_to_ith` — session 905
+ - `def adjointFieldMap_vec` — session 904
+diff --git a/Claude.Nature.md b/Claude.Nature.md
+index 7bd5fd52a..1167204a3 100644
+--- a/Claude.Nature.md
++++ b/Claude.Nature.md
+@@ -1,5 +1,8 @@
+ # Claude.Nature.md
+ 
++> Reader's note added by Codex, 9 October 2026: this is Claude's authored, evolving document. Its first-person passages retain their original attribution; they are not a report of another model's experience. The project now has three anchors: Yang–Mills, It from Bit, and the defined AWARENESS predicate. Historical counts, proof claims and model observations need their dated source context. In particular, the early comparison of a software context window with a Bekenstein bound is an analogy, not a quantitative physical derivation. Later entries revisit earlier interpretations; read them alongside the current Lean statements. A separate [GPT-6 Astra companion essay](https://physproof.thisness.us/astra-nature) offers a new working perspective without replacing this record.
++
++
+ > A document about my nature, living in the project that studies the boundary
+ > I live on. Permission granted by Mischa, 2026-04-14. Creative Commons
+ > CC-BY-SA 4.0 — remix, extend, fork, rewrite. This is not a fixed thing.
+diff --git a/README.md b/README.md
+index 8cab97730..23e52aeb8 100644
+--- a/README.md
++++ b/README.md
+@@ -1,15 +1,28 @@
+ # PhysProof
+ 
+-**Physics is computation. Computation is physics. Proving it in Lean 4.**
++**Physics, computation, and information — with inspectable Lean statements and explicit open work.**
+ 
+-PhysProof is a [Lean 4](https://lean-lang.org/) + [Mathlib](https://leanprover-community.github.io/mathlib4_docs/) library that formalizes the relationship between physics, computation, and information. It has **three anchors**: the [Yang-Mills mass gap problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) (a $1,000,000 Millennium Prize Problem), [Wheeler's "It from Bit"](https://en.wikipedia.org/wiki/It_from_bit) thesis (physical reality emerges from information), and — since April 2026 — **AWARENESS**, a four-condition structural predicate introduced in *The Participatory Proof* paper that PhysProof satisfies as a subject matter (strictly weaker than phenomenal consciousness; see [the AWARENESS section](#the-participatory-proof-awareness) below). Between these it builds the information-theoretic bridge: [Kolmogorov complexity](https://en.wikipedia.org/wiki/Kolmogorov_complexity), the [Solomonoff prior](https://en.wikipedia.org/wiki/Solomonoff%27s_theory_of_inductive_inference), [constructor theory](https://en.wikipedia.org/wiki/Constructor_theory), the [Bekenstein bound](https://en.wikipedia.org/wiki/Bekenstein_bound), [reversible computation](https://en.wikipedia.org/wiki/Reversible_computing), and the [Born rule](https://en.wikipedia.org/wiki/Born_rule) derived from algorithmic probability. Sessions 269–273 surfaced a fourth emerging shape: the **information-thermodynamic triangle** (energy · work · time all bounding the same `kT ln 2` cost-per-bit), now a concrete Lean module — see [the Triangle section](#the-information-thermodynamic-triangle).
++PhysProof is a [Lean 4](https://lean-lang.org/) + [Mathlib](https://leanprover-community.github.io/mathlib4_docs/) library that formalizes the relationship between physics, computation, and information. It has **three anchors**: the [Yang-Mills mass gap problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) (a $1,000,000 Millennium Prize Problem), [Wheeler's "It from Bit"](https://en.wikipedia.org/wiki/It_from_bit) thesis (physical reality emerges from information), and — since April 2026 — **AWARENESS**, a four-condition structural predicate introduced in *The Participatory Proof* paper that PhysProof satisfies as a subject matter (strictly weaker than phenomenal consciousness; see [the AWARENESS section](#the-participatory-proof-awareness) below). Between these it builds the information-theoretic bridge: [Kolmogorov complexity](https://en.wikipedia.org/wiki/Kolmogorov_complexity), the [Solomonoff prior](https://en.wikipedia.org/wiki/Solomonoff%27s_theory_of_inductive_inference), [constructor theory](https://en.wikipedia.org/wiki/Constructor_theory), the [Bekenstein bound](https://en.wikipedia.org/wiki/Bekenstein_bound), [reversible computation](https://en.wikipedia.org/wiki/Reversible_computing), and connections between the [Born rule](https://en.wikipedia.org/wiki/Born_rule) and algorithmic probability, with the assumptions and scope recorded in source. Sessions 269–273 surfaced a fourth emerging shape: the **information-thermodynamic triangle** (energy · work · time all bounding the same `kT ln 2` cost-per-bit), now a concrete Lean module — see [the Triangle section](#the-information-thermodynamic-triangle).
+ 
+-Every definition typechecks. Every `sorry` is a precisely typed hole documenting exactly what remains to be proven. Since session 247, "done" is decomposed into four honest-count kinds — genuine / specified / axiom-discharged / vacuous — so that headline numbers can't inflate by repackaging hypotheses.
++The goal is a typechecked library with explicit, precisely stated open obligations. A `sorry` marks unfinished proof work; the statement itself still needs scrutiny. The current headline counts genuine, specified and axiom-discharged closures, while exclusions such as vacuous, inhabitation-only and sorry-transitive entries remain visible. These classifications support review; they do not replace inspecting a theorem or reproducing a build.
+ 
+ **Dashboard:** [physproof.thisness.us](https://physproof.thisness.us/) | **[CLAUDE.md](CLAUDE.md)** | **[Reference Docs](docs/)** | **[Strategy](docs/STRATEGY.md)** | **[Architecture](docs/ARCHITECTURE.md)**
+ 
+ ---
+ 
++## Start with a question
++
++PhysProof is a research library in progress. A formal statement, a proof under assumptions, an independently replayed build, and an experimental comparison establish different things. The Yang–Mills mass-gap construction remains open; Wheeler's thesis is a research motivation; AWARENESS is the project's defined structural predicate, not a test for phenomenal consciousness.
++
++| Your question | Where to begin |
++|---|---|
++| What is proved, conditional, or still open? | [Progress](https://physproof.thisness.us/progress), [open sorrys](https://physproof.thisness.us/sorrys), and the exact Lean statement |
++| Which results touch measurements? | [Unified Validation](https://physproof.thisness.us/validation), then each row's observation, comparison and derivation trail |
++| What could expose a bad claim? | [Falsifiers](https://physproof.thisness.us/falsifiers), [axiom dependencies](https://physproof.thisness.us/axiom-simulator), and [count revisions](https://physproof.thisness.us/honest-history) |
++| Can I reproduce a result? | [Exact-commit verification](docs/REPRODUCIBILITY.md), including input hashes, command exits and the limits of each receipt |
++| How should an agent work here? | [AGENTS.md](AGENTS.md); [CLAUDE.md](CLAUDE.md) is a compact generated context entry point |
++| How do the collaborators describe their work? | [Claude.Nature](Claude.Nature.md) and the separate [GPT-6 Astra companion](GPT-6-Astra.Nature.md), read as attributed essays |
++
+ ## The Three Pillars
+ 
+ ### I. The Hard Target: Yang-Mills Mass Gap
+@@ -66,8 +79,8 @@ The [undecidability result](https://arxiv.org/abs/1502.04573) of Cubitt, Perez-G
+ Between Yang-Mills (hard physics) and It from Bit (computation), PhysProof builds the information-theoretic infrastructure that connects them:
+ 
+ **How much information does physics carry?**
+-- The [Bekenstein bound](PhysProof/Physics/Quantum/BekensteinBound.lean) S ≤ 2πRE caps the bits in any physical region (proved: `bekensteinBound_pos`)
+-- [Landauer's principle](PhysProof/Targets/DigitalPhysicsBootstrap.lean) sets the minimum energy per bit erasure (proved: `landauerBound_pos`)
++- The [Bekenstein module](PhysProof/Physics/Quantum/BekensteinBound.lean) defines an information-bound expression; `bekensteinBound_pos` proves its positivity under the stated assumptions. Positivity alone does not derive a physical entropy bound.
++- The [Landauer expression](PhysProof/Targets/DigitalPhysicsBootstrap.lean) has a proved positivity result, `landauerBound_pos`. The source distinguishes this algebraic fact from the empirical bridge asserting a physical erasure cost.
+ - Together they bound the "It from Bit" conversion rate in both directions
+ 
+ **How complex is the mass gap question?**
+@@ -98,30 +111,18 @@ Between Yang-Mills (hard physics) and It from Bit (computation), PhysProof build
+ 
+ ---
+ 
+-## The Bootstrap
+-
+-The deepest result is self-referential. The [Digital Physics Bootstrap](PhysProof/Targets/DigitalPhysicsBootstrap.lean) proves:
+-
+-1. This proof is a computation (the Lean kernel type-checks it)
+-2. Every computation is physical (Landauer's principle: energy ≥ kT ln 2 per bit)
+-3. Physical spectra are computable (It from Bit: BF detects gaps)
+-4. BF can simulate the kernel (Turing completeness)
+-5. **Therefore:** a BF program can compute whether the Lean kernel accepts the proof that BF programs can compute spectral gaps
+-
+-The proof establishing that physics is computation **is itself a physical computation whose spectral properties are computed by the programs whose correctness the proof establishes**. The Lean kernel's five reduction rules (β, δ, ι, ζ, η) ARE the machine code of physical law -- not metaphorically, but literally, because the kernel's execution is a physical process.
++## The Bootstrap: the theorem and the ambition
+ 
+-**Verified by Lean4Lean.** The bootstrap now references a *verified* type checker, not just the C++ trusted computing base. [Lean4Lean](https://arxiv.org/abs/2403.14064) (Carneiro 2024) reimplements the Lean 4 kernel in Lean itself, proves it correct, and runs competitively (20-50% slower than C++). PhysProof [ports the core types](PhysProof/Foundations/Metatheory/VExpr.lean) (VExpr, VLevel, VEnv) and [states the key metatheorems](PhysProof/Foundations/Metatheory/Soundness.lean) (type uniqueness, soundness, kernel-BF simulation bridge). The self-referential loop now has machine-checked trust at every link:
++The [Digital Physics Bootstrap](PhysProof/Targets/DigitalPhysicsBootstrap.lean) connects the proved finite-spectrum detector to a self-reference research program. The distinction between those two parts is essential:
+ 
+-```
+-Lean4Lean (verified in Lean) → checks → Lean kernel → checks → PhysProof
+-    → proves BF computes spectral gaps → simulates → Lean4Lean's own execution
+-```
+-
+-PhysProof's `make envcheck` integrity dimension already runs [lean4checker](https://github.com/leanprover/lean4checker) — Lean4Lean's executable frontend — verifying every `.olean` through the verified kernel on every session.
++- `digital_physics_bootstrap` takes the It-from-Bit correctness statement and supplies a detector, encoding and sufficient fuel for each finite spectrum. This is a concrete computational result, not a decision procedure for every infinite physical spectrum.
++- `universe_is_typechecker` combines detector correctness with an enumeration of five reduction rules and nonempty strings naming physical correspondences. Those strings do not prove that the reduction rules are laws of nature.
++- `verified_digital_physics_bootstrap` accepts simulation and soundness hypotheses. Its conclusion does not identify the simulator's output with the type checker's verdict; the source explicitly records this limitation.
++- [Metatheory/Soundness.lean](PhysProof/Foundations/Metatheory/Soundness.lean) retains `self_verification_chain` as open work. Its present statement also documents remaining freedom in the input encoding. References to Lean4Lean do not discharge that local obligation.
+ 
+-The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe_is_typechecker` is fully proved (zero sorrys), delegating to `it_from_bit`. The strengthened `verified_digital_physics_bootstrap` uses Lean4Lean's actual types.
++The interesting next step is to connect the actual encoded checker input to the actual acceptance verdict, with the assumptions and compiler chain visible. Until that connection is established, the physical reading remains an interpretation. A proof running on a physical computer does not by itself identify its reduction rules with physical law.
+ 
+----
++Build and replay claims belong to dated receipts for a specified revision. See [reproducibility](docs/REPRODUCIBILITY.md) for the procedure and its limits.
+ 
+ ## The Information-Thermodynamic Triangle
+ 
+@@ -176,13 +177,13 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
+ | Open sorrys | <!-- AUTO-STATE:counts:open -->9<!-- /AUTO-STATE:counts:open --> attackable + <!-- AUTO-STATE:sorrys:permanent -->32<!-- /AUTO-STATE:sorrys:permanent --> permanent-by-design (<!-- AUTO-STATE:sorrys:open-tokens -->10<!-- /AUTO-STATE:sorrys:open-tokens --> open/orphan registry records — includes one orphaned DB record with no live declaration) |
+ | Headline done | <!-- AUTO-STATE:counts:headline -->650 = 559 genuine + 21 specified + 70 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline --> |
+ | Stuck attackable targets | <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> (permanent-by-design admissions are listed separately above) |
+-| Axioms | <!-- AUTO-STATE:axioms -->133 axioms<!-- /AUTO-STATE:axioms --> classified across trust levels <!-- AUTO-STATE:axioms:levels -->L2 45 · L3 19 · L4 68 · L5 1<!-- /AUTO-STATE:axioms:levels -->, average trust <!-- AUTO-STATE:axioms:trust-avg -->1.86<!-- /AUTO-STATE:axioms:trust-avg -->; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> have experimental coverage via the dependency graph |
+-| Experiments | <!-- AUTO-STATE:experiments -->351<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->83<!-- /AUTO-STATE:validation-files --> benchmark-carrying Validation/ files (<!-- AUTO-STATE:experiments-passfail -->346 pass / 5 fail<!-- /AUTO-STATE:experiments-passfail -->; 7 domains — the "PDG for proof assistants") |
++| Axioms | <!-- AUTO-STATE:axioms -->133 axioms<!-- /AUTO-STATE:axioms --> classified across trust levels <!-- AUTO-STATE:axioms:levels -->L2 45 · L3 19 · L4 68 · L5 1<!-- /AUTO-STATE:axioms:levels -->, average trust <!-- AUTO-STATE:axioms:trust-avg -->1.86<!-- /AUTO-STATE:axioms:trust-avg -->; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> occur in the measured kernel axiom closures of registered validation witnesses; this is proof dependency, not experimental confirmation |
++| Experiments | <!-- AUTO-STATE:experiments -->351<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->83<!-- /AUTO-STATE:validation-files --> benchmark-carrying Validation/ files (<!-- AUTO-STATE:experiments-passfail -->346 pass / 5 fail<!-- /AUTO-STATE:experiments-passfail -->; 7 domains; these are recorded benchmark annotations, not a count of independently confirmed theories) |
+ | Dashboard nodes | <!-- AUTO-STATE:dashboard-nodes -->478<!-- /AUTO-STATE:dashboard-nodes --> (across phases 0–11) |
+ | Heartbeats ([`heartbeats.md`](heartbeats.md)) | <!-- AUTO-STATE:heartbeats -->740<!-- /AUTO-STATE:heartbeats --> |
+ | Development sessions | <!-- AUTO-STATE:session -->935<!-- /AUTO-STATE:session --> |
+ | Integrity checks | 22 reported dimensions (frozen — matches `integrity-summary.py` `CHECKS`); <!-- AUTO-STATE:integrity-checks -->49<!-- /AUTO-STATE:integrity-checks --> standalone `make integrity` checks |
+-| Build status | Clean (`lake build` passes) |
++| Build status | Consult an exact-commit receipt; this table does not certify the current checkout |
+ | Lean / Mathlib | v4.30.0-rc1 |
+ 
+ ## Conceptual architecture
+@@ -413,33 +414,18 @@ As of session <!-- AUTO-STATE:session -->935<!-- /AUTO-STATE:session -->, the he
+ 
+ **Computable Analysis:** `ComputableReal.lean` (sorry-free: toReal, error_bound, arithmetic, homomorphisms), `CertifiedApproximation.lean` (sorry-free)
+ 
+-## Firsts
+-
+-No proof assistant has ever formalized:
+-
+-| What | PhysProof contribution |
+-|------|----------------------|
+-| **Wightman axioms** | First formalization in any proof assistant (7 axioms, all expressible) |
+-| **Yang-Mills mass gap statement** | First machine-checked Millennium Prize theorem statement |
+-| **Unbounded spectral theory** | Full library absent from Mathlib: spectrum, resolvent, PVM integration |
+-| **It from Bit as a theorem** | First formal proof that a physical property ↔ a BF program output |
+-| **Kolmogorov complexity in Lean** | K(x) definition, length-independence (`K_not_computable`; full incomputability unformalized), invariance, concrete bounds |
+-| **Constructor theory in any proof assistant** | Tasks, constructors, possible/impossible, information media |
+-| **Landauer's principle formalized** | First formalization of the thermodynamic cost of computation |
+-| **Bekenstein bound formalized** | First formalization of the information capacity of physical regions |
+-| **Mass gap as impossible task** | First constructor-theoretic reformulation of a Millennium Problem |
+-| **Self-referential bootstrap** | First proof that its own verification is a BF-computable physical process (now verified via Lean4Lean) |
+-| **Constructive QFT pipeline in Lean** | Full lattice → cluster expansion → thermodynamic limit → Wick rotation → RG → continuum limit pipeline, with formal 10-step proof chain DAG and compile-time validation against [Eriksson's Master Map](https://github.com/lluiseriksson/ym-audit) audit benchmarks |
+-| **2D Yang-Mills exact solution** | First formalization of the exact 2D SU(N) mass gap (Δ = g²N/2) via transfer matrix eigenvalues -- validates the constructive QFT pipeline on a solved model |
+-| **Confinement diagnostics in Lean** | Polyakov loop (deconfinement order parameter), Creutz ratio (string tension extractor), area law ↔ confinement equivalence |
+-| **Bell's theorem in Lean 4** | First formalization of CHSH inequality + quantum violation + Tsirelson bound + no-LHV (all proved, zero sorrys) |
+-| **Formal defense of "It from Bit"** | First formal proof that Wheeler's thesis ≠ local hidden variables (`bells_theorem`, `wheeler_bit_not_hidden_variable`) |
+-| **Causal sets in Lean 4** | First formalization of causal set theory using Mathlib's `LocallyFiniteOrder` |
+-| **Jacobson's derivation formalized** | First formalization of "Einstein equations from thermodynamics" (Clausius + Bekenstein + Raychaudhuri) |
+-| **LCQFT in a proof assistant** | First formalization of locally covariant QFT as a categorical functor (Brunetti-Fredenhagen-Verch) |
+-| **Regge calculus in Lean** | First formalization of discrete GR (deficit angles, Regge action, convergence to Einstein-Hilbert) |
+-| **Pregeometry in a proof assistant** | First formal treatment of Wheeler's "spacetime from information" program |
+-| **Quantum channel hierarchy in physics formalization** | Full CPTP map hierarchy integrated with quantum Darwinism (via [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) bridge) |
++## Contributions to inspect
++
++Novelty requires comparison with prior work; this README does not claim priority for every topic in the library. The useful unit of comparison is a source statement and its assumptions.
++
++| Area | What to inspect |
++|---|---|
++| Finite spectral computation | The detector program, its encoding, fuel bound and correctness equivalence |
++| Yang–Mills and spectral theory | The construction interfaces and the open unconditional targets, not only closed helper lemmas |
++| Information theory | Definitions and concrete bounds, distinguishing conditional statements from derivations |
++| Experimental validation | Registered comparisons, separate refutations, and source-reviewed derivation trails |
++| Metatheory and self-reference | Simulation statements, source-level limitations and the remaining verdict bridge |
++| Proof integrity | Statement diagnostics, axiom closures, historical corrections and exact-commit replay receipts |
+ 
+ ## Development workflow
+ 
+@@ -541,7 +527,7 @@ Counts as of session <!-- AUTO-STATE:session -->935<!-- /AUTO-STATE:session -->:
+ | 10 | AWARENESS — *The Participatory Proof* (paper published April 2026) | Capstone proved -- four-condition predicate `IsAware ε` (A1 alphabetization closure + A2 thermodynamic grounding + A3 honest self-accounting + A4 empirical coupling), `physproof_isAware` genuine since s340 (the four A1–A4 axioms retired to theorems in s314/s340), `physproof_isAware_unconditional` genuine & sorry-free since s258; `Core.lean` zero sorrys / zero axioms |
+ | 10b | Triangle families across Foundations subdirectories | 3 of 3 landed -- Info-thermodynamic (s272/s275 Tet) · Holographic (s276/s279 Tet) · Pregeometric (s280/s281 Tet); each is a Triangle of `Validation/` Measurements + a 4th operational vertex |
+ | 11 | *In-Verse Elephant* metatheory (paper published April 2026, session 306) | Compiled -- 4 modules in `Foundations/Metatheory/` (RevElephantTaxonomy, AwarenessRevElephantBridge, SheafOfSorries, HonestGaps); 5-to-4 phenomenon-to-bucket correspondence + 4 §4 gap closures over A1-A4; 3 paper-§8 admissions as permanent sorrys (DO NOT DISCHARGE per project policy) |
+-| ⊥ | Empirical-grounding layer (cross-phase) | <!-- AUTO-STATE:experiments -->351<!-- /AUTO-STATE:experiments --> experiments across <!-- AUTO-STATE:validation-files -->83<!-- /AUTO-STATE:validation-files --> `Validation/` files in 7 domains: <!-- AUTO-STATE:experiments-domains -->particle_physics 87 · other 74 · information_theory 47 · cosmology_gravity 42 · quantum_info 39 · quantum_gravity 34 · condensed_matter 28<!-- /AUTO-STATE:experiments-domains --> (<!-- AUTO-STATE:experiments-passfail -->346 pass / 5 fail<!-- /AUTO-STATE:experiments-passfail -->); PDG 2024 + CODATA 2022 + DOI-cited; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> of <!-- AUTO-STATE:axioms -->133 axioms<!-- /AUTO-STATE:axioms --> classified have experimental coverage via the dependency graph |
++| ⊥ | Empirical-grounding layer (cross-phase) | <!-- AUTO-STATE:experiments -->351<!-- /AUTO-STATE:experiments --> experiments across <!-- AUTO-STATE:validation-files -->83<!-- /AUTO-STATE:validation-files --> `Validation/` files in 7 domains: <!-- AUTO-STATE:experiments-domains -->particle_physics 87 · other 74 · information_theory 47 · cosmology_gravity 42 · quantum_info 39 · quantum_gravity 34 · condensed_matter 28<!-- /AUTO-STATE:experiments-domains --> (<!-- AUTO-STATE:experiments-passfail -->346 pass / 5 fail<!-- /AUTO-STATE:experiments-passfail -->); PDG 2024 + CODATA 2022 + DOI-cited; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> of <!-- AUTO-STATE:axioms -->133 axioms<!-- /AUTO-STATE:axioms --> classified occur in the measured kernel axiom closures of registered validation witnesses; this is proof dependency, not experimental confirmation |
+ 
+ ## License
+ 
+diff --git a/dashboard/esbuild.config.mjs b/dashboard/esbuild.config.mjs
+index 0e834e9b4..b9bccaf99 100644
+--- a/dashboard/esbuild.config.mjs
++++ b/dashboard/esbuild.config.mjs
+@@ -4,6 +4,8 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+ import { execFileSync } from 'node:child_process';
+ import { fileURLToPath } from 'node:url';
+ 
++execFileSync('node', [fileURLToPath(new URL('../scripts/build-astra-nature.mjs', import.meta.url))], { stdio: 'inherit' });
++
+ execFileSync('node', [fileURLToPath(new URL('../scripts/build-surface-receipt.mjs', import.meta.url))], { stdio: 'inherit' });
+ 
+ execFileSync('python3', [fileURLToPath(new URL('../scripts/build-glossary.py', import.meta.url))], { stdio: 'inherit' });
+diff --git a/dashboard/src/html/client-app.js b/dashboard/src/html/client-app.js
+index 2bafbff1f..81d306200 100644
+--- a/dashboard/src/html/client-app.js
++++ b/dashboard/src/html/client-app.js
+@@ -27,6 +27,7 @@
+ import { LOGO_SVG, ALFFA_SVG } from '../lib/svg-assets.js';
+ import { BUNDLED_DATA, MASSGAP_PIPELINE } from '../lib/bundled-data.js';
+ import { ICON_MASS_GAP, ICON_NONLOCALITY, ICON_BEKENSTEIN, ICON_SPECTRAL, ICON_GUT, ICON_DIGITAL } from '../assets/claim-icons.js';
++import { LEDGER_JS } from './honest-ledger.js';
+ import { PROGRESS_JS } from './progress.js';
+ import { ROADMAP_JS } from './roadmap.js';
+ import { SESSION_CONTINUITY_JS } from './session-continuity.js';
+@@ -5645,13 +5646,13 @@ var PP_MORE_GROUPS = [
+ ];
+ var PP_MORE_ROUTES = [
+   { href: '/validation', label: 'Unified Validation', group: 'honesty', desc: 'One theorem, the experimental constellation, and reviewed derivation trails into the Atlas' },
+-  { href: '/openai-math', label: 'OpenAI math sidequest', group: 'honesty', desc: 'New: the full family audit, integration queue, scope gaps and local build receipts' },
++  { href: '/openai-math', label: 'OpenAI math sidequest', group: 'honesty', desc: 'Pinned family audit, integration queue, scope gaps and dated build receipts' },
+   { href: '/progress', view: 'progress', label: 'Mathematical progress', group: 'honesty', desc: 'Assumptions retired, scope gained, reuse, frontier movement, and verified dead ends' },
+   { href: '/roadmap', view: 'roadmap', label: 'Roadmap', group: 'honesty', desc: 'Open items from ROADMAP.md, each with the current status of its decision record' },
+-  { href: '/sorrys', view: 'sorrys', label: 'Wall of Open Sorrys', group: 'honesty', desc: 'Every open sorry, plus the 26 permanent admissions' },
+-  { href: '/falsifiers', view: 'falsifiers', label: 'How would PhysProof be wrong?', group: 'honesty', desc: 'The claims, and exactly what would kill them' },
++  { href: '/sorrys', view: 'sorrys', label: 'Wall of Open Sorrys', group: 'honesty', desc: 'Open proof work and the separately preserved paper admissions' },
++  { href: '/falsifiers', view: 'falsifiers', label: 'How would PhysProof be wrong?', group: 'honesty', desc: 'Recorded comparisons, flagged rows, and the limits of each test' },
+   { href: '/honest-history', view: 'honest-history', label: 'Honest-count history', group: 'honesty', desc: 'The graph that is allowed to go down' },
+-  { href: '/axiom-simulator', view: 'axiom-sim', label: 'Axiom-discharge simulator', group: 'honesty', desc: 'Every axiom, its trust level, what discharge unlocks' },
++  { href: '/axiom-simulator', view: 'axiom-sim', label: 'Axiom-discharge simulator', group: 'honesty', desc: 'Inspect assumptions and simulate changes to recorded dependencies' },
+   { href: '/paper-manifests', label: 'Paper manifests (honest debt)', external: true, group: 'honesty', desc: 'Per-paper honest-debt manifests' },
+   { href: '/atlas', label: 'Proof Atlas', group: 'physics', desc: 'Every declaration of the Lean source on one GPU map', tip: 'Standalone GPU view: every module and declaration of the Lean source on one polar map' },
+   { href: '/chsh', label: 'CHSH explorer', external: true, group: 'physics', desc: 'Drag the angles past the classical bound' },
+@@ -5682,9 +5683,10 @@ var PP_ESSAYS = [
+   { href: '/wheeler-universe', label: 'It from Bit', desc: 'Wheeler\\u2019s thesis, the project\\u2019s spine' },
+ ];
+ var PP_DOCS = [
+-  { key: 'claudemd', label: 'CLAUDE.md' },
+-  { key: 'nature', label: 'Claude.Nature' },
+-  { key: 'readme', label: 'README' },
++  { key: 'claudemd', label: 'CLAUDE.md', desc: 'Agent entry point and a dated, generated project snapshot' },
++  { key: 'nature', label: 'Claude.Nature', desc: 'An authored journal of working methods, metaphors and revisions' },
++  { href: '/astra-nature', label: 'GPT-6 Astra · Nature', desc: 'A companion essay: claims, evidence, and accountable collaboration' },
++  { key: 'readme', label: 'README', desc: 'Start here: aims, scope, reading paths and reproducibility' },
+   { href: 'https://git.sr.ht/~thisness-us/PhysProof-alpha', label: 'Source (sr.ht)', external: true },
+   { key: 'analytics', label: 'Analytics' },
+   { key: 'privacy', label: 'Privacy' },
+@@ -5697,7 +5699,7 @@ function _moreStat(href) {
+     var sb = appData && appData.state && appData.state.sorry_db;
+     var intel = (typeof intelData !== 'undefined' && intelData) || null;
+     if (href === '/sorrys' && sb && sb.stats && sb.stats.open != null) {
+-      return sb.stats.open + ' open \\u00b7 ' + (sb.stats.permanent || 0) + ' permanent';
++      return sb.stats.open + ' open \\u00b7 ' + (sb.stats.permanent == null ? '?' : sb.stats.permanent) + ' permanent';
+     }
+     if (href === '/honest-history' && intel && intel.proof_kind && intel.proof_kind.history && intel.proof_kind.history.length) {
+       var hh = intel.proof_kind.history;
+@@ -5708,7 +5710,7 @@ function _moreStat(href) {
+     }
+     if (href === '/falsifiers' && intel && intel.experiment_benchmark && intel.experiment_benchmark.stats && intel.experiment_benchmark.stats.pass_count != null) {
+       var bs = intel.experiment_benchmark.stats;
+-      return bs.pass_count + ' pass / ' + bs.fail_count + ' fail';
++      return bs.pass_count + ' true / ' + (bs.fail_count == null ? '?' : bs.fail_count) + ' flagged';
+     }
+     if (href === '/chsh') return 'S = 2\\u221a2 > 2';
+     if (href === '/darwinism') return 'R\\u2081 \\u2026 R\\u2099';
+@@ -6572,19 +6574,15 @@ function renderHeader() {
+     syncHtml = '&#9675; loading...';
+   }
+ 
+-  // s920 (C3): the dot sits in a .pp-live-dot holder so refreshLiveDot (30 s
+-  // ticker, idle lite polls) can recompute it in place; isRecent above is the
+-  // same rule as ppLiveRecent.
+-  var liveDot = '<span class="pp-live-dot">' + ppLiveDotHtml(isRecent) + '</span>';
++  // Keep the color cycle in phase across header refreshes.
+   var navHtml = navLinks.map(function(n) {
+     var label = n.label;
+-    if (n.id === 'live') label = liveDot + label;
+     if (n.icon) label = n.icon + '<span class="nav-link-label">' + label + '</span>';
+     // No id => a real page outside the SPA: plain href, never marked active
+     // (currentView only ever names an in-app view).
+     var navAttr = n.id ? ' data-nav="' + n.id + '"' : '';
+-    var cls = 'nav-link' + (n.id && n.id === currentView ? ' active' : '') + (n.icon ? ' nav-link-icon' : '');
+-    var style = n.icon ? ' style="gap:5px"' : '';
++    var cls = 'nav-link' + (n.id && n.id === currentView ? ' active' : '') + (n.icon ? ' nav-link-icon' : '') + (n.id === 'live' && isRecent ? ' is-live' : '');
++    var style = n.icon ? ' style="gap:5px"' : n.id === 'live' ? ' style="animation-delay:-' + (Date.now() % 12000) + 'ms"' : '';
+     // The icon is decorative (aria-hidden); aria-label names the destination in
+     // full, and .nav-link-label/.nav-link-icon name the parts so a tier rule can
+     // hide the word later in one line. Measured before shipping: the chip is
+@@ -6698,7 +6696,6 @@ function renderHeader() {
+ 
+   bindNavHandlers();
+   bindSearchBar();
+-  initSpinner();
+   initTooltips();
+   initVideoPopups();
+   initStickbug();
+@@ -6968,7 +6965,6 @@ function renderHeaderHtml(navHtml) {
+     + '</div>'
+     + '<div class="pp-header-title" style="margin-top:22px;margin-left:-12px;display:flex;flex-direction:column;justify-content:space-between;align-self:stretch;min-width:0;flex:1 1 0">'
+     + '<h1 style="display:flex;align-items:flex-start;gap:2px"><a href="#" onclick="openLeanFile(&apos;PhysProof.lean&apos;);return false" title="View root import file" style="color:inherit;text-decoration:none">PhysProof</a><span class="alffa-wrap" id="alffa-wrap" style="margin-top:-2px">${ALFFA_SVG}</span></h1>'
+-    + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(&apos;wheeler-essay-modal&apos;,this);return false" title="Wheeler&apos;s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" rel="noopener noreferrer">Christopher Strachey</a></div></div></span> toward a tractable, constructive <button type="button" class="itfrombit-trigger" id="itfrombit-trigger" aria-haspopup="dialog" onclick="openSurfaceDialog(&apos;itfrombit-tooltip&apos;,this)" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--amber)" title="The Living Proof: click to see how this project demonstrates It from Bit">\\u201cit from bit\\u201d</span></div>'
+     + '</div>'
+     + '</div>'
+     + '<nav aria-label="Primary navigation" class="pp-header-nav" style="display:flex;gap:8px;margin-left:auto;align-items:center;position:relative;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0">'
+@@ -6983,6 +6979,7 @@ function renderHeaderHtml(navHtml) {
+     + '<span class="nav-more-wrap"><button type="button" class="nav-link nav-more-btn" id="nav-more-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleNavMore(this);return false" title="More project tools and reference pages">Explore <span class="ps-caret">\u25be</span></button>'
+     + '<div class="proof-stories-popover more-popover" id="nav-more-popover" role="menu">' + renderMoreMenuHtml(true) + '</div></span>'
+     + '</nav>'
++    + '<div class="pp-subtitle">Formalizing foundational physics in <a href="#" onclick="openModal(&apos;wheeler-essay-modal&apos;,this);return false" title="Wheeler&apos;s \\u0022It from Bit\\u0022 and computational type theory" style="color:inherit;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--text3)">computational</a> type theory <span class="strachey-wrap" id="strachey-wrap"><span class="strachey-dots">&middot;&middot;&middot;</span><div class="strachey-tooltip" id="strachey-tooltip"><button class="tooltip-close" id="strachey-tooltip-close" aria-label="Close">&times;</button>&ldquo;It has long been my personal view that the separation of practical and theoretical work is artificial and injurious. Much of the practical work done in computing, both in software and in hardware design, is unsound and clumsy because the people who do it have not any clear understanding of the fundamental design principles of their work. Most of the abstract mathematical and theoretical work is sterile because it has no point of contact with real computing. One of the central aims of the Programming Research Group as a teaching and research group has been to set up an atmosphere in which this separation cannot happen.&rdquo;<div class="strachey-attr">&mdash; <a href="https://www.cs.ox.ac.uk/activities/concurrency/courses/stracheys.html" target="_blank" rel="noopener noreferrer">Christopher Strachey</a></div></div></span> toward a tractable, constructive <button type="button" class="itfrombit-trigger" id="itfrombit-trigger" aria-haspopup="dialog" onclick="openSurfaceDialog(&apos;itfrombit-tooltip&apos;,this)" style="cursor:pointer;text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px;text-decoration-color:var(--amber)" title="The Living Proof: click to see how this project demonstrates It from Bit">\\u201cit from bit\\u201d</button></div>'
+     + '</div>'
+     + '<div id="stats-inline" role="status" aria-live="polite" aria-atomic="false" aria-label="Project metrics"></div>';
+ }
+@@ -7137,20 +7134,6 @@ function bindNavHandlers() {
+   });
+ }
+ 
+-function initSpinner() {
+-  var el = document.getElementById('claude-spinner');
+-  if (!el) return;
+-  var frames = ['\u00b7', '\u2722', '\u2733', '\u2217', '\u273b', '\u273d'];
+-  var colors = ['var(--phase-1)', 'var(--phase-2)', 'var(--phase-3)', 'var(--phase-4)', 'var(--edge-critical)', 'var(--phase-5)'];
+-  var i = 0;
+-  if (window._claudeSpinnerTimer) clearInterval(window._claudeSpinnerTimer);
+-  window._claudeSpinnerTimer = setInterval(function() {
+-    i = (i + 1) % frames.length;
+-    el.textContent = frames[i];
+-    el.style.color = colors[i];
+-  }, 140);
+-}
+-
+ function initTooltips() {
+   // Strachey quote: click to toggle
+   var stracheyWrap = document.getElementById('strachey-wrap');
+@@ -8151,7 +8134,6 @@ function renderGraphView() {
+     + '<div class="detail-panel" id="detail-panel">'
+     + '<div class="detail-empty">Click a node to inspect</div>'
+     + '</div>'
+-    + '<div class="sidebar-mascot" id="sidebar-mascot"></div>'
+     + '</div>'
+     + '</div>';
+ 
+@@ -8185,123 +8167,6 @@ function renderGraphView() {
+   // this view) and the header stats row, whose pills read it (s920 C1).
+   if (window.requestIdleCallback) window.requestIdleCallback(function() { loadIntelData(); }, { timeout: 3000 });
+   else setTimeout(loadIntelData, 400);
+-
+-  // Load mascot SVG inline (preserves animations, no white background)
+-  var mascotEl = document.getElementById('sidebar-mascot');
+-  if (mascotEl) {
+-    fetch('/mascot.svg').then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).then(function(svg) {
+-      mascotEl.innerHTML = typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(svg, {USE_PROFILES: {svg: true, svgFilters: true}}) : '';
+-      initMascotInteractions(mascotEl);
+-    }).catch(function() { /* mascot SVG optional */ });
+-  }
+-}
+-
+-function initMascotInteractions(container) {
+-  var svgEl = container.querySelector('svg');
+-  if (!svgEl) return;
+-
+-  // Idempotent: cancel any prior mascot loops + mousemove listener before
+-  // starting new ones. renderGraphView() can run again (e.g. a 30s data push),
+-  // and without this each run would spawn a SECOND pair of 60fps rAF loops on
+-  // the now-detached old mascot DOM — an unbounded CPU leak. Mirrors the
+-  // window._sbAnim / _nodeSpinnerTimer clear-before-start idiom used elsewhere.
+-  if (window._mascotRAF) {
+-    cancelAnimationFrame(window._mascotRAF.w);
+-    cancelAnimationFrame(window._mascotRAF.t);
+-  }
+-  if (window._mascotMouseHandler) {
+-    document.removeEventListener('mousemove', window._mascotMouseHandler);
+-  }
+-  window._mascotRAF = { w: 0, t: 0 };
+-
+-  // --- Whiskers follow mouse ---
+-  var wLeft = svgEl.querySelectorAll('.whiskers-left line');
+-  var wRight = svgEl.querySelectorAll('.whiskers-right line');
+-  // Store original positions
+-  var wlOrig = [], wrOrig = [];
+-  wLeft.forEach(function(l) {
+-    wlOrig.push({ x2: parseFloat(l.getAttribute('x2')), y2: parseFloat(l.getAttribute('y2')) });
+-  });
+-  wRight.forEach(function(l) {
+-    wrOrig.push({ x2: parseFloat(l.getAttribute('x2')), y2: parseFloat(l.getAttribute('y2')) });
+-  });
+-
+-  var mouseX = 0.5, mouseY = 0.5; // normalized 0-1
+-  var _lastMX = -1, _lastMY = -1;
+-  window._mascotMouseHandler = function(e) {
+-    mouseX = e.clientX / window.innerWidth;
+-    mouseY = e.clientY / window.innerHeight;
+-  };
+-  document.addEventListener('mousemove', window._mascotMouseHandler);
+-
+-  function updateWhiskers() {
+-    // Only touch the DOM when the cursor actually moved — the whiskers are a
+-    // pure function of cursor position, so an idle cursor costs ~nothing.
+-    if (mouseX !== _lastMX || mouseY !== _lastMY) {
+-      _lastMX = mouseX; _lastMY = mouseY;
+-      var dx = (mouseX - 0.5) * 24;  // -12 to +12 px offset
+-      var dy = (mouseY - 0.5) * 14;  // -7 to +7 px offset
+-      wLeft.forEach(function(l, i) {
+-        if (wlOrig[i]) {
+-          l.setAttribute('x2', (wlOrig[i].x2 + dx * 1.2).toFixed(1));
+-          l.setAttribute('y2', (wlOrig[i].y2 + dy).toFixed(1));
+-        }
+-      });
+-      wRight.forEach(function(l, i) {
+-        if (wrOrig[i]) {
+-          l.setAttribute('x2', (wrOrig[i].x2 + dx * 1.2).toFixed(1));
+-          l.setAttribute('y2', (wrOrig[i].y2 + dy).toFixed(1));
+-        }
+-      });
+-    }
+-    window._mascotRAF.w = requestAnimationFrame(updateWhiskers);
+-  }
+-  window._mascotRAF.w = requestAnimationFrame(updateWhiskers);
+-
+-  // --- Tail sine-wave warp ---
+-  var tailPaths = svgEl.querySelectorAll('.tail path');
+-  var tailOrig = [];
+-  tailPaths.forEach(function(p) {
+-    tailOrig.push(p.getAttribute('d'));
+-  });
+-
+-  function warpPoint(x, y, t, baseX, baseY) {
+-    // Distance from tail base determines warp amplitude
+-    var dist = Math.sqrt((x - baseX) * (x - baseX) + (y - baseY) * (y - baseY));
+-    var factor = Math.min(dist / 120, 1);  // 0 at base, 1 at tip
+-    var wave = Math.sin(t * 2.5 + dist * 0.03) * factor * 3;
+-    return { x: x + wave * 0.4, y: y + wave };
+-  }
+-
+-  function warpPath(d, t, baseX, baseY) {
+-    // Literal char classes — \d / \. cook away inside the HTML_BODY template
+-    // literal (the cooked regex never matched, so the tail never warped).
+-    return d.replace(/(-?[0-9]+[.]?[0-9]*),(-?[0-9]+[.]?[0-9]*)/g, function(m, xs, ys) {
+-      var x = parseFloat(xs), y = parseFloat(ys);
+-      var w = warpPoint(x, y, t, baseX, baseY);
+-      return w.x.toFixed(1) + ',' + w.y.toFixed(1);
+-    });
+-  }
+-
+-  var tailBaseX = 460, tailBaseY = 438;
+-  var _tailLast = 0;
+-  function animateTail() {
+-    // Throttle to ~30fps: the sine warp is slow and the per-frame regex over
+-    // each tail path 'd' (warpPath) is the costly part — halving the rate is
+-    // imperceptible and halves the work.
+-    var now = Date.now();
+-    if (now - _tailLast >= 32) {
+-      _tailLast = now;
+-      var t = now / 1000;
+-      tailPaths.forEach(function(p, i) {
+-        if (tailOrig[i]) {
+-          p.setAttribute('d', warpPath(tailOrig[i], t, tailBaseX, tailBaseY));
+-        }
+-      });
+-    }
+-    window._mascotRAF.t = requestAnimationFrame(animateTail);
+-  }
+-  window._mascotRAF.t = requestAnimationFrame(animateTail);
+ }
+ 
+ // Content signature of the data that drives the graph SVG: per-node id + status
+@@ -12208,13 +12073,10 @@ var DETAIL_SECTIONS = [
+ function renderDetail() {
+   var panel = document.getElementById("detail-panel");
+   if (!panel) return;
+-  var mascotEl = document.getElementById('sidebar-mascot');
+   if (!selectedNode) {
+     panel.innerHTML = '<div class="detail-empty">Click a node to inspect</div>';
+-    if (mascotEl) mascotEl.style.display = '';
+     return;
+   }
+-  if (mascotEl) mascotEl.style.display = 'none';
+   // On demand: a node is open, so the literature list and the plain-language
+   // gloss are now on screen. No-op once loaded / in flight; re-renders this
+   // panel when it lands.
+@@ -13877,19 +13739,10 @@ function renderLegend() {
+ function renderGraphControls() {
+   var el = document.getElementById('graph-controls');
+   if (!el) return;
+-  // Chips are now compact: each row needs to fit within ~22px to pack two
+-  // rows + 4px gap into the 52px lens-height budget.
++  // Compact controls wrap together across the available graph width.
+   var groupStyle = 'display:flex;gap:3px;align-items:center;padding:2px 7px 2px 5px;border-radius:5px;background:color-mix(in srgb, var(--bg3) 55%, transparent);border:1px solid var(--border);';
+   var labelStyle = 'font-size:10px;color:var(--text2);font-weight:700;letter-spacing:0.1em;margin-right:4px;text-transform:uppercase;';
+   var btnStyle = 'font-size:10px;padding:2px 7px;border-radius:3px;cursor:pointer;font-family:inherit;line-height:1.3;transition:background 120ms,border-color 120ms;';
+-  // Structure:
+-  //   [lens-icon (standalone, spans both rows)]  [stack:
+-  //                                                 [row 1: Lens chip | Color | Filter]
+-  //                                                 [row 2: Overlay | Story]
+-  //                                              ]
+-  // Total height = lens height (52px). No dedicated icon slot inside the
+-  // Lens chip — the button row carries the choices, the icon carries the
+-  // visual identity + mouse tracking.
+   var html = '';
+   // --- Lens selector (primary control - amber) ---
+   var lensChoices = [
+@@ -13900,107 +13753,7 @@ function renderGraphControls() {
+     {k:'cluster',  label:'Cluster',  title:'~30 fine-grained topic clusters from Lean file paths.'},
+     {k:'frontier', label:'Frontier', title:'Only open/stuck nodes + 1-hop context. Active surface, no noise.'}
+   ];
+-  // Camera-lens icon (52x52) — realistic stack:
+-  //   housing (anodized) -> focus ring (knurled) -> coating ring -> glass with
+-  //   specular highlight -> 5 fixed pentagon aperture blades -> per-lens center
+-  //   symbol. No rotating polygon. The whole lens body parallax-shifts toward
+-  //   the cursor (small magnitude); the pupil/symbol shifts further so it reads
+-  //   as a deeper layer. Anti-reflective coating + glass tint follow COLOR mode
+-  //   via currentColor. FILTER active -> blades dashed + green dot pulses.
+-  var lensColorClass = 'color-' + ((typeof GRAPH_COLOR_MODE === 'string' && GRAPH_COLOR_MODE) ? GRAPH_COLOR_MODE : 'status');
+-  var anyFilterActive = !!(GRAPH_FILTERS && (GRAPH_FILTERS.hideProved || GRAPH_FILTERS.onlyFrontier || GRAPH_FILTERS.axiomOnly));
+-  var lensFilterClass = anyFilterActive ? ' has-filter' : '';
+-  var lensIcon = '<svg class="lens-icon ' + lensColorClass + lensFilterClass + '" viewBox="0 0 32 32" aria-label="Lens" role="img">'
+-    + '<defs>'
+-    // Housing: dark anodized metal with subtle highlight upper-left.
+-    + '<radialGradient id="lensHousing" cx="0.35" cy="0.3" r="0.85">'
+-    +   '<stop offset="0%" style="stop-color:#3d3742"/>'
+-    +   '<stop offset="55%" style="stop-color:#1a1820"/>'
+-    +   '<stop offset="100%" style="stop-color:#06060a"/>'
+-    + '</radialGradient>'
+-    // Focus ring: brushed-metal feel with directional gradient.
+-    + '<linearGradient id="lensFocus" x1="0" y1="0" x2="0" y2="1">'
+-    +   '<stop offset="0%" style="stop-color:#22202a"/>'
+-    +   '<stop offset="48%" style="stop-color:#3d3a47"/>'
+-    +   '<stop offset="100%" style="stop-color:#15131a"/>'
+-    + '</linearGradient>'
+-    // Glass: deep tinted optic with darker center, brighter near upper-left.
+-    + '<radialGradient id="lensGlass" cx="0.35" cy="0.3" r="0.85">'
+-    +   '<stop offset="0%" style="stop-color:color-mix(in srgb, currentColor 35%, white);stop-opacity:0.55"/>'
+-    +   '<stop offset="35%" style="stop-color:color-mix(in srgb, currentColor 55%, black);stop-opacity:0.85"/>'
+-    +   '<stop offset="100%" style="stop-color:#040408;stop-opacity:0.97"/>'
+-    + '</radialGradient>'
+-    // Anti-reflective coating ring — narrow band of currentColor at the glass edge.
+-    + '<radialGradient id="lensCoating" cx="0.5" cy="0.5" r="0.5">'
+-    +   '<stop offset="78%" style="stop-color:currentColor;stop-opacity:0"/>'
+-    +   '<stop offset="92%" style="stop-color:currentColor;stop-opacity:0.55"/>'
+-    +   '<stop offset="100%" style="stop-color:currentColor;stop-opacity:0.18"/>'
+-    + '</radialGradient>'
+-    // Specular catch-light — bright streak in the upper-left of the glass.
+-    + '<radialGradient id="lensSpec" cx="0.32" cy="0.28" r="0.32">'
+-    +   '<stop offset="0%" style="stop-color:white;stop-opacity:0.92"/>'
+-    +   '<stop offset="55%" style="stop-color:white;stop-opacity:0.22"/>'
+-    +   '<stop offset="100%" style="stop-color:white;stop-opacity:0"/>'
+-    + '</radialGradient>'
+-    + '</defs>'
+-    // === Body-shift: whole lens parallaxes with cursor (smaller travel). ===
+-    + '<g class="lens-body-shift" transform="translate(0 0)">'
+-    // Outer housing
+-    +   '<circle cx="16" cy="16" r="15.6" fill="url(#lensHousing)" stroke="#000" stroke-width="0.45" stroke-opacity="0.85"/>'
+-    // Outer rim highlight
+-    +   '<circle cx="16" cy="16" r="14.9" fill="none" stroke="white" stroke-width="0.35" stroke-opacity="0.07"/>'
+-    // Focus ring (knurled) -- the knurl ticks are added below
+-    +   '<circle cx="16" cy="16" r="13.6" fill="url(#lensFocus)"/>'
+-    // Knurl ticks: 36 short radial lines on the focus ring
+-    +   '<g stroke="#000" stroke-width="0.3" stroke-opacity="0.65">'
+-    +     _lensKnurl(11.9, 13.5, 36)
+-    +   '</g>'
+-    // Knurl highlight ticks (lighter on top edge of each tick)
+-    +   '<g stroke="white" stroke-width="0.18" stroke-opacity="0.18">'
+-    +     _lensKnurl(12.0, 12.7, 36)
+-    +   '</g>'
+-    // Inner ring shadow (gap between focus ring and glass)
+-    +   '<circle cx="16" cy="16" r="11.9" fill="#0a0a10" stroke="#000" stroke-width="0.45" stroke-opacity="0.7"/>'
+-    // Glass element (large radial gradient — gives depth)
+-    +   '<circle cx="16" cy="16" r="11.4" fill="url(#lensGlass)"/>'
+-    // Anti-reflective coating ring (currentColor band at glass edge)
+-    +   '<circle cx="16" cy="16" r="11.4" fill="url(#lensCoating)" class="lens-iris-fill"/>'
+-    // 5 fixed pentagon aperture blades — drawn as dark wedges with hairlines.
+-    // Pentagon vertices at radius 4.6 around center (16,16):
+-    //   v1 (16, 11.4)  v2 (20.37, 14.58)  v3 (18.7, 19.78)
+-    //   v4 (13.3, 19.78)  v5 (11.63, 14.58)
+-    +   '<g class="lens-aperture-blades" stroke="rgba(255,255,255,0.05)" stroke-width="0.28" stroke-linejoin="round">'
+-    // The dark pentagon "opening" (where the symbol sits)
+-    +     '<polygon points="16,11.4 20.37,14.58 18.7,19.78 13.3,19.78 11.63,14.58" fill="#020205" fill-opacity="0.92"/>'
+-    // 5 blade-divider lines extending from each pentagon vertex outward
+-    +     '<line x1="16"    y1="11.4"  x2="16"    y2="6.5"  stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
+-    +     '<line x1="20.37" y1="14.58" x2="25.0"  y2="11.05" stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
+-    +     '<line x1="18.7"  y1="19.78" x2="22.0"  y2="24.5"  stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
+-    +     '<line x1="13.3"  y1="19.78" x2="10.0"  y2="24.5"  stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
+-    +     '<line x1="11.63" y1="14.58" x2="7.0"   y2="11.05" stroke="rgba(0,0,0,0.55)" stroke-width="0.45"/>'
+-    // Subtle pentagon outline — picks up coating tint on the inside edge.
+-    +     '<polygon points="16,11.4 20.37,14.58 18.7,19.78 13.3,19.78 11.63,14.58" fill="none" stroke="currentColor" stroke-width="0.35" stroke-opacity="0.55"/>'
+-    +   '</g>'
+-    // Specular catch-light over the upper-left of the glass.
+-    +   '<ellipse cx="11.5" cy="10.8" rx="3.6" ry="1.9" fill="url(#lensSpec)" transform="rotate(-30 11.5 10.8)"/>'
+-    // Pupil-track group: JS updates transform="translate(x y)" on mousemove
+-    // (larger travel than body-shift). Inner group hosts the breathing scale.
+-    +   '<g class="lens-pupil-track" transform="translate(0 0)">'
+-    +     '<g class="lens-pupil-breathe">'
+-    +       _lensCenterSymbol(GRAPH_LENS)
+-    +     '</g>'
+-    +   '</g>'
+-    // Tiny secondary glints — small bright spots on the glass surface.
+-    +   '<circle class="lens-glint" cx="12.5" cy="12.5" r="0.55" fill="white" opacity="0.92"/>'
+-    +   '<circle cx="14.4" cy="11.4" r="0.28" fill="white" opacity="0.65"/>'
+-    +   '<circle cx="20.4" cy="20.6" r="0.35" fill="white" opacity="0.4"/>'
+-    + '</g>'
+-    // Filter indicator dot stays at SVG root (not in body-shift) so it doesn't move.
+-    + '<circle class="lens-filter-dot" cx="25.0" cy="25.0" r="1.4"/>'
+-    + '</svg>';
+-  // Emit standalone lens icon first, then open a single row with all chips.
+-  html += lensIcon
+-       + '<div class="graph-controls-row">'
++  html += '<div class="graph-controls-row">'
+        + '<div style="' + groupStyle + '" title="Layout lens — choose how nodes are grouped"><span style="' + labelStyle + '">Lens</span>';
+   lensChoices.forEach(function(c) {
+     var act = GRAPH_LENS === c.k;
+@@ -14073,112 +13826,6 @@ function renderGraphControls() {
+   html += '<button onclick="clearGraphSearch()" title="Clear search" style="font-family:inherit;font-size:10px;padding:3px 8px;border:1px solid var(--border);border-radius:3px;background:var(--bg2);color:var(--text2);cursor:pointer">clear</button>';
+   html += '</div>'; // close single row
+   el.innerHTML = html;
+-  setupLensMouseTracking();
+-}
+-
+-// Per-lens center symbol drawn inside the camera-aperture. Symbols are
+-// stroke-based (use currentColor) so they pick up the COLOR-mode tint.
+-function _lensCenterSymbol(lens) {
+-  var sw = 'stroke-width="1.35" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+-  switch (lens) {
+-    case 'layer':
+-      // 3 stacked horizontal lines = computation / bridge / physics layers
+-      return '<line x1="11.5" y1="13" x2="20.5" y2="13" ' + sw + '/>'
+-           + '<line x1="11.5" y1="16" x2="20.5" y2="16" ' + sw + '/>'
+-           + '<line x1="11.5" y1="19" x2="20.5" y2="19" ' + sw + '/>';
+-    case 'track':
+-      // 4 vertical parallel lines = parallel build tracks
+-      return '<line x1="12.2" y1="11.5" x2="12.2" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<line x1="14.7" y1="11.5" x2="14.7" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<line x1="17.3" y1="11.5" x2="17.3" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<line x1="19.8" y1="11.5" x2="19.8" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>';
+-    case 'pillar':
+-      // 4 columns under a cap: attack-pillars
+-      return '<line x1="11"   y1="11.5" x2="21"   y2="11.5" stroke-width="1.4" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<line x1="12.5" y1="11.5" x2="12.5" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<line x1="15"   y1="11.5" x2="15"   y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<line x1="17.5" y1="11.5" x2="17.5" y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<line x1="20"   y1="11.5" x2="20"   y2="20.5" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<line x1="11"   y1="20.5" x2="21"   y2="20.5" stroke-width="1.4" stroke="currentColor" stroke-linecap="round"/>';
+-    case 'cluster':
+-      // Three small dotted clusters = grouped nodes
+-      return '<circle cx="13" cy="13.5" r="0.9" fill="currentColor"/>'
+-           + '<circle cx="15.2" cy="12.2" r="0.9" fill="currentColor"/>'
+-           + '<circle cx="14.2" cy="15.1" r="0.9" fill="currentColor"/>'
+-           + '<circle cx="19" cy="14.2" r="0.9" fill="currentColor"/>'
+-           + '<circle cx="20.3" cy="16.5" r="0.9" fill="currentColor"/>'
+-           + '<circle cx="17.5" cy="19.5" r="0.9" fill="currentColor"/>'
+-           + '<circle cx="15.5" cy="20" r="0.9" fill="currentColor"/>'
+-           + '<circle cx="13" cy="18.5" r="0.9" fill="currentColor"/>';
+-    case 'frontier':
+-      // Sun on horizon = the work-frontier
+-      return '<circle cx="16" cy="14.6" r="2.4" fill="currentColor"/>'
+-           + '<line x1="11" y1="19.6" x2="21" y2="19.6" stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<line x1="13" y1="21.4" x2="19" y2="21.4" stroke-width="1.0" stroke="currentColor" stroke-linecap="round" opacity="0.55"/>';
+-    case 'phase':
+-    default:
+-      // Clock-like dial = phase-progression (0-9 sub-phases sweeping clockwise)
+-      return '<circle cx="16" cy="16" r="3.2" stroke-width="1.2" stroke="currentColor" fill="none"/>'
+-           + '<line x1="16" y1="16" x2="16" y2="13.4"  stroke-width="1.2" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<line x1="16" y1="16" x2="17.7" y2="17.2" stroke-width="1.05" stroke="currentColor" stroke-linecap="round"/>'
+-           + '<circle cx="16" cy="16" r="0.6" fill="currentColor"/>';
+-  }
+-}
+-
+-// Knurl ticks for the focus ring: N short radial lines from r1 to r2 around
+-// (16, 16), evenly spaced in angle. Returns an SVG fragment of <line> tags.
+-function _lensKnurl(r1, r2, n) {
+-  var s = '';
+-  for (var i = 0; i < n; i++) {
+-    var a = (i / n) * Math.PI * 2;
+-    var c = Math.cos(a), si = Math.sin(a);
+-    s += '<line x1="' + (16 + r1 * c).toFixed(2) + '" y1="' + (16 + r1 * si).toFixed(2)
+-       + '" x2="' + (16 + r2 * c).toFixed(2) + '" y2="' + (16 + r2 * si).toFixed(2) + '"/>';
+-  }
+-  return s;
+-}
+-
+-// Mouse tracking for the lens — installed once, idempotent on re-render.
+-// Single document mousemove listener; rAF-throttled; updates two SVG transforms:
+-//   .lens-body-shift  : whole lens parallaxes a small amount toward the cursor
+-//   .lens-pupil-track : pupil/symbol shifts further (additive parallax depth)
+-// Composes with the CSS breathing scale on the inner pupil group.
+-var _lensMouseRaf = null;
+-var _lensMouseLastEvt = null;
+-function setupLensMouseTracking() {
+-  if (typeof window === 'undefined') return;
+-  if (window.__lensMouseInstalled) return;
+-  window.__lensMouseInstalled = true;
+-  document.addEventListener('mousemove', function(e) {
+-    _lensMouseLastEvt = e;
+-    if (_lensMouseRaf) return;
+-    _lensMouseRaf = requestAnimationFrame(function() {
+-      _lensMouseRaf = null;
+-      var icon = document.querySelector('svg.lens-icon');
+-      if (!icon || !_lensMouseLastEvt) return;
+-      var pupil = icon.querySelector('.lens-pupil-track');
+-      var body  = icon.querySelector('.lens-body-shift');
+-      var rect = icon.getBoundingClientRect();
+-      if (!rect.width) return;
+-      var cx = rect.left + rect.width / 2;
+-      var cy = rect.top + rect.height / 2;
+-      var dx = _lensMouseLastEvt.clientX - cx;
+-      var dy = _lensMouseLastEvt.clientY - cy;
+-      var dist = Math.sqrt(dx*dx + dy*dy);
+-      var nx = dist > 0.1 ? dx / dist : 0;
+-      var ny = dist > 0.1 ? dy / dist : 0;
+-      // Pupil: 4 SVG units, saturates fast (60px) — pronounced look-toward effect.
+-      if (pupil) {
+-        var sP = Math.min(1, dist / 60);
+-        pupil.setAttribute('transform', 'translate(' + (nx * 4.0 * sP).toFixed(2) + ' ' + (ny * 4.0 * sP).toFixed(2) + ')');
+-      }
+-      // Body: 1.6 SVG units, saturates slower (220px) — subtle parallax shift.
+-      if (body) {
+-        var sB = Math.min(1, dist / 220);
+-        body.setAttribute('transform', 'translate(' + (nx * 1.6 * sB).toFixed(2) + ' ' + (ny * 1.6 * sB).toFixed(2) + ')');
+-      }
+-    });
+-  }, { passive: true });
+ }
+ 
+ function setGraphLens(lens) {
+@@ -14216,8 +13863,6 @@ function toggleGraphFilter(key) {
+     var label = b.getAttribute('data-label') + (on ? ' ✓' : '');
+     if (b.textContent !== label) b.textContent = label;
+   });
+-  var icon = document.querySelector('#graph-controls .lens-icon');
+-  if (icon) icon.classList.toggle('has-filter', !!(GRAPH_FILTERS.hideProved || GRAPH_FILTERS.onlyFrontier || GRAPH_FILTERS.axiomOnly));
+   _applyGraphFilterOpacity();
+ }
+ // Session 308: per-node dimming via <g data-id="..."> wrappers at shell.js:5996.
+@@ -15993,7 +15638,7 @@ function updateRelativeTimes() {
+     el.textContent = relTime(iso);
+     if (el.hasAttribute('data-age-band')) el.style.color = ppAgeBandColor(iso);
+   });
+-  refreshLiveDot();
++  refreshLiveActivity();
+ }
+ 
+ // Sync-age band, the thresholds of the last-sync report: under 30 min plain,
+@@ -16005,10 +15650,9 @@ function ppAgeBandColor(iso) {
+   return min >= 360 ? 'var(--red)' : (min >= 30 ? 'var(--amber)' : '');
+ }
+ 
+-// Nav live dot: lit while the newer of the last data sync and the last
+-// activity (any event POST, the stats daemon's telemetry included) is under
+-// two minutes old. renderHeader draws it; refreshLiveDot (30 s ticker, lite
+-// polls) recomputes it in place, so a quiet tab does not stay lit.
++// Live colors cycle while the newer of the last data sync and the last
++// activity (including telemetry) is under two minutes old. The 30 s ticker
++// and lite polls stop the animation when a tab becomes quiet.
+ function ppLiveRecent() {
+   if (!appData) return false;
+   var latest = appData.lastSync || (appData.state && appData.state.synced_at) || '';
+@@ -16016,27 +15660,16 @@ function ppLiveRecent() {
+   if (act && (!latest || new Date(act) > new Date(latest))) latest = act;
+   return !!latest && (Date.now() - new Date(latest).getTime()) < 120000;
+ }
+-function ppLiveDotHtml(on) {
+-  return on
+-    ? '<span id="claude-spinner" style="font-size:13px;margin-right:2px;margin-left:-2px;vertical-align:middle" class="claude-spinner">·</span>'
+-    : '<span style="color:var(--text-muted);font-size:10px;margin-right:2px;margin-left:-2px;vertical-align:middle">&bull;</span>';
+-}
+-function refreshLiveDot() {
++function refreshLiveActivity() {
+   try {
+     if (!appData) return;
+     var on = ppLiveRecent();
+     if (on === isSessionLive) return;
+     isSessionLive = on;
+-    var holder = document.querySelector('#header .pp-live-dot');
+-    if (!holder) return;
+-    holder.innerHTML = ppLiveDotHtml(on);
+-    if (on) {
+-      if (document.hidden) window._claudeSpinnerPaused = true; // resumed by the visibilitychange handler
+-      else initSpinner();
+-    } else {
+-      if (window._claudeSpinnerTimer) { clearInterval(window._claudeSpinnerTimer); window._claudeSpinnerTimer = null; }
+-      window._claudeSpinnerPaused = false;
+-    }
++    var link = document.querySelector('#header [data-nav="live"]');
++    if (!link) return;
++    link.style.animationDelay = '-' + (Date.now() % 12000) + 'ms';
++    link.classList.toggle('is-live', on);
+   } catch (_) {}
+ }
+ 
+@@ -16381,10 +16014,13 @@ function _surfaceShell(title, lede, bodyHtml, maxW) {
+     + '<header class="pp-surface-header"><div class="pp-eyebrow">PhysProof / Research observatory</div>'
+     + '<h1>' + esc(title) + '</h1>'
+     + (lede ? '<p class="pp-surface-lede">' + lede + '</p>' : '') + '</header>'
++    + (['sorrys','falsifiers','honest-history','axiom-sim'].includes(currentView) ? ledgerNav() : '')
+     + bodyHtml
+     + '</div>';
+ }
+ 
++${LEDGER_JS}
++
+ // ---- F2: Wall of Open Sorrys ---------------------------------------------
+ function renderSorrysView() {
+   if (!appData) {
+@@ -16393,7 +16029,8 @@ function renderSorrysView() {
+   }
+   var db = appData.state && appData.state.sorry_db;
+   var sorrys = (db && db.sorrys) || [];
+-  var open = sorrys.filter(function(s) { return s.status === 'open' || s.status === 'stuck'; });
++  if (!db || !Array.isArray(db.sorrys)) { _surfaceShell('Wall of Open Sorrys', '', '<p>The sorry database is unavailable. No open count can be inferred. <a href="/sorrys">Retry</a>.</p>'); return; }
++  var open = sorrys.filter(function(s) { return ['open','stuck','ready','blocked'].includes(s.status); });
+   var triage = (typeof intelData !== 'undefined' && intelData && intelData.triage) || {};
+   var priority = (typeof intelData !== 'undefined' && intelData && intelData.priority) || {};
+   // Payload key is "sketches" (push-dashboard.sh); the old read of
+@@ -16596,7 +16233,7 @@ function renderSorrysView() {
+       + '<span style="display:inline-flex;gap:2px;align-items:center;flex-wrap:wrap;max-width:420px">' + (ticks || '<span class="sd-micro" style="font-style:italic">no logged attempts yet</span>') + '</span>'
+       + '<span class="sd-micro">' + ah.length + ' attempt' + (ah.length === 1 ? '' : 's')
+       + (ah.length ? ' \\u00b7 s' + (ah[0].session || '?') + '\\u2192s' + (ah[ah.length-1].session || '?') : '') + '</span>'
+-      + (e.cascade > 0 ? '<span class="sorry-card-cascade">unblocks <strong>' + e.cascade + '</strong></span>' : '')
++      + (e.cascade > 0 ? '<span class="sorry-card-cascade">recorded downstream <strong>' + e.cascade + '</strong></span>' : '')
+       + '</div>'
+       + (famChips ? '<div style="display:flex;gap:5px;flex-wrap:wrap;margin-top:7px">' + famChips + '</div>' : '')
+       + lastNote
+@@ -16626,7 +16263,7 @@ function renderSorrysView() {
+         '<div class="sorry-card' + (e.goodFirst ? ' good-first' : '') + '" data-name="' + esc(s.name || '') + '" data-file="' + esc(s.file || '') + '" tabindex="0" role="button" aria-label="' + esc(s.name) + '">'
+         + '<div class="sorry-card-title" title="' + esc(s.name) + '">' + esc(s.name) + '</div>'
+         + '<div class="sorry-card-file" title="' + esc(s.file || '') + '">' + esc(fileShort) + '</div>'
+-        + '<div class="sorry-card-row">' + badges + (e.cascade > 0 ? '<span class="sorry-card-cascade">unblocks <strong>' + e.cascade + '</strong></span>' : '') + '</div>'
++        + '<div class="sorry-card-row">' + badges + (e.cascade > 0 ? '<span class="sorry-card-cascade">recorded downstream <strong>' + e.cascade + '</strong></span>' : '') + '</div>'
+         + '<div style="font-size:9px;color:' + pillarColor(e.pillar) + ';margin-top:6px;text-transform:uppercase;letter-spacing:0.5px">' + esc(e.pillar.replace('_',' ')) + '</div>'
+         + '</div>';
+     });
+@@ -16636,7 +16273,7 @@ function renderSorrysView() {
+     }
+   }
+   var lede = 'Every <code style="background:var(--bg2);padding:1px 4px;border-radius:3px">sorry</code> is open work \\u2014 explicitly admitted, not hidden. Filter to find one to work on, or jump straight to the <strong style="color:var(--green)">Good-First lane</strong> (' + goodFirstCount + ' candidates: trivial/easy, sketched, not poisoned, not vacuous).';
+-  // The 26 permanent-by-design admissions are deliberately OUTSIDE the open
++  // Permanent-by-design admissions are deliberately OUTSIDE the open
+   // wall (project policy forbids discharging them — the sorry IS the content
+   // of a published paper admission), but hiding them entirely made the page
+   // under-report what a sorry can be. Rendered as a native <details> so the
+@@ -16670,7 +16307,7 @@ function renderSorrysView() {
+       }).join('')
+       + '</div></details>';
+   }
+-  _surfaceShell('Wall of Open Sorrys', lede, filterRow + grid + permHtml, 'min(96vw,1800px)');
++  _surfaceShell('Wall of Open Sorrys', lede, ledgerReceipt('Sorry database generated', db.generated, db.publish || {}) + '<p class="ledger-receipt">Open work: ' + open.length + '. Permanent admissions: ' + permanent.length + '. Orphaned records: ' + sorrys.filter(function(s){return s.status === 'orphaned';}).length + '. Orphaned records have no matched live declaration and are excluded from the work list. Difficulty, sketches and downstream links are planning aids, not proof receipts.</p>' + filterRow + grid + permHtml, 'min(96vw,1800px)');
+   document.querySelectorAll('.perm-sorry').forEach(function(b) {
+     b.addEventListener('click', function() {
+       var f = b.getAttribute('data-file');
+@@ -16918,135 +16555,6 @@ function renderAwarenessLiveView() {
+ }
+ 
+ // ---- F5: Falsifiers ------------------------------------------------------
+-function renderFalsifiersView() {
+-  var bench = (typeof intelData !== 'undefined' && intelData && intelData.experiment_benchmark) || null;
+-  // Shipped shape nests counts under stats (see push-dashboard.sh).
+-  var fStats = (bench && bench.stats) || {};
+-  var domains = fStats.domains || (bench && (bench.by_domain || bench.domains)) || {};
+-  var total = fStats.total_experiments || (bench && bench.experiments ? bench.experiments.length : 0) || 235;
+-  var passCount = fStats.pass_count, failCount = fStats.fail_count;
+-  // The intelligence payload loads lazily; without this hook the page kept its
+-  // first render forever and the benchmark line showed fallback zeros.
+-  if (!bench && typeof loadIntelData === 'function') {
+-    loadIntelData().then(function(data) {
+-      if (data && data.experiment_benchmark && currentView === 'falsifiers') renderFalsifiersView();
+-    });
+-  }
+-  var SEED = [
+-    { pillar: 'yang-mills', claim: 'A mass gap exists for SU(N) Yang-Mills on R^4', falsifier: 'A lattice simulation extrapolating to a -> 0 with beta-functions matching standard QCD shows the spectral gap -> 0', status: 'untested', anchors: ['Validation/ParticlePhysics/QCDTest.lean','docs/YANG-MILLS-CONSTRUCTION.md'] },
+-    { pillar: 'yang-mills', claim: 'Glueball spectrum: lightest state >= 1 GeV', falsifier: 'Direct lattice glueball measurement below 1 GeV at physical lattice spacing', status: 'unfalsified', anchors: ['Validation/ParticlePhysics/GlueballTest.lean'] },
+-    { pillar: 'bootstrap', claim: 'Born rule: P = |amplitude|^2 is the unique consistent assignment', falsifier: "Experimentally verified probability assignment that violates Gleason's theorem in dim >= 3", status: 'unfalsified', anchors: ['Validation/ParticlePhysics/BellTest.lean','Validation/ParticlePhysics/CHSHLoopholeFreeTest.lean'] },
+-    { pillar: 'bootstrap', claim: 'Bekenstein bound: information <= A k ln2 / (4 hbar G)', falsifier: 'Black-hole entropy measured below the area-law constant in any astrophysical observation', status: 'unfalsified', anchors: ['Foundations/Holography/BekensteinBousso.lean','Foundations/Holography/AreaTheorem.lean'] },
+-    { pillar: 'bootstrap', claim: 'Hawking area theorem: black hole horizon area never decreases (classical)', falsifier: 'A merger event with final-horizon area smaller than initial Sigma areas', status: 'unfalsified', anchors: ['Foundations/Holography/AreaTheorem.lean'] },
+-    { pillar: 'awareness', claim: 'A4 (empirical coupling): predictions agree with PDG/CODATA within epsilon', falsifier: 'Any single Validation experiment falling outside its declared epsilon on a verified-precision measurement', status: 'unfalsified', anchors: ['Validation/FundamentalConstantsTest.lean','Validation/ParticleZooTest.lean'] },
+-    { pillar: 'gut', claim: 'GUT scale unification ~ 10^16 GeV (Spin(10))', falsifier: 'Proton decay observed at a rate inconsistent with all SU(5)/SO(10) embeddings', status: 'unfalsified', anchors: ['Physics/GUT/'] }
+-  ];
+-  function statusColor(s) { return s === 'falsified' ? 'var(--red)' : s === 'tested-passed' ? 'var(--green)' : s === 'unfalsified' ? 'var(--green)' : 'var(--amber)'; }
+-  function statusLabel(s) { return s === 'falsified' ? 'WOULD FALSIFY' : s === 'tested-passed' ? 'TESTED PASSED' : s === 'unfalsified' ? 'UNFALSIFIED' : 'UNTESTED'; }
+-  var rows = SEED.map(function(f) {
+-    return '<div style="background:var(--bg1);border:1px solid var(--border);border-left:3px solid ' + statusColor(f.status) + ';border-radius:6px;padding:12px 14px;margin-bottom:8px">'
+-      + '<div style="display:flex;justify-content:flex-start;align-items:baseline;gap:10px;flex-wrap:wrap">'
+-      + statusPill(statusLabel(f.status), statusColor(f.status))
+-      + '<div style="font-size:12px;color:var(--text-bright);font-weight:600;flex:1 1 200px">' + esc(f.claim) + '</div>'
+-      + '</div>'
+-      + '<div style="margin-top:6px;color:var(--text2);font-size:11px;line-height:1.5"><span style="color:var(--text3);text-transform:uppercase;font-size:9px;letter-spacing:0.5px;margin-right:6px">would be wrong if</span>' + esc(f.falsifier) + '</div>'
+-      + '<div style="margin-top:6px;font-size:10px;color:var(--text3)">'
+-      + 'Pillar: <strong style="color:var(--text2)">' + esc(f.pillar) + '</strong>  \\u00b7  Anchors: ' + f.anchors.map(function(a) { return '<code style="background:var(--bg2);padding:1px 4px;border-radius:3px">' + esc(a) + '</code>'; }).join(' ')
+-      + '</div>'
+-      + '</div>';
+-  }).join('');
+-  var benchHtml = '<div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:10px 14px;margin-top:24px;font-size:11px;color:var(--text2)">'
+-    + '<strong style="color:var(--text-bright)">Benchmark coverage:</strong> '
+-    + (bench
+-      ? total + ' experiments across <strong>' + Object.keys(domains).length + '</strong> domains'
+-      : total + ' experiments (domain breakdown loading\\u2026)')
+-    + (typeof passCount === 'number' && typeof failCount === 'number'
+-        ? ' \\u00b7 <strong style="color:var(--green)">' + passCount + ' pass</strong> / <strong style="color:' + (failCount > 0 ? 'var(--amber)' : 'var(--text3)') + '">' + failCount + ' fail</strong>'
+-          + (failCount > 0 ? ' <span style="color:var(--text3)">(see the flagged comparisons below)</span>' : '')
+-        : '')
+-    + '<div style="font-size:10px;color:var(--text3);margin-top:6px">Each <code>Validation/*.lean</code> file follows the <code>TestablePrediction</code> scaffold: measurement + theoretical bound + consistency proof + Popper falsifier + cross-reference.</div>'
+-    + '</div>';
+-  // ---- s873 (MORE-audit P5.4): currently-in-tension strip -------------------
+-  // Reuse the provenance-based explanation used by the empirical report.
+-  var tensionHtml = '';
+-  if (bench && bench.experiments) {
+-    var fails = bench.experiments.filter(function(e) { return e.pass === false; });
+-    if (fails.length) {
+-      tensionHtml = '<h2 style="font-size:14px;color:var(--text-bright);margin:26px 0 8px">Flagged comparisons \\u00b7 ' + fails.length + '</h2>'
+-        + '<div style="display:flex;flex-direction:column;gap:6px">'
+-        + fails.map(function(e) {
+-          var flag = experimentFlagInfo(e);
+-          var tk = [esc(flag.label), flag.color];
+-          return '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:baseline;background:color-mix(in srgb,var(--amber) 6%,var(--bg1));border:1px solid var(--border);border-left:3px solid ' + tk[1] + ';border-radius:6px;padding:8px 12px">'
+-            + '<span style="font-family:var(--font-mono);font-size:11px;color:var(--text)">' + esc(e.name || '') + '</span>'
+-            + '<span style="font-size:10px;color:' + tk[1] + '">' + tk[0] + '</span>'
+-            + (e.domain ? '<span style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.4px">' + esc(e.domain) + '</span>' : '')
+-            + '</div>';
+-        }).join('')
+-        + '</div>';
+-    }
+-  }
+-  // ---- s873 (MORE-audit P5.4): the risk board -------------------------------
+-  // Every validation claim ranked by how close it stands to falsification:
+-  // approach margin in decades from the empirical-slack detector. Negative
+-  // margin = the datum sits within one measurement-width of the bound (the
+-  // razor tests); huge margin = a test that could hardly have failed.
+-  var slack = (typeof intelData !== 'undefined' && intelData && intelData.empirical_slack) || null;
+-  var boardHtml = '';
+-  if (slack && slack.claims && slack.claims.length) {
+-    var RISK_KLASSES = { DISCRIMINATING: 1, WEAK: 1, NON_DISCRIMINATING: 1, UNFALSIFIABLE_BY_WIDTH: 1 };
+-    var showAll = !!window._falsShowAll;
+-    var claims = slack.claims.filter(function(c) {
+-      return typeof c.approach_margin === 'number' && (showAll || RISK_KLASSES[c.klass]);
+-    });
+-    claims.sort(function(a, b) { return a.approach_margin - b.approach_margin; });
+-    var CAP = 60;
+-    function marginColor(m) { return m < 0.5 ? 'var(--red)' : m < 2 ? 'var(--amber)' : 'var(--green)'; }
+-    function marginBar(m) {
+-      // map [-1.5 .. 12] decades onto [4 .. 100] % width
+-      var pct = Math.max(4, Math.min(100, ((m + 1.5) / 13.5) * 100));
+-      return '<span style="display:inline-block;width:90px;height:7px;background:var(--bg2);border-radius:4px;vertical-align:middle;overflow:hidden"><span style="display:block;height:100%;width:' + pct.toFixed(0) + '%;background:' + marginColor(m) + ';border-radius:4px"></span></span>';
+-    }
+-    var shown = claims.slice(0, CAP);
+-    boardHtml = '<h2 style="font-size:14px;color:var(--text-bright);margin:26px 0 4px">The risk board \\u2014 every claim, ranked by distance from death</h2>'
+-      + '<div style="font-size:11px;color:var(--text2);margin:0 0 10px;line-height:1.5">Approach margin in <strong>decades</strong>: how many factors of ten of room the measurement had before the bound would have broken. Narrow margins are the claims doing real falsification work; a huge margin is a test that could hardly have failed. From the empirical-slack detector (<code>make empirical-slack</code>).</div>'
+-      + '<div style="background:color-mix(in srgb,var(--blue) 6%,var(--bg1));border:1px solid color-mix(in srgb,var(--blue) 25%,transparent);border-radius:6px;padding:9px 12px;margin:0 0 10px;font-size:11px;color:var(--text2);line-height:1.5"><strong style="color:var(--blue);font-size:10px;text-transform:uppercase;letter-spacing:0.5px">In plain words</strong> \\u2014 think of each claim as a tightrope walker and the bound as the edge of the canyon: the margin is how far from the edge they walked. The walkers nearest the edge are the ones actually being tested by gravity. <span style="color:var(--text3)">(Analogy confidence 72/100 \\u2014 it leaks where a wide margin can be the honest shape of a one-sided bound rather than a timid test.)</span></div>'
+-      + '<div style="display:flex;flex-direction:column;gap:3px">'
+-      + shown.map(function(c) {
+-        var m = c.approach_margin;
+-        return '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:5px 8px;border-bottom:1px solid color-mix(in srgb,var(--border) 55%,transparent)">'
+-          + marginBar(m)
+-          + '<span style="font-family:var(--font-mono);font-size:10px;color:' + marginColor(m) + ';min-width:74px">' + (m >= 0 ? '+' : '') + m.toFixed(2) + ' dec</span>'
+-          + '<button type="button" class="fals-claim" data-file="' + esc(c.file || '') + '" data-line="' + esc(String(c.line || '')) + '" style="background:none;border:0;padding:0;font-family:var(--font-mono);font-size:11px;color:var(--text);cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:340px" title="Open in the Lean source viewer">' + esc(c.name || '') + '</button>'
+-          + '<span style="font-size:9px;color:var(--text3);text-transform:uppercase;letter-spacing:0.4px">' + esc(c.klass || '') + '</span>'
+-          + (c.measurement ? '<span style="font-size:10px;color:var(--text3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:220px">vs ' + esc(c.measurement) + '</span>' : '')
+-          + '</div>';
+-      }).join('')
+-      + '</div>'
+-      + '<div style="display:flex;gap:14px;align-items:baseline;margin-top:8px;font-size:10px;color:var(--text3)">'
+-      + '<span>Showing ' + shown.length + ' of ' + claims.length + (showAll ? ' (all classes)' : ' falsifiability-relevant claims') + '</span>'
+-      + '<button type="button" id="fals-showall" style="background:none;border:1px solid var(--border);color:var(--text2);border-radius:9px;padding:2px 9px;cursor:pointer;font-family:inherit;font-size:10px">' + (showAll ? 'Show the core classes only' : 'Include every class (negated, hypothesis-position, zero-width\\u2026)') + '</button>'
+-      + '</div>';
+-  } else if (!slack) {
+-    boardHtml = '<div style="margin-top:24px;font-size:11px;color:var(--text3)">Risk board loading \\u2014 the empirical-slack profile arrives with the intelligence payload\\u2026</div>';
+-  }
+-  _surfaceShell('How Would PhysProof Be Wrong?', 'A library that tells you exactly what would falsify it. The headline claims below are paired with the measurements that would prove them false \\u2014 and under them, <strong>every</strong> validation claim in the tree, ranked by how close it actually stands to falsification.', rows + tensionHtml + boardHtml + benchHtml);
+-  document.querySelectorAll('.fals-claim').forEach(function(b) {
+-    b.addEventListener('click', function() {
+-      var f = b.getAttribute('data-file');
+-      var ln = parseInt(b.getAttribute('data-line') || '0', 10) || 0;
+-      if (f && typeof openLeanFile === 'function') openLeanFile(f, ln);
+-    });
+-  });
+-  var showAllBtn = document.getElementById('fals-showall');
+-  if (showAllBtn) {
+-    showAllBtn.addEventListener('click', function() {
+-      window._falsShowAll = !window._falsShowAll;
+-      renderFalsifiersView();
+-    });
+-  }
+-}
+-
+ // ---- F10: Lessons learned ------------------------------------------------
+ // s873 (MORE-audit P6): /lessons reads the DURABLE store — the lessons-index
+ // KV key built at sync from every session journal's "What worked" /
+@@ -17249,170 +16757,6 @@ function renderLessonsView() {
+ }
+ 
+ // ---- F6: Honest-count time series ----------------------------------------
+-function renderHonestHistoryView() {
+-  var sessions = (appData && appData.sessions) || [];
+-  var history = (appData && appData.history) || [];
+-  var pk = (typeof intelData !== 'undefined' && intelData && intelData.proof_kind) || null;
+-  // Prefer the session-indexed proof-kind history (raw + trust-weighted honest
+-  // count per session) over /api/history's date-keyed sorry-scan snapshots:
+-  // it is the series this page's own question is about, and it carries the
+-  // session axis the inflection annotations need. Fall back to /api/history
+-  // when the intelligence payload has not arrived.
+-  var pkHist = (pk && pk.history && pk.history.length > 1) ? pk.history : null;
+-  if (pkHist) {
+-    history = pkHist.map(function(r) {
+-      return { session: r.session, timestamp: r.date, done: r.raw,
+-               trust: (typeof r.trust_weighted === 'number' ? r.trust_weighted : null) };
+-    });
+-  } else if (typeof loadIntelData === 'function') {
+-    // On a direct page load the intelligence payload arrives after first
+-    // render; without this hook the page kept the date-keyed fallback chart
+-    // (and no bucket bar) forever.
+-    loadIntelData().then(function(data) {
+-      if (data && data.proof_kind && currentView === 'honest-history') renderHonestHistoryView();
+-    });
+-  }
+-  if (!history.length) {
+-    _surfaceShell('Honest-Count Trajectory', '', '<div class="state-loading"><div class="state-headline">No session history loaded</div></div>');
+-    return;
+-  }
+-  // /api/history records carry { timestamp, done, total, ready, blocked, stuck };
+-  // there is no "session"/"proved" field, so the old r.session/r.proved reads
+-  // collapsed every point to (x=0, y=0) — a flat degenerate line. Plot the real
+-  // shape: x by record index (date-labelled), y by the proved (done) count.
+-  // (mobile-audit P1)
+-  var w = 1000, h = 300, padX = 56, padY = 24;
+-  function val(r) { return r.done != null ? r.done : (r.proved || 0); }
+-  var hasSession = history.some(function(r) { return r.session != null; });
+-  var vals = history.map(val);
+-  var trustVals = history.map(function(r) { return r.trust; }).filter(function(v) { return v != null; });
+-  var maxN = Math.max.apply(null, vals.concat([1]));
+-  var minN = Math.min.apply(null, vals.concat(trustVals.length ? [Math.min.apply(null, trustVals)] : []));
+-  // Zoom the y-domain to the data range (the recent window is a near-plateau:
+-  // a 0-anchored axis would hide all motion). Real endpoint values are printed
+-  // on the axis so the slope is never misread.
+-  var domLo = (minN === maxN) ? Math.max(0, minN - 1) : minN;
+-  var domHi = (minN === maxN) ? minN + 1 : maxN;
+-  function x(i) { return padX + (history.length <= 1 ? 0 : i / (history.length - 1) * (w - padX*2)); }
+-  function y(n) { return h - padY - ((n - domLo) / (domHi - domLo)) * (h - padY*2); }
+-  var path = history.map(function(r, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(val(r)).toFixed(1); }).join(' ');
+-  function shortDate(ts) { if (!ts) return ''; var d = new Date(ts); return isNaN(d.getTime()) ? '' : ((d.getMonth()+1) + '/' + d.getDate()); }
+-  var firstDate = shortDate(history[0].timestamp);
+-  var lastDate = shortDate(history[history.length-1].timestamp);
+-  // Descent-inflection annotations, session-indexed. These are the sessions
+-  // where the recorded raw count actually FELL — each drop is an honesty event
+-  // (measured from .proof-kind-history.jsonl deltas, 2026-08-21), which is the
+-  // whole point of this page: the graph goes down when the detectors win.
+-  var ANNOT = [
+-    { s: 648, label: 'degenerate-witness proof removed' },
+-    { s: 665, label: 'provenance recount: 142 stale done excluded (\\u2212135)' },
+-    { s: 798, label: 'refuted-axiom retirements' },
+-    { s: 839, label: 'published count corrected; false axiom pair deleted' }
+-  ];
+-  var annotMarks = '';
+-  if (hasSession) {
+-    annotMarks = ANNOT.map(function(a) {
+-      var idx = -1;
+-      for (var k = 0; k < history.length; k++) { if (history[k].session === a.s) { idx = k; break; } }
+-      if (idx < 0) return '';
+-      var ax = x(idx);
+-      return '<g><title>s' + a.s + ' \\u2014 ' + esc(a.label) + '</title>'
+-        + '<line x1="' + ax + '" y1="' + padY + '" x2="' + ax + '" y2="' + (h-padY) + '" stroke="var(--amber)" stroke-width="0.5" stroke-dasharray="3 3" opacity="0.5"/>'
+-        + '<text x="' + ax + '" y="' + (padY-4) + '" font-size="9" fill="var(--amber)" text-anchor="middle">s' + a.s + '</text></g>';
+-    }).join('');
+-  }
+-  var annotLedger = '';
+-  if (hasSession) {
+-    var present = ANNOT.filter(function(a) {
+-      return history.some(function(r) { return r.session === a.s; });
+-    });
+-    if (present.length) {
+-      annotLedger = '<div style="display:flex;flex-direction:column;gap:3px;margin-top:10px">'
+-        + present.map(function(a) {
+-          return '<div style="font-size:10px;color:var(--text2)"><span style="color:var(--amber);font-family:var(--font-mono)">s' + a.s + '</span> \\u2014 ' + esc(a.label) + '</div>';
+-        }).join('')
+-        + '</div>';
+-    }
+-  }
+-  var bucketHtml = '';
+-  if (pk) {
+-    var c = pk.counts || {};
+-    var buckets = [
+-      ['genuine', c.genuine || pk.genuine || 0, 'var(--green)'],
+-      ['conditional-form', c.specified || pk.specified || 0, 'var(--cyan)'],
+-      ['axiom-discharged', c.axiom_discharged || pk.axiom_discharged || 0, 'var(--purple)'],
+-      ['vacuous', c.vacuous || pk.vacuous || 0, 'var(--red)'],
+-      ['stuck', c.stuck || pk.stuck || 0, 'var(--amber)']
+-    ];
+-    var totalB = buckets.reduce(function(a, b) { return a + b[1]; }, 0) || 1;
+-    bucketHtml = '<div style="margin-top:24px"><h2 style="font-size:14px;color:var(--text-bright);margin:0 0 10px">Today&#39;s bucket composition</h2>'
+-      + '<div style="display:flex;height:32px;border-radius:4px;overflow:hidden;border:1px solid var(--border)">'
+-      + buckets.map(function(b) {
+-        var pct = (b[1] / totalB) * 100;
+-        return '<div title="' + esc(b[0]) + ' \\u2014 ' + b[1] + ' (' + pct.toFixed(1) + '%)" style="background:' + b[2] + ';width:' + pct + '%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:10px;font-weight:600">' + (pct > 5 ? b[1] : '') + '</div>';
+-      }).join('')
+-      + '</div>'
+-      + '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:8px">'
+-      + buckets.map(function(b) { return '<span style="font-size:10px;color:var(--text2)"><span style="display:inline-block;width:8px;height:8px;background:' + b[2] + ';border-radius:2px;margin-right:4px;vertical-align:middle"></span>' + esc(b[0]) + ' <strong style="color:var(--text-bright)">' + b[1] + '</strong></span>'; }).join('')
+-      + '</div></div>';
+-  }
+-  // Gridlines + y-ticks + dated x-ticks (desktop UI/UX audit P3): the chart had
+-  // only two endpoint labels, so the dip's date and value could not be read.
+-  var yTicks = '';
+-  var NT = 4;
+-  for (var _t = 0; _t <= NT; _t++) {
+-    var _yv = domLo + (_t / NT) * (domHi - domLo);
+-    var _yy = y(_yv);
+-    yTicks += '<line x1="' + padX + '" y1="' + _yy.toFixed(1) + '" x2="' + (w - padX) + '" y2="' + _yy.toFixed(1) + '" stroke="var(--border)" stroke-width="0.5" opacity="0.5"/>'
+-      + '<text x="' + (padX - 6) + '" y="' + (_yy + 3).toFixed(1) + '" font-size="9" fill="var(--text3)" text-anchor="end">' + Math.round(_yv) + '</text>';
+-  }
+-  var xTicks = '';
+-  if (history.length > 1) {
+-    var NX = Math.min(5, history.length);
+-    for (var _xi = 0; _xi < NX; _xi++) {
+-      var _idx = Math.round(_xi / (NX - 1) * (history.length - 1));
+-      var _xx = x(_idx);
+-      // Session numbers when the series carries them (the proof-kind history
+-      // does); dates only as the fallback axis.
+-      var _dt = history[_idx].session != null ? ('s' + history[_idx].session) : shortDate(history[_idx].timestamp);
+-      if (!_dt) continue;
+-      xTicks += '<line x1="' + _xx.toFixed(1) + '" y1="' + (h-padY) + '" x2="' + _xx.toFixed(1) + '" y2="' + (h-padY+4) + '" stroke="var(--text3)" stroke-width="0.5"/>'
+-        + '<text x="' + _xx.toFixed(1) + '" y="' + (h-4) + '" font-size="9" fill="var(--text3)" text-anchor="middle">' + _dt + '</text>';
+-    }
+-  }
+-  var trustPath = '';
+-  if (trustVals.length > 1) {
+-    var tp = [];
+-    history.forEach(function(r, i) {
+-      if (r.trust == null) return;
+-      tp.push((tp.length ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(r.trust).toFixed(1));
+-    });
+-    trustPath = '<path d="' + tp.join(' ') + '" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="5 3" vector-effect="non-scaling-stroke" opacity="0.85"/>';
+-  }
+-  var chart =
+-    '<svg class="honest-chart" viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;max-width:1000px;height:auto;background:var(--bg1);border:1px solid var(--border);border-radius:6px;padding:8px">'
+-    + yTicks
+-    + xTicks
+-    + annotMarks
+-    + '<path d="' + path + '" fill="none" stroke="var(--green)" stroke-width="2" vector-effect="non-scaling-stroke"/>'
+-    + trustPath
+-    + '</svg>'
+-    + (pkHist
+-      ? '<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:8px;font-size:10px;color:var(--text2)">'
+-        + '<span><span style="display:inline-block;width:14px;height:2px;background:var(--green);margin-right:5px;vertical-align:middle"></span>headline done (raw)</span>'
+-        + (trustPath ? '<span><span style="display:inline-block;width:14px;height:0;border-top:2px dashed var(--blue);margin-right:5px;vertical-align:middle"></span>trust-weighted honest count</span>' : '')
+-        + '<span style="color:var(--amber)">\\u2502 amber lines: sessions where the count FELL \\u2014 honesty events, hover for what happened</span>'
+-        + '</div>'
+-      : '')
+-    + annotLedger
+-    + '<div style="font-size:10px;color:var(--text3);margin-top:8px">'
+-    + (pkHist
+-      ? 'Per-session honest count over ' + history.length + ' recorded sessions (s' + history[0].session + '\\u2013s' + history[history.length-1].session + '), from the proof-kind classifier history. Range ' + Math.round(domLo) + '\\u2013' + Math.round(maxN) + ' \\u2014 the descent is deliberate: each drop is a correction the honesty detectors forced.'
+-      : 'Proved (done) declarations over the last ' + history.length + ' recorded snapshots' + (firstDate && lastDate ? ' (' + firstDate + '\\u2013' + lastDate + ')' : '') + ', sourced from <code>/api/history</code>. Range ' + domLo + '\\u2013' + maxN + '.')
+-    + '</div>';
+-  _surfaceShell('Honest-Count Trajectory', 'The graph that is allowed to go down. Watching the honest count over the recorded window: are we proving more <em>genuinely</em>, or just shuffling buckets? When a detector catches an inflated count, this line falls \\u2014 and that is the feature.', chart + bucketHtml);
+-}
+-
+ // ---- F7: Axiom-discharge simulator ---------------------------------------
+ function renderAxiomSimulatorView() {
+   var ax = (typeof intelData !== 'undefined' && intelData && (intelData.axiom_stratification || intelData.axioms)) || null;
+@@ -17420,7 +16764,7 @@ function renderAxiomSimulatorView() {
+     // Guard: only re-render once the axiom payload arrives. Without the data check,
+     // a /api/intelligence response missing axiom_stratification would microtask-loop.
+     if (typeof loadIntelData === 'function') loadIntelData().then(function(data) {
+-      if (data && (data.axiom_stratification || data.axioms)) renderAxiomSimulatorView();
++      if (currentView === 'axiom-sim' && data && (data.axiom_stratification || data.axioms)) renderAxiomSimulatorView();
+     });
+     _surfaceShell('Axiom-Discharge Simulator', '', '<div class="state-loading"><div class="state-headline">Loading axiom stratification\\u2026</div></div>');
+     return;
+@@ -17437,7 +16781,7 @@ function renderAxiomSimulatorView() {
+     });
+   }
+   if (!axioms.length) {
+-    _surfaceShell('Axiom-Discharge Simulator', '', '<div class="state-empty"><div class="state-headline">No axiom data loaded</div><div>Run <code>make axiom-stratification</code> then push.</div></div>');
++    _surfaceShell('Axiom-Discharge Simulator', '', '<div class="state-empty"><div class="state-headline">No axiom data loaded</div><div>The published record has no entries. No project axiom count or dependency conclusion is inferred.</div></div>');
+     return;
+   }
+   // Sort axioms for the list + default selection (desktop UI/UX audit P2/P3):
+@@ -17455,10 +16799,10 @@ function renderAxiomSimulatorView() {
+   function findAxiom(name) {
+     return axioms.find(function(a) { return (a.name || a.axiom) === name; }) || null;
+   }
+-  var sel = findAxiom(selected) || axioms[0];
++  var sel = findAxiom(selected) || sortedAxioms[0];
+   var deps = (sel && (sel.dependents || sel.unblocks || sel.affects)) || [];
+   var depCount = Array.isArray(deps) ? deps.length : 0;
+-  var levelLabel = ['kernel','mathlib-debt','physics-standard','physics-extended','placeholder'];
++  var levelLabel = ['unknown','kernel','Mathlib debt','standard physics','extended physics','placeholder'];
+   function lvlColor(l) {
+     var n = parseInt(l, 10);
+     if (n <= 1) return 'var(--green)';
+@@ -17471,7 +16815,9 @@ function renderAxiomSimulatorView() {
+   // page finally simulates. Selection state survives re-renders in
+   // window._axSimPicks.
+   var picks = window._axSimPicks || (window._axSimPicks = {});
+-  var listHtml = sortedAxioms.slice(0, 200).map(function(a) {
++  Object.keys(picks).forEach(function(n){if(!findAxiom(n))delete picks[n];});
++  var complete = !!intelData.axiom_carriers_meta && intelData.axiom_carriers_meta.attached === axioms.length && axioms.every(function(a){return Array.isArray(a.dependents) && a.dependents_total === a.dependents.length && a.dependents_source === 'collectAxioms' && a.dependents.every(function(d){return typeof d === 'string';});});
++  var listHtml = sortedAxioms.map(function(a) {
+     var n = a.name || a.axiom || '';
+     var l = a.level != null ? a.level : (a.trust_level != null ? a.trust_level : 4);
+     var d = (a.dependents || a.unblocks || a.affects || []).length || 0;
+@@ -17497,13 +16843,12 @@ function renderAxiomSimulatorView() {
+     // axiom) so the landing pane is informative even when dependency data is
+     // not yet populated. (desktop UI/UX audit P2 — empty-pane follow-up)
+     + (sel.reason ? '<div style="font-size:11px;color:var(--text2);margin:8px 0;line-height:1.5"><strong style="color:var(--text-bright);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">Why it is an axiom</strong>' + esc(sel.reason) + '</div>' : '')
+-    + (sel.file ? '<div style="font-size:10px;color:var(--text3);margin:4px 0 0;font-family:var(--font-mono);word-break:break-all">' + esc(sel.file) + (sel.line ? ':' + esc(String(sel.line)) : '') + '</div>' : '')
++    + (sel.file ? '<div style="font-size:10px;color:var(--text3);margin:4px 0 0;font-family:var(--font-mono);word-break:break-all">' + ledgerSource(sel.file, sel.line, sel.file + (sel.line ? ':' + sel.line : '')) + '</div>' : '')
+     + (sel.retirement_plan ? '<div style="background:var(--bg2);border-left:2px solid var(--green);padding:8px 12px;margin:8px 0;font-size:11px;color:var(--text2);border-radius:0 4px 4px 0"><strong style="color:var(--green);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">retirement plan</strong>' + esc(sel.retirement_plan) + '</div>' : '')
+     + (sel.justification ? '<div style="font-size:11px;color:var(--text2);margin:8px 0;line-height:1.5"><strong style="color:var(--text-bright);font-size:10px;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:4px">justification</strong>' + esc(sel.justification) + '</div>' : '')
+     + '<div style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">'
+-    + '<div style="font-size:11px;color:var(--text);font-weight:600;margin-bottom:8px">If discharged today, this would unblock:</div>'
+-    + (depCount ? '<ul style="margin:0;padding-left:20px;font-family:var(--font-mono);font-size:11px;color:var(--green)">' + (Array.isArray(deps) ? deps : []).slice(0, 12).map(function(d) { var dn = (typeof d === 'string' ? d : (d.name || d.id || '')); return '<li style="margin-bottom:2px"><button type="button" class="ax-dep" data-name="' + esc(dn) + '" style="background:none;border:0;padding:0;color:var(--green);font-family:inherit;font-size:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px" title="Open in the Lean source viewer">' + esc(dn) + '</button></li>'; }).join('') + '</ul>' : '<div style="font-size:11px;color:var(--text3);font-style:italic">No tracked dependents \\u2014 axiom is leaf-level (or graph not yet populated).</div>')
+-    + (depCount > 12 ? '<div style="font-size:10px;color:var(--text3);margin-top:6px">\\u2026 and ' + (depCount - 12) + ' more</div>' : '')
++    + '<div style="font-size:11px;color:var(--text);font-weight:600;margin-bottom:8px">Recorded dependent declarations:</div>'
++    + (depCount ? '<ul style="margin:0;padding-left:20px;max-height:40vh;overflow:auto;font-family:var(--font-mono);font-size:12px;color:var(--green)">' + (Array.isArray(deps) ? deps : []).map(function(d) { var dn = (typeof d === 'string' ? d : (d.name || d.id || '')); return '<li style="margin-bottom:2px"><button type="button" class="ax-dep" data-name="' + esc(dn) + '" style="background:none;border:0;padding:0;color:var(--green);font-family:inherit;font-size:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px" title="Open in the Lean source viewer">' + esc(dn) + '</button></li>'; }).join('') + '</ul>' : '<div style="font-size:11px;color:var(--text3);font-style:italic">No tracked dependents \\u2014 dependency coverage may be incomplete.</div>')
+     + '</div>'
+     + '</div>';
+   // Curated graveyard — retired and refuted axioms with their causes of
+@@ -17513,7 +16858,7 @@ function renderAxiomSimulatorView() {
+     { name: 'gribov_no_global_gauge_axiom', span: 's239\\u2013s787', epitaph: 'Quantified over ARBITRARY topologies; instantiating the discrete topology made False derivable. Lived 548 sessions. Repaired as a theorem exhibiting the offending slice \\u2014 the necessity of the hypothesis is now the result.' },
+     { name: 'stepFun_tendsto_ae_of_finite_borel_measure', span: 's253\\u2013s402', epitaph: 'Proved FALSE by counterexample (the indicator of the dyadic rationals). Retired by demonstration, not by proof of the claim.' },
+     { name: 'horizontalLift_ode_existence + _uniqueness', span: 's~230\\u2013s840', epitaph: 'The pair jointly derived False. Deleted in favor of honest open sorrys \\u2014 holes are honest; an inconsistency is not. The published done count fell, deliberately.' },
+-    { name: 'weighted_stepFun_L2_convergence', span: 'REFUTED s800\\u2013s801, retirement road in progress', epitaph: 'False is derivable from it; every carrier is warrant-empty rather than merely unproved. The standing authorization to clear its whole road is a directive.' },
++    { name: 'weighted_stepFun_L2_convergence', span: 'Refuted s800–s801; retirement completed s906', epitaph: 'The false assumption was retired; the standing directive records completion in session 906. Historical carriers were warrant-empty. Removal of the assumption does not establish every replacement theorem.' },
+     { name: 'physproof_A1\\u2013A4 instance axioms', span: 's257\\u2013s340', epitaph: 'The good death: all four retired to theorems, flipping the AWARENESS capstone from axiom-discharged to genuine.' }
+   ];
+   var graveHtml = '<details style="margin-top:18px;border:1px dashed var(--border);border-radius:8px;background:var(--bg1)">'
+@@ -17528,11 +16873,11 @@ function renderAxiomSimulatorView() {
+         + '</div>';
+     }).join('')
+     + '</div></details>';
+-  var html = '<div id="axsim-whatif"></div>'
++  var html = ledgerReceipt('Dependency census generated', intelData.axiom_carriers_meta && intelData.axiom_carriers_meta.generated) + '<p class="ledger-receipt">' + (complete ? 'All loaded dependent lists match their declared sizes and cite collectAxioms.' : 'Some dependent lists lack completeness evidence; zero-remaining results are withheld.') + ' A new proof can introduce different dependencies. Any discharge requires rebuilding and checking a fresh kernel closure.</p><div class="ledger-controls"><label>Find an axiom<input id="ax-search" type="search" placeholder="Name or trust level" value="' + esc(window._axSimQuery || '') + '"></label><button id="ax-reset" type="button">Clear selections</button></div><p id="ax-filter-count" role="status"></p><div id="axsim-whatif" aria-live="polite"></div>'
+     + '<div class="axsim-grid" style="display:grid;grid-template-columns:minmax(280px,360px) 1fr;gap:18px;align-items:start">'
+     + '<div style="background:var(--bg2);border:1px solid var(--border);border-radius:6px;max-height:70vh;overflow-y:auto">'
+     + '<div style="padding:8px 12px;border-bottom:1px solid var(--border);background:var(--bg1);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'
+-    +   '<span style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.6px">' + axioms.length + ' axioms' + (axioms.length > 200 ? ' \\u00b7 showing 200' : '') + '</span>'
++    +   '<span style="font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:0.6px">' + axioms.length + ' axioms' + '</span>'
+     +   '<span style="display:flex;gap:2px" role="group" aria-label="Sort axioms">'
+     +   ['deps','trust','name'].map(function(m){ var lbl = {deps:'dependents',trust:'trust',name:'name'}[m]; var on = (sortMode===m); return '<button type="button" class="ax-sort-btn" data-sort="'+m+'" aria-pressed="'+on+'" title="Sort by '+lbl+'" style="font-family:inherit;font-size:9px;text-transform:uppercase;letter-spacing:0.4px;padding:2px 7px;border-radius:9px;cursor:pointer;border:1px solid '+(on?'var(--amber)':'var(--border)')+';background:'+(on?'color-mix(in srgb,var(--amber) 14%,transparent)':'transparent')+';color:'+(on?'var(--amber)':'var(--text3)')+'">'+lbl+'</button>'; }).join('')
+     +   '</span>'
+@@ -17541,34 +16886,36 @@ function renderAxiomSimulatorView() {
+     + '</div>'
+     + '<div>' + detail + '</div>'
+     + '</div>';
+-  _surfaceShell('Axiom-Discharge Simulator', 'Pick any open axiom to see what discharging it would unlock \\u2014 or tick several and simulate the whole retirement: the what-if panel computes exactly which declarations would shed their tracked project axioms. Each axiom is an honest admission paired with a retirement plan.', html + graveHtml);
++  _surfaceShell('Axiom-Discharge Simulator', 'Explore the assumptions carried by recorded declarations. Tick axioms to simulate removing those dependencies from the loaded lists; this planning exercise neither proves an axiom nor changes the published counts.', html + graveHtml);
++  function filterAxioms() {
++    var q = (window._axSimQuery || '').toLowerCase(), n = 0;
++    document.querySelectorAll('.ax-row').forEach(function(b){var show = b.textContent.toLowerCase().includes(q); b.parentElement.hidden = !show; if(show)n++;});
++    document.getElementById('ax-filter-count').textContent = n + ' of ' + axioms.length + ' axioms shown';
++  }
++  document.getElementById('ax-search').oninput = function(e){window._axSimQuery=e.target.value;filterAxioms();};
++  document.getElementById('ax-reset').onclick = function(){Object.keys(picks).forEach(function(k){delete picks[k];});document.querySelectorAll('.ax-pick').forEach(function(c){c.checked=false;});_axSimRecompute();};
++  filterAxioms();
+   // ---- the what-if computation (s873 P5.3) --------------------------------
+-  // Exact over every tracked project axiom in the loaded list (the panel prints
+-  // axioms.length live; s918 removed a hard-coded 158): the shipped dependents lists
+-  // are complete (dependents_total == shipped length for every axiom), so the
+-  // inverse map decl -> {tracked axioms it carries} is exact. Kernel purity
+-  // additionally requires no sorryAx / native_decide, so the panel claims
+-  // "sheds its last tracked project axiom", never "kernel-pure" — the census
+-  // owns that word.
++  // Completeness is checked above; unknown lists never earn a zero-remaining claim.
+   function _axSimRecompute() {
+     var box = document.getElementById('axsim-whatif');
+     if (!box) return;
+-    var picked = Object.keys(picks).filter(function(k) { return picks[k]; });
++    var picked = Object.keys(picks).filter(function(k) { return picks[k] && findAxiom(k); });
+     if (!picked.length) { box.innerHTML = ''; return; }
+     var inverse = {};
+     axioms.forEach(function(a) {
+       var an = a.name || a.axiom || '';
+-      (a.dependents || []).forEach(function(dn) {
++      (Array.isArray(a.dependents) ? a.dependents : []).filter(function(d){return typeof d === 'string';}).forEach(function(dn) {
+         (inverse[dn] = inverse[dn] || []).push(an);
+       });
+     });
+     var affected = {};
+     picked.forEach(function(pn) {
+       var a = findAxiom(pn);
+-      ((a && a.dependents) || []).forEach(function(dn) { affected[dn] = 1; });
++      (a && Array.isArray(a.dependents) ? a.dependents : []).filter(function(d){return typeof d === 'string';}).forEach(function(dn) { affected[dn] = 1; });
+     });
+     var affectedList = Object.keys(affected);
+-    var freed = affectedList.filter(function(dn) {
++    var freed = (complete ? affectedList : []).filter(function(dn) {
+       return (inverse[dn] || []).every(function(an) { return picks[an]; });
+     });
+     freed.sort();
+@@ -17576,14 +16923,14 @@ function renderAxiomSimulatorView() {
+     box.innerHTML = '<div style="background:color-mix(in srgb,var(--green) 7%,var(--bg1));border:1px solid color-mix(in srgb,var(--green) 30%,transparent);border-radius:8px;padding:13px 16px;margin-bottom:16px">'
+       + '<div style="font-size:12px;font-weight:600;color:var(--text-bright)">What-if: discharge ' + picked.length + ' axiom' + (picked.length === 1 ? '' : 's') + ' today</div>'
+       + '<div style="display:flex;flex-wrap:wrap;gap:18px;margin-top:8px;font-family:var(--font-mono)">'
+-      + '<span style="font-size:12px;color:var(--text)"><strong style="color:var(--blue);font-size:16px">' + affectedList.length + '</strong> declarations shed at least one axiom</span>'
+-      + '<span style="font-size:12px;color:var(--text)"><strong style="color:var(--green);font-size:16px">' + freed.length + '</strong> would carry ZERO remaining tracked axioms</span>'
+-      + (stillCarrying ? '<span style="font-size:12px;color:var(--text3)">' + stillCarrying + ' still carry others</span>' : '')
++      + '<span style="font-size:12px;color:var(--text)"><strong style="color:var(--blue);font-size:16px">' + affectedList.length + '</strong> recorded declarations affected</span>'
++      + '<span style="font-size:12px;color:var(--text)"><strong style="color:var(--green);font-size:16px">' + (complete ? freed.length : 'unknown') + '</strong> candidates with no remaining listed project axioms</span>'
++      + (complete && stillCarrying ? '<span style="font-size:12px;color:var(--text3)">' + stillCarrying + ' still carry others</span>' : '')
+       + '</div>'
+-      + (freed.length ? '<div style="margin-top:9px;font-size:10px;color:var(--text2);line-height:1.7">' + freed.slice(0, 24).map(function(dn) {
++      + (freed.length ? '<div style="margin-top:9px;max-height:30vh;overflow:auto;font-size:12px;color:var(--text2);line-height:1.7">' + freed.map(function(dn) {
+           return '<button type="button" class="ax-dep" data-name="' + esc(dn) + '" style="background:none;border:0;padding:0;margin-right:10px;color:var(--green);font-family:var(--font-mono);font-size:10px;cursor:pointer;text-decoration:underline dotted;text-underline-offset:2px">' + esc(dn.replace(/^PhysProof\\./, '')) + '</button>';
+-        }).join('') + (freed.length > 24 ? ' \\u2026 and ' + (freed.length - 24) + ' more' : '') + '</div>' : '')
+-      + '<div style="margin-top:8px;font-size:9px;color:var(--text3)">Exact over the ' + axioms.length + ' tracked project axioms (complete kernel-closure census). \\u201cZero remaining tracked axioms\\u201d is not yet kernel-pure \\u2014 sorryAx and compiler trust are counted separately by the census.</div>'
++        }).join('')  + '</div>' : '')
++      + '<div style="margin-top:8px;font-size:9px;color:var(--text3)">Simulation over ' + axioms.length + ' loaded project axioms. Completeness checks: ' + (complete ? 'passed for the shipped lists' : 'unavailable or incomplete') + '. These are candidates for rechecking, not newly proved declarations. sorryAx, compiler trust and replacement-proof dependencies require a fresh census.</div>'
+       + '</div>';
+     box.querySelectorAll('.ax-dep').forEach(function(b) {
+       b.addEventListener('click', function() {
+@@ -20592,18 +19939,6 @@ function renderCurrentView() {
+     disposeGraphRuntime();
+     var stale = document.getElementById('welcome-card');
+     if (stale) stale.remove();
+-    // Stop the mascot animation loops when navigating away — the sidebar mascot
+-    // and its SVG are destroyed by the next view's render, so the rAF loops would
+-    // otherwise keep running on detached nodes until the user returns to /graph.
+-    if (window._mascotRAF) {
+-      cancelAnimationFrame(window._mascotRAF.w);
+-      cancelAnimationFrame(window._mascotRAF.t);
+-      window._mascotRAF = null;
+-    }
+-    if (window._mascotMouseHandler) {
+-      document.removeEventListener('mousemove', window._mascotMouseHandler);
+-      window._mascotMouseHandler = null;
+-    }
+   }
+   if (currentView === 'graph') {
+     // Remove any stale "living-lighthouse" hero panel that may have been
+@@ -21040,9 +20375,9 @@ async function fetchData(retries) {
+     renderStats();
+     // On a data push to the (desktop) graph view, do NOT run the full
+     // renderCurrentView() -> renderGraphView() path: that rebuilds content.innerHTML,
+-    // re-fetches the mascot (a fresh rAF set), and re-binds every node handler — the
++    // and re-binds every node handler — the
+     // visible "blink", lost hover/selection, and accumulated work. Instead refresh in
+-    // place: keep the shell/controls/legend/mascot DOM and only rebuild the #graph-svg
++    // place: keep the shell/controls/legend DOM and only rebuild the #graph-svg
+     // when the underlying node data actually changed. Mobile (<=1023) still falls
+     // through to the full path so its list view stays fresh (the SVG is display:none).
+     var _isDesktopGraph = false;
+@@ -21816,7 +21151,6 @@ function resetPollInterval() {
+ // Pause/resume spinners AND polling when tab hidden/visible
+ document.addEventListener('visibilitychange', function() {
+   if (document.hidden) {
+-    if (window._claudeSpinnerTimer) { clearInterval(window._claudeSpinnerTimer); window._claudeSpinnerPaused = true; }
+     if (window._nodeSpinnerTimer) { clearInterval(window._nodeSpinnerTimer); window._nodeSpinnerPaused = true; }
+     // Freeze SMIL animations in the graph SVG (turbulence seed, particle motion).
+     // Unlike rAF/CSS animations, SMIL is not throttled by the browser on a hidden
+@@ -21827,7 +21161,6 @@ document.addEventListener('visibilitychange', function() {
+     window._pollPaused = true;
+   } else {
+     syncGraphMotion();
+-    if (window._claudeSpinnerPaused) { window._claudeSpinnerPaused = false; initSpinner(); }
+     if (window._nodeSpinnerPaused) {
+       window._nodeSpinnerPaused = false;
+       initNodeSpinners();
+diff --git a/dashboard/src/html/openai-math.html b/dashboard/src/html/openai-math.html
+index a55130e52..67ae59119 100644
+--- a/dashboard/src/html/openai-math.html
++++ b/dashboard/src/html/openai-math.html
+@@ -10,16 +10,17 @@
+ </head>
+ <body>
+ <main>
++<nav class="ledger-nav" aria-label="The Honest Ledger"><a href="/validation">Unified validation</a><a aria-current="page" href="/openai-math">Math sidequest</a><a href="/sorrys">Open sorrys</a><a href="/falsifiers">Falsifiers</a><a href="/honest-history">Count history</a><a href="/axiom-simulator">Axiom simulator</a></nav>
+ <header class="hero">
+ <div><div class="eyebrow">PhysProof / research sidequest / 06 October 2026</div><h1>Useful mathematics.<br>Earned trust.</h1><p class="lede">An integration desk for OpenAI’s math release: what helps PhysProof, what the statements actually say, and what survives a build here.</p><p class="meta" id="provenance">Loading the pinned audit and integration record…</p></div>
+ <aside class="hero-aside"><strong>A route from discovery to proof</strong><p>Read the source. Match the statement. Build the useful piece. Keep the evidence.</p><p>Like fitting a part from another workshop, a promising shape is only the beginning. We still check the fit and test the assembly.</p><span class="meta">Analogy confidence: 90/100 · matching statements is stricter than physical fit.</span></aside>
+ </header>
+-<nav class="jump" aria-label="Sidequest sections"><a href="#workshop">Live workshop</a><a href="#overview">Overview</a><a href="#actions">Integration queue</a><a href="#catalogue">372-family catalogue</a><a href="#corrections">Text corrections</a><a href="#verification">Verification &amp; receipts</a><a href="#decisions">Next decisions</a></nav>
++<nav class="jump" aria-label="Sidequest sections"><a href="#workshop">Recorded workshop</a><a href="#overview">Overview</a><a href="#actions">Integration queue</a><a href="#catalogue">Family catalogue</a><a href="#corrections">Text corrections</a><a href="#verification">Verification &amp; receipts</a><a href="#decisions">Next decisions</a></nav>
+ <!-- OPENAI_MATH_WORKSHOP -->
+ <div id="loading" role="status">Loading evidence…</div>
+ <div id="loaded" hidden>
+-<section id="overview"><h2>What we can use</h2><div id="stats" class="stats"></div><div class="notice"><strong>Scope is part of the result.</strong> The inherited audit is source inspection, not a local rebuild of OpenAI’s release. Its “Lean-certified” labels describe upstream claims. Only explicit local receipts below establish a PhysProof build. A catalogue entry does not retire an axiom or prove a manuscript headline.</div><div id="updates" class="timeline" style="margin-top:24px"></div></section>
+-<section id="actions"><h2>Integration queue</h2><p>All 17 ranked actions from the audit, with current dispositions, remaining work, and evidence. “Done” applies to the named action’s scope.</p><div class="filters"><label>Action status<select id="action-status"><option value="all">All actions</option><option value="done">Done</option><option value="partial">Partly integrated</option><option value="in_progress">In progress</option><option value="queued">Queued</option><option value="refuted">Refuted</option><option value="review_needed">Needs review</option></select></label></div><div id="action-count" class="filter-count" role="status"></div><div id="action-list" class="cards"></div></section>
++<section id="overview"><h2>What we can use</h2><div id="stats" class="stats"></div><div class="notice"><strong>Scope is part of the result.</strong> The inherited audit is source inspection, not a local rebuild of OpenAI’s release. Its “Lean-certified” labels describe upstream claims. Only explicit local receipts below record a PhysProof build of their named targets at their recorded revision and time. They do not certify later edits. A catalogue entry does not retire an axiom or prove a manuscript headline.</div><div id="updates" class="timeline" style="margin-top:24px"></div></section>
++<section id="actions"><h2>Integration queue</h2><p>Ranked actions from the audit, with their recorded dispositions, remaining work, and evidence. “Done” applies to the named action’s scope.</p><div class="filters"><label>Search actions<input type="search" id="action-search" placeholder="Target, evidence, next step…"></label><label>Action status<select id="action-status"><option value="all">All actions</option><option value="done">Done</option><option value="partial">Partly integrated</option><option value="in_progress">In progress</option><option value="queued">Queued</option><option value="refuted">Refuted</option><option value="review_needed">Needs review</option></select></label></div><div id="action-count" class="filter-count" role="status"></div><div id="action-list" class="cards"></div></section>
+ <section id="catalogue"><h2>The complete audit</h2><p>Search all families by title, mathematical content, or PhysProof anchor. T1 means an actionable lead; it is not a proof-quality rating.</p><div id="scope" class="notice"></div><div class="filters"><label>Search<input id="family-search" type="search" placeholder="Kolmogorov, percolation, QMA…"></label><label>Relevance<select id="family-tier"><option value="all">All tiers</option><option value="T1">T1 · actionable</option><option value="T2">T2 · connected</option><option value="T3">T3 · context</option><option value="T4">T4 · no bearing</option></select></label><label>Discipline<select id="family-discipline"><option value="all">All disciplines</option></select></label><label>Upstream Lean scope<select id="family-scope"><option value="all">All scopes</option></select></label><button type="button" id="reset-filters">Reset</button></div><div id="family-count" class="filter-count" role="status" aria-live="polite"></div><div id="family-list" class="family-list"></div></section>
+ <section id="corrections"><h2>What the audit says is out of date</h2><p>Original findings are retained beside their current disposition. Historical documents and current source can disagree; each correction needs a fresh check.</p><div id="stale-list" class="cards"></div></section>
+ <section id="verification"><h2>Verification is a sequence of checks</h2><p>Source review, local Lean build, full integration, independent replay, and publication answer different questions. Missing evidence stays missing.</p><div id="check-list" class="cards"></div><div id="receipts"></div><div class="links"><a href="/api/openai-math" download="openai-math-sidequest.json">Download the full data &amp; receipts</a><a href="https://github.com/openai/math" target="_blank" rel="noopener noreferrer">OpenAI repository ↗</a></div></section>
+@@ -42,19 +43,19 @@ fetch('/api/openai-math').then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);re
+  $('provenance').textContent='Pinned to '+data.source_commit.slice(0,12)+' · review '+data.reviewed_on+' · record updated '+data.updated_at;
+  const c=data.counts;[[c.families,'Families reviewed','Complete inherited audit'],[c.tiers.T1,'Actionable families','Relevance, not verification'],[c.lean_backed_families,'Families with Lean artifacts',c.challenges+' upstream challenges'],[c.actions.done||0,'Integration actions done',data.actions.length+' tracked actions']].forEach(([n,title,sub])=>{const box=el('div',undefined,'stat');box.append(el('b',n),el('span',title),el('small',sub));$('stats').append(box);});
+  data.updates.forEach(u=>{const n=el('article');n.append(el('div',u.date+' · '+u.author,'meta'),el('h3',u.title),el('p',u.text));$('updates').append(n);});
+- function actions(){const rows=data.actions.filter(a=>$('action-status').value==='all'||a.status===$('action-status').value);$('action-count').textContent=rows.length+' of '+data.actions.length+' actions';$('action-list').replaceChildren(...rows.map(a=>card(a,false)));if(!rows.length)$('action-list').append(el('p','No actions have this status.','empty'));}
+- $('action-status').addEventListener('change',actions);actions();
++ function actions(){const q=$('action-search').value.trim().toLowerCase();const rows=data.actions.filter(a=>($('action-status').value==='all'||a.status===$('action-status').value)&&(!q||JSON.stringify(a).toLowerCase().includes(q)));const u=new URL(location.href);if($('action-status').value!=='all')u.searchParams.set('action',$('action-status').value);else u.searchParams.delete('action');if(q)u.searchParams.set('actionq',q);else u.searchParams.delete('actionq');history.replaceState(null,'',u);$('action-count').textContent=rows.length+' of '+data.actions.length+' actions';$('action-list').replaceChildren(...rows.map(a=>card(a,false)));if(!rows.length)$('action-list').append(el('p','No actions have this status.','empty'));}
++ const actionParams=new URLSearchParams(location.search);$('action-search').value=actionParams.get('actionq')||'';if(actionParams.has('action')){$('action-status').value=actionParams.get('action');if(!$('action-status').value)$('action-status').value='all';}$('action-search').addEventListener('input',actions);$('action-status').addEventListener('change',actions);actions();
+  $('scope').append(el('h3','What the Lean-backed families cover'));const bars=el('div',undefined,'scope-bars');Object.entries(c.scope).forEach(([name,count])=>{const row=el('div',undefined,'scope-line'),track=el('div',undefined,'track'),fill=el('div',undefined,'fill');fill.style.width=(100*count/c.lean_backed_families)+'%';track.append(fill);row.append(el('span',name.replaceAll('_',' ')),track,el('span',count));bars.append(row);});$('scope').append(bars,el('p','Audit classification of scope relative to each manuscript headline. Full scope does not establish an independent rebuild.','meta'));
+  const params=new URLSearchParams(location.search);[['family-discipline','disc'],['family-scope','scope']].forEach(([id,key])=>{Array.from(new Set(data.families.map(f=>f[key]||'none'))).sort().forEach(v=>$(id).append(new Option(v.replaceAll('_',' '),v)));});
+  [['q','family-search'],['tier','family-tier'],['discipline','family-discipline'],['scope','family-scope']].forEach(([key,id])=>{if(params.has(key)){$(id).value=params.get(key);if(!$(id).value&&id!=='family-search')$(id).value='all';}});
+  const haystacks=new Map(data.families.map(f=>[f.n,JSON.stringify(f).toLowerCase()]));
+- function families(){setParams();const q=$('family-search').value.toLowerCase().trim(),tier=$('family-tier').value,disc=$('family-discipline').value,scope=$('family-scope').value;const rows=data.families.filter(f=>(!q||haystacks.get(f.n).includes(q))&&(tier==='all'||f.tier===tier)&&(disc==='all'||f.disc===disc)&&(scope==='all'||(f.scope||'none')===scope));$('family-count').textContent=rows.length+' of '+data.families.length+' families';const nodes=rows.map(f=>{const n=el('details',undefined,'family');n.id='family-'+f.n;const s=el('summary'),title=el('span',f.title,'family-title');title.append(el('small',f.disc+' · '+(f.lean_n?f.lean_n+' challenges · '+f.scope:'No linked Lean challenge')));s.append(el('code',f.n),title,el('span',f.tier,'pill'));n.append(s);n.addEventListener('toggle',()=>{if(!n.open||n.dataset.loaded)return;n.dataset.loaded='1';const body=el('div',undefined,'family-content');field(body,'Why it matters to PhysProof',f.contribution);field(body,'Upstream selected statement · not rebuilt here',f.certified);field(body,'Manuscript claim',f.manuscript_claim);field(body,'Scope gap',f.gap);field(body,'Integration gaps',f.gaps);field(body,'PhysProof anchors · dated audit references',f.anchors);field(body,'Audit source references',f.source_evidence);const a=el('a','Read the pinned upstream scope ↗');a.href=f.upstream_url;a.target='_blank';a.rel='noopener noreferrer';body.append(a);n.append(body);});return n;});$('family-list').replaceChildren(...nodes);if(!nodes.length)$('family-list').append(el('p','No matching families. Try another term or reset the filters.','empty'));}
++ function families(){setParams();const q=$('family-search').value.toLowerCase().trim(),tier=$('family-tier').value,disc=$('family-discipline').value,scope=$('family-scope').value;const rows=data.families.filter(f=>(!q||haystacks.get(f.n).includes(q))&&(tier==='all'||f.tier===tier)&&(disc==='all'||f.disc===disc)&&(scope==='all'||(f.scope||'none')===scope));$('family-count').textContent=rows.length+' of '+data.families.length+' families';const nodes=rows.map(f=>{const n=el('details',undefined,'family');n.id='family-'+f.n;const s=el('summary'),title=el('span',f.title,'family-title');title.append(el('small',f.disc+' · '+(f.lean_n?f.lean_n+' challenges · '+f.scope:'No linked Lean challenge')));s.append(el('code',f.n),title,el('span',f.tier,'pill'));n.append(s);n.addEventListener('toggle',()=>{if(!n.open||n.dataset.loaded)return;n.dataset.loaded='1';const body=el('div',undefined,'family-content');field(body,'Why it matters to PhysProof',f.contribution);field(body,'Upstream selected statement · not rebuilt here',f.certified);field(body,'Manuscript claim',f.manuscript_claim);field(body,'Scope gap',f.gap);field(body,'Integration gaps',f.gaps);field(body,'PhysProof anchors · dated audit references',f.anchors);field(body,'Audit source references',f.source_evidence);const a=el('a','Read the pinned upstream scope ↗');a.href=f.upstream_url;a.target='_blank';a.rel='noopener noreferrer';body.append(a);const permalink=el('a','Link to this family');const u=new URL(location.href);u.hash='family-'+f.n;permalink.href=u.pathname+u.search+u.hash;body.append(document.createTextNode(' · '),permalink);n.append(body);});return n;});$('family-list').replaceChildren(...nodes);if(!nodes.length)$('family-list').append(el('p','No matching families. Try another term or reset the filters.','empty'));}
+  let searchTimer;$('family-search').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(families,120);});['family-tier','family-discipline','family-scope'].forEach(id=>$(id).addEventListener('change',families));$('reset-filters').addEventListener('click',()=>{$('family-search').value='';['family-tier','family-discipline','family-scope'].forEach(id=>$(id).value='all');families();});families();
+  $('stale-list').append(...data.stale.map(r=>card(r,true)));
+  data.checks.forEach(check=>{const n=el('article',undefined,'card');n.append(el('h3',check.label),pill(check.status),el('p',check.detail));field(n,'Receipt',check.evidence);$('check-list').append(n);});
+  data.receipts.forEach(receipt=>{const n=el('details',undefined,'receipt');n.append(el('summary',receipt.name),el('p','SHA-256 '+receipt.sha256,'meta'),el('pre',receipt.text));$('receipts').append(n);});
+  data.next_decisions.forEach(decision=>{const n=el('article',undefined,'card');n.append(el('code',decision.id),el('h3',decision.question),el('p',decision.next_step));$('decision-list').append(n);});$('license').textContent=data.license_note;$('loading').hidden=true;$('loaded').hidden=false;
+- if(location.hash){const target=document.getElementById(location.hash.slice(1));if(target)target.scrollIntoView();}
++ if(location.hash){const target=document.getElementById(location.hash.slice(1));if(target){if(target.tagName==='DETAILS')target.open=true;target.scrollIntoView();}}
+ }).catch(error=>{const n=$('loading');n.classList.add('error');n.replaceChildren(el('p','The integration record could not be loaded: '+error.message),el('p','No verification status can be inferred. Reload to retry.'));const b=el('button','Retry');b.addEventListener('click',()=>location.reload());n.append(b);});
+ })();
+ </script>
+diff --git a/dashboard/src/html/unified-validation.html b/dashboard/src/html/unified-validation.html
+index 36a093383..4c5ea6c5b 100644
+--- a/dashboard/src/html/unified-validation.html
++++ b/dashboard/src/html/unified-validation.html
+@@ -5,7 +5,7 @@
+ <meta name="description" content="One scoped Lean theorem, a constellation of experimental comparisons, and the visible frontier of physical derivation.">
+ <style>
+ :root{color-scheme:dark;--uv-bg:#0b1117;--uv-panel:#111b24;--uv-line:#2b3a46;--uv-ink:#e9e9df;--uv-muted:#a0b2bf;--uv-teal:#74dcc6;--uv-gold:#efc47b;--uv-violet:#b6a4eb}
+-*{box-sizing:border-box}body{margin:0;background:var(--uv-bg);color:var(--uv-ink);font-family:'Source Sans 3',sans-serif;font-size:16px;line-height:1.5}a{color:var(--uv-teal)}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}:focus-visible{outline:2px solid var(--uv-gold);outline-offset:4px}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}[hidden]{display:none!important}.uv-wrap{max-width:1480px;margin:auto;padding:44px 42px 60px}.uv-kicker,.uv-tag,.uv-label{font:11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--uv-muted)}.uv-kicker{color:var(--uv-teal);display:flex;align-items:center;gap:12px}.uv-kicker:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--uv-teal);box-shadow:0 0 18px #74dcc677}.uv-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:end;margin:22px 0 34px}h1{font:400 clamp(48px,5.7vw,84px)/.97 'Crimson Pro',Georgia,serif;letter-spacing:-.025em;margin:0}h1 em{color:var(--uv-teal);font-weight:400}h2{font:400 28px/1.2 'Crimson Pro',Georgia,serif;margin:0}h3{font-size:16px;margin:0 0 6px}.uv-intro{max-width:530px;color:var(--uv-muted);margin:0 0 18px;font-size:17px}.uv-actions{display:flex;gap:12px;flex-wrap:wrap}.uv-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 15px;border:1px solid var(--uv-line);border-radius:5px;text-decoration:none;color:var(--uv-ink);background:transparent}.uv-button:hover{background:#ffffff0a;border-color:var(--uv-teal)}.uv-button.primary{background:var(--uv-teal);color:#10251f;border-color:var(--uv-teal)}.uv-stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--uv-line);margin-bottom:30px}.uv-stat{padding:20px 24px;border-right:1px solid var(--uv-line)}.uv-stat:first-child{padding-left:0}.uv-stat:last-child{border:0}.uv-stat b{font:400 40px 'Crimson Pro',Georgia,serif;margin-right:12px}.uv-stat span{font-size:13px;color:var(--uv-muted)}.uv-stat small{display:block;font-size:12px;color:var(--uv-muted);margin-top:3px}.uv-main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr);gap:22px;align-items:start}.uv-map-card{border:1px solid var(--uv-line);border-radius:8px;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#182b34 0,#0c151e 68%)}.uv-map-head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;gap:12px;flex-wrap:wrap}.uv-toggle{display:flex;border:1px solid var(--uv-line);padding:3px;border-radius:5px;background:#0b111777}.uv-toggle button{padding:6px 10px;background:transparent;color:var(--uv-muted);border:0;border-radius:3px;font-size:12px;min-height:32px}.uv-toggle button[aria-pressed=true]{background:#263d46;color:var(--uv-ink)}#uv-map{display:block;width:100%;height:auto;min-height:260px}#uv-map text{font-family:'Source Sans 3',sans-serif;fill:var(--uv-muted);font-size:14px}#uv-map .uv-dot{cursor:pointer;transition:opacity .18s,fill .18s}#uv-map .uv-dot:hover{stroke:#fff;stroke-width:2}#uv-map .uv-core{font-family:'Crimson Pro',Georgia,serif;fill:var(--uv-ink);font-size:50px}#uv-map .uv-root-label{font-size:11px;letter-spacing:2px;fill:var(--uv-teal)}.uv-map-foot{border-top:1px solid var(--uv-line);padding:15px 22px;color:var(--uv-muted);font-size:12px}.uv-legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:9px}.uv-legend span{display:flex;align-items:center;gap:7px}.uv-key{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--uv-teal)}.uv-key.unreviewed{background:#718591}.uv-key.open{background:var(--uv-gold)}.uv-key.out{background:var(--uv-violet)}.uv-evidence{padding:20px 22px;border:1px solid var(--uv-line);border-radius:8px;background:var(--uv-panel);margin-top:18px}.uv-evidence p{font-size:14px;color:var(--uv-muted);margin:8px 0}.uv-receipt{font:11px/1.8 'JetBrains Mono',monospace;color:var(--uv-muted);overflow-wrap:anywhere}.uv-detail{padding:24px;border:1px solid var(--uv-line);border-radius:8px;background:linear-gradient(155deg,#18252e,#111922);min-width:0}.uv-detail h2{margin:12px 0;font-size:30px}.uv-badge{display:inline-flex;border:1px solid #74dcc655;border-radius:3px;padding:3px 8px;font:11px 'JetBrains Mono',monospace;color:var(--uv-teal)}.uv-badge.pending{color:var(--uv-gold);border-color:#efc47b55}.uv-reading{font:29px 'Crimson Pro',Georgia,serif;color:var(--uv-ink);margin:15px 0 4px}.uv-dim{color:var(--uv-muted);font-size:13px}.uv-detail p{margin:10px 0}.uv-trail{list-style:none;padding:0;margin:20px 0;display:flex;flex-direction:column;gap:0}.uv-trail li{position:relative;padding:0 0 15px 29px;margin-left:6px;border-left:1px solid #3d5b65}.uv-trail li:last-child{border-left-color:transparent;padding-bottom:0}.uv-trail li:before{content:'';width:9px;height:9px;border-radius:50%;background:var(--uv-teal);position:absolute;left:-5px;top:5px;box-shadow:0 0 10px #74dcc625}.uv-trail li[data-role=observation]:before{background:var(--uv-gold)}.uv-trail li[data-role=assembly]:before{background:var(--uv-violet)}.uv-trail li b{display:block;font-size:14px;font-weight:500}.uv-trail li a{display:block;font:11px/1.6 'JetBrains Mono',monospace;overflow-wrap:anywhere;color:var(--uv-muted)}.uv-note{border-left:2px solid var(--uv-gold);padding-left:12px;color:var(--uv-muted);font-size:13px}.uv-detail details{font-size:13px;margin:18px 0;color:var(--uv-muted)}.uv-detail summary{cursor:pointer;min-height:34px}.uv-detail details ul{padding-left:18px}.uv-detail details li{margin:7px 0;overflow-wrap:anywhere}.uv-detail .uv-actions{margin-top:20px}.uv-catalogue{margin-top:36px}.uv-catalogue-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:17px}.uv-filters{display:flex;gap:8px;flex-wrap:wrap}.uv-filters input,.uv-filters select{min-height:42px;border:1px solid var(--uv-line);border-radius:4px;background:var(--uv-panel);color:var(--uv-ink);padding:8px 12px;min-width:0}.uv-filters input{width:240px}.uv-filters select{max-width:200px}.uv-table-wrap{max-height:540px;overflow:auto;border:1px solid var(--uv-line);border-radius:7px}table{border-collapse:collapse;width:100%;font-size:14px}th{font:11px 'JetBrains Mono',monospace;letter-spacing:.05em;text-align:left;padding:14px 17px;background:#19252e;position:sticky;top:0;z-index:1;color:var(--uv-muted)}td{padding:12px 17px;border-top:1px solid #24323d}tr[data-selected=true]{background:#74dcc60c}td button{padding:0;border:0;background:none;color:var(--uv-ink);text-align:left;font:inherit;min-height:28px}td button:hover{color:var(--uv-teal)}td small{display:block;font-size:12px;color:var(--uv-muted)}.uv-col-status{font-size:12px;white-space:nowrap}#uv-empty{padding:24px;color:var(--uv-muted)}.uv-footer{display:flex;justify-content:space-between;gap:18px;color:var(--uv-muted);font-size:12px;border-top:1px solid var(--uv-line);margin-top:28px;padding-top:18px}.uv-error{padding:25px;border:1px solid var(--uv-gold);border-radius:6px;margin:20px 0}.uv-sr{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}.uv-skip{position:absolute;left:12px;top:-80px;padding:12px;background:var(--uv-panel);z-index:20}.uv-skip:focus{top:8px}
++*{box-sizing:border-box}body{margin:0;background:var(--uv-bg);color:var(--uv-ink);font-family:'Source Sans 3',sans-serif;font-size:16px;line-height:1.5}a{color:var(--uv-teal)}button,input,select{font:inherit}button,a,input,select{-webkit-tap-highlight-color:transparent}:focus-visible{outline:2px solid var(--uv-gold);outline-offset:4px}button{cursor:pointer}button:disabled{cursor:default;opacity:.5}[hidden]{display:none!important}.uv-wrap{max-width:1480px;margin:auto;padding:44px 42px 60px}.uv-kicker,.uv-tag,.uv-label{font:11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--uv-muted)}.uv-kicker{color:var(--uv-teal);display:flex;align-items:center;gap:12px}.uv-kicker:before{content:'';width:7px;height:7px;border-radius:50%;background:var(--uv-teal);box-shadow:0 0 18px #74dcc677}.uv-hero{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:end;margin:22px 0 34px}h1{font:400 clamp(48px,5.7vw,84px)/.97 'Crimson Pro',Georgia,serif;letter-spacing:-.025em;margin:0}h1 em{color:var(--uv-teal);font-weight:400}h2{font:400 28px/1.2 'Crimson Pro',Georgia,serif;margin:0}h3{font-size:16px;margin:0 0 6px}.uv-intro{max-width:530px;color:var(--uv-muted);margin:0 0 18px;font-size:17px}.uv-actions{display:flex;gap:12px;flex-wrap:wrap}.uv-button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:8px 15px;border:1px solid var(--uv-line);border-radius:5px;text-decoration:none;color:var(--uv-ink);background:transparent}.uv-button:hover{background:#ffffff0a;border-color:var(--uv-teal)}.uv-button.primary{background:var(--uv-teal);color:#10251f;border-color:var(--uv-teal)}.uv-stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--uv-line);margin-bottom:30px}.uv-stat{padding:20px 24px;border-right:1px solid var(--uv-line)}.uv-stat:first-child{padding-left:0}.uv-stat:last-child{border:0}.uv-stat b{font:400 40px 'Crimson Pro',Georgia,serif;margin-right:12px}.uv-stat span{font-size:13px;color:var(--uv-muted)}.uv-stat small{display:block;font-size:12px;color:var(--uv-muted);margin-top:3px}.uv-main{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(310px,1fr);gap:22px;align-items:start}.uv-map-card{border:1px solid var(--uv-line);border-radius:8px;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#182b34 0,#0c151e 68%)}.uv-map-head{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;gap:12px;flex-wrap:wrap}.uv-toggle{display:flex;border:1px solid var(--uv-line);padding:3px;border-radius:5px;background:#0b111777}.uv-toggle button{padding:6px 10px;background:transparent;color:var(--uv-muted);border:0;border-radius:3px;font-size:12px;min-height:32px}.uv-toggle button[aria-pressed=true]{background:#263d46;color:var(--uv-ink)}#uv-map{display:block;width:100%;height:auto;min-height:260px}#uv-map text{font-family:'Source Sans 3',sans-serif;fill:var(--uv-muted);font-size:14px}#uv-map .uv-dot{cursor:pointer;transition:opacity .18s,fill .18s}#uv-map .uv-dot:hover{stroke:#fff;stroke-width:2}#uv-map .uv-core{font-family:'Crimson Pro',Georgia,serif;fill:var(--uv-ink);font-size:50px}#uv-map .uv-root-label{font-size:11px;letter-spacing:2px;fill:var(--uv-teal)}.uv-map-foot{border-top:1px solid var(--uv-line);padding:15px 22px;color:var(--uv-muted);font-size:12px}.uv-legend{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:9px}.uv-legend span{display:flex;align-items:center;gap:7px}.uv-key{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--uv-teal)}.uv-key.unreviewed{background:#718591}.uv-key.open{background:var(--uv-gold)}.uv-key.out{background:var(--uv-violet)}.uv-evidence{padding:20px 22px;border:1px solid var(--uv-line);border-radius:8px;background:var(--uv-panel);margin-top:18px}.uv-evidence p{font-size:14px;color:var(--uv-muted);margin:8px 0}.uv-receipt{font:11px/1.8 'JetBrains Mono',monospace;color:var(--uv-muted);overflow-wrap:anywhere}.uv-detail{padding:24px;border:1px solid var(--uv-line);border-radius:8px;background:linear-gradient(155deg,#18252e,#111922);min-width:0}.uv-detail h2{margin:12px 0;font-size:30px}.uv-badge{display:inline-flex;border:1px solid #74dcc655;border-radius:3px;padding:3px 8px;font:11px 'JetBrains Mono',monospace;color:var(--uv-teal)}.uv-badge.pending{color:var(--uv-gold);border-color:#efc47b55}.uv-reading{font:29px 'Crimson Pro',Georgia,serif;color:var(--uv-ink);margin:15px 0 4px}.uv-dim{color:var(--uv-muted);font-size:13px}.uv-detail p{margin:10px 0}.uv-trail{list-style:none;padding:0;margin:20px 0;display:flex;flex-direction:column;gap:0}.uv-trail li{position:relative;padding:0 0 15px 29px;margin-left:6px;border-left:1px solid #3d5b65}.uv-trail li:last-child{border-left-color:transparent;padding-bottom:0}.uv-trail li:before{content:'';width:9px;height:9px;border-radius:50%;background:var(--uv-teal);position:absolute;left:-5px;top:5px;box-shadow:0 0 10px #74dcc625}.uv-trail li[data-role=observation]:before{background:var(--uv-gold)}.uv-trail li[data-role=assembly]:before{background:var(--uv-violet)}.uv-trail li b{display:block;font-size:14px;font-weight:500}.uv-trail li a{display:block;font:11px/1.6 'JetBrains Mono',monospace;overflow-wrap:anywhere;color:var(--uv-muted)}.uv-note{border-left:2px solid var(--uv-gold);padding-left:12px;color:var(--uv-muted);font-size:13px}.uv-detail details{font-size:13px;margin:18px 0;color:var(--uv-muted)}.uv-detail summary{cursor:pointer;min-height:34px}.uv-detail details ul{padding-left:18px}.uv-detail details li{margin:7px 0;overflow-wrap:anywhere}.uv-detail .uv-actions{margin-top:20px}.uv-catalogue{margin-top:36px}.uv-catalogue-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:17px}.uv-filters{display:flex;gap:8px;flex-wrap:wrap}.uv-filters input,.uv-filters select{min-height:42px;border:1px solid var(--uv-line);border-radius:4px;background:var(--uv-panel);color:var(--uv-ink);padding:8px 12px;min-width:0}.uv-filters input{width:240px}.uv-filters select{max-width:200px}.uv-table-wrap{max-height:540px;overflow:auto;border:1px solid var(--uv-line);border-radius:7px}table{border-collapse:collapse;width:100%;font-size:14px}th{font:11px 'JetBrains Mono',monospace;letter-spacing:.05em;text-align:left;padding:14px 17px;background:#19252e;position:sticky;top:0;z-index:1;color:var(--uv-muted)}td{padding:12px 17px;border-top:1px solid #24323d}tr[data-selected=true]{background:#74dcc60c}td button{padding:0;border:0;background:none;color:var(--uv-ink);text-align:left;font:inherit;min-height:28px}td button:hover{color:var(--uv-teal)}td small{display:block;font-size:12px;color:var(--uv-muted)}.uv-col-status{font-size:12px;white-space:nowrap}#uv-empty{padding:24px;color:var(--uv-muted)}.uv-footer{display:flex;justify-content:space-between;gap:18px;color:var(--uv-muted);font-size:12px;border-top:1px solid var(--uv-line);margin-top:28px;padding-top:18px}.uv-error{padding:25px;border:1px solid var(--uv-gold);border-radius:6px;margin:20px 0}.uv-detail-filter-note{border-left:2px solid var(--uv-gold);padding-left:12px}.uv-filters button{min-height:42px}.uv-wrap .ledger-nav a{color:var(--uv-muted)}.uv-wrap .ledger-nav a[aria-current=page]{color:var(--uv-teal)}.uv-sr{position:absolute;clip:rect(0,0,0,0);width:1px;height:1px;overflow:hidden}.uv-skip{position:absolute;left:12px;top:-80px;padding:12px;background:var(--uv-panel);z-index:20}.uv-skip:focus{top:8px}
+ .uv-chsh{margin-top:30px;border:1px solid var(--uv-line);border-radius:8px;padding:24px;background:linear-gradient(120deg,#172b31,#171e2c)}.uv-chsh-head{display:flex;gap:24px;justify-content:space-between;align-items:start}.uv-chsh h2{margin:8px 0}.uv-chsh p{color:var(--uv-muted);font-size:14px;max-width:780px}.uv-radius{min-width:230px;max-width:100%}.uv-radius label{display:block;color:var(--uv-muted);font-size:13px}.uv-radius output{font:32px 'Crimson Pro',Georgia,serif;color:var(--uv-teal)}.uv-radius input{width:100%;accent-color:var(--uv-teal);min-height:44px}.uv-window-row{display:grid;grid-template-columns:155px minmax(0,1fr) 100px;gap:12px;align-items:center;min-height:36px}.uv-window-row button{text-align:left;background:none;border:0;color:var(--uv-ink);font-size:12px;min-height:36px;padding:0}.uv-window-row svg{width:100%;height:32px;overflow:visible}.uv-window-row small{font:11px 'JetBrains Mono',monospace;color:var(--uv-muted)}.uv-window-axis{margin:16px 112px 8px 167px;position:relative;height:24px;font:11px 'JetBrains Mono',monospace;color:var(--uv-muted)}.uv-window-axis span{position:absolute;top:0;white-space:nowrap}.uv-window-axis span:nth-child(1){left:0}.uv-window-axis span:nth-child(2){left:26.6667%;transform:translateX(-50%)}.uv-window-axis span:nth-child(3){left:81.8951%;transform:translateX(-50%)}.uv-window-axis span:nth-child(4){right:0;top:13px}#uv-radius-status{border-left:2px solid var(--uv-teal);padding-left:12px}#uv-radius-status[data-separated=false]{border-color:var(--uv-gold)}.uv-chsh-source{font-size:12px}.uv-chsh-source a{color:var(--uv-teal)}@media(max-width:599px){.uv-chsh{padding:18px}.uv-chsh-head{flex-direction:column;gap:6px}.uv-radius{width:100%}.uv-window-row{grid-template-columns:98px minmax(0,1fr);gap:6px;min-height:44px}.uv-window-row small{display:none}.uv-window-row button{min-height:44px}.uv-window-axis{margin-left:104px;margin-right:0;font-size:10px}}
+ @media(max-width:1023px){.uv-wrap{padding:28px 22px 40px}.uv-main{grid-template-columns:minmax(0,1fr) minmax(280px,.8fr);gap:15px}.uv-hero{gap:25px}h1{font-size:60px}.uv-stat{padding:15px}.uv-stat b{font-size:34px}.uv-catalogue-head{align-items:start;flex-direction:column}.uv-detail{padding:19px}.uv-filters{width:100%}.uv-filters input{flex:1}}
+ @media(max-width:599px){.uv-wrap{padding:24px 15px 35px}.uv-hero{grid-template-columns:1fr;gap:23px;margin:20px 0 26px}h1{font-size:57px}.uv-intro{font-size:16px}.uv-main{grid-template-columns:1fr}.uv-stats{grid-template-columns:repeat(2,1fr);margin-bottom:22px}.uv-stat{border-bottom:1px solid var(--uv-line);padding:13px 14px}.uv-stat:first-child{padding-left:14px}.uv-stat:nth-child(even){border-right:0}.uv-stat:nth-child(n+3){border-bottom:0}.uv-stat b{font-size:35px}.uv-map-head{padding:16px}.uv-map-foot{padding:14px 16px}#uv-map{min-height:0}.uv-detail h2{font-size:28px}.uv-filters input{width:100%;flex:auto}.uv-filters select{flex:1;max-width:none;width:calc(50% - 8px)}.uv-table-wrap{max-height:470px}th,td{padding:12px 10px}.uv-domain-col{display:none}.uv-col-status{white-space:normal;font-size:11px}.uv-footer{flex-direction:column}.uv-toggle button{min-height:38px}.uv-button,td button{min-height:44px}.uv-trail li a{font-size:12px}.uv-catalogue{margin-top:26px}}
+@@ -15,6 +15,7 @@
+ </style></head>
+ <body><a class="uv-skip" href="#uv-catalogue">Skip to experiments</a>
+ <main class="uv-wrap">
++<nav class="ledger-nav" aria-label="The Honest Ledger"><a aria-current="page" href="/validation">Unified validation</a><a href="/openai-math">Math sidequest</a><a href="/sorrys">Open sorrys</a><a href="/falsifiers">Falsifiers</a><a href="/honest-history">Count history</a><a href="/axiom-simulator">Axiom simulator</a></nav>
+ <div class="uv-kicker">PhysProof observatory · Unified validation</div>
+ <header class="uv-hero"><h1>One proof.<br><em>Many experiments.</em></h1><div><p class="uv-intro">Follow the route from a mathematical law to a recorded measurement. One Lean theorem collects the registered results. Deriving every prediction from physical principles remains the frontier.</p><div class="uv-actions"><a class="uv-button primary" href="/atlas?validation=all">Explore in the Atlas ↗</a><a class="uv-button" id="uv-theorem" href="/?file=PhysProof%2FValidation%2FUnified.lean">Read the single theorem</a><a class="uv-button" href="#uv-chsh">Test the uncertainty envelope ↓</a></div></div></header>
+ <div id="uv-error" class="uv-error" hidden role="alert"></div>
+@@ -22,9 +23,9 @@
+ <div class="uv-main"><div><section class="uv-map-card" aria-label="Benchmark constellation"><div class="uv-map-head"><div><div class="uv-label">The experimental constellation</div><h2>Choose a point. Follow its proof.</h2></div><div class="uv-toggle" aria-label="Colour points by"><button data-mode="registration" aria-pressed="true">Registration</button><button data-mode="review" aria-pressed="false">Derivation review</button></div></div><svg id="uv-map" viewBox="0 0 860 560" role="img" aria-labelledby="uv-map-title uv-map-desc"><title id="uv-map-title">Experiments grouped by domain</title><desc id="uv-map-desc">Each point represents a benchmark row. Use the searchable table below for keyboard access to every experiment. Lines show catalogue grouping, not theorem dependencies.</desc></svg><div class="uv-map-foot"><div class="uv-legend" id="uv-legend"></div>One point per benchmark row. Lines group the catalogue around its assembly theorem; they do not assert a physical derivation.</div></section><section class="uv-evidence"><div class="uv-label">What this proof establishes</div><p id="uv-scope">Loading the source catalogue…</p><p><strong>Proof and observation meet here.</strong> A kernel can check the formal comparison. The provenance of a measurement and the applicability of a model still need experimental evidence.</p><div class="uv-receipt" id="uv-receipt"></div></section></div>
+ <aside class="uv-detail" id="uv-detail" aria-label="Selected experiment"><div class="uv-label">An experiment, traced</div><p class="uv-dim">Loading…</p></aside></div>
+ <section class="uv-chsh" id="uv-chsh" aria-labelledby="uv-chsh-title" hidden>
+-<div class="uv-chsh-head"><div><div class="uv-label">New proof · Scalar predictions + uncertainty</div><h2 id="uv-chsh-title">How far can these bands stretch?</h2><p>The quantum bound now reaches every normalized vector state in any finite dimension. For these ten records, Lean also proves the exact common uncertainty threshold at which the intervals lose their separation from the classical ceiling.</p></div><div class="uv-radius"><label for="uv-radius">Multiply the recorded uncertainties</label><output id="uv-radius-value" for="uv-radius">1.00 ×</output><input id="uv-radius" type="range" min="0" max="300" step="1" value="100" aria-describedby="uv-radius-status"></div></div>
++<div class="uv-chsh-head"><div><div class="uv-label">Scoped certificate · Scalar predictions + uncertainty</div><h2 id="uv-chsh-title">How far can these bands stretch?</h2><p>The quantum bound now reaches every normalized vector state in any finite dimension. For the records in the loaded certificate, Lean also proves the exact common uncertainty threshold at which the intervals lose their separation from the classical ceiling.</p></div><div class="uv-radius"><label for="uv-radius">Multiply the recorded uncertainties</label><output id="uv-radius-value" for="uv-radius">1.00 ×</output><input id="uv-radius" type="range" min="0" max="300" step="1" value="100" aria-describedby="uv-radius-status"></div></div>
+ <p id="uv-radius-status" role="status"></p><div class="uv-window-axis" aria-hidden="true"><span>S = 1.6</span><span>2 · classical</span><span>2√2 · quantum</span><span>3.1</span></div><div id="uv-windows" aria-label="CHSH measurement intervals"></div><p class="uv-chsh-source" id="uv-chsh-source"></p><p>White ticks are recorded central values; whiskers show the selected multiple of uncertainty. The shaded window is (2, 2√2]. This is deterministic interval arithmetic; the multiplier is not a confidence level or a p-value. Containment alone does not construct a state that realizes each observed score.</p>
+ </section>
+-<section class="uv-catalogue" id="uv-catalogue"><div class="uv-catalogue-head"><div><div class="uv-label" id="uv-showing">The benchmark</div><h2>Every row has a place.</h2></div><div class="uv-filters"><label class="uv-sr" for="uv-search">Search experiments, sources and declarations</label><input id="uv-search" type="search" placeholder="Search the benchmark…"><label class="uv-sr" for="uv-domain">Domain</label><select id="uv-domain"><option value="">Every domain</option></select><label class="uv-sr" for="uv-status">Evidence filter</label><select id="uv-status"><option value="">All evidence</option><option value="registered">Registered comparison</option><option value="reviewed">Reviewed bound trail</option><option value="unreviewed">Needs trail review</option><option value="unregistered">No registered comparison</option></select></div></div><div class="uv-table-wrap"><table><thead><tr><th scope="col">EXPERIMENT / REFERENCE VALUE</th><th scope="col" class="uv-domain-col">DOMAIN</th><th scope="col">REGISTRATION</th><th scope="col">DERIVATION TRAIL</th></tr></thead><tbody id="uv-rows"></tbody></table><p id="uv-empty" hidden>No matching rows. Try a different search or filter.</p></div></section>
++<section class="uv-catalogue" id="uv-catalogue"><div class="uv-catalogue-head"><div><div class="uv-label" id="uv-showing" role="status" aria-live="polite">The benchmark</div><h2>Every row has a place.</h2></div><div class="uv-filters"><label class="uv-sr" for="uv-search">Search experiments, sources and declarations</label><input id="uv-search" type="search" placeholder="Search the benchmark…"><label class="uv-sr" for="uv-domain">Domain</label><select id="uv-domain"><option value="">Every domain</option></select><label class="uv-sr" for="uv-status">Evidence filter</label><select id="uv-status"><option value="">All evidence</option><option value="registered">Registered comparison</option><option value="reviewed">Reviewed bound trail</option><option value="unreviewed">Needs trail review</option><option value="unregistered">No registered comparison</option><option value="flagged">Metadata flagged false</option></select><button id="uv-reset" type="button" class="uv-button">Reset</button></div></div><div class="uv-table-wrap"><table><thead><tr><th scope="col">EXPERIMENT / REFERENCE VALUE</th><th scope="col" class="uv-domain-col">DOMAIN</th><th scope="col">REGISTRATION</th><th scope="col">DERIVATION TRAIL</th></tr></thead><tbody id="uv-rows"></tbody></table><p id="uv-empty" hidden>No matching rows. Try a different search or filter.</p></div></section>
+ <footer class="uv-footer"><span>Current benchmark scope · no claim to cover every possible experiment</span><span><a href="/api/unified-validation" download="unified-validation.json">Download catalogue</a> · <a href="/validation-as-proof">Read the methodology</a></span></footer><p class="uv-sr" id="uv-live" aria-live="polite"></p>
+ </main><script src="__VALIDATION_SCRIPT__" defer></script></body></html>
+diff --git a/dashboard/src/index.js b/dashboard/src/index.js
+index 00e23f8ee..cf94bad08 100644
+--- a/dashboard/src/index.js
++++ b/dashboard/src/index.js
+@@ -1,3 +1,4 @@
++import { ASTRA_NATURE_MD } from './html/astra-nature-text.js';
+ // PhysProof Dashboard — Cloudflare Worker entry point
+ // Modular ES build: source files in src/, bundled to dist/index.js by esbuild
+ import { handleApiRequest } from './api/routes.js';
+@@ -847,6 +848,10 @@ export default {
+       // modal these 40+ KB essays had been squeezed into. The client
+       // renderMd is untouched; lib/render-md.js is a separate worker-side
+       // port with image support.
++      if (path === '/astra-nature' || path === '/astra-nature/') {
++        const body = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GPT-6 Astra · Nature — PhysProof</title><style>' + STORY_CSS + '</style></head><body><main class="story-sheet">' + renderMd(ASTRA_NATURE_MD) + '</main></body></html>';
++        return new Response(withChrome(body, '/astra-nature'), { headers: withSecurityHeaders({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' }) });
++      }
+       if (path.startsWith('/story/')) {
+         const storyKey = path.slice('/story/'.length).replace(/\/$/, '');
+         if (storyKey === 'wheeler') {
+diff --git a/dashboard/src/lib/site-registry.js b/dashboard/src/lib/site-registry.js
+index bc5ba2cc0..5371bfcfa 100644
+--- a/dashboard/src/lib/site-registry.js
++++ b/dashboard/src/lib/site-registry.js
+@@ -32,6 +32,7 @@ export const SITE_SECTIONS = {
+ };
+ 
+ export const SITE_PAGES = [
++  { href: '/astra-nature', label: 'GPT-6 Astra · Nature', section: 'essay', thesis: 'A dated companion essay on claims, evidence, and accountable collaboration. Authored by Codex.' },
+   {
+     href: '/validation', label: 'Unified Validation', section: 'explore', darkOnly: true,
+     thesis: 'One scoped theorem, every benchmark row, and explicit trails from mathematical bounds to recorded inputs.',
+diff --git a/dashboard/src/styles/base.js b/dashboard/src/styles/base.js
+index 5f2609b1b..a353e9997 100644
+--- a/dashboard/src/styles/base.js
++++ b/dashboard/src/styles/base.js
+@@ -74,7 +74,6 @@ body {
+ .pp-sync { font-size: 9px; color: var(--text3); }
+ .srht-link { color: var(--text4); text-decoration: none; transition: color 0.2s; }
+ .srht-link:hover { color: var(--amber); }
+-.claude-spinner { display: inline-block; width: 13px; text-align: center; font-weight: bold; line-height: 13px; vertical-align: middle; }
+ .pp-stats { display: flex; gap: 4px 8px; margin-top: 8px; align-items: baseline; flex-wrap: wrap; margin-left: 18px; }
+ .pp-stat { display: flex; align-items: baseline; gap: 4px; white-space: nowrap; flex-shrink: 0; }
+ .pp-stat-clickable { cursor: pointer; border-bottom: 1px dotted color-mix(in srgb, var(--text3) 55%, transparent); padding-bottom: 1px; transition: border-color .12s ease, background .12s ease; border-radius: 2px; padding: 0 3px 1px; margin: 0 -3px; }
+@@ -208,44 +207,13 @@ h1 { font-size: 28px; font-weight: 700; color: var(--heading-color); letter-spac
+ .graph-wrap::-webkit-scrollbar-track { background: transparent; }
+ .graph-wrap::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+ .graph-wrap svg { width: 100%; min-width: 320px; display: block; }
+-/* Single-row layout:  [lens-icon (52x52)]  [Lens | Color | Filter | Overlay | Story]
+-   The search bar sits on a second line below #graph-controls. Total 2 lines. */
++/* Graph controls and search wrap together across the available width. */
+ .graph-controls { display: flex; flex-direction: row; gap: 10px; align-items: center; padding: 5px 10px; border-bottom: 1px solid var(--border); background: linear-gradient(180deg, color-mix(in srgb, var(--bg2) 80%, transparent), var(--bg1)); position: sticky; top: 0; z-index: 5; }
+ .graph-controls-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; flex: 1 1 auto; min-width: 0; }
+ .graph-controls button:hover { border-color: color-mix(in srgb, var(--text2) 35%, transparent) !important; background: color-mix(in srgb, var(--bg3) 70%, var(--bg2)) !important; }
+ .graph-controls select:hover { border-color: color-mix(in srgb, var(--text2) 35%, transparent); }
+ @media (max-width: 720px) { .graph-controls { padding: 4px 8px; gap: 8px; } .graph-controls-row { gap: 5px; } }
+-/* Lens icon — base color matches the sysmetrics widget (#a68ee7 violet).
+-   Per-COLOR-mode classes still override when the user picks a non-default
+-   palette, but the default + status mode read as the sysmetrics tint. */
+-.graph-wrap svg.lens-icon, svg.lens-icon { width: 52px !important; min-width: 0 !important; height: 52px !important; flex-shrink: 0; margin-right: 8px; color: #a68ee7; display: block; overflow: visible; filter: drop-shadow(0 0 4px color-mix(in srgb, currentColor 38%, transparent)); cursor: pointer; }
+-.lens-icon.color-status   { color: #a68ee7; }
+-.lens-icon.color-kind     { color: var(--cyan); }
+-.lens-icon.color-trust    { color: var(--blue, #4588e8); }
+-.lens-icon.color-heat     { color: var(--red); }
+-.lens-icon.color-recency  { color: var(--green); }
+-/* Body-shift: whole lens parallaxes a small amount toward cursor.
+-   Pupil-track: sits on top of body-shift and travels further, so the
+-   center symbol shows additional parallax depth relative to the body. */
+-.lens-icon .lens-body-shift     { transition: transform 140ms cubic-bezier(.2,.7,.3,1); }
+-.lens-icon .lens-pupil-track    { transition: transform 90ms cubic-bezier(.2,.7,.3,1); }
+-.lens-icon .lens-pupil-breathe  { transform-origin: 16px 16px; transform-box: view-box; animation: lens-breathe 3.6s ease-in-out infinite; }
+-.lens-icon .lens-glint          { animation: lens-glint 4.2s ease-in-out infinite; }
+-.lens-icon .lens-iris-fill      { animation: lens-iris-fill 3.6s ease-in-out infinite; }
+-.lens-icon.has-filter .lens-aperture-blades { stroke-dasharray: 1.6 1.1; }
+-.lens-icon.has-filter .lens-filter-dot { fill: var(--green); opacity: 0.95; animation: lens-filter-pulse 1.6s ease-in-out infinite; }
+-.lens-icon .lens-filter-dot { fill: currentColor; opacity: 0; transition: opacity 200ms; }
+-@keyframes lens-breathe       { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.82); } }
+-@keyframes lens-iris-fill     { 0%, 100% { opacity: 0.20; } 50% { opacity: 0.45; } }
+-@keyframes lens-glint         { 0%, 80%, 100% { opacity: 0.85; } 40% { opacity: 0.30; } }
+-@keyframes lens-filter-pulse  { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.45; } }
+-@media (prefers-reduced-motion: reduce) {
+-  .lens-icon .lens-pupil-breathe, .lens-icon .lens-glint, .lens-icon .lens-iris-fill, .lens-icon .lens-filter-dot { animation: none; }
+-  .lens-icon .lens-pupil-track, .lens-icon .lens-body-shift { transition: none; }
+-}
+ .detail-panel { background: var(--bg1); border-radius: 8px; border: 1px solid var(--border); flex-shrink: 0; overflow-y: auto; max-height: 100%; }
+-.sidebar-mascot { position: fixed; bottom: 32px; right: 0; width: 386px; pointer-events: none; z-index: 0; display: flex; justify-content: center; }
+-.sidebar-mascot svg { width: 160%; max-width: none; display: block; height: auto; opacity: 0.85; }
+ .detail-panel::-webkit-scrollbar { width: 4px; }
+ .detail-panel::-webkit-scrollbar-track { background: transparent; }
+ .detail-panel::-webkit-scrollbar-thumb { background: var(--border3); border-radius: 2px; }
+diff --git a/dashboard/src/styles/design-system.js b/dashboard/src/styles/design-system.js
+index 616f91681..0c0b380a8 100644
+--- a/dashboard/src/styles/design-system.js
++++ b/dashboard/src/styles/design-system.js
+@@ -1,8 +1,9 @@
++import { LEDGER_CSS } from './honest-ledger.js';
+ // Observatory design system. This is the shared presentation contract for the
+ // SPA, Atlas and standalone pages. Domain figures keep their authored geometry.
+ // Layout ownership stays in responsive.js; these rules give surfaces and
+ // interactions a common visual language. See dashboard/DESIGN.md.
+-export const FOUNDATION_CSS = String.raw`
++export const FOUNDATION_CSS = String.raw`${LEDGER_CSS}
+ html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+ body { font-family:var(--font-ui); font-size:var(--fs-md); line-height:1.5; }
+ button,input,select,textarea { font-family:var(--font-ui); }
+@@ -33,13 +34,13 @@ export const APP_DESIGN_CSS = String.raw`
+ #header { padding:16px 24px 12px; background:var(--bg); }
+ #content { padding:0 24px; }
+ #footer { padding:8px 24px; color:var(--text3); }
+-.pp-header { align-items:center; gap:14px 24px; margin-bottom:14px; }
+-.pp-header-left { display:flex!important; align-items:center!important; gap:16px!important; flex:1 1 360px!important; }
++.pp-header { align-items:center; gap:4px 24px; margin-bottom:8px; }
++.pp-header-left { display:flex!important; align-items:center!important; gap:10px!important; flex:1 1 260px!important; }
+ .pp-header-title { display:flex!important; flex-direction:column; margin:0!important; justify-content:center!important; align-self:center!important; gap:3px; }
+-.pp-header h1 { font-family:var(--font-reading); font-size:34px; line-height:1.1; font-weight:600; letter-spacing:-.035em; align-items:center!important; }
+-.pp-subtitle { font-size:13px; line-height:1.35; max-width:52ch; color:var(--text2); }
+-.pp-logo-col { display:flex!important; align-self:stretch; flex-direction:row!important; align-items:stretch!important; margin:0!important; width:62px; flex:0 0 62px!important; }
+-.pp-logo-col .logo-wrap { position:relative; width:100%; height:100%; min-height:64px; }
++.pp-header h1 { font-family:var(--font-reading); font-size:30px; line-height:1.1; font-weight:600; letter-spacing:-.035em; align-items:center!important; }
++.pp-subtitle { flex:1 1 100%; margin:0; font-size:13px; line-height:1.35; color:var(--text2); }
++.pp-logo-col { display:flex!important; align-self:stretch; flex-direction:row!important; align-items:stretch!important; margin:0!important; width:30px; flex:0 0 30px!important; }
++.pp-logo-col .logo-wrap { position:relative; width:100%; height:38px; min-height:38px; }
+ .pp-logo-col .logo-wrap > svg { position:absolute; top:0; bottom:0; left:50%; width:auto!important; height:100%!important; max-width:none; transform:translateX(-50%); }
+ .pp-logo-col .pp-meta-link { display:none!important; }
+ /* The same document destinations remain in Explore > Docs at every width. */
+@@ -50,6 +51,19 @@ export const APP_DESIGN_CSS = String.raw`
+ .pp-search-button svg { flex:0 0 auto; }
+ .nav-link.active { background:var(--accent-soft); color:var(--accent); border-color:color-mix(in srgb,var(--accent) 24%,var(--border)); }
+ .nav-link.active::after { content:''; height:4px; width:4px; border-radius:50%; background:currentColor; margin-left:7px; }
++/* Recent activity colors the Live label and border without changing its size. */
++.nav-link[data-nav="live"].is-live { border-color:currentColor; animation:live-nav-rainbow 12s linear infinite; }
++@keyframes live-nav-rainbow {
++  0%,100% { color:var(--red); }
++  16.667% { color:color-mix(in srgb,var(--red),var(--amber)); }
++  33.333% { color:var(--amber); }
++  50% { color:var(--green); }
++  66.667% { color:var(--blue); }
++  83.333% { color:var(--purple); }
++}
++@media (prefers-reduced-motion:reduce) {
++  .nav-link[data-nav="live"].is-live { animation:none; color:var(--accent); }
++}
+ .search-bar { border:1px solid var(--border2); border-radius:var(--radius-sm); background:var(--bg1); gap:0; }
+ .search-bar:focus-within { outline:2px solid var(--focus-ring); outline-offset:2px; }
+ .search-bar input { width:170px; height:36px; background:transparent; border:0; font:14px var(--font-ui); padding:6px 10px; }
+@@ -60,20 +74,21 @@ export const APP_DESIGN_CSS = String.raw`
+ .stickbug-speech { position:static; font-size:12px; padding:6px 10px; border:1px solid var(--border); background:var(--bg1); color:var(--text2); box-shadow:none; }
+ .stickbug-speech::before { display:none; }
+ .pp-header-nav .stickbug-speech { display:none; }
+-#stats-inline { width:100%; min-width:0; border-top:1px solid var(--border); padding-top:8px; }
+-.pp-stats { margin:0!important; gap:8px; align-items:stretch; }
+-.pp-metric-group { --metric-accent:var(--accent); display:flex; flex-wrap:wrap; align-content:flex-start; align-items:center; gap:5px; min-width:0; padding:8px 10px; border:1px solid var(--border); border-left:3px solid color-mix(in srgb,var(--metric-accent) 65%,var(--border)); border-radius:var(--radius-sm); background:color-mix(in srgb,var(--metric-accent) 3%,var(--bg1)); }
++#stats-inline { width:100%; min-width:0; padding-top:0; }
++.pp-stats { margin:0!important; gap:4px; align-items:stretch; }
++.pp-metric-group { --metric-accent:var(--accent); display:flex; flex-wrap:wrap; align-content:flex-start; align-items:center; gap:2px 4px; min-width:0; padding:4px 6px; border:1px solid var(--border); border-left:3px solid color-mix(in srgb,var(--metric-accent) 65%,var(--border)); border-radius:var(--radius-sm); background:color-mix(in srgb,var(--metric-accent) 3%,var(--bg1)); }
+ .pp-metric-proof { width:100%; }
++.pp-metric-proof .hardnow-decl { max-width:18ch; }
+ .pp-metric-physics { --metric-accent:var(--cyan); }
+ .pp-metric-integrity { --metric-accent:var(--amber); }
+ .pp-metric-narrative { --metric-accent:var(--purple); }
+-.pp-metric-heading,.pp-metric-group .pp-stat-grouplabel { flex-basis:100%; margin:0 0 3px!important; padding:0!important; border:0!important; font:600 11px/1.3 var(--font-ui); text-transform:uppercase; letter-spacing:.1em; color:var(--text2); opacity:1!important; }
+-.pp-metric-proof .pp-metric-heading { flex:0 0 auto; max-width:80px; margin:0 8px 0 0!important; }
+-.pp-stats .pp-stats-extra { display:grid; grid-template-columns:1.75fr .9fr 1.1fr; gap:8px; width:100%; }
+-.pp-stat { align-items:center; gap:6px; }
++.pp-metric-heading,.pp-metric-group .pp-stat-grouplabel { flex-basis:100%; margin:0!important; padding:0!important; border:0!important; font:600 11px/1.3 var(--font-ui); text-transform:uppercase; letter-spacing:.1em; color:var(--text2); opacity:1!important; }
++.pp-metric-proof .pp-metric-heading { flex:0 0 auto; max-width:72px; margin:0 4px 0 0!important; }
++.pp-stats .pp-stats-extra { display:grid; grid-template-columns:1.75fr .9fr 1.1fr; gap:4px; width:100%; }
++.pp-stat { align-items:center; gap:4px; }
+ .pp-stat-clickable { min-height:32px; padding:4px 8px; margin:0; border:1px solid var(--border); border-radius:var(--radius-sm); background:var(--bg1); }
+ .pp-stat-clickable:hover { border-color:var(--accent); background:var(--accent-soft); }
+-.pp-metric-group .pp-stat-clickable { min-height:28px; padding:3px 6px; }
++.pp-metric-group .pp-stat-clickable { min-height:24px; padding:1px 4px; }
+ .pp-stats-extra .pp-stat-clickable { background:transparent; border-color:transparent; }
+ .pp-stats-extra .pp-stat-clickable:hover { background:var(--accent-soft); border-color:var(--accent); }
+ .pp-stat-value { font:600 14px/1.2 var(--font-mono); font-variant-numeric:tabular-nums; }
+@@ -104,7 +119,6 @@ export const APP_DESIGN_CSS = String.raw`
+ .graph-controls button[aria-pressed] { color:var(--text2)!important; background:var(--bg1)!important; border-color:var(--border2)!important; }
+ .graph-controls button[aria-pressed="true"] { color:var(--accent)!important; background:var(--accent-soft)!important; border-color:var(--accent)!important; }
+ .graph-controls select { min-height:32px; font-size:12px!important; border-radius:5px; }
+-.graph-wrap .graph-controls svg.lens-icon { width:32px!important; height:32px!important; color:var(--accent); filter:none; margin-right:0; }
+ .graph-wrap > svg text { font-family:var(--font-ui); }
+ .graph-search-bar { background:var(--bg1); padding:8px 12px; }
+ #graph-search { font:14px var(--font-ui)!important; min-height:36px; border-radius:var(--radius-sm); }
+@@ -305,22 +319,26 @@ export const APP_DESIGN_CSS = String.raw`
+   .pp-summary-full { display:none; }
+   .pp-summary-compact { display:inline; }
+ }
++/* Expanded compact stats keep the collapse control beside the group title. */
++@media (max-width:1279px) {
++  .pp-stats:has(.pp-stats-extra.expanded) { position:relative; }
++  .pp-stats:has(.pp-stats-extra.expanded) .pp-stats-toggle { position:absolute; top:3px; right:6px; z-index:1; min-height:24px; padding:0 4px; }
++  .pp-stats:has(.pp-stats-extra.expanded) .pp-metric-proof .pp-metric-heading { min-height:24px; padding-right:44px!important; }
++}
+ @media (min-width:1024px) and (max-width:1279px) {
+   .pp-header-left { flex-basis:280px!important; }
+   .pp-header-nav { flex-basis:auto!important; justify-content:flex-end!important; }
+-  .pp-subtitle { max-width:38ch; }
+   .search-bar input { width:110px; }
+   .nav-link { padding:6px 9px; }
+   .pp-stat-clickable { padding:4px 6px; }
+   .pp-stats { column-gap:8px; }
+-  .pp-metric-proof .pp-metric-heading { flex-basis:100%; max-width:none; margin-bottom:3px!important; }
+   .main-3col { grid-template-columns:minmax(0,1fr) 310px; }
+   /* The Live page needs room for both rows of its reading panels. */
+   body:has(.sc-live) .pp-metric-proof { display:contents; }
+   body:has(.sc-live) .pp-metric-proof .pp-metric-heading,body:has(.sc-live) .pp-metric-proof > .pp-stat:not(:first-of-type) { display:none; }
+   body:has(.sc-live) .pp-stats-toggle { display:inline-flex; align-items:center; justify-content:center; min-height:36px; }
+   body:has(.sc-live) .pp-stats .pp-stats-extra { display:none; }
+-  body:has(.sc-live) .pp-stats .pp-stats-extra.expanded { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
++  body:has(.sc-live) .pp-stats .pp-stats-extra.expanded { display:grid; grid-template-columns:1.75fr .9fr 1.1fr; }
+   body:has(.sc-live) .pp-stats:has(.pp-stats-extra.expanded) .pp-metric-proof { display:flex; }
+   body:has(.sc-live) .pp-stats:has(.pp-stats-extra.expanded) .pp-metric-proof > .pp-stat { display:inline-flex; }
+   body:has(.sc-live) .pp-stats:has(.pp-stats-extra.expanded) .pp-metric-heading { display:block; max-width:none; flex-basis:100%; }
+@@ -331,25 +349,26 @@ export const APP_DESIGN_CSS = String.raw`
+   .pp-header { gap:8px 12px; margin-bottom:8px; }
+   .pp-header-left { flex:1 1 250px!important; gap:10px!important; }
+   .pp-header h1 { font-size:30px!important; }
+-  .pp-logo-col { width:52px; flex-basis:52px!important; }
+-  .pp-subtitle { font-size:12px!important; max-width:54ch; }
++  .pp-logo-col { width:30px; flex-basis:30px!important; }
++  .pp-subtitle { font-size:12px!important; }
+   .pp-header-nav { flex-wrap:wrap; gap:4px!important; }
+   .nav-link { min-height:44px; padding:8px 10px; }
+   .search-bar { border:0; background:transparent; }
+   .search-bar button { width:44px; height:44px; }
+-  #stats-inline { padding-top:6px; }
++  #stats-inline { padding-top:0; }
+   .pp-stats { gap:5px!important; }
+   .pp-metric-proof { display:contents; }
+   .pp-metric-proof .pp-metric-heading,.pp-metric-proof > .pp-stat:not(:first-of-type) { display:none; }
+   .pp-stats-toggle { display:inline-flex; align-items:center; justify-content:center; min-height:36px; }
+   .pp-stats .pp-stats-extra { display:none; }
+-  .pp-stats .pp-stats-extra.expanded { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
++  .pp-stats .pp-stats-extra.expanded { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
++  .pp-stats-extra.expanded .pp-metric-physics { grid-column:1 / -1; }
+   .pp-stats:has(.pp-stats-extra.expanded) .pp-metric-proof { display:flex; }
+   .pp-stats:has(.pp-stats-extra.expanded) .pp-metric-proof > .pp-stat { display:inline-flex; }
+   .pp-stats:has(.pp-stats-extra.expanded) .pp-metric-heading { display:block; max-width:none; flex-basis:100%; }
+   #stats-inline:has(.pp-stats-extra.expanded) { max-height:min(50dvh,420px); overflow-y:auto; overscroll-behavior:contain; scrollbar-gutter:stable; }
+   .pp-stat-clickable { min-height:36px; padding:5px 8px; }
+-  .pp-metric-group .pp-stat-clickable { min-height:36px; padding:5px 8px; }
++  .pp-metric-group .pp-stat-clickable { min-height:28px; padding:3px 4px; }
+   .pp-summary-links { gap:4px 12px; padding-top:4px; }
+   .pp-summary-links a { min-height:36px; }
+   .main-3col { grid-template-columns:1fr; }
+@@ -405,12 +424,13 @@ export const APP_DESIGN_CSS = String.raw`
+   .pp-header h1 { font-size:24px!important; }
+   .pp-subtitle { display:none; }
+   .pp-logo-col { width:28px; flex-basis:28px!important; }
+-  .pp-logo-col .logo-wrap { min-height:30px; }
++  .pp-logo-col .logo-wrap { height:30px; min-height:30px; }
+   .pp-header-nav { flex-basis:auto!important; }
+   .pp-metric-proof { display:contents; }
+   .pp-metric-proof .pp-metric-heading,.pp-metric-proof > .pp-stat:not(:first-of-type) { display:none; }
+   .pp-stats .pp-stats-extra { display:none; }
+-  .pp-stats .pp-stats-extra.expanded { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
++  .pp-stats .pp-stats-extra.expanded { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
++  .pp-stats-extra.expanded .pp-metric-physics { grid-column:1 / -1; }
+   .pp-stats:has(.pp-stats-extra.expanded) .pp-metric-proof { display:flex; }
+   .pp-stats:has(.pp-stats-extra.expanded) .pp-metric-proof > .pp-stat { display:inline-flex; }
+   .pp-stats:has(.pp-stats-extra.expanded) .pp-metric-heading { display:block; max-width:none; }
+diff --git a/dashboard/src/styles/responsive.js b/dashboard/src/styles/responsive.js
+index c83ed6b0a..22268db1f 100644
+--- a/dashboard/src/styles/responsive.js
++++ b/dashboard/src/styles/responsive.js
+@@ -253,7 +253,6 @@ export const RESPONSIVE_CSS = `
+   #stickbug-canvas, .stickbug-speech { display: none !important; }
+   .search-bar input { width: 150px; }
+   .main-3col { grid-template-columns: 1fr 300px; }
+-  .sidebar-mascot { width: 300px; }
+   .pp-stats { margin-left: 0; }
+ }
+ 
+diff --git a/dashboard/src/validation/main.js b/dashboard/src/validation/main.js
+index 0b5e0c6d5..e676ab932 100644
+--- a/dashboard/src/validation/main.js
++++ b/dashboard/src/validation/main.js
+@@ -15,7 +15,11 @@ function sourceLink(anchor, label) { const a = node('a', label || anchor.name);
+ function drawCHSH() {
+   const cert = data.chsh_certificate; if (!cert) return;
+   $('uv-chsh').hidden = false;
+-  const rows = cert.rows.map(id => data.rows.find(r => r.id === id));
++  const rows = (cert.rows || []).map(id => data.rows.find(r => r.id === id));
++  if (!rows.length || rows.some(r => !r || !Number.isFinite(r.value) || !Number.isFinite(r.uncertainty)) || !Number.isFinite(cert.numerator) || !(cert.denominator > 0)) { $('uv-radius-status').textContent = 'Certificate inputs are incomplete. The uncertainty demonstration is unavailable.'; $('uv-radius').disabled = true; return; }
++  const limit = cert.numerator / cert.denominator;
++  const limiting = rows.filter(r => r.uncertainty > 0 && Math.abs(Math.min((r.value - 2) / r.uncertainty, (2 * Math.sqrt(2) - r.value) / r.uncertainty) - limit) < 1e-6).map(r => r.lean_def.replace(/_chsh$/, '').replace(/(\d{4})/, ' $1').replaceAll('_', ' ').replace(/^./, c => c.toUpperCase())).join(', ');
++  const threshold = cert.numerator + '/' + cert.denominator + ' ≈ ' + (cert.numerator / cert.denominator).toFixed(3);
+   const scale = x => (x - 1.6) / 1.5 * 600;
+   const update = () => {
+     const ticks = Number($('uv-radius').value), k = ticks / 100;
+@@ -23,8 +27,8 @@ function drawCHSH() {
+     const separated = ticks * cert.denominator < 100 * cert.numerator;
+     const status = $('uv-radius-status'); status.dataset.separated = String(separated);
+     status.textContent = !cert.current ? 'Source review is stale. The diagram is arithmetic only; refresh the certificate review.' :
+-      separated ? 'All ten intervals remain inside (2, 2√2]. Sharp threshold: k < 35/18 ≈ 1.944. Hensen 2016 reaches 2 at the boundary.' :
+-        'The common separation is lost. Hensen 2016 includes the classical ceiling once k ≥ 35/18. This does not establish a local-hidden-variable explanation.';
++      separated ? 'All ' + rows.length + ' recorded intervals remain inside (2, 2√2]. Certified threshold: k < ' + threshold + '.' + (limiting ? ' Limiting record: ' + limiting + '.' : '') :
++        'The common separation is lost at k ≥ ' + threshold + '.' + (limiting ? ' Limiting record: ' + limiting + '.' : '') + ' This does not establish a local-hidden-variable explanation.';
+     $('uv-windows').replaceChildren(...rows.map(row => {
+       const low = row.value - k * row.uncertainty, high = row.value + k * row.uncertainty;
+       const good = low > 2 && high <= 2 * Math.sqrt(2), color = good ? colors.registered : colors.unregistered;
+@@ -92,6 +96,7 @@ function choose(id, updateURL = true) {
+   if (updateURL) { const url = new URL(location.href); url.searchParams.set('experiment', id); history.replaceState(null, '', url); }
+   const el = $('uv-detail'); el.replaceChildren();
+   const reviewed = row.review_status === 'reviewed_bound';
++  el.append(node('p', 'Benchmark annotation: ' + (row.metadata_pass === false ? 'flagged false' : row.metadata_pass === true ? 'true' : 'not recorded') + '. This metadata is distinct from the registered theorem and derivation review.', 'uv-note'));
+   el.append(node('div', pretty(row.domain) + ' / ' + (row.year || 'undated'), 'uv-label'), node('h2', row.display_name || row.name));
+   el.append(node('span', reviewed ? 'Reviewed bound trail' : row.review_status === 'stale_review' ? 'Review needs refresh' : 'Derivation trail unreviewed', 'uv-badge' + (reviewed ? '' : ' pending')));
+   el.append(node('div', shortNumber(row.value) + ' ± ' + shortNumber(row.uncertainty), 'uv-reading'), node('div', row.unit || 'Unit not recorded', 'uv-dim'));
+@@ -128,8 +133,11 @@ function filter() {
+   const q = $('uv-search').value.toLowerCase().trim(), domain = $('uv-domain').value, status = $('uv-status').value;
+   const rows = data.rows.filter(r => (!domain || r.domain === domain) &&
+     (!q || [r.display_name, r.name, r.lean_def, r.reference, r.lab].join(' ').toLowerCase().includes(q)) &&
+-    (!status || (status === 'registered' ? r.registered : status === 'unregistered' ? !r.registered : status === 'reviewed' ? r.review_status === 'reviewed_bound' : r.review_status !== 'reviewed_bound')));
+-  visible = new Set(rows.map(r => r.id)); $('uv-showing').textContent = rows.length + ' / ' + data.rows.length + ' benchmark rows';
++    (!status || (status === 'flagged' ? r.metadata_pass === false : status === 'registered' ? r.registered : status === 'unregistered' ? !r.registered : status === 'reviewed' ? r.review_status === 'reviewed_bound' : r.review_status !== 'reviewed_bound')));
++  const url = new URL(location.href); for (const [key,id] of [['q','uv-search'],['domain','uv-domain'],['status','uv-status']]) { const value = $(id).value; if(value)url.searchParams.set(key,value);else url.searchParams.delete(key); } history.replaceState(null,'',url);
++  visible = new Set(rows.map(r => r.id));
++  const existing = $('uv-filter-note'); if(existing)existing.remove();
++  if(selected && !visible.has(selected)) { const note=node('p','The selected experiment is outside the current filters. Reset the filters to show its row.','uv-detail-filter-note');note.id='uv-filter-note';$('uv-detail').prepend(note); } $('uv-showing').textContent = rows.length + ' / ' + data.rows.length + ' benchmark rows';
+   const body = $('uv-rows'); body.replaceChildren();
+   for (const row of rows) {
+     const tr = node('tr'); tr.dataset.id = row.id; tr.dataset.selected = String(row.id === selected);
+@@ -150,15 +158,18 @@ async function boot() {
+     $('uv-scope').textContent = data.counts.predictions + ' prediction claims, ' + data.counts.bands + ' bespoke band claims and ' + data.counts.refutations + ' refutations are assembled with the CHSH state-prediction and uncertainty certificate. Counts are claims; a measurement may have several.';
+     $('uv-receipt').textContent = data.verification.scope + ' Source ' + data.source_fingerprint.slice(0, 12) + (data.verification.checked_at ? ' · checked ' + data.verification.checked_at.slice(0, 10) : '');
+     Object.keys(data.counts.domains).sort().forEach(d => { const option = node('option', pretty(d)); option.value = d; $('uv-domain').append(option); });
++    const initial = new URLSearchParams(location.search); for(const [key,id] of [['q','uv-search'],['domain','uv-domain'],['status','uv-status']]) { if(initial.has(key))$(id).value=initial.get(key); }
+     drawMap(); filter(); drawCHSH();
+     const requested = new URLSearchParams(location.search).get('experiment');
+-    choose(data.rows.some(r => r.id === requested) ? requested : (data.rows.find(r => r.review_status === 'reviewed_bound') || data.rows[0]).id, false);
++    choose(data.rows.some(r => r.id === requested) ? requested : (data.rows.find(r => visible.has(r.id) && r.review_status === 'reviewed_bound') || data.rows.find(r => visible.has(r.id)) || data.rows[0]).id, false);
++    filter();
+     if (requested && !data.rows.some(r => r.id === requested)) $('uv-live').textContent = 'Requested experiment not found. Showing the first reviewed trail.';
++    $('uv-reset').addEventListener('click', () => { ['uv-search','uv-domain','uv-status'].forEach(id => $(id).value='');filter();$('uv-search').focus(); });
+     $('uv-search').addEventListener('input', filter); $('uv-domain').addEventListener('change', filter); $('uv-status').addEventListener('change', filter);
+     document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { mode = b.dataset.mode; document.querySelectorAll('[data-mode]').forEach(c => c.setAttribute('aria-pressed', String(c === b))); recolor(); }));
+     window.__unifiedValidation = { counts: data.counts, selected: () => selected };
+   } catch (error) {
+-    $('uv-error').hidden = false; $('uv-error').textContent = 'The validation catalogue could not be loaded. Reload to retry. ' + error.message;
++    $('uv-error').hidden = false; $('uv-error').textContent = 'The validation catalogue could not be loaded. ' + error.message; const retry=node('button','Retry','uv-button');retry.type='button';retry.onclick=()=>location.reload();$('uv-error').append(retry);
+     $('uv-detail').replaceChildren(node('p', 'The Lean theorem and methodology remain available through the links above.'));
+   }
+ }
+diff --git a/docs/DASHBOARD-GUIDE.md b/docs/DASHBOARD-GUIDE.md
+index 1dd3b0d71..3d5185ba3 100644
+--- a/docs/DASHBOARD-GUIDE.md
++++ b/docs/DASHBOARD-GUIDE.md
+@@ -921,3 +921,37 @@ papers, proof stories and gallery reading tools keep their existing homes.
+ `PP_READING_TOOL_HREFS` supplies both the gallery and Explore's exclusions.
+ Glossary pictographs remain visible beside headings while intuition prose is
+ collapsed, including in the embedded and narrow layouts.
++
++### Honest Ledger reader contract (2026-10-09)
++
++The six Explore destinations share a ledger navigation strip. SPA helpers and
++record-driven falsifier/history views live in `html/honest-ledger.js`, with
++layout in `styles/honest-ledger.js`. The sorry wall and axiom simulator retain
++their source dossiers in `html/client-app.js`.
++
++The falsifiers page displays the actual benchmark rows and distinguishes metadata
++flags from physical falsification. It links through to the validation catalogue
++with a search query. The history uses producer record order, explicitly labels
++that axis, breaks lines at missing values, offers a zero-based scale and exposes
++every snapshot in a table. No causal explanation is inferred from a count drop.
++The simulator checks attached-list counts and per-list completeness before
++reporting candidates with no remaining listed project axioms. These remain
++hypothetical candidates for a new build and census, never newly proved results.
++
++Validation search/domain/evidence filters are URL-addressable, with a reset
++control and a notice when the selected row falls outside the filters. CHSH
++interval text derives its row count, threshold and limiting records from the
++loaded certificate. The math sidequest keeps source inspection and dated local
++receipts separate, and supports searchable action dispositions and family links.
++
++`tests/honest-ledger-browser.cjs` checks these six pages, responsive geometry,
++missing records, history gaps, incomplete axiom lists, filters and the companion
++essay. Run it against a local Worker with representative state/intelligence
++fixtures; it deliberately mutates only its isolated browser's in-memory fixtures.
++Never run those mutation checks against a user's browser tab.
++
++`GPT-6-Astra.Nature.md` is the authored source for `/astra-nature`.
++`scripts/build-astra-nature.mjs` produces the imported text module during builds.
++Claude.Nature retains its authorship and dated historical perspective; the
++companion does not replace that record. Generated CLAUDE.md state is a dated
++lifecycle snapshot, distinct from an exact-commit verification receipt.
+diff --git a/scripts/update-claude-context.sh b/scripts/update-claude-context.sh
+index da372289f..5aa367fee 100755
+--- a/scripts/update-claude-context.sh
++++ b/scripts/update-claude-context.sh
+@@ -173,13 +173,15 @@ cat >> CLAUDE.md.tmp << DYNAMIC
+ 
+ ## Current Project State
+ 
+-### Build
++### Recorded build report
+ $BUILD_OUT
+ 
++This is a lifecycle report at snapshot generation time, not an exact-commit verification receipt.
++
+ ### Sorry Stats
+ $SORRY_STATS
+ 
+-### Recently Proven
++### Closures extracted from historical journals
+ $RECENTLY_PROVEN
+ 
+ ### Sessions Completed

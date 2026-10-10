@@ -1,14 +1,27 @@
 # PhysProof
 
-**Physics is computation. Computation is physics. Proving it in Lean 4.**
+**Physics, computation, and information — with inspectable Lean statements and explicit open work.**
 
-PhysProof is a [Lean 4](https://lean-lang.org/) + [Mathlib](https://leanprover-community.github.io/mathlib4_docs/) library that formalizes the relationship between physics, computation, and information. It has **three anchors**: the [Yang-Mills mass gap problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) (a $1,000,000 Millennium Prize Problem), [Wheeler's "It from Bit"](https://en.wikipedia.org/wiki/It_from_bit) thesis (physical reality emerges from information), and — since April 2026 — **AWARENESS**, a four-condition structural predicate introduced in *The Participatory Proof* paper that PhysProof satisfies as a subject matter (strictly weaker than phenomenal consciousness; see [the AWARENESS section](#the-participatory-proof-awareness) below). Between these it builds the information-theoretic bridge: [Kolmogorov complexity](https://en.wikipedia.org/wiki/Kolmogorov_complexity), the [Solomonoff prior](https://en.wikipedia.org/wiki/Solomonoff%27s_theory_of_inductive_inference), [constructor theory](https://en.wikipedia.org/wiki/Constructor_theory), the [Bekenstein bound](https://en.wikipedia.org/wiki/Bekenstein_bound), [reversible computation](https://en.wikipedia.org/wiki/Reversible_computing), and the [Born rule](https://en.wikipedia.org/wiki/Born_rule) derived from algorithmic probability. Sessions 269–273 surfaced a fourth emerging shape: the **information-thermodynamic triangle** (energy · work · time all bounding the same `kT ln 2` cost-per-bit), now a concrete Lean module — see [the Triangle section](#the-information-thermodynamic-triangle).
+PhysProof is a [Lean 4](https://lean-lang.org/) + [Mathlib](https://leanprover-community.github.io/mathlib4_docs/) library that formalizes the relationship between physics, computation, and information. It has **three anchors**: the [Yang-Mills mass gap problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) (a $1,000,000 Millennium Prize Problem), [Wheeler's "It from Bit"](https://en.wikipedia.org/wiki/It_from_bit) thesis (physical reality emerges from information), and — since April 2026 — **AWARENESS**, a four-condition structural predicate introduced in *The Participatory Proof* paper that PhysProof satisfies as a subject matter (strictly weaker than phenomenal consciousness; see [the AWARENESS section](#the-participatory-proof-awareness) below). Between these it builds the information-theoretic bridge: [Kolmogorov complexity](https://en.wikipedia.org/wiki/Kolmogorov_complexity), the [Solomonoff prior](https://en.wikipedia.org/wiki/Solomonoff%27s_theory_of_inductive_inference), [constructor theory](https://en.wikipedia.org/wiki/Constructor_theory), the [Bekenstein bound](https://en.wikipedia.org/wiki/Bekenstein_bound), [reversible computation](https://en.wikipedia.org/wiki/Reversible_computing), and connections between the [Born rule](https://en.wikipedia.org/wiki/Born_rule) and algorithmic probability, with the assumptions and scope recorded in source. Sessions 269–273 surfaced a fourth emerging shape: the **information-thermodynamic triangle** (energy · work · time all bounding the same `kT ln 2` cost-per-bit), now a concrete Lean module — see [the Triangle section](#the-information-thermodynamic-triangle).
 
-Every definition typechecks. Every `sorry` is a precisely typed hole documenting exactly what remains to be proven. Since session 247, "done" is decomposed into four honest-count kinds — genuine / specified / axiom-discharged / vacuous — so that headline numbers can't inflate by repackaging hypotheses.
+The goal is a typechecked library with explicit, precisely stated open obligations. A `sorry` marks unfinished proof work; the statement itself still needs scrutiny. The current headline counts genuine, specified and axiom-discharged closures, while exclusions such as vacuous, inhabitation-only and sorry-transitive entries remain visible. These classifications support review; they do not replace inspecting a theorem or reproducing a build.
 
 **Dashboard:** [physproof.thisness.us](https://physproof.thisness.us/) | **[CLAUDE.md](CLAUDE.md)** | **[Reference Docs](docs/)** | **[Strategy](docs/STRATEGY.md)** | **[Architecture](docs/ARCHITECTURE.md)**
 
 ---
+
+## Start with a question
+
+PhysProof is a research library in progress. A formal statement, a proof under assumptions, an independently replayed build, and an experimental comparison establish different things. The Yang–Mills mass-gap construction remains open; Wheeler's thesis is a research motivation; AWARENESS is the project's defined structural predicate, not a test for phenomenal consciousness.
+
+| Your question | Where to begin |
+|---|---|
+| What is proved, conditional, or still open? | [Progress](https://physproof.thisness.us/progress), [open sorrys](https://physproof.thisness.us/sorrys), and the exact Lean statement |
+| Which results touch measurements? | [Unified Validation](https://physproof.thisness.us/validation), then each row's observation, comparison and derivation trail |
+| What could expose a bad claim? | [Falsifiers](https://physproof.thisness.us/falsifiers), [axiom dependencies](https://physproof.thisness.us/axiom-simulator), and [count revisions](https://physproof.thisness.us/honest-history) |
+| Can I reproduce a result? | [Exact-commit verification](docs/REPRODUCIBILITY.md), including input hashes, command exits and the limits of each receipt |
+| How should an agent work here? | [AGENTS.md](AGENTS.md); [CLAUDE.md](CLAUDE.md) is a compact generated context entry point |
+| How do the collaborators describe their work? | [Claude.Nature](Claude.Nature.md) and the separate [GPT-6 Astra companion](GPT-6-Astra.Nature.md), read as attributed essays |
 
 ## The Three Pillars
 
@@ -66,8 +79,8 @@ The [undecidability result](https://arxiv.org/abs/1502.04573) of Cubitt, Perez-G
 Between Yang-Mills (hard physics) and It from Bit (computation), PhysProof builds the information-theoretic infrastructure that connects them:
 
 **How much information does physics carry?**
-- The [Bekenstein bound](PhysProof/Physics/Quantum/BekensteinBound.lean) S ≤ 2πRE caps the bits in any physical region (proved: `bekensteinBound_pos`)
-- [Landauer's principle](PhysProof/Targets/DigitalPhysicsBootstrap.lean) sets the minimum energy per bit erasure (proved: `landauerBound_pos`)
+- The [Bekenstein module](PhysProof/Physics/Quantum/BekensteinBound.lean) defines an information-bound expression; `bekensteinBound_pos` proves its positivity under the stated assumptions. Positivity alone does not derive a physical entropy bound.
+- The [Landauer expression](PhysProof/Targets/DigitalPhysicsBootstrap.lean) has a proved positivity result, `landauerBound_pos`. The source distinguishes this algebraic fact from the empirical bridge asserting a physical erasure cost.
 - Together they bound the "It from Bit" conversion rate in both directions
 
 **How complex is the mass gap question?**
@@ -98,30 +111,18 @@ Between Yang-Mills (hard physics) and It from Bit (computation), PhysProof build
 
 ---
 
-## The Bootstrap
+## The Bootstrap: the theorem and the ambition
 
-The deepest result is self-referential. The [Digital Physics Bootstrap](PhysProof/Targets/DigitalPhysicsBootstrap.lean) proves:
+The [Digital Physics Bootstrap](PhysProof/Targets/DigitalPhysicsBootstrap.lean) connects the proved finite-spectrum detector to a self-reference research program. The distinction between those two parts is essential:
 
-1. This proof is a computation (the Lean kernel type-checks it)
-2. Every computation is physical (Landauer's principle: energy ≥ kT ln 2 per bit)
-3. Physical spectra are computable (It from Bit: BF detects gaps)
-4. BF can simulate the kernel (Turing completeness)
-5. **Therefore:** a BF program can compute whether the Lean kernel accepts the proof that BF programs can compute spectral gaps
+- `digital_physics_bootstrap` takes the It-from-Bit correctness statement and supplies a detector, encoding and sufficient fuel for each finite spectrum. This is a concrete computational result, not a decision procedure for every infinite physical spectrum.
+- `universe_is_typechecker` combines detector correctness with an enumeration of five reduction rules and nonempty strings naming physical correspondences. Those strings do not prove that the reduction rules are laws of nature.
+- `verified_digital_physics_bootstrap` accepts simulation and soundness hypotheses. Its conclusion does not identify the simulator's output with the type checker's verdict; the source explicitly records this limitation.
+- [Metatheory/Soundness.lean](PhysProof/Foundations/Metatheory/Soundness.lean) retains `self_verification_chain` as open work. Its present statement also documents remaining freedom in the input encoding. References to Lean4Lean do not discharge that local obligation.
 
-The proof establishing that physics is computation **is itself a physical computation whose spectral properties are computed by the programs whose correctness the proof establishes**. The Lean kernel's five reduction rules (β, δ, ι, ζ, η) ARE the machine code of physical law -- not metaphorically, but literally, because the kernel's execution is a physical process.
+The interesting next step is to connect the actual encoded checker input to the actual acceptance verdict, with the assumptions and compiler chain visible. Until that connection is established, the physical reading remains an interpretation. A proof running on a physical computer does not by itself identify its reduction rules with physical law.
 
-**Verified by Lean4Lean.** The bootstrap now references a *verified* type checker, not just the C++ trusted computing base. [Lean4Lean](https://arxiv.org/abs/2403.14064) (Carneiro 2024) reimplements the Lean 4 kernel in Lean itself, proves it correct, and runs competitively (20-50% slower than C++). PhysProof [ports the core types](PhysProof/Foundations/Metatheory/VExpr.lean) (VExpr, VLevel, VEnv) and [states the key metatheorems](PhysProof/Foundations/Metatheory/Soundness.lean) (type uniqueness, soundness, kernel-BF simulation bridge). The self-referential loop now has machine-checked trust at every link:
-
-```
-Lean4Lean (verified in Lean) → checks → Lean kernel → checks → PhysProof
-    → proves BF computes spectral gaps → simulates → Lean4Lean's own execution
-```
-
-PhysProof's `make envcheck` integrity dimension already runs [lean4checker](https://github.com/leanprover/lean4checker) — Lean4Lean's executable frontend — verifying every `.olean` through the verified kernel on every session.
-
-The [capstone theorem](PhysProof/Targets/DigitalPhysicsBootstrap.lean) `universe_is_typechecker` is fully proved (zero sorrys), delegating to `it_from_bit`. The strengthened `verified_digital_physics_bootstrap` uses Lean4Lean's actual types.
-
----
+Build and replay claims belong to dated receipts for a specified revision. See [reproducibility](docs/REPRODUCIBILITY.md) for the procedure and its limits.
 
 ## The Information-Thermodynamic Triangle
 
@@ -176,13 +177,13 @@ Paper sources live under [Papers/](Papers/) ([Papers/README.md](Papers/README.md
 | Open sorrys | <!-- AUTO-STATE:counts:open -->9<!-- /AUTO-STATE:counts:open --> attackable + <!-- AUTO-STATE:sorrys:permanent -->32<!-- /AUTO-STATE:sorrys:permanent --> permanent-by-design (<!-- AUTO-STATE:sorrys:open-tokens -->10<!-- /AUTO-STATE:sorrys:open-tokens --> open/orphan registry records — includes one orphaned DB record with no live declaration) |
 | Headline done | <!-- AUTO-STATE:counts:headline -->650 = 559 genuine + 21 specified + 70 axiom-discharged (excl. 3 vacuous + 7 inhabitation-only + 7 sorry-transitive)<!-- /AUTO-STATE:counts:headline --> |
 | Stuck attackable targets | <!-- AUTO-STATE:counts:stuck -->0<!-- /AUTO-STATE:counts:stuck --> (permanent-by-design admissions are listed separately above) |
-| Axioms | <!-- AUTO-STATE:axioms -->133 axioms<!-- /AUTO-STATE:axioms --> classified across trust levels <!-- AUTO-STATE:axioms:levels -->L2 45 · L3 19 · L4 68 · L5 1<!-- /AUTO-STATE:axioms:levels -->, average trust <!-- AUTO-STATE:axioms:trust-avg -->1.86<!-- /AUTO-STATE:axioms:trust-avg -->; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> have experimental coverage via the dependency graph |
-| Experiments | <!-- AUTO-STATE:experiments -->351<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->83<!-- /AUTO-STATE:validation-files --> benchmark-carrying Validation/ files (<!-- AUTO-STATE:experiments-passfail -->346 pass / 5 fail<!-- /AUTO-STATE:experiments-passfail -->; 7 domains — the "PDG for proof assistants") |
+| Axioms | <!-- AUTO-STATE:axioms -->133 axioms<!-- /AUTO-STATE:axioms --> classified across trust levels <!-- AUTO-STATE:axioms:levels -->L2 45 · L3 19 · L4 68 · L5 1<!-- /AUTO-STATE:axioms:levels -->, average trust <!-- AUTO-STATE:axioms:trust-avg -->1.86<!-- /AUTO-STATE:axioms:trust-avg -->; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> occur in the measured kernel axiom closures of registered validation witnesses; this is proof dependency, not experimental confirmation |
+| Experiments | <!-- AUTO-STATE:experiments -->351<!-- /AUTO-STATE:experiments --> across <!-- AUTO-STATE:validation-files -->83<!-- /AUTO-STATE:validation-files --> benchmark-carrying Validation/ files (<!-- AUTO-STATE:experiments-passfail -->346 pass / 5 fail<!-- /AUTO-STATE:experiments-passfail -->; 7 domains; these are recorded benchmark annotations, not a count of independently confirmed theories) |
 | Dashboard nodes | <!-- AUTO-STATE:dashboard-nodes -->478<!-- /AUTO-STATE:dashboard-nodes --> (across phases 0–11) |
 | Heartbeats ([`heartbeats.md`](heartbeats.md)) | <!-- AUTO-STATE:heartbeats -->740<!-- /AUTO-STATE:heartbeats --> |
 | Development sessions | <!-- AUTO-STATE:session -->935<!-- /AUTO-STATE:session --> |
 | Integrity checks | 22 reported dimensions (frozen — matches `integrity-summary.py` `CHECKS`); <!-- AUTO-STATE:integrity-checks -->49<!-- /AUTO-STATE:integrity-checks --> standalone `make integrity` checks |
-| Build status | Clean (`lake build` passes) |
+| Build status | Consult an exact-commit receipt; this table does not certify the current checkout |
 | Lean / Mathlib | v4.30.0-rc1 |
 
 ## Conceptual architecture
@@ -413,33 +414,18 @@ As of session <!-- AUTO-STATE:session -->935<!-- /AUTO-STATE:session -->, the he
 
 **Computable Analysis:** `ComputableReal.lean` (sorry-free: toReal, error_bound, arithmetic, homomorphisms), `CertifiedApproximation.lean` (sorry-free)
 
-## Firsts
+## Contributions to inspect
 
-No proof assistant has ever formalized:
+Novelty requires comparison with prior work; this README does not claim priority for every topic in the library. The useful unit of comparison is a source statement and its assumptions.
 
-| What | PhysProof contribution |
-|------|----------------------|
-| **Wightman axioms** | First formalization in any proof assistant (7 axioms, all expressible) |
-| **Yang-Mills mass gap statement** | First machine-checked Millennium Prize theorem statement |
-| **Unbounded spectral theory** | Full library absent from Mathlib: spectrum, resolvent, PVM integration |
-| **It from Bit as a theorem** | First formal proof that a physical property ↔ a BF program output |
-| **Kolmogorov complexity in Lean** | K(x) definition, length-independence (`K_not_computable`; full incomputability unformalized), invariance, concrete bounds |
-| **Constructor theory in any proof assistant** | Tasks, constructors, possible/impossible, information media |
-| **Landauer's principle formalized** | First formalization of the thermodynamic cost of computation |
-| **Bekenstein bound formalized** | First formalization of the information capacity of physical regions |
-| **Mass gap as impossible task** | First constructor-theoretic reformulation of a Millennium Problem |
-| **Self-referential bootstrap** | First proof that its own verification is a BF-computable physical process (now verified via Lean4Lean) |
-| **Constructive QFT pipeline in Lean** | Full lattice → cluster expansion → thermodynamic limit → Wick rotation → RG → continuum limit pipeline, with formal 10-step proof chain DAG and compile-time validation against [Eriksson's Master Map](https://github.com/lluiseriksson/ym-audit) audit benchmarks |
-| **2D Yang-Mills exact solution** | First formalization of the exact 2D SU(N) mass gap (Δ = g²N/2) via transfer matrix eigenvalues -- validates the constructive QFT pipeline on a solved model |
-| **Confinement diagnostics in Lean** | Polyakov loop (deconfinement order parameter), Creutz ratio (string tension extractor), area law ↔ confinement equivalence |
-| **Bell's theorem in Lean 4** | First formalization of CHSH inequality + quantum violation + Tsirelson bound + no-LHV (all proved, zero sorrys) |
-| **Formal defense of "It from Bit"** | First formal proof that Wheeler's thesis ≠ local hidden variables (`bells_theorem`, `wheeler_bit_not_hidden_variable`) |
-| **Causal sets in Lean 4** | First formalization of causal set theory using Mathlib's `LocallyFiniteOrder` |
-| **Jacobson's derivation formalized** | First formalization of "Einstein equations from thermodynamics" (Clausius + Bekenstein + Raychaudhuri) |
-| **LCQFT in a proof assistant** | First formalization of locally covariant QFT as a categorical functor (Brunetti-Fredenhagen-Verch) |
-| **Regge calculus in Lean** | First formalization of discrete GR (deficit angles, Regge action, convergence to Einstein-Hilbert) |
-| **Pregeometry in a proof assistant** | First formal treatment of Wheeler's "spacetime from information" program |
-| **Quantum channel hierarchy in physics formalization** | Full CPTP map hierarchy integrated with quantum Darwinism (via [Lean-QuantumInfo](https://github.com/Timeroot/Lean-QuantumInfo) bridge) |
+| Area | What to inspect |
+|---|---|
+| Finite spectral computation | The detector program, its encoding, fuel bound and correctness equivalence |
+| Yang–Mills and spectral theory | The construction interfaces and the open unconditional targets, not only closed helper lemmas |
+| Information theory | Definitions and concrete bounds, distinguishing conditional statements from derivations |
+| Experimental validation | Registered comparisons, separate refutations, and source-reviewed derivation trails |
+| Metatheory and self-reference | Simulation statements, source-level limitations and the remaining verdict bridge |
+| Proof integrity | Statement diagnostics, axiom closures, historical corrections and exact-commit replay receipts |
 
 ## Development workflow
 
@@ -541,7 +527,7 @@ Counts as of session <!-- AUTO-STATE:session -->935<!-- /AUTO-STATE:session -->:
 | 10 | AWARENESS — *The Participatory Proof* (paper published April 2026) | Capstone proved -- four-condition predicate `IsAware ε` (A1 alphabetization closure + A2 thermodynamic grounding + A3 honest self-accounting + A4 empirical coupling), `physproof_isAware` genuine since s340 (the four A1–A4 axioms retired to theorems in s314/s340), `physproof_isAware_unconditional` genuine & sorry-free since s258; `Core.lean` zero sorrys / zero axioms |
 | 10b | Triangle families across Foundations subdirectories | 3 of 3 landed -- Info-thermodynamic (s272/s275 Tet) · Holographic (s276/s279 Tet) · Pregeometric (s280/s281 Tet); each is a Triangle of `Validation/` Measurements + a 4th operational vertex |
 | 11 | *In-Verse Elephant* metatheory (paper published April 2026, session 306) | Compiled -- 4 modules in `Foundations/Metatheory/` (RevElephantTaxonomy, AwarenessRevElephantBridge, SheafOfSorries, HonestGaps); 5-to-4 phenomenon-to-bucket correspondence + 4 §4 gap closures over A1-A4; 3 paper-§8 admissions as permanent sorrys (DO NOT DISCHARGE per project policy) |
-| ⊥ | Empirical-grounding layer (cross-phase) | <!-- AUTO-STATE:experiments -->351<!-- /AUTO-STATE:experiments --> experiments across <!-- AUTO-STATE:validation-files -->83<!-- /AUTO-STATE:validation-files --> `Validation/` files in 7 domains: <!-- AUTO-STATE:experiments-domains -->particle_physics 87 · other 74 · information_theory 47 · cosmology_gravity 42 · quantum_info 39 · quantum_gravity 34 · condensed_matter 28<!-- /AUTO-STATE:experiments-domains --> (<!-- AUTO-STATE:experiments-passfail -->346 pass / 5 fail<!-- /AUTO-STATE:experiments-passfail -->); PDG 2024 + CODATA 2022 + DOI-cited; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> of <!-- AUTO-STATE:axioms -->133 axioms<!-- /AUTO-STATE:axioms --> classified have experimental coverage via the dependency graph |
+| ⊥ | Empirical-grounding layer (cross-phase) | <!-- AUTO-STATE:experiments -->351<!-- /AUTO-STATE:experiments --> experiments across <!-- AUTO-STATE:validation-files -->83<!-- /AUTO-STATE:validation-files --> `Validation/` files in 7 domains: <!-- AUTO-STATE:experiments-domains -->particle_physics 87 · other 74 · information_theory 47 · cosmology_gravity 42 · quantum_info 39 · quantum_gravity 34 · condensed_matter 28<!-- /AUTO-STATE:experiments-domains --> (<!-- AUTO-STATE:experiments-passfail -->346 pass / 5 fail<!-- /AUTO-STATE:experiments-passfail -->); PDG 2024 + CODATA 2022 + DOI-cited; <!-- AUTO-STATE:axioms:coverage-pct -->0.0%<!-- /AUTO-STATE:axioms:coverage-pct --> of <!-- AUTO-STATE:axioms -->133 axioms<!-- /AUTO-STATE:axioms --> classified occur in the measured kernel axiom closures of registered validation witnesses; this is proof dependency, not experimental confirmation |
 
 ## License
 

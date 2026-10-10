@@ -6,15 +6,15 @@ validation, continuity and task-specific document routing. Do not maintain a
 second copy here. DIRECTIVES.md retains precedence over AGENTS.md defaults.
 
 Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md).
-The state below is generated context, not proof that the current checkout builds.
+For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
 <!-- Last updated: 2026-10-09T17:26:21-06:00 -->
 
 ## Current Project State
 
-### Build
-Build completed successfully.
+### Recorded build report
+The lifecycle reported a successful build when this snapshot was generated. No exact-commit receipt is embedded here.
 
 ### Sorry Stats
 - Open: 9 (+1 orphaned DB record(s) with no live declaration)
@@ -27,7 +27,7 @@ Build completed successfully.
 - Blocked: 0
 - Stuck: 0
 
-### Recently Proven
+### Closures extracted from historical journals
 - `bisectLimit_is_eigenvalue` — session 905
 - `bisectNth_converges_to_ith` — session 905
 - `def adjointFieldMap_vec` — session 904

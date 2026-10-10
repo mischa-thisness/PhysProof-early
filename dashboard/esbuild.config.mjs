@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url';
 // Regenerate before bundling on every build/deploy; stale HTML must not ship.
 execFileSync('python3', [fileURLToPath(new URL('../Papers/heritable-whole/build.py', import.meta.url))], { stdio: 'inherit' });
 
+execFileSync('node', [fileURLToPath(new URL('../scripts/build-astra-nature.mjs', import.meta.url))], { stdio: 'inherit' });
+
 execFileSync('node', [fileURLToPath(new URL('../scripts/build-surface-receipt.mjs', import.meta.url))], { stdio: 'inherit' });
 
 execFileSync('python3', [fileURLToPath(new URL('../scripts/build-glossary.py', import.meta.url))], { stdio: 'inherit' });

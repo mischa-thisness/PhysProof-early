@@ -173,13 +173,15 @@ cat >> CLAUDE.md.tmp << DYNAMIC
 
 ## Current Project State
 
-### Build
+### Recorded build report
 $BUILD_OUT
+
+This is a lifecycle report at snapshot generation time, not an exact-commit verification receipt.
 
 ### Sorry Stats
 $SORRY_STATS
 
-### Recently Proven
+### Closures extracted from historical journals
 $RECENTLY_PROVEN
 
 ### Sessions Completed

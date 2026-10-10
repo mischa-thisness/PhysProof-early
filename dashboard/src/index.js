@@ -1,3 +1,4 @@
+import { ASTRA_NATURE_MD } from './html/astra-nature-text.js';
 // PhysProof Dashboard — Cloudflare Worker entry point
 // Modular ES build: source files in src/, bundled to dist/index.js by esbuild
 import { handleApiRequest } from './api/routes.js';
@@ -897,6 +898,10 @@ export default {
       // modal these 40+ KB essays had been squeezed into. The client
       // renderMd is untouched; lib/render-md.js is a separate worker-side
       // port with image support.
+      if (path === '/astra-nature' || path === '/astra-nature/') {
+        const body = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>GPT-6 Astra · Nature — PhysProof</title><style>' + STORY_CSS + '</style></head><body><main class="story-sheet">' + renderMd(ASTRA_NATURE_MD) + '</main></body></html>';
+        return new Response(withChrome(body, '/astra-nature'), { headers: withSecurityHeaders({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=300' }) });
+      }
       if (path.startsWith('/story/')) {
         const storyKey = path.slice('/story/'.length).replace(/\/$/, '');
         if (storyKey === 'wheeler') {

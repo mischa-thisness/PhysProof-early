@@ -1,8 +1,9 @@
+import { LEDGER_CSS } from './honest-ledger.js';
 // Observatory design system. This is the shared presentation contract for the
 // SPA, Atlas and standalone pages. Domain figures keep their authored geometry.
 // Layout ownership stays in responsive.js; these rules give surfaces and
 // interactions a common visual language. See dashboard/DESIGN.md.
-export const FOUNDATION_CSS = String.raw`
+export const FOUNDATION_CSS = String.raw`${LEDGER_CSS}
 html { -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 body { font-family:var(--font-ui); font-size:var(--fs-md); line-height:1.5; }
 button,input,select,textarea { font-family:var(--font-ui); }
