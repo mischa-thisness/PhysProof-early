@@ -500,9 +500,9 @@
       "date": "2026-10-10",
       "title": "Hydrogen rejects a specified approximation",
       "finding": "The false flag rejects a common-scale inverse-square spectrum at the recorded precision. The published paper reports agreement with its full Standard Model prediction; this flag does not reject QED.",
-      "check": "Lean derives the scale-independent transition ratio 8/27 and proves that no common real scale fits both encoded intervals. The newer one-body Coulomb–Dirac model still leaves a required additional correction between 1.062022 and 1.062026 GHz, conditional on the stated coupling and measurement intervals.",
-      "limits": "The recorded centroid is 730690248610790 ± 480 Hz, converted exactly from the paper’s kHz value. Interval separation alone assigns no joint confidence level. The radial polynomial model, coupling box and encoded observations are explicit premises; true two-body recoil, radiative and finite-size corrections and their uncertainty model remain open.",
-      "next_action": "Retain this rejection as a regression check while deriving the omitted corrections and their physical error bounds. Follow the separately reviewed derivation trail before interpreting the numerical residual.",
+      "check": "Lean derives the scale-independent transition ratio 8/27 and proves that no common real scale fits both encoded intervals. The newer one-body Coulomb–Dirac model still leaves a required additional correction between 1.062022 and 1.062026 GHz, conditional on the stated coupling and measurement intervals. A further specified finite-mass model lowers the ratio for every positive mass ratio on that coupling box. Over mass ratio [1836.15267, 1836.15268], the calibrated change lies between −5.148 and −5.142 MHz, and the required omitted combination lies between 1.067167 and 1.067171 GHz.",
+      "limits": "The recorded centroid is 730690248610790 ± 480 Hz, converted exactly from the paper’s kHz value. Interval separation alone assigns no joint confidence level. The radial polynomial model, coupling box and encoded observations are explicit premises; the finite-mass extension specifies CODATA Eq. (30) rather than deriving that physical formula from project axioms. Its displayed terms are retained; higher-order recoil, radiative and finite-size corrections and their physical uncertainty model remain open. No new apparatus measurement is introduced. The uncertainty width bounds input/numerical variation, not the omitted physical terms. Photon recoil and hyperfine corrections already applied to the recorded centroid are not applied again.",
+      "next_action": "Retain all failed approximation tests. Derive and bound the omitted combination delta26 − ratio * delta12, keeping both transition corrections and their correlations explicit. A fitted correction is not a new prediction; source and build receipts remain distinct.",
       "annotation": {
         "name": "hydrogen_2s_6p_2026",
         "lean_def": "hydrogen_2s_6p_2026",
@@ -520,14 +520,18 @@
       },
       "inputs": {
         "META/hydrogen-correction-936/research.md": "93e690577b7b8032f69d4ac57e4efef3ed42fc48cfc3c0ec9ba7592e9e208ad4",
-        "PhysProof/Computable/HydrogenDiracEnclosure.lean": "2010dd4c195bd984bd67ea1211872c82109120fe910f966671badb40b21f61c4",
+        "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean": "2010dd4c195bd984bd67ea1211872c82109120fe910f966671badb40b21f61c4",
         "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean": "16bffde6a538542b1103da0b296190c722ea672be963da95328f9f87e532d837",
         "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean": "3b9b49a3da4e52ae82572cd24baf7a27560114bd94f20952073337644c2f8654",
         "PhysProof/Validation/FundamentalConstantsTest.lean": "ee33a548d0c77f2467bb885878f9028ad88641c165910135960b2eeecf63ffbc",
         "PhysProof/Validation/Measurement.lean": "1dedd62f6e61ad4499addf4637167154bbcd24cbb5b7b8d76fdaee1937940e75",
-        "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean": "04d1b3cc32ff8c52fb4689447184715403ea35355afb254b667986dfb31264d7",
+        "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean": "f58ba12c2824349be89f6b0d7b00ca2bd5d94455a527c780cc822c90ebcaa7f9",
         "PhysProof/Validation/ParticlePhysics/SpectralTest.lean": "63edd4db8971625cc29b82fce0ddacd9568f50598ebb7870225ab98eb876d295",
-        "PhysProof/Validation/TestablePrediction.lean": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577"
+        "PhysProof/Validation/TestablePrediction.lean": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577",
+        "PhysProof/Physics/Quantum/CoulombFiniteMass.lean": "79053c1101f7ddaa7ad8bd34a1075714a6ec1d204ac914bdfcf4969da500fe3b",
+        "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean": "99760de3b216477898e1fadd7c48f906ef8568acc6f915b0554e972bb1ae8bad",
+        "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean": "ff434e8c2e26f1bb10453122a0842d94751618c4ce6e1a96b1cfb166a34bf520",
+        "META/hydrogen-recoil-936/research-recoil.md": "e7b0342b4741152ce9e6c9b53c98c0e18468ed77526360d6f0223fc2c7abcaea"
       },
       "steps": [
         {
@@ -549,6 +553,26 @@
           "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
           "name": "hydrogen_dirac_model_inhabited",
           "label": "Non-vacuity witness"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+          "name": "displayedEnergy",
+          "label": "Specified finite-mass formula, not a derived physical axiom"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+          "name": "hydrogen_mass_input",
+          "label": "Existing adjusted mass input inside the authored envelope"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+          "name": "hydrogen_omitted_terms_must_meet_budget",
+          "label": "Required combination of both omitted transition corrections"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+          "name": "hydrogen_refutes_finite_mass_band",
+          "label": "Additional failed comparison using the same centroid"
         }
       ],
       "primary_sources": [
@@ -556,6 +580,21 @@
           "url": "https://arxiv.org/abs/2602.14980v1",
           "label": "Maisenbacher et al. (2026), version 1",
           "note": "The abstract records 730690248610.79(48) kHz and agreement with the full Standard Model prediction. The repository tests a more limited approximation."
+        },
+        {
+          "url": "https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1",
+          "label": "CODATA 2022, Eqs. (28)–(30) and Sec. III.1.2",
+          "note": "The displayed mass expression has total M = me + mp and an ellipsis. The finite-mass extension retains its displayed terms, not complete two-body recoil or QED."
+        },
+        {
+          "url": "https://physics.nist.gov/cgi-bin/cuu/Value?mpsme%7Csearch_for=mass+of+proton",
+          "label": "NIST CODATA 2022 proton–electron mass ratio",
+          "note": "The existing adjusted input 1836.152673426(32) is enclosed in the broader deterministic box; this is not an additional independent experiment."
+        },
+        {
+          "url": "https://arxiv.org/pdf/1607.00143",
+          "label": "Yerokhin and Shabaev (2016), recoil calculation",
+          "note": "Here M denotes nuclear mass. Higher-order recoil beyond the displayed finite-mass terms requires additional physical calculations; available state tables do not supply a certified 6P remainder."
         }
       ]
     }

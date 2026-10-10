@@ -304,9 +304,9 @@
       "measurements": [
         "hydrogen_2s_6p_2026"
       ],
-      "claim": "The two hydrogen intervals constrain a correction combination near 5.385444266 GHz. Finite polynomial solutions of both radial Coulomb–Dirac equations derive the relativistic energy formula; exact radical enclosures bound its contribution at 4.323419–4.323422 GHz. The one-body model still fails, requiring an additional 1.062022–1.062026 GHz. Both negative comparisons remain registered.",
-      "inputs_note": "The two hyperfine-centroid frequencies and encoded uncertainties, plus the recommended-constant input, remain external inputs. The coupled radial Dirac equations define a one-body point-nucleus model. All four required polynomial states are constructed. The authored coupling envelope is not fitted to the transition discrepancy, and the common scale is calibrated to the first line before testing the second.",
-      "limits": "This excludes the specified approximations, not full QED. Polynomial radial existence is not a proof of operator domains, angular separation, normalization or spectral completeness. Common reduced mass cancels; true two-body recoil, radiative, finite-size and residual convention corrections remain outside the model. The remaining budget is not an isolated Lamb shift. No joint confidence level or complete statistical independence is assigned. Primary sources and conventions are recorded in META/hydrogen-correction-936/research.md.",
+      "claim": "The two hydrogen intervals constrain a correction combination near 5.385444266 GHz. Finite polynomial solutions of both radial Coulomb–Dirac equations derive the relativistic energy formula; exact radical enclosures bound its contribution at 4.323419–4.323422 GHz. The one-body model still fails, requiring an additional 1.062022–1.062026 GHz. Both negative comparisons remain registered. The extension evaluates the displayed finite-mass terms of CODATA Eq. (30): they lower the transition ratio for every positive mass ratio on the coupling box. The quantitative envelope gives a calibrated shift of −5.148 to −5.142 MHz and requires an omitted correction combination of 1.067167–1.067171 GHz. The additional failed comparison reuses the same observation.",
+      "inputs_note": "The two hyperfine-centroid frequencies and encoded uncertainties, plus the recommended-constant input, remain external inputs. The coupled radial Dirac equations define a one-body point-nucleus model. All four required polynomial states are constructed. The authored coupling envelope is not fitted to the transition discrepancy, and the common scale is calibrated to the first line before testing the second. The proton/electron mass ratio is the existing CODATA adjusted input, enclosed in the authored box [1836.15267, 1836.15268]. The finite-mass energy expression is a specified physical model. Its algebraic consequences are proved using the derived one-body energy; its physical law is not derived from the current project axioms.",
+      "limits": "This excludes the specified approximations, not full QED. Polynomial radial existence is not a proof of operator domains, angular separation, normalization or spectral completeness. Common reduced mass cancels. The extension includes only the displayed mass terms: their angular part cancels in the 1:2 centroid, while their quadratic part survives. Higher-order recoil, radiative, finite-size and residual convention corrections and a physical remainder bound remain open. The remaining budget is not an isolated Lamb shift. No joint confidence level or complete statistical independence is assigned. Primary sources and conventions are recorded in META/hydrogen-correction-936/research.md. Recoil source conventions and the distinction between the earlier narrow research box and the implemented broader mass envelope are recorded in META/hydrogen-recoil-936/research-recoil.md and META/hydrogen-recoil-936/dashboard-evidence-finalization.md. The already applied apparatus photon-recoil correction is not an extra level-energy term.",
       "steps": [
         {
           "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
@@ -339,7 +339,7 @@
           "label": "All four polynomial states are constructed"
         },
         {
-          "file": "PhysProof/Computable/HydrogenDiracEnclosure.lean",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
           "name": "PhysProof.CoulombDirac.transitionRatio_bounds",
           "role": "prediction",
           "label": "Exact ratio enclosure across the coupling envelope"
@@ -361,16 +361,86 @@
           "name": "PhysProof.hydrogen_additional_correction_required",
           "role": "prediction",
           "label": "Additional correction required: 1.062022–1.062026 GHz"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+          "name": "PhysProof.CoulombFiniteMass.displayedEnergy",
+          "role": "law",
+          "label": "Specified finite-mass energy expression: CODATA Eq. (30)"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+          "name": "PhysProof.CoulombFiniteMass.quadraticEnergy_eq_binding",
+          "role": "bridge",
+          "label": "Mass-model algebra uses the derived one-body energy"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+          "name": "PhysProof.CoulombFiniteMass.angular_centroid_cancels",
+          "role": "bridge",
+          "label": "Displayed angular mass term cancels in the 1:2 centroid"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+          "name": "PhysProof.CoulombFiniteMass.transitionRatio_lt_dirac",
+          "role": "prediction",
+          "label": "Ratio decreases for every positive mass ratio on the coupling box"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+          "name": "PhysProof.hydrogen_mass_input",
+          "role": "bridge",
+          "label": "Stored CODATA mass interval fits the authored envelope"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+          "name": "PhysProof.CoulombFiniteMass.transitionRatio_bounds",
+          "role": "prediction",
+          "label": "Finite-mass ratio: [0.29629804737761, 0.29629804737852]"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+          "name": "PhysProof.hydrogen_quadratic_mass_shift",
+          "role": "prediction",
+          "label": "Calibrated mass correction: −5.148 to −5.142 MHz"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+          "name": "PhysProof.hydrogen_omitted_terms_must_meet_budget",
+          "role": "bridge",
+          "label": "Both omitted transition corrections must meet the 1.067167–1.067171 GHz budget"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+          "name": "PhysProof.hydrogen_excludes_displayed_mass_model",
+          "role": "bridge",
+          "label": "Actual radial states enter the specified mass-model exclusion"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+          "name": "PhysProof.hydrogen_finite_mass_first_line_fittable",
+          "role": "bridge",
+          "label": "A positive scale fits the first line for every positive mass ratio"
+        },
+        {
+          "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+          "name": "PhysProof.hydrogen_refutes_finite_mass_band",
+          "role": "comparison",
+          "label": "The retained finite-mass model still fails the recorded interval"
         }
       ],
       "inputs": {
         "META/hydrogen-correction-936/research.md": "93e690577b7b8032f69d4ac57e4efef3ed42fc48cfc3c0ec9ba7592e9e208ad4",
-        "PhysProof/Computable/HydrogenDiracEnclosure.lean": "2010dd4c195bd984bd67ea1211872c82109120fe910f966671badb40b21f61c4",
+        "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean": "2010dd4c195bd984bd67ea1211872c82109120fe910f966671badb40b21f61c4",
         "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean": "16bffde6a538542b1103da0b296190c722ea672be963da95328f9f87e532d837",
         "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean": "3b9b49a3da4e52ae82572cd24baf7a27560114bd94f20952073337644c2f8654",
         "PhysProof/Validation/FundamentalConstantsTest.lean": "ee33a548d0c77f2467bb885878f9028ad88641c165910135960b2eeecf63ffbc",
-        "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean": "04d1b3cc32ff8c52fb4689447184715403ea35355afb254b667986dfb31264d7",
-        "PhysProof/Validation/ParticlePhysics/SpectralTest.lean": "63edd4db8971625cc29b82fce0ddacd9568f50598ebb7870225ab98eb876d295"
+        "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean": "f58ba12c2824349be89f6b0d7b00ca2bd5d94455a527c780cc822c90ebcaa7f9",
+        "PhysProof/Validation/ParticlePhysics/SpectralTest.lean": "63edd4db8971625cc29b82fce0ddacd9568f50598ebb7870225ab98eb876d295",
+        "PhysProof/Physics/Quantum/CoulombFiniteMass.lean": "79053c1101f7ddaa7ad8bd34a1075714a6ec1d204ac914bdfcf4969da500fe3b",
+        "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean": "99760de3b216477898e1fadd7c48f906ef8568acc6f915b0554e972bb1ae8bad",
+        "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean": "ff434e8c2e26f1bb10453122a0842d94751618c4ce6e1a96b1cfb166a34bf520",
+        "META/hydrogen-recoil-936/research-recoil.md": "e7b0342b4741152ce9e6c9b53c98c0e18468ed77526360d6f0223fc2c7abcaea"
       }
     },
     {

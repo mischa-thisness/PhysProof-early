@@ -1,0 +1,203 @@
+/- @dashboard
+id: hydrogen_dirac_enclosure
+label: Hydrogen Dirac correction — certified enclosure
+phase: 2
+difficulty: hard
+blocks: hydrogen_2026_test
+blockedBy: coulomb_dirac_quantization, coulomb_dirac_polynomial_witness
+witness_level: declared
+desc: Rational enclosures for the all-orders one-body Coulomb–Dirac transition ratio. The squared-coupling input is an authored envelope, and each square-root bound is checked by squaring rational endpoints. The bound controls numerical evaluation and parameter variation, not omitted radiative, recoil or finite-size physics.
+relevance: Produces a correction before comparison with the two hydrogen frequencies, with an inspectable connection to the radial equations.
+diffRationale: Exact rational inequalities plus monotonic interval arithmetic; no fitted frequency correction.
+-/
+
+/- NARRATIVE
+Dividing each binding energy by the common squared coupling removes a large
+cancellation before numerical evaluation. The common rest-energy scale and
+squared coupling then cancel from the ratio of the 2S–6P centroid to 1S–2S.
+The centroid weights are one third for 6P(1/2), two thirds for 6P(3/2), after
+hyperfine corrections. The necessary energy formula comes from the radial
+polynomial model. The narrow numerical box does not bound missing QED terms.
+-/
+
+/- PLAIN
+The relativistic correction is computed inside a box with exact rational edges.
+Every square root must pass a check obtained by squaring those edges. The box
+includes uncertainty in the chosen coupling envelope but says nothing about
+physical effects absent from the model.
+confidence: 90
+breaks: A tight numerical calculation of a model can still disagree with experiment.
+-/
+
+import PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness
+import Mathlib.Tactic.GCongr
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option linter.style.longLine false
+
+namespace PhysProof.CoulombDirac
+
+/-- Authored conservative envelope for alpha squared, without a confidence level.
+It includes the authored alpha envelope proved below; the endpoint choice is
+not fitted to either hydrogen transition. -/
+def couplingBox (x : ℝ) : Prop :=
+  (532513540 / 10000000000000 : ℝ) ≤ x ∧ x ≤ 532513549 / 10000000000000
+
+/-- Includes alpha in [0.00729735255, 0.00729735259], a conservative envelope of
+CODATA 2022 and the cited Rb/Cs recoil determinations. No independence or joint
+probability interpretation is inferred from this deterministic containment. -/
+theorem alpha_envelope_in_couplingBox {a : ℝ}
+    (ha : (729735255 / 100000000000 : ℝ) ≤ a)
+    (hb : a ≤ (729735259 / 100000000000 : ℝ)) : couplingBox (a ^ 2) := by
+  constructor <;> dsimp [couplingBox] <;> nlinarith
+
+private theorem sqrt_bounds {x lo hi : ℝ} (hhi : 0 ≤ hi)
+    (hl : lo ^ 2 ≤ x) (hh : x ≤ hi ^ 2) : lo ≤ Real.sqrt x ∧ Real.sqrt x ≤ hi := by
+  have hx : 0 ≤ x := le_trans (sq_nonneg lo) hl
+  have hs := Real.sq_sqrt hx
+  have hp := Real.sqrt_nonneg x
+  constructor <;> nlinarith
+
+/-- Certificate checker for a rational enclosure of one scaled binding energy.
+All numerical side conditions are propositions checked by Lean, never trusted output. -/
+theorem scaledBinding_bounds {x : ℝ} (N : ℕ) (k gl gu sl su bl bu : ℝ)
+    (hx : couplingBox x) (hgl : 0 ≤ gl) (hgu : gl ≤ gu) (hsl : 0 < sl)
+    (hgl2 : gl ^ 2 ≤ k ^ 2 - 532513549 / 10000000000000)
+    (hgu2 : k ^ 2 - 532513540 / 10000000000000 ≤ gu ^ 2)
+    (hsl2 : sl ^ 2 ≤ ((N : ℝ) + gl) ^ 2 + 532513540 / 10000000000000)
+    (hsu2 : ((N : ℝ) + gu) ^ 2 + 532513549 / 10000000000000 ≤ su ^ 2)
+    (hsu : 0 ≤ su)
+    (hbl : bl ≤ 1 / (su * (su + ((N : ℝ) + gu))))
+    (hbu : 1 / (sl * (sl + ((N : ℝ) + gl))) ≤ bu) :
+    bl ≤ scaledBinding x N k ∧ scaledBinding x N k ≤ bu := by
+  have hg := sqrt_bounds (le_trans hgl hgu)
+    (show gl ^ 2 ≤ k ^ 2 - x by linarith [hx.2])
+    (show k ^ 2 - x ≤ gu ^ 2 by linarith [hx.1])
+  let d := (N : ℝ) + Real.sqrt (k ^ 2 - x)
+  have hdl : (N : ℝ) + gl ≤ d := by dsimp [d]; linarith [hg.1]
+  have hdu : d ≤ (N : ℝ) + gu := by dsimp [d]; linarith [hg.2]
+  have hdp : 0 ≤ d := by dsimp [d]; positivity
+  have hn : 0 ≤ (N : ℝ) := Nat.cast_nonneg N
+  have hs := sqrt_bounds hsu
+    (show sl ^ 2 ≤ d ^ 2 + x by nlinarith [hx.1])
+    (show d ^ 2 + x ≤ su ^ 2 by nlinarith [hx.2])
+  have hsp : 0 < Real.sqrt (d ^ 2 + x) := lt_of_lt_of_le hsl hs.1
+  have hlow : 0 < sl * (sl + ((N : ℝ) + gl)) := by positivity
+  have hmid : 0 < Real.sqrt (d ^ 2 + x) * (Real.sqrt (d ^ 2 + x) + d) := by positivity
+  have hdenl : sl * (sl + ((N : ℝ) + gl)) ≤
+      Real.sqrt (d ^ 2 + x) * (Real.sqrt (d ^ 2 + x) + d) := by
+    exact mul_le_mul hs.1 (add_le_add hs.1 hdl) (by positivity) (by positivity)
+  have hdenu : Real.sqrt (d ^ 2 + x) * (Real.sqrt (d ^ 2 + x) + d) ≤
+      su * (su + ((N : ℝ) + gu)) := by
+    exact mul_le_mul hs.2 (add_le_add hs.2 hdu) (by positivity) hsu
+  change bl ≤ 1 / (Real.sqrt (d ^ 2 + x) * (Real.sqrt (d ^ 2 + x) + d)) ∧
+    1 / (Real.sqrt (d ^ 2 + x) * (Real.sqrt (d ^ 2 + x) + d)) ≤ bu
+  exact ⟨hbl.trans (one_div_le_one_div_of_le hmid hdenu),
+    (one_div_le_one_div_of_le hlow hdenl).trans hbu⟩
+
+-- Numerical certificates follow. The generator uses integer square roots to
+-- propose rational endpoints; `norm_num` checks every proposal in the kernel.
+-- BEGIN NUMERICAL CERTIFICATES
+
+/-- Exact enclosure for the oneS scaled binding energy on the full coupling box. -/
+theorem oneS_binding_bounds {x : ℝ} (hx : couplingBox x) :
+    (250003328298075030898737 / 500000000000000000000000 : ℝ) ≤ scaledBinding x 0 1 ∧
+    scaledBinding x 0 1 ≤ (500006656596937579770467 / 1000000000000000000000000 : ℝ) := by
+  exact scaledBinding_bounds 0 1 (999973373968077212023337 / 1000000000000000000000000 : ℝ) (249993343492131806001343 / 250000000000000000000000 : ℝ) (999999999999549999999999 / 1000000000000000000000000 : ℝ) (1000000000000450000000001 / 1000000000000000000000000 : ℝ) (250003328298075030898737 / 500000000000000000000000 : ℝ) (500006656596937579770467 / 1000000000000000000000000 : ℝ) hx
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- Exact enclosure for the twoS scaled binding energy on the full coupling box. -/
+theorem twoS_binding_bounds {x : ℝ} (hx : couplingBox x) :
+    (390631500591095778133 / 3125000000000000000000 : ℝ) ≤ scaledBinding x 1 1 ∧
+    scaledBinding x 1 1 ≤ (25000416037845599205783 / 200000000000000000000000 : ℝ) := by
+  exact scaledBinding_bounds 1 1 (999973373968077212023337 / 1000000000000000000000000 : ℝ) (249993343492131806001343 / 250000000000000000000000 : ℝ) (999993343469752105535267 / 500000000000000000000000 : ℝ) (1999986686940179221554781 / 1000000000000000000000000 : ℝ) (390631500591095778133 / 3125000000000000000000 : ℝ) (25000416037845599205783 / 200000000000000000000000 : ℝ) hx
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- Exact enclosure for the sixP1 scaled binding energy on the full coupling box. -/
+theorem sixP1_binding_bounds {x : ℝ} (hx : couplingBox x) :
+    (2777799349948197209049 / 200000000000000000000000 : ℝ) ≤ scaledBinding x 5 1 ∧
+    scaledBinding x 5 1 ≤ (13888996749743329877813 / 1000000000000000000000000 : ℝ) := by
+  exact scaledBinding_bounds 5 1 (999973373968077212023337 / 1000000000000000000000000 : ℝ) (249993343492131806001343 / 250000000000000000000000 : ℝ) (1499994452899740562075443 / 250000000000000000000000 : ℝ) (5999977811599487260228331 / 1000000000000000000000000 : ℝ) (2777799349948197209049 / 200000000000000000000000 : ℝ) (13888996749743329877813 / 1000000000000000000000000 : ℝ) hx
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+/-- Exact enclosure for the sixP3 scaled binding energy on the full coupling box. -/
+theorem sixP3_binding_bounds {x : ℝ} (hx : couplingBox x) :
+    (13888935114314810489069 / 1000000000000000000000000 : ℝ) ≤ scaledBinding x 4 2 ∧
+    scaledBinding x 4 2 ≤ (13888935114316112585629 / 1000000000000000000000000 : ℝ) := by
+  exact scaledBinding_bounds 4 2 (249998335889620848291999 / 125000000000000000000000 : ℝ) (1999986687117191787833703 / 1000000000000000000000000 : ℝ) (1199998224947601066920233 / 200000000000000000000000 : ℝ) (1199998224947661067208681 / 200000000000000000000000 : ℝ) (13888935114314810489069 / 1000000000000000000000000 : ℝ) (13888935114316112585629 / 1000000000000000000000000 : ℝ) hx
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+
+-- END NUMERICAL CERTIFICATES
+
+/-- Scaled 1S–2S transition, with the common alpha squared factored out. -/
+noncomputable def transition12 (x : ℝ) : ℝ := scaledBinding x 0 1 - scaledBinding x 1 1
+
+/-- Scaled hyperfine-corrected 2S–6P centroid, using weights 1:2. -/
+noncomputable def transition26 (x : ℝ) : ℝ :=
+  scaledBinding x 1 1 - (scaledBinding x 5 1 + 2 * scaledBinding x 4 2) / 3
+
+noncomputable def transitionRatio (x : ℝ) : ℝ := transition26 x / transition12 x
+
+/-- The four radical certificates give a denominator strictly away from zero. -/
+theorem transition12_pos {x : ℝ} (hx : couplingBox x) : 0 < transition12 x := by
+  have h1 := oneS_binding_bounds hx
+  have h2 := twoS_binding_bounds hx
+  dsimp [transition12]
+  linarith
+
+/-- Uniform ratio enclosure on the entire authored coupling envelope.
+Its width bounds numerical evaluation and input variation, not missing physics. -/
+theorem transitionRatio_bounds {x : ℝ} (hx : couplingBox x) :
+    (29629804946397 / 100000000000000 : ℝ) ≤ transitionRatio x ∧
+    transitionRatio x ≤ (29629804946488 / 100000000000000 : ℝ) := by
+  have h1 := oneS_binding_bounds hx
+  have h2 := twoS_binding_bounds hx
+  have h3 := sixP1_binding_bounds hx
+  have h4 := sixP3_binding_bounds hx
+  have hp := transition12_pos hx
+  unfold transitionRatio
+  constructor
+  · apply (le_div_iff₀ hp).2
+    dsimp [transition12, transition26]
+    linarith
+  · apply (div_le_iff₀ hp).2
+    dsimp [transition12, transition26]
+    linarith
+
+/-- Reconnect the computational scale cancellation to the derived energies. -/
+theorem transition12_matches_energy (a : ℝ) (ha : 0 < a) :
+    energy a 1 1 - energy a 0 1 = a ^ 2 * transition12 (a ^ 2) := by
+  rw [energy_eq_scaledBinding a 1 1 ha, energy_eq_scaledBinding a 0 1 ha]
+  dsimp [transition12]
+  ring
+
+theorem transition26_matches_energy (a : ℝ) (ha : 0 < a) :
+    (energy a 5 1 + 2 * energy a 4 2) / 3 - energy a 1 1 =
+      a ^ 2 * transition26 (a ^ 2) := by
+  rw [energy_eq_scaledBinding a 5 1 ha, energy_eq_scaledBinding a 4 2 ha,
+    energy_eq_scaledBinding a 1 1 ha]
+  dsimp [transition26]
+  ring
+
+/-- Any common mass scale cancels; this includes a common reduced-mass substitution. -/
+theorem centroid_scale_cancels (a scale : ℝ) (ha : 0 < a) (hx : couplingBox (a ^ 2)) :
+    scale * ((energy a 5 1 + 2 * energy a 4 2) / 3 - energy a 1 1) =
+      transitionRatio (a ^ 2) * (scale * (energy a 1 1 - energy a 0 1)) := by
+  rw [transition12_matches_energy a ha, transition26_matches_energy a ha]
+  unfold transitionRatio
+  field_simp [ne_of_gt (transition12_pos hx)]
+
+#check transitionRatio_bounds
+#check centroid_scale_cancels
+example : couplingBox ((72973525643 / 10000000000000 : ℝ) ^ 2) := by
+  apply alpha_envelope_in_couplingBox <;> norm_num
+
+assert_pure_kernel alpha_envelope_in_couplingBox
+assert_pure_kernel transitionRatio_bounds
+assert_pure_kernel centroid_scale_cancels
+end PhysProof.CoulombDirac

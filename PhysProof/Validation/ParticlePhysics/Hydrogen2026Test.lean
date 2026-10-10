@@ -48,7 +48,7 @@ breaks: Rejecting the leading approximation does not reject the full theory, whi
 -/
 
 import PhysProof.Validation.ParticlePhysics.SpectralTest
-import PhysProof.Computable.HydrogenRecoilEnclosure
+import PhysProof.Validation.ParticlePhysics.HydrogenRecoilEnclosure
 import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false

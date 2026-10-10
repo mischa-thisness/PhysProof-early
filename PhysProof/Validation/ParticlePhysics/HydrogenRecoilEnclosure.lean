@@ -12,7 +12,7 @@ diffRationale: Exact rational interval arithmetic with a nonzero denominator and
 -/
 
 import PhysProof.Physics.Quantum.CoulombFiniteMass
-import PhysProof.Computable.HydrogenDiracEnclosure
+import PhysProof.Validation.ParticlePhysics.HydrogenDiracEnclosure
 
 set_option autoImplicit false
 set_option relaxedAutoImplicit false
