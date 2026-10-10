@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "author": "Codex recoil reviewer",
+  "session_id": "936",
+  "recorded_at": "2026-10-10T18:45:13.019108+00:00",
+  "title": "Independent final source review of the displayed finite-mass hydrogen certificate",
+  "verdict": "No blocking finding in the reviewed source; independent rational checks passed.",
+  "scope": "Source/model review and independent exact-rational recomputation. No independent Lean build, axiom closure walk, kernel replay or publication check was performed by this reviewer.",
+  "sources": [
+    {
+      "path": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+      "sha256": "79053c1101f7ddaa7ad8bd34a1075714a6ec1d204ac914bdfcf4969da500fe3b"
+    },
+    {
+      "path": "PhysProof/Computable/HydrogenRecoilEnclosure.lean",
+      "sha256": "0aaff938c52a726bfaeed08b133eeb54e16d6daeca6fb5a664fa5705d13be526"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+      "sha256": "ff434e8c2e26f1bb10453122a0842d94751618c4ce6e1a96b1cfb166a34bf520"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "sha256": "c3457e8512c1814024bbcd2b8ba114d3fadb7b1a45a63bdcffaf155d03dc7dd6"
+    },
+    {
+      "path": "PhysProof/Validation/Unified.lean",
+      "sha256": "9c6a377118082a2c3a21f7b76e809af7836ac4f3e8298410c101147fe7505959"
+    },
+    {
+      "path": "PhysProof/Validation/Omnibus.lean",
+      "sha256": "4a1ddf411c849cbf033abaa532452341a32b3567a8e7d44aef300c75ee649ace"
+    }
+  ],
+  "primary_reference": "https://arxiv.org/html/2409.03787v1#S3.SS1.SSS1",
+  "findings": [],
+  "reviewed_claims": [
+    "The displayed Eq.30 terms have correct electron-rest-energy units and reduced-mass normalization.",
+    "n=N+abs(kappa), signed angular factors, upper-minus-lower transitions and 1:2 P centroid agree throughout the model and radial-state exclusion.",
+    "The exact centroid variance appears in the ratio-shift identity; positivity is established by binding enclosures rather than assumed as the desired sign.",
+    "hydrogen_excludes_displayed_mass_model consumes all four RegularPolynomialLevel energy theorems and both displayed-energy transition bridges.",
+    "hydrogen_finite_mass_first_line_fittable supplies a positive fitting scale; the retained prior HydrogenCorrectionCertificate supplies existence of all four radial states.",
+    "hydrogen_omitted_terms_must_meet_budget retains delta26 minus the finite-mass ratio times delta12; no zero first-transition remainder is assumed.",
+    "HydrogenFiniteMassCertificate includes the existing mass datum to parameter-envelope bridge and the radial displayed-model exclusion.",
+    "unified_validation_with_finite_mass preserves the previous certificate and adds the new explicit certificate.",
+    "The generated Omnibus adds exactly the finite-mass band refutation; prior registry entries and measurement counts are preserved.",
+    "The authored graph edge from HydrogenRecoilEnclosure to Hydrogen2026Test was corrected after the registered refutation moved into the measurement-owning module."
+  ],
+  "independent_checks": [
+    {
+      "name": "independent exact coefficient enclosure",
+      "status": "pass"
+    },
+    {
+      "name": "independent exact oneS_binding_bounds",
+      "status": "pass"
+    },
+    {
+      "name": "independent exact twoS_binding_bounds",
+      "status": "pass"
+    },
+    {
+      "name": "independent exact sixP1_binding_bounds",
+      "status": "pass"
+    },
+    {
+      "name": "independent exact sixP3_binding_bounds",
+      "status": "pass"
+    },
+    {
+      "name": "independent exact transition ratio enclosure",
+      "status": "pass"
+    },
+    {
+      "name": "existing mass interval inside authored box",
+      "status": "pass"
+    },
+    {
+      "name": "calibrated mass shift inside stated Hz budget",
+      "status": "pass",
+      "exact_enclosure_hz": [
+        "-20589370097839729313/4000000000000",
+        "-514284125557380142071/100000000000000"
+      ]
+    },
+    {
+      "name": "omitted correction combination inside stated Hz budget",
+      "status": "pass",
+      "exact_enclosure_hz": [
+        "26679186992386202069573/25000000000000",
+        "106717069032989112528673/100000000000000"
+      ]
+    }
+  ],
+  "limitations": [
+    "The finite-mass formula is an explicitly supplied physical model, not derived from the one-body radial equations.",
+    "All-positive-rho sign is an algebraic property of the retained formula, not a uniform physical-accuracy claim.",
+    "No bound is proved here for the omitted recoil, radiative, finite-size or residual hyperfine physics.",
+    "The rectangular parameter and measurement boxes do not establish a joint statistical confidence level or independence.",
+    "The remaining correction is a combination of both transition remainders, not an isolated Lamb shift.",
+    "A further failed model comparison adds diagnostic depth; it does not add an independent experiment or project-axiom validation."
+  ],
+  "prior_reviews": [
+    "META/hydrogen-recoil-936/independent-model-review.md",
+    "META/hydrogen-recoil-936/implementation-review.md"
+  ]
+}

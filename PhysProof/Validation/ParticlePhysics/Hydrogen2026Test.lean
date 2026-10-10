@@ -4,7 +4,7 @@ label: Hydrogen 2026 — experiment resolves the Rydberg approximation
 phase: 10
 difficulty: medium
 blocks: unified_validation
-blockedBy: spectral_test, fundamental_constants_test, hydrogen_dirac_enclosure
+blockedBy: spectral_test, fundamental_constants_test, hydrogen_dirac_enclosure, hydrogen_recoil_enclosure
 witness_level: intended
 domain: particle_physics
 desc: The 2026 hydrogen 2S–6P centroid and the stored 1S–2S interval cannot both fit any common pure inverse-square Rydberg scale. The universal 8/27 transition ratio is derived algebraically, and its predicted interval is disjoint from the new observation. A derived one-body Coulomb–Dirac correction accounts for about 4.323 GHz of the 5.385 GHz residual and still leaves about 1.062 GHz requiring additional effects. This does not refute quantum electrodynamics.
@@ -48,7 +48,7 @@ breaks: Rejecting the leading approximation does not reject the full theory, whi
 -/
 
 import PhysProof.Validation.ParticlePhysics.SpectralTest
-import PhysProof.Computable.HydrogenDiracEnclosure
+import PhysProof.Computable.HydrogenRecoilEnclosure
 import PhysProof.Util.AssertPureKernel
 
 set_option autoImplicit false
@@ -394,4 +394,18 @@ assert_pure_kernel hydrogen_correction_certificate
 assert_pure_kernel hydrogen_dirac_correction_bounds
 assert_pure_kernel hydrogen_residual_interval_exact
 assert_pure_kernel hydrogen_residual_endpoints_attained
+noncomputable def hydrogenFiniteMassBand : Set ℝ :=
+  Set.Icc ((29629804737761 / 100000000000000 : ℝ) *
+      ((hydrogen_1s_2s.value : ℝ) - hydrogen_1s_2s.uncertainty))
+    ((29629804737852 / 100000000000000 : ℝ) *
+      ((hydrogen_1s_2s.value : ℝ) + hydrogen_1s_2s.uncertainty))
+
+/-- Registered negative comparison; this reuses the same observation. -/
+theorem hydrogen_refutes_finite_mass_band :
+    ¬ hydrogen_2s_6p_2026.consistentWith hydrogenFiniteMassBand := by
+  intro h
+  have hb := h hydrogen_2s_6p_2026.value_mem_interval
+  norm_num [hydrogenFiniteMassBand, hydrogen_1s_2s, hydrogen_2s_6p_2026] at hb
+
+assert_pure_kernel hydrogen_refutes_finite_mass_band
 end PhysProof

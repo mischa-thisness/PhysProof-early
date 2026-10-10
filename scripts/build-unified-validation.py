@@ -20,7 +20,7 @@ REVIEW = Path('data/validation-trails.json')
 EVIDENCE_REVIEW = Path('data/validation-evidence-reviews.json')
 ANNOTATION_KEYS = 'name lean_def source_path value uncertainty unit theory_bound theory_bound_name pass lab year reference doi'.split()
 OUTPUT = Path('dashboard/src/data/unified-validation.json')
-RECEIPT = Path('META/hydrogen-correction-936/build.json')
+RECEIPT = Path('META/hydrogen-recoil-936/build.json')
 RECEIPT_INDEX = Path('data/validation-build-receipts.json')
 CHECKPOINT = Path('.state/stamps/unified-validation-build-input.json')
 
@@ -168,7 +168,7 @@ def build(root=ROOT):
     if set(review_by_key) - actual_keys:
         raise ValueError('Authored review points to a missing benchmark row')
 
-    hub = anchor('PhysProof/Validation/Unified.lean', 'PhysProof.unified_validation_with_hydrogen_corrections')
+    hub = anchor('PhysProof/Validation/Unified.lean', 'PhysProof.unified_validation_with_finite_mass')
     for row in rows:
         audit = audits.get((row['source_path'], row['name'], row['lean_def']))
         if audit:

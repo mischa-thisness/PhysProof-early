@@ -1,0 +1,183 @@
+/- @dashboard
+id: hydrogen_recoil_test
+label: Hydrogen — finite-mass terms widen the missing correction
+phase: 10
+difficulty: medium
+blocks: unified_validation
+blockedBy: hydrogen_2026_test, hydrogen_recoil_enclosure, fundamental_constants_test
+witness_level: declared
+domain: particle_physics
+desc: The displayed CODATA finite-mass terms lower the hydrogen transition ratio for every positive mass ratio. With the existing mass and coupling inputs they shift the calibrated prediction by between -5.148 and -5.142 MHz, leaving 1.067167–1.067171 GHz for omitted effects. The mass formula is a specified physical model; this is not full recoil or QED.
+relevance: Experimental failure informs the next proof obligation: a precise linear combination of all omitted transition corrections must occupy the stated interval.
+diffRationale: Uses the sign theorem, interval arithmetic and a nonempty first-line fit. Reuses existing measurements; no additional experiment is counted.
+-/
+
+import PhysProof.Validation.ParticlePhysics.Hydrogen2026Test
+
+set_option autoImplicit false
+set_option relaxedAutoImplicit false
+set_option linter.style.longLine false
+
+namespace PhysProof
+
+/-- The stored CODATA adjusted mass interval is inside the authored envelope.
+No independence from other adjusted constants is asserted. -/
+theorem hydrogen_mass_input {rho : ℝ} (hr : rho ∈ proton_electron_mass_ratio.interval) :
+    CoulombFiniteMass.massRatioBox rho := by
+  rcases hr with ⟨hl, hu⟩
+  norm_num [Measurement.interval, proton_electron_mass_ratio] at hl hu
+  constructor <;> dsimp [CoulombFiniteMass.massRatioBox] <;> linarith
+
+theorem hydrogen_finite_mass_prediction_in_band {x rho nu12 : ℝ}
+    (hx : CoulombDirac.couplingBox x) (hr : CoulombFiniteMass.massRatioBox rho)
+    (h12 : nu12 ∈ hydrogen_1s_2s.interval) :
+    CoulombFiniteMass.transitionRatio x rho * nu12 ∈ hydrogenFiniteMassBand := by
+  have hb := CoulombFiniteMass.transitionRatio_bounds hx hr
+  have hn : 0 ≤ nu12 := by
+    have h := h12.1
+    norm_num [Measurement.interval, hydrogen_1s_2s] at h
+    linarith
+  constructor
+  · exact mul_le_mul hb.1 h12.1 (by norm_num [hydrogen_1s_2s]) (by linarith [hb.1])
+  · exact mul_le_mul hb.2 h12.2 hn (by norm_num)
+
+/-- Change relative to the one-body ratio after calibrating the first line.
+The width encloses numerical/input variation only. -/
+theorem hydrogen_quadratic_mass_shift {x rho nu12 : ℝ}
+    (hx : CoulombDirac.couplingBox x) (hr : CoulombFiniteMass.massRatioBox rho)
+    (h12 : nu12 ∈ hydrogen_1s_2s.interval) :
+    (-5148000 : ℝ) ≤
+      (CoulombFiniteMass.transitionRatio x rho - CoulombDirac.transitionRatio x) * nu12 ∧
+    (CoulombFiniteMass.transitionRatio x rho - CoulombDirac.transitionRatio x) * nu12 ≤ -5142000 := by
+  have hm := hydrogen_finite_mass_prediction_in_band hx hr h12
+  have hd := hydrogen_dirac_prediction_in_band hx h12
+  rcases hm with ⟨ml, mu⟩
+  rcases hd with ⟨dl, du⟩
+  norm_num [hydrogenFiniteMassBand, hydrogenDiracBand, hydrogen_1s_2s] at ml mu dl du
+  constructor <;> nlinarith
+
+/-- Required omitted correction combination, not an isolated Lamb shift. -/
+theorem hydrogen_finite_mass_remainder_required {x rho nu12 nu26 : ℝ}
+    (hx : CoulombDirac.couplingBox x) (hr : CoulombFiniteMass.massRatioBox rho)
+    (h12 : nu12 ∈ hydrogen_1s_2s.interval) (h26 : nu26 ∈ hydrogen_2s_6p_2026.interval) :
+    (1067167000 : ℝ) ≤ nu26 - CoulombFiniteMass.transitionRatio x rho * nu12 ∧
+    nu26 - CoulombFiniteMass.transitionRatio x rho * nu12 ≤ 1067171000 := by
+  rcases hydrogen_finite_mass_prediction_in_band hx hr h12 with ⟨ml, mu⟩
+  rcases h26 with ⟨hl, hu⟩
+  norm_num [hydrogenFiniteMassBand, Measurement.interval, hydrogen_1s_2s,
+    hydrogen_2s_6p_2026] at ml mu hl hu
+  constructor <;> linarith
+
+/-- A future physical derivation must bound this combination of both transition
+remainders. Neither correction is assumed zero or fitted and counted as validation. -/
+theorem hydrogen_omitted_terms_must_meet_budget (x rho scale delta12 delta26 : ℝ)
+    (hx : CoulombDirac.couplingBox x) (hr : CoulombFiniteMass.massRatioBox rho)
+    (h12 : scale * CoulombFiniteMass.transition12 x rho + delta12 ∈ hydrogen_1s_2s.interval)
+    (h26 : scale * CoulombFiniteMass.transition26 x rho + delta26 ∈ hydrogen_2s_6p_2026.interval) :
+    (1067167000 : ℝ) ≤ delta26 - CoulombFiniteMass.transitionRatio x rho * delta12 ∧
+    delta26 - CoulombFiniteMass.transitionRatio x rho * delta12 ≤ 1067171000 := by
+  have h := hydrogen_finite_mass_remainder_required hx hr h12 h26
+  have hs := CoulombFiniteMass.scale_cancels x rho scale hx (show 0 < rho by linarith [hr.1])
+  rw [hs] at h
+  constructor <;> nlinarith [h.1, h.2]
+
+/-- Exclusion holds for every positive mass, stronger than just the CODATA box. -/
+theorem hydrogen_excludes_quadratic_mass_scale (x rho scale : ℝ)
+    (hx : CoulombDirac.couplingBox x) (hr : 0 < rho)
+    (h12 : scale * CoulombFiniteMass.transition12 x rho ∈ hydrogen_1s_2s.interval) :
+    scale * CoulombFiniteMass.transition26 x rho ∉ hydrogen_2s_6p_2026.interval := by
+  rw [CoulombFiniteMass.scale_cancels x rho scale hx hr]
+  intro h26
+  have h := hydrogen_additional_correction_required hx h12 h26
+  have hs := CoulombFiniteMass.transitionRatio_lt_dirac hx hr
+  have hn : 0 < scale * CoulombFiniteMass.transition12 x rho := by
+    have hl := h12.1
+    norm_num [Measurement.interval, hydrogen_1s_2s] at hl
+    linarith
+  have hm := mul_lt_mul_of_pos_right hs hn
+  linarith [h.1]
+
+/-- A positive scale fits the first line for every positive mass; the exclusion
+above does not come from an impossible fitting hypothesis. -/
+theorem hydrogen_finite_mass_first_line_fittable (x rho : ℝ)
+    (hx : CoulombDirac.couplingBox x) (hr : 0 < rho) :
+    ∃ scale : ℝ, 0 < scale ∧ scale * CoulombFiniteMass.transition12 x rho =
+      (hydrogen_1s_2s.value : ℝ) := by
+  have hp := CoulombFiniteMass.transition12_pos hx hr
+  refine ⟨hydrogen_1s_2s.value / CoulombFiniteMass.transition12 x rho, ?_, ?_⟩
+  · exact div_pos (by norm_num [hydrogen_1s_2s]) hp
+  · exact div_mul_cancel₀ _ (ne_of_gt hp)
+
+/-- The exclusion consumes actual radial states through the displayed energy
+formula. Its additional mass law is specified, not derived from the radial ODE. -/
+theorem hydrogen_excludes_displayed_mass_model (a rho scale : ℝ)
+    (ha : 0 < a) (hx : CoulombDirac.couplingBox (a ^ 2)) (hr : 0 < rho)
+    (s1 : CoulombDirac.RegularPolynomialLevel a 0 (-1))
+    (s2 : CoulombDirac.RegularPolynomialLevel a 1 (-1))
+    (p1 : CoulombDirac.RegularPolynomialLevel a 5 1)
+    (p3 : CoulombDirac.RegularPolynomialLevel a 4 (-2))
+    (h12 : scale * (CoulombFiniteMass.displayedEnergy (a ^ 2) rho s2.E 2 0 (-1) -
+      CoulombFiniteMass.displayedEnergy (a ^ 2) rho s1.E 1 0 (-1)) ∈ hydrogen_1s_2s.interval) :
+    scale * ((CoulombFiniteMass.displayedEnergy (a ^ 2) rho p1.E 6 1 1 +
+      2 * CoulombFiniteMass.displayedEnergy (a ^ 2) rho p3.E 6 1 (-2)) / 3 -
+      CoulombFiniteMass.displayedEnergy (a ^ 2) rho s2.E 2 0 (-1)) ∉
+      hydrogen_2s_6p_2026.interval := by
+  rw [s2.energy_eq, s1.energy_eq, CoulombDirac.energy_neg_k,
+    CoulombDirac.energy_neg_k] at h12
+  rw [p1.energy_eq, p3.energy_eq, s2.energy_eq, CoulombDirac.energy_neg_k,
+    CoulombDirac.energy_neg_k]
+  rw [CoulombFiniteMass.transition12_matches_energy a rho ha hr] at h12
+  rw [CoulombFiniteMass.transition26_matches_energy a rho ha hr]
+  have he : ∀ t : ℝ, scale * (CoulombFiniteMass.reducedMass rho * a ^ 2 * t) =
+      (scale * CoulombFiniteMass.reducedMass rho * a ^ 2) * t := fun _ => by ring
+  rw [he] at h12 ⊢
+  exact hydrogen_excludes_quadratic_mass_scale (a ^ 2) rho
+    (scale * CoulombFiniteMass.reducedMass rho * a ^ 2) hx hr h12
+
+/-- Explicit certificate for the new model, retaining its scope and sign result. -/
+def HydrogenFiniteMassCertificate : Prop :=
+  (∀ rho : ℝ, rho ∈ proton_electron_mass_ratio.interval → CoulombFiniteMass.massRatioBox rho) ∧
+  (∀ (a rho scale : ℝ), 0 < a → CoulombDirac.couplingBox (a ^ 2) → 0 < rho →
+    ∀ (s1 : CoulombDirac.RegularPolynomialLevel a 0 (-1))
+      (s2 : CoulombDirac.RegularPolynomialLevel a 1 (-1))
+      (p1 : CoulombDirac.RegularPolynomialLevel a 5 1)
+      (p3 : CoulombDirac.RegularPolynomialLevel a 4 (-2)),
+    scale * (CoulombFiniteMass.displayedEnergy (a ^ 2) rho s2.E 2 0 (-1) -
+      CoulombFiniteMass.displayedEnergy (a ^ 2) rho s1.E 1 0 (-1)) ∈ hydrogen_1s_2s.interval →
+    scale * ((CoulombFiniteMass.displayedEnergy (a ^ 2) rho p1.E 6 1 1 +
+      2 * CoulombFiniteMass.displayedEnergy (a ^ 2) rho p3.E 6 1 (-2)) / 3 -
+      CoulombFiniteMass.displayedEnergy (a ^ 2) rho s2.E 2 0 (-1)) ∉ hydrogen_2s_6p_2026.interval) ∧
+  (∀ x rho : ℝ, CoulombDirac.couplingBox x → 0 < rho →
+    CoulombFiniteMass.transitionRatio x rho < CoulombDirac.transitionRatio x) ∧
+  (∀ x rho : ℝ, (CoulombFiniteMass.angularShift x rho 6 1 1 +
+    2 * CoulombFiniteMass.angularShift x rho 6 1 (-2)) / 3 = 0) ∧
+  (∀ x rho nu12 : ℝ, CoulombDirac.couplingBox x → CoulombFiniteMass.massRatioBox rho →
+    nu12 ∈ hydrogen_1s_2s.interval →
+    (-5148000 : ℝ) ≤ (CoulombFiniteMass.transitionRatio x rho - CoulombDirac.transitionRatio x) * nu12 ∧
+    (CoulombFiniteMass.transitionRatio x rho - CoulombDirac.transitionRatio x) * nu12 ≤ -5142000) ∧
+  (∀ x rho scale delta12 delta26 : ℝ, CoulombDirac.couplingBox x → CoulombFiniteMass.massRatioBox rho →
+    scale * CoulombFiniteMass.transition12 x rho + delta12 ∈ hydrogen_1s_2s.interval →
+    scale * CoulombFiniteMass.transition26 x rho + delta26 ∈ hydrogen_2s_6p_2026.interval →
+    (1067167000 : ℝ) ≤ delta26 - CoulombFiniteMass.transitionRatio x rho * delta12 ∧
+    delta26 - CoulombFiniteMass.transitionRatio x rho * delta12 ≤ 1067171000) ∧
+  (∀ x rho scale : ℝ, CoulombDirac.couplingBox x → 0 < rho →
+    scale * CoulombFiniteMass.transition12 x rho ∈ hydrogen_1s_2s.interval →
+    scale * CoulombFiniteMass.transition26 x rho ∉ hydrogen_2s_6p_2026.interval) ∧
+  (∀ x rho : ℝ, CoulombDirac.couplingBox x → 0 < rho →
+    ∃ scale : ℝ, 0 < scale ∧ scale * CoulombFiniteMass.transition12 x rho =
+      (hydrogen_1s_2s.value : ℝ)) ∧
+  ¬ hydrogen_2s_6p_2026.consistentWith hydrogenFiniteMassBand
+
+theorem hydrogen_finite_mass_certificate : HydrogenFiniteMassCertificate :=
+  ⟨fun _ => hydrogen_mass_input, hydrogen_excludes_displayed_mass_model,
+    fun _ _ => CoulombFiniteMass.transitionRatio_lt_dirac,
+    CoulombFiniteMass.angular_centroid_cancels, fun _ _ _ => hydrogen_quadratic_mass_shift,
+    hydrogen_omitted_terms_must_meet_budget, hydrogen_excludes_quadratic_mass_scale,
+    hydrogen_finite_mass_first_line_fittable, hydrogen_refutes_finite_mass_band⟩
+
+#check hydrogen_finite_mass_certificate
+example : CoulombFiniteMass.massRatioBox (proton_electron_mass_ratio.value : ℝ) :=
+  hydrogen_mass_input proton_electron_mass_ratio.value_mem_interval
+assert_no_sorry hydrogen_finite_mass_certificate
+assert_pure_kernel hydrogen_finite_mass_certificate
+end PhysProof
