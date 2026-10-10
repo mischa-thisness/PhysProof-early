@@ -1,0 +1,23 @@
+PASS paper title
+PASS four placed figures
+PASS all 21 reference anchors
+PASS all three mathematical threshold subscripts survive Markdown emphasis parsing
+PASS internal links resolve: []
+PASS unique document IDs: []
+PASS all figure assets resolved
+node:internal/modules/run_main:111
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: video waits for reader action
+    at check (file:///home/mischa/.codex/worktrees/compassionate-paper-dashboard/PhysProof/tests/heritable-whole.mjs:19:45)
+    at file:///home/mischa/.codex/worktrees/compassionate-paper-dashboard/PhysProof/tests/heritable-whole.mjs:44:3 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v26.11.1
