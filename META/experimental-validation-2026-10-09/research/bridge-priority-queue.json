@@ -1,0 +1,72 @@
+[
+  {
+    "priority": 1,
+    "id": "hydrogen-correction-residual",
+    "existing_declarations": [
+      "hydrogen2026_excludes_real_scale",
+      "rydberg_two_transition_ratio"
+    ],
+    "new_proof_target": "Define corrected transition frequencies ν12 = 3R/4 + δ12 and ν26 = 2R/9 + δ26. Prove ν26 − 8ν12/27 = δ26 − 8δ12/27, then derive physically justified relativistic, recoil, radiative and finite-size terms with controlled remainders.",
+    "measurement": "2S–6P: 730,690,248,610,790 ± 480 Hz; stored 1S–2S: 2,466,061,413,187,018 ± 11 Hz.",
+    "source_ids": [
+      "new-hydrogen-2026",
+      "qa-matveev2013"
+    ],
+    "derivation_status": "Leading-ratio exclusion implemented; precision correction model absent.",
+    "acceptance": "The data constrain the correction combination near 5.385444266 GHz. Retain the minimum encoded endpoint separation of 5.38544378289 GHz and the negative certificate as regression cases. Do not describe the external QED prediction as an in-house derivation.",
+    "falsifier": "A source-corrected residual outside a pre-specified correction and remainder region under a justified joint measurement model.",
+    "evidence_kind": "primary apparatus centroids with model-based corrections"
+  },
+  {
+    "priority": 2,
+    "id": "m87-emission-shadow-map",
+    "existing_declarations": [
+      "m87_ring_bands_backed_by_kerr_thetag"
+    ],
+    "new_proof_target": "Separate geometric shadow diameter, emission-ring diameter and image estimator. Formalize d_ring = α θ_g with stated spin, inclination and emission assumptions, independent θ_g inputs, and a justified α calibration and remainder.",
+    "measurement": "2018 pooled median: 43.3 μas; 68% interval: [40.2, 44.8] μas, from equally weighted method histograms.",
+    "source_ids": [
+      "gravity-particle-02"
+    ],
+    "derivation_status": "The fixed geometric expression is approximately 39.49 μas, below the interval. The broad [38, 46] μas envelope contains it. This extension remains queued.",
+    "acceptance": "Preserve the asymmetric interval and method mixture. Evaluate an a priori forward prediction and record held-out data, epoch and calibration provenance instead of expanding the band after inspecting the observation.",
+    "falsifier": "Likelihood or region inconsistency of a specified emission-calibrated forward model; the fixed-point mismatch alone does not reject Kerr gravity.",
+    "evidence_kind": "Fit with a source-specific pooled method distribution."
+  },
+  {
+    "priority": 3,
+    "id": "scale-consistent-glueball-comparison",
+    "existing_declarations": [
+      "WightmanTheory.hasMassGap",
+      "areaLaw",
+      "stringTension"
+    ],
+    "new_proof_target": "Define the dimensionless ratio m(0++) / √σ using a single lattice action, continuum extrapolation and scale convention. Separate the computed spectrum comparison from constructive continuum existence and the apparatus spectrum.",
+    "measurement": "Athenodorou–Teper pure SU(3) ratio: 3.405(21), compared with the inherited mixed-source band [3.5, 4.3].",
+    "source_ids": [
+      "gravity-particle-24",
+      "gravity-particle-28",
+      "gravity-particle-29"
+    ],
+    "derivation_status": "The numerical source is incompatible with the naive band even at three quoted errors. It does not discharge a project axiom.",
+    "acceptance": "Use a source-specific ratio and correlated errors. Do not mix quenched and full QCD or their calibrations. Label the evidence computational and preserve the independent continuum proof obligation.",
+    "falsifier": "A scale-consistent, independently computed ratio inconsistent with a pre-specified approximate spectral prediction; this does not prove mathematical nonexistence.",
+    "evidence_kind": "lattice computation"
+  },
+  {
+    "priority": 4,
+    "id": "microscope-eotvos-forward-model",
+    "existing_declarations": [
+      "ClausiusOnAllHorizons (indirect research lead only)"
+    ],
+    "new_proof_target": "Define η(A, B) = 2(aA − aB) / (aA + aB) with a nonzero denominator. Derive composition-independent acceleration from an explicit physical action or equivalence premise and prove η = 0. Then model the satellite differential-accelerometer estimator and nuisance parameters. The algebraic implication from equal acceleration alone is a conditional specification, not an axiom discharge.",
+    "measurement": "η(Ti, Pt) = (−1.5 ± 2.3 statistical ± 1.5 systematic) × 10⁻¹⁵; the statistical uncertainty is one standard deviation.",
+    "source_ids": [
+      "gravity-particle-08"
+    ],
+    "derivation_status": "The primary value is verified. No direct Eötvös observable bridge was found.",
+    "acceptance": "Name the physical premises, supply a nonvacuous motion model, and specify the detector and covariance treatment. Distinguish a deterministic error enclosure from a probabilistic combination of uncertainties.",
+    "falsifier": "A source-supported nonzero differential acceleration beyond the applicable calibrated uncertainty model.",
+    "evidence_kind": "primary apparatus measurement"
+  }
+]

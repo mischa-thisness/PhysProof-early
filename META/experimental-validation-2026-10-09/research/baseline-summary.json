@@ -1,0 +1,118 @@
+{
+  "files": 672,
+  "source_decl_names": 15536,
+  "prior_findings": 472,
+  "prior_evidence": {
+    "value-verified": 147,
+    "source-inspected": 254,
+    "unverified": 71
+  },
+  "prior_kind": {
+    "proposed": 135,
+    "existing": 323,
+    "derivable": 14
+  },
+  "baseline_benchmark": {
+    "omnibus": {
+      "registered_predictions": 245,
+      "registered_refutations": 81,
+      "experiments_total": 351,
+      "experiments_covered": 257,
+      "experiments_uncovered": 94,
+      "coverage_pct": 73.2,
+      "generated": "2026-10-08T01:10:58.079598+00:00",
+      "module": "PhysProof/Validation/Omnibus.lean"
+    },
+    "total_experiments": 351,
+    "total_files": 83,
+    "domains": {
+      "condensed_matter": 28,
+      "cosmology_gravity": 42,
+      "information_theory": 47,
+      "other": 74,
+      "particle_physics": 87,
+      "quantum_gravity": 34,
+      "quantum_info": 39
+    },
+    "pass_count": 346,
+    "fail_count": 5,
+    "pass_rate": 0.9858,
+    "sorry_free_files": 83,
+    "sorry_free_experiments": 351,
+    "sorry_free_rate": 1.0,
+    "with_doi": 302,
+    "doi_rate": 0.8604,
+    "unique_labs": 190,
+    "top_labs": [
+      {
+        "lab": "PDG",
+        "count": 28
+      },
+      {
+        "lab": "PhysProof (self-measurement)",
+        "count": 26
+      },
+      {
+        "lab": "MIT (Tegmark group)",
+        "count": 13
+      },
+      {
+        "lab": "CODATA",
+        "count": 12
+      },
+      {
+        "lab": "PhysProof (causal-set self-measurement)",
+        "count": 9
+      }
+    ],
+    "top_files": [
+      {
+        "file": "VericodingTest.lean",
+        "count": 39
+      },
+      {
+        "file": "ParticleZooTest.lean",
+        "count": 14
+      },
+      {
+        "file": "CognitiveArchitectureTest.lean",
+        "count": 13
+      },
+      {
+        "file": "CHSHCorpusTest.lean",
+        "count": 8
+      },
+      {
+        "file": "GravitationalWaveTest.lean",
+        "count": 8
+      }
+    ],
+    "avg_per_file": 4.23,
+    "year_min": 1929,
+    "year_max": 2026,
+    "year_span": 97,
+    "decades": {
+      "1920": 1,
+      "1940": 2,
+      "1950": 2,
+      "1960": 9,
+      "1970": 9,
+      "1980": 14,
+      "1990": 16,
+      "2000": 39,
+      "2010": 91,
+      "2020": 168
+    },
+    "phases": {
+      "1": 7,
+      "10": 268,
+      "3": 28,
+      "4": 48
+    }
+  },
+  "inventory_status": {
+    "prior_mapping": 157,
+    "unmapped_in_prior_ledger": 483,
+    "benchmark_only": 32
+  }
+}

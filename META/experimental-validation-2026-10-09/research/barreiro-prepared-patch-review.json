@@ -1,0 +1,50 @@
+{
+  "reviewed_at_utc": "2026-10-10T01:18:03+00:00",
+  "scope": "Prepared script scientific and source/type review; in-memory application only. No Lean/build files modified and no build performed.",
+  "script": "/tmp/repair-barreiro.py",
+  "script_sha256": "9540b1d454f5300a4b81d8e69e8feee8ab7b326cc29031e556e64d5a12669b69",
+  "source_note": "notes/qa-barreiro2008-audit.md",
+  "verified": [
+    "Measured 1.630(6) is distinct from modeled 1.64(2); repaired rational width is 6/1000.",
+    "Source reports Monte Carlo errors and statistical one-standard-deviation bars; deterministic interval proof assigns no additional joint confidence.",
+    "Corrected interval [1.624,1.636] remains strictly between the logarithmic references.",
+    "Hyperentanglement supplies additional resources; the refutation is fixed-datum non-containment, not a general operational impossibility theorem."
+  ],
+  "remaining_findings": [
+    {
+      "severity": "minor",
+      "location": "SuperDenseCodingTest.lean docstring before barreiro_beats_linear_optics_bound",
+      "issue": "Phrase beats the linear-optics no-go can imply violation under unchanged resources; theorem only orders central values.",
+      "recommendation": "Say exceeds the restricted analyzer reference."
+    },
+    {
+      "severity": "minor",
+      "location": "SuperDenseCodingTest.lean docstring before barreiro_below_quantum_maximum",
+      "issue": "Phrase quantum mechanics is not violated exceeds what central-value ordering establishes.",
+      "recommendation": "Say is below the ideal four-message reference."
+    },
+    {
+      "severity": "minor",
+      "location": "SuperdenseCapacityTest.lean docstring before SuperdenseCapacityCertificate",
+      "issue": "Physical three-state no-go retains the misleading state-count phrase.",
+      "recommendation": "Use physical restricted-analyzer bound."
+    }
+  ],
+  "existing_explicit_theorem_signature_changes": [],
+  "status": "Coordinator informed; prepared patch remains unapplied and unbuilt at this review.",
+  "textual_signature_check": [
+    {
+      "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+      "existing_theorems": 16,
+      "added_theorems": [
+        "barreiro2008_window_matches_derived"
+      ]
+    },
+    {
+      "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+      "existing_theorems": 4,
+      "added_theorems": []
+    }
+  ],
+  "signature_check_scope": "Line-anchored textual theorem signatures, not elaborated kernel types; changed measurement definition and stronger certificate are intentional."
+}

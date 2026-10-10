@@ -1,0 +1,48 @@
+---
+id: interim-scope-and-prediction
+title: "Independent predictions and scope-preserving aggregation"
+type: interim
+tags: [physics-validation-expansion, locus-scope-and-prediction]
+---
+
+## Audit result and evidence inspected
+
+The new hydrogen certificate and expanded aggregate preserve the scope needed for a scientifically useful result. No correctness defect was identified in the newly added hydrogen theorem or its authored trail. This is a source-and-statement audit, not an independent Lean rebuild. I read the complete new `Hydrogen2026Test.lean` and `Unified.lean`, the hydrogen trail and its inputs (both recorded hashes match), and the relevant full vault notes. The source bodies inspected include the saved Maisenbacher 2026 HTML, the Aimet 2025 mathematical setup, the M87 2018 full paper around its uncertainty construction, and the primary Matveev 2013 paper. One additional source was fetched, within the budget of four.
+
+Sources: [new-hydrogen-2026], [aimet-2025], [gravity-particle-02], [gravity-particle-24], [gravity-particle-25], [gravity-particle-29], [qa-jun2014], [qa-gaudenzi2018], [repo-unified], [repo-trails], [repo-empirical-discharge]. Current source files supersede the earlier base-snapshot repository notes.
+
+## Hydrogen: a genuine negative prediction test
+
+For an arbitrary common scale R, the leading inverse-square transition formula gives 1S–2S = 3R/4 and 2S–6P = 2R/9, hence the ratio 8/27. `hydrogen2026_excludes_real_scale` quantifies over every real R, while the earlier helper follows the repository's rational-valued transition definition. The concrete example exhibits a scale that fits the first central frequency exactly; the contradiction is therefore not generated from impossible initial premises.
+
+The inherited Matveev input is 2,466,061,413,187,018 ± 11 Hz. Its primary paper independently confirms this literal in the abstract and Eq.1, combines errors in quadrature, and identifies the result as a hyperfine centroid after corrections. The measurement uses a cesium fountain referenced through a 920 km fiber link. Source: [Matveev 2013, primary PDF hosted by PTB](https://www.ptb.de/emrp/PRL_110_230801_2013_Matveev_Precision_Measurement_of_the_Hydrogen_1S-2S_freq_via_fiber_link5c1c.pdf?cid=2108&did=5069&no_cache=1&sechash=3e9d2156), DOI 10.1103/PhysRevLett.110.230801, pp.1–2.
+
+The new 2S–6P centroid is 730,690,248,610,790 ± 480 Hz, with one-standard-deviation combined statistical and systematic uncertainty. The source corrects recoil, hyperfine, Doppler, light-force, interference and other apparatus effects before forming the centroid. These corrected line frequencies are external empirical inputs; their extraction is not derived in Lean. The paper's full Standard Model prediction and extracted proton radius must not be counted as extra independent observations. It uses the earlier Parthey 2011 1S–2S result in its own inference, while this repository deliberately compares against its stored Matveev 2013 record. The 17 Hz difference in these older line measurements is negligible for this approximation test, but the two protocols should not be described as identical. Source: [Maisenbacher 2026](https://arxiv.org/html/2602.14980v1), Table 1, Eqs.8–9 and reference 18.
+
+An independent rational calculation gives the leading central prediction 19,728,491,305,496,144/27 Hz, approximately 730,684,863,166,523.85 Hz. The measured central frequency exceeds it by 145,406,995,186/27 Hz, approximately 5,385,444,266.15 Hz. Even the upper predicted endpoint lies 5,385,443,782.89 Hz below the lower new endpoint. This demonstrates a strong approximation failure in the encoded intervals. It does not assign a p-value, joint coverage probability or a QED rejection. Correlation cannot change this deterministic nonintersection statement, although it matters for any statistical interpretation.
+
+The generated negative certificate `hydrogen2026_refutes_leading_band` proves lack of containment. Crucially, the accompanying `hydrogen2026_intervals_separated` proves actual interval separation, and the universal common-scale theorem proves the stronger model exclusion. Reporting should cite those stronger declarations, since lack of containment by itself need not mean disjointness. The current trail does cite the stronger real-scale theorem. Hydrogen is a refutation-only registration and should not become an additional successful-consistency instance.
+
+## M87: method uncertainty and an incomplete observable bridge
+
+The full EHT paper resolves the earlier abstract-only uncertainty gap. On p.29, each imaging or direct-model diameter histogram is normalized to equal weight; the normalized histograms are pooled. Table 12 reports the pooled median 43.3 μas and its asymmetric 68% interval [40.2,44.8] μas. Calling ±3.1 a Gaussian one-sigma error would change both its shape and meaning. Source: [EHT 2024 primary paper](https://www.osti.gov/servlets/purl/2468682), p.29 and Table 12, DOI 10.1051/0004-6361/202347932.
+
+The formal point 2√27 × 3.8 is about 39.49 μas, below the quoted interval. The broad formal band [38,46] nevertheless contains it. This supports envelope compatibility only. Ring emission, image inference, accretion modeling and the geometric shadow require a calibrated map; fixed-point disagreement alone cannot refute Kerr gravity. Preserve the original asymmetric interval or explicitly label a transformed enclosure. A re-centered 42.5 ± 2.3 interval preserves endpoints but changes the reported median.
+
+## Thermodynamic and strong-interaction scope
+
+Aimet's generalized identity concerns unitary system–environment evolution and changes of entropy, mutual information and relative entropy. Nonthermal or initially correlated conditions need not give nonnegative entropy-production changes. Its covariance reconstruction and effective temperature rely on a specified low-energy simulator model. Jun's fitted complete-erasure mean work and Gaudenzi's molecular work address different regimes. Neither a negative individual trajectory nor a confidence interval extending below kT ln2 refutes an ensemble mean law. A future Landauer bridge needs the correct work/heat observable, initial state, erasure protocol, reservoir accounting and statistical object before registration. [aimet-2025; qa-jun2014; qa-gaudenzi2018]
+
+Pure-SU(3) lattice spectra support dimensionless numerical predictions within a discretization, extrapolation and scale-setting procedure. Full-QCD hadrons add quark fields and calibrated input masses. BMW's pion/kaon inputs and Xi/Omega scale setters are not held-out predictions. The ratio 3.405(21) for the lightest scalar glueball is valuable computational evidence; it is not a physical meson identification or a proof of constructive continuum existence and a mass gap. Preserve lattice computation as its own evidence class. The inherited `SpectralTest.lean` statement that lattice QCD measurements will ultimately validate the Yang–Mills mass gap remains an overbroad description; flag it for bounded editorial repair, rather than treating the new hydrogen code as inheriting that scientific conclusion. [gravity-particle-24; gravity-particle-25; gravity-particle-29]
+
+## Aggregate and dashboard implications
+
+`unified_validation_expanded` collects the established three registries and CHSH certificate with four new certificate families. The five observations consist of two Mermin values, one antibunching value, one fitted superdense capacity and the hydrogen centroid. This is genuine additional coverage, but conjunction introduction contributes no additional independent physical evidence. The code explicitly retains physical applicability and statistical interpretation as external inputs and disclaims completeness over all physics.
+
+The coordinator-reported integration snapshot is 356 annotated rows, 249 prediction registrations, 86 refutation registrations, 59 band registrations and 261 covered rows. Those are different denominators and overlapping categories: their sum is not a unique experiment count. Coverage is 261/356, approximately 73.3%, within the repository registry. This audit did not independently reproduce those totals or a live dashboard readback; they must be regenerated and verified after final root edits. A row count, source count, observation count, theorem count and proof-derived observable count should never share one label.
+
+## Committed position
+
+Adopt the expanded aggregate as a scoped collection of exact mathematical certificates over cited empirical inputs, and keep the hydrogen negative result visible. Do not describe it as a proof of experimental truth or of all known physics. The strongest next investment is formal observable bridges with explicit approximation remainders and calibration provenance, followed by statistical semantics where rejection claims are intended. Adding nearby experimental numbers without these bridges would increase registry size without meeting the user's central objective.
+
+Confidence is high for the hydrogen algebra, source transcription, nonvacuity, interval separation and scope distinction; high for M87's pooled 68% interval construction; moderate for overall dashboard semantics because final producer outputs and live publication were not independently checked here. Evidence that would change the recommendation includes a source correction to a centroid or uncertainty, a kernel failure of the reviewed statements, or a proved apparatus/model map with controlled correction terms that supports the full experimental precision. More precise lattice masses alone would not convert numerical evidence into the missing continuum proof.

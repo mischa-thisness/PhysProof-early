@@ -1,0 +1,54 @@
+{
+  "total_findings": 4,
+  "applied": [
+    {
+      "id": "depth-02-correction-identification-overclaim",
+      "severity": "minor",
+      "anchor": "Opening paragraph; final clause",
+      "before": "because it identifies precisely which physical corrections the formal model must acquire.",
+      "after": "because it identifies a quantitative residual that a refined spectrum must explain.",
+      "source_ids": [
+        "repo-hydrogen-current",
+        "interim-scope-and-prediction",
+        "new-hydrogen-2026"
+      ]
+    },
+    {
+      "id": "depth-01-hydrogen-paired-input-provenance",
+      "severity": "minor",
+      "anchor": "Leading approximations and precision evidence; hydrogen paragraph opening",
+      "before": "Hydrogen turns the desired experiment-to-proof feedback into a specific next theorem. The leading model gives",
+      "after": "Hydrogen turns the desired experiment-to-proof feedback into a specific next theorem. The stored Matveev 2013 1S–2S centroid is 2,466,061,413,187,018 ± 11 Hz; Maisenbacher uses the distinct Parthey 2011 input in its own inference. The formal exclusion uses the stored Matveev interval. [Matveev](https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.110.230801), [Maisenbacher](https://arxiv.org/html/2602.14980v1). The leading model gives",
+      "source_ids": [
+        "qa-matveev2013",
+        "new-hydrogen-2026",
+        "interim-scope-and-prediction"
+      ]
+    },
+    {
+      "id": "width-01",
+      "severity": "major",
+      "anchor": "Remaining scope across known physics; before Erasure work and correlated quantum systems",
+      "before": "### Erasure work and correlated quantum systems",
+      "after": "One-sided limits provide further tests. Super-K finds no significant proton-decay signal and reports partial-lifetime bounds τ/B(e⁺π⁰) > 2.4 × 10³⁴ years and τ/B(μ⁺π⁰) > 1.6 × 10³⁴ years at 90% confidence. Connecting these to `protonLifetime_from_gut` requires branching fractions, operator and matrix-element assumptions, detector efficiency and background. [Super-K](https://arxiv.org/abs/2010.16098). The corrected GWTC-3 limit is m_g ≤ 2.42 × 10⁻²³ eV/c² at 90% credibility within a modified-propagation waveform model. This posterior upper limit is compatible with zero; it cannot establish exact masslessness for `graviton_massless_consistent_with_bound`. These surveyed connections are not additional implemented observations. [GWTC-3, corrected v3](https://arxiv.org/abs/2112.06861v3).\n\n### Erasure work and correlated quantum systems",
+      "source_ids": [
+        "gravity-particle-27",
+        "gravity-particle-03"
+      ]
+    },
+    {
+      "id": "width-02",
+      "severity": "minor",
+      "anchor": "Remaining scope across known physics; immediately before Dashboard statistics and integration queue",
+      "before": "## Dashboard statistics and integration queue",
+      "after": "AWARENESS/cognition and cyclic cosmology remain explicit empirical gaps in the [domain map](/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/META/experimental-validation-2026-10-09/research/domain-map.md). The A2 rate ceiling assumes power and temperature values plus an information–energy inequality; the [source audit](/home/mischa/.codex/worktrees/experimental-validation-expansion/PhysProof/META/experimental-validation-2026-10-09/research/notes/repo-awareness-scope.md) records those premises. The inspected brain-power paper estimates about 516 kcal/day, or 25 W, from neuronal scaling and supplies no ±2 W uncertainty. It does not authenticate the queued 20 ± 2 W datum, and no surveyed result validates the broader cognition architecture. [Herculano-Houzel](https://museufaraday.ist.utl.pt/HistTecnology/Neurons%20pnas.1201895109.pdf).\n\n## Dashboard statistics and integration queue",
+      "source_ids": [
+        "qa-brain2012",
+        "repo-awareness-scope"
+      ]
+    }
+  ],
+  "skipped": [],
+  "conflicts": [],
+  "orchestrator_escalated": []
+}

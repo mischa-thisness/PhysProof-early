@@ -1,0 +1,41 @@
+{
+  "mode": "hyperresearch-v8",
+  "tier": "full",
+  "run_id": "2026-10-10T00:58:28+00:00",
+  "session": 936,
+  "loci_count": 2,
+  "critic_findings": 4,
+  "critical_findings_applied": 0,
+  "critical_findings_skipped": 0,
+  "findings_applied": 4,
+  "findings_skipped": 0,
+  "polish_escalations": 0,
+  "polish_net_char_delta": -410,
+  "readability_recommendations_applied": 2,
+  "final_word_count": 3029,
+  "final_report_sha256": "773408b25e05528f4c17d390b4a2567d9520c6a3c608f809234e39345ec1c27f",
+  "integrity": {
+    "required_artifacts_valid": true,
+    "exact_six_h2": true,
+    "absolute_report_links_resolve": true,
+    "reviewed_rows": 64,
+    "inherited_rows": 472,
+    "complete_mapping_fields": true,
+    "four_lint_rules_errors": 0,
+    "four_lint_rules_warnings": 0
+  },
+  "scope": "Research source/type audit complete. No independent Lean build or live dashboard verification performed by this agent. Integration status is timestamped and provisional. All-known-physics coverage is not established.",
+  "bounded_followup": {
+    "reviewed_at_utc": "2026-10-10T01:18:03+00:00",
+    "changes": "Renamed Measurement rows to Benchmark rows in report and status; numerical claims and provisional verification status preserved.",
+    "prepared_patch_review": "barreiro-prepared-patch-review.json"
+  },
+  "status_followups": [
+    {
+      "recorded_at_utc": "2026-10-10T01:27:41+00:00",
+      "completed": "Applied source-correct Barreiro repair, targeted 8274-job build, omnibus regeneration/check and six unified-validation tests.",
+      "pending": "Full build, closure census and dashboard publication/readback.",
+      "scope": "No new research or proof changes in this follow-up."
+    }
+  ]
+}

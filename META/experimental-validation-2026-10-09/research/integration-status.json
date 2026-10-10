@@ -1,0 +1,69 @@
+{
+  "recorded_at_utc": "2026-10-10T01:27:41+00:00",
+  "status": "provisional full integration; source-correct Barreiro repair and local catalogue checks complete",
+  "source": "Coordinator verified local facts, with targeted build completion independently read from /tmp/physproof-barreiro-build.log. Research performed source/type review, not an independent build or deployment.",
+  "baseline": {
+    "positive_covered": 257,
+    "predictions": 245,
+    "refutations": 81,
+    "allowed_bands": 59,
+    "benchmark_rows": 351
+  },
+  "pending": [
+    "Full wrapper build completion with a valid integration receipt",
+    "Fresh registered-witness project-axiom closure census",
+    "Dashboard verification, publication and live readback matching the published revision"
+  ],
+  "coordinator_followup": "Root will provide a bounded follow-up with final receipts and update these status fields.",
+  "research_scope": "64 freshly reviewed mappings; 472 prior findings preserved as not reverified; all-known-physics completeness remains open.",
+  "terminology_updated_at_utc": "2026-10-10T01:18:03+00:00",
+  "benchmark_row_scope": "Mixed measured quantities and reference entries; not an independent apparatus measurement count.",
+  "regenerated_local_catalogue": {
+    "positive_covered": 261,
+    "predictions": 249,
+    "refutations": 86,
+    "allowed_bands": 60,
+    "benchmark_rows": 356,
+    "reviewed_trails": 16
+  },
+  "completed_local_checks": [
+    {
+      "check": "Barreiro repair",
+      "status": "applied and source-correct",
+      "details": "Measured uncertainty corrected to 0.006; logarithmic bridge and all three flagged commentary repairs applied."
+    },
+    {
+      "check": "Targeted wrapper build of SuperdenseCapacityTest including SuperDenseCodingTest",
+      "status": "pass",
+      "jobs": 8274,
+      "log": "/tmp/physproof-barreiro-build.log"
+    },
+    {
+      "check": "make omnibus",
+      "status": "pass"
+    },
+    {
+      "check": "omnibus-check",
+      "status": "pass"
+    },
+    {
+      "check": "tests/test-unified-validation.py",
+      "status": "pass",
+      "tests": 6
+    }
+  ],
+  "full_rebuild": {
+    "status": "incomplete",
+    "termination_signal": 143,
+    "stale_interfaces_rebuilt": 511,
+    "stale_interfaces_total": 561,
+    "lean_error_reported": false,
+    "completion_receipt": false
+  },
+  "recovery_plan": {
+    "status": "in progress; not completed",
+    "strategy": "Reuse a genuinely recompiling identical module from another worktree after matching eight source dependencies, configuration, and 3,367 imported compiler artifacts.",
+    "cache_copied": false,
+    "scope": "Matching inputs and a recovery plan are not a completed build receipt."
+  }
+}

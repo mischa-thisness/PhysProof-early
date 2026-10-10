@@ -1,0 +1,133 @@
+{
+  "analyst": "a",
+  "loci": [
+    {
+      "name": "From exact interval exclusion to empirical model rejection",
+      "one_line": "Which additional statistical and apparatus assumptions convert a kernel-checked finite-model inequality and recorded interval exclusion into an experimentally justified rejection?",
+      "flavor": "dialectical",
+      "rationale": "This distinction determines the strongest defensible interpretation of the new Mermin and antibunching certificates, the unified theorem, and dashboard validation counts. Hensen supplies a concrete case where a whole reported error interval above the classical ceiling coexists with a loophole-robust p-value above .05; source-specific uncertainty semantics cannot be recovered from rational arithmetic alone.",
+      "corpus_evidence": [
+        "repo-unified",
+        "qa-hensen2016",
+        "qa-erven2014",
+        "qa-hamel2014",
+        "qa-somaschi2016",
+        "method-gum"
+      ],
+      "opposing_positions": [
+        {
+          "position": "Derived inequalities plus complete exclusion of the recorded interval establish exact incompatibility with the formal rival model class.",
+          "source_ids": [
+            "repo-unified",
+            "qa-erven2014",
+            "qa-somaschi2016"
+          ]
+        },
+        {
+          "position": "A statistical rejection also requires a sampling model, error-bar convention, apparatus map and treatment of experimental loopholes; interval geometry alone does not supply those.",
+          "source_ids": [
+            "qa-hensen2016",
+            "qa-hamel2014",
+            "method-gum"
+          ]
+        }
+      ],
+      "depth_outputs_needed": [
+        "Explicit separation of deterministic certificate, statistical rejection and physical applicability.",
+        "Identify whether existing fields can preserve unknown uncertainty semantics and confidence procedures without inflating claims.",
+        "A concrete Hensen stress example and one detector-response bridge needed for g2."
+      ]
+    },
+    {
+      "name": "Prediction independence and the accuracy of the formal model",
+      "one_line": "When a formal leading-order enclosure agrees with a precise inferred measurement, what portion is an independent prediction and what portion depends on calibration, external theory or a deliberately broad approximation?",
+      "flavor": "technical",
+      "rationale": "The same question recurs in spectroscopy, superdense coding, CODATA adjustment and black-hole imaging. It changes whether the reported precision can be credited to repository axioms and whether several rows count as independent experiments. The corpus includes an exact shadow point outside a measured interval while its broader envelope contains it, and atomic frequency precision that requires unformalized QED corrections.",
+      "corpus_evidence": [
+        "new-hydrogen-2026",
+        "qa-grinin2020",
+        "qa-brandt2022",
+        "qa-codata2018",
+        "qa-williams2017",
+        "gravity-particle-02",
+        "repo-unified"
+      ],
+      "opposing_positions": [
+        {
+          "position": "Leading-order ratios, operator bounds and parameter-box enclosures are real derived constraints and can be useful empirical witnesses.",
+          "source_ids": [
+            "new-hydrogen-2026",
+            "qa-williams2017",
+            "gravity-particle-02"
+          ]
+        },
+        {
+          "position": "Precision attribution and independent confirmation require an explicit measurement function, correction budget and provenance for fitted or calibrated inputs. Broad containment alone can hide a failed point prediction or share its calibration data.",
+          "source_ids": [
+            "qa-grinin2020",
+            "qa-brandt2022",
+            "qa-codata2018",
+            "gravity-particle-02"
+          ]
+        }
+      ],
+      "depth_outputs_needed": [
+        "A hierarchy of exact model theorem, approximate prediction, calibrated inference and observational datum.",
+        "Minimum provenance fields to identify reused inputs and distinguish primary measurements from fits and adjustments.",
+        "Specific missing correction or apparatus maps for hydrogen, M87 and Williams rather than a generic disclaimer."
+      ]
+    },
+    {
+      "name": "Observable and regime boundaries of thermodynamic validation",
+      "one_line": "Can one erasure-law statement accommodate mean work, single trajectories, feedback information and initially correlated quantum states without changing its physical content?",
+      "flavor": "dialectical",
+      "rationale": "The inspected Landauer literature measures different observables under different initial-state assumptions. Jun provides a symmetric fit interval straddling the mean-work floor, while Toyabe measures information-to-free-energy conversion and Aimet studies an entropy-production identity with correlation and nonequilibrium terms. These sources can guide stronger theorem statements but cannot safely become interchangeable scalar confirmations.",
+      "corpus_evidence": [
+        "qa-jun2014",
+        "qa-hong2016",
+        "qa-gaudenzi2018",
+        "qa-toyabe2010",
+        "qa-koski2014",
+        "aimet-2025"
+      ],
+      "opposing_positions": [
+        {
+          "position": "Complete erasure from the stipulated initial equilibrium state imposes a mean-work lower bound and asymptotic measurements support its attainability.",
+          "source_ids": [
+            "qa-jun2014",
+            "qa-gaudenzi2018",
+            "qa-hong2016"
+          ]
+        },
+        {
+          "position": "Fluctuations, feedback, prior correlations and nonthermal environments alter the appropriate measured quantity or bound; negative trajectory work and generalized negative entropy-production changes need not refute the scoped law.",
+          "source_ids": [
+            "qa-jun2014",
+            "qa-toyabe2010",
+            "qa-koski2014",
+            "aimet-2025"
+          ]
+        }
+      ],
+      "depth_outputs_needed": [
+        "An observable-by-regime mapping stating mean versus trajectory and work versus heat versus free energy.",
+        "An explicit generalized theorem target retaining mutual information and relative entropy terms.",
+        "Distinguish source-compatible uncertainty overlap from deterministic entire-interval containment near a physical boundary."
+      ]
+    }
+  ],
+  "skip_loci": [
+    {
+      "name": "Does a finite source survey cover all known physics?",
+      "reason": "The domain map already resolves this negatively without an external versioned experimental universe and inclusion criteria. Preserve the aspiration and open completeness obligation; additional rhetorical debate has low depth value."
+    },
+    {
+      "name": "Repairing the BCS DOI and unknown error bars",
+      "reason": "The width audit already establishes a wrong mathematical-paper DOI and unsupported numerical uncertainties. Apply the recorded corrections and exclusions; this is settled provenance repair rather than an unresolved locus."
+    },
+    {
+      "name": "Pure Yang-Mills numerical evidence as a proof of continuum existence",
+      "reason": "Potentially important for the other analyst, but this analyst has not inspected the load-bearing lattice sources. The contradiction graph states the scope distinction; avoid proposing an independent detailed position without those reads."
+    }
+  ]
+}

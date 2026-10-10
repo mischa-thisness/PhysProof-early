@@ -1,0 +1,104 @@
+{
+  "sub_questions": [
+    "Which experiments are relevant to any proof in the repository?",
+    "Which additional validations can be derived from repository axioms and existing theorems?",
+    "How can experiments inform and falsify proofs and assumptions?",
+    "What single theorem can incorporate registered experimental validations?",
+    "What remains necessary for all experimental validation in all known physics?",
+    "Which dashboard statistics must change with current evidence?"
+  ],
+  "entities": [
+    {
+      "name": "repository axioms",
+      "type": "category",
+      "required_fields": [
+        "declaration",
+        "experiment",
+        "derivation",
+        "falsifier",
+        "citation",
+        "evidence grade"
+      ]
+    },
+    {
+      "name": "repository proofs",
+      "type": "category",
+      "required_fields": [
+        "declaration",
+        "experiment",
+        "derivation",
+        "falsifier",
+        "citation",
+        "evidence grade"
+      ]
+    },
+    {
+      "name": "experiments",
+      "type": "category",
+      "required_fields": [
+        "declaration",
+        "experiment",
+        "derivation",
+        "falsifier",
+        "citation",
+        "evidence grade"
+      ]
+    },
+    {
+      "name": "all known physics",
+      "type": "category",
+      "required_fields": [
+        "declaration",
+        "experiment",
+        "derivation",
+        "falsifier",
+        "citation",
+        "evidence grade"
+      ]
+    },
+    {
+      "name": "aggregate theorem",
+      "type": "category",
+      "required_fields": [
+        "declaration",
+        "experiment",
+        "derivation",
+        "falsifier",
+        "citation",
+        "evidence grade"
+      ]
+    },
+    {
+      "name": "dashboard stats",
+      "type": "category",
+      "required_fields": [
+        "declaration",
+        "experiment",
+        "derivation",
+        "falsifier",
+        "citation",
+        "evidence grade"
+      ]
+    }
+  ],
+  "required_formats": [
+    "declaration-to-experiment ledger"
+  ],
+  "required_sections": [],
+  "required_section_headings": [
+    "## Repository coverage and evidence quality",
+    "## Experiments derived from axioms and proofs",
+    "## Experiments that inform and challenge the proofs",
+    "## A single theorem incorporating experimental validation",
+    "## Remaining scope across known physics",
+    "## Dashboard statistics and integration queue"
+  ],
+  "time_horizons": [],
+  "time_periods": [],
+  "scope_conditions": [
+    "All repository physics domains; all-known-physics aspiration remains an explicit open completeness claim"
+  ],
+  "pipeline_tier": "full",
+  "response_format": "structured",
+  "citation_style": "inline"
+}

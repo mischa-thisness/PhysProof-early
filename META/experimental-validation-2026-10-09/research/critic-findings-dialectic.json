@@ -1,0 +1,83 @@
+{
+  "critic": "dialectic",
+  "session": 936,
+  "draft_path": "research/notes/final_report_physics-validation-expansion.md",
+  "draft_sha256": "af278bf4c736a8e6543b9637a4f43275452b077f9b6ff9372fb9a1591b0aa9a1",
+  "findings": [],
+  "verdict": "No actionable counterevidence omission or model-scope overclaim identified in the reviewed report snapshot.",
+  "audit_scope": [
+    {
+      "topic": "Finite Mermin and intensity models versus apparatus",
+      "location": "lines 19-33",
+      "result": "Report explicitly restricts Mermin to setting-independent finite mixtures, retains fair sampling for Erven, separates Mermin from genuine tripartite nonlocality, and names the missing expectation and photodetection bridges. Current model definitions and inhabited witnesses support these descriptions. Somaschi uncertainty coverage remains unknown.",
+      "source_ids": [
+        "qa-erven2014",
+        "qa-hamel2014",
+        "qa-somaschi2016",
+        "interim-interval-and-apparatus"
+      ]
+    },
+    {
+      "topic": "Coding references versus resource-restricted no-go",
+      "location": "lines 22, 31-33",
+      "result": "The report correctly describes logarithmic interval ordering without claiming a proved operational channel-capacity restriction; hyperentanglement resources, conditional-probability fitting, and capacity versus throughput are disclosed. Current SuperdenseCapacityCertificate proves the stated logarithmic comparisons.",
+      "source_ids": [
+        "qa-williams2017",
+        "interim-interval-and-apparatus"
+      ]
+    },
+    {
+      "topic": "Interval exclusion versus statistical rejection",
+      "location": "lines 37-41",
+      "result": "Hensen primary extraction directly supports p=.029 versus p=.061 under different assumptions. The report retains this counterexample and distinguishes non-containment from universal exclusion; no unqualified statistical rejection is inferred.",
+      "source_ids": [
+        "qa-hensen2016",
+        "method-gum"
+      ]
+    },
+    {
+      "topic": "Hydrogen leading spectrum versus precision QED",
+      "location": "lines 23, 45-47",
+      "result": "The universal common-scale exclusion matches the current real-scale theorem and source notes. The report identifies omitted corrections and explicitly states that the source Standard Model calculation is not reproduced in the repository; dependent extracted parameters do not become independent validations.",
+      "source_ids": [
+        "new-hydrogen-2026",
+        "qa-grinin2020",
+        "interim-scope-and-prediction"
+      ]
+    },
+    {
+      "topic": "M87 fixed geometric point versus emission-ring envelope",
+      "location": "line 49",
+      "result": "The report preserves the asymmetric pooled 68% interval, exposes the point disagreement, labels broad-envelope compatibility, and withholds a Kerr refutation pending the image-to-shadow map.",
+      "source_ids": [
+        "gravity-particle-02",
+        "interim-scope-and-prediction"
+      ]
+    },
+    {
+      "topic": "Landauer regimes and observables",
+      "location": "lines 90-92",
+      "result": "Jun extrapolated mean work is distinguished from trajectories and Aimet reconstructed quantum entropy quantities. Initial correlations, nonthermal states, work/heat distinctions and reservoir accounting remain explicit.",
+      "source_ids": [
+        "qa-jun2014",
+        "aimet-2025"
+      ]
+    },
+    {
+      "topic": "Lattice spectra versus continuum existence",
+      "location": "lines 94-100",
+      "result": "The report includes the below-band pure-SU(3) ratio as adverse evidence, labels lattice computation, distinguishes full QCD, and does not use numerical results to discharge continuum existence or mass-gap obligations.",
+      "source_ids": [
+        "gravity-particle-24",
+        "gravity-particle-25",
+        "interim-scope-and-prediction"
+      ]
+    }
+  ],
+  "verification_limits": [
+    "This is a source-and-statement dialectic review, not a Lean compilation, kernel replay, fresh axiom-closure census or dashboard publication check.",
+    "The report correctly leaves final build status, refreshed witness census and live readback pending at lines 11, 67 and 121. Pending integration work must not be converted to a completed verification claim during patching without a new receipt.",
+    "Current root source may change after this reviewed report snapshot; counts and repair status need coordinator reconciliation after final edits.",
+    "The absence of findings is bounded to the selected source tensions and current report, not an exhaustive empirical validation of all known physics."
+  ]
+}
