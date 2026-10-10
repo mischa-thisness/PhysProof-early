@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T23:25:39.007659+00:00",
+  "generated": "2026-10-10T02:25:15.619926+00:00",
   "root": "PhysProof",
   "thresholds": {
     "sigma": 1000.0,
@@ -696,12 +696,12 @@
     }
   ],
   "stats": {
-    "files_scanned": 664,
-    "measurements_found": 381,
-    "instances_found": 241,
-    "instances_resolved": 241,
-    "instances_numeric": 240,
-    "theorems_scanned": 11376,
+    "files_scanned": 676,
+    "measurements_found": 386,
+    "instances_found": 245,
+    "instances_resolved": 245,
+    "instances_numeric": 241,
+    "theorems_scanned": 11450,
     "stub_props": 52,
     "findings_count": 26,
     "informational_count": 32,
@@ -724,6 +724,24 @@
         "file": "PhysProof/Validation/CosmologyGravity/HawkingRadiatedEnergy.lean",
         "line": 57,
         "bound": "Set.Icc 0 (radiatedEnergyBound (gw150914_primary_initial_mass.value : \u211d) (gw150914_secondary_initial_mass.value : \u211d))"
+      },
+      {
+        "alpha": "Erven2014MerminTest",
+        "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+        "line": 184,
+        "bound": "Set.Ioc 2 \u2016Quantum.MerminGHZ.merminOp\u2016"
+      },
+      {
+        "alpha": "Hamel2014MerminTest",
+        "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+        "line": 188,
+        "bound": "Set.Ioc 2 \u2016Quantum.MerminGHZ.merminOp\u2016"
+      },
+      {
+        "alpha": "Williams2017CapacityTest",
+        "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+        "line": 73,
+        "bound": "Set.Ioc (Real.logb 2 3) (Real.logb 2 4)"
       }
     ],
     "unparsed_measurements": []

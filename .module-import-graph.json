@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T23:23:24.526238+00:00",
+  "generated": "2026-10-10T02:25:00.576762+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -511,14 +511,21 @@
     "PhysProof.Physics.Quantum.FreeKinetic",
     "PhysProof.Physics.Quantum.FreeKineticCore",
     "PhysProof.Physics.Quantum.FreeKineticResolvent",
+    "PhysProof.Physics.Quantum.GridBellControl",
+    "PhysProof.Physics.Quantum.GridBellGate",
+    "PhysProof.Physics.Quantum.GridCircuitEntropy",
     "PhysProof.Physics.Quantum.GridComplementEntropy",
+    "PhysProof.Physics.Quantum.GridCrossingEntropy",
+    "PhysProof.Physics.Quantum.GridEdgeCircuit",
     "PhysProof.Physics.Quantum.GridEdgeGround",
     "PhysProof.Physics.Quantum.GridEntropy",
     "PhysProof.Physics.Quantum.GridLocalAction",
     "PhysProof.Physics.Quantum.GridLocalOperator",
     "PhysProof.Physics.Quantum.GridLocalSupport",
     "PhysProof.Physics.Quantum.GridLocalUnitary",
+    "PhysProof.Physics.Quantum.GridNestedReduction",
     "PhysProof.Physics.Quantum.GridProductGround",
+    "PhysProof.Physics.Quantum.GridRegionState",
     "PhysProof.Physics.Quantum.GridState",
     "PhysProof.Physics.Quantum.GridUnitaryGround",
     "PhysProof.Physics.Quantum.GroverThreeQubit",
@@ -543,6 +550,7 @@
     "PhysProof.Targets.DigitalPhysicsBootstrap",
     "PhysProof.Targets.GrandUnification",
     "PhysProof.Targets.GridAreaLaw",
+    "PhysProof.Targets.GridCircuitBoundary",
     "PhysProof.Targets.HolographicEntropy",
     "PhysProof.Targets.HolographicEntropyCone",
     "PhysProof.Targets.ItFromBitBridge",
@@ -613,6 +621,7 @@
     "PhysProof.Validation.ParticlePhysics.GUTTest",
     "PhysProof.Validation.ParticlePhysics.GlueballTest",
     "PhysProof.Validation.ParticlePhysics.HiggsTest",
+    "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
     "PhysProof.Validation.ParticlePhysics.HydrogenLikeLadderTest",
     "PhysProof.Validation.ParticlePhysics.HydrogenSpectrumTest",
     "PhysProof.Validation.ParticlePhysics.LambShiftTest",
@@ -638,17 +647,20 @@
     "PhysProof.Validation.QuantumGravity.MyrheimMeyerTest",
     "PhysProof.Validation.QuantumGravity.SpinNetworkTest",
     "PhysProof.Validation.QuantumInfo.AharonovBohmTest",
+    "PhysProof.Validation.QuantumInfo.AntibunchingSourceTest",
     "PhysProof.Validation.QuantumInfo.CHSHCorpusTest",
     "PhysProof.Validation.QuantumInfo.CHSHPrediction",
     "PhysProof.Validation.QuantumInfo.DerivedQuantumBenchmarks",
     "PhysProof.Validation.QuantumInfo.HBTCoherenceTest",
     "PhysProof.Validation.QuantumInfo.HOMDipTest",
     "PhysProof.Validation.QuantumInfo.IdentityCapacityBenchmark",
+    "PhysProof.Validation.QuantumInfo.MerminCorpusTest",
     "PhysProof.Validation.QuantumInfo.MerminGHZTest",
     "PhysProof.Validation.QuantumInfo.QuantumAlgorithmBenchmarksTest",
     "PhysProof.Validation.QuantumInfo.QuantumDarwinismTest",
     "PhysProof.Validation.QuantumInfo.SorkinThreeSlitTest",
     "PhysProof.Validation.QuantumInfo.SuperDenseCodingTest",
+    "PhysProof.Validation.QuantumInfo.SuperdenseCapacityTest",
     "PhysProof.Validation.QuantumInfo.TeleportationTest",
     "PhysProof.Validation.QuantumSpeedLimitDatumTest",
     "PhysProof.Validation.QuantumSpeedLimitTest",
@@ -4665,8 +4677,44 @@
       "to": "PhysProof.Analysis.UnboundedOperator.ConjugateBoundedRange"
     },
     {
+      "from": "PhysProof.Physics.Quantum.GridBellControl",
+      "to": "PhysProof.Physics.Quantum.GridRegionState"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridBellControl",
+      "to": "PhysProof.Physics.Quantum.GridProductGround"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridBellGate",
+      "to": "PhysProof.Physics.Quantum.GridBellControl"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridBellGate",
+      "to": "PhysProof.Physics.Quantum.GridEdgeGround"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridCircuitEntropy",
+      "to": "PhysProof.Physics.Quantum.GridCrossingEntropy"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridCircuitEntropy",
+      "to": "PhysProof.Physics.Quantum.GridBellGate"
+    },
+    {
       "from": "PhysProof.Physics.Quantum.GridComplementEntropy",
       "to": "PhysProof.Physics.Quantum.GridEntropy"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridCrossingEntropy",
+      "to": "PhysProof.Physics.Quantum.GridNestedReduction"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridCrossingEntropy",
+      "to": "PhysProof.Physics.Quantum.GridComplementEntropy"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridEdgeCircuit",
+      "to": "PhysProof.Physics.Quantum.GridCircuitEntropy"
     },
     {
       "from": "PhysProof.Physics.Quantum.GridEdgeGround",
@@ -4697,8 +4745,20 @@
       "to": "PhysProof.Physics.Quantum.GridLocalAction"
     },
     {
+      "from": "PhysProof.Physics.Quantum.GridNestedReduction",
+      "to": "PhysProof.Physics.Quantum.GridLocalSupport"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridNestedReduction",
+      "to": "PhysProof.Physics.Quantum.LocalEntropyChange"
+    },
+    {
       "from": "PhysProof.Physics.Quantum.GridProductGround",
       "to": "PhysProof.Physics.Quantum.GridEntropy"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.GridRegionState",
+      "to": "PhysProof.Physics.Quantum.GridNestedReduction"
     },
     {
       "from": "PhysProof.Physics.Quantum.GridUnitaryGround",
@@ -4967,6 +5027,14 @@
     {
       "from": "PhysProof.Targets.GridAreaLaw",
       "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Targets.GridCircuitBoundary",
+      "to": "PhysProof.Targets.GridAreaLaw"
+    },
+    {
+      "from": "PhysProof.Targets.GridCircuitBoundary",
+      "to": "PhysProof.Physics.Quantum.GridEdgeCircuit"
     },
     {
       "from": "PhysProof.Targets.HolographicEntropy",
@@ -5706,6 +5774,10 @@
     },
     {
       "from": "PhysProof.Validation.Omnibus",
+      "to": "PhysProof.Validation.FundamentalConstantsTest"
+    },
+    {
+      "from": "PhysProof.Validation.Omnibus",
       "to": "PhysProof.Validation.HeisenbergMetrologyTest"
     },
     {
@@ -5775,6 +5847,10 @@
     {
       "from": "PhysProof.Validation.Omnibus",
       "to": "PhysProof.Validation.ParticlePhysics.HiggsTest"
+    },
+    {
+      "from": "PhysProof.Validation.Omnibus",
+      "to": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test"
     },
     {
       "from": "PhysProof.Validation.Omnibus",
@@ -5874,6 +5950,10 @@
     },
     {
       "from": "PhysProof.Validation.Omnibus",
+      "to": "PhysProof.Validation.QuantumInfo.AntibunchingSourceTest"
+    },
+    {
+      "from": "PhysProof.Validation.Omnibus",
       "to": "PhysProof.Validation.QuantumInfo.CHSHCorpusTest"
     },
     {
@@ -5883,6 +5963,10 @@
     {
       "from": "PhysProof.Validation.Omnibus",
       "to": "PhysProof.Validation.QuantumInfo.HOMDipTest"
+    },
+    {
+      "from": "PhysProof.Validation.Omnibus",
+      "to": "PhysProof.Validation.QuantumInfo.MerminCorpusTest"
     },
     {
       "from": "PhysProof.Validation.Omnibus",
@@ -5903,6 +5987,10 @@
     {
       "from": "PhysProof.Validation.Omnibus",
       "to": "PhysProof.Validation.QuantumInfo.SuperDenseCodingTest"
+    },
+    {
+      "from": "PhysProof.Validation.Omnibus",
+      "to": "PhysProof.Validation.QuantumInfo.SuperdenseCapacityTest"
     },
     {
       "from": "PhysProof.Validation.Omnibus",
@@ -6079,6 +6167,14 @@
     {
       "from": "PhysProof.Validation.ParticlePhysics.HiggsTest",
       "to": "PhysProof.Validation.TestablePrediction"
+    },
+    {
+      "from": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
+      "to": "PhysProof.Validation.ParticlePhysics.SpectralTest"
+    },
+    {
+      "from": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Validation.ParticlePhysics.HydrogenLikeLadderTest",
@@ -6357,6 +6453,14 @@
       "to": "PhysProof.Physics.CondensedMatter.JosephsonRelation"
     },
     {
+      "from": "PhysProof.Validation.QuantumInfo.AntibunchingSourceTest",
+      "to": "PhysProof.Validation.QuantumInfo.HBTCoherenceTest"
+    },
+    {
+      "from": "PhysProof.Validation.QuantumInfo.AntibunchingSourceTest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.QuantumInfo.CHSHCorpusTest",
       "to": "PhysProof.Validation.TestablePrediction"
     },
@@ -6425,6 +6529,18 @@
       "to": "PhysProof.Validation.InformationTheoryBenchmarksTest"
     },
     {
+      "from": "PhysProof.Validation.QuantumInfo.MerminCorpusTest",
+      "to": "PhysProof.Validation.TestablePrediction"
+    },
+    {
+      "from": "PhysProof.Validation.QuantumInfo.MerminCorpusTest",
+      "to": "PhysProof.Physics.Quantum.MerminGHZ"
+    },
+    {
+      "from": "PhysProof.Validation.QuantumInfo.MerminCorpusTest",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Validation.QuantumInfo.MerminGHZTest",
       "to": "PhysProof.Validation.TestablePrediction"
     },
@@ -6475,6 +6591,14 @@
     {
       "from": "PhysProof.Validation.QuantumInfo.SuperDenseCodingTest",
       "to": "PhysProof.Physics.Quantum.MerminGHZ"
+    },
+    {
+      "from": "PhysProof.Validation.QuantumInfo.SuperdenseCapacityTest",
+      "to": "PhysProof.Validation.QuantumInfo.SuperDenseCodingTest"
+    },
+    {
+      "from": "PhysProof.Validation.QuantumInfo.SuperdenseCapacityTest",
+      "to": "PhysProof.Util.AssertPureKernel"
     },
     {
       "from": "PhysProof.Validation.QuantumInfo.TeleportationTest",
@@ -6567,6 +6691,22 @@
     {
       "from": "PhysProof.Validation.Unified",
       "to": "PhysProof.Validation.QuantumInfo.CHSHPrediction"
+    },
+    {
+      "from": "PhysProof.Validation.Unified",
+      "to": "PhysProof.Validation.QuantumInfo.MerminCorpusTest"
+    },
+    {
+      "from": "PhysProof.Validation.Unified",
+      "to": "PhysProof.Validation.QuantumInfo.AntibunchingSourceTest"
+    },
+    {
+      "from": "PhysProof.Validation.Unified",
+      "to": "PhysProof.Validation.QuantumInfo.SuperdenseCapacityTest"
+    },
+    {
+      "from": "PhysProof.Validation.Unified",
+      "to": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test"
     },
     {
       "from": "PhysProof.Validation.VericodingTest",
@@ -6670,15 +6810,15 @@
     }
   ],
   "stats": {
-    "node_count": 664,
-    "edge_count": 1500,
-    "external_count": 415,
-    "total_bytes": 20200960,
-    "avg_bytes_per_module": 30423.1,
-    "root_count": 121,
+    "node_count": 676,
+    "edge_count": 1532,
+    "external_count": 416,
+    "total_bytes": 20283022,
+    "avg_bytes_per_module": 30004.5,
+    "root_count": 118,
     "leaf_count": 60,
-    "max_fan_in": 225,
-    "max_fan_out": 83,
+    "max_fan_in": 229,
+    "max_fan_out": 88,
     "subareas": {
       "Algebra": 6,
       "Analysis": 126,
@@ -6692,11 +6832,11 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
-      "Physics": 114,
-      "Targets": 17,
+      "Physics": 121,
+      "Targets": 18,
       "Topology": 2,
       "Util": 5,
-      "Validation": 96,
+      "Validation": 100,
       "Wheeler": 8
     },
     "top_external_imports": [
@@ -6864,11 +7004,11 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        225
+        229
       ],
       [
         "PhysProof.Validation.TestablePrediction",
-        84
+        85
       ],
       [
         "PhysProof.Linter",
@@ -6931,11 +7071,11 @@
         8
       ],
       [
-        "PhysProof.Analysis.UnboundedOperator.Adjoint",
-        7
+        "PhysProof.Validation.FundamentalConstantsTest",
+        8
       ],
       [
-        "PhysProof.Validation.FundamentalConstantsTest",
+        "PhysProof.Analysis.UnboundedOperator.Adjoint",
         7
       ],
       [
@@ -6946,7 +7086,7 @@
     "top_fan_out": [
       [
         "PhysProof.Validation.Omnibus",
-        83
+        88
       ],
       [
         "PhysProof.Targets.PregeometryTarget",
@@ -7126,13 +7266,10 @@
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
     "PhysProof.Physics.Quantum.CloningOptimality",
     "PhysProof.Physics.Quantum.CoulombCharge",
-    "PhysProof.Physics.Quantum.GridComplementEntropy",
-    "PhysProof.Physics.Quantum.GridEdgeGround",
-    "PhysProof.Physics.Quantum.LocalEntropyChange",
     "PhysProof.Targets.CapstoneVacuityAudit",
     "PhysProof.Targets.ConstructiveProofChain",
     "PhysProof.Targets.GrandUnification",
-    "PhysProof.Targets.GridAreaLaw",
+    "PhysProof.Targets.GridCircuitBoundary",
     "PhysProof.Targets.ItFromBitUAT",
     "PhysProof.Targets.PregeometryTarget",
     "PhysProof.Targets.SpectralGapHierarchy",

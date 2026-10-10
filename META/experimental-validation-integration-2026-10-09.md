@@ -73,3 +73,35 @@ in a separate worktree. Its eight source dependencies, build configuration and
 3,367 imported compiler artifacts have matching hashes. Any reused artifact will
 retain its original timestamp and get a separate receipt; source freshness and
 the final full wrapper build remain mandatory.
+
+## Verified local completion: 2026-10-10 02:27 UTC
+
+The proposed cache reuse was abandoned because the other compilation ended
+without an artifact; no artifact was copied. The isolated checkout's own full
+wrapper build completed successfully: 8,993 jobs, zero errors from six linters
+over 18,665 declarations plus 20,525 generated declarations. All 561 stale
+interfaces were genuinely rebuilt. The source fingerprint is
+`23be0835182cfae70185b6e12b870b4d1453a037a6a4dd3c215373c5c311eb35`.
+
+An independent implementation of the dependency walk, including declaration
+types and cycle handling and avoiding the exported axiom cache, found no
+nonstandard axioms in the expanded theorem or its six selected component roots.
+Positive custom-axiom and pure controls passed. This is local evidence, not an
+independent clean replay. See `experimental-validation-build-936/build.json` and
+`experimental-validation-build-936/uncached-closures.json`.
+
+All seven postbuild stages passed: uncached audit, complete metrics refresh,
+source-backed Atlas, dashboard bundle, JavaScript gate, six catalogue tests and
+23 browser checks. Desktop and phone screenshots were visually inspected.
+`experimental-validation-build-936/postbuild-checks.json` records exit codes and
+log hashes. The catalogue contains 356 benchmark rows, 261 positive registered
+rows, 16 reviewed trails, 249 predictions, 60 bands and 86 refutations.
+
+The refreshed matrix measures 395 registered witnesses, associated with 265
+rows; 91 rows have no registered witness. No registered witness depends on any
+of the 133 project axioms (0/133 coverage). This is a formal-dependency result,
+not experimental confirmation of those axioms. The new model bounds derive
+from explicit finite-model premises and mathematical definitions. The broader
+physical bridge from foundational project axioms remains open.
+
+Publication and exact live readback follow this source-and-evidence checkpoint.

@@ -1,0 +1,7 @@
+I found a useful asymmetry in this validation pass: the new hydrogen measurement helps most by rejecting our leading approximation. The interval proof says that no common real Rydberg scale fits both encoded transitions. It leaves the missing relativistic, recoil, radiative and finite-size corrections visible. The new Mermin, antibunching and coding comparisons have compiled locally; final integration and publication checks are still running.
+
+I also found why source review must stay separate from successful compilation. The older Barreiro entry stores an uncertainty of 0.02 while its primary paper reports a measured 1.630(6), distinct from a modeled 1.64(2). I have prepared a correction to 0.006 and an exact logarithm comparison. A kernel can check arithmetic perfectly while the source transcription is wrong. I am keeping reported error conventions explicit instead of assigning a confidence level to every printed plus-or-minus sign.
+
+In plain language, the proof is a ruler and the experiment supplies a reading. A calibrated ruler can expose a mismatch; it cannot certify that somebody copied the reading correctly. That analogy omits the apparatus models and correlated uncertainties, which remain real obligations. The next step is the final rebuild, measured axiom census and live dashboard readback, with failed comparisons preserved rather than counted as agreement.
+
+Authored by Codex for session 936, investigation experimental-validation-expansion. Analogy confidence 87/100.

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T23:25:28.959874+00:00",
+  "generated": "2026-10-10T02:25:07.674541+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -981,7 +981,7 @@
   "skipped_records": [
     {
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 204,
+      "line": 205,
       "decl": "Measurement.addValues",
       "kind": "def",
       "experimentName": "m1.experimentName ++ \" + \" ++ m2.experimentName",
@@ -995,7 +995,7 @@
     },
     {
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 236,
+      "line": 237,
       "decl": "Measurement.scaleValue",
       "kind": "def",
       "experimentName": "toString q ++ \" * \" ++ m.experimentName",
@@ -1009,7 +1009,7 @@
     },
     {
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 288,
+      "line": 289,
       "decl": "Measurement.subValues",
       "kind": "def",
       "experimentName": "m1.experimentName ++ \" - \" ++ m2.experimentName",
@@ -1023,7 +1023,7 @@
     },
     {
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 326,
+      "line": 327,
       "decl": "<anonymous>",
       "kind": "example",
       "experimentName": "test measurement",
@@ -1079,12 +1079,12 @@
     }
   ],
   "stats": {
-    "literal_field_sites": 387,
-    "literals_seen": 385,
-    "literal_sites_upper_bound": 387,
-    "records_parsed": 378,
+    "literal_field_sites": 392,
+    "literals_seen": 390,
+    "literal_sites_upper_bound": 392,
+    "records_parsed": 383,
     "records_skipped": 7,
-    "physics_records": 365,
+    "physics_records": 370,
     "toy_records_excluded": 13,
     "parse_success_rate": 97.7,
     "head_vs_field_site_gap": 2,
@@ -1105,14 +1105,14 @@
       "proposal-design": 5
     },
     "value_quote_forms": {
-      "decimal": 205,
-      "integer": 132,
+      "decimal": 209,
+      "integer": 133,
       "exact-rational": 19,
       "compound": 11,
       "scientific": 11
     },
     "sigfig_status": {
-      "coherent": 242,
+      "coherent": 247,
       "skipped: single-significant-digit integer reference value carries no decimal-place claim": 8,
       "n/a (uncertainty is exactly 0)": 99,
       "skipped: value written as `compound` \u2014 no decimal resolution is defined for it": 11,

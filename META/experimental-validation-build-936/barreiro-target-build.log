@@ -1,0 +1,272 @@
+ℹ [8264/8274] Replayed PhysProof.Physics.Quantum.Pauli
+info: PhysProof/Physics/Quantum/Pauli.lean:262:0: σX_mul_σX : σX * σX = 1
+info: PhysProof/Physics/Quantum/Pauli.lean:263:0: σX_mul_σY : σX * σY = Complex.I • σZ
+info: PhysProof/Physics/Quantum/Pauli.lean:264:0: σX_σY_commutator : σX * σY - σY * σX = (2 * Complex.I) • σZ
+info: PhysProof/Physics/Quantum/Pauli.lean:265:0: σX_isHermitian : σX.IsHermitian
+info: PhysProof/Physics/Quantum/Pauli.lean:266:0: trace_σZ : σZ.trace = 0
+info: PhysProof/Physics/Quantum/Pauli.lean:270:0: 'PhysProof.Quantum.Pauli.σX_mul_σY' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/Quantum/Pauli.lean:271:0: 'PhysProof.Quantum.Pauli.σX_σY_commutator' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: PhysProof/Physics/Quantum/Pauli.lean:272:0: 'PhysProof.Quantum.Pauli.σY_isHermitian' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [8265/8274] Replayed PhysProof.Physics.Quantum.TsirelsonBound
+info: PhysProof/Physics/Quantum/TsirelsonBound.lean:267:0: @norm_le_two_sqrt_two_of_normSq_le_eight : ∀ {E : Type u_2} [inst : NormedRing E] [inst_1 : StarRing E] [CStarRing E]
+  (C : E), IsSelfAdjoint C → ‖C * C‖ ≤ 8 → ‖C‖ ≤ 2 * √2
+info: PhysProof/Physics/Quantum/TsirelsonBound.lean:268:0: @chsh_operator_sq : ∀ {R : Type u_2} [inst : Ring R] (a₀ a₁ b₀ b₁ : R),
+  a₀ * a₀ = 1 →
+    a₁ * a₁ = 1 →
+      b₀ * b₀ = 1 →
+        b₁ * b₁ = 1 →
+          Commute a₀ b₀ →
+            Commute a₀ b₁ →
+              Commute a₁ b₀ →
+                Commute a₁ b₁ →
+                  (a₀ * b₀ + a₀ * b₁ + a₁ * b₀ - a₁ * b₁) * (a₀ * b₀ + a₀ * b₁ + a₁ * b₀ - a₁ * b₁) =
+                    4 - (a₀ * a₁ - a₁ * a₀) * (b₀ * b₁ - b₁ * b₀)
+info: PhysProof/Physics/Quantum/TsirelsonBound.lean:269:0: @norm_commutator_le_two : ∀ {E : Type u_2} [inst : NormedRing E] [inst_1 : StarRing E] [CStarRing E] (x y : E),
+  ‖x‖ ≤ 1 → ‖y‖ ≤ 1 → ‖x * y - y * x‖ ≤ 2
+info: PhysProof/Physics/Quantum/TsirelsonBound.lean:270:0: @norm_selfAdjoint_involution_le_one : ∀ {E : Type u_2} [inst : NormedRing E] [inst_1 : StarRing E] [CStarRing E]
+  [Nontrivial E] (a : E), IsSelfAdjoint a → a * a = 1 → ‖a‖ ≤ 1
+info: PhysProof/Physics/Quantum/TsirelsonBound.lean:271:0: @chsh_tsirelson_ceiling : ∀ {E : Type u_2} [inst : NormedRing E] [inst_1 : StarRing E] [CStarRing E] [Nontrivial E]
+  (a₀ a₁ b₀ b₁ : E),
+  IsSelfAdjoint a₀ →
+    IsSelfAdjoint a₁ →
+      IsSelfAdjoint b₀ →
+        IsSelfAdjoint b₁ →
+          a₀ * a₀ = 1 →
+            a₁ * a₁ = 1 →
+              b₀ * b₀ = 1 →
+                b₁ * b₁ = 1 →
+                  Commute a₀ b₀ →
+                    Commute a₀ b₁ → Commute a₁ b₀ → Commute a₁ b₁ → ‖a₀ * b₀ + a₀ * b₁ + a₁ * b₀ - a₁ * b₁‖ ≤ 2 * √2
+info: PhysProof/Physics/Quantum/TsirelsonBound.lean:272:0: PhysProof.Tsirelson.sqrt_eight_eq : √8 = 2 * √2
+info: PhysProof/Physics/Quantum/TsirelsonBound.lean:276:0: 'PhysProof.Tsirelson.chsh_operator_sq' depends on axioms: [propext]
+info: PhysProof/Physics/Quantum/TsirelsonBound.lean:277:0: 'PhysProof.Tsirelson.chsh_tsirelson_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+⚠ [8266/8274] Replayed PhysProof.Physics.Quantum.MerminGHZ
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:134:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:142:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:150:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:159:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:168:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:178:2: The `show` tactic should only be used to indicate intermediate goal states for readability.
+However, this tactic invocation changed the goal. Please use `change` instead for these purposes.
+
+Note: This linter can be disabled with `set_option linter.style.show false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:262:42: This simp argument is unused:
+  e1
+
+Hint: Omit it from the simp argument list.
+  simp [σZ, e0, e̵1̵,̵ ̵Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:264:38: This simp argument is unused:
+  e0
+
+Hint: Omit it from the simp argument list.
+  simp [σZ, e0̵,̵ ̵e̵1, Matrix.mulVec, dotProduct, Fin.sum_univ_two]
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:395:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:498:67: This simp argument is unused:
+  smul_smul
+
+Hint: Omit it from the simp argument list.
+  simp only [singletState, Matrix.mulVec_sub, kron_mulVec_vKron, σZ_mulVec_e0, σZ_mulVec_e1,
+  ̲  ̲ ̲ ̲smul_vKron_left, s̵m̵u̵l̵_̵v̵K̵r̵o̵n̵_̵r̵i̵g̵h̵t̵,̵ ̵s̵m̵u̵l̵_̵s̵m̵u̵l̵]̵s̲m̲u̲l̲_̲v̲K̲r̲o̲n̲_̲r̲i̲g̲h̲t̲]̲
+
+Note: This linter can be disabled with `set_option linter.unusedSimpArgs false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:8:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:36:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:38:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Physics/Quantum/MerminGHZ.lean:39:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8269/8274] Replayed PhysProof.Foundations.Units
+warning: PhysProof/Foundations/Units.lean:183:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:184:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:186:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:201:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:204:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:205:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:206:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:207:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:208:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:211:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:212:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:213:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:214:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:218:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:219:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:221:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+info: PhysProof/Foundations/Units.lean:519:0: Quantity.ofReal Dimension.energy 1 : Quantity Dimension.energy
+info: PhysProof/Foundations/Units.lean:520:0: @Quantity.mul : {d e : Dimension} → Quantity d → Quantity e → Quantity (d + e)
+info: PhysProof/Foundations/Units.lean:521:0: @Quantity.cast : {d e : Dimension} → d = e → Quantity d → Quantity e
+warning: PhysProof/Foundations/Units.lean:9:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:10:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:59:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:61:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:62:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:84:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:90:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:94:100: This line exceeds the 100 character limit, please shorten it!
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+warning: PhysProof/Foundations/Units.lean:95:100: This line exceeds the 100 character limit, please shorten it!
+You can use "string gaps" to format long strings: within a string quotation, using a '\' at the end of a line allows you to continue the string on the following line, removing all intervening whitespace.
+
+Note: This linter can be disabled with `set_option linter.style.longLine false`
+ℹ [8270/8274] Replayed PhysProof.Validation.Measurement
+info: PhysProof/Validation/Measurement.lean:312:0: PhysProof.Measurement : Type
+info: PhysProof/Validation/Measurement.lean:313:0: PhysProof.Measurement.interval (m : Measurement) : Set ℝ
+info: PhysProof/Validation/Measurement.lean:314:0: PhysProof.Measurement.interval_nonempty (m : Measurement) : ↑m.value - ↑m.uncertainty ≤ ↑m.value + ↑m.uncertainty
+info: PhysProof/Validation/Measurement.lean:315:0: PhysProof.Measurement.value_mem_interval (m : Measurement) : ↑m.value ∈ m.interval
+info: PhysProof/Validation/Measurement.lean:316:0: PhysProof.Measurement.addValues (m1 m2 : Measurement) : Measurement
+info: PhysProof/Validation/Measurement.lean:317:0: PhysProof.Measurement.addValues_interval_contains (m1 m2 : Measurement) (x y : ℝ) (hx : x ∈ m1.interval)
+  (hy : y ∈ m2.interval) : x + y ∈ (m1.addValues m2).interval
+info: PhysProof/Validation/Measurement.lean:318:0: PhysProof.Measurement.scaleValue (q : ℚ) (m : Measurement) : Measurement
+info: PhysProof/Validation/Measurement.lean:319:0: PhysProof.Measurement.scaleValue_interval_contains (q : ℚ) (m : Measurement) (x : ℝ) (hx : x ∈ m.interval) :
+  ↑q * x ∈ (Measurement.scaleValue q m).interval
+info: PhysProof/Validation/Measurement.lean:320:0: PhysProof.Measurement.subValues (m1 m2 : Measurement) : Measurement
+info: PhysProof/Validation/Measurement.lean:321:0: PhysProof.Measurement.subValues_interval_contains (m1 m2 : Measurement) (x y : ℝ) (hx : x ∈ m1.interval)
+  (hy : y ∈ m2.interval) : x - y ∈ (m1.subValues m2).interval
+ℹ [8271/8274] Replayed PhysProof.Validation.Consistency
+info: PhysProof/Validation/Consistency.lean:207:0: PhysProof.Measurement.consistentWith (m : Measurement) (bound : Set ℝ) : Prop
+info: PhysProof/Validation/Consistency.lean:208:0: PhysProof.Measurement.consistentWith_Icc_iff (m : Measurement) (lo hi : ℝ) :
+  m.consistentWith (Set.Icc lo hi) ↔ lo ≤ ↑m.value - ↑m.uncertainty ∧ ↑m.value + ↑m.uncertainty ≤ hi
+info: PhysProof/Validation/Consistency.lean:209:0: PhysProof.Measurement.consistentWith_Icc (m : Measurement) (lo hi : ℝ) (hlo : lo ≤ ↑m.value - ↑m.uncertainty)
+  (hhi : ↑m.value + ↑m.uncertainty ≤ hi) : m.consistentWith (Set.Icc lo hi)
+info: PhysProof/Validation/Consistency.lean:210:0: PhysProof.Measurement.consistentWith_mono {m : Measurement} {B1 B2 : Set ℝ} (h : m.consistentWith B1) (hsub : B1 ⊆ B2) :
+  m.consistentWith B2
+info: PhysProof/Validation/Consistency.lean:211:0: PhysProof.Measurement.disjointFrom (m₁ m₂ : Measurement) : Prop
+info: PhysProof/Validation/Consistency.lean:212:0: PhysProof.Measurement.disjointFrom_of_upper_lt_lower (m₁ m₂ : Measurement)
+  (h : ↑m₁.value + ↑m₁.uncertainty < ↑m₂.value - ↑m₂.uncertainty) : m₁.disjointFrom m₂
+info: PhysProof/Validation/Consistency.lean:213:0: PhysProof.Measurement.disjointFrom_of_upper_lt_lower' (m₁ m₂ : Measurement)
+  (h : ↑m₂.value + ↑m₂.uncertainty < ↑m₁.value - ↑m₁.uncertainty) : m₁.disjointFrom m₂
+info: PhysProof/Validation/Consistency.lean:214:0: PhysProof.Measurement.no_common_value_of_disjoint (m₁ m₂ : Measurement) (hd : m₁.disjointFrom m₂) :
+  ¬∃ x ∈ m₁.interval, x ∈ m₂.interval
+ℹ [8272/8274] Replayed PhysProof.Validation.TestablePrediction
+info: PhysProof/Validation/TestablePrediction.lean:173:0: TestablePrediction : Type u_1 → Type
+info: PhysProof/Validation/TestablePrediction.lean:174:0: @TestablePrediction.isConsistent : {alpha : Type u_1} → [inst : TestablePrediction alpha] → Prop
+info: PhysProof/Validation/TestablePrediction.lean:175:0: @TestablePrediction.falsify : ∀ {alpha : Type u_1} [inst : TestablePrediction alpha] {T : Prop},
+  (T → TestablePrediction.isConsistent) → ¬TestablePrediction.isConsistent → ¬T
+ℹ [8273/8274] Built PhysProof.Validation.QuantumInfo.SuperDenseCodingTest (3.3s)
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:377:0: PhysProof.barreiro_2008_sdc_capacity : Measurement
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:378:0: PhysProof.sdc_linear_optics_classical_bound : Measurement
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:379:0: PhysProof.sdc_quantum_theoretical_maximum : Measurement
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:380:0: PhysProof.barreiro_2008_sdc_capacity_value : ↑barreiro_2008_sdc_capacity.value = 163 / 100
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:381:0: PhysProof.sdc_linear_optics_classical_bound_value : ↑sdc_linear_optics_classical_bound.value = 1585 / 1000
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:382:0: PhysProof.sdc_quantum_theoretical_maximum_value : ↑sdc_quantum_theoretical_maximum.value = 2
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:383:0: PhysProof.barreiro_beats_linear_optics_bound :
+  ↑sdc_linear_optics_classical_bound.value < ↑barreiro_2008_sdc_capacity.value
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:384:0: PhysProof.barreiro_below_quantum_maximum : ↑barreiro_2008_sdc_capacity.value < ↑sdc_quantum_theoretical_maximum.value
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:385:0: PhysProof.linear_optics_below_quantum_maximum :
+  ↑sdc_linear_optics_classical_bound.value < ↑sdc_quantum_theoretical_maximum.value
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:386:0: PhysProof.Barreiro2008SDCTest : Type
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:387:0: PhysProof.SDCLinearOpticsBoundTest : Type
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:388:0: PhysProof.SDCQuantumMaxTest : Type
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:389:0: PhysProof.barreiro2008SDCTest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:390:0: PhysProof.sdcLinearOpticsBoundTest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:391:0: PhysProof.sdcQuantumMaxTest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:392:0: PhysProof.trans_quantum_sdc_rate_falsified : ¬barreiro_2008_sdc_capacity.consistentWith (Set.Ici (21 / 10))
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:393:0: PhysProof.sdc_capacity_hierarchy :
+  sdc_linear_optics_classical_bound.value < barreiro_2008_sdc_capacity.value ∧
+    barreiro_2008_sdc_capacity.value < sdc_quantum_theoretical_maximum.value
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:431:0: PhysProof.barreiro_long_chain_strict_between_bounds :
+  ↑sdc_linear_optics_classical_bound.value + ↑sdc_linear_optics_classical_bound.uncertainty <
+      ↑barreiro_2008_sdc_capacity.value - ↑barreiro_2008_sdc_capacity.uncertainty ∧
+    ↑barreiro_2008_sdc_capacity.value + ↑barreiro_2008_sdc_capacity.uncertainty < ↑sdc_quantum_theoretical_maximum.value
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:469:0: PhysProof.log2_four_eq_two : Real.logb 2 4 = 2
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:470:0: PhysProof.sdc_quantum_max_matches_derived :
+  ↑sdc_quantum_theoretical_maximum.value = Real.logb 2 4 ∧
+    star Quantum.MerminGHZ.bellPhiPlus ⬝ᵥ Quantum.MerminGHZ.bellPsiPlus = 0 ∧
+      star Quantum.MerminGHZ.bellPhiPlus ⬝ᵥ Quantum.MerminGHZ.bellPhiMinus = 0 ∧
+        star Quantum.MerminGHZ.bellPhiPlus ⬝ᵥ Quantum.MerminGHZ.singletState = 0 ∧
+          star Quantum.MerminGHZ.bellPsiPlus ⬝ᵥ Quantum.MerminGHZ.bellPhiMinus = 0 ∧
+            star Quantum.MerminGHZ.bellPsiPlus ⬝ᵥ Quantum.MerminGHZ.singletState = 0 ∧
+              star Quantum.MerminGHZ.bellPhiMinus ⬝ᵥ Quantum.MerminGHZ.singletState = 0
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:542:0: PhysProof.sdc_log2_three_bracket : 1584 / 1000 < Real.logb 2 3 ∧ Real.logb 2 3 < 1586 / 1000
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:543:0: PhysProof.sdc_linear_optics_bound_matches_derived :
+  |↑sdc_linear_optics_classical_bound.value - Real.logb 2 3| ≤ ↑sdc_linear_optics_classical_bound.uncertainty ∧
+    Real.logb 2 3 ∈ TestablePrediction.theoreticalBound SDCLinearOpticsBoundTest
+info: PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean:561:0: PhysProof.barreiro2008_window_matches_derived :
+  barreiro_2008_sdc_capacity.consistentWith (Set.Ioc (Real.logb 2 3) (Real.logb 2 4))
+ℹ [8274/8274] Built PhysProof.Validation.QuantumInfo.SuperdenseCapacityTest (2.9s)
+info: PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean:112:0: PhysProof.williams2017_sdc_capacity : Measurement
+info: PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean:113:0: PhysProof.williams2017CapacityTest_consistent : TestablePrediction.isConsistent
+info: PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean:114:0: PhysProof.superdense_capacity_certificate : SuperdenseCapacityCertificate
+Build completed successfully (8274 jobs).

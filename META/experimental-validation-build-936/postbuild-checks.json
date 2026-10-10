@@ -1,0 +1,136 @@
+{
+  "status": "complete",
+  "at": "2026-10-10T02:27:30.246560+00:00",
+  "checks": [
+    {
+      "check": "uncached-closures",
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "/tmp/physproof-expanded-closure-audit.py"
+      ],
+      "log": "META/experimental-validation-build-936/final-uncached-closures.log",
+      "log_sha256": "4c426869097adca41cb14c2b1d339e6c03ac42c6f17b7824b840b86e16092c73"
+    },
+    {
+      "check": "metrics-payload",
+      "exit_code": 0,
+      "command": [
+        "bash",
+        "scripts/push-dashboard.sh"
+      ],
+      "log": "META/experimental-validation-build-936/final-metrics-payload.log",
+      "log_sha256": "609b2a41d737c0073efe244a088bcc8054fbde21014f0f986ec63cd90e6569c4"
+    },
+    {
+      "check": "proof-atlas",
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "scripts/build-proof-atlas.py",
+        "--out",
+        ".proof-atlas",
+        "--summary"
+      ],
+      "log": "META/experimental-validation-build-936/final-proof-atlas.log",
+      "log_sha256": "347ffb13d2fb5ac62be192aba1f4dac1ce1408651e6c232046f8016736c97eb1"
+    },
+    {
+      "check": "dashboard-bundle",
+      "exit_code": 0,
+      "command": [
+        "npm",
+        "run",
+        "build",
+        "--prefix",
+        "dashboard"
+      ],
+      "log": "META/experimental-validation-build-936/final-dashboard-bundle.log",
+      "log_sha256": "73db7365fb0c05b0b64b6fde90832b86d0f2a1385be2b194bb0f1dad8db7a14d"
+    },
+    {
+      "check": "dashboard-js",
+      "exit_code": 0,
+      "command": [
+        "node",
+        "scripts/validate-dashboard-js.js",
+        "dashboard/dist/index.js"
+      ],
+      "log": "META/experimental-validation-build-936/final-dashboard-js.log",
+      "log_sha256": "23caf18143b42f02a43d8e01129e4041a79b363cfd0f026667d71cfec712e002"
+    },
+    {
+      "check": "catalogue-tests",
+      "exit_code": 0,
+      "command": [
+        "python3",
+        "tests/test-unified-validation.py"
+      ],
+      "log": "META/experimental-validation-build-936/final-catalogue-tests.log",
+      "log_sha256": "13b96ed43ad62b23c6812e318f100b156de88f41891dfeb3b15c976596356e17"
+    },
+    {
+      "check": "validation-browser",
+      "exit_code": 0,
+      "command": [
+        "node",
+        "tests/unified-validation-render.mjs"
+      ],
+      "log": "META/experimental-validation-build-936/final-validation-browser.log",
+      "log_sha256": "2bd374edf910dd4a1b8a16e5c088512f9d1bae826af249f3f407dc7019a976f7"
+    }
+  ],
+  "exit_code": 0,
+  "visual_inspection": "Desktop and phone screenshots inspected; no clipping or layout defects seen. Browser checks confirm all 356 rows, accurate filters, negative hydrogen, Atlas and error states.",
+  "catalogue": {
+    "rows": 356,
+    "registered": 261,
+    "reviewed": 16,
+    "predictions": 249,
+    "bands": 60,
+    "refutations": 86,
+    "domains": {
+      "information_theory": 47,
+      "other": 74,
+      "condensed_matter": 28,
+      "cosmology_gravity": 42,
+      "particle_physics": 88,
+      "quantum_info": 43,
+      "quantum_gravity": 34
+    }
+  },
+  "axiom_matrix": {
+    "total_axioms": 133,
+    "total_experiments": 356,
+    "axioms_with_experiment_coverage": 0,
+    "coverage_pct": 0.0,
+    "axioms_with_any_usage": 73,
+    "reachable_coverage_pct": 54.9,
+    "dead_axioms": 60,
+    "reserved_axioms": 73,
+    "by_level": {
+      "kernel": {
+        "count": 0,
+        "covered": 0
+      },
+      "mathlib-debt": {
+        "count": 2,
+        "covered": 0
+      },
+      "physics": {
+        "count": 131,
+        "covered": 0
+      },
+      "placeholder": {
+        "count": 0,
+        "covered": 0
+      }
+    },
+    "coverage_basis": "measured Lean axiom closures of registered validation witnesses; checked receipt reuse permitted",
+    "coverage_scope": "registered witnesses only; proof dependence is not experimental confirmation",
+    "experiments_with_witness": 265,
+    "experiments_without_witness": 91,
+    "registered_witnesses_measured": 395,
+    "evidence_status": "current"
+  }
+}

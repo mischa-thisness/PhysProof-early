@@ -1,19 +1,19 @@
 {
-  "generated": "2026-10-09T22:23:38.588194+00:00",
+  "generated": "2026-10-10T02:25:18.603022+00:00",
   "root": "PhysProof",
   "profile": {
     "counts": {
       "DISCRIMINATING": 150,
-      "WEAK": 79,
+      "WEAK": 80,
       "NON_DISCRIMINATING": 19,
       "UNFALSIFIABLE_BY_WIDTH": 2,
       "SELF_BANDED_TAUTOLOGY": 23,
       "UNDEFINED_ZERO_WIDTH": 33,
-      "NEGATED_CLAIM": 86,
+      "NEGATED_CLAIM": 89,
       "HYPOTHESIS_POSITION": 39
     },
-    "median_approach_margin_decades": 0.6334,
-    "scored_claims": 250,
+    "median_approach_margin_decades": 0.6648,
+    "scored_claims": 251,
     "most_discriminating_top10": [
       {
         "name": "HolevoQubitTest",
@@ -1900,7 +1900,7 @@
     {
       "name": "SDCLinearOpticsBoundTest",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 316,
+      "line": 314,
       "site_kind": "theoreticalBound",
       "measurement": "sdc_linear_optics_classical_bound",
       "bound_raw": "Set.Icc (1584/1000) (1586/1000)",
@@ -1940,7 +1940,7 @@
       "also_at": [
         {
           "name": "sdcLinearOpticsBoundTest_consistent",
-          "line": 334,
+          "line": 332,
           "site_kind": "consistentWith"
         }
       ]
@@ -1948,7 +1948,7 @@
     {
       "name": "SDCQuantumMaxTest",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 321,
+      "line": 319,
       "site_kind": "theoreticalBound",
       "measurement": "sdc_quantum_theoretical_maximum",
       "bound_raw": "Set.Icc 2 2",
@@ -1988,7 +1988,7 @@
       "also_at": [
         {
           "name": "sdcQuantumMaxTest_consistent",
-          "line": 341,
+          "line": 339,
           "site_kind": "consistentWith"
         }
       ]
@@ -2584,7 +2584,7 @@
     {
       "name": "RefutedBound",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 184,
+      "line": 189,
       "site_kind": "consistentWith",
       "measurement": "datum",
       "bound_raw": "rivalBand",
@@ -2598,7 +2598,7 @@
     {
       "name": "BandClaim",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 894,
+      "line": 917,
       "site_kind": "consistentWith",
       "measurement": "datum",
       "bound_raw": "band",
@@ -2612,7 +2612,7 @@
     {
       "name": "refutation_omnibus",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 1290,
+      "line": 1319,
       "site_kind": "consistentWith",
       "measurement": "r.datum",
       "bound_raw": "r.rivalBand",
@@ -2626,7 +2626,7 @@
     {
       "name": "band_omnibus",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 1295,
+      "line": 1324,
       "site_kind": "consistentWith",
       "measurement": "b.datum",
       "bound_raw": "b.band",
@@ -2664,6 +2664,21 @@
       "sites": 1,
       "klass": null,
       "unparsed_reason": "measurement-not-resolved"
+    },
+    {
+      "name": "hydrogen2026_refutes_leading_band",
+      "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "line": 129,
+      "site_kind": "consistentWith",
+      "measurement": "hydrogen_2s_6p_2026",
+      "bound_raw": "hydrogenLeadingBand",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:non-Set-bound-expression"
     },
     {
       "name": "chshCorpus_in_window",
@@ -2765,6 +2780,124 @@
       "unparsed_reason": "bound-unparsed:unsupported-token:\u2016"
     },
     {
+      "name": "Erven2014MerminTest",
+      "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "line": 185,
+      "site_kind": "theoreticalBound",
+      "measurement": "erven2014_mermin",
+      "bound_raw": "Set.Ioc 2 \u2016Quantum.MerminGHZ.merminOp\u2016",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unsupported-token:\u2016"
+    },
+    {
+      "name": "Hamel2014MerminTest",
+      "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "line": 189,
+      "site_kind": "theoreticalBound",
+      "measurement": "hamel2014_mermin",
+      "bound_raw": "Set.Ioc 2 \u2016Quantum.MerminGHZ.merminOp\u2016",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unsupported-token:\u2016"
+    },
+    {
+      "name": "mermin_expansion_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "line": 217,
+      "site_kind": "consistentWith",
+      "measurement": "d",
+      "bound_raw": "(Set.Ioc 2 \u2016Quantum.MerminGHZ.merminOp\u2016)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 2,
+      "klass": null,
+      "unparsed_reason": "measurement-not-resolved",
+      "also_at": [
+        {
+          "name": "MerminExpansionCertificate",
+          "line": 251,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "barreiro2008_window_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+      "line": 553,
+      "site_kind": "consistentWith",
+      "measurement": "barreiro_2008_sdc_capacity",
+      "bound_raw": "(Set.Ioc (Real.logb 2 3) (Real.logb 2 4))",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unresolved-identifier:Real.logb"
+    },
+    {
+      "name": "Williams2017CapacityTest",
+      "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+      "line": 74,
+      "site_kind": "theoreticalBound",
+      "measurement": "williams2017_sdc_capacity",
+      "bound_raw": "Set.Ioc (Real.logb 2 3) (Real.logb 2 4)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 2,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unresolved-identifier:Real.logb",
+      "also_at": [
+        {
+          "name": "SuperdenseCapacityCertificate",
+          "line": 103,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "williams2017_refutes_three_state_band",
+      "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+      "line": 92,
+      "site_kind": "consistentWith",
+      "measurement": "williams2017_sdc_capacity",
+      "bound_raw": "(Set.Iic (Real.logb 2 3))",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unresolved-identifier:Real.logb"
+    },
+    {
+      "name": "SuperdenseCapacityCertificate",
+      "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+      "line": 104,
+      "site_kind": "consistentWith",
+      "measurement": "barreiro_2008_sdc_capacity",
+      "bound_raw": "(Set.Ioc (Real.logb 2 3) (Real.logb 2 4))",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unresolved-identifier:Real.logb"
+    },
+    {
       "name": "ml_axiom_predicts_action_datum_in_Ici",
       "file": "PhysProof/Validation/QuantumSpeedLimitDatumTest.lean",
       "line": 115,
@@ -2809,7 +2942,7 @@
     {
       "name": "UnifiedValidation",
       "file": "PhysProof/Validation/Unified.lean",
-      "line": 43,
+      "line": 47,
       "site_kind": "consistentWith",
       "measurement": "r.datum",
       "bound_raw": "r.rivalBand",
@@ -2823,7 +2956,7 @@
     {
       "name": "UnifiedValidation",
       "file": "PhysProof/Validation/Unified.lean",
-      "line": 44,
+      "line": 48,
       "site_kind": "consistentWith",
       "measurement": "b.datum",
       "bound_raw": "b.band",
@@ -2837,7 +2970,7 @@
     {
       "name": "UnifiedValidation",
       "file": "PhysProof/Validation/Unified.lean",
-      "line": 50,
+      "line": 54,
       "site_kind": "consistentWith",
       "measurement": "m",
       "bound_raw": "(Set.Ioc 2 \u2016Quantum.PauliCHSH.chshOp\u2016)",
@@ -2851,7 +2984,7 @@
     {
       "name": "\u00abanonymous-example-1\u00bb",
       "file": "PhysProof/Validation/Unified.lean",
-      "line": 64,
+      "line": 68,
       "site_kind": "consistentWith",
       "measurement": "ansmann2009_chsh",
       "bound_raw": "(Set.Ioc 2 \u2016Quantum.PauliCHSH.chshOp\u2016)",
@@ -10329,7 +10462,7 @@
     {
       "name": "RefutedBound",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 184,
+      "line": 189,
       "site_kind": "consistentWith",
       "measurement": "datum",
       "bound_raw": "rivalBand",
@@ -10343,7 +10476,7 @@
     {
       "name": "BandClaim",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 894,
+      "line": 917,
       "site_kind": "consistentWith",
       "measurement": "datum",
       "bound_raw": "band",
@@ -10357,7 +10490,7 @@
     {
       "name": "refutation_omnibus",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 1290,
+      "line": 1319,
       "site_kind": "consistentWith",
       "measurement": "r.datum",
       "bound_raw": "r.rivalBand",
@@ -10371,7 +10504,7 @@
     {
       "name": "band_omnibus",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 1295,
+      "line": 1324,
       "site_kind": "consistentWith",
       "measurement": "b.datum",
       "bound_raw": "b.band",
@@ -13388,6 +13521,21 @@
       "approach_margin": null,
       "binding_side": null,
       "klass": "HYPOTHESIS_POSITION"
+    },
+    {
+      "name": "hydrogen2026_refutes_leading_band",
+      "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "line": 129,
+      "site_kind": "consistentWith",
+      "measurement": "hydrogen_2s_6p_2026",
+      "bound_raw": "hydrogenLeadingBand",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:non-Set-bound-expression"
     },
     {
       "name": "HydrogenLadderRatioTest",
@@ -18987,6 +19135,97 @@
       "negated_but_contained": false
     },
     {
+      "name": "Somaschi2016AntibunchingTest",
+      "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+      "line": 133,
+      "site_kind": "theoreticalBound",
+      "measurement": "somaschi2016_g2",
+      "bound_raw": "Set.Ico 0 1",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 3,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+      "measurement_value": "7/2500",
+      "measurement_uncertainty": "3/2500",
+      "measurement_interval": [
+        "1/625",
+        "1/250"
+      ],
+      "bound": [
+        "0",
+        "1"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": false,
+      "bound_width": "1",
+      "measurement_width": "3/1250",
+      "dist_to_lo": "1/625",
+      "dist_to_hi": "249/250",
+      "contained": true,
+      "positivity_floor_excluded": [
+        "lo"
+      ],
+      "data_set_edges": [],
+      "slack_decades": 2.6198,
+      "approach_margin_raw": -0.1761,
+      "binding_side": "hi",
+      "approach_margin": 2.618,
+      "klass": "WEAK",
+      "also_at": [
+        {
+          "name": "somaschi2016_window_matches_derived",
+          "line": 160,
+          "site_kind": "consistentWith"
+        },
+        {
+          "name": "AntibunchingSourceCertificate",
+          "line": 166,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "somaschi2016_refutes_classical_band",
+      "file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+      "line": 151,
+      "site_kind": "consistentWith",
+      "measurement": "somaschi2016_g2",
+      "bound_raw": "Set.Ici 1",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/AntibunchingSourceTest.lean",
+      "measurement_value": "7/2500",
+      "measurement_uncertainty": "3/2500",
+      "measurement_interval": [
+        "1/625",
+        "1/250"
+      ],
+      "bound": [
+        "1",
+        null
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": false,
+      "bound_unbounded_above": true,
+      "bound_width": null,
+      "measurement_width": "3/1250",
+      "dist_to_lo": "-624/625",
+      "dist_to_hi": null,
+      "contained": false,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": "+inf",
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": null,
+      "klass": "NEGATED_CLAIM",
+      "negated_but_contained": false
+    },
+    {
       "name": "Rosenfeld2017CHSHTest",
       "file": "PhysProof/Validation/QuantumInfo/CHSHCorpusTest.lean",
       "line": 464,
@@ -20233,6 +20472,135 @@
       "negated_but_contained": false
     },
     {
+      "name": "Erven2014MerminTest",
+      "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "line": 185,
+      "site_kind": "theoreticalBound",
+      "measurement": "erven2014_mermin",
+      "bound_raw": "Set.Ioc 2 \u2016Quantum.MerminGHZ.merminOp\u2016",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unsupported-token:\u2016"
+    },
+    {
+      "name": "Hamel2014MerminTest",
+      "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "line": 189,
+      "site_kind": "theoreticalBound",
+      "measurement": "hamel2014_mermin",
+      "bound_raw": "Set.Ioc 2 \u2016Quantum.MerminGHZ.merminOp\u2016",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unsupported-token:\u2016"
+    },
+    {
+      "name": "mermin_expansion_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "line": 217,
+      "site_kind": "consistentWith",
+      "measurement": "d",
+      "bound_raw": "(Set.Ioc 2 \u2016Quantum.MerminGHZ.merminOp\u2016)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 2,
+      "klass": null,
+      "unparsed_reason": "measurement-not-resolved",
+      "also_at": [
+        {
+          "name": "MerminExpansionCertificate",
+          "line": 251,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "erven2014_mermin_refutes_classical",
+      "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "line": 236,
+      "site_kind": "consistentWith",
+      "measurement": "erven2014_mermin",
+      "bound_raw": "Set.Iic 2",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "measurement_value": "277/100",
+      "measurement_uncertainty": "2/25",
+      "measurement_interval": [
+        "269/100",
+        "57/20"
+      ],
+      "bound": [
+        null,
+        "2"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": true,
+      "bound_unbounded_above": false,
+      "bound_width": null,
+      "measurement_width": "4/25",
+      "dist_to_lo": null,
+      "dist_to_hi": "-17/20",
+      "contained": false,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": "+inf",
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": null,
+      "klass": "NEGATED_CLAIM",
+      "negated_but_contained": false
+    },
+    {
+      "name": "hamel2014_mermin_refutes_classical",
+      "file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "line": 242,
+      "site_kind": "consistentWith",
+      "measurement": "hamel2014_mermin",
+      "bound_raw": "Set.Iic 2",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/MerminCorpusTest.lean",
+      "measurement_value": "76/25",
+      "measurement_uncertainty": "1/10",
+      "measurement_interval": [
+        "147/50",
+        "157/50"
+      ],
+      "bound": [
+        null,
+        "2"
+      ],
+      "approximate_endpoints": false,
+      "bound_unbounded_below": true,
+      "bound_unbounded_above": false,
+      "bound_width": null,
+      "measurement_width": "1/5",
+      "dist_to_lo": null,
+      "dist_to_hi": "-57/50",
+      "contained": false,
+      "positivity_floor_excluded": [],
+      "data_set_edges": [],
+      "slack_decades": "+inf",
+      "approach_margin_raw": null,
+      "approach_margin": null,
+      "binding_side": null,
+      "klass": "NEGATED_CLAIM",
+      "negated_but_contained": false
+    },
+    {
       "name": "MerminGHZTest",
       "file": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
       "line": 486,
@@ -20868,7 +21236,7 @@
     {
       "name": "Barreiro2008SDCTest",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 310,
+      "line": 308,
       "site_kind": "theoreticalBound",
       "measurement": "barreiro_2008_sdc_capacity",
       "bound_raw": "Set.Icc (1585/1000) 2",
@@ -20878,10 +21246,10 @@
       "sites": 2,
       "measurement_file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
       "measurement_value": "163/100",
-      "measurement_uncertainty": "1/50",
+      "measurement_uncertainty": "3/500",
       "measurement_interval": [
-        "161/100",
-        "33/20"
+        "203/125",
+        "409/250"
       ],
       "bound": [
         "317/200",
@@ -20891,21 +21259,21 @@
       "bound_unbounded_below": false,
       "bound_unbounded_above": false,
       "bound_width": "83/200",
-      "measurement_width": "1/25",
-      "dist_to_lo": "1/40",
-      "dist_to_hi": "7/20",
+      "measurement_width": "3/250",
+      "dist_to_lo": "39/1000",
+      "dist_to_hi": "91/250",
       "contained": true,
       "positivity_floor_excluded": [],
       "data_set_edges": [],
-      "slack_decades": 1.016,
-      "approach_margin_raw": -0.2041,
+      "slack_decades": 1.5389,
+      "approach_margin_raw": 0.5119,
       "binding_side": "lo",
-      "approach_margin": -0.2041,
+      "approach_margin": 0.5119,
       "klass": "DISCRIMINATING",
       "also_at": [
         {
           "name": "barreiro2008SDCTest_consistent",
-          "line": 328,
+          "line": 326,
           "site_kind": "consistentWith"
         }
       ]
@@ -20913,7 +21281,7 @@
     {
       "name": "SDCLinearOpticsBoundTest",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 316,
+      "line": 314,
       "site_kind": "theoreticalBound",
       "measurement": "sdc_linear_optics_classical_bound",
       "bound_raw": "Set.Icc (1584/1000) (1586/1000)",
@@ -20953,7 +21321,7 @@
       "also_at": [
         {
           "name": "sdcLinearOpticsBoundTest_consistent",
-          "line": 334,
+          "line": 332,
           "site_kind": "consistentWith"
         }
       ]
@@ -20961,7 +21329,7 @@
     {
       "name": "SDCQuantumMaxTest",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 321,
+      "line": 319,
       "site_kind": "theoreticalBound",
       "measurement": "sdc_quantum_theoretical_maximum",
       "bound_raw": "Set.Icc 2 2",
@@ -21001,7 +21369,7 @@
       "also_at": [
         {
           "name": "sdcQuantumMaxTest_consistent",
-          "line": 341,
+          "line": 339,
           "site_kind": "consistentWith"
         }
       ]
@@ -21009,7 +21377,7 @@
     {
       "name": "trans_quantum_sdc_rate_falsified",
       "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
-      "line": 356,
+      "line": 351,
       "site_kind": "consistentWith",
       "measurement": "barreiro_2008_sdc_capacity",
       "bound_raw": "Set.Ici (21/10 : \u211d)",
@@ -21019,10 +21387,10 @@
       "sites": 1,
       "measurement_file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
       "measurement_value": "163/100",
-      "measurement_uncertainty": "1/50",
+      "measurement_uncertainty": "3/500",
       "measurement_interval": [
-        "161/100",
-        "33/20"
+        "203/125",
+        "409/250"
       ],
       "bound": [
         "21/10",
@@ -21032,8 +21400,8 @@
       "bound_unbounded_below": false,
       "bound_unbounded_above": true,
       "bound_width": null,
-      "measurement_width": "1/25",
-      "dist_to_lo": "-49/100",
+      "measurement_width": "3/250",
+      "dist_to_lo": "-119/250",
       "dist_to_hi": null,
       "contained": false,
       "positivity_floor_excluded": [],
@@ -21044,6 +21412,73 @@
       "binding_side": null,
       "klass": "NEGATED_CLAIM",
       "negated_but_contained": false
+    },
+    {
+      "name": "barreiro2008_window_matches_derived",
+      "file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+      "line": 553,
+      "site_kind": "consistentWith",
+      "measurement": "barreiro_2008_sdc_capacity",
+      "bound_raw": "(Set.Ioc (Real.logb 2 3) (Real.logb 2 4))",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unresolved-identifier:Real.logb"
+    },
+    {
+      "name": "Williams2017CapacityTest",
+      "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+      "line": 74,
+      "site_kind": "theoreticalBound",
+      "measurement": "williams2017_sdc_capacity",
+      "bound_raw": "Set.Ioc (Real.logb 2 3) (Real.logb 2 4)",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 2,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unresolved-identifier:Real.logb",
+      "also_at": [
+        {
+          "name": "SuperdenseCapacityCertificate",
+          "line": 103,
+          "site_kind": "consistentWith"
+        }
+      ]
+    },
+    {
+      "name": "williams2017_refutes_three_state_band",
+      "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+      "line": 92,
+      "site_kind": "consistentWith",
+      "measurement": "williams2017_sdc_capacity",
+      "bound_raw": "(Set.Iic (Real.logb 2 3))",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unresolved-identifier:Real.logb"
+    },
+    {
+      "name": "SuperdenseCapacityCertificate",
+      "file": "PhysProof/Validation/QuantumInfo/SuperdenseCapacityTest.lean",
+      "line": 104,
+      "site_kind": "consistentWith",
+      "measurement": "barreiro_2008_sdc_capacity",
+      "bound_raw": "(Set.Ioc (Real.logb 2 3) (Real.logb 2 4))",
+      "negated": false,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 1,
+      "measurement_file": "PhysProof/Validation/QuantumInfo/SuperDenseCodingTest.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:unresolved-identifier:Real.logb"
     },
     {
       "name": "TeleportationTest",
@@ -21930,7 +22365,7 @@
     {
       "name": "UnifiedValidation",
       "file": "PhysProof/Validation/Unified.lean",
-      "line": 43,
+      "line": 47,
       "site_kind": "consistentWith",
       "measurement": "r.datum",
       "bound_raw": "r.rivalBand",
@@ -21944,7 +22379,7 @@
     {
       "name": "UnifiedValidation",
       "file": "PhysProof/Validation/Unified.lean",
-      "line": 44,
+      "line": 48,
       "site_kind": "consistentWith",
       "measurement": "b.datum",
       "bound_raw": "b.band",
@@ -21958,7 +22393,7 @@
     {
       "name": "UnifiedValidation",
       "file": "PhysProof/Validation/Unified.lean",
-      "line": 50,
+      "line": 54,
       "site_kind": "consistentWith",
       "measurement": "m",
       "bound_raw": "(Set.Ioc 2 \u2016Quantum.PauliCHSH.chshOp\u2016)",
@@ -21972,7 +22407,7 @@
     {
       "name": "\u00abanonymous-example-1\u00bb",
       "file": "PhysProof/Validation/Unified.lean",
-      "line": 64,
+      "line": 68,
       "site_kind": "consistentWith",
       "measurement": "ansmann2009_chsh",
       "bound_raw": "(Set.Ioc 2 \u2016Quantum.PauliCHSH.chshOp\u2016)",
@@ -22031,20 +22466,21 @@
     }
   ],
   "stats": {
-    "files_scanned": 648,
-    "measurements_indexed": 380,
-    "claims_total": 467,
-    "claims_parsed": 431,
-    "claims_unparsed": 36,
-    "coverage_pct": 92.29,
+    "files_scanned": 676,
+    "measurements_indexed": 385,
+    "claims_total": 479,
+    "claims_parsed": 435,
+    "claims_unparsed": 44,
+    "coverage_pct": 90.81,
     "findings_count": 42,
     "suppressed_count": 6,
     "containment_violation_count": 0,
     "falsifier_contained_count": 0,
     "unparsed_reasons": {
-      "measurement-not-resolved": 30,
-      "bound-unparsed:unsupported-token:\u2016": 2,
-      "bound-unparsed:non-Set-bound-expression": 1,
+      "measurement-not-resolved": 31,
+      "bound-unparsed:unsupported-token:\u2016": 4,
+      "bound-unparsed:unresolved-identifier:Real.logb": 4,
+      "bound-unparsed:non-Set-bound-expression": 2,
       "bound-unparsed:unbalanced-parentheses": 1,
       "bound-unparsed:unresolved-identifier:_": 1,
       "no-measurement-receiver": 1
