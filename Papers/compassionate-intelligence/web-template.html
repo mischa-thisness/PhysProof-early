@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compassionate intelligence from physical memory — PhysProof</title>
+<meta name="description" content="Information, pain, and the conditions for care: a research manuscript connecting finite decision theory, physical computation, empirical evidence, and an explicit commitment to welfare.">
+<link rel="canonical" href="https://physproof.thisness.us/compassionate-intelligence">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
+<style>{{STYLE}}</style>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
+<script>
+{{PLAIN_LANGUAGE_SCRIPT}}
+document.addEventListener('DOMContentLoaded', function () {
+  if (window.matchMedia('(max-width:900px)').matches) {
+    document.querySelector('.ci-contents details').open = false;
+  }
+  if (!window.katex) return;
+  document.querySelectorAll('.ci-manuscript .math').forEach(function (element) {
+    katex.render(element.textContent, element, {
+      displayMode: element.classList.contains('display'), throwOnError: false,
+      trust: false, strict: 'ignore', output: 'htmlAndMathml'
+    });
+  });
+});
+</script>
+</head>
+<body>
+<a class="ci-skip" href="#manuscript">Skip to the manuscript</a>
+<main class="ci-publication">
+<header class="ci-title">
+<p class="ci-kicker">PhysProof · Research manuscript</p>
+<h1>Compassionate intelligence<br>from physical memory</h1>
+<p class="ci-subtitle">Information, pain, and the conditions for care</p>
+<p class="ci-date">9 October 2026 · Preprint draft</p>
+<p class="ci-deck">What can information and physical memory establish about care—and which commitments must we supply?</p>
+<nav class="ci-downloads" aria-label="Download this paper">
+<a class="ci-primary" href="/compassionate-intelligence/paper.pdf">Read the PDF <span>27 pages</span></a>
+<a href="/compassionate-intelligence/paper.md" download>Manuscript</a>
+<a href="/compassionate-intelligence/refs.bib" download>Bibliography</a>
+<a href="/compassionate-intelligence/review-bundle.zip" download>Proofs &amp; review bundle</a>
+</nav>
+<div class="ci-scope"><strong>How to read the claims.</strong> The manuscript distinguishes checked mathematics, conventional proofs, experimental observations, proposed tests, and ethical premises. Its accompanying Lean supplement has its own verification record; it is not included in the dashboard’s global proof counts. No new experiments or proof of artificial subjective experience are claimed.</div>
+</header>
+<div class="ci-reading-layout">
+<aside class="ci-contents"><details open><summary>In this paper</summary><nav aria-label="Paper contents"><ol>{{CONTENTS}}</ol></nav></details><p class="ci-glossary"><a href="/glossary#value-of-information">Value of information</a><br><a href="/glossary#functional-care">Functional care</a></p></aside>
+<article id="manuscript" class="ci-manuscript" tabindex="-1">{{MANUSCRIPT}}</article>
+</div>
+<footer class="ci-footer"><p>The PDF, manuscript Markdown, bibliography and review archive retain the completed manuscript’s original bytes. The plain-language explanations are an editorial companion to that manuscript, available on this page and in their own download. The archive includes the formal overlay, source hashes, build and dependency-audit records, and technical reviews.</p><a href="/papers">Explore the paper collection</a></footer>
+</main>
+</body>
+</html>

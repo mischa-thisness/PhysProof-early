@@ -11,10 +11,13 @@ import html
 import json
 import re
 from pathlib import Path
+import sys
 
 from markdown_it import MarkdownIt
 
 ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parent))
+from plain_language import assets, attach_explanations, load_sections, markdown_guide, reader_intro
 
 
 def render():
@@ -24,6 +27,8 @@ def render():
     if not first_section:
         raise ValueError("Manuscript requires an abstract or first section")
     source = source[first_section.start():]
+    # Literal threshold stars inside HTML math must not pair as Markdown emphasis.
+    source = source.replace('<sub>*</sub>', '<sub>&#42;</sub>')
     media = (ROOT / "media.html").read_text()
     def inline_svg(match):
         return (ROOT / "figures" / match[1]).read_text()
@@ -74,11 +79,14 @@ def render():
         if token.tag == "h2":
             toc.append((slug, label))
     body = md.renderer.render(tokens, md.options, {})
+    entries = load_sections(ROOT)
+    body = reader_intro(len(entries), ROOT.name) + attach_explanations(body, entries)
     body = body.replace("<table>", '<div class="hw-table" role="region" aria-label="Research comparison table" tabindex="0"><table>')
     body = body.replace("</table>", "</table></div>")
     nav = "\n".join(f'<a href="#{slug}">{html.escape(label)}</a>' for slug, label in toc)
-    css = (ROOT / "paper.css").read_text() + "\n" + (ROOT / "media.css").read_text()
-    js = (ROOT / "media.js").read_text()
+    explanation_css, explanation_js = assets()
+    css = (ROOT / "paper.css").read_text() + "\n" + (ROOT / "media.css").read_text() + "\n" + explanation_css
+    js = (ROOT / "media.js").read_text() + "\n" + explanation_js
     if "</script" in js.lower() or "</style" in css.lower():
         raise ValueError("Unsafe inline asset closing tag")
     word_count = len(re.findall(r"\b[\w’-]+\b", (ROOT / "paper.md").read_text()))
@@ -160,6 +168,7 @@ def main():
     parser.add_argument("--rendering-pdf", action="store_true", help="Used by render-pdf.mjs while replacing the print edition")
     args = parser.parse_args()
     output = render()
+    guide = markdown_guide(ROOT, load_sections(ROOT))
     target = ROOT / "index.html"
     if not args.rendering_pdf:
         receipt_path, pdf_path = ROOT / "pdf-receipt.json", ROOT / "paper.pdf"
@@ -177,9 +186,12 @@ def main():
     if args.check:
         if not target.exists() or target.read_text() != output:
             raise SystemExit("Reading edition is stale: run build.py")
-        print("Reading edition matches manuscript and visual assets.")
+        if (ROOT / 'plain-language.md').read_text() != guide:
+            raise SystemExit('Plain-language download is stale: run build.py')
+        print("Reading edition matches manuscript, visual assets and all plain-language explanations.")
     else:
         target.write_text(output)
+        (ROOT / 'plain-language.md').write_text(guide)
         print(f"Built {target}: {len(output.encode()):,} bytes")
 
 

@@ -85,6 +85,8 @@ KNOWN_PAPER_DIRS = {
     "learning-curve",
     # heritable-whole: symbiogenesis glossary entry distinguishes contact from inheritance.
     "heritable-whole",
+    # compassionate-intelligence: value-of-information and functional-care.
+    "compassionate-intelligence",
     "modules",
     "language-of-thought", "objectivity-geometry", "proof-indigestion",
     "quantum-cyclic-universe",

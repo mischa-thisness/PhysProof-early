@@ -134,6 +134,10 @@ export const SITE_PAGES = [
     href: '/heritable-whole', label: 'The Heritable Whole', section: 'paper', date: 'October 2026 · Research synthesis', ownPaperStyle: true, fixedTheme: 'light',
     thesis: 'A causal framework for computational life: separate discovery, persistence and heritable integration, with model derivations, interactive explanations and proposed experiments.',
   },
+  {
+    href: '/compassionate-intelligence', label: 'Compassionate Intelligence', section: 'paper', date: 'October 2026 · Research manuscript', ownPaperStyle: true, fixedTheme: 'light',
+    thesis: 'Physical memory, information and the conditions for care: complete mathematical arguments, biological and hardware evidence, and an explicitly scoped Lean supplement.',
+  },
 
   // ---- pillar / theorem papers (near-orphans until the /papers gallery) ---
   {

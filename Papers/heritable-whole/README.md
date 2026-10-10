@@ -10,9 +10,8 @@ experiment was performed for this paper.
 
 The reading edition is published at
 [physproof.thisness.us/heritable-whole](https://physproof.thisness.us/heritable-whole).
-The permanent catalog entry is on the papers page. The dismissible dashboard
-header feature runs through 23 October 2026 in America/Denver and expires at
-`2026-10-24T06:00:00Z`; expiry does not remove the paper or catalog entry.
+The permanent catalog entry is on the papers page. The temporary dashboard
+header promotion was disabled at the user’s request on 10 October 2026.
 
 ## Sources and build
 
@@ -67,3 +66,19 @@ specifies the executable and causal evidence needed to cross them.
 
 This edition is a research synthesis and proposal, not peer reviewed. It makes
 no priority, prize, biological universality or AI-consciousness claim.
+
+## Plain-language companion
+
+`plain-language.json` supplies an explanation for each of the 26 manuscript
+sections and subsections. Every analogy includes a fidelity score, justification
+and limit. Scores are editorial judgments about the comparison, not measured
+probabilities or ratings of the evidence. The shared `Papers/plain_language.py`
+renderer validates complete heading coverage and uses `scripts/plg_lib.py` for
+the confidence scale. The scientific manuscript remains unchanged.
+
+Explanations are present in the reading and refreshed print editions; the
+standalone guide `plain-language.md` is served at
+`/heritable-whole/plain-language.md`. They start expanded, work without
+JavaScript, and have individual and collective expand/collapse controls.
+Run `node tests/papers-plain-language.mjs` after a dashboard build to check
+coverage, exact text, downloads and accessible reading behavior for both papers.
