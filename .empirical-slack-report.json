@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-10T02:25:18.603022+00:00",
+  "generated": "2026-10-10T03:49:57.507942+00:00",
   "root": "PhysProof",
   "profile": {
     "counts": {
@@ -2598,7 +2598,7 @@
     {
       "name": "BandClaim",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 917,
+      "line": 919,
       "site_kind": "consistentWith",
       "measurement": "datum",
       "bound_raw": "band",
@@ -2612,7 +2612,7 @@
     {
       "name": "refutation_omnibus",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 1319,
+      "line": 1321,
       "site_kind": "consistentWith",
       "measurement": "r.datum",
       "bound_raw": "r.rivalBand",
@@ -2626,7 +2626,7 @@
     {
       "name": "band_omnibus",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 1324,
+      "line": 1326,
       "site_kind": "consistentWith",
       "measurement": "b.datum",
       "bound_raw": "b.band",
@@ -2668,7 +2668,7 @@
     {
       "name": "hydrogen2026_refutes_leading_band",
       "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
-      "line": 129,
+      "line": 130,
       "site_kind": "consistentWith",
       "measurement": "hydrogen_2s_6p_2026",
       "bound_raw": "hydrogenLeadingBand",
@@ -2679,6 +2679,28 @@
       "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
       "klass": null,
       "unparsed_reason": "bound-unparsed:non-Set-bound-expression"
+    },
+    {
+      "name": "hydrogen2026_refutes_dirac_band",
+      "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "line": 313,
+      "site_kind": "consistentWith",
+      "measurement": "hydrogen_2s_6p_2026",
+      "bound_raw": "hydrogenDiracBand",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 2,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:non-Set-bound-expression",
+      "also_at": [
+        {
+          "name": "HydrogenCorrectionCertificate",
+          "line": 367,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "chshCorpus_in_window",
@@ -10476,7 +10498,7 @@
     {
       "name": "BandClaim",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 917,
+      "line": 919,
       "site_kind": "consistentWith",
       "measurement": "datum",
       "bound_raw": "band",
@@ -10490,7 +10512,7 @@
     {
       "name": "refutation_omnibus",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 1319,
+      "line": 1321,
       "site_kind": "consistentWith",
       "measurement": "r.datum",
       "bound_raw": "r.rivalBand",
@@ -10504,7 +10526,7 @@
     {
       "name": "band_omnibus",
       "file": "PhysProof/Validation/Omnibus.lean",
-      "line": 1324,
+      "line": 1326,
       "site_kind": "consistentWith",
       "measurement": "b.datum",
       "bound_raw": "b.band",
@@ -13525,7 +13547,7 @@
     {
       "name": "hydrogen2026_refutes_leading_band",
       "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
-      "line": 129,
+      "line": 130,
       "site_kind": "consistentWith",
       "measurement": "hydrogen_2s_6p_2026",
       "bound_raw": "hydrogenLeadingBand",
@@ -13536,6 +13558,28 @@
       "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
       "klass": null,
       "unparsed_reason": "bound-unparsed:non-Set-bound-expression"
+    },
+    {
+      "name": "hydrogen2026_refutes_dirac_band",
+      "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "line": 313,
+      "site_kind": "consistentWith",
+      "measurement": "hydrogen_2s_6p_2026",
+      "bound_raw": "hydrogenDiracBand",
+      "negated": true,
+      "hypothesis": false,
+      "suppressed": false,
+      "sites": 2,
+      "measurement_file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "klass": null,
+      "unparsed_reason": "bound-unparsed:non-Set-bound-expression",
+      "also_at": [
+        {
+          "name": "HydrogenCorrectionCertificate",
+          "line": 367,
+          "site_kind": "consistentWith"
+        }
+      ]
     },
     {
       "name": "HydrogenLadderRatioTest",
@@ -22466,12 +22510,12 @@
     }
   ],
   "stats": {
-    "files_scanned": 676,
+    "files_scanned": 679,
     "measurements_indexed": 385,
-    "claims_total": 479,
+    "claims_total": 480,
     "claims_parsed": 435,
-    "claims_unparsed": 44,
-    "coverage_pct": 90.81,
+    "claims_unparsed": 45,
+    "coverage_pct": 90.62,
     "findings_count": 42,
     "suppressed_count": 6,
     "containment_violation_count": 0,
@@ -22480,7 +22524,7 @@
       "measurement-not-resolved": 31,
       "bound-unparsed:unsupported-token:\u2016": 4,
       "bound-unparsed:unresolved-identifier:Real.logb": 4,
-      "bound-unparsed:non-Set-bound-expression": 2,
+      "bound-unparsed:non-Set-bound-expression": 3,
       "bound-unparsed:unbalanced-parentheses": 1,
       "bound-unparsed:unresolved-identifier:_": 1,
       "no-measurement-receiver": 1

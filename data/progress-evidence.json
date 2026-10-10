@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed_revision": "f9793841f73b70ed30dc529de6ba71920225d125",
+  "reviewed_revision": "36014a716d72497687901dd1bd1ad13618a69b42",
   "description": "Reviewed mathematical annotations. Counts, trust closures, dependency edges, and availability are computed from machine evidence; prose does not override missing or stale measurements.",
   "comparisons": [
     {
@@ -300,6 +300,36 @@
       ],
       "milestone_revision": "054b59ccf46b4049aea04be83b0ad7e145b0480e",
       "limits": "An identification and reuse milestone, not a larger class of spectral measures. The bounded measurable-symbol hypotheses remain."
+    },
+    {
+      "id": "hydrogen-radial-correction",
+      "label": "A failed hydrogen approximation gains a derived relativistic correction",
+      "session": 936,
+      "before": "The leading inverse-square spectrum fails to fit both encoded hydrogen transitions at any common scale. Its measured correction combination is about 5.385444266 GHz.",
+      "after": "The coupled Coulomb–Dirac radial equations force the energy formula; all four required polynomial states exist. Exact enclosures bound the relativistic contribution at 4.323419–4.323422 GHz and prove that another 1.062022–1.062026 GHz is still required.",
+      "source": {
+        "name": "PhysProof.hydrogen_correction_certificate",
+        "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+        "line": 378
+      },
+      "supporting_sources": [
+        {
+          "name": "PhysProof.CoulombDirac.polynomial_energy",
+          "file": "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean",
+          "line": 135
+        },
+        {
+          "name": "PhysProof.CoulombDirac.hydrogen_four_levels_exist",
+          "file": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
+          "line": 280
+        },
+        {
+          "name": "PhysProof.CoulombDirac.transitionRatio_bounds",
+          "file": "PhysProof/Computable/HydrogenDiracEnclosure.lean",
+          "line": 155
+        }
+      ],
+      "limits": "A non-vacuous, one-body point-nucleus radial polynomial model with external deterministic input intervals. Full operator construction, two-body recoil, radiative and finite-size corrections, covariance and a complete QED remainder remain open. The remaining budget is not an isolated Lamb shift. No extra experimental row or project-axiom discharge is counted."
     }
   ],
   "reuse_candidates": [

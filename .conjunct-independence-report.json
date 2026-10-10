@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-10T02:25:11.080665+00:00",
+  "generated": "2026-10-10T03:49:49.666191+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -7331,6 +7331,103 @@
       "total_fields": 7
     },
     {
+      "name": "RegularPolynomialLevel",
+      "file": "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean",
+      "line": 149,
+      "kind": "structure-fields",
+      "advertised_arity": 7,
+      "top_level_arity": 7,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        "p.natDegree",
+        "q.natDegree",
+        "p.coeff",
+        "p.coeff",
+        null,
+        null,
+        null
+      ],
+      "conjuncts": [
+        "p.natDegree \u2264 N",
+        "q.natDegree \u2264 N",
+        "p.coeff N \u2260 0",
+        "p.coeff 0 \u2260 0",
+        "0 < gamma",
+        "0 \u2264 E",
+        "0 < lambda"
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": "p.natDegree",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": "q.natDegree",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": "p.coeff",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 3,
+          "head": "p.coeff",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 4,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 5,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 6,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 0,
+        "searchable_conjuncts": 4,
+        "not_applicable": 3,
+        "verdict": "independence NOT established \u2014 0/4 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak",
+      "field_names": [
+        "p_degree",
+        "q_degree",
+        "leading_nonzero",
+        "constant_nonzero",
+        "gamma_pos",
+        "energy_nonneg",
+        "decay_pos"
+      ],
+      "total_fields": 13
+    },
+    {
       "name": "DirichletEigenmode",
       "file": "PhysProof/Physics/Quantum/DirichletBox.lean",
       "line": 243,
@@ -8084,7 +8181,7 @@
     {
       "name": "Hydrogen2026Certificate",
       "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
-      "line": 134,
+      "line": 135,
       "kind": "prop-def",
       "advertised_arity": 3,
       "top_level_arity": 3,
@@ -8128,6 +8225,111 @@
         "searchable_conjuncts": 2,
         "not_applicable": 1,
         "verdict": "independence NOT established \u2014 0/2 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+      },
+      "suspicious_pairs": [],
+      "evidence_strength": "weak"
+    },
+    {
+      "name": "HydrogenCorrectionCertificate",
+      "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+      "line": 344,
+      "kind": "prop-def",
+      "advertised_arity": 9,
+      "top_level_arity": 9,
+      "binders_stripped": 0,
+      "conjunct_heads": [
+        null,
+        "hydrogenCorrectionResidualBand",
+        "CoulombDirac.couplingBox",
+        "CoulombDirac.couplingBox",
+        "CoulombDirac.couplingBox",
+        null,
+        null,
+        null,
+        null
+      ],
+      "conjuncts": [
+        "(\u2200 R delta12 delta26 : \u211d, (R * 2 / 9 + delta26) - (8 / 27 : \u211d) * (R * 3 / 4 + delta12) = delta26 - (8 / 27 : \u211d) * delta12)",
+        "(hydrogenCorrectionResidualBand = Set.Icc (145406982138 / 27 : \u211d) (145407008234 / 27 : \u211d))",
+        "(\u2200 x : \u211d, CoulombDirac.couplingBox x \u2192 (29629804946397 / 100000000000000 : \u211d) \u2264 CoulombDirac.transitionRatio x \u2227 CoulombDirac.transitionRatio x \u2264 (2962980494648",
+        "(\u2200 x nu12 : \u211d, CoulombDirac.couplingBox x \u2192 nu12 \u2208 hydrogen_1s_2s.interval \u2192 (4323419000 : \u211d) \u2264 (CoulombDirac.transitionRatio x - 8 / 27) * nu12 \u2227 (CoulombDirac",
+        "(\u2200 x nu12 nu26 : \u211d, CoulombDirac.couplingBox x \u2192 nu12 \u2208 hydrogen_1s_2s.interval \u2192 nu26 \u2208 hydrogen_2s_6p_2026.interval \u2192 (1062022000 : \u211d) \u2264 nu26 - CoulombDirac.t",
+        "(\u2200 (a scale : \u211d), 0 < a \u2192 CoulombDirac.couplingBox (a ^ 2) \u2192 \u2200 (s1 : CoulombDirac.RegularPolynomialLevel a 0 (-1)) (s2 : CoulombDirac.RegularPolynomialLevel a 1",
+        "(\u00ac hydrogen_2s_6p_2026.consistentWith hydrogenDiracBand)",
+        "(\u2200 a : \u211d, 0 < a \u2192 CoulombDirac.couplingBox (a ^ 2) \u2192 Nonempty (CoulombDirac.RegularPolynomialLevel a 0 (-1)) \u2227 Nonempty (CoulombDirac.RegularPolynomialLevel a 1",
+        "(\u2200 a : \u211d, 0 < a \u2192 CoulombDirac.couplingBox (a ^ 2) \u2192 \u2203 scale : \u211d, 0 < scale \u2227 scale * (CoulombDirac.energy a 1 1 - CoulombDirac.energy a 0 1) = (hydrogen_1s_2s."
+      ],
+      "independence_witnesses_found": [
+        {
+          "conjunct": 0,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 1,
+          "head": "hydrogenCorrectionResidualBand",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 2,
+          "head": "CoulombDirac.couplingBox",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 3,
+          "head": "CoulombDirac.couplingBox",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 4,
+          "head": "CoulombDirac.couplingBox",
+          "grade": "none",
+          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
+          "witness": null
+        },
+        {
+          "conjunct": 5,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 6,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 7,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        },
+        {
+          "conjunct": 8,
+          "head": null,
+          "grade": "not_applicable",
+          "reason": "conjunct is not an application of a named predicate (relational/anonymous) \u2014 no negation witness is searchable",
+          "witness": null
+        }
+      ],
+      "witness_score": {
+        "all_but_one": 0,
+        "any_negation": 0,
+        "searchable_conjuncts": 4,
+        "not_applicable": 5,
+        "verdict": "independence NOT established \u2014 0/4 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
       },
       "suspicious_pairs": [],
       "evidence_strength": "weak"
@@ -10134,14 +10336,14 @@
     }
   ],
   "stats": {
-    "files_scanned": 676,
-    "declarations_scanned": 16408,
-    "predicates_with_arity_ge_3": 122,
+    "files_scanned": 679,
+    "declarations_scanned": 16477,
+    "predicates_with_arity_ge_3": 124,
     "arity_earned": 1,
     "arity_partially_earned": 0,
-    "arity_unaudited": 113,
+    "arity_unaudited": 115,
     "predicates_with_suspicious_pairs": 8,
-    "theorem_conjunctions_seen": 410,
+    "theorem_conjunctions_seen": 413,
     "theorem_conjunctions_flagged": 15,
     "instance_duplicate_components": 45,
     "total_findings": 68

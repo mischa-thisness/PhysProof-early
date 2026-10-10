@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-10T02:25:17.633855+00:00",
+  "generated": "2026-10-10T03:49:55.878699+00:00",
   "root": "PhysProof",
   "findings": [
     {
@@ -407,6 +407,151 @@
         }
       ],
       "signature_preview": "(m C : \u211d) (\u03b7 : \u211d \u2192 \u211d) (hclust : ExponentialClustering m \u03b7) (hC : 0 < C) : \u2200 r, 0 < r \u2192 C * \u03b7 r ^ 2 \u2264 petzRecoveryBound m C r := by intro r hr unfold petzRecoveryBound exact mul_le_mul_of_nonneg_left (clustering_squared_b"
+    },
+    {
+      "name": "PhysProof.CoulombDirac.finiteLaguerre_equation",
+      "file": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
+      "line": 110,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.CoulombDirac.SupportedRadialDegree"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.CoulombDirac.SupportedRadialDegree",
+          "base": "SupportedRadialDegree",
+          "bracket": "(",
+          "binder": "hN : SupportedRadialDegree N",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean:108",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{N : \u2115} (hN : SupportedRadialDegree N) (g l : \u211d) : LaguerreRadial N g l (finiteLaguerre N g l) := by rcases hN with rfl | rfl | rfl | rfl <;> simp [finiteLaguerre, LaguerreRadial, derivative_mul, derivative_pow, map_add,"
+    },
+    {
+      "name": "PhysProof.CoulombDirac.finiteLaguerre_degree",
+      "file": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
+      "line": 119,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.CoulombDirac.SupportedRadialDegree"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.CoulombDirac.SupportedRadialDegree",
+          "base": "SupportedRadialDegree",
+          "bracket": "(",
+          "binder": "hN : SupportedRadialDegree N",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean:108",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{N : \u2115} (hN : SupportedRadialDegree N) (g l : \u211d) : (finiteLaguerre N g l).natDegree \u2264 N := by rcases hN with rfl | rfl | rfl | rfl <;> dsimp only [finiteLaguerre] <;> compute_degree!"
+    },
+    {
+      "name": "PhysProof.CoulombDirac.finiteLaguerre_top",
+      "file": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
+      "line": 123,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.CoulombDirac.SupportedRadialDegree"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.CoulombDirac.SupportedRadialDegree",
+          "base": "SupportedRadialDegree",
+          "bracket": "(",
+          "binder": "hN : SupportedRadialDegree N",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean:108",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{N : \u2115} (hN : SupportedRadialDegree N) (g l : \u211d) : (finiteLaguerre N g l).coeff N = (2 * l) ^ N := by rcases hN with rfl | rfl | rfl | rfl <;> simp only [finiteLaguerre, mul_pow, \u2190 map_pow, coeff_add, coeff_sub, coeff_C_"
+    },
+    {
+      "name": "PhysProof.CoulombDirac.finiteLaguerre_constant_ne_zero",
+      "file": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
+      "line": 129,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.CoulombDirac.SupportedRadialDegree"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.CoulombDirac.SupportedRadialDegree",
+          "base": "SupportedRadialDegree",
+          "bracket": "(",
+          "binder": "hN : SupportedRadialDegree N",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean:108",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{N : \u2115} (hN : SupportedRadialDegree N) {g : \u211d} (hg : 0 < g) (l : \u211d) : (finiteLaguerre N g l).coeff 0 \u2260 0 := by rcases hN with rfl | rfl | rfl | rfl <;> simp only [finiteLaguerre, mul_pow, \u2190 map_pow, coeff_add, coeff_sub,"
+    },
+    {
+      "name": "PhysProof.CoulombDirac.finitePolynomialLevel_degree",
+      "file": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
+      "line": 250,
+      "kind": "theorem",
+      "tier": "unreachable_theorem",
+      "severity": "high",
+      "proof_state": "closed",
+      "sorry_db_status": null,
+      "premises_in_repo": 1,
+      "unsuppliable": [
+        "PhysProof.CoulombDirac.SupportedRadialDegree"
+      ],
+      "placeholder_only": [],
+      "class_without_instance": [],
+      "premise_detail": [
+        {
+          "symbol": "PhysProof.CoulombDirac.SupportedRadialDegree",
+          "base": "SupportedRadialDegree",
+          "bracket": "(",
+          "binder": "hN : SupportedRadialDegree N",
+          "state": "unsuppliable",
+          "producer_count": 0,
+          "defined_at": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean:108",
+          "defined_kind": "def"
+        }
+      ],
+      "signature_preview": "{a kappa : \u211d} {N : \u2115} (ha : 0 < a) (hak : a ^ 2 < kappa ^ 2) (hN : SupportedRadialDegree N) (hbranch : 0 < N \u2228 kappa < 0) : (finitePolynomialLevel ha hak hN hbranch).p.natDegree = N := natDegree_eq_of_le_of_coeff_ne_zero"
     },
     {
       "name": "PhysProof.bianchi_identity",
@@ -3683,6 +3828,16 @@
       "is_opaque_prop": false
     },
     {
+      "symbol": "PhysProof.CoulombDirac.SupportedRadialDegree",
+      "base": "SupportedRadialDegree",
+      "state": "unsuppliable",
+      "defined_kind": "def",
+      "defined_at": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean:108",
+      "consumer_count": 5,
+      "producer_count": 0,
+      "is_opaque_prop": false
+    },
+    {
       "symbol": "PhysProof.UnboundedOperator.IsGroundState",
       "base": "IsGroundState",
       "state": "unsuppliable",
@@ -4345,27 +4500,27 @@
     ]
   },
   "stats": {
-    "files_scanned": 676,
-    "declarations_parsed": 17890,
-    "prop_valued_defs": 116,
-    "prop_def_unfoldings": 135,
-    "definition_sites": 4351,
-    "producer_symbols": 1577,
-    "theorems_with_premises": 6884,
+    "files_scanned": 679,
+    "declarations_parsed": 17964,
+    "prop_valued_defs": 117,
+    "prop_def_unfoldings": 136,
+    "definition_sites": 4371,
+    "producer_symbols": 1582,
+    "theorems_with_premises": 6909,
     "suppressed_declarations": 0,
     "data_alias_premises_skipped": 2921,
     "placeholder_only_symbols": 51,
     "sorry_db_loaded": true,
-    "findings_total": 79,
+    "findings_total": 84,
     "by_tier": {
-      "unreachable_theorem": 14,
+      "unreachable_theorem": 19,
       "premise_currently_unsuppliable": 65
     },
     "by_severity": {
-      "high": 14,
+      "high": 19,
       "medium": 65
     },
-    "closed_unreachable": 14,
+    "closed_unreachable": 19,
     "done_and_unreachable": 6
   }
 }

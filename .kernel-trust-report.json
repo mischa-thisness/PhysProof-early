@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-10T02:25:20.705308+00:00",
+  "generated": "2026-10-10T03:49:58.577294+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -1698,6 +1698,7 @@
     "PhysProof.Combinatorics.PlaneColoring.MeasurableProper": "kernel-pure",
     "PhysProof.Combinatorics.PlaneColoring.Metric": "kernel-pure",
     "PhysProof.Combinatorics.PlaneColoring.Seven": "kernel-pure",
+    "PhysProof.Computable.HydrogenDiracEnclosure": "kernel-pure",
     "PhysProof.Computable.HydrogenSpectrum": "kernel-pure",
     "PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability": "compiler-trusted-transitive",
     "PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity": "compiler-trusted-transitive",
@@ -2048,6 +2049,8 @@
     "PhysProof.Physics.Quantum.CHSHExpectation": "kernel-pure",
     "PhysProof.Physics.Quantum.CloningOptimality": "kernel-pure",
     "PhysProof.Physics.Quantum.CoulombCharge": "kernel-pure",
+    "PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness": "kernel-pure",
+    "PhysProof.Physics.Quantum.CoulombDiracQuantization": "kernel-pure",
     "PhysProof.Physics.Quantum.CoulombDomain": "kernel-pure",
     "PhysProof.Physics.Quantum.CoulombGraphExtension": "kernel-pure",
     "PhysProof.Physics.Quantum.CoulombGreen": "kernel-pure",
@@ -2230,9 +2233,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 676,
-    "modules": 676,
-    "import_edges": 1532,
+    "files_scanned": 679,
+    "modules": 679,
+    "import_edges": 1536,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2251,14 +2254,14 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 602,
+      "kernel-pure": 605,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 68
     },
     "module_tier_pct": {
       "kernel-pure": 89.1,
       "compiler-trusted-direct": 0.9,
-      "compiler-trusted-transitive": 10.1
+      "compiler-trusted-transitive": 10.0
     },
     "headline_anchors": 19,
     "headline_direct": 0,

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-10T02:42:39.305062+00:00",
+  "generated": "2026-10-10T04:02:32.102351+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -148,6 +148,7 @@
     "PhysProof.Combinatorics.PlaneColoring.MeasurableProper",
     "PhysProof.Combinatorics.PlaneColoring.Metric",
     "PhysProof.Combinatorics.PlaneColoring.Seven",
+    "PhysProof.Computable.HydrogenDiracEnclosure",
     "PhysProof.Computable.HydrogenSpectrum",
     "PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability",
     "PhysProof.Foundations.AlgorithmicInfo.KolmogorovComplexity",
@@ -498,6 +499,8 @@
     "PhysProof.Physics.Quantum.CHSHExpectation",
     "PhysProof.Physics.Quantum.CloningOptimality",
     "PhysProof.Physics.Quantum.CoulombCharge",
+    "PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness",
+    "PhysProof.Physics.Quantum.CoulombDiracQuantization",
     "PhysProof.Physics.Quantum.CoulombDomain",
     "PhysProof.Physics.Quantum.CoulombGraphExtension",
     "PhysProof.Physics.Quantum.CoulombGreen",
@@ -1655,6 +1658,10 @@
     {
       "from": "PhysProof.Combinatorics.PlaneColoring.Seven",
       "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Computable.HydrogenDiracEnclosure",
+      "to": "PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness"
     },
     {
       "from": "PhysProof.Foundations.AlgorithmicInfo.AlgorithmicProbability",
@@ -4597,6 +4604,14 @@
       "to": "PhysProof.Physics.Quantum.CoulombRealization"
     },
     {
+      "from": "PhysProof.Physics.Quantum.CoulombDiracPolynomialWitness",
+      "to": "PhysProof.Physics.Quantum.CoulombDiracQuantization"
+    },
+    {
+      "from": "PhysProof.Physics.Quantum.CoulombDiracQuantization",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.Quantum.CoulombDomain",
       "to": "PhysProof.Physics.Quantum.HydrogenForm"
     },
@@ -6174,6 +6189,10 @@
     },
     {
       "from": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
+      "to": "PhysProof.Computable.HydrogenDiracEnclosure"
+    },
+    {
+      "from": "PhysProof.Validation.ParticlePhysics.Hydrogen2026Test",
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
@@ -6810,14 +6829,14 @@
     }
   ],
   "stats": {
-    "node_count": 676,
-    "edge_count": 1532,
-    "external_count": 416,
-    "total_bytes": 20283022,
-    "avg_bytes_per_module": 30004.5,
+    "node_count": 679,
+    "edge_count": 1536,
+    "external_count": 419,
+    "total_bytes": 20333670,
+    "avg_bytes_per_module": 29946.5,
     "root_count": 118,
     "leaf_count": 60,
-    "max_fan_in": 229,
+    "max_fan_in": 230,
     "max_fan_out": 88,
     "subareas": {
       "Algebra": 6,
@@ -6826,13 +6845,13 @@
       "Bridge": 1,
       "CategoryTheory": 1,
       "Combinatorics": 10,
-      "Computable": 1,
+      "Computable": 2,
       "Foundations": 213,
       "Geometry": 53,
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
-      "Physics": 121,
+      "Physics": 123,
       "Targets": 18,
       "Topology": 2,
       "Util": 5,
@@ -6842,7 +6861,7 @@
     "top_external_imports": [
       [
         "Mathlib.Util.AssertNoSorry",
-        297
+        298
       ],
       [
         "Mathlib",
@@ -6913,6 +6932,10 @@
         9
       ],
       [
+        "Mathlib.Data.Real.Sqrt",
+        8
+      ],
+      [
         "Mathlib.Analysis.SpecialFunctions.Log.Base",
         8
       ],
@@ -6927,10 +6950,6 @@
       [
         "Mathlib.Analysis.Real.Pi.Bounds",
         8
-      ],
-      [
-        "Mathlib.Data.Real.Sqrt",
-        7
       ],
       [
         "Mathlib.Topology.Algebra.Module.Basic",
@@ -6961,6 +6980,10 @@
         6
       ],
       [
+        "Mathlib.Tactic.Linarith",
+        6
+      ],
+      [
         "Mathlib.Logic.Function.Basic",
         6
       ],
@@ -6985,7 +7008,7 @@
         5
       ],
       [
-        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.NormNum",
         5
       ],
       [
@@ -6995,16 +7018,12 @@
       [
         "Mathlib.Data.List.Basic",
         5
-      ],
-      [
-        "Mathlib.Analysis.Calculus.MeanValue",
-        5
       ]
     ],
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        229
+        230
       ],
       [
         "PhysProof.Validation.TestablePrediction",

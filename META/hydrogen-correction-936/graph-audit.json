@@ -1,0 +1,66 @@
+{
+  "findings": [
+    {
+      "level": "info",
+      "message": "milestone integrity: all 19 CRITICAL_PATH* ids resolve to live nodes"
+    },
+    {
+      "level": "info",
+      "message": "recency wiring: live session source + payload injection + _recencyNow all present"
+    },
+    {
+      "level": "info",
+      "message": "edge provenance: 1247 curated node-refs, 1243 resolve to a node (100%) \u2014 these are CONCEPTUAL adjacencies, not real imports; the real import DAG has 1536 extracted edges"
+    },
+    {
+      "level": "info",
+      "message": "Contagion overlay renders EMPTY (0 tainted audit nodes, all transitive cascades 0) \u2014 the clean state; the honest 'no active contamination' empty-state is load-bearing"
+    },
+    {
+      "level": "warn",
+      "message": "import mapping coverage: 1254/1536 edges drawable (81.6%) \u2014 below 95% threshold; a rename may have broken the Imports overlay"
+    },
+    {
+      "level": "error",
+      "message": "source module coverage: 204 live module(s) have no dashboard node: PhysProof.Analysis.ComplexAnalysis.Hadamard.CartanBounds, PhysProof.Analysis.ComplexAnalysis.Hadamard.Counting, PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorBasics, PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorLimits, PhysProof.Analysis.ComplexAnalysis.Hadamard.DivisorProducts, PhysProof.Analysis.ComplexAnalysis.Hadamard.Exponential, PhysProof.Analysis.ComplexAnalysis.Hadamard.Factorization, PhysProof.Analysis.ComplexAnalysis.Hadamard.Growth, PhysProof.Analysis.ComplexAnalysis.Hadamard.HadamardSupport, PhysProof.Analysis.ComplexAnalysis.Hadamard.ProductBounds, PhysProof.Analysis.ComplexAnalysis.Hadamard.Products, PhysProof.Analysis.ComplexAnalysis.Hadamard.Summability, PhysProof.Analysis.ComplexAnalysis.PortChecks, PhysProof.Analysis.ComplexAnalysis.Residues.Rectangle, PhysProof.Analysis.ComplexAnalysis.Residues.ResidueCalcOnRectangles, PhysProof.Analysis.CoulombForm.FieldAnalysis.HardyField, PhysProof.Analysis.CoulombForm.FormDomain.TrialSmoothTest, PhysProof.Analysis.CoulombForm.FormDomain.WeakDerivative, PhysProof.Analysis.CoulombForm.Ionization.IntegratedStability, PhysProof.Analysis.CoulombForm.Model, PhysProof.Analysis.CoulombForm.RadialBounds.SquareCompletion, PhysProof.Analysis.CoulombForm.Variational.Electrostatic, PhysProof.Analysis.CoulombForm.Variational.FatouIntegrable, PhysProof.Analysis.CoulombForm.Variational.HardySquare, PhysProof.Analysis.CoulombForm.Variational.WeightedVariance, PhysProof.Analysis.Measure.Kolmogorov, PhysProof.Analysis.ModularTheory.CanonicalCalculus, PhysProof.Analysis.ModularTheory.CanonicalGraph, PhysProof.Analysis.ModularTheory.CanonicalPolar, PhysProof.Analysis.ModularTheory.CanonicalTomita, PhysProof.Analysis.ModularTheory.Commutant, PhysProof.Analysis.ModularTheory.ErgodicAverages, PhysProof.Analysis.ModularTheory.FiniteMoments, PhysProof.Analysis.ModularTheory.FourierKernels, PhysProof.Analysis.ModularTheory.FourierLocalization, PhysProof.Analysis.ModularTheory.FourierOperators, PhysProof.Analysis.ModularTheory.FourthMoments, PhysProof.Analysis.ModularTheory.GaussianAverages, PhysProof.Analysis.ModularTheory.KernelContinuity, PhysProof.Analysis.ModularTheory.Mean, PhysProof.Analysis.ModularTheory.Model, PhysProof.Analysis.ModularTheory.ModularCovariance, PhysProof.Analysis.ModularTheory.PolarCutoff, PhysProof.Analysis.ModularTheory.PositiveKernels, PhysProof.Analysis.ModularTheory.RealGraph, PhysProof.Analysis.ModularTheory.Recovery, PhysProof.Analysis.ModularTheory.SpectralCalculus, PhysProof.Analysis.ModularTheory.StoneBridge, PhysProof.Analysis.ModularTheory.StrongIntegrals, PhysProof.Analysis.ModularTheory.StrongLimits, PhysProof.Analysis.ModularTheory.TomitaFundamental, PhysProof.Analysis.ModularTheory.TomitaResolvent, PhysProof.Analysis.SpectralGap.MeasureLogSobolev, PhysProof.Analysis.UnboundedOperator.ConjugateBoundedRange, PhysProof.Analysis.UnboundedOperator.RealResolventCriterion, PhysProof.Combinatorics.PlaneColoring.Assembly, PhysProof.Combinatorics.PlaneColoring.Basic, PhysProof.Combinatorics.PlaneColoring.Bounds, PhysProof.Combinatorics.PlaneColoring.Covering, PhysProof.Combinatorics.PlaneColoring.Lattice, PhysProof.Combinatorics.PlaneColoring.MeasurableAssembly, PhysProof.Combinatorics.PlaneColoring.MeasurableProper, PhysProof.Combinatorics.PlaneColoring.Metric, PhysProof.Combinatorics.PlaneColoring.Seven, PhysProof.Foundations.Complexity.CookLevin.BitTransfer, PhysProof.Foundations.Complexity.CookLevin.BoundedExpr, PhysProof.Foundations.Complexity.CookLevin.BoundedMachine, PhysProof.Foundations.Complexity.CookLevin.CNFExpansion, PhysProof.Foundations.Complexity.CookLevin.CNFFamilyMachine, PhysProof.Foundations.Complexity.CookLevin.CNFSerialization, PhysProof.Foundations.Complexity.CookLevin.CSPWriter, PhysProof.Foundations.Complexity.CookLevin.CertificatePadding, PhysProof.Foundations.Complexity.CookLevin.ContextClosure, PhysProof.Foundations.Complexity.CookLevin.DuplicateMachine, PhysProof.Foundations.Complexity.CookLevin.EmbeddingChecks, PhysProof.Foundations.Complexity.CookLevin.Encoding, PhysProof.Foundations.Complexity.CookLevin.EnvelopeRoundTrip, PhysProof.Foundations.Complexity.CookLevin.ExprCompiler, PhysProof.Foundations.Complexity.CookLevin.ExprDefinability, PhysProof.Foundations.Complexity.CookLevin.FiniteAlphabetBridge, PhysProof.Foundations.Complexity.CookLevin.FrameDecoderMachine, PhysProof.Foundations.Complexity.CookLevin.FrameValidityMachine, PhysProof.Foundations.Complexity.CookLevin.FramingMachine, PhysProof.Foundations.Complexity.CookLevin.HornerMachine, PhysProof.Foundations.Complexity.CookLevin.ListDefinability, PhysProof.Foundations.Complexity.CookLevin.MachineEmbedding, PhysProof.Foundations.Complexity.CookLevin.MachinePrimitives, PhysProof.Foundations.Complexity.CookLevin.MapSecondMachine, PhysProof.Foundations.Complexity.CookLevin.MarkerEnvelope, PhysProof.Foundations.Complexity.CookLevin.MarkerParserMachine, PhysProof.Foundations.Complexity.CookLevin.Model, PhysProof.Foundations.Complexity.CookLevin.NPTableau, PhysProof.Foundations.Complexity.CookLevin.OutputCompiler, PhysProof.Foundations.Complexity.CookLevin.OutputDefinability, PhysProof.Foundations.Complexity.CookLevin.PaddingMachine, PhysProof.Foundations.Complexity.CookLevin.PairSplitMachine, PhysProof.Foundations.Complexity.CookLevin.PolynomialMachine, PhysProof.Foundations.Complexity.CookLevin.PortChecks, PhysProof.Foundations.Complexity.CookLevin.ReverseVerifier, PhysProof.Foundations.Complexity.CookLevin.SerializedTableau, PhysProof.Foundations.Complexity.CookLevin.StackDSL, PhysProof.Foundations.Complexity.CookLevin.StackDSLOps, PhysProof.Foundations.Complexity.CookLevin.StackMachines, PhysProof.Foundations.Complexity.CookLevin.StepDefinability, PhysProof.Foundations.Complexity.CookLevin.SwapMachine, PhysProof.Foundations.Complexity.CookLevin.TableauAcceptance, PhysProof.Foundations.Complexity.CookLevin.TableauIndexing, PhysProof.Foundations.Complexity.CookLevin.TableauQueries, PhysProof.Foundations.Complexity.CookLevin.TimedTableau, PhysProof.Foundations.Complexity.CookLevin.TransducerCopy, PhysProof.Foundations.Complexity.CookLevin.UnaryAdd, PhysProof.Foundations.Complexity.CookLevin.UnaryCompare, PhysProof.Foundations.Complexity.CookLevin.UnaryDecision, PhysProof.Foundations.Complexity.CookLevin.UnaryLoops, PhysProof.Foundations.Complexity.CookLevin.UnaryMultiply, PhysProof.Foundations.Complexity.CookLevin.UnaryPadding, PhysProof.Foundations.Complexity.CookLevin.VerifierAssembly, PhysProof.Foundations.Complexity.CookLevin.WordLengthMachine, PhysProof.Foundations.Complexity.CookLevin.WordSelectors, PhysProof.Foundations.Complexity.FiniteAlphabet, PhysProof.Foundations.Complexity.FiniteComposition, PhysProof.Foundations.Complexity.FiniteMachineTrace, PhysProof.Foundations.Complexity.PolyTimeClosure, PhysProof.Foundations.Complexity.QMA, PhysProof.Foundations.Complexity.QMAClassical, PhysProof.Foundations.Complexity.QMAGateAction, PhysProof.Foundations.Complexity.QMAReversible, PhysProof.Foundations.Complexity.QMAToffoli, PhysProof.Foundations.Complexity.QMAUnitary, PhysProof.Foundations.Complexity.QuantumEncoding, PhysProof.Foundations.Computability.CounterUniversality.CounterMachine, PhysProof.Foundations.Computability.CounterUniversality.MacroMachine, PhysProof.Foundations.Computability.CounterUniversality.PortChecks, PhysProof.Foundations.Computability.CounterUniversality.RecursiveEnumeration, PhysProof.Foundations.Computability.CounterUniversality.TuringSimulation, PhysProof.Geometry.FiberBundle.ChartedPathTransport, PhysProof.Geometry.FiberBundle.FiniteTransport, PhysProof.Geometry.FiberBundle.GluedHorizontalLift, PhysProof.Geometry.FiberBundle.HorizontalLiftChoice, PhysProof.Geometry.FiberBundle.NormedBaseFrame, PhysProof.Geometry.FiberBundle.NormedBaseGeometry, PhysProof.Geometry.FiberBundle.NormedBasePullback, PhysProof.Geometry.FiberBundle.NormedBaseTransport, PhysProof.Geometry.FiberBundle.OpenFrameChange, PhysProof.Geometry.FiberBundle.OpenPlanarTransport, PhysProof.Geometry.FiberBundle.PathReparameterization, PhysProof.Geometry.FiberBundle.PlanarAtlasExamples, PhysProof.Geometry.FiberBundle.PlanarPathLift, PhysProof.Geometry.FiberBundle.QuaternionAtlasLift, PhysProof.Geometry.FiberBundle.QuaternionBaseManifold, PhysProof.Geometry.FiberBundle.QuaternionBundleGeometry, PhysProof.Geometry.FiberBundle.QuaternionSphere, PhysProof.Geometry.FiberBundle.QuaternionSphereAction, PhysProof.Geometry.FiberBundle.QuaternionSphereCurve, PhysProof.Geometry.FiberBundle.QuaternionSphereFrame, PhysProof.Geometry.FiberBundle.QuaternionSphereSmooth, PhysProof.Geometry.FiberBundle.SmoothPlanarConnection, PhysProof.Physics.QFT.Axioms.OSTheoryCollapse, PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions, PhysProof.Physics.QFT.Constructive.ActivatedPlaquette, PhysProof.Physics.Quantum.CoulombCharge, PhysProof.Physics.Quantum.CoulombDomain, PhysProof.Physics.Quantum.CoulombGraphExtension, PhysProof.Physics.Quantum.CoulombGreen, PhysProof.Physics.Quantum.CoulombRealization, PhysProof.Physics.Quantum.CoulombRelativeBound, PhysProof.Physics.Quantum.CoulombResolvent, PhysProof.Physics.Quantum.CoulombSchwartzOperator, PhysProof.Physics.Quantum.CoulombSymmetry, PhysProof.Physics.Quantum.EntangledGames, PhysProof.Physics.Quantum.FreeKinetic, PhysProof.Physics.Quantum.FreeKineticCore, PhysProof.Physics.Quantum.FreeKineticResolvent, PhysProof.Physics.Quantum.GridBellControl, PhysProof.Physics.Quantum.GridBellGate, PhysProof.Physics.Quantum.GridCircuitEntropy, PhysProof.Physics.Quantum.GridComplementEntropy, PhysProof.Physics.Quantum.GridCrossingEntropy, PhysProof.Physics.Quantum.GridEdgeCircuit, PhysProof.Physics.Quantum.GridEdgeGround, PhysProof.Physics.Quantum.GridEntropy, PhysProof.Physics.Quantum.GridLocalAction, PhysProof.Physics.Quantum.GridLocalOperator, PhysProof.Physics.Quantum.GridLocalSupport, PhysProof.Physics.Quantum.GridLocalUnitary, PhysProof.Physics.Quantum.GridNestedReduction, PhysProof.Physics.Quantum.GridProductGround, PhysProof.Physics.Quantum.GridRegionState, PhysProof.Physics.Quantum.GridState, PhysProof.Physics.Quantum.GridUnitaryGround, PhysProof.Physics.Quantum.GroverThreeQubit, PhysProof.Physics.Quantum.HydrogenForm, PhysProof.Physics.Quantum.IdentityChannelCapacity, PhysProof.Physics.Quantum.KineticMultiplierCore, PhysProof.Physics.Quantum.KineticResolvent, PhysProof.Physics.Quantum.LocalEntropyChange, PhysProof.Physics.Quantum.SingletBorn, PhysProof.Targets.GridAreaLaw, PhysProof.Targets.GridCircuitBoundary, PhysProof.Topology.PresentationVanKampen, PhysProof.Topology.SphereCover, PhysProof.Validation.CosmologyGravity.HawkingRadiatedEnergy, PhysProof.Validation.QuantumInfo.DerivedQuantumBenchmarks, PhysProof.Validation.QuantumInfo.IdentityCapacityBenchmark \u2014 add source @dashboard metadata and rescan .sorry-db"
+    },
+    {
+      "level": "info",
+      "message": "track lens: all 9 TRACK_NAMES keys banded in _TRACK_KEYS"
+    },
+    {
+      "level": "info",
+      "message": "lens routing: 0 nodes on the catch-all rule \u2014 every node carries explicit track/layer/pillar/cluster"
+    },
+    {
+      "level": "info",
+      "message": "axiomOnly filter keys on axiom_count (live filter)"
+    },
+    {
+      "level": "info",
+      "message": "import graph freshness: 679 modules recorded vs 679 live .lean files (generated 2026-10-10T03:55:34.436186+00:00)"
+    },
+    {
+      "level": "info",
+      "message": "atlas: 87 clusters -> 13 continents, complete"
+    },
+    {
+      "level": "info",
+      "message": "atlas: 9 curated pathways match client-app.js NAMED_PATHWAYS"
+    },
+    {
+      "level": "info",
+      "message": "atlas: tour narration authored for 55 of 75 stops (rest fall back to node desc)"
+    },
+    {
+      "level": "info",
+      "message": "atlas: empirical layer \u2014 anchored 657, covered_axiom 2, datum_record 36, derived 95, falsifier 96, falsifier_chain 33, framework 30, measurement 350, mutant_rejected 5, negation 49, prediction 569, triangle 13"
+    },
+    {
+      "level": "warn",
+      "message": "atlas: manifest.json is 151160 bytes (> 122880) \u2014 it blocks the first frame; move long prose into the detail shards"
+    }
+  ],
+  "errors": 1,
+  "warnings": 2
+}

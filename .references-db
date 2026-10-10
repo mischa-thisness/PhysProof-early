@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T20:42:43.808050",
+  "generated": "2026-10-09T22:02:39.143158",
   "files": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean": {
       "references": [
@@ -3666,6 +3666,15 @@
         "confidence": 94,
         "breaks": "the \"pins on paper\" picture hides that the seven points have irrational coordinates chosen so the distances come out exactly right \u2014 nothing here is approximate, and a picture drawn by hand would not satisfy the theorem.",
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <line x1=\"16\" y1=\"58\" x2=\"40\" y2=\"58\" stroke=\"var(--text2)\"/>\n  <line x1=\"16\" y1=\"58\" x2=\"28\" y2=\"38\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"58\" x2=\"28\" y2=\"38\" stroke=\"var(--text2)\"/>\n  <line x1=\"40\" y1=\"58\" x2=\"52\" y2=\"38\" stroke=\"var(--text2)\"/>\n  <line x1=\"28\" y1=\"38\" x2=\"52\" y2=\"38\" stroke=\"var(--text2)\"/>\n  <line x1=\"16\" y1=\"58\" x2=\"34\" y2=\"68\" stroke=\"var(--text3)\"/>\n  <line x1=\"34\" y1=\"68\" x2=\"46\" y2=\"52\" stroke=\"var(--text3)\"/>\n  <line x1=\"16\" y1=\"58\" x2=\"46\" y2=\"52\" stroke=\"var(--text3)\"/>\n  <line x1=\"34\" y1=\"68\" x2=\"62\" y2=\"60\" stroke=\"var(--text3)\"/>\n  <line x1=\"46\" y1=\"52\" x2=\"62\" y2=\"60\" stroke=\"var(--text3)\"/>\n  <line x1=\"52\" y1=\"38\" x2=\"62\" y2=\"60\" stroke=\"var(--red)\" stroke-width=\"2.2\"/>\n  <circle cx=\"16\" cy=\"58\" r=\"2.6\" fill=\"var(--green)\" stroke=\"none\"/>\n  <circle cx=\"40\" cy=\"58\" r=\"2.6\" fill=\"var(--amber)\" stroke=\"none\"/>\n  <circle cx=\"28\" cy=\"38\" r=\"2.6\" fill=\"var(--red)\" stroke=\"none\"/>\n  <circle cx=\"52\" cy=\"38\" r=\"2.6\" fill=\"var(--green)\" stroke=\"none\"/>\n  <circle cx=\"34\" cy=\"68\" r=\"2.6\" fill=\"var(--red)\" stroke=\"none\"/>\n  <circle cx=\"46\" cy=\"52\" r=\"2.6\" fill=\"var(--amber)\" stroke=\"none\"/>\n  <circle cx=\"62\" cy=\"60\" r=\"2.6\" fill=\"var(--text1)\" stroke=\"var(--text2)\"/>\n  <text x=\"8\" y=\"18\" font-size=\"8\" fill=\"var(--text3)\" stroke=\"none\">4 colours</text>\n  <text x=\"8\" y=\"28\" font-size=\"8\" fill=\"var(--text3)\" stroke=\"none\">needed</text>\n</svg>"
+      }
+    },
+    "PhysProof/Computable/HydrogenDiracEnclosure.lean": {
+      "narrative": "Dividing each binding energy by the common squared coupling removes a large\ncancellation before numerical evaluation. The common rest-energy scale and\nsquared coupling then cancel from the ratio of the 2S\u20136P centroid to 1S\u20132S.\nThe centroid weights are one third for 6P(1/2), two thirds for 6P(3/2), after\nhyperfine corrections. The necessary energy formula comes from the radial\npolynomial model. The narrow numerical box does not bound missing QED terms.",
+      "plain": {
+        "text": "The relativistic correction is computed inside a box with exact rational edges.\nEvery square root must pass a check obtained by squaring those edges. The box\nincludes uncertainty in the chosen coupling envelope but says nothing about\nphysical effects absent from the model.",
+        "confidence": 90,
+        "breaks": "A tight numerical calculation of a model can still disagree with experiment.",
+        "svg": null
       }
     },
     "PhysProof/Computable/HydrogenSpectrum.lean": {
@@ -16234,6 +16243,56 @@
         "svg": "<svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\">\n  <rect x=\"14\" y=\"10\" width=\"14\" height=\"10\" rx=\"1\" stroke=\"var(--green)\"/>\n  <rect x=\"52\" y=\"10\" width=\"14\" height=\"10\" rx=\"1\" stroke=\"var(--green)\"/>\n  <path d=\"M 30 13 C 38 6, 42 6, 50 13\" stroke=\"var(--amber)\"/>\n  <polyline points=\"46 10 50 13 46 16\" stroke=\"var(--amber)\"/>\n  <path d=\"M 50 18 C 42 25, 38 25, 30 18\" stroke=\"var(--amber)\"/>\n  <polyline points=\"34 21 30 18 34 15\" stroke=\"var(--amber)\"/>\n  <line x1=\"16\" y1=\"38\" x2=\"64\" y2=\"38\" stroke=\"var(--text2)\"/>\n  <line x1=\"22\" y1=\"34\" x2=\"22\" y2=\"42\" stroke=\"var(--text2)\"/>\n  <line x1=\"34\" y1=\"34\" x2=\"34\" y2=\"42\" stroke=\"var(--text2)\"/>\n  <line x1=\"46\" y1=\"34\" x2=\"46\" y2=\"42\" stroke=\"var(--text2)\"/>\n  <line x1=\"58\" y1=\"34\" x2=\"58\" y2=\"42\" stroke=\"var(--text2)\"/>\n  <line x1=\"24\" y1=\"46\" x2=\"40\" y2=\"60\" stroke=\"var(--green)\"/>\n  <line x1=\"40\" y1=\"46\" x2=\"40\" y2=\"60\" stroke=\"var(--green)\"/>\n  <line x1=\"56\" y1=\"46\" x2=\"40\" y2=\"60\" stroke=\"var(--green)\"/>\n  <rect x=\"34\" y=\"60\" width=\"12\" height=\"10\" rx=\"1\" stroke=\"var(--green)\"/>\n  <text x=\"40\" y=\"68\" font-size=\"6.5\" fill=\"var(--green)\" stroke=\"none\" text-anchor=\"middle\">Sym</text>\n  <line x1=\"66\" y1=\"46\" x2=\"66\" y2=\"58\" stroke=\"var(--red)\" stroke-dasharray=\"2 2\"/>\n  <text x=\"66\" y=\"66\" font-size=\"6.5\" fill=\"var(--red)\" stroke=\"none\" text-anchor=\"middle\">0</text>\n</svg>"
       }
     },
+    "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Ciftci, Hall and Saad, Iterative solutions to the Dirac equation (2005)",
+          "url": "https://arxiv.org/abs/math-ph/0505069",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Equations (2.4)\u2013(2.10) and section 4 give the radial transformation and terminating polynomial construction.",
+          "urls": [
+            "https://arxiv.org/abs/math-ph/0505069"
+          ]
+        }
+      ],
+      "narrative": "The terminating Laguerre construction supplies the radial polynomial factors\nfor the required states. Both coupled equations, degree bounds, and nonzero\nconstant and leading coefficients are checked. The positive energy is the\nsame function derived in CoulombDiracQuantization. No experimental frequency\nor fitted energy correction enters these witnesses. Angular separation,\noperator domains, normalization and completeness are not established here.",
+      "plain": {
+        "text": "The earlier argument showed which energies a polynomial solution must have.\nHere we construct the polynomial solutions themselves and check the equations.",
+        "confidence": 94,
+        "breaks": "These finite radial solutions do not establish the full hydrogen operator or its interaction with the apparatus.",
+        "svg": null
+      }
+    },
+    "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean": {
+      "references": [
+        {
+          "type": "PAPER",
+          "citation": "Ciftci, Hall and Saad, Iterative solutions to the Dirac equation (2005)",
+          "url": "https://arxiv.org/abs/math-ph/0505069",
+          "doi": null,
+          "arxiv": null,
+          "abstract": null,
+          "cited_by": null,
+          "open_access": null,
+          "description": "Radial Coulomb equations (2.4)-(2.10) and terminating-series energy condition.",
+          "urls": [
+            "https://arxiv.org/abs/math-ph/0505069"
+          ]
+        }
+      ],
+      "narrative": "In units with rest energy one, factor each radial component as r^gamma exp(-lambda r)\ntimes a polynomial. The two equations below are the radial Dirac equations after\nthat substitution, for potential -a/r. Their highest two powers force both the\nmass-shell relation and a E = lambda (N + gamma). Their constant terms force\ngamma squared = kappa squared - a squared. This is a necessary quantization\ncondition for the stated polynomial ansatz, not a construction of a self-adjoint\nDirac Hamiltonian or a completeness theorem. Normalizability, domain membership,\nand the general existence of excited-state solutions are not proved here.",
+      "plain": {
+        "text": "A relativistic electron model supplies two linked equations. A finite polynomial\nsolution can satisfy them only at particular energies. The proof extracts that\nrestriction before comparing any numbers with a measured spectral line.",
+        "confidence": 88,
+        "breaks": "Solving these polynomial equations is only one part of the full operator and measurement model.",
+        "svg": null
+      }
+    },
     "PhysProof/Physics/Quantum/DirichletBox.lean": {
       "narrative": "The standing-wave floor, proved from the wave equation rather than read off a\nlist. A field between two ideal walls a distance L apart can only vibrate in\nshapes that vanish at both walls, and the textbook says those shapes are the\nsines sin(n\u03c0x/L), so the lowest frequency is \u03c0/L. That sentence has two halves,\nand only one of them is usually proved: that the sines ARE standing waves is a\ncalculation, but that EVERY standing wave is one of them is the claim a\nfrequency floor actually needs. This module proves the second half.\ndirichlet_mode_wavenumber_ge takes an arbitrary twice-differentiable f with\nf'' = \u2212k\u00b2f, f(0) = f(L) = 0 and f not identically zero on [0, L], and concludes\n|k| \u2265 \u03c0/L. The route avoids ODE uniqueness entirely: the two combinations\nA = f'\u00b7cos(kx) + k\u00b7f\u00b7sin(kx) and B = k\u00b7f\u00b7cos(kx) \u2212 f'\u00b7sin(kx) have zero\nderivative along any solution, so they are constants fixed by the data at 0,\nand eliminating f' between them gives k\u00b7f(x) = f'(0)\u00b7sin(kx). If k = 0 the\nsolution is a straight line through two zeros, hence zero, contradicting\nnontriviality; otherwise f'(0) \u2260 0 and sin(kL) = 0, so kL is a nonzero multiple\nof \u03c0 (dirichlet_mode_quantized) and |k|\u00b7L \u2265 \u03c0. The ODE is stated on all of \u211d;\nthis loses no generality, because a solution on [0, L] of this linear\nconstant-coefficient equation is a\u00b7sin(kx) + b\u00b7cos(kx) there and extends to \u211d\nby the same formula. DirichletEigenmode bundles exactly that data (wavenumber,\nprofile, regularity, the ODE, the two wall conditions, nontriviality) with no\nformula for the spectrum, and sinMode inhabits it at every length L > 0 and\nevery index n, with |k| = (n+1)\u03c0/L computed as a check, not assumed.",
       "plain": {
@@ -20556,9 +20615,9 @@
           ]
         }
       ],
-      "narrative": "This module is generated. It registers every closed `TestablePrediction.isConsistent`\ntheorem in `PhysProof/Validation/` \u2014 249 of them, covering 261 of the 356\nbenchmark experiments in `data/experiment-benchmark.json` \u2014 as entries of\n`validationRegistry`, and proves `validation_omnibus_conj`, the explicit conjunction of\nall 249 consistency statements, by the tuple of the registered theorems. It also\nregisters the 86 closed refutations (`\u00ac m.consistentWith B`: a cited measurement\nproved to lie outside a rival theory's band) as `refutationRegistry`. The two length\ntheorems close by `rfl`, so the registry sizes are kernel facts, not prose. What the\nmodule does NOT do: it derives no bound, retires no axiom, and adds no experiment. It is\nan aggregation whose scientific content is entirely in the constituent files; what it\nadds is one object the owner can point at and a generator-enforced completeness contract.\nThe 95 benchmark rows it does not cover are measurements validated by bespoke\ntheorem shapes (band-membership, \u03c3-shift, disjointness) rather than a\n`TestablePrediction` instance; `data/validation-omnibus.json` lists each with its reason.",
+      "narrative": "This module is generated. It registers every closed `TestablePrediction.isConsistent`\ntheorem in `PhysProof/Validation/` \u2014 249 of them, covering 261 of the 356\nbenchmark experiments in `data/experiment-benchmark.json` \u2014 as entries of\n`validationRegistry`, and proves `validation_omnibus_conj`, the explicit conjunction of\nall 249 consistency statements, by the tuple of the registered theorems. It also\nregisters the 87 closed refutations (`\u00ac m.consistentWith B`: a cited measurement\nproved to lie outside a rival theory's band) as `refutationRegistry`. The two length\ntheorems close by `rfl`, so the registry sizes are kernel facts, not prose. What the\nmodule does NOT do: it derives no bound, retires no axiom, and adds no experiment. It is\nan aggregation whose scientific content is entirely in the constituent files; what it\nadds is one object the owner can point at and a generator-enforced completeness contract.\nThe 95 benchmark rows it does not cover are measurements validated by bespoke\ntheorem shapes (band-membership, \u03c3-shift, disjointness) rather than a\n`TestablePrediction` instance; `data/validation-omnibus.json` lists each with its reason.",
       "plain": {
-        "text": "Think of a **bound ledger** in which every page is a receipt already stamped by a\nnotary: each receipt says one measured number landed inside the window a theory\npredicted for it. This module does not stamp any new receipt. It binds the 249\nstamped pages into one volume and adds a cover sheet that says \"this volume holds\nexactly 249 pages, every one stamped\", with the page count checked by the same\nnotary. A second, thinner volume holds the 86 receipts that say a number landed\nOUTSIDE a rival theory's window, which is how a theory gets ruled out.\n\nobject also enforces completeness (the generator fails when a stamped page exists that\nthe volume omits), and \"stamped\" means a kernel-checked interval containment, which is\nnarrower than what a notary certifies.",
+        "text": "Think of a **bound ledger** in which every page is a receipt already stamped by a\nnotary: each receipt says one measured number landed inside the window a theory\npredicted for it. This module does not stamp any new receipt. It binds the 249\nstamped pages into one volume and adds a cover sheet that says \"this volume holds\nexactly 249 pages, every one stamped\", with the page count checked by the same\nnotary. A second, thinner volume holds the 87 receipts that say a number landed\nOUTSIDE a rival theory's window, which is how a theory gets ruled out.\n\nobject also enforces completeness (the generator fails when a stamped page exists that\nthe volume omits), and \"stamped\" means a kernel-checked interval containment, which is\nnarrower than what a notary certifies.",
         "confidence": 82,
         "breaks": "The ledger image suggests the binding adds nothing but convenience; the real",
         "svg": null
@@ -23859,12 +23918,12 @@
     }
   },
   "stats": {
-    "files_with_references": 292,
-    "files_with_narratives": 382,
-    "files_with_plain": 437,
-    "total_entries": 1394,
+    "files_with_references": 294,
+    "files_with_narratives": 385,
+    "files_with_plain": 440,
+    "total_entries": 1396,
     "by_type": {
-      "PAPER": 1175,
+      "PAPER": 1177,
       "TEXTBOOK": 209,
       "EXPERIMENT": 3,
       "OPEN": 7
