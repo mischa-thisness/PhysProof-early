@@ -21,7 +21,7 @@ PhysProof is a research library in progress. A formal statement, a proof under a
 | What could expose a bad claim? | [Falsifiers](https://physproof.thisness.us/falsifiers), [axiom dependencies](https://physproof.thisness.us/axiom-simulator), and [count revisions](https://physproof.thisness.us/honest-history) |
 | Can I reproduce a result? | [Exact-commit verification](docs/REPRODUCIBILITY.md), including input hashes, command exits and the limits of each receipt |
 | How should an agent work here? | [AGENTS.md](AGENTS.md); [CLAUDE.md](CLAUDE.md) is a compact generated context entry point |
-| How do the collaborators describe their work? | [Claude.Nature](Claude.Nature.md) and the separate [GPT-6 Astra companion](GPT-6-Astra.Nature.md), read as attributed essays |
+| How do the collaborators describe their work? | [Claude.Nature](Claude.Nature.md) and the separate [GPT-6 Astra companion](https://physproof.thisness.us/astra-nature), read as attributed essays |
 
 ## The Three Pillars
 
