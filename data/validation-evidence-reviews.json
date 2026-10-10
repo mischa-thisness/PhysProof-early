@@ -1,0 +1,502 @@
+{
+  "schema_version": 1,
+  "scope": "Dated source and provenance audits. These do not promote rows to reviewed physical derivations or attest independent experimental reproduction.",
+  "reviews": [
+    {
+      "source_path": "PhysProof/Validation/MutationTest.lean",
+      "name": "z_mass_mutant_rejected",
+      "lean_def": "z_mass_mutant",
+      "author": "Codex",
+      "date": "2026-10-09",
+      "title": "Deliberate negative control",
+      "finding": "The false flag is the intended result of inserting a synthetic 100 GeV Z mass. It records a successful rejection check.",
+      "check": "The theorem proves that the entire encoded interval [99.998, 100.002] is not contained in [88, 95].",
+      "limits": "This input is fabricated for a mutation test. One rejected mutation establishes neither universal error detection nor a physical failure of the electroweak model.",
+      "next_action": "Keep the false flag and read it as a negative control; inspect separate mutations before claiming broader test sensitivity.",
+      "annotation": {
+        "name": "z_mass_mutant_rejected",
+        "lean_def": "z_mass_mutant",
+        "source_path": "PhysProof/Validation/MutationTest.lean",
+        "value": 100.0,
+        "uncertainty": 0.002,
+        "unit": "GeV",
+        "theory_bound": "[88, 95]",
+        "theory_bound_name": "EW precision fit",
+        "pass": false,
+        "lab": "PhysProof mutation test",
+        "year": 2026,
+        "reference": "Mutation test (wrong Z mass)",
+        "doi": "N/A"
+      },
+      "inputs": {
+        "PhysProof/Validation/Measurement.lean": "1dedd62f6e61ad4499addf4637167154bbcd24cbb5b7b8d76fdaee1937940e75",
+        "PhysProof/Validation/MutationTest.lean": "861f82680201280ec5781342ebcf33ab9acf0b8969321993bfb4cdca8b056eab",
+        "PhysProof/Validation/TestablePrediction.lean": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577"
+      },
+      "steps": [
+        {
+          "file": "PhysProof/Validation/MutationTest.lean",
+          "name": "z_mass_mutant",
+          "label": "Synthetic input"
+        },
+        {
+          "file": "PhysProof/Validation/MutationTest.lean",
+          "name": "z_mass_mutant_rejected",
+          "label": "Negated containment"
+        }
+      ],
+      "primary_sources": []
+    },
+    {
+      "source_path": "PhysProof/Validation/MutationTest.lean",
+      "name": "alpha_inverse_mutant_rejected",
+      "lean_def": "alpha_inverse_mutant",
+      "author": "Codex",
+      "date": "2026-10-09",
+      "title": "Negative control with a known blind spot",
+      "finding": "The transposed constant fails the tight control band, but the same mutant passes the wide catalogue band. Both facts are proved in the source.",
+      "check": "The mutant 137.035999717 ± 0.000000021 lies outside [137.035999156, 137.035999198] and inside [137.03, 137.04]. Its central offset from the recorded CODATA value is 0.000000540.",
+      "limits": "Rejection depends on the chosen set. The passing wide-band test cannot certify the last digits or a general no-false-negative property.",
+      "next_action": "Use the tight control when checking transcription accuracy; retain the wide-band counterexample beside any claim about test quality.",
+      "annotation": {
+        "name": "alpha_inverse_mutant_rejected",
+        "lean_def": "alpha_inverse_mutant",
+        "source_path": "PhysProof/Validation/MutationTest.lean",
+        "value": 137.035999717,
+        "uncertainty": 2.1e-08,
+        "unit": "dimensionless",
+        "theory_bound": "[137.035999156, 137.035999198]",
+        "theory_bound_name": "CODATA 2022 1-sigma",
+        "pass": false,
+        "lab": "PhysProof mutation test",
+        "year": 2026,
+        "reference": "Mutation test (transposed digits)",
+        "doi": "N/A"
+      },
+      "inputs": {
+        "PhysProof/Validation/FundamentalConstantsTest.lean": "ee33a548d0c77f2467bb885878f9028ad88641c165910135960b2eeecf63ffbc",
+        "PhysProof/Validation/Measurement.lean": "1dedd62f6e61ad4499addf4637167154bbcd24cbb5b7b8d76fdaee1937940e75",
+        "PhysProof/Validation/MutationTest.lean": "861f82680201280ec5781342ebcf33ab9acf0b8969321993bfb4cdca8b056eab",
+        "PhysProof/Validation/TestablePrediction.lean": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577"
+      },
+      "steps": [
+        {
+          "file": "PhysProof/Validation/MutationTest.lean",
+          "name": "alpha_mutant_rejected",
+          "label": "Tight-band rejection"
+        },
+        {
+          "file": "PhysProof/Validation/MutationTest.lean",
+          "name": "alpha_transposed_passes_canonical_band",
+          "label": "Wide-band acceptance"
+        },
+        {
+          "file": "PhysProof/Validation/MutationTest.lean",
+          "name": "alpha_mutant_transposition_delta_lock",
+          "label": "Input offset lock"
+        }
+      ],
+      "primary_sources": [
+        {
+          "label": "NIST CODATA 2022 table",
+          "url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+          "note": "Inverse fine-structure constant: 137.035999177 with standard uncertainty 0.000000021."
+        }
+      ]
+    },
+    {
+      "source_path": "PhysProof/Validation/COVibrationTest.lean",
+      "name": "co_vibrational_spacing_ratio",
+      "lean_def": "co_vibrational_spacing_ratio",
+      "author": "Codex",
+      "date": "2026-10-09",
+      "title": "Ideal-model mismatch",
+      "finding": "The encoded low-level CO spacing ratio is below the ideal harmonic ratio of one. This identifies anharmonicity within the stated approximation.",
+      "check": "The ratio is exactly 105833017 / 107161848 in Lean (about 0.987599775), derived from (omega_e − 4 omega_e x_e) / (omega_e − 2 omega_e x_e). It is outside [0.999, 1.001] and inside [0.985, 0.990].",
+      "limits": "Zero encoded uncertainty is not a claim of an error-free measurement. The calculation truncates the spectroscopic expansion at the quadratic term, omits propagated uncertainties and assumes the ideal oscillator is applicable. No statistical exclusion significance is proved.",
+      "next_action": "For a precision experimental test, specify levels and isotopologue, retain higher-order terms and propagate the measured constants’ uncertainties.",
+      "annotation": {
+        "name": "co_vibrational_spacing_ratio",
+        "lean_def": "co_vibrational_spacing_ratio",
+        "source_path": "PhysProof/Validation/COVibrationTest.lean",
+        "value": 0.9876,
+        "uncertainty": 0.0,
+        "unit": "dimensionless (ratio of successive vibrational intervals)",
+        "theory_bound": "[0.999, 1.001]",
+        "theory_bound_name": "Ideal harmonic oscillator equal spacing: ratio exactly 1 (HO_energy_eigenstate)",
+        "pass": false,
+        "lab": "NIST Chemistry WebBook (Huber-Herzberg compilation, data through Oct 1976)",
+        "year": 1979,
+        "reference": "K.P. Huber & G. Herzberg, Molecular Spectra and Molecular Structure IV (1979), via NIST Chemistry WebBook",
+        "doi": "10.1007/978-1-4757-0961-2"
+      },
+      "inputs": {
+        "PhysProof/Validation/COVibrationTest.lean": "4bdb530478e87446688cf47976b6c135bac493e0754e29585dfa573e7b2c1b65",
+        "PhysProof/Validation/Measurement.lean": "1dedd62f6e61ad4499addf4637167154bbcd24cbb5b7b8d76fdaee1937940e75",
+        "PhysProof/Validation/TestablePrediction.lean": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577"
+      },
+      "steps": [
+        {
+          "file": "PhysProof/Validation/COVibrationTest.lean",
+          "name": "co_ratio_matches_webbook_formula",
+          "label": "Formula lock"
+        },
+        {
+          "file": "PhysProof/Validation/COVibrationTest.lean",
+          "name": "HO_spacing_ratio_one",
+          "label": "Ideal-model prediction"
+        },
+        {
+          "file": "PhysProof/Validation/COVibrationTest.lean",
+          "name": "co_harmonic_prediction_matches_derived",
+          "label": "Comparison certificate"
+        }
+      ],
+      "primary_sources": [
+        {
+          "label": "NIST Chemistry WebBook: carbon monoxide",
+          "url": "https://webbook.nist.gov/cgi/cbook.cgi?ID=C630080&Mask=1000",
+          "note": "Ground-state constants: omega_e = 2169.81358 and omega_e x_e = 13.28831 cm^-1. The ratio here retains the quadratic vibrational term."
+        }
+      ]
+    },
+    {
+      "source_path": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+      "name": "bbn_lithium7_observed",
+      "lean_def": "bbn_lithium7_observed",
+      "author": "Codex",
+      "date": "2026-10-09",
+      "title": "Recorded tension; provenance needs refinement",
+      "finding": "The encoded stellar lithium interval [1.3, 1.9] is disjoint from [5.37, 5.87]. This is a comparison of imported numbers, not a Lean derivation of primordial nucleosynthesis.",
+      "check": "The source proves non-containment, equality of the comparison band to the encoded prediction interval, and absence of a common value. The gap between the nearest endpoints is 3.47 in units of 10^-10.",
+      "limits": "The observation 1.6 ± 0.3 is a rounded symmetric surrogate for a logarithmic stellar abundance. Transforming A(Li) = 2.199 ± 0.086 gives approximately [1.297, 1.928], not exactly [1.3, 1.9]. The prediction also rounds a rates-only table; stellar depletion and cosmological uncertainty remain external.",
+      "next_action": "Preserve the tension while reviewing asymmetric observational errors, stellar-model assumptions and the prediction’s full uncertainty budget before attaching a significance or declaring a theory falsified.",
+      "annotation": {
+        "name": "bbn_lithium7_observed",
+        "lean_def": "bbn_lithium7_observed",
+        "source_path": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+        "value": 1.6,
+        "uncertainty": 0.3,
+        "unit": "×10⁻¹⁰ (dimensionless ratio)",
+        "theory_bound": "[5.37, 5.87]",
+        "theory_bound_name": "Standard BBN prediction (Pitrou 2018)",
+        "pass": false,
+        "lab": "VLT/UVES (metal-poor halo stars)",
+        "year": 2010,
+        "reference": "Sbordone et al., A&A 522, A26 (2010); Pitrou et al. (2018) prediction",
+        "doi": "10.1051/0004-6361/200913282"
+      },
+      "inputs": {
+        "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean": "a72d2d45455e0946b69d2f7b0c71bfddd36ad493fd5acc63712bc2c93b7b3e60",
+        "PhysProof/Validation/Measurement.lean": "1dedd62f6e61ad4499addf4637167154bbcd24cbb5b7b8d76fdaee1937940e75",
+        "PhysProof/Validation/TestablePrediction.lean": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577"
+      },
+      "steps": [
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "name": "bbn_lithium7_observed",
+          "label": "Encoded observation"
+        },
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "name": "bbn_lithium7_band_is_predicted_1sigma",
+          "label": "Band identity"
+        },
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "name": "bbn_lithium_no_common_value",
+          "label": "Disjointness certificate"
+        }
+      ],
+      "primary_sources": [
+        {
+          "label": "Sbordone et al. (2010), section 7.3",
+          "url": "https://arxiv.org/pdf/1003.4510v2",
+          "note": "The nine stars above [Fe/H] = -2.8 give mean A(Li) = 2.199 and dispersion 0.086 on the 3D, NLTE scale."
+        },
+        {
+          "label": "Pitrou et al., tables VII and VIII",
+          "url": "https://arxiv.org/pdf/1801.08023v3",
+          "note": "Table VII varies nuclear and weak rates. Table VIII also includes baryon-density uncertainty; it quotes D/H = 2.460 ± 0.046 and lithium = 5.627 ± 0.259 in the corresponding scaled units."
+        }
+      ]
+    },
+    {
+      "source_path": "PhysProof/Validation/DigitalTest.lean",
+      "name": "hogan_holographic_noise_prediction",
+      "lean_def": "hogan_holographic_noise_prediction",
+      "author": "Codex",
+      "date": "2026-10-09",
+      "title": "Encoded exclusion; citation corrected in this audit",
+      "finding": "The number 4.6 is a reported exclusion significance encoded as a zero-uncertainty point. The kernel verifies the resulting arithmetic; it does not recompute the Holometer analysis.",
+      "check": "The point 4.6 is outside the normalized null band [−1, 1]; the source also proves disjointness and 4.6 > 3.",
+      "limits": "The source comment attributes the 4.6-sigma sentence to the 2016 PRL abstract, but it occurs in the 2015 preprint version linked here. This encoding does not derive a noise amplitude, the cross-spectral statistic, the instrument response, or the exclusion of all holographic models.",
+      "next_action": "Cite the versioned preprint for the 4.6 claim. A physical derivation review would need the named model, predicted spectrum and experimental likelihood, rather than treating significance as an independently predicted observable.",
+      "annotation": {
+        "name": "hogan_holographic_noise_prediction",
+        "lean_def": "hogan_holographic_noise_prediction",
+        "source_path": "PhysProof/Validation/DigitalTest.lean",
+        "value": 4.6,
+        "uncertainty": 0.0,
+        "unit": "dimensionless",
+        "theory_bound": "[-1, 1]",
+        "theory_bound_name": "Holometer null-consistent band (PRL abstract: excluded to 4.6σ)",
+        "pass": false,
+        "lab": "Fermilab",
+        "year": 2016,
+        "reference": "Chou et al., Phys. Rev. Lett. 117, 111102 (2016)",
+        "doi": "10.1103/PhysRevLett.117.111102"
+      },
+      "inputs": {
+        "PhysProof/Validation/DigitalTest.lean": "c2f9145657aaf59428fbf46c6bf0b40708baaa3acbb5b3a1ab9cbd5119846075",
+        "PhysProof/Validation/Measurement.lean": "1dedd62f6e61ad4499addf4637167154bbcd24cbb5b7b8d76fdaee1937940e75",
+        "PhysProof/Validation/TestablePrediction.lean": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577"
+      },
+      "steps": [
+        {
+          "file": "PhysProof/Validation/DigitalTest.lean",
+          "name": "hogan_holographic_noise_prediction",
+          "label": "Encoded significance"
+        },
+        {
+          "file": "PhysProof/Validation/DigitalTest.lean",
+          "name": "hogan_holographic_noise_model_excluded",
+          "label": "Interval shadow"
+        },
+        {
+          "file": "PhysProof/Validation/DigitalTest.lean",
+          "name": "hogan_prediction_not_consistent_with_null_band",
+          "label": "Negated containment"
+        }
+      ],
+      "primary_sources": [
+        {
+          "label": "Holometer 2015 preprint, version 1",
+          "url": "https://arxiv.org/abs/1512.01216v1",
+          "note": "Its abstract reports exclusion at 4.6 sigma for a specified model of spatial shear correlations."
+        },
+        {
+          "label": "Holometer published PRL abstract (2016)",
+          "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.117.111102",
+          "note": "This is the recorded DOI. Its abstract reports instrument sensitivity; the quoted 4.6-sigma sentence belongs to the earlier preprint abstract."
+        }
+      ]
+    },
+    {
+      "source_path": "PhysProof/Validation/FundamentalConstantsTest.lean",
+      "name": "alpha_inverse_codata2022",
+      "lean_def": "alpha_inverse_codata2022",
+      "author": "Codex",
+      "date": "2026-10-09",
+      "title": "Passing broad-band sanity check",
+      "finding": "The recorded value and uncertainty match CODATA 2022, but containment in [137.03, 137.04] is a coarse check. A known digit-transposition mutant passes this same set.",
+      "check": "The band has width 0.01, about 238,095 times the width 0.000000042 of the encoded uncertainty interval. The comparison theorem proves containment, not a high-precision prediction of alpha.",
+      "limits": "The width ratio describes these encoded intervals; it is not a p-value. This row does not derive the fine-structure constant from PhysProof axioms.",
+      "next_action": "Use the tight mutation control for transcription sensitivity and a separately derived physical prediction for a theory test.",
+      "annotation": {
+        "name": "alpha_inverse_codata2022",
+        "lean_def": "alpha_inverse_codata2022",
+        "source_path": "PhysProof/Validation/FundamentalConstantsTest.lean",
+        "value": 137.035999177,
+        "uncertainty": 2.1e-08,
+        "unit": "dimensionless",
+        "theory_bound": "[137.03, 137.04]",
+        "theory_bound_name": "QED consistency",
+        "pass": true,
+        "lab": "CODATA",
+        "year": 2025,
+        "reference": "Mohr, Newell, Taylor & Tiesinga (CODATA 2022), Rev. Mod. Phys. 97, 025002 (2025)",
+        "doi": "10.1103/RevModPhys.97.025002"
+      },
+      "inputs": {
+        "PhysProof/Validation/FundamentalConstantsTest.lean": "ee33a548d0c77f2467bb885878f9028ad88641c165910135960b2eeecf63ffbc",
+        "PhysProof/Validation/Measurement.lean": "1dedd62f6e61ad4499addf4637167154bbcd24cbb5b7b8d76fdaee1937940e75",
+        "PhysProof/Validation/MutationTest.lean": "861f82680201280ec5781342ebcf33ab9acf0b8969321993bfb4cdca8b056eab",
+        "PhysProof/Validation/TestablePrediction.lean": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577"
+      },
+      "steps": [
+        {
+          "file": "PhysProof/Validation/FundamentalConstantsTest.lean",
+          "name": "alpha_inverse_2022_consistent",
+          "label": "Catalogue containment"
+        },
+        {
+          "file": "PhysProof/Validation/MutationTest.lean",
+          "name": "alpha_transposed_passes_canonical_band",
+          "label": "Counterexample to digit sensitivity"
+        }
+      ],
+      "primary_sources": [
+        {
+          "label": "NIST CODATA 2022 table",
+          "url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+          "note": "Inverse fine-structure constant: 137.035999177 with standard uncertainty 0.000000021."
+        }
+      ]
+    },
+    {
+      "source_path": "PhysProof/Validation/DigitalTest.lean",
+      "name": "holometer_null_result",
+      "lean_def": "holometer_null_result",
+      "author": "Codex",
+      "date": "2026-10-09",
+      "title": "Passing normalization identity",
+      "finding": "The normalized null input is 0 ± 1 and its comparison set is [−1, 1]. Acceptance checks the way the normalization was defined.",
+      "check": "The TestablePrediction instance uses this same null interval; holometer_consistency establishes its containment.",
+      "limits": "This is not an independent prediction-versus-observation comparison. The nearby 4.6-sigma exclusion is a separate encoded claim and does not change the status of this identity.",
+      "next_action": "Read this row as a normalization check. Follow the separate exclusion row for its versioned source and missing statistical derivation.",
+      "annotation": {
+        "name": "holometer_null_result",
+        "lean_def": "holometer_null_result",
+        "source_path": "PhysProof/Validation/DigitalTest.lean",
+        "value": 0.0,
+        "uncertainty": 1.0,
+        "unit": "dimensionless",
+        "theory_bound": "[-1, 1]",
+        "theory_bound_name": "Holographic noise sensitivity (bound equals the normalized measurement interval by construction)",
+        "pass": true,
+        "lab": "Fermilab",
+        "year": 2016,
+        "reference": "Chou et al., Phys. Rev. Lett. 117, 111102 (2016)",
+        "doi": "10.1103/PhysRevLett.117.111102"
+      },
+      "inputs": {
+        "PhysProof/Validation/DigitalTest.lean": "c2f9145657aaf59428fbf46c6bf0b40708baaa3acbb5b3a1ab9cbd5119846075",
+        "PhysProof/Validation/Measurement.lean": "1dedd62f6e61ad4499addf4637167154bbcd24cbb5b7b8d76fdaee1937940e75",
+        "PhysProof/Validation/TestablePrediction.lean": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577"
+      },
+      "steps": [
+        {
+          "file": "PhysProof/Validation/DigitalTest.lean",
+          "name": "holometer_null_result",
+          "label": "Normalized input"
+        },
+        {
+          "file": "PhysProof/Validation/DigitalTest.lean",
+          "name": "holometer_consistency",
+          "label": "Containment identity"
+        }
+      ],
+      "primary_sources": [
+        {
+          "label": "Holometer published PRL abstract (2016)",
+          "url": "https://journals.aps.org/prl/abstract/10.1103/PhysRevLett.117.111102",
+          "note": "This is the recorded DOI. Its abstract reports instrument sensitivity; the quoted 4.6-sigma sentence belongs to the earlier preprint abstract."
+        }
+      ]
+    },
+    {
+      "source_path": "PhysProof/Validation/AwarenessTest.lean",
+      "name": "awareness_A1_witness_length",
+      "lean_def": "awareness_A1_witness_length",
+      "author": "Codex",
+      "date": "2026-10-09",
+      "title": "Passing formal witness check",
+      "finding": "The zero length belongs to the project’s chosen formal witness. It is checked against the design cap of 1000.",
+      "check": "The source locks the value to the witness’s code length and proves containment in [0, 1000].",
+      "limits": "This is a property of a constructed Lean object, without an instrument or an empirical consciousness measurement. It does not establish phenomenal experience, biological awareness, or a physical law.",
+      "next_action": "Keep formal witness checks distinguishable from laboratory measurements when interpreting the catalogue total.",
+      "annotation": {
+        "name": "awareness_A1_witness_length",
+        "lean_def": "awareness_A1_witness_length",
+        "source_path": "PhysProof/Validation/AwarenessTest.lean",
+        "value": 0.0,
+        "uncertainty": 0.0,
+        "unit": "characters",
+        "theory_bound": "[0, 1000]",
+        "theory_bound_name": "A1 Alphabetization closure (∃ code, ...) — 1000-char sanity cap",
+        "pass": true,
+        "lab": "PhysProof (self-measurement)",
+        "year": 2026,
+        "reference": "Mischa & Claude, Participatory Proof §4.1 (2026)",
+        "doi": ""
+      },
+      "inputs": {
+        "PhysProof/Foundations/Awareness/PhysProof.lean": "fccc89c460203caf952069a00a9a8ace7e27bbf72691bbe9c48bc96011885fa0",
+        "PhysProof/Validation/AwarenessTest.lean": "e7d2a6420c6b7e3221d338e9bcd006678e58c2b98124141adcfc0695cd4400ef",
+        "PhysProof/Validation/Measurement.lean": "1dedd62f6e61ad4499addf4637167154bbcd24cbb5b7b8d76fdaee1937940e75",
+        "PhysProof/Validation/TestablePrediction.lean": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577"
+      },
+      "steps": [
+        {
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "name": "awareness_A1_witness_length_lock",
+          "label": "Witness lock"
+        },
+        {
+          "file": "PhysProof/Validation/AwarenessTest.lean",
+          "name": "awarenessA1Test_consistent",
+          "label": "Design-cap check"
+        }
+      ],
+      "primary_sources": []
+    },
+    {
+      "source_path": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+      "name": "bbn_deuterium_observed",
+      "lean_def": "bbn_deuterium_observed",
+      "author": "Codex",
+      "date": "2026-10-09",
+      "title": "Passing band with a narrower comparison nearby",
+      "finding": "The observed interval [2.497, 2.557] fits [2.2, 2.7]. A separate encoded prediction, 2.459 ± 0.036, has a disjoint one-sigma interval, while the central difference remains below two combined sigmas.",
+      "check": "Lean proves both one-sigma interval disjointness and (2.527 − 2.459)^2 ≤ 4 × (0.030^2 + 0.036^2). The latter uses a sum of squared input uncertainties.",
+      "limits": "The observation is sourced, but the prediction is imported. Its 0.036 uncertainty approximates the rates-only table; the paper’s table including baryon-density uncertainty gives 2.460 ± 0.046. A significance interpretation additionally needs a statistical model and treatment of correlations.",
+      "next_action": "Distinguish the broad-band flag from the encoded quadrature check. Reconcile the prediction’s uncertainty budget before presenting either as a current full cosmological test.",
+      "annotation": {
+        "name": "bbn_deuterium_observed",
+        "lean_def": "bbn_deuterium_observed",
+        "source_path": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+        "value": 2.527,
+        "uncertainty": 0.03,
+        "unit": "×10⁻⁵ (dimensionless ratio)",
+        "theory_bound": "[2.2, 2.7]",
+        "theory_bound_name": "Standard BBN + Planck concordance window",
+        "pass": true,
+        "lab": "Keck/HIRES (metal-poor DLA absorbers)",
+        "year": 2018,
+        "reference": "Cooke, Pettini & Steidel, ApJ 855, 102 (2018)",
+        "doi": "10.3847/1538-4357/aaab53"
+      },
+      "inputs": {
+        "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean": "a72d2d45455e0946b69d2f7b0c71bfddd36ad493fd5acc63712bc2c93b7b3e60",
+        "PhysProof/Validation/Measurement.lean": "1dedd62f6e61ad4499addf4637167154bbcd24cbb5b7b8d76fdaee1937940e75",
+        "PhysProof/Validation/TestablePrediction.lean": "37a5853039221b040387e9cbe684fa797070945ba6fc05af6915ff8f7b7e0577"
+      },
+      "steps": [
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "name": "bbnDeuteriumTest_consistent",
+          "label": "Broad-band containment"
+        },
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "name": "bbn_deuterium_1sigma_disjoint",
+          "label": "One-sigma disjointness"
+        },
+        {
+          "file": "PhysProof/Validation/CosmologyGravity/BBNDeuteriumTest.lean",
+          "name": "bbn_deuterium_within_2sigma",
+          "label": "Quadrature comparison"
+        }
+      ],
+      "primary_sources": [
+        {
+          "label": "Cooke, Pettini and Steidel (2018)",
+          "url": "https://arxiv.org/abs/1710.11129",
+          "note": "Seven absorption systems give primordial D/H = (2.527 ± 0.030) × 10^-5."
+        },
+        {
+          "label": "Pitrou et al., tables VII and VIII",
+          "url": "https://arxiv.org/pdf/1801.08023v3",
+          "note": "Table VII varies nuclear and weak rates. Table VIII also includes baryon-density uncertainty; it quotes D/H = 2.460 ± 0.046 and lithium = 5.627 ± 0.259 in the corresponding scaled units."
+        }
+      ]
+    }
+  ],
+  "integration_revalidation": {
+    "author": "Codex",
+    "date": "2026-10-10",
+    "source_revision": "d7d70d9018ee683d60470e3f184f2b7ea89b6d69",
+    "note": "All nine audit bindings were compared during integration. Only Measurement.lean differed: revised prose distinguishes deterministic interval containment from physical confidence. Comment-stripped Lean tokens are identical to the audited main version; all other cited file hashes match. Original findings, authored dates, data values and uncertainty limits are preserved."
+  }
+}

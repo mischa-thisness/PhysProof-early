@@ -956,6 +956,15 @@ The simulator checks attached-list counts and per-list completeness before
 reporting candidates with no remaining listed project axioms. These remain
 hypothetical candidates for a new build and census, never newly proved results.
 
+`data/validation-evidence-reviews.json` supplies dated source/provenance audits
+for selected benchmark rows. These are separate from authored physical-bound
+trails in `data/validation-trails.json`. The catalogue generator joins exact
+file/name/declaration identities, checks annotation snapshots and cited-source
+hashes, and resolves declaration links. A stale audit remains visible as stale;
+it never increases the derivation-review count. Falsifiers loads this catalogue
+once and compares the audit with every field in the public benchmark projection
+before reporting a match, with an explicit retry if the request fails.
+
 Validation search/domain/evidence filters are URL-addressable, with a reset
 control and a notice when the selected row falls outside the filters. CHSH
 interval text derives its row count, threshold and limiting records from the
