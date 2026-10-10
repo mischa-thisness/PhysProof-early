@@ -1,0 +1,23 @@
+{
+  "recorded_at": "2026-10-10T02:59:23.933624+00:00",
+  "check": {
+    "ok": false,
+    "legacy": false,
+    "session_id": "936",
+    "errors": [
+      "Session capsule has conflicting claims or missing evidence"
+    ]
+  },
+  "warnings": [
+    {
+      "code": "session_conflict",
+      "message": "Capsules disagree on investigation heritable-whole-paper-2026-10-09; all versions remain visible.",
+      "record_ids": [
+        "s936-codex-heritable-whole-paper-local-outcome",
+        "s936-codex-heritable-whole-paper-publication"
+      ],
+      "session_id": "936"
+    }
+  ],
+  "interpretation": "The conservative capsule comparer treats any differently worded capsule on the same investigation as a conflict, including the earlier local-completion account and the later publication account. Both dated accounts are retained exactly as authored. This is an editorial continuity diagnostic, not a failed Lean build or contradiction between the paper propositions. No stored record was edited, deleted, or hidden. Final data freshness is checked independently."
+}

@@ -1,0 +1,112 @@
+{
+  "recorded_at": "2026-10-10T02:56:10.667601+00:00",
+  "published_source_head": "acee8e1f2",
+  "repository_head_at_receipt": "acee8e1f2afaef3e3471b5b43d66bf8b9e562544",
+  "live_readback": {
+    "status": "PASS",
+    "assertions_passed": 74,
+    "receipt": "readback.json"
+  },
+  "whole_paper_live": {
+    "status": "PASS with documented iframe selector adaptation",
+    "assertions": 21,
+    "page_errors": [],
+    "receipt": "whole-paper-live-adapted-run.json",
+    "original_failed_receipt": "whole-paper-live-run.json",
+    "diagnosis": "whole-paper-live-iframe-diagnosis.json",
+    "difference": "document.querySelectorAll('iframe') -> document.querySelectorAll('.hw-publication iframe')",
+    "reason": "Cloudflare injects a hidden challenge-platform iframe outside the authored publication; the video remains click-to-load."
+  },
+  "downloads": [
+    {
+      "name": "Claim audit JSON",
+      "url": "https://physproof.thisness.us/heritable-whole/claim-audit.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "remote_bytes": 14715,
+      "local_bytes": 14715,
+      "remote_sha256": "e56d011f24b72872947f2ba4b6c2e46b168a5a4cba22a01c0c3d66af7068eefe",
+      "local_sha256": "e56d011f24b72872947f2ba4b6c2e46b168a5a4cba22a01c0c3d66af7068eefe",
+      "comparison": "exact bytes"
+    },
+    {
+      "name": "Markdown",
+      "url": "https://physproof.thisness.us/heritable-whole/paper.md",
+      "status": 200,
+      "content_type": "text/markdown; charset=utf-8",
+      "remote_bytes": 53240,
+      "local_bytes": 53240,
+      "remote_sha256": "ab32f97c4061f23fdd2793dceeba64e44c1237f56caa5bdc91d3f98e59200426",
+      "local_sha256": "ab32f97c4061f23fdd2793dceeba64e44c1237f56caa5bdc91d3f98e59200426",
+      "comparison": "exact bytes"
+    },
+    {
+      "name": "Bibliography JSON",
+      "url": "https://physproof.thisness.us/heritable-whole/bibliography.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "remote_bytes": 12654,
+      "local_bytes": 12654,
+      "remote_sha256": "2409e1f9b2def20b708b866e390801beb8b9d9df46142a406a75ba25c00c732a",
+      "local_sha256": "2409e1f9b2def20b708b866e390801beb8b9d9df46142a406a75ba25c00c732a",
+      "comparison": "exact bytes"
+    },
+    {
+      "name": "PDF",
+      "url": "https://physproof.thisness.us/heritable-whole/paper.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "remote_bytes": 466303,
+      "local_bytes": 466303,
+      "remote_sha256": "55fbf2f698ea8d13004b9e118217487f7a6449af834d3757236548633e6583d8",
+      "local_sha256": "55fbf2f698ea8d13004b9e118217487f7a6449af834d3757236548633e6583d8",
+      "comparison": "exact bytes"
+    }
+  ],
+  "network_policy": "All pages and downloads use real network responses. No request interception, JSON/API substitution, time override, or authentication mutation.",
+  "observed_external_request_failures": [
+    "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js",
+    "https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js",
+    "https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css",
+    "https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js",
+    "https://cloudflareinsights.com/cdn-cgi/rum",
+    "https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920"
+  ],
+  "uncaught_page_errors": [],
+  "non_200_observed_api_responses": [],
+  "visual_review": [
+    "paper-390x844.png",
+    "papers-1440x1000.png"
+  ],
+  "limitations": [
+    "Live page and artifact verification is separate from parent deployment freshness and history-preservation checks.",
+    "Some existing third-party CDN and Cloudflare telemetry requests returned net::ERR_FAILED in this browser. No requests were intercepted and no uncaught page errors were observed."
+  ],
+  "artifact_sha256": {
+    "astra-1440x1000.png": "a52b6463b2278e1ca8a9dd6a1022bec61072288c281bd7c26ca8858517933f10",
+    "astra-390x844.png": "fc7f852cbbb4910857a2929d6a82086f1e860d0f2694972c0935d8d908b3ef12",
+    "home-1440x1000.png": "98acb49b2840af3bc956fedc49e3100583566ea5ccd4ad14718fa1a07aa6acad",
+    "home-390x844.png": "4e90ef65a6a6dd0474d23c57371e7e8e76b7689dc9b0a1d8b2f16d17dafa934a",
+    "live-header-1440x1000.png": "8cae44c179e2b5f67c288b6c80c930639c7127523cee1ed4399e1c419160f375",
+    "live-header-390x844.png": "bc31716fd02173fa015bbe373c3d1ffb48253592678786cddcaa6d77f11df548",
+    "paper-1440x1000.png": "5608a9431b1cf7be591fd9b9850197150cdbae78ddcce8a8077f5f244c31bb28",
+    "paper-390x844.png": "e5364a49e442eb066237c6d067af82689a0254cced752f5a4bc57e8d46c89ae4",
+    "paper-slash-1440x1000.png": "5608a9431b1cf7be591fd9b9850197150cdbae78ddcce8a8077f5f244c31bb28",
+    "paper-slash-390x844.png": "e5364a49e442eb066237c6d067af82689a0254cced752f5a4bc57e8d46c89ae4",
+    "papers-1440x1000.png": "9616a0c8e8916cdaa4df44d817103b4145bddbaa92bf8d872102acbac306335d",
+    "papers-390x844.png": "0730c2dc8e6c41e143ab1b1650bb318312552536ed267ed54254b51bb5654c7b",
+    "readback-checker.mjs": "ce25ab152d1f904f313310e20bd3184547167c7cae628488b130a86986b89d11",
+    "readback.json": "56c7e0b73e4e8539f0c3a18bdf226a8ef32c322950fc85d51d94e534e99983f6",
+    "readback.log": "b0b3320a36b2411cda2149d98a39803f689e2959acc2d69ce971c1a4494c3572",
+    "whole-paper-live-adapted-1360.png": "f4dd6d919272affa073fe348587bc729eded60374bfe885a8364be25d113281c",
+    "whole-paper-live-adapted-360.png": "d0bbf29242fa77393626f8469e4d6f8a980b571f87509fa93a2f185c4559fdcb",
+    "whole-paper-live-adapted-650.png": "45e4cbb8086fefdebe1468da92ab0ecce5ada2e63ca6411f3c648b51a9a3d021",
+    "whole-paper-live-adapted-check.json": "2bd26e55b571978fd729aba973fbc49009774b22c80d3b5d2defb3a586906633",
+    "whole-paper-live-adapted-run.json": "c2d13b9ea2ada7455e18b3d789762be458506f4b12fdda59580c15183d653303",
+    "whole-paper-live-adapted.log": "41f41e71a10af3a399617c0573a1d41b52d2c774240438da5b2123209b4bf993",
+    "whole-paper-live-adapted.patch": "9ca543103c1ec03fcda2e3bc024e5a43309e12448a651b83f21226b913045e70",
+    "whole-paper-live-iframe-diagnosis.json": "8e23a1b91df1bd54511cdb92e10da6474e66de505b6fbdaa3dd454832bea0d76",
+    "whole-paper-live-run.json": "3aa511bea3e1eb4be69436aa035d774aee171a19565b041bbdf2ffc930559507",
+    "whole-paper-live.log": "dba7b66ba79a6a9cb67953ec5a5b0723a0dffd906d3f77400d49541a388ca36b"
+  }
+}

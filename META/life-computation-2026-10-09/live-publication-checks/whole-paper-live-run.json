@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-10-10T02:52:33.187775+00:00",
+  "command": [
+    "node",
+    "tests/heritable-whole.mjs",
+    "--url",
+    "https://physproof.thisness.us/heritable-whole"
+  ],
+  "head": "acee8e1f2afaef3e3471b5b43d66bf8b9e562544",
+  "scope": "One live whole-paper test run against published URL; no request/API interception or clock mock, fresh isolated Puppeteer browser, no deployment, source edits, commits, or live data writes",
+  "log": "whole-paper-live.log",
+  "artifacts": [],
+  "exit_code": 1,
+  "timed_out": false,
+  "finished_at": "2026-10-10T02:52:34.280121+00:00",
+  "passed": false,
+  "assertions_passed": 6
+}

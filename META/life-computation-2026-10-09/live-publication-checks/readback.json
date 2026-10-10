@@ -1,0 +1,1978 @@
+{
+  "started_at": "2026-10-10T02:53:00.455Z",
+  "origin": "https://physproof.thisness.us",
+  "local_root": "/home/mischa/.codex/worktrees/life-computation-intake/PhysProof",
+  "network_policy": "All pages and downloads use real network responses. No request interception, JSON/API substitution, time override, or authentication mutation.",
+  "checks": [
+    {
+      "status": "PASS",
+      "label": "Claim audit JSON returns HTTP 200",
+      "details": 200
+    },
+    {
+      "status": "PASS",
+      "label": "Claim audit JSON bytes equal the current local file",
+      "details": {
+        "local_sha256": "e56d011f24b72872947f2ba4b6c2e46b168a5a4cba22a01c0c3d66af7068eefe",
+        "remote_sha256": "e56d011f24b72872947f2ba4b6c2e46b168a5a4cba22a01c0c3d66af7068eefe"
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "Markdown returns HTTP 200",
+      "details": 200
+    },
+    {
+      "status": "PASS",
+      "label": "Markdown bytes equal the current local file",
+      "details": {
+        "local_sha256": "ab32f97c4061f23fdd2793dceeba64e44c1237f56caa5bdc91d3f98e59200426",
+        "remote_sha256": "ab32f97c4061f23fdd2793dceeba64e44c1237f56caa5bdc91d3f98e59200426"
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "Bibliography JSON returns HTTP 200",
+      "details": 200
+    },
+    {
+      "status": "PASS",
+      "label": "Bibliography JSON bytes equal the current local file",
+      "details": {
+        "local_sha256": "2409e1f9b2def20b708b866e390801beb8b9d9df46142a406a75ba25c00c732a",
+        "remote_sha256": "2409e1f9b2def20b708b866e390801beb8b9d9df46142a406a75ba25c00c732a"
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "PDF returns HTTP 200",
+      "details": 200
+    },
+    {
+      "status": "PASS",
+      "label": "PDF has application/pdf MIME",
+      "details": "application/pdf"
+    },
+    {
+      "status": "PASS",
+      "label": "PDF bytes equal the current local file",
+      "details": {
+        "local_sha256": "55fbf2f698ea8d13004b9e118217487f7a6449af834d3757236548633e6583d8",
+        "remote_sha256": "55fbf2f698ea8d13004b9e118217487f7a6449af834d3757236548633e6583d8"
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "home-1440x1000 returns HTTP 200",
+      "details": 200
+    },
+    {
+      "status": "PASS",
+      "label": "home-1440x1000 header promotion is visible and unobstructed",
+      "details": {
+        "count": 1,
+        "href": "/heritable-whole",
+        "text": "New paperThe Heritable WholeA causal framework for computational life↗",
+        "visible": true,
+        "insideViewport": true,
+        "uncovered": true,
+        "bounds": {
+          "left": 25,
+          "right": 1371,
+          "top": 84.546875,
+          "bottom": 128.546875
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        }
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "home-1440x1000 header promotion links to /heritable-whole",
+      "details": "/heritable-whole"
+    },
+    {
+      "status": "PASS",
+      "label": "home-1440x1000 has no uncaught page errors",
+      "details": []
+    },
+    {
+      "status": "PASS",
+      "label": "papers-1440x1000 returns HTTP 200",
+      "details": 200
+    },
+    {
+      "status": "PASS",
+      "label": "papers-1440x1000 header promotion is visible and unobstructed",
+      "details": {
+        "count": 1,
+        "href": "/heritable-whole",
+        "text": "New paperThe Heritable WholeA causal framework for computational life↗",
+        "visible": true,
+        "insideViewport": true,
+        "uncovered": true,
+        "bounds": {
+          "left": 25,
+          "right": 1371,
+          "top": 84.546875,
+          "bottom": 128.546875
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        }
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "papers-1440x1000 header promotion links to /heritable-whole",
+      "details": "/heritable-whole"
+    },
+    {
+      "status": "PASS",
+      "label": "papers-1440x1000 has exactly one permanent paper card",
+      "details": {
+        "count": 1,
+        "text": "October 2026 · Research synthesisThe Heritable WholeA causal framework separates discovering replicators from preserving and transmitting an integrated whole.Scope Research synthesis with model derivations and proposed experiments; no new Lean theorem or empirical confirmation of the framework.Information & learningProof & evidencecompanion paperRead ↗",
+        "tag": "A",
+        "href": "/heritable-whole"
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "papers-1440x1000 has no uncaught page errors",
+      "details": []
+    },
+    {
+      "status": "PASS",
+      "label": "paper-1440x1000 returns HTTP 200",
+      "details": 200
+    },
+    {
+      "status": "PASS",
+      "label": "paper-1440x1000 renders the authored paper"
+    },
+    {
+      "status": "PASS",
+      "label": "paper-1440x1000 renders four figures",
+      "details": [
+        {
+          "id": "fig-causal-map",
+          "width": 790,
+          "height": 724.625
+        },
+        {
+          "id": "fig-replication",
+          "width": 790,
+          "height": 886.0625
+        },
+        {
+          "id": "fig-integration",
+          "width": 790,
+          "height": 1365.21875
+        },
+        {
+          "id": "fig-discovery-takeover",
+          "width": 790,
+          "height": 1087.015625
+        }
+      ]
+    },
+    {
+      "status": "PASS",
+      "label": "paper-1440x1000 has no horizontal page overflow",
+      "details": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "candidates": []
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "paper-1440x1000 has no uncaught page errors",
+      "details": []
+    },
+    {
+      "status": "PASS",
+      "label": "paper-slash-1440x1000 returns HTTP 200",
+      "details": 200
+    },
+    {
+      "status": "PASS",
+      "label": "paper-slash-1440x1000 renders the authored paper"
+    },
+    {
+      "status": "PASS",
+      "label": "paper-slash-1440x1000 renders four figures",
+      "details": [
+        {
+          "id": "fig-causal-map",
+          "width": 790,
+          "height": 724.625
+        },
+        {
+          "id": "fig-replication",
+          "width": 790,
+          "height": 886.0625
+        },
+        {
+          "id": "fig-integration",
+          "width": 790,
+          "height": 1365.21875
+        },
+        {
+          "id": "fig-discovery-takeover",
+          "width": 790,
+          "height": 1087.015625
+        }
+      ]
+    },
+    {
+      "status": "PASS",
+      "label": "paper-slash-1440x1000 has no horizontal page overflow",
+      "details": {
+        "viewport": 1440,
+        "document": 1440,
+        "body": 1440,
+        "candidates": []
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "paper-slash-1440x1000 has no uncaught page errors",
+      "details": []
+    },
+    {
+      "status": "PASS",
+      "label": "live-header-1440x1000 returns HTTP 200",
+      "details": 200
+    },
+    {
+      "status": "PASS",
+      "label": "live-header-1440x1000 header promotion is visible and unobstructed",
+      "details": {
+        "count": 1,
+        "href": "/heritable-whole",
+        "text": "New paperThe Heritable WholeA causal framework for computational life↗",
+        "visible": true,
+        "insideViewport": true,
+        "uncovered": true,
+        "bounds": {
+          "left": 25,
+          "right": 1371,
+          "top": 84.546875,
+          "bottom": 128.546875
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        }
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "live-header-1440x1000 header promotion links to /heritable-whole",
+      "details": "/heritable-whole"
+    },
+    {
+      "status": "PASS",
+      "label": "live-header-1440x1000 retains all 19 metrics",
+      "details": {
+        "metricCount": 19,
+        "visibleMetrics": 19,
+        "removedDecorations": 0,
+        "liveText": "Live",
+        "logo": {
+          "width": 30,
+          "height": 38,
+          "left": 24,
+          "right": 54
+        },
+        "live": {
+          "width": 61.640625,
+          "height": 38,
+          "left": 1030.890625,
+          "right": 1092.53125
+        },
+        "divider": "0px",
+        "viewport": 1440,
+        "documentWidth": 1440
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "live-header-1440x1000 retains clean compact header and removed decorations",
+      "details": {
+        "metricCount": 19,
+        "visibleMetrics": 19,
+        "removedDecorations": 0,
+        "liveText": "Live",
+        "logo": {
+          "width": 30,
+          "height": 38,
+          "left": 24,
+          "right": 54
+        },
+        "live": {
+          "width": 61.640625,
+          "height": 38,
+          "left": 1030.890625,
+          "right": 1092.53125
+        },
+        "divider": "0px",
+        "viewport": 1440,
+        "documentWidth": 1440
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "live-header-1440x1000 has no horizontal overflow",
+      "details": {
+        "metricCount": 19,
+        "visibleMetrics": 19,
+        "removedDecorations": 0,
+        "liveText": "Live",
+        "logo": {
+          "width": 30,
+          "height": 38,
+          "left": 24,
+          "right": 54
+        },
+        "live": {
+          "width": 61.640625,
+          "height": 38,
+          "left": 1030.890625,
+          "right": 1092.53125
+        },
+        "divider": "0px",
+        "viewport": 1440,
+        "documentWidth": 1440
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "live-header-1440x1000 retains 38px compact identity controls",
+      "details": {
+        "metricCount": 19,
+        "visibleMetrics": 19,
+        "removedDecorations": 0,
+        "liveText": "Live",
+        "logo": {
+          "width": 30,
+          "height": 38,
+          "left": 24,
+          "right": 54
+        },
+        "live": {
+          "width": 61.640625,
+          "height": 38,
+          "left": 1030.890625,
+          "right": 1092.53125
+        },
+        "divider": "0px",
+        "viewport": 1440,
+        "documentWidth": 1440
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "live-header-1440x1000 has no uncaught page errors",
+      "details": []
+    },
+    {
+      "status": "PASS",
+      "label": "astra-1440x1000 returns HTTP 200",
+      "details": 200
+    },
+    {
+      "status": "PASS",
+      "label": "astra-1440x1000 preserves authored Astra companion",
+      "details": {
+        "title": "GPT-6 Astra · Nature — PhysProof",
+        "heading": "GPT-6 Astra · Nature",
+        "text": 5352,
+        "viewport": 1440,
+        "width": 1440
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "astra-1440x1000 has no horizontal overflow",
+      "details": {
+        "title": "GPT-6 Astra · Nature — PhysProof",
+        "heading": "GPT-6 Astra · Nature",
+        "text": 5352,
+        "viewport": 1440,
+        "width": 1440
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "astra-1440x1000 has no uncaught page errors",
+      "details": []
+    },
+    {
+      "status": "PASS",
+      "label": "home-390x844 returns HTTP 200",
+      "details": 200
+    },
+    {
+      "status": "PASS",
+      "label": "home-390x844 header promotion is visible and unobstructed",
+      "details": {
+        "count": 1,
+        "href": "/heritable-whole",
+        "text": "New paperThe Heritable WholeA causal framework for computational life↗",
+        "visible": true,
+        "insideViewport": true,
+        "uncovered": true,
+        "bounds": {
+          "left": 15,
+          "right": 331,
+          "top": 105.375,
+          "bottom": 149.375
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "home-390x844 header promotion links to /heritable-whole",
+      "details": "/heritable-whole"
+    },
+    {
+      "status": "PASS",
+      "label": "home-390x844 has no uncaught page errors",
+      "details": []
+    },
+    {
+      "status": "PASS",
+      "label": "papers-390x844 returns HTTP 200",
+      "details": 200
+    },
+    {
+      "status": "PASS",
+      "label": "papers-390x844 header promotion is visible and unobstructed",
+      "details": {
+        "count": 1,
+        "href": "/heritable-whole",
+        "text": "New paperThe Heritable WholeA causal framework for computational life↗",
+        "visible": true,
+        "insideViewport": true,
+        "uncovered": true,
+        "bounds": {
+          "left": 15,
+          "right": 331,
+          "top": 105.375,
+          "bottom": 149.375
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "papers-390x844 header promotion links to /heritable-whole",
+      "details": "/heritable-whole"
+    },
+    {
+      "status": "PASS",
+      "label": "papers-390x844 has exactly one permanent paper card",
+      "details": {
+        "count": 1,
+        "text": "October 2026 · Research synthesisThe Heritable WholeA causal framework separates discovering replicators from preserving and transmitting an integrated whole.Scope Research synthesis with model derivations and proposed experiments; no new Lean theorem or empirical confirmation of the framework.Information & learningProof & evidencecompanion paperRead ↗",
+        "tag": "A",
+        "href": "/heritable-whole"
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "papers-390x844 has no uncaught page errors",
+      "details": []
+    },
+    {
+      "status": "PASS",
+      "label": "paper-390x844 returns HTTP 200",
+      "details": 200
+    },
+    {
+      "status": "PASS",
+      "label": "paper-390x844 renders the authored paper"
+    },
+    {
+      "status": "PASS",
+      "label": "paper-390x844 renders four figures",
+      "details": [
+        {
+          "id": "fig-causal-map",
+          "width": 346,
+          "height": 1102.703125
+        },
+        {
+          "id": "fig-replication",
+          "width": 346,
+          "height": 1306.046875
+        },
+        {
+          "id": "fig-integration",
+          "width": 346,
+          "height": 2255.21875
+        },
+        {
+          "id": "fig-discovery-takeover",
+          "width": 346,
+          "height": 1862.265625
+        }
+      ]
+    },
+    {
+      "status": "PASS",
+      "label": "paper-390x844 has no horizontal page overflow",
+      "details": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "candidates": [
+          {
+            "tag": "TABLE",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TH",
+            "id": "",
+            "className": "",
+            "left": 320.703125,
+            "right": 512
+          },
+          {
+            "tag": "TBODY",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TD",
+            "id": "",
+            "className": "",
+            "left": 320.703125,
+            "right": 512
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TD",
+            "id": "",
+            "className": "",
+            "left": 320.703125,
+            "right": 512
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TD",
+            "id": "",
+            "className": "",
+            "left": 320.703125,
+            "right": 512
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          }
+        ]
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "paper-390x844 has no uncaught page errors",
+      "details": []
+    },
+    {
+      "status": "PASS",
+      "label": "paper-slash-390x844 returns HTTP 200",
+      "details": 200
+    },
+    {
+      "status": "PASS",
+      "label": "paper-slash-390x844 renders the authored paper"
+    },
+    {
+      "status": "PASS",
+      "label": "paper-slash-390x844 renders four figures",
+      "details": [
+        {
+          "id": "fig-causal-map",
+          "width": 346,
+          "height": 1102.703125
+        },
+        {
+          "id": "fig-replication",
+          "width": 346,
+          "height": 1306.046875
+        },
+        {
+          "id": "fig-integration",
+          "width": 346,
+          "height": 2255.21875
+        },
+        {
+          "id": "fig-discovery-takeover",
+          "width": 346,
+          "height": 1862.265625
+        }
+      ]
+    },
+    {
+      "status": "PASS",
+      "label": "paper-slash-390x844 has no horizontal page overflow",
+      "details": {
+        "viewport": 390,
+        "document": 390,
+        "body": 390,
+        "candidates": [
+          {
+            "tag": "TABLE",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TH",
+            "id": "",
+            "className": "",
+            "left": 320.703125,
+            "right": 512
+          },
+          {
+            "tag": "TBODY",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TD",
+            "id": "",
+            "className": "",
+            "left": 320.703125,
+            "right": 512
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TD",
+            "id": "",
+            "className": "",
+            "left": 320.703125,
+            "right": 512
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TD",
+            "id": "",
+            "className": "",
+            "left": 320.703125,
+            "right": 512
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          }
+        ]
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "paper-slash-390x844 has no uncaught page errors",
+      "details": []
+    },
+    {
+      "status": "PASS",
+      "label": "live-header-390x844 returns HTTP 200",
+      "details": 200
+    },
+    {
+      "status": "PASS",
+      "label": "live-header-390x844 header promotion is visible and unobstructed",
+      "details": {
+        "count": 1,
+        "href": "/heritable-whole",
+        "text": "New paperThe Heritable WholeA causal framework for computational life↗",
+        "visible": true,
+        "insideViewport": true,
+        "uncovered": true,
+        "bounds": {
+          "left": 15,
+          "right": 331,
+          "top": 105.375,
+          "bottom": 149.375
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "live-header-390x844 header promotion links to /heritable-whole",
+      "details": "/heritable-whole"
+    },
+    {
+      "status": "PASS",
+      "label": "live-header-390x844 retains all 19 metrics",
+      "details": {
+        "metricCount": 19,
+        "visibleMetrics": 19,
+        "removedDecorations": 0,
+        "liveText": "Live",
+        "logo": {
+          "width": 30,
+          "height": 38,
+          "left": 14,
+          "right": 44
+        },
+        "live": {
+          "width": 0,
+          "height": 0,
+          "left": 0,
+          "right": 0
+        },
+        "divider": "0px",
+        "viewport": 390,
+        "documentWidth": 390
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "live-header-390x844 retains clean compact header and removed decorations",
+      "details": {
+        "metricCount": 19,
+        "visibleMetrics": 19,
+        "removedDecorations": 0,
+        "liveText": "Live",
+        "logo": {
+          "width": 30,
+          "height": 38,
+          "left": 14,
+          "right": 44
+        },
+        "live": {
+          "width": 0,
+          "height": 0,
+          "left": 0,
+          "right": 0
+        },
+        "divider": "0px",
+        "viewport": 390,
+        "documentWidth": 390
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "live-header-390x844 has no horizontal overflow",
+      "details": {
+        "metricCount": 19,
+        "visibleMetrics": 19,
+        "removedDecorations": 0,
+        "liveText": "Live",
+        "logo": {
+          "width": 30,
+          "height": 38,
+          "left": 14,
+          "right": 44
+        },
+        "live": {
+          "width": 0,
+          "height": 0,
+          "left": 0,
+          "right": 0
+        },
+        "divider": "0px",
+        "viewport": 390,
+        "documentWidth": 390
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "live-header-390x844 has no uncaught page errors",
+      "details": []
+    },
+    {
+      "status": "PASS",
+      "label": "astra-390x844 returns HTTP 200",
+      "details": 200
+    },
+    {
+      "status": "PASS",
+      "label": "astra-390x844 preserves authored Astra companion",
+      "details": {
+        "title": "GPT-6 Astra · Nature — PhysProof",
+        "heading": "GPT-6 Astra · Nature",
+        "text": 5352,
+        "viewport": 390,
+        "width": 390
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "astra-390x844 has no horizontal overflow",
+      "details": {
+        "title": "GPT-6 Astra · Nature — PhysProof",
+        "heading": "GPT-6 Astra · Nature",
+        "text": 5352,
+        "viewport": 390,
+        "width": 390
+      }
+    },
+    {
+      "status": "PASS",
+      "label": "astra-390x844 has no uncaught page errors",
+      "details": []
+    },
+    {
+      "status": "PASS",
+      "label": "Local source stayed stable: paper.pdf"
+    },
+    {
+      "status": "PASS",
+      "label": "Local source stayed stable: paper.md"
+    },
+    {
+      "status": "PASS",
+      "label": "Local source stayed stable: bibliography.json"
+    },
+    {
+      "status": "PASS",
+      "label": "Local source stayed stable: claim-audit.json"
+    }
+  ],
+  "pages": [
+    {
+      "label": "home-1440x1000",
+      "url": "https://physproof.thisness.us/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "page_errors": [],
+      "api_responses": [
+        {
+          "url": "https://physproof.thisness.us/api/claude-nature-meta",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-md",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/intelligence",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/state?include=sessions,events,sysmetrics",
+          "status": 200
+        }
+      ],
+      "request_failures": [
+        {
+          "url": "https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css",
+          "type": "stylesheet",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        }
+      ],
+      "status": 200,
+      "feature": {
+        "count": 1,
+        "href": "/heritable-whole",
+        "text": "New paperThe Heritable WholeA causal framework for computational life↗",
+        "visible": true,
+        "insideViewport": true,
+        "uncovered": true,
+        "bounds": {
+          "left": 25,
+          "right": 1371,
+          "top": 84.546875,
+          "bottom": 128.546875
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        }
+      }
+    },
+    {
+      "label": "papers-1440x1000",
+      "url": "https://physproof.thisness.us/papers",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "page_errors": [],
+      "api_responses": [
+        {
+          "url": "https://physproof.thisness.us/api/state?include=sessions,events,sysmetrics",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-nature-meta",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-md",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/progress",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/narratives",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/references",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/intelligence",
+          "status": 200
+        }
+      ],
+      "request_failures": [
+        {
+          "url": "https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css",
+          "type": "stylesheet",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cloudflareinsights.com/cdn-cgi/rum",
+          "type": "xhr",
+          "error": "net::ERR_FAILED"
+        }
+      ],
+      "status": 200,
+      "feature": {
+        "count": 1,
+        "href": "/heritable-whole",
+        "text": "New paperThe Heritable WholeA causal framework for computational life↗",
+        "visible": true,
+        "insideViewport": true,
+        "uncovered": true,
+        "bounds": {
+          "left": 25,
+          "right": 1371,
+          "top": 84.546875,
+          "bottom": 128.546875
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        }
+      },
+      "card": {
+        "count": 1,
+        "text": "October 2026 · Research synthesisThe Heritable WholeA causal framework separates discovering replicators from preserving and transmitting an integrated whole.Scope Research synthesis with model derivations and proposed experiments; no new Lean theorem or empirical confirmation of the framework.Information & learningProof & evidencecompanion paperRead ↗",
+        "tag": "A",
+        "href": "/heritable-whole"
+      }
+    },
+    {
+      "label": "paper-1440x1000",
+      "url": "https://physproof.thisness.us/heritable-whole",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "page_errors": [],
+      "api_responses": [
+        {
+          "url": "https://physproof.thisness.us/api/decl-index",
+          "status": 200
+        }
+      ],
+      "request_failures": [
+        {
+          "url": "https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        }
+      ],
+      "status": 200,
+      "paper": {
+        "title": "The Heritable Whole · PhysProof",
+        "bodyClass": "hw-paper",
+        "figures": [
+          {
+            "id": "fig-causal-map",
+            "width": 790,
+            "height": 724.625
+          },
+          {
+            "id": "fig-replication",
+            "width": 790,
+            "height": 886.0625
+          },
+          {
+            "id": "fig-integration",
+            "width": 790,
+            "height": 1365.21875
+          },
+          {
+            "id": "fig-discovery-takeover",
+            "width": 790,
+            "height": 1087.015625
+          }
+        ],
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "bodyWidth": 1440,
+        "overflowingElements": []
+      }
+    },
+    {
+      "label": "paper-slash-1440x1000",
+      "url": "https://physproof.thisness.us/heritable-whole/",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "page_errors": [],
+      "api_responses": [
+        {
+          "url": "https://physproof.thisness.us/api/decl-index",
+          "status": 200
+        }
+      ],
+      "request_failures": [
+        {
+          "url": "https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        }
+      ],
+      "status": 200,
+      "paper": {
+        "title": "The Heritable Whole · PhysProof",
+        "bodyClass": "hw-paper",
+        "figures": [
+          {
+            "id": "fig-causal-map",
+            "width": 790,
+            "height": 724.625
+          },
+          {
+            "id": "fig-replication",
+            "width": 790,
+            "height": 886.0625
+          },
+          {
+            "id": "fig-integration",
+            "width": 790,
+            "height": 1365.21875
+          },
+          {
+            "id": "fig-discovery-takeover",
+            "width": 790,
+            "height": 1087.015625
+          }
+        ],
+        "viewportWidth": 1440,
+        "documentWidth": 1440,
+        "bodyWidth": 1440,
+        "overflowingElements": []
+      }
+    },
+    {
+      "label": "live-header-1440x1000",
+      "url": "https://physproof.thisness.us/live",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "page_errors": [],
+      "api_responses": [
+        {
+          "url": "https://physproof.thisness.us/api/state?include=sessions,events,sysmetrics",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-nature-meta",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-md",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/intelligence",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/progress",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/heartbeats",
+          "status": 200
+        }
+      ],
+      "request_failures": [
+        {
+          "url": "https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css",
+          "type": "stylesheet",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        }
+      ],
+      "status": 200,
+      "feature": {
+        "count": 1,
+        "href": "/heritable-whole",
+        "text": "New paperThe Heritable WholeA causal framework for computational life↗",
+        "visible": true,
+        "insideViewport": true,
+        "uncovered": true,
+        "bounds": {
+          "left": 25,
+          "right": 1371,
+          "top": 84.546875,
+          "bottom": 128.546875
+        },
+        "viewport": {
+          "width": 1440,
+          "height": 1000
+        }
+      },
+      "preservedHeader": {
+        "metricCount": 19,
+        "visibleMetrics": 19,
+        "removedDecorations": 0,
+        "liveText": "Live",
+        "logo": {
+          "width": 30,
+          "height": 38,
+          "left": 24,
+          "right": 54
+        },
+        "live": {
+          "width": 61.640625,
+          "height": 38,
+          "left": 1030.890625,
+          "right": 1092.53125
+        },
+        "divider": "0px",
+        "viewport": 1440,
+        "documentWidth": 1440
+      }
+    },
+    {
+      "label": "astra-1440x1000",
+      "url": "https://physproof.thisness.us/astra-nature",
+      "viewport": {
+        "width": 1440,
+        "height": 1000
+      },
+      "page_errors": [],
+      "api_responses": [],
+      "request_failures": [
+        {
+          "url": "https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        }
+      ],
+      "status": 200,
+      "astra": {
+        "title": "GPT-6 Astra · Nature — PhysProof",
+        "heading": "GPT-6 Astra · Nature",
+        "text": 5352,
+        "viewport": 1440,
+        "width": 1440
+      }
+    },
+    {
+      "label": "home-390x844",
+      "url": "https://physproof.thisness.us/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "page_errors": [],
+      "api_responses": [
+        {
+          "url": "https://physproof.thisness.us/api/state?include=sessions,events,sysmetrics",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-nature-meta",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-md",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/progress",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/decl-index",
+          "status": 200
+        }
+      ],
+      "request_failures": [
+        {
+          "url": "https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css",
+          "type": "stylesheet",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cloudflareinsights.com/cdn-cgi/rum",
+          "type": "xhr",
+          "error": "net::ERR_FAILED"
+        }
+      ],
+      "status": 200,
+      "feature": {
+        "count": 1,
+        "href": "/heritable-whole",
+        "text": "New paperThe Heritable WholeA causal framework for computational life↗",
+        "visible": true,
+        "insideViewport": true,
+        "uncovered": true,
+        "bounds": {
+          "left": 15,
+          "right": 331,
+          "top": 105.375,
+          "bottom": 149.375
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    {
+      "label": "papers-390x844",
+      "url": "https://physproof.thisness.us/papers",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "page_errors": [],
+      "api_responses": [
+        {
+          "url": "https://physproof.thisness.us/api/state?include=sessions,events,sysmetrics",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-md",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-nature-meta",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/progress",
+          "status": 200
+        }
+      ],
+      "request_failures": [
+        {
+          "url": "https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css",
+          "type": "stylesheet",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cloudflareinsights.com/cdn-cgi/rum",
+          "type": "xhr",
+          "error": "net::ERR_FAILED"
+        }
+      ],
+      "status": 200,
+      "feature": {
+        "count": 1,
+        "href": "/heritable-whole",
+        "text": "New paperThe Heritable WholeA causal framework for computational life↗",
+        "visible": true,
+        "insideViewport": true,
+        "uncovered": true,
+        "bounds": {
+          "left": 15,
+          "right": 331,
+          "top": 105.375,
+          "bottom": 149.375
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "card": {
+        "count": 1,
+        "text": "October 2026 · Research synthesisThe Heritable WholeA causal framework separates discovering replicators from preserving and transmitting an integrated whole.Scope Research synthesis with model derivations and proposed experiments; no new Lean theorem or empirical confirmation of the framework.Information & learningProof & evidencecompanion paperRead ↗",
+        "tag": "A",
+        "href": "/heritable-whole"
+      }
+    },
+    {
+      "label": "paper-390x844",
+      "url": "https://physproof.thisness.us/heritable-whole",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "page_errors": [],
+      "api_responses": [
+        {
+          "url": "https://physproof.thisness.us/api/decl-index",
+          "status": 200
+        }
+      ],
+      "request_failures": [
+        {
+          "url": "https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        }
+      ],
+      "status": 200,
+      "paper": {
+        "title": "The Heritable Whole · PhysProof",
+        "bodyClass": "hw-paper",
+        "figures": [
+          {
+            "id": "fig-causal-map",
+            "width": 346,
+            "height": 1102.703125
+          },
+          {
+            "id": "fig-replication",
+            "width": 346,
+            "height": 1306.046875
+          },
+          {
+            "id": "fig-integration",
+            "width": 346,
+            "height": 2255.21875
+          },
+          {
+            "id": "fig-discovery-takeover",
+            "width": 346,
+            "height": 1862.265625
+          }
+        ],
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "bodyWidth": 390,
+        "overflowingElements": [
+          {
+            "tag": "TABLE",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TH",
+            "id": "",
+            "className": "",
+            "left": 320.703125,
+            "right": 512
+          },
+          {
+            "tag": "TBODY",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TD",
+            "id": "",
+            "className": "",
+            "left": 320.703125,
+            "right": 512
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TD",
+            "id": "",
+            "className": "",
+            "left": 320.703125,
+            "right": 512
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TD",
+            "id": "",
+            "className": "",
+            "left": 320.703125,
+            "right": 512
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          }
+        ]
+      }
+    },
+    {
+      "label": "paper-slash-390x844",
+      "url": "https://physproof.thisness.us/heritable-whole/",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "page_errors": [],
+      "api_responses": [],
+      "request_failures": [
+        {
+          "url": "https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        }
+      ],
+      "status": 200,
+      "paper": {
+        "title": "The Heritable Whole · PhysProof",
+        "bodyClass": "hw-paper",
+        "figures": [
+          {
+            "id": "fig-causal-map",
+            "width": 346,
+            "height": 1102.703125
+          },
+          {
+            "id": "fig-replication",
+            "width": 346,
+            "height": 1306.046875
+          },
+          {
+            "id": "fig-integration",
+            "width": 346,
+            "height": 2255.21875
+          },
+          {
+            "id": "fig-discovery-takeover",
+            "width": 346,
+            "height": 1862.265625
+          }
+        ],
+        "viewportWidth": 390,
+        "documentWidth": 390,
+        "bodyWidth": 390,
+        "overflowingElements": [
+          {
+            "tag": "TABLE",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "THEAD",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TH",
+            "id": "",
+            "className": "",
+            "left": 320.703125,
+            "right": 512
+          },
+          {
+            "tag": "TBODY",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TD",
+            "id": "",
+            "className": "",
+            "left": 320.703125,
+            "right": 512
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TD",
+            "id": "",
+            "className": "",
+            "left": 320.703125,
+            "right": 512
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          },
+          {
+            "tag": "TD",
+            "id": "",
+            "className": "",
+            "left": 320.703125,
+            "right": 512
+          },
+          {
+            "tag": "TR",
+            "id": "",
+            "className": "",
+            "left": 22,
+            "right": 512
+          }
+        ]
+      }
+    },
+    {
+      "label": "live-header-390x844",
+      "url": "https://physproof.thisness.us/live",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "page_errors": [],
+      "api_responses": [
+        {
+          "url": "https://physproof.thisness.us/api/claude-nature-meta",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/claude-md",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/state?include=sessions,events,sysmetrics",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/intelligence",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/progress",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/sessions",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/heartbeats",
+          "status": 200
+        },
+        {
+          "url": "https://physproof.thisness.us/api/session-continuity",
+          "status": 200
+        }
+      ],
+      "request_failures": [
+        {
+          "url": "https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/dompurify@3.2.4/dist/purify.min.js",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/katex@0.16.21/dist/katex.min.css",
+          "type": "stylesheet",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        },
+        {
+          "url": "https://cloudflareinsights.com/cdn-cgi/rum",
+          "type": "xhr",
+          "error": "net::ERR_FAILED"
+        }
+      ],
+      "status": 200,
+      "feature": {
+        "count": 1,
+        "href": "/heritable-whole",
+        "text": "New paperThe Heritable WholeA causal framework for computational life↗",
+        "visible": true,
+        "insideViewport": true,
+        "uncovered": true,
+        "bounds": {
+          "left": 15,
+          "right": 331,
+          "top": 105.375,
+          "bottom": 149.375
+        },
+        "viewport": {
+          "width": 390,
+          "height": 844
+        }
+      },
+      "preservedHeader": {
+        "metricCount": 19,
+        "visibleMetrics": 19,
+        "removedDecorations": 0,
+        "liveText": "Live",
+        "logo": {
+          "width": 30,
+          "height": 38,
+          "left": 14,
+          "right": 44
+        },
+        "live": {
+          "width": 0,
+          "height": 0,
+          "left": 0,
+          "right": 0
+        },
+        "divider": "0px",
+        "viewport": 390,
+        "documentWidth": 390
+      }
+    },
+    {
+      "label": "astra-390x844",
+      "url": "https://physproof.thisness.us/astra-nature",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "page_errors": [],
+      "api_responses": [],
+      "request_failures": [
+        {
+          "url": "https://static.cloudflareinsights.com/beacon.min.js/v4bc70e2c01a94c73b74392e4234840661791215815920",
+          "type": "script",
+          "error": "net::ERR_FAILED"
+        }
+      ],
+      "status": 200,
+      "astra": {
+        "title": "GPT-6 Astra · Nature — PhysProof",
+        "heading": "GPT-6 Astra · Nature",
+        "text": 5352,
+        "viewport": 390,
+        "width": 390
+      }
+    }
+  ],
+  "downloads": [
+    {
+      "name": "Claim audit JSON",
+      "url": "https://physproof.thisness.us/heritable-whole/claim-audit.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "remote_bytes": 14715,
+      "local_bytes": 14715,
+      "remote_sha256": "e56d011f24b72872947f2ba4b6c2e46b168a5a4cba22a01c0c3d66af7068eefe",
+      "local_sha256": "e56d011f24b72872947f2ba4b6c2e46b168a5a4cba22a01c0c3d66af7068eefe",
+      "comparison": "exact bytes"
+    },
+    {
+      "name": "Markdown",
+      "url": "https://physproof.thisness.us/heritable-whole/paper.md",
+      "status": 200,
+      "content_type": "text/markdown; charset=utf-8",
+      "remote_bytes": 53240,
+      "local_bytes": 53240,
+      "remote_sha256": "ab32f97c4061f23fdd2793dceeba64e44c1237f56caa5bdc91d3f98e59200426",
+      "local_sha256": "ab32f97c4061f23fdd2793dceeba64e44c1237f56caa5bdc91d3f98e59200426",
+      "comparison": "exact bytes"
+    },
+    {
+      "name": "Bibliography JSON",
+      "url": "https://physproof.thisness.us/heritable-whole/bibliography.json",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "remote_bytes": 12654,
+      "local_bytes": 12654,
+      "remote_sha256": "2409e1f9b2def20b708b866e390801beb8b9d9df46142a406a75ba25c00c732a",
+      "local_sha256": "2409e1f9b2def20b708b866e390801beb8b9d9df46142a406a75ba25c00c732a",
+      "comparison": "exact bytes"
+    },
+    {
+      "name": "PDF",
+      "url": "https://physproof.thisness.us/heritable-whole/paper.pdf",
+      "status": 200,
+      "content_type": "application/pdf",
+      "remote_bytes": 466303,
+      "local_bytes": 466303,
+      "remote_sha256": "55fbf2f698ea8d13004b9e118217487f7a6449af834d3757236548633e6583d8",
+      "local_sha256": "55fbf2f698ea8d13004b9e118217487f7a6449af834d3757236548633e6583d8",
+      "comparison": "exact bytes"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "/tmp/heritable-live-readback/home-1440x1000.png",
+    "/tmp/heritable-live-readback/papers-1440x1000.png",
+    "/tmp/heritable-live-readback/paper-1440x1000.png",
+    "/tmp/heritable-live-readback/paper-slash-1440x1000.png",
+    "/tmp/heritable-live-readback/live-header-1440x1000.png",
+    "/tmp/heritable-live-readback/astra-1440x1000.png",
+    "/tmp/heritable-live-readback/home-390x844.png",
+    "/tmp/heritable-live-readback/papers-390x844.png",
+    "/tmp/heritable-live-readback/paper-390x844.png",
+    "/tmp/heritable-live-readback/paper-slash-390x844.png",
+    "/tmp/heritable-live-readback/live-header-390x844.png",
+    "/tmp/heritable-live-readback/astra-390x844.png"
+  ],
+  "completed_at": "2026-10-10T02:53:10.714Z",
+  "status": "PASS",
+  "check_count": 74,
+  "passed": 74
+}

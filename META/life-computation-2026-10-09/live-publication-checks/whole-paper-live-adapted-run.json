@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "adapted_check": true,
+  "started_at": "2026-10-10T02:55:11.701447+00:00",
+  "head": "acee8e1f2afaef3e3471b5b43d66bf8b9e562544",
+  "command": [
+    "node",
+    "/tmp/physproof-whole-paper-live-9l_r6e68/tests/heritable-whole.mjs",
+    "--url",
+    "https://physproof.thisness.us/heritable-whole"
+  ],
+  "original_test": "tests/heritable-whole.mjs",
+  "original_test_sha256": "0eb3411a6fd9139b55d2d0243fdbf4893965072c1ddc78dea0801e0a94d1b40b",
+  "adapted_test_path": "/tmp/physproof-whole-paper-live-9l_r6e68/tests/heritable-whole.mjs",
+  "adapted_test_sha256": "d2f227a2ed72a045bfa72f282663d59f59d0f7703727817edf05778acd406be0",
+  "authored_paper_html_sha256": "32953dfa2a73d08737256cb074577b1a964ca21ea9bf1f49f02b4e31b72daf7b",
+  "built_worker_sha256": "278e201f993bdd85984260d6cd4208bdcca0b3d3cdffcfd20fef1418a6ff1890",
+  "precise_difference": {
+    "old": "iframes:document.querySelectorAll('iframe').length,",
+    "new": "iframes:document.querySelectorAll('.hw-publication iframe').length,",
+    "reason": "Cloudflare injects a hidden 1x1 challenge iframe outside .hw-publication; the authored video should have zero iframes before reader action."
+  },
+  "patch": "whole-paper-live-adapted.patch",
+  "diagnosis": "whole-paper-live-iframe-diagnosis.json",
+  "original_failure_preserved": "whole-paper-live.log",
+  "scope": "One adapted whole-paper browser test against production with real network; no request interception or clock mock; only iframe-count selector changed in a temporary copy. Repository test unchanged.",
+  "log": "whole-paper-live-adapted.log",
+  "artifacts": [
+    {
+      "path": "whole-paper-live-adapted-check.json",
+      "sha256": "2bd26e55b571978fd729aba973fbc49009774b22c80d3b5d2defb3a586906633"
+    },
+    {
+      "path": "whole-paper-live-adapted-1360.png",
+      "sha256": "f4dd6d919272affa073fe348587bc729eded60374bfe885a8364be25d113281c"
+    },
+    {
+      "path": "whole-paper-live-adapted-650.png",
+      "sha256": "45e4cbb8086fefdebe1468da92ab0ecce5ada2e63ca6411f3c648b51a9a3d021"
+    },
+    {
+      "path": "whole-paper-live-adapted-360.png",
+      "sha256": "d0bbf29242fa77393626f8469e4d6f8a980b571f87509fa93a2f185c4559fdcb"
+    }
+  ],
+  "exit_code": 0,
+  "timed_out": false,
+  "finished_at": "2026-10-10T02:55:13.144136+00:00",
+  "passed": true,
+  "assertions_passed": 21,
+  "original_test_sha256_after": "0eb3411a6fd9139b55d2d0243fdbf4893965072c1ddc78dea0801e0a94d1b40b",
+  "original_test_unchanged": true
+}

@@ -1,0 +1,11 @@
+--- tests/heritable-whole.mjs
++++ temporary-adapted/heritable-whole.mjs
+@@ -30,7 +30,7 @@
+       broken:[...document.querySelectorAll('.hw-publication a[href^="#"]')].map(a=>a.hash).filter(h=>h.length>1&&!document.getElementById(decodeURIComponent(h.slice(1)))) ,
+       duplicateIds:ids.filter((id,i)=>ids.indexOf(id)!==i),
+       references:document.querySelectorAll('[id^="ref-"]').length,
+-      iframes:document.querySelectorAll('iframe').length,
++      iframes:document.querySelectorAll('.hw-publication iframe').length,
+       placeholders:/<!-- (?:INLINE:|FIGURE:)/.test(document.documentElement.innerHTML)};
+   });
+   check(structure.title.includes('The Heritable Whole'),'paper title');

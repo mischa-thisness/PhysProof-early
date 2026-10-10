@@ -1,0 +1,64 @@
+{
+  "recorded_at": "2026-10-10T02:25:44.259763+00:00",
+  "scope": "Pre-upload preservation rejection. The deployment script was never invoked; the successful full Lean build remains valid.",
+  "process": {
+    "started_at": "2026-10-10T02:22:36.382966+00:00",
+    "pid": 2308470,
+    "command": [
+      "make",
+      "deploy"
+    ],
+    "root": "/home/mischa/.codex/worktrees/life-computation-intake/PhysProof",
+    "build_status": {
+      "state": "passed",
+      "pid": 2306202,
+      "process_started_at": 1791598881.9,
+      "log": "/home/mischa/.codex/worktrees/life-computation-intake/PhysProof/.last-build-output",
+      "target": "",
+      "started_at": "2026-10-10T02:21:22.488494+00:00",
+      "revision": "a497a491e45d1c04768fbd42a443b12fabe3f8ac",
+      "source_fingerprint": "f6256e96e40277634d0a700d920d11d698e731643a4ddcb83b73cbf859dcc9e5",
+      "sources_clean": true,
+      "exit_code": 0,
+      "finished_at": "2026-10-10T02:21:26.399116+00:00",
+      "inputs_unchanged": true
+    },
+    "revision": "a497a491e45d1c04768fbd42a443b12fabe3f8ac",
+    "preservation_pre_exit": 1,
+    "error": "Preservation guard did not pass",
+    "exit_code": 1,
+    "finished_at": "2026-10-10T02:22:37.413294+00:00"
+  },
+  "preservation": {
+    "checked_at": "2026-10-10T02:22:36.656313+00:00",
+    "phase": "pre",
+    "status": "FAIL",
+    "errors": [
+      "Canonical source inventory changed after snapshot; refresh the scoped snapshot"
+    ],
+    "live_heartbeats": 743,
+    "live_events": 1055,
+    "local_heartbeats": 743,
+    "local_events": 1064,
+    "live_history_latest": {
+      "timestamp": "2026-10-09T23:49:55.855Z",
+      "total": 10,
+      "done": 650,
+      "ready": 9,
+      "blocked": 0,
+      "stuck": 0,
+      "git_hash": "59bdcb08e"
+    },
+    "live_response_sha256": {
+      "heartbeats": "c805f40937323d830483f3100168868b7ba863104ad18316e48d2d35d90c5127",
+      "session-continuity": "de0f3223b9431ee77ec28af3df5b855122b938235db0b2c09c60f22f7231077b",
+      "progress": "77c06cf87d7c509318e286b5f96a7a2439a40ded014356b3bfc2e78252d1f33f",
+      "history": "4f32c180bd075b63918b39550316933df139b886fed7123917cf2c3f3c065d41",
+      "roadmap": "e11d8c447779e9fae97200389483d7c5b80f2dbe9dee9503743151df6d22f0bc"
+    },
+    "limits": "Read-only inclusion and source stability check; not a publication lock, proof verification or global freshness receipt."
+  },
+  "upload_attempted": false,
+  "reason": "Canonical client-app/design-system sources changed after the previously preserved UI snapshot; also two normal build emissions were archived canonically after the snapshot.",
+  "next_action": "Identify whether the new UI source is published or in progress, preserve its attributable state, and rerun the unchanged gate."
+}

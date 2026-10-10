@@ -1,0 +1,103 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-10-10T02:36:15.318651+00:00",
+  "cwd": "/home/mischa/.codex/worktrees/life-computation-intake/PhysProof",
+  "head_before": "70a81f2065fc7b26d64c4a6df7a355b84020f29e",
+  "worker_url": "http://127.0.0.1:8816/heritable-whole",
+  "bundle_sha256": "278e201f993bdd85984260d6cd4208bdcca0b3d3cdffcfd20fef1418a6ff1890",
+  "served_snapshot": "/tmp/heritable-combined-check/index.mjs",
+  "served_snapshot_sha256": "278e201f993bdd85984260d6cd4208bdcca0b3d3cdffcfd20fef1418a6ff1890",
+  "scope": "Combined local checks only; no deployment, public live check, source edit or proof claim",
+  "fixture_disclosure": "Parent local Worker uses fixture state/intelligence; benchmark replaced with merged 356-record current producer; validation/math APIs use actual bundled catalogues. See parent fixtures.json. The paper-feature test uses its own local source-built SPA with deliberately mocked API/external requests and time.",
+  "tests": [
+    {
+      "name": "research-route-contract",
+      "command": [
+        "node",
+        "tests/papers-reading-contract.mjs"
+      ],
+      "started_at": "2026-10-10T02:36:15.417088+00:00",
+      "finished_at": "2026-10-10T02:36:16.495784+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "log": "research-route-contract.log"
+    },
+    {
+      "name": "paper-feature",
+      "command": [
+        "node",
+        "tests/paper-feature.mjs"
+      ],
+      "started_at": "2026-10-10T02:36:15.418649+00:00",
+      "finished_at": "2026-10-10T02:36:29.804179+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "log": "paper-feature.log"
+    },
+    {
+      "name": "whole-paper",
+      "command": [
+        "node",
+        "tests/heritable-whole.mjs",
+        "--url",
+        "http://127.0.0.1:8816/heritable-whole"
+      ],
+      "started_at": "2026-10-10T02:36:15.419378+00:00",
+      "finished_at": "2026-10-10T02:36:22.239585+00:00",
+      "exit_code": 0,
+      "timed_out": false,
+      "log": "whole-paper.log"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "header-1440x900.png",
+      "sha256": "8adad34a5a46937b7bdb94af11c9628be90ccffe2ee749eeba069046b1d599d0",
+      "test": "paper-feature"
+    },
+    {
+      "path": "header-768x1024.png",
+      "sha256": "aa92efba85d1e5f4dee1aad3d0ccfb4190976639aee856745c949f03b4cbe6bb",
+      "test": "paper-feature"
+    },
+    {
+      "path": "header-390x844.png",
+      "sha256": "8e6d95ab6a74966aa9766cf18b2892287753c8c23b6e4bc4f5fa8a053cbcc9a3",
+      "test": "paper-feature"
+    },
+    {
+      "path": "header-320x640.png",
+      "sha256": "a8feb5fbae24cf029395901b709011e2ed7ae3d0d3e0dda2aefeee17ea7dac50",
+      "test": "paper-feature"
+    },
+    {
+      "path": "header-844x390.png",
+      "sha256": "0193f1f20f715884ec130003f5299a23b60cd3779e289c81b6812cc823f76b83",
+      "test": "paper-feature"
+    },
+    {
+      "path": "paper-check.json",
+      "sha256": "fa749a9f728f15a16b4ab68843dc9647922eefa75d77f46469939c4d73376d9d",
+      "test": "whole-paper"
+    },
+    {
+      "path": "paper-1360.png",
+      "sha256": "f9b9a0500bb1b2167c806ff9684de1fe7df3c7b67eefaaa9552eefc5ff778fcb",
+      "test": "whole-paper"
+    },
+    {
+      "path": "paper-650.png",
+      "sha256": "45e4cbb8086fefdebe1468da92ab0ecce5ada2e63ca6411f3c648b51a9a3d021",
+      "test": "whole-paper"
+    },
+    {
+      "path": "paper-360.png",
+      "sha256": "d0bbf29242fa77393626f8469e4d6f8a980b571f87509fa93a2f185c4559fdcb",
+      "test": "whole-paper"
+    }
+  ],
+  "head_after": "70a81f2065fc7b26d64c4a6df7a355b84020f29e",
+  "bundle_sha256_after": "278e201f993bdd85984260d6cd4208bdcca0b3d3cdffcfd20fef1418a6ff1890",
+  "finished_at": "2026-10-10T02:36:29.912268+00:00",
+  "passed": true
+}

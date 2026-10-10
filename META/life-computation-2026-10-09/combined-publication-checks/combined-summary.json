@@ -1,0 +1,74 @@
+{
+  "checked_at": "2026-10-10T02:37:31.706786+00:00",
+  "source_head": "70a81f2065fc7b26d64c4a6df7a355b84020f29e",
+  "current_head": "70a81f2065fc7b26d64c4a6df7a355b84020f29e",
+  "source_hashes_stable": true,
+  "bundle_sha256": "278e201f993bdd85984260d6cd4208bdcca0b3d3cdffcfd20fef1418a6ff1890",
+  "build": {
+    "command": "npm run build",
+    "cwd": "dashboard",
+    "exit_code": 0
+  },
+  "javascript_validation": {
+    "command": "node scripts/validate-dashboard-js.js",
+    "exit_code": 0
+  },
+  "ledger": {
+    "command": "node tests/honest-ledger-browser.cjs http://127.0.0.1:8816",
+    "exit_code": 0,
+    "assertions": 75,
+    "page_errors": [],
+    "fixture_benchmark_records": 356
+  },
+  "dashboard_smoke": {
+    "command": "node tests/dashboard-smoke.js --skip-server --url http://127.0.0.1:8816",
+    "exit_code": 0,
+    "all_hard_assertions_passed": true,
+    "soft_warning": "VIZ-D3-02 fallback graphic panels lack content with D3 blocked"
+  },
+  "paper_test_receipt": "verification.json",
+  "source_snapshot": "source-snapshot.json",
+  "fixture_provenance": "fixtures.json",
+  "limitations": [
+    "Local isolated browser checks; not live publication verification.",
+    "Ledger test serves recorded state/intelligence with the current 356-record benchmark substituted and actual bundled validation/math catalogues. Other API paths return empty fixture objects.",
+    "Standard smoke deliberately substitutes empty API data and blocks external scripts/fonts.",
+    "No new full-library Lean claim is established by dashboard tests."
+  ],
+  "artifact_sha256": {
+    "astra-nature-1288.png": "7641fee800e31d9fd80824a1bff49eb280809078310cb27455f657a11c96408a",
+    "astra-nature-390.png": "bc3a13c47dcf70a619184db812f0fa8fcbae970ca9c4d9cae996677191d6a543",
+    "axiom-simulator-1288.png": "92eac13ccff87e7ea53e3ca091918700b4ee44529f06d8f53e448c67005c1a56",
+    "axiom-simulator-390.png": "f861aa99fa5441b28359b3a7672f74109b6549dd8becccb1b7293284d88457c9",
+    "build.log": "fa063e6475f831db5f07a12d63730ea762f42f767beb40acdd69fdba88ae0e1f",
+    "falsifiers-1288.png": "8d385de4fa3fafc8af05edddd628720bac60597a0f976eaa5f384534fb337195",
+    "falsifiers-390.png": "71e5cdd5fb5d60caef9d31159f7eede428f01f7fc8709f12d99409eb29202556",
+    "fixtures.json": "f04b107bd8a19e8d66b34d19ed15365c59d8c1074f0bd7298b69a6efccfd269e",
+    "header-1440x900.png": "8adad34a5a46937b7bdb94af11c9628be90ccffe2ee749eeba069046b1d599d0",
+    "header-320x640.png": "a8feb5fbae24cf029395901b709011e2ed7ae3d0d3e0dda2aefeee17ea7dac50",
+    "header-390x844.png": "8e6d95ab6a74966aa9766cf18b2892287753c8c23b6e4bc4f5fa8a053cbcc9a3",
+    "header-768x1024.png": "aa92efba85d1e5f4dee1aad3d0ccfb4190976639aee856745c949f03b4cbe6bb",
+    "header-844x390.png": "0193f1f20f715884ec130003f5299a23b60cd3779e289c81b6812cc823f76b83",
+    "honest-history-1288.png": "7fd11c6a9458a537e89b5d6e6c9e981e8e689bd0a4ffe16a7846668d97f87989",
+    "honest-history-390.png": "074b9096b1cfea151f842ec473f40c85fc4c2c107be6902cf4e164f856ccb4bf",
+    "js-validation.log": "75b9d04970b2df7470c9c35fab458f5bbab9076b2679e78ae37a4dae1f50e259",
+    "ledger-check.json": "8924ed4c9515c3fec73ccbe059d26a7979b126e556c674972c864520586eb698",
+    "ledger.log": "38f5a7e9c25af47b859a5aa29acccdf5f740f072688f9b1a3eaff094acc2bc8c",
+    "openai-math-1288.png": "a969f4417abeff4e534b048318d3b6e76dbb1625a9e9637bb8634a046db2252c",
+    "openai-math-390.png": "916fc17f405cc4f0449ce30d2982fae6f36a719dac1ac0ebe34c806fd8046806",
+    "paper-1360.png": "f9b9a0500bb1b2167c806ff9684de1fe7df3c7b67eefaaa9552eefc5ff778fcb",
+    "paper-360.png": "d0bbf29242fa77393626f8469e4d6f8a980b571f87509fa93a2f185c4559fdcb",
+    "paper-650.png": "45e4cbb8086fefdebe1468da92ab0ecce5ada2e63ca6411f3c648b51a9a3d021",
+    "paper-check.json": "fa749a9f728f15a16b4ab68843dc9647922eefa75d77f46469939c4d73376d9d",
+    "paper-feature.log": "469921b2d28feaacf620afa187648f038f782ba45a3364e9a946fa34872bd2d0",
+    "research-route-contract.log": "7257d2b92ce8d41ee77b59ae3fcb7b9064f07ad8ec3f2d356a0ae431bab3abb2",
+    "smoke.log": "fb1b006c57c7eeccb726306c8f17b9ae66b595b8b75532dff29fc73afa8f6d9b",
+    "sorrys-1288.png": "40f19d245df5004e2a7aa6b50bd9653065c87e93f84ab6c9dcececa12c83d0f7",
+    "sorrys-390.png": "097cdc592cc7fd4d18cc6cf0f8784bd1ed115e86d0a40ee088e5aaf3f0339c70",
+    "source-snapshot.json": "2e21888b62370ee303de73dd445f89f39b7d55e5ce33b6ac620467dc293a0b11",
+    "validation-1288.png": "e9e63fd28256102621310778c992cdef6e2b0801b648853218fbd5bd5ed9b441",
+    "validation-390.png": "abf3d1da8ca8e16fb32dc5d0be53a956500fde9da46a44dbf9f19bc40ca85afc",
+    "verification.json": "c52c40a9f220be893c678dd713117c8f18c4011efa7c041f0f0d59a1fe85714a",
+    "whole-paper.log": "ec516013b02c15e10224deb7c7fc58ed01e4aca12271a4c4fcf23922675b6eda"
+  }
+}

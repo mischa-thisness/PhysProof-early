@@ -1,0 +1,75 @@
+PASS Claim audit JSON returns HTTP 200
+PASS Claim audit JSON bytes equal the current local file
+PASS Markdown returns HTTP 200
+PASS Markdown bytes equal the current local file
+PASS Bibliography JSON returns HTTP 200
+PASS Bibliography JSON bytes equal the current local file
+PASS PDF returns HTTP 200
+PASS PDF has application/pdf MIME
+PASS PDF bytes equal the current local file
+PASS home-1440x1000 returns HTTP 200
+PASS home-1440x1000 header promotion is visible and unobstructed
+PASS home-1440x1000 header promotion links to /heritable-whole
+PASS home-1440x1000 has no uncaught page errors
+PASS papers-1440x1000 returns HTTP 200
+PASS papers-1440x1000 header promotion is visible and unobstructed
+PASS papers-1440x1000 header promotion links to /heritable-whole
+PASS papers-1440x1000 has exactly one permanent paper card
+PASS papers-1440x1000 has no uncaught page errors
+PASS paper-1440x1000 returns HTTP 200
+PASS paper-1440x1000 renders the authored paper
+PASS paper-1440x1000 renders four figures
+PASS paper-1440x1000 has no horizontal page overflow
+PASS paper-1440x1000 has no uncaught page errors
+PASS paper-slash-1440x1000 returns HTTP 200
+PASS paper-slash-1440x1000 renders the authored paper
+PASS paper-slash-1440x1000 renders four figures
+PASS paper-slash-1440x1000 has no horizontal page overflow
+PASS paper-slash-1440x1000 has no uncaught page errors
+PASS live-header-1440x1000 returns HTTP 200
+PASS live-header-1440x1000 header promotion is visible and unobstructed
+PASS live-header-1440x1000 header promotion links to /heritable-whole
+PASS live-header-1440x1000 retains all 19 metrics
+PASS live-header-1440x1000 retains clean compact header and removed decorations
+PASS live-header-1440x1000 has no horizontal overflow
+PASS live-header-1440x1000 retains 38px compact identity controls
+PASS live-header-1440x1000 has no uncaught page errors
+PASS astra-1440x1000 returns HTTP 200
+PASS astra-1440x1000 preserves authored Astra companion
+PASS astra-1440x1000 has no horizontal overflow
+PASS astra-1440x1000 has no uncaught page errors
+PASS home-390x844 returns HTTP 200
+PASS home-390x844 header promotion is visible and unobstructed
+PASS home-390x844 header promotion links to /heritable-whole
+PASS home-390x844 has no uncaught page errors
+PASS papers-390x844 returns HTTP 200
+PASS papers-390x844 header promotion is visible and unobstructed
+PASS papers-390x844 header promotion links to /heritable-whole
+PASS papers-390x844 has exactly one permanent paper card
+PASS papers-390x844 has no uncaught page errors
+PASS paper-390x844 returns HTTP 200
+PASS paper-390x844 renders the authored paper
+PASS paper-390x844 renders four figures
+PASS paper-390x844 has no horizontal page overflow
+PASS paper-390x844 has no uncaught page errors
+PASS paper-slash-390x844 returns HTTP 200
+PASS paper-slash-390x844 renders the authored paper
+PASS paper-slash-390x844 renders four figures
+PASS paper-slash-390x844 has no horizontal page overflow
+PASS paper-slash-390x844 has no uncaught page errors
+PASS live-header-390x844 returns HTTP 200
+PASS live-header-390x844 header promotion is visible and unobstructed
+PASS live-header-390x844 header promotion links to /heritable-whole
+PASS live-header-390x844 retains all 19 metrics
+PASS live-header-390x844 retains clean compact header and removed decorations
+PASS live-header-390x844 has no horizontal overflow
+PASS live-header-390x844 has no uncaught page errors
+PASS astra-390x844 returns HTTP 200
+PASS astra-390x844 preserves authored Astra companion
+PASS astra-390x844 has no horizontal overflow
+PASS astra-390x844 has no uncaught page errors
+PASS Local source stayed stable: paper.pdf
+PASS Local source stayed stable: paper.md
+PASS Local source stayed stable: bibliography.json
+PASS Local source stayed stable: claim-audit.json
+PASS: 74/74 checks; receipt /tmp/heritable-live-readback.json
