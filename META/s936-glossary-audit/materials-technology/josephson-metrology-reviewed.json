@@ -1,0 +1,41 @@
+{
+  "id": "josephson-metrology",
+  "title": "Superconducting flux and Josephson metrology",
+  "category": {
+    "id": "sec-physics",
+    "title": "Physics"
+  },
+  "aliases": [
+    "Josephson relation",
+    "flux quantum",
+    "Shapiro steps",
+    "superconducting metrology"
+  ],
+  "html": "<p class=\"entry-definition\">Superconducting metrology relates flux, voltage and frequency through the flux quantum <em>h</em>/(2<em>e</em>) and Josephson constant 2<em>e</em>/<em>h</em>. PhysProof proves integer winding from a single-valued phase, differentiates a specified constant-voltage phase law, and checks exact arithmetic on the chosen SI constants. The Cooper-pair charge, phase–flux coupling and phase law are model inputs; this does not derive a junction from its microscopic material.</p>\n<!--P:josephson-metrology--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"25\" cy=\"39\" r=\"15\"/><path d=\"M25 24V39L35 31\"/><path d=\"M46 57H56V44H66V31H75\" stroke=\"var(--ok)\"/><path d=\"M44 20V62H76\" stroke=\"var(--fg-dim)\"/></svg></div><p class=\"plain-text\">A phase that returns to its starting point counts whole turns; a phase that turns steadily acts like a clock. The analogy explains the winding and rate, while the coupling to flux or voltage remains a physical modelling assumption.</p></div></details><!--/P-->\n<p><strong>Example.</strong> The idealized 10 GHz first Shapiro-step calculation gives about 20.678 microvolts. It is a model calculation, not a new measurement.</p>\n<p>Source: <code>PhysProof/Physics/CondensedMatter/JosephsonRelation.lean</code>, especially <code>flux_quantized</code>, <code>josephson_ac_voltage</code> and <code>shapiroStepMicroVolt</code>. Read the application and its scope in <a href=\"/materials-technology\">From Proof to Prototype</a>.</p>",
+  "review": {
+    "date": "2026-10-10",
+    "source_revision": "b549aedc1b7bbcc47613772c88e6f743178a30b4",
+    "source": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
+    "scope": "Compared condensate_singlevalued_iff, flux_quantized, josephson_ac_voltage and the explicit SI definitions/bands directly with the entry. Model premises and illustrative frequency distinguished from measured data; source inspection only, not new kernel replay or experimental verification."
+  },
+  "match_terms": [
+    "superconducting metrology",
+    "Josephson metrology",
+    "flux quantum",
+    "flux quantization",
+    "Shapiro step",
+    "Shapiro steps",
+    "Josephson voltage standard",
+    "Josephson voltage standards",
+    "superconducting voltage standards",
+    "phase winding"
+  ],
+  "editorial_review": {
+    "date": "2026-10-10",
+    "scope": "Full definition, example, analogy and visible assumptions reviewed together against JosephsonRelation.lean and the materials guide; removed an unsupported numerical analogy-fidelity score."
+  },
+  "source_references": [
+    "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
+    "https://www.nist.gov/publications/application-josephson-effect-electrical-metrology"
+  ]
+}

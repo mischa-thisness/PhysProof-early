@@ -1,0 +1,66 @@
+{
+  "recorded_at": "2026-10-10T19:13:31.626376+00:00",
+  "scope": "Read-only evidence-existence check of materials publication records after origin/main integration; no new claim to have rerun that publication.",
+  "records": [
+    {
+      "id": "s936-codex-materials-technology-paper",
+      "kind": "session",
+      "record_path": "JOURNAL/continuity/s936-codex-materials-technology-paper.json",
+      "evidence_valid": true,
+      "conflict": false
+    },
+    {
+      "id": "s936-codex-materials-technology-investigation",
+      "kind": "investigation",
+      "record_path": "JOURNAL/continuity/s936-codex-materials-technology-investigation.json",
+      "evidence_valid": true,
+      "conflict": false
+    },
+    {
+      "id": "s936-codex-materials-technology-publication",
+      "kind": "followup",
+      "record_path": "JOURNAL/continuity/s936-codex-materials-technology-publication.json",
+      "evidence_valid": true,
+      "conflict": false
+    }
+  ],
+  "evidence": {
+    "META/materials-technology-2026-10-10/journal.md": {
+      "exists": true,
+      "sha256": "ac66db466e765f6bde74a27c7144c9f82e2321e5107086717ea55e70464b0594"
+    },
+    "META/materials-technology-2026-10-10/build.json": {
+      "exists": true,
+      "sha256": "102d451599f6a17738e6bf67b0bf5142614f36e59409f34728180cbc605c5b0c"
+    },
+    "META/materials-technology-2026-10-10/local-browser.json": {
+      "exists": true,
+      "sha256": "6dc582e6a9c7cdebdf4c28522389b3befed9e813020e23d47ff2483f654ce25f"
+    },
+    "Papers/materials-technology/claim-audit.json": {
+      "exists": true,
+      "sha256": "4da2cb564cff6bd5678be46aef72cc290af68ef1cbc162a35aa8127d63b72cca"
+    },
+    "META/materials-technology-2026-10-10/publication/control-plane-readback.json": {
+      "exists": true,
+      "sha256": "0cb76878cf8e446b0a1f4b1cba2b04e52597278d4da25e21947c27aa94a4857f"
+    },
+    "META/materials-technology-2026-10-10/publication/production-public-readback.json": {
+      "exists": true,
+      "sha256": "e0dfb7066c24b4bfa2caeb21356c07aa0e802b79f355707d55bab421eef42e05"
+    },
+    "META/materials-technology-2026-10-10/publication/production-materials-test.log": {
+      "exists": true,
+      "sha256": "a7a9b6c5ef300fb0634c1e435e3e4b3ea8d8bce226b27b91cd1c27db5738d223"
+    },
+    "META/materials-technology-2026-10-10/heartbeat-readback.json": {
+      "exists": true,
+      "sha256": "0ba3dce2df4e3dccaec2e196481b4d5baefeb0ad78c3d82d83c94533ea777510"
+    }
+  },
+  "warnings_before_count": 15,
+  "warnings_after_count": 15,
+  "warnings_added": [],
+  "local_authored_records": 202,
+  "local_events": 1088
+}

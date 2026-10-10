@@ -1,3 +1,4 @@
+import { withGlossaryTooltips } from '../lib/glossary-tooltips.js';
 import { analyticsResponse } from './analytics.js';
 // All API route handlers
 import { corsHeaders, checkAuth } from './cors.js';
@@ -1261,7 +1262,7 @@ export async function handleApiRequest(request, env, path, url) {
         }
         const content = await env.PHYSPROOF.get("paper:" + filePath);
         if (!content) return new Response("Paper not found", { status: 404, headers: apiHeaders });
-        return new Response(content, { headers: { ...apiHeaders, "Content-Type": "text/html; charset=utf-8" } });
+        return new Response(withGlossaryTooltips(content), { headers: { ...apiHeaders, "Content-Type": "text/html; charset=utf-8" } });
       }
 
 

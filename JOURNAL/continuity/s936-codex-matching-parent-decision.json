@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "id": "s936-codex-matching-parent-decision",
+  "kind": "decision",
+  "author": "Codex",
+  "session_id": "936",
+  "investigation_id": "grid-circuit-support",
+  "decision_id": "s936-grid-matching-parent",
+  "status": "open",
+  "text": "Can a product reference dressed by arbitrary unitary gates on pairwise disjoint grid edges be realized by the existing nearest-neighbour Hamiltonian interface with term bound2, unique ground energy0 and full-system gap1, together with the proved D=1 boundary entropy bound? Acceptance requires actual transported state and operators, disjointness-based preservation of term support, and a nonidentity concrete example. Arbitrary circuits need not preserve nearest-neighbour support; no general gap-to-preparation implication is assumed.",
+  "evidence": [
+    {
+      "label": "One-edge gapped construction",
+      "path": "PhysProof/Physics/Quantum/GridEdgeGround.lean"
+    },
+    {
+      "label": "Actual bounded-use entropy theorem",
+      "path": "PhysProof/Targets/GridCircuitBoundary.lean"
+    },
+    {
+      "label": "Concrete Bell gate",
+      "path": "PhysProof/Physics/Quantum/GridBellGate.lean"
+    }
+  ],
+  "recorded_at": "2026-10-09T23:58:07.775099Z"
+}

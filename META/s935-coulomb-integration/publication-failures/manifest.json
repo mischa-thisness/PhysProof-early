@@ -1,0 +1,61 @@
+{
+  "recorded_at": "2026-10-09T23:50:58.520148+00:00",
+  "author": "Codex",
+  "recording_session": "936",
+  "subject_session": "935",
+  "publication_commit": "59bdcb08e67a1e35dc8b201a0e4e74fb65e88b0a",
+  "scope": "Phase E fidelity passed. Both subsequent full-tier checks failed with validation matrix/roadmap sandbox instrument errors. No passing full-tier publication claim. The separate overlapping publisher receipt also reported revision disagreement.",
+  "files": {
+    "s935-concurrent-validation-freshness.json": {
+      "sha256": "d60e342df078f7d75bb36cfb85c4784c7bb3e3a3b8ab65380b91536f7a609828",
+      "counts": {
+        "OK": 25,
+        "REGRESSED": 1
+      },
+      "exit_code": 1,
+      "generated": "2026-10-09T23:28:58.326606+00:00"
+    },
+    "s935-concurrent-validation-sync.json": {
+      "sha256": "da7f04b92a9f55519630c4573d5f4b78bcd0fd2a7aced075caadcf6b4497e6cc"
+    },
+    "s935-phase-e-fidelity.json": {
+      "sha256": "36d56730a4191d028ba2121c1a5ecddbcf35c8865959c2eb2872cdfcc878a0b5",
+      "counts": {
+        "OK": 26
+      },
+      "exit_code": 0,
+      "generated": "2026-10-09T23:31:53.259103+00:00"
+    },
+    "s935-phase-e-sync.json": {
+      "sha256": "5cf3cf5101ec6754a6379581785ef7a270c2c6f0400616e210006b8ebbe37ddf"
+    },
+    "s935-phase-e-full-failed.json": {
+      "sha256": "b020e9eade3a1cfd77d30458f8fe39092e5ee4e9b286a2998940ddcc5b0f7f1d",
+      "counts": {
+        "OK": 27,
+        "INSTRUMENT": 1
+      },
+      "exit_code": 2,
+      "generated": "2026-10-09T23:33:29.312606+00:00"
+    },
+    "s935-phase-e-full-sync.json": {
+      "sha256": "5cf3cf5101ec6754a6379581785ef7a270c2c6f0400616e210006b8ebbe37ddf"
+    },
+    "s935-loop-deploy-full-failed.json": {
+      "sha256": "47353e5d9a0e6e3b1eac53f8a298aa94eef5f88de9dd1ffbc6e47568432e6f39",
+      "counts": {
+        "OK": 27,
+        "INSTRUMENT": 1
+      },
+      "exit_code": 2,
+      "generated": "2026-10-09T23:42:54.631478+00:00"
+    },
+    "s935-loop-deploy-sync.json": {
+      "sha256": "a3c11bf8b836a69214d06061c1355c25f0a454728d819dabc52d1f463d6984a7"
+    },
+    "lifecycle-resume.log.gz": {
+      "sha256": "8669de6035f68044d7503024332f02fd493e059ea9bc33ff06b26d96267cdc85",
+      "uncompressed_sha256": "5260aca11bfe1efecb425e1c54b4b15fe7fb6e6c7475562a607153f6682b4e90"
+    }
+  }
+}

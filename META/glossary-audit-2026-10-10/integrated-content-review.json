@@ -2,23 +2,23 @@
   "date": "2026-10-10",
   "session": 936,
   "investigation_id": "glossary-audit-2026-10-10",
-  "source_sha256": "83b0fd8accb3a444caaa7683238c2951ebc402ddfa45b9ab05fae087a11cf09b",
+  "source_sha256": "aef99959195622d63a0dde624f688b278bc4dab2e35b5bcb17eb95a3e7972f7e",
   "original_entry_count": 540,
-  "entry_count": 604,
+  "entry_count": 611,
   "scope": "All catalog definitions and surrounding prose received an editorial/conceptual screen. Direct source comparisons are a separately enumerated subset. This audit did not independently reprove every theorem, replicate measurements, or validate all cited experimental provenance. Existing source-review records are historical evidence, not new kernel-replay receipts.",
   "integrated_paper_branch": "b188e3aabae2619e8eea121955ceaf7467090d51",
   "counts": {
     "dispositions": {
       "retained-after-editorial-review": 204,
       "corrected": 336,
-      "added": 64
+      "added": 71
     },
     "source_status": {
       "prior-source-review-not-replayed": 6,
-      "direct-source-comparison": 94,
+      "direct-source-comparison": 101,
       "editorial-reviewed-source-verification-pending": 504
     },
-    "matching_forms": 1434,
+    "matching_forms": 1488,
     "code_only_forms": 14
   },
   "entries": [
@@ -2861,6 +2861,23 @@
       "code_terms_count": 0
     },
     {
+      "id": "josephson-metrology",
+      "title": "Superconducting flux and Josephson metrology",
+      "disposition": "added",
+      "editorial_scope": "Definition and surrounding prose screened, including model assumptions and analogy limits.",
+      "source_status": "direct-source-comparison",
+      "source_references": [
+        "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean"
+      ],
+      "reviewers": [
+        "glossary_audit direct source and primary documentation comparison",
+        "root integration review"
+      ],
+      "html_sha256": "1714eb07a1af7c74aff3bcdad540944409a4306249123ad520ea986e0210c32d",
+      "match_terms_count": 10,
+      "code_terms_count": 0
+    },
+    {
       "id": "bekenstein",
       "title": "Bekenstein bound",
       "disposition": "corrected",
@@ -5632,7 +5649,7 @@
         "glossary_audit full text screen"
       ],
       "html_sha256": "5cd512f953ddf1fa19731cf8d8c7329d3b8c48b9a6138389e79a78c34f6b37bd",
-      "match_terms_count": 1,
+      "match_terms_count": 2,
       "code_terms_count": 0
     },
     {
@@ -9644,10 +9661,108 @@
       "html_sha256": "bb94f6765d69200cf651c9bc46753309b9effb863567852d33cabc495022306e",
       "match_terms_count": 3,
       "code_terms_count": 0
+    },
+    {
+      "id": "entanglement-area-law",
+      "title": "Entanglement area law",
+      "disposition": "added",
+      "editorial_scope": "Definition and surrounding prose screened, including model assumptions and analogy limits.",
+      "source_status": "direct-source-comparison",
+      "source_references": [
+        "PhysProof/Targets/GridCircuitBoundary.lean"
+      ],
+      "reviewers": [
+        "glossary_audit direct source and primary documentation comparison",
+        "root integration review"
+      ],
+      "html_sha256": "196d6579f48e70bbc16f8fab28161fa7e2fba18012291844ed9366f87c3a1e35",
+      "match_terms_count": 7,
+      "code_terms_count": 0
+    },
+    {
+      "id": "circuit-boundary-budget",
+      "title": "Circuit boundary entropy budget",
+      "disposition": "added",
+      "editorial_scope": "Definition and surrounding prose screened, including model assumptions and analogy limits.",
+      "source_status": "direct-source-comparison",
+      "source_references": [
+        "PhysProof/Physics/Quantum/GridEdgeCircuit.lean",
+        "PhysProof/Physics/Quantum/GridBellGate.lean"
+      ],
+      "reviewers": [
+        "glossary_audit direct source and primary documentation comparison",
+        "root integration review"
+      ],
+      "html_sha256": "6eccf986622e37caffddd8444114e42a0864031014c4a05fa50bd8dcf4ce0bf4",
+      "match_terms_count": 9,
+      "code_terms_count": 0
+    },
+    {
+      "id": "quantum-product-state",
+      "title": "Quantum product state",
+      "disposition": "added",
+      "editorial_scope": "Definition and surrounding prose screened, including model assumptions and analogy limits.",
+      "source_status": "direct-source-comparison",
+      "source_references": [
+        "PhysProof/Physics/Quantum/GridEdgeCircuit.lean"
+      ],
+      "reviewers": [
+        "glossary_audit direct source and primary documentation comparison",
+        "root integration review"
+      ],
+      "html_sha256": "0f93cd2288fe9335b6eabf84408fe34552e9f16aac9a6e34f210c626e5963aaf",
+      "match_terms_count": 7,
+      "code_terms_count": 0
+    },
+    {
+      "id": "dirichlet-mode",
+      "title": "Dirichlet modes and ideal confinement",
+      "disposition": "added",
+      "editorial_scope": "Definition and surrounding prose screened, including model assumptions and analogy limits.",
+      "source_status": "direct-source-comparison",
+      "source_references": [],
+      "reviewers": [
+        "glossary_audit direct source and primary documentation comparison",
+        "root integration review"
+      ],
+      "html_sha256": "4956a30745a77eb4d60c3645c0300e2af5e68a3736e4d553b1366c39aac39227",
+      "match_terms_count": 8,
+      "code_terms_count": 0
+    },
+    {
+      "id": "uncertainty-multiplier",
+      "title": "Uncertainty multiplier and interval certificate",
+      "disposition": "added",
+      "editorial_scope": "Definition and surrounding prose screened, including model assumptions and analogy limits.",
+      "source_status": "direct-source-comparison",
+      "source_references": [],
+      "reviewers": [
+        "glossary_audit direct source and primary documentation comparison",
+        "root integration review"
+      ],
+      "html_sha256": "6931c4beeb61f6228939a73136d2aa7291e36edcf7a53e443502444f145b30b8",
+      "match_terms_count": 6,
+      "code_terms_count": 0
+    },
+    {
+      "id": "survival-probability",
+      "title": "Quantum survival probability",
+      "disposition": "added",
+      "editorial_scope": "Definition and surrounding prose screened, including model assumptions and analogy limits.",
+      "source_status": "direct-source-comparison",
+      "source_references": [],
+      "reviewers": [
+        "glossary_audit direct source and primary documentation comparison",
+        "root integration review"
+      ],
+      "html_sha256": "491c9c535bd888ff82bd6a4d6e9ac08d9600172e5fd71e7919635a5ef44fd020",
+      "match_terms_count": 6,
+      "code_terms_count": 0
     }
   ],
   "integration_followups": [
     "META/s936-glossary-audit/code-terms-addendum.json",
     "RCLike: clarified that Lean noncomputable definitions concern executable code, not inherent noncomputability of every represented real or complex object; fixed nested paragraph markup."
-  ]
+  ],
+  "integrated_materials_branch": "b549aedc1b7bbcc47613772c88e6f743178a30b4"
 }

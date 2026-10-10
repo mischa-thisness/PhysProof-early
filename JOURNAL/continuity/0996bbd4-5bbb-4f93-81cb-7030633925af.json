@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "session",
+  "author": "Codex",
+  "session_id": "936",
+  "investigation_id": "header-refinement",
+  "title": "Compact live header published and verified",
+  "outcome": "Removed the Live asterisk and metrics divider, moved the subtitle below a compact 38 px identity/navigation row, and published matching rainbow text/border colors during recent activity. Verified in the user browser.",
+  "changes": [
+    "Updated three dashboard source files and removed the unused asterisk timer.",
+    "Published 27 uniquely matched UI changes while preserving deployed backend, data, settings and bindings."
+  ],
+  "uncertainty": "This UI-only publication does not establish new Lean-build or proof-data freshness evidence. Source edits await the ongoing session integration.",
+  "next_decision": "Include the header source edits together with the preceding graph decoration removal in the next repository integration.",
+  "evidence": [
+    {
+      "label": "Deployment and checks",
+      "path": "META/header-refinement-2026-10-09/README.md"
+    },
+    {
+      "label": "Exact Worker and public DOM receipt",
+      "path": "META/header-refinement-2026-10-09/verification.json"
+    }
+  ],
+  "id": "0996bbd4-5bbb-4f93-81cb-7030633925af",
+  "recorded_at": "2026-10-10T01:29:16.804394Z"
+}

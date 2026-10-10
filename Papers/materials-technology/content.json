@@ -1,0 +1,281 @@
+{
+  "title": "From Proof to Prototype",
+  "subtitle": "What PhysProof can predict for materials and technology",
+  "reviewed": "2026-10-10",
+  "cases": [
+    {
+      "id": "circuits",
+      "number": "01",
+      "category": "Quantum materials",
+      "title": "An entanglement budget",
+      "formula": "S(A) \u2264 2 D ln(q) |\u2202A|",
+      "status": "Project-specific formal construction",
+      "summary": "Start with a pure computational-basis product state on a square grid. Apply nearest-neighbor unitary gates, using each edge at most D times. PhysProof bounds the actual prepared state's entropy across a region by its boundary size. A sharper theorem counts the gates that really cross the cut.",
+      "use": "Audit a proposed preparation circuit for a spin-system simulator or a materials ansatz. The Bell-gate example produces a real nonzero entropy change, ln 2; this is more than an empty existence claim.",
+      "test": "A certified entropy lower bound above the applicable ceiling would exclude the joint preparation model. Product input, local dimension, gate connectivity and the entropy estimator all need independent checks.",
+      "limit": "The general gap-only area law remains open. This theorem supplies neither a ground-state preparation algorithm for every material nor an efficient tensor-network simulation guarantee.",
+      "file": "PhysProof/Targets/GridCircuitBoundary.lean",
+      "declaration": "entropy_edge_circuit_le_boundary",
+      "support": [
+        {
+          "file": "PhysProof/Physics/Quantum/GridEdgeCircuit.lean",
+          "declaration": "entropy_edge_circuit_product_le"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/GridBellGate.lean",
+          "declaration": "bellEdgeGate_entropy_change"
+        },
+        {
+          "file": "PhysProof/Targets/GridAreaLaw.lean",
+          "declaration": "uniform_area_law_unconditional"
+        }
+      ],
+      "reference": "https://arxiv.org/abs/0808.3773",
+      "referenceLabel": "Area laws and quantum materials"
+    },
+    {
+      "id": "bell",
+      "number": "02",
+      "category": "Quantum devices",
+      "title": "How much uncertainty fits?",
+      "formula": "0 \u2264 k < 35/18",
+      "status": "Project-specific exact certificate",
+      "summary": "Ten distinct recorded CHSH intervals fit strictly above the classical ceiling 2 and at or below the quantum ceiling 2\u221a2 exactly while their common uncertainty multiplier k is below 35/18. At the endpoint, Hensen 2016 touches 2.",
+      "use": "An exact robustness audit for reported correlations from diamond spins, atoms, photons and superconducting devices. The quantum ceiling is derived for normalized finite-dimensional states with the required dichotomic observables and commutation conditions.",
+      "test": "At k = 2, the all-record containment claim fails. This is a useful regression test of the certificate and an explicit boundary for what the encoded intervals establish.",
+      "limit": "This is deterministic interval arithmetic on published records, not a p-value, ten independent experiments, a prediction of every device's score, or a cryptographic security proof. General quantum scores lie in [\u22122\u221a2, 2\u221a2]; only these measured intervals sit above 2.",
+      "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+      "declaration": "chsh_prediction_certificate",
+      "support": [
+        {
+          "file": "PhysProof/Validation/QuantumInfo/CHSHPrediction.lean",
+          "declaration": "chshPredictionCorpus_sharp_radius"
+        },
+        {
+          "file": "PhysProof/Physics/Quantum/CHSHExpectation.lean",
+          "declaration": "score_mem_quantum"
+        }
+      ],
+      "reference": "https://www.nature.com/articles/s41586-023-05885-0",
+      "referenceLabel": "Bell violation in superconducting circuits"
+    },
+    {
+      "id": "memory",
+      "number": "03",
+      "category": "Memory and computation",
+      "title": "Price the irreversible bit",
+      "formula": "Q \u2265 kBT ln 2",
+      "status": "Established physics, checked accounting",
+      "summary": "The Landauer ladder checks units and uncertainty intervals across nanomagnetic memory, a feedback trap and cryogenic molecular magnets. Hong's encoded interval lies wholly above the erasure floor; the corrected Jun and Gaudenzi intervals straddle it.",
+      "use": "Compare heat or work per erased bit across memory technologies using a common dimensionless scale. Catch a misplaced power of ten or a claim that turns an overlapping interval into a precise confirmation.",
+      "test": "For a protocol to challenge the floor, establish the erasure assumptions, count the complete thermodynamic resources, and show that the relevant mean and its uncertainty lie below the applicable bound. One unusually cool trajectory is insufficient.",
+      "limit": "The physical Landauer inequality is a model/empirical premise here. The ratio theorem rescales that premise; it does not derive thermodynamics from logic. Reversible computation, biased inputs, finite-time costs and side information require their own accounting.",
+      "file": "PhysProof/Validation/LandauerLadderTest.lean",
+      "declaration": "landauer_ladder_floor_matches_derived",
+      "support": [
+        {
+          "file": "PhysProof/Validation/LandauerLadderTest.lean",
+          "declaration": "landauer_hong2016_encoding_matches_derived"
+        }
+      ],
+      "reference": "https://www.nature.com/articles/nature10872",
+      "referenceLabel": "B\u00e9rut et al. on one-bit erasure"
+    },
+    {
+      "id": "flux",
+      "number": "04",
+      "category": "Superconducting metrology",
+      "title": "A quantum ruler for a circuit",
+      "formula": "\u03a6\u2080 = h/(2e)",
+      "status": "Established physics, formal derivation",
+      "summary": "Single-valued phase winding gives integer flux spacing. With the model's Cooper-pair charge, the spacing is h/(2e). Exact arithmetic on SI constants encloses the flux quantum in [2.06, 2.08] femtowebers.",
+      "use": "Trace the arithmetic behind flux calibration and superconducting voltage standards. For a chosen 10 GHz drive, the ideal first step is about 20.678 microvolts; the repository proves the band [20.6, 20.8].",
+      "test": "Compare flux spacing or voltage steps with the independently calibrated model and frequency. Exact identities among the constants also catch unit and transcription errors before any experiment is interpreted.",
+      "limit": "The file assumes the phase\u2013flux coupling and pair charge. Its AC result differentiates a supplied linear phase law; it does not derive microscopic tunneling. The 10 GHz example is an illustrative calculation, not Shapiro's historical measurement.",
+      "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
+      "declaration": "flux_quantized",
+      "support": [
+        {
+          "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
+          "declaration": "shapiroStepMicroVolt_mem_band"
+        },
+        {
+          "file": "PhysProof/Physics/CondensedMatter/JosephsonRelation.lean",
+          "declaration": "josephson_ac_voltage"
+        }
+      ],
+      "reference": "https://www.nist.gov/publications/application-josephson-effect-electrical-metrology",
+      "referenceLabel": "NIST on Josephson voltage metrology"
+    },
+    {
+      "id": "confinement",
+      "number": "05",
+      "category": "Confinement and resonators",
+      "title": "Let the walls choose the modes",
+      "formula": "kL = n\u03c0,  n \u2260 0",
+      "status": "Established physics, formal derivation",
+      "summary": "A nonzero, twice continuously differentiable solution of the one-dimensional Helmholtz equation, on a positive-length interval, vanishing at both walls, must have kL equal to a nonzero integer multiple of \u03c0. The lowest possible |k| is \u03c0/L. The proof derives the allowed modes from the differential equation.",
+      "use": "A checked core for ideal quantum wells, standing waves and resonators. A device-level energy or frequency prediction additionally needs a dispersion relation, material parameters and appropriate boundary conditions.",
+      "test": "A reliably observed mode below the ideal floor would challenge the chosen walls, geometry or wave equation. In a finite-barrier well, penetration changes the effective boundary problem and has to be modeled.",
+      "limit": "There is no registered laboratory validation attached to this derivation in the inspected tree. Finite barriers, losses, disorder and a fitted effective mass are outside its present scope.",
+      "file": "PhysProof/Physics/Quantum/DirichletBox.lean",
+      "declaration": "dirichlet_mode_quantized",
+      "support": [
+        {
+          "file": "PhysProof/Physics/Quantum/DirichletBox.lean",
+          "declaration": "dirichlet_mode_wavenumber_ge"
+        }
+      ],
+      "reference": null,
+      "referenceLabel": null
+    },
+    {
+      "id": "speed",
+      "number": "06",
+      "category": "Quantum control",
+      "title": "A speed limit for state change",
+      "formula": "\u03c4 \u0394E \u2265 \u03c0\u210f/2",
+      "status": "Established physics, formal derivation",
+      "summary": "For the stated bounded, self-adjoint, time-independent Hamiltonian model with a normalized pure initial state and unitary evolution, PhysProof derives the Mandelstam\u2013Tamm orthogonalization bound and a cosine-squared lower bound on survival probability over its stated time interval. The Lean file uses \u210f = 1.",
+      "use": "Check whether an ideal quantum-control proposal promises a state change faster than its energy spread permits. The survival bound constrains a whole early-time curve, rather than only one final transition.",
+      "test": "A conflicting survival curve would require rechecking energy variance, isolation, time dependence and state preparation. Applying this theorem to an open or driven device requires a further bridge.",
+      "limit": "This is not a T\u2082 prediction or a fault-tolerance threshold. The repository's quantum-speed-limit benchmark entries include rounded theoretical constants, so those entries do not supply independent laboratory confirmation.",
+      "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+      "declaration": "orthogonalization_time_bound",
+      "support": [
+        {
+          "file": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+          "declaration": "survivalProbability_ge_cosSq"
+        },
+        {
+          "file": "PhysProof/Validation/QuantumSpeedLimitTest.lean",
+          "declaration": ""
+        }
+      ],
+      "reference": null,
+      "referenceLabel": null
+    }
+  ],
+  "chsh": [
+    {
+      "label": "Rosenfeld 2017",
+      "v": [
+        2221,
+        1000
+      ],
+      "u": [
+        33,
+        1000
+      ],
+      "doi": "10.1103/PhysRevLett.119.010402"
+    },
+    {
+      "label": "Weihs 1998",
+      "v": [
+        273,
+        100
+      ],
+      "u": [
+        2,
+        100
+      ],
+      "doi": "10.1103/PhysRevLett.81.5039"
+    },
+    {
+      "label": "Nadlinger 2022",
+      "v": [
+        2677,
+        1000
+      ],
+      "u": [
+        6,
+        1000
+      ],
+      "doi": "10.1038/s41586-022-04941-5"
+    },
+    {
+      "label": "Hensen 2016",
+      "v": [
+        235,
+        100
+      ],
+      "u": [
+        18,
+        100
+      ],
+      "doi": "10.1038/srep30289"
+    },
+    {
+      "label": "Zhang 2022",
+      "v": [
+        2578,
+        1000
+      ],
+      "u": [
+        75,
+        1000
+      ],
+      "doi": "10.1038/s41586-022-04891-y"
+    },
+    {
+      "label": "BIG Bell ETH 2018",
+      "v": [
+        23066,
+        10000
+      ],
+      "u": [
+        12,
+        10000
+      ],
+      "doi": "10.1038/s41586-018-0085-3"
+    },
+    {
+      "label": "Matsukevich 2008",
+      "v": [
+        222,
+        100
+      ],
+      "u": [
+        7,
+        100
+      ],
+      "doi": "10.1103/PhysRevLett.100.150404"
+    },
+    {
+      "label": "Ansmann 2009",
+      "v": [
+        20732,
+        10000
+      ],
+      "u": [
+        3,
+        10000
+      ],
+      "doi": "10.1038/nature08363"
+    },
+    {
+      "label": "Hensen 2015",
+      "v": [
+        242,
+        100
+      ],
+      "u": [
+        20,
+        100
+      ],
+      "doi": "10.1038/nature15759"
+    },
+    {
+      "label": "Storz 2023",
+      "v": [
+        20747,
+        10000
+      ],
+      "u": [
+        33,
+        10000
+      ],
+      "doi": "10.1038/s41586-023-05885-0"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "s936-codex-s935-publication-failure",
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "936",
+  "subject": {
+    "kind": "investigation",
+    "id": "coulomb-selfadjoint"
+  },
+  "status": "open",
+  "summary": "Session935 full-tier publication verification failed twice on the validation matrix no-Lean sandbox integration. Fidelity alone passed; the failed receipts are archived. A reviewed repair is integrated in session936, with re-verification pending. This does not change the successful Coulomb build/replay result.",
+  "evidence": [
+    {
+      "label": "Exact failed publication receipts",
+      "path": "META/s935-coulomb-integration/publication-failures/manifest.json"
+    },
+    {
+      "label": "Dated journal annotation",
+      "path": "JOURNAL/session-935.md"
+    }
+  ],
+  "recorded_at": "2026-10-09T23:50:58.588154Z"
+}

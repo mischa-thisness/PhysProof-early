@@ -2,15 +2,15 @@
 
 Session 936 · investigation `glossary-audit-2026-10-10` · 2026-10-10
 
-The glossary now contains 604 entries. The audit corrected 336 of the original
-540 entries, retained 204 after review, and added 64 concepts. The original
+The glossary now contains 611 entries. The audit corrected 336 of the original
+540 entries, retained 204 after review, and added 71 concepts. The original
 content review, individual dispositions and follow-up corrections are in
 `../s936-glossary-audit/`; `integrated-content-review.json` records the final
 entry hashes and the additions from the concurrently published Compassionate
 Intelligence paper and current project manuals.
 
 Every definition and its surrounding prose received an editorial screen.
-Source comparisons are a separate claim: 94 entries received fresh comparisons,
+Source comparisons are a separate claim: 101 entries received fresh comparisons,
 six retain earlier source-review records, and 504 remain explicitly pending
 deeper source verification. This audit did not independently reprove every
 mathematical result, reproduce every experiment or verify every citation against
@@ -32,7 +32,7 @@ the popup; keyboard focus and existing links retain their intended behavior.
 Mobile drawers use the Popover top layer when available, with separately tested
 fallback handling for transformed dialogs.
 
-The source contains 1,434 precise prose forms and 14 code-only forms. Broad
+The source contains 1488 precise prose forms and 14 code-only forms. Broad
 search aliases are not automatic matches. Ambiguous Lean words such as `sorry`,
 `intro` and `suffices` match only an entire inline-code label; prose uses qualified
 phrases. Uppercase acronyms retain their case. Matching prefers whole words and
@@ -51,7 +51,7 @@ HTML reader, search index, narrow popup payload, documentation and Atlas fallbac
 are generated from it. The browser endpoint uses a content-derived ETag and
 revalidation so revised definitions can replace cached copies.
 
-The authored coverage manifest maps 47 current paper/essay sources, 75 Lean
+The authored coverage manifest maps 48 current paper/essay sources, 75 Lean
 source domains, 679 modules and 45 current manuals. It provides minimum required
 concepts, not a proof of universal semantic completeness. New papers and domains
 without a map fail the gate; new modules within a known domain and new manuals
@@ -68,7 +68,7 @@ do not establish semantic completeness or scientific validity.
 ## Integration evidence
 
 The work used an isolated checkout and incorporated the already-published
-`codex/compassionate-paper-dashboard` branch before deployment. Publication
+`codex/compassionate-paper-dashboard` and `codex/materials-technology-paper` branches before deployment. Publication
 preservation receipts distinguish copied authentic history from new records
 authored by this investigation. The shared main checkout's unrelated work was
 left in place.

@@ -82,8 +82,8 @@ export function installGlossaryTooltips(entries, makeMatcher) {
     .pp-glossary-code:focus-visible{outline:2px solid var(--accent,#8d80d4);outline-offset:3px}
     #pp-glossary-popup{position:fixed;z-index:2147483000;box-sizing:border-box;width:380px;max-width:calc(100vw - 20px);
       max-height:min(65vh,540px);overflow:auto;overscroll-behavior:contain;padding:16px;margin:0;inset:auto;
-      border:1px solid var(--border,#707078);border-radius:10px;background:var(--bg1,#fff);
-      color:var(--text,#222);box-shadow:0 8px 30px #0004;font:15px/1.55 system-ui,sans-serif;text-align:left}
+      border:1px solid var(--border,var(--rule,#707078));border-radius:10px;background:var(--bg1,var(--bg2,#fff));
+      color:var(--text,var(--fg,#222));box-shadow:0 8px 30px #0004;font:15px/1.55 system-ui,sans-serif;text-align:left}
     #pp-glossary-popup[hidden]{display:none!important}
     #pp-glossary-title{font:600 17px/1.4 system-ui,sans-serif;margin:0 35px 9px 0;padding:0;border:0;color:inherit;counter-increment:none}
     #pp-glossary-title::before,#pp-glossary-title::after{content:none}
@@ -482,3 +482,12 @@ export function installGlossaryTooltips(entries, makeMatcher) {
 }
 
 export const GLOSSARY_TOOLTIP_LOADER = '<script defer src="/glossary-tooltips.js"></script>';
+
+// Keep existing paper markup intact, including pages with their own chrome.
+// Some readers receive already-enhanced HTML from KV, so injection is idempotent.
+export function withGlossaryTooltips(html) {
+  if (/<script\b[^>]*\bsrc\s*=\s*["']\/glossary-tooltips\.js(?:\?[^"']*)?["'][^>]*>/i.test(html)) return html;
+  return /<\/body\s*>/i.test(html)
+    ? html.replace(/<\/body\s*>/i, GLOSSARY_TOOLTIP_LOADER + '$&')
+    : html + GLOSSARY_TOOLTIP_LOADER;
+}

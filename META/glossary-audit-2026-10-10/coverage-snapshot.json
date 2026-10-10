@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-10-10T19:19:29.380128+00:00",
+  "phase": "prepublication; integrated611-entrysource and restored publichistory",
+  "checkout_head": "a0d2438abd0ae736a9e834368a3c4f9a769fad8e",
+  "input_sha256": {
+    "dashboard/src/data/glossary-entries.json": "aef99959195622d63a0dde624f688b278bc4dab2e35b5bcb17eb95a3e7972f7e",
+    "dashboard/src/data/glossary-coverage.json": "e7f3f76d81b9efc79f19b7f46c25b64cc7e49acafc2fbb18540fdeb5f9873a8f",
+    "dashboard/src/html/glossary.js": "bb43ce6b07ac409f2ac590f233539af49c94402bf774822e775ab9e6c6130e03"
+  },
+  "artifact_sha256": {
+    "coverage-final.json": "ae685ac56becd83dbe29d6571ca5e481870a14c6feb12b0ae3c60113f5a21d7a",
+    "materials-coverage-check.json": "e143c0837bb75c6f84e5f5572941f745cd019f714c4be41d76c6342f92e5b1c9",
+    "match-terms.json": "37c40bb9ae58b2958a029df4f4ea8d6631eb0c679437c1c41352c5d4fad818ee",
+    "code-terms.json": "75ce7cdc26baa8d7610c51727e860174531dc802df686ec5041d2fc388a294aa",
+    "match-terms-notes.json": "408dde0bf7a9eaa7c0c2e39784d7b9307c25fb06264b6cd12b4ffbaa17c9db77",
+    "coverage-method.md": "f7bf77abd6d2d65882db8a4e48e1a3b87c217072a80f8a3ba281142b4fdbe9aa",
+    "history-preservation/preservation.json": "20ca7601f2425d28c3cfd3d093e7ab803e8d95f9b870e5afa21a5cf4e2e13ba2",
+    "history-preservation/materials-records-check.json": "e1c55b53f0e2c4dc0cfd184f50c12e3035258e74bc3831754abd25cb1ec60153"
+  },
+  "validation": {
+    "coverage_regression_tests": 28,
+    "semantic_link_fixtures": 8,
+    "strict_semantic_link_check": "pass",
+    "generated_content_freshness": "pass",
+    "coverage_gate": "pass",
+    "all_scanned_file_hashes_rechecked": true
+  },
+  "counts": {
+    "entries": 611,
+    "prose_forms": 1488,
+    "code_only_forms": 14,
+    "papers": 48,
+    "source_domains": 75,
+    "modules": 679,
+    "manuals": 45,
+    "required_distinct_concepts": 315,
+    "source_reviewed": 107,
+    "editorial_reviewed": 611,
+    "pending_source_verification": 504,
+    "hard_findings": 0,
+    "advisory_categories": 1,
+    "corpus_files": 1356,
+    "concepts_mentioned": 554,
+    "concepts_without_mention": 57,
+    "prose_occurrences": 76615
+  },
+  "scope": "Corpus is selected prose, not all repository bytes. All copied historical JSON/evidence files are separately bound by the preservation receipt. Future task journal/heartbeat changes require a refreshed current-corpus receipt."
+}

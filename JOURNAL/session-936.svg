@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="A Bell gate crosses a grid cut. Bounded edge use limits the entropy of circuit-prepared states by the existing boundary.">
+<!-- LAYOUT viewport=desktop canvas=900x300
+(28,28,615,20,"What crosses the cut")
+(28,47,670,12,"A boundary law for states prepared by circuits with bounded edge use")
+(766,28,70,12,"PROVED")
+(47,87,125,12,"region A")
+(185,87,155,12,"Bell gate")
+(370,93,470,15,"Inside or outside the cut: zero entropy change")
+(370,127,460,15,"One crossing edge use: change ≤ 2 log q")
+(370,161,440,15,"Each edge used ≤ D times: add these costs")
+(370,190,455,13,"Concrete control: Bell entropy rises from 0 to log 2")
+(28,218,840,14,"Only gates across the cut can add entanglement; bound how often each edge is used.")
+(28,252,510,20,"S(A) ≤ 2 D log(q) · boundary(A)")
+(555,250,302,12,"GridCircuitBoundary.lean:139 ↗")
+(28,275,820,12,"Proved for circuit-prepared states. Preparation from general gap assumptions remains open.")
+(28,294,840,10,"PhysProof · Session 936 · Codex · Actual reduced entropy and the existing grid boundary")
+-->
+<rect width="900" height="300" fill="#121e2d"/>
+<g font-family="sans-serif" fill="#eef2f6">
+<text x="28" y="28" font-size="20">What crosses the cut</text>
+<text x="28" y="47" font-size="12" fill="#b9c9dd">A boundary law for states prepared by circuits with bounded edge use</text>
+<rect x="746" y="10" width="112" height="28" rx="14" fill="#275746"/>
+<text x="766" y="28" font-size="12" fill="#c7ffde">PROVED</text>
+<path d="M28 57H872M28 229H872" stroke="#46617c"/>
+<rect x="40" y="66" width="114" height="84" rx="15" fill="#254f6a" fill-opacity=".55" stroke="#86c9f0" stroke-dasharray="5 4"/>
+<text x="47" y="87" font-size="12" fill="#b9e4ff">region A</text>
+<g stroke="#6d859d" stroke-width="2"><path d="M100 116V185H270V116M100 116H270" fill="none"/></g>
+<path d="M100 116H270" stroke="#f5c477" stroke-width="7"/>
+<path d="M137 107Q186 84 234 107" stroke="#f5c477" stroke-width="1.5" fill="none"/>
+<text x="185" y="87" font-size="12" fill="#ffdaa0">Bell gate</text>
+<g fill="#c6deed" stroke="#121e2d" stroke-width="3"><circle cx="100" cy="116" r="10"/><circle cx="270" cy="116" r="10"/><circle cx="100" cy="185" r="7"/><circle cx="270" cy="185" r="7"/></g>
+<text x="370" y="93" font-size="15">Inside or outside the cut: zero entropy change</text>
+<text x="370" y="127" font-size="15" fill="#ffdaa0">One crossing edge use: change ≤ 2 log q</text>
+<text x="370" y="161" font-size="15">Each edge used ≤ D times: add these costs</text>
+<text x="370" y="190" font-size="13" fill="#b9c9dd">Concrete control: Bell entropy rises from 0 to log 2</text>
+<text x="28" y="218" font-size="14">Only gates across the cut can add entanglement; bound how often each edge is used.</text>
+<text x="28" y="252" font-size="20" fill="#c7ffde">S(A) ≤ 2 D log(q) · boundary(A)</text>
+<text x="555" y="250" font-size="12" fill="#a9ccff" data-lean-file="PhysProof/Targets/GridCircuitBoundary.lean" data-lean-line="139" style="cursor:pointer" text-decoration="underline">GridCircuitBoundary.lean:139 ↗</text>
+<text x="28" y="275" font-size="12" fill="#b9c9dd">Proved for circuit-prepared states. Preparation from general gap assumptions remains open.</text>
+<text x="28" y="294" font-size="10" font-style="italic" fill="#b9c9dd">PhysProof · Session 936 · Codex · Actual reduced entropy and the existing grid boundary</text>
+</g></svg>

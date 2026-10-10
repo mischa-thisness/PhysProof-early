@@ -27,7 +27,7 @@ import { FONT_HEAD } from '../styles/typography.js';
 import { FOUNDATION_CSS, SATELLITE_DESIGN_CSS } from '../styles/design-system.js';
 import { sitePage, siteSiblings, SITE_SECTIONS } from './site-registry.js';
 import { PAPER_GUIDES, READING_PATHS } from './reading-guide.js';
-import { GLOSSARY_TOOLTIP_LOADER } from './glossary-tooltips.js';
+import { withGlossaryTooltips } from './glossary-tooltips.js';
 
 // Copied VERBATIM from html/shell.js (same contract as atlas/shell.js): the
 // pre-paint theme attribute must read the same localStorage key everywhere.
@@ -276,7 +276,7 @@ export function withChrome(html, href) {
   let out = CHROME_CACHE.get(key);
   if (out !== undefined) return out;
   const page = sitePage(href);
-  if (!page) { CHROME_CACHE.set(key, html); return html; }
+  if (!page) { out = withGlossaryTooltips(html); CHROME_CACHE.set(key, out); return out; }
   const isPaper = !!PAPER_SECTIONS[page.section];
   const usePaperProfile = isPaper && !page.ownPaperStyle;
   const isShortPaper = !!PAPER_SHORT_SECTIONS[page.section] && !page.ownPaperStyle;
@@ -321,12 +321,13 @@ export function withChrome(html, href) {
     + (page.ownPaperStyle ? '' : '@media screen {' + FOUNDATION_CSS + '}' + SATELLITE_DESIGN_CSS)
     + '</style></head>');
   // toggle/iframe script before </body> (append if the tag is missing).
-  const tailBlock = readingNextHtml(page) + CHROME_SCRIPT + (usePaperProfile ? PAPER_TOC_SCRIPT : '') + GLOSSARY_TOOLTIP_LOADER;
+  const tailBlock = readingNextHtml(page) + CHROME_SCRIPT + (usePaperProfile ? PAPER_TOC_SCRIPT : '');
   if (out.indexOf('</body>') !== -1) {
     out = out.replace('</body>', tailBlock + '</body>');
   } else {
     out += tailBlock;
   }
+  out = withGlossaryTooltips(out);
   CHROME_CACHE.set(key, out);
   return out;
 }

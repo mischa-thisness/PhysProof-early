@@ -5606,6 +5606,7 @@ var PP_PAPERS = [
   { href: '/learning-curve', label: 'The Steepness of the Learning Curve', date: 'October 2026 \\u00b7 V1.0', tip: 'Schmidhuber 2009 on compression progress as fifty checkable claims: four proved, each for one stated model (uncomputability for one numbering only, Mathlib Nat.Partrec.Code), one sign of beauty corrected as the author did in 2010; the third thesis, curiosity as a reinforcement learner, is formalised nowhere' },
   { href: '/heritable-whole', label: 'The Heritable Whole', date: 'October 2026 \\u00b7 Research synthesis', tip: 'A causal framework for computational life: distinguish discovery, persistence and heritable integration through model derivations, interactive explanations and proposed experiments' },
   { href: '/compassionate-intelligence', label: 'Compassionate Intelligence', date: 'October 2026 \\u00b7 Research manuscript', tip: 'Physical memory, information and the conditions for care: mathematical proofs, biological and hardware evidence, and an explicit commitment to welfare' },
+  { href: '/materials-technology', label: 'From Proof to Prototype', date: 'October 2026 \\u00b7 Applications guide', tip: 'What PhysProof can predict for materials and technology: six applications connect formal bounds, model assumptions and measurements' },
 ];
 // Pillar/theorem papers + first-person essays (s873, MORE-audit P3): real
 // routes the worker has served for months that were reachable only from deep

@@ -1,0 +1,7 @@
+# Compact header stats — 2026-10-09
+
+Reduced metric-panel padding, chip spacing and row gaps without reducing font sizes. The expanded collapse control shares the proof heading row; the three secondary panels use proportions suited to their content, and tablets put structure/resources above two compact panels. The already-truncated hardest-target preview has an 18-character width cap; its full text remains available through the existing tooltip and detail view.
+
+The expanded stats at the user browser's 1208 px viewport went from 287.59 to 140.30 px high, with all 19 metrics visible. At 1288 px, the stats went from 188.89 to 118.89 px. Thirteen browser checks verified less height, no horizontal overflow, no overlapping collapse control, the same metric count, collapse behavior and no script errors across 320, 390, 768, 1024, 1208, 1288 and 1440 px. Source build and JavaScript checks passed. Local and live smoke passed all hard assertions with the existing single D3 fallback soft warning.
+
+Published only the CSS replacements to the exact previously-deployed Worker, preserving all data, backend code, bindings and settings. Verified byte-for-byte Worker readback. Reloaded the user's live browser, restored expanded stats, measured the layout and captured live-stats-preview.jpg. This does not establish new Lean-build or proof-data freshness evidence. The one-file source change remains in the shared checkout for the ongoing session's integration; source.patch records only this followup.

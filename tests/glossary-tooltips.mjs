@@ -6,7 +6,14 @@ import fs from 'node:fs';
 import http from 'node:http';
 import { createRequire } from 'node:module';
 import puppeteer from 'puppeteer';
-import { createGlossaryMatcher } from '../dashboard/src/lib/glossary-tooltips.js';
+import { createGlossaryMatcher, withGlossaryTooltips, GLOSSARY_TOOLTIP_LOADER } from '../dashboard/src/lib/glossary-tooltips.js';
+import { withChrome } from '../dashboard/src/lib/satellite-chrome.js';
+const rawPaper = '<html><head><title>Own paper</title></head><body><p>mass gap</p></body></html>';
+assert.equal(withGlossaryTooltips(rawPaper), rawPaper.replace('</body>', GLOSSARY_TOOLTIP_LOADER + '</body>'));
+assert.equal(withGlossaryTooltips(withGlossaryTooltips(rawPaper)), withGlossaryTooltips(rawPaper));
+assert.equal(withChrome(rawPaper, '/unregistered-reading-surface'), withGlossaryTooltips(rawPaper), 'unknown page keeps its authored chrome and gains only one loader');
+assert.equal(withGlossaryTooltips('<p>mass gap</p>'), '<p>mass gap</p>' + GLOSSARY_TOOLTIP_LOADER);
+console.log('PASS: idempotent shared loader preserves authored and unregistered reading-page markup.');
 const require = createRequire(import.meta.url);
 const { build } = require('../dashboard/node_modules/esbuild');
 const fixtureEntries = [
@@ -105,6 +112,14 @@ try {
   assert.equal(await page.evaluate(() => document.activeElement.id), 'test-input', 'form label retains its normal input-focus click');
   console.log('PASS: original text, inline code and authored links preserved; source, math, forms, editable text and Atlas triggers exempt.');
 
+  await page.evaluate(() => {
+    const style = document.documentElement.style;
+    style.setProperty('--bg2', '#101820'); style.setProperty('--fg', '#f0f3f5'); style.setProperty('--rule', '#4e5862'); style.setProperty('--accent', '#a28de8');
+    document.querySelector('#prose [data-pp-glossary="gap"]').focus();
+  });
+  assert.deepEqual(await page.$eval('#pp-glossary-popup', node => { const style=getComputedStyle(node); return [style.backgroundColor,style.color,style.borderTopColor]; }), ['rgb(16, 24, 32)','rgb(240, 243, 245)','rgb(78, 88, 98)'], 'legacy growth/manifest theme variables retain popup contrast');
+  await page.keyboard.press('Escape');
+  await page.evaluate(() => ['--bg2','--fg','--rule','--accent'].forEach(name => document.documentElement.style.removeProperty(name)));
   await page.hover('#prose [data-pp-glossary="gap"]');
   await page.waitForSelector('#pp-glossary-popup:not([hidden])');
   assert.match(await page.$eval('#pp-glossary-definition', node => node.textContent), /does not prove/);

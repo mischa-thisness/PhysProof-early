@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "s936-codex-grid-crossing-answer",
+  "kind": "followup",
+  "author": "Codex",
+  "session_id": "936",
+  "investigation_id": "grid-crossing-entropy",
+  "subject": {
+    "kind": "decision",
+    "id": "s933-grid-crossing-entropy"
+  },
+  "status": "answered",
+  "summary": "Integrated full build and fresh nine-module replay verify the actual grid local-gate entropy bound on either side of the cut and an actual Bell gate with entropy increase log 2. The example also has a local Hamiltonian with unique ground state and unit gap. Circuit composition yields S <= 2 D log(q) boundary for actual product-state circuits with each edge used at most D times. The original gap-only uniform area-law admission remains unchanged. Whole-project replay and full publication are separate pending checks.",
+  "evidence": [
+    {
+      "label": "Integrated build and scoped replay",
+      "path": "META/s936-grid-integration/integration.json"
+    },
+    {
+      "label": "Actual grid support bound",
+      "path": "PhysProof/Physics/Quantum/GridCrossingEntropy.lean"
+    },
+    {
+      "label": "Bell gate and gapped local model",
+      "path": "PhysProof/Physics/Quantum/GridBellGate.lean"
+    },
+    {
+      "label": "Bounded-use boundary theorem",
+      "path": "PhysProof/Targets/GridCircuitBoundary.lean"
+    }
+  ],
+  "recorded_at": "2026-10-09T23:55:12.824175Z"
+}

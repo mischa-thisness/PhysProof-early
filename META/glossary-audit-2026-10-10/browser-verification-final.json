@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "completed_at": "2026-10-10T19:19:36.960750+00:00",
+  "catalog_entries": 611,
+  "local_routes_with_one_loader": 39,
+  "story_routes_with_scoped_kv_fixture": 8,
+  "paper_html_api_preserved_and_idempotent": true,
+  "materials_paper_checks": 20,
+  "plain_language_sections": 66,
+  "code_only_vocabulary_receipt": "code-only-vocabulary-final.json",
+  "checks": [
+    {
+      "name": "dashboard-build-final",
+      "exit": 0,
+      "log": "dashboard-build-final.log"
+    },
+    {
+      "name": "runtime-fixtures-final",
+      "exit": 0,
+      "log": "runtime-fixtures-final.log"
+    },
+    {
+      "name": "runtime-pages-final",
+      "exit": 0,
+      "log": "runtime-pages-final.log"
+    },
+    {
+      "name": "compassionate-contract-final",
+      "exit": 0,
+      "log": "compassionate-contract-final.log"
+    },
+    {
+      "name": "plain-language-contract-final",
+      "exit": 0,
+      "log": "plain-language-contract-final.log"
+    },
+    {
+      "name": "materials-contract-final",
+      "exit": 0,
+      "log": "materials-contract-final.log"
+    },
+    {
+      "name": "dashboard-smoke-final",
+      "exit": 0,
+      "log": "dashboard-smoke-final.log"
+    },
+    {
+      "name": "js-validation-final",
+      "exit": 0,
+      "log": "js-validation-final.log"
+    },
+    {
+      "name": "diff-check-final",
+      "exit": 0,
+      "log": "diff-check-final.log"
+    }
+  ],
+  "input_hash_receipt": "browser-validation-inputs-final.json",
+  "tested_inputs_unchanged": true,
+  "screenshots": "screenshots-final/",
+  "smoke_soft_warning": "VIZ-D3-02 fallback content when D3 is blocked; all hard assertions passed",
+  "scope": "Local built Worker, scoped browser/API fixtures and publication contract checks. Live deployment is not verified by this receipt."
+}

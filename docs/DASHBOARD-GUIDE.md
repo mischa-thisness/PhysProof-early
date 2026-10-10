@@ -918,6 +918,8 @@ their claims. Reviewed entries record the source revision and analogy limits.
 
 The dashboard shell, standalone papers and essays, glossary reader and Proof
 Atlas load the same glossary browser client from `/glossary-tooltips.js`.
+The loader also covers proof stories, explorers, older standalone pages and
+HTML returned by `/api/paper`; unregistered pages keep their existing chrome.
 `src/lib/glossary-tooltips.js` matches explicit `match_terms` with whole-word
 boundaries and prefers the longest phrase. Search-only `aliases` never trigger
 popups. Author exact phrases and acronyms; use an empty `match_terms` list for

@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import puppeteer from 'puppeteer';
+import { withGlossaryTooltips } from '../dashboard/src/lib/glossary-tooltips.js';
 import { SITE_PAGES } from '../dashboard/src/lib/site-registry.js';
 const root = new URL('..', import.meta.url).pathname;
 const at = process.argv.indexOf('--url');
@@ -35,14 +36,33 @@ try {
     if (attempt >= 240 || worker?.exitCode != null) throw new Error('Local Worker did not become ready:\n' + workerOutput);
     await new Promise(resolve => setTimeout(resolve, 500));
   }
-  const routes = Array.from(new Set(['/live', '/papers', '/glossary', '/atlas',
-    ...SITE_PAGES.filter(page => ['paper', 'pillar', 'essay'].includes(page.section)).map(page => page.href)]));
+  const routes = Array.from(new Set(['/live', '/papers', '/growth', '/paper-manifests',
+    ...SITE_PAGES.filter(page => page.section !== 'story' || at >= 0).map(page => page.href)]));
   for (const route of routes) {
     const response = await fetch(base + route);
     assert.equal(response.status, 200, route + ' returns HTML');
     const html = await response.text();
     assert.equal((html.match(/<script defer src="\/glossary-tooltips.js"><\/script>/g) || []).length, 1, route + ' has exactly one shared loader');
   }
+  const { default: bundledWorker } = await import('../dashboard/dist/index.js');
+  const stories = SITE_PAGES.filter(page => page.section === 'story');
+  for (const story of stories) {
+    const response = await bundledWorker.fetch(new Request('http://fixture' + story.href),
+      { PHYSPROOF: { get: async key => key === story.kvKey ? '# Fixture story\n\nA mass gap and Hilbert space.' : null } });
+    assert.equal(response.status, 200, story.href + ' renders with scoped KV fixture');
+    const html = await response.text();
+    assert.equal((html.match(/<script defer src="\/glossary-tooltips.js"><\/script>/g) || []).length, 1, story.href + ' fixture has one loader');
+    assert.match(html, /Fixture story/);
+  }
+  const rawPaper = '<html><head><title>KV paper</title></head><body><p>A mass gap and Hilbert space.</p></body></html>';
+  for (const content of [rawPaper, withGlossaryTooltips(rawPaper)]) {
+    const response = await bundledWorker.fetch(new Request('http://fixture/api/paper?path=Papers/fixture/index.html'),
+      { PHYSPROOF: { get: async key => key === 'paper:Papers/fixture/index.html' ? content : null } });
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type'), /text\/html/);
+    assert.equal(await response.text(), withGlossaryTooltips(rawPaper), 'KV paper preserves original HTML and has exactly one loader');
+  }
+  console.log('PASS: all ' + stories.length + ' story routes render with scoped KV data; HTML paper API preserves markup and adds exactly one loader.');
   const script = await fetch(base + '/glossary-tooltips.js');
   assert.match(script.headers.get('content-type'), /javascript/);
   assert.match(script.headers.get('cache-control'), /must-revalidate/);
@@ -107,6 +127,16 @@ try {
   await page.screenshot({ path: path.join(shots, 'compassionate-plain-language-desktop.png') });
   await page.keyboard.press('Escape');
   console.log('PASS: compassionate-intelligence manuscript and both papers’ plain-language explanations annotate without nested triggers.');
+  await page.goto(base + '/materials-technology', { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => !!window.PP_MATERIALS && window.PPGlossary?.pending === 0);
+  await page.waitForSelector('#flux p [data-pp-glossary="josephson-metrology"]');
+  assert.equal(await page.$$eval('.mp-page label [data-pp-glossary]', nodes => nodes.length), 0, 'materials control labels remain noninteractive');
+  await page.evaluate(() => { const term = document.querySelector('#flux p [data-pp-glossary="josephson-metrology"]'); term.scrollIntoView({ behavior: 'instant', block: 'center' }); term.focus({ preventScroll: true }); });
+  await page.waitForSelector('#pp-glossary-popup:not([hidden])');
+  assert.match(await page.$eval('#pp-glossary-definition', node => node.textContent), /model inputs.*does not derive/s);
+  await page.screenshot({ path: path.join(shots, 'materials-prose-desktop.png') });
+  await page.keyboard.press('Escape');
+  console.log('PASS: materials paper prose has qualified Josephson popups while input labels retain their original action.');
   await page.goto(base + '/atlas', { waitUntil: 'domcontentloaded' });
   await page.waitForFunction(() => !!window.PPGlossary);
   await page.waitForSelector('[data-gloss]');

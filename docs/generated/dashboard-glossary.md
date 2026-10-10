@@ -1694,6 +1694,15 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope comp
 
 Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.
 
+## Superconducting flux and Josephson metrology {#josephson-metrology}
+
+<p class="entry-definition">Superconducting metrology relates flux, voltage and frequency through the flux quantum <em>h</em>/(2<em>e</em>) and Josephson constant 2<em>e</em>/<em>h</em>. PhysProof proves integer winding from a single-valued phase, differentiates a specified constant-voltage phase law, and checks exact arithmetic on the chosen SI constants. The Cooper-pair charge, phase–flux coupling and phase law are model inputs; this does not derive a junction from its microscopic material.</p>
+<!--P:josephson-metrology--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="25" cy="39" r="15"/><path d="M25 24V39L35 31"/><path d="M46 57H56V44H66V31H75" stroke="var(--ok)"/><path d="M44 20V62H76" stroke="var(--fg-dim)"/></svg></div><p class="plain-text">A phase that returns to its starting point counts whole turns; a phase that turns steadily acts like a clock. The analogy explains the winding and rate, while the coupling to flux or voltage remains a physical modelling assumption.</p></div></details><!--/P-->
+<p><strong>Example.</strong> The idealized 10 GHz first Shapiro-step calculation gives about 20.678 microvolts. It is a model calculation, not a new measurement.</p>
+<p>Source: <code>PhysProof/Physics/CondensedMatter/JosephsonRelation.lean</code>, especially <code>flux_quantized</code>, <code>josephson_ac_voltage</code> and <code>shapiroStepMicroVolt</code>. Read the application and its scope in <a href="/materials-technology">From Proof to Prototype</a>.</p>
+
+Source reviewed 2026-10-10 at revision b549aedc1b7b · Compared condensate_singlevalued_iff, flux_quantized, josephson_ac_voltage and the explicit SI definitions/bands directly with the entry. Model premises and illustrative frequency distinguished from measured data; source inspection only, not new kernel replay or experimental verification.
+
 ## Bekenstein bound {#bekenstein}
 
 <p class="entry-definition">The Bekenstein bound proposes S≤2πkB RE/(ℏc) for an appropriate isolated, weakly gravitating system of energy E and enclosing radius R. In bits, divide the entropy by kB ln 2.</p>
@@ -5903,3 +5912,64 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and project wo
 
 
 Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and project workflow scope compared directly with the cited current manuals. No new build, replay or publication claimed.
+
+## Entanglement area law {#entanglement-area-law}
+
+<p class="entry-definition">An entanglement area law bounds the reduced-state entropy of a region by a constant times the size of its boundary, with a constant uniform over the regions or system sizes covered by the statement. For a pure global state this entropy quantifies entanglement across the cut.</p>
+<p class="entry-scope">PhysProof’s bounded-use circuit theorem establishes such a bound for its circuit-prepared product inputs. The separate claim from a gapped local Hamiltonian alone remains open in <code>uniform_area_law_unconditional</code>. An entropy area law alone does not guarantee efficient classical representation or simulation in higher dimensions. It is distinct from an area law for Wilson-loop expectation values.</p>
+<!--P:entanglement-area-law--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">Count the interfaces around a region rather than every site inside it. The bound limits the entropy that can cross this boundary under specified assumptions; it does not identify a material’s ground state or supply an efficient simulation algorithm.</p></div></details><!--/P-->
+<p>Source: <code>PhysProof/Targets/GridAreaLaw.lean</code>, <code>PhysProof/Targets/GridCircuitBoundary.lean</code>.</p>
+<p class="entry-references"><a href="https://arxiv.org/abs/0808.3773" target="_blank" rel="noopener">Area-law review</a> · <a href="https://arxiv.org/abs/1411.2995" target="_blank" rel="noopener">Limits of efficient area-law descriptions</a></p>
+
+
+Source reviewed 2026-10-10 at revision b549aedc1b7b · Definition, assumptions and project scope compared directly with the cited local definitions and theorem statements, which match revision b549aedc1b7b. Source inspection only; no fresh kernel replay or independent experimental validation is claimed.
+
+## Circuit boundary entropy budget {#circuit-boundary-budget}
+
+<p class="entry-definition">A circuit boundary entropy budget limits the entanglement generated across a chosen cut by a specified sequence of local unitary gates. In PhysProof’s square-grid model, a pure computational-basis product input and local dimension $q$ give $S(A) \le 2N_{\mathrm{cross}}\ln q$, where $N_{\mathrm{cross}}$ counts uses of nearest-neighbor gates crossing the cut.</p>
+<p class="entry-scope">If each edge is used at most $D$ times, the theorem gives $S(A) \le 2D\ln(q)|\partial A|$. Here $D$ is a per-edge use bound, not an assumed parallel circuit depth. The entropy uses natural logarithms; division by $\ln 2$ converts nats to bits. This is an upper bound on the actual prepared state, not an expected entropy, a saturation claim, or a derivation of preparation from a spectral gap.</p>
+<!--P:circuit-boundary-budget--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">A gate acting only inside one side of a cut cannot create entanglement between the two sides. Count the gates that join the sides and add their proved allowances. A one-bit Bell pair shows nonzero entanglement without attaining the two-bit allowance per crossing qubit gate.</p></div></details><!--/P-->
+<p>Source: <code>PhysProof/Targets/GridCircuitBoundary.lean</code>, <code>PhysProof/Physics/Quantum/GridEdgeCircuit.lean</code>, <code>PhysProof/Physics/Quantum/GridBellGate.lean</code>.</p>
+
+
+Source reviewed 2026-10-10 at revision b549aedc1b7b · Definition, assumptions and project scope compared directly with the cited local definitions and theorem statements, which match revision b549aedc1b7b. Source inspection only; no fresh kernel replay or independent experimental validation is claimed.
+
+## Quantum product state {#quantum-product-state}
+
+<p class="entry-definition">A quantum product state has the form $\rho_A \otimes \rho_B$ across a specified split. A pure product vector factors as $|\psi_A\rangle \otimes |\psi_B\rangle$ and has zero entanglement entropy across that split. PhysProof’s circuit theorem starts with a computational-basis product vector, with one basis label chosen at each grid site.</p>
+<p class="entry-scope">A general separable mixed state can be a mixture of product states without itself being a single product. The zero reduced-entropy statement requires a pure product input: mixed product states may have nonzero local entropy. Establishing the preparation premise for a laboratory device is separate from proving the circuit bound.</p>
+<!--P:quantum-product-state--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">Initially, each site is specified separately and there is no cross-cut entanglement to count. The circuit then supplies the interactions that can create it. This does not claim that every unentangled or noisy input is covered by the same initial-state theorem.</p></div></details><!--/P-->
+<p>Source: <code>PhysProof/Physics/Quantum/GridProductGround.lean</code>, <code>PhysProof/Physics/Quantum/GridEdgeCircuit.lean</code>.</p>
+
+
+Source reviewed 2026-10-10 at revision b549aedc1b7b · Definition, assumptions and project scope compared directly with the cited local definitions and theorem statements, which match revision b549aedc1b7b. Source inspection only; no fresh kernel replay or independent experimental validation is claimed.
+
+## Dirichlet modes and ideal confinement {#dirichlet-mode}
+
+<p class="entry-definition">A Dirichlet boundary condition prescribes a field’s value at a boundary; homogeneous Dirichlet conditions set it to zero. In the one-dimensional Helmholtz problem $f\prime\prime=-k^2f$ with $L>0$, a nonzero twice continuously differentiable profile vanishing at both endpoints has $kL=n\pi$ for a nonzero integer $n$, hence $|k|\ge\pi/L$.</p>
+<p class="entry-scope">The current Lean theorem states the differential equation for a function on all real numbers and imposes the two walls at $0$ and $L$. Its bound is on wavenumber, not directly on energy or frequency. Those predictions need a dispersion relation and physical parameters. Finite barriers, losses, disorder and different boundary conditions require a changed model.</p>
+<!--P:dirichlet-mode--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">Two fixed ends allow standing profiles that fit an integer number of half-waves between them. This constrains the spatial wave pattern. A frequency or energy scale follows only after specifying how that pattern evolves in the physical system.</p></div></details><!--/P-->
+<p>Source: <code>PhysProof/Physics/Quantum/DirichletBox.lean</code>.</p>
+
+
+Source reviewed 2026-10-10 at revision b549aedc1b7b · Definition, assumptions and project scope compared directly with the cited local definitions and theorem statements, which match revision b549aedc1b7b. Source inspection only; no fresh kernel replay or independent experimental validation is claimed.
+
+## Uncertainty multiplier and interval certificate {#uncertainty-multiplier}
+
+<p class="entry-definition">An uncertainty multiplier $k\ge0$ rescales an encoded uncertainty $u$ around a recorded value $v$, producing the interval $[v-ku,v+ku]$. A common multiplier applies the same dimensionless scale to every record while preserving each record’s own value and uncertainty.</p>
+<p class="entry-scope">For the ten-record CHSH corpus at the reviewed revision, all scaled intervals lie in $(2,2\sqrt2]$ exactly when $0\le k<35/18$; Hensen 2016 reaches the lower boundary at equality. This threshold depends on those records and endpoint conventions. It is deterministic interval arithmetic, not a p-value, a confidence level, independence of experiments, or a guarantee that a true value lies inside an interval.</p>
+<!--P:uncertainty-multiplier--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">Expand all error bars together until the first one touches the prohibited edge. That first contact gives this collection’s sharp scaling threshold. It does not reproduce the experiments’ statistical analyses, and changing the records requires recomputing the threshold.</p></div></details><!--/P-->
+<p>Source: <code>PhysProof/Validation/QuantumInfo/CHSHPrediction.lean</code>.</p>
+
+
+Source reviewed 2026-10-10 at revision b549aedc1b7b · Definition, assumptions and project scope compared directly with the cited local definitions and theorem statements, which match revision b549aedc1b7b. Source inspection only; no fresh kernel replay or independent experimental validation is claimed.
+
+## Quantum survival probability {#survival-probability}
+
+<p class="entry-definition">For a normalized pure initial state $|\psi\rangle$ evolving unitarily as $U(t)|\psi\rangle$, the survival probability is $P(t)=|\langle\psi|U(t)|\psi\rangle|^2$: the probability that a test of the initial-state projector succeeds at time $t$. Orthogonalization occurs when this overlap vanishes.</p>
+<p class="entry-scope">For its bounded, self-adjoint, time-independent Hamiltonian model, PhysProof proves $P(t)\ge\cos^2(\Delta E\,t)$ when $t\ge0$ and $\Delta E\,t\le\pi/2$, using $\hbar=1$. With physical units the angle is $\Delta E\,t/\hbar$. This unitary survival bound is not a decoherence time, a device lifetime, or a noise threshold; open or driven systems need additional assumptions and a suitable theorem.</p>
+<!--P:survival-probability--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">The initial state supplies a reference direction. Survival probability measures the squared overlap with that reference after evolution; it need not decrease monotonically. A speed limit restricts how quickly the state can first become orthogonal to the reference.</p></div></details><!--/P-->
+<p>Source: <code>PhysProof/Physics/Quantum/HilbertSpaceQM.lean</code>.</p>
+
+
+Source reviewed 2026-10-10 at revision b549aedc1b7b · Definition, assumptions and project scope compared directly with the cited local definitions and theorem statements, which match revision b549aedc1b7b. Source inspection only; no fresh kernel replay or independent experimental validation is claimed.
