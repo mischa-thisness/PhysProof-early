@@ -1,0 +1,19 @@
+{
+  "recorded_at": "2026-10-10T03:05:55.090808+00:00",
+  "scope": "Preserve the append-only canonical activity log after detecting that the otherwise passing snapshot-relative freshness check described max_session 935, while canonical activity already included session 936. Imported authored history only; regenerated metrics remain produced by normal tools.",
+  "activity_copy": {
+    "path": "JOURNAL/activity.log",
+    "bytes": 951736,
+    "source_before_sha256": "e18181f4ecbf063295d1df144e891f68f19f9a4fd054961759537a3090acd9e5",
+    "destination_before_sha256": "0bf6542618545cf358608587f9d4dcd60d54cba9eb5358929f96842e567c7c49",
+    "was_present": true,
+    "source_after_sha256": "e18181f4ecbf063295d1df144e891f68f19f9a4fd054961759537a3090acd9e5",
+    "destination_after_sha256": "e18181f4ecbf063295d1df144e891f68f19f9a4fd054961759537a3090acd9e5"
+  },
+  "archive_files_checked": 8,
+  "archives_identical": true,
+  "canonical_latest_session": 936,
+  "previous_local_latest_session": 935,
+  "prior_snapshot_relative_freshness_receipt": "output/heritable-whole-publication/header-freshness.json",
+  "limitation": "A passing comparison to an incomplete isolated source snapshot cannot establish inclusion of later canonical history. The preservation guard now watches the activity log and archives too."
+}

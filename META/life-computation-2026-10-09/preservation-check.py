@@ -18,6 +18,7 @@ PATTERNS += ['META/honest-ledger-review-2026-10-09/**/*',
     'scripts/build-astra-nature.mjs', 'GPT-6-Astra.Nature.md', 'README.md', 'CLAUDE.md',
     'Claude.Nature.md', 'scripts/update-claude-context.sh', 'tests/honest-ledger-browser.cjs',
     'docs/DASHBOARD-GUIDE.md']
+PATTERNS += ['JOURNAL/activity.log', 'JOURNAL/activity-archive/**/*']
 def sha(b): return hashlib.sha256(b).hexdigest()
 def packed(x): return json.dumps(x,sort_keys=True,ensure_ascii=False,separators=(',',':')).encode()
 def head(root): return subprocess.check_output(['git','-C',str(root),'rev-parse','HEAD'],text=True).strip()
@@ -88,5 +89,5 @@ def check(root,source,manifest,phase):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--root',type=Path,default=DEFAULT_ROOT);p.add_argument('--source',type=Path,default=DEFAULT_SOURCE);p.add_argument('--manifest',type=Path);p.add_argument('--phase',choices=['pre','post'],default='pre');a=p.parse_args()
-    return check(a.root,a.source,json.loads((a.manifest or a.root/'META/life-computation-2026-10-09/publication-preservation-final.json').read_text()),a.phase)
+    return check(a.root,a.source,json.loads((a.manifest or a.root/'META/life-computation-2026-10-09/publication-preservation-activity.json').read_text()),a.phase)
 if __name__=='__main__':raise SystemExit(main())
