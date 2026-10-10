@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "kind": "session",
+  "author": "Codex",
+  "session_id": "936",
+  "investigation_id": "compact-header-stats",
+  "title": "Header stats compacted and verified live",
+  "outcome": "Expanded stats at the user viewport shrank from 287.59 to 140.30 px while retaining all 19 visible metrics. Live browser reloaded and expansion restored.",
+  "changes": [
+    "Reduced panel padding, row gaps and metric chip spacing in design-system.js.",
+    "Moved the expanded collapse control beside the heading and improved responsive panel proportions.",
+    "Published CSS-only Worker changes and verified exact readback."
+  ],
+  "uncertainty": "This UI-only update does not establish new Lean-build or proof-data freshness evidence. Source edits await the ongoing session integration.",
+  "next_decision": "Include the compact-stats CSS with the preceding header and graph-decoration edits in repository integration.",
+  "evidence": [
+    {
+      "label": "Deployment and validation record",
+      "path": "META/compact-header-stats-2026-10-09/README.md"
+    },
+    {
+      "label": "Exact artifact and browser measurements",
+      "path": "META/compact-header-stats-2026-10-09/verification.json"
+    }
+  ],
+  "id": "22cc2864-9f1c-4efe-9995-8e1597a961be",
+  "recorded_at": "2026-10-10T01:37:23.566805Z"
+}

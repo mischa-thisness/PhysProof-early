@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "kind": "session",
+  "author": "Codex",
+  "session_id": "936",
+  "investigation_id": "graph-decoration-removal",
+  "title": "Graph decorations removed and verified live",
+  "outcome": "The public graph page no longer renders the lens icon or animated sidebar mascot. The existing user browser tab was refreshed and both selectors returned zero matches.",
+  "changes": [
+    "Removed the two SVG decorations and their unused animation handlers and styles from four dashboard source files.",
+    "Published a UI-only Worker update preserving deployed data, Worker settings and existing bindings."
+  ],
+  "uncertainty": "This UI-only publication did not regenerate live proof data or establish new Lean-build or header-freshness evidence. The source changes remain in the working tree for integration with the ongoing session.",
+  "next_decision": "Include the four source edits in the next repository integration so future source deployments retain the removal.",
+  "evidence": [
+    {
+      "label": "Deployment and verification record",
+      "path": "META/graph-decoration-removal-2026-10-09/README.md"
+    },
+    {
+      "label": "Exact Worker and public DOM receipt",
+      "path": "META/graph-decoration-removal-2026-10-09/verification.json"
+    }
+  ],
+  "id": "24350187-55a2-4653-88b5-e5bd592a3e3d",
+  "recorded_at": "2026-10-10T01:17:47.856147Z"
+}

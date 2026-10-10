@@ -1,0 +1,9 @@
+# Live header refinement — 2026-10-09
+
+The user requested removal of the pulsing Live asterisk, rainbow text and border during activity, removal of the divider above metrics, and a narrower header with the subtitle repositioned.
+
+The subtitle now spans a separate row beneath the title and navigation. The desktop logo and buttons are 38 px high; the complete identity header is 59.55 px tall, down from 75.5 px. The metrics top divider is removed. Recent activity uses the existing two-minute freshness rule to animate the Live text and border through six colors over 12 seconds, with phase preserved across header renders. Reduced motion keeps the color static. The old asterisk and its JavaScript timer are removed. The subtitle button's closing tag was corrected while moving it.
+
+Validation: source build and V8 JavaScript validation passed; nine focused checks cover widths 390, 768, 1024 and 1288, matching text/border colors, stable geometry, activity becoming stale and active, reduced motion, and script errors. The existing 23 graph interactions passed. Local and production dashboard smoke passed all hard assertions, with the existing single soft D3 fallback warning. The user's live browser was reloaded and inspected; live-header-preview.jpg shows the result.
+
+Publication applied 27 uniquely matched UI changes to the already-deployed Worker. Exact artifact readback and unchanged Worker settings/bindings were verified. Embedded project data and backend code were preserved; no KV publication or proof-metrics regeneration occurred. This establishes UI verification only, not new Lean-build or proof-data freshness evidence. Source edits remain in the shared working tree for the ongoing session's integration; source.patch isolates this header change from the preceding graph-decoration removal.
