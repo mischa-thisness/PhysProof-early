@@ -385,6 +385,20 @@ class FilesystemProbeTests(unittest.TestCase):
         self.touch("PhysProof.lean", 20)
         self.assertIn("PhysProof.lean", census_tool.ilean_freshness()[0])
 
+    def test_root_only_source_edit_invalidates_census_key(self):
+        self.assertEqual(census_tool.lean_max_mtime(), 0.0)
+        self.touch("PhysProof/A.lean", 10)
+        self.touch("PhysProof.lean", 5)
+        self.assertEqual(census_tool.lean_max_mtime(), 10)
+        cached = {"lean_max_mtime": 10, "impure": {},
+                  "module_totals": {}, "olean_max_mtime": 30}
+        self.assertTrue(census_tool.cache_usable(cached, census_tool.lean_max_mtime(),
+                                                olean_mtime=30))
+        self.touch("PhysProof.lean", 20)
+        self.assertEqual(census_tool.lean_max_mtime(), 20)
+        self.assertFalse(census_tool.cache_usable(cached, census_tool.lean_max_mtime(),
+                                                 olean_mtime=30))
+
     def test_olean_max_mtime_covers_root_and_tree(self):
         self.assertEqual(census_tool.olean_max_mtime(), 0.0)
         self.touch(".lake/build/lib/lean/PhysProof/A.olean", 30)
