@@ -23,15 +23,29 @@ PhysProof is a research library in progress. A formal statement, a proof under a
 | How should an agent work here? | [AGENTS.md](AGENTS.md); [CLAUDE.md](CLAUDE.md) is a compact generated context entry point |
 | How do the collaborators describe their work? | [Claude.Nature](Claude.Nature.md) and the separate [GPT-6 Astra companion](https://physproof.thisness.us/astra-nature), read as attributed essays |
 
+## Follow the evidence
+
+A headline should lead to a statement you can inspect. These examples expose both the useful result and its boundary:
+
+| Claim | Evidence and limit |
+|---|---|
+| A single theorem assembles validation claims | [`unified_validation_with_predictions`](PhysProof/Validation/Unified.lean) and the [validation catalogue](https://physproof.thisness.us/validation) identify the registered comparisons. Assembly does not derive every measurement or every physical prediction. |
+| A reviewed prediction can discriminate between models | The [CHSH certificate](https://physproof.thisness.us/validation?q=hensen) links the state prediction, classical bound, observations and common uncertainty radius. Its [authored review](data/validation-trails.json) binds the source files; its local build receipt has a separate freshness check. |
+| A false flag can be a successful test | The [Z-mass mutation](https://physproof.thisness.us/validation?q=z_mass_mutant_rejected) deliberately inserts a bad value. The [CO record](https://physproof.thisness.us/validation?q=co_vibrational_spacing_ratio) instead exposes the ideal harmonic approximation's limit. Neither label alone means “physics disproved.” |
+| A true flag can be weak evidence | The [fine-structure record](https://physproof.thisness.us/validation?q=alpha_inverse_codata2022) passes a band that also accepts a transposed value. The [Holometer null row](https://physproof.thisness.us/validation?q=holometer_null_result) checks a normalization identity. |
+| Published numbers still need provenance review | The [lithium](https://physproof.thisness.us/validation?q=bbn_lithium7_observed) and [deuterium](https://physproof.thisness.us/validation?q=bbn_deuterium_observed) audits distinguish rounded inputs, uncertainty budgets and exact arithmetic from a recomputed cosmological prediction. |
+
+The [dated source audits](data/validation-evidence-reviews.json) bind each reviewed annotation and cited Lean file by hash. They cover five false flags and four selected passing records, not the whole corpus. Changed evidence makes an audit stale; a provenance audit never increases the physical-derivation review count. Build and publication receipts are described in [the audit record](META/ledger-evidence-audit-2026-10-09/README.md) and [the reproducibility protocol](docs/REPRODUCIBILITY.md). Nature remains a separately attributed, dated essay.
+
 ## The Three Pillars
 
 ### I. The Hard Target: Yang-Mills Mass Gap
 
 The [strong nuclear force](https://en.wikipedia.org/wiki/Strong_interaction) binds quarks into protons, protons into nuclei, nuclei into atoms. Without it, the periodic table has one element. [Yang-Mills theory](https://en.wikipedia.org/wiki/Yang%E2%80%93Mills_theory) is its mathematical framework. The **mass gap** -- a minimum energy Δ > 0 below which no particles exist -- explains why quarks are confined, why the strong force has finite range, and why 99% of visible matter's mass comes from binding energy.
 
-No one has proved the mass gap exists. The [Clay Mathematics Institute](https://www.claymath.org/millennium/yang-mills-the-maths-gap/) offers $1,000,000 for a proof. As of 2026, the techniques needed do not exist.
+The four-dimensional Yang–Mills existence and mass-gap problem is an open [Clay Millennium Prize problem](https://www.claymath.org/millennium/yang-mills-the-maths-gap/). PhysProof's target below remains an open obligation.
 
-PhysProof formalizes the full scaffolding: unbounded operator spectral theory, projection-valued measures, Stone's theorem, the Wightman axioms (first formalization in any proof assistant), and the [theorem statement](PhysProof/Targets/YangMillsMassGap.lean) itself:
+PhysProof develops scaffolding in unbounded operator spectral theory, projection-valued measures, Stone's theorem and the Wightman axioms. The [target statement](PhysProof/Targets/YangMillsMassGap.lean) records what the unfinished construction must establish:
 
 ```lean
 theorem yang_mills_existence_and_mass_gap
@@ -48,7 +62,7 @@ theorem yang_mills_existence_and_mass_gap
 > *"Every it -- every particle, every field of force, even the spacetime continuum itself -- derives its function, its meaning, its very existence entirely -- even if in some contexts indirectly -- from the apparatus-elicited answers to yes-or-no questions, binary choices, bits."*
 > -- [John Archibald Wheeler](https://en.wikipedia.org/wiki/John_Archibald_Wheeler) (1990)
 
-Wheeler's thesis was philosophy. PhysProof makes it a **theorem**:
+PhysProof studies a precise finite-spectrum analogue of Wheeler's thesis:
 
 1. A verified [Brainfuck](https://en.wikipedia.org/wiki/Brainfuck) interpreter (the simplest Turing-complete language)
 2. A concrete 102-instruction BF program that detects spectral gaps

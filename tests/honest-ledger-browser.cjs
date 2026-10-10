@@ -23,6 +23,18 @@ const base=process.argv[2]||'http://127.0.0.1:8799',out=process.env.LEDGER_TEST_
  ok('all benchmark rows available',await p.$$eval('.fals-record',n=>n.length)===counts.total);
  await p.select('#fals-status','flagged');ok('flag filter matches data',await p.$$eval('.fals-record',n=>n.length)===counts.flagged);await p.click('.fals-record summary');ok('expanded row marker renders as a minus',await p.$eval('.fals-record[open] summary',e=>getComputedStyle(e,'::before').content==='"-"'));ok('flagged evidence has source link',!!await p.$('.fals-record[open] a[href^="/?file="]'));
  await p.type('#fals-search','zz-no-match');ok('empty search has zero results',await p.$$eval('.fals-record',n=>n.length)===0);await p.click('#fals-reset');ok('reset restores all',await p.$$eval('.fals-record',n=>n.length)===counts.total);
+ await p.waitForSelector('.ledger-source-audit');
+ ok('nine source audits match the loaded benchmark',await p.$$eval('.ledger-source-audit[data-current=true]',n=>n.length===9));
+ await p.select('#fals-status','flagged');ok('all five false flags have source audits',await p.$$eval('.ledger-source-audit',n=>n.length===5));
+ ok('mutant DOI placeholder is not linked',await p.$$eval('a[href*="doi.org/N/A"]',n=>n.length===0));
+ ok('Holometer audit names the versioned source',!!await p.$('.ledger-source-audit a[href="https://arxiv.org/abs/1512.01216v1"]'));
+ await p.evaluate(()=>{const r=intelData.experiment_benchmark.experiments.find(r=>r.name==='z_mass_mutant_rejected');r.value=101;renderFalsifiersView();});
+ ok('independently published benchmark drift invalidates its audit',!!await p.$('[data-audit=z_mass_mutant_rejected][data-current=false]'));
+ await p.evaluate(()=>{ledgerEvidence={status:'error',rows:[]};renderFalsifiersView();});ok('missing audit service has explicit retry',!!await p.$('#fals-audit-retry'));
+ await p.goto(base+'/validation?q=alpha_inverse_codata2022',{waitUntil:'networkidle0'});await p.waitForSelector('.uv-source-audit');
+ ok('passing record exposes the transposition blind spot',await p.$eval('.uv-source-audit',e=>e.textContent.includes('transposition mutant')));
+ ok('source audit does not promote the derivation badge',await p.$eval('.uv-badge',e=>e.textContent==='Derivation trail unreviewed'));
+ await p.goto(base+'/falsifiers',{waitUntil:'networkidle0'});await p.waitForSelector('.fals-record');
  await p.evaluate(()=>{intelData.experiment_benchmark=null;loadIntelData=async()=>({});renderFalsifiersView();});ok('missing data never invents benchmark counts',await p.$eval('#content',e=>e.textContent.includes('No result or zero count')));
  await p.goto(base+'/honest-history',{waitUntil:'networkidle0'});await p.waitForSelector('.honest-chart');await p.click('#history-zero');ok('zero axis toggles',await p.$eval('#history-zero',e=>e.checked));
  await p.evaluate(()=>{intelData.proof_kind.history=[{session:1,date:'a',raw:0,trust_weighted:0},{session:2,date:'b',raw:4},{session:3,date:'c',raw:6,trust_weighted:9}];renderHonestHistoryView();});

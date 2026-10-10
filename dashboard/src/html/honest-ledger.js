@@ -27,11 +27,41 @@ function ledgerWaiting(view, title, key) {
     }
   }).catch(function(){}); }
 }
+var ledgerEvidence = {status:'idle', rows:[]};
+function ledgerLoadEvidence() {
+  if (ledgerEvidence.status !== 'idle') return;
+  ledgerEvidence.status = 'loading';
+  fetch('/api/unified-validation').then(function(r) {
+    if (!r.ok) throw new Error('Catalogue unavailable');
+    return r.json();
+  }).then(function(d) {
+    if (d.schema_version !== 1 || !Array.isArray(d.rows)) throw new Error('Invalid catalogue');
+    ledgerEvidence = {status:'ready', rows:d.rows};
+  }).catch(function() { ledgerEvidence = {status:'error', rows:[]}; }).finally(function() {
+    if (currentView === 'falsifiers') renderFalsifiersView();
+  });
+}
+function ledgerAudit(row) {
+  var matches = ledgerEvidence.rows.filter(function(r) {return r.source_path === row.source_path && r.name === row.name && (!row.lean_def || r.lean_def === row.lean_def);});
+  var audit = matches.length === 1 && matches[0].evidence_audit;
+  if (!audit) return '';
+  // KV benchmark data and the bundled catalogue can be published separately.
+  // Never attach a current review to a different loaded annotation.
+  // push-dashboard's public projection omits lean_def and reference. Match all
+  // published evidence fields; compare the omitted fields too if provided.
+  var keys = Object.keys(audit.annotation).filter(function(k) {return !['lean_def','reference'].includes(k) || Object.prototype.hasOwnProperty.call(row,k);});
+  var normalized = function(v) { return v == null || v === '' ? null : v; };
+  var current = audit.current && keys.every(function(k) {
+    return JSON.stringify(normalized(audit.annotation[k])) === JSON.stringify(normalized(row[k]));
+  });
+  return '<section class="ledger-source-audit" data-audit="'+esc(row.name)+'" data-current="'+current+'"><h3>'+esc(audit.title)+'</h3><p class="ledger-receipt">Source audit · '+esc(audit.author)+' · '+esc(audit.date)+' · '+(current ? 'Matches this source snapshot' : 'Stale — source or loaded annotation differs; refresh required')+'. This is not a physical derivation review.</p><p>'+esc(audit.finding)+'</p><dl><dt>Exact check</dt><dd>'+esc(audit.check)+'</dd><dt>Limits</dt><dd>'+esc(audit.limits)+'</dd><dt>What remains</dt><dd>'+esc(audit.next_action)+'</dd></dl><ul>'+audit.steps.map(function(s) {return '<li>'+ledgerSource(s.file,s.line,s.label)+'</li>';}).join('')+'</ul>'+audit.primary_sources.map(function(s) {return '<p><a href="'+esc(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a> · '+esc(s.note)+'</p>';}).join('')+'</section>';
+}
 function renderFalsifiersView() {
   var intel = typeof intelData !== 'undefined' && intelData;
   var bench = intel && intel.experiment_benchmark;
   if (!bench || !Array.isArray(bench.experiments)) { ledgerWaiting('falsifiers','What could change the claim?','experiment_benchmark'); return; }
   var all = bench.experiments;
+  ledgerLoadEvidence();
   var state = window._ledgerFalsifiers || (window._ledgerFalsifiers = {q:'',status:'all',domain:'all'});
   var flagged = all.filter(function(r) { return r.pass === false; }).length;
   var annotated = all.filter(function(r) { return r.pass === true; }).length;
@@ -45,7 +75,7 @@ function renderFalsifiersView() {
   var controls = '<div class="ledger-controls"><label>Search records<input id="fals-search" type="search" value="' + esc(state.q) + '" placeholder="Name, source, laboratory, bound"></label><label>Recorded annotation<select id="fals-status">' + [['all','All records'],['flagged','Flagged false'],['pass','Annotated true'],['unknown','No annotation']].map(function(o){return '<option value="'+o[0]+'"'+(state.status===o[0]?' selected':'')+'>'+o[1]+'</option>';}).join('') + '</select></label><label>Domain<select id="fals-domain"><option value="all">Every domain</option>' + domains.map(function(d){return '<option'+(state.domain===d?' selected':'')+' value="'+esc(d)+'">'+esc(d.replace(/_/g,' '))+'</option>';}).join('') + '</select></label><button id="fals-reset" type="button">Reset</button></div>';
   var list = '<p role="status" aria-live="polite">Showing ' + rows.length + ' of ' + all.length + ' rows · ' + flagged + ' flagged false · ' + annotated + ' annotated true · ' + (all.length-flagged-annotated) + ' without annotation.</p><div class="ledger-records">';
   rows.forEach(function(r) {
-    list += '<details class="fals-record"><summary><span>' + esc(r.display_name || r.name) + '</span><small>' + (r.pass === false ? 'Flagged false' : r.pass === true ? 'Annotated true' : 'Not annotated') + '</small></summary><div class="ledger-record-body"><dl><dt>Recorded value</dt><dd>' + esc(r.value == null ? 'not recorded' : String(r.value)) + (r.uncertainty == null ? ' · uncertainty not recorded' : ' ± ' + esc(String(r.uncertainty))) + ' ' + esc(r.unit || '') + '</dd><dt>Declared comparison set</dt><dd>' + esc(r.theory_bound || 'not recorded') + '<br>' + esc(r.theory_bound_name || '') + '</dd><dt>Provenance</dt><dd>' + esc([r.lab,r.year,r.reference].filter(Boolean).join(' · ') || 'not recorded') + '</dd></dl><p>' + ledgerSource(r.source_path, r.line, 'Read the Lean source') + (r.doi ? ' · <a href="https://doi.org/' + encodeURI(String(r.doi).replace(/^https?:\/\/(dx\.)?doi.org\//,'')) + '" target="_blank" rel="noopener noreferrer">Recorded publication</a>' : '') + ' · <a href="/validation?q=' + encodeURIComponent(r.name || '') + '">Find the registered comparison</a></p><p class="ledger-receipt">The set above is recorded metadata. Check in source whether the theorem tests a central value, an uncertainty interval, or a negated claim. This annotation does not establish a physical falsification.</p></div></details>';
+    list += '<details class="fals-record"><summary><span>' + esc(r.display_name || r.name) + '</span><small>' + (r.pass === false ? 'Flagged false' : r.pass === true ? 'Annotated true' : 'Not annotated') + '</small></summary><div class="ledger-record-body"><dl><dt>Recorded value</dt><dd>' + esc(r.value == null ? 'not recorded' : String(r.value)) + (r.uncertainty == null ? ' · uncertainty not recorded' : ' ± ' + esc(String(r.uncertainty))) + ' ' + esc(r.unit || '') + '</dd><dt>Declared comparison set</dt><dd>' + esc(r.theory_bound || 'not recorded') + '<br>' + esc(r.theory_bound_name || '') + '</dd><dt>Provenance</dt><dd>' + esc([r.lab,r.year,r.reference].filter(Boolean).join(' · ') || 'not recorded') + '</dd></dl><p>' + ledgerSource(r.source_path, r.line, 'Read the Lean source') + (/^10\.\d{4,9}\//.test(String(r.doi || '').replace(/^https?:\/\/(?:dx\.)?doi\.org\//,'')) ? ' · <a href="https://doi.org/' + encodeURI(String(r.doi).replace(/^https?:\/\/(dx\.)?doi.org\//,'')) + '" target="_blank" rel="noopener noreferrer">Recorded publication</a>' : '') + ' · <a href="/validation?q=' + encodeURIComponent(r.name || '') + '">Find the registered comparison</a></p><p class="ledger-receipt">The set above is recorded metadata. Check in source whether the theorem tests a central value, an uncertainty interval, or a negated claim. This annotation does not establish a physical falsification.</p>' + ledgerAudit(r) + '</div></details>';
   });
   if (!rows.length) list += '<p>No matching records. Reset the filters to see the full catalogue.</p>';
   list += '</div>';
@@ -55,7 +85,10 @@ function renderFalsifiersView() {
     audit += '<p>Scanner generated ' + esc(report.generated || 'at an unrecorded time') + '. ' + report.claims.length + ' claim sites.</p><div class="ledger-table-wrap"><table><caption>All scanned claim sites, including missing margins</caption><thead><tr><th>Source claim</th><th>Scanner class</th><th>Approach margin (decades)</th><th>Encoded bound</th></tr></thead><tbody>' + report.claims.map(function(c){return '<tr><td>'+ledgerSource(c.file,c.line,c.name)+'</td><td>'+esc(c.klass || 'unparsed')+'</td><td>'+ledgerNumber(c.approach_margin)+'</td><td><code>'+esc(c.bound_raw || 'not recorded')+'</code></td></tr>';}).join('') + '</tbody></table></div>';
   } else audit += '<p>No scanner report loaded.</p>';
   audit += '</details>';
-  _surfaceShell('What could change the claim?', 'An inspectable ledger of observations, comparison sets, and limits. Start with the flagged records, then follow the source to determine what was actually tested.', ledgerReceipt('Benchmark generated',bench.generated) + intro + controls + list + audit);
+  var evidenceStatus = ledgerEvidence.status === 'ready' ? '<p class="ledger-receipt">Dated source audits are attached to '+all.filter(function(r){return !!ledgerAudit(r);}).length+' loaded rows, covering controls, mismatches and selected passing checks. Each audit reports whether its source and annotation still match.</p>' : '<p class="ledger-receipt">'+(ledgerEvidence.status === 'error' ? 'Source audits could not be loaded. <button id="fals-audit-retry" type="button">Retry source audits</button>' : 'Loading source audits…')+'</p>';
+  _surfaceShell('What could change the claim?', 'An inspectable ledger of observations, comparison sets, and limits. Start with the flagged records, then follow the source to determine what was actually tested.', ledgerReceipt('Benchmark generated',bench.generated) + intro + evidenceStatus + controls + list + audit);
+  var retry = document.getElementById('fals-audit-retry');
+  if (retry) retry.onclick = function() { ledgerEvidence.status='idle';renderFalsifiersView(); };
   function refresh() { renderFalsifiersView(); }
   document.getElementById('fals-search').oninput = function(e) {
     state.q=e.target.value; var pos=e.target.selectionStart; refresh(); var input=document.getElementById('fals-search'); input.focus(); input.setSelectionRange(pos,pos);

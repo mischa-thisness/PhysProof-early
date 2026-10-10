@@ -101,6 +101,20 @@ function choose(id, updateURL = true) {
   el.append(node('span', reviewed ? 'Reviewed bound trail' : row.review_status === 'stale_review' ? 'Review needs refresh' : 'Derivation trail unreviewed', 'uv-badge' + (reviewed ? '' : ' pending')));
   el.append(node('div', shortNumber(row.value) + ' ± ' + shortNumber(row.uncertainty), 'uv-reading'), node('div', row.unit || 'Unit not recorded', 'uv-dim'));
   el.append(node('p', 'Declared band: ' + (row.theory_bound || 'See the Lean statement'), 'uv-dim'));
+  if (row.evidence_audit) {
+    const audit = row.evidence_audit, section = node('section', undefined, 'uv-source-audit');
+    section.dataset.current = String(audit.current);
+    section.append(node('h3', audit.title), node('p', 'Source audit · ' + audit.author + ' · ' + audit.date + ' · ' + (audit.current ? 'Matches this source snapshot.' : 'Stale: source or annotation changed; refresh required.') + ' This is not a physical derivation review.', 'uv-note'), node('p', audit.finding));
+    for (const [label,key] of [['Exact check','check'],['Limits','limits'],['What remains','next_action']]) section.append(node('h4',label),node('p',audit[key]));
+    const links = node('ul');
+    for (const step of audit.steps) { const li = node('li');li.append(sourceLink(step,step.label));links.append(li); }
+    section.append(links);
+    for (const source of audit.primary_sources) {
+      const p = node('p'), a = node('a',source.label);a.href=source.url;a.target='_blank';a.rel='noopener noreferrer';
+      p.append(a,document.createTextNode(' · '+source.note));section.append(p);
+    }
+    el.append(section);
+  }
   if (row.review) el.append(node('p', row.review.claim, 'uv-dim'));
   else el.append(node('p', 'The formal comparison and the derivation of its physical prediction are separate checks. This row has no current authored derivation review.', 'uv-dim'));
   const ol = node('ol', undefined, 'uv-trail');
@@ -121,7 +135,8 @@ function choose(id, updateURL = true) {
   }
   el.append(claims);
   const ref = node('p', row.reference || 'No reference recorded.', 'uv-dim');
-  if (row.doi) { const doi = node('a', 'Source ↗'); doi.href = 'https://doi.org/' + String(row.doi).replace(/^https?:\/\/(?:dx\.)?doi\.org\//, ''); doi.target = '_blank'; doi.rel = 'noopener noreferrer'; ref.append(document.createTextNode(' '), doi); } el.append(ref);
+  const doiValue = String(row.doi || '').replace(/^https?:\/\/(?:dx\.)?doi\.org\//, '');
+  if (/^10\.\d{4,9}\//.test(doiValue)) { const doi = node('a', 'Source ↗'); doi.href = 'https://doi.org/' + doiValue; doi.target = '_blank'; doi.rel = 'noopener noreferrer'; ref.append(document.createTextNode(' '), doi); } el.append(ref);
   const actions = node('div', undefined, 'uv-actions'); const atlas = node('a', 'Trace in Atlas ↗', 'uv-button primary'); atlas.href = '/atlas?validation=' + encodeURIComponent(row.id); actions.append(atlas, sourceLink(row.measurement, 'Lean source')); el.append(actions);
   $('uv-live').textContent = 'Selected ' + (row.display_name || row.name) + '. ' + (reviewed ? 'Reviewed bound trail.' : 'Derivation review pending.');
   const p = points.get(id);

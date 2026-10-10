@@ -17,6 +17,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW = Path('data/validation-trails.json')
+EVIDENCE_REVIEW = Path('data/validation-evidence-reviews.json')
+ANNOTATION_KEYS = 'name lean_def source_path value uncertainty unit theory_bound theory_bound_name pass lab year reference doi'.split()
 OUTPUT = Path('dashboard/src/data/unified-validation.json')
 RECEIPT = Path('META/chsh-prediction-925/build.json')
 CHECKPOINT = Path('.state/stamps/unified-validation-build-input.json')
@@ -45,6 +47,31 @@ def fingerprint(root):
 def review_current(root, review):
     return bool(review.get('inputs')) and all(
         (root / p).is_file() and sha(root / p) == h for p, h in review['inputs'].items())
+
+
+def evidence_reviews(root, rows, authored):
+    """Join the exact row, bind its annotation and every cited source file.
+
+    A provenance audit is deliberately independent of a derivation review.
+    Changed evidence retains a dated note but can never keep a current badge.
+    """
+    if authored.get('schema_version') != 1:
+        raise ValueError('Unsupported evidence audit schema')
+    actual = {(r['source_path'], r['name'], r['lean_def']): r for r in rows}
+    result = {}
+    for audit in authored['reviews']:
+        key = (audit['source_path'], audit['name'], audit['lean_def'])
+        if key not in actual or key in result:
+            raise ValueError(f'Missing or duplicate evidence audit row: {key}')
+        required = {audit['source_path']} | {s['file'] for s in audit['steps']}
+        if not required.issubset(audit['inputs']):
+            raise ValueError(f'Evidence audit omits a cited source hash: {key}')
+        if set(audit['annotation']) != set(ANNOTATION_KEYS):
+            raise ValueError(f'Incomplete audit annotation: {key}')
+        current = review_current(root, audit) and audit['annotation'] == {
+            k: actual[key].get(k) for k in ANNOTATION_KEYS}
+        result[key] = dict(audit, current=current)
+    return result
 
 
 def join_claims(rows, scanned):
@@ -80,6 +107,7 @@ def build(root=ROOT):
     if len({r['id'] for r in rows}) != len(rows):
         raise ValueError('Duplicate source-file + benchmark-row identity')
     joined = join_claims(rows, scanned)
+    audits = evidence_reviews(root, rows, json.loads((root / EVIDENCE_REVIEW).read_text()))
     sources = {}
 
     def declarations(file):
@@ -128,6 +156,13 @@ def build(root=ROOT):
 
     hub = anchor('PhysProof/Validation/Unified.lean', 'PhysProof.unified_validation_with_predictions')
     for row in rows:
+        audit = audits.get((row['source_path'], row['name'], row['lean_def']))
+        if audit:
+            row['evidence_audit'] = {k: audit[k] for k in
+                ['author', 'date', 'title', 'finding', 'check', 'limits', 'next_action',
+                 'annotation', 'current', 'primary_sources']}
+            row['evidence_audit']['steps'] = [dict(anchor(s['file'], s['name']), label=s['label'])
+                                             for s in audit['steps']]
         try:
             row['measurement'] = anchor(row['source_path'], row['lean_def'])
         except ValueError:
@@ -185,6 +220,7 @@ def build(root=ROOT):
         chsh_certificate=certificate,
         counts=dict(rows=len(rows), registered=sum(r['registered'] for r in rows),
             reviewed=sum(r['review_status'] == 'reviewed_bound' for r in rows),
+            source_audited=sum(bool(r.get('evidence_audit', {}).get('current')) for r in rows),
             predictions=sum(not r.get('skipped') for r in scanned['predictions']),
             bands=len(scanned['bands']), refutations=len(scanned['refutations']),
             domains=dict(Counter(r['domain'] for r in rows))),

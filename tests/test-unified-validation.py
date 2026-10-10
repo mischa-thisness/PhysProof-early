@@ -4,6 +4,7 @@ import importlib.util
 import json
 import tempfile
 import unittest
+from copy import deepcopy
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,6 +14,50 @@ spec.loader.exec_module(unified)
 
 
 class EvidenceBoundaries(unittest.TestCase):
+    def test_audit_invalidates_changed_annotation_and_source(self):
+        authored = json.loads((ROOT / unified.EVIDENCE_REVIEW).read_text())
+        audit = deepcopy(authored['reviews'][0])
+        row = deepcopy(audit['annotation'])
+        key = (row['source_path'], row['name'], row['lean_def'])
+        def check(audit, row):
+            return unified.evidence_reviews(ROOT, [row], dict(schema_version=1, reviews=[audit]))[key]['current']
+        self.assertTrue(check(audit, row))
+        changed = dict(row, value=row['value'] + 1)
+        self.assertFalse(check(audit, changed))
+        changed = dict(row, **{'pass': not row['pass']})
+        self.assertFalse(check(audit, changed))
+        audit['inputs'][row['source_path']] = '0' * 64
+        self.assertFalse(check(audit, row))
+
+    def test_audit_rejects_wrong_identity_and_incomplete_binding(self):
+        audit = json.loads((ROOT / unified.EVIDENCE_REVIEW).read_text())['reviews'][0]
+        row = audit['annotation']
+        def run(reviews, rows):
+            return unified.evidence_reviews(ROOT, rows, dict(schema_version=1, reviews=reviews))
+        with self.assertRaises(ValueError): run([audit], [dict(row, source_path='Elsewhere.lean')])
+        with self.assertRaises(ValueError): run([audit], [dict(row, name='different_parameter')])
+        with self.assertRaises(ValueError): run([audit, audit], [row])
+        incomplete = deepcopy(audit)
+        del incomplete['inputs'][row['source_path']]
+        with self.assertRaises(ValueError): run([incomplete], [row])
+        incomplete = deepcopy(audit)
+        del incomplete['annotation']['uncertainty']
+        with self.assertRaises(ValueError): run([incomplete], [row])
+
+    def test_source_audits_do_not_promote_derivation_reviews(self):
+        data = json.loads((ROOT / unified.OUTPUT).read_text())
+        audited = [r for r in data['rows'] if r.get('evidence_audit')]
+        self.assertEqual(len(audited), 9)
+        self.assertEqual(data['counts']['source_audited'], 9)
+        self.assertTrue(all(r['evidence_audit']['current'] for r in audited))
+        self.assertEqual(sum(r['metadata_pass'] is False for r in audited), 5)
+        self.assertTrue(all(r['review_status'] == 'unreviewed' for r in audited))
+        self.assertEqual(data['counts']['reviewed'], 10)
+        for row in audited:
+            for step in row['evidence_audit']['steps']:
+                line = (ROOT / step['file']).read_text().splitlines()[step['line'] - 1]
+                self.assertIn(step['name'].split('.')[-1], line)
+
     def test_same_name_in_other_file_does_not_gain_coverage(self):
         rows = [dict(id='a', source_path='A.lean', lean_def='datum'),
                 dict(id='b', source_path='B.lean', lean_def='datum')]
