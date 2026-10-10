@@ -14,6 +14,26 @@ spec.loader.exec_module(unified)
 
 
 class EvidenceBoundaries(unittest.TestCase):
+    def test_build_receipt_requires_matching_source_exit_and_log(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / 'data').mkdir()
+            (root / unified.RECEIPT_INDEX).write_text(json.dumps(['missing.json', 'build.json']))
+            (root / 'build.log').write_text('Build completed successfully')
+            receipt = dict(source_fingerprint='source', exit_code=0, checked_at='2026-10-09',
+                           log='build.log', log_sha256=unified.sha(root / 'build.log'))
+            def write(): (root / 'build.json').write_text(json.dumps(receipt))
+            write()
+            self.assertTrue(unified.build_receipt(root, 'source')[2])
+            self.assertFalse(unified.build_receipt(root, 'other-source')[2])
+            receipt['exit_code'] = 1
+            write()
+            self.assertFalse(unified.build_receipt(root, 'source')[2])
+            receipt['exit_code'] = 0
+            write()
+            (root / 'build.log').write_text('changed log')
+            self.assertFalse(unified.build_receipt(root, 'source')[2])
+
     def test_audit_invalidates_changed_annotation_and_source(self):
         authored = json.loads((ROOT / unified.EVIDENCE_REVIEW).read_text())
         audit = deepcopy(authored['reviews'][0])

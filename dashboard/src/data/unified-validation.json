@@ -54,10 +54,10 @@
     }
   },
   "verification": {
-    "local_build": false,
-    "receipt": "META/chsh-prediction-925/build.json",
-    "checked_at": null,
-    "scope": "Source snapshot. No matching local full-build receipt."
+    "local_build": true,
+    "receipt": "META/ledger-evidence-audit-2026-10-09/fresh-build.json",
+    "checked_at": "2026-10-10T04:23:15.350752+00:00",
+    "scope": "Local full Lean build; no independent replay attested."
   },
   "rows": [
     {
@@ -84,9 +84,9 @@
         "author": "Codex",
         "date": "2026-10-09",
         "title": "Passing formal witness check",
-        "finding": "The zero length belongs to the project’s chosen formal witness. It is checked against the design cap of 1000.",
-        "check": "The source locks the value to the witness’s code length and proves containment in [0, 1000].",
-        "limits": "This is a property of a constructed Lean object, without an instrument or an empirical consciousness measurement. It does not establish phenomenal experience, biological awareness, or a physical law.",
+        "finding": "The zero records the length of the empty code accepted by the stub classifier. It is checked against the design cap of 1000.",
+        "check": "The source proves that this classifier labels a code genuine exactly when its length equals the recorded zero, and separately proves containment in [0, 1000].",
+        "limits": "The lock does not identify the witness selected inside the capstone’s existential proof; another witness could satisfy that capstone without breaking this check. This constructed-object property has no instrument or empirical consciousness measurement and establishes no phenomenal experience or biological awareness.",
         "next_action": "Keep formal witness checks distinguishable from laboratory measurements when interpreting the catalogue total.",
         "annotation": {
           "name": "awareness_A1_witness_length",
@@ -110,7 +110,7 @@
             "name": "PhysProof.awareness_A1_witness_length_lock",
             "file": "PhysProof/Validation/AwarenessTest.lean",
             "line": 376,
-            "label": "Witness lock"
+            "label": "Stub-classifier length equivalence"
           },
           {
             "name": "PhysProof.awarenessA1Test_consistent",

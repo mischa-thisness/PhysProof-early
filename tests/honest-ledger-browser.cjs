@@ -30,7 +30,7 @@ const base=process.argv[2]||'http://127.0.0.1:8799',out=process.env.LEDGER_TEST_
  ok('Holometer audit names the versioned source',!!await p.$('.ledger-source-audit a[href="https://arxiv.org/abs/1512.01216v1"]'));
  await p.evaluate(()=>{const r=intelData.experiment_benchmark.experiments.find(r=>r.name==='z_mass_mutant_rejected');r.value=101;renderFalsifiersView();});
  ok('independently published benchmark drift invalidates its audit',!!await p.$('[data-audit=z_mass_mutant_rejected][data-current=false]'));
- await p.evaluate(()=>{ledgerEvidence={status:'error',rows:[]};renderFalsifiersView();});ok('missing audit service has explicit retry',!!await p.$('#fals-audit-retry'));
+ await p.evaluate(()=>{const original=window.fetch;window.fetch=(url,...args)=>url==='/api/unified-validation'?Promise.resolve({ok:true,json:async()=>({schema_version:1,rows:[]})}):original(url,...args);ledgerEvidence={status:'idle',rows:[]};renderFalsifiersView();});await p.waitForSelector('#fals-audit-retry');ok('empty audit service response has explicit retry',!!await p.$('#fals-audit-retry'));
  await p.goto(base+'/validation?q=alpha_inverse_codata2022',{waitUntil:'networkidle0'});await p.waitForSelector('.uv-source-audit');
  ok('passing record exposes the transposition blind spot',await p.$eval('.uv-source-audit',e=>e.textContent.includes('transposition mutant')));
  ok('source audit does not promote the derivation badge',await p.$eval('.uv-badge',e=>e.textContent==='Derivation trail unreviewed'));
