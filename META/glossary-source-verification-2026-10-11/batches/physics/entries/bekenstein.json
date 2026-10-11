@@ -1,0 +1,52 @@
+{
+  "id": "bekenstein",
+  "entry": {
+    "id": "bekenstein",
+    "title": "Bekenstein bound",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The Bekenstein bound proposes S≤2πkB RE/(ℏc) for an appropriate isolated, weakly gravitating system of energy E and enclosing radius R. In bits, divide the entropy by kB ln 2.</p>\n<p class=\"entry-scope\">Its regime and meaning of energy and size are essential. It is not an unconditional bound on every arbitrary region, and it differs from covariant entropy bounds and the black-hole area law.</p>\n\n<p>Source: <code>PhysProof/Physics/Quantum/BekensteinBound.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Quantum/BekensteinBound.lean"
+    },
+    "match_terms": [
+      "Bekenstein bound"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Quantum/BekensteinBound.lean",
+      "https://arxiv.org/html/0804.2182v3"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/BekensteinBound.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "beaee334b315336ccd87bb98109c08edfeea685f016aea51fda04ffa6db3d241",
+        "lines_or_sections": "193–206, 287–303",
+        "supports": "Natural-unit formula and conditional use of bound."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/0804.2182v3",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Introduction; relative-entropy formulation",
+        "supports": "Scope and interpretation of entropy/energy in QFT."
+      }
+    ],
+    "findings": [
+      "Retained qualified weak-gravity formulation; no universal arbitrary-region claim. Local formula is not itself a derivation of the physical entropy bound."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "ladder-operators",
+  "entry": {
+    "id": "ladder-operators",
+    "title": "creation & annihilation (ladder) operators",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Creation and annihilation operators add or remove occupation of a specified mode in Fock space. Bosonic versions obey canonical commutation relations on suitable domains; fermionic versions obey anticommutation relations.</p>\n<p class=\"entry-scope\">For a normalized single mode, a†a counts that mode’s occupation. The total number operator sums over modes; it is not generally one arbitrary mode’s a†a.</p>\n\n<p>Source: <code>PhysProof/Physics/QFT/FreeField/FockSpace.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/FreeField/FockSpace.lean"
+    },
+    "match_terms": [
+      "ladder operator",
+      "ladder operators"
+    ],
+    "source_references": [
+      "PhysProof/Physics/QFT/FreeField/FockSpace.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e1a6277284fd60d7af20fa22bfcc640305bd5ddb3a63303aa93e8a07ba9db227",
+        "lines_or_sections": "4581–4637, 5323–5330, 7734–7740",
+        "supports": "Bosonic operators and finite-sector CCR; fermionic CAR on all Fock vectors."
+      }
+    ],
+    "findings": [
+      "Retained distinction between a single-mode number operator and sum over modes. Domain restriction agrees with actual bosonic theorem."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

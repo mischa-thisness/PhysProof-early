@@ -1,0 +1,53 @@
+{
+  "id": "schrodinger-equation",
+  "entry": {
+    "id": "schrodinger-equation",
+    "title": "Schrodinger equation",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The time-dependent Schrödinger equation is iℏ∂tψ=Hψ. For a time-independent self-adjoint Hamiltonian, spectral calculus gives the unitary evolution e^(−itH/ℏ).</p>\n<p class=\"entry-scope\">Strong continuity holds on the Hilbert space; differentiability in the displayed equation requires the generator domain. A module’s conditional hydrogen or norm-preservation lemma must be read with its actual premises.</p>\n\n<p>Source: <code>PhysProof/Physics/Quantum/SchrodingerEquation.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Quantum/SchrodingerEquation.lean"
+    },
+    "match_terms": [
+      "Schrödinger equation",
+      "Schrodinger equation"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+      "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/SchrodingerEquation.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "9ecb30f16567e72cead0a063e788da5e78c4033481cdc5aaf44b27d79b3a77bf",
+        "lines_or_sections": "208–235",
+        "supports": "Bounded-observable evolution in ℏ=1 units."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/StonesTheorem.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "68298fff5d6ebf20db04bee008fe75fc447b6705919971b8bc1ead0ba15bcbf6",
+        "lines_or_sections": "3481–3532, 3678–3697",
+        "supports": "Strong continuity and generator-domain differentiability."
+      }
+    ],
+    "findings": [
+      "Retained domain warning. Existing final sentence prevents conditional hydrogen lemma from becoming an unconditional physical derivation."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

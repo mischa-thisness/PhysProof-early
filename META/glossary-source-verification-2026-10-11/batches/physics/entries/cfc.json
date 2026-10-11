@@ -1,0 +1,45 @@
+{
+  "id": "cfc",
+  "entry": {
+    "id": "cfc",
+    "title": "CFC (continuous functional calculus)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The continuous functional calculus assigns an operator f(T) to a continuous function on the spectrum of a bounded normal operator T. Self-adjoint operators are an important special case. It extends polynomial evaluation: f(λ)=λ² gives T². A positive self-adjoint operator has a positive square root through this calculus. The construction also works with continuous spectrum, where eigenvectors may be absent.</p>\n<details><summary>Intuition and limits</summary><p class=\"plain-text\">For a diagonal matrix, apply f to each diagonal eigenvalue. This is an exact finite-dimensional example; in infinite dimensions the spectral calculus replaces the picture of a list of eigenvalues.</p></details>\n<p><a href=\"https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.html\" rel=\"noopener\" target=\"_blank\">Source: https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.html</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.html"
+    },
+    "match_terms": [
+      "CFC",
+      "continuous functional calculus"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.html"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.html",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Continuous functional calculus; lines 75–85",
+        "supports": "Normal C*-algebra elements, continuous functions on spectrum, eigenvector heuristic limit."
+      }
+    ],
+    "findings": [
+      "Corrected spectrum-equals-eigenvalues analogy and restricted square-root example to positive operators."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

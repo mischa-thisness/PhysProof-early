@@ -1,0 +1,45 @@
+{
+  "id": "second-quantization",
+  "entry": {
+    "id": "second-quantization",
+    "title": "Second quantization",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Second quantization passes from one-particle data to a many-particle Fock-space description with symmetric or antisymmetric sectors and creation/annihilation operators.</p>\n<p class=\"entry-scope\">Ordinary first-quantized quantum mechanics can already describe a fixed number of many particles. Fock space accommodates variable particle number; interacting QFT need not have the same simple global Fock representation.</p>\n\n<p>Source: <code>PhysProof/Physics/QFT/FreeField/FockSpace.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/FreeField/FockSpace.lean"
+    },
+    "match_terms": [
+      "second quantization",
+      "second quantisation"
+    ],
+    "source_references": [
+      "PhysProof/Physics/QFT/FreeField/FockSpace.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e1a6277284fd60d7af20fa22bfcc640305bd5ddb3a63303aa93e8a07ba9db227",
+        "lines_or_sections": "2460–2570, 4581–4637",
+        "supports": "Hilbert sectors, Fock sum, creation/annihilation."
+      }
+    ],
+    "findings": [
+      "Retained fixed-versus-variable particle-number distinction and interacting-QFT limitation."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "essential-self-adjointness-core",
+  "entry": {
+    "id": "essential-self-adjointness-core",
+    "title": "Essential self-adjointness core",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A core for a closed operator A is a subspace of its domain whose restriction has closure A; equivalently it is dense in the graph norm. Hilbert-space density alone is insufficient. A densely defined symmetric operator is essentially self-adjoint when its closure is self-adjoint, so that closure is its unique self-adjoint extension. PhysProof’s closure characterization includes the closability hypothesis.</p>\n<details><summary>Intuition and limits</summary><p class=\"plain-text\">A core is a set of inputs sufficient to recover both input and output limits of the operator. Approximating only the input vectors would miss the graph-norm requirement.</p></details>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Analysis/UnboundedOperator/Adjoint.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Analysis/UnboundedOperator/Adjoint.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Analysis/UnboundedOperator/Closure.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Analysis/UnboundedOperator/Closure.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean"
+    },
+    "match_terms": [
+      "essential self-adjointness core",
+      "operator core"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+      "PhysProof/Analysis/UnboundedOperator/Closure.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "509cc1f1c42ffaa55062d87a9e4a935ba4a788e849bff30f72999647b64213db",
+        "lines_or_sections": "338–354",
+        "supports": "Essential self-adjointness via minimal closed extension."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "0729e5185357dc12157dbea95919c9b7fd7534fd26c4fd617d7066addc797e2c",
+        "lines_or_sections": "323–328",
+        "supports": "Equivalence requires closability."
+      }
+    ],
+    "findings": [
+      "Removed grep/census prose and the claim a Hilbert-dense domain alone is a core. Core requires graph-norm density."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}
