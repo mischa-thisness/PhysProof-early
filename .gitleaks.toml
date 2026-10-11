@@ -1,10 +1,27 @@
 # Gitleaks configuration for PhysProof
-# Allowlist public tokens that are not secrets
+
+# Gitleaks replaces its built-in rules with this file's rules unless the file
+# extends them. Before 2026-10-11 this file had only an allowlist, so the
+# pre-commit scan ran with no rules at all and passed everything, including
+# the plaintext API key in an untracked .codex/config.toml.
+[extend]
+  useDefault = true
+
+# The Codex app keeps its private config, credentials included, in
+# .codex/config.toml inside the checkout. Never commit it, whatever it holds.
+[[rules]]
+  id = "codex-private-config"
+  description = "Codex private configuration file"
+  path = '''(^|/)\.codex/(config\.toml|auth\.json)$'''
 
 [allowlist]
-  description = "Public tokens and IDs"
+  description = "Public tokens and content hashes"
   # Cloudflare Web Analytics beacon token (public tracking ID, not a secret)
-  # Equivalent to Google Analytics measurement ID - safe to commit
+  # Equivalent to Google Analytics measurement ID - safe to commit.
+  # Bare SHA-1 and SHA-256 hex digests: build receipts and evidence records
+  # name files by content hash under keys such as "evidence_key".
   regexes = [
-    '''1bdcf9e4c8474019a89b508e0f635c6d'''
+    '''1bdcf9e4c8474019a89b508e0f635c6d''',
+    '''^[0-9a-f]{40}$''',
+    '''^[0-9a-f]{64}$''',
   ]
