@@ -63,6 +63,10 @@ which remains an immutable historical record.
    canonical reports, pushes `main` and publishes landed code. Observing a loop
    process does not grant ownership. Workers commit owned paths, push their
    branch, and submit evidence; they do not run global lifecycle or deploy.
+   While the autonomous loop runs, its main checkout is the integrator. While
+   the loop is stopped, one Claude thread assigned in the project thread is the
+   integrator: it merges only fixed SHAs submitted through the registry and
+   closes each with `coordination.py integrate` (Mischa, 2026-10-11).
 4. **Use explicit identity.** Set `PHYSPROOF_AGENT` and an investigation ID.
    Set `PHYSPROOF_SESSION_ID` only to the coordinator-assigned session; an
    unassigned investigation must not borrow `.session-number` as authorization

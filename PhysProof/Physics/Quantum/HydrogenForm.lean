@@ -47,8 +47,9 @@ theorem hydrogen_ground_energy_lower_bound : -(1 / 2 : ℝ) ≤ energy 1 1 := by
   exact hydrogen_energy_lower_bound hψ
 
 /-- The unique self-adjoint realization of the fixed Coulomb action.
-The construction includes the full domain and the Schwartz core property. -/
-theorem coulomb_selfadjoint_realization_unconditional (Z : ℝ) (hZ : 0 < Z) :
+The construction includes the full domain and the Schwartz core property.
+It holds at every real charge `Z`, including zero and negative values. -/
+theorem coulomb_selfadjoint_realization_unconditional (Z : ℝ) :
     ∃! T : UnboundedOperator CoulombHilbert, T.IsSelfAdjoint ∧ RealizesCoulomb Z T := by
   exact coulomb_realization_exists_unique Z
 
@@ -56,6 +57,8 @@ theorem coulomb_selfadjoint_realization_unconditional (Z : ℝ) (hZ : 0 < Z) :
 #check coulomb_selfadjoint_realization_unconditional
 example {ψ : FormVector 1} (hψ : FormAdmissible ψ) :
     -(1 / 2 : ℝ) ≤ formEnergy 1 ψ := hydrogen_energy_lower_bound hψ
+example : ∃! T : UnboundedOperator CoulombHilbert, T.IsSelfAdjoint ∧ RealizesCoulomb (-1) T :=
+  coulomb_selfadjoint_realization_unconditional (-1)
 assert_pure_kernel coulomb_selfadjoint_realization_unconditional
 assert_pure_kernel domain_nonempty
 assert_pure_kernel hydrogen_energy_lower_bound

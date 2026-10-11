@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-11T18:55:02.287558+00:00",
+  "generated": "2026-10-11T22:46:33.309859+00:00",
   "schema": 1,
   "weights": {
     "base_by_kind": {
@@ -12979,16 +12979,11 @@
           "name": "axiom_closure_min_level",
           "value": 1.0,
           "evidence": "closure_source=none; no stratified node for file"
-        },
-        {
-          "name": "unused_hypothesis",
-          "value": 0.7,
-          "evidence": "unused: hZ (confidence=high)"
         }
       ],
       "bonus": [],
-      "score": 70.0,
-      "dominant_factor": "unused_hypothesis",
+      "score": 100.0,
+      "dominant_factor": "none",
       "cross_reports": []
     },
     {
@@ -15695,12 +15690,12 @@
       58,
       0,
       14,
-      18,
+      17,
       28,
-      317
+      318
     ],
     "decile_sparkline": "\u2582\u2583\u2582 \u2581   \u2581\u2588",
-    "mean": 59.38,
+    "mean": 59.42,
     "median": 72.2,
     "count_below_50": 332,
     "done_count_below_50": 291,
@@ -15758,13 +15753,20 @@
     ]
   },
   "delta_vs_prev": {
-    "prev_generated": "2026-10-11T18:45:14.702663+00:00",
+    "prev_generated": "2026-10-11T18:55:02.287558+00:00",
     "prev_mean": 59.38,
-    "mean_delta": 0.0,
-    "changed": 0,
+    "mean_delta": 0.04,
+    "changed": 1,
     "new_declarations": [],
     "removed_declarations": [],
-    "top_movers": []
+    "top_movers": [
+      {
+        "name": "coulomb_selfadjoint_realization_unconditional|PhysProof/Physics/Quantum/HydrogenForm.lean",
+        "prev": 70.0,
+        "now": 100.0,
+        "delta": 30.0
+      }
+    ]
   },
   "methodology": "Per-declaration composite trust: score = min(100, base \u00d7 \u03a0(penalty factors) + bonus). Multiplicative so a single fraud signal cannot be averaged away. Base from proof_kind (axiom_discharged scaled by the discharged axiom's stratification-level weight); penalties from the honesty detector reports; closure factor REUSES .axiom-stratification.json per-node closures (node-granular \u2014 over-penalizes, never under-penalizes; closure_source records exact/approx/none). Bonuses are additive, bounded, and capped at 100. Stale-provenance entries are excluded. Every score decomposes into the recorded {base, factors, bonus}. See the module docstring's false-positive profile before trusting any single low score."
 }

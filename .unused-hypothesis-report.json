@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-11T18:54:52.401012+00:00",
+  "generated": "2026-10-11T22:31:15.853381+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -92,18 +92,6 @@
       "confidence": "high",
       "self_annotated": true,
       "proof_preview": "by      have hTsym : (T : H \u2192\u2097[\u2102] H).IsSymmetric := hsa   set n := Module.finrank \u2102 H      exact \u27e8{     eigenvalues := hTsym.eigenvalues rfl     eigenvectors :="
-    },
-    {
-      "name": "coulomb_selfadjoint_realization_unconditional",
-      "file": "PhysProof/Physics/Quantum/HydrogenForm.lean",
-      "line": 51,
-      "unused": [
-        "hZ"
-      ],
-      "total_hypotheses": 2,
-      "confidence": "high",
-      "self_annotated": false,
-      "proof_preview": "by   exact coulomb_realization_exists_unique Z"
     },
     {
       "name": "cpt_translation_inner_product",
@@ -3634,9 +3622,9 @@
     }
   ],
   "stats": {
-    "total_findings": 294,
+    "total_findings": 293,
     "findings_with_3plus": 17,
-    "high_confidence": 15,
+    "high_confidence": 14,
     "low_confidence": 279,
     "high_confidence_3plus": 3
   }

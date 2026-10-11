@@ -216,3 +216,26 @@ lines it needs, and the integrator adds them when it merges.
   until it reads them again.
 - The handshake shows that both seats follow one registry and check each
   other's commits. It does not establish more than that.
+
+## Result (2026-10-11, 22:20 UTC)
+
+The handshake completed and both checks matched.
+
+- **Check word.** Codex's `codex-ack.md` and both of its handshake commit
+  messages carry the word `spindrif`. Mischa confirmed in the project chat at
+  22:20 UTC that they typed that word into the Codex prompt. The prompt Claude
+  wrote did not contain it.
+- **Commit IDs.** Codex reported `138ecbede` (handshake) and `fcc4f5632` (C1)
+  in its own app. Mischa relayed both, and they match the
+  `git ls-remote origin` branch tips and the `head` of each submitted
+  registry task.
+- **Integration.** Claude merged both exact tips into `main` (`40b6bb9af`,
+  `7b898e711`) and closed both tasks with `integrate` against main
+  `c5408c333`. Codex released both consensus claims from its recorded
+  worktree. Claude recovered the stray `t5` claim under Mischa's
+  authorization. See `META/claude-project/c1-integration-review-2026-10-11.md`.
+- **Seat rule.** Mischa approved the integrator seat rule, recorded on `main`
+  at `1b243a507`. Since then, Codex has opened registry claims for C6 (the
+  hydrogen branch) and its glossary review. A separate Claude thread holds
+  the `HydrogenForm.lean` claim for the `hZ` change, so the registry now
+  separates live work by the two seats.

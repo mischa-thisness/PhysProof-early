@@ -1870,6 +1870,18 @@
       "status": "approved",
       "resolved_at": "2026-10-11T20:10:34Z",
       "resolution_note": "Mischa approved in the Claude project thread 2026-10-11 19:42 UTC ('do recommended': land 065b91f1d as it stands; drop the general clause); applied by Claude as integrator"
+    },
+    {
+      "id": "prop-2026-10-11-002",
+      "created_at": "2026-10-11T22:32:23Z",
+      "expires_at": "2026-11-10T22:32:23Z",
+      "session": null,
+      "level": 2,
+      "title": "HydrogenForm: state coulomb_selfadjoint_realization_unconditional for every real charge (drop unused hZ : 0 < Z)",
+      "rationale": "The theorem's proof is exact coulomb_realization_exists_unique Z, which is already proved for every real Z; the binder hZ : 0 < Z was unused (flagged high-confidence by detect-unused-hypothesis). Dropping it strengthens the statement (the old form is the new one specialised to 0 < Z) without changing the conclusion, name, proof or any definition. Lean statement changes are gated, so this needs approval. Submission: registry task hydrogen-all-z-2026-10-11, head 5bc87415f (META/hydrogen-all-z-2026-10-11/submission.md).",
+      "status": "approved",
+      "resolved_at": "2026-10-11T22:32:23Z",
+      "resolution_note": "Mischa approved in the Claude project chat 2026-10-11 22:15:50 UTC (item 4, 'do recommended': drop hZ so the theorem holds for every real Z); integrated by Claude as integrator"
     }
   ]
 }

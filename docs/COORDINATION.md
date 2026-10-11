@@ -24,6 +24,13 @@ seat takes it only through explicit assignment/handoff. A process inventory
 shows activity, not ownership or permission. Either model can be integrator,
 worker or reviewer.
 
+Mischa set the seat rule on 2026-10-11. While the autonomous loop runs, the
+loop's main checkout is the integrator. While the loop is stopped, one Claude
+thread, assigned in the project thread, is the integrator. That thread merges
+only fixed SHAs submitted through the registry, runs the integration checks
+below, pushes `main`, publishes, and closes each submission with
+`integrate`. Restarting the loop returns the role to the loop.
+
 Every **worker** has its own worktree, branch and path claim. Workers commit and
 push scoped changes, supply evidence and submit them for integration. They do
 not run `make session`, `make end`, `make superend`, `make quick`, loop lifecycle,
