@@ -74,13 +74,13 @@ it claims about itself.
 > names the in-house file + LOC. Charter document at
 > `docs/YANG-MILLS-CONSTRUCTION.md`.
 >
-> Second, an empirical benchmark. <!-- AUTO-STATE:experiments -->359<!-- /AUTO-STATE:experiments --> experiments across 7
-> physics domains (PDG 2024, CODATA 2022, LIGO, GW150914,
-> spectroscopy, condensed matter, quantum info). Each
-> experiment is a Lean theorem asserting that a predicted
-> quantity lies in a measured range. The benchmark file is
-> `data/experiment-benchmark.json`; it serves as a regression
-> test for any axiom that affects observable physics.
+> Second, a validation benchmark. <!-- AUTO-STATE:experiments -->359<!-- /AUTO-STATE:experiments --> rows across 7
+> domains record apparatus measurements, fitted inputs, computations
+> and exact references. Registered theorems prove interval containment
+> or exclusion under explicit model bounds; some rows have no registered
+> witness. The benchmark file is `data/experiment-benchmark.json`.
+> Derivation trails and measured axiom closures distinguish a numerical
+> comparison from a prediction derived from project axioms.
 >
 > Third, the spectral-gap undecidability bridge to digital
 > physics. We formalise the BF gap detector, the BF →
@@ -90,8 +90,10 @@ it claims about itself.
 
 **The ask.** If a physical claim downstream of your work depends
 on a Lean module we have formalised, cite it. If you can
-falsify one of the <!-- AUTO-STATE:experiments -->359<!-- /AUTO-STATE:experiments --> benchmark experiments, please do — the
-build will turn red and we will know.
+challenge one of the <!-- AUTO-STATE:experiments -->359<!-- /AUTO-STATE:experiments --> benchmark rows, bring the
+source, uncertainty convention and model assumption that changes the
+comparison. A recorded exclusion can expose a useful approximation limit;
+it does not automatically mean the physical theory is false.
 
 ## Audience 3 — A funder / institution / intellectual ally
 

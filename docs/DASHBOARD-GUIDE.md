@@ -991,6 +991,41 @@ papers, proof stories and gallery reading tools keep their existing homes.
 Glossary pictographs remain visible beside headings while intuition prose is
 collapsed, including in the embedded and narrow layouts.
 
+### Unified validation build evidence
+
+The catalogue's `verification.local_build` field requires a receipt matching
+its current source fingerprint. A prior successful build remains evidence for
+its own inputs; changing a display flag cannot make that receipt current.
+Choose a new retained receipt directory for each run, replacing
+`validation-NEW-RUN` below with a unique name:
+
+```bash
+python3 scripts/build-unified-validation.py --begin-build
+bash scripts/lake-build.sh
+python3 scripts/build-unified-validation.py --record-build --receipt META/validation-NEW-RUN/build.json
+```
+
+The recorder requires the completed **full** wrapper build, its successful
+`.exit` sidecar and empty `.target` sidecar, and unchanged inputs since the
+checkpoint. It copies the entire default `.last-build-output` into a new
+`lean-build.log` beside the receipt, appends the receipt to the index only after
+validation and retention succeed, and regenerates the unified catalogue.
+Existing receipt and retained-log destinations are refused rather than replaced.
+
+For a full wrapper build already logged to a new retained path using
+`LAKE_BUILD_LOG`, pass that path as both `--log` and `--saved-log`:
+
+```bash
+python3 scripts/build-unified-validation.py --record-build --receipt META/validation-NEW-RUN/build.json --log META/validation-NEW-RUN/full-build.log --saved-log META/validation-NEW-RUN/full-build.log
+```
+
+This reads and hashes the retained log without rewriting it; its matching
+sidecars must still be present. An optional `--checkpoint` path must be the
+same for `--begin-build` and `--record-build`. The default checkpoint is disposable
+local state; an explicit retained checkpoint is create-only. These commands
+record local build evidence, separately from exact-commit replay and live
+publication. Only the integrator publishes, following [AGENTS.md](../AGENTS.md).
+
 ### Temporary paper feature (2026-10-09)
 
 The header promotion for *The Heritable Whole* was disabled at the user's
