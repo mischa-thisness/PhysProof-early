@@ -22,11 +22,14 @@
 #                                 this push's nonce to <path>, so a caller can
 #                                 tell its own publish from a concurrent one.
 #   DASHBOARD_ORDER_CHECK_ONLY=1  run only the P2 ordering guard against the
-#                                 live revision and exit 0 (ordered) or 1
-#                                 (refused or unreadable). No sync key, lock,
-#                                 refresh, build or POST. deploy-dashboard.sh
-#                                 uses it before the Worker upload.
-# Exit codes: 0 synced (or skipped by configuration); 1 refused or failed,
+#                                 live revision and exit 0 (ordered), 1
+#                                 (refused) or 3 (live revision unreadable).
+#                                 No sync key, lock, refresh, build or POST.
+#                                 deploy-dashboard.sh uses it before the
+#                                 Worker upload.
+# Exit codes: 0 synced (or skipped by configuration, or ordered in
+# DASHBOARD_ORDER_CHECK_ONLY mode); 3 live revision unreadable in that mode;
+# 1 refused or failed,
 # including "pushed but not live" from the fidelity check (P7); 64
 # PUBLISH_LOCK_WAIT is not a non-negative integer; 75 another publish held
 # .dashboard-publish.lock for PUBLISH_LOCK_WAIT seconds.
@@ -272,15 +275,18 @@ revision_guard() {
 # Order-check-only mode (2026-10-11). A caller that publishes something else
 # first (deploy-dashboard.sh uploads the Worker, i.e. the dashboard code, long
 # before it calls this script for the data) asks the same question here, and
-# fails closed like the authoritative check before the POST below.
+# reports an unreadable live revision as 3, not 1: the live Worker serves
+# /api/history, so a broken Worker is unreadable, and the deploy that would
+# repair it must not be refused for that. The data sync's own check before the
+# POST below still fails closed.
 if [ "$ORDER_CHECK_ONLY" = "1" ]; then
     if ! read_live_revision; then
         if [ "${ALLOW_REVISION_REGRESS:-0}" = "1" ]; then
             echo "  ⚠ Ordering check could not read the live revision; continuing (ALLOW_REVISION_REGRESS=1)." >&2
             exit 0
         fi
-        echo "  ❌ Ordering check could not read the live revision, so it cannot tell whether publishing HEAD would roll the dashboard back. Retry, or set ALLOW_REVISION_REGRESS=1." >&2
-        exit 1
+        echo "  ⚠ Ordering check could not read the live revision, so it cannot tell whether publishing HEAD would roll the dashboard back." >&2
+        exit 3
     fi
     revision_guard "$LIVE_REVISION" "Ordering check" || exit 1
     exit 0

@@ -112,9 +112,10 @@ class OrderCheckOnly(unittest.TestCase):
         rc, out = self.check(None)
         self.assertEqual(rc, 0, out)
 
-    def test_unreadable_history_fails_closed(self):
+    def test_unreadable_history_is_reported_apart_from_a_refusal(self):
+        """3, not 1: a broken live Worker must not block the deploy that fixes it."""
         rc, out = self.check(self.sha["C"][:9], code="503")
-        self.assertEqual(rc, 1, out)
+        self.assertEqual(rc, 3, out)
         rc, out = self.check(self.sha["C"][:9], code="503", ALLOW_REVISION_REGRESS="1")
         self.assertEqual(rc, 0, out)
 
@@ -136,6 +137,15 @@ class DeployCallsTheCheckBeforeUploading(unittest.TestCase):
         self.assertGreaterEqual(index, 0, f"{needle!r} not found in deploy-dashboard.sh")
         return index
 
+    def test_call_sites_are_unconditional_statements(self):
+        for label in ("before the build", "before the Worker upload"):
+            with self.subTest(label=label):
+                self.assertRegex(self.SOURCE, rf'(?m)^worker_ordering_check "{label}"$')
+
+    def test_autosync_never_inherits_check_only_mode(self):
+        autosync = (ROOT / "scripts/dashboard-autosync.sh").read_text()
+        self.assertIn("-u DASHBOARD_ORDER_CHECK_ONLY", autosync)
+
     def test_check_runs_before_the_store_refresh_and_before_the_upload(self):
         first_call = self.position('worker_ordering_check "before the build"')
         last_call = self.position('worker_ordering_check "before the Worker upload"')
@@ -155,7 +165,7 @@ class DeployCallsTheCheckBeforeUploading(unittest.TestCase):
             (project / "scripts/push-dashboard.sh").write_text("exit \"$STUB_EXIT\"\n")
             script = ("set -euo pipefail\n" + block
                       + '\nworker_ordering_check "test"\necho UPLOADED\n')
-            for stub_exit, uploaded in (("1", False), ("0", True)):
+            for stub_exit, uploaded in (("1", False), ("0", True), ("3", True), ("2", False)):
                 result = subprocess.run(
                     ["bash", "-c", script],
                     env={**os.environ, "PROJECT_DIR": str(project),
