@@ -1,25 +1,68 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-11T18:08:24.517160+00:00",
-  "source_revision": "ca07d59f71084ad4b73c15de88a201e14e88a0ae",
+  "generated_at": "2026-10-11T21:13:23.141158+00:00",
+  "source_revision": "a1941b806325f320c887aee02f0e5a5b9a052886",
   "session_activity": {
     "status": "available",
     "items": [
       {
-        "id": "df027b63-18f5-460b-91c9-d7cc88cc6226",
-        "session_id": "937",
-        "title": "The 2D area law is still open; a uniform boundary-squared law is proved",
-        "outcome": "uniform_area_law_unconditional remains an open sorry: two audits found the statement faithful and not vacuous, and three literature reviews found no accepted proof or counterexample as of 2026-10-11. Proved pure-kernel instead: on the open L x L grid, 2*min(|A|,|A^c|) <= (crossing edges)^2 uniformly in L, hence S(A) <= (log q / 2) * boundary(A)^2 for every unit vector (GridIsoperimetry.lean, commit 4660db7a2, full build 9011 jobs, no detector flags).",
+        "id": "s938-codex-validation-docs-outcome",
+        "session_id": "938",
+        "title": "Validation docs and dashboard evidence refreshed",
+        "outcome": "Local full build, uncached dependency checks and dashboard checks pass. Source/docs and regenerated reports are prepared on codex/hydrogen-validation-handoff; the public dashboard remains at ca07d59f7.",
+        "author": "Codex",
+        "recorded_at": "2026-10-11T21:12:15.503749Z",
+        "record_path": "JOURNAL/continuity/s938-codex-validation-docs-outcome.json",
+        "investigation_id": "hydrogen-docs-refresh",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s938-codex-hydrogen-finite-mass-outcome",
+        "session_id": "938",
+        "title": "Finite-mass hydrogen milestone integrated; publication followups handed over",
+        "outcome": "The finite-mass certificate, aggregate and graph linkage are already on origin/main. Nine audited Lean files and three authored evidence files are unchanged. The historical full-freshness failure was caused by a root-module omission; main already fixed it, and all 68 existing checker regressions passed on the resumed fresh checkout. The live catalogue contains the hydrogen trail and three refutations.",
+        "author": "Codex",
+        "recorded_at": "2026-10-11T19:48:02.530981Z",
+        "record_path": "JOURNAL/continuity/s938-codex-hydrogen-finite-mass-outcome.json",
+        "investigation_id": "hydrogen-finite-mass",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "f4c38f43-c312-456f-80cb-9c1d2d74bbbc",
+        "session_id": "938",
+        "title": "M2 unit U2: every plaquette is bounded and has a fixed number of neighbours",
+        "outcome": "M2 road unit U2 is landed pure-kernel. Each Wilson plaquette term 1 - (1/N) Re tr U_p lies in [0, 2] and exp(-beta S) factorises as exp(-2 beta)^|P| prod (1 + activity) in gibbsMeasure's own sign convention (746ccd0dd). The periodic-lattice plaquettes, matching loopHolonomy_eq_plaqHolonomy, form a graph with at most 2(d - 1) plaquettes per link and degree at most 4(2(d - 1) - 1) for every side L, attained at d = 4 (164f035ef). Full build 9013 jobs; four reviewers passed.",
         "author": "Claude (autonomous loop)",
-        "recorded_at": "2026-10-11T17:29:27.813244Z",
-        "record_path": "JOURNAL/continuity/df027b63-18f5-460b-91c9-d7cc88cc6226.json",
-        "investigation_id": "grid-area-law",
+        "recorded_at": "2026-10-11T18:40:03.605452Z",
+        "record_path": "JOURNAL/continuity/f4c38f43-c312-456f-80cb-9c1d2d74bbbc.json",
+        "investigation_id": "m2-wilson-plaquette",
         "evidence_valid": true,
         "conflict": false
       }
     ],
-    "followups": [],
-    "latest_session": "937",
+    "followups": [
+      {
+        "id": "s938-codex-hydrogen-finite-mass-handoff",
+        "author": "Codex",
+        "recorded_at": "2026-10-11T19:48:02.574705Z",
+        "summary": "The finite-mass comparison is integrated, but deriving a controlled joint omitted-term bound remains open. The branch codex/hydrogen-validation-handoff carries the evidence reconciliation. Before publishing a newer main, the integrator must record its full build without overwriting old receipts, review Progress evidence, regenerate the catalogue and graph, then run smoke and exact-revision live freshness checks. This seat did not publish during the resume under the new single-integrator rules.",
+        "status": "open",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s938-codex-validation-publication-followup",
+        "author": "Codex",
+        "recorded_at": "2026-10-11T21:12:15.599796Z",
+        "summary": "The local work is verified and ready for integration. The pre-publication check has21OK and7INCONCLUSIVE rows, with no fidelity/regression/instrument failure. The remaining action is integrator-owned merge, regeneration and publication, preserving canonical concurrent work. This worker has not taken over that role.",
+        "status": "open",
+        "evidence_valid": true,
+        "conflict": false
+      }
+    ],
+    "latest_session": "938",
     "limits": [
       "Authored session outcomes are distinct from reviewed mathematical comparisons and verification receipts."
     ]
@@ -520,7 +563,7 @@
     "limits": []
   },
   "landmarks": {
-    "status": "stale",
+    "status": "available",
     "items": [
       {
         "id": "stone",
@@ -537,7 +580,7 @@
         "limits": [
           "An abstract Hilbert-space theorem. Real-time unitary evolution preserves norm; this does not prove a Yang–Mills mass gap or exponential decay."
         ],
-        "annotation_status": "stale",
+        "annotation_status": "available",
         "status": "kernel_pure",
         "kernel_pure": true,
         "assumption_count": 0,
@@ -557,7 +600,7 @@
         "limits": [
           "Finite, unary-encoded spectra; fuel lower bound remains a hypothesis. It neither decides the general infinite spectral-gap problem nor proves that all physics is computable."
         ],
-        "annotation_status": "stale",
+        "annotation_status": "available",
         "status": "kernel_pure",
         "kernel_pure": true,
         "assumption_count": 0,
@@ -577,7 +620,7 @@
         "limits": [
           "A Borel PVM is indexed by measurable sets. No extension to arbitrary subsets of the real line is asserted."
         ],
-        "annotation_status": "stale",
+        "annotation_status": "available",
         "status": "kernel_pure",
         "kernel_pure": true,
         "assumption_count": 0,
@@ -598,7 +641,7 @@
         "limits": [
           "Structural closure, thermodynamic dossier, classifier coverage, and benchmark agreement. No phenomenal consciousness, sentience, moral status, or intentional agency follows; live-pipeline fidelity and the partial-recursive embedding remain separate questions."
         ],
-        "annotation_status": "stale",
+        "annotation_status": "available",
         "status": "kernel_pure",
         "kernel_pure": true,
         "assumption_count": 0,
@@ -621,14 +664,14 @@
         "limits": [
           "Axiom-discharged: the constructive-existence axiom contains the desired existence and mass-gap conclusion. This is not a proof of the Clay problem. The compact-simple classification dependency is mathematics, even though the older stratification heuristic labels it Physics Standard."
         ],
-        "annotation_status": "stale",
+        "annotation_status": "available",
         "status": "assumptions_remaining",
         "kernel_pure": false,
         "assumption_count": 2,
         "assumptions": [
           {
             "name": "PhysProof.compact_simple_classification",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.compact_simple_classification",
               "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -638,7 +681,7 @@
           },
           {
             "name": "PhysProof.constructive_yang_mills_existence_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.constructive_yang_mills_existence_axiom",
               "file": "PhysProof/Targets/YangMillsMassGap.lean",
@@ -679,14 +722,14 @@
         "limits": [
           "Positive mass and the finite-particle common domain are part of the model. Remaining covariance, locality, representation, spectrum, and Fock-space assumptions must stay visible; sorry-free does not mean axiom-free."
         ],
-        "annotation_status": "stale",
+        "annotation_status": "available",
         "status": "assumptions_remaining",
         "kernel_pure": false,
         "assumption_count": 15,
         "assumptions": [
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_covariance_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_covariance_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -696,7 +739,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_energyMomentumOp_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_energyMomentumOp_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -706,7 +749,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_jointSpectralMeasure_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_jointSpectralMeasure_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -716,7 +759,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_locality_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_locality_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -726,7 +769,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_momentum_selfAdjoint_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -736,7 +779,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_poincareRep_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -746,7 +789,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_domain_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_poincareRep_domain_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -756,7 +799,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_mul_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_poincareRep_mul_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -766,7 +809,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_one_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_poincareRep_one_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -776,7 +819,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_poincareRep_unitary_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_poincareRep_unitary_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -786,7 +829,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_separable_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_separable_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -796,7 +839,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_spectralCondition_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_spectralCondition_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -806,7 +849,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_translations_generated_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_translations_generated_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -816,7 +859,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_invariant_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_vacuum_invariant_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -826,7 +869,7 @@
           },
           {
             "name": "_private.PhysProof.Physics.QFT.FreeField.ScalarField.0.PhysProof.freeScalarField_vacuum_unique_axiom",
-            "category": "unclassified",
+            "category": "mathematical_debt",
             "reference": {
               "name": "PhysProof.freeScalarField_vacuum_unique_axiom",
               "file": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
@@ -852,14 +895,14 @@
         "limits": [
           "The source explicitly discloses that its literal proposition admits degenerate witnesses. The sorry is a policy-protected symbolic marker, not an unsolved formal theorem or a proof that the philosophical gap is unbridgeable."
         ],
-        "annotation_status": "stale",
+        "annotation_status": "available",
         "status": "assumptions_remaining",
         "kernel_pure": false,
         "assumption_count": 1,
         "assumptions": [
           {
             "name": "sorryAx",
-            "category": "unclassified",
+            "category": "permanent_admission",
             "reference": null
           }
         ]
@@ -868,7 +911,7 @@
     "limits": []
   },
   "scope_gains": {
-    "status": "stale",
+    "status": "available",
     "items": [
       {
         "id": "native-borel-evolution",
@@ -900,7 +943,7 @@
         "limits": [
           "A discharged witness requirement, not a new finite-to-infinite dimension transition. Both old and new formulations were already abstract Hilbert-space statements."
         ],
-        "status": "stale"
+        "status": "verified"
       },
       {
         "id": "full-generator-domain",
@@ -932,7 +975,7 @@
         "limits": [
           "This card explains the two proved steps of the native-Borel construction. Earlier supplied-witness theorems already proved mutual extensions; it does not claim earlier work only knew equality on a core."
         ],
-        "status": "stale"
+        "status": "verified"
       },
       {
         "id": "rich-witness-grade",
@@ -962,7 +1005,7 @@
         "limits": [
           "A proved distinction between two formal structural predicates, not a scale of consciousness. The historical introduction used a larger trust base; the current census determines today's trust status."
         ],
-        "status": "stale"
+        "status": "verified"
       },
       {
         "id": "plaquette-to-rectangles",
@@ -992,7 +1035,7 @@
         "limits": [
           "A geometric and definitional extension. Positivity, an area law, continuum control, and a Yang–Mills mass gap do not follow from the norm bound or loop construction."
         ],
-        "status": "stale"
+        "status": "verified"
       },
       {
         "id": "calculus-identification",
@@ -1022,7 +1065,7 @@
         "limits": [
           "An identification and reuse milestone, not a larger class of spectral measures. The bounded measurable-symbol hypotheses remain."
         ],
-        "status": "stale"
+        "status": "verified"
       },
       {
         "id": "hydrogen-radial-correction",
@@ -1054,9 +1097,9 @@
           }
         ],
         "limits": [
-          "A non-vacuous, one-body point-nucleus radial polynomial model with external deterministic input intervals. Full operator construction, two-body recoil, radiative and finite-size corrections, covariance and a complete QED remainder remain open. The remaining budget is not an isolated Lamb shift. No extra experimental row or project-axiom discharge is counted."
+          "A non-vacuous, one-body point-nucleus radial polynomial model with external deterministic input intervals. A self-adjoint Coulomb–Dirac operator realization and identification of these radial levels with its spectrum, full two-body recoil, radiative and finite-size corrections, covariance and a complete QED remainder remain open. The remaining budget is not an isolated Lamb shift. No extra experimental row or project-axiom discharge is counted."
         ],
-        "status": "stale"
+        "status": "verified"
       },
       {
         "id": "hydrogen-finite-mass-correction",
@@ -1105,13 +1148,13 @@
         "limits": [
           "The finite-mass formula is specified from CODATA Eq. (30); the new proofs derive its algebraic consequences using the existing one-body energy. They do not derive that physical law from project axioms. The mass-ratio envelope [1836.15267, 1836.15268] contains the existing adjusted input. Higher-order recoil, radiation, nuclear size, covariance and a controlled physical remainder remain open. An existing observation gains one further failed comparison, not an extra benchmark row or project-axiom discharge. Source review, local compilation and independent replay are separate evidence."
         ],
-        "status": "stale"
+        "status": "verified"
       }
     ],
     "limits": []
   },
   "reuse": {
-    "status": "stale",
+    "status": "available",
     "items": [
       {
         "declaration": {
@@ -1368,7 +1411,7 @@
     ]
   },
   "frontier": {
-    "status": "stale",
+    "status": "available",
     "items": [
       {
         "id": "wilson-positive-interface",
@@ -1402,9 +1445,8 @@
           "file": ".roads.json",
           "line": 361
         },
-        "pending_decision": "prop-2026-08-31-001",
         "limits": [
-          "The registry records an interface-design decision, not a missing positivity proof. Strict positivity is proved for the specified single-plaquette SU(2) construction at β>0 and refuted at β=0; this does not supply positivity for every rectangle or a general WilsonLoopExpectation instance. Movement is compared from before session 914: both recorded prerequisites were already proved then, so this interval has no newly cleared prerequisite for this target."
+          "The road still records an open interface-design unit, not a missing positivity proof. Its historical proposal prop-2026-08-31-001 expired on 2026-10-04; it is not a pending approval. Strict positivity is proved for the specified single-plaquette SU(2) construction at β>0 and refuted at β=0; this does not supply positivity for every rectangle or a general WilsonLoopExpectation instance. Movement is compared from before session 914: both recorded prerequisites were already proved then, so this interval has no newly cleared prerequisite for this target."
         ],
         "cleared_count": 2,
         "remaining_count": 0,
@@ -1418,7 +1460,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "ca07d59f71084ad4b73c15de88a201e14e88a0ae",
+      "to_revision": "a1941b806325f320c887aee02f0e5a5b9a052886",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1430,7 +1472,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "ca07d59f71084ad4b73c15de88a201e14e88a0ae",
+          "to_revision": "a1941b806325f320c887aee02f0e5a5b9a052886",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1446,7 +1488,7 @@
     }
   },
   "dead_ends": {
-    "status": "stale",
+    "status": "available",
     "items": [
       {
         "id": "dyadic-borel-sampling",
@@ -1471,7 +1513,7 @@
         "limits": [
           "A failure of this sampling rule for general bounded measurable symbols. It does not refute the continuous-symbol case, Borel integration, or convergence for an appropriate different construction."
         ],
-        "verification_status": "stale"
+        "verification_status": "verified"
       },
       {
         "id": "general-bisection",
@@ -1501,7 +1543,7 @@
         "limits": [
           "This refutes the original unguarded algorithm claim. It does not show that spectra of general rational Hermitian matrices cannot be computed by another method."
         ],
-        "verification_status": "stale"
+        "verification_status": "verified"
       },
       {
         "id": "all-threshold-minors",
@@ -1519,7 +1561,7 @@
         "limits": [
           "A verified impossible hypothesis, not an unsuccessful proof attempt. It leaves threshold-local nonvanishing hypotheses and the tridiagonal route available."
         ],
-        "verification_status": "stale"
+        "verification_status": "verified"
       },
       {
         "id": "haar-positivity",
@@ -1544,7 +1586,7 @@
         "limits": [
           "The counterexample is the specified single-plaquette construction at β=0; it does not refute the proved β>0 result or claim an area law."
         ],
-        "verification_status": "stale"
+        "verification_status": "verified"
       },
       {
         "id": "unrestricted-fixed-point",
@@ -1562,7 +1604,7 @@
         "limits": [
           "The unrestricted quantifier is false. This is not a refutation of the computability-restricted recursion theorem; a suitable partial-recursive embedding remains a separate task."
         ],
-        "verification_status": "stale"
+        "verification_status": "verified"
       },
       {
         "id": "thermostat-grade",
@@ -1580,7 +1622,7 @@
         "limits": [
           "A proved model separation, listed separately from a refuted axiom. It makes no claim about real thermostats having or lacking consciousness."
         ],
-        "verification_status": "stale"
+        "verification_status": "verified"
       }
     ],
     "limits": []
@@ -1588,19 +1630,17 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "ca07d59f71084ad4b73c15de88a201e14e88a0ae",
+      "revision": "a1941b806325f320c887aee02f0e5a5b9a052886",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
-      "fingerprint": "2e8020a80b9457b01877b34d20a67e18e5f03fa7931b2893ae515e8da1b01220"
+      "fingerprint": "6cec9a289678ffffcf105da405cc865c21dfdc8b1446a612e6d419660708f831"
     },
     "replay": {
-      "status": "partial",
+      "status": "unavailable",
       "revision": null,
-      "recorded_at": "2026-10-11T17:40:06Z",
-      "detail": "Environment replay: CLEAN (695 modules verified); cache binds compiled artifacts, not a recorded Git revision.",
-      "fingerprint": "a6db7f8c269d47f104931360b94e30c1aa4deddfbdf5ee00147fa2e82923967f",
-      "current_fingerprint": "a6db7f8c269d47f104931360b94e30c1aa4deddfbdf5ee00147fa2e82923967f"
+      "recorded_at": null,
+      "detail": "No completed replay receipt found. A checker installation or build is not a replay verdict."
     },
     "publication": {
       "status": "stale",
@@ -1614,10 +1654,16 @@
       "detail": "Last separately recorded live verification; generating this payload does not verify its publication."
     },
     "build": {
-      "status": "partial",
+      "status": "available",
       "revision": null,
-      "recorded_at": "2026-10-11T17:41:51.437316+00:00",
-      "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
+      "recorded_at": "2026-10-11T21:01:05.442650+00:00",
+      "fingerprint": "fea1252c7c4ae052e1b7e9b0f7a5fea854cd400dc0f45177dee31f90ddf4b087",
+      "reference": {
+        "file": "META/hydrogen-recoil-936/finish-2026-10-11/fresh-build.json",
+        "line": 1,
+        "name": "Local full-build receipt"
+      },
+      "detail": "Successful local full Lean build matches the current Lean sources and build configuration; retained log hash verified. No Git revision, independent replay or publication is attested."
     }
   },
   "methodology": {
@@ -1626,21 +1672,21 @@
     "reuse": "Compiler .ilean references with enclosing declarations; deduplicated source-resolvable direct consumers, excluding self references. Domains are source-directory groups, not independently reviewed scientific disciplines.",
     "frontier": "Reviewed recorded prerequisites only; snapshot and historical movement remain separate. New prerequisites are additions, not cleared blockers.",
     "coverage": {
-      "modules_measured": 695,
+      "modules_measured": 697,
       "missing_modules": [],
       "stale_modules": [],
       "malformed_modules": [],
-      "excluded_unresolved_consumers": 8010
+      "excluded_unresolved_consumers": 8048
     },
     "census_status": "available",
     "census_binding": "source-mtime",
-    "annotation_status": "stale",
-    "annotation_revision": "d9c07b698a025479c9021510ddaf3b3214dcf306",
-    "review_lag_commits": 50,
+    "annotation_status": "available",
+    "annotation_revision": "0c97b72a20f543c197a74b1fc50b5900af681d7c",
+    "review_lag_commits": 3,
     "fingerprints": {
-      "lean_sources": "2e8020a80b9457b01877b34d20a67e18e5f03fa7931b2893ae515e8da1b01220",
-      "census": "23bb64a4b4f16aae7a0c9087c93310aef4b24e2b55267fe8aaf1a6c1f7914496",
-      "annotations": "2a1f0e4412e9786ce7a22aef0a2c3c69dd785f812f6e94d25dc2046f21473318"
+      "lean_sources": "6cec9a289678ffffcf105da405cc865c21dfdc8b1446a612e6d419660708f831",
+      "census": "a6b9bc8441fac47f89905d3ed42eec4de701aa2b0183903d93d5d6a740004ed7",
+      "annotations": "0e3feb9accb86c0c066dd18745771ca515d7eecf5ef9c7fec7f77f9587d3e018"
     }
   }
 }

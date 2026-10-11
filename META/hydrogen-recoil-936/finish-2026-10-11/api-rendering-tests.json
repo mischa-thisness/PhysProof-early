@@ -1,0 +1,21 @@
+{
+  "scope": "Local API and rendering regressions; no live publication attested",
+  "checks": [
+    {
+      "command": "node tests/progress-api.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "node tests/progress-rendering.js",
+      "exit_code": 0
+    },
+    {
+      "command": "node tests/roadmap-api.mjs",
+      "exit_code": 0
+    },
+    {
+      "command": "node tests/roadmap-rendering.js",
+      "exit_code": 0
+    }
+  ]
+}

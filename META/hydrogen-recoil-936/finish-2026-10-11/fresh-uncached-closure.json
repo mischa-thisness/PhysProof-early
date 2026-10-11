@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-11T21:02:18.159826+00:00",
+  "author": "Codex",
+  "source_revision": "a1941b806325f320c887aee02f0e5a5b9a052886",
+  "source_fingerprint": "fea1252c7c4ae052e1b7e9b0f7a5fea854cd400dc0f45177dee31f90ddf4b087",
+  "command": "lake env lean META/hydrogen-recoil-936/finish-2026-10-11/UncachedValidationReview.lean",
+  "exit_code": 0,
+  "query_sha256": "ecaa24ea1fa526f3baf98327a5c6e8e42bfc38da7f000a130f19e7d801d8b8c3",
+  "log_sha256": "725551fd1c7b7af55b14bf763798efb639fcb77b449343d80c23669284df0e45",
+  "build_receipt_sha256": "3843ec538633bae364a72f4f125a1da1f76ee2a20210af1ebea4bbe5f0e1e3ed",
+  "positive_axiom_control": "passed",
+  "pure_control": "passed",
+  "roots": [
+    {
+      "declaration": "PhysProof.CoulombFiniteMass.angular_centroid_cancels",
+      "nonstandard_axioms": []
+    },
+    {
+      "declaration": "PhysProof.CoulombFiniteMass.quadraticEnergy_eq_binding",
+      "nonstandard_axioms": []
+    },
+    {
+      "declaration": "PhysProof.CoulombFiniteMass.transitionRatio_bounds",
+      "nonstandard_axioms": []
+    },
+    {
+      "declaration": "PhysProof.CoulombFiniteMass.transitionRatio_lt_dirac",
+      "nonstandard_axioms": []
+    },
+    {
+      "declaration": "PhysProof.hydrogen_excludes_displayed_mass_model",
+      "nonstandard_axioms": []
+    },
+    {
+      "declaration": "PhysProof.hydrogen_finite_mass_certificate",
+      "nonstandard_axioms": []
+    },
+    {
+      "declaration": "PhysProof.hydrogen_omitted_terms_must_meet_budget",
+      "nonstandard_axioms": []
+    },
+    {
+      "declaration": "PhysProof.unified_validation_with_finite_mass",
+      "nonstandard_axioms": []
+    }
+  ],
+  "scope": "Fresh local uncached proof-term dependency walk after the full rebuild; excludes the three standard Lean axioms. It does not establish a new independent kernel replay, experimental confirmation of axioms or publication."
+}
