@@ -270,6 +270,7 @@ import PhysProof.Physics.Quantum.GridCircuitEntropy
 import PhysProof.Physics.Quantum.GridEdgeCircuit
 import PhysProof.Targets.GridAreaLaw
 import PhysProof.Targets.GridCircuitBoundary
+import PhysProof.Targets.GridIsoperimetry
 import PhysProof.Foundations.Complexity.QMA
 import PhysProof.Foundations.Complexity.QMAUnitary
 import PhysProof.Foundations.Complexity.QMAClassical

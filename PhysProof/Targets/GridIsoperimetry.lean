@@ -1,0 +1,381 @@
+import PhysProof.Targets.GridCircuitBoundary
+import PhysProof.Physics.Quantum.GridEntropy
+import PhysProof.Util.AssertPureKernel
+
+/-!
+# Edge isoperimetry on the open grid and a boundary-squared entropy law
+
+This file proves a uniform edge-isoperimetric inequality on the open `L × L`
+grid: for every region `A`,
+
+  `2 * min |A| |Aᶜ| ≤ (number of forward edges crossing A)²`,
+
+with no dependence on `L`. Combined with the two volume bounds of
+`GridEntropy` (`S(A) ≤ |A| log q` and `S(A) ≤ |Aᶜ| log q`) and the identity
+`card_crossingEdge` (crossing edges = `boundary A`), it gives, for every
+normalized grid vector `Ω`,
+
+  `vonNeumannEntropy Ω A ≤ (log q / 2) * boundary A ^ 2`.
+
+What this is and is not:
+
+* It is uniform in the lattice size `L`, but it is QUADRATIC in the boundary.
+  The open target `uniform_area_law_unconditional`
+  (`PhysProof/Targets/GridAreaLaw.lean`) asks for a bound LINEAR in the
+  boundary, `S(A) ≤ C * boundary A`.
+* No Hamiltonian, ground-state, or spectral-gap hypothesis is used: the law
+  holds for every unit vector. The gap premise of `UniformAreaLaw` plays no
+  role here.
+* This file does not prove or weaken `uniform_area_law_unconditional`; that
+  declaration stays an open, admitted target and this file does not edit it.
+* Remark (not formalized here): for a law about every unit vector the square
+  cannot be removed when `q ≥ 2` and `L ≥ 2`. The region of the first
+  `⌊L/2⌋` rows has `⌊L/2⌋ * L` sites, its complement at least as many, and
+  only `L` crossing edges; a unit vector maximally entangled across that cut
+  has entropy `⌊L/2⌋ * L * log q`. For even `L` that equals
+  `(log q / 2) * L²`, the bound proved here. A linear law must therefore
+  restrict which states it covers; `UniformAreaLaw` does so through its
+  Hamiltonian, ground-state and gap hypotheses. The checked theorem
+  `isoperimetry_equality_two_by_two` below shows the isoperimetric constant
+  `2` is attained at `L = 2` (by the half-grid strip it is attained at every
+  even `L`; only `L = 2` is checked here).
+
+Proof outline of the isoperimetric inequality:
+1. a discrete intermediate-value lemma on `ℕ`;
+2. every grid line (row or column) that meets both `A` and `Aᶜ` carries a
+   crossing edge lying on that line;
+3. row-type and column-type crossing edges are distinguishable and identify
+   their line, so (#crossing rows) + (#crossing columns) ≤ #crossing edges;
+4. crossing `A` and crossing `Aᶜ` are the same edges;
+5. case split: if `A` (or `Aᶜ`) contains no full line it sits inside the
+   product of its crossing rows and columns, giving `4|A| ≤ (r + c)²`; if both
+   contain full lines, those lines are parallel and every perpendicular line
+   crosses, giving `L ≤ #crossing edges` and `2 min ≤ L²`.
+-/
+set_option autoImplicit false
+noncomputable section
+namespace PhysProof.GridAreaLaw
+open GridQuantumState
+
+/-! ## (1) A discrete intermediate-value lemma -/
+
+/-- Auxiliary form: a change of truth value between `a` and `a + n` happens at
+some single step inside `[a, a + n]`. -/
+theorem exists_flip_aux {P : ℕ → Prop} :
+    ∀ n a : ℕ, ¬ (P a ↔ P (a + n)) →
+      ∃ k, a ≤ k ∧ k + 1 ≤ a + n ∧ ¬ (P k ↔ P (k + 1))
+  | 0, a, h => absurd Iff.rfl h
+  | n + 1, a, h => by
+    by_cases hn : P (a + n) ↔ P (a + n + 1)
+    · obtain ⟨k, hk1, hk2, hk⟩ := exists_flip_aux n a (fun h' => h (h'.trans hn))
+      exact ⟨k, hk1, by omega, hk⟩
+    · exact ⟨a + n, by omega, by omega, hn⟩
+
+/-- Discrete intermediate-value lemma: if `P a` holds and `P b` fails, the truth
+value of `P` flips at some single step between `min a b` and `max a b`. -/
+theorem exists_flip {P : ℕ → Prop} {a b : ℕ} (ha : P a) (hb : ¬ P b) :
+    ∃ k, min a b ≤ k ∧ k + 1 ≤ max a b ∧ ¬ (P k ↔ P (k + 1)) := by
+  rcases le_total a b with hab | hab
+  · obtain ⟨k, h1, h2, hk⟩ := exists_flip_aux (P := P) (b - a) a
+      (by rw [Nat.add_sub_cancel' hab]; exact fun h => hb (h.mp ha))
+    exact ⟨k, by rw [min_eq_left hab]; exact h1, by rw [max_eq_right hab]; omega, hk⟩
+  · obtain ⟨k, h1, h2, hk⟩ := exists_flip_aux (P := P) (a - b) b
+      (by rw [Nat.add_sub_cancel' hab]; exact fun h => hb (h.mpr ha))
+    exact ⟨k, by rw [min_eq_right hab]; exact h1, by rw [max_eq_left hab]; omega, hk⟩
+
+variable {L : ℕ}
+
+/-! ## (2) Every mixed grid line carries a crossing edge -/
+
+/-- A row (fixed first coordinate `i`) meeting both `A` and its complement
+carries a crossing edge `((i, k), (i, k + 1))`. -/
+theorem exists_rowEdge_crossing (A : Finset (Vertex L)) (i : Fin L) {j j' : Fin L}
+    (hj : (i, j) ∈ A) (hj' : (i, j') ∉ A) :
+    ∃ (k k' : Fin L) (hk : k.val + 1 = k'.val),
+      Crosses (⟨((i, k), (i, k')), Or.inr ⟨rfl, hk⟩⟩ : Edge L) A := by
+  let P : ℕ → Prop := fun m => ∃ h : m < L, (i, (⟨m, h⟩ : Fin L)) ∈ A
+  have hPj : P j.val := ⟨j.isLt, hj⟩
+  have hPj' : ¬ P j'.val := fun ⟨_, hm⟩ => hj' hm
+  obtain ⟨m, -, hm, hflip⟩ := exists_flip hPj hPj'
+  have hmL : m + 1 < L := lt_of_le_of_lt hm (max_lt j.isLt j'.isLt)
+  have hm0 : m < L := by omega
+  have e0 : P m ↔ (i, (⟨m, hm0⟩ : Fin L)) ∈ A := ⟨fun ⟨_, h⟩ => h, fun h => ⟨hm0, h⟩⟩
+  have e1 : P (m + 1) ↔ (i, (⟨m + 1, hmL⟩ : Fin L)) ∈ A :=
+    ⟨fun ⟨_, h⟩ => h, fun h => ⟨hmL, h⟩⟩
+  refine ⟨⟨m, hm0⟩, ⟨m + 1, hmL⟩, rfl, ?_⟩
+  change ((i, (⟨m, hm0⟩ : Fin L)) ∈ A ∧ (i, (⟨m + 1, hmL⟩ : Fin L)) ∉ A) ∨
+    ((i, (⟨m, hm0⟩ : Fin L)) ∉ A ∧ (i, (⟨m + 1, hmL⟩ : Fin L)) ∈ A)
+  rw [e0, e1] at hflip
+  tauto
+
+/-- A column (fixed second coordinate `j`) meeting both `A` and its complement
+carries a crossing edge `((k, j), (k + 1, j))`. -/
+theorem exists_colEdge_crossing (A : Finset (Vertex L)) (j : Fin L) {i i' : Fin L}
+    (hi : (i, j) ∈ A) (hi' : (i', j) ∉ A) :
+    ∃ (k k' : Fin L) (hk : k.val + 1 = k'.val),
+      Crosses (⟨((k, j), (k', j)), Or.inl ⟨hk, rfl⟩⟩ : Edge L) A := by
+  let P : ℕ → Prop := fun m => ∃ h : m < L, ((⟨m, h⟩ : Fin L), j) ∈ A
+  have hPi : P i.val := ⟨i.isLt, hi⟩
+  have hPi' : ¬ P i'.val := fun ⟨_, hm⟩ => hi' hm
+  obtain ⟨m, -, hm, hflip⟩ := exists_flip hPi hPi'
+  have hmL : m + 1 < L := lt_of_le_of_lt hm (max_lt i.isLt i'.isLt)
+  have hm0 : m < L := by omega
+  have e0 : P m ↔ ((⟨m, hm0⟩ : Fin L), j) ∈ A := ⟨fun ⟨_, h⟩ => h, fun h => ⟨hm0, h⟩⟩
+  have e1 : P (m + 1) ↔ ((⟨m + 1, hmL⟩ : Fin L), j) ∈ A :=
+    ⟨fun ⟨_, h⟩ => h, fun h => ⟨hmL, h⟩⟩
+  refine ⟨⟨m, hm0⟩, ⟨m + 1, hmL⟩, rfl, ?_⟩
+  change (((⟨m, hm0⟩ : Fin L), j) ∈ A ∧ ((⟨m + 1, hmL⟩ : Fin L), j) ∉ A) ∨
+    (((⟨m, hm0⟩ : Fin L), j) ∉ A ∧ ((⟨m + 1, hmL⟩ : Fin L), j) ∈ A)
+  rw [e0, e1] at hflip
+  tauto
+
+/-! ## (3) Counting crossing lines against crossing edges -/
+
+/-- Rows (first coordinates) meeting both `A` and `Aᶜ`. -/
+def rowsCrossing (A : Finset (Vertex L)) : Finset (Fin L) :=
+  Finset.univ.filter (fun i => (∃ j, (i, j) ∈ A) ∧ ∃ j, (i, j) ∉ A)
+
+/-- Columns (second coordinates) meeting both `A` and `Aᶜ`. -/
+def colsCrossing (A : Finset (Vertex L)) : Finset (Fin L) :=
+  Finset.univ.filter (fun j => (∃ i, (i, j) ∈ A) ∧ ∃ i, (i, j) ∉ A)
+
+/-- A crossing row carries a crossing edge whose two ends both have first coordinate `i`. -/
+theorem exists_crossingEdge_of_mem_rowsCrossing {A : Finset (Vertex L)} {i : Fin L}
+    (hi : i ∈ rowsCrossing A) :
+    ∃ e : CrossingEdge A, e.val.val.1.1 = i ∧ e.val.val.2.1 = i := by
+  obtain ⟨-, ⟨j, hj⟩, ⟨j', hj'⟩⟩ := Finset.mem_filter.mp hi
+  obtain ⟨k, k', hk, hc⟩ := exists_rowEdge_crossing A i hj hj'
+  exact ⟨⟨_, hc⟩, rfl, rfl⟩
+
+/-- A crossing column carries a crossing edge with second coordinate `j` at both ends
+and different first coordinates at its two ends. -/
+theorem exists_crossingEdge_of_mem_colsCrossing {A : Finset (Vertex L)} {j : Fin L}
+    (hj : j ∈ colsCrossing A) :
+    ∃ e : CrossingEdge A, e.val.val.1.2 = j ∧ e.val.val.2.2 = j ∧
+      e.val.val.1.1 ≠ e.val.val.2.1 := by
+  obtain ⟨-, ⟨i, hi⟩, ⟨i', hi'⟩⟩ := Finset.mem_filter.mp hj
+  obtain ⟨k, k', hk, hc⟩ := exists_colEdge_crossing A j hi hi'
+  refine ⟨⟨_, hc⟩, rfl, rfl, ?_⟩
+  change k ≠ k'
+  intro h
+  subst h
+  omega
+
+/-- The grid line an edge lies on: a row edge (equal first coordinates) is sent
+to its row, a column edge to its column. -/
+def lineOf (e : Edge L) : Fin L ⊕ Fin L :=
+  if e.val.1.1 = e.val.2.1 then Sum.inl e.val.1.1 else Sum.inr e.val.1.2
+
+/-- Each crossing line carries its own crossing edge, so crossing lines are at
+most crossing edges. -/
+theorem card_rowsCrossing_add_card_colsCrossing_le (A : Finset (Vertex L)) :
+    (rowsCrossing A).card + (colsCrossing A).card ≤ Fintype.card (CrossingEdge A) := by
+  have hsub : (rowsCrossing A).disjSum (colsCrossing A) ⊆
+      Finset.univ.image (fun e : CrossingEdge A => lineOf e.val) := by
+    intro x hx
+    rcases x with i | j
+    · rw [Finset.inl_mem_disjSum] at hx
+      obtain ⟨e, he1, he2⟩ := exists_crossingEdge_of_mem_rowsCrossing hx
+      exact Finset.mem_image.mpr ⟨e, Finset.mem_univ _, by simp [lineOf, he1, he2]⟩
+    · rw [Finset.inr_mem_disjSum] at hx
+      obtain ⟨e, he1, -, hne⟩ := exists_crossingEdge_of_mem_colsCrossing hx
+      exact Finset.mem_image.mpr ⟨e, Finset.mem_univ _, by simp [lineOf, hne, he1]⟩
+  calc (rowsCrossing A).card + (colsCrossing A).card
+      = ((rowsCrossing A).disjSum (colsCrossing A)).card := (Finset.card_disjSum _ _).symm
+    _ ≤ (Finset.univ.image (fun e : CrossingEdge A => lineOf e.val)).card :=
+      Finset.card_le_card hsub
+    _ ≤ (Finset.univ : Finset (CrossingEdge A)).card := Finset.card_image_le
+    _ = Fintype.card (CrossingEdge A) := Finset.card_univ
+
+/-! ## (4) Crossing is symmetric under complement -/
+
+theorem crosses_compl_iff (e : Edge L) (A : Finset (Vertex L)) :
+    Crosses e Aᶜ ↔ Crosses e A := by
+  unfold Crosses
+  simp only [Finset.mem_compl]
+  tauto
+
+theorem card_crossingEdge_compl (A : Finset (Vertex L)) :
+    Fintype.card (CrossingEdge Aᶜ) = Fintype.card (CrossingEdge A) :=
+  Fintype.card_congr (Equiv.subtypeEquivRight (fun e => crosses_compl_iff e A))
+
+/-! ## (5) Uniform edge isoperimetry -/
+
+/-- If `A` contains no full row and no full column, then `4 |A| ≤ cross²`. -/
+theorem four_mul_card_le_crossing_sq_of_noFullLine (A : Finset (Vertex L))
+    (hrow : ∀ i : Fin L, ∃ j, (i, j) ∉ A) (hcol : ∀ j : Fin L, ∃ i, (i, j) ∉ A) :
+    4 * A.card ≤ Fintype.card (CrossingEdge A) ^ 2 := by
+  have hsub : A ⊆ rowsCrossing A ×ˢ colsCrossing A := by
+    rintro ⟨i, j⟩ hij
+    rw [Finset.mem_product]
+    exact ⟨Finset.mem_filter.mpr ⟨Finset.mem_univ _, ⟨j, hij⟩, hrow i⟩,
+      Finset.mem_filter.mpr ⟨Finset.mem_univ _, ⟨i, hij⟩, hcol j⟩⟩
+  have h1 : A.card ≤ (rowsCrossing A).card * (colsCrossing A).card := by
+    rw [← Finset.card_product]
+    exact Finset.card_le_card hsub
+  have h2 := card_rowsCrossing_add_card_colsCrossing_le A
+  have h3 := four_mul_le_sq_add (rowsCrossing A).card (colsCrossing A).card
+  have h4 : ((rowsCrossing A).card + (colsCrossing A).card) ^ 2 ≤
+      Fintype.card (CrossingEdge A) ^ 2 := Nat.pow_le_pow_left h2 2
+  calc 4 * A.card ≤ 4 * ((rowsCrossing A).card * (colsCrossing A).card) :=
+        Nat.mul_le_mul_left 4 h1
+    _ = 4 * (rowsCrossing A).card * (colsCrossing A).card := by ring
+    _ ≤ ((rowsCrossing A).card + (colsCrossing A).card) ^ 2 := h3
+    _ ≤ Fintype.card (CrossingEdge A) ^ 2 := h4
+
+/-- A full row inside `A` and a full row inside `Aᶜ` make every column cross. -/
+theorem le_card_crossingEdge_of_full_rows (A : Finset (Vertex L)) {i i' : Fin L}
+    (hi : ∀ j, (i, j) ∈ A) (hi' : ∀ j, (i', j) ∉ A) :
+    L ≤ Fintype.card (CrossingEdge A) := by
+  have hc : colsCrossing A = Finset.univ := by
+    apply Finset.eq_univ_of_forall
+    intro j
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, ⟨i, hi j⟩, ⟨i', hi' j⟩⟩
+  have h := card_rowsCrossing_add_card_colsCrossing_le A
+  rw [hc, Finset.card_univ, Fintype.card_fin] at h
+  omega
+
+/-- A full column inside `A` and a full column inside `Aᶜ` make every row cross. -/
+theorem le_card_crossingEdge_of_full_cols (A : Finset (Vertex L)) {j j' : Fin L}
+    (hj : ∀ i, (i, j) ∈ A) (hj' : ∀ i, (i, j') ∉ A) :
+    L ≤ Fintype.card (CrossingEdge A) := by
+  have hr : rowsCrossing A = Finset.univ := by
+    apply Finset.eq_univ_of_forall
+    intro i
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, ⟨j, hj i⟩, ⟨j', hj' i⟩⟩
+  have h := card_rowsCrossing_add_card_colsCrossing_le A
+  rw [hr, Finset.card_univ, Fintype.card_fin] at h
+  omega
+
+/-- **Uniform edge isoperimetry on the open grid.** For every `L` and every region
+`A`, twice the smaller side is at most the square of the number of crossing edges. -/
+theorem two_mul_min_card_le_crossing_sq (A : Finset (Vertex L)) :
+    2 * min A.card Aᶜ.card ≤ Fintype.card (CrossingEdge A) ^ 2 := by
+  have hmA := min_le_left A.card Aᶜ.card
+  have hmB := min_le_right A.card Aᶜ.card
+  by_cases hA : (∀ i : Fin L, ∃ j, (i, j) ∉ A) ∧ (∀ j : Fin L, ∃ i, (i, j) ∉ A)
+  · have h := four_mul_card_le_crossing_sq_of_noFullLine A hA.1 hA.2
+    omega
+  by_cases hB : (∀ i : Fin L, ∃ j, (i, j) ∈ A) ∧ (∀ j : Fin L, ∃ i, (i, j) ∈ A)
+  · have h := four_mul_card_le_crossing_sq_of_noFullLine Aᶜ
+      (fun i => by
+        obtain ⟨j, hj⟩ := hB.1 i
+        exact ⟨j, fun h => Finset.mem_compl.mp h hj⟩)
+      (fun j => by
+        obtain ⟨i, hi⟩ := hB.2 j
+        exact ⟨i, fun h => Finset.mem_compl.mp h hi⟩)
+    rw [card_crossingEdge_compl] at h
+    omega
+  -- Both `A` and `Aᶜ` contain a full line; they must be parallel.
+  have hL : L ≤ Fintype.card (CrossingEdge A) := by
+    rw [not_and_or] at hA hB
+    simp only [not_forall, not_exists, not_not] at hA hB
+    rcases hA with ⟨i, hi⟩ | ⟨j, hj⟩ <;> rcases hB with ⟨i', hi'⟩ | ⟨j', hj'⟩
+    · exact le_card_crossingEdge_of_full_rows A hi hi'
+    · exact absurd (hi j') (hj' i)
+    · exact absurd (hj i') (hi' j)
+    · exact le_card_crossingEdge_of_full_cols A hj hj'
+  have hsum : A.card + Aᶜ.card = L * L := by
+    rw [Finset.card_add_card_compl]
+    simp
+  have hsq : L * L ≤ Fintype.card (CrossingEdge A) ^ 2 := by
+    rw [sq]
+    exact Nat.mul_le_mul hL hL
+  omega
+
+/-- The isoperimetric inequality in terms of the existing graph-cut `boundary`. -/
+theorem two_mul_min_card_le_boundary_sq (A : Finset (Vertex L)) :
+    (2 * min A.card Aᶜ.card : ℝ) ≤ boundary A ^ 2 := by
+  rw [← card_crossingEdge]
+  exact_mod_cast two_mul_min_card_le_crossing_sq A
+
+/-! ## (6) A boundary-squared entropy law for every normalized state -/
+
+/-- **Boundary-squared entropy law.** Every unit vector on the `L × L` grid has
+`S(A) ≤ (log q / 2) * boundary A ^ 2`, uniformly in `L`. This is quadratic in the
+boundary; it uses no Hamiltonian, ground-state or gap hypothesis and does not
+prove the linear `UniformAreaLaw`. -/
+theorem vonNeumannEntropy_le_half_log_boundary_sq {q : ℕ} (Ω : State L q) (hΩ : ‖Ω‖ = 1)
+    (A : Finset (Vertex L)) :
+    vonNeumannEntropy Ω A ≤ (Real.log q / 2) * boundary A ^ 2 := by
+  have hlog : 0 ≤ Real.log q := Real.log_natCast_nonneg q
+  have hiso := two_mul_min_card_le_boundary_sq A
+  rcases le_total A.card Aᶜ.card with h | h
+  · rw [min_eq_left h] at hiso
+    have hv := vonNeumannEntropy_le_volume Ω hΩ A
+    have hp := mul_le_mul_of_nonneg_right hiso hlog
+    nlinarith
+  · rw [min_eq_right h] at hiso
+    have hv := vonNeumannEntropy_le_compl_volume Ω hΩ A
+    have hp := mul_le_mul_of_nonneg_right hiso hlog
+    nlinarith
+
+/-! ## Tests and controls -/
+
+/-- Tightness at `L = 2`: the full row `{(0, 0), (0, 1)}` has boundary `2` and
+`2 * min 2 2 = 4 = 2²`, so the constant `2` cannot be raised. -/
+theorem isoperimetry_equality_two_by_two :
+    boundary ({(0, 0), (0, 1)} : Finset (Vertex 2)) = 2 ∧
+      (2 * min ({(0, 0), (0, 1)} : Finset (Vertex 2)).card
+        ({(0, 0), (0, 1)} : Finset (Vertex 2))ᶜ.card : ℝ) =
+        boundary ({(0, 0), (0, 1)} : Finset (Vertex 2)) ^ 2 := by
+  have hb : boundary ({(0, 0), (0, 1)} : Finset (Vertex 2)) = 2 := by
+    norm_num [boundary, Targets.HolographicEntropyCone.cut, grid, ForwardAdjacent,
+      Fintype.sum_prod_type, Fin.sum_univ_two]; norm_cast
+  refine ⟨hb, ?_⟩
+  rw [hb]
+  have h1 : ({(0, 0), (0, 1)} : Finset (Vertex 2)).card = 2 := by decide
+  have h2 : ({(0, 0), (0, 1)} : Finset (Vertex 2))ᶜ.card = 2 := by decide
+  rw [h1, h2]
+  norm_num
+
+-- The law applies to the Bell-pair grid state at `{(0, 1)}` (entropy `log 2`, boundary `2`).
+example : vonNeumannEntropy bellGridState ({(0, 1)} : Finset (Vertex 2)) ≤
+    (Real.log (2 : ℕ) / 2) * boundary ({(0, 1)} : Finset (Vertex 2)) ^ 2 :=
+  vonNeumannEntropy_le_half_log_boundary_sq bellGridState bellGridState_norm _
+
+-- PROBE 1 (verbatim)
+set_option linter.style.longLine false in
+example (L q : ℕ) (c : Configuration L q) (C : ℝ) (hC : 0 < C) : IsGridHamiltonian 1 (productOnsite c) (fun _ => 0) ∧ UniqueGround (Hamiltonian (productOnsite c) (fun _ => 0)) (productGround c) 0 ∧ FullSystemGap (Hamiltonian (productOnsite c) (fun _ => 0)) (productGround c) 0 1 ∧ ∀ A : Finset (Vertex L), vonNeumannEntropy (productGround c) A ≤ C * boundary A := ⟨productHamiltonian_isGrid c, productHamiltonian_uniqueGround c, productHamiltonian_gap c, fun A => by rw [vonNeumannEntropy_productGround]; exact mul_nonneg hC.le (Targets.HolographicEntropyCone.cut_nonneg _ _)⟩
+
+-- PROBE 2 (verbatim)
+set_option linter.style.longLine false in
+example (L q : ℕ) (Ω : State L q) (hΩ : ‖Ω‖ = 1) (A : Finset (Vertex L)) (C : ℝ) : vonNeumannEntropy Ω ∅ ≤ C * boundary (∅ : Finset (Vertex L)) ∧ vonNeumannEntropy Ω Finset.univ ≤ C * boundary (Finset.univ : Finset (Vertex L)) ∧ vonNeumannEntropy Ω Aᶜ = vonNeumannEntropy Ω A := by refine ⟨?_, ?_, vonNeumannEntropy_compl Ω hΩ A⟩ <;> [simp [vonNeumannEntropy_empty Ω hΩ, boundary, Targets.HolographicEntropyCone.cut_empty]; simp [vonNeumannEntropy_univ Ω hΩ, boundary, Targets.HolographicEntropyCone.cut]]
+
+-- PROBE 3 (verbatim)
+set_option linter.style.longLine false in
+example (C : ℝ) (h : ∀ (hv : Vertex 2 → Operator 2 2) (he : Edge 2 → Operator 2 2) (Ω : State 2 2) (E₀ : ℝ), IsGridHamiltonian 2 hv he → UniqueGround (Hamiltonian hv he) Ω E₀ → FullSystemGap (Hamiltonian hv he) Ω E₀ 1 → ∀ A : Finset (Vertex 2), vonNeumannEntropy Ω A ≤ C * boundary A) : Real.log 2 ≤ C * boundary ({(0, 1)} : Finset (Vertex 2)) := by have hg := bellGrid_ground_gap; have hA := h bellOnsite bellInteraction bellGridState 0 hg.1 hg.2.1 hg.2.2 {(0, 1)}; rwa [bellGridState_entropy] at hA
+
+-- PROBE 3 companion (verbatim)
+set_option linter.style.longLine false in
+example : boundary ({(0, 1)} : Finset (Vertex 2)) = 2 := by norm_num [boundary, Targets.HolographicEntropyCone.cut, grid, ForwardAdjacent, Fintype.sum_prod_type, Fin.sum_univ_two]; norm_cast
+
+-- The 2 × 2 grid `UniformAreaLaw` body at q = 2, J = 2, Δ = 1 forces C ≥ log 2 / 2.
+set_option linter.style.longLine false in
+example (C : ℝ) (h : ∀ (hv : Vertex 2 → Operator 2 2) (he : Edge 2 → Operator 2 2) (Ω : State 2 2) (E₀ : ℝ), IsGridHamiltonian 2 hv he → UniqueGround (Hamiltonian hv he) Ω E₀ → FullSystemGap (Hamiltonian hv he) Ω E₀ 1 → ∀ A : Finset (Vertex 2), vonNeumannEntropy Ω A ≤ C * boundary A) : Real.log 2 / 2 ≤ C := by
+  have hg := bellGrid_ground_gap
+  have hA := h bellOnsite bellInteraction bellGridState 0 hg.1 hg.2.1 hg.2.2 {(0, 1)}
+  have hb : boundary ({(0, 1)} : Finset (Vertex 2)) = 2 := by
+    norm_num [boundary, Targets.HolographicEntropyCone.cut, grid, ForwardAdjacent, Fintype.sum_prod_type, Fin.sum_univ_two]; norm_cast
+  rw [bellGridState_entropy, hb] at hA
+  linarith
+
+#check @zeroHamiltonian_gap_control
+#check vonNeumannEntropy_le_half_log_boundary_sq
+assert_pure_kernel exists_flip_aux
+assert_pure_kernel exists_flip
+assert_pure_kernel exists_rowEdge_crossing
+assert_pure_kernel exists_colEdge_crossing
+assert_pure_kernel exists_crossingEdge_of_mem_rowsCrossing
+assert_pure_kernel exists_crossingEdge_of_mem_colsCrossing
+assert_pure_kernel card_rowsCrossing_add_card_colsCrossing_le
+assert_pure_kernel crosses_compl_iff
+assert_pure_kernel card_crossingEdge_compl
+assert_pure_kernel four_mul_card_le_crossing_sq_of_noFullLine
+assert_pure_kernel le_card_crossingEdge_of_full_rows
+assert_pure_kernel le_card_crossingEdge_of_full_cols
+assert_pure_kernel two_mul_min_card_le_crossing_sq
+assert_pure_kernel two_mul_min_card_le_boundary_sq
+assert_pure_kernel vonNeumannEntropy_le_half_log_boundary_sq
+assert_pure_kernel isoperimetry_equality_two_by_two
+end PhysProof.GridAreaLaw
