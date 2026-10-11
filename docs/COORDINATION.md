@@ -103,7 +103,8 @@ during active work. An **expired claim continues to block** overlapping writers.
 Expiry means the heartbeat is old; it does not establish abandonment, a dead
 process, a clean checkout, or permission to delete anything. Resume only with
 the valid token in the owning worktree. A token/worktree mismatch requires
-an explicit handoff, not a replacement claim.
+an explicit handoff or the integrator's audited recovery below before a new
+claim can own the scope.
 
 The owner can hand off to a recipient's separately prepared worktree. Commit
 the owned scope, push the exact tip to `origin`, and create the recipient's
@@ -125,10 +126,12 @@ token becomes invalid. A stale-token error points to the current owner's branch
 and worktree without disclosing its replacement token. Preserve unfinished
 files before changing ownership.
 If the owner or token is unavailable, stop writes to the overlapping scope and
-escalate to the integrator/user for an evidence-based recovery; there is no
-automatic expired-claim reclamation. `release --task ... --token ...` explicitly
-ends ownership and retains history. Release only after handoff/disposition is
-recorded and the old worker has stopped writing that scope.
+escalate to the integrator/user for the audited `recover` procedure below;
+there is no automatic expired-claim reclamation. An absent token is an audit
+assertion by the caller, not something the registry can prove.
+`release --task ... --token ...` explicitly ends ownership and retains history.
+Release only after handoff/disposition is recorded and the old worker has
+stopped writing that scope.
 
 The legacy `.proof-claims.json` remains an integrator-owned dispatch/result
 file. The integrator's designated batch coordinator applies its locked planner
@@ -142,6 +145,64 @@ There is no guaranteed automatic Codex-to-Claude message delivery. Registry
 state, submitted commits and evidence are the inspectable handoff surface.
 Check them when choosing/resuming work and before integration. A recorded
 handoff is not evidence that the recipient has read or accepted it.
+
+## Integrator dispositions
+
+The explicitly designated integrator can close a claim after verified landing
+with `integrate`, or resolve an unavailable owner/token through an approved,
+evidence-backed `recover`. Both commands require
+`PHYSPROOF_COORDINATION_ROLE=integrator`, a nonblank `PHYSPROOF_AGENT`, and a
+nonblank `--authorization` identifying the explicit integrator assignment or
+recovery approval. The role marker and authorization text are cooperative
+assertions recorded for review; they do not authenticate user approval or
+establish a lifecycle lease. The user's explicit integrator designation still
+applies. Expiry alone never authorizes recovery.
+
+Illustrative commands from the designated integrator's checkout:
+
+```sh
+export PHYSPROOF_COORDINATION_ROLE=integrator
+export PHYSPROOF_AGENT="Claude Code integrator"
+git fetch origin refs/heads/main:refs/remotes/origin/main
+python3 scripts/coordination.py integrate --task spectral-lemma \
+  --authorization "<explicit-integrator-assignment-reference>"
+python3 scripts/coordination.py recover --task unavailable-owner-task \
+  --reason "<why-recovery-is-needed-and-how-work-is-preserved>" \
+  --authorization "<explicit-recovery-approval-reference>" \
+  --evidence META/recovery/review.json \
+  --evidence META/recovery/preservation-receipt.json
+```
+
+`integrate` accepts a submitted task only. It verifies that the recorded
+submission commit exists, that its actual Git tree matches the stored tree,
+and that this commit is an ancestor of the exact pinned
+`refs/remotes/origin/main` commit. Fetch first: the command does not fetch and
+cannot establish remote freshness from a stale local tracking ref. The fetch
+refspec must cover `main`; the explicit refspec above works even when the
+configured fetch refspec omits it. Its audit records the pinned main commit.
+This closes the registry reservation after landing; it neither performs the merge nor certifies scientific review,
+required build/smoke checks or publication.
+
+`recover` requires a nonblank reason and at least one `--evidence` path; repeat
+the option for additional evidence. Each evidence file must exist in the
+caller's worktree and is hashed. Git administrative paths and symlink aliases
+are refused. Record the owner-contact or approval reference, the prior task
+state, what work is preserved and its retained recovery ref, and the intended
+next owner or final disposition. These local file hashes do not establish
+that evidence is committed; stronger submission-evidence binding remains
+separate work. Preserve unfinished work and arrange for the old worker to
+stop writing before a new claim starts.
+
+Neither command needs or returns the old owner token. Both rotate it without
+disclosing the replacement, set registry state to `released`, and retain the
+owner, worktree, branch and submission information. The disposition is
+`integrated` or `recovered`; history uses action `release` plus the disposition
+so older readers still recognize the terminal state. The audit records the
+actor, caller worktree and branch, authorization, reason/evidence as applicable,
+previous state and pinned main commit for integration. Stale tokens can no
+longer update the task. Files, refs and worktrees are preserved: neither command
+performs cleanup, stops another process or fences arbitrary shell writes.
+Owner-reviewed cleanup remains the separate procedure below.
 
 ## Validation and handoff
 

@@ -1,0 +1,23 @@
+test_alias_created_after_claim_cannot_validate_or_submit (__main__.Ownership.test_alias_created_after_claim_cannot_validate_or_submit) ... ok
+test_changed_branch_cannot_use_existing_claim (__main__.Ownership.test_changed_branch_cannot_use_existing_claim) ... ok
+test_corruption_fails_closed (__main__.Ownership.test_corruption_fails_closed) ... ok
+test_dependency_and_base_validation (__main__.Ownership.test_dependency_and_base_validation) ... ok
+test_dirty_submission_refused_and_evidence_hashed (__main__.Ownership.test_dirty_submission_refused_and_evidence_hashed) ... ok
+test_duplicate_json_keys_do_not_silently_drop_claims (__main__.Ownership.test_duplicate_json_keys_do_not_silently_drop_claims) ... ok
+test_eight_processes_have_one_winner (__main__.Ownership.test_eight_processes_have_one_winner) ... ok
+test_expiry_does_not_reassign_or_destroy (__main__.Ownership.test_expiry_does_not_reassign_or_destroy) ... ok
+test_handoff_fences_previous_owner_and_requires_pushed_tip (__main__.Ownership.test_handoff_fences_previous_owner_and_requires_pushed_tip) ... ok
+test_handoff_refuses_dirty_recipient_and_retains_owner (__main__.Ownership.test_handoff_refuses_dirty_recipient_and_retains_owner) ... ok
+test_handoff_refuses_recipient_alias_and_retains_owner (__main__.Ownership.test_handoff_refuses_recipient_alias_and_retains_owner) ... ok
+test_literal_pathspec_filename_is_checked_for_dirt (__main__.Ownership.test_literal_pathspec_filename_is_checked_for_dirt) ... ok
+test_malformed_fields_fail_closed_without_rewriting (__main__.Ownership.test_malformed_fields_fail_closed_without_rewriting) ... ok
+test_overlapping_corrupt_records_fail_closed (__main__.Ownership.test_overlapping_corrupt_records_fail_closed) ... ok
+test_path_escape_alias_and_integrator_paths_refused (__main__.Ownership.test_path_escape_alias_and_integrator_paths_refused) ... ok
+test_release_retains_history_and_allows_next_owner (__main__.Ownership.test_release_retains_history_and_allows_next_owner) ... ok
+test_shared_scope_and_directory_collision (__main__.Ownership.test_shared_scope_and_directory_collision) ... ok
+test_wrong_worktree_cannot_release (__main__.Ownership.test_wrong_worktree_cannot_release) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 1.056s
+
+OK
