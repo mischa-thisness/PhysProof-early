@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-10-11T20:25:57.803125+00:00",
+  "author": "Codex research agent",
+  "session": 938,
+  "investigation": "hydrogen-docs-refresh",
+  "review_type": "Final scoped review of authored documentation; not independent review of my prior edits.",
+  "source_revision": "ccae87fc35bcb2e6c73f69d2505da24d40b14f0c",
+  "status": "pass_after_concrete_prose_corrections",
+  "documents": [
+    {
+      "path": "README.md",
+      "sha256": "41a0253c239057b996d9736ba8a8fffb980e5c172fbc4dec7d1460d18af0dd45",
+      "authored_text_sha256": "68c8fff66863a6ab45f7bc225fa0feec2f40ee8104303e0d8a3a1950d7dffa27",
+      "appropriate_to_finish_scope": true,
+      "changed_in_this_final_pass": true
+    },
+    {
+      "path": "ROADMAP.md",
+      "sha256": "d74e2bd0d5940c94f48d2104b58f07bfd895ed99541fe696670cebbef8f3b732",
+      "authored_text_sha256": "25c6b74a48b70744996e32bb03e1ad9dccd7a05d1f4d18632fe26022d536a462",
+      "appropriate_to_finish_scope": true,
+      "changed_in_this_final_pass": false
+    },
+    {
+      "path": "OPERATIONS.md",
+      "sha256": "cd12baf98d4253a12ab1bde053f018239afb27667f4dbe54562dcb6846ff1b22",
+      "authored_text_sha256": "049f9d80540bf6ea6ed16c297de9786a536f96c37e11e1b94367ddd48ba71825",
+      "appropriate_to_finish_scope": true,
+      "changed_in_this_final_pass": false
+    },
+    {
+      "path": "docs/VALIDATION-AS-PROOF.md",
+      "sha256": "2bd54f3f7284d03503361bc0f12e6ed0bdbb96d05abf98283f78769a50582ccd",
+      "authored_text_sha256": "2bd54f3f7284d03503361bc0f12e6ed0bdbb96d05abf98283f78769a50582ccd",
+      "appropriate_to_finish_scope": true,
+      "changed_in_this_final_pass": false
+    },
+    {
+      "path": "docs/ARCHITECTURE.md",
+      "sha256": "7c607ceef5526c01c7159175a7eacd9295a36394ea5674bf12ab0dd95d8b3c86",
+      "authored_text_sha256": "43cc4f373325e390cf3d6279fd7b58663ccc5086c4d81590aa677d184c2f72cf",
+      "appropriate_to_finish_scope": true,
+      "changed_in_this_final_pass": false
+    },
+    {
+      "path": "docs/QUICKSTART.md",
+      "sha256": "1a9f79e17d1c70e1c090ba6f39e4c03c7e0b42489f2b7e487fba7d775d63c6e0",
+      "authored_text_sha256": "4f4fb4bf1a225e127e65f6c317312cb9c0d2334f7a5d87aa7e4af96c0b1df6ee",
+      "appropriate_to_finish_scope": true,
+      "changed_in_this_final_pass": true
+    },
+    {
+      "path": "docs/AUDIT-PROTOCOL.md",
+      "sha256": "d2088abfd0d103b44064eff415251f5fe03dca2165359c54303d74fcec7d1378",
+      "authored_text_sha256": "3460146bd3f7b218496cb7fe78ae1de2f8b21369e858ae553b900c574849b5d5",
+      "appropriate_to_finish_scope": true,
+      "changed_in_this_final_pass": false
+    },
+    {
+      "path": "docs/PITCHES.md",
+      "sha256": "204be555428f7770e18c12d4c33cd39d9670919525567290a093dc44b5a32894",
+      "authored_text_sha256": "33570eaf9061b1fa4863cf37dab16a53c1be1911dfad54805ae4a6b7b3f63372",
+      "appropriate_to_finish_scope": true,
+      "changed_in_this_final_pass": false
+    },
+    {
+      "path": "docs/DASHBOARD-GUIDE.md",
+      "sha256": "30c15373383d1a550c4d20add7267ee5508ee7a1f199eea85ac6e093d987bfc1",
+      "authored_text_sha256": "30c15373383d1a550c4d20add7267ee5508ee7a1f199eea85ac6e093d987bfc1",
+      "appropriate_to_finish_scope": true,
+      "changed_in_this_final_pass": false
+    }
+  ],
+  "scope_checks": [
+    {
+      "claim": "All known physics covered",
+      "result": "not_claimed",
+      "evidence": "docs/VALIDATION-AS-PROOF.md explicitly leaves all-known-physics coverage open; README identifies registered comparisons and assembly limits."
+    },
+    {
+      "claim": "Project axioms experimentally validated",
+      "result": "not_claimed",
+      "evidence": "README, ROADMAP, OPERATIONS and AUDIT-PROTOCOL distinguish measured proof dependence from experimental confirmation. Validation methodology states agreement does not prove axioms; finite-mass law is specified, not derived from project axioms."
+    },
+    {
+      "claim": "Benchmark rows are new independent measurements",
+      "result": "not_claimed_after_two_README_labels_corrected",
+      "evidence": "Mixed apparatus, fit, computation, reference and negative-control categories are explicit. Hydrogen correction certificates add no observation; ROADMAP and methodology say so."
+    },
+    {
+      "claim": "Local successful build is a fresh independent replay",
+      "result": "not_claimed",
+      "evidence": "Guide keeps local-build receipt, exact-commit replay and publication separate; README refers to dated receipts for specified inputs."
+    },
+    {
+      "claim": "Finite-mass numerical envelope is a full physical remainder",
+      "result": "not_claimed",
+      "evidence": "ROADMAP and methodology explicitly retain higher recoil/radiative/finite-size and measurement/covariance obligations; omitted-correction combination is not a fitted prediction or isolated Lamb shift."
+    }
+  ],
+  "concrete_corrections": [
+    {
+      "path": "README.md",
+      "detail": "Changed remaining mixed-corpus labels from experiments to benchmark rows, and replaced A4 backed-by-full-corpus implication with alongside-the-broader-corpus; A4 source instantiates nine entries."
+    },
+    {
+      "path": "docs/QUICKSTART.md",
+      "detail": "Changed experiment count label to benchmark rows; synchronized six-kind table with actual seven-kind modal, including sorry-transitive and classifier scope."
+    }
+  ],
+  "supporting_sources": [
+    {
+      "path": "PhysProof/Validation/Unified.lean",
+      "sha256": "9c6a377118082a2c3a21f7b76e809af7836ac4f3e8298410c101147fe7505959"
+    },
+    {
+      "path": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+      "sha256": "ff434e8c2e26f1bb10453122a0842d94751618c4ce6e1a96b1cfb166a34bf520"
+    },
+    {
+      "path": "PhysProof/Foundations/Awareness/Empirical.lean",
+      "sha256": "210d37b72cdc9d123d7a80182eaa1edbd1296c2d6299de334642284f72a2a964"
+    },
+    {
+      "path": "dashboard/src/html/client-app.js",
+      "sha256": "f46f2d6cc8317b0547bc6685d07cb4b2ed1a30254f8233f5061d8c4197b63fda"
+    },
+    {
+      "path": "scripts/build-unified-validation.py",
+      "sha256": "1b314b46d76129812e7cee3cfa3f0165f1b25f7740b88f5cabb8fd8cfc3a9a78"
+    },
+    {
+      "path": "scripts/build-progress-observatory.py",
+      "sha256": "249951a9525d9b7474b337ea3b681f5bc0e8c34ce2b103a5f58a97fd1ea533bd"
+    }
+  ],
+  "validation": {
+    "git_diff_check_exit": 0,
+    "all_AUTO_STATE_blocks_preserved_this_pass": true,
+    "prior_audit_receipts_unchanged": true
+  },
+  "limits": [
+    "Final review covers the hydrogen/validation/build-evidence and directly related dashboard documentation changes, not every unrelated claim in these manuals.",
+    "No source, Lean, generators, generated markers, historical journals, papers, build status, review status or publication evidence changed.",
+    "Current generator and browser verification remain with parent/integrator."
+  ],
+  "prior_audits": [
+    {
+      "path": "META/hydrogen-recoil-936/finish-2026-10-11/docs-audit.json",
+      "sha256": "db3d1a7813fee2fd5155095f631153d18943d2a0982a69e23405ac2e4fa37399"
+    },
+    {
+      "path": "META/hydrogen-recoil-936/finish-2026-10-11/dashboard-docs-followup.json",
+      "sha256": "2ab45ec07490ae10d9fd698ba50cbc7fa4eb69af384dfedbd138766f16984cd5"
+    }
+  ]
+}

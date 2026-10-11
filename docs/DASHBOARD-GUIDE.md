@@ -13,19 +13,21 @@ Live at **https://physproof.thisness.us/**
 |-------|-----------|-------------|
 | `/` | **Graph** | Interactive dependency graph of every `.sorry-db` node across phases 0-11 (431 as of 2026-09-07; the figure moves with the tree, so read it from `.sorry-db` rather than from this table -- the "~360" printed here until the 2026-09-07 audit had been stale by ~70 nodes). Click to inspect. Top of view carries the **Living Lighthouse** rotating hero card (today's proof / open question / honest count today / session trajectory; auto-rotates 30 s). |
 | `/live` | **Live** | Real-time session activity feed with event filtering. |
-| `/sorrys` | **Sorrys** (More menu + bottom-tab) | **Wall of Open Sorrys** (audit follow-up F2). Masonry card grid of every open/stuck sorry with priority/cascade/triage badges. Filter by pillar, difficulty, status. Includes a **Good-First-Sorrys lane** (filter chip): trivial/easy + not poisoned + not vacuous, **excluding** any sorry whose sketch is below 30% complete. A sketch is not *required* -- with `.sketch-db.json` empty (as it has been since ~s251) every trivial/easy, non-poisoned, non-vacuous open sorry qualifies. Before 2026-09-07 the exclusion could not fire at all: the view read `sk.completion`/`sk.proved`/`sk.steps` while the generator emits `progress`/`proved_steps`/`total_steps`. Click navigates to graph and opens the detail panel. |
-| `/glossary` | (More menu) | Deep-linkable glossary page generated from `dashboard/src/data/glossary-entries.json`; Cmd-K searchable. |
-| `/openai-math` | **OpenAI math sidequest** (More menu / Cmd-K / stick-bug hint) | Searchable 372-family source audit, ranked integration actions, stale-claim dispositions and downloadable verification receipts. Original audit and authored status live in `META/openai-math-review-2026-10-06/`; `scripts/build-openai-math-dashboard.py` generates `/api/openai-math` data on every dashboard build. Source inspection, local builds and independent replay remain separate evidence grades. |
-| `/atlas` | **Proof Atlas** (More menu / Cmd-K / Graph controls) | **Proof Atlas (s851).** Standalone GPU (WebGL2) page — every module *and every declaration* of the Lean source on one polar map: radius = dependency depth above the Mathlib bedrock, angle = curated continent, colour = honest-count status / trust level, size = fan-in, edges = the compiler's own `.ilean` reference index. Three semantic-zoom bands, inspect panel per declaration, ancestry pulse, session time-lapse. Not an SPA view — its own shell + script (`dashboard/src/atlas/`), see the **Proof Atlas** section below. |
-| `/awareness` | **Awareness** (More menu) | The Participatory Proof paper (April 2026). |
-| `/awareness/live` | (More menu) | **AWARENESS Live (F4).** Four panels with live evaluation of A1 (Alphabetization Closure), A2 (Thermodynamic Grounding — currently CONDITIONAL), A3 (Honest Self-Accounting — bucket counts from `.proof-kind-summary.json`), A4 (Empirical Coupling). Carries the paper §4 negative-claim disclaimer. |
-| `/falsifiers` | (More menu) | **How would PhysProof be wrong? (F5).** Curated falsifiers across pillars with status pills (UNFALSIFIED · UNTESTED · WOULD FALSIFY · TESTED PASSED). Each entry carries the falsifier description, anchor files, and pillar tag. |
-| `/lessons` | (More menu) | **Lessons Learned (F10).** Insights extracted from the cognitive event stream — `discovery` / `pivot` / `calibration` / `counterexample` / `pattern` / `insight` events. Filterable, deduplicated. |
-| `/honest-history` | (More menu) | **Honest-Count Trajectory (F6).** SVG line chart of cumulative proved over sessions, annotated at known framework inflection points (s247 / s273 / s308 / s392), plus today's bucket composition as a stacked bar. |
-| `/axiom-simulator` | (More menu) | **Axiom-Discharge Simulator (F7).** Pick any axiom from a sortable list; right pane shows trust level (L0–L5), retirement plan, justification, and projected unlocks. Strategic-triage tool. |
+| `/papers` | **Papers** (primary navigation / phone More) | Companion papers, pillar papers, first-person essays, proof stories and reading tools. |
+| `/validation` | **Unified Validation** (Explore menu / phone More / Cmd-K) | Registered benchmark comparisons, reviewed derivation trails, aggregate theorems and separately graded build evidence. |
+| `/sorrys` | **Sorrys** (Explore menu / phone More sheet) | **Wall of Open Sorrys** (audit follow-up F2). Masonry card grid of every open/stuck sorry with priority/cascade/triage badges. Filter by pillar, difficulty, status. Includes a **Good-First-Sorrys lane** (filter chip): trivial/easy + not poisoned + not vacuous, **excluding** any sorry whose sketch is below 30% complete. A sketch is not *required* -- with `.sketch-db.json` empty (as it has been since ~s251) every trivial/easy, non-poisoned, non-vacuous open sorry qualifies. Before 2026-09-07 the exclusion could not fire at all: the view read `sk.completion`/`sk.proved`/`sk.steps` while the generator emits `progress`/`proved_steps`/`total_steps`. Click navigates to graph and opens the detail panel. |
+| `/glossary` | (Papers gallery / Cmd-K) | Deep-linkable glossary page generated from `dashboard/src/data/glossary-entries.json`; Cmd-K searchable. |
+| `/openai-math` | **OpenAI math sidequest** (Explore menu / phone More / Cmd-K / stick-bug hint) | Searchable 372-family source audit, ranked integration actions, stale-claim dispositions and downloadable verification receipts. Original audit and authored status live in `META/openai-math-review-2026-10-06/`; `scripts/build-openai-math-dashboard.py` generates `/api/openai-math` data on every dashboard build. Source inspection, local builds and independent replay remain separate evidence grades. |
+| `/atlas` | **Atlas** (primary navigation / phone More / Cmd-K / Graph controls) | **Proof Atlas (s851).** Standalone GPU (WebGL2) page — every module *and every declaration* of the Lean source on one polar map: radius = dependency depth above the Mathlib bedrock, angle = curated continent, colour = honest-count status / trust level, size = fan-in, edges = the compiler's own `.ilean` reference index. Three semantic-zoom bands, inspect panel per declaration, ancestry pulse, session time-lapse. Not an SPA view — its own shell + script (`dashboard/src/atlas/`), see the **Proof Atlas** section below. |
+| `/awareness` | **Awareness** (Papers gallery / Cmd-K) | The Participatory Proof paper (April 2026). |
+| `/awareness/live` | (Explore menu / phone More) | **AWARENESS Live (F4).** Four panels with live evaluation of A1 (Alphabetization Closure), A2 (Thermodynamic Grounding — currently CONDITIONAL), A3 (Honest Self-Accounting — bucket counts from `.proof-kind-summary.json`), A4 (Empirical Coupling). Carries the paper §4 negative-claim disclaimer. |
+| `/falsifiers` | (Explore menu / phone More) | **How would PhysProof be wrong? (F5).** Curated falsifiers across pillars with status pills (UNFALSIFIED · UNTESTED · WOULD FALSIFY · TESTED PASSED). Each entry carries the falsifier description, anchor files, and pillar tag. |
+| `/lessons` | (Explore menu / phone More) | **Lessons Learned (F10).** Insights extracted from the cognitive event stream — `discovery` / `pivot` / `calibration` / `counterexample` / `pattern` / `insight` events. Filterable, deduplicated. |
+| `/honest-history` | (Explore menu / phone More) | **Honest-Count Trajectory (F6).** SVG line chart of cumulative proved over sessions, annotated at known framework inflection points (s247 / s273 / s308 / s392), plus today's bucket composition as a stacked bar. |
+| `/axiom-simulator` | (Explore menu / phone More) | **Axiom-Discharge Simulator (F7).** Pick any axiom from a sortable list; right pane shows trust level (L0–L5), retirement plan, justification, and projected unlocks. Strategic-triage tool. |
 | `/progress` | **Progress** (primary navigation + Live status row) | Mathematical progress observatory — see **Mathematical progress observatory** below. |
-| `/roadmap` | **Roadmap** (Live status row + Explore menu) | `ROADMAP.md` as published, rendered with the journals' markdown renderer (`renderMd`). Beside every decision id written in a list item as ``(`decision-id` …)`` it shows that decision's current status (open / answered / resolved / revised / verified, conflicting records, or no record) from `/api/session-continuity`; unavailable records show as "status unknown", never as "no record". Data: `push-dashboard.sh` sends `ROADMAP.md` (with the last commit that touched it and an uncommitted flag) as `roadmap`; the Worker stores KV `roadmap` and serves `/api/roadmap`. Before the first sync after a code deploy, `/api/roadmap` serves the copy `esbuild.config.mjs` bundled at build time, labelled "Not yet synced". Client code: `dashboard/src/html/roadmap.js`; tests: `tests/roadmap-api.mjs`, `tests/roadmap-rendering.js`. |
-| `/feed.xml`, `/atom.xml`, `/heartbeats.xml` | (More menu / URL) | RSS / Atom / heartbeats feeds of recent events. |
+| `/roadmap` | **Roadmap** (Live status row / Cmd-K) | `ROADMAP.md` as published, rendered with the journals' markdown renderer (`renderMd`). Beside every decision id written in a list item as ``(`decision-id` …)`` it shows that decision's current status (open / answered / resolved / revised / verified, conflicting records, or no record) from `/api/session-continuity`; unavailable records show as "status unknown", never as "no record". Data: `push-dashboard.sh` sends `ROADMAP.md` (with the last commit that touched it and an uncommitted flag) as `roadmap`; the Worker stores KV `roadmap` and serves `/api/roadmap`. Before the first sync after a code deploy, `/api/roadmap` serves the copy `esbuild.config.mjs` bundled at build time, labelled "Not yet synced". Client code: `dashboard/src/html/roadmap.js`; tests: `tests/roadmap-api.mjs`, `tests/roadmap-rendering.js`. |
+| `/feed.xml`, `/atom.xml`, `/heartbeats.xml` | (Live journal / heartbeat RSS links, Cmd-K for `/feed.xml`, or URL) | RSS / Atom / heartbeats feeds of recent events. |
 
 Legacy `/paradigm` and `/learn` are **gone**, not redirected: the worker has no handler for either and both answer `404`. The plain-text mode `/text` / `/text.txt` (F15) was removed in the same s581-583 commit (`b1b89df61`, which deleted 205 lines from `dashboard/src/index.js`) and also answers `404`. This table listed all three as live until the 2026-09-07 dashboard audit checked them against the running worker.
 
@@ -33,7 +35,7 @@ Curated critical-path (milestone storyline) edges render in the `--edge-critical
 
 ### Cmd-K command palette (audit follow-up #26)
 
-Press `Cmd-K` (or `Ctrl-K` on Linux/Windows, or `/` anywhere outside a text input) to open a command palette. Searches: routes (Graph / Live / Sorrys / Awareness / etc.), all graph nodes, all open/stuck sorrys, the glossary, and the RSS feed. Arrow keys navigate, Enter selects, Esc closes. Implemented in `openCommandPalette()` / `renderCommandPaletteResults()` in `shell.js`.
+Press `Cmd-K` (or `Ctrl-K` on Linux/Windows, or `/` anywhere outside a text input) to open a command palette. Searches routes, graph nodes, the first 200 open/stuck sorry entries, glossary entries and the RSS feed. Once the declaration index has loaded, queries of at least two characters also search source files and declarations. Arrow keys navigate, Enter selects, Esc closes. Implemented in `openCommandPalette()` / `renderCommandPaletteResults()` in `client-app.js`.
 
 The honest-count surface is the proof-kind modal documented under **Status Bar** (the proved-stat pill is clickable); the standalone honest-count header banner was removed.
 
@@ -43,9 +45,11 @@ First-visit-to-graph orientation card (cookie-gated). Three lines of value prop 
 
 ### Header IA & navigation
 
-`renderHeader()` exposes Graph / Live in `navLinks` (exactly two top-nav links). Every other route — Sorrys, Awareness, AWARENESS-Live, falsifiers, In-Verse Elephant, lessons, honest-history, axiom-simulator, glossary, RSS feed — lives in the **More** popover. The bottom-tab bar (phone-only) has Graph / Live / Journals / Heartbeats / **More**. URL-only routes are no longer hidden.
+`renderHeader()` defines the primary links **Graph / Live / Papers / Atlas / Progress** in `navLinks`, alongside Search and **Explore**. The phone bottom-tab bar has **Graph / Live / Journals / Heartbeats / More**; Journals and Heartbeats are subviews of `/live`.
 
-**One navigation model, all tiers (s851).** The More popover (`#nav-more-btn`, desktop + tablet) and the phone bottom-tab More sheet (`#tab-more-toggle`) both render from `renderMoreMenuHtml()` over four arrays near `VIEW_IDS` in `client-app.js`: `PP_MORE_ROUTES` (secondary SPA routes + glossary + feeds), `PP_PAPERS` (all 11), `PP_ESSAYS` (milestone essays), `PP_DOCS` (CLAUDE.md / Claude.Nature / README / source / analytics / privacy). **Adding a route or paper is one entry in one array** — it appears on every tier at once. Before this the phone hardcoded its own list and had drifted to 6 of 11 papers, while the tablet had no menu at all: six routes were keyboard-only there. Menu clicks are delegated through `bindMoreMenu()`; entries carrying `view:` navigate in-SPA via `navigateTo` instead of reloading. The phone hamburger (`initMobileMenu`) is gone — its contents are the Docs and Proof Stories sections of the same menu.
+The desktop/tablet Explore popover (`#nav-more-btn`) and phone More sheet (`#tab-more-toggle`) use `renderMoreMenuHtml()` in `client-app.js`. Its Pages section supplies Papers, Atlas and Progress, while grouped entries from `PP_MORE_ROUTES` and `PP_DOCS` supply additional tools and documents. `PP_READING_TOOL_HREFS` excludes tools already available in the Papers gallery; Roadmap and RSS retain their Live links. Papers and proof stories are catalogued by `PP_PAPERS`, `PP_PILLARS`, `PP_FIRST_PERSON` and `PP_ESSAYS`, rather than copied into the menu. Check the relevant renderer when adding a destination: an array entry can deliberately be filtered out of Explore. Menu clicks are delegated through `bindMoreMenu()`; entries carrying `view:` navigate in-SPA via `navigateTo`.
+
+**Historical navigation audit (s851).** Before the shared menu builder, the phone hardcoded its own list and had drifted to 6 of 11 papers, while the tablet had no menu at all: six routes were keyboard-only there. The former phone hamburger (`initMobileMenu`) was removed.
 
 ### Responsive tiers (s851)
 
@@ -54,9 +58,9 @@ Three tiers, defined once in `dashboard/src/styles/responsive.js` (`RESPONSIVE_C
 | Tier | Width | Navigation | Live view | Graph |
 |------|-------|-----------|-----------|-------|
 | **phone** | ≤ 599 | bottom tab bar + More sheet | one panel at a time, Context strip collapsed above it | List by default, Graph on request |
-| **tablet** | 600–1023 | header Graph / Live / More ▾ + search icon | one panel at a time via `.live-subnav`, Context strip collapsed above it | Graph by default, List on request |
-| **desktop** | 1024–1279 | header nav + More ▾ | quadrants: Journal over Heartbeats beside Context over Recorded activity | SVG graph + sidebar |
-| **desktop** | ≥ 1280 | header nav + More ▾ | three columns: Journal, Recorded activity, Context over Heartbeats | SVG graph + sidebar |
+| **tablet** | 600–1023 | header primary links + Explore ▾ + Search | one panel at a time via `.live-subnav`, Context strip collapsed above it | Graph by default, List on request |
+| **desktop** | 1024–1279 | header primary links + Explore ▾ | quadrants: Journal over Heartbeats beside Context over Recorded activity | SVG graph + sidebar |
+| **desktop** | ≥ 1280 | header primary links + Explore ▾ | three columns: Journal, Recorded activity, Context over Heartbeats | SVG graph + sidebar |
 
 Load-bearing invariants:
 
@@ -121,17 +125,17 @@ Empirical coverage reads from `intelligence.experiment_benchmark` (via `/api/int
 **Empirical + derived pills (s724 redesign).** Both pills carry inline micro-viz
 and open hand-built report modals (no longer `renderMetricReport` specs):
 
-- **empirical** — experiment count + a micro column-silhouette (one thin column
-  per domain, height ∝ count) + amber `▲N` when rows are failing. Modal is an
-  instrument panel: verdict fact chips, the **precision ladder** (every
-  experiment at log₁₀(σ/|value|), 7 labeled domain rows spanning 15 orders of
-  magnitude), the flagged rows told honestly (lithium-7 open tension + 2
-  mutation-test mutants), per-domain accordion ledger with **band-dot verdict
-  charts** (proved band as cyan wash, measurement dot ± σ whiskers in status
-  color), a century-of-measurements decade chart, top-labs chips + DOI meter,
-  and the strict 1σ FORMAL_BOUNDS cross-join, each row with its own band-dot
-  chart. Data: `intelligence.experiment_benchmark` (needs `theory_bound` in
-  `_EB_ROW_FIELDS` for the per-row charts).
+- **empirical** — benchmark-record count, a domain micro-chart and an amber
+  flag count. The explorer in `html/validation-report.js` shows pass, flagged
+  and unscored totals, an uncertainty atlas, a searchable record list and a
+  selected-record inspector with source, stored uncertainty and stated band.
+  Domain and verdict filters preserve access to records without a plottable
+  relative uncertainty. Flagged rows retain their individual interpretations:
+  negative controls, model mismatches, refuted predictions or unresolved tensions.
+  The separate bundled-check view discloses its JavaScript comparison rules;
+  it is not a Lean rerun or a uniform confidence-level test. Data:
+  `intelligence.experiment_benchmark`; current totals come from its `stats` and
+  `experiments` fields, not from a frozen count in this guide.
 - **derived** — `⊢ N` + a micro meter of file coverage (`files_with/files_total`
   from `sorry_db.derived_bounds`). Modal: asserted→derived upgrade diagram, the
   **campaign waffle map** (one cell per Validation/ file, green depth = derived
@@ -139,13 +143,13 @@ and open hand-built report modals (no longer `renderMetricReport` specs):
   benchmark, joined on file *basename* — benchmark rows carry basenames while
   derived items carry full relative paths), theorem ledger grouped by file, and
   the honest-scope panel (idioms deliberately not counted). Chart builders are
-  the `vz*` helpers in `shell.js`; styles in `styles/base.js` under `.vz-*`.
+  the `vz*` helpers in `client-app.js`; styles in `styles/base.js` under `.vz-*`.
 - **axioms** (s724, same treatment) — count + micro stacked ordinal bar of the
   trust-level composition (single hue, monotone steps). Modal
   (`renderAxiomLedgerModal`): trust ladder L0–L5 with explicit empty-by-design
   rungs, blast-radius panel (node-trust distribution from
-  `intelligence.axiom_stats`, incl. the two-averages note — axiom mean 3.18 vs
-  node mean 2.3), where-they-live file bars, **untruncated** per-level ledger
+  `intelligence.axiom_stats`, with axiom-level and node-level means reported
+  separately), where-they-live file bars, **untruncated** per-level ledger
   (the old modal's 30-row cap hid 51 of Physics Extended's 81), retirement +
   `/axiom-simulator` link. Data-source note: push-dashboard ships the list as
   `intelligence.axioms` (+ `axiom_stats`); a read of `axiom_stratification`
@@ -173,8 +177,8 @@ and open hand-built report modals (no longer `renderMetricReport` specs):
   asks what they were never able to see. Main column: the **gap table**
   (`rgGapTableHtml` — nine blind spots against why a check on proof *form*
   cannot see them, one row per detector), the **severity ladder**
-  (`rgLadderHtml`) with the actionable cut marked, which is the whole argument
-  for why the headline reads 153 and not 588, and a **per-detector ledger**
+  (`rgLadderHtml`) with the actionable cut marked, explaining why the headline
+  counts critical/high findings rather than every finding, and a **per-detector ledger**
   (`rgLedgerHtml`) carrying each detector's question, a finding it actually
   returned, a shared-scale severity bar, and a `<details>` fold with that
   detector's own known weaknesses plus its gate status. Native-scale detectors
@@ -195,37 +199,40 @@ and open hand-built report modals (no longer `renderMetricReport` specs):
 | `calibration` | Scatter plot: predicted difficulty (x) vs actual difficulty from attempts (y). Green = exact, amber = off-by-1, red = off-by-2+ | `.sorry-db` sorrys with difficulty + attempts |
 | `strategies` | Horizontal bar chart: win rate per proof strategy (2+ uses). RECOMMENDED/AVOID verdicts | `.sorry-db` attempt history |
 
-**Proof-kind breakdown modal (session 247):** the `proved` stat pill itself is clickable. Clicking it opens a modal that splits the aggregate "proved" count into 5 honest buckets:
+**Proof-kind breakdown modal:** the `proved` stat pill opens the classification ledger. Its seven done-kinds are distinct from lifecycle states such as open or stuck:
 
-| Bucket | Color | Meaning |
-|--------|-------|---------|
-| **Genuine** | green | Proof does real mathematical work |
+| Kind | Color | Meaning |
+|------|-------|---------|
+| **Genuine** | green | Default classification when no detector fires; this label alone is not an independent semantic review |
 | **Specified** | cyan | Conditional-form: hypotheses include the conclusion |
-| **Axiom-discharged** | purple | Body is `some_axiom args` |
-| **Vacuous** | red | Exfalso-on-false-hypothesis or True-conclusion |
-| **Stuck** | amber | Open sorry blocked on external work |
+| **Axiom-discharged** | purple | Body directly invokes a project axiom for the conclusion |
+| **Vacuous** | red | Unsatisfiable hypothesis or content-free conclusion |
+| **Warrant-empty** | amber | Closure carries an axiom in the kernel-refuted registry |
+| **Inhabitation-only** | amber | Registered constant-witness statement with no failing input |
+| **Sorry-transitive** | red | Kernel closure contains `sorryAx`, even when the local body has no `sorry` |
 
-Data source: `.proof-kind-summary.json` (produced by `scripts/classify-proof-kind.py` during `make session`, `make end`, `make superend`). Bundled by `push-dashboard.sh` into `intelligence.proof_kind` on KV, served via `/api/intelligence`. The modal also lists "silent findings" (axiom-discharged theorems detected in source but not tracked in `.sorry-db`).
+The headline includes genuine, specified and axiom-discharged counts; the other four kinds are excluded. Any difference between the headline and classification-ledger totals is displayed. Data source: `.proof-kind-summary.json`, produced by `scripts/classify-proof-kind.py` in the metrics refresh pipeline, sent as `intelligence.proof_kind` through `/api/intelligence`. The modal also lists source findings that are not tracked in `.sorry-db`.
 
 The **burndown sparkline** (dual-line: green ascending, amber descending) appears inline in the stats bar. Click to open the full chart modal.
 
-### Narrative Banner
+### Historical narrative banner
 
-The live view (`/live`) shows a narrative banner at the top that auto-generates prose from the event stream:
+Earlier versions of `/live` generated a narrative banner from the event stream, with examples such as:
 
 - **Live session**: "3 proofs this session. Latest: spectral_gap. 2 pivots along the way."
 - **Stuck**: "Stuck on transferMatrix_contraction. 5 strategies explored so far."
 - **Idle**: "Resting. 101 sorrys remain. The mountain is 85% climbed." (rotates phrasing)
 
-The banner pulses green/amber when a session is active (last event < 5 min old). Implemented in `generateNarrative()` in `shell.js`.
+The retained `generateNarrative()` helper is in `client-app.js`, but the current Live renderer does not call it. Current session context and the latest authored Progress capsule appear in the Live layout described below.
 
 ### Mathematical progress observatory
 
 `/progress` complements the proof totals with six evidence-backed views: axiom
 retirement dividends, landmark assumption stacks, reviewed mathematical scope
 gains, compiler-observed reuse, recorded frontier movement, and verified dead
-ends. **Progress** is in the header and More menu; the spectral-gap **Explainer**
-is available in More. The stats strip links to this view.
+ends. **Progress** is in primary navigation, Explore and phone More. The Live
+status row carries the latest-session summary and a Progress link. The spectral-gap
+**Explainer** is available through the Papers gallery and Cmd-K.
 
 `data/progress-evidence.json` holds reviewed annotations and historical revision
 references. `scripts/build-progress-observatory.py` joins them to source
@@ -358,15 +365,15 @@ Clicking a graph node opens a detail panel with these sections (all have hover h
 
 Reference deduplication merges `@dashboard ref:`, `/- REFERENCES -/` blocks, and sorry-db `reference` fields by author surname matching. Enriched references show clickable DOI/arXiv badges.
 
-- **Code**: `dashboard/src/` Cloudflare Worker. `index.js` is the request router (routes + redirects + SPA shell); `api/routes.js` handles `/api/*`; `html/shell.js` is the SPA client bundle (graph / live / inspect panel); per-view modules in `views/`; papers and assets in `assets/`.
+- **Code**: `dashboard/src/` Cloudflare Worker. `index.js` is the request router (routes + redirects + SPA shell); `api/routes.js` handles `/api/*`; `html/shell.js` assembles the SPA shell, with graph / live / inspect logic in `html/client-app.js`; per-view modules in `views/`; papers and assets in `assets/`.
 - **Security:** All HTML template variables escaped via `escapeHtml()`. Write endpoints enforce 120 req/min rate limiting (raised from 30 for parallel sessions; source of truth `dashboard/src/api/routes.js`). Blueprint/paper path params validated with regex + `..` traversal check. DOMPurify fallback shows error text instead of raw HTML.
-- **Deploy**: `make deploy` — calls the Cloudflare API directly (NOT `wrangler deploy`). Credentials are passed via temp file, never CLI args, so they never appear in `ps aux`.
+- **Deploy (named integrator only)**: `make deploy` — calls the Cloudflare API directly (NOT `wrangler deploy`). Credentials are passed via temp file, never CLI args, so they never appear in `ps aux`.
   - **Credential resolution is four layers, and the first three are non-interactive** (s820), so an unattended deploy never blocks on a human:
     1. env var (`CF_API_TOKEN`, or the deprecated `CF_API_KEY`) from the shell or `.env`
     2. **credentials file** — `$PHYSPROOF_CRED_FILE`, default `~/.config/physproof/deploy.env`, mode 0600
     3. system keyring via `secret-tool`
     4. 1Password `op` CLI — **interactive**, last resort only
-  - Layer 2 is the one that makes unattended deploys reliable. The keyring (layer 3) is *not* session-independent: `secret-tool` needs a live keyring daemon on `DBUS_SESSION_BUS_ADDRESS` and an unlocked wallet, so cron runs, systemd units, detached autonomous loops started before desktop login, and post-reboot deploys all fell through to layer 4 and hung on a prompt nobody was there to answer. A plain 0600 file has no daemon, bus, session or vault dependency, and works inside agent worktrees (which carry no `.env` — it is gitignored).
+  - Layer 2 is the one that makes unattended deploys reliable. The keyring (layer 3) is *not* session-independent: `secret-tool` needs a live keyring daemon on `DBUS_SESSION_BUS_ADDRESS` and an unlocked wallet, so cron runs, systemd units, detached autonomous loops started before desktop login, and post-reboot deploys all fell through to layer 4 and hung on a prompt nobody was there to answer. A plain 0600 file has no daemon, bus, session or vault dependency. Earlier guidance described using it from agent worktrees; that was a capability description, not publication authorization. Under [AGENTS.md](../AGENTS.md), only the named integrator publishes landed code from the canonical checkout.
   - The file holds a **scoped** token only — Workers Scripts:Edit + Workers KV Storage:Edit on this account, nothing else. The Global API Key is deliberately never written to disk: it cannot be scoped and controls DNS, tunnels and billing. It stays in the keyring / 1Password as a manual fallback.
   - A successful layer-4 `op` fetch auto-caches into *both* the keyring and the file, so the interactive path heals itself into a permanent one. Every `op` call is `timeout`-bounded — on a locked vault `op` blocks indefinitely rather than failing.
   - Rotating or revoking: mint a replacement at <https://dash.cloudflare.com/profile/api-tokens>, write it to `~/.config/physproof/deploy.env` as `CF_API_TOKEN=…`, and `chmod 600`. Wipe caches with `rm -f ~/.config/physproof/deploy.env` and `secret-tool clear service physproof-deploy key cf_api_token`.
@@ -410,16 +417,17 @@ clickable, and only inside the SPA.
 | build location | `BorelPVM.lean:311:14` | file table + line |
 
 **Declaration index** — `scripts/build-decl-index.py` writes `.decl-index.json`
-(gitignored; ~400 KB raw / ~100 KB gzipped) covering 8093 declarations across
-342 files, plus per-file outlines, the namespace table, honest-count detector
-marks, axiom trust levels, the import graph, and last-touched git provenance.
+(gitignored), with per-file declaration outlines, the namespace table,
+honest-count detector marks, axiom trust levels, the import graph and last-touched
+git provenance. The current declaration total is the sum of the lengths in its
+`o` array; the file total is the length of `f`. The producer prints both totals
+and the raw/gzipped size whenever it regenerates the index.
 `deploy-dashboard.sh` regenerates and uploads it alongside the `.lean` files;
 the worker serves it lazily at **`/api/decl-index`**. It is deliberately NOT in
 `/api/state` — that payload sits close to the 8 MB cap.
 
 **`dashboard/src/lib/lean-refs.js`** is the one implementation, shared by the
-SPA and by all 18 standalone pages (13 papers, 4 essays, glossary — 1118
-previously-dead references). It is written with `String.raw` so the embedded
+SPA and standalone pages that use its injection helper. It is written with `String.raw` so the embedded
 payload survives HTML template-literal escaping. In the SPA it hands clicks to
 the rich `openLeanFile()`; on a standalone page it carries its own compact
 overlay with an "open in dashboard" escape hatch. A debounced MutationObserver
@@ -523,7 +531,7 @@ The declaration-level graph. Everything is in `dashboard/src/atlas/` (real ES mo
 
 **Data.** `make atlas` (or the deploy step) runs `scripts/build-proof-atlas.py`, which reads the `.ilean` files Lean writes on every build (`.lake/build/lib/lean/PhysProof/**/*.ilean` — each usage carries its enclosing declaration, so declaration→declaration edges come from the compiler, not from a scan), joins them to `.decl-index.json` by `(file, selection line + 1)` (ilean lines are 0-based), and folds in `.signature-registry` (statements), `.axiom-closure-census.json` (per-declaration axiom closure → status/trust), `.sorry-db` (proof kind, sorry status, attempt sessions), `.narratives-db` / in-source `PLAIN` blocks (plain-language glosses), docstrings from source, and git history (birth session per file). It writes `.proof-atlas/` (gitignored): `atlas-<hash>.bin(.gz)`, `manifest.json`, `detail-<hash>-d<k>.json` per continent, `report.json` (join rates, orphan targets, catch-all pressure, SCCs, histograms, coverage), `kv-manifest.txt`. Continents are curated in `scripts/atlas-regions.json`; the fine-grained clusters come from the same `SEMANTIC_PATH_RULES` the Graph view uses (read via `scripts/graph-audit.py`), and every cluster must map to exactly one continent (build + `make graph-audit` enforce it). Binary contract: `dashboard/src/atlas/data/format.js` ↔ `scripts/atlas_format.py`, mirrored and round-trip tested by `node tests/atlas-format-roundtrip.mjs [.proof-atlas]`.
 
-**Freshness (s911).** The atlas requires the paired `.axiom-closure-census.json` and `.axiom-closure-pure.json`: the same Lean source timestamp, consistent counts, and current Lean source. Missing or invalid pairs trigger a fresh kernel query, even on an otherwise cached atlas build; failed queries stop the build. The census selects declarations by their defining `PhysProof` module, including declarations outside the `PhysProof` namespace such as `bells_theorem`. Generated helpers belong to the census population; source declarations belong to the atlas population, so their totals need not match. Production preflight rejects stale or missing `.ilean` files before deploying code; the diagnostic `--allow-stale` option is never used by deployment.
+**Freshness (s911).** The atlas requires the paired `.axiom-closure-census.json` and `.axiom-closure-pure.json`: the same Lean source timestamp, consistent counts, and current Lean source. Missing or invalid pairs trigger a fresh kernel query, even on an otherwise cached atlas build; failed queries stop the build. The census selects declarations by their defining `PhysProof` module, including declarations outside the `PhysProof` namespace such as `bells_theorem`. Generated helpers belong to the census population; source declarations belong to the atlas population, so their totals need not match. The freshness check includes the root `PhysProof.lean` / `PhysProof.ilean` pair as well as modules under `PhysProof/`; the root controls which modules the census imports. Production preflight rejects stale or missing `.ilean` files before deploying code; the diagnostic `--allow-stale` option is never used by deployment.
 
 The shared `scripts/refresh-dashboard-metrics.sh` runs before both deployment's atlas construction and state synchronization. It scans source, runs the honesty detectors and classifier in order, refreshes imports, empirical rows, axiom levels, trust weights, references and signature excerpts, and rebuilds the declaration index after its inputs. Internal names excluded by the kernel census retain an explicit uncensused status; that label alone does not imply the source is newer than the census.
 
@@ -697,7 +705,7 @@ Example:
 **Rules:**
 - Emit IMMEDIATELY when an agent completes — stream the live feed in real time
 - Each proved sorry gets its own `proved` event with key insight
-- Sub-agents emit directly from worktrees (`.env` copied by `setup-worktree.sh`)
+- Assigned workers use `scripts/emit.sh` with their assigned session and investigation; the emitter routes activity archives to the canonical checkout. Historical `setup-worktree.sh` versions copied `.env`; the coordination update at `41dc624df` removes that copy while preserving existing local files. Worker worktrees do not need publication credentials, and emitting activity does not authorize publication or global lifecycle commands.
 - **Thinking events** (`wrong`, `question`, `calibration`, `pivot`, `discovery`, `counterexample`, `connection`) — show visible reasoning: where you were wrong, what question changed your approach, how predictions held up. These are what make the feed show intelligence rather than status.
 - **Audience events** (`struggle`, `explain`) — show the friction and make it accessible. Emit when genuine, not to fill a quota.
 - **Let `make end` emit `session_end` automatically** — the lifecycle handles it
@@ -990,6 +998,41 @@ papers, proof stories and gallery reading tools keep their existing homes.
 `PP_READING_TOOL_HREFS` supplies both the gallery and Explore's exclusions.
 Glossary pictographs remain visible beside headings while intuition prose is
 collapsed, including in the embedded and narrow layouts.
+
+### Unified validation build evidence
+
+The catalogue's `verification.local_build` field requires a receipt matching
+its current source fingerprint. A prior successful build remains evidence for
+its own inputs; changing a display flag cannot make that receipt current.
+Choose a new retained receipt directory for each run, replacing
+`validation-NEW-RUN` below with a unique name:
+
+```bash
+python3 scripts/build-unified-validation.py --begin-build
+bash scripts/lake-build.sh
+python3 scripts/build-unified-validation.py --record-build --receipt META/validation-NEW-RUN/build.json
+```
+
+The recorder requires the completed **full** wrapper build, its successful
+`.exit` sidecar and empty `.target` sidecar, and unchanged inputs since the
+checkpoint. It copies the entire default `.last-build-output` into a new
+`lean-build.log` beside the receipt, appends the receipt to the index only after
+validation and retention succeed, and regenerates the unified catalogue.
+Existing receipt and retained-log destinations are refused rather than replaced.
+
+For a full wrapper build already logged to a new retained path using
+`LAKE_BUILD_LOG`, pass that path as both `--log` and `--saved-log`:
+
+```bash
+python3 scripts/build-unified-validation.py --record-build --receipt META/validation-NEW-RUN/build.json --log META/validation-NEW-RUN/full-build.log --saved-log META/validation-NEW-RUN/full-build.log
+```
+
+This reads and hashes the retained log without rewriting it; its matching
+sidecars must still be present. An optional `--checkpoint` path must be the
+same for `--begin-build` and `--record-build`. The default checkpoint is disposable
+local state; an explicit retained checkpoint is create-only. These commands
+record local build evidence, separately from exact-commit replay and live
+publication. Only the integrator publishes, following [AGENTS.md](../AGENTS.md).
 
 ### Temporary paper feature (2026-10-09)
 

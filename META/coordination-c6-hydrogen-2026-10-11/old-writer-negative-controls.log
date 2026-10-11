@@ -1,0 +1,31 @@
+test_symlinked_index_parent_cannot_write_outside_checkout (__main__.BuildReceipts.test_symlinked_index_parent_cannot_write_outside_checkout) ... FAIL
+test_symlinked_index_leaf_is_not_replaced_or_read (__main__.BuildReceipts.test_symlinked_index_leaf_is_not_replaced_or_read) ... FAIL
+
+======================================================================
+FAIL: test_symlinked_index_parent_cannot_write_outside_checkout (__main__.BuildReceipts.test_symlinked_index_parent_cannot_write_outside_checkout)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-path-fix-verification/old-writer-fixture/tests/test-unified-build-receipts.py", line 205, in test_symlinked_index_parent_cannot_write_outside_checkout
+    self.assert_rejected('inside the checkout')
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-path-fix-verification/old-writer-fixture/tests/test-unified-build-receipts.py", line 60, in assert_rejected
+    with self.assertRaisesRegex((ValueError, FileNotFoundError), message):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'FileNotFoundError'>) not raised
+
+======================================================================
+FAIL: test_symlinked_index_leaf_is_not_replaced_or_read (__main__.BuildReceipts.test_symlinked_index_leaf_is_not_replaced_or_read)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-path-fix-verification/old-writer-fixture/tests/test-unified-build-receipts.py", line 215, in test_symlinked_index_leaf_is_not_replaced_or_read
+    self.assert_rejected('inside the checkout')
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-path-fix-verification/old-writer-fixture/tests/test-unified-build-receipts.py", line 60, in assert_rejected
+    with self.assertRaisesRegex((ValueError, FileNotFoundError), message):
+         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (<class 'ValueError'>, <class 'FileNotFoundError'>) not raised
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.004s
+
+FAILED (failures=2)

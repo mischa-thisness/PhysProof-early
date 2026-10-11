@@ -55,7 +55,7 @@ axiom at all. No finite registry establishes coverage of all known physics.
 The hydrogen extension derives the one-body Coulomb–Dirac energy condition
 from coupled radial polynomial equations, constructs all four required states,
 and exposes the exact measured residual, numerical ratio enclosure, relativistic
-correction range and remaining correction budget as conjuncts. Its next
+correction range and remaining correction budget as conjuncts. Its additional
 certificate evaluates the displayed finite-mass terms of CODATA Eq. (30).
 The connection from radial energies to that expression and the resulting algebra
 are proved; the additional physical mass law is specified, not derived from the
@@ -70,9 +70,11 @@ corrections are retained after eliminating the common scale. It is not a fitted
 prediction or an isolated Lamb shift. The interval width encloses input and
 numerical variation, not the physical remainder of the truncated energy formula.
 The theorem preserves all three failed approximation comparisons and a positive
-first-line fit; it adds no benchmark observation. Operator completeness,
-higher-order recoil, radiative and finite-size corrections, and the statistical
-measurement model remain open. See the
+first-line fit; it adds no benchmark observation. Relativistic Dirac operator
+domain and spectral completeness, higher-order recoil, radiative and finite-size
+corrections, and the statistical measurement model remain open. The separate
+nonrelativistic Coulomb realization is proved in
+`Physics/Quantum/HydrogenForm.lean`. See the
 [finite-mass source review](../META/hydrogen-recoil-936/research-recoil.md) for
 formula conventions and the remaining derivation obligations.
 
@@ -91,9 +93,10 @@ work *checked*.
 
 ## The TestablePrediction scaffold
 
-Every validation file carries the same five-part structure. After the
-session-271/272 breadth arc the per-file time dropped from ~90 min to
-~30 min once the template stabilized.
+Use the following five-part structure for an apparatus-to-model comparison.
+Existing files also include numerical enclosures, exact reference values and
+aggregate certificates; a matching citation or constant alone does not supply
+a derivation from the core theory.
 
 1. **Measurement** — `Measurement.lean` structure: `value : ℚ`,
    `uncertainty : ℚ` (rational — all instruments have finite precision;
@@ -109,14 +112,14 @@ session-271/272 breadth arc the per-file time dropped from ~90 min to
    whether the width is a standard uncertainty, a confidence interval, a
    numerical enclosure or an unspecified published error; never infer a
    confidence level from interval containment alone.
-4. **Popper falsifier** — a decidable condition that would *refute*
-   the theory if the measurement moved outside bounds. Makes the
-   prediction scientifically contentful.
-5. **Cross-reference theorem** — links to one or more theorems in the
-   core library that this benchmark validates. Typically a theorem
-   whose conclusion mentions the same physical constant or ratio.
+4. **Falsifier** — an explicit condition excluding the specified model
+   under its measurement and auxiliary assumptions. State which approximation
+   fails and which unmodelled corrections could change the comparison.
+5. **Derivation bridge** — a theorem connecting core premises to the
+   observable and bound used by the comparison. Record its actual proof
+   dependencies; sharing a constant or linking a file is only a research lead.
 
-Files that follow this scaffold: `BellTest`, `ParticleZooTest`,
+Examples of existing validation files: `BellTest`, `ParticleZooTest`,
 `FundamentalConstantsTest`, `BekensteinTest`, `QCDTest`,
 `InformationEngineTest`, `QuantumSpeedLimitTest`, `SuperDenseCodingTest`,
 `BlackHoleShadowTest`, `FQHEFractionalChargeTest`, `HBTCoherenceTest`,
@@ -125,7 +128,7 @@ across 7 domains — live count in `data/experiment-benchmark.json`
 (`stats.total_files`). Many now live under domain subdirectories of
 `Validation/`, e.g. `Validation/QuantumGravity/BekensteinTest.lean`.
 
-## The omnibus: one theorem over every registered experiment (session 921)
+## The omnibus: one theorem over the registered comparisons
 
 `PhysProof/Validation/Omnibus.lean` is **generated** by
 `scripts/generate-validation-omnibus.py` (`make omnibus`) from every closed
@@ -157,12 +160,14 @@ the decoy fixture that pins this.
 
 ## Why the `_bound` matters
 
-Every consistency proof carries an explicit `ε` (or `σ`). This is not
-decoration. The bound is the load-bearing number: it is the width of the
-claim we are willing to defend. Two benchmarks that agree to `ε = 10⁻⁶`
-are telling you more than two that agree to `ε = 10⁻²`. The axiom dependency matrix now reports the fraction of source-declared project
-axioms appearing in the **uncached Lean axiom closures of registered validation
-witnesses**. It joins witnesses to measurements by source path and Lean definition,
+A comparison needs an explicit allowed set and an interpretation of its
+measurement uncertainty. A tighter interval can discriminate more models only
+when units, assumptions and uncertainty conventions are comparable. Neither
+interval containment nor its width supplies a statistical confidence level.
+The axiom dependency matrix reports the fraction of source-declared project
+axioms appearing in the **measured Lean axiom closures of registered validation
+witnesses**, with checked receipt reuse when the source and build evidence
+match. It joins witnesses to measurements by source path and Lean definition,
 including domain subdirectories. Dashboard `blocks`/`blockedBy` edges contribute
 nothing to this count. Rows without registered witnesses remain explicitly
 unmeasured. An unbuilt or changing Lean tree causes recomputation to fail closed.
@@ -174,9 +179,10 @@ prediction, derivation and falsifier. An axiom-free numerical containment proof
 can be useful while contributing no project-axiom dependency.
 
 The owner approved this recomputation and promotion of `omnibus-check` to
-`make integrity` on 2026-10-09. The known benchmark-value defects from session 921
-remain annotated pending a separate numerical repair; this change does not alter
-measurements, uncertainties or theory bounds.
+`make integrity` on 2026-10-09. Individual numerical and provenance repairs
+have separate records in
+`data/validation-evidence-reviews.json`; their findings and current source hashes
+should be checked before treating an older defect list as outstanding.
 
 ## The bound only tightens
 
@@ -184,7 +190,7 @@ A consistency bound, once committed, is a pre-registered claim. The
 calibration-vs-validation distinction collapses the moment a bound can be
 retroactively *widened* to accommodate a new PDG/CODATA release that no
 longer fits — that is calibration dressed as validation.
-`scripts/check-bound-widening.py` makes the move structurally impossible:
+`scripts/check-bound-widening.py` makes a relaxation visible at the commit gate:
 it compares every `consistentWith (Set.Icc lo hi)` interval and every
 `theory_bound: "[lo, hi]"` YAML field across a commit and fails when an
 endpoint relaxes (`new_lo < old_lo` or `new_hi > old_hi`). Tightening,
@@ -192,19 +198,21 @@ adding, and removing a bound all pass; only widening fails — and a
 *changed* bound whose endpoint is not a rational literal fails loudly
 rather than being skipped, since an unverifiable bound cannot be waved
 through. A bound on a new, not-yet-committed benchmark is an addition and
-passes (the "if the bound is too tight — widen it" advice below applies at
-authoring time); the ratchet binds only bounds already in git history. The
-check runs as a `.git/hooks/pre-commit` gate and as `make check-bounds`
+passes; the ratchet binds only bounds already in git history. A new bound
+still needs an independent model or uncertainty justification, not a choice
+made solely to accept the observed value. The check runs as a
+`.git/hooks/pre-commit` gate and as `make check-bounds`
 (wired into `make integrity`); a genuinely intentional relaxation is
-committed with `SKIP_BOUND_CHECK=1`. This is the first of the three
-architectural enhancements named in the methodology report's conclusion,
-and it converts calibration-mode TestablePredictions into validation-mode
-ones: a measurement that drifts out of a frozen bound now fails the build
-instead of being quietly accommodated.
+committed with `SKIP_BOUND_CHECK=1` and an explicit justification. The gate
+preserves the record of a chosen bound; it does not establish that the original
+bound was predicted independently of the measurement. Keep calibration,
+validation and later model revisions distinguishable in the evidence trail.
 
 ## What qualifies as a PhysProof benchmark
 
-Not everything experimental belongs in `Validation/`. The bar:
+A new experimental comparison should satisfy the following criteria. Exact
+references, adjusted constants and computational results must be identified as
+such so they cannot be counted as independent apparatus measurements:
 
 - **Primary source citation** — DOI, arXiv, or equivalent. Wikipedia
   alone does not qualify; it can be a pointer to the primary source.
@@ -213,8 +221,9 @@ Not everything experimental belongs in `Validation/`. The bar:
 - **Theoretical bound** — the theory predicts a specific value or a
   specific inequality, not a direction.
 - **Falsifiable** — outside-bounds conditions are well-defined.
-- **Cross-reference** — at least one core-library theorem whose
-  conclusion contains the same physical constant or ratio.
+- **Derivation provenance** — name the core-library declaration and the
+  model-to-observable bridge. Mark an assumed or calibrated bound explicitly;
+  a shared constant alone is not a proof connection.
 
 Counter-examples that do *not* belong in `Validation/`:
 
@@ -245,14 +254,15 @@ benchmark's domain taxonomy.
 Sessions 270–273 explicitly targeted domain gaps (at the time,
 information_theory jumped 11 → 20, quantum_info 13 → 19; both have grown
 further since) as the loop's breadth objective.
-This is not a load-balancing exercise; it is a **coverage-as-proof-quality**
-operation: axioms cited across many domains are better supported than
-axioms sitting in one silo.
+Domain breadth identifies opportunities for independent comparisons and
+shared derivations. It does not itself support an axiom: inspect the actual
+model-to-observable proof and experimental assumptions in each domain.
 
 ## Relation to the honest-count framework
 
-Validation theorems count as `genuine` in the session-247 four-bucket
-decomposition, but they are a distinct subclass:
+Validation theorems that the honest-count classifier labels `genuine` form
+a distinct subclass. A validation filename alone does not determine that
+classification: inspect assumptions, proof content and axiom closure.
 
 - **Genuine physics proofs** — do mathematical work on structures
   (e.g., `spectral_gap_hierarchy`, `anomaly_cancellation`).
@@ -278,10 +288,12 @@ When you add a benchmark and the consistency proof fails:
 3. **Check the theory prediction.** If the prediction is a closed form,
    recompute symbolically. If it's computable (`#eval`), reduce and
    print.
-4. **If the bound is too tight** — widen it. `MutationTest.lean`
-   (session 214) discovered alpha_s's bound was too narrow.
-5. **If the bound is too wide** — that's a clue that the theory side
-   or the measurement side has room for a stronger claim.
+4. **If the encoded interval misses the bound**, retain the failed
+   comparison while checking transcription, uncertainty conventions and omitted
+   physical terms. Derive an improved model or justify a correction from its
+   source; adjusting a bound to the observation is calibration, not validation.
+5. **If the bound is too wide**, identify what model or source information
+   could justify a stronger claim before tightening it.
 
 ## When a benchmark uncovers structure
 
@@ -301,7 +313,7 @@ The triangle (sessions 269–273) is the canonical example. Watch for:
   (session 272); its `Papers/` write-up (`Papers/validation-as-proof/`,
   May 2026) followed the formalization rather than preceding it.
 
-When this happens, record it in the heartbeat (`Claude.Nature.md`) and
+When this happens, record it in an attributed heartbeat (`heartbeats.md`) and
 consider adding an `insight` emission to the live feed.
 
 ## References

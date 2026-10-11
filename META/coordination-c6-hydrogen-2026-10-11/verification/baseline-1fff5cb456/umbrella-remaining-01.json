@@ -1,0 +1,37 @@
+{
+  "name": "umbrella-remaining-01",
+  "argv": [
+    "make",
+    "test-bound-widening"
+  ],
+  "effective_argv": [
+    "bwrap",
+    "--die-with-parent",
+    "--bind",
+    "/",
+    "/",
+    "--dev-bind",
+    "/dev",
+    "/dev",
+    "--bind",
+    "/home",
+    "/home",
+    "--bind",
+    "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/wrangler-home",
+    "/home/mischa/.wrangler",
+    "--",
+    "make",
+    "test-bound-widening"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/isolated-checkout",
+  "started_at": "2026-10-11T22:26:35.248080+00:00",
+  "finished_at": "2026-10-11T22:26:35.597924+00:00",
+  "duration_seconds": 0.35,
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout": "umbrella-remaining-01.stdout.txt",
+  "stderr": "umbrella-remaining-01.stderr.txt",
+  "stdout_sha256": "699f4a7ddcb5f4760c67afcd033e50979ec0681e5cf0373903d358bf34a69b6b",
+  "stderr_sha256": "5c33632d8854d9476128a25294bff2c7dbfb764b12a207907e9a03c9752aa641",
+  "unittest_counts": []
+}

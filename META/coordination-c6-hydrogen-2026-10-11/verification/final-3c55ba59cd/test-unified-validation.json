@@ -1,0 +1,41 @@
+{
+  "name": "test-unified-validation",
+  "argv": [
+    "python3",
+    "tests/test-unified-validation.py",
+    "-v"
+  ],
+  "effective_argv": [
+    "bwrap",
+    "--die-with-parent",
+    "--bind",
+    "/",
+    "/",
+    "--dev-bind",
+    "/dev",
+    "/dev",
+    "--bind",
+    "/home",
+    "/home",
+    "--bind",
+    "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/wrangler-home",
+    "/home/mischa/.wrangler",
+    "--",
+    "python3",
+    "tests/test-unified-validation.py",
+    "-v"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/final-checkout",
+  "started_at": "2026-10-11T22:33:55.852924+00:00",
+  "finished_at": "2026-10-11T22:33:56.103618+00:00",
+  "duration_seconds": 0.251,
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout": "test-unified-validation.stdout.txt",
+  "stderr": "test-unified-validation.stderr.txt",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "5b68a6afde12f00d76710bcd08a0b8dcc4e2e361ffe7c8585acef6045b4d97e0",
+  "unittest_counts": [
+    10
+  ]
+}

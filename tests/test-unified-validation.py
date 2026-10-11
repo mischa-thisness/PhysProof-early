@@ -21,6 +21,7 @@ class EvidenceBoundaries(unittest.TestCase):
             (root / unified.RECEIPT_INDEX).write_text(json.dumps(['missing.json', 'build.json']))
             (root / 'build.log').write_text('Build completed successfully')
             receipt = dict(source_fingerprint='source', exit_code=0, checked_at='2026-10-09',
+                           command='bash scripts/lake-build.sh',
                            log='build.log', log_sha256=unified.sha(root / 'build.log'))
             def write(): (root / 'build.json').write_text(json.dumps(receipt))
             write()

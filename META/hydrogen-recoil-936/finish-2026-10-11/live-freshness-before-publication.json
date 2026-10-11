@@ -1,0 +1,1221 @@
+{
+ "schema_version": 1,
+ "generated": "2026-10-11T21:07:07.819470+00:00",
+ "tier": "full",
+ "url": "https://physproof.thisness.us",
+ "root": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/PhysProof",
+ "rows": [
+  {
+   "stat": "publish nonce",
+   "pill_labels": [],
+   "verdict": "OK",
+   "reasons": [
+    "nonce 2e5a66fdfe80 visible after 1.54 s (1 poll(s))"
+   ],
+   "fields": []
+  },
+  {
+   "stat": "closed (trust-weighted)",
+   "pill_labels": [
+    "closed (trust-weighted)"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "raw",
+     "live": 651,
+     "shipped": 651,
+     "fresh": 651
+    },
+    {
+     "name": "weighted",
+     "live": 600.8,
+     "shipped": 600.8,
+     "fresh": 600.8
+    },
+    {
+     "name": "ratio",
+     "live": 0.9229,
+     "shipped": 0.9229,
+     "fresh": 0.9229
+    },
+    {
+     "name": "census_current",
+     "live": true,
+     "shipped": true,
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "stat": "closed (tracked)",
+   "pill_labels": [
+    "closed (tracked)"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "done",
+     "live": 651,
+     "shipped": 651,
+     "fresh": 651
+    },
+    {
+     "name": "open",
+     "live": 8,
+     "shipped": 8,
+     "fresh": 8
+    },
+    {
+     "name": "total",
+     "live": 9,
+     "shipped": 9,
+     "fresh": 9
+    }
+   ]
+  },
+  {
+   "stat": "the work",
+   "pill_labels": [
+    "the work"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "attackable",
+     "live": 1,
+     "shipped": 1,
+     "fresh": 1
+    },
+    {
+     "name": "open",
+     "live": 8,
+     "shipped": 8,
+     "fresh": 8
+    },
+    {
+     "name": "red",
+     "live": 0,
+     "shipped": 0,
+     "fresh": 0
+    },
+    {
+     "name": "yellow",
+     "live": 0,
+     "shipped": 0,
+     "fresh": 0
+    }
+   ]
+  },
+  {
+   "stat": "blocked / in progress",
+   "pill_labels": [
+    "blocked",
+    "in progress"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "blocked",
+     "live": 0,
+     "shipped": 0,
+     "fresh": 0
+    },
+    {
+     "name": "in_progress",
+     "live": 0,
+     "shipped": 0,
+     "fresh": 0
+    }
+   ]
+  },
+  {
+   "stat": "pillars",
+   "pill_labels": [
+    "pillars shaped"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "verdicts",
+     "live": [
+      [
+       "awareness",
+       "SHAPED"
+      ],
+      [
+       "bootstrap",
+       "SHAPED"
+      ],
+      [
+       "gup",
+       "BLOCKED"
+      ],
+      [
+       "quantum-cyclic-universe",
+       "BLOCKED"
+      ],
+      [
+       "riemann",
+       "BLOCKED"
+      ],
+      [
+       "yang-mills",
+       "BLOCKED"
+      ]
+     ],
+     "shipped": [
+      [
+       "awareness",
+       "SHAPED"
+      ],
+      [
+       "bootstrap",
+       "SHAPED"
+      ],
+      [
+       "gup",
+       "BLOCKED"
+      ],
+      [
+       "quantum-cyclic-universe",
+       "BLOCKED"
+      ],
+      [
+       "riemann",
+       "BLOCKED"
+      ],
+      [
+       "yang-mills",
+       "BLOCKED"
+      ]
+     ],
+     "fresh": [
+      [
+       "awareness",
+       "SHAPED"
+      ],
+      [
+       "bootstrap",
+       "SHAPED"
+      ],
+      [
+       "gup",
+       "BLOCKED"
+      ],
+      [
+       "quantum-cyclic-universe",
+       "BLOCKED"
+      ],
+      [
+       "riemann",
+       "BLOCKED"
+      ],
+      [
+       "yang-mills",
+       "BLOCKED"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "stat": "empirical",
+   "pill_labels": [
+    "empirical"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "total",
+     "live": 359,
+     "shipped": 359,
+     "fresh": 359
+    },
+    {
+     "name": "pass",
+     "live": 352,
+     "shipped": 352,
+     "fresh": 352
+    },
+    {
+     "name": "fail",
+     "live": 6,
+     "shipped": 6,
+     "fresh": 6
+    },
+    {
+     "name": "domains",
+     "live": {
+      "condensed_matter": 28,
+      "cosmology_gravity": 42,
+      "information_theory": 47,
+      "other": 77,
+      "particle_physics": 88,
+      "quantum_gravity": 34,
+      "quantum_info": 43
+     },
+     "shipped": {
+      "condensed_matter": 28,
+      "cosmology_gravity": 42,
+      "information_theory": 47,
+      "other": 77,
+      "particle_physics": 88,
+      "quantum_gravity": 34,
+      "quantum_info": 43
+     },
+     "fresh": {
+      "condensed_matter": 28,
+      "cosmology_gravity": 42,
+      "information_theory": 47,
+      "other": 77,
+      "particle_physics": 88,
+      "quantum_gravity": 34,
+      "quantum_info": 43
+     }
+    },
+    {
+     "name": "rows",
+     "live": {
+      "sha256": "567bf57b79b14b2245c05717e29071beb292c85003f9b3de5a55fafa8bcea3f4",
+      "json_bytes": 12180,
+      "len": 359
+     },
+     "shipped": {
+      "sha256": "567bf57b79b14b2245c05717e29071beb292c85003f9b3de5a55fafa8bcea3f4",
+      "json_bytes": 12180,
+      "len": 359
+     },
+     "fresh": {
+      "sha256": "567bf57b79b14b2245c05717e29071beb292c85003f9b3de5a55fafa8bcea3f4",
+      "json_bytes": 12180,
+      "len": 359
+     }
+    }
+   ]
+  },
+  {
+   "stat": "derived",
+   "pill_labels": [
+    "derived"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "count",
+     "live": 93,
+     "shipped": 93,
+     "fresh": 93
+    },
+    {
+     "name": "files_with",
+     "live": 47,
+     "shipped": 47,
+     "fresh": 47
+    },
+    {
+     "name": "files_total",
+     "live": 104,
+     "shipped": 104,
+     "fresh": 104
+    }
+   ]
+  },
+  {
+   "stat": "axioms",
+   "pill_labels": [
+    "axioms"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "levels",
+     "live": {
+      "count": 133,
+      "by_level": {
+       "2": 45,
+       "3": 19,
+       "4": 68,
+       "5": 1
+      }
+     },
+     "shipped": {
+      "count": 133,
+      "by_level": {
+       "2": 45,
+       "3": 19,
+       "4": 68,
+       "5": 1
+      }
+     },
+     "fresh": {
+      "count": 133,
+      "by_level": {
+       "2": 45,
+       "3": 19,
+       "4": 68,
+       "5": 1
+      }
+     }
+    }
+   ]
+  },
+  {
+   "stat": "connections",
+   "pill_labels": [
+    "components"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "components",
+     "live": 32,
+     "shipped": 32,
+     "fresh": 32
+    },
+    {
+     "name": "isolated",
+     "live": 29,
+     "shipped": 29,
+     "fresh": 29
+    },
+    {
+     "name": "cuts",
+     "live": 56,
+     "shipped": 56,
+     "fresh": 56
+    },
+    {
+     "name": "lambda2",
+     "live": 0,
+     "shipped": 0,
+     "fresh": 0.0
+    }
+   ]
+  },
+  {
+   "stat": "spectral spread",
+   "pill_labels": [
+    "effective modes"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "reasons": [
+    "INCONCLUSIVE: effective_modes: shipped 265.52 ≠ fresh 266.75, but the tree moved since the ship (tree_fingerprint differs from the ship record; 698 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)",
+    "INCONCLUSIVE: entropy: shipped 8.053 ≠ fresh 8.059, but the tree moved since the ship (tree_fingerprint differs from the ship record; 698 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)",
+    "INCONCLUSIVE: rank: shipped 463 ≠ fresh 465, but the tree moved since the ship (tree_fingerprint differs from the ship record; 698 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)"
+   ],
+   "fields": [
+    {
+     "name": "effective_modes",
+     "live": 265.52,
+     "shipped": 265.52,
+     "fresh": 266.75
+    },
+    {
+     "name": "entropy",
+     "live": 8.053,
+     "shipped": 8.053,
+     "fresh": 8.059
+    },
+    {
+     "name": "rank",
+     "live": 463,
+     "shipped": 463,
+     "fresh": 465
+    }
+   ],
+   "moved": [
+    "tree_fingerprint differs from the ship record",
+    "698 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …"
+   ]
+  },
+  {
+   "stat": "dependents",
+   "pill_labels": [
+    "with 5+ dependents"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "reasons": [
+    "INCONCLUSIVE: nodes: shipped 495 ≠ fresh 497, but the tree moved since the ship (tree_fingerprint differs from the ship record; 698 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)",
+    "INCONCLUSIVE: histogram: shipped [18]#c4b8058e ≠ fresh [18]#95b1b595, but the tree moved since the ship (tree_fingerprint differs from the ship record; 698 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)"
+   ],
+   "fields": [
+    {
+     "name": "five_plus",
+     "live": 39,
+     "shipped": 39,
+     "fresh": 39
+    },
+    {
+     "name": "nodes",
+     "live": 495,
+     "shipped": 495,
+     "fresh": 497
+    },
+    {
+     "name": "histogram",
+     "live": {
+      "0": 188,
+      "1": 145,
+      "2": 72,
+      "3": 32,
+      "4": 19,
+      "5": 13,
+      "6": 6,
+      "7": 4,
+      "8": 3,
+      "9": 2,
+      "10": 4,
+      "11": 1,
+      "14": 1,
+      "15": 1,
+      "16": 1,
+      "52": 1,
+      "54": 1,
+      "82": 1
+     },
+     "shipped": {
+      "0": 188,
+      "1": 145,
+      "2": 72,
+      "3": 32,
+      "4": 19,
+      "5": 13,
+      "6": 6,
+      "7": 4,
+      "8": 3,
+      "9": 2,
+      "10": 4,
+      "11": 1,
+      "14": 1,
+      "15": 1,
+      "16": 1,
+      "52": 1,
+      "54": 1,
+      "82": 1
+     },
+     "fresh": {
+      "0": 190,
+      "1": 143,
+      "2": 74,
+      "3": 31,
+      "4": 20,
+      "5": 13,
+      "6": 6,
+      "7": 4,
+      "8": 3,
+      "9": 2,
+      "10": 4,
+      "11": 1,
+      "14": 1,
+      "15": 1,
+      "16": 1,
+      "52": 1,
+      "54": 1,
+      "82": 1
+     }
+    }
+   ],
+   "moved": [
+    "tree_fingerprint differs from the ship record",
+    "698 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …"
+   ]
+  },
+  {
+   "stat": "compression",
+   "pill_labels": [
+    "gzip compression"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "reasons": [
+    "INCONCLUSIVE: raw_bytes: shipped 20682107 ≠ fresh 20730529, but the tree moved since the ship (tree_fingerprint differs from the ship record; 697 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)",
+    "INCONCLUSIVE: gzip_bytes: shipped 5875272 ≠ fresh 5888401, but the tree moved since the ship (tree_fingerprint differs from the ship record; 697 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)",
+    "INCONCLUSIVE: module_mean: shipped 623.8 ≠ fresh 622.5, but the tree moved since the ship (tree_fingerprint differs from the ship record; 697 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)",
+    "INCONCLUSIVE: weighted_mean: shipped 441.7 ≠ fresh 440.2, but the tree moved since the ship (tree_fingerprint differs from the ship record; 697 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)"
+   ],
+   "fields": [
+    {
+     "name": "raw_bytes",
+     "live": 20682107,
+     "shipped": 20682107,
+     "fresh": 20730529
+    },
+    {
+     "name": "gzip_bytes",
+     "live": 5875272,
+     "shipped": 5875272,
+     "fresh": 5888401
+    },
+    {
+     "name": "module_mean",
+     "live": 623.8,
+     "shipped": 623.8,
+     "fresh": 622.5
+    },
+    {
+     "name": "weighted_mean",
+     "live": 441.7,
+     "shipped": 441.7,
+     "fresh": 440.2
+    }
+   ],
+   "moved": [
+    "tree_fingerprint differs from the ship record",
+    "697 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …"
+   ]
+  },
+  {
+   "stat": "energy scenario",
+   "pill_labels": [
+    "energy model"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "measurement",
+     "live": "unmetered",
+     "shipped": "unmetered",
+     "fresh": "unmetered"
+    },
+    {
+     "name": "assumed_power",
+     "live": 45,
+     "shipped": 45,
+     "fresh": 45
+    },
+    {
+     "name": "assumed_duration",
+     "live": 3,
+     "shipped": 3,
+     "fresh": 3
+    },
+    {
+     "name": "closures",
+     "live": 651,
+     "shipped": 651,
+     "fresh": 651
+    },
+    {
+     "name": "session_index",
+     "live": 938,
+     "shipped": 938,
+     "fresh": 938
+    }
+   ]
+  },
+  {
+   "stat": "honesty",
+   "pill_labels": [
+    "honesty"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "passed",
+     "live": 10,
+     "shipped": 10,
+     "fresh": 10
+    },
+    {
+     "name": "total",
+     "live": 10,
+     "shipped": 10,
+     "fresh": 10
+    },
+    {
+     "name": "all_pass",
+     "live": true,
+     "shipped": true,
+     "fresh": true
+    }
+   ]
+  },
+  {
+   "stat": "rigor",
+   "pill_labels": [
+    "rigor"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "reasons": [
+    "INCONCLUSIVE: total_findings: shipped 885 ≠ fresh 886, but the tree moved since the ship (tree_fingerprint differs from the ship record; 732 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)",
+    "INCONCLUSIVE: input: oldest detector report 2026-10-11T17:50:18.709241+00:00 predates the newest .lean (2026-10-11T19:43:26.531527+00:00), but the tree moved since the ship (tree_fingerprint differs from the ship record; 732 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)"
+   ],
+   "fields": [
+    {
+     "name": "actionable",
+     "live": 49,
+     "shipped": 49,
+     "fresh": 49
+    },
+    {
+     "name": "detectors",
+     "live": 9,
+     "shipped": 9,
+     "fresh": 9
+    },
+    {
+     "name": "total_findings",
+     "live": 885,
+     "shipped": 885,
+     "fresh": 886
+    }
+   ],
+   "moved": [
+    "tree_fingerprint differs from the ship record",
+    "732 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …"
+   ]
+  },
+  {
+   "stat": "build",
+   "pill_labels": [
+    "build"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "status",
+     "live": "clean",
+     "shipped": "clean",
+     "fresh": "clean"
+    }
+   ]
+  },
+  {
+   "stat": "revision",
+   "pill_labels": [],
+   "verdict": "OK",
+   "reasons": [
+    "live ca07d59f7 is the shipped revision"
+   ],
+   "fields": [
+    {
+     "name": "git_hash",
+     "live": "ca07d59f7",
+     "shipped": "ca07d59f7",
+     "fresh": null
+    },
+    {
+     "name": "history_tail",
+     "live": "ca07d59f7",
+     "shipped": "ca07d59f7",
+     "fresh": null
+    }
+   ]
+  },
+  {
+   "stat": "⧖ sync",
+   "pill_labels": [
+    "⧖"
+   ],
+   "verdict": "OK",
+   "reasons": [
+    "synced_at 2026-10-11T18:08:40.410Z ≥ response 2026-10-11T18:08:40.410Z"
+   ],
+   "fields": [
+    {
+     "name": "synced_at",
+     "live": "2026-10-11T18:08:40.410Z",
+     "shipped": null,
+     "fresh": null
+    },
+    {
+     "name": "last_sync",
+     "live": "2026-10-11T18:08:40.410Z",
+     "shipped": null,
+     "fresh": null
+    }
+   ]
+  },
+  {
+   "stat": "sources",
+   "pill_labels": [
+    "sources"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "distinct",
+     "live": 471,
+     "shipped": 471,
+     "fresh": 471
+    },
+    {
+     "name": "citations",
+     "live": 716,
+     "shipped": 716,
+     "fresh": 716
+    }
+   ]
+  },
+  {
+   "stat": "heartbeats",
+   "pill_labels": [
+    "heartbeats"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "count",
+     "live": 753,
+     "shipped": 752,
+     "fresh": 753,
+     "note": "live heartbeats_summary.count 753 > shipped 752 (a fast-path update after this sync)"
+    },
+    {
+     "name": "svg_count",
+     "live": 178,
+     "shipped": 178,
+     "fresh": 178,
+     "note": "live heartbeats_summary.count 753 > shipped 752 (a fast-path update after this sync)"
+    },
+    {
+     "name": "latest_label",
+     "live": "729",
+     "shipped": "728",
+     "fresh": "729",
+     "note": "live heartbeats_summary.count 753 > shipped 752 (a fast-path update after this sync)"
+    },
+    {
+     "name": "api_count",
+     "live": 753,
+     "shipped": 752,
+     "fresh": 753,
+     "note": "live count 753 > shipped 752 (a fast-path update after this sync)"
+    }
+   ]
+  },
+  {
+   "stat": "plain-lang",
+   "pill_labels": [
+    "plain-lang"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "reasons": [
+    "INCONCLUSIVE: n: shipped 650 ≠ fresh 651, but the tree moved since the ship (tree_fingerprint differs from the ship record; 700 input(s) changed after the refresh began: .narratives-db, PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean …)"
+   ],
+   "fields": [
+    {
+     "name": "mean",
+     "live": 79.98769230769231,
+     "shipped": 79.98769230769231,
+     "fresh": 79.97849462365592
+    },
+    {
+     "name": "n",
+     "live": 650,
+     "shipped": 650,
+     "fresh": 651
+    }
+   ],
+   "moved": [
+    "tree_fingerprint differs from the ship record",
+    "700 input(s) changed after the refresh began: .narratives-db, PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean …"
+   ]
+  },
+  {
+   "stat": "latest session",
+   "pill_labels": [
+    "latest session"
+   ],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "session",
+     "live": 938,
+     "shipped": 938,
+     "fresh": 938
+    },
+    {
+     "name": "pill",
+     "live": 938,
+     "shipped": null,
+     "fresh": 938
+    },
+    {
+     "name": "trend_tail_session",
+     "live": 938,
+     "shipped": 938,
+     "fresh": 938
+    },
+    {
+     "name": "trend_tail_raw",
+     "live": 651,
+     "shipped": 651,
+     "fresh": 651
+    }
+   ]
+  },
+  {
+   "stat": "emission tooltip",
+   "pill_labels": [],
+   "verdict": "OK",
+   "reasons": [],
+   "fields": [
+    {
+     "name": "max_session",
+     "live": 938,
+     "shipped": 938,
+     "fresh": 938
+    },
+    {
+     "name": "sessions_analyzed",
+     "live": 869,
+     "shipped": 869,
+     "fresh": 869
+    }
+   ]
+  },
+  {
+   "stat": "Progress line",
+   "pill_labels": [
+    "Progress"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "reasons": [
+    "INCONCLUSIVE: rendered: shipped Progress· Latest record… ≠ fresh Progress· Latest record…, but the tree moved since the ship (tree_fingerprint differs from the ship record; 940 input(s) changed after the refresh began: JOURNAL/continuity/03476e84-330d-4cd9-b5fd-6c0994887423.json, JOURNAL/continuity/04741680-2cf5-4ca5-9868-2b993af0c353.json, JOURNAL/continuity/0612942b-908c-4cfd-85e4-4c3a33d6d6c5.json …; HEAD moved since the ship (ca07d59f… -> a1941b806))",
+    "INCONCLUSIVE: build_evidence: shipped [4]#32adc9c3 ≠ fresh [6]#837da40d, but the tree moved since the ship (tree_fingerprint differs from the ship record; 940 input(s) changed after the refresh began: JOURNAL/continuity/03476e84-330d-4cd9-b5fd-6c0994887423.json, JOURNAL/continuity/04741680-2cf5-4ca5-9868-2b993af0c353.json, JOURNAL/continuity/0612942b-908c-4cfd-85e4-4c3a33d6d6c5.json …; HEAD moved since the ship (ca07d59f… -> a1941b806))"
+   ],
+   "fields": [
+    {
+     "name": "rendered",
+     "live": "Progress· Latest recorded: s937 · The 2D area law is still open; a uniform boundary-squared law is proved · proof review needs updating· recorded s937 · review pending",
+     "shipped": "Progress· Latest recorded: s937 · The 2D area law is still open; a uniform boundary-squared law is proved · proof review needs updating· recorded s937 · review pending",
+     "fresh": "Progress· Latest recorded: s938 · Finite-mass hydrogen milestone integrated; publication followups handed over· recorded s938"
+    },
+    {
+     "name": "source_revision",
+     "live": "ca07d59f71084ad4b73c15de88a201e14e88a0ae",
+     "shipped": "ca07d59f71084ad4b73c15de88a201e14e88a0ae",
+     "fresh": null
+    },
+    {
+     "name": "build_evidence",
+     "live": {
+      "status": "partial",
+      "revision": null,
+      "recorded_at": "2026-10-11T17:41:51.437316+00:00",
+      "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
+     },
+     "shipped": {
+      "status": "partial",
+      "revision": null,
+      "recorded_at": "2026-10-11T17:41:51.437316+00:00",
+      "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
+     },
+     "fresh": {
+      "sha256": "a391f9cd0d961a29fe046f255a163ae09957dfb6dfd96cb1257c2eec8bec26e8",
+      "json_bytes": 504,
+      "len": 6
+     }
+    }
+   ],
+   "moved": [
+    "tree_fingerprint differs from the ship record",
+    "940 input(s) changed after the refresh began: JOURNAL/continuity/03476e84-330d-4cd9-b5fd-6c0994887423.json, JOURNAL/continuity/04741680-2cf5-4ca5-9868-2b993af0c353.json, JOURNAL/continuity/0612942b-908c-4cfd-85e4-4c3a33d6d6c5.json …",
+    "HEAD moved since the ship (ca07d59f… -> a1941b806)"
+   ]
+  },
+  {
+   "stat": "Roadmap page",
+   "pill_labels": [
+    "Roadmap"
+   ],
+   "verdict": "INCONCLUSIVE",
+   "reasons": [
+    "INCONCLUSIVE: markdown_sha256: shipped f27c17b6cb82229a5a9fbad… ≠ fresh d74e2bd0d5940c94f48d210…, but the tree moved since the ship (tree_fingerprint differs from the ship record; 913 input(s) changed after the refresh began: JOURNAL/continuity/03476e84-330d-4cd9-b5fd-6c0994887423.json, JOURNAL/continuity/04741680-2cf5-4ca5-9868-2b993af0c353.json, JOURNAL/continuity/0612942b-908c-4cfd-85e4-4c3a33d6d6c5.json …; HEAD moved since the ship (ca07d59f… -> a1941b806))",
+    "roadmap link static: 'Roadmap· open items and their decisions'"
+   ],
+   "fields": [
+    {
+     "name": "markdown_sha256",
+     "live": "f27c17b6cb82229a5a9fbadec3821ccc8828cf605d69ef14bfed24262c5c0d50",
+     "shipped": "f27c17b6cb82229a5a9fbadec3821ccc8828cf605d69ef14bfed24262c5c0d50",
+     "fresh": "d74e2bd0d5940c94f48d2104b58f07bfd895ed99541fe696670cebbef8f3b732"
+    },
+    {
+     "name": "decisions",
+     "live": {
+      "sha256": "8efb9b0211aadb8e3ae7a9608904dd8b8c47e078d6f0172c06e0921d463221ee",
+      "json_bytes": 2371,
+      "len": 54
+     },
+     "shipped": {
+      "sha256": "8efb9b0211aadb8e3ae7a9608904dd8b8c47e078d6f0172c06e0921d463221ee",
+      "json_bytes": 2371,
+      "len": 54
+     },
+     "fresh": {
+      "sha256": "8efb9b0211aadb8e3ae7a9608904dd8b8c47e078d6f0172c06e0921d463221ee",
+      "json_bytes": 2371,
+      "len": 54
+     }
+    },
+    {
+     "name": "tally",
+     "live": {
+      "sha256": "d2a662be833a093cd4882aefb62a9d0f45fa2d694ecbce4e7bc6b98b6f22212c",
+      "json_bytes": 1976,
+      "len": 2
+     },
+     "shipped": {
+      "sha256": "d2a662be833a093cd4882aefb62a9d0f45fa2d694ecbce4e7bc6b98b6f22212c",
+      "json_bytes": 1976,
+      "len": 2
+     },
+     "fresh": {
+      "sha256": "d2a662be833a093cd4882aefb62a9d0f45fa2d694ecbce4e7bc6b98b6f22212c",
+      "json_bytes": 1976,
+      "len": 2
+     }
+    }
+   ],
+   "moved": [
+    "tree_fingerprint differs from the ship record",
+    "913 input(s) changed after the refresh began: JOURNAL/continuity/03476e84-330d-4cd9-b5fd-6c0994887423.json, JOURNAL/continuity/04741680-2cf5-4ca5-9868-2b993af0c353.json, JOURNAL/continuity/0612942b-908c-4cfd-85e4-4c3a33d6d6c5.json …",
+    "HEAD moved since the ship (ca07d59f… -> a1941b806)"
+   ]
+  },
+  {
+   "stat": "header coverage",
+   "pill_labels": [],
+   "verdict": "OK",
+   "reasons": [
+    "24 rendered labels, each with a manifest row, and every manifest pill rendered (variants: live, maximal, tracked)"
+   ],
+   "fields": []
+  },
+  {
+   "stat": "regeneration funnel",
+   "pill_labels": [],
+   "verdict": "OK",
+   "reasons": [
+    "32 producers present in refresh-dashboard-metrics.sh, dependency order respected"
+   ],
+   "fields": []
+  }
+ ],
+ "instrument_failures": [],
+ "notes": [],
+ "shipped_available": true,
+ "checks": [
+  "coverage",
+  "fidelity",
+  "fresh",
+  "isolation",
+  "order"
+ ],
+ "head": "a1941b806325f320c887aee02f0e5a5b9a052886",
+ "shipped_unavailable_reason": null,
+ "poll": {
+  "wanted": "2e5a66fdfe80407aa728d850a9484112",
+  "landed": true,
+  "attempts": [
+   {
+    "t": 1.54,
+    "nonces": {
+     "state": "2e5a66fdfe80407aa728d850a9484112",
+     "intelligence": "2e5a66fdfe80407aa728d850a9484112"
+    }
+   }
+  ],
+  "window_s": 1.54,
+  "cap_s": 90.0,
+  "endpoint_failure": null,
+  "settle": [
+   {
+    "t": 0.0,
+    "differing": []
+   }
+  ]
+ },
+ "coverage": {
+  "labels": [
+   "Progress",
+   "Roadmap",
+   "axioms",
+   "blocked",
+   "build",
+   "closed (tracked)",
+   "closed (trust-weighted)",
+   "components",
+   "derived",
+   "effective modes",
+   "empirical",
+   "energy model",
+   "gzip compression",
+   "heartbeats",
+   "honesty",
+   "in progress",
+   "latest session",
+   "pillars shaped",
+   "plain-lang",
+   "rigor",
+   "sources",
+   "the work",
+   "with 5+ dependents",
+   "⧖"
+  ],
+  "uncovered": [],
+  "unresolved_functions": [],
+  "rows_without_rendered_pill": [],
+  "variants": [
+   "live",
+   "maximal",
+   "tracked"
+  ],
+  "unlabeled_pills": [],
+  "variants_without_pills": [],
+  "summary_location_issues": [],
+  "live_values": {
+   "closed (trust-weighted)": "651 → 600.8",
+   "the work": "1/8",
+   "pillars shaped": "2/6",
+   "empirical": "359▲6",
+   "derived": "⊢ 93",
+   "axioms": "133",
+   "components": "32",
+   "effective modes": "266",
+   "with 5+ dependents": "39",
+   "gzip compression": "3.5×",
+   "energy model": "Unmetered",
+   "honesty": "10/10 ✓",
+   "rigor": "49/9",
+   "build": "",
+   "⧖": "",
+   "sources": "471",
+   "heartbeats": "753 ♥",
+   "plain-lang": "80/100",
+   "latest session": "938↗"
+  }
+ },
+ "order": {
+  "helper": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/PhysProof/scripts/refresh-dashboard-metrics.sh",
+  "calls": [
+   "sorry-scan.sh",
+   "axiom-closure-census.py",
+   "detect-conditional-form.py",
+   "detect-axiom-discharge.py",
+   "detect-exfalso-vacuous.py",
+   "detect-conclusion-defeq-axiom.py",
+   "classify-proof-kind.py",
+   "effort-check.py",
+   "export-module-import-graph.py",
+   "extract-experiment-benchmark.py",
+   "axiom-stratification.py",
+   "pillar-progress.py",
+   "compute-trust-weighted.py",
+   "scan-references.py",
+   "signature-registry.py",
+   "rigor-summary.py",
+   "test-honesty-detectors.py",
+   "extract-literature.py",
+   "compute-universe-metrics.py",
+   "build-decl-index.py",
+   "axiom-dependency-matrix.py",
+   "build-progress-observatory.py",
+   "build-session-continuity.py",
+   "extract-heartbeats.py",
+   "emission-analytics.py",
+   "update-doc-state.py"
+  ],
+  "problems": []
+ },
+ "isolation": {
+  "paths": 32,
+  "changed": [],
+  "sandbox_writes": 30,
+  "undeclared_sandbox_writes": [],
+  "real_counterparts_modified": []
+ },
+ "shipped_record": {
+  "nonce": "2e5a66fdfe80407aa728d850a9484112",
+  "response_timestamp": "2026-10-11T18:08:40.410Z",
+  "git_hash": "ca07d59f7",
+  "physproof_tree": "27cfa9aa61e236c3d6537c91a12276ed720b356b",
+  "tree_fingerprint": "97ac82566edd21c878701e2f73e315d155e757519abd448961682a28044b214a",
+  "synced_at_local": "2026-10-11T18:08:41.954515+00:00",
+  "physproof_root": "29d4d2b6ce6de1b3b1d23ca170d136c99c93109b",
+  "git_hash_full": "ca07d59f71084ad4b73c15de88a201e14e88a0ae",
+  "tree_dirty": false,
+  "source_dirty": false,
+  "seat": "legion-cachy",
+  "refresh_started_at": "2026-10-11T18:07:35.882425+00:00",
+  "refresh_finished_at": "2026-10-11T18:08:27.403379+00:00"
+ },
+ "shipped_materializer": {
+  "routes": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/PhysProof/dashboard/src/api/routes.js",
+  "git_dirty": false,
+  "last_commit": "c1641752a24a0816ba0622da0a37ffd9506a2720"
+ },
+ "fresh": {
+  "sandbox": {
+   "dir": null,
+   "copy_mode": "reflink",
+   "confinement": "bwrap",
+   "entries": 457,
+   "readonly_links": [
+    ".lake"
+   ],
+   "build_s": 1.27,
+   "kept": false
+  },
+  "timings_s": {
+   "rigor-hygiene": 1.18,
+   "rigor-conjunct": 4.41,
+   "rigor-dimensional": 7.77,
+   "rigor-phantom": 8.3,
+   "rigor-tautology": 8.51,
+   "rigor-unfalsifiable": 8.81,
+   "rigor-slack": 10.97,
+   "rigor-kernel-trust": 12.3,
+   "sorry-scan": 9.72,
+   "census": 0.0,
+   "conditional-form": 2.5,
+   "axiom-discharge": 5.56,
+   "exfalso-vacuous": 0.43,
+   "conclusion-defeq": 7.51,
+   "classify": 0.19,
+   "rigor-orphan": 6.2,
+   "effort": 0.06,
+   "experiment-benchmark": 0.37,
+   "stratification": 3.91,
+   "pillars": 0.35,
+   "trust-weighted": 0.05,
+   "references": 0.1,
+   "rigor-summary": 0.06,
+   "honesty": 0.59,
+   "literature": 0.07,
+   "universe": 1.37,
+   "matrix": 46.07,
+   "progress": 8.75,
+   "continuity": 0.12,
+   "heartbeats": 0.11,
+   "emission": 2.22,
+   "roadmap": 0.08
+  },
+  "failed": {}
+ },
+ "counts": {
+  "OK": 21,
+  "INCONCLUSIVE": 7
+ },
+ "advisories": [],
+ "exit_code": 3,
+ "elapsed_s": 116.85,
+ "table": "stat                      live                                shipped                             fresh                               verdict      \npublish nonce                                                                                                                         OK           \nclosed (trust-weighted)   raw=651 weighted=600.8 ratio=0.92…  raw=651 weighted=600.8 ratio=0.92…  raw=651 weighted=600.8 ratio=0.92…  OK           \nclosed (tracked)          done=651 open=8 total=9             done=651 open=8 total=9             done=651 open=8 total=9             OK           \nthe work                  attackable=1 open=8 red=0 yellow=0  attackable=1 open=8 red=0 yellow=0  attackable=1 open=8 red=0 yellow=0  OK           \nblocked / in progress     blocked=0 in_progress=0             blocked=0 in_progress=0             blocked=0 in_progress=0             OK           \npillars                   [6]#4e082ea4                        [6]#4e082ea4                        [6]#4e082ea4                        OK           \nempirical                 total=359 pass=352 fail=6 domains…  total=359 pass=352 fail=6 domains…  total=359 pass=352 fail=6 domains…  OK           \nderived                   count=93 files_with=47 files_tota…  count=93 files_with=47 files_tota…  count=93 files_with=47 files_tota…  OK           \naxioms                    [2]#de783882                        [2]#de783882                        [2]#de783882                        OK           \nconnections               components=32 isolated=29 cuts=56…  components=32 isolated=29 cuts=56…  components=32 isolated=29 cuts=56…  OK           \nspectral spread           effective_modes=265.52 entropy=8.…  effective_modes=265.52 entropy=8.…  effective_modes=266.75 entropy=8.…  INCONCLUSIVE \n      INCONCLUSIVE: effective_modes: shipped 265.52 ≠ fresh 266.75, but the tree moved since the ship (tree_fingerprint differs from the ship record; 698 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)\n      INCONCLUSIVE: entropy: shipped 8.053 ≠ fresh 8.059, but the tree moved since the ship (tree_fingerprint differs from the ship record; 698 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)\n      INCONCLUSIVE: rank: shipped 463 ≠ fresh 465, but the tree moved since the ship (tree_fingerprint differs from the ship record; 698 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)\ndependents                five_plus=39 nodes=495 histogram=…  five_plus=39 nodes=495 histogram=…  five_plus=39 nodes=497 histogram=…  INCONCLUSIVE \n      INCONCLUSIVE: nodes: shipped 495 ≠ fresh 497, but the tree moved since the ship (tree_fingerprint differs from the ship record; 698 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)\n      INCONCLUSIVE: histogram: shipped [18]#c4b8058e ≠ fresh [18]#95b1b595, but the tree moved since the ship (tree_fingerprint differs from the ship record; 698 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)\ncompression               raw_bytes=20682107 gzip_bytes=587…  raw_bytes=20682107 gzip_bytes=587…  raw_bytes=20730529 gzip_bytes=588…  INCONCLUSIVE \n      INCONCLUSIVE: raw_bytes: shipped 20682107 ≠ fresh 20730529, but the tree moved since the ship (tree_fingerprint differs from the ship record; 697 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)\n      INCONCLUSIVE: gzip_bytes: shipped 5875272 ≠ fresh 5888401, but the tree moved since the ship (tree_fingerprint differs from the ship record; 697 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)\n      INCONCLUSIVE: module_mean: shipped 623.8 ≠ fresh 622.5, but the tree moved since the ship (tree_fingerprint differs from the ship record; 697 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)\n      INCONCLUSIVE: weighted_mean: shipped 441.7 ≠ fresh 440.2, but the tree moved since the ship (tree_fingerprint differs from the ship record; 697 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)\nenergy scenario           measurement=unmetered assumed_pow…  measurement=unmetered assumed_pow…  measurement=unmetered assumed_pow…  OK           \nhonesty                   passed=10 total=10 all_pass=True    passed=10 total=10 all_pass=True    passed=10 total=10 all_pass=True    OK           \nrigor                     actionable=49 detectors=9 total_f…  actionable=49 detectors=9 total_f…  actionable=49 detectors=9 total_f…  INCONCLUSIVE \n      INCONCLUSIVE: total_findings: shipped 885 ≠ fresh 886, but the tree moved since the ship (tree_fingerprint differs from the ship record; 732 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)\n      INCONCLUSIVE: input: oldest detector report 2026-10-11T17:50:18.709241+00:00 predates the newest .lean (2026-10-11T19:43:26.531527+00:00), but the tree moved since the ship (tree_fingerprint differs from the ship record; 732 input(s) changed after the refresh began: PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean, PhysProof/Algebra/LieGroup/Representations.lean …)\nbuild                     clean                               clean                               clean                               OK           \nrevision                  git_hash=ca07d59f7 history_tail=c…  git_hash=ca07d59f7 history_tail=c…                                      OK           \n⧖ sync                    synced_at=2026-10-11T18… last_syn…                                                                          OK           \nsources                   distinct=471 citations=716          distinct=471 citations=716          distinct=471 citations=716          OK           \nheartbeats                count=753 svg_count=178 latest_la…  count=752 svg_count=178 latest_la…  count=753 svg_count=178 latest_la…  OK           \nplain-lang                mean=79.987692 n=650                mean=79.987692 n=650                mean=79.978495 n=651                INCONCLUSIVE \n      INCONCLUSIVE: n: shipped 650 ≠ fresh 651, but the tree moved since the ship (tree_fingerprint differs from the ship record; 700 input(s) changed after the refresh began: .narratives-db, PhysProof/Algebra/LieGroup/CompactSimple.lean, PhysProof/Algebra/LieGroup/MatrixLieGroup.lean …)\nlatest session            session=938 pill=938 trend_tail_s…  session=938 trend_tail_session=93…  session=938 pill=938 trend_tail_s…  OK           \nemission tooltip          max_session=938 sessions_analyzed…  max_session=938 sessions_analyzed…  max_session=938 sessions_analyzed…  OK           \nProgress line             rendered=Progress· Lat… source_re…  rendered=Progress· Lat… source_re…  rendered=Progress· Lat… build_evi…  INCONCLUSIVE \n      INCONCLUSIVE: rendered: shipped Progress· Latest record… ≠ fresh Progress· Latest record…, but the tree moved since the ship (tree_fingerprint differs from the ship record; 940 input(s) changed after the refresh began: JOURNAL/continuity/03476e84-330d-4cd9-b5fd-6c0994887423.json, JOURNAL/continuity/04741680-2cf5-4ca5-9868-2b993af0c353.json, JOURNAL/continuity/0612942b-908c-4cfd-85e4-4c3a33d6d6c5.json …; HEAD moved since the ship (ca07d59f… -> a1941b806))\n      INCONCLUSIVE: build_evidence: shipped [4]#32adc9c3 ≠ fresh [6]#837da40d, but the tree moved since the ship (tree_fingerprint differs from the ship record; 940 input(s) changed after the refresh began: JOURNAL/continuity/03476e84-330d-4cd9-b5fd-6c0994887423.json, JOURNAL/continuity/04741680-2cf5-4ca5-9868-2b993af0c353.json, JOURNAL/continuity/0612942b-908c-4cfd-85e4-4c3a33d6d6c5.json …; HEAD moved since the ship (ca07d59f… -> a1941b806))\nRoadmap page              markdown_sha256=f27c17b6cb822… de…  markdown_sha256=f27c17b6cb822… de…  markdown_sha256=d74e2bd0d5940… de…  INCONCLUSIVE \n      INCONCLUSIVE: markdown_sha256: shipped f27c17b6cb82229a5a9fbad… ≠ fresh d74e2bd0d5940c94f48d210…, but the tree moved since the ship (tree_fingerprint differs from the ship record; 913 input(s) changed after the refresh began: JOURNAL/continuity/03476e84-330d-4cd9-b5fd-6c0994887423.json, JOURNAL/continuity/04741680-2cf5-4ca5-9868-2b993af0c353.json, JOURNAL/continuity/0612942b-908c-4cfd-85e4-4c3a33d6d6c5.json …; HEAD moved since the ship (ca07d59f… -> a1941b806))\n      roadmap link static: 'Roadmap· open items and their decisions'\nheader coverage                                                                                                                       OK           \nregeneration funnel                                                                                                                   OK           \nexit 3 — 0 STALE, 0 FIDELITY, 0 REGRESSED, 7 INCONCLUSIVE, 0 instrument failure(s) (fidelity window 1.54 s)"
+}

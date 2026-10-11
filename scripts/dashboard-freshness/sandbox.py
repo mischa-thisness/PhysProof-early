@@ -367,7 +367,13 @@ def _continuity_evidence(root: Path) -> list[str]:
     return sorted(out)
 
 
-COLLECTORS = {"continuity_evidence": _continuity_evidence}
+def _validation_build_receipts(root: Path) -> list[str]:
+    from _input_fingerprint import validation_build_receipt_inputs
+    return [p for p in validation_build_receipt_inputs(root) if (root / p).is_file()]
+
+
+COLLECTORS = {"continuity_evidence": _continuity_evidence,
+              "validation_build_receipts": _validation_build_receipts}
 
 
 def hash_set(root: Path, rels: list[str]) -> dict:

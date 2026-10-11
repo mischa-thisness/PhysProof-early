@@ -1,0 +1,39 @@
+{
+  "name": "npm-build",
+  "argv": [
+    "npm",
+    "run",
+    "build"
+  ],
+  "effective_argv": [
+    "bwrap",
+    "--die-with-parent",
+    "--bind",
+    "/",
+    "/",
+    "--dev-bind",
+    "/dev",
+    "/dev",
+    "--bind",
+    "/home",
+    "/home",
+    "--bind",
+    "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/wrangler-home",
+    "/home/mischa/.wrangler",
+    "--",
+    "npm",
+    "run",
+    "build"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/isolated-checkout/dashboard",
+  "started_at": "2026-10-11T22:29:45.260880+00:00",
+  "finished_at": "2026-10-11T22:30:06.425327+00:00",
+  "duration_seconds": 21.164,
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout": "npm-build.stdout.txt",
+  "stderr": "npm-build.stderr.txt",
+  "stdout_sha256": "8156c4f4da45ca926cde09168548e113a487ba780be4053c0f7dc6c34172653a",
+  "stderr_sha256": "d61e90eaf731a18260071f46df3ce88c0d9c26a0709bcd7292ec42e456e19e3f",
+  "unittest_counts": []
+}

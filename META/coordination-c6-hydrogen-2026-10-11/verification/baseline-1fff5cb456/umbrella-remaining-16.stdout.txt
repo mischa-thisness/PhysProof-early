@@ -1,0 +1,37 @@
+extracted 30 lines of end-session.sh between the deploy-notice markers
+Case A: fresh commit touching dashboard/src
+  ok   block exits 0 under set -euo pipefail
+  ok   box printed
+  ok   box names make deploy
+  ok   box names the touched file
+  ok   exactly one pipeline_step deploy_needed emitted
+  ok   emission names the touched file
+    | 
+    |   ════════════════════════════════════════════════════════════
+    |   ⚠  DASHBOARD SOURCE COMMITTED BUT NOT DEPLOYED
+    |   ════════════════════════════════════════════════════════════
+    |        dashboard/src/html/glossary.js
+    | 
+    |      Phase E synced DATA only. The live page still serves the
+    |      previously built bundle. To publish these changes:
+    | 
+    |          make deploy
+    | 
+    |   ════════════════════════════════════════════════════════════
+Case B: fresh commit not touching dashboard/src
+  ok   block exits 0
+  ok   no box
+  ok   no output at all
+  ok   no new emission (still 1)
+Case C: nothing to commit while HEAD touched dashboard/src (s903 defect)
+  ok   block exits 0
+  ok   no box when Phase D committed nothing
+  ok   no new emission (still 1)
+  ok   planted: HEAD does touch dashboard/src, so an unconditional HEAD read would re-warn
+Case D: dashboard/src commit inside the autonomous loop
+  ok   block exits 0
+  ok   one-line loop note
+  ok   no box inside the loop
+  ok   no emission inside the loop (still 1)
+
+deploy-notice: 18 passed, 0 failed

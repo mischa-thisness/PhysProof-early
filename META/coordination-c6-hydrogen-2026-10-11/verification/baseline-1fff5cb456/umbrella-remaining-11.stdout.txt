@@ -1,0 +1,7 @@
+  pass  list_block reads all five entries past unbalanced brackets in line comments, block comments, a nested block comment and a string
+  pass  entry_lines agrees with list_block
+  pass  mutation control: the pre-s913 regex stops at the first comment bracket
+  pass  an unclosed list returns None, not a truncated block
+  pass  a missing def returns None
+  pass  a second list is read independently
+_ledger_lists self-test: all 6 cases pass

@@ -1,0 +1,510 @@
+{
+  "recorded_at": "2026-10-11T20:40:10.831487+00:00",
+  "author": "Codex",
+  "branch_head": "a1941b806325f320c887aee02f0e5a5b9a052886",
+  "scope": "Read-only pre-publication live snapshot; no data upload or deployment.",
+  "response_sha256": {
+    "/api/intelligence": "69b0f2deed7d84f4be8e1f622738e06e29e5f33ff649bd4bf706780986626dcc",
+    "/api/progress": "af4f479b24d591b53f85d24a7969e8a117a30ebe5b3278915f07491f47be3045",
+    "/api/unified-validation": "82cd9ac7b7388b44c7624c64c59e12da58967fbe1cb6531fde0ed06ec0310cf4",
+    "/api/atlas/manifest": "66337bfa50812f49660f8c62e05a773788f5406d9e446ed4b62d60a52cc7e470"
+  },
+  "publish": {
+    "nonce": "2e5a66fdfe80407aa728d850a9484112",
+    "git_hash_full": "ca07d59f71084ad4b73c15de88a201e14e88a0ae",
+    "physproof_tree": "27cfa9aa61e236c3d6537c91a12276ed720b356b",
+    "physproof_root": "29d4d2b6ce6de1b3b1d23ca170d136c99c93109b",
+    "tree_dirty": false,
+    "source_dirty": false,
+    "seat": "legion-cachy",
+    "refresh_started_at": "2026-10-11T18:07:35.882425+00:00",
+    "refresh_finished_at": "2026-10-11T18:08:27.403379+00:00"
+  },
+  "validation_counts": {
+    "rows": 359,
+    "registered": 261,
+    "reviewed": 16,
+    "source_audited": 10,
+    "predictions": 249,
+    "bands": 60,
+    "refutations": 88,
+    "domains": {
+      "information_theory": 47,
+      "other": 77,
+      "condensed_matter": 28,
+      "cosmology_gravity": 42,
+      "particle_physics": 88,
+      "quantum_info": 43,
+      "quantum_gravity": 34
+    }
+  },
+  "validation_verification": {
+    "local_build": false,
+    "receipt": "META/claude-sync-2026-10-10/compassionate-decision/build.json",
+    "checked_at": null,
+    "scope": "Source snapshot. No matching local full-build receipt."
+  },
+  "graph_stats": {
+    "node_count": 694,
+    "edge_count": 1566,
+    "external_count": 427,
+    "total_bytes": 20823866,
+    "avg_bytes_per_module": 30005.6,
+    "root_count": 122,
+    "leaf_count": 60,
+    "max_fan_in": 239,
+    "max_fan_out": 88,
+    "subareas": {
+      "Algebra": 6,
+      "Analysis": 126,
+      "Axioms": 2,
+      "Bridge": 1,
+      "CategoryTheory": 1,
+      "Combinatorics": 10,
+      "Computable": 2,
+      "Foundations": 221,
+      "Geometry": 53,
+      "Interactive": 1,
+      "root": 1,
+      "Mathlib": 7,
+      "Physics": 125,
+      "Targets": 19,
+      "Topology": 2,
+      "Util": 5,
+      "Validation": 104,
+      "Wheeler": 8
+    },
+    "top_external_imports": [
+      [
+        "Mathlib.Util.AssertNoSorry",
+        305
+      ],
+      [
+        "Mathlib",
+        50
+      ],
+      [
+        "Mathlib.Tactic",
+        50
+      ],
+      [
+        "Mathlib.Analysis.InnerProductSpace.Basic",
+        23
+      ],
+      [
+        "Mathlib.Analysis.CStarAlgebra.Classes",
+        22
+      ],
+      [
+        "Mathlib.Analysis.VonNeumannAlgebra.Basic",
+        21
+      ],
+      [
+        "Mathlib.Data.Real.StarOrdered",
+        15
+      ],
+      [
+        "Mathlib.Analysis.CStarAlgebra.Module.Constructions",
+        15
+      ],
+      [
+        "Mathlib.Analysis.SpecialFunctions.Log.Basic",
+        14
+      ],
+      [
+        "Mathlib.MeasureTheory.Integral.Bochner.Basic",
+        11
+      ],
+      [
+        "Mathlib.Analysis.InnerProductSpace.StarOrder",
+        11
+      ],
+      [
+        "Mathlib.Analysis.SpecialFunctions.Exp",
+        11
+      ],
+      [
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        11
+      ],
+      [
+        "Mathlib.Algebra.Order.Ring.Star",
+        10
+      ],
+      [
+        "Mathlib.Analysis.InnerProductSpace.PiL2",
+        10
+      ],
+      [
+        "Mathlib.Analysis.Convolution",
+        9
+      ],
+      [
+        "Mathlib.MeasureTheory.Function.L2Space",
+        9
+      ],
+      [
+        "Mathlib.Analysis.InnerProductSpace.Adjoint",
+        9
+      ],
+      [
+        "Mathlib.Data.Real.Sqrt",
+        8
+      ],
+      [
+        "Mathlib.Analysis.SpecialFunctions.Log.Base",
+        8
+      ],
+      [
+        "Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap",
+        8
+      ],
+      [
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        8
+      ],
+      [
+        "Mathlib.Data.Real.Basic",
+        8
+      ],
+      [
+        "Mathlib.Analysis.Real.Pi.Bounds",
+        8
+      ],
+      [
+        "Mathlib.Topology.Algebra.Module.Basic",
+        7
+      ],
+      [
+        "Mathlib.Tactic.Linarith",
+        7
+      ],
+      [
+        "Mathlib.Computability.TuringMachine.Computable",
+        7
+      ],
+      [
+        "Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic",
+        7
+      ],
+      [
+        "Mathlib.Analysis.Calculus.LineDeriv.Basic",
+        6
+      ],
+      [
+        "Mathlib.Analysis.Matrix.Spectrum",
+        6
+      ],
+      [
+        "Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus",
+        6
+      ],
+      [
+        "Mathlib.Logic.Function.Basic",
+        6
+      ],
+      [
+        "Mathlib.LinearAlgebra.Matrix.Hermitian",
+        6
+      ],
+      [
+        "Lean.Elab.Command",
+        6
+      ],
+      [
+        "Mathlib.Algebra.Ring.IsFormallyReal",
+        5
+      ],
+      [
+        "Mathlib.MeasureTheory.Measure.MeasureSpace",
+        5
+      ],
+      [
+        "Mathlib.Analysis.Calculus.Deriv.Mul",
+        5
+      ],
+      [
+        "Mathlib.LinearAlgebra.Matrix.Kronecker",
+        5
+      ],
+      [
+        "Mathlib.Tactic.NormNum",
+        5
+      ],
+      [
+        "Mathlib.Computability.Halting",
+        5
+      ]
+    ],
+    "top_fan_in": [
+      [
+        "PhysProof.Util.AssertPureKernel",
+        239
+      ],
+      [
+        "PhysProof.Validation.TestablePrediction",
+        85
+      ],
+      [
+        "PhysProof.Linter",
+        56
+      ],
+      [
+        "PhysProof.Validation.Falsifiability",
+        33
+      ],
+      [
+        "PhysProof.Foundations.Awareness.Core",
+        23
+      ],
+      [
+        "PhysProof.Analysis.UnboundedOperator.ClampedIntegral",
+        18
+      ],
+      [
+        "PhysProof.Analysis.UnboundedOperator.PVMIntegration",
+        13
+      ],
+      [
+        "PhysProof.Analysis.UnboundedOperator.SpectralMeasure",
+        11
+      ],
+      [
+        "PhysProof.Foundations.Awareness.PhysProof",
+        10
+      ],
+      [
+        "PhysProof.Util.AssertNotAxiom",
+        9
+      ],
+      [
+        "PhysProof.Analysis.UnboundedOperator.Spectrum",
+        9
+      ],
+      [
+        "PhysProof.Validation.ParticleZooTest",
+        9
+      ],
+      [
+        "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+        9
+      ],
+      [
+        "PhysProof.Geometry.FiberBundle.Connection",
+        8
+      ],
+      [
+        "PhysProof.Algebra.LieGroup.CompactSimple",
+        8
+      ],
+      [
+        "PhysProof.Analysis.UnboundedOperator.Adjoint",
+        8
+      ],
+      [
+        "PhysProof.Foundations.ItFromBit.GapDetector",
+        8
+      ],
+      [
+        "PhysProof.Foundations.ItFromBit.ItFromBit",
+        8
+      ],
+      [
+        "PhysProof.Validation.FundamentalConstantsTest",
+        8
+      ],
+      [
+        "PhysProof.Foundations.InformationTheory.ShannonEntropy",
+        7
+      ]
+    ],
+    "top_fan_out": [
+      [
+        "PhysProof.Validation.Omnibus",
+        88
+      ],
+      [
+        "PhysProof.Targets.PregeometryTarget",
+        18
+      ],
+      [
+        "PhysProof.Targets.GrandUnification",
+        12
+      ],
+      [
+        "PhysProof.Interactive.Explore",
+        10
+      ],
+      [
+        "PhysProof.Physics.QFT.Axioms.WightmanAxioms",
+        10
+      ],
+      [
+        "PhysProof.Foundations.Metatheory.SchmidhuberCompiled",
+        9
+      ],
+      [
+        "PhysProof.Foundations.Metatheory.TegmarkIPAM",
+        9
+      ],
+      [
+        "PhysProof.Targets.ConstructiveProofChain",
+        9
+      ],
+      [
+        "PhysProof.Analysis.UnboundedOperator.SpectralGeneralCaseAudit",
+        8
+      ],
+      [
+        "PhysProof.Foundations.Awareness.Rich",
+        8
+      ],
+      [
+        "PhysProof.Foundations.Metatheory.TaoMath2",
+        8
+      ],
+      [
+        "PhysProof.Targets.DigitalPhysicsBootstrap",
+        8
+      ],
+      [
+        "PhysProof.Targets.MassGapFromLattice",
+        8
+      ],
+      [
+        "PhysProof.Targets.YangMillsMassGap",
+        8
+      ],
+      [
+        "PhysProof.Wheeler.Catalogue",
+        8
+      ],
+      [
+        "PhysProof.Analysis.UnboundedOperator.PVMIntegrationAxiomAudit",
+        7
+      ],
+      [
+        "PhysProof.Combinatorics.PlaneColoring.Seven",
+        7
+      ],
+      [
+        "PhysProof.Foundations.Metatheory.CommonModelCompiled",
+        7
+      ],
+      [
+        "PhysProof.Foundations.Metatheory.CompressionIntelligence",
+        7
+      ],
+      [
+        "PhysProof.Foundations.Metatheory.PvsNPCompiled",
+        7
+      ]
+    ]
+  },
+  "progress_revision": "ca07d59f71084ad4b73c15de88a201e14e88a0ae",
+  "progress_build": {
+    "status": "partial",
+    "revision": null,
+    "recorded_at": "2026-10-11T17:41:51.437316+00:00",
+    "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
+  },
+  "hydrogen_gains": [
+    {
+      "id": "hydrogen-radial-correction",
+      "label": "A failed hydrogen approximation gains a derived relativistic correction",
+      "session": 936,
+      "before": "The leading inverse-square spectrum fails to fit both encoded hydrogen transitions at any common scale. Its measured correction combination is about 5.385444266 GHz.",
+      "after": "The coupled Coulomb\u2013Dirac radial equations force the energy formula; all four required polynomial states exist. Exact enclosures bound the relativistic contribution at 4.323419\u20134.323422 GHz and prove that another 1.062022\u20131.062026 GHz is still required.",
+      "source": {
+        "name": "PhysProof.hydrogen_correction_certificate",
+        "file": "PhysProof/Validation/ParticlePhysics/Hydrogen2026Test.lean",
+        "line": 378,
+        "kind": "theorem"
+      },
+      "supporting_sources": [
+        {
+          "name": "PhysProof.CoulombDirac.polynomial_energy",
+          "file": "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean",
+          "line": 135
+        },
+        {
+          "name": "PhysProof.CoulombDirac.hydrogen_four_levels_exist",
+          "file": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
+          "line": 280
+        },
+        {
+          "name": "PhysProof.CoulombDirac.transitionRatio_bounds",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
+          "line": 155
+        }
+      ],
+      "limits": [
+        "A non-vacuous, one-body point-nucleus radial polynomial model with external deterministic input intervals. Full operator construction, two-body recoil, radiative and finite-size corrections, covariance and a complete QED remainder remain open. The remaining budget is not an isolated Lamb shift. No extra experimental row or project-axiom discharge is counted."
+      ],
+      "status": "stale"
+    },
+    {
+      "id": "hydrogen-finite-mass-correction",
+      "label": "A finite-mass model sharpens the missing hydrogen correction",
+      "session": 936,
+      "before": "The derived one-body Coulomb\u2013Dirac model leaves 1.062022\u20131.062026 GHz unexplained after fitting the first transition. A common reduced-mass rescaling cannot change its ratio.",
+      "after": "The displayed CODATA finite-mass terms lower the ratio for every positive mass ratio on the coupling box. Their angular centroid term cancels; the remaining quadratic term shifts the calibrated prediction by \u22125.148 to \u22125.142 MHz on the input envelope. Both omitted transition corrections must then supply a combination of 1.067167\u20131.067171 GHz.",
+      "source": {
+        "name": "PhysProof.hydrogen_finite_mass_certificate",
+        "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+        "line": 171,
+        "kind": "theorem"
+      },
+      "supporting_sources": [
+        {
+          "name": "PhysProof.CoulombFiniteMass.quadraticEnergy_eq_binding",
+          "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+          "line": 56
+        },
+        {
+          "name": "PhysProof.CoulombFiniteMass.angular_centroid_cancels",
+          "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+          "line": 67
+        },
+        {
+          "name": "PhysProof.CoulombFiniteMass.transitionRatio_lt_dirac",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+          "line": 129
+        },
+        {
+          "name": "PhysProof.CoulombFiniteMass.transitionRatio_bounds",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+          "line": 159
+        },
+        {
+          "name": "PhysProof.hydrogen_omitted_terms_must_meet_budget",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+          "line": 73
+        },
+        {
+          "name": "PhysProof.hydrogen_excludes_displayed_mass_model",
+          "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilTest.lean",
+          "line": 113
+        }
+      ],
+      "limits": [
+        "The finite-mass formula is specified from CODATA Eq. (30); the new proofs derive its algebraic consequences using the existing one-body energy. They do not derive that physical law from project axioms. The mass-ratio envelope [1836.15267, 1836.15268] contains the existing adjusted input. Higher-order recoil, radiation, nuclear size, covariance and a controlled physical remainder remain open. An existing observation gains one further failed comparison, not an extra benchmark row or project-axiom discharge. Source review, local compilation and independent replay are separate evidence."
+      ],
+      "status": "stale"
+    }
+  ],
+  "atlas_hash": "20e4da44a0a6",
+  "atlas_counts": {
+    "clusters": 87,
+    "decls": 17184,
+    "edges": 56413,
+    "maxDepth": 55,
+    "moduleEdges": 2189,
+    "modules": 694,
+    "nodes": 17399,
+    "plates": 23,
+    "regions": 13,
+    "starEdges": 98328,
+    "stars": 192
+  }
+}

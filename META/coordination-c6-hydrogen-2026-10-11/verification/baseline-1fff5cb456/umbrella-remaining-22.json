@@ -1,0 +1,37 @@
+{
+  "name": "umbrella-remaining-22",
+  "argv": [
+    "bash",
+    "tests/deploy-atlas-freshness.sh"
+  ],
+  "effective_argv": [
+    "bwrap",
+    "--die-with-parent",
+    "--bind",
+    "/",
+    "/",
+    "--dev-bind",
+    "/dev",
+    "/dev",
+    "--bind",
+    "/home",
+    "/home",
+    "--bind",
+    "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/wrangler-home",
+    "/home/mischa/.wrangler",
+    "--",
+    "bash",
+    "tests/deploy-atlas-freshness.sh"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/hydrogen-validation-handoff/c6-verification/isolated-checkout",
+  "started_at": "2026-10-11T22:26:39.534883+00:00",
+  "finished_at": "2026-10-11T22:26:39.588601+00:00",
+  "duration_seconds": 0.054,
+  "exit_code": 0,
+  "timed_out": false,
+  "stdout": "umbrella-remaining-22.stdout.txt",
+  "stderr": "umbrella-remaining-22.stderr.txt",
+  "stdout_sha256": "708ec311341e4594aa2af4561f4208e539e6e27642685ec5f457e6099800f92d",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "unittest_counts": []
+}

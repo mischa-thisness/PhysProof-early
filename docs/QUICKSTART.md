@@ -10,8 +10,8 @@ PhysProof is a [Lean 4](https://lean-lang.org/) + [Mathlib](https://leanprover-c
 
 It formalizes three things:
 
-1. **The Yang-Mills mass gap** — a $1M Clay Millennium Prize problem about why the strong nuclear force has a mass gap. Full infrastructure formalized; the core proof is an intentional `sorry` because the mathematical techniques to discharge it do not yet exist in any literature.
-2. **Wheeler's "It from Bit"** — the thesis that physical reality emerges from information. Done: zero `sorry`, zero axiom, via a verified Brainfuck interpreter and a simulation chain.
+1. **The Yang-Mills mass gap** — a $1M Clay Millennium Prize problem. The repository contains construction infrastructure and typed target statements; the main 4D theorem is conditional, and its `_unconditional` companion invokes the named construction axiom. The required construction remains open; a closed Lean term does not establish that the axiom has been proved. See [`YangMillsMassGap.lean`](../PhysProof/Targets/YangMillsMassGap.lean).
+2. **Wheeler's "It from Bit"** — a research motivation represented by finite-spectrum detector and simulation theorems using a Brainfuck interpreter. The correctness subtree retains compiled-evaluator `native_decide` checks, with their trust boundary recorded in [`GapCorrectnessStructureScanChecks.lean`](../PhysProof/Foundations/ItFromBit/GapCorrectnessStructureScanChecks.lean). Pure-kernel or axiom-free claims require the particular theorem's measured closure; these results do not prove that all physical reality emerges from information.
 3. **AWARENESS** — a four-condition structural predicate (entails no phenomenal property, claims no consciousness-scale rank; the paper's V4.0 retired the earlier "strictly weaker" phrasing) that PhysProof itself satisfies as a subject matter, at two machine-checked witness grades since s706. Introduced in the April-2026 paper *The Participatory Proof* (`Papers/awareness/`).
 
 Between these sit the bridges: Kolmogorov complexity, constructor theory, the Bekenstein bound, reversible computation, the Born rule from algorithmic probability, pregeometry, Jacobson's derivation of the Einstein equations, and — since April 2026 — an auditable honest-count framework that distinguishes genuine proofs from conditional-form, axiom-discharged, and vacuous "done" work.
@@ -43,7 +43,7 @@ dashboard/                      The public-facing live feed (physproof.thisness.
 **Live sizes** (self-healing — a code fence cannot host an `AUTO-STATE`
 marker without printing it, so the counts live here in prose instead):
 <!-- AUTO-STATE:experiments -->359<!-- /AUTO-STATE:experiments --> benchmark
-experiments across <!-- AUTO-STATE:validation-files -->88<!-- /AUTO-STATE:validation-files -->
+rows across <!-- AUTO-STATE:validation-files -->88<!-- /AUTO-STATE:validation-files -->
 `Validation/` files · <!-- AUTO-STATE:docs-files -->45<!-- /AUTO-STATE:docs-files -->
 reference documents in `docs/` · a mandatory core of
 <!-- AUTO-STATE:docs-mandated -->4<!-- /AUTO-STATE:docs-mandated --> files,
@@ -69,7 +69,7 @@ bash scripts/lake-build.sh PhysProof.Foundations.Awareness.Core   # targeted
 
 [**physproof.thisness.us**](https://physproof.thisness.us/) shows project state updated at session boundaries:
 
-- **Stats bar** — open sorrys, honest-done count, axiom count, experiment count. Click the "proved" pill to see the six-bucket honest-count breakdown.
+- **Stats bar** — open sorrys, honest-done count, axiom count, benchmark-row count. Click the "proved" pill to see the seven-kind classification ledger.
 - **Graph** — module dependency graph with node inspect panels (per-node health grade, triage verdict, axiom trust level, strategy journal).
 - **Live feed** (`/live`) — real-time events emitted during sessions: strategy changes, discoveries, pivots, proved theorems, session SVG art.
 - **Papers** — rendered `Papers/awareness/` and `Papers/in-verse-elephant/` HTML + per-module HTML renders from `Papers/modules/`.
@@ -91,16 +91,17 @@ That file is a good study-sample for how this project writes Lean: heavy docstri
 
 ## What a `sorry` means here
 
-Not "placeholder." Every `sorry` is a type-checked specification that records exactly what's missing. Six classifications in the honest-count framework (see [`PROTOCOLS.md`](../PROTOCOLS.md); witness depth is a separate diagnostic axis):
+Not "placeholder." Every `sorry` is a type-checked specification that records exactly what's missing. Seven done-kind classifications in the honest-count framework (see [`PROTOCOLS.md`](../PROTOCOLS.md); witness depth is a separate diagnostic axis):
 
 | Kind | What it means |
 |------|---------------|
-| **genuine** | Proof does real mathematical work; body is a proper term/tactic. |
+| **genuine** | Default when no classifier detector fires; this label alone is not an independent semantic review. |
 | **specified** | Conditional-form: theorem takes the conclusion as a hypothesis and projects it out. Still useful as a reduction lemma; not a "proof." |
 | **axiom-discharged** | Body is `some_axiom args`. The axiom carries the content. |
 | **vacuous** | `exfalso` from false hypothesis, or conclusion is `True`. Not a proof. |
 | **warrant-empty** | A nominally proved declaration depends on a refuted axiom. |
 | **inhabitation-only** | A constant witness inhabits the type while the statement has no failing input. |
+| **sorry-transitive** | The measured kernel closure contains `sorryAx`, including through dependencies. Excluded from the headline. |
 
 Run `make honest` to see the breakdown. The "proved" count on the dashboard is the honest headline number; the pill's modal shows the buckets.
 
