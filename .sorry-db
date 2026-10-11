@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-11T11:45:14.416521",
+  "generated": "2026-10-11T12:41:55.790914",
   "stats": {
     "total": 9,
     "open": 8,
@@ -55500,6 +55500,47 @@
       "findings": "0",
       "contagion": "0",
       "auditDate": "2026-08-26",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean",
+      "body": "# The Wilson plaquette action and its activated-plaquette factorisation\n\nRoad `road-2026-10-07-001`, unit U2, **the trace half only**\n(`docs/M2-PERCOLATION-COMPARISON.md`, build item 1).\n\nWhat is proved, for every `N : \u2115`, every edge type `E`, every oriented\nplaquette `p : Fin 4 \u2192 E \u00d7 Bool` and every configuration `U`:\n\n* `plaqAction p U := 1 - plaqObservable p U = 1 - (1/N)\u00b7Re tr U_p`\n  satisfies `0 \u2264 plaqAction p U \u2264 2` (`plaqAction_nonneg`,\n  `plaqAction_le_two`), from the normalized trace bound\n  `-1 \u2264 (1/N)\u00b7Re tr U_p \u2264 1` (`plaqObservable_le_one`,\n  `neg_one_le_plaqObservable`). At `N = 0` the matrices are empty, the\n  normalized trace is `0` and the action is exactly `1`\n  (`plaqAction_N_zero`), inside the interval.\n* `wilsonGibbsAction P U = \u03a3_{p\u2208P} plaqAction p U` (definitional).\n* The Gibbs density used by `gibbsMeasure` is `exp(-\u03b2\u00b7S)` (with the minus\n  sign, at the real coupling `\u03b2`); for **every real** `\u03b2`,\n  `exp(-\u03b2\u00b7S_P(U)) = exp(-2\u03b2)^|P| \u00b7 \u03a0_{p\u2208P} (1 + activity \u03b2 (plaqAction p U))`\n  (`exp_neg_wilsonGibbsAction_eq_prod`), and `wilsonGibbs P \u03b2` is restated\n  with that density for finite `E` (`wilsonGibbs_eq_activatedDensity`),\n  together with the\n  matching partition function (`wilsonPartitionZ_eq_activated`) and the\n  purely algebraic expansion of the product over subsets of `P`\n  (`exp_neg_wilsonGibbsAction_eq_sum_powerset`).\n* For `0 \u2264 \u03b2`: `0 \u2264 activity \u03b2 (plaqAction p U)`,\n  `0 \u2264 activationProbability \u03b2 (plaqAction p U)`, and\n  `activationProbability \u03b2 (plaqAction p U) \u2264 1 - exp(-2\u03b2) \u2264 2\u03b2`.\n* On the `SU(2)` anchor (the 8-edge `Fin 8` model of `WilsonGibbsMeasure`; it carries no lattice geometry) both endpoints of `[0,2]` are attained\n  (`su2_anchor_plaqAction_one`, `su2_anchor_plaqAction_centerFlip`): the\n  activation probability equals `1 - exp(-2\u03b2)` at the identity and the\n  activity is `0` at the center flip (`su2_anchor_activation_extremes`), so\n  the uniform bound is attained there and the action is not constant\n  (the activity differs between the two configurations only when `\u03b2 \u2260 0`).\n\nWhat is **not** proved here: the plaquette adjacency graph of a concrete\n`\u2124\u2074` box or torus, any degree bound for it, a joint link/activation\nmeasure or its marginal, any conditional activation domination, and any\ncovariance or correlation-decay estimate. No degree is assumed anywhere in\nthis file. The subset expansion is an identity of real numbers, not a\nprobability measure.",
+      "id": "wilson_plaquette_bounds",
+      "label": "The Wilson plaquette action lies in [0,2] and its weight factorises",
+      "phase": 4,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "wilson_gibbs_measure",
+        "plaquette_expectation"
+      ],
+      "desc": "road-2026-10-07-001 U2, the trace half only. The per-plaquette Wilson action contribution plaqAction p U = 1 - (1/N) Re tr U_p of the constructed Wilson-Gibbs action is PROVED to lie in [0,2] for every N, every edge type (finiteness not used), every oriented edge-4-tuple and every configuration (the trace is the genuine Matrix.trace of the SU(N) holonomy, bounded through the s888 unitarity entry bound; nothing assumed). wilsonGibbsAction is literally the sum of these contributions, so the Gibbs density exp(-beta S) of wilsonGibbs, in exactly the sign convention gibbsMeasure uses, factorises as exp(-2 beta)^|P| times the product over plaquettes of (1 + activity), and wilsonGibbs (finite edge type) is restated with that density. For beta >= 0 the U1 scalar estimates apply to every actual plaquette: activity >= 0, 0 <= activation probability <= 1 - exp(-2 beta) <= 2 beta. The SU(2) 2x2-lattice anchor attains BOTH ends of [0,2] (identity configuration: action 0, activation probability exactly 1 - exp(-2 beta); center flip: action 2, activity 0), so the [0,2] bound and the 1 - exp(-2\u03b2) bound are attained there (1 - exp(-2\u03b2) \u2264 2\u03b2 is strict for \u03b2 > 0) and the instance is not degenerate. NOT here: the plaquette adjacency graph, any degree bound, a joint link/activation measure, conditional domination, or any correlation-decay statement.",
+      "relevance": "Turns the U1 scalar activation estimates, stated for an abstract s in [0,2], into estimates for the actual Wilson-Gibbs density. U3 (the joint measure) sums exactly the product factorisation proved here over activated-plaquette subsets.",
+      "diffRationale": "Medium by position, short by execution: the trace bound was already a theorem (abs_re_trace_le, re-used here without the unused Fintype binder of abs_plaqObservable_le_one), and the factorisation is exp of a finite sum.",
+      "ref": "road-2026-10-07-001 U2; docs/M2-PERCOLATION-COMPARISON.md item 1; WilsonGibbsMeasure.lean; PlaquetteExpectation.lean; ActivatedPlaquette.lean",
+      "integrity": "100",
+      "findings": "0",
+      "contagion": "0",
+      "auditDate": "2026-10-11",
+      "axiom_count": 0,
+      "status": "done",
+      "sorry_count": 0
+    },
+    {
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
+      "body": "# The plaquette graph of the periodic lattice\n\nUnit **U2** of road `road-2026-10-07-001` asks for \"the actual plaquette\nadjacency graph with a degree bound\", proved from the lattice definitions\nand not assumed. This file is that graph half (plan item 2). The trace\nhalf (plan item 1, the normalized `SU(N)` action in `[0,2]`) is a separate\nfile.\n\n**What is proved.**\n\n* `TorusPlaq d L := Site d L \u00d7 DirPair d` \u2014 a plaquette is a base site and a\n  coordinate plane `\u03bc < \u03bd`. `plaqTuple` sends it to the oriented edge\n  4-tuple `((x,\u03bc),+), ((x+\u03bc\u0302,\u03bd),+), ((x+\u03bd\u0302,\u03bc),\u2212), ((x,\u03bd),\u2212)`, and\n  `plaqTuple_injective` holds for **every** `L` (including `L = 0, 1`).\n  `ofFn_plaqTuple` / `loopHolonomy_eq_plaqHolonomy_plaqTuple` prove the tuple\n  *is* the `1 \u00d7 1` rectangle of `LatticeRectangle` (a closed walk) with the\n  same holonomy: these are the genuine lattice plaquettes, not labels.\n* `torusPlaquettes d L` \u2014 the image of all of them; its card is\n  `L^d \u00b7 C(d,2)` (`card_torusPlaquettes_eq`), the Wilson action over it sums\n  each genuine plaquette exactly once (`wilsonGibbsAction_torusPlaquettes`)\n  and `wilsonGibbs` over it is a probability measure.\n* Incidence: every link lies in at most `2(d\u22121)` plaquettes\n  (`card_plaqsThrough_le`), uniformly in `L`. Proof: a plaquette through\n  `(y, \u03b1)` is fixed by the other direction `\u03b2 \u2260 \u03b1` and a bit (based at `y`\n  or at `y \u2212 \u03b2\u0302`); wrap-around at small `L` only merges plaquettes.\n* `plaqGraph d L` \u2014 plaquettes adjacent iff distinct and sharing a link.\n  `degree_le` : degree `\u2264 4\u00b7(2(d\u22121) \u2212 1)` (`= 20` at `d = 4`), hence\n  `degree_le_eight_mul` : `\u2264 8d`, for every `L` and every plaquette.\n* `degree_weight_lt_one_of_lt` : for `0 < d` and `\u03b2 < 1/(2\u00b78d)`,\n  `degree p \u00b7 (1 \u2212 e^{\u22122\u03b2}) < 1` for every plaquette of every volume.\n* Non-degeneracy: at `d = 2, L = 3` there are 9 plaquettes and the origin\n  plaquette has degree **exactly** 4; at `d = 4, L = 3` (486 plaquettes) it\n  has degree **exactly** 20. The sharp bound is attained in both, so it is\n  neither vacuous nor loose, and two plaquettes in different planes are\n  adjacent (the graph couples planes).\n\n**What is not proved.** No path distance estimate, no path or animal\ncount, no joint link/activation measure, no domination or swap comparison,\nno correlation decay, no mass gap. The trace bound `s \u2208 [0,2]` is not in\nthis file. The degree here is a *proved* property of this graph; nothing is\nassumed about it.",
+      "id": "wilson_plaquette_graph",
+      "label": "The plaquette graph of the periodic lattice, with a proved degree bound",
+      "phase": 4,
+      "difficulty": "medium",
+      "blocks": [],
+      "blockedBy": [
+        "lattice_rectangle"
+      ],
+      "desc": "road-2026-10-07-001 U2 (graph half; docs/M2-PERCOLATION-COMPARISON.md item 2). The genuine plaquettes of the d-dimensional periodic lattice of side L, as (site, \u03bc<\u03bd) pairs mapped INJECTIVELY to the oriented edge 4-tuples that WilsonGibbs consumes, each PROVED to be the 1\u00d71 rectangle loop; the full plaquette family as a Finset with card L^d \u00b7 C(d,2) and the Wilson\u2013Gibbs measure on it a probability measure; link\u2013plaquette incidence \u2264 2(d\u22121) and plaquette-graph degree \u2264 4(2(d\u22121)\u22121) \u2264 8d, uniform in L, proved from the definitions with no assumed degree; the degree fed to ActivatedPlaquette.degree_weight_lt_one at \u03b2 < 1/(16d). The bound is attained: degree exactly 4 at d = 2, L = 3 and exactly 20 at d = 4, L = 3 (kernel decide). NOT a correlation-decay theorem: no joint measure, no domination, no path count.",
+      "ref": "road-2026-10-07-001 U2; docs/M2-PERCOLATION-COMPARISON.md; LatticeRectangle.lean",
       "axiom_count": 0,
       "status": "done",
       "sorry_count": 0

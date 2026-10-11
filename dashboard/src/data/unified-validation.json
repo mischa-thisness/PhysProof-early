@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "source_fingerprint": "ad14deb115918c7d9da15c85cf45c20f5db6be5e695854a8514123ba0f242bc0",
+  "source_fingerprint": "6901cad27b4b5a188347f1675c31550e1f344d7a31fdbcb222e03413dcbbdfbe",
   "hub": {
     "name": "PhysProof.unified_validation_with_finite_mass",
     "file": "PhysProof/Validation/Unified.lean",
@@ -36,7 +36,7 @@
     "denominator": 18
   },
   "counts": {
-    "rows": 356,
+    "rows": 359,
     "registered": 261,
     "reviewed": 16,
     "source_audited": 10,
@@ -45,7 +45,7 @@
     "refutations": 88,
     "domains": {
       "information_theory": 47,
-      "other": 74,
+      "other": 77,
       "condensed_matter": 28,
       "cosmology_gravity": 42,
       "particle_physics": 88,
@@ -8756,6 +8756,126 @@
           "line": 123,
           "role": "assembly",
           "label": "Single theorem"
+        }
+      ]
+    },
+    {
+      "name": "etp_implication_edges",
+      "display_name": "Equational Theories Project: edges of the implication graph determined",
+      "lean_def": "etp_implication_edges",
+      "value": 22028942.0,
+      "uncertainty": 0.0,
+      "unit": "implications",
+      "theory_bound": "[22028942, 22028942]",
+      "theory_bound_name": "etp_edges_are_ordered_pairs (22028942 = 4694 × 4693, ordered pairs of distinct laws)",
+      "reference": "Bolan et al., The Equational Theories Project, arXiv:2512.07087 (2025), abstract",
+      "doi": "10.48550/arXiv.2512.07087",
+      "year": 2025,
+      "lab": "Equational Theories Project (online collaboration, Lean-verified)",
+      "source_file": "Math2Test.lean",
+      "domain": "other",
+      "dashboard_id": "math2_test",
+      "phase": 10,
+      "witness_level": "intended",
+      "source_path": "PhysProof/Validation/Math2Test.lean",
+      "id": "etp_implication_edges-7f8da886",
+      "measurement": {
+        "name": "PhysProof.etp_implication_edges",
+        "file": "PhysProof/Validation/Math2Test.lean",
+        "line": 301
+      },
+      "claims": [],
+      "registered": false,
+      "metadata_pass": true,
+      "source_leads": [],
+      "review_status": "unreviewed",
+      "trail": [
+        {
+          "name": "PhysProof.etp_implication_edges",
+          "file": "PhysProof/Validation/Math2Test.lean",
+          "line": 301,
+          "role": "observation",
+          "label": "Recorded input"
+        }
+      ]
+    },
+    {
+      "name": "etp_equational_laws",
+      "display_name": "Equational Theories Project: equational laws on magmas studied",
+      "lean_def": "etp_equational_laws",
+      "value": 4694.0,
+      "uncertainty": 0.0,
+      "unit": "laws",
+      "theory_bound": "input to etp_edges_are_ordered_pairs — no bound claimed",
+      "theory_bound_name": "datum record, not scored (etp_enumeration_reproduces_law_count checks the arithmetic of our own enumeration against it)",
+      "reference": "Bolan et al., The Equational Theories Project, arXiv:2512.07087 (2025), abstract",
+      "doi": "10.48550/arXiv.2512.07087",
+      "year": 2025,
+      "lab": "Equational Theories Project (online collaboration, Lean-verified)",
+      "source_file": "Math2Test.lean",
+      "domain": "other",
+      "dashboard_id": "math2_test",
+      "phase": 10,
+      "witness_level": "intended",
+      "source_path": "PhysProof/Validation/Math2Test.lean",
+      "id": "etp_equational_laws-61e18850",
+      "measurement": {
+        "name": "PhysProof.etp_equational_laws",
+        "file": "PhysProof/Validation/Math2Test.lean",
+        "line": 290
+      },
+      "claims": [],
+      "registered": false,
+      "metadata_pass": null,
+      "source_leads": [],
+      "review_status": "unreviewed",
+      "trail": [
+        {
+          "name": "PhysProof.etp_equational_laws",
+          "file": "PhysProof/Validation/Math2Test.lean",
+          "line": 290,
+          "role": "observation",
+          "label": "Recorded input"
+        }
+      ]
+    },
+    {
+      "name": "igp24_transitive_groups_degree24",
+      "display_name": "Transitive permutation groups of degree 24 (candidate Galois groups of irreducible degree-24 polynomials)",
+      "lean_def": "igp24_transitive_groups_degree24",
+      "value": 25000.0,
+      "uncertainty": 0.0,
+      "unit": "groups",
+      "theory_bound": "[25000, 25000]",
+      "theory_bound_name": "igp24_count_matches_slide (transcription check: the recorded OEIS A002106 value at n = 24 equals slide 15's figure; true by construction)",
+      "reference": "OEIS A002106 (sequence data, n = 24); classification cited as Hulpke, Constructing transitive permutation groups, J. Symbolic Comput. 39 (2005) 1-30 (bibliographic record checked, text not read)",
+      "doi": "10.1016/j.jsc.2004.08.002",
+      "year": 2005,
+      "lab": "computer classification of transitive groups (Hulpke 2005, as cited); count read from OEIS A002106",
+      "source_file": "Math2Test.lean",
+      "domain": "other",
+      "dashboard_id": "math2_test",
+      "phase": 10,
+      "witness_level": "definitional",
+      "source_path": "PhysProof/Validation/Math2Test.lean",
+      "id": "igp24_transitive_groups_degree24-c7ba88b7",
+      "measurement": {
+        "name": "PhysProof.igp24_transitive_groups_degree24",
+        "file": "PhysProof/Validation/Math2Test.lean",
+        "line": 322
+      },
+      "claims": [],
+      "registered": false,
+      "metadata_pass": true,
+      "source_leads": [],
+      "review_status": "unreviewed",
+      "trail": [
+        {
+          "name": "PhysProof.igp24_transitive_groups_degree24",
+          "file": "PhysProof/Validation/Math2Test.lean",
+          "line": 322,
+          "role": "observation",
+          "label": "Recorded input"
         }
       ]
     },

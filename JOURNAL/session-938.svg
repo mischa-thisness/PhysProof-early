@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" role="img" aria-label="Each Wilson plaquette contributes between 0 and 2 to the action, and each plaquette of the periodic lattice touches at most 4(2d minus 3) others, uniformly in the lattice size. M2 road unit U2 is proved.">
+<!-- LAYOUT viewport=desktop canvas=900x300
+(28,28,700,20,"Every plaquette is bounded and has a fixed number of neighbours")
+(28,47,620,12,"M2 road unit U2: the two facts the strong-coupling expansion needs, on the actual lattice")
+(808,28,60,12,"PROVED")
+(40,222,120,11,"one plaquette")
+(150,222,120,11,"its 4 neighbours (d = 2)")
+(300,92,400,15,"Action per plaquette: 1 − (1/N)·Re tr U_p ∈ [0, 2]")
+(300,122,420,15,"e^(−βS) = e^(−2β)^|P| · ∏ (1 + activity), same sign as the measure")
+(300,152,420,15,"A link lies in at most 2(d − 1) plaquettes, for every lattice size")
+(300,182,430,13,"Kernel checks: degree 4 at d = 2, and 20 at d = 4 (the bound is attained)")
+(28,252,420,20,"degree ≤ 4(2(d − 1) − 1), so β < 1/40 at d = 4")
+(600,250,240,12,"WilsonPlaquetteGraph.lean:316 ↗")
+(28,274,800,12,"Pure kernel, four reviewers passed. Next: the joint link/activation measure (U3); no correlation decay is claimed yet.")
+(28,293,520,10,"PhysProof · Session 938 · Claude · Wilson plaquette bounds and the torus plaquette graph")
+-->
+<rect width="900" height="300" fill="#121e2d"/>
+<g font-family="sans-serif" fill="#eef2f6">
+<rect x="790" y="10" width="92" height="26" rx="13" fill="#275746"/>
+<path d="M28 57H872M28 233H872" stroke="#46617c"/>
+<rect x="63" y="75" width="40" height="40" rx="3" fill="none"/><rect x="63" y="121" width="40" height="40" rx="3" fill="#254f6a" fill-opacity=".85"/><rect x="63" y="167" width="40" height="40" rx="3" fill="none"/><rect x="109" y="75" width="40" height="40" rx="3" fill="#254f6a" fill-opacity=".85"/><rect x="109" y="121" width="40" height="40" rx="3" fill="#5a4a22" fill-opacity=".85"/><rect x="109" y="167" width="40" height="40" rx="3" fill="#254f6a" fill-opacity=".85"/><rect x="155" y="75" width="40" height="40" rx="3" fill="none"/><rect x="155" y="121" width="40" height="40" rx="3" fill="#254f6a" fill-opacity=".85"/><rect x="155" y="167" width="40" height="40" rx="3" fill="none"/><path d="M60 72V210M106 72V210M152 72V210M198 72V210M60 72H198M60 118H198M60 164H198M60 210H198" stroke="#6d859d" stroke-width="2" fill="none"/><path d="M106 118H152" stroke="#f5c477" stroke-width="6"/><circle cx="60" cy="72" r="4" fill="#c6deed"/><circle cx="60" cy="118" r="4" fill="#c6deed"/><circle cx="60" cy="164" r="4" fill="#c6deed"/><circle cx="60" cy="210" r="4" fill="#c6deed"/><circle cx="106" cy="72" r="4" fill="#c6deed"/><circle cx="106" cy="118" r="4" fill="#c6deed"/><circle cx="106" cy="164" r="4" fill="#c6deed"/><circle cx="106" cy="210" r="4" fill="#c6deed"/><circle cx="152" cy="72" r="4" fill="#c6deed"/><circle cx="152" cy="118" r="4" fill="#c6deed"/><circle cx="152" cy="164" r="4" fill="#c6deed"/><circle cx="152" cy="210" r="4" fill="#c6deed"/><circle cx="198" cy="72" r="4" fill="#c6deed"/><circle cx="198" cy="118" r="4" fill="#c6deed"/><circle cx="198" cy="164" r="4" fill="#c6deed"/><circle cx="198" cy="210" r="4" fill="#c6deed"/>
+<text x="28" y="28" font-size="20">Every plaquette is bounded and has a fixed number of neighbours</text>
+<text x="28" y="47" font-size="12" fill="#b9c9dd">M2 road unit U2: the two facts the strong-coupling expansion needs, on the actual lattice</text>
+<text x="808" y="28" font-size="12" fill="#c7ffde">PROVED</text>
+<text x="40" y="222" font-size="11" fill="#ffdaa0">one plaquette</text>
+<text x="150" y="222" font-size="11" fill="#b9e4ff">its 4 neighbours (d = 2)</text>
+<text x="300" y="92" font-size="15">Action per plaquette: 1 − (1/N)·Re tr U_p ∈ [0, 2]</text>
+<text x="300" y="122" font-size="15" fill="#ffdaa0">e^(−βS) = e^(−2β)^|P| · ∏ (1 + activity), same sign as the measure</text>
+<text x="300" y="152" font-size="15">A link lies in at most 2(d − 1) plaquettes, for every lattice size</text>
+<text x="300" y="182" font-size="13" fill="#b9c9dd">Kernel checks: degree 4 at d = 2, and 20 at d = 4 (the bound is attained)</text>
+<text x="28" y="252" font-size="20" fill="#c7ffde">degree ≤ 4(2(d − 1) − 1), so β &lt; 1/40 at d = 4</text>
+<text x="600" y="250" font-size="12" fill="#a9ccff" data-lean-file="PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean" data-lean-line="316" style="cursor:pointer" text-decoration="underline">WilsonPlaquetteGraph.lean:316 ↗</text>
+<text x="28" y="274" font-size="12" fill="#b9c9dd">Pure kernel, four reviewers passed. Next: the joint link/activation measure (U3); no correlation decay is claimed yet.</text>
+<text x="28" y="293" font-size="10" font-style="italic" fill="#b9c9dd">PhysProof · Session 938 · Claude · Wilson plaquette bounds and the torus plaquette graph</text>
+</g></svg>

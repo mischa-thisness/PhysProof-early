@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-11T17:46:46.845950+00:00",
+  "generated": "2026-10-11T18:43:22.211959+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -1663,6 +1663,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   obtain \u27e8J, hJ\u27e9 := exists_nat_ge ((2 * \u03b3 - 1) / (1 - \u03b3))   refine \u27e8J, fun j hj h => ?_\u27e9   have h1' : 0 < 1 - \u03b3 := by linarith   have h2 : 2 * \u03b3 - 1 \u2264 J * (1"
+    },
+    {
+      "name": "degree_weight_lt_one_sharp",
+      "file": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean",
+      "line": 361,
+      "unused": [
+        "hd"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hD : (0 : \u211d) < ((4 * (2 * (d - 1) - 1) : \u2115) : \u211d) := by     have : 0 < 4 * (2 * (d - 1) - 1) := by omega     exact_mod_cast this   have key := Activate"
     },
     {
       "name": "det_surjective_onto_U1",
@@ -3622,10 +3634,10 @@
     }
   ],
   "stats": {
-    "total_findings": 293,
+    "total_findings": 294,
     "findings_with_3plus": 17,
     "high_confidence": 15,
-    "low_confidence": 278,
+    "low_confidence": 279,
     "high_confidence_3plus": 3
   }
 }

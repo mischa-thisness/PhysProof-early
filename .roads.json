@@ -480,7 +480,9 @@
           "id": "U2-trace-and-graph",
           "what": "Bound the normalized SU(N) plaquette action in [0,2], and construct the actual plaquette adjacency graph with a degree bound.",
           "verify": "Kernel proofs from the concrete trace and lattice definitions; no assumed degree.",
-          "status": "open"
+          "status": "landed",
+          "landed_session": 938,
+          "notes": "Landed pure-kernel: WilsonPlaquetteBounds.lean (746ccd0dd: plaqAction in [0,2] for every N, exp(-beta S) factorisation in gibbsMeasure's sign convention, activation probability <= 1 - exp(-2 beta) <= 2 beta) and WilsonPlaquetteGraph.lean (164f035ef: torus plaquettes matching loopHolonomy_eq_plaqHolonomy, <= 2(d-1) plaquettes per link, degree <= 4(2(d-1)-1), explicit d-only beta threshold; kernel decide checks degree 4 at d=2 and 20 at d=4). Full build 9013 jobs; four reviewers passed; no detector flags beyond a low-confidence unused-hyp false positive (hd is used by omega)."
         },
         {
           "id": "U3-joint-measure",

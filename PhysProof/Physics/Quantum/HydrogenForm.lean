@@ -3,6 +3,7 @@ import PhysProof.Analysis.CoulombForm.Ionization.IntegratedStability
 import PhysProof.Analysis.CoulombForm.FormDomain.TrialSmoothTest
 import PhysProof.Analysis.UnboundedOperator.Adjoint
 import PhysProof.Util.AssertPureKernel
+import Mathlib.Util.AssertNoSorry
 
 /-!
 # A concrete hydrogen form and its unique self-adjoint operator
@@ -60,3 +61,10 @@ assert_pure_kernel domain_nonempty
 assert_pure_kernel hydrogen_energy_lower_bound
 assert_pure_kernel hydrogen_ground_energy_lower_bound
 end PhysProof.HydrogenForm
+
+-- ============================================================
+-- Sorry regression guards (auto-generated from .sorry-db)
+namespace PhysProof.HydrogenForm
+assert_no_sorry coulomb_selfadjoint_realization_unconditional
+end PhysProof.HydrogenForm
+-- ============================================================

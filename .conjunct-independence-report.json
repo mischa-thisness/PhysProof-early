@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-11T16:38:00.560281+00:00",
+  "generated": "2026-10-11T17:50:22.706021+00:00",
   "root": "PhysProof",
   "reading_guide": {
     "never_claims": "This report never claims two conjuncts are logically dependent. `evidence_strength` tops out at `moderate`.",
@@ -4755,9 +4755,15 @@
         {
           "conjunct": 0,
           "head": "P",
-          "grade": "none",
-          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
-          "witness": null
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 4,
+          "witness": {
+            "name": "exists_flip",
+            "file": "PhysProof/Targets/GridIsoperimetry.lean",
+            "line": 76,
+            "instance": "k"
+          }
         },
         {
           "conjunct": 1,
@@ -4802,10 +4808,10 @@
       ],
       "witness_score": {
         "all_but_one": 0,
-        "any_negation": 2,
+        "any_negation": 3,
         "searchable_conjuncts": 5,
         "not_applicable": 0,
-        "verdict": "independence NOT established \u2014 2/5 conjuncts have a bare negation witness, none with the siblings established alongside"
+        "verdict": "independence NOT established \u2014 3/5 conjuncts have a bare negation witness, none with the siblings established alongside"
       },
       "suspicious_pairs": [],
       "evidence_strength": "weak",
@@ -4840,9 +4846,15 @@
         {
           "conjunct": 0,
           "head": "P",
-          "grade": "none",
-          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
-          "witness": null
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 2,
+          "witness": {
+            "name": "exists_flip",
+            "file": "PhysProof/Targets/GridIsoperimetry.lean",
+            "line": 76,
+            "instance": "k"
+          }
         },
         {
           "conjunct": 1,
@@ -4861,10 +4873,10 @@
       ],
       "witness_score": {
         "all_but_one": 0,
-        "any_negation": 0,
+        "any_negation": 1,
         "searchable_conjuncts": 3,
         "not_applicable": 0,
-        "verdict": "independence NOT established \u2014 0/3 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+        "verdict": "independence NOT established \u2014 1/3 conjuncts have a bare negation witness, none with the siblings established alongside"
       },
       "suspicious_pairs": [],
       "evidence_strength": "weak",
@@ -5310,9 +5322,15 @@
         {
           "conjunct": 0,
           "head": "P",
-          "grade": "none",
-          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
-          "witness": null
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 4,
+          "witness": {
+            "name": "exists_flip",
+            "file": "PhysProof/Targets/GridIsoperimetry.lean",
+            "line": 76,
+            "instance": "k"
+          }
         },
         {
           "conjunct": 1,
@@ -5357,10 +5375,10 @@
       ],
       "witness_score": {
         "all_but_one": 0,
-        "any_negation": 2,
+        "any_negation": 3,
         "searchable_conjuncts": 5,
         "not_applicable": 0,
-        "verdict": "independence NOT established \u2014 2/5 conjuncts have a bare negation witness, none with the siblings established alongside"
+        "verdict": "independence NOT established \u2014 3/5 conjuncts have a bare negation witness, none with the siblings established alongside"
       },
       "suspicious_pairs": [],
       "evidence_strength": "weak",
@@ -5462,9 +5480,15 @@
         {
           "conjunct": 0,
           "head": "P",
-          "grade": "none",
-          "reason": "no sorry-free declaration in the corpus negates this conjunct \u2014 independence NOT established (this is an evidence gap, not evidence of dependence)",
-          "witness": null
+          "grade": "negation_only",
+          "siblings_established": 0,
+          "siblings_total": 2,
+          "witness": {
+            "name": "exists_flip",
+            "file": "PhysProof/Targets/GridIsoperimetry.lean",
+            "line": 76,
+            "instance": "k"
+          }
         },
         {
           "conjunct": 1,
@@ -5483,10 +5507,10 @@
       ],
       "witness_score": {
         "all_but_one": 0,
-        "any_negation": 0,
+        "any_negation": 1,
         "searchable_conjuncts": 3,
         "not_applicable": 0,
-        "verdict": "independence NOT established \u2014 0/3 conjuncts have any countermodel in the corpus (evidence gap, not evidence of dependence)"
+        "verdict": "independence NOT established \u2014 1/3 conjuncts have a bare negation witness, none with the siblings established alongside"
       },
       "suspicious_pairs": [],
       "evidence_strength": "weak",
@@ -10484,14 +10508,14 @@
     }
   ],
   "stats": {
-    "files_scanned": 693,
-    "declarations_scanned": 16764,
+    "files_scanned": 694,
+    "declarations_scanned": 16783,
     "predicates_with_arity_ge_3": 125,
     "arity_earned": 1,
     "arity_partially_earned": 0,
     "arity_unaudited": 116,
     "predicates_with_suspicious_pairs": 8,
-    "theorem_conjunctions_seen": 426,
+    "theorem_conjunctions_seen": 428,
     "theorem_conjunctions_flagged": 16,
     "instance_duplicate_components": 45,
     "total_findings": 69

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "kind": "session",
+  "author": "Claude (autonomous loop)",
+  "session_id": "938",
+  "investigation_id": "m2-wilson-plaquette",
+  "title": "M2 unit U2: every plaquette is bounded and has a fixed number of neighbours",
+  "outcome": "M2 road unit U2 is landed pure-kernel. Each Wilson plaquette term 1 - (1/N) Re tr U_p lies in [0, 2] and exp(-beta S) factorises as exp(-2 beta)^|P| prod (1 + activity) in gibbsMeasure's own sign convention (746ccd0dd). The periodic-lattice plaquettes, matching loopHolonomy_eq_plaqHolonomy, form a graph with at most 2(d - 1) plaquettes per link and degree at most 4(2(d - 1) - 1) for every side L, attained at d = 4 (164f035ef). Full build 9013 jobs; four reviewers passed.",
+  "changes": [
+    "Added PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean: action bounds, weight factorisation, measure and partition-function restatements, activation estimates, SU(2) anchor controls.",
+    "Added PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean: torus plaquettes, incidence and degree bounds uniform in L, a d-only beta threshold, kernel-decide checks at d = 2 and d = 4.",
+    "Marked road-2026-10-07-001 unit U2-trace-and-graph landed in session 938."
+  ],
+  "uncertainty": "No exact-commit receipt or fresh environment replay was recorded for 164f035ef, only a local integrated build. The briefing still ranks uniform_area_law_unconditional first despite its GREEN POSTMORTEM. This is not yet a correlation-decay estimate: U3 to U6 remain.",
+  "next_decision": "M2 unit U3: build the joint link/activation measure from the proved factorisation and prove its marginal is the constructed Wilson-Gibbs measure. The loop ends after this session at Mischa's request.",
+  "evidence": [
+    {
+      "label": "Technical record",
+      "path": "JOURNAL/session-938.md"
+    },
+    {
+      "label": "Action bounds and factorisation",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteBounds.lean"
+    },
+    {
+      "label": "Torus plaquette graph",
+      "path": "PhysProof/Physics/QFT/Constructive/WilsonPlaquetteGraph.lean"
+    },
+    {
+      "label": "M2 construction plan",
+      "path": "docs/M2-PERCOLATION-COMPARISON.md"
+    }
+  ],
+  "id": "f4c38f43-c312-456f-80cb-9c1d2d74bbbc",
+  "recorded_at": "2026-10-11T18:40:03.605452Z"
+}

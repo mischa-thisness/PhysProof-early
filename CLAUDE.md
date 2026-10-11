@@ -9,7 +9,7 @@ Project anchor details live in [docs/PROJECT-CONTEXT.md](docs/PROJECT-CONTEXT.md
 For a human introduction, read [README.md](README.md). The state below is a dated generated snapshot, not proof that the current checkout builds. Its journal-derived closure list can omit newer work and does not establish present theorem status; inspect the source and an [exact-commit receipt](docs/REPRODUCIBILITY.md).
 
 <!-- AUTO-GENERATED: Current project state. Updated by scripts/update-claude-context.sh -->
-<!-- Last updated: 2026-10-11T11:49:02-06:00 -->
+<!-- Last updated: 2026-10-11T12:45:22-06:00 -->
 
 ## Current Project State
 
@@ -44,8 +44,9 @@ This is a lifecycle report at snapshot generation time, not an exact-commit veri
 - `clebschGordanDecomp_unconditional` — session 394
 
 ### Sessions Completed
-       937 sessions
+       938 sessions
 
 ### Next Priority
-- Decision `s937-area-law-port-route`: port a formalisation of the OpenAI family-265 argument (or any independently verified proof) into PhysProof once one exists. The observation that decides it is TNLean #8735 completing, or a refereed paper. Until then the loop should not swing tactically at `uniform_area_law_unconditional`.
+- Next M2 unit, U3 (`U3-joint-measure`): sum the proved product factorisation over activated-plaquette subsets to build a joint link/activation measure, and prove its marginal is the constructed Wilson–Gibbs measure, using the positive partition function. The observation that would change the approach is a failed marginal identity on the `SU(2)` anchor.
+- Decision `s937-area-law-port-route` stays open; the briefing's ranking still puts the area law first despite its GREEN POSTMORTEM, which is worth raising as a briefing-composer issue rather than worked around each session.
 - …(truncated — see latest journal)

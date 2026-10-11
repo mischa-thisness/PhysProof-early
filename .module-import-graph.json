@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-11T17:46:42.777562+00:00",
+  "generated": "2026-10-11T18:43:18.274213+00:00",
   "schema": "module-import-graph-v1",
   "modules": [
     "PhysProof.Algebra.LieGroup.CompactSimple",
@@ -495,6 +495,8 @@
     "PhysProof.Physics.QFT.Constructive.WickRotation",
     "PhysProof.Physics.QFT.Constructive.WilsonConfiguration",
     "PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure",
+    "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds",
+    "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph",
     "PhysProof.Physics.QFT.FreeField.FockSpace",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.ScalarField",
@@ -4579,6 +4581,34 @@
       "to": "PhysProof.Util.AssertPureKernel"
     },
     {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds",
+      "to": "PhysProof.Physics.QFT.Constructive.PlaquetteExpectation"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds",
+      "to": "PhysProof.Physics.QFT.Constructive.HaarPointExpectation"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds",
+      "to": "PhysProof.Physics.QFT.Constructive.ActivatedPlaquette"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph",
+      "to": "PhysProof.Physics.QFT.Constructive.LatticeRectangle"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph",
+      "to": "PhysProof.Physics.QFT.Constructive.ActivatedPlaquette"
+    },
+    {
+      "from": "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph",
+      "to": "PhysProof.Util.AssertPureKernel"
+    },
+    {
       "from": "PhysProof.Physics.QFT.FreeField.FockSpace",
       "to": "PhysProof.Mathlib.PermanentPosSemidef"
     },
@@ -6964,14 +6994,14 @@
     }
   ],
   "stats": {
-    "node_count": 694,
-    "edge_count": 1566,
-    "external_count": 427,
-    "total_bytes": 20823866,
-    "avg_bytes_per_module": 30005.6,
-    "root_count": 122,
+    "node_count": 696,
+    "edge_count": 1573,
+    "external_count": 428,
+    "total_bytes": 20871944,
+    "avg_bytes_per_module": 29988.4,
+    "root_count": 123,
     "leaf_count": 60,
-    "max_fan_in": 239,
+    "max_fan_in": 241,
     "max_fan_out": 88,
     "subareas": {
       "Algebra": 6,
@@ -6986,7 +7016,7 @@
       "Interactive": 1,
       "root": 1,
       "Mathlib": 7,
-      "Physics": 125,
+      "Physics": 127,
       "Targets": 19,
       "Topology": 2,
       "Util": 5,
@@ -6996,7 +7026,7 @@
     "top_external_imports": [
       [
         "Mathlib.Util.AssertNoSorry",
-        305
+        307
       ],
       [
         "Mathlib",
@@ -7158,7 +7188,7 @@
     "top_fan_in": [
       [
         "PhysProof.Util.AssertPureKernel",
-        239
+        241
       ],
       [
         "PhysProof.Validation.TestablePrediction",
@@ -7410,13 +7440,14 @@
     "PhysProof.Physics.QFT.Axioms.CausalMixin",
     "PhysProof.Physics.QFT.Axioms.OSTheoryCollapse",
     "PhysProof.Physics.QFT.Axioms.SchwartzTestFunctions",
-    "PhysProof.Physics.QFT.Constructive.ActivatedPlaquette",
     "PhysProof.Physics.QFT.Constructive.LatticeLimit",
     "PhysProof.Physics.QFT.Constructive.LatticeLimitStatementAudit",
     "PhysProof.Physics.QFT.Constructive.PlaquettePositivity",
     "PhysProof.Physics.QFT.Constructive.RenormalizationGroupStatementAudit",
     "PhysProof.Physics.QFT.Constructive.SymmetryRecovery",
     "PhysProof.Physics.QFT.Constructive.TransferMatrixKernelAudit",
+    "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds",
+    "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness",
     "PhysProof.Physics.QFT.FreeField.ScalarFieldSignDefect",
     "PhysProof.Physics.QFT.Renormalization.EpsteinGlaser",
