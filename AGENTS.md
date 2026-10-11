@@ -21,7 +21,7 @@ python3 scripts/mandatory_docs.py --topic proof --path PhysProof/YourModule.lean
 Use `PHYSPROOF_DOC_TOPICS=proof,lifecycle` for the same topic selection in startup,
 briefings and transcript checks. Available topics and path rules live only in
 `scripts/mandatory_docs.py`; see [the reading contract](docs/DOCUMENTATION-CONTRACT.md).
-Proof agents automatically receive proof and parallel manuals. All-docs audits
+Proof agents automatically receive proof, parallel and coordination manuals. All-docs audits
 still cover the complete inventory. Summaries and self-authored flags are not
 reading evidence; unavailable transcripts remain unverified.
 
@@ -29,7 +29,7 @@ reading evidence; unavailable transcripts remain unverified.
 
 Before non-trivial changes, state the goal, approach and files involved. Existing
 user approval of that scope satisfies confirmation; otherwise wait for confirmation.
-Use isolated worktrees for Lean edits. Preserve other agents' work. Only the
+Use isolated worktrees and shared task claims for all writing tasks. Preserve other agents' work. Only the
 coordinator reserves a session number; cooperating agents use the assigned number
 explicitly and do not run global startup/closeout independently.
 
@@ -42,44 +42,45 @@ procedure in [REPRODUCIBILITY.md](docs/REPRODUCIBILITY.md).
 
 ## Concurrent seats
 
-Several agents work this repository at once: the autonomous loop, Claude
-Remote Control threads, the Codex app, sometimes another machine. Each is a
-seat. Mischa approved these rules on 2026-10-11; the evidence and the changes
-still to come are in
-[the coordination proposal](META/claude-project/claude-codex-coordination-2026-10-11.md).
+The shared contract for Codex, Claude Code and the autonomous loop is
+[docs/COORDINATION.md](docs/COORDINATION.md). Read it before parallel work,
+handoff or integration. It supersedes the operational recommendations in the
+[original proposal](META/claude-project/claude-codex-coordination-2026-10-11.md),
+which remains an immutable historical record.
 
-1. **Work in your own worktree on your own branch**, created from a freshly
-   fetched `origin/main`, never from local `main` or `HEAD`. The main checkout
-   `~/projects/PhysProof` belongs to the integrator (the loop when it runs):
-   other seats read there and nothing more. `emit.sh` is the exception; it
-   writes every seat's events there on purpose. Codex threads start in the
-   main checkout, so create a worktree (`create_worktree` from `origin/main`)
-   before the first write and pass it as the working directory to every
-   command and subagent. No worktrees under `/tmp`.
-2. **Look before you choose work.** Run `python3 scripts/seats.py --fetch --live`.
-   Search for the target on main (`git grep -n <name> origin/main`), on other
-   branches, in `.proposals.json` and in its `.sorry-db` notes.
-3. **Commit each verified piece by explicit path and push your branch** to
-   `origin`. Never force-push, and never rebase a branch you have pushed.
-4. **Only the integrator pushes `main` and publishes.** Push your branch and
-   hand it over. The integrator merges between cycles, builds, runs the
-   honesty detectors and the dashboard smoke, pushes `main` to both remotes,
-   then deploys from the main checkout at that commit. Do not deploy from a
-   worktree or a seat branch, and do not upload the Worker or KV values
-   directly to Cloudflare.
-5. **The integrator reserves session numbers.** Other seats do not run
-   `make session`, `make end` or `session-loop.sh`. They set
-   `PHYSPROOF_AGENT` (`Codex`, `Claude Fable`, `Claude Opus`),
-   `PHYSPROOF_SESSION_ID` to the open session and their own
-   `PHYSPROOF_INVESTIGATION_ID`.
-6. **Hand off before you stop.** Commit, push your branch and add a continuity
-   followup that names what is unfinished. To take over another seat's work,
-   branch from its tip as `handoff/<seat>/<task>`; never commit inside another
-   seat's worktree or on its branch.
-7. **Never hand-merge generated files.** Pure reports take main's copy and are
-   regenerated. History stores (`.sorry-db` attempt history and permanent
-   admissions, `.retrospective.json`) are unioned by record. Decisions
-   (`.proposals.json`) are merged entry by entry.
+1. **One writing task, one worktree and branch.** Fresh unrelated work starts
+   from fetched `origin/main`. A reviewed dependency or handoff may use an
+   explicitly identified predecessor commit; record its exact SHA and reason.
+   Pass the worker's directory to every command and subagent. No worktrees in
+   `/tmp`, and no editing another seat's checkout.
+2. **Observe, then claim.** Inspect `python3 scripts/seats.py --fetch --live`,
+   `python3 scripts/coordination.py status`, existing declarations and attempt
+   history. Acquire an atomic claim for the intended paths before writing.
+   Legacy `.proof-claims.json` assignments are not shared ownership. Expired
+   claims still block; arrange an explicit handoff, never infer abandonment.
+3. **Keep one named integrator.** The designated integrator alone reserves
+   sessions, owns the canonical checkout, integrates submissions, regenerates
+   canonical reports, pushes `main` and publishes landed code. Observing a loop
+   process does not grant ownership. Workers commit owned paths, push their
+   branch, and submit evidence; they do not run global lifecycle or deploy.
+4. **Use explicit identity.** Set `PHYSPROOF_AGENT` and an investigation ID.
+   Set `PHYSPROOF_SESSION_ID` only to the coordinator-assigned session; an
+   unassigned investigation must not borrow `.session-number` as authorization
+   or invoke emitter fallback; use local receipts and `LAKE_NO_EMIT=1` builds.
+5. **Hand off a reproducible result.** Record exact commit, owned paths,
+   preserved statements, validation commands and evidence, remaining work and
+   dependencies. Submission, review, integration and publication are distinct.
+   Keep normal hooks/signing; never force-push or rebase a pushed worker branch.
+6. **Preserve records and worktrees.** Regenerate pure reports; union history
+   by record and review decisions individually. Owner-reviewed cleanup follows
+   handoff and verification; lease age never authorizes deletion.
+
+The registry coordinates cooperating checkouts sharing one Git common directory.
+It does not fence every writer or establish cross-machine ownership. Hook
+changes apply only after adoption in the relevant checkout/configuration; the
+universal landing/publish gates, lifecycle lease and heavy-job scheduler remain
+pending. Consult the [verification record](META/coordination-consensus-2026-10-11/report.md)
+for tested behavior and limits, rather than inferring guarantees from this policy.
 
 ## Core Principles
 

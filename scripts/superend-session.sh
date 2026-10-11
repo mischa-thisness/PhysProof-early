@@ -741,25 +741,16 @@ mark_phase "C_docs" "PASS" "guards=$GUARD_COUNT, journal=$(echo "$JOURNAL_CHECK"
 # ══════════════════════════════════════════════════════════════════════
 echo "-> Phase D: Cleanup..."
 
+# BEGIN coordination-preserve-worktrees
+# Concurrent seats own their worktrees and branches. Lifecycle cannot infer
+# permission to delete from age, cleanliness, process presence or a lease.
+# Owners hand off and archive explicitly; the guarded SessionStart hook only
+# handles disposable, unclaimed isolation trees.
 WORKTREE_COUNT=0
-while IFS= read -r wt_path; do
-    [ -z "$wt_path" ] && continue
-    git worktree remove --force "$wt_path" 2>/dev/null || rm -rf "$wt_path"
-    WORKTREE_COUNT=$((WORKTREE_COUNT + 1))
-done < <(git worktree list 2>/dev/null | grep '\.claude/worktrees/' | awk '{print $1}')
-
+WORKTREE_SKIPPED=0
 BRANCH_COUNT=0
-while IFS= read -r branch; do
-    [ -z "$branch" ] && continue
-    branch=$(echo "$branch" | xargs)
-    git branch -D "$branch" 2>/dev/null && BRANCH_COUNT=$((BRANCH_COUNT + 1))
-done < <(git branch 2>/dev/null | grep 'worktree-agent')
-
-if [ "$WORKTREE_COUNT" -gt 0 ] || [ "$BRANCH_COUNT" -gt 0 ]; then
-    echo "  Cleaned $WORKTREE_COUNT worktrees, $BRANCH_COUNT branches"
-else
-    echo "  No stale worktrees"
-fi
+echo "  Worktrees and branches retained for explicit owner-reviewed cleanup"
+# END coordination-preserve-worktrees
 
 # Auto-generate journal stub if needed
 LATEST_JOURNAL=$(ls -t JOURNAL/session-*.md 2>/dev/null | head -1 || echo "")

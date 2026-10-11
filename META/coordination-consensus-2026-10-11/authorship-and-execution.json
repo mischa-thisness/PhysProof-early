@@ -1,0 +1,80 @@
+{
+  "claude_solve_request": {
+    "start": "2026-10-11T17:45:30.497198+00:00",
+    "end_upper_bound_file_write": "2026-10-11T17:45:55.366312+00:00",
+    "backend": "Claude Code CLI claude-fable-5-1; tools disabled during initial solve, enabled during its own continuation"
+  },
+  "codex_solve": {
+    "worker": "Codex",
+    "task": "consensus-20261011-codex-double",
+    "solve_only_started_at_utc": "2026-10-11T17:45:49.109368+00:00",
+    "status": "proved",
+    "source_written_at_utc": "2026-10-11T17:46:07.492513+00:00",
+    "source_sha256": "6e89ead04092057082c880bef227d0a26252520c3baf976cd4bda8437ac293de",
+    "source_blob": "c37d2d502f72c6d78cf259522ccb9ae392371cf2",
+    "reasoning_summary": "Structural induction on the list. The empty case reduces by definition. In the cons case, apply congruence to the induction hypothesis and then use the distributive law of natural-number multiplication over addition.",
+    "build_started_at_utc": "2026-10-11T17:47:25.761886+00:00",
+    "toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "build_command": "LAKE_NO_EMIT=1 LAKE_BUILD_LOG=/home/mischa/.codex/worktrees/coordination-proof-codex/codex-double-build.log bash ../../../scripts/lake-build.sh CoordinationProofs.CodexDouble",
+    "build_cwd": "tests/coordination/lean",
+    "build_finished_at_utc": "2026-10-11T17:47:26.359734+00:00",
+    "build_exit_code": 0,
+    "axioms": [],
+    "build_log_sha256": "03f821ca824f1de6f4d101e836ca9eae6f1d1e04df4038a590c535f3946bc0eb",
+    "commit": "803a1fb5d5f0188fa5d63a52d1d880847cd01d33",
+    "signature_status": "G",
+    "pushed_branch": "origin/codex/coordination-proof-codex",
+    "push_finished_at_utc": "2026-10-11T17:48:01.743744+00:00",
+    "hook_result": "Normal signed commit passed pre-commit checks; sorry-db guard warned about existing catalogue drift and did not modify .sorry-db."
+  },
+  "executor_disclosure": {
+    "claims": "Codex coordinator acquired claims from each designated fixture worktree on behalf of its named worker. Tokens remained outside tracked receipts.",
+    "initial_claude_file_writes": "Codex coordinator acted as the explicit execution adapter: copied each Claude fenced source verbatim into its claimed worktree. Source hashes and original responses retained. No mathematics was edited by adapter.",
+    "claude_builds_repairs_commits": "Claude Code continuation sessions, with Bash/Read/Edit/Write, performed their own builds, sole one-line repair, signed commits, pushes, and submissions. No original desktop conversation was resumed.",
+    "codex_writes_builds_commits": "Codex proof subagent performed source writes, builds, signed commits, pushes, and submissions.",
+    "not_single_writer_for_both": "Separate branch/path claims with sequential adapter-to-Claude control in Claude worktree; model text generation alone is not file-system execution."
+  },
+  "commits": [
+    {
+      "commit": "ec24c39d712afeedc72c0c5fa12b4bd3218765cf",
+      "author": "mischa <github+mischa@thisness.us>",
+      "committer": "mischa <github+mischa@thisness.us>",
+      "signature_status": "G",
+      "subject": "test(coordination): prove independent Codex cost append law"
+    },
+    {
+      "commit": "803a1fb5d5f0188fa5d63a52d1d880847cd01d33",
+      "author": "mischa <github+mischa@thisness.us>",
+      "committer": "mischa <github+mischa@thisness.us>",
+      "signature_status": "G",
+      "subject": "test(coordination): prove independent Codex cost doubling law"
+    },
+    {
+      "commit": "977f9915a2b867c745a1e17cd2555183311c7940",
+      "author": "mischa <github+mischa@thisness.us>",
+      "committer": "mischa <github+mischa@thisness.us>",
+      "signature_status": "G",
+      "subject": "test(coordination): Claude proves repeated list cost"
+    },
+    {
+      "commit": "6a6b2ea839cff7f7442eb2da996c0ef3b8f82f21",
+      "author": "mischa <github+mischa@thisness.us>",
+      "committer": "mischa <github+mischa@thisness.us>",
+      "signature_status": "G",
+      "subject": "test(coordination): Claude proves mapped list shift cost"
+    }
+  ],
+  "coordinator_identity_environment": {
+    "PHYSPROOF_AGENT": null,
+    "PHYSPROOF_INVESTIGATION_ID": null,
+    "PHYSPROOF_SESSION_ID": null
+  },
+  "emission_evidence": {
+    "wrapper": "Every recorded proof/full build explicitly sets LAKE_NO_EMIT=1; tested sentinel emitter regression verifies that wrapper branch.",
+    "before_after_main_store_hashes": "Not captured for original authoring window; no claim of comprehensive absence of cross-process writes.",
+    "configured_hooks_path": "/home/mischa/projects/PhysProof/.githooks",
+    "post_commit_sha256": "145205f99b2b166b74f003be6792acc90d292dcc603e62bc9acbed1ed99b587a",
+    "candidate_post_commit_sha256": "1bd2b7ef6c4545763fbf8253dda20bf87133943419106cfb27d2c93965426222",
+    "adoption": "Normal Git hooks used configured primary hook; candidate guards tested separately in disposable repositories. No global hook reconfiguration."
+  }
+}

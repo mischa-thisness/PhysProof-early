@@ -1,0 +1,38 @@
+{
+  "name": "syntax-.githooks_post-commit",
+  "kind": "syntax",
+  "command": [
+    "bash",
+    "-n",
+    ".githooks/post-commit"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+  "started_at": "2026-10-11T17:50:25.506236+00:00",
+  "finished_at": "2026-10-11T17:50:25.508771+00:00",
+  "duration_seconds": 0.003,
+  "exit_code": 0,
+  "test_count": null,
+  "skipped_count": 0,
+  "stdout": "META/coordination-consensus-2026-10-11/regressions/syntax-.githooks_post-commit-20261011T174939Z.stdout.txt",
+  "stderr": "META/coordination-consensus-2026-10-11/regressions/syntax-.githooks_post-commit-20261011T174939Z.stderr.txt",
+  "sources_before": [
+    {
+      "path": ".githooks/post-commit",
+      "bytes": 3478,
+      "sha256": "1bd2b7ef6c4545763fbf8253dda20bf87133943419106cfb27d2c93965426222",
+      "git_blob": "c23eded9515af3173b78f3db44e898f001ee17e0",
+      "head_blob": "c23eded9515af3173b78f3db44e898f001ee17e0"
+    }
+  ],
+  "sources_after": [
+    {
+      "path": ".githooks/post-commit",
+      "bytes": 3478,
+      "sha256": "1bd2b7ef6c4545763fbf8253dda20bf87133943419106cfb27d2c93965426222",
+      "git_blob": "c23eded9515af3173b78f3db44e898f001ee17e0",
+      "head_blob": "c23eded9515af3173b78f3db44e898f001ee17e0"
+    }
+  ],
+  "inputs_unchanged": true,
+  "passed": true
+}

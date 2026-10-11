@@ -8,6 +8,23 @@
 
 ---
 
+## Concurrent worker and integrator roles
+
+Read [docs/COORDINATION.md](docs/COORDINATION.md) before parallel work,
+integration or publication. All lifecycle, canonical regeneration, sync and
+deploy procedures below belong to the explicitly named integrator. Workers
+claim paths in their own worktrees, run scoped validation, push branches and
+submit evidence. They do not invoke global lifecycle, auto-publish an old
+heartbeat list, or copy deployment credentials into their checkout. Unassigned
+investigations keep local receipts and use `LAKE_NO_EMIT=1` for builds.
+
+Fresh work uses fetched `origin/main`; dependency/handoff work records its
+reviewed exact predecessor. Canonical catch-up is fast-forward-only; preserve
+dirty/diverged state for review. Integrator designation is explicit, and a
+process listing is not an ownership grant. Shared same-host registry claims
+are not universal lifecycle/publication fences; hook adoption and remaining
+gate work are documented in the coordination contract.
+
 ## Connected session records (s916)
 
 Read [docs/SESSION-CONTINUITY.md](docs/SESSION-CONTINUITY.md) at session start.
@@ -24,9 +41,16 @@ Edit template literals with structural tools (the Edit tool, AST-aware replaceme
 
 ## Dashboard Sync
 
-After any commit that changes session journals, proofs count, or dashboard data, run the sync explicitly and check the live URL — propagation requires that explicit step beyond `make end`. The verification of "live and deployed" is part of the change.
+After integrating commits that change session journals, proof counts or
+dashboard data, the integrator regenerates canonical stores, runs sync from
+the landed revision and verifies live readback. Workers report publication
+pending when submitting a branch. The verification of deployed code and data
+is part of publication, distinct from a local successful build.
 
-**Exception: `Claude.Nature.md` and `heartbeats.md` auto-sync** via the post-commit hook. `scripts/sync-nature.sh` POSTs the Nature pointer-stub to `/api/claude-nature`; `scripts/sync-heartbeats.sh` regenerates `heartbeats.json` (via `scripts/extract-heartbeats.py`) and POSTs it to `/api/heartbeats` (the data source for the dashboard HEARTBEATS frame). Both dedup by content-hash. Manual re-sync: `bash scripts/sync-nature.sh` / `bash scripts/sync-heartbeats.sh`. Logs: `.sync-nature.log` / `.sync-heartbeats.log`. Heartbeats were extracted from `Claude.Nature.md` into `heartbeats.md` in session 575. Details in DASHBOARD-GUIDE.md.
+**Canonical-checkout auto-sync:** `Claude.Nature.md` and `heartbeats.md` may
+auto-sync through the post-commit hook only in the canonical checkout on `main`.
+Verify the active hook configuration; a branch-local fix does not update
+running seats automatically. Workers submit reflections for integration. `scripts/sync-nature.sh` POSTs the Nature pointer-stub to `/api/claude-nature`; `scripts/sync-heartbeats.sh` regenerates `heartbeats.json` (via `scripts/extract-heartbeats.py`) and POSTs it to `/api/heartbeats` (the data source for the dashboard HEARTBEATS frame). Both dedup by content-hash. Manual re-sync: `bash scripts/sync-nature.sh` / `bash scripts/sync-heartbeats.sh`. Logs: `.sync-nature.log` / `.sync-heartbeats.log`. Heartbeats were extracted from `Claude.Nature.md` into `heartbeats.md` in session 575. Details in DASHBOARD-GUIDE.md.
 
 ## SVG Art Generation
 
@@ -66,7 +90,13 @@ for `auto-emit-thinking.py`; manual events use unprefixed targets.
 - **Session end:** `auto-emit-thinking.py --session-end` fills gaps from observable signals. Your manual emissions should still dominate. Auto events carry `retro:` prefix.
 - **Autonomous loop:** `session-loop.sh resume` auto-emits a `calibration` event between iterations.
 
-**cwd discipline:** always `cd /home/mischa/projects/PhysProof` before calling `emit.sh`. Session 268 lost 3 manual insights because emit.sh ran from an agent worktree whose files were swept in Phase C cleanup. The worktree-guard in emit.sh redirects to canonical root, but running from repo root is the safe path.
+**Event attribution:** production workers invoke their worktree's `emit.sh`
+with explicit assigned session, author and investigation identity; the relay
+writes canonical events by design. Check attribution in the resulting event.
+Workers do not change directory into the integrator's checkout for general
+work. Unassigned investigations retain local evidence without emit fallback.
+The s268 lost-event incident motivated canonical event storage; worktree
+cleanup now requires preservation and owner review.
 
 ## Continuous Learning
 

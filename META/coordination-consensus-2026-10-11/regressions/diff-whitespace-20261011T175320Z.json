@@ -1,0 +1,39 @@
+{
+  "name": "diff-whitespace",
+  "kind": "diff",
+  "command": [
+    "git",
+    "diff",
+    "--check"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+  "started_at": "2026-10-11T17:53:21.597310+00:00",
+  "finished_at": "2026-10-11T17:53:21.610003+00:00",
+  "duration_seconds": 0.013,
+  "exit_code": 0,
+  "test_count": null,
+  "skipped_count": 0,
+  "stdout": "META/coordination-consensus-2026-10-11/regressions/diff-whitespace-20261011T175320Z.stdout.txt",
+  "stderr": "META/coordination-consensus-2026-10-11/regressions/diff-whitespace-20261011T175320Z.stderr.txt",
+  "sources_before": [
+    {
+      "path": "docs/COORDINATION.md",
+      "bytes": 15317,
+      "sha256": "606a0f23ac250b7b898a918ee215bb494f9a2bd44435ce3c75b9276ee896a2ae",
+      "git_blob": "378f48f0395c24c0416697fa8bd42fdff31a4af7",
+      "head_blob": null
+    }
+  ],
+  "sources_after": [
+    {
+      "path": "docs/COORDINATION.md",
+      "bytes": 15317,
+      "sha256": "606a0f23ac250b7b898a918ee215bb494f9a2bd44435ce3c75b9276ee896a2ae",
+      "git_blob": "378f48f0395c24c0416697fa8bd42fdff31a4af7",
+      "head_blob": null
+    }
+  ],
+  "inputs_unchanged": true,
+  "targeted_rerun": true,
+  "passed": true
+}

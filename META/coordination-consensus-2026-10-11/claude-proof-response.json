@@ -1,0 +1,28 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "result": "```lean\nimport CoordinationProofs.Common\n\n/- Claude worker: closed-form cost of a replicated list, by induction on the length. -/\nnamespace CoordinationProofs\n\ntheorem totalCost_replicate (n c : Nat) : totalCost (List.replicate n c) = n * c := by\n  induction n with\n  | zero =>\n    simp [totalCost]\n  | succ k ih =>\n    rw [List.replicate_succ]\n    show c + totalCost (List.replicate k c) = (k + 1) * c\n    rw [ih, Nat.add_mul, Nat.one_mul]\n    exact Nat.add_comm _ _\n\n#check totalCost_replicate\n#print axioms totalCost_replicate\n\n/- Concrete instance, discharged through the lemma rather than by evaluation. -/\nexample : totalCost (List.replicate 4 7) = 28 := by\n  rw [totalCost_replicate]\n\nend CoordinationProofs\n```",
+  "duration_ms": 37542,
+  "session_id": "13d4b215-f921-4490-a185-d83b531db999",
+  "modelUsage": {
+    "claude-fable-5-1": {
+      "inputTokens": 2,
+      "outputTokens": 3214,
+      "cacheReadInputTokens": 3999,
+      "cacheCreationInputTokens": 9728,
+      "webSearchRequests": 0,
+      "costUSD": 0.35627975,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 2894,
+      "canonicalModel": "claude-fable-5-1",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "observed_models": [
+    "claude-fable-5-1"
+  ],
+  "received_at": "2026-10-11T17:41:56.727178+00:00"
+}

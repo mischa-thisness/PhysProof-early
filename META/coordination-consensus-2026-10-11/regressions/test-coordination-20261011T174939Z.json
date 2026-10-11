@@ -1,0 +1,52 @@
+{
+  "name": "test-coordination",
+  "kind": "regression",
+  "command": [
+    "/usr/bin/python3",
+    "tests/test-coordination.py",
+    "-v"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+  "started_at": "2026-10-11T17:50:17.969755+00:00",
+  "finished_at": "2026-10-11T17:50:21.530516+00:00",
+  "duration_seconds": 3.561,
+  "exit_code": 0,
+  "test_count": 18,
+  "skipped_count": 0,
+  "stdout": "META/coordination-consensus-2026-10-11/regressions/test-coordination-20261011T174939Z.stdout.txt",
+  "stderr": "META/coordination-consensus-2026-10-11/regressions/test-coordination-20261011T174939Z.stderr.txt",
+  "sources_before": [
+    {
+      "path": "scripts/coordination.py",
+      "bytes": 17193,
+      "sha256": "bbbe20e84ca3ba84fa39e6235c4e63e6c4fbe90b08c23cda2265e7fc6d84bae6",
+      "git_blob": "8e623eabf7b527676b6f5065fd278a4745966cf6",
+      "head_blob": "e0bd08bc29e1df19f939758fb2586ce21a7c2ae9"
+    },
+    {
+      "path": "tests/test-coordination.py",
+      "bytes": 11781,
+      "sha256": "e400621e6019cbf99aa3b3e49742c2cef8432a1ec3b9014b4501441cbb643dee",
+      "git_blob": "754bc0f8c1ebcb050767af5bd987012cd7103440",
+      "head_blob": "d9613aa0ad3605228f6ee3908eee4b522c975610"
+    }
+  ],
+  "sources_after": [
+    {
+      "path": "scripts/coordination.py",
+      "bytes": 17193,
+      "sha256": "bbbe20e84ca3ba84fa39e6235c4e63e6c4fbe90b08c23cda2265e7fc6d84bae6",
+      "git_blob": "8e623eabf7b527676b6f5065fd278a4745966cf6",
+      "head_blob": "e0bd08bc29e1df19f939758fb2586ce21a7c2ae9"
+    },
+    {
+      "path": "tests/test-coordination.py",
+      "bytes": 11781,
+      "sha256": "e400621e6019cbf99aa3b3e49742c2cef8432a1ec3b9014b4501441cbb643dee",
+      "git_blob": "754bc0f8c1ebcb050767af5bd987012cd7103440",
+      "head_blob": "d9613aa0ad3605228f6ee3908eee4b522c975610"
+    }
+  ],
+  "inputs_unchanged": true,
+  "passed": true
+}

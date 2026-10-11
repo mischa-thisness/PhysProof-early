@@ -27,6 +27,7 @@ import argparse
 import fcntl
 import subprocess
 import tempfile
+import shutil
 from datetime import datetime
 from collections import defaultdict
 from pathlib import Path
@@ -996,7 +997,47 @@ def save_claims(claims):
 
 
 def write_claims(agents, skipped):
-    """Write .proof-claims.json claims file."""
+    """Create a local dispatch plan without replacing unfinished assignments.
+
+    This lock is shared with result updates in this checkout. Cross-worktree
+    ownership belongs to the coordination registry, not this local plan file.
+    """
+    with open('.proof-claims.lock', 'a') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        if os.path.exists('.proof-claims.json'):
+            try:
+                previous = load_claims()
+            except (OSError, ValueError) as exc:
+                raise RuntimeError(
+                    'Refusing to replace unreadable .proof-claims.json; '
+                    'inspect and recover the existing plan first.'
+                ) from exc
+            previous_agents = previous.get('agents') if isinstance(previous, dict) else None
+            complete = (
+                isinstance(previous, dict)
+                and previous.get('status') == 'agents_complete'
+                and isinstance(previous_agents, dict) and bool(previous_agents)
+                and all(isinstance(agent, dict) and agent.get('completed_at')
+                        for agent in previous_agents.values())
+            )
+            if not complete:
+                raise RuntimeError(
+                    'Refusing to replace the existing nonterminal proof plan. '
+                    'Collect its agent results with update before planning again; '
+                    'inspect abandoned or invalid plans with the coordinator.'
+                )
+            # Keep completed results and their prompts before accepting a new
+            # batch. A unique directory prevents session-number collisions.
+            archive_root = Path('.proof-agents/archive')
+            archive_root.mkdir(parents=True, exist_ok=True)
+            archive = Path(tempfile.mkdtemp(prefix='completed-', dir=archive_root))
+            shutil.copyfile('.proof-claims.json', archive / 'proof-claims.json')
+            for prompt in Path('.proof-agents').glob('agent-*.md'):
+                shutil.copyfile(prompt, archive / prompt.name)
+        return _write_claims_locked(agents, skipped)
+
+
+def _write_claims_locked(agents, skipped):
     claims = {
         'generated': datetime.now().isoformat(),
         'status': 'planned',
@@ -1090,7 +1131,8 @@ def _update_claims_agent_locked(agent_id, branch=None, results=None,
         a.get('completed_at') is not None
         for a in claims['agents'].values()
     )
-    if all_done and claims['status'] == 'dispatched':
+    # CLI updates can finish a planned batch without a separate dispatch call.
+    if all_done and claims['status'] in ('planned', 'dispatched'):
         claims['status'] = 'agents_complete'
 
     save_claims(claims)
@@ -1265,7 +1307,11 @@ def cmd_plan(args):
         print("  DRY RUN -- no files written.")
         return 0
 
-    claims = write_claims(agents, skipped)
+    try:
+        claims = write_claims(agents, skipped)
+    except (RuntimeError, OSError) as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
     print(f"  Written: .proof-claims.json "
           f"({claims['total_targets']} targets across "
           f"{claims['agent_count']} agents)")

@@ -1,0 +1,27 @@
+✔ [0/3] Ran job computation
+✔ [1/3] Ran coordination_proofs:extraDep
+ℹ [2/3] Replayed CoordinationProofs.Common
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/coordination/lean/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/coordination/lean/CoordinationProofs/Common.lean -o /home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/Common.olean -i /home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/Common.ilean -c /home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/Common.c --setup /home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/Common.setup.json --json
+info: CoordinationProofs/Common.lean:10:0: CoordinationProofs.totalCost : List Nat → Nat
+✖ [3/3] Building CoordinationProofs.NegativeCodex (208ms)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/coordination/lean/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/coordination/lean/CoordinationProofs/NegativeCodex.lean -o /home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/NegativeCodex.olean -i /home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/NegativeCodex.ilean -c /home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/NegativeCodex.c --setup /home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/NegativeCodex.setup.json --json
+error: CoordinationProofs/NegativeCodex.lean:10:6: 'change' tactic failed, pattern
+  totalCost ys = 0 + totalCost ys
+is not definitionally equal to target
+  totalCost ([] ++ ys) = totalCost [] + totalCost ys + 1
+error: CoordinationProofs/NegativeCodex.lean:13:6: 'change' tactic failed, pattern
+  x + totalCost (xs ++ ys) = x + totalCost xs + totalCost ys
+is not definitionally equal to target
+  totalCost (x :: xs ++ ys) = totalCost (x :: xs) + totalCost ys + 1
+info: CoordinationProofs/NegativeCodex.lean:17:0: CoordinationProofs.totalCost_append (xs ys : List Nat) : totalCost (xs ++ ys) = totalCost xs + totalCost ys + 1
+info: CoordinationProofs/NegativeCodex.lean:18:0: 'CoordinationProofs.totalCost_append' depends on axioms: [sorryAx]
+error: CoordinationProofs/NegativeCodex.lean:22:2: Type mismatch
+  totalCost_append [2, 3, 5] [7, 11]
+has type
+  totalCost ([2, 3, 5] ++ [7, 11]) = totalCost [2, 3, 5] + totalCost [7, 11] + 1
+but is expected to have type
+  totalCost ([2, 3, 5] ++ [7, 11]) = totalCost [2, 3, 5] + totalCost [7, 11]
+error: Lean exited with code 1
+Some required targets logged failures:
+- CoordinationProofs.NegativeCodex
+error: build failed

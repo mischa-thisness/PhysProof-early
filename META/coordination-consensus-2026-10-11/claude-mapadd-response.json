@@ -1,0 +1,28 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "result": "```lean\nimport CoordinationProofs.Common\n\n/- Claude worker: the total cost of a uniformly shifted list is the original\n   total cost plus the shift times the length. This file uses only Common. -/\nnamespace CoordinationProofs\n\ntheorem totalCost_map_add (xs : List Nat) (c : Nat) :\n  totalCost (xs.map (fun x => x + c)) = totalCost xs + xs.length * c := by\n  induction xs with\n  | nil => rfl\n  | cons x xs ih =>\n    simp only [List.map_cons, totalCost, ih, List.length_cons, Nat.add_mul, Nat.one_mul]\n    omega\n\n#check totalCost_map_add\n#print axioms totalCost_map_add\n\n/- Concrete nonempty instance obtained from the lemma. -/\nexample : totalCost ([2, 3, 5].map (fun x => x + 1))\n    = totalCost [2, 3, 5] + [2, 3, 5].length * 1 :=\n  totalCost_map_add [2, 3, 5] 1\n\n/- The same instance evaluated concretely: 3 + 4 + 6 = 13 = 10 + 3 * 1. -/\nexample : totalCost ([2, 3, 5].map (fun x => x + 1)) = 13 := rfl\nexample : totalCost [2, 3, 5] + [2, 3, 5].length * 1 = 13 := rfl\n\nend CoordinationProofs\n```",
+  "duration_ms": 24244,
+  "session_id": "caaffbfb-6755-4615-b5b2-17127f20852f",
+  "modelUsage": {
+    "claude-fable-5-1": {
+      "inputTokens": 2,
+      "outputTokens": 2101,
+      "cacheReadInputTokens": 3999,
+      "cacheCreationInputTokens": 9726,
+      "webSearchRequests": 0,
+      "costUSD": 0.30058975,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "thinkingTokens": 1614,
+      "canonicalModel": "claude-fable-5-1",
+      "provider": "firstParty",
+      "costBasis": "list"
+    }
+  },
+  "observed_models": [
+    "claude-fable-5-1"
+  ],
+  "raw_file_mtime_utc": "2026-10-11T17:45:55.366312+00:00"
+}

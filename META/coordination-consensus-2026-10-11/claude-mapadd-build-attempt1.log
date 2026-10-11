@@ -1,0 +1,22 @@
+✔ [0/3] Ran job computation
+✔ [1/3] Ran coordination_proofs:extraDep
+ℹ [2/3] Replayed CoordinationProofs.Common
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/coordination-proof-claude/PhysProof/tests/coordination/lean/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/coordination-proof-claude/PhysProof/tests/coordination/lean/CoordinationProofs/Common.lean -o /home/mischa/.codex/worktrees/coordination-proof-claude/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/Common.olean -i /home/mischa/.codex/worktrees/coordination-proof-claude/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/Common.ilean -c /home/mischa/.codex/worktrees/coordination-proof-claude/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/Common.c --setup /home/mischa/.codex/worktrees/coordination-proof-claude/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/Common.setup.json --json
+info: CoordinationProofs/Common.lean:10:0: CoordinationProofs.totalCost : List Nat → Nat
+✖ [3/3] Building CoordinationProofs.ClaudeMapAdd (245ms)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/coordination-proof-claude/PhysProof/tests/coordination/lean/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/coordination-proof-claude/PhysProof/tests/coordination/lean/CoordinationProofs/ClaudeMapAdd.lean -o /home/mischa/.codex/worktrees/coordination-proof-claude/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/ClaudeMapAdd.olean -i /home/mischa/.codex/worktrees/coordination-proof-claude/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/ClaudeMapAdd.ilean -c /home/mischa/.codex/worktrees/coordination-proof-claude/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/ClaudeMapAdd.c --setup /home/mischa/.codex/worktrees/coordination-proof-claude/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/ClaudeMapAdd.setup.json --json
+error: CoordinationProofs/ClaudeMapAdd.lean:10:11: Tactic `rfl` failed: The left-hand side
+  totalCost (List.map (fun x => x + c) [])
+is not definitionally equal to the right-hand side
+  totalCost [] + [].length * c
+
+case nil
+c : Nat
+⊢ totalCost (List.map (fun x => x + c) []) = totalCost [] + [].length * c
+info: CoordinationProofs/ClaudeMapAdd.lean:15:0: CoordinationProofs.totalCost_map_add (xs : List Nat) (c : Nat) :
+  totalCost (List.map (fun x => x + c) xs) = totalCost xs + xs.length * c
+info: CoordinationProofs/ClaudeMapAdd.lean:16:0: 'CoordinationProofs.totalCost_map_add' depends on axioms: [propext, sorryAx, Quot.sound]
+error: Lean exited with code 1
+Some required targets logged failures:
+- CoordinationProofs.ClaudeMapAdd
+error: build failed

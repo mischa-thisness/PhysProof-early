@@ -1,0 +1,38 @@
+{
+  "name": "syntax-.codex_hooks_prune-worktrees.sh",
+  "kind": "syntax",
+  "command": [
+    "bash",
+    "-n",
+    ".codex/hooks/prune-worktrees.sh"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+  "started_at": "2026-10-11T17:50:25.535658+00:00",
+  "finished_at": "2026-10-11T17:50:25.538841+00:00",
+  "duration_seconds": 0.003,
+  "exit_code": 0,
+  "test_count": null,
+  "skipped_count": 0,
+  "stdout": "META/coordination-consensus-2026-10-11/regressions/syntax-.codex_hooks_prune-worktrees.sh-20261011T174939Z.stdout.txt",
+  "stderr": "META/coordination-consensus-2026-10-11/regressions/syntax-.codex_hooks_prune-worktrees.sh-20261011T174939Z.stderr.txt",
+  "sources_before": [
+    {
+      "path": ".codex/hooks/prune-worktrees.sh",
+      "bytes": 827,
+      "sha256": "aa63add4b79d13dcec57a2d5867e888ea46bffa29e9ba1b6be370c6eb5ddf1db",
+      "git_blob": "1aaf2d67a6df91a94db172cbcf05c3e19970857c",
+      "head_blob": "e934ca89c45aa36ebe93d2a64f134daf627963f7"
+    }
+  ],
+  "sources_after": [
+    {
+      "path": ".codex/hooks/prune-worktrees.sh",
+      "bytes": 827,
+      "sha256": "aa63add4b79d13dcec57a2d5867e888ea46bffa29e9ba1b6be370c6eb5ddf1db",
+      "git_blob": "1aaf2d67a6df91a94db172cbcf05c3e19970857c",
+      "head_blob": "e934ca89c45aa36ebe93d2a64f134daf627963f7"
+    }
+  ],
+  "inputs_unchanged": true,
+  "passed": true
+}

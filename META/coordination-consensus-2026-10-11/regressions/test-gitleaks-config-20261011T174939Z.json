@@ -1,0 +1,80 @@
+{
+  "name": "test-gitleaks-config",
+  "kind": "regression",
+  "command": [
+    "/usr/bin/python3",
+    "tests/test-gitleaks-config.py",
+    "-v"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+  "started_at": "2026-10-11T17:49:39.787123+00:00",
+  "finished_at": "2026-10-11T17:49:40.302816+00:00",
+  "duration_seconds": 0.516,
+  "exit_code": 1,
+  "test_count": 8,
+  "skipped_count": 0,
+  "stdout": "META/coordination-consensus-2026-10-11/regressions/test-gitleaks-config-20261011T174939Z.stdout.txt",
+  "stderr": "META/coordination-consensus-2026-10-11/regressions/test-gitleaks-config-20261011T174939Z.stderr.txt",
+  "sources_before": [
+    {
+      "path": ".githooks/pre-commit",
+      "bytes": 4740,
+      "sha256": "b49c5a32388dcdc1abc8c4ffd42d601c8bfad9be61a568509ae79965c0ec1960",
+      "git_blob": "6a7c3fdfa2fee9fb30e00f8f53dc6cb41c2cbf25",
+      "head_blob": "6a7c3fdfa2fee9fb30e00f8f53dc6cb41c2cbf25"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 8981,
+      "sha256": "afad6a8e666826961752bfd49cad3604ca55737ddcc78acb0dbcc3a855b09f87",
+      "git_blob": "3d460c31c005cd56290664b27692461f3ec3db90",
+      "head_blob": "3d460c31c005cd56290664b27692461f3ec3db90"
+    },
+    {
+      "path": ".gitleaks.toml",
+      "bytes": 2096,
+      "sha256": "2d9fd91eda69bd26657d2e7620dd1c364a062d0df947a3a73f9c430600d46c24",
+      "git_blob": "44108a9526f07fd7af6c0a7cfe853565f0b98528",
+      "head_blob": "44108a9526f07fd7af6c0a7cfe853565f0b98528"
+    },
+    {
+      "path": "tests/test-gitleaks-config.py",
+      "bytes": 5914,
+      "sha256": "3293fd65c2c733c3d24ca1f5e934a63e3a10601a280ee2d8beed9ed4b08516b8",
+      "git_blob": "ad20ab44d22eac4dd756a1d68f3dcd48b818a3a0",
+      "head_blob": "ad20ab44d22eac4dd756a1d68f3dcd48b818a3a0"
+    }
+  ],
+  "sources_after": [
+    {
+      "path": ".githooks/pre-commit",
+      "bytes": 4740,
+      "sha256": "b49c5a32388dcdc1abc8c4ffd42d601c8bfad9be61a568509ae79965c0ec1960",
+      "git_blob": "6a7c3fdfa2fee9fb30e00f8f53dc6cb41c2cbf25",
+      "head_blob": "6a7c3fdfa2fee9fb30e00f8f53dc6cb41c2cbf25"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 8981,
+      "sha256": "afad6a8e666826961752bfd49cad3604ca55737ddcc78acb0dbcc3a855b09f87",
+      "git_blob": "3d460c31c005cd56290664b27692461f3ec3db90",
+      "head_blob": "3d460c31c005cd56290664b27692461f3ec3db90"
+    },
+    {
+      "path": ".gitleaks.toml",
+      "bytes": 2096,
+      "sha256": "2d9fd91eda69bd26657d2e7620dd1c364a062d0df947a3a73f9c430600d46c24",
+      "git_blob": "44108a9526f07fd7af6c0a7cfe853565f0b98528",
+      "head_blob": "44108a9526f07fd7af6c0a7cfe853565f0b98528"
+    },
+    {
+      "path": "tests/test-gitleaks-config.py",
+      "bytes": 5914,
+      "sha256": "3293fd65c2c733c3d24ca1f5e934a63e3a10601a280ee2d8beed9ed4b08516b8",
+      "git_blob": "ad20ab44d22eac4dd756a1d68f3dcd48b818a3a0",
+      "head_blob": "ad20ab44d22eac4dd756a1d68f3dcd48b818a3a0"
+    }
+  ],
+  "inputs_unchanged": true,
+  "passed": false
+}

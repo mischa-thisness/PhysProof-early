@@ -1,0 +1,38 @@
+{
+  "name": "syntax-scripts_deploy-dashboard.sh",
+  "kind": "syntax",
+  "command": [
+    "bash",
+    "-n",
+    "scripts/deploy-dashboard.sh"
+  ],
+  "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+  "started_at": "2026-10-11T17:50:25.575353+00:00",
+  "finished_at": "2026-10-11T17:50:25.580727+00:00",
+  "duration_seconds": 0.005,
+  "exit_code": 0,
+  "test_count": null,
+  "skipped_count": 0,
+  "stdout": "META/coordination-consensus-2026-10-11/regressions/syntax-scripts_deploy-dashboard.sh-20261011T174939Z.stdout.txt",
+  "stderr": "META/coordination-consensus-2026-10-11/regressions/syntax-scripts_deploy-dashboard.sh-20261011T174939Z.stderr.txt",
+  "sources_before": [
+    {
+      "path": "scripts/deploy-dashboard.sh",
+      "bytes": 55246,
+      "sha256": "ea26e762124a1efabd9c6d0961f563be08750eafec7445ae46a4f0ceaa9967b3",
+      "git_blob": "88f11cbd290991da328b23db3232db81603bd933",
+      "head_blob": "88f11cbd290991da328b23db3232db81603bd933"
+    }
+  ],
+  "sources_after": [
+    {
+      "path": "scripts/deploy-dashboard.sh",
+      "bytes": 55246,
+      "sha256": "ea26e762124a1efabd9c6d0961f563be08750eafec7445ae46a4f0ceaa9967b3",
+      "git_blob": "88f11cbd290991da328b23db3232db81603bd933",
+      "head_blob": "88f11cbd290991da328b23db3232db81603bd933"
+    }
+  ],
+  "inputs_unchanged": true,
+  "passed": true
+}

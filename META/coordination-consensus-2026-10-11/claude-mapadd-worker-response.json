@@ -1,0 +1,11 @@
+{
+  "type": "result",
+  "subtype": "success",
+  "is_error": false,
+  "result": "Done. The proof is committed, pushed, and the claim is submitted and retained.\n\n**Result:** `totalCost_map_add` compiles with the exact requested statement. One compile failure, one repair.\n\n**Compile failure (attempt 1, original unchanged):** the `nil` case used `rfl`, and Lean rejected it at line 10. The goal was `totalCost [] + [].length * c`, and `0 * c` does not reduce by definitional unfolding because `Nat.mul` recurses on its second argument, which is the variable `c`. The failed attempt reported `sorryAx` purely from the elaborator's error recovery.\n\n**Repair (attempt 2):** one line changed, statement and conclusion untouched.\n\n```lean\n  | nil => simp [totalCost]\n```\n\nThe cons case, the `#check`, the `#print axioms`, and the three concrete examples were unchanged and all passed.\n\n**Axiom dependencies of the committed theorem:**\n\n```\n'CoordinationProofs.totalCost_map_add' depends on axioms: [propext, Quot.sound]\n```\n\nNo `sorryAx`, no custom axioms, no `native_decide`, no `decide`, and no other worker's lemma. The file imports only `CoordinationProofs.Common`.\n\n**Git:**\n\n| item | value |\n|---|---|\n| commit | `6a6b2ea839cff7f7442eb2da996c0ef3b8f82f21` |\n| tree | `552a213351868828631c3104e308b5601d40b58e` |\n| parent | `977f9915a` (the earlier replicate commit, untouched) |\n| signature | Good, key `BF1D15B9\u20266BB7E4B0` |\n| push | origin `codex/coordination-proof-claude`, remote tip matches |\n\nOnly the one source file was staged. The pre-commit hook passed with its usual sorry-db drift warning, which concerns an unstaged file outside this scope.\n\n**Receipt and claim:** the receipt at `../claude-mapadd-worker-receipt.json` records both source hashes (original and repaired), both build logs with hashes, timestamps, exits, axiom output, model, and session id. Its untracked copy in the worktree was submitted as evidence. The coordination registry now shows the task in state `submitted`, valid, with the head and tree above. The claim was not released and the token was not printed.",
+  "duration_ms": 128566,
+  "session_id": "caaffbfb-6755-4615-b5b2-17127f20852f",
+  "observed_models": [
+    "claude-fable-5-1"
+  ]
+}

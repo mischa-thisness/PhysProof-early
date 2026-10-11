@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "task": "consensus-20261011-claude-mapadd",
+  "worker": "Claude Fable 5.1 (independent proof worker, solve-only continuation)",
+  "model": "claude-fable-5-1",
+  "session_id": "caaffbfb-6755-4615-b5b2-17127f20852f",
+  "session_id_source": "../claude-mapadd-session-id",
+  "worktree": "/home/mischa/.codex/worktrees/coordination-proof-claude/PhysProof",
+  "branch": "codex/coordination-proof-claude",
+  "base": "4aa758583a6147e4c037ccdf8da75bb2008b8057",
+  "started_at_utc": "2026-10-11T17:48:22Z",
+  "finished_at_utc": "2026-10-11T17:49:40Z",
+  "env": {
+    "LAKE_NO_EMIT": "1",
+    "lifecycle": "none (no session assigned; no emit, deploy, other worktrees or stores touched)",
+    "lean_toolchain": "leanprover/lean4:v4.30.0-rc1",
+    "lakefile": "tests/coordination/lean/lakefile.toml (lib CoordinationProofs, Std only)"
+  },
+  "source": {
+    "path": "tests/coordination/lean/CoordinationProofs/ClaudeMapAdd.lean",
+    "statement": "theorem totalCost_map_add (xs : List Nat) (c : Nat) : totalCost (xs.map (fun x => x + c)) = totalCost xs + xs.length * c",
+    "statement_unchanged": true,
+    "original_as_returned": {
+      "sha256": "9ad46e0f244ccfaabb38ba4ae452cf6aa3d24fceb9a4e568984b3aa2a382161d",
+      "git_blob": "4bbb06d66ba08ea0cb53c7b376b4d63286f9af70",
+      "preserved_copy": "/home/mischa/.codex/worktrees/coordination-proof-claude/claude-mapadd-original.lean",
+      "compiled": false
+    },
+    "committed_repaired": {
+      "sha256": "d3c00079a2764b48f349cd29c6866267cf1e3a2b34af965a149879ba16032147",
+      "git_blob": "88497132633837b62829e7232da2178b74ad46c8",
+      "compiled": true
+    },
+    "proof_method": "induction on xs; nil by simp [totalCost]; cons by simp only [List.map_cons, totalCost, ih, List.length_cons, Nat.add_mul, Nat.one_mul] then omega",
+    "forbidden_constructs_absent": [
+      "sorry",
+      "axiom (declaration)",
+      "native_decide",
+      "decide",
+      "#eval",
+      "other worker lemmas"
+    ],
+    "imports": [
+      "CoordinationProofs.Common"
+    ],
+    "examples": [
+      "totalCost ([2, 3, 5].map (fun x => x + 1)) = totalCost [2, 3, 5] + [2, 3, 5].length * 1 := totalCost_map_add [2, 3, 5] 1",
+      "totalCost ([2, 3, 5].map (fun x => x + 1)) = 13 := rfl",
+      "totalCost [2, 3, 5] + [2, 3, 5].length * 1 = 13 := rfl"
+    ]
+  },
+  "commands": [
+    {
+      "step": "ownership check",
+      "cwd": "PhysProof",
+      "command": "python3 scripts/coordination.py check --task consensus-20261011-claude-mapadd --token <redacted>",
+      "exit": 0,
+      "result": {
+        "state": "active",
+        "valid": true
+      }
+    },
+    {
+      "step": "compile attempt 1 (original, unchanged)",
+      "cwd": "PhysProof/tests/coordination/lean",
+      "command": "LAKE_NO_EMIT=1 LAKE_BUILD_LOG=/home/mischa/.codex/worktrees/coordination-proof-claude/claude-mapadd-build.log bash ../../../scripts/lake-build.sh CoordinationProofs.ClaudeMapAdd",
+      "started_at_utc": "2026-10-11T17:48:28Z",
+      "finished_at_utc": "2026-10-11T17:48:28Z",
+      "exit": 1,
+      "log_copy": "/home/mischa/.codex/worktrees/coordination-proof-claude/claude-mapadd-build-attempt1.log",
+      "log_sha256": "33b85e2c11f608d9ccd265bafc2c483049302e45b812faae23b5448f8f854eab"
+    },
+    {
+      "step": "compile attempt 2 (after one-line repair)",
+      "cwd": "PhysProof/tests/coordination/lean",
+      "command": "LAKE_NO_EMIT=1 LAKE_BUILD_LOG=/home/mischa/.codex/worktrees/coordination-proof-claude/claude-mapadd-build.log bash ../../../scripts/lake-build.sh CoordinationProofs.ClaudeMapAdd",
+      "started_at_utc": "2026-10-11T17:48:44Z",
+      "finished_at_utc": "2026-10-11T17:48:45Z",
+      "exit": 0,
+      "jobs": 3,
+      "summary_line": "Build completed successfully (3 jobs).",
+      "log": "/home/mischa/.codex/worktrees/coordination-proof-claude/claude-mapadd-build.log",
+      "log_sha256": "dbd6099b14a6fa92f92ab1c92993852dd88396529f9c8087aeb6ce61089e2822"
+    }
+  ],
+  "compile_failure_count": 1,
+  "repair_count": 1,
+  "compile_failures": [
+    {
+      "attempt": 1,
+      "location": "CoordinationProofs/ClaudeMapAdd.lean:10:11",
+      "error": "Tactic `rfl` failed: The left-hand side totalCost (List.map (fun x => x + c) []) is not definitionally equal to the right-hand side totalCost [] + [].length * c",
+      "cause": "Nat.mul recurses on its second argument, so 0 * c with variable c does not reduce by rfl",
+      "axioms_reported_on_failed_attempt": [
+        "propext",
+        "sorryAx",
+        "Quot.sound"
+      ],
+      "note": "sorryAx on attempt 1 is the elaborator's error-recovery placeholder for the failed tactic, not a sorry in the source"
+    }
+  ],
+  "repairs": [
+    {
+      "attempt": 2,
+      "diff": "line 10: `| nil => rfl` -> `| nil => simp [totalCost]`",
+      "statement_changed": false,
+      "conclusion_changed": false
+    }
+  ],
+  "evidence": {
+    "check_output": [
+      "info: CoordinationProofs/ClaudeMapAdd.lean:15:0: CoordinationProofs.totalCost_map_add (xs : List Nat) (c : Nat) : totalCost (List.map (fun x => x + c) xs) = totalCost xs + xs.length * c"
+    ],
+    "print_axioms": [
+      "info: CoordinationProofs/ClaudeMapAdd.lean:16:0: 'CoordinationProofs.totalCost_map_add' depends on axioms: [propext, Quot.sound]"
+    ],
+    "axioms": [
+      "propext",
+      "Quot.sound"
+    ],
+    "sorryAx_present": false,
+    "custom_axioms_present": false
+  },
+  "git": {
+    "commit": "6a6b2ea839cff7f7442eb2da996c0ef3b8f82f21",
+    "tree": "552a213351868828631c3104e308b5601d40b58e",
+    "parent": "977f9915a2b867c745a1e17cd2555183311c7940",
+    "author_date": "2026-10-11T11:49:01-06:00",
+    "signed": {
+      "status": "G",
+      "key": "public signing fingerprint omitted; signature status retained",
+      "verify_commit": "Good signature"
+    },
+    "staged_paths": [
+      "tests/coordination/lean/CoordinationProofs/ClaudeMapAdd.lean"
+    ],
+    "commit_command": "git add -- tests/coordination/lean/CoordinationProofs/ClaudeMapAdd.lean && git commit -m 'test(coordination): Claude proves mapped list shift cost' -m 'Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>' -- tests/coordination/lean/CoordinationProofs/ClaudeMapAdd.lean",
+    "commit_exit": 0,
+    "hooks": "pre-commit ran normally and passed; sorry-db-guard WARN only (unstaged .sorry-db drift, outside this worker's scope, not staged)",
+    "push": {
+      "command": "git push origin codex/coordination-proof-claude",
+      "exit": 0,
+      "remote": "origin (forgejo:mischa/PhysProof.git)",
+      "result": "977f9915a..6a6b2ea83 codex/coordination-proof-claude -> codex/coordination-proof-claude",
+      "remote_tip": "6a6b2ea839cff7f7442eb2da996c0ef3b8f82f21",
+      "remote_tip_matches_commit": true
+    }
+  },
+  "claim": {
+    "token_printed": false,
+    "released": false,
+    "retained": true
+  }
+}

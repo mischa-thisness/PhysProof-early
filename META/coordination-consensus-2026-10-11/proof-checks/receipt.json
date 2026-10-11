@@ -1,0 +1,420 @@
+{
+  "started_at": "2026-10-11T17:51:58.897324+00:00",
+  "head": "a3791423be6bd89d8013216b4016b965f8f852a2",
+  "tree": "8730135d7fe160958036bbe6fca92d022c030c14",
+  "sources": {
+    "tests/coordination/lean/CoordinationProofs/Audit.lean": {
+      "sha256": "69df130bdcb4651a85f8dd4bf950830e2a8a1c6e1a2143190fccb1e6aabdd9ba",
+      "git_blob": "c9f32cdbd929dd49638d7b3a925a24f825e61853"
+    },
+    "tests/coordination/lean/CoordinationProofs/Claude.lean": {
+      "sha256": "dc0bc2406036048305e5555b456760335b569f9c099d0e2ea4a82d644bdfd8e1",
+      "git_blob": "b50b659e6752d24ee4b24bd93dbb559a569bdc93"
+    },
+    "tests/coordination/lean/CoordinationProofs/ClaudeMapAdd.lean": {
+      "sha256": "d3c00079a2764b48f349cd29c6866267cf1e3a2b34af965a149879ba16032147",
+      "git_blob": "88497132633837b62829e7232da2178b74ad46c8"
+    },
+    "tests/coordination/lean/CoordinationProofs/Codex.lean": {
+      "sha256": "5dc4b319c9e648d79a41e01ff4b75618594b53c7249152c3f21bf91f1fed2cdd",
+      "git_blob": "e5299dd8fdb56a8c06642c9bed188aa1f6d2d1ac"
+    },
+    "tests/coordination/lean/CoordinationProofs/CodexDouble.lean": {
+      "sha256": "6e89ead04092057082c880bef227d0a26252520c3baf976cd4bda8437ac293de",
+      "git_blob": "c37d2d502f72c6d78cf259522ccb9ae392371cf2"
+    },
+    "tests/coordination/lean/CoordinationProofs/Common.lean": {
+      "sha256": "3bfcaea634e144b0e02c7f53450051bf1052e75fa05b74be1f72bc063d039577",
+      "git_blob": "50e973a07fbf769e6a09652a42f437a132926d73"
+    },
+    "tests/coordination/lean/CoordinationProofs.lean": {
+      "sha256": "f46211ded026a5241e31ab20ae1ad432800b0cb97eec7062e6705a1c07c92b4e",
+      "git_blob": "ab322fff10aac9d11bfd9ce243ab21340ed31347"
+    }
+  },
+  "toolchain": "leanprover/lean4:v4.30.0-rc1",
+  "lean_version": "Lean (version 4.30.0-rc1, x86_64-unknown-linux-gnu, commit 714601baf118066cbf3f282361339c6d06665b2a, Release)",
+  "scope": "Kernel/source replay only; not a repeat of independent model authoring",
+  "checks": [
+    {
+      "label": "positive-integration",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof/scripts/lake-build.sh",
+        "CoordinationProofs.Audit"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/coordination/lean",
+      "started_at": "2026-10-11T17:51:58.943844+00:00",
+      "finished_at": "2026-10-11T17:52:00.355059+00:00",
+      "exit_code": 0,
+      "expected": "pass",
+      "log": "positive-integration.log",
+      "log_sha256": "cd143ff445065142cb983155c815056a35d7aa36b899f8a604bb8c1fd4184803",
+      "sources": {
+        "tests/coordination/lean/CoordinationProofs/Audit.lean": {
+          "sha256": "69df130bdcb4651a85f8dd4bf950830e2a8a1c6e1a2143190fccb1e6aabdd9ba",
+          "git_blob": "c9f32cdbd929dd49638d7b3a925a24f825e61853"
+        },
+        "tests/coordination/lean/CoordinationProofs/Claude.lean": {
+          "sha256": "dc0bc2406036048305e5555b456760335b569f9c099d0e2ea4a82d644bdfd8e1",
+          "git_blob": "b50b659e6752d24ee4b24bd93dbb559a569bdc93"
+        },
+        "tests/coordination/lean/CoordinationProofs/ClaudeMapAdd.lean": {
+          "sha256": "d3c00079a2764b48f349cd29c6866267cf1e3a2b34af965a149879ba16032147",
+          "git_blob": "88497132633837b62829e7232da2178b74ad46c8"
+        },
+        "tests/coordination/lean/CoordinationProofs/Codex.lean": {
+          "sha256": "5dc4b319c9e648d79a41e01ff4b75618594b53c7249152c3f21bf91f1fed2cdd",
+          "git_blob": "e5299dd8fdb56a8c06642c9bed188aa1f6d2d1ac"
+        },
+        "tests/coordination/lean/CoordinationProofs/CodexDouble.lean": {
+          "sha256": "6e89ead04092057082c880bef227d0a26252520c3baf976cd4bda8437ac293de",
+          "git_blob": "c37d2d502f72c6d78cf259522ccb9ae392371cf2"
+        },
+        "tests/coordination/lean/CoordinationProofs/Common.lean": {
+          "sha256": "3bfcaea634e144b0e02c7f53450051bf1052e75fa05b74be1f72bc063d039577",
+          "git_blob": "50e973a07fbf769e6a09652a42f437a132926d73"
+        },
+        "tests/coordination/lean/CoordinationProofs.lean": {
+          "sha256": "f46211ded026a5241e31ab20ae1ad432800b0cb97eec7062e6705a1c07c92b4e",
+          "git_blob": "ab322fff10aac9d11bfd9ce243ab21340ed31347"
+        }
+      }
+    },
+    {
+      "label": "NegativeCodex",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof/scripts/lake-build.sh",
+        "CoordinationProofs.NegativeCodex"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/coordination/lean",
+      "started_at": "2026-10-11T17:52:00.362527+00:00",
+      "finished_at": "2026-10-11T17:52:00.861432+00:00",
+      "exit_code": 1,
+      "expected": "reject",
+      "log": "NegativeCodex.log",
+      "log_sha256": "0f297bb45df2e5a9a7379deddf71ebe0146bd7d6fa31feff08eefa7a9d3f9213",
+      "sources": {
+        "tests/coordination/lean/CoordinationProofs/Audit.lean": {
+          "sha256": "69df130bdcb4651a85f8dd4bf950830e2a8a1c6e1a2143190fccb1e6aabdd9ba",
+          "git_blob": "c9f32cdbd929dd49638d7b3a925a24f825e61853"
+        },
+        "tests/coordination/lean/CoordinationProofs/Claude.lean": {
+          "sha256": "dc0bc2406036048305e5555b456760335b569f9c099d0e2ea4a82d644bdfd8e1",
+          "git_blob": "b50b659e6752d24ee4b24bd93dbb559a569bdc93"
+        },
+        "tests/coordination/lean/CoordinationProofs/ClaudeMapAdd.lean": {
+          "sha256": "d3c00079a2764b48f349cd29c6866267cf1e3a2b34af965a149879ba16032147",
+          "git_blob": "88497132633837b62829e7232da2178b74ad46c8"
+        },
+        "tests/coordination/lean/CoordinationProofs/Codex.lean": {
+          "sha256": "5dc4b319c9e648d79a41e01ff4b75618594b53c7249152c3f21bf91f1fed2cdd",
+          "git_blob": "e5299dd8fdb56a8c06642c9bed188aa1f6d2d1ac"
+        },
+        "tests/coordination/lean/CoordinationProofs/CodexDouble.lean": {
+          "sha256": "6e89ead04092057082c880bef227d0a26252520c3baf976cd4bda8437ac293de",
+          "git_blob": "c37d2d502f72c6d78cf259522ccb9ae392371cf2"
+        },
+        "tests/coordination/lean/CoordinationProofs/Common.lean": {
+          "sha256": "3bfcaea634e144b0e02c7f53450051bf1052e75fa05b74be1f72bc063d039577",
+          "git_blob": "50e973a07fbf769e6a09652a42f437a132926d73"
+        },
+        "tests/coordination/lean/CoordinationProofs/NegativeCodex.lean": {
+          "sha256": "1a3e50b3a18b870e397c1db540e3240e690e1591c1c90e223b0086a7481fbdc6",
+          "git_blob": "2161b704c0cc2cb6f5924a95c9102cfc27dc9269"
+        },
+        "tests/coordination/lean/CoordinationProofs.lean": {
+          "sha256": "f46211ded026a5241e31ab20ae1ad432800b0cb97eec7062e6705a1c07c92b4e",
+          "git_blob": "ab322fff10aac9d11bfd9ce243ab21340ed31347"
+        }
+      },
+      "mutated_theorem_lines": [
+        6,
+        17
+      ],
+      "error_lines": [
+        10,
+        13,
+        22
+      ]
+    },
+    {
+      "label": "NegativeClaude",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof/scripts/lake-build.sh",
+        "CoordinationProofs.NegativeClaude"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/coordination/lean",
+      "started_at": "2026-10-11T17:52:00.870403+00:00",
+      "finished_at": "2026-10-11T17:52:01.359941+00:00",
+      "exit_code": 1,
+      "expected": "reject",
+      "log": "NegativeClaude.log",
+      "log_sha256": "f4746535e626ff9e92c7cc3ac08309f30a5de1819ca6710ad92cc34ee5edae10",
+      "sources": {
+        "tests/coordination/lean/CoordinationProofs/Audit.lean": {
+          "sha256": "69df130bdcb4651a85f8dd4bf950830e2a8a1c6e1a2143190fccb1e6aabdd9ba",
+          "git_blob": "c9f32cdbd929dd49638d7b3a925a24f825e61853"
+        },
+        "tests/coordination/lean/CoordinationProofs/Claude.lean": {
+          "sha256": "dc0bc2406036048305e5555b456760335b569f9c099d0e2ea4a82d644bdfd8e1",
+          "git_blob": "b50b659e6752d24ee4b24bd93dbb559a569bdc93"
+        },
+        "tests/coordination/lean/CoordinationProofs/ClaudeMapAdd.lean": {
+          "sha256": "d3c00079a2764b48f349cd29c6866267cf1e3a2b34af965a149879ba16032147",
+          "git_blob": "88497132633837b62829e7232da2178b74ad46c8"
+        },
+        "tests/coordination/lean/CoordinationProofs/Codex.lean": {
+          "sha256": "5dc4b319c9e648d79a41e01ff4b75618594b53c7249152c3f21bf91f1fed2cdd",
+          "git_blob": "e5299dd8fdb56a8c06642c9bed188aa1f6d2d1ac"
+        },
+        "tests/coordination/lean/CoordinationProofs/CodexDouble.lean": {
+          "sha256": "6e89ead04092057082c880bef227d0a26252520c3baf976cd4bda8437ac293de",
+          "git_blob": "c37d2d502f72c6d78cf259522ccb9ae392371cf2"
+        },
+        "tests/coordination/lean/CoordinationProofs/Common.lean": {
+          "sha256": "3bfcaea634e144b0e02c7f53450051bf1052e75fa05b74be1f72bc063d039577",
+          "git_blob": "50e973a07fbf769e6a09652a42f437a132926d73"
+        },
+        "tests/coordination/lean/CoordinationProofs/NegativeClaude.lean": {
+          "sha256": "fb380ad27a8457791f726f3be87088b0e78a0ef09919c722621fb747a4241dab",
+          "git_blob": "3030e4725067828497f9c48e2c1bc7dbf0fba88b"
+        },
+        "tests/coordination/lean/CoordinationProofs.lean": {
+          "sha256": "f46211ded026a5241e31ab20ae1ad432800b0cb97eec7062e6705a1c07c92b4e",
+          "git_blob": "ab322fff10aac9d11bfd9ce243ab21340ed31347"
+        }
+      },
+      "mutated_theorem_lines": [
+        6,
+        16
+      ],
+      "error_lines": [
+        8,
+        12,
+        20
+      ]
+    },
+    {
+      "label": "NegativeCodexDouble",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof/scripts/lake-build.sh",
+        "CoordinationProofs.NegativeCodexDouble"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/coordination/lean",
+      "started_at": "2026-10-11T17:52:01.369711+00:00",
+      "finished_at": "2026-10-11T17:52:01.855959+00:00",
+      "exit_code": 1,
+      "expected": "reject",
+      "log": "NegativeCodexDouble.log",
+      "log_sha256": "2ce07897b5a43a20a809ca7c8ed3ad8477f41ed25433d0c7e23b84a4d4d3de3b",
+      "sources": {
+        "tests/coordination/lean/CoordinationProofs/Audit.lean": {
+          "sha256": "69df130bdcb4651a85f8dd4bf950830e2a8a1c6e1a2143190fccb1e6aabdd9ba",
+          "git_blob": "c9f32cdbd929dd49638d7b3a925a24f825e61853"
+        },
+        "tests/coordination/lean/CoordinationProofs/Claude.lean": {
+          "sha256": "dc0bc2406036048305e5555b456760335b569f9c099d0e2ea4a82d644bdfd8e1",
+          "git_blob": "b50b659e6752d24ee4b24bd93dbb559a569bdc93"
+        },
+        "tests/coordination/lean/CoordinationProofs/ClaudeMapAdd.lean": {
+          "sha256": "d3c00079a2764b48f349cd29c6866267cf1e3a2b34af965a149879ba16032147",
+          "git_blob": "88497132633837b62829e7232da2178b74ad46c8"
+        },
+        "tests/coordination/lean/CoordinationProofs/Codex.lean": {
+          "sha256": "5dc4b319c9e648d79a41e01ff4b75618594b53c7249152c3f21bf91f1fed2cdd",
+          "git_blob": "e5299dd8fdb56a8c06642c9bed188aa1f6d2d1ac"
+        },
+        "tests/coordination/lean/CoordinationProofs/CodexDouble.lean": {
+          "sha256": "6e89ead04092057082c880bef227d0a26252520c3baf976cd4bda8437ac293de",
+          "git_blob": "c37d2d502f72c6d78cf259522ccb9ae392371cf2"
+        },
+        "tests/coordination/lean/CoordinationProofs/Common.lean": {
+          "sha256": "3bfcaea634e144b0e02c7f53450051bf1052e75fa05b74be1f72bc063d039577",
+          "git_blob": "50e973a07fbf769e6a09652a42f437a132926d73"
+        },
+        "tests/coordination/lean/CoordinationProofs/NegativeCodexDouble.lean": {
+          "sha256": "89242f24dac7786b8a662deedc4781dc999218bb8f321a02019ed36c0dff9d3f",
+          "git_blob": "1d2be64b6ff7d9decb5760930dcd30d0deffaacc"
+        },
+        "tests/coordination/lean/CoordinationProofs.lean": {
+          "sha256": "f46211ded026a5241e31ab20ae1ad432800b0cb97eec7062e6705a1c07c92b4e",
+          "git_blob": "ab322fff10aac9d11bfd9ce243ab21340ed31347"
+        }
+      },
+      "mutated_theorem_lines": [
+        6,
+        16
+      ],
+      "error_lines": [
+        9,
+        11,
+        21
+      ]
+    },
+    {
+      "label": "NegativeClaudeMapAdd",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof/scripts/lake-build.sh",
+        "CoordinationProofs.NegativeClaudeMapAdd"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/coordination/lean",
+      "started_at": "2026-10-11T17:52:01.867213+00:00",
+      "finished_at": "2026-10-11T17:52:02.348582+00:00",
+      "exit_code": 1,
+      "expected": "reject",
+      "log": "NegativeClaudeMapAdd.log",
+      "log_sha256": "6b95f3afeac635db80fc0ddfaa6e1eb3c14b4aa730d08afbf94bc0ca121dc3ea",
+      "sources": {
+        "tests/coordination/lean/CoordinationProofs/Audit.lean": {
+          "sha256": "69df130bdcb4651a85f8dd4bf950830e2a8a1c6e1a2143190fccb1e6aabdd9ba",
+          "git_blob": "c9f32cdbd929dd49638d7b3a925a24f825e61853"
+        },
+        "tests/coordination/lean/CoordinationProofs/Claude.lean": {
+          "sha256": "dc0bc2406036048305e5555b456760335b569f9c099d0e2ea4a82d644bdfd8e1",
+          "git_blob": "b50b659e6752d24ee4b24bd93dbb559a569bdc93"
+        },
+        "tests/coordination/lean/CoordinationProofs/ClaudeMapAdd.lean": {
+          "sha256": "d3c00079a2764b48f349cd29c6866267cf1e3a2b34af965a149879ba16032147",
+          "git_blob": "88497132633837b62829e7232da2178b74ad46c8"
+        },
+        "tests/coordination/lean/CoordinationProofs/Codex.lean": {
+          "sha256": "5dc4b319c9e648d79a41e01ff4b75618594b53c7249152c3f21bf91f1fed2cdd",
+          "git_blob": "e5299dd8fdb56a8c06642c9bed188aa1f6d2d1ac"
+        },
+        "tests/coordination/lean/CoordinationProofs/CodexDouble.lean": {
+          "sha256": "6e89ead04092057082c880bef227d0a26252520c3baf976cd4bda8437ac293de",
+          "git_blob": "c37d2d502f72c6d78cf259522ccb9ae392371cf2"
+        },
+        "tests/coordination/lean/CoordinationProofs/Common.lean": {
+          "sha256": "3bfcaea634e144b0e02c7f53450051bf1052e75fa05b74be1f72bc063d039577",
+          "git_blob": "50e973a07fbf769e6a09652a42f437a132926d73"
+        },
+        "tests/coordination/lean/CoordinationProofs/NegativeClaudeMapAdd.lean": {
+          "sha256": "dd155bf6d24bd52682101807a746743fdbd94a2d86ae003cd0aede05e8237127",
+          "git_blob": "3ff7fdb1a5072c20c3d0e2c57f1d3c47a74cf381"
+        },
+        "tests/coordination/lean/CoordinationProofs.lean": {
+          "sha256": "f46211ded026a5241e31ab20ae1ad432800b0cb97eec7062e6705a1c07c92b4e",
+          "git_blob": "ab322fff10aac9d11bfd9ce243ab21340ed31347"
+        }
+      },
+      "mutated_theorem_lines": [
+        7,
+        15
+      ],
+      "error_lines": [
+        10,
+        21
+      ]
+    },
+    {
+      "label": "NegativeIntegration",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof/scripts/lake-build.sh",
+        "CoordinationProofs.NegativeIntegration"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/coordination/lean",
+      "started_at": "2026-10-11T17:52:02.357957+00:00",
+      "finished_at": "2026-10-11T17:52:02.738180+00:00",
+      "exit_code": 1,
+      "expected": "reject",
+      "log": "NegativeIntegration.log",
+      "log_sha256": "c4a454d7fd1d09d6818b5cbe7cfa54e85244d789229c364a85eebc3e02fbf5ad",
+      "sources": {
+        "tests/coordination/lean/CoordinationProofs/Audit.lean": {
+          "sha256": "69df130bdcb4651a85f8dd4bf950830e2a8a1c6e1a2143190fccb1e6aabdd9ba",
+          "git_blob": "c9f32cdbd929dd49638d7b3a925a24f825e61853"
+        },
+        "tests/coordination/lean/CoordinationProofs/Claude.lean": {
+          "sha256": "dc0bc2406036048305e5555b456760335b569f9c099d0e2ea4a82d644bdfd8e1",
+          "git_blob": "b50b659e6752d24ee4b24bd93dbb559a569bdc93"
+        },
+        "tests/coordination/lean/CoordinationProofs/ClaudeMapAdd.lean": {
+          "sha256": "d3c00079a2764b48f349cd29c6866267cf1e3a2b34af965a149879ba16032147",
+          "git_blob": "88497132633837b62829e7232da2178b74ad46c8"
+        },
+        "tests/coordination/lean/CoordinationProofs/Codex.lean": {
+          "sha256": "5dc4b319c9e648d79a41e01ff4b75618594b53c7249152c3f21bf91f1fed2cdd",
+          "git_blob": "e5299dd8fdb56a8c06642c9bed188aa1f6d2d1ac"
+        },
+        "tests/coordination/lean/CoordinationProofs/CodexDouble.lean": {
+          "sha256": "6e89ead04092057082c880bef227d0a26252520c3baf976cd4bda8437ac293de",
+          "git_blob": "c37d2d502f72c6d78cf259522ccb9ae392371cf2"
+        },
+        "tests/coordination/lean/CoordinationProofs/Common.lean": {
+          "sha256": "3bfcaea634e144b0e02c7f53450051bf1052e75fa05b74be1f72bc063d039577",
+          "git_blob": "50e973a07fbf769e6a09652a42f437a132926d73"
+        },
+        "tests/coordination/lean/CoordinationProofs/NegativeIntegration.lean": {
+          "sha256": "9dd66c8b1135a69c0dd26eae06ce4f2f18bc44bb2765f58c3725c1ce2a2fc5b4",
+          "git_blob": "a938c75acddb1ed935a0787b59456c7fb021f7e1"
+        },
+        "tests/coordination/lean/CoordinationProofs.lean": {
+          "sha256": "f46211ded026a5241e31ab20ae1ad432800b0cb97eec7062e6705a1c07c92b4e",
+          "git_blob": "ab322fff10aac9d11bfd9ce243ab21340ed31347"
+        }
+      },
+      "mutated_theorem_lines": [
+        9,
+        13
+      ],
+      "error_lines": [
+        10,
+        16
+      ]
+    },
+    {
+      "label": "positive-after-negative-controls",
+      "command": [
+        "bash",
+        "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof/scripts/lake-build.sh",
+        "CoordinationProofs.Audit"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof/tests/coordination/lean",
+      "started_at": "2026-10-11T17:52:02.746862+00:00",
+      "finished_at": "2026-10-11T17:52:03.035091+00:00",
+      "exit_code": 0,
+      "expected": "pass",
+      "log": "positive-after-negative-controls.log",
+      "log_sha256": "37255bb6ea4482c190ddc04f4a9b862e9372d83f27f7bf4e0157dce51de33d3d",
+      "sources": {
+        "tests/coordination/lean/CoordinationProofs/Audit.lean": {
+          "sha256": "69df130bdcb4651a85f8dd4bf950830e2a8a1c6e1a2143190fccb1e6aabdd9ba",
+          "git_blob": "c9f32cdbd929dd49638d7b3a925a24f825e61853"
+        },
+        "tests/coordination/lean/CoordinationProofs/Claude.lean": {
+          "sha256": "dc0bc2406036048305e5555b456760335b569f9c099d0e2ea4a82d644bdfd8e1",
+          "git_blob": "b50b659e6752d24ee4b24bd93dbb559a569bdc93"
+        },
+        "tests/coordination/lean/CoordinationProofs/ClaudeMapAdd.lean": {
+          "sha256": "d3c00079a2764b48f349cd29c6866267cf1e3a2b34af965a149879ba16032147",
+          "git_blob": "88497132633837b62829e7232da2178b74ad46c8"
+        },
+        "tests/coordination/lean/CoordinationProofs/Codex.lean": {
+          "sha256": "5dc4b319c9e648d79a41e01ff4b75618594b53c7249152c3f21bf91f1fed2cdd",
+          "git_blob": "e5299dd8fdb56a8c06642c9bed188aa1f6d2d1ac"
+        },
+        "tests/coordination/lean/CoordinationProofs/CodexDouble.lean": {
+          "sha256": "6e89ead04092057082c880bef227d0a26252520c3baf976cd4bda8437ac293de",
+          "git_blob": "c37d2d502f72c6d78cf259522ccb9ae392371cf2"
+        },
+        "tests/coordination/lean/CoordinationProofs/Common.lean": {
+          "sha256": "3bfcaea634e144b0e02c7f53450051bf1052e75fa05b74be1f72bc063d039577",
+          "git_blob": "50e973a07fbf769e6a09652a42f437a132926d73"
+        },
+        "tests/coordination/lean/CoordinationProofs.lean": {
+          "sha256": "f46211ded026a5241e31ab20ae1ad432800b0cb97eec7062e6705a1c07c92b4e",
+          "git_blob": "ab322fff10aac9d11bfd9ce243ab21340ed31347"
+        }
+      }
+    }
+  ],
+  "passed": true,
+  "finished_at": "2026-10-11T17:52:03.054619+00:00"
+}
