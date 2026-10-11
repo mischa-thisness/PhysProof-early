@@ -70,21 +70,57 @@ now=$(date +%s)
 start=$now
 
 # --- stale worktrees -------------------------------------------------
+# Age alone is not abandonment (2026-10-11). Remote Control threads live in
+# .claude/worktrees/<branch> and can wait a day or more for an answer with
+# their work uncommitted, and the folder's mtime does not move while they
+# wait. This hook also runs at every Codex session start (.codex/hooks.json
+# calls this file through the shared git directory). The old remove used
+# --force, which deletes uncommitted work, and fell back to rm -rf, which
+# also deletes a locked worktree. Now a worktree is removed only when it is
+# old, unlocked, clean (nothing modified or untracked) and its HEAD is on
+# main or on a remote branch; everything else is logged and kept.
+locked_worktrees=$(git worktree list --porcelain 2>/dev/null \
+    | awk '/^worktree /{p=substr($0,10)} /^locked/{print p}')
+wt_keep_reason() {
+    local wt="$1" status
+    if printf '%s\n' "$locked_worktrees" | grep -qxF "$wt"; then
+        echo "locked"; return 0
+    fi
+    if ! status=$(git -C "$wt" status --porcelain 2>/dev/null); then
+        echo "git status failed"; return 0
+    fi
+    if [ -n "$status" ]; then
+        echo "$(printf '%s\n' "$status" | grep -c .) uncommitted entries"; return 0
+    fi
+    local unpushed
+    if ! unpushed=$(git -C "$wt" rev-list -n 1 HEAD --not main --remotes 2>/dev/null); then
+        echo "cannot tell whether HEAD is on main or a remote"; return 0
+    fi
+    if [ -n "$unpushed" ]; then
+        echo "commits on no remote branch and not on main"; return 0
+    fi
+    return 1
+}
 while IFS= read -r wt_path; do
     [ -z "$wt_path" ] && continue
     [ ! -d "$wt_path" ] && continue
     wt_age=$(( now - $(stat -c%Y "$wt_path" 2>/dev/null || echo "$now") ))
     if [ "$wt_age" -gt "$THRESHOLD" ]; then
-        log "removing worktree (age ${wt_age}s): $wt_path"
-        # Bounded: a wedged rm must not leave the worker resident forever.
-        if timeout "$WORKER_TIMEOUT" git worktree remove --force "$wt_path" 2>/dev/null \
-           || timeout "$WORKER_TIMEOUT" rm -rf "$wt_path"; then
+        if reason=$(wt_keep_reason "$wt_path"); then
+            log "keeping worktree (age ${wt_age}s, $reason): $wt_path"
+            continue
+        fi
+        log "removing worktree (age ${wt_age}s, clean, HEAD on main or a remote): $wt_path"
+        # Bounded: a wedged remove must not leave the worker resident forever.
+        # No --force and no rm -rf: if git refuses, the worktree stays.
+        if timeout "$WORKER_TIMEOUT" git worktree remove "$wt_path" 2>/dev/null; then
             count=$((count + 1))
         else
-            log "FAILED or timed out after ${WORKER_TIMEOUT}s: $wt_path"
+            log "FAILED or timed out after ${WORKER_TIMEOUT}s (kept): $wt_path"
         fi
     fi
-done < <(git worktree list 2>/dev/null | grep '\.claude/worktrees/' | awk '{print $1}')
+done < <(git worktree list --porcelain 2>/dev/null | awk '/^worktree /{print substr($0,10)}' \
+         | grep '/\.claude/worktrees/')
 
 # --- orphaned worktree-agent branches --------------------------------
 # The worktree list is captured ONCE here; the previous version re-ran
@@ -96,9 +132,13 @@ while IFS= read -r branch; do
     branch=$(echo "$branch" | xargs)
     case "$branch" in *worktree-agent*) ;; *) continue ;; esac
     if ! printf '%s\n' "$live_worktrees" | grep -qF "$branch"; then
-        if git branch -D "$branch" 2>/dev/null; then
+        # -d, not -D: an agent branch whose commits were never merged is the
+        # only name for that work once its worktree is gone (2026-10-11).
+        if git branch -d "$branch" >/dev/null 2>&1; then
             log "deleted orphaned branch: $branch"
             count=$((count + 1))
+        else
+            log "keeping orphaned branch with unmerged commits: $branch"
         fi
     fi
 done < <(git branch 2>/dev/null | grep 'worktree-agent')
