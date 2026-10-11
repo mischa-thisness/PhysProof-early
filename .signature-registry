@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-11T12:41:43.402882",
+  "generated": "2026-10-11T12:54:09.608302",
   "signatures": {
     "PhysProof/Algebra/LieGroup/CompactSimple.lean::CompactSimpleLieGroup": {
       "file": "PhysProof/Algebra/LieGroup/CompactSimple.lean",
@@ -146611,7 +146611,7 @@
     },
     "PhysProof/Physics/Quantum/HydrogenForm.lean::domain_nonempty": {
       "file": "PhysProof/Physics/Quantum/HydrogenForm.lean",
-      "line": 33,
+      "line": 34,
       "name": "domain_nonempty",
       "kind": "theorem",
       "signature": "theorem domain_nonempty : \u2203 \u03c8 : FormVector 1, FormAdmissible \u03c8",
@@ -146622,7 +146622,7 @@
     },
     "PhysProof/Physics/Quantum/HydrogenForm.lean::hydrogen_energy_lower_bound": {
       "file": "PhysProof/Physics/Quantum/HydrogenForm.lean",
-      "line": 37,
+      "line": 38,
       "name": "hydrogen_energy_lower_bound",
       "kind": "theorem",
       "signature": "theorem hydrogen_energy_lower_bound {\u03c8 : FormVector 1} (h\u03c8 : FormAdmissible \u03c8) : -(1 / 2 : \u211d) \u2264 formEnergy 1 \u03c8",
@@ -146633,7 +146633,7 @@
     },
     "PhysProof/Physics/Quantum/HydrogenForm.lean::hydrogen_ground_energy_lower_bound": {
       "file": "PhysProof/Physics/Quantum/HydrogenForm.lean",
-      "line": 42,
+      "line": 43,
       "name": "hydrogen_ground_energy_lower_bound",
       "kind": "theorem",
       "signature": "theorem hydrogen_ground_energy_lower_bound : -(1 / 2 : \u211d) \u2264 energy 1 1",
@@ -146644,7 +146644,7 @@
     },
     "PhysProof/Physics/Quantum/HydrogenForm.lean::coulomb_selfadjoint_realization_unconditional": {
       "file": "PhysProof/Physics/Quantum/HydrogenForm.lean",
-      "line": 50,
+      "line": 51,
       "name": "coulomb_selfadjoint_realization_unconditional",
       "kind": "theorem",
       "signature": "theorem coulomb_selfadjoint_realization_unconditional (Z : \u211d) (hZ : 0 < Z) : \u2203! T : UnboundedOperator CoulombHilbert, T.IsSelfAdjoint \u2227 RealizesCoulomb Z T",

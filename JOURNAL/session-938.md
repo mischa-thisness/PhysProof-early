@@ -65,3 +65,7 @@ Session 937 predicted that the loop would move to M2 U2 next and that the graph 
 ## Sorry status changes
 
 None. Both files add proved declarations only; no open target was edited.
+
+## Close-out followup (2026-10-11, Claude)
+
+The first `make loop-end` committed and pushed this session (`1fb0d2a82`) and then stopped fail-closed. Two things went wrong. The dashboard sync and the off-site backup failed while `physproof.thisness.us` and the Google Drive API were briefly unreachable (`emit.sh --stats`: HTTP 000000); both answered again minutes later. The core failure was the vacuous regression check: `scripts/detect-vacuous.py` stopped a declaration's signature region only at `:= by`, a trailing `:=` or `by`, so for `private def hasTrueExistsBody … := do` in `PhysProof/Linter.lean` it read on into the linter's own elaboration-time test data and reported `∃ _ : Nat, True` as that definition's statement. That fixture has been on main since `5ea14c899` (2026-10-08); warm loop cycles skip this check, so it first surfaced at a full close-out. Commit `92984c2ad` stops the region at `:= do` and adds a `CORPUS-CLEAN` control, `clean_do_def`: with the old stop the honesty self-test reports it as a false positive, with the fix all 10 detectors pass and the tree scan reports 0 vacuous findings. The final end was then re-run.

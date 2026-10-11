@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-11T17:50:31.708618+00:00",
+  "generated": "2026-10-11T18:46:54.184485+00:00",
   "root": "PhysProof",
   "escape_sites": [
     {
@@ -2045,6 +2045,8 @@
     "PhysProof.Physics.QFT.Constructive.WickRotation": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonConfiguration": "kernel-pure",
     "PhysProof.Physics.QFT.Constructive.WilsonGibbsMeasure": "kernel-pure",
+    "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteBounds": "kernel-pure",
+    "PhysProof.Physics.QFT.Constructive.WilsonPlaquetteGraph": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FockSpace": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.FockSpaceContinuityHarness": "kernel-pure",
     "PhysProof.Physics.QFT.FreeField.ScalarField": "kernel-pure",
@@ -2248,9 +2250,9 @@
     "PhysProof.Wheeler.Thermodynamics": "kernel-pure"
   },
   "stats": {
-    "files_scanned": 694,
-    "modules": 694,
-    "import_edges": 1566,
+    "files_scanned": 696,
+    "modules": 696,
+    "import_edges": 1573,
     "escape_sites": 37,
     "escape_sites_suppressed": 0,
     "escapes_by_kind": {
@@ -2269,12 +2271,12 @@
     },
     "advisories": 31,
     "module_tier_counts": {
-      "kernel-pure": 620,
+      "kernel-pure": 622,
       "compiler-trusted-direct": 6,
       "compiler-trusted-transitive": 68
     },
     "module_tier_pct": {
-      "kernel-pure": 89.3,
+      "kernel-pure": 89.4,
       "compiler-trusted-direct": 0.9,
       "compiler-trusted-transitive": 9.8
     },

@@ -3450,3 +3450,48 @@ CoordinationProofs.NegativeCodexDouble | clean
 [12:45:17] emit_queued | pipeline_step | dashboard unreachable
 [12:45:21] pipeline_step | phase_a | end: scan complete — 9 open, 651 done honest (+0), 665 raw, 8 ready
 [12:45:21] emit_queued | pipeline_step | dashboard unreachable
+[12:45:41] context |  | 395310/1000000
+[12:45:46] emit_queued | context | dashboard unreachable
+[12:45:47] limits |  | 5h:99/100/4452,7d:61/100/270852,ts:1791744347
+[12:45:52] emit_queued | limits | dashboard unreachable
+[12:45:52] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 651,   "build_status": "unknown",   "build_age_s": 490,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 2,   "contagion_count": 0,   "sorry_trajectory": [     938   ],   "session_elapsed_min": 2560,   "ts": "2026-10-11T12:45:52" }
+[12:45:56] queue_flush | 4 sent, 0 failed, 0 deferred, 0 archived (>24h old)
+[12:46:08] pipeline_step | phase_d | end: pushed 1fb0d2a82 to Forgejo
+[12:46:08] session_end | 938 | The briefing again ranked `uniform_area_law_unconditional` first, with no fallbacks. Session 937 had recorded a GREEN effort check, a POSTMORTEM and decision `s937-area-law-port-route` saying not to s. 9 open, 651 done
+[12:46:08] context |  | 395310/1000000
+[12:46:10] limits |  | 5h:99/100/4430,7d:61/100/270830,ts:1791744370
+[12:46:10] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 651,   "build_status": "unknown",   "build_age_s": 509,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 2,   "contagion_count": 0,   "sorry_trajectory": [     938   ],   "session_elapsed_min": 2561,   "ts": "2026-10-11T12:46:10" }
+[12:46:15] emit_queued | vitals | dashboard unreachable
+[12:47:02] context |  | 395310/1000000
+[12:47:02] emit_queued | context | dashboard unreachable
+[12:47:07] limits |  | 5h:99/100/4372,7d:61/100/270772,ts:1791744427
+[12:47:07] emit_queued | limits | dashboard unreachable
+[12:47:07] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 651,   "build_status": "unknown",   "build_age_s": 565,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 2,   "contagion_count": 0,   "sorry_trajectory": [     938   ],   "session_elapsed_min": 2562,   "ts": "2026-10-11T12:47:07" }
+[12:47:07] emit_queued | vitals | dashboard unreachable
+[12:48:26] pipeline_step | offsite_backup | off-site light backup FAILED at session end — run scripts/backup-offsite.sh --light
+[12:48:26] emit_queued | pipeline_step | dashboard unreachable
+[12:48:26] pipeline_step | complete | session 938 complete: +0 proofs, 651 done, 405s
+[12:48:26] pipeline_step | loop_stop | kind=end_session_failed | end-session.sh (final end) exited non-zero, teardown aborted (fail-closed)
+[12:48:26] emit_queued | pipeline_step | dashboard unreachable
+[12:48:26] emit_queued | pipeline_step | dashboard unreachable
+[12:50:10] context |  | 395310/1000000
+[12:50:10] emit_queued | context | dashboard unreachable
+[12:50:13] limits |  | 5h:99/100/4186,7d:61/100/270586,ts:1791744613
+[12:50:13] emit_queued | limits | dashboard unreachable
+[12:50:13] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 651,   "build_status": "unknown",   "build_age_s": 752,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 2,   "contagion_count": 0,   "sorry_trajectory": [     938   ],   "session_elapsed_min": 2565,   "ts": "2026-10-11T12:50:13" }
+[12:50:13] emit_queued | vitals | dashboard unreachable
+[12:51:21] context |  | 395310/1000000
+[12:51:27] queue_flush | 10 sent, 0 failed, 0 deferred, 0 archived (>24h old)
+[12:51:28] limits |  | 5h:100/100/4111,7d:61/100/270511,ts:1791744688
+[12:51:28] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 651,   "build_status": "unknown",   "build_age_s": 827,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 2,   "contagion_count": 0,   "sorry_trajectory": [     938   ],   "session_elapsed_min": 2566,   "ts": "2026-10-11T12:51:28" }
+[12:52:31] context |  | 395310/1000000
+[12:52:33] limits |  | 5h:100/100/4046,7d:61/100/270446,ts:1791744753
+[12:52:34] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 651,   "build_status": "unknown",   "build_age_s": 892,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 2,   "contagion_count": 0,   "sorry_trajectory": [     938   ],   "session_elapsed_min": 2567,   "ts": "2026-10-11T12:52:34" }
+[12:53:37] context |  | 395310/1000000
+[12:53:38] limits |  | 5h:100/100/3981,7d:61/100/270381,ts:1791744818
+[12:53:39] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 651,   "build_status": "unknown",   "build_age_s": 957,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 2,   "contagion_count": 0,   "sorry_trajectory": [     938   ],   "session_elapsed_min": 2568,   "ts": "2026-10-11T12:53:39" }
+[12:54:42] context |  | 395310/1000000
+[12:54:43] limits |  | 5h:100/100/3916,7d:61/100/270316,ts:1791744883
+[12:54:44] vitals |  | {   "active_agents": 0,   "total_agents": 0,   "session_proofs": 0,   "sorrys_open": 8,   "sorrys_done": 665,   "build_status": "unknown",   "build_age_s": 1022,   "tokens_per_proof": 0,   "proof_velocity_h": 0.0,   "max_agent_ctx_pct": 0,   "max_agent_name": "",   "compressions": 2,   "contagion_count": 0,   "sorry_trajectory": [     938   ],   "session_elapsed_min": 2569,   "ts": "2026-10-11T12:54:44" }
+[12:55:05] pipeline_step | honesty | counts: 560g / 21s / 70a / 3v (+0 silent-axd, 0 stuck)
+[12:55:09] pipeline_step | phase_a | end: scan complete — 9 open, 651 done honest (+0), 665 raw, 8 ready
