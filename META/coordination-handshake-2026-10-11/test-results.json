@@ -1,0 +1,894 @@
+{
+  "started_at": "2026-10-11T21:23:00.262281+00:00",
+  "cwd": "/home/mischa/.codex/worktrees/coordination-handshake/PhysProof",
+  "head": "861765ddb6227cfc86e7a2900a7b2e3f4921d5e1",
+  "tree": "4f42b379fa77caad1dfa528087ac17b56916a05a",
+  "branch": "codex/coordination-handshake",
+  "environment": {
+    "PHYSPROOF_AGENT": "Codex-handshake-verifier",
+    "PHYSPROOF_INVESTIGATION_ID": "codex-handshake-2026-10-11",
+    "LAKE_NO_EMIT": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "unset_environment": [
+    "PHYSPROOF_SESSION_ID"
+  ],
+  "scope": "Read-only production verification. Unit tests use temporary repositories. Proof replay temporarily writes five negative fixture modules and ignored fixture build outputs/root wrapper telemetry; it does not repeat model authoring.",
+  "git_status_before": "",
+  "contract_sources": {
+    "AGENTS.md": {
+      "sha256": "72c6b6cb8b5b1f5c5d7ffb95ffd32b59d2153a08a116c67b4189f3cf62071721",
+      "git_blob": "f1e64e7ab984ffad084a3d997cb5db184cf8d473"
+    },
+    "AUTONOMY.md": {
+      "sha256": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774",
+      "git_blob": "1cad6a4aa2ba55d5d00e6380166ebb352891e4e8"
+    },
+    "DIRECTIVES.md": {
+      "sha256": "6871a0b3add26c63ed92ca7b70f688d08058ffbcd3414a77073c948c8182bad1",
+      "git_blob": "578ba6e1b5bf059f82d919a8a52e894df90ac95b"
+    },
+    "META/claude-project/codex-handshake-2026-10-11.md": {
+      "sha256": "d0e05002c7d10f1c451becd1c0d5555b837ff8a9d88447e5ffd9538541739f77",
+      "git_blob": "b0f5791057a3ac9809bc114265e5ae7a68a04d37"
+    },
+    "docs/COORDINATION.md": {
+      "sha256": "056c9c9c8c267e1de3588f2103cdca71e37e4ad29d72f78cc346bf023a75e580",
+      "git_blob": "5e8e420179151dd06a260554a31468127cbabec7"
+    },
+    "docs/SESSION-CONTINUITY.md": {
+      "sha256": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e",
+      "git_blob": "1a4811909bfc5bd3269a5835b7dc91dfc293f057"
+    }
+  },
+  "fixture_sources_before": {
+    "tests/coordination/lean/.gitignore": {
+      "sha256": "bae47b5d67dcb46217092d57d0e91ec92c22e9ca132745dd1d42a5c609b7e4f9",
+      "git_blob": "f37f97701bcf6cc1a5bb72f1c8dba856aa164916"
+    },
+    "tests/coordination/lean/CoordinationProofs.lean": {
+      "sha256": "f46211ded026a5241e31ab20ae1ad432800b0cb97eec7062e6705a1c07c92b4e",
+      "git_blob": "ab322fff10aac9d11bfd9ce243ab21340ed31347"
+    },
+    "tests/coordination/lean/CoordinationProofs/Audit.lean": {
+      "sha256": "69df130bdcb4651a85f8dd4bf950830e2a8a1c6e1a2143190fccb1e6aabdd9ba",
+      "git_blob": "c9f32cdbd929dd49638d7b3a925a24f825e61853"
+    },
+    "tests/coordination/lean/CoordinationProofs/Claude.lean": {
+      "sha256": "dc0bc2406036048305e5555b456760335b569f9c099d0e2ea4a82d644bdfd8e1",
+      "git_blob": "b50b659e6752d24ee4b24bd93dbb559a569bdc93"
+    },
+    "tests/coordination/lean/CoordinationProofs/ClaudeMapAdd.lean": {
+      "sha256": "d3c00079a2764b48f349cd29c6866267cf1e3a2b34af965a149879ba16032147",
+      "git_blob": "88497132633837b62829e7232da2178b74ad46c8"
+    },
+    "tests/coordination/lean/CoordinationProofs/Codex.lean": {
+      "sha256": "5dc4b319c9e648d79a41e01ff4b75618594b53c7249152c3f21bf91f1fed2cdd",
+      "git_blob": "e5299dd8fdb56a8c06642c9bed188aa1f6d2d1ac"
+    },
+    "tests/coordination/lean/CoordinationProofs/CodexDouble.lean": {
+      "sha256": "6e89ead04092057082c880bef227d0a26252520c3baf976cd4bda8437ac293de",
+      "git_blob": "c37d2d502f72c6d78cf259522ccb9ae392371cf2"
+    },
+    "tests/coordination/lean/CoordinationProofs/Common.lean": {
+      "sha256": "3bfcaea634e144b0e02c7f53450051bf1052e75fa05b74be1f72bc063d039577",
+      "git_blob": "50e973a07fbf769e6a09652a42f437a132926d73"
+    },
+    "tests/coordination/lean/lakefile.toml": {
+      "sha256": "23e0010bbdec2982ddbc2f80b74673c53d997b804960b6821acc46c23593f933",
+      "git_blob": "84cf2e88421ca45b083729c16bb891ee747e07cc"
+    },
+    "tests/coordination/lean/lean-toolchain": {
+      "sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "git_blob": "2210cba4ff1d0d6de554d9ae30e6beec4639726a"
+    }
+  },
+  "runs": [
+    {
+      "name": "test-gitleaks-config",
+      "argv": [
+        "python3",
+        "tests/test-gitleaks-config.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-handshake/PhysProof",
+      "started_at": "2026-10-11T21:23:00.303213+00:00",
+      "finished_at": "2026-10-11T21:23:01.469503+00:00",
+      "duration_seconds": 1.166,
+      "exit_code": 0,
+      "timed_out": false,
+      "test_count": 8,
+      "skipped_count": 0,
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex-handshake-verifier",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-handshake-2026-10-11",
+        "LAKE_NO_EMIT": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "unset_environment": [
+        "PHYSPROOF_SESSION_ID"
+      ],
+      "stdout": "test-gitleaks-config.stdout.txt",
+      "stderr": "test-gitleaks-config.stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "de84d63961813f7658419cc9aced263b41c2a17d118aa5602840d59423405c71",
+      "sources_before": {
+        ".githooks/pre-commit": {
+          "sha256": "b49c5a32388dcdc1abc8c4ffd42d601c8bfad9be61a568509ae79965c0ec1960",
+          "git_blob": "6a7c3fdfa2fee9fb30e00f8f53dc6cb41c2cbf25"
+        },
+        ".gitignore": {
+          "sha256": "afad6a8e666826961752bfd49cad3604ca55737ddcc78acb0dbcc3a855b09f87",
+          "git_blob": "3d460c31c005cd56290664b27692461f3ec3db90"
+        },
+        ".gitleaks.toml": {
+          "sha256": "6d277d506741414001a268cad7c4ef81b2e15c902f5956309ca1aa9478b7e5e0",
+          "git_blob": "10a47fcefef153745e533fcba390243af1dff279"
+        },
+        "tests/test-gitleaks-config.py": {
+          "sha256": "e6f62a723a209da4415e6c1cdde0510c93b88e67f527a81867a473cfeeb8215a",
+          "git_blob": "9eefeaa7eecd7a5239538ff11eac72175d9c54f6"
+        }
+      },
+      "sources_after": {
+        ".githooks/pre-commit": {
+          "sha256": "b49c5a32388dcdc1abc8c4ffd42d601c8bfad9be61a568509ae79965c0ec1960",
+          "git_blob": "6a7c3fdfa2fee9fb30e00f8f53dc6cb41c2cbf25"
+        },
+        ".gitignore": {
+          "sha256": "afad6a8e666826961752bfd49cad3604ca55737ddcc78acb0dbcc3a855b09f87",
+          "git_blob": "3d460c31c005cd56290664b27692461f3ec3db90"
+        },
+        ".gitleaks.toml": {
+          "sha256": "6d277d506741414001a268cad7c4ef81b2e15c902f5956309ca1aa9478b7e5e0",
+          "git_blob": "10a47fcefef153745e533fcba390243af1dff279"
+        },
+        "tests/test-gitleaks-config.py": {
+          "sha256": "e6f62a723a209da4415e6c1cdde0510c93b88e67f527a81867a473cfeeb8215a",
+          "git_blob": "9eefeaa7eecd7a5239538ff11eac72175d9c54f6"
+        }
+      },
+      "inputs_unchanged": true
+    },
+    {
+      "name": "test-deploy-ordering-guard",
+      "argv": [
+        "python3",
+        "tests/test-deploy-ordering-guard.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-handshake/PhysProof",
+      "started_at": "2026-10-11T21:23:01.474623+00:00",
+      "finished_at": "2026-10-11T21:23:02.844501+00:00",
+      "duration_seconds": 1.37,
+      "exit_code": 0,
+      "timed_out": false,
+      "test_count": 13,
+      "skipped_count": 0,
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex-handshake-verifier",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-handshake-2026-10-11",
+        "LAKE_NO_EMIT": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "unset_environment": [
+        "PHYSPROOF_SESSION_ID"
+      ],
+      "stdout": "test-deploy-ordering-guard.stdout.txt",
+      "stderr": "test-deploy-ordering-guard.stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "31181cabd915500e92dd4f846171323ce66d0e60a993f04578eced784d339603",
+      "sources_before": {
+        "scripts/dashboard-autosync.sh": {
+          "sha256": "0da0b977846ca9640dfdb3b04676307377cbed3228a27bf223146ffcc4e2cb9c",
+          "git_blob": "e895d7cb196b261da75f531d509c864a293c6e23"
+        },
+        "scripts/deploy-dashboard.sh": {
+          "sha256": "ea26e762124a1efabd9c6d0961f563be08750eafec7445ae46a4f0ceaa9967b3",
+          "git_blob": "88f11cbd290991da328b23db3232db81603bd933"
+        },
+        "scripts/push-dashboard.sh": {
+          "sha256": "747f6279c3ec930f58fd7b77f487a57cd0f6ab8f5364d6024fd78235209fd5a0",
+          "git_blob": "8dba4d322f9d150f4c53b70d303b43dd52527147"
+        },
+        "tests/test-deploy-ordering-guard.py": {
+          "sha256": "f1e0af471d106477801a65f26a89df8458e95f32c661742acd99fbcdaed5ccef",
+          "git_blob": "2d7c7338a66d11d67fb5461b8e9c3c2b2accfdb1"
+        }
+      },
+      "sources_after": {
+        "scripts/dashboard-autosync.sh": {
+          "sha256": "0da0b977846ca9640dfdb3b04676307377cbed3228a27bf223146ffcc4e2cb9c",
+          "git_blob": "e895d7cb196b261da75f531d509c864a293c6e23"
+        },
+        "scripts/deploy-dashboard.sh": {
+          "sha256": "ea26e762124a1efabd9c6d0961f563be08750eafec7445ae46a4f0ceaa9967b3",
+          "git_blob": "88f11cbd290991da328b23db3232db81603bd933"
+        },
+        "scripts/push-dashboard.sh": {
+          "sha256": "747f6279c3ec930f58fd7b77f487a57cd0f6ab8f5364d6024fd78235209fd5a0",
+          "git_blob": "8dba4d322f9d150f4c53b70d303b43dd52527147"
+        },
+        "tests/test-deploy-ordering-guard.py": {
+          "sha256": "f1e0af471d106477801a65f26a89df8458e95f32c661742acd99fbcdaed5ccef",
+          "git_blob": "2d7c7338a66d11d67fb5461b8e9c3c2b2accfdb1"
+        }
+      },
+      "inputs_unchanged": true
+    },
+    {
+      "name": "test-prune-worktrees-safety",
+      "argv": [
+        "python3",
+        "tests/test-prune-worktrees-safety.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-handshake/PhysProof",
+      "started_at": "2026-10-11T21:23:02.848242+00:00",
+      "finished_at": "2026-10-11T21:23:03.516114+00:00",
+      "duration_seconds": 0.668,
+      "exit_code": 0,
+      "timed_out": false,
+      "test_count": 4,
+      "skipped_count": 0,
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex-handshake-verifier",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-handshake-2026-10-11",
+        "LAKE_NO_EMIT": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "unset_environment": [
+        "PHYSPROOF_SESSION_ID"
+      ],
+      "stdout": "test-prune-worktrees-safety.stdout.txt",
+      "stderr": "test-prune-worktrees-safety.stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8173ecc7d660ea8b073c490a8a2ee8bb903e0e594333efaee85c1cdc51172dea",
+      "sources_before": {
+        ".claude/hooks/prune-worktrees.sh": {
+          "sha256": "aa63add4b79d13dcec57a2d5867e888ea46bffa29e9ba1b6be370c6eb5ddf1db",
+          "git_blob": "1aaf2d67a6df91a94db172cbcf05c3e19970857c"
+        },
+        ".codex/hooks/prune-worktrees.sh": {
+          "sha256": "aa63add4b79d13dcec57a2d5867e888ea46bffa29e9ba1b6be370c6eb5ddf1db",
+          "git_blob": "1aaf2d67a6df91a94db172cbcf05c3e19970857c"
+        },
+        "tests/test-prune-worktrees-safety.py": {
+          "sha256": "8628bcf7b919b3066dfaeac1fcad4c2d705cf9bbe394657bd4edea28881d296b",
+          "git_blob": "20415fa1fbe20f9db1ee8bbe8cc3933cd79b03ac"
+        }
+      },
+      "sources_after": {
+        ".claude/hooks/prune-worktrees.sh": {
+          "sha256": "aa63add4b79d13dcec57a2d5867e888ea46bffa29e9ba1b6be370c6eb5ddf1db",
+          "git_blob": "1aaf2d67a6df91a94db172cbcf05c3e19970857c"
+        },
+        ".codex/hooks/prune-worktrees.sh": {
+          "sha256": "aa63add4b79d13dcec57a2d5867e888ea46bffa29e9ba1b6be370c6eb5ddf1db",
+          "git_blob": "1aaf2d67a6df91a94db172cbcf05c3e19970857c"
+        },
+        "tests/test-prune-worktrees-safety.py": {
+          "sha256": "8628bcf7b919b3066dfaeac1fcad4c2d705cf9bbe394657bd4edea28881d296b",
+          "git_blob": "20415fa1fbe20f9db1ee8bbe8cc3933cd79b03ac"
+        }
+      },
+      "inputs_unchanged": true
+    },
+    {
+      "name": "test-seats",
+      "argv": [
+        "python3",
+        "tests/test-seats.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-handshake/PhysProof",
+      "started_at": "2026-10-11T21:23:03.519285+00:00",
+      "finished_at": "2026-10-11T21:23:38.199385+00:00",
+      "duration_seconds": 34.68,
+      "exit_code": 0,
+      "timed_out": false,
+      "test_count": 4,
+      "skipped_count": 0,
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex-handshake-verifier",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-handshake-2026-10-11",
+        "LAKE_NO_EMIT": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "unset_environment": [
+        "PHYSPROOF_SESSION_ID"
+      ],
+      "stdout": "test-seats.stdout.txt",
+      "stderr": "test-seats.stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "882c24061aa7e9272b434ea87f8a75572c4170ba59d71d65edbe4911637d78d0",
+      "sources_before": {
+        "scripts/coordination.py": {
+          "sha256": "bbbe20e84ca3ba84fa39e6235c4e63e6c4fbe90b08c23cda2265e7fc6d84bae6",
+          "git_blob": "8e623eabf7b527676b6f5065fd278a4745966cf6"
+        },
+        "scripts/seats.py": {
+          "sha256": "17e1382d2806191ef6a4cc1da531ae14f050871280b0350d5b2ba47dad74f7ce",
+          "git_blob": "03a6fcdbe9308b49cb1b04a20de4fd7ecc178084"
+        },
+        "tests/test-seats.py": {
+          "sha256": "67c61202eef1b9ec5f0a2cb1d9a9d34833c4dc0367c2fa980539674b1d806b12",
+          "git_blob": "c3e05b82864d596dd1ee3df65303e35a3d56e5d5"
+        }
+      },
+      "sources_after": {
+        "scripts/coordination.py": {
+          "sha256": "bbbe20e84ca3ba84fa39e6235c4e63e6c4fbe90b08c23cda2265e7fc6d84bae6",
+          "git_blob": "8e623eabf7b527676b6f5065fd278a4745966cf6"
+        },
+        "scripts/seats.py": {
+          "sha256": "17e1382d2806191ef6a4cc1da531ae14f050871280b0350d5b2ba47dad74f7ce",
+          "git_blob": "03a6fcdbe9308b49cb1b04a20de4fd7ecc178084"
+        },
+        "tests/test-seats.py": {
+          "sha256": "67c61202eef1b9ec5f0a2cb1d9a9d34833c4dc0367c2fa980539674b1d806b12",
+          "git_blob": "c3e05b82864d596dd1ee3df65303e35a3d56e5d5"
+        }
+      },
+      "inputs_unchanged": true
+    },
+    {
+      "name": "test-end-session-commit-refusal",
+      "argv": [
+        "python3",
+        "tests/test-end-session-commit-refusal.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-handshake/PhysProof",
+      "started_at": "2026-10-11T21:23:38.205856+00:00",
+      "finished_at": "2026-10-11T21:23:38.291619+00:00",
+      "duration_seconds": 0.086,
+      "exit_code": 0,
+      "timed_out": false,
+      "test_count": 4,
+      "skipped_count": 0,
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex-handshake-verifier",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-handshake-2026-10-11",
+        "LAKE_NO_EMIT": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "unset_environment": [
+        "PHYSPROOF_SESSION_ID"
+      ],
+      "stdout": "test-end-session-commit-refusal.stdout.txt",
+      "stderr": "test-end-session-commit-refusal.stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "fa4c1ac2d222dbd81bc415e06dea049f76561be905684afd95c1a7e082faae0f",
+      "sources_before": {
+        "scripts/end-session.sh": {
+          "sha256": "56b74518ceff3dc83bb15c00b6c04af9660c867a27e982a77ebdad928d3e7a4b",
+          "git_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35"
+        },
+        "tests/test-end-session-commit-refusal.py": {
+          "sha256": "025f34e8af24c0bf83a45a46a4d1a537f6fd711e43388f97d9423d2cf4175e9a",
+          "git_blob": "cf67723aceaca337cc6b690a884980c43ea0b764"
+        }
+      },
+      "sources_after": {
+        "scripts/end-session.sh": {
+          "sha256": "56b74518ceff3dc83bb15c00b6c04af9660c867a27e982a77ebdad928d3e7a4b",
+          "git_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35"
+        },
+        "tests/test-end-session-commit-refusal.py": {
+          "sha256": "025f34e8af24c0bf83a45a46a4d1a537f6fd711e43388f97d9423d2cf4175e9a",
+          "git_blob": "cf67723aceaca337cc6b690a884980c43ea0b764"
+        }
+      },
+      "inputs_unchanged": true
+    },
+    {
+      "name": "test-coordination",
+      "argv": [
+        "python3",
+        "tests/test-coordination.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-handshake/PhysProof",
+      "started_at": "2026-10-11T21:23:38.294015+00:00",
+      "finished_at": "2026-10-11T21:23:39.417423+00:00",
+      "duration_seconds": 1.123,
+      "exit_code": 0,
+      "timed_out": false,
+      "test_count": 18,
+      "skipped_count": 0,
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex-handshake-verifier",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-handshake-2026-10-11",
+        "LAKE_NO_EMIT": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "unset_environment": [
+        "PHYSPROOF_SESSION_ID"
+      ],
+      "stdout": "test-coordination.stdout.txt",
+      "stderr": "test-coordination.stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "550b734da1202f94c75122ae002a760e5d2dc888f1a3633b091e477f1f4efae1",
+      "sources_before": {
+        "scripts/coordination.py": {
+          "sha256": "bbbe20e84ca3ba84fa39e6235c4e63e6c4fbe90b08c23cda2265e7fc6d84bae6",
+          "git_blob": "8e623eabf7b527676b6f5065fd278a4745966cf6"
+        },
+        "tests/test-coordination.py": {
+          "sha256": "e400621e6019cbf99aa3b3e49742c2cef8432a1ec3b9014b4501441cbb643dee",
+          "git_blob": "754bc0f8c1ebcb050767af5bd987012cd7103440"
+        }
+      },
+      "sources_after": {
+        "scripts/coordination.py": {
+          "sha256": "bbbe20e84ca3ba84fa39e6235c4e63e6c4fbe90b08c23cda2265e7fc6d84bae6",
+          "git_blob": "8e623eabf7b527676b6f5065fd278a4745966cf6"
+        },
+        "tests/test-coordination.py": {
+          "sha256": "e400621e6019cbf99aa3b3e49742c2cef8432a1ec3b9014b4501441cbb643dee",
+          "git_blob": "754bc0f8c1ebcb050767af5bd987012cd7103440"
+        }
+      },
+      "inputs_unchanged": true
+    },
+    {
+      "name": "test-coordination-cleanup",
+      "argv": [
+        "python3",
+        "tests/test-coordination-cleanup.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-handshake/PhysProof",
+      "started_at": "2026-10-11T21:23:39.420853+00:00",
+      "finished_at": "2026-10-11T21:23:39.599730+00:00",
+      "duration_seconds": 0.179,
+      "exit_code": 0,
+      "timed_out": false,
+      "test_count": 1,
+      "skipped_count": 0,
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex-handshake-verifier",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-handshake-2026-10-11",
+        "LAKE_NO_EMIT": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "unset_environment": [
+        "PHYSPROOF_SESSION_ID"
+      ],
+      "stdout": "test-coordination-cleanup.stdout.txt",
+      "stderr": "test-coordination-cleanup.stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b35d0257c77cde39aa45186be6c539ae591d3b802fffdb0f76ffa34aedca3867",
+      "sources_before": {
+        "scripts/end-session.sh": {
+          "sha256": "56b74518ceff3dc83bb15c00b6c04af9660c867a27e982a77ebdad928d3e7a4b",
+          "git_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35"
+        },
+        "scripts/superend-session.sh": {
+          "sha256": "204835a462133e3e9258e6dd145e9782f47d5bf61a6aa87990d4606036b012a8",
+          "git_blob": "d7ddefa1e92a924e6826a4752f1cc60983864470"
+        },
+        "tests/test-coordination-cleanup.py": {
+          "sha256": "8977636d510928c38bb7c5d2927a8157eab52167433843a43572cc974e78ef5c",
+          "git_blob": "33263cc9c330707931ea9a54eff84a372b3451e0"
+        }
+      },
+      "sources_after": {
+        "scripts/end-session.sh": {
+          "sha256": "56b74518ceff3dc83bb15c00b6c04af9660c867a27e982a77ebdad928d3e7a4b",
+          "git_blob": "3f455e386b3097b6310ddb8187a26b3c822cac35"
+        },
+        "scripts/superend-session.sh": {
+          "sha256": "204835a462133e3e9258e6dd145e9782f47d5bf61a6aa87990d4606036b012a8",
+          "git_blob": "d7ddefa1e92a924e6826a4752f1cc60983864470"
+        },
+        "tests/test-coordination-cleanup.py": {
+          "sha256": "8977636d510928c38bb7c5d2927a8157eab52167433843a43572cc974e78ef5c",
+          "git_blob": "33263cc9c330707931ea9a54eff84a372b3451e0"
+        }
+      },
+      "inputs_unchanged": true
+    },
+    {
+      "name": "test-lake-build-concurrency",
+      "argv": [
+        "python3",
+        "tests/test-lake-build-concurrency.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-handshake/PhysProof",
+      "started_at": "2026-10-11T21:23:39.602042+00:00",
+      "finished_at": "2026-10-11T21:23:40.174641+00:00",
+      "duration_seconds": 0.573,
+      "exit_code": 0,
+      "timed_out": false,
+      "test_count": 5,
+      "skipped_count": 0,
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex-handshake-verifier",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-handshake-2026-10-11",
+        "LAKE_NO_EMIT": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "unset_environment": [
+        "PHYSPROOF_SESSION_ID"
+      ],
+      "stdout": "test-lake-build-concurrency.stdout.txt",
+      "stderr": "test-lake-build-concurrency.stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "1148642f587fa87977617b8aeb22b3f727cc29a1f2466549fece41b83467718c",
+      "sources_before": {
+        "scripts/lake-build.sh": {
+          "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+          "git_blob": "55a5316605c2641063ca49b47a951c8a4ebf9bd1"
+        },
+        "tests/test-lake-build-concurrency.py": {
+          "sha256": "92f40c51dd3d1186a6f4546e8c88c5cef3f2b73aae3009afc69e882e9b841275",
+          "git_blob": "0bc8089b6e748cd088fb7ac7b9472a36d3fd4c84"
+        }
+      },
+      "sources_after": {
+        "scripts/lake-build.sh": {
+          "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+          "git_blob": "55a5316605c2641063ca49b47a951c8a4ebf9bd1"
+        },
+        "tests/test-lake-build-concurrency.py": {
+          "sha256": "92f40c51dd3d1186a6f4546e8c88c5cef3f2b73aae3009afc69e882e9b841275",
+          "git_blob": "0bc8089b6e748cd088fb7ac7b9472a36d3fd4c84"
+        }
+      },
+      "inputs_unchanged": true
+    },
+    {
+      "name": "test-proof-claims-concurrency",
+      "argv": [
+        "python3",
+        "tests/test-proof-claims-concurrency.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-handshake/PhysProof",
+      "started_at": "2026-10-11T21:23:40.178909+00:00",
+      "finished_at": "2026-10-11T21:23:40.900352+00:00",
+      "duration_seconds": 0.721,
+      "exit_code": 0,
+      "timed_out": false,
+      "test_count": 5,
+      "skipped_count": 0,
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex-handshake-verifier",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-handshake-2026-10-11",
+        "LAKE_NO_EMIT": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "unset_environment": [
+        "PHYSPROOF_SESSION_ID"
+      ],
+      "stdout": "test-proof-claims-concurrency.stdout.txt",
+      "stderr": "test-proof-claims-concurrency.stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "0853288b5341deed21e630246d16632688c5873dd3a459e382e5185975d6fe3d",
+      "sources_before": {
+        "scripts/_statement_repairs.py": {
+          "sha256": "31ea1b6dd795577976aa81889d2590cf5b473b7674dbc451ed5244d057e358dd",
+          "git_blob": "9cb2125ba667a3495275d558771257abf991ffa4"
+        },
+        "scripts/meta-orchestrator.py": {
+          "sha256": "9b27aa41f5096d2eb229660db341c575a99805d477c897a435c19eb5f877315f",
+          "git_blob": "ef42396c01e791e00547cde774349bbe79c49547"
+        },
+        "tests/test-proof-claims-concurrency.py": {
+          "sha256": "55eff504a6a5bbc000b101e5f59d451164cc14232074363944bc5006d2e9fefe",
+          "git_blob": "cd98c1e26e8480a8e30f29dd07dd5068f563f5f1"
+        }
+      },
+      "sources_after": {
+        "scripts/_statement_repairs.py": {
+          "sha256": "31ea1b6dd795577976aa81889d2590cf5b473b7674dbc451ed5244d057e358dd",
+          "git_blob": "9cb2125ba667a3495275d558771257abf991ffa4"
+        },
+        "scripts/meta-orchestrator.py": {
+          "sha256": "9b27aa41f5096d2eb229660db341c575a99805d477c897a435c19eb5f877315f",
+          "git_blob": "ef42396c01e791e00547cde774349bbe79c49547"
+        },
+        "tests/test-proof-claims-concurrency.py": {
+          "sha256": "55eff504a6a5bbc000b101e5f59d451164cc14232074363944bc5006d2e9fefe",
+          "git_blob": "cd98c1e26e8480a8e30f29dd07dd5068f563f5f1"
+        }
+      },
+      "inputs_unchanged": true
+    },
+    {
+      "name": "test-worker-harness-boundaries",
+      "argv": [
+        "python3",
+        "tests/test-worker-harness-boundaries.py",
+        "-v"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-handshake/PhysProof",
+      "started_at": "2026-10-11T21:23:40.904250+00:00",
+      "finished_at": "2026-10-11T21:23:41.076693+00:00",
+      "duration_seconds": 0.172,
+      "exit_code": 0,
+      "timed_out": false,
+      "test_count": 6,
+      "skipped_count": 0,
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex-handshake-verifier",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-handshake-2026-10-11",
+        "LAKE_NO_EMIT": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "unset_environment": [
+        "PHYSPROOF_SESSION_ID"
+      ],
+      "stdout": "test-worker-harness-boundaries.stdout.txt",
+      "stderr": "test-worker-harness-boundaries.stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e52b38bd5530475a0a58b4d82caacd05da567cc51afa4227dcbe555b431358f8",
+      "sources_before": {
+        ".githooks/post-commit": {
+          "sha256": "1bd2b7ef6c4545763fbf8253dda20bf87133943419106cfb27d2c93965426222",
+          "git_blob": "c23eded9515af3173b78f3db44e898f001ee17e0"
+        },
+        "scripts/setup-worktree.sh": {
+          "sha256": "fcbc3c7de7b2020711db63ac1316af45eb02be67380473336ff8980efefe4852",
+          "git_blob": "81e7a2d5ff5ce9c8cb8550096f52ed96466befaf"
+        },
+        "tests/test-worker-harness-boundaries.py": {
+          "sha256": "84ea35d9d1cfe5c6ce8ed57c055845ea8b864beb17a70d62b48c0c686c4baf3a",
+          "git_blob": "6fc94ab6150094f4e092887ced25b40f31e87385"
+        }
+      },
+      "sources_after": {
+        ".githooks/post-commit": {
+          "sha256": "1bd2b7ef6c4545763fbf8253dda20bf87133943419106cfb27d2c93965426222",
+          "git_blob": "c23eded9515af3173b78f3db44e898f001ee17e0"
+        },
+        "scripts/setup-worktree.sh": {
+          "sha256": "fcbc3c7de7b2020711db63ac1316af45eb02be67380473336ff8980efefe4852",
+          "git_blob": "81e7a2d5ff5ce9c8cb8550096f52ed96466befaf"
+        },
+        "tests/test-worker-harness-boundaries.py": {
+          "sha256": "84ea35d9d1cfe5c6ce8ed57c055845ea8b864beb17a70d62b48c0c686c4baf3a",
+          "git_blob": "6fc94ab6150094f4e092887ced25b40f31e87385"
+        }
+      },
+      "inputs_unchanged": true
+    },
+    {
+      "name": "run-coordination-proofs",
+      "argv": [
+        "python3",
+        "tests/run-coordination-proofs.py",
+        "--output",
+        "/home/mischa/.codex/worktrees/coordination-handshake/verification/proof-replay"
+      ],
+      "cwd": "/home/mischa/.codex/worktrees/coordination-handshake/PhysProof",
+      "started_at": "2026-10-11T21:23:41.088907+00:00",
+      "finished_at": "2026-10-11T21:23:45.774644+00:00",
+      "duration_seconds": 4.686,
+      "exit_code": 0,
+      "timed_out": false,
+      "test_count": null,
+      "skipped_count": 0,
+      "environment": {
+        "PHYSPROOF_AGENT": "Codex-handshake-verifier",
+        "PHYSPROOF_INVESTIGATION_ID": "codex-handshake-2026-10-11",
+        "LAKE_NO_EMIT": "1",
+        "PYTHONDONTWRITEBYTECODE": "1"
+      },
+      "unset_environment": [
+        "PHYSPROOF_SESSION_ID"
+      ],
+      "stdout": "run-coordination-proofs.stdout.txt",
+      "stderr": "run-coordination-proofs.stderr.txt",
+      "stdout_sha256": "ccbeec30f9d3e1395b844c565fc7e2a0e554ffd7a7265ac0aab8f1dc8eb60439",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sources_before": {
+        "scripts/build-status.py": {
+          "sha256": "70d44881b2a949df29cbbb65bb19730111c5ed5e2bf7cca15cf0311d37593430",
+          "git_blob": "e18d128242ca3485a63cab5f1aa9c87399de6f5c"
+        },
+        "scripts/lake-build.sh": {
+          "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+          "git_blob": "55a5316605c2641063ca49b47a951c8a4ebf9bd1"
+        },
+        "tests/coordination/lean/.gitignore": {
+          "sha256": "bae47b5d67dcb46217092d57d0e91ec92c22e9ca132745dd1d42a5c609b7e4f9",
+          "git_blob": "f37f97701bcf6cc1a5bb72f1c8dba856aa164916"
+        },
+        "tests/coordination/lean/CoordinationProofs.lean": {
+          "sha256": "f46211ded026a5241e31ab20ae1ad432800b0cb97eec7062e6705a1c07c92b4e",
+          "git_blob": "ab322fff10aac9d11bfd9ce243ab21340ed31347"
+        },
+        "tests/coordination/lean/CoordinationProofs/Audit.lean": {
+          "sha256": "69df130bdcb4651a85f8dd4bf950830e2a8a1c6e1a2143190fccb1e6aabdd9ba",
+          "git_blob": "c9f32cdbd929dd49638d7b3a925a24f825e61853"
+        },
+        "tests/coordination/lean/CoordinationProofs/Claude.lean": {
+          "sha256": "dc0bc2406036048305e5555b456760335b569f9c099d0e2ea4a82d644bdfd8e1",
+          "git_blob": "b50b659e6752d24ee4b24bd93dbb559a569bdc93"
+        },
+        "tests/coordination/lean/CoordinationProofs/ClaudeMapAdd.lean": {
+          "sha256": "d3c00079a2764b48f349cd29c6866267cf1e3a2b34af965a149879ba16032147",
+          "git_blob": "88497132633837b62829e7232da2178b74ad46c8"
+        },
+        "tests/coordination/lean/CoordinationProofs/Codex.lean": {
+          "sha256": "5dc4b319c9e648d79a41e01ff4b75618594b53c7249152c3f21bf91f1fed2cdd",
+          "git_blob": "e5299dd8fdb56a8c06642c9bed188aa1f6d2d1ac"
+        },
+        "tests/coordination/lean/CoordinationProofs/CodexDouble.lean": {
+          "sha256": "6e89ead04092057082c880bef227d0a26252520c3baf976cd4bda8437ac293de",
+          "git_blob": "c37d2d502f72c6d78cf259522ccb9ae392371cf2"
+        },
+        "tests/coordination/lean/CoordinationProofs/Common.lean": {
+          "sha256": "3bfcaea634e144b0e02c7f53450051bf1052e75fa05b74be1f72bc063d039577",
+          "git_blob": "50e973a07fbf769e6a09652a42f437a132926d73"
+        },
+        "tests/coordination/lean/lakefile.toml": {
+          "sha256": "23e0010bbdec2982ddbc2f80b74673c53d997b804960b6821acc46c23593f933",
+          "git_blob": "84cf2e88421ca45b083729c16bb891ee747e07cc"
+        },
+        "tests/coordination/lean/lean-toolchain": {
+          "sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+          "git_blob": "2210cba4ff1d0d6de554d9ae30e6beec4639726a"
+        },
+        "tests/run-coordination-proofs.py": {
+          "sha256": "6d387bffd5a909dc50740bc98d58b4ccc98abbbe98d8c2183e5e9cd48fa77780",
+          "git_blob": "1fba206b007fbaadcf31a485334f5047c2307d89"
+        }
+      },
+      "sources_after": {
+        "scripts/build-status.py": {
+          "sha256": "70d44881b2a949df29cbbb65bb19730111c5ed5e2bf7cca15cf0311d37593430",
+          "git_blob": "e18d128242ca3485a63cab5f1aa9c87399de6f5c"
+        },
+        "scripts/lake-build.sh": {
+          "sha256": "28a4a72ff0e1d336991f2aeb817754214afcfa57ba594f0c600f3c6d1403904f",
+          "git_blob": "55a5316605c2641063ca49b47a951c8a4ebf9bd1"
+        },
+        "tests/coordination/lean/.gitignore": {
+          "sha256": "bae47b5d67dcb46217092d57d0e91ec92c22e9ca132745dd1d42a5c609b7e4f9",
+          "git_blob": "f37f97701bcf6cc1a5bb72f1c8dba856aa164916"
+        },
+        "tests/coordination/lean/CoordinationProofs.lean": {
+          "sha256": "f46211ded026a5241e31ab20ae1ad432800b0cb97eec7062e6705a1c07c92b4e",
+          "git_blob": "ab322fff10aac9d11bfd9ce243ab21340ed31347"
+        },
+        "tests/coordination/lean/CoordinationProofs/Audit.lean": {
+          "sha256": "69df130bdcb4651a85f8dd4bf950830e2a8a1c6e1a2143190fccb1e6aabdd9ba",
+          "git_blob": "c9f32cdbd929dd49638d7b3a925a24f825e61853"
+        },
+        "tests/coordination/lean/CoordinationProofs/Claude.lean": {
+          "sha256": "dc0bc2406036048305e5555b456760335b569f9c099d0e2ea4a82d644bdfd8e1",
+          "git_blob": "b50b659e6752d24ee4b24bd93dbb559a569bdc93"
+        },
+        "tests/coordination/lean/CoordinationProofs/ClaudeMapAdd.lean": {
+          "sha256": "d3c00079a2764b48f349cd29c6866267cf1e3a2b34af965a149879ba16032147",
+          "git_blob": "88497132633837b62829e7232da2178b74ad46c8"
+        },
+        "tests/coordination/lean/CoordinationProofs/Codex.lean": {
+          "sha256": "5dc4b319c9e648d79a41e01ff4b75618594b53c7249152c3f21bf91f1fed2cdd",
+          "git_blob": "e5299dd8fdb56a8c06642c9bed188aa1f6d2d1ac"
+        },
+        "tests/coordination/lean/CoordinationProofs/CodexDouble.lean": {
+          "sha256": "6e89ead04092057082c880bef227d0a26252520c3baf976cd4bda8437ac293de",
+          "git_blob": "c37d2d502f72c6d78cf259522ccb9ae392371cf2"
+        },
+        "tests/coordination/lean/CoordinationProofs/Common.lean": {
+          "sha256": "3bfcaea634e144b0e02c7f53450051bf1052e75fa05b74be1f72bc063d039577",
+          "git_blob": "50e973a07fbf769e6a09652a42f437a132926d73"
+        },
+        "tests/coordination/lean/lakefile.toml": {
+          "sha256": "23e0010bbdec2982ddbc2f80b74673c53d997b804960b6821acc46c23593f933",
+          "git_blob": "84cf2e88421ca45b083729c16bb891ee747e07cc"
+        },
+        "tests/coordination/lean/lean-toolchain": {
+          "sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+          "git_blob": "2210cba4ff1d0d6de554d9ae30e6beec4639726a"
+        },
+        "tests/run-coordination-proofs.py": {
+          "sha256": "6d387bffd5a909dc50740bc98d58b4ccc98abbbe98d8c2183e5e9cd48fa77780",
+          "git_blob": "1fba206b007fbaadcf31a485334f5047c2307d89"
+        }
+      },
+      "inputs_unchanged": true,
+      "proof_result": {
+        "passed": true,
+        "scope": "Kernel/source replay only; not a repeat of independent model authoring",
+        "checks": [
+          {
+            "label": "positive-integration",
+            "exit_code": 0,
+            "expected": "pass"
+          },
+          {
+            "label": "NegativeCodex",
+            "exit_code": 1,
+            "expected": "reject"
+          },
+          {
+            "label": "NegativeClaude",
+            "exit_code": 1,
+            "expected": "reject"
+          },
+          {
+            "label": "NegativeCodexDouble",
+            "exit_code": 1,
+            "expected": "reject"
+          },
+          {
+            "label": "NegativeClaudeMapAdd",
+            "exit_code": 1,
+            "expected": "reject"
+          },
+          {
+            "label": "NegativeIntegration",
+            "exit_code": 1,
+            "expected": "reject"
+          },
+          {
+            "label": "positive-after-negative-controls",
+            "exit_code": 0,
+            "expected": "pass"
+          }
+        ],
+        "receipt": "proof-replay/receipt.json",
+        "receipt_sha256": "1aee7d006f2c0de8db936c107b9c1eacf269425d26b7f2465c4d83ed4106fa9d"
+      }
+    }
+  ],
+  "finished_at": "2026-10-11T21:23:45.775245+00:00",
+  "fixture_sources_after": {
+    "tests/coordination/lean/.gitignore": {
+      "sha256": "bae47b5d67dcb46217092d57d0e91ec92c22e9ca132745dd1d42a5c609b7e4f9",
+      "git_blob": "f37f97701bcf6cc1a5bb72f1c8dba856aa164916"
+    },
+    "tests/coordination/lean/CoordinationProofs.lean": {
+      "sha256": "f46211ded026a5241e31ab20ae1ad432800b0cb97eec7062e6705a1c07c92b4e",
+      "git_blob": "ab322fff10aac9d11bfd9ce243ab21340ed31347"
+    },
+    "tests/coordination/lean/CoordinationProofs/Audit.lean": {
+      "sha256": "69df130bdcb4651a85f8dd4bf950830e2a8a1c6e1a2143190fccb1e6aabdd9ba",
+      "git_blob": "c9f32cdbd929dd49638d7b3a925a24f825e61853"
+    },
+    "tests/coordination/lean/CoordinationProofs/Claude.lean": {
+      "sha256": "dc0bc2406036048305e5555b456760335b569f9c099d0e2ea4a82d644bdfd8e1",
+      "git_blob": "b50b659e6752d24ee4b24bd93dbb559a569bdc93"
+    },
+    "tests/coordination/lean/CoordinationProofs/ClaudeMapAdd.lean": {
+      "sha256": "d3c00079a2764b48f349cd29c6866267cf1e3a2b34af965a149879ba16032147",
+      "git_blob": "88497132633837b62829e7232da2178b74ad46c8"
+    },
+    "tests/coordination/lean/CoordinationProofs/Codex.lean": {
+      "sha256": "5dc4b319c9e648d79a41e01ff4b75618594b53c7249152c3f21bf91f1fed2cdd",
+      "git_blob": "e5299dd8fdb56a8c06642c9bed188aa1f6d2d1ac"
+    },
+    "tests/coordination/lean/CoordinationProofs/CodexDouble.lean": {
+      "sha256": "6e89ead04092057082c880bef227d0a26252520c3baf976cd4bda8437ac293de",
+      "git_blob": "c37d2d502f72c6d78cf259522ccb9ae392371cf2"
+    },
+    "tests/coordination/lean/CoordinationProofs/Common.lean": {
+      "sha256": "3bfcaea634e144b0e02c7f53450051bf1052e75fa05b74be1f72bc063d039577",
+      "git_blob": "50e973a07fbf769e6a09652a42f437a132926d73"
+    },
+    "tests/coordination/lean/lakefile.toml": {
+      "sha256": "23e0010bbdec2982ddbc2f80b74673c53d997b804960b6821acc46c23593f933",
+      "git_blob": "84cf2e88421ca45b083729c16bb891ee747e07cc"
+    },
+    "tests/coordination/lean/lean-toolchain": {
+      "sha256": "1098ca8368e0db12138f33b070187e1f6527984ae0451a587b20e3e661f96a76",
+      "git_blob": "2210cba4ff1d0d6de554d9ae30e6beec4639726a"
+    }
+  },
+  "fixture_sources_unchanged": true,
+  "git_status_after": "",
+  "head_after": "861765ddb6227cfc86e7a2900a7b2e3f4921d5e1",
+  "unit_suite_count": 10,
+  "unit_test_count": 68,
+  "skipped_count": 0,
+  "failed_commands": [],
+  "all_commands_passed": true,
+  "verifier_source_sha256": "c68a7dac5b4511ed85bc24046c7dc3b5bce13ea6e13a248e675c797a006b5246"
+}

@@ -1,0 +1,24 @@
+✔ [0/3] Ran job computation
+✔ [1/3] Ran coordination_proofs:extraDep
+ℹ [2/3] Replayed CoordinationProofs.Common
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/CoordinationProofs/Common.lean -o /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/Common.olean -i /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/Common.ilean -c /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/Common.c --setup /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/Common.setup.json --json
+info: CoordinationProofs/Common.lean:10:0: CoordinationProofs.totalCost : List Nat → Nat
+✖ [3/3] Building CoordinationProofs.NegativeClaudeMapAdd (238ms)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/CoordinationProofs/NegativeClaudeMapAdd.lean -o /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/NegativeClaudeMapAdd.olean -i /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/NegativeClaudeMapAdd.ilean -c /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/NegativeClaudeMapAdd.c --setup /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/NegativeClaudeMapAdd.setup.json --json
+error: CoordinationProofs/NegativeClaudeMapAdd.lean:10:8: unsolved goals
+case nil
+c : Nat
+⊢ False
+info: CoordinationProofs/NegativeClaudeMapAdd.lean:15:0: CoordinationProofs.totalCost_map_add (xs : List Nat) (c : Nat) :
+  totalCost (List.map (fun x => x + c) xs) = totalCost xs + xs.length * c + 1
+info: CoordinationProofs/NegativeClaudeMapAdd.lean:16:0: 'CoordinationProofs.totalCost_map_add' depends on axioms: [propext, sorryAx, Quot.sound]
+error: CoordinationProofs/NegativeClaudeMapAdd.lean:21:2: Type mismatch
+  totalCost_map_add [2, 3, 5] 1
+has type
+  totalCost (List.map (fun x => x + 1) [2, 3, 5]) = totalCost [2, 3, 5] + [2, 3, 5].length * 1 + 1
+but is expected to have type
+  totalCost (List.map (fun x => x + 1) [2, 3, 5]) = totalCost [2, 3, 5] + [2, 3, 5].length * 1
+error: Lean exited with code 1
+Some required targets logged failures:
+- CoordinationProofs.NegativeClaudeMapAdd
+error: build failed

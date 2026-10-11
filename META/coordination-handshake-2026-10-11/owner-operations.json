@@ -1,0 +1,94 @@
+[
+  {
+    "command": [
+      "git",
+      "branch",
+      "--show-current"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+    "exit_code": 0,
+    "result": "codex/coordination-consensus"
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/coordination.py",
+      "release",
+      "--task",
+      "consensus-20261011-harness",
+      "--token",
+      "<redacted>"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+    "exit_code": 0,
+    "result": {
+      "task": "consensus-20261011-harness",
+      "owner": "codex-coordinator",
+      "state": "released"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/coordination.py",
+      "release",
+      "--task",
+      "consensus-20261011-secret-scan",
+      "--token",
+      "<redacted>"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+    "exit_code": 0,
+    "result": {
+      "task": "consensus-20261011-secret-scan",
+      "owner": "codex-coordinator",
+      "state": "released"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "scripts/coordination.py",
+      "status"
+    ],
+    "cwd": "/home/mischa/.codex/worktrees/coordination-consensus/PhysProof",
+    "exit_code": 0,
+    "result": [
+      {
+        "task": "consensus-20261011-claude-mapadd",
+        "owner": "claude-cli",
+        "state": "released"
+      },
+      {
+        "task": "consensus-20261011-claude-replicate",
+        "owner": "claude-cli",
+        "state": "released"
+      },
+      {
+        "task": "consensus-20261011-codex-append",
+        "owner": "codex",
+        "state": "released"
+      },
+      {
+        "task": "consensus-20261011-codex-double",
+        "owner": "codex",
+        "state": "released"
+      },
+      {
+        "task": "consensus-20261011-harness",
+        "owner": "codex-coordinator",
+        "state": "released"
+      },
+      {
+        "task": "consensus-20261011-secret-scan",
+        "owner": "codex-coordinator",
+        "state": "released"
+      },
+      {
+        "task": "t5",
+        "owner": "claude",
+        "state": "submitted"
+      }
+    ]
+  }
+]

@@ -1,0 +1,40 @@
+✔ [0/7] Ran job computation
+✔ [1/7] Ran coordination_proofs:extraDep
+ℹ [2/7] Replayed CoordinationProofs.Common
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/CoordinationProofs/Common.lean -o /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/Common.olean -i /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/Common.ilean -c /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/Common.c --setup /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/Common.setup.json --json
+info: CoordinationProofs/Common.lean:10:0: CoordinationProofs.totalCost : List Nat → Nat
+ℹ [3/7] Replayed CoordinationProofs.Codex
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/CoordinationProofs/Codex.lean -o /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/Codex.olean -i /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/Codex.ilean -c /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/Codex.c --setup /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/Codex.setup.json --json
+info: CoordinationProofs/Codex.lean:17:0: CoordinationProofs.totalCost_append (xs ys : List Nat) : totalCost (xs ++ ys) = totalCost xs + totalCost ys
+info: CoordinationProofs/Codex.lean:18:0: 'CoordinationProofs.totalCost_append' does not depend on any axioms
+ℹ [4/7] Replayed CoordinationProofs.Claude
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/CoordinationProofs/Claude.lean -o /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/Claude.olean -i /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/Claude.ilean -c /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/Claude.c --setup /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/Claude.setup.json --json
+info: CoordinationProofs/Claude.lean:16:0: CoordinationProofs.totalCost_replicate (n c : Nat) : totalCost (List.replicate n c) = n * c
+info: CoordinationProofs/Claude.lean:17:0: 'CoordinationProofs.totalCost_replicate' depends on axioms: [propext]
+ℹ [5/7] Replayed CoordinationProofs.CodexDouble
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/CoordinationProofs/CodexDouble.lean -o /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/CodexDouble.olean -i /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/CodexDouble.ilean -c /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/CodexDouble.c --setup /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/CodexDouble.setup.json --json
+info: CoordinationProofs/CodexDouble.lean:16:0: CoordinationProofs.totalCost_map_double (xs : List Nat) : totalCost (List.map (fun x => 2 * x) xs) = 2 * totalCost xs
+info: CoordinationProofs/CodexDouble.lean:17:0: 'CoordinationProofs.totalCost_map_double' does not depend on any axioms
+ℹ [6/7] Replayed CoordinationProofs.ClaudeMapAdd
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/CoordinationProofs/ClaudeMapAdd.lean -o /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/ClaudeMapAdd.olean -i /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/ClaudeMapAdd.ilean -c /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/ClaudeMapAdd.c --setup /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/ClaudeMapAdd.setup.json --json
+info: CoordinationProofs/ClaudeMapAdd.lean:15:0: CoordinationProofs.totalCost_map_add (xs : List Nat) (c : Nat) :
+  totalCost (List.map (fun x => x + c) xs) = totalCost xs + xs.length * c
+info: CoordinationProofs/ClaudeMapAdd.lean:16:0: 'CoordinationProofs.totalCost_map_add' depends on axioms: [propext, Quot.sound]
+✖ [7/7] Building CoordinationProofs.NegativeIntegration (210ms)
+trace: .> LEAN_PATH=/home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean /home/mischa/.elan/toolchains/leanprover--lean4---v4.30.0-rc1/bin/lean /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/CoordinationProofs/NegativeIntegration.lean -o /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/NegativeIntegration.olean -i /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/lib/lean/CoordinationProofs/NegativeIntegration.ilean -c /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/NegativeIntegration.c --setup /home/mischa/.codex/worktrees/coordination-handshake/PhysProof/tests/coordination/lean/.lake/build/ir/CoordinationProofs/NegativeIntegration.setup.json --json
+error: CoordinationProofs/NegativeIntegration.lean:10:78: unsolved goals
+n m c : Nat
+⊢ n * c + m * c = n * c + m * c + 1
+info: CoordinationProofs/NegativeIntegration.lean:13:0: CoordinationProofs.totalCost_two_batches (n m c : Nat) :
+  totalCost (List.replicate n c ++ List.replicate m c) = (n + m) * c + 1
+info: CoordinationProofs/NegativeIntegration.lean:14:0: 'CoordinationProofs.totalCost_two_batches' depends on axioms: [propext, sorryAx]
+error: CoordinationProofs/NegativeIntegration.lean:16:2: Type mismatch
+  totalCost_two_batches 3 2 7
+has type
+  totalCost (List.replicate 3 7 ++ List.replicate 2 7) = (3 + 2) * 7 + 1
+but is expected to have type
+  totalCost (List.replicate 3 7 ++ List.replicate 2 7) = 35
+error: Lean exited with code 1
+Some required targets logged failures:
+- CoordinationProofs.NegativeIntegration
+error: build failed
