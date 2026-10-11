@@ -490,7 +490,7 @@ import PhysProof.Foundations.Metatheory.TaoICM
 import PhysProof.Validation.ProofEconomyTest
 import PhysProof.Validation.ExpositionChannelTest
 -- Foundations: ProofEconomy + Metatheory (Phase 10 — Math 2.0, Compiled,
--- Papers/math-2-0/ (draft), Tao's Caltech 2026 lecture and AI-views page)
+-- Papers/math-2-0/, V1.0 at /math-2-0; Tao's Caltech 2026 lecture and AI-views page)
 import PhysProof.Foundations.ProofEconomy.FilterPrecision
 import PhysProof.Foundations.ProofEconomy.RedBlueTeam
 import PhysProof.Foundations.ProofEconomy.Renewal

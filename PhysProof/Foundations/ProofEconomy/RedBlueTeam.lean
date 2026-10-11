@@ -13,6 +13,7 @@ diffRationale: Indexed unions over Set ι; monotonicity by biUnion_subset_biUnio
 ref: Tao, Mastodon thread on red and blue teams (2025-07-25, posts 1/3 and 3/3); Tao, AI-views living summary (Part III "Red team over blue team", updated 2026-10-09); Klowden & Tao, arXiv:2603.26524 §6.2 (cited through the summary, not read)
 url: https://mathstodon.xyz/@tao/114915604830689046
 links:
+  - Math 2.0, Compiled (companion paper) | https://physproof.thisness.us/math-2-0 | paper
   - Tao, red team vs blue team (Mastodon, 2025-07-25) | https://mathstodon.xyz/@tao/114915604830689046 | paper
   - Terence Tao on AI (living summary) | https://teorth.github.io/tao-web/ai-views.html | paper
   - Tao, Math 2.0 (Caltech 2026 slides) | https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf | paper
@@ -158,7 +159,7 @@ set_option linter.style.longLine false
 # PhysProof.Foundations.ProofEconomy.RedBlueTeam
 
 Tao's red-team/blue-team asymmetry (Mastodon, 2025-07-25) as set algebra.
-Companion paper: *Math 2.0, Compiled* (`Papers/math-2-0/`, draft).
+Companion paper: *Math 2.0, Compiled* (`Papers/math-2-0/`, V1.0, `/math-2-0`).
 
 ## Main definitions
 

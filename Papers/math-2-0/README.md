@@ -1,19 +1,17 @@
 # Math 2.0, Compiled
 
-**Status:** Draft 0.2 · 2026-10-11 · NOT PUBLISHED. Revised after three review
-rounds (round 1: register verdicts, filter, red/blue, renewal, frontier,
-living network, law counts, quotations, mobile layout; round 2: the
-headline's scope under discounting and under renewal from attempting, slide
-11's resource-consumption half, the `unused-hyp` tally, IGP24 and
-Shafarevich's theorem, the selection rule, the history of the first commit;
-round 3: the headline scoped to the undiscounted total in the title, the
-abstract and the conclusion, the attempt result's fixed rate and physical
-region, the cancellation's conditions stated as sufficient, the filter's
-hypotheses, binder tightness, and the Hume citation).
-Publication to physproof.thisness.us and the dashboard wiring (route, site
-registry, reading guide, paper manifest) are the owner's decision; see
-"Publication checklist" below.
-**Proposed slug / URL:** `/math-2-0` → physproof.thisness.us/math-2-0
+**Status:** V1.0 · 2026-10-11 · LIVE at physproof.thisness.us/math-2-0.
+Published at the owner's request after three review rounds (round 1: register
+verdicts, filter, red/blue, renewal, frontier, living network, law counts,
+quotations, mobile layout; round 2: the headline's scope under discounting
+and under renewal from attempting, slide 11's resource-consumption half, the
+`unused-hyp` tally, IGP24 and Shafarevich's theorem, the selection rule, the
+history of the first commit; round 3: the headline scoped to the undiscounted
+total in the title, the abstract and the conclusion, the attempt result's fixed
+rate and physical region, the cancellation's conditions stated as sufficient,
+the filter's hypotheses, binder tightness, and the Hume citation). See
+"Publication record" below for what was wired.
+**Slug / URL:** `/math-2-0` → physproof.thisness.us/math-2-0
 **Sources:** T. Tao, *Math 2.0*, AIM Public Lecture Series, Caltech,
 2026-10-09 (27 slides,
 <https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf>), and
@@ -244,23 +242,23 @@ permanent `sorry`.
 
 | Module | Lines | Theorems | Status |
 |---|---|---|---|
-| `PhysProof/Foundations/ProofEconomy/FilterPrecision.lean` | 905 | 28 | sorry-free, pure kernel; every theorem guarded |
-| `PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean` | 682 | 24 | sorry-free, pure kernel; every theorem guarded |
-| `PhysProof/Foundations/ProofEconomy/Renewal.lean` | 1,345 | 48 | sorry-free, pure kernel; every theorem guarded |
-| `PhysProof/Foundations/ProofEconomy/Frontier.lean` | 749 | 28 | sorry-free, pure kernel; every theorem guarded |
-| `PhysProof/Foundations/ProofEconomy/LivingNetwork.lean` | 367 | 9 | sorry-free, pure kernel; every theorem guarded |
-| `PhysProof/Foundations/Metatheory/TaoMath2.lean` | 1,670 | 31 | register; tautology of construction; 27 bridge examples |
-| `PhysProof/Validation/Math2Test.lean` | 460 | 7 | three exact-count Measurements, one list of script output, arithmetic theorems; every theorem guarded |
+| `PhysProof/Foundations/ProofEconomy/FilterPrecision.lean` | 906 | 28 | sorry-free, pure kernel; every theorem guarded |
+| `PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean` | 683 | 24 | sorry-free, pure kernel; every theorem guarded |
+| `PhysProof/Foundations/ProofEconomy/Renewal.lean` | 1,346 | 48 | sorry-free, pure kernel; every theorem guarded |
+| `PhysProof/Foundations/ProofEconomy/Frontier.lean` | 750 | 28 | sorry-free, pure kernel; every theorem guarded |
+| `PhysProof/Foundations/ProofEconomy/LivingNetwork.lean` | 368 | 9 | sorry-free, pure kernel; every theorem guarded |
+| `PhysProof/Foundations/Metatheory/TaoMath2.lean` | 1,671 | 31 | register; tautology of construction; 27 bridge examples |
+| `PhysProof/Validation/Math2Test.lean` | 461 | 7 | three exact-count Measurements, one list of script output, arithmetic theorems; every theorem guarded |
 | `Papers/math-2-0/etp-law-count.py` | — | — | exact Python enumeration; not kernel-checked; cited by `Math2Test.lean` |
 
-Seven modules, 6,178 lines,
+Seven modules, 6,185 lines,
 175 theorem declarations
 (137 in the five mathematical
 modules). No `sorry`, no `axiom`, no `native_decide`. Every theorem in the
 five mathematical modules and in `Math2Test.lean` carries `assert_no_sorry`
 and `assert_pure_kernel`; in the register, `classifyMath2Claim`,
 `math2_claims_audit`, `capability_drops_out` and `one_filter_two_questions`
-do. The full build of these sources: 9,009 jobs,
+do. The full build of these sources: 9,010 jobs,
 0 errors. No exact-commit receipt is recorded.
 
 Detector counts: `make conditional-form` 24 (0 new), `make axiom-discharge` 62
@@ -294,39 +292,60 @@ region outside the model's meaning: `renewal_beats_speed`'s
 `triageYield_ample` needs only `t + f ≠ 0`, not `0 < t + f`. These weakenings,
 too, were checked only in scratch probes.
 
-## Publication checklist (the owner's decision unless marked done)
+## Publication record (2026-10-11)
 
-- Done in this revision: the full build of these sources and the
-  `make unused-hyp` recount (counts above; no exact-commit receipt), and the
-  three figure LAYOUT sketches rewritten in the one-row-per-text-run grammar
-  of `docs/SVG-PROTOCOL.md` (`check_layout_sketch` from
+- Checks carried from the review rounds: the full build of these sources and
+  the `make unused-hyp` recount (counts above; no exact-commit receipt), and
+  the three figure LAYOUT sketches rewritten in the one-row-per-text-run
+  grammar of `docs/SVG-PROTOCOL.md` (`check_layout_sketch` from
   `scripts/smoke-session-svg.py` reports no missing row). The three figures
   were re-rendered at desktop width in round 1; their drawing is unchanged
   since.
-- History: the revision is committed directly on cd03de8b0, folding in the
-  two unpushed draft commits (8eeb26164, 0a9c86a10), so
+- History: the two unpushed draft commits (8eeb26164, 0a9c86a10) were folded
+  into one Lean commit and one paper commit before anything was pushed, so
   `Validation/Math2Test.lean` first enters history with its @experiment rows
   already in the forms below, and `Papers/math-2-0/etp-law-count.py`, which
   its desc, docstrings and REFERENCES cite, is committed in the same commit.
-  Against cd03de8b0 the rows are additions, so
-  `scripts/check-bound-widening.py` has no unparseable base endpoint to
-  compare and needs no bypass. The scored rows are in interval form
-  (`etp_implication_edges` `[22028942, 22028942]`,
+  The rows are additions, so `scripts/check-bound-widening.py` has no
+  unparseable base endpoint to compare and needs no bypass. The scored rows
+  are in interval form (`etp_implication_edges` `[22028942, 22028942]`,
   `igp24_transitive_groups_degree24` `[25000, 25000]`);
   `etp_equational_laws` is a datum with a prose no-bound string and no `pass`
   field; `igp24_transitive_groups_degree24` is
-  `witness_level: definitional`.
-- `dashboard/src/index.js`: a `/math-2-0` route, plus a bundling script in
-  the pattern of `scripts/bundle-learning-curve-paper.js`.
-- `dashboard/src/lib/site-registry.js`, `dashboard/src/lib/reading-guide.js`,
-  `dashboard/src/html/client-app.js` paper list.
-- `scripts/paper-manifests.py`: add a `math-2-0` entry with exact modules,
-  AND narrow the `proof-indigestion` entry from the prefix
-  `PhysProof.Foundations.ProofEconomy.` to its four exact modules — otherwise
-  the five new ProofEconomy modules are swept into Proof Indigestion's
-  manifest at the next regeneration.
-- `.claude/skills/papers-index/SKILL.md` and `.agents/skills/papers-index/SKILL.md`.
-- Glossary entries if wanted (`dashboard/src/data/glossary-*.json`).
+  `witness_level: definitional`. Both commits were rebased onto main as it
+  stood at publication (after the HydrogenForm closure and the lifecycle
+  root-module commits); no Lean file of theirs overlaps these.
+- Status: the masthead, the dateline and the seven modules' docstrings went
+  from "draft" to V1.0, and each module's `@dashboard` links now start with
+  the companion paper (`TaoMath2.lean`'s `url` points at it, as
+  `SchmidhuberCompiled.lean`'s does for its paper).
+- Route: `/math-2-0` in `dashboard/src/index.js`, serving
+  `dashboard/src/assets/math-2-0-paper.js`, which
+  `scripts/bundle-math-2-0-paper.js` generates (the learning-curve bundler with
+  the source directory and export name changed; the Google Fonts links are
+  stripped, the MathJax CDN script is kept).
+- Registries: `dashboard/src/lib/site-registry.js` (gallery card, chrome,
+  prev/next), `dashboard/src/lib/reading-guide.js` (topics, contribution,
+  limit), `dashboard/src/html/client-app.js` (`PP_PAPERS`), `scripts/lei-audit.py`
+  (paper and route frames), `tests/dashboard-mobile-audit.js` (chrome and fold
+  selectors).
+- Glossary: three entries, `filter-precision`, `renewable-cycle` and
+  `red-team-blue-team`, editorially screened on 2026-10-11 and not yet
+  source-verified; a changelog card; and the coverage map
+  (`dashboard/src/data/glossary-coverage.json`) for `Papers/math-2-0` and the
+  bundled asset, which the glossary gate required (the paper directory alone
+  made `scripts/check-glossary-coverage.py --gate` report one hard finding).
+- Manifests: `scripts/paper-manifests.py` gains a `math-2-0` entry with exact
+  modules, and two prefix entries were narrowed to exact modules so that they
+  stop sweeping in later work: `proof-indigestion` (the `ProofEconomy.` prefix
+  would have taken the five new modules; it keeps its four, LiveRoad included)
+  and `p-vs-np` (the `Complexity.` prefix had grown to 72 anchors with the
+  later CookLevin and QMA modules; it is back to its six).
+- Index: `Papers/README.md`, both papers-index skills, `docs/PROJECT-CONTEXT.md`,
+  `docs/ARCHITECTURE.md`, `docs/POST-PUBLICATION-PLAN.md`.
+- Not committed here: `.sorry-db`, `.module-import-graph.json` and the detector
+  reports, which the deploy regenerates from the tree and the session
+  lifecycle commits.
 
 ## Known doc drift found on the way
 

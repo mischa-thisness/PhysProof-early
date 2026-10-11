@@ -11,8 +11,9 @@ desc: Terence Tao's "Math 2.0" public lecture (AIM Public Lecture Series, Caltec
 relevance: The ICM 2026 lecture (TaoICM.lean, Proof Indigestion) analysed a pipeline; the Caltech lecture names its programme "Math 2.0" and, in place of a naive problems-to-solutions arrow (slide 17), draws a renewable cycle (slides 18–19). It does not withdraw the pipeline, which the summary page keeps in Part V beside the cycle. The lecture also adds reporting bias, unbounded difficulty, ablation and the living network, and the AI-views page supplies the red-team, verification and Simpson's-paradox arguments. Compiling them separates what is a theorem, what is a theorem about a model of our own, whose force as a reading depends on a named empirical premise, what was already proved in the tree, what is data, what is true of this repository, what is a value judgement, and what is not a mathematical claim at all.
 diffRationale: Inductive Math2Claim (28) + Math2Verdict (7) + total classifier + 28 rfl exhibits + omnibus distribution by decide; bridge examples, each proving every clause its docstring names, typechecking against the theorems in Foundations/ProofEconomy/{FilterPrecision,RedBlueTeam,Renewal,Frontier,LivingNetwork} and the earlier Pipeline, Goodhart and Interpretability/VerificationAsymmetry; two headline theorems (capability_drops_out, one_filter_two_questions), guarded with assert_no_sorry and assert_pure_kernel. Zero axioms, zero sorrys.
 ref: Tao, "Math 2.0", AIM Public Lecture Series, Caltech, 2026-10-09; Tao, "Terence Tao on AI in mathematics (and beyond)", living summary, updated 2026-10-09; Tao, Mastodon threads 2025-07-25, 2026-08-27, 2026-09-02, 2026-09-07, 2026-09-08, 2026-10-06
-url: https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf
+url: https://physproof.thisness.us/math-2-0
 links:
+  - Math 2.0, Compiled (companion paper) | https://physproof.thisness.us/math-2-0 | paper
   - Tao, Math 2.0 (Caltech 2026 slides) | https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf | paper
   - Terence Tao on AI (living summary) | https://teorth.github.io/tao-web/ai-views.html | paper
   - Proof Indigestion, Compiled (the ICM 2026 register) | https://physproof.thisness.us/proof-indigestion | paper
@@ -243,7 +244,7 @@ set_option linter.style.longLine false
 
 Terence Tao's *Math 2.0* lecture (Caltech, 2026-10-09) and his AI-views
 summary page compiled into a register of twenty-eight claims. Companion paper:
-*Math 2.0, Compiled* (`Papers/math-2-0/`, draft). Predecessor register:
+*Math 2.0, Compiled* (`Papers/math-2-0/`, V1.0, `/math-2-0`). Predecessor register:
 `TaoICM.lean` (*Proof Indigestion, Compiled*).
 
 ## The twenty-eight claims and their verdicts

@@ -30,6 +30,26 @@ Source reviewed 2026-10-08 at revision 23f552764734
 
 Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
 
+## renewable cycle (open problems) {#renewable-cycle}
+
+<p class="entry-definition">Slide 18 of T. Tao’s <em>Math 2.0</em> lecture (Caltech, 9 October 2026) draws the “Math 1.0” problem-solving ecosystem as a cycle captioned “Open problems are solved in a renewable cycle”, and slide 19 warns that indiscriminate use of AI to solve problems in a non-renewable fashion damages the field. The smallest model of the cycle, in <code>PhysProof/Foundations/ProofEconomy/Renewal.lean</code>, keeps a pool of promising open problems, solves a fraction s of the pool each step and adds r follow-up problems per problem solved, so the pool is multiplied by 1 − s(1 − r) each step (<code>pool</code>, <code>harvest</code>); the model and its parameters are the companion paper’s modelling choices, not Tao’s. With renewal credited per solved problem and an undiscounted infinite-horizon total, the harvests sum to P₀/(1 − r) whenever 0 &lt; s(1 − r) &lt; 2, so the speed s cancels (<code>lifetime_yield_eq</code>, <code>lifetime_yield_independent_of_speed</code>); the sum counts solved problems only where 0 ≤ s ≤ 1 and s(1 − r) ≤ 1 (<code>physical_iff</code>). The cancellation is a conservation identity, not a property of the geometric series (<code>conservation</code>). Under the file’s stated hypotheses, discounting the total makes speed help (<code>discounted_yield_strictMono_speed</code>); crediting renewal instead to attempting, at a fixed rate per open problem per step (the paper’s reading of slide 16), makes speed hurt for the undiscounted total (<code>attempt_lifetime_yield_strictAnti_speed</code>).</p>
+<p class="entry-scope">These are theorems about a model, not measurements of mathematics. Which kind of renewal operates, and at what rate, are empirical premises the model does not settle, and reading AI capability as harvest speed is a modelling choice. See the companion paper <a href="/math-2-0" target="_blank">Math 2.0, Compiled</a>.</p>
+
+<p>Source: <code>PhysProof/Foundations/ProofEconomy/Renewal.lean</code></p>
+
+
+Editorially reviewed 2026-10-11 · independent source verification pending
+
+## red team and blue team {#red-team-blue-team}
+
+<p class="entry-definition">In T. Tao’s account of verification (Mastodon thread of 25 July 2025), a blue team builds something (in his examples, a secure system, code, or speculative ideas for a math problem) and a red team looks for its flaws; given the unreliability and opacity of AI tools, he suggests they may be better put to work on the red team, and that blue-team use of AI should only be permitted up to the red team’s capability to catch and correct the errors it generates. <code>PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean</code> models the blue team’s vulnerabilities as the union of its members’ flaws and the red team’s findings as the union of its members’ finds (<code>blueVuln</code>, <code>redFound</code>). Adding a builder leaves the uncaught flaws unchanged exactly when the red team finds every flaw the builder adds that the blue team did not already have (<code>blue_insert_residual_eq_iff'</code>). Tao’s rule, that the red team catches all of the new builder’s flaws, is a sufficient condition, stronger than that one (<code>blue_insert_safe_of_covered</code>), and it is also necessary when the builder’s flaws are new (<code>blue_insert_residual_eq_iff_of_fresh</code>).</p>
+<p class="entry-scope">The model is set algebra with no costs: in it, adding a reviewer never enlarges the uncaught flaws (<code>residual_antitone_red</code>), while replacing a reliable reviewer can (<code>replace_can_hurt</code>). It counts a found flaw as corrected and requires all flaws, not almost all, to be caught. Calling the two teams dual has more than one formal reading (<code>red_blue_dual</code>, <code>blue_strength_eq_biInter</code>). See the companion paper <a href="/math-2-0" target="_blank">Math 2.0, Compiled</a>.</p>
+
+<p>Source: <code>PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean</code></p>
+
+
+Editorially reviewed 2026-10-11 · independent source verification pending
+
 ## language of thought {#language-of-thought}
 
 <p class="entry-definition">The language-of-thought hypothesis proposes that thought uses structured internal representations. PhysProof’s companion paper separates this cognitive hypothesis from formal properties of representations and reported language experiments.</p>
@@ -2785,6 +2805,16 @@ Editorially reviewed 2026-10-10 · independent source verification pending
 
 
 Editorially reviewed 2026-10-10 · independent source verification pending
+
+## filter precision {#filter-precision}
+
+<p class="entry-definition">Filter precision is the fraction of a filter’s accepted items that are good. If a fraction p of the candidates is good, and the filter passes a good candidate with probability c and a bad one with probability ε, the precision is p·c / (p·c + (1 − p)·ε): <code>precision</code> in <code>PhysProof/Foundations/ProofEconomy/FilterPrecision.lean</code>. The one identity answers two questions. Read as verification: a sound filter (ε = 0, c &gt; 0) makes its output all good for every nonzero base rate p, so the precision of what it accepts says nothing about p (<code>sound_filter_erases_base_rate</code>), while the fraction of attempts it accepts, p·c, still determines p (<code>sound_acceptRate_injective</code>). Read as reporting: if successes are always reported and failures with probability q, then for a true success rate strictly between 0 and 1 the observed rate equals the true rate exactly when q = 1 (<code>reportedRate_eq_iff_full</code>), and any known q &gt; 0 still lets the true rate be recovered (<code>reportedRate_injOn</code>).</p>
+<p class="entry-scope">These are elementary identities about a stated model in which each item passes independently with the stated probabilities. Whether a real verifier, referee or report stream fits that model is an empirical premise the file does not settle. Introduced with the companion paper <a href="/math-2-0" target="_blank">Math 2.0, Compiled</a>; related: <a href="#proof-indigestion">proof indigestion</a>.</p>
+
+<p>Source: <code>PhysProof/Foundations/ProofEconomy/FilterPrecision.lean</code></p>
+
+
+Editorially reviewed 2026-10-11 · independent source verification pending
 
 ## Brainfuck gap detector {#bf-gap-detector}
 

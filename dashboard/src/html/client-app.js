@@ -5611,6 +5611,7 @@ var PP_PAPERS = [
   { href: '/heritable-whole', label: 'The Heritable Whole', date: 'October 2026 \\u00b7 Research synthesis', tip: 'A causal framework for computational life: distinguish discovery, persistence and heritable integration through model derivations, interactive explanations and proposed experiments' },
   { href: '/compassionate-intelligence', label: 'Compassionate Intelligence', date: 'October 2026 \\u00b7 Research manuscript', tip: 'Physical memory, information and the conditions for care: mathematical proofs, biological and hardware evidence, and an explicit commitment to welfare' },
   { href: '/materials-technology', label: 'From Proof to Prototype', date: 'October 2026 \\u00b7 Applications guide', tip: 'What PhysProof can predict for materials and technology: six applications connect formal bounds, model assumptions and measurements' },
+  { href: '/math-2-0', label: 'Math 2.0, Compiled', date: 'October 2026 \\u00b7 V1.0', tip: 'Tao\\u2019s Caltech 2026 lecture and AI-views page as twenty-eight claims: one filter read as verification and as honest reporting; for the undiscounted total, where renewal comes from decides the sign of speed\\u2019s effect; four value judgements left open' },
 ];
 // Pillar/theorem papers + first-person essays (s873, MORE-audit P3): real
 // routes the worker has served for months that were reachable only from deep

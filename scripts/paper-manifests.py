@@ -66,8 +66,13 @@ PAPERS = {
                                   "PhysProof.Foundations.InformationTheory.CrossEntropyKL",
                                   "PhysProof.Foundations.InformationTheory.SourceCoding",
                                   "PhysProof.Foundations.Metatheory.CompressionIntelligence"]),
+    # proof-indigestion: its four ProofEconomy modules by name (narrowed from
+    # the ProofEconomy. prefix when math-2-0 added five modules to that directory).
     "proof-indigestion": ("Proof Indigestion, Compiled",
-                          ["PhysProof.Foundations.ProofEconomy.",
+                          ["PhysProof.Foundations.ProofEconomy.Pipeline",
+                           "PhysProof.Foundations.ProofEconomy.Goodhart",
+                           "PhysProof.Foundations.ProofEconomy.ExpositionChannel",
+                           "PhysProof.Foundations.ProofEconomy.LiveRoad",
                            "PhysProof.Foundations.Metatheory.TaoICM",
                            "PhysProof.Validation.ProofEconomyTest"]),
     "language-of-thought": ("The Executable Alphabet, Compiled",
@@ -105,8 +110,14 @@ PAPERS = {
                              ["PhysProof.Foundations.Interpretability.",
                               "PhysProof.Foundations.Metatheory.TegmarkIPAM",
                               "PhysProof.Validation.VericodingTest"]),
+    # p-vs-np: its four Complexity modules by name (narrowed from the
+    # Complexity. prefix, which by 2026-10-11 also swept in the later
+    # CookLevin/ and QMA modules: 72 anchors instead of 6).
     "p-vs-np": ("The Polynomial Haystack, Compiled",
-                ["PhysProof.Foundations.Complexity.",
+                ["PhysProof.Foundations.Complexity.PolyTime",
+                 "PhysProof.Foundations.Complexity.BoundedVerificationAsymmetry",
+                 "PhysProof.Foundations.Complexity.RandomSAT",
+                 "PhysProof.Foundations.Complexity.PhysicalSearchBudget",
                  "PhysProof.Foundations.Metatheory.PvsNPCompiled",
                  "PhysProof.Validation.SATHardnessTest"]),
     # learning-curve (s917): exact modules only; the InformationTheory. prefix
@@ -120,6 +131,16 @@ PAPERS = {
                         "PhysProof.Foundations.InformationTheory.BayesLearnerProgress",
                         "PhysProof.Foundations.ItFromBit.ShortGapDetector",
                         "PhysProof.Foundations.Metatheory.SchmidhuberCompiled"]),
+    # math-2-0 (2026-10-11): exact modules; ProofEconomy/ also holds
+    # proof-indigestion's four modules.
+    "math-2-0": ("Math 2.0, Compiled",
+                 ["PhysProof.Foundations.ProofEconomy.FilterPrecision",
+                  "PhysProof.Foundations.ProofEconomy.RedBlueTeam",
+                  "PhysProof.Foundations.ProofEconomy.Renewal",
+                  "PhysProof.Foundations.ProofEconomy.Frontier",
+                  "PhysProof.Foundations.ProofEconomy.LivingNetwork",
+                  "PhysProof.Foundations.Metatheory.TaoMath2",
+                  "PhysProof.Validation.Math2Test"]),
 }
 
 

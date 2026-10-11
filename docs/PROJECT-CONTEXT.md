@@ -69,9 +69,12 @@ that distinguishes genuine proofs from conditional-form, axiom-discharged,
 vacuous, warrant-empty, or inhabitation-only "done" work (six buckets since
 s888, D3 of `prop-2026-08-26-001`).
 
-**Companion papers.** Fifteen of them, from *The In-Verse Elephant, Compiled*
-(s306) through *The Steepness of the Learning Curve, Compiled* (V1.0, s917) — full index in
-the `papers-index` skill; invoke it when the papers are in scope.
+**Companion papers.** Sixteen of them, from *The In-Verse Elephant, Compiled*
+(s306) through *Math 2.0, Compiled* (V1.0, 2026-10-11), plus three October 2026
+papers of other kinds (the research synthesis *The Heritable Whole*, the research
+manuscript *Compassionate Intelligence* and the applications guide *From Proof to
+Prototype*) — full index in the `papers-index` skill; invoke it when the
+papers are in scope.
 
 Real, long-term open-source research. Every line typechecks. Every `sorry`
 is intentional and documented. Honesty is the highest discipline — see **Core Principles**.

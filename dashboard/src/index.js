@@ -40,6 +40,7 @@ import { EINSELECTION_COARSE_GRAINED_PAPER_HTML } from './assets/einselection-co
 import { EXTRACTABLE_FRACTION_PAPER_HTML } from './assets/extractable-fraction-paper.js';
 import { P_VS_NP_PAPER_HTML } from './assets/p-vs-np-paper.js';
 import { LEARNING_CURVE_PAPER_HTML } from './assets/learning-curve-paper.js';
+import { MATH_2_0_PAPER_HTML } from './assets/math-2-0-paper.js';
 // Canonical, self-contained source: bundled directly so edits cannot leave a stale copy.
 import HERITABLE_WHOLE_PAPER_HTML from '../../Papers/heritable-whole/index.html';
 import HERITABLE_WHOLE_PAPER_MD from '../../Papers/heritable-whole/paper.md';
@@ -664,6 +665,18 @@ export default {
       // inline SVG figures only, no <canvas>; same CSP as every paper route.
       if (path === "/learning-curve" || path === "/learning-curve/") {
         return new Response(withChrome(withLeanRefs(LEARNING_CURVE_PAPER_HTML), "/learning-curve"), {
+          headers: withSecurityHeaders({
+            "Content-Type": "text/html; charset=utf-8",
+            "Cache-Control": "public, max-age=300"
+          })
+        });
+      }
+
+      // Math 2.0, Compiled (Papers/math-2-0/) — Tao's Caltech 2026 lecture and
+      // AI-views page; inline SVG figures only, no <canvas>; same CSP as every
+      // paper route.
+      if (path === "/math-2-0" || path === "/math-2-0/") {
+        return new Response(withChrome(withLeanRefs(MATH_2_0_PAPER_HTML), "/math-2-0"), {
           headers: withSecurityHeaders({
             "Content-Type": "text/html; charset=utf-8",
             "Cache-Control": "public, max-age=300"

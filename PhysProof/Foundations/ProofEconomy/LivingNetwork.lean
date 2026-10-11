@@ -13,6 +13,7 @@ diffRationale: An inductive Supported predicate; monotonicity and retraction loc
 ref: Tao, "Math 2.0", Caltech (2026-10-09), slides 22 and 24; Tao, ICERM talk "The Integrated Explicit Analytic Number Theory Network" (2026-05-15), as summarized on his AI-views page
 url: https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf
 links:
+  - Math 2.0, Compiled (companion paper) | https://physproof.thisness.us/math-2-0 | paper
   - Tao, Math 2.0 (Caltech 2026 slides) | https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf | paper
   - Terence Tao on AI (living summary) | https://teorth.github.io/tao-web/ai-views.html | paper
 integrity: 100
@@ -132,7 +133,7 @@ set_option linter.style.longLine false
 
 Slide 24 of Tao's *Math 2.0* lecture: a network of results that can be updated
 by adding or removing results. Companion paper: *Math 2.0, Compiled*
-(`Papers/math-2-0/`, draft). The closure properties below are proved for the
+(`Papers/math-2-0/`, V1.0, `/math-2-0`). The closure properties below are proved for the
 model set up here; the slide describes the network and states none of them.
 
 ## The setting

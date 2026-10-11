@@ -13,6 +13,7 @@ diffRationale: Three Measurement records with DOIs and one list of enumerated la
 ref: Bolan et al., "The Equational Theories Project", arXiv:2512.07087 (2025); OEIS A002106; Hulpke, "Constructing transitive permutation groups", J. Symbolic Comput. 39 (2005) 1–30; Schmidt and Wingberg, "Safarevic's theorem on solvable groups as Galois groups", arXiv:math/9809211 (1998), cited as background; Neukirch, Schmidt and Wingberg, Cohomology of Number Fields, ch. IX, cited as background; Tao, "Math 2.0", Caltech (2026-10-09), slides 13–15; Tao, Mastodon threads of 2026-09-02 (IGP24) and 2026-09-07 (ETP); Papers/math-2-0/etp-law-count.py
 url: https://arxiv.org/abs/2512.07087
 links:
+  - Math 2.0, Compiled (companion paper) | https://physproof.thisness.us/math-2-0 | paper
   - The Equational Theories Project (arXiv:2512.07087) | https://arxiv.org/abs/2512.07087 | paper
   - OEIS A002106, number of transitive permutation groups of degree n | https://oeis.org/A002106 | paper
   - Schmidt and Wingberg, Safarevic's theorem on solvable groups as Galois groups (arXiv:math/9809211) | https://arxiv.org/abs/math/9809211 | paper
@@ -240,7 +241,7 @@ set_option linter.style.longLine false
 The two population counts behind slides 13–15 of Tao's *Math 2.0* lecture, and
 arithmetic that matches his 2026-09-07 estimates for larger ETP-style surveys
 under our reading of what he counted.
-Companion paper: *Math 2.0, Compiled* (`Papers/math-2-0/`, draft). All counts
+Companion paper: *Math 2.0, Compiled* (`Papers/math-2-0/`, V1.0, `/math-2-0`). All counts
 are exact and dimensionless.
 
 ## Main results

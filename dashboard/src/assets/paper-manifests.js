@@ -6,12 +6,12 @@ export const PAPER_MANIFESTS = {
   "anchor_modules": 15,
   "closure_modules": 65,
   "node_bearing": 67,
-  "axiom_count_sum": 18,
+  "axiom_count_sum": 16,
   "sorry_count_sum": 6,
   "debt_nodes": [
    {
     "id": "so_connectivity",
-    "axiom_count": 12,
+    "axiom_count": 10,
     "sorry_count": 0,
     "status": "done"
    },
@@ -222,7 +222,7 @@ export const PAPER_MANIFESTS = {
   "anchor_modules": 5,
   "closure_modules": 43,
   "node_bearing": 43,
-  "axiom_count_sum": 15,
+  "axiom_count_sum": 14,
   "sorry_count_sum": 1,
   "debt_nodes": [
    {
@@ -240,12 +240,6 @@ export const PAPER_MANIFESTS = {
    {
     "id": "causal_set",
     "axiom_count": 2,
-    "sorry_count": 0,
-    "status": "done"
-   },
-   {
-    "id": "qd_density_operator",
-    "axiom_count": 1,
     "sorry_count": 0,
     "status": "done"
    },
@@ -269,7 +263,7 @@ export const PAPER_MANIFESTS = {
   "anchor_modules": 10,
   "closure_modules": 45,
   "node_bearing": 45,
-  "axiom_count_sum": 12,
+  "axiom_count_sum": 11,
   "sorry_count_sum": 1,
   "debt_nodes": [
    {
@@ -281,12 +275,6 @@ export const PAPER_MANIFESTS = {
    {
     "id": "metatheory_lean4lean_adapter",
     "axiom_count": 4,
-    "sorry_count": 0,
-    "status": "done"
-   },
-   {
-    "id": "qd_density_operator",
-    "axiom_count": 1,
     "sorry_count": 0,
     "status": "done"
    },
@@ -319,7 +307,7 @@ export const PAPER_MANIFESTS = {
  "p-vs-np": {
   "title": "The Polynomial Haystack, Compiled",
   "anchor_modules": 6,
-  "closure_modules": 24,
+  "closure_modules": 27,
   "node_bearing": 24,
   "axiom_count_sum": 0,
   "sorry_count_sum": 3,
@@ -337,10 +325,33 @@ export const PAPER_MANIFESTS = {
   "title": "The Steepness of the Learning Curve, Compiled",
   "anchor_modules": 8,
   "closure_modules": 25,
-  "node_bearing": 17,
+  "node_bearing": 25,
   "axiom_count_sum": 0,
   "sorry_count_sum": 0,
   "debt_nodes": [],
+  "missing_anchors": []
+ },
+ "math-2-0": {
+  "title": "Math 2.0, Compiled",
+  "anchor_modules": 7,
+  "closure_modules": 19,
+  "node_bearing": 19,
+  "axiom_count_sum": 0,
+  "sorry_count_sum": 6,
+  "debt_nodes": [
+   {
+    "id": "honest_gaps",
+    "axiom_count": 0,
+    "sorry_count": 3,
+    "status": "done"
+   },
+   {
+    "id": "tao_icm_compiled",
+    "axiom_count": 0,
+    "sorry_count": 3,
+    "status": "done"
+   }
+  ],
   "missing_anchors": []
  }
 };

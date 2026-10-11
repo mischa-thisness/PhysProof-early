@@ -13,6 +13,7 @@ diffRationale: Geometric series via hasSum_geometric_of_abs_lt_one and summable_
 ref: Tao, "Math 2.0", Caltech (2026-10-09), slides 8, 12, 16–19, 25; Tao, Mastodon threads of 2026-09-02, 2026-09-07, 2026-09-08, 2026-10-06 (as fetched); the 2026-09-05 bounded-gaps thread (mathstodon 117219548485446992) only through the AI-views summary page's paraphrase (not fetched); Tao, AI-views living summary, Part V
 url: https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf
 links:
+  - Math 2.0, Compiled (companion paper) | https://physproof.thisness.us/math-2-0 | paper
   - Tao, Math 2.0 (Caltech 2026 slides) | https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf | paper
   - Tao, open problems as a non-renewable resource (Mastodon, 2026-09-02) | https://mathstodon.xyz/@tao/117204929023813310 | paper
   - Tao, the ETP as a case study (Mastodon, 2026-09-07) | https://mathstodon.xyz/@tao/117230983266837293 | paper
@@ -282,7 +283,7 @@ set_option linter.style.longLine false
 # PhysProof.Foundations.ProofEconomy.Renewal
 
 A two-parameter model of Tao's renewable cycle (Math 2.0, slides 16–19).
-Companion paper: *Math 2.0, Compiled* (`Papers/math-2-0/`, draft).
+Companion paper: *Math 2.0, Compiled* (`Papers/math-2-0/`, V1.0, `/math-2-0`).
 
 ## The model
 

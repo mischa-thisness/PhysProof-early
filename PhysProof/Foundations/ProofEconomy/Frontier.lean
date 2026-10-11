@@ -13,6 +13,7 @@ diffRationale: List.finite_length_le for the finite alphabet, image/preimage of 
 ref: Tao, "Math 2.0", Caltech (2026-10-09), slides 8 and 13; Tao, Mastodon thread 2026-09-08 (the drinking-water-and-ocean analogy)
 url: https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf
 links:
+  - Math 2.0, Compiled (companion paper) | https://physproof.thisness.us/math-2-0 | paper
   - Tao, Math 2.0 (Caltech 2026 slides) | https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf | paper
   - Tao, Mastodon thread on scarcity among infinitely many problems (2026-09-08) | https://mathstodon.xyz/@tao/117237320796901560 | paper
   - The Extractable Fraction, Compiled (verification asymmetry) | https://physproof.thisness.us/extractable-fraction | paper
@@ -179,7 +180,7 @@ set_option linter.style.longLine false
 
 Slide 8 of Tao's *Math 2.0* lecture as a pigeonhole theorem, with its converse
 and with what the pigeonhole does not say. Companion paper: *Math 2.0,
-Compiled* (`Papers/math-2-0/`, draft).
+Compiled* (`Papers/math-2-0/`, V1.0, `/math-2-0`).
 
 ## The setting
 

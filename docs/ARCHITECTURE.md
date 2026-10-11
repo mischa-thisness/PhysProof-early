@@ -42,8 +42,10 @@ PhysProof/
 │   │   │   ├── Soundness.lean                   # Type uniqueness, soundness, kernel-BF bridge
 │   │   │   ├── PvsNPCompiled.lean               # P vs NP register-sort: 24 claims, 7 verdicts, 3 permanent
 │   │   │   │                                    #   sorrys (p_ne_np_open is the conjecture itself) (Phase 10, s904m)
-│   │   │   └── SchmidhuberCompiled.lean         # Schmidhuber 2009 register-sort: 50 claims, 10 verdicts, no
-│   │   │                                        #   permanent sorry (Phase 10, s917; Papers/learning-curve/)
+│   │   │   ├── SchmidhuberCompiled.lean         # Schmidhuber 2009 register-sort: 50 claims, 10 verdicts, no
+│   │   │   │                                    #   permanent sorry (Phase 10, s917; Papers/learning-curve/)
+│   │   │   └── TaoMath2.lean                    # Tao's Math 2.0 lecture + AI-views page register-sort: 28
+│   │   │                                        #   claims, 7 verdicts, no new sorry (2026-10-11; Papers/math-2-0/)
 │   │   ├── Awareness/AlphabetRelativity.lean    # A1 alphabet-relativity (Phase 10, s763):
 │   │   │                                        #   closure_iff_pushforward (relabelling is free,
 │   │   │                                        #   both directions) + isAware_not_determined_by_
@@ -56,9 +58,22 @@ PhysProof/
 │   │   │   │                                    #   backlog dichotomy ("proof indigestion" as a theorem)
 │   │   │   ├── Goodhart.lean                    # Proxy/goal decoupling, order-alignment immunity,
 │   │   │   │                                    #   no faithful scalar proxy for divergent goals
-│   │   │   └── ExpositionChannel.lean          # Exposition as a difficulty channel: reading cost as
-│   │   │                                        #   cross-entropy, friction worth D_KL, flattening
-│   │   │                                        #   carries no signal, misleading worse than silence
+│   │   │   ├── ExpositionChannel.lean          # Exposition as a difficulty channel: reading cost as
+│   │   │   │                                    #   cross-entropy, friction worth D_KL, flattening
+│   │   │   │                                    #   carries no signal, misleading worse than silence
+│   │   │   ├── FilterPrecision.lean             # One precision identity read as verification and as
+│   │   │   │                                    #   reporting; search success; Tao's Simpson's-paradox
+│   │   │   │                                    #   toy numbers (2026-10-11; Papers/math-2-0/)
+│   │   │   ├── RedBlueTeam.lean                 # Red/blue teams as set unions; when a new builder is
+│   │   │   │                                    #   harmless; triage dilution (Papers/math-2-0/)
+│   │   │   ├── Renewal.lean                     # Renewal model of open problems: speed cancels from the
+│   │   │   │                                    #   undiscounted total (conservation), helps under a
+│   │   │   │                                    #   discount, hurts (undiscounted) with attempt renewal
+│   │   │   │                                    #   at a fixed rate (Papers/math-2-0/)
+│   │   │   ├── Frontier.lean                    # Unbounded difficulty as a pigeonhole on proof length;
+│   │   │   │                                    #   budget schedules (Papers/math-2-0/)
+│   │   │   └── LivingNetwork.lean               # Least-fixed-point support: retraction is local, no
+│   │   │                                        #   circular support (Papers/math-2-0/)
 │   │   ├── Complexity/                          # P versus NP, compiled (Phase 10, s904m)
 │   │   │   ├── PolyTimeClosure.lean             # Actual TM2 composition + complement closure
 │   │   │   ├── FiniteComposition.lean           # Sum-stack machine and polynomial transfer bound

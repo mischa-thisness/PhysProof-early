@@ -142,6 +142,10 @@ export const SITE_PAGES = [
     href: '/materials-technology', label: 'From Proof to Prototype', section: 'paper', date: 'October 2026 · Applications guide', ownPaperStyle: true, fixedTheme: 'light',
     thesis: 'What PhysProof can predict for materials and technology: six applications connect formal bounds, model assumptions and measurements.',
   },
+  {
+    href: '/math-2-0', label: 'Math 2.0, Compiled', section: 'paper', date: 'October 2026 · V1.0',
+    thesis: 'Tao’s Caltech 2026 lecture and AI-views page sorted into twenty-eight claims with seven verdicts: one precision identity read both as verification and as honest reporting, and a renewal model in which, for the undiscounted total, where renewal comes from decides the sign of speed’s effect. The models are elementary, their decisive parameters are empirical premises, and four value judgements stay open.',
+  },
 
   // ---- pillar / theorem papers (near-orphans until the /papers gallery) ---
   {

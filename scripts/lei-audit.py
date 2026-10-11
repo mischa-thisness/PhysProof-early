@@ -68,7 +68,8 @@ ROOT_MANUALS_EXTRA = ["README.md", "CLAUDE.md", "CONTRIBUTING.md", "ROADMAP.md"]
 PAPERS = ["awareness", "in-verse-elephant", "chiang-reply", "validation-as-proof",
           "quantum-cyclic-universe", "compression-intelligence", "proof-indigestion",
           "language-of-thought", "common-model", "aware-sun", "objectivity-geometry",
-          "einselection-coarse-grained", "extractable-fraction", "p-vs-np", "learning-curve"]
+          "einselection-coarse-grained", "extractable-fraction", "p-vs-np", "learning-curve",
+          "math-2-0"]
 
 # Visitor-facing routes. Declared rather than parsed: the SPA view ids live in
 # dashboard/src/html/client-app.js (VIEW_IDS) and the server routes in
@@ -83,7 +84,7 @@ ROUTES = ["/", "/live", "/sorrys", "/awareness/live", "/falsifiers", "/lessons",
           "/cyclic-universe", "/compression-intelligence", "/proof-indigestion",
           "/language-of-thought", "/common-model", "/aware-sun",
           "/objectivity-geometry", "/einselection-coarse-grained",
-          "/extractable-fraction", "/p-vs-np", "/learning-curve"]
+          "/extractable-fraction", "/p-vs-np", "/learning-curve", "/math-2-0"]
 
 # Anchors (targets withheld from raters; ordering constraints are the stronger
 # check). Filled by the orchestrator before `--shards`; these are the plan's

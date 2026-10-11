@@ -13,6 +13,7 @@ diffRationale: One precision identity and five auxiliary definitions (acceptRate
 ref: Tao, "Math 2.0", AIM Public Lecture Series, Caltech, 2026-10-09 (slides 4, 6–7, 10–11, 18–20); Tao, "Terence Tao on AI in mathematics (and beyond)", living summary, updated 2026-10-09; Tao, Mastodon thread on a variant of Simpson's paradox, 2026-08-27
 url: https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf
 links:
+  - Math 2.0, Compiled (companion paper) | https://physproof.thisness.us/math-2-0 | paper
   - Tao, Math 2.0 (Caltech 2026 slides) | https://teorth.github.io/tao-web/slides/math-2-0-caltech-2026.pdf | paper
   - Terence Tao on AI (living summary) | https://teorth.github.io/tao-web/ai-views.html | paper
   - Tao, a variant of Simpson's paradox (Mastodon, 2026-08-27) | https://mathstodon.xyz/@tao/117169038028698262 | paper
@@ -237,7 +238,7 @@ set_option linter.style.longLine false
 One identity, three readings, from Terence Tao's *Math 2.0* lecture
 (Caltech, 2026-10-09), his AI-views summary page, and his 2026-08-27 thread on
 a variant of Simpson's paradox. Companion paper: *Math 2.0, Compiled*
-(`Papers/math-2-0/`, draft).
+(`Papers/math-2-0/`, V1.0, `/math-2-0`).
 
 ## The identity
 
