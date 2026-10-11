@@ -1,0 +1,65 @@
+{
+  "id": "red-team-blue-team",
+  "entry": {
+    "id": "red-team-blue-team",
+    "title": "red team and blue team",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A blue team constructs a system or proposal; a red team tries to find its flaws. In PhysProof’s set model, the blue team contributes a union of vulnerabilities and the red team a union of findings. The residual is the vulnerabilities minus the findings. Adding a builder leaves that residual unchanged exactly when the red team already finds every vulnerability newly introduced by that builder.</p>\n<p class=\"entry-scope\">The set model summarized here has no review costs, interaction effects or attention limits, and treats a found flaw as corrected. Covering all of the new builder’s flaws is sufficient; only flaws absent from the existing blue team are necessary to cover for an unchanged residual. Adding reviewers can only shrink the residual in this model, but replacing reviewers can enlarge it. These set identities do not establish that any real reviewer is reliable or that every finding is actionable.</p>\n<!--P:red-team-blue-team--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">The builder’s list of possible mistakes is compared with the reviewers’ list of detectable mistakes. Adding a reviewer extends the second list only in this simplified model; real review also consumes time and requires deciding whether a reported problem is valid.</p></div></details><!--/P-->\n<p>Reviewed source: <code>PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean</code>. Declarations: <code>blueVuln</code>, <code>redFound</code>, <code>residual</code>, <code>blue_insert_residual_eq_iff'</code>, <code>blue_insert_safe_of_covered</code>, <code>blue_insert_residual_eq_iff_of_fresh</code>, <code>residual_antitone_red</code>, <code>replace_can_hurt</code>.</p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean",
+      "sources": [
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    },
+    "match_terms": [
+      "red team",
+      "blue team",
+      "red-team review",
+      "blue-team construction"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean",
+      "META/glossary-resume-2026-10-11/content/source-review.json"
+    ],
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Definition, visible qualifications, analogy and explicit matching phrases reviewed together; formal model results kept separate from empirical claims and still-open targets."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "META/glossary-resume-2026-10-11/content/source-review.json",
+        "sha256_if_local": "e2c5c1f9d7cde0ae922d72991ad55f66c195a353a6b5ef39d4e7db94e518f114",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean",
+        "sha256_if_local": "7f9ab6edf5581867dac82115b82209ec4f643fac0bfbbb979d86a708edc35e78",
+        "revision_or_access_date": "Git revision 87d6d9e4a339b244b6c828cc16175f4758bd300b",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-11",
+      "source_revision": "87d6d9e4a339b244b6c828cc16175f4758bd300b",
+      "source": "PhysProof/Foundations/ProofEconomy/RedBlueTeam.lean",
+      "sources": [
+        "META/glossary-resume-2026-10-11/content/source-review.json"
+      ],
+      "scope": "Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency."
+    }
+  }
+}

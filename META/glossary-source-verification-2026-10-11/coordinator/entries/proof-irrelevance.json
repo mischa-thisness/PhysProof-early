@@ -1,0 +1,42 @@
+{
+  "id": "proof-irrelevance",
+  "entry": {
+    "id": "proof-irrelevance",
+    "title": "proof irrelevance",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Proof irrelevance means Lean treats any two proofs of the same proposition as definitionally equal. The identity of a proof cannot carry distinguishable data.</p>\n<p class=\"entry-scope\">This is not a ban on every elimination from Prop to Type. Singleton elimination, including equality transport and elimination of False, is supported; extracting a witness from an arbitrary existential is a different issue.</p>\n\n<p class=\"entry-references\"><a href=\"https://lean-lang.org/doc/reference/latest/The-Type-System/Inductive-Types/\" target=\"_blank\" rel=\"noopener\">Lean Language Reference</a></p>\n<p class=\"entry-references\"><a href=\"https://lean-lang.org/doc/reference/latest/The-Type-System/Propositions/\" target=\"_blank\" rel=\"noopener\">Primary reference 1</a></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+      "source": "https://lean-lang.org/doc/reference/latest/The-Type-System/Inductive-Types/",
+      "sources": [],
+      "scope": "Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication."
+    },
+    "match_terms": [
+      "proof irrelevance"
+    ],
+    "source_references": [
+      "https://lean-lang.org/doc/reference/latest/The-Type-System/Inductive-Types/"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://lean-lang.org/doc/reference/latest/The-Type-System/Inductive-Types/",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "Subsingleton elimination",
+        "supports": "Proof irrelevance does not forbid singleton elimination; False and equality remain eliminable into data."
+      }
+    ],
+    "findings": "Proof irrelevance does not forbid singleton elimination; False and equality remain eliminable into data.",
+    "disposition": "source-reviewed"
+  }
+}

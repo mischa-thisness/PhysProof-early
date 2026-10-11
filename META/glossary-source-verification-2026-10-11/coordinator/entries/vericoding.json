@@ -1,0 +1,54 @@
+{
+  "id": "vericoding",
+  "entry": {
+    "id": "vericoding",
+    "title": "vericoding",
+    "category": {
+      "id": "sec-vocab",
+      "title": "Project vocabulary"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Vericoding combines machine-generated programs or proofs with formal checking against a specification. A checker establishes the encoded specification, while human and empirical review must still assess whether that specification expresses the intended task.</p>\n<p class=\"entry-scope\">The companion paper compares pinned benchmark reports and PhysProof’s historical audit. Weak specifications, poor translations and PhysProof proof-kind findings must not be treated as identical categories.</p>\n\n<p>Source: <code>PhysProof/Validation/VericodingTest.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "PhysProof/Validation/VericodingTest.lean",
+      "sources": [
+        "PhysProof/Validation/VericodingTest.lean"
+      ],
+      "scope": "Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication."
+    },
+    "match_terms": [
+      "vericoding"
+    ],
+    "source_references": [
+      "PhysProof/Validation/VericodingTest.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/VericodingTest.lean",
+        "sha256_if_local": "ec61e6e8745801cfad6f16a98f36e616b15ab4835616af13e364a7ba1696d62f",
+        "revision_or_access_date": "Git revision 48ee95d0d934b59251b297033da35e2d4607a167",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "PhysProof/Validation/VericodingTest.lean",
+      "sources": [
+        "PhysProof/Validation/VericodingTest.lean"
+      ],
+      "scope": "Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication."
+    }
+  }
+}

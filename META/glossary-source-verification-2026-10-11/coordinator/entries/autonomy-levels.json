@@ -1,0 +1,63 @@
+{
+  "id": "autonomy-levels",
+  "entry": {
+    "id": "autonomy-levels",
+    "title": "autonomy levels",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Autonomy levels classify actions by the initiative or approval normally required under the project collaboration contract. Current user instructions and standing directives determine the authorization for a particular action.</p>\n<p class=\"entry-scope\">DIRECTIVES takes precedence over AUTONOMY defaults, including standing level-2 authorization for infrastructure and tooling. An authorized action should not be re-queued merely because an older taxonomy describes a proposal step. Authorization remains subject to the assigned worker or integrator role and owned scope.</p>\n\n<p>Source: <code>DIRECTIVES.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+      "source": "DIRECTIVES.md",
+      "sources": [
+        "AUTONOMY.md",
+        "docs/COORDINATION.md"
+      ],
+      "scope": "Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication."
+    },
+    "match_terms": [
+      "autonomy levels",
+      "level-2 authorization"
+    ],
+    "source_references": [
+      "DIRECTIVES.md",
+      "AUTONOMY.md",
+      "docs/COORDINATION.md"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "DIRECTIVES.md",
+        "revision_or_access_date": "Git revision 6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+        "lines_or_sections": "Level-2 standing authorization; Coordination revision; Roles and scope",
+        "supports": "Preserved standing authorization while adding the current ownership boundary.",
+        "sha256_if_local": "6871a0b3add26c63ed92ca7b70f688d08058ffbcd3414a77073c948c8182bad1"
+      },
+      {
+        "path_or_url": "AUTONOMY.md",
+        "revision_or_access_date": "Git revision 6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+        "lines_or_sections": "Level-2 standing authorization; Coordination revision; Roles and scope",
+        "supports": "Preserved standing authorization while adding the current ownership boundary.",
+        "sha256_if_local": "b4f91521d555db992395f555e04787bacda2f40a8dc4e6152a819913e220b774"
+      },
+      {
+        "path_or_url": "docs/COORDINATION.md",
+        "revision_or_access_date": "Git revision 6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+        "lines_or_sections": "Level-2 standing authorization; Coordination revision; Roles and scope",
+        "supports": "Preserved standing authorization while adding the current ownership boundary.",
+        "sha256_if_local": "b99903d48b16d3652d370b9093e364bf004e379abfdd1a3c60f2e9d0ebda76aa"
+      }
+    ],
+    "findings": "Preserved standing authorization while adding the current ownership boundary.",
+    "disposition": "source-reviewed"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "solomonoff-prior",
+  "entry": {
+    "id": "solomonoff-prior",
+    "title": "Solomonoff prior (universal a priori probability)",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A universal a priori semimeasure weights programs by a factor such as 2 to the minus their prefix-code length. The exact definition distinguishes complete outputs from programs whose output begins with a specified string.</p>\n<p class=\"entry-scope\">PhysProof defines an output-weight sum and packages a dominance premise in <code>ComputableMeasure</code>. Its theorem rearranges that premise; the full universality theorem is not established by this packaging. See the Solomonoff prior entry.</p>\n\n<p>Source: <code>PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+      "sources": [
+        "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean"
+      ],
+      "scope": "Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication."
+    },
+    "match_terms": [
+      "universal a priori probability",
+      "universal semimeasure"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+        "sha256_if_local": "7794d55d93331e929f751c0d45c3e7f0e24b0d0960311db52aad2a9eb6630a52",
+        "revision_or_access_date": "Git revision 48ee95d0d934b59251b297033da35e2d4607a167",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean",
+      "sources": [
+        "PhysProof/Foundations/AlgorithmicInfo/AlgorithmicProbability.lean"
+      ],
+      "scope": "Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication."
+    }
+  }
+}

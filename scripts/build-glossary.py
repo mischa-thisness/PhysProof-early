@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Generate standalone/modal HTML, palette index and documentation from one entry source."""
-import ast,hashlib,html,json,pathlib,re,sys
+import ast,hashlib,html,importlib.util,json,pathlib,re,sys
 from html.parser import HTMLParser
 ROOT=pathlib.Path(__file__).resolve().parent.parent
+_coverage_spec=importlib.util.spec_from_file_location('glossary_coverage',ROOT/'scripts/check-glossary-coverage.py')
+_coverage=importlib.util.module_from_spec(_coverage_spec)
+_coverage_spec.loader.exec_module(_coverage)
 class Text(HTMLParser):
     def __init__(self):super().__init__();self.parts=[]
     def handle_data(self,data):self.parts.append(data)
@@ -56,7 +59,13 @@ for e in entries:
     body=e['html'].replace('{{integrity-checks}}',str(integrity_count)).replace('{{proof-kind-labels}}',', '.join(labels[:-1])+' and '+labels[-1])
     review=e['review']
     editorial=e.get('editorial_review')
-    if review:
+    freshness=_coverage.review_freshness(e)
+    if freshness['errors']:
+        raise ValueError('Invalid source-review evidence for '+e['id']+': '+'; '.join(freshness['errors']))
+    review_status='pending' if not review else 'stale' if freshness['stale'] else 'source-reviewed'
+    if freshness['stale']:
+        meta='Source review needs renewal · '+ '; '.join(freshness['stale'])
+    elif review:
         meta='Source reviewed '+review['date']+' at revision '+review['source_revision'][:12]
         if review.get('scope'): meta+=' · '+review['scope']
     elif editorial:
@@ -72,7 +81,7 @@ for e in entries:
     articles.append('<article class="glossary-entry" data-entry="'+id+'"><div class="glossary-entry-heading">'+pictograph+'<h3 id="'+id+'">'+title+' <a class="anchor" href="#'+id+'">¶</a></h3><button class="copy-link" data-copy="'+id+'">Copy link</button></div>'+display_body+'<p class="entry-meta">'+html.escape(meta)+'</p></article>')
     definition=definition_text(body)
     index.append({'id':e['id'],'title':e['title'],'category':e['category']['id'],'aliases':e['aliases'],'definition':definition[:350],
-                  'popup_definition':definition,'match_terms':e.get('match_terms',[e['title']]),'code_terms':e.get('code_terms',[]),'review':review,'editorial_review':editorial})
+                  'popup_definition':definition,'match_terms':e.get('match_terms',[e['title']]),'code_terms':e.get('code_terms',[]),'review':review,'source_review_status':review_status,'editorial_review':editorial})
     doc.extend(['## '+e['title']+' {#'+e['id']+'}', '',body, '',meta,''])
 nav='<aside class="glossary-categories" aria-label="Glossary categories"><button data-category="">All terms</button>'+''.join('<button data-category="'+html.escape(k)+'">'+html.escape(v)+'</button>' for k,v in categories.items())+'</aside>'
 select='<select id="glossary-category" aria-label="Category"><option value="">All categories</option>'+''.join('<option value="'+html.escape(k)+'">'+html.escape(v)+'</option>' for k,v in categories.items())+'</select>'

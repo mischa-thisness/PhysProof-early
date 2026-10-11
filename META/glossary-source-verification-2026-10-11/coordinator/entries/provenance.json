@@ -1,0 +1,55 @@
+{
+  "id": "provenance",
+  "entry": {
+    "id": "provenance",
+    "title": "Provenance",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Provenance records where a claim or artifact came from and which people or processes, inputs and transformations produced it.</p>\n<p class=\"entry-scope\">For PhysProof, useful provenance includes author and session identity, source revision, input hashes, tool versions and links to the actual evidence. A complete history makes a claim traceable; it does not establish that the claim is scientifically correct.</p>\n<!--P:provenance--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><rect x=\"10\" y=\"18\" width=\"22\" height=\"44\" rx=\"3\"/><path d=\"M16 28H26M16 36H26M16 44H26M34 40H48M42 34L48 40L42 46\"/><circle cx=\"60\" cy=\"40\" r=\"11\"/></svg></div><p class=\"plain-text\">A labeled sample carries its collection location and handling history. Those labels let a later investigator trace the sample, but do not determine the experiment’s result.</p></div></details><!--/P-->\n<p>Source: <code>docs/SESSION-CONTINUITY.md</code> · <code>docs/REPRODUCIBILITY.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+      "source": "docs/SESSION-CONTINUITY.md",
+      "sources": [
+        "docs/REPRODUCIBILITY.md"
+      ],
+      "scope": "Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication."
+    },
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, scope and analogy written and checked together against the cited workflow manuals."
+    },
+    "match_terms": [
+      "provenance",
+      "evidence provenance",
+      "source provenance"
+    ],
+    "source_references": [
+      "docs/SESSION-CONTINUITY.md",
+      "docs/REPRODUCIBILITY.md"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "docs/SESSION-CONTINUITY.md",
+        "revision_or_access_date": "Git revision 6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+        "lines_or_sections": "Identity and immutability; Verification and lifecycle",
+        "supports": "Attribution and source evidence permit tracing but do not certify scientific truth.",
+        "sha256_if_local": "ef770fb2d9898c3dde9aee67e1f5970b6ac8d599683115d677158c2d5e70e80e"
+      },
+      {
+        "path_or_url": "docs/REPRODUCIBILITY.md",
+        "revision_or_access_date": "Git revision 6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+        "lines_or_sections": "Identity and immutability; Verification and lifecycle",
+        "supports": "Attribution and source evidence permit tracing but do not certify scientific truth.",
+        "sha256_if_local": "a9f4a0b775499bd512456104e0d7a6096edb99639cb52fab884dd057ca56308e"
+      }
+    ],
+    "findings": "Attribution and source evidence permit tracing but do not certify scientific truth.",
+    "disposition": "source-reviewed"
+  }
+}

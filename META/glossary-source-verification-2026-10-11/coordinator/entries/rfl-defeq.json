@@ -1,0 +1,45 @@
+{
+  "id": "rfl-defeq",
+  "entry": {
+    "id": "rfl-defeq",
+    "title": "rfl / definitional equality",
+    "category": {
+      "id": "sec-lean",
+      "title": "Lean 4 & Mathlib idioms"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\"><code>rfl</code> proves equality when the two sides are definitionally equal by Lean’s computation rules. Definitional equality differs from an equality requiring an explicit theorem.</p>\n<p class=\"entry-scope\">Kernel reduction is distinct from compiled native evaluation. <code>native_decide</code> uses a native trust bridge; elaborator transparency settings also differ from the kernel’s definitional equality.</p>\n\n<p class=\"entry-references\"><a href=\"https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/\" target=\"_blank\" rel=\"noopener\">Lean Language Reference</a></p>\n<p class=\"entry-references\"><a href=\"https://lean-lang.org/doc/reference/latest/Definitions/Definitions/\" target=\"_blank\" rel=\"noopener\">Primary reference 1</a></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+      "source": "https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/",
+      "sources": [],
+      "scope": "Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication."
+    },
+    "match_terms": [
+      "rfl",
+      "definitional equality",
+      "judgmental equality",
+      "defeq"
+    ],
+    "source_references": [
+      "https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/",
+        "revision_or_access_date": "2026-10-11",
+        "lines_or_sections": "rfl; reflexivity",
+        "supports": "For equality, rfl works by definitional equality; native evaluation has a distinct trust bridge."
+      }
+    ],
+    "findings": "For equality, rfl works by definitional equality; native evaluation has a distinct trust bridge.",
+    "disposition": "source-reviewed"
+  }
+}

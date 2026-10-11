@@ -1,0 +1,60 @@
+{
+  "id": "coordination-integrator",
+  "entry": {
+    "id": "coordination-integrator",
+    "title": "Project integrator",
+    "category": {
+      "id": "sec-ops",
+      "title": "Autopilot & operations"
+    },
+    "aliases": [
+      "integrator",
+      "integration owner",
+      "publisher"
+    ],
+    "match_terms": [
+      "project integrator",
+      "named integrator",
+      "assigned integrator",
+      "designated integrator"
+    ],
+    "html": "<p class=\"entry-definition\">The project integrator is the explicitly assigned seat responsible for combining reviewed worker submissions, maintaining the canonical checkout and shared records, and publishing the verified main branch.</p>\n<p class=\"entry-scope\">A worker’s task authorization does not by itself transfer this role. A running process or a role environment variable is not proof of assignment. Integration, successful checks, branch publication and public readback are distinct outcomes.</p>\n<!--P:coordination-integrator--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">An editor can assemble independently reviewed chapters into one edition. Accepting a chapter does not certify that the printed edition is correct; assembly and final verification still matter.</p></div></details><!--/P-->\n<p>Sources: <code>docs/COORDINATION.md</code> and <code>scripts/coordination.py</code>.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+      "source": "docs/COORDINATION.md",
+      "sources": [
+        "scripts/coordination.py"
+      ],
+      "scope": "Direct manual and implementation comparison; this does not certify every running harness or remote host."
+    },
+    "editorial_review": {
+      "date": "2026-10-11",
+      "scope": "Definition, operational limits, example fidelity and precise matching forms."
+    },
+    "source_references": [
+      "docs/COORDINATION.md",
+      "scripts/coordination.py"
+    ]
+  },
+  "evidence": {
+    "disposition": "new-source-reviewed-concept",
+    "findings": "The manual assigns canonical ownership explicitly. The implementation records role/authorization assertions for cooperative review, not authenticated user approval or a universal lifecycle lease.",
+    "sources": [
+      {
+        "path_or_url": "docs/COORDINATION.md",
+        "sha256_if_local": "b99903d48b16d3652d370b9093e364bf004e379abfdd1a3c60f2e9d0ebda76aa",
+        "revision_or_access_date": "Git revision 6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+        "lines_or_sections": "Roles and scope; Integrator dispositions",
+        "supports": "The manual assigns canonical ownership explicitly. The implementation records role/authorization assertions for cooperative review, not authenticated user approval or a universal lifecycle lease."
+      },
+      {
+        "path_or_url": "scripts/coordination.py",
+        "sha256_if_local": "dc88332ebd9088a1dc260754222fa3a0fa87cf01ee7617b4307f5aa7936a5beb",
+        "revision_or_access_date": "Git revision 6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+        "lines_or_sections": "Roles and scope; Integrator dispositions",
+        "supports": "The manual assigns canonical ownership explicitly. The implementation records role/authorization assertions for cooperative review, not authenticated user approval or a universal lifecycle lease."
+      }
+    ]
+  }
+}

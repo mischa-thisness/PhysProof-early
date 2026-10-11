@@ -1,0 +1,59 @@
+{
+  "id": "value-of-information",
+  "entry": {
+    "id": "value-of-information",
+    "title": "Value of information",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [
+      "decision value",
+      "Bayes risk",
+      "optional information"
+    ],
+    "html": "<p class=\"entry-definition\">The value of information is the reduction in optimal expected loss made possible by observing a signal before acting. In a finite decision problem, free optional information has nonnegative value because the agent can ignore it. Positive statistical dependence alone does not guarantee a useful decision: every observation may still favor the same action. The value depends on the probability model, available actions and chosen loss.</p>\n<!--P:value-of-information--><details><summary>Intuition and limits</summary><div class=\"plain\"><div class=\"plain-svg\" aria-hidden=\"true\"><svg viewBox=\"0 0 80 80\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M12 58V20M12 58H68\"/><path d=\"M19 30H63M19 46H63\"/><path d=\"M55 31V44M50 39L55 45L60 39\"/><circle cx=\"29\" cy=\"30\" r=\"3\"/><circle cx=\"29\" cy=\"46\" r=\"3\"/></svg></div><p class=\"plain-text\">A weather forecast can help choose whether to carry an umbrella. Its value is the avoidable cost of getting that choice wrong, not the number of details in the forecast. If carrying an umbrella is already best in every possible case, an informative forecast may change no decision. This example illustrates a stated decision model; it does not establish that the forecast is accurate or decide whose welfare should matter.</p></div></details><!--/P-->\n<p><a href=\"/compassionate-intelligence#information-has-decision-value-only-relative-to-an-objective\">Compassionate Intelligence, Section 5</a>, proves the finite result and its information bounds. The formal supplement is <code>CompassionateDecision.lean</code>; Appendix A records its source and verification scope. An entry’s source review is separate from any current build or global proof count. See <a href=\"#mutual-information\">mutual information</a>.</p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+      "source": "Papers/compassionate-intelligence/paper.md",
+      "sources": [
+        "PhysProof/Foundations/InformationTheory/CompassionateDecision.lean"
+      ],
+      "scope": "Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication."
+    },
+    "match_terms": [
+      "value of information",
+      "value-of-information",
+      "decision value of information"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, misleading analogies and model or normative overclaims. Source comparison is recorded separately."
+    },
+    "source_references": [
+      "Papers/compassionate-intelligence/paper.md",
+      "PhysProof/Foundations/InformationTheory/CompassionateDecision.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "Papers/compassionate-intelligence/paper.md",
+        "revision_or_access_date": "Git revision 6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+        "lines_or_sections": "Paper Section 5 equation 7 and Theorem 5; Section 5.1 Counterexample 3; Appendix A",
+        "supports": "Preserved finite nonempty action set, optimal baseline and free optional-information conditions. Removed an obsolete blanket claim excluding the supplement from the global source inventory.",
+        "sha256_if_local": "673668d4a88d8343df2bf259eeb1f31950e0885d99b73d1a77854df9d5d38c38"
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/InformationTheory/CompassionateDecision.lean",
+        "revision_or_access_date": "Git revision 6612b05aa026c3c750817b69ec72bf8bc2691ae0",
+        "lines_or_sections": "Paper Section 5 equation 7 and Theorem 5; Section 5.1 Counterexample 3; Appendix A",
+        "supports": "Preserved finite nonempty action set, optimal baseline and free optional-information conditions. Removed an obsolete blanket claim excluding the supplement from the global source inventory.",
+        "sha256_if_local": "c85665f7a4178fb187661062e8062dd19934989ccf82a11a1c3cde92afd4b08d"
+      }
+    ],
+    "findings": "Preserved finite nonempty action set, optimal baseline and free optional-information conditions. Removed an obsolete blanket claim excluding the supplement from the global source inventory.",
+    "disposition": "source-reviewed"
+  }
+}

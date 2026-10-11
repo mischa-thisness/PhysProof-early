@@ -155,17 +155,17 @@ Editorially reviewed 2026-10-10 · independent source verification pending
 <p>Source: <code>docs/WITNESS-DEPTH.md</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## session {#session}
 
-<p class="entry-definition">A numbered work period with an attributed journal, session capsule, activity records and reflective heartbeat. The coordinator reserves its number; cooperating agents use that same explicit session ID.</p>
+<p class="entry-definition">A numbered work period with an attributed journal, session capsule, activity records and reflective heartbeat. The explicitly assigned integrator reserves its number; cooperating agents use their assigned session ID. Unassigned investigations keep their own receipts without inventing a session.</p>
 <p class="entry-scope">The journal records the outcome, evidence, uncertainty and next decision. Historical records stay immutable; a later correction is an attributed followup. A missing number alone does not establish why a session is absent.</p>
 
 <p>Source: <code>docs/SESSION-CONTINUITY.md</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## session regime {#regime}
 
@@ -175,7 +175,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated sco
 <p>Source: <code>DIRECTIVES.md</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## permanent admission {#permanent-admission}
 
@@ -289,7 +289,7 @@ Editorially reviewed 2026-10-10 · independent source verification pending
 <p>Source: <code>docs/STRATEGY.md</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## Constructive proof chain (10-step DAG) {#constructive-proof-chain}
 
@@ -3666,7 +3666,7 @@ Editorially reviewed 2026-10-10 · independent source verification pending
 <p>Source: <code>docs/DASHBOARD-GUIDE.md</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## live feed / emission events {#live-feed}
 
@@ -3710,12 +3710,12 @@ Editorially reviewed 2026-10-10 · independent source verification pending
 ## autonomy levels {#autonomy-levels}
 
 <p class="entry-definition">Autonomy levels classify actions by the initiative or approval normally required under the project collaboration contract. Current user instructions and standing directives determine the authorization for a particular action.</p>
-<p class="entry-scope">DIRECTIVES takes precedence over AUTONOMY defaults, including standing level-2 authorization for infrastructure and tooling. An authorized action should not be re-queued merely because an older taxonomy describes a proposal step.</p>
+<p class="entry-scope">DIRECTIVES takes precedence over AUTONOMY defaults, including standing level-2 authorization for infrastructure and tooling. An authorized action should not be re-queued merely because an older taxonomy describes a proposal step. Authorization remains subject to the assigned worker or integrator role and owned scope.</p>
 
 <p>Source: <code>DIRECTIVES.md</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## directives {#directives}
 
@@ -3725,7 +3725,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated sco
 <p>Source: <code>DIRECTIVES.md</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## proposal queue {#proposal-queue}
 
@@ -4543,10 +4543,10 @@ Editorially reviewed 2026-10-10 · independent source verification pending
 <p class="entry-definition"><code>def</code> introduces a named Lean definition with a value and a type. Its value can be data, a function or a proof of a proposition.</p>
 <p class="entry-scope">Definitions participate in definitional equality, subject to transparency rules during elaboration. <code>noncomputable</code> affects executable code generation; it does not make a definition unavailable to the logic.</p>
 
-<p>Source: <code>AGENTS.md</code></p>
+<p class="entry-references"><a href="https://lean-lang.org/doc/reference/latest/Definitions/Definitions/" target="_blank" rel="noopener">Lean Language Reference</a></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## theorem / lemma / example {#lean-theorem}
 
@@ -4590,44 +4590,44 @@ Editorially reviewed 2026-10-10 · independent source verification pending
 <p class="entry-definition"><code>abbrev</code> creates a reducible abbreviation that elaboration and simplification can unfold readily. An ordinary <code>def</code> has different default transparency behavior.</p>
 <p class="entry-scope">An ordinary definition is not a sealed opaque constant: kernel definitional equality can unfold it. Reducibility annotations guide elaboration and tactics and must be distinguished from true opacity.</p>
 
-<p>Source: <code>AGENTS.md</code></p>
+<p class="entry-references"><a href="https://lean-lang.org/doc/reference/latest/Definitions/Definitions/" target="_blank" rel="noopener">Lean Language Reference</a></p>
 <p class="entry-references"><a href="https://lean-lang.org/doc/reference/latest/Definitions/Definitions/" target="_blank" rel="noopener">Primary reference 1</a></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## noncomputable {#lean-noncomputable}
 
 <p class="entry-definition"><code>noncomputable</code> allows a definition that depends on constructions for which Lean does not generate executable code, such as a classical choice implementation.</p>
 <p class="entry-scope">The marker is not proof that the mathematical object is inherently uncomputable. For example √2 has effective rational approximations even when a particular real-number definition uses noncomputable library operations.</p>
 
-<p>Source: <code>AGENTS.md</code></p>
+<p class="entry-references"><a href="https://lean-lang.org/doc/reference/latest/Definitions/Modifiers/" target="_blank" rel="noopener">Lean Language Reference</a></p>
 <p class="entry-references"><a href="https://lean-lang.org/doc/reference/latest/Definitions/Recursive-Definitions/" target="_blank" rel="noopener">Primary reference 1</a></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## opaque (sealed constant) {#lean-opaque}
 
-<p class="entry-definition"><code>opaque</code> declares a constant whose implementation is hidden from definitional reduction outside its defining treatment. It is distinct from an admitted axiom.</p>
+<p class="entry-definition"><code>opaque</code> declares a constant whose implementation does not unfold by the kernel’s definitional reduction. It is distinct from an admitted axiom.</p>
 <p class="entry-scope">Opacity does not establish that a proposition is substantive, satisfiable or scientifically meaningful. An opaque proposition plus an axiom asserting it remains an assumption; hiding the name’s implementation supplies no proof.</p>
 
-<p>Source: <code>AGENTS.md</code></p>
+<p class="entry-references"><a href="https://lean-lang.org/doc/reference/latest/Definitions/Definitions/" target="_blank" rel="noopener">Lean Language Reference</a></p>
 <p class="entry-references"><a href="https://lean-lang.org/doc/reference/latest/Definitions/Definitions/" target="_blank" rel="noopener">Primary reference 1</a></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## partial (partial definition) {#lean-partial}
 
-<p class="entry-definition">A <code>partial</code> definition allows recursive computation without a termination proof in the ordinary total-definition framework. Its executable implementation can diverge.</p>
-<p class="entry-scope">In logic it is treated through an opaque constant rather than usable unfolding equations. One can reason abstractly about the constant, but the partial implementation alone does not supply its defining equation as a theorem or prove inherent undecidability.</p>
+<p class="entry-definition">A <code>partial</code> definition allows recursive computation without a termination proof in the ordinary total-definition framework. Its return type must be inhabited, and its executable implementation can diverge.</p>
+<p class="entry-scope">In logic it is treated through an opaque constant rather than usable unfolding equations. One can reason abstractly about the constant, but the partial implementation alone does not supply its defining equation as a theorem or prove inherent undecidability. The separate <code>partial_fixpoint</code> mechanism can supply defining equations and must not be conflated with ordinary <code>partial</code>.</p>
 
-<p>Source: <code>AGENTS.md</code></p>
+<p class="entry-references"><a href="https://lean-lang.org/doc/reference/latest/Definitions/Recursive-Definitions/" target="_blank" rel="noopener">Lean Language Reference</a></p>
 <p class="entry-references"><a href="https://lean-lang.org/doc/reference/latest/Definitions/Recursive-Definitions/" target="_blank" rel="noopener">Primary reference 1</a></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## namespace / open / section / variable {#lean-namespace}
 
@@ -4662,11 +4662,11 @@ Editorially reviewed 2026-10-10 · independent source verification pending
 <p class="entry-definition">Lean universes use <code>Sort u</code>; <code>Prop</code> is <code>Sort 0</code> and <code>Type u</code> is <code>Sort (u+1)</code>. A natural number has type Nat, and Nat itself lives in Type 0.</p>
 <p class="entry-scope">Lean’s universes are not cumulative by default. Explicit lifting constructions can move values between suitable sorts; propositions also obey proof irrelevance and restricted elimination rules.</p>
 
-<p>Source: <code>AGENTS.md</code></p>
+<p class="entry-references"><a href="https://lean-lang.org/doc/reference/latest/The-Type-System/Universes/" target="_blank" rel="noopener">Lean Language Reference</a></p>
 <p class="entry-references"><a href="https://lean-lang.org/doc/reference/latest/The-Type-System/Universes/" target="_blank" rel="noopener">Primary reference 1</a></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## universe polymorphism / Type* {#universe-polymorphism}
 
@@ -4693,11 +4693,11 @@ Editorially reviewed 2026-10-10 · independent source verification pending
 <p class="entry-definition">Proof irrelevance means Lean treats any two proofs of the same proposition as definitionally equal. The identity of a proof cannot carry distinguishable data.</p>
 <p class="entry-scope">This is not a ban on every elimination from Prop to Type. Singleton elimination, including equality transport and elimination of False, is supported; extracting a witness from an arbitrary existential is a different issue.</p>
 
-<p>Source: <code>AGENTS.md</code></p>
+<p class="entry-references"><a href="https://lean-lang.org/doc/reference/latest/The-Type-System/Inductive-Types/" target="_blank" rel="noopener">Lean Language Reference</a></p>
 <p class="entry-references"><a href="https://lean-lang.org/doc/reference/latest/The-Type-System/Propositions/" target="_blank" rel="noopener">Primary reference 1</a></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## dependent function type ($\Pi$ / $\forall$) {#pi-type}
 
@@ -4768,11 +4768,11 @@ Editorially reviewed 2026-10-10 · independent source verification pending
 <p class="entry-definition"><code>rfl</code> proves equality when the two sides are definitionally equal by Lean’s computation rules. Definitional equality differs from an equality requiring an explicit theorem.</p>
 <p class="entry-scope">Kernel reduction is distinct from compiled native evaluation. <code>native_decide</code> uses a native trust bridge; elaborator transparency settings also differ from the kernel’s definitional equality.</p>
 
-<p>Source: <code>AGENTS.md</code></p>
+<p class="entry-references"><a href="https://lean-lang.org/doc/reference/latest/Tactic-Proofs/Tactic-Reference/" target="_blank" rel="noopener">Lean Language Reference</a></p>
 <p class="entry-references"><a href="https://lean-lang.org/doc/reference/latest/Definitions/Definitions/" target="_blank" rel="noopener">Primary reference 1</a></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## Eq / $=$ / HEq {#propositional-equality}
 
@@ -5320,7 +5320,7 @@ Editorially reviewed 2026-10-10 · independent source verification pending
 <p><strong>Example.</strong> When evaluating an interacting-program experiment, measure first discovery, later population takeover and inheritance of the partnership separately.</p>
 <p><a href="/heritable-whole">The Heritable Whole</a> develops a proposed causal framework and experiments. Its model calculations are not new Lean theorems or empirical confirmation. <a href="https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/52efde1cba679441babfec1de1eb181d41dcdd0e/item/docs/LIFE-COMPUTATION-SYMBIOGENESIS.md" target="_blank" rel="noopener">Source audit and scope</a>.</p>
 
-Source reviewed 2026-10-09 at revision 52efde1cba67
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## Tomita–Takesaki modular theory {#modular-theory}
 
@@ -5460,7 +5460,7 @@ Editorially reviewed 2026-10-10 · independent source verification pending
 <p>Source: <code>PhysProof/Validation/Omnibus.lean</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and stated scope compared with the cited local source or primary documentation during the 2026-10-10 audit. This is source review, not independent kernel replay or experimental replication.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## Source revision {#source-revision}
 
@@ -5737,9 +5737,9 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and scope comp
 
 <p class="entry-definition">The value of information is the reduction in optimal expected loss made possible by observing a signal before acting. In a finite decision problem, free optional information has nonnegative value because the agent can ignore it. Positive statistical dependence alone does not guarantee a useful decision: every observation may still favor the same action. The value depends on the probability model, available actions and chosen loss.</p>
 <!--P:value-of-information--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 58V20M12 58H68"/><path d="M19 30H63M19 46H63"/><path d="M55 31V44M50 39L55 45L60 39"/><circle cx="29" cy="30" r="3"/><circle cx="29" cy="46" r="3"/></svg></div><p class="plain-text">A weather forecast can help choose whether to carry an umbrella. Its value is the avoidable cost of getting that choice wrong, not the number of details in the forecast. If carrying an umbrella is already best in every possible case, an informative forecast may change no decision. This example illustrates a stated decision model; it does not establish that the forecast is accurate or decide whose welfare should matter.</p></div></details><!--/P-->
-<p><a href="/compassionate-intelligence#information-has-decision-value-only-relative-to-an-objective">Compassionate Intelligence, Section 5</a>, proves the finite result and its information bounds. The paper’s separate review archive supplies its Lean source and verification record; the supplement is not included in the dashboard’s global proof counts. See <a href="#mutual-information">mutual information</a>.</p>
+<p><a href="/compassionate-intelligence#information-has-decision-value-only-relative-to-an-objective">Compassionate Intelligence, Section 5</a>, proves the finite result and its information bounds. The formal supplement is <code>CompassionateDecision.lean</code>; Appendix A records its source and verification scope. An entry’s source review is separate from any current build or global proof count. See <a href="#mutual-information">mutual information</a>.</p>
 
-Source reviewed 2026-10-10 at revision d558cd5f94e2 · Compared with the published manuscript and its explicit model and normative limits; no new independent proof replay or empirical verification is claimed.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## Functional care {#functional-care}
 
@@ -5747,7 +5747,7 @@ Source reviewed 2026-10-10 at revision d558cd5f94e2 · Compared with the publish
 <!--P:functional-care--><details><summary>Intuition and limits</summary><div class="plain"><div class="plain-svg" aria-hidden="true"><svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="29" r="9"/><circle cx="60" cy="29" r="9"/><path d="M13 48H27M53 48H67M31 24H49L44 19M49 24L44 29M49 46H31L36 41M31 46L36 51"/><path d="M20 59C30 71 50 71 60 59"/></svg></div><p class="plain-text">A useful assistant remembers that a person refused one form of help, proposes another, and checks whether it actually helps. The test is what the interaction enables and how it respects correction, not whether the assistant produces comforting words. The example does not reveal the assistant’s private experience, and benefit must be measured rather than assumed.</p></div></details><!--/P-->
 <p><a href="/compassionate-intelligence">Compassionate Intelligence</a> connects this proposed framework to finite decision theory, biological and hardware evidence, and an explicitly prospective experiment. An ethical commitment supplies the welfare objective; physics alone does not supply it.</p>
 
-Source reviewed 2026-10-10 at revision d558cd5f94e2 · Compared with the published manuscript and its explicit model and normative limits; no new independent proof replay or empirical verification is claimed.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## Loss function {#loss-function}
 
@@ -5901,7 +5901,7 @@ Source reviewed 2026-10-10 at revision f5b953984852 · Definition and scope chec
 <p>Source: <code>docs/SESSION-CONTINUITY.md</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and project workflow scope compared directly with the cited current manuals. No new build, replay or publication claimed.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## Session capsule {#session-capsule}
 
@@ -5911,7 +5911,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and project wo
 <p>Source: <code>docs/SESSION-CONTINUITY.md</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and project workflow scope compared directly with the cited current manuals. No new build, replay or publication claimed.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## Provenance {#provenance}
 
@@ -5921,7 +5921,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and project wo
 <p>Source: <code>docs/SESSION-CONTINUITY.md</code> · <code>docs/REPRODUCIBILITY.md</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and project workflow scope compared directly with the cited current manuals. No new build, replay or publication claimed.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## Citation {#citation}
 
@@ -5931,7 +5931,7 @@ Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and project wo
 <p>Source: <code>docs/SESSION-CONTINUITY.md</code> · <code>docs/DOCUMENTATION-CONTRACT.md</code></p>
 
 
-Source reviewed 2026-10-10 at revision 48ee95d0d934 · Definition and project workflow scope compared directly with the cited current manuals. No new build, replay or publication claimed.
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct source comparison of definition, conditions and project scope. This is neither a new kernel replay nor experimental replication.
 
 ## Reproducibility {#reproducibility}
 
@@ -6107,3 +6107,30 @@ Source reviewed 2026-10-11 at revision 87d6d9e4a339 · Direct inspection of the 
 
 
 Source reviewed 2026-10-11 at revision 87d6d9e4a339 · Direct inspection of the cited local definitions, theorem statements and relevant proof bodies at the recorded revision. The review checks the glossary wording against that source; it is not a new kernel replay, an experimental validation, or independent confirmation of every imported dependency.
+
+## Project integrator {#coordination-integrator}
+
+<p class="entry-definition">The project integrator is the explicitly assigned seat responsible for combining reviewed worker submissions, maintaining the canonical checkout and shared records, and publishing the verified main branch.</p>
+<p class="entry-scope">A worker’s task authorization does not by itself transfer this role. A running process or a role environment variable is not proof of assignment. Integration, successful checks, branch publication and public readback are distinct outcomes.</p>
+<!--P:coordination-integrator--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">An editor can assemble independently reviewed chapters into one edition. Accepting a chapter does not certify that the printed edition is correct; assembly and final verification still matter.</p></div></details><!--/P-->
+<p>Sources: <code>docs/COORDINATION.md</code> and <code>scripts/coordination.py</code>.</p>
+
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct manual and implementation comparison; this does not certify every running harness or remote host.
+
+## Path claim {#path-claim}
+
+<p class="entry-definition">A path claim reserves specified repository files or directories for one task owner and worktree in the shared coordination registry. Overlapping scopes are rejected, including reservations whose heartbeat has expired.</p>
+<p class="entry-scope">This is cooperative coordination among worktrees sharing one Git common directory. Its token fences registry updates, not arbitrary file writes. It is not a lock across separate clones or machines, and expiration grants no takeover or deletion permission.</p>
+<!--P:path-claim--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">A sign-out ledger identifies who is working on a shared drawing. An overdue entry prompts contact with the owner; it does not mean the drawing may be discarded.</p></div></details><!--/P-->
+<p>Sources: <code>docs/COORDINATION.md</code> and <code>scripts/coordination.py</code>.</p>
+
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct manual and implementation comparison; this does not certify every running harness or remote host.
+
+## Verified worktree handoff {#verified-handoff}
+
+<p class="entry-definition">A verified worktree handoff transfers an owned task to another prepared worktree at the exact committed source tip, with the remaining work and evidence recorded. The project requires that source tip to be reachable on the origin remote before transfer.</p>
+<p class="entry-scope">The registry checks local remote-tracking references, clean owned scopes and matching source/destination commits, then rotates the owner token. A fresh remote check is separate. This transfers ownership; it does not establish recipient acknowledgement, mathematical correctness, a main-branch merge or deployment.</p>
+<!--P:verified-handoff--><details><summary>Intuition and limits</summary><div class="plain"><p class="plain-text">Passing a labeled laboratory notebook preserves which experiment and unfinished step the next researcher receives. The transfer itself neither repeats the experiment nor confirms the result.</p></div></details><!--/P-->
+<p>Sources: <code>docs/COORDINATION.md</code> and <code>scripts/coordination.py</code>.</p>
+
+Source reviewed 2026-10-11 at revision 6612b05aa026 · Direct manual and implementation comparison; this does not certify every running harness or remote host.

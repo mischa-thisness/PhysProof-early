@@ -1,0 +1,67 @@
+{
+  "id": "landauer",
+  "entry": {
+    "id": "landauer",
+    "title": "Landauer's principle",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Resetting an initially unbiased classical bit to a fixed value while coupled to an initially thermal, uncorrelated reservoir at temperature T has an average heat cost of at least kBT ln 2 under the standard erasure assumptions.</p>\n<p class=\"entry-scope\">The general bound concerns entropy reduction and depends on the state, correlations and reservoir model. It is not a universal energy cost per instruction, proof or build. At about 300 K, kBT ln 2 is roughly 2.9 × 10⁻²¹ joules.</p>\n\n<p>Source: <code>PhysProof/Validation/LandauerTest.lean</code> · <a href=\"https://arxiv.org/abs/1306.4352\" target=\"_blank\" rel=\"noopener\">Reeb and Wolf: Landauer assumptions</a></p>\n<p class=\"entry-references\"><a href=\"https://arxiv.org/abs/1306.4352\" target=\"_blank\" rel=\"noopener\">Primary reference 1</a></p>\n",
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "PhysProof/Validation/LandauerTest.lean",
+      "sources": [
+        "PhysProof/Validation/LandauerTest.lean",
+        "https://arxiv.org/abs/1306.4352"
+      ],
+      "scope": "Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed."
+    },
+    "match_terms": [
+      "Landauer's principle",
+      "Landauer principle",
+      "Landauer bound",
+      "Landauer limit",
+      "Landauer’s principle"
+    ],
+    "source_references": [
+      "PhysProof/Validation/LandauerTest.lean",
+      "https://arxiv.org/abs/1306.4352"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Validation/LandauerTest.lean",
+        "sha256_if_local": "6ece7550c663f05473cb9ff192a1e4d536c8d293e081fba1718f5ec03415fecd",
+        "revision_or_access_date": "Git revision 48ee95d0d934b59251b297033da35e2d4607a167",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "https://arxiv.org/abs/1306.4352",
+        "revision_or_access_date": "2026-10-10",
+        "lines_or_sections": "Earlier recorded review",
+        "supports": "Inherited citation, not fetched again during the identity comparison."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "48ee95d0d934b59251b297033da35e2d4607a167",
+      "source": "PhysProof/Validation/LandauerTest.lean",
+      "sources": [
+        "PhysProof/Validation/LandauerTest.lean",
+        "https://arxiv.org/abs/1306.4352"
+      ],
+      "scope": "Definition and scope compared with the cited primary documentation; local path provides implementation context. No fresh independent kernel replay or experimental replication claimed."
+    }
+  }
+}

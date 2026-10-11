@@ -1,0 +1,78 @@
+{
+  "id": "entanglement-area-law",
+  "entry": {
+    "id": "entanglement-area-law",
+    "title": "Entanglement area law",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [
+      "entanglement area law",
+      "entanglement area laws",
+      "entropy area law",
+      "entropy area laws",
+      "gap-only area law",
+      "area-law bound",
+      "area-law bounds"
+    ],
+    "html": "<p class=\"entry-definition\">An entanglement area law bounds the reduced-state entropy of a region by a constant times the size of its boundary, with a constant uniform over the regions or system sizes covered by the statement. For a pure global state this entropy quantifies entanglement across the cut.</p>\n<p class=\"entry-scope\">PhysProof’s bounded-use circuit theorem establishes such a bound for its circuit-prepared product inputs. The separate claim from a gapped local Hamiltonian alone remains open in <code>uniform_area_law_unconditional</code>. An entropy area law alone does not guarantee efficient classical representation or simulation in higher dimensions. It is distinct from an area law for Wilson-loop expectation values.</p>\n<!--P:entanglement-area-law--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Count the interfaces around a region rather than every site inside it. The bound limits the entropy that can cross this boundary under specified assumptions; it does not identify a material’s ground state or supply an efficient simulation algorithm.</p></div></details><!--/P-->\n<p>Source: <code>PhysProof/Targets/GridAreaLaw.lean</code>, <code>PhysProof/Targets/GridCircuitBoundary.lean</code>.</p>\n<p class=\"entry-references\"><a href=\"https://arxiv.org/abs/0808.3773\" target=\"_blank\" rel=\"noopener\">Area-law review</a> · <a href=\"https://arxiv.org/abs/1411.2995\" target=\"_blank\" rel=\"noopener\">Limits of efficient area-law descriptions</a></p>\n",
+    "match_terms": [
+      "entanglement area law",
+      "entanglement area laws",
+      "entropy area law",
+      "entropy area laws",
+      "gap-only area law",
+      "area-law bound",
+      "area-law bounds"
+    ],
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "b549aedc1b7bbcc47613772c88e6f743178a30b4",
+      "source": "PhysProof/Targets/GridAreaLaw.lean",
+      "sources": [
+        "PhysProof/Targets/GridCircuitBoundary.lean"
+      ],
+      "scope": "Definition, assumptions and project scope compared directly with the cited local definitions and theorem statements, which match revision b549aedc1b7b. Source inspection only; no fresh kernel replay or independent experimental validation is claimed."
+    },
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, visible limitations and intuition reviewed together against the materials guide and cited sources."
+    },
+    "source_references": [
+      "PhysProof/Targets/GridAreaLaw.lean",
+      "PhysProof/Targets/GridCircuitBoundary.lean",
+      "https://arxiv.org/abs/0808.3773",
+      "https://arxiv.org/abs/1411.2995"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Targets/GridAreaLaw.lean",
+        "sha256_if_local": "7ae37e1ee60dc381d93b2663ed5a703b9e016f222e0f7566a6b7bfc644242592",
+        "revision_or_access_date": "Git revision b549aedc1b7bbcc47613772c88e6f743178a30b4",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      },
+      {
+        "path_or_url": "PhysProof/Targets/GridCircuitBoundary.lean",
+        "sha256_if_local": "c8222dc43bda7ba948273ef0d456ac56a55fabeed51ecbfc26117b93b60d12e6",
+        "revision_or_access_date": "Git revision b549aedc1b7bbcc47613772c88e6f743178a30b4",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "b549aedc1b7bbcc47613772c88e6f743178a30b4",
+      "source": "PhysProof/Targets/GridAreaLaw.lean",
+      "sources": [
+        "PhysProof/Targets/GridCircuitBoundary.lean"
+      ],
+      "scope": "Definition, assumptions and project scope compared directly with the cited local definitions and theorem statements, which match revision b549aedc1b7b. Source inspection only; no fresh kernel replay or independent experimental validation is claimed."
+    }
+  }
+}

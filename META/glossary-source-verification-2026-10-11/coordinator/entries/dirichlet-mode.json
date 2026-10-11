@@ -1,0 +1,66 @@
+{
+  "id": "dirichlet-mode",
+  "entry": {
+    "id": "dirichlet-mode",
+    "title": "Dirichlet modes and ideal confinement",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [
+      "Dirichlet boundary condition",
+      "Dirichlet boundary conditions",
+      "Dirichlet mode",
+      "Dirichlet modes",
+      "Dirichlet box",
+      "Helmholtz equation",
+      "infinite square well",
+      "ideal quantum well"
+    ],
+    "html": "<p class=\"entry-definition\">A Dirichlet boundary condition prescribes a field’s value at a boundary; homogeneous Dirichlet conditions set it to zero. In the one-dimensional Helmholtz problem $f\\prime\\prime=-k^2f$ with $L>0$, a nonzero twice continuously differentiable profile vanishing at both endpoints has $kL=n\\pi$ for a nonzero integer $n$, hence $|k|\\ge\\pi/L$.</p>\n<p class=\"entry-scope\">The current Lean theorem states the differential equation for a function on all real numbers and imposes the two walls at $0$ and $L$. Its bound is on wavenumber, not directly on energy or frequency. Those predictions need a dispersion relation and physical parameters. Finite barriers, losses, disorder and different boundary conditions require a changed model.</p>\n<!--P:dirichlet-mode--><details><summary>Intuition and limits</summary><div class=\"plain\"><p class=\"plain-text\">Two fixed ends allow standing profiles that fit an integer number of half-waves between them. This constrains the spatial wave pattern. A frequency or energy scale follows only after specifying how that pattern evolves in the physical system.</p></div></details><!--/P-->\n<p>Source: <code>PhysProof/Physics/Quantum/DirichletBox.lean</code>.</p>\n",
+    "match_terms": [
+      "Dirichlet boundary condition",
+      "Dirichlet boundary conditions",
+      "Dirichlet mode",
+      "Dirichlet modes",
+      "Dirichlet box",
+      "Helmholtz equation",
+      "infinite square well",
+      "ideal quantum well"
+    ],
+    "review": {
+      "date": "2026-10-10",
+      "source_revision": "b549aedc1b7bbcc47613772c88e6f743178a30b4",
+      "source": "PhysProof/Physics/Quantum/DirichletBox.lean",
+      "sources": [],
+      "scope": "Definition, assumptions and project scope compared directly with the cited local definitions and theorem statements, which match revision b549aedc1b7b. Source inspection only; no fresh kernel replay or independent experimental validation is claimed."
+    },
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition, visible limitations and intuition reviewed together against the materials guide and cited sources."
+    },
+    "source_references": [
+      "PhysProof/Physics/Quantum/DirichletBox.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/DirichletBox.lean",
+        "sha256_if_local": "08e17f286a2a3356472c49c1c45ec4392808c41de95f0bd2265ce3e01f4f4512",
+        "revision_or_access_date": "Git revision b549aedc1b7bbcc47613772c88e6f743178a30b4",
+        "lines_or_sections": "Earlier source-review record retained unchanged",
+        "supports": "Mechanical identity comparison preserves the earlier review; no new semantic reading claimed."
+      }
+    ],
+    "findings": "Carried forward the prior source review after checking the local source identities. Review date and scope stay historical.",
+    "disposition": "inherited-source-review-with-identity-check",
+    "inherited_review": {
+      "date": "2026-10-10",
+      "source_revision": "b549aedc1b7bbcc47613772c88e6f743178a30b4",
+      "source": "PhysProof/Physics/Quantum/DirichletBox.lean",
+      "sources": [],
+      "scope": "Definition, assumptions and project scope compared directly with the cited local definitions and theorem statements, which match revision b549aedc1b7b. Source inspection only; no fresh kernel replay or independent experimental validation is claimed."
+    }
+  }
+}

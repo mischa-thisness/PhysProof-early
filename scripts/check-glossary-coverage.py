@@ -2,8 +2,8 @@
 """Audit glossary structure, explicit concept coverage, and corpus growth.
 
 --gate fails on malformed entries, broken references, ambiguous automatic
-match terms, missing required concepts, and unregistered papers/source domains.
-New modules within mapped domains and new manuals are advisory review queues.
+match terms, missing required concepts, and unregistered papers, source domains,
+modules and manuals. --require-reviewed also rejects pending or stale reviews.
 --corpus additionally inventories prose occurrences (not semantic completeness).
 The stable legacy result keys are retained for regime/end-session consumers.
 """
@@ -156,6 +156,82 @@ def safe_source(root: Path, value: str) -> bool:
     return not path.is_absolute() and root.resolve() in (root / path).resolve().parents and (root / path).exists()
 
 
+def entry_fingerprint(entry: dict) -> str:
+    """Bind a review to the reader-facing wording and automatic match forms.
+
+    Review/editorial metadata and source locators may be appended without
+    pretending that the entry's scientific content was reviewed again.
+    """
+    content = {k: entry.get(k, [] if k == "code_terms" else None)
+               for k in ("id", "title", "category", "html", "aliases", "match_terms", "code_terms")}
+    return hashlib.sha256(json.dumps(content, ensure_ascii=False, sort_keys=True,
+                                     separators=(",", ":")).encode()).hexdigest()
+
+
+def review_freshness(entry: dict, root: Path = ROOT) -> dict:
+    """Check evidence identity, not whether a human's source judgment is sound.
+
+    Version 1 records retain their historical status. Version 2 adds an exact
+    entry fingerprint, immutable authored receipt, and inspected local source
+    snapshots. HTTPS citations remain dated reviews, not live verification.
+    """
+    review = entry.get("review")
+    result = {"bound": False, "errors": [], "stale": []}
+    if not isinstance(review, dict) or review.get("schema_version", 1) == 1:
+        return result
+    if review.get("schema_version") != 2:
+        result["errors"].append("unsupported source-review schema version")
+        return result
+    result["bound"] = True
+    fingerprint = review.get("content_sha256")
+    if not isinstance(fingerprint, str) or not re.fullmatch(r"[0-9a-f]{64}", fingerprint):
+        result["errors"].append("content_sha256 must be a SHA-256 digest")
+    elif fingerprint != entry_fingerprint(entry):
+        result["stale"].append("entry wording or matching forms changed after review")
+    receipt = review.get("receipt")
+    if not isinstance(receipt, dict):
+        result["errors"].append("review requires an authored receipt path and sha256")
+    else:
+        path, digest = receipt.get("path"), receipt.get("sha256")
+        if not isinstance(path, str) or path.startswith("https://") or not safe_source(root, path) or not (root / path).is_file():
+            result["errors"].append("review receipt must be an existing repository file")
+        elif not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            result["errors"].append("review receipt requires sha256")
+        elif hashlib.sha256((root / path).read_bytes()).hexdigest() != digest:
+            result["errors"].append("authored review receipt changed")
+        else:
+            try:
+                evidence = json.loads((root / path).read_text())
+                if evidence.get("id") != entry.get("id") or entry_fingerprint(evidence.get("entry", {})) != fingerprint:
+                    result["errors"].append("authored receipt does not bind the reviewed entry")
+            except (ValueError, AttributeError, TypeError):
+                result["errors"].append("review receipt must contain the entry ID and reviewed entry")
+    snapshots = review.get("source_snapshots")
+    if not isinstance(snapshots, list):
+        result["errors"].append("source_snapshots must list inspected local files")
+        snapshots = []
+    seen = set()
+    for snapshot in snapshots:
+        if not isinstance(snapshot, dict):
+            result["errors"].append("invalid source snapshot")
+            continue
+        path, digest = snapshot.get("path"), snapshot.get("sha256")
+        if not isinstance(path, str) or path.startswith("https://") or not safe_source(root, path) or not (root / path).is_file():
+            result["errors"].append("snapshot source must be an existing repository file")
+        elif path in seen:
+            result["errors"].append("duplicate source snapshot: " + path)
+        elif not isinstance(digest, str) or not re.fullmatch(r"[0-9a-f]{64}", digest):
+            result["errors"].append("snapshot requires sha256: " + path)
+        else:
+            seen.add(path)
+            if hashlib.sha256((root / path).read_bytes()).hexdigest() != digest:
+                result["stale"].append("source changed: " + path)
+    primary = review.get("source")
+    if isinstance(primary, str) and not primary.startswith("https://") and primary not in seen:
+        result["errors"].append("primary local source lacks an inspected snapshot")
+    return result
+
+
 def audit_entries(entries: object, root: Path = ROOT) -> dict:
     errors: list[dict] = []
     warnings: list[dict] = []
@@ -164,7 +240,8 @@ def audit_entries(entries: object, root: Path = ROOT) -> dict:
     if not isinstance(entries, list):
         return {"errors": [{"code": "entries-type", "term": "", "detail": "entries must be an array"}],
                 "warnings": [], "reviewed_entries": 0, "unreviewed_entries": [],
-                "pending_source_verification": [], "editorial_reviewed_entries": 0, "match_terms": 0, "code_terms": 0}
+                "pending_source_verification": [], "editorial_reviewed_entries": 0, "match_terms": 0, "code_terms": 0,
+                "stale_reviews": [], "evidence_bound_reviews": 0}
     ids = Counter(e.get("id") for e in entries if isinstance(e, dict) and isinstance(e.get("id"), str))
     anchors = set(ids)
     template = root / "dashboard/src/html/glossary-template.html"
@@ -187,6 +264,8 @@ def audit_entries(entries: object, root: Path = ROOT) -> dict:
     prose_terms: set[str] = set()
     code_terms: set[str] = set()
     unreviewed = []
+    stale_reviews = []
+    bound_reviews = 0
     editorial_reviewed = 0
     categories: dict[str, str] = {}
     for i, entry in enumerate(entries):
@@ -279,8 +358,16 @@ def audit_entries(entries: object, root: Path = ROOT) -> dict:
             for source in [review.get("source")] + sources:
                 if not isinstance(source, str) or not safe_source(root, source):
                     error("missing-review-source", str(id), str(source))
-            if len(errors) != before:
+            freshness = review_freshness(entry, root)
+            for detail in freshness["errors"]:
+                error("invalid-review-evidence", str(id), detail)
+            if freshness["stale"]:
+                stale_reviews.append(str(id))
+                warnings.append({"code": "stale-source-review", "term": str(id), "detail": "; ".join(freshness["stale"])})
+            if len(errors) != before or freshness["stale"]:
                 unreviewed.append(str(id))
+            elif freshness["bound"]:
+                bound_reviews += 1
     for term, targets in sorted(matches.items()):
         if len(targets) > 1:
             error("ambiguous-match-term", ", ".join(sorted(targets)), term)
@@ -289,7 +376,8 @@ def audit_entries(entries: object, root: Path = ROOT) -> dict:
     return {"errors": errors, "warnings": warnings, "reviewed_entries": len(entries) - len(unreviewed),
             "unreviewed_entries": unreviewed, "pending_source_verification": unreviewed,
             "editorial_reviewed_entries": editorial_reviewed, "match_terms": len(prose_terms),
-            "code_terms": len(code_terms)}
+            "code_terms": len(code_terms), "stale_reviews": stale_reviews,
+            "evidence_bound_reviews": bound_reviews}
 
 
 def audit_mapping(mapping: object, ids: set[str], inventory: dict, root: Path = ROOT) -> dict:
@@ -319,14 +407,14 @@ def audit_mapping(mapping: object, ids: set[str], inventory: dict, root: Path = 
         result["new_" + kind] = new
         for path in new:
             issue = {"code": "unmapped-" + kind.rstrip("s"), "detail": path}
-            (warnings if kind == "documents" else errors).append(issue)
+            errors.append(issue)
     old_modules = mapping.get("module_inventory", [])
     if not isinstance(old_modules, list) or any(not isinstance(x, str) for x in old_modules):
         errors.append({"code": "invalid-module-inventory", "detail": "expected an array of source module paths"})
         old_modules = []
     result["new_modules"] = sorted(set(inventory["modules"]) - set(old_modules))
     for path in result["new_modules"]:
-        warnings.append({"code": "new-module-review", "detail": path})
+        errors.append({"code": "new-module-review", "detail": path})
     result["retired_modules"] = sorted(set(old_modules) - set(inventory["modules"]))
     return result
 
@@ -466,6 +554,7 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--self-test", action="store_true")
     parser.add_argument("--corpus", action="store_true")
+    parser.add_argument("--require-reviewed", action="store_true", help="fail if any entry has pending or stale source review")
     parser.add_argument("--output", type=Path, help="save the complete JSON receipt")
     args = parser.parse_args(argv[1:])
     if args.self_test:
@@ -479,7 +568,8 @@ def main(argv: list[str]) -> int:
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(a, indent=2, ensure_ascii=False) + "\n")
     print(json.dumps(a, indent=2, ensure_ascii=False) if args.json else render_summary(a) if args.summary else render_report(a))
-    return int(args.gate and a["hard_findings"] > 0)
+    return int(((args.gate or args.require_reviewed) and a["hard_findings"] > 0) or
+               (args.require_reviewed and bool(a["structural"]["pending_source_verification"])))
 
 
 if __name__ == "__main__":

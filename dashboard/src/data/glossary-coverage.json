@@ -1531,6 +1531,18 @@
         "lattice-gauge"
       ],
       "scope": "Required vocabulary for yang mills construction; maps concepts, not every incidental word."
+    },
+    "docs/COORDINATION.md": {
+      "terms": [
+        "coordination-integrator",
+        "path-claim",
+        "verified-handoff",
+        "worktree-isolation",
+        "source-revision",
+        "provenance",
+        "session-capsule"
+      ],
+      "scope": "Explicit worker/integrator ownership, same-host path reservations, exact-tip handoffs, attributed source evidence and separate integration/publication states. Claims do not provide a distributed lock or authenticate role assertions."
     }
   },
   "module_inventory": [
