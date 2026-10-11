@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-09T23:23:28.321919+00:00",
+  "generated": "2026-10-11T00:04:19.996342+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -404,7 +404,7 @@
     {
       "name": "Measurement.addValues_interval_contains",
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 220,
+      "line": 221,
       "unused": [
         "hx",
         "hy"
@@ -417,7 +417,7 @@
     {
       "name": "Measurement.subValues_interval_contains",
       "file": "PhysProof/Validation/Measurement.lean",
-      "line": 302,
+      "line": 303,
       "unused": [
         "hx",
         "hy"
@@ -571,6 +571,19 @@
       "proof_preview": "by         refine hsa.isSymmetric.eigenvalues_antitone     (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) ?_   show (j : \u2115) \u2264 m - 1   have : (j : \u2115) < m := j.i"
     },
     {
+      "name": "energy_from_quantization",
+      "file": "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean",
+      "line": 115,
+      "unused": [
+        "hd",
+        "hshell"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hx : 0 < d ^ 2 + a ^ 2 := by positivity   have hr := Real.sq_sqrt (le_of_lt hx)   have hrp := Real.sqrt_pos.2 hx   have heq : (E * Real.sqrt (d ^ 2 + "
+    },
+    {
       "name": "eq_iff_even_iff_even",
       "file": "PhysProof/Foundations/ComputableAnalysis/SturmCount.lean",
       "line": 187,
@@ -608,6 +621,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   apply Real.exp_le_exp.mpr   apply div_le_div_of_nonneg_right _ (by positivity)   have hsq : r^2 \u2264 s^2 := by nlinarith [sq_abs r,abs_nonneg r]   linarith"
+    },
+    {
+      "name": "ground_polynomial_witness",
+      "file": "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean",
+      "line": 195,
+      "unused": [
+        "ha",
+        "ha1"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hs := Real.sq_sqrt (show 0 \u2264 1 - a ^ 2 by nlinarith)   have hc : (C (Real.sqrt (1 - a ^ 2)) : \u211d[X]) ^ 2 = 1 - (C a) ^ 2 := by     simpa using congrArg"
     },
     {
       "name": "gw170817_total_mass_floor_derived",
@@ -740,6 +766,19 @@
       "proof_preview": "by   have hmax : max x 1 \u2264 1 + x := max_le_iff.2 \u27e8by linarith, by linarith\u27e9   nlinarith"
     },
     {
+      "name": "polynomial_quantization",
+      "file": "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean",
+      "line": 74,
+      "unused": [
+        "hp",
+        "hq"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hpz : p.coeff (N + 1) = 0 := coeff_eq_zero_of_natDegree_lt (by omega)   have hqz : q.coeff (N + 1) = 0 := coeff_eq_zero_of_natDegree_lt (by omega)   h"
+    },
+    {
       "name": "rectangle_in_convex",
       "file": "PhysProof/Analysis/ComplexAnalysis/Residues/Rectangle.lean",
       "line": 62,
@@ -855,6 +894,19 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   unfold ryuTakayanagiEntropy   rw [\u2190 add_div]   apply div_le_div_of_nonneg_right hmin   linarith [setup.G_pos]"
+    },
+    {
+      "name": "scaledBinding_bounds",
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenDiracEnclosure.lean",
+      "line": 64,
+      "unused": [
+        "hgl2",
+        "hgu2"
+      ],
+      "total_hypotheses": 15,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hg := sqrt_bounds (le_trans hgl hgu)     (show gl ^ 2 \u2264 k ^ 2 - x by linarith [hx.2])     (show k ^ 2 - x \u2264 gu ^ 2 by linarith [hx.1])   let d := (N :"
     },
     {
       "name": "singleRail_uniform_geometry_not_binding",
@@ -1632,6 +1684,18 @@
       "proof_preview": "by            refine hsa.isSymmetric.eigenvalues_antitone     (rfl : Module.finrank \u2102 H = Module.finrank \u2102 H) ?_      show Module.finrank \u2102 H - 1 - k \u2264 Module.f"
     },
     {
+      "name": "energy_eq_scaledBinding",
+      "file": "PhysProof/Physics/Quantum/CoulombDiracQuantization.lean",
+      "line": 181,
+      "unused": [
+        "ha"
+      ],
+      "total_hypotheses": 4,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   let d := (N : \u211d) + Real.sqrt (k ^ 2 - a ^ 2)   have hd : 0 \u2264 d := by dsimp [d]; positivity   have hx : 0 < d ^ 2 + a ^ 2 := by positivity   have hs := Real"
+    },
+    {
       "name": "energy_ratio",
       "file": "PhysProof/Validation/ParticlePhysics/SpectralTest.lean",
       "line": 268,
@@ -1716,6 +1780,18 @@
       "proof_preview": "by   induction l generalizing x y s with   | nil =>     refine \u27e8s.state,?_\u27e9     simpa [Store.put,Store.flag] using (Exec.scan_nil       (c := .seq (.atom (.push"
     },
     {
+      "name": "finiteLaguerre_constant_ne_zero",
+      "file": "PhysProof/Physics/Quantum/CoulombDiracPolynomialWitness.lean",
+      "line": 129,
+      "unused": [
+        "hg"
+      ],
+      "total_hypotheses": 3,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rcases hN with rfl | rfl | rfl | rfl <;>     simp only [finiteLaguerre, mul_pow, \u2190 map_pow, coeff_add, coeff_sub, coeff_C_mul,       coeff_X_pow, coeff_C, "
+    },
+    {
       "name": "finrank_span_bottom_eigenvectors",
       "file": "PhysProof/Analysis/Hermitian/CourantFischerMinMax.lean",
       "line": 453,
@@ -1750,6 +1826,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by   rw [condensate_singlevalued_iff] at h   obtain \u27e8n, hn\u27e9 := h   refine \u27e8n, ?_\u27e9   field_simp   linear_combination hn"
+    },
+    {
+      "name": "forwardAdjacent_asymm",
+      "file": "PhysProof/Targets/GridCircuitBoundary.lean",
+      "line": 31,
+      "unused": [
+        "h"
+      ],
+      "total_hypotheses": 1,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   simp only [ForwardAdjacent] at *   omega"
     },
     {
       "name": "fuelCostMin_le",
@@ -2220,6 +2308,18 @@
       "proof_preview": "by   have h_eq : t * yR + (1 - t) * yL - fx = t * (yR - fx) + (1 - t) * (yL - fx) := by ring   rw [h_eq]   calc |t * (yR - fx) + (1 - t) * (yL - fx)|       \u2264 |t"
     },
     {
+      "name": "massCoefficient_pos",
+      "file": "PhysProof/Validation/ParticlePhysics/HydrogenRecoilEnclosure.lean",
+      "line": 27,
+      "unused": [
+        "hr"
+      ],
+      "total_hypotheses": 2,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have hp : 0 < x := by linarith [hx.1]   unfold massCoefficient   positivity"
+    },
+    {
       "name": "mathlib_debt_spectralMeasure_Ici_nonzero_of_excited",
       "file": "PhysProof/Targets/ItFromBitBridge.lean",
       "line": 591,
@@ -2674,6 +2774,18 @@
       "confidence": "low",
       "self_annotated": false,
       "proof_preview": "by simpa [hki] using h.input_eq   args_eq := by intro i; simpa [hka i] using h.args_eq i   clean := by intro j hj; rw [Store.put_tape_other _ (by omega)]; exact"
+    },
+    {
+      "name": "quadraticEnergy_eq_binding",
+      "file": "PhysProof/Physics/Quantum/CoulombFiniteMass.lean",
+      "line": 56,
+      "unused": [
+        "hr"
+      ],
+      "total_hypotheses": 6,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   rw [CoulombDirac.energy_eq_scaledBinding a N k ha]   unfold quadraticEnergy binding massCoefficient reducedMass   field_simp [ne_of_gt (show 0 < 1 + rho by"
     },
     {
       "name": "quantumMutualInfo_nonneg",
@@ -3361,10 +3473,10 @@
     }
   ],
   "stats": {
-    "total_findings": 272,
+    "total_findings": 281,
     "findings_with_3plus": 17,
     "high_confidence": 15,
-    "low_confidence": 257,
+    "low_confidence": 266,
     "high_confidence_3plus": 3
   }
 }

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-10T19:16:32.433441Z",
-  "source_revision": "87cb6529cb3d5eb119eb0c639c8f0d9f33bc5ad8",
+  "generated_at": "2026-10-11T00:20:50.249090Z",
+  "source_revision": "868324ce8a66ec9b2bd4b76bf2965c5a9459ef0c",
   "sessions": {
     "913": {
       "id": "s913-outcome-retrospective-s916",
@@ -2354,41 +2354,37 @@
     },
     "936": {
       "schema_version": 1,
-      "id": "s936-codex-papers-plain-language",
+      "id": "s936-codex-materials-technology-paper",
       "kind": "session",
       "author": "Codex",
       "session_id": "936",
-      "investigation_id": "papers-plain-language",
-      "title": "Plain-language explanations for all 66 sections of two papers",
-      "outcome": "Prepared and independently reviewed 40 explanations for Compassionate Intelligence and 26 for The Heritable Whole. Each has an analogy fidelity rating, justification and explicit limit; local browser contracts and the refreshed Heritable PDF pass.",
+      "investigation_id": "materials-technology-paper",
+      "title": "From Proof to Prototype connects six results to testable device models",
+      "outcome": "Created an interactive applications guide with source-pinned claim audit, six inspected cases and three laboratories. The isolated full Lean build passed 8996 jobs and 20 paper browser checks passed. Publication remains pending at this checkpoint.",
       "changes": [
-        "Added section-by-section reading explanations and downloadable Markdown guides while preserving both scientific source manuscripts.",
-        "Added shared exact-heading validation, accessible disclosure controls, print restoration and responsive browser checks.",
-        "Corrected a pre-existing rendering error in Heritable Whole threshold subscripts."
+        "Added entanglement, CHSH and Landauer interactive laboratories with explicit physical scope.",
+        "Added six source-linked application dossiers and visible silicon, area-law and discovery limitations.",
+        "Registered the paper in the Papers catalogue, reading guide and glossary."
       ],
-      "uncertainty": "Analogy ratings are editorial judgments, not calibrated probabilities or grades of the scientific evidence. These checks add no experiment, theorem or evidence of artificial subjective experience. Live publication is checked separately after deployment.",
-      "next_decision": "Revise an explanation if a reader identifies a misleading comparison or a source section changes; the renderer rejects incomplete section coverage.",
+      "uncertainty": "No new experiment, new material or independently confirmed physical prediction was established; publication is checked separately.",
+      "next_decision": "Verify the narrow deployed Worker and public paper readback while preserving concurrent site changes.",
       "evidence": [
         {
-          "label": "Independent review of all66 explanations",
-          "path": "META/papers-plain-language-2026-10-10/content-review.json"
+          "label": "Authored technical record",
+          "path": "META/materials-technology-2026-10-10/journal.md"
         },
         {
-          "label": "Responsive accessible reading contract",
-          "path": "META/papers-plain-language-2026-10-10/local-contract.json"
+          "label": "Full incremental build",
+          "path": "META/materials-technology-2026-10-10/build.json"
         },
         {
-          "label": "Final PDF text and visual review",
-          "path": "META/papers-plain-language-2026-10-10/pdf-review.json"
-        },
-        {
-          "label": "Preserved scientific manuscripts and archived artifacts",
-          "path": "META/papers-plain-language-2026-10-10/original-artifacts.json"
+          "label": "Local browser checks",
+          "path": "META/materials-technology-2026-10-10/local-browser.json"
         }
       ],
-      "recorded_at": "2026-10-10T18:36:53.761047Z",
+      "recorded_at": "2026-10-10T18:49:32.656844Z",
       "evidence_valid": true,
-      "record_path": "JOURNAL/continuity/s936-codex-papers-plain-language.json",
+      "record_path": "JOURNAL/continuity/s936-codex-materials-technology-paper.json",
       "conflict": true,
       "records": [
         {
@@ -2512,6 +2508,97 @@
           "evidence_valid": true,
           "record_path": "JOURNAL/continuity/s936-codex-heritable-whole-paper-local-outcome.json",
           "conflict": true
+        },
+        {
+          "schema_version": 1,
+          "kind": "session",
+          "author": "Codex",
+          "session_id": "936",
+          "investigation_id": "graph-decoration-removal",
+          "title": "Graph decorations removed and verified live",
+          "outcome": "The public graph page no longer renders the lens icon or animated sidebar mascot. The existing user browser tab was refreshed and both selectors returned zero matches.",
+          "changes": [
+            "Removed the two SVG decorations and their unused animation handlers and styles from four dashboard source files.",
+            "Published a UI-only Worker update preserving deployed data, Worker settings and existing bindings."
+          ],
+          "uncertainty": "This UI-only publication did not regenerate live proof data or establish new Lean-build or header-freshness evidence. The source changes remain in the working tree for integration with the ongoing session.",
+          "next_decision": "Include the four source edits in the next repository integration so future source deployments retain the removal.",
+          "evidence": [
+            {
+              "label": "Deployment and verification record",
+              "path": "META/graph-decoration-removal-2026-10-09/README.md"
+            },
+            {
+              "label": "Exact Worker and public DOM receipt",
+              "path": "META/graph-decoration-removal-2026-10-09/verification.json"
+            }
+          ],
+          "id": "24350187-55a2-4653-88b5-e5bd592a3e3d",
+          "recorded_at": "2026-10-10T01:17:47.856147Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/24350187-55a2-4653-88b5-e5bd592a3e3d.json",
+          "conflict": false
+        },
+        {
+          "schema_version": 1,
+          "kind": "session",
+          "author": "Codex",
+          "session_id": "936",
+          "investigation_id": "header-refinement",
+          "title": "Compact live header published and verified",
+          "outcome": "Removed the Live asterisk and metrics divider, moved the subtitle below a compact 38 px identity/navigation row, and published matching rainbow text/border colors during recent activity. Verified in the user browser.",
+          "changes": [
+            "Updated three dashboard source files and removed the unused asterisk timer.",
+            "Published 27 uniquely matched UI changes while preserving deployed backend, data, settings and bindings."
+          ],
+          "uncertainty": "This UI-only publication does not establish new Lean-build or proof-data freshness evidence. Source edits await the ongoing session integration.",
+          "next_decision": "Include the header source edits together with the preceding graph decoration removal in the next repository integration.",
+          "evidence": [
+            {
+              "label": "Deployment and checks",
+              "path": "META/header-refinement-2026-10-09/README.md"
+            },
+            {
+              "label": "Exact Worker and public DOM receipt",
+              "path": "META/header-refinement-2026-10-09/verification.json"
+            }
+          ],
+          "id": "0996bbd4-5bbb-4f93-81cb-7030633925af",
+          "recorded_at": "2026-10-10T01:29:16.804394Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/0996bbd4-5bbb-4f93-81cb-7030633925af.json",
+          "conflict": false
+        },
+        {
+          "schema_version": 1,
+          "kind": "session",
+          "author": "Codex",
+          "session_id": "936",
+          "investigation_id": "compact-header-stats",
+          "title": "Header stats compacted and verified live",
+          "outcome": "Expanded stats at the user viewport shrank from 287.59 to 140.30 px while retaining all 19 visible metrics. Live browser reloaded and expansion restored.",
+          "changes": [
+            "Reduced panel padding, row gaps and metric chip spacing in design-system.js.",
+            "Moved the expanded collapse control beside the heading and improved responsive panel proportions.",
+            "Published CSS-only Worker changes and verified exact readback."
+          ],
+          "uncertainty": "This UI-only update does not establish new Lean-build or proof-data freshness evidence. Source edits await the ongoing session integration.",
+          "next_decision": "Include the compact-stats CSS with the preceding header and graph-decoration edits in repository integration.",
+          "evidence": [
+            {
+              "label": "Deployment and validation record",
+              "path": "META/compact-header-stats-2026-10-09/README.md"
+            },
+            {
+              "label": "Exact artifact and browser measurements",
+              "path": "META/compact-header-stats-2026-10-09/verification.json"
+            }
+          ],
+          "id": "22cc2864-9f1c-4efe-9995-8e1597a961be",
+          "recorded_at": "2026-10-10T01:37:23.566805Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/22cc2864-9f1c-4efe-9995-8e1597a961be.json",
+          "conflict": false
         },
         {
           "schema_version": 1,
@@ -2786,6 +2873,41 @@
           "evidence_valid": true,
           "record_path": "JOURNAL/continuity/s936-codex-papers-plain-language.json",
           "conflict": false
+        },
+        {
+          "schema_version": 1,
+          "id": "s936-codex-materials-technology-paper",
+          "kind": "session",
+          "author": "Codex",
+          "session_id": "936",
+          "investigation_id": "materials-technology-paper",
+          "title": "From Proof to Prototype connects six results to testable device models",
+          "outcome": "Created an interactive applications guide with source-pinned claim audit, six inspected cases and three laboratories. The isolated full Lean build passed 8996 jobs and 20 paper browser checks passed. Publication remains pending at this checkpoint.",
+          "changes": [
+            "Added entanglement, CHSH and Landauer interactive laboratories with explicit physical scope.",
+            "Added six source-linked application dossiers and visible silicon, area-law and discovery limitations.",
+            "Registered the paper in the Papers catalogue, reading guide and glossary."
+          ],
+          "uncertainty": "No new experiment, new material or independently confirmed physical prediction was established; publication is checked separately.",
+          "next_decision": "Verify the narrow deployed Worker and public paper readback while preserving concurrent site changes.",
+          "evidence": [
+            {
+              "label": "Authored technical record",
+              "path": "META/materials-technology-2026-10-10/journal.md"
+            },
+            {
+              "label": "Full incremental build",
+              "path": "META/materials-technology-2026-10-10/build.json"
+            },
+            {
+              "label": "Local browser checks",
+              "path": "META/materials-technology-2026-10-10/local-browser.json"
+            }
+          ],
+          "recorded_at": "2026-10-10T18:49:32.656844Z",
+          "evidence_valid": true,
+          "record_path": "JOURNAL/continuity/s936-codex-materials-technology-paper.json",
+          "conflict": false
         }
       ]
     }
@@ -2977,6 +3099,42 @@
         "9578f19d-7e39-4743-905c-87cc8f0d00f4",
         "7608b91f-667f-454f-a812-2948831a84a2",
         "b392576a-60c6-4cd0-a89d-83cdd5454016"
+      ]
+    },
+    {
+      "schema_version": 1,
+      "author": "Codex",
+      "session_id": "936",
+      "investigation_id": "materials-technology-paper",
+      "recorded_at": "2026-10-10T18:57:18.653208Z",
+      "id": "s936-codex-materials-technology-investigation",
+      "kind": "investigation",
+      "title": "Physical applications and predictive reach of PhysProof",
+      "question": "Which inspected PhysProof results constrain material or device experiments, and can their assumptions be made inspectable in a creative Papers page?",
+      "session_ids": [
+        "936"
+      ],
+      "targets": [
+        "Papers/materials-technology",
+        "dashboard Papers catalogue"
+      ],
+      "status": "answered",
+      "evidence": [
+        {
+          "label": "Source-linked applications and audit",
+          "path": "Papers/materials-technology/claim-audit.json"
+        },
+        {
+          "label": "Authored scope and review",
+          "path": "META/materials-technology-2026-10-10/journal.md"
+        }
+      ],
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s936-codex-materials-technology-investigation.json",
+      "effective_status": "verified",
+      "conflict": false,
+      "followup_ids": [
+        "s936-codex-materials-technology-publication"
       ]
     }
   ],
@@ -6358,9 +6516,57 @@
       "evidence_valid": true,
       "record_path": "JOURNAL/continuity/f6d24d6b-a6bd-43c0-b4e8-a2590b348935.json",
       "subject_key": "{\"id\":\"1fb7c687-b1d9-431e-9c81-d8d3ec244b80\",\"kind\":\"event\"}",
-      "match_status": "unresolved",
-      "matched_event_ids": [],
+      "match_status": "identified",
+      "matched_event_ids": [
+        "1fb7c687-b1d9-431e-9c81-d8d3ec244b80"
+      ],
       "matched_record_ids": [],
+      "conflict": false
+    },
+    {
+      "schema_version": 1,
+      "author": "Codex",
+      "session_id": "936",
+      "investigation_id": "materials-technology-paper",
+      "recorded_at": "2026-10-10T18:57:18.653208Z",
+      "id": "s936-codex-materials-technology-publication",
+      "kind": "followup",
+      "subject": {
+        "kind": "investigation",
+        "id": "materials-technology-paper"
+      },
+      "status": "verified",
+      "summary": "Published From Proof to Prototype and its Papers catalogue entry. Exact Worker readback matched the reviewed candidate; public HTML matched after removing the documented Cloudflare challenge injection, and Markdown/JSON downloads matched exactly. Production passed 20 page checks, 7 gallery checks and all hard dashboard smoke assertions. Existing routes and settings were preserved. No Lean theorem was changed and no new physical experiment was performed.",
+      "evidence": [
+        {
+          "label": "Public page",
+          "url": "https://physproof.thisness.us/materials-technology"
+        },
+        {
+          "label": "Exact control-plane readback",
+          "path": "META/materials-technology-2026-10-10/publication/control-plane-readback.json"
+        },
+        {
+          "label": "Public route readback",
+          "path": "META/materials-technology-2026-10-10/publication/production-public-readback.json"
+        },
+        {
+          "label": "Production interactions",
+          "path": "META/materials-technology-2026-10-10/publication/production-materials-test.log"
+        },
+        {
+          "label": "Heartbeat preserving prior entries",
+          "path": "META/materials-technology-2026-10-10/heartbeat-readback.json"
+        }
+      ],
+      "evidence_valid": true,
+      "record_path": "JOURNAL/continuity/s936-codex-materials-technology-publication.json",
+      "subject_key": "{\"id\":\"materials-technology-paper\",\"kind\":\"investigation\"}",
+      "match_status": "identified",
+      "matched_event_ids": [],
+      "matched_record_ids": [
+        "s936-codex-materials-technology-investigation"
+      ],
       "conflict": false
     }
   ],
@@ -22853,6 +23059,182 @@
       "attribution": "explicit"
     },
     {
+      "type": "lakebuild",
+      "target": "Physics.Quantum.GridRegionState",
+      "message": "FAIL 6s · 7 errors · error: GridRegionState.lean:40:88: unsolved goals error: GridRegionState.lean:60:61: unsolved goals ",
+      "timestamp": "2026-10-09T23:26:38.222970+00:00",
+      "git_hash": "f44263ab6",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "478ade4a-9135-41d9-a486-b20a73f5f09d",
+      "session_id": "935",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "phase_d",
+      "message": "end: pushed 59bdcb08e to Forgejo",
+      "timestamp": "2026-10-09T23:26:58.920800+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "340f5cd6-facf-4960-ae43-21507503fdb4",
+      "session_id": "935",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "session_end",
+      "target": "935",
+      "message": "session complete. 10 open, 650 done",
+      "timestamp": "2026-10-09T23:26:59.003938+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "e537c4c9-ae3c-4f3b-9f36-871e92576e46",
+      "session_id": "935",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Physics.Quantum.GridBellControl",
+      "message": "FAIL 8s · 6 errors · error: GridBellControl.lean:75:4: Unknown constant `MState.traceRight_pure_MES` error: GridBellControl.lean:70:61: unsolved goals ",
+      "timestamp": "2026-10-09T23:27:34.391211+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "67bdf7f0-0bad-45a8-a78e-46258cb82c3f",
+      "session_id": "935",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Physics.Quantum.GridBellControl",
+      "message": "PASS 6s · 9997 lines · 86 warn · 0 sorry",
+      "timestamp": "2026-10-09T23:27:57.067556+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "f2576e69-c581-4bf5-b1ac-616d58c161e4",
+      "session_id": "935",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Physics.Quantum.GridBellGate",
+      "message": "FAIL 31s · 6 errors · error: GridBellGate.lean:68:2: 'change' tactic failed, pattern error: GridBellGate.lean:98:0: assert_pure_kernel failed: 'PhysProof.GridQuantumState.liftLocal_productGround_of_column' depends on non-standard axiom(s) [sorryAx] (only propext, Classical.choice, Quot.sound are allowed). ",
+      "timestamp": "2026-10-09T23:28:57.878978+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "ce2d391b-b50f-4dc9-9693-3de97c796a36",
+      "session_id": "935",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Physics.Quantum.GridBellGate",
+      "message": "PASS 11s · 10014 lines · 86 warn · 0 sorry",
+      "timestamp": "2026-10-09T23:30:00.015355+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "42d8622a-d8c2-4176-9021-90f9270c96d6",
+      "session_id": "935",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 52s · 46181 lines · 5278 warn · 0 sorry",
+      "timestamp": "2026-10-09T23:30:54.668379+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "fcb827e8-5f81-4019-9266-187c13ed107e",
+      "session_id": "935",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "dashboard_freshness_fail",
+      "message": "session 935: post-publish freshness check exit 2: Roadmap page=INSTRUMENT",
+      "timestamp": "2026-10-09T23:35:19.088544+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "84d2367e-94ff-4631-8d14-f05473c92853",
+      "session_id": "935",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "complete",
+      "message": "session 935 complete: +0 proofs, 650 done, 955s",
+      "timestamp": "2026-10-09T23:35:49.225656+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 1,
+      "event_id": "fc4dc275-9e7f-4a83-a49b-e9a10fbb6bd1",
+      "session_id": "935",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "loop_deploy_fail",
+      "message": "make deploy failed after the iteration",
+      "timestamp": "2026-10-09T23:44:40.510317+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "d8281eee-a5fc-4903-bfb4-0f4c7923d48a",
+      "session_id": "935",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "calibration",
+      "target": "loop_iter_2",
+      "message": "[auto] iteration 1 closed (2 manual cognitive events, floor 10): Constructed unique concrete Coulomb realization and charge injectivity; 665-module replay clean; original wrapper awaits proposal approval",
+      "timestamp": "2026-10-09T23:45:00.676419+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "event_id": "07f863b1-c1af-43f5-aa1b-181e9df06f53",
+      "session_id": "935",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "pipeline_step",
+      "target": "regime",
+      "message": "PROOF: all-pillars-shaped campaign: pillar=riemann has 1 blocker(s); see release-audit.py --what-blocks riemann",
+      "timestamp": "2026-10-09T23:45:02.894098+00:00",
+      "git_hash": "59bdcb08e",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "7dbdd95b-6382-4d12-9cdd-954930f71aac",
+      "session_id": "935",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
       "type": "session_start",
       "target": "session_936",
       "message": "session 936 starting",
@@ -23192,6 +23574,493 @@
       "session_id": "936",
       "investigation_id": "experimental-validation-expansion",
       "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 12s · 46192 lines · 5278 warn · 0 sorry",
+      "timestamp": "2026-10-10T00:34:11.168916+00:00",
+      "git_hash": "d558cd5f9",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "34535ebb-a842-4761-82f4-85335d4b449c",
+      "session_id": "936",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 3055s · 36332 lines · 5278 warn · 0 sorry [Complete detached compiler metadata refresh for Heritable Whole publication]",
+      "timestamp": "2026-10-10T02:20:28.549946+00:00",
+      "git_hash": "d558cd5f9",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "86a7ddc6-5f99-4e16-854b-3615e290e720",
+      "session_id": "936",
+      "investigation_id": "heritable-whole-paper-2026-10-09",
+      "agent": "Codex paper coordinator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 4s · 36330 lines · 5278 warn · 0 sorry [Bind complete Lean build evidence to final Heritable Whole integration commit]",
+      "timestamp": "2026-10-10T02:21:26.495416+00:00",
+      "git_hash": "d558cd5f9",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "e94f6ffa-6ae5-44a0-8900-194fc82f3ced",
+      "session_id": "936",
+      "investigation_id": "heritable-whole-paper-2026-10-09",
+      "agent": "Codex paper coordinator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 131s · 46222 lines · 5279 warn · 0 sorry [Merged paper, published ledger and validation integration]",
+      "timestamp": "2026-10-10T02:37:39.967327+00:00",
+      "git_hash": "d558cd5f9",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "abc1fda3-6387-4b86-9850-8cea84455d49",
+      "session_id": "936",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 4s · 46222 lines · 5279 warn · 0 sorry [Final merged publication revision]",
+      "timestamp": "2026-10-10T02:46:33.381674+00:00",
+      "git_hash": "d558cd5f9",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "3bf24818-8e83-4154-a16f-d2decf4fafa4",
+      "session_id": "936",
+      "investigation_id": "heritable-whole-paper-2026-10-09",
+      "agent": "Codex paper coordinator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 2s · 46222 lines · 5279 warn · 0 sorry [Final merged publication revision]",
+      "timestamp": "2026-10-10T02:46:49.552253+00:00",
+      "git_hash": "d558cd5f9",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "582e3df5-b6a3-48b1-9173-3cc5ac03b023",
+      "session_id": "936",
+      "investigation_id": "heritable-whole-paper-2026-10-09",
+      "agent": "Codex paper coordinator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "retro:full",
+      "message": "[auto] 142m of build/attempt activity, no reasoning event on full",
+      "timestamp": "2026-10-10T02:52:05.877049+00:00",
+      "git_hash": "d558cd5f9",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "48a270d1-78f1-4c05-82bc-680618c1b65d",
+      "session_id": "936",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 3s · 46222 lines · 5279 warn · 0 sorry [Completion record integration; unchanged Lean source]",
+      "timestamp": "2026-10-10T02:56:49.459945+00:00",
+      "git_hash": "d558cd5f9",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "233302ea-afe6-4cec-a829-f3667e831d21",
+      "session_id": "936",
+      "investigation_id": "heritable-whole-paper-2026-10-09",
+      "agent": "Codex paper coordinator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 2s · 46222 lines · 5279 warn · 0 sorry",
+      "timestamp": "2026-10-10T03:06:00.623994+00:00",
+      "git_hash": "d558cd5f9",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "efda7ebc-b7b8-48d8-85d7-d4c82004112a",
+      "session_id": "936",
+      "investigation_id": "heritable-whole-paper-2026-10-09",
+      "agent": "Codex paper coordinator",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "honest-ledger-evidence",
+      "message": "Full isolated Lean build passed (8989 jobs). Reviewing five false metadata flags separately from four passing controls; the fine-structure transposition passes the wide catalogue band but fails its tight control.",
+      "timestamp": "2026-10-10T03:09:13.720543+00:00",
+      "git_hash": "d558cd5f9",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "a4fb4b3d-a848-46c1-8c8b-65ea365dc2d3",
+      "session_id": "936",
+      "investigation_id": "honest-ledger-evidence",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "milestone",
+      "target": "honest-ledger-evidence",
+      "message": "Integrated the signed Honest Ledger source and nine bound source audits into main at 3c2285bbbf. Full isolated Lean build: 8989 jobs; browser: 83 assertions, zero runtime errors. Preserved 227 unrelated pending files byte-for-byte. Normal source deployment is next.",
+      "timestamp": "2026-10-10T03:26:06.324009+00:00",
+      "git_hash": "3c2285bbb",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "1fb7c687-b1d9-431e-9c81-d8d3ec244b80",
+      "session_id": "936",
+      "investigation_id": "honest-ledger-evidence",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "hydrogen-correction-bridge",
+      "message": "The pure Rydberg ratio leaves a 5.385 GHz correction combination. We are deriving the relativistic contribution from an explicit Coulomb model and keeping its numerical remainder separate from the measured residual; full radiative QED remains a distinct obligation.",
+      "timestamp": "2026-10-10T03:27:27.064179+00:00",
+      "git_hash": "3c2285bbb",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "07fb08fb-577b-4c24-984e-69f4453fa310",
+      "session_id": "936",
+      "investigation_id": "hydrogen-correction-bridge",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Physics.Quantum.CoulombDiracQuantization",
+      "message": "FAIL 13s · 3 errors · error: no such file or directory (error code: 4294967294) error: CoulombDiracQuantization.lean: bad import 'PhysProof.Util.AssertNoSorry'  [Hydrogen radial quantization: coefficient extraction]",
+      "timestamp": "2026-10-10T03:30:18.550527+00:00",
+      "git_hash": "3c2285bbb",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "ab1a0c2a-49e5-42a5-8152-2884a5cf3ea4",
+      "session_id": "936",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Physics.Quantum.CoulombDiracQuantization",
+      "message": "PASS 16s · 45 lines · 5 warn · 0 sorry",
+      "timestamp": "2026-10-10T03:33:59.521766+00:00",
+      "git_hash": "3c2285bbb",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "a8103e48-13e5-4bde-8a9d-a2a03222ff0c",
+      "session_id": "936",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Computable.HydrogenDiracEnclosure",
+      "message": "FAIL 8s · 4 errors · error: HydrogenDiracEnclosure.lean:89:61: unsolved goals error: HydrogenDiracEnclosure.lean:91:36: unsolved goals ",
+      "timestamp": "2026-10-10T03:35:29.302032+00:00",
+      "git_hash": "3c2285bbb",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "4698c51f-b1c4-4157-b250-3d272b3ed4f1",
+      "session_id": "936",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Computable.HydrogenDiracEnclosure",
+      "message": "PASS 5s · 54 lines · 6 warn · 0 sorry",
+      "timestamp": "2026-10-10T03:36:30.523005+00:00",
+      "git_hash": "3c2285bbb",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "d0602d70-9cd6-4045-8502-47074c2aedf1",
+      "session_id": "936",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.ParticlePhysics.Hydrogen2026Test",
+      "message": "PASS 18s · 4898 lines · 651 warn · 0 sorry",
+      "timestamp": "2026-10-10T03:39:19.889268+00:00",
+      "git_hash": "3c2285bbb",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "7376dd6e-9763-4249-8e36-3f5f46d7a9d6",
+      "session_id": "936",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "retro:hydrogen-correction-bridge",
+      "message": "[auto] 3 attempts on hydrogen-correction-bridge without a proof — build error: FAIL 8s · 4 errors · error: HydrogenDiracEnclosure.lean:89:61: unsolved goals error: HydrogenDiracEnclosure.lean:91:36: unsolved goals",
+      "timestamp": "2026-10-10T03:41:52.031924+00:00",
+      "git_hash": "3c2285bbb",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "aef88ef0-1bcb-4ab4-9583-10278bc15f92",
+      "session_id": "936",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "retro:Validation.ParticlePhysics.Hydrogen2026Test",
+      "message": "[auto] 11m of build/attempt activity, no reasoning event on Validation.ParticlePhysics.Hydrogen2026Test — build error: FAIL 8s · 4 errors · error: HydrogenDiracEnclosure.lean:89:61: unsolved goals error: HydrogenDiracEnclosure.lean:91:36: unsolved goals",
+      "timestamp": "2026-10-10T03:41:52.915451+00:00",
+      "git_hash": "3c2285bbb",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "e99e97a4-d2a6-478b-ae29-874cd762a196",
+      "session_id": "936",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.Unified",
+      "message": "PASS 14s · 13661 lines · 1747 warn · 0 sorry",
+      "timestamp": "2026-10-10T03:42:12.638680+00:00",
+      "git_hash": "3c2285bbb",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "56dc6697-9cf0-4a41-a264-027e1e763c4c",
+      "session_id": "936",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "hydrogen-correction-bridge",
+      "message": "Kernel-checked interval arithmetic now bounds the one-body Dirac contribution at 4.323419–4.323422 GHz. The same two measured intervals still require another 1.062022–1.062026 GHz. The residual is a requirement for further state-dependent physics, not a fitted prediction or isolated Lamb shift.",
+      "timestamp": "2026-10-10T03:43:08.059365+00:00",
+      "git_hash": "3c2285bbb",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "3f4ccf1c-d8c4-483f-ba2b-a0fe5bead5d1",
+      "session_id": "936",
+      "investigation_id": "hydrogen-correction-bridge",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 30s · 36427 lines · 5284 warn · 0 sorry [Integrate hydrogen radial witnesses, exact correction enclosure and unified theorem]",
+      "timestamp": "2026-10-10T03:45:48.255858+00:00",
+      "git_hash": "3c2285bbb",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "bb4b0991-aeda-4f91-aecd-0ced5106e3f7",
+      "session_id": "936",
+      "investigation_id": "hydrogen-correction-bridge",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 43s · 36428 lines · 5284 warn · 0 sorry [Expose every hydrogen numerical claim in the unified certificate]",
+      "timestamp": "2026-10-10T03:49:26.148687+00:00",
+      "git_hash": "3c2285bbb",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "c2a97ce2-88c6-421e-99ef-b46311208b5b",
+      "session_id": "936",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "hydrogen-finite-mass",
+      "message": "Derive the displayed CODATA finite-mass terms and test the hydrogen centroid ratio. The omitted recoil and radiative remainder stays explicit.",
+      "timestamp": "2026-10-10T18:35:35.549783+00:00",
+      "git_hash": "48ee95d0d",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "3f3dc38d-3402-41f5-aee1-95a54c9a2150",
+      "session_id": "936",
+      "investigation_id": "hydrogen-finite-mass",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "glossary-audit",
+      "message": "The 540-entry glossary audit found source drift: mass gap excluded continuous spectrum, graph spectral gap conflated disconnected graphs, and retired axiom descriptions remained current. Shared popups will preserve complete definitions and their limits.",
+      "timestamp": "2026-10-10T18:37:29.568053+00:00",
+      "git_hash": "48ee95d0d",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "event_id": "551aa844-5f53-448d-8c3e-a4a65d45f451",
+      "session_id": "936",
+      "investigation_id": "glossary-audit-2026-10-10",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "strategy",
+      "target": "materials-technology-paper",
+      "message": "Building a materials and technology paper around exact Lean statements, derived experimental bounds and explicit model limits. The new circuit boundary result and the sharp CHSH uncertainty certificate are the strongest current candidates.",
+      "timestamp": "2026-10-10T18:39:05.210394+00:00",
+      "git_hash": "48ee95d0d",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "504f4bc6-db97-40c2-9429-11e995ae28e1",
+      "session_id": "936",
+      "investigation_id": "materials-technology-paper",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "discovery",
+      "target": "glossary_definitions",
+      "message": "The full Lean build passed8996 jobs. Glossary audit expanded the catalog and corrected scientific scope; actual Worker browser tests caught a secondary-bundling helper leak that isolated tests missed. The popup is being built as its own client, and Atlas now preserves full definitions with their limits. Like checking the installed instrument after calibrating its parts, the page test caught an integration fault; the comparison does not certify every scientific definition.",
+      "timestamp": "2026-10-10T18:49:40.847208+00:00",
+      "git_hash": "48ee95d0d",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "75835bc9-5203-4f58-8ee2-43a440236581",
+      "session_id": "936",
+      "investigation_id": "glossary-audit-2026-10-10",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "stuck",
+      "target": "retro:materials-technology-paper",
+      "message": "[auto] 5 attempts on materials-technology-paper without a proof — build error: FAIL 8s · 4 errors · error: HydrogenDiracEnclosure.lean:89:61: unsolved goals error: HydrogenDiracEnclosure.lean:91:36: unsolved goals",
+      "timestamp": "2026-10-10T18:50:25.199752+00:00",
+      "git_hash": "48ee95d0d",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "3cb823a3-dbe0-4718-b380-a87d2b86ff37",
+      "session_id": "936",
+      "attribution": "explicit"
+    },
+    {
+      "type": "struggle",
+      "target": "retro:session",
+      "message": "[auto] 22 work events over 554 min with no proved — this is hard",
+      "timestamp": "2026-10-10T18:50:26.027837+00:00",
+      "git_hash": "48ee95d0d",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 2,
+      "event_id": "b137ce49-d832-4993-bbbe-e1be423c2fca",
+      "session_id": "936",
+      "attribution": "explicit"
+    },
+    {
+      "type": "explain",
+      "target": "materials-technology-paper",
+      "message": "The page separates predictive constraints from discoveries: a circuit crossing count bounds actual entanglement, while the CHSH certificate has the exact interval threshold 35/18. Landauer and Josephson examples retain their physical assumptions; the silicon theorem remains a toy-model witness.",
+      "timestamp": "2026-10-10T18:51:08.882785+00:00",
+      "git_hash": "48ee95d0d",
+      "branch": "main",
+      "channel": "activity",
+      "depth": 1,
+      "event_id": "5218e247-66ea-452e-85a5-78af3d0edf90",
+      "session_id": "936",
+      "investigation_id": "materials-technology-paper",
+      "agent": "Codex",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Validation.Unified",
+      "message": "PASS 163s · 23032 lines · 1747 warn · 0 sorry",
+      "timestamp": "2026-10-10T18:57:39.470437+00:00",
+      "git_hash": "48ee95d0d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "f41746fd-1ef8-4cfe-8bb7-0971b0bb8770",
+      "session_id": "936",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "Computable.HydrogenDiracEnclosure",
+      "message": "PASS 8s · 2399 lines · 5 warn · 0 sorry",
+      "timestamp": "2026-10-10T18:58:03.396069+00:00",
+      "git_hash": "48ee95d0d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "a1488875-1835-4d2b-9774-b2e5a002aa09",
+      "session_id": "936",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 43s · 46321 lines · 5285 warn · 0 sorry",
+      "timestamp": "2026-10-10T19:00:24.323940+00:00",
+      "git_hash": "48ee95d0d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "63700f4f-e1a3-4679-9fd2-bf2ed1b13887",
+      "session_id": "936",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 32s · 46323 lines · 5285 warn · 0 sorry",
+      "timestamp": "2026-10-10T19:05:41.796105+00:00",
+      "git_hash": "48ee95d0d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "b81b13b7-b6ab-4cf1-bc45-7f709e27e8de",
+      "session_id": "936",
+      "attribution": "explicit"
+    },
+    {
+      "type": "lakebuild",
+      "target": "full",
+      "message": "PASS 14s · 46323 lines · 5285 warn · 0 sorry",
+      "timestamp": "2026-10-10T19:23:34.442921+00:00",
+      "git_hash": "48ee95d0d",
+      "branch": "main",
+      "channel": "lifecycle",
+      "depth": 2,
+      "event_id": "beec5052-7c1c-4067-b952-1939c429e82d",
+      "session_id": "936",
       "attribution": "explicit"
     }
   ],

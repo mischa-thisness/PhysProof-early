@@ -1,10 +1,22 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-10-10T19:16:32.179970+00:00",
-  "source_revision": "87cb6529cb3d5eb119eb0c639c8f0d9f33bc5ad8",
+  "generated_at": "2026-10-11T00:20:50.065239+00:00",
+  "source_revision": "868324ce8a66ec9b2bd4b76bf2965c5a9459ef0c",
   "session_activity": {
     "status": "available",
     "items": [
+      {
+        "id": "s936-codex-materials-technology-paper",
+        "session_id": "936",
+        "title": "From Proof to Prototype connects six results to testable device models",
+        "outcome": "Created an interactive applications guide with source-pinned claim audit, six inspected cases and three laboratories. The isolated full Lean build passed 8996 jobs and 20 paper browser checks passed. Publication remains pending at this checkpoint.",
+        "author": "Codex",
+        "recorded_at": "2026-10-10T18:49:32.656844Z",
+        "record_path": "JOURNAL/continuity/s936-codex-materials-technology-paper.json",
+        "investigation_id": "materials-technology-paper",
+        "evidence_valid": true,
+        "conflict": false
+      },
       {
         "id": "s936-codex-papers-plain-language",
         "session_id": "936",
@@ -90,6 +102,42 @@
         "conflict": false
       },
       {
+        "id": "22cc2864-9f1c-4efe-9995-8e1597a961be",
+        "session_id": "936",
+        "title": "Header stats compacted and verified live",
+        "outcome": "Expanded stats at the user viewport shrank from 287.59 to 140.30 px while retaining all 19 visible metrics. Live browser reloaded and expansion restored.",
+        "author": "Codex",
+        "recorded_at": "2026-10-10T01:37:23.566805Z",
+        "record_path": "JOURNAL/continuity/22cc2864-9f1c-4efe-9995-8e1597a961be.json",
+        "investigation_id": "compact-header-stats",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "0996bbd4-5bbb-4f93-81cb-7030633925af",
+        "session_id": "936",
+        "title": "Compact live header published and verified",
+        "outcome": "Removed the Live asterisk and metrics divider, moved the subtitle below a compact 38 px identity/navigation row, and published matching rainbow text/border colors during recent activity. Verified in the user browser.",
+        "author": "Codex",
+        "recorded_at": "2026-10-10T01:29:16.804394Z",
+        "record_path": "JOURNAL/continuity/0996bbd4-5bbb-4f93-81cb-7030633925af.json",
+        "investigation_id": "header-refinement",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "24350187-55a2-4653-88b5-e5bd592a3e3d",
+        "session_id": "936",
+        "title": "Graph decorations removed and verified live",
+        "outcome": "The public graph page no longer renders the lens icon or animated sidebar mascot. The existing user browser tab was refreshed and both selectors returned zero matches.",
+        "author": "Codex",
+        "recorded_at": "2026-10-10T01:17:47.856147Z",
+        "record_path": "JOURNAL/continuity/24350187-55a2-4653-88b5-e5bd592a3e3d.json",
+        "investigation_id": "graph-decoration-removal",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
         "id": "s936-codex-heritable-whole-paper-local-outcome",
         "session_id": "936",
         "title": "The Heritable Whole: source-audited synthesis and explanatory media",
@@ -150,6 +198,15 @@
         "author": "Codex",
         "recorded_at": "2026-10-10T04:54:59.637349Z",
         "summary": "Published the reconciled source at a93c6d7fc through the complete normal deployment. All six current false benchmark flags and four passing records have current source audits. The 356-row catalogue preserves 16 separately reviewed derivation trails, the hydrogen correction chain and the Heritable Whole paper. Full local build: 8996 jobs; ten generator tests; 83 browser assertions; 16 production core browser checks; 11 API routes; full header freshness exit 0. Public Worker bytes, catalogue, Lean source files, Atlas and Progress agree. No measurement, uncertainty, band, flag or Lean statement changed in this audit integration. The source snapshot includes prior independently replayed proof work; no new independent replay of this integration is claimed.",
+        "status": "verified",
+        "evidence_valid": true,
+        "conflict": false
+      },
+      {
+        "id": "s936-codex-materials-technology-publication",
+        "author": "Codex",
+        "recorded_at": "2026-10-10T18:57:18.653208Z",
+        "summary": "Published From Proof to Prototype and its Papers catalogue entry. Exact Worker readback matched the reviewed candidate; public HTML matched after removing the documented Cloudflare challenge injection, and Markdown/JSON downloads matched exactly. Production passed 20 page checks, 7 gallery checks and all hard dashboard smoke assertions. Existing routes and settings were preserved. No Lean theorem was changed and no new physical experiment was performed.",
         "status": "verified",
         "evidence_valid": true,
         "conflict": false
@@ -1554,7 +1611,7 @@
     "movement": {
       "status": "available",
       "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-      "to_revision": "87cb6529cb3d5eb119eb0c639c8f0d9f33bc5ad8",
+      "to_revision": "868324ce8a66ec9b2bd4b76bf2965c5a9459ef0c",
       "items": [
         {
           "id": "wilson-positive-interface",
@@ -1566,7 +1623,7 @@
             "kind": "structure"
           },
           "from_revision": "261de203baf0352b53f66c94d376b93de72cc9f9",
-          "to_revision": "87cb6529cb3d5eb119eb0c639c8f0d9f33bc5ad8",
+          "to_revision": "868324ce8a66ec9b2bd4b76bf2965c5a9459ef0c",
           "cleared": [],
           "became_blocked": [],
           "unknown": [],
@@ -1724,7 +1781,7 @@
   "evidence": {
     "source": {
       "status": "dirty",
-      "revision": "87cb6529cb3d5eb119eb0c639c8f0d9f33bc5ad8",
+      "revision": "868324ce8a66ec9b2bd4b76bf2965c5a9459ef0c",
       "recorded_at": null,
       "detail": "Working tree differs from this commit.",
       "lean_source_unchanged": true,
@@ -1750,7 +1807,7 @@
     "build": {
       "status": "partial",
       "revision": null,
-      "recorded_at": "2026-10-10T19:05:41.745325+00:00",
+      "recorded_at": "2026-10-11T00:03:38.104626+00:00",
       "detail": "Last build exited 0; this exit file has no Git revision binding. It is not an independent replay."
     }
   },
@@ -1770,10 +1827,10 @@
     "census_binding": "source-mtime",
     "annotation_status": "available",
     "annotation_revision": "d9c07b698a025479c9021510ddaf3b3214dcf306",
-    "review_lag_commits": 2,
+    "review_lag_commits": 19,
     "fingerprints": {
       "lean_sources": "2db16c234ee79e232566ee6fa0ca32286890a9d6f654c14d87632a84fb7d1857",
-      "census": "e860ed9d86057f424cc2b49952af4ba4c5184925e7ea00adeba28d5c6d4184d4",
+      "census": "4cb86062eadb71b1c54d315273003e6ea531102f3a2d7a3ed0aaece984c0a21c",
       "annotations": "2a1f0e4412e9786ce7a22aef0a2c3c69dd785f812f6e94d25dc2046f21473318"
     }
   }

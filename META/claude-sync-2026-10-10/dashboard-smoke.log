@@ -1,0 +1,79 @@
+✓ wrote dashboard/src/assets/awareness-paper.js (250779 bytes; 7 figures)
+✓ wrote dashboard/src/assets/aware-sun-paper.js (173909 bytes; 18 figures)
+✓ wrote dashboard/src/assets/bootstrap-paper.js (223500 bytes; 2 figure(s))
+✓ wrote dashboard/src/assets/cardreader-essay.js (40539 bytes)
+✓ wrote dashboard/src/assets/chiang-reply-paper.js (93253 bytes; 2 figures)
+✓ wrote dashboard/src/assets/common-model-paper.js (106744 bytes; 7 figures)
+✓ wrote dashboard/src/assets/compression-intelligence-paper.js (100197 bytes; 4 figures)
+✓ wrote dashboard/src/assets/cyclic-universe-paper.js (180173 bytes; 5 figures)
+✓ wrote dashboard/src/assets/einselection-coarse-grained-paper.js (43447 bytes)
+✓ wrote dashboard/src/assets/extractable-fraction-paper.js (131939 bytes)
+✓ wrote dashboard/src/assets/field-essay.js (75053 bytes)
+✓ wrote dashboard/src/assets/gup-paper.js (314702 bytes; 2 figure(s))
+✓ wrote dashboard/src/assets/in-verse-paper.js (106301 bytes; 2 figures)
+✓ wrote dashboard/src/assets/language-of-thought-paper.js (93493 bytes; 6 figures)
+✓ wrote dashboard/src/assets/learning-curve-paper.js (145900 bytes)
+✓ wrote dashboard/src/assets/objectivity-geometry-paper.js (44604 bytes)
+✓ wrote dashboard/src/assets/proof-indigestion-paper.js (111701 bytes; 8 figures)
+✓ wrote dashboard/src/assets/p-vs-np-paper.js (200387 bytes)
+✓ wrote dashboard/src/assets/riemann-paper.js (330630 bytes; 2 figure(s))
+✓ wrote dashboard/src/assets/signed-riesz-paper.js (63452 bytes; 0 figure(s))
+✓ wrote dashboard/src/assets/validation-as-proof-paper.js (51023 bytes)
+✓ wrote dashboard/src/assets/wheeler-essay.js (87391 bytes)
+✓ wrote dashboard/src/assets/workspace-essay.js (52936 bytes)
+✓ wrote dashboard/src/assets/yang-mills-paper.js (356740 bytes; 2 figure(s))
+npm notice run physproof-dash@0.2.0 build
+npm notice run node esbuild.config.mjs
+Built /home/mischa/.codex/worktrees/glossary-audit-tooltips/PhysProof/Papers/heritable-whole/index.html: 243,868 bytes
+Compassionate intelligence: all 12 reading inputs and 40 explanations match.
+Built 6 application cards; verified 10 CHSH transcriptions; generated HTML, claim audit and text edition.
+surface trust receipt: verification unavailable
+Glossary: 615 shared entries; 7 classifier categories; HTML, palette and documentation generated
+OpenAI math dashboard: 372 families, 17 actions, 18 stale-text findings; 1277367 bytes
+WARNING: @dashboard domain override 'cognitive-architecture' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: CognitiveArchitectureTest.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'complex_systems' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: CollectiveComputationTest.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'metamathematics' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: ExpositionChannelTest.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'neuroscience' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: LanguageOfThoughtTest.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'metamathematics' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: ProofEconomyTest.lean). Falling back to filename-prefix classifier.
+WARNING: @dashboard domain override 'metamathematics' not in valid domains ['condensed_matter', 'cosmology_gravity', 'information_theory', 'other', 'particle_physics', 'quantum_gravity', 'quantum_info'] (file: VericodingTest.lean). Falling back to filename-prefix classifier.
+Unified validation: {"rows": 356, "registered": 261, "reviewed": 16, "source_audited": 10, "predictions": 249, "bands": 60, "refutations": 88, "domains": {"information_theory": 47, "other": 74, "condensed_matter": 28, "cosmology_gravity": 42, "particle_physics": 88, "quantum_info": 43, "quantum_gravity": 34}} | local build: True
+(node:3719069) [MODULE_TYPELESS_PACKAGE_JSON] Warning: Module type of file:///home/mischa/.codex/worktrees/glossary-audit-tooltips/PhysProof/dashboard/src/lib/glossary-index.js is not specified and it doesn't parse as CommonJS.
+Reparsing as ES module because module syntax was detected. This incurs a performance overhead.
+To eliminate this warning, add "type": "module" to /home/mischa/.codex/worktrees/glossary-audit-tooltips/PhysProof/dashboard/package.json.
+(Use `node --trace-warnings ...` to show where the warning was created)
+atlas-gloss-gen: 36 entries -> dashboard/src/atlas/data/gloss.gen.js (20740 bytes)
+atlas client: dist/atlas/atlas.js (269342 chars, hash 6ed8ad015ba5)
+roadmap fallback: ROADMAP.md at d7dd421386ed
+Starting wrangler dev in dashboard/ ...
+Waiting for http://localhost:8787 to be ready (max 30s) ...
+Server is ready.
+Launching headless browser ...
+Navigating to http://localhost:8787/ ...
+Waiting 5s for JS rendering ...
+Screenshot saved to /home/mischa/.codex/worktrees/glossary-audit-tooltips/PhysProof/tests/dashboard-screenshot.png
+Narrative screenshot saved to /home/mischa/.codex/worktrees/glossary-audit-tooltips/PhysProof/tests/narrative-screenshot.png
+D3 visualization screenshot saved to /home/mischa/.codex/worktrees/glossary-audit-tooltips/PhysProof/tests/narrative-d3-screenshot.png
+Contradiction screenshot saved to /home/mischa/.codex/worktrees/glossary-audit-tooltips/PhysProof/tests/dashboard-contradiction-screenshot.png
+
+--- Smoke Test Results ---
+  ✓ PASS: Page is not blank (body.innerText.length > 100) (body.innerText.length = 5261)
+  ✓ PASS: #app-shell exists and is visible (exists=true, visible=true)
+  ✓ PASS: #header exists and is visible (exists=true, visible=true)
+  ✓ PASS: #content exists and is visible (exists=true, visible=true)
+  ✓ PASS: NAR-06/D-07: Reduced motion CSS media query exists (soft) (@media (prefers-reduced-motion) found: true)
+  ✓ PASS: VIZ-D3-01: D3 CDN script tag present in HTML (soft) (script[src*="d3@7"] found: true)
+  ⚠ WARN: VIZ-D3-02: Fallback content renders when D3 blocked (soft) (graphic panels have content: false)
+  ✓ PASS: VIZ-D3-03: No d3-related console errors (graceful degradation) (no d3 errors (typeof d3 guard works))
+  ✓ PASS: PAGE-ERR: No uncaught page errors since load (soft) (no uncaught page errors)
+  ✓ PASS: CTR-02: Overlay created with graph + slider (soft -- D3 blocked) (overlay: true, graph: true, slider: true)
+  ✓ PASS: CTR-03: Close button removes overlay (soft -- depends on CTR-02) (overlay removed: true)
+  ✓ PASS: ATLAS-01: /atlas renders its root element (atlas-app present=true visible=true)
+  ✓ PASS: ATLAS-02: /atlas has explanatory text (> 100 chars) (969 chars)
+  ✓ PASS: ATLAS-03: no uncaught page errors on /atlas (clean)
+  ✓ PASS: ATLAS-04: unpublished-data state shown, or points lit (soft) (status="" fallback=true lit=0)
+  ✓ PASS: ATLAS-05: same-origin atlas script tag present (soft) (script=true)
+  ✓ PASS: ATLAS-06: WebGL tier under headless Chrome (report only) (gl=none)
+
+All hard assertions passed (1 soft warning).
+Stopping wrangler dev ...
+exit=0

@@ -184,3 +184,10 @@ trace, and propose the bound 2 card(A ∩ G) log q for a local gate. They are
 excluded from this integrated source, whole replay and publication checkpoint.
 The original Coulomb wrapper still awaits proposal approval. Closeout and
 quiet-tree publication are next; their result remains pending.
+
+
+## Publication followup recorded in session 936
+
+The session-935 Phase E fidelity check passed at `59bdcb08e67a1e35dc8b201a0e4e74fb65e88b0a`: live and shipped values agreed. Its full-tier check and the loop deployment's full-tier check both exited 2 with three instrument errors. The newly measured validation matrix tried to launch Lean inside the deliberately no-Lean freshness sandbox; the dependent Roadmap producer consequently failed too. Comparison rows reported zero stale, fidelity, regression or inconclusive findings, but the instrument failures prevent a verified-publication claim. The exact [failed receipts and lifecycle log](../META/s935-coulomb-integration/publication-failures/manifest.json) are retained.
+
+A separate overlapping validation publisher had reported a revision disagreement while HEAD advanced. That receipt is preserved separately in the same manifest. It does not establish a content rollback. The sandbox repair was prepared in isolation by the cooperating Codex validation chat and integrated in session 936 at `cb3f3d3da`; a new full-tier publication receipt is still required. The Coulomb proof's build and 665-module replay evidence above are unaffected.
