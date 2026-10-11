@@ -1,0 +1,53 @@
+{
+  "id": "commensurable-spectrum",
+  "entry": {
+    "id": "commensurable-spectrum",
+    "title": "Commensurable spectrum",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A set of energies is commensurable when they are integer multiples of a common nonzero energy scale. With ℏ=1 this gives a vector-evolution period 2π/ω.</p>\n<p class=\"entry-scope\">For physical state rays it is energy differences that matter; an overall phase is unobservable. A necessity claim must refer to occupied components and distinguish vector equality from equality up to phase.</p>\n\n<p>Source: <code>PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean"
+    },
+    "match_terms": [
+      "commensurable spectrum",
+      "commensurability"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean",
+      "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Cosmology/CyclicUniverse/Spectrum.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "4eb954b68d75888d759a4e40f4174ffd4e8cc2035aa33f935d72ec183832651b",
+        "lines_or_sections": "109–116",
+        "supports": "Positive reference frequency and integer multiples."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/Cosmology/CyclicUniverse/Periodicity.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "9f2ae5d3648f7239254a0845d1fd101a25b7d498f91f0ded0cd43308ae08bbc5",
+        "lines_or_sections": "138–162",
+        "supports": "Nonzero occupied components required for necessity."
+      }
+    ],
+    "findings": [
+      "Retained vector-versus-ray and occupied-mode caveats; local convention takes positive reference scale."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "creation-annihilation-operators",
+  "entry": {
+    "id": "creation-annihilation-operators",
+    "title": "Creation / annihilation operators (Fock space)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">For a one-particle mode f, creation a†(f) raises particle number by one and annihilation a(f) lowers it. Bosonic operators obey commutation relations on appropriate domains; fermionic operators obey anticommutation relations and are bounded for fixed f. PhysProof proves its bosonic CCR on finite-particle states and its fermionic CAR on all Fock vectors. The bosonic Lean functions return zero outside their square-summable output domain to make them total; that branch is not the physical unbounded operator.</p>\n<p><strong>Example.</strong> Annihilation sends the vacuum to the zero vector, whereas creation of a nonzero mode produces a one-particle state.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/QFT/FreeField/FockSpace.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/QFT/FreeField/FockSpace.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/FreeField/FockSpace.lean"
+    },
+    "match_terms": [
+      "creation operator",
+      "creation operators",
+      "annihilation operator",
+      "annihilation operators"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Physics/QFT/FreeField/FockSpace.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e1a6277284fd60d7af20fa22bfcc640305bd5ddb3a63303aa93e8a07ba9db227",
+        "lines_or_sections": "4581–4637, 5323–5330, 7734–7740",
+        "supports": "Actual definitions and domain-qualified CCR/CAR theorem types."
+      }
+    ],
+    "findings": [
+      "Removed historical sorry/axiom inventory and grep-as-proof claim. Preserved physical versus totalized-definition distinction."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

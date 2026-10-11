@@ -1,0 +1,55 @@
+{
+  "id": "self-reference-diagonalization",
+  "entry": {
+    "id": "self-reference-diagonalization",
+    "title": "Recursion / self-reference / diagonalization",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Self-reference lets an encoded system describe aspects of its own syntax or behavior. Diagonal arguments use carefully chosen encodings to construct fixed points or objects differing from an enumerated family.</p>\n<p class=\"entry-scope\">AWARENESS A1 is a particular computational closure statement. Its existence does not automatically instantiate every Gödel, Turing or recursion-theorem hypothesis or establish self-understanding.</p>\n\n<p>Source: <code>PhysProof/Foundations/Awareness/Core.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Awareness/Core.lean"
+    },
+    "match_terms": [
+      "self-reference",
+      "self reference",
+      "diagonalization argument",
+      "diagonalisation argument"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Awareness/Core.lean",
+      "PhysProof/Foundations/Metatheory/Soundness.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Awareness/Core.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e28e86fa7d2e55be61b336c7f2ab4dcc6eff223354b5280ece90904bf6be06fa",
+        "lines_or_sections": "93–107; 163–175",
+        "supports": "A1 existence of code reproducing alphabetizer output."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/Metatheory/Soundness.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "f50e8c1cc62ebaea86e8b51e675307373b30a02370e7da0bb8368a208056850a",
+        "lines_or_sections": "750–771",
+        "supports": "Specific Cantor diagonal obstruction to an injective environment encoder."
+      }
+    ],
+    "findings": [
+      "Retained careful separation of A1 closure from recursion/incompleteness theorems. The actual interpreter field is an arbitrary function; universality is not a field obligation."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

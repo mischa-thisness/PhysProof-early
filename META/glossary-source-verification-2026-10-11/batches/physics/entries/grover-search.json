@@ -1,0 +1,55 @@
+{
+  "id": "grover-search",
+  "entry": {
+    "id": "grover-search",
+    "title": "Grover search",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Grover’s algorithm uses quantum amplitude amplification to find a marked item in an unstructured oracle search with quadratically fewer queries than classical exhaustive search in the standard model.</p>\n<p class=\"entry-scope\">The speedup is in oracle-query count under stated assumptions; it does not make all NP problems easy. The in-tree three-qubit circuit is a finite example, separate from a general complexity theorem.</p>\n\n<p>Source: <code>PhysProof/Physics/Quantum/GroverThreeQubit.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://arxiv.org/abs/quant-ph/9605043v3"
+    },
+    "match_terms": [
+      "Grover search",
+      "Grover’s algorithm",
+      "Grover's algorithm",
+      "Grover speedup"
+    ],
+    "source_references": [
+      "https://arxiv.org/abs/quant-ph/9605043v3",
+      "PhysProof/Physics/Quantum/GroverThreeQubit.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://arxiv.org/abs/quant-ph/9605043v3",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Abstract",
+        "supports": "Original unstructured-search square-root speedup."
+      },
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/GroverThreeQubit.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e1e205fe628a8cc42d14773d143dcbe4532b6b2e65f70a4696e22b22bf93d866",
+        "lines_or_sections": "5–44",
+        "supports": "Two iterations in eight-dimensional real state space, target zero and success121/128."
+      }
+    ],
+    "findings": [
+      "Retained oracle-query scope; the finite source example is not a proof of general search complexity or efficient solution of arbitrary NP problems."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

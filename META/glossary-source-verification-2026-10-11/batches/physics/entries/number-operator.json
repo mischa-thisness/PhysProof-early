@@ -1,0 +1,44 @@
+{
+  "id": "number-operator",
+  "entry": {
+    "id": "number-operator",
+    "title": "number operator $N$",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The number operator counts occupation: N|n⟩=n|n⟩. PhysProof’s single-mode model acts on ℓ²(ℕ,ℂ), with its self-adjoint maximal realization having spectrum {0,1,2,…} and a gap of one above zero. The oscillator Hamiltonian is ℏω(N+1/2), so its energy spacing is ℏω. This explicitly solved operator is a model example, not a Yang–Mills mass-gap construction.</p>\n<details><summary>Intuition and limits</summary><p class=\"plain-text\">A counter returns n on a state with exactly n quanta. A superposition need not have a definite count, and states must meet the unbounded operator’s domain condition.</p></details>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean"
+    },
+    "match_terms": [
+      "number operator"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/DiagonalOperatorSpectrum.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a5f345f76098c20c156f9a0a0a8c65dc02a2c8183206d497b02e695877c9a4ca",
+        "lines_or_sections": "502–535, 711–735",
+        "supports": "Self-adjoint maximal number operator, full spectrum N and unit gap."
+      }
+    ],
+    "findings": [
+      "Removed session frontier and axiom-census claims. Distinguished dimensionless occupation gap from oscillator energy scale and physical Yang–Mills gap."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

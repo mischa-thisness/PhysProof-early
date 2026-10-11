@@ -1,0 +1,53 @@
+{
+  "id": "essential-self-adjointness",
+  "entry": {
+    "id": "essential-self-adjointness",
+    "title": "essential self-adjointness",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A densely defined symmetric operator is essentially self-adjoint if its closure is self-adjoint. Equivalently it has a unique self-adjoint extension.</p>\n<p class=\"entry-scope\">This licenses a unique self-adjoint realization and associated evolution. It does not imply any positive spectral or mass gap.</p>\n\n<p>Source: <code>PhysProof/Analysis/UnboundedOperator/Adjoint.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean"
+    },
+    "match_terms": [
+      "essential self-adjointness",
+      "essentially self-adjoint"
+    ],
+    "source_references": [
+      "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+      "PhysProof/Analysis/UnboundedOperator/Closure.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Adjoint.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "509cc1f1c42ffaa55062d87a9e4a935ba4a788e849bff30f72999647b64213db",
+        "lines_or_sections": "338–354",
+        "supports": "Closure-style essential self-adjointness predicate."
+      },
+      {
+        "path_or_url": "PhysProof/Analysis/UnboundedOperator/Closure.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "0729e5185357dc12157dbea95919c9b7fd7534fd26c4fd617d7066addc797e2c",
+        "lines_or_sections": "323–328",
+        "supports": "Closable-operator closure equivalence."
+      }
+    ],
+    "findings": [
+      "Symmetry/density assumptions retained; no inference of a spectral gap."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

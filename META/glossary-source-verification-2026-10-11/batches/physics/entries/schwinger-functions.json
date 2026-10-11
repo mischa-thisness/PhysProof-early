@@ -1,0 +1,53 @@
+{
+  "id": "schwinger-functions",
+  "entry": {
+    "id": "schwinger-functions",
+    "title": "Schwinger functions",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Schwinger functions are Euclidean correlation distributions, related to real-time Wightman distributions by analytic continuation under the required conditions. PhysProof currently models a SchwingerFunction as a real-valued functional on real functions; the type is not itself a continuous functional on Schwartz test functions. Reconstruction needs the full Osterwalder–Schrader hypotheses, not reflection positivity or formal Wick rotation alone.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean</a></p>\n<p><a href=\"https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf\" rel=\"noopener\" target=\"_blank\">Source: https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean"
+    },
+    "match_terms": [
+      "Schwinger function",
+      "Schwinger functions"
+    ],
+    "source_references": [
+      "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
+      "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "0c892e913ed948e14838f33ad67c756b93647f6829da3c06594bb4cf30d0ea10",
+        "lines_or_sections": "211–229; 400–449",
+        "supports": "Actual functional type and local axiom fields."
+      },
+      {
+        "path_or_url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section 3, Euclidean/Lorentzian continuation",
+        "supports": "Conditional Euclidean-correlation interpretation."
+      }
+    ],
+    "findings": [
+      "Added actual local encoding limitation."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

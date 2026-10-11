@@ -1,0 +1,45 @@
+{
+  "id": "free-field",
+  "entry": {
+    "id": "free-field",
+    "title": "Free field",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A free quantum field has noninteracting dynamics. A free scalar construction uses a one-particle mass-shell space and a bosonic Fock space, with smeared field operators.</p>\n<p class=\"entry-scope\">The local implementation’s field normalization, domain, covariance, spectral and locality assumptions must all be checked. In particular a Fourier convention can insert 2π factors; neither the word free nor a header’s axiom count establishes the full Wightman construction.</p>\n\n<p>Source: <code>PhysProof/Physics/QFT/FreeField/ScalarField.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/FreeField/ScalarField.lean"
+    },
+    "match_terms": [
+      "free field",
+      "free scalar field"
+    ],
+    "source_references": [
+      "PhysProof/Physics/QFT/FreeField/ScalarField.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/FreeField/ScalarField.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "71c41712767699fc7be2b86c5772bee9c03115ce2251417bad3cb8415b6e51f2",
+        "lines_or_sections": "284–372; 746–864; 1015; 1311; 1448–1520",
+        "supports": "Mass shell, Fock construction, domain issues and actual theorem conclusion."
+      }
+    ],
+    "findings": [
+      "Retained domain and convention caveats. Despite its name, freeScalarField_isWightman proves isNontrivial; its name must not be treated as a full textbook Wightman theorem."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

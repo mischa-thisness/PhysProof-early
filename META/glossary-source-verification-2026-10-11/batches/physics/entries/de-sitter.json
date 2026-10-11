@@ -1,0 +1,46 @@
+{
+  "id": "de-sitter",
+  "entry": {
+    "id": "de-sitter",
+    "title": "de Sitter horizon / Gibbons–Hawking entropy",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">de Sitter spacetime is a maximally symmetric positive-curvature solution with positive cosmological constant. In its semiclassical horizon description, T=H/(2π) and S=A/(4G), using c=ℏ=kB=1. PhysProof’s DeSitterPatch stores positive H and G and defines these thermodynamic quantities; its identities verify relations among those definitions. It does not construct the spacetime or derive a map from a finite quantum state to that geometry.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean"
+    },
+    "match_terms": [
+      "de Sitter horizon",
+      "de Sitter space",
+      "Gibbons-Hawking entropy"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Cosmology/CyclicUniverse/DeSitterConstraints.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "bbfa7873b44e840863663275c9e1958ccd6459833da8f3721e4758346b5d2ae9",
+        "lines_or_sections": "90–136",
+        "supports": "Positive H/G model; thermodynamic quantities are definitions and algebraic identities."
+      }
+    ],
+    "findings": [
+      "Clarified that local module stipulates thermodynamic formulas rather than constructing spacetime and deriving horizon physics."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

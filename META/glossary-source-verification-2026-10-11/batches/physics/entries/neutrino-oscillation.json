@@ -1,0 +1,53 @@
+{
+  "id": "neutrino-oscillation",
+  "entry": {
+    "id": "neutrino-oscillation",
+    "title": "Neutrino oscillation",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Neutrino oscillation is the change in detected flavor arising from interference between neutrino mass eigenstates. Probabilities depend on mixing parameters, mass-squared differences, distance and energy.</p>\n<p class=\"entry-scope\">Oscillation measurements constrain mass differences and mixing; they do not by themselves determine the absolute neutrino mass scale. PhysProof’s benchmarks encode specified measured ranges.</p>\n\n<p>Source: <code>PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-neutrino-mixing.pdf"
+    },
+    "match_terms": [
+      "neutrino oscillation",
+      "neutrino oscillations"
+    ],
+    "source_references": [
+      "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-neutrino-mixing.pdf",
+      "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-neutrino-mixing.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section14.4, equations14.37–14.42, pp8–9",
+        "supports": "Flavor interference, mixing, mass-squared differences, L/E and experimental energy averaging."
+      },
+      {
+        "path_or_url": "PhysProof/Validation/ParticlePhysics/NeutrinoTest.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "b06f48c62cf37bffbc9557cb86a17148d9752340d045a4f25b5c6423d6c597b9",
+        "lines_or_sections": "144–177; 203–218",
+        "supports": "Absolute mass upper bound distinguished from solar mass-squared splitting and interval checks."
+      }
+    ],
+    "findings": [
+      "Retained mass-scale limitation. Matter effects require additional medium modeling; the vacuum L/E expression is not universally sufficient. No new experimental numerical claim is introduced."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

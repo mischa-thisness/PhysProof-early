@@ -1,0 +1,44 @@
+{
+  "id": "prediction-equivalence",
+  "entry": {
+    "id": "prediction-equivalence",
+    "title": "Prediction equivalence (every prediction is computable)",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Prediction equivalence is PhysProof’s program of relating specified prediction models to effective approximations with certified error. Here <code>PhysicalPrediction</code> contains a finite rational Hermitian matrix of dimension at least two and a positive rational precision. The approximation theorem bounds the selected approximation sequence’s distance to its own real limit. Agreement with independently defined eigenvalues has separate hypotheses. The current <code>FiniteSpectrum</code> bridge records scaled, floored diagonal entries, not the matrix’s eigenvalue list. These results do not assert that every physically measurable quantity is computable.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean"
+    },
+    "match_terms": [
+      "prediction equivalence"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/ComputableAnalysis/PredictionEquivalence.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "08349766b970793a6d94c7863bbdd2a9769f538287e661176de22ce0aded34ad",
+        "lines_or_sections": "131–153; 213–249; 354–376",
+        "supports": "Finite rational matrix input, approximation-of-own-limit theorem and diagonal-entry FiniteSpectrum bridge."
+      }
+    ],
+    "findings": [
+      "Tightened general program wording to the actual finite model and structural diagonal bridge; avoided implying general physical computability or an eigenvalue-list bridge."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "computational-complexity",
+  "entry": {
+    "id": "computational-complexity",
+    "title": "Computational complexity (vs Kolmogorov)",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Computational complexity studies resources such as time and memory as functions of encoded input size. Polynomial-time and exponential-time bounds describe asymptotic growth, not a guarantee of practical speed. This differs from description complexity: a short program can take a long time to run, and copying a supplied incompressible string can be quick even though describing it from scratch is costly. Every bound needs a computation model and an input convention.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/Complexity/PolyTime.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/Complexity/PolyTime.lean</a></p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Complexity/PolyTime.lean"
+    },
+    "match_terms": [
+      "computational complexity",
+      "complexity class"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Foundations/Complexity/PolyTime.lean",
+      "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Complexity/PolyTime.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "31c881a43789fd869ba6def6b02c3239b0c9d322b0ce65bea9f8683e5d37bdfa",
+        "lines_or_sections": "258–318",
+        "supports": "Explicit machine-based polynomial-time definitions and verifier relation."
+      },
+      {
+        "path_or_url": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "1a39d57a4b852e853358fbbea8103661a7d257fadc33aa949607df955f306517",
+        "lines_or_sections": "1148–1165; 1202–1230",
+        "supports": "Separate description/fuel cost and its model-specific meaning."
+      }
+    ],
+    "findings": [
+      "Removed practical-good/bad equivalence and incompressible-yet-trivially-generated ambiguity. Complexity is asymptotic and input/representation dependent."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

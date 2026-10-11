@@ -1,0 +1,46 @@
+{
+  "id": "bravais-lattice",
+  "entry": {
+    "id": "bravais-lattice",
+    "title": "Bravais / reciprocal lattice / Brillouin zone",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A Bravais lattice consists of all integer combinations of a linearly independent basis aᵢ. Its reciprocal basis satisfies ⟨bᵢ,aⱼ⟩=2πδᵢⱼ in the convention used here. The first Brillouin zone is the Wigner–Seitz cell around zero in the reciprocal lattice: points at least as close to zero as to any other reciprocal-lattice point. PhysProof encodes these constructions and the reciprocal-duality relation.</p>\n<details><summary>Intuition and limits</summary><p class=\"plain-text\">A repeating grid describes positions; its reciprocal grid describes compatible wavevectors. A Brillouin zone is a particular fundamental cell, not just any smallest repeating tile.</p></details>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/CondensedMatter/CrystalLattice.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/CondensedMatter/CrystalLattice.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean"
+    },
+    "match_terms": [
+      "Bravais lattice",
+      "reciprocal lattice",
+      "Brillouin zone"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Physics/CondensedMatter/CrystalLattice.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/CondensedMatter/CrystalLattice.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "8ad436b4c94d7a0c822e8c216ecb6c4414555d60c5fed44d1d70349837400b29",
+        "lines_or_sections": "168–225; 266–278; 355–382",
+        "supports": "Independent basis, integer combinations, reciprocal duality and first-zone Voronoi definition."
+      }
+    ],
+    "findings": [
+      "Corrected smallest-tile analogy to the first Brillouin zone specifically being the reciprocal Wigner–Seitz cell. Removed status census."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

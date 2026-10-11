@@ -1,0 +1,52 @@
+{
+  "id": "quantum-discord",
+  "entry": {
+    "id": "quantum-discord",
+    "title": "Quantum discord",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Quantum discord compares quantum mutual information with classical correlation obtained through an optimized class of local measurements; it is generally asymmetric in the measured subsystem. PhysProof’s current quantumDiscord is a different proxy: it subtracts a supremum constrained by joint entropy from joint entropy, without the standard conditional-entropy optimization. Results about that proxy must not be presented as proofs about standard discord. Standard zero discord on one side does not by itself establish a spectrum broadcast structure.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean</a></p>\n<p><a href=\"https://arxiv.org/html/quant-ph/0105072v3\" rel=\"noopener\" target=\"_blank\">Source: https://arxiv.org/html/quant-ph/0105072v3</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean"
+    },
+    "match_terms": [
+      "quantum discord"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+      "https://arxiv.org/html/quant-ph/0105072v3"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/QuantumDarwinism/SpectrumBroadcast.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "1643bf6d62eb381d5fab5495b38f71779a466a59fc58360ce66e042d58c74100",
+        "lines_or_sections": "302–365",
+        "supports": "Implemented sSup and subtraction use joint entropy, not optimized conditional entropy."
+      },
+      {
+        "path_or_url": "https://arxiv.org/html/quant-ph/0105072v3",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Equations 7–12 and minimization paragraph",
+        "supports": "Standard one-sided measurement-dependent discord."
+      }
+    ],
+    "findings": [
+      "Exposed material mismatch between standard definition and local proxy; comments in Lean do not override implemented expression."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

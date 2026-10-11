@@ -1,0 +1,45 @@
+{
+  "id": "self-organized-criticality",
+  "entry": {
+    "id": "self-organized-criticality",
+    "title": "Self-organized criticality",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Self-organized criticality describes models whose driven dynamics approach scale-invariant avalanche behavior without externally tuning a control parameter to a critical value.</p>\n<p class=\"entry-scope\">Power-law observations can motivate such models, including solar-flare studies, but a power law alone does not prove that mechanism or establish that the Sun permanently occupies a unique critical state.</p>\n\n<p>Source: <code>PhysProof/Foundations/Awareness/Sun.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://arxiv.org/abs/1003.0122v1"
+    },
+    "match_terms": [
+      "self-organized criticality",
+      "self-organised criticality"
+    ],
+    "source_references": [
+      "https://arxiv.org/abs/1003.0122v1"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://arxiv.org/abs/1003.0122v1",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Abstract",
+        "supports": "Driven nonlinear avalanche models and solar applications."
+      }
+    ],
+    "findings": [
+      "Replaced unrelated Sun model citation with SOC research source. Retained inference limitation: scale-free statistics alone do not identify a unique mechanism."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

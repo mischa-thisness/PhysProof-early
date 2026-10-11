@@ -1,0 +1,45 @@
+{
+  "id": "anomaly-coefficient",
+  "entry": {
+    "id": "anomaly-coefficient",
+    "title": "Anomaly coefficient / Dynkin index",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A gauge-anomaly coefficient measures a representation’s contribution to a specified quantum anomaly. For a chiral gauge theory the relevant gauge anomalies must cancel for consistency.</p>\n<p class=\"entry-scope\">The quadratic Dynkin index and cubic anomaly coefficient are different invariants. The kind of anomaly and normalization must be specified; anomaly cancellation alone is not sufficient to prove the entire model consistent.</p>\n\n<p>Source: <code>PhysProof/Physics/GUT/AnomalyCancellation.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/GUT/AnomalyCancellation.lean"
+    },
+    "match_terms": [
+      "anomaly coefficient",
+      "Dynkin index"
+    ],
+    "source_references": [
+      "PhysProof/Physics/GUT/AnomalyCancellation.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/GUT/AnomalyCancellation.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a725c6d507ff04368876918209f4cfd0d03be986442376a6a3a349be9b879324",
+        "lines_or_sections": "169–239; 326–370",
+        "supports": "Recorded cubic coefficients, arithmetic cancellation and opaque Spin10 anomaly premise."
+      }
+    ],
+    "findings": [
+      "Retained cubic-versus-quadratic invariant distinction. The local SU5 cancellation adds stipulated coefficients; its coefficient definitions are not a triangle-diagram derivation."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

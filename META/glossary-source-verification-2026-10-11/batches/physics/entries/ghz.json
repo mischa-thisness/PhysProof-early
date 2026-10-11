@@ -1,0 +1,56 @@
+{
+  "id": "ghz",
+  "entry": {
+    "id": "ghz",
+    "title": "GHZ state / Mermin inequality",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A Greenberger–Horne–Zeilinger state coherently superposes all-zero and all-one states of several qubits. Multipartite Mermin inequalities compare correlations attainable by local models with those of specified quantum measurements.</p>\n<p class=\"entry-scope\">Normalization, number of parties and sign conventions determine the exact numerical bound. The associated validation modules encode experimental inputs separately from the algebraic quantum-state calculation.</p>\n\n<p>Source: <code>PhysProof/Validation/QuantumInfo/MerminGHZTest.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Quantum/MerminGHZ.lean"
+    },
+    "match_terms": [
+      "GHZ",
+      "GHZ state",
+      "Greenberger–Horne–Zeilinger",
+      "Mermin inequality",
+      "Mermin inequalities"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Quantum/MerminGHZ.lean",
+      "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/MerminGHZ.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "885d8f834e03b9eb9f5878ca865688f4ca99e8722dde318620f6b17b418ae8cd",
+        "lines_or_sections": "250–307; 448–465",
+        "supports": "Unnormalized three-qubit minus-sign GHZ vector, Mermin eigenvalue4 and local bound2."
+      },
+      {
+        "path_or_url": "PhysProof/Validation/QuantumInfo/MerminGHZTest.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "1c6a733f45f1320f4da014b067af7a70cc95769ae3895e3a83b428ee1b910f16",
+        "lines_or_sections": "194–236; 369–425",
+        "supports": "Measurement records separated from algebraic cross-reference theorems."
+      }
+    ],
+    "findings": [
+      "Retained normalization/sign/party qualifications. The local eigenvector is intentionally unnormalized; eigenvalue does not depend on its scale. Experimental input values were not independently remeasured by this review."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

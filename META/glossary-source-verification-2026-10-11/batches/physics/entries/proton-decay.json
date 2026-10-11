@@ -1,0 +1,44 @@
+{
+  "id": "proton-decay",
+  "entry": {
+    "id": "proton-decay",
+    "title": "Proton decay",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Proton decay is a hypothetical baryon-number-violating process predicted by some theories beyond the Standard Model. In SU(5)-type models, heavy gauge-boson exchange can generate dimension-six interactions, with an approximate lifetime scaling as Mₓ⁴ when other factors are fixed. The scale and dominant channel depend on the model. PhysProof records a scaling formula; its operator-dimension example checks only the numerical inequality 6>4. It does not construct the effective operator or prove that physical protons decay.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/GUT/GeorgiGlashow.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/GUT/GeorgiGlashow.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/GUT/GeorgiGlashow.lean"
+    },
+    "match_terms": [
+      "proton decay"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Physics/GUT/GeorgiGlashow.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/GUT/GeorgiGlashow.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "6daf3b712bcfe0acd88a5454825264ff6b56ade846433ebfc0a1c2e06d432005",
+        "lines_or_sections": "612–650",
+        "supports": "Physical prediction prose, demoted dimension example, stipulated lifetime scaling."
+      }
+    ],
+    "findings": [
+      "Removed stale named-theorem claim and universal heavy-boson scale. Dimensional scaling holds with other model factors fixed and is not an observed decay."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "sat",
+  "entry": {
+    "id": "sat",
+    "title": "Boolean satisfiability (SAT)",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">SAT asks whether a Boolean formula has an assignment of truth values making it true. A satisfying assignment is a certificate that can be checked by evaluating the formula.</p>\n<p class=\"entry-scope\">Finite-instance solver behavior and worst-case asymptotic complexity are different observations. Experiments on random 3-SAT do not settle P versus NP.</p>\n\n<p>Source: <code>PhysProof/Foundations/Complexity/RandomSAT.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/Complexity/RandomSAT.lean"
+    },
+    "match_terms": [
+      "SAT",
+      "Boolean satisfiability",
+      "3-SAT",
+      "random 3-SAT"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/Complexity/RandomSAT.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/Complexity/RandomSAT.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "746e891451be3d0e652d16143d7b76ac451fb6fc38c4c9c9cb86c3eec33e45d9",
+        "lines_or_sections": "293–348",
+        "supports": "Finite literals, three-literal clauses, satisfaction predicate and satisfiable formulas."
+      }
+    ],
+    "findings": [
+      "Retained general satisfiability definition and asymptotic caution. The local random model uses ordered triples with repetition; this is not every standard random-3-SAT ensemble."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

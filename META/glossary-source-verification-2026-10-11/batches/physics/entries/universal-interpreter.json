@@ -1,0 +1,45 @@
+{
+  "id": "universal-interpreter",
+  "entry": {
+    "id": "universal-interpreter",
+    "title": "universal Turing machine / universal interpreter",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A universal interpreter can simulate each program in a specified effective model from an encoding. An optimal description machine additionally provides the additive-overhead property used for Kolmogorov complexity.</p>\n<p class=\"entry-scope\">A record named UniversalInterpreter carrying only an evaluation function does not prove universality. Each simulation theorem must supply its encoding, effectiveness and correctness assumptions.</p>\n\n<p>Source: <code>PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean"
+    },
+    "match_terms": [
+      "universal interpreter",
+      "universal Turing machine"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a33caf6aacea5f663b47c1903788908f1732404d0a52bbad834f67184c5ed61b",
+        "lines_or_sections": "158–181; 344–364; 406–417",
+        "supports": "Evaluation-only record, conditional simulation and additive-bound theorem."
+      }
+    ],
+    "findings": [
+      "Retained universality/optimality distinction. Numeric index is the in-tree cost, not automatically bit length."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

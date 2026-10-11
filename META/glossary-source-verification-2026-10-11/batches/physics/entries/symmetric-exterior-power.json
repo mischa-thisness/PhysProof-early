@@ -1,0 +1,45 @@
+{
+  "id": "symmetric-exterior-power",
+  "entry": {
+    "id": "symmetric-exterior-power",
+    "title": "Symmetric / exterior power (boson vs fermion statistics)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The symmetric n-fold tensor power describes bosonic particle states: exchanging two factors leaves the state unchanged. The exterior power describes fermionic states: exchanging factors changes the sign, and a repeated mode gives zero. In Hilbert-space quantum theory these algebraic spaces receive inner products and are completed. PhysProof uses Gram permanents for bosonic inner products and Gram determinants for fermionic ones before forming the completed Fock sectors.</p>\n<p><strong>Example.</strong> Two identical one-particle vectors have zero exterior product, expressing exclusion of two fermions from the same one-particle state.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/QFT/FreeField/FockSpace.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/QFT/FreeField/FockSpace.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/FreeField/FockSpace.lean"
+    },
+    "match_terms": [
+      "symmetric power",
+      "exterior power"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Physics/QFT/FreeField/FockSpace.lean"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/FreeField/FockSpace.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "e1a6277284fd60d7af20fa22bfcc640305bd5ddb3a63303aa93e8a07ba9db227",
+        "lines_or_sections": "473–488, 1670–1700, 2460–2518",
+        "supports": "Gram permanent/determinant construction and sector completion."
+      }
+    ],
+    "findings": [
+      "Removed transient proof counts. Clarified distinction between algebraic powers and completed Hilbert particle sectors."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "computability-decidability",
+  "entry": {
+    "id": "computability-decidability",
+    "title": "Computability / decidability",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A function is computable when an effective algorithm in the stated model computes its values. A decision problem is decidable when a total algorithm always returns the correct yes/no answer. Undecidability concerns the whole input family, not failure on every individual instance. For example, Cubitt–Pérez-García–Wolf construct families of two-dimensional lattice Hamiltonians whose gapped/gapless thermodynamic-limit behavior is undecidable. That result is not a claim that every finite-matrix gap calculation is undecidable.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean</a></p>\n<p><a href=\"https://arxiv.org/abs/1502.04573v5\" rel=\"noopener\" target=\"_blank\">Source: https://arxiv.org/abs/1502.04573v5</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean"
+    },
+    "match_terms": [
+      "computability",
+      "decidability",
+      "decision procedure"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    },
+    "source_references": [
+      "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean",
+      "https://arxiv.org/abs/1502.04573v5"
+    ]
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovUncomputable.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "1a39d57a4b852e853358fbbea8103661a7d257fadc33aa949607df955f306517",
+        "lines_or_sections": "274–296; 408–445",
+        "supports": "Specified effective numbering and actual Computable-negation theorem."
+      },
+      {
+        "path_or_url": "https://arxiv.org/abs/1502.04573v5",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Abstract",
+        "supports": "Undecidable families of2D translationally invariant nearest-neighbor lattice Hamiltonians."
+      }
+    ],
+    "findings": [
+      "Narrowed physical example to theorem family and thermodynamic limit, without implying every finite matrix spectral gap is undecidable."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

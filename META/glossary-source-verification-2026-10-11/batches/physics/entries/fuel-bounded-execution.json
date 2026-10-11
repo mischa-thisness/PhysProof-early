@@ -1,0 +1,45 @@
+{
+  "id": "fuel-bounded-execution",
+  "entry": {
+    "id": "fuel-bounded-execution",
+    "title": "fuel-bounded execution",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Fuel-bounded execution gives an interpreter a finite budget and returns either a completed result or a budget-exhaustion outcome. Structural recursion on fuel keeps the interpreter total.</p>\n<p class=\"entry-scope\">Running out of fuel does not prove divergence. Soundness relates a successful run to the operational semantics; a separate completeness result and fuel convention determine the converse.</p>\n\n<p>Source: <code>PhysProof/Foundations/ItFromBit/Interpreter.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/ItFromBit/Interpreter.lean"
+    },
+    "match_terms": [
+      "fuel-bounded execution",
+      "execution fuel"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/ItFromBit/Interpreter.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/ItFromBit/Interpreter.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "1c3cb4ab584f08dd8fa4b5f1ddf85be25abed801d646d2e1d66c81a748deb7f5",
+        "lines_or_sections": "138–186; 288–324",
+        "supports": "Fuel-recursive runner, zero-fuel convention and successful-run semantics theorem."
+      }
+    ],
+    "findings": [
+      "Retained distinction between exhaustion and divergence. At zero fuel an already empty program succeeds; the budget counts transitions."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

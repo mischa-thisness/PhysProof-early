@@ -1,0 +1,46 @@
+{
+  "id": "uncertainty-principle",
+  "entry": {
+    "id": "uncertainty-principle",
+    "title": "Heisenberg uncertainty principle",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Robertson’s uncertainty relation is ΔAΔB≥½|⟨[A,B]⟩| for observables and states meeting its domain assumptions. It follows from the geometry of quantum states.</p>\n<p class=\"entry-scope\">The lower bound is state-dependent and can vanish even for noncommuting operators. It concerns intrinsic statistical spreads, not a universal formula for every instrument’s measurement error.</p>\n\n<p>Source: <code>PhysProof/Physics/Quantum/HilbertSpaceQM.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean"
+    },
+    "match_terms": [
+      "uncertainty principle",
+      "Heisenberg uncertainty principle",
+      "Robertson uncertainty relation"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Quantum/HilbertSpaceQM.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/HilbertSpaceQM.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "d2dee72c735f28fa250188d7cafc27cad120c6d34c4451d5338afd55a40b2822",
+        "lines_or_sections": "216–231, 322–341",
+        "supports": "Variance/stdDev definitions and Robertson relation for bounded observables."
+      }
+    ],
+    "findings": [
+      "State-dependent lower bound and intrinsic-spread interpretation retained; source theorem is bounded-observable grade."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

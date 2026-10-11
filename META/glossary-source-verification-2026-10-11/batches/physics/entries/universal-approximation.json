@@ -1,0 +1,45 @@
+{
+  "id": "universal-approximation",
+  "entry": {
+    "id": "universal-approximation",
+    "title": "Universal approximation theorem (Cybenko / ReLU MLP)",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Universal approximation theorems show that specified neural-network families can uniformly approximate continuous functions on compact domains to arbitrary positive accuracy.</p>\n<p class=\"entry-scope\">The activation, domain and architecture assumptions matter. Existence of approximating weights does not give an efficient training algorithm, generalization guarantee or accurate prediction of an unmodeled physical system.</p>\n\n<p>Source: <code>PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean"
+    },
+    "match_terms": [
+      "universal approximation theorem",
+      "Cybenko theorem"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/ComputableAnalysis/NeuralGapDetection.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "3612352ffe41c973739405c48ed9c2da99e7bcd3f2ca21bc208e30732451ef9b",
+        "lines_or_sections": "2031–2033; 2086–2118",
+        "supports": "Uniform ReLU approximation of spectral gap on bounded finite real Hermitian matrices."
+      }
+    ],
+    "findings": [
+      "Retained activation/domain/architecture qualifications. The existential weights theorem supplies no training convergence or physical generalization guarantee."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

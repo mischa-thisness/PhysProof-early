@@ -1,0 +1,45 @@
+{
+  "id": "asymptotic-additive-constant",
+  "entry": {
+    "id": "asymptotic-additive-constant",
+    "title": "asymptotic additive constant (up to $O(1)$)",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">An additive O(1) difference means a difference bounded independently of input size in the stated asymptotic domain. It captures fixed encoding or interpreter overhead.</p>\n<p class=\"entry-scope\">It does not make two quantities equal or their relative error small unless they grow appropriately. Kolmogorov invariance requires optimal machines and a specified complexity convention.</p>\n\n<p>Source: <code>docs/PROJECT-CONTEXT.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean"
+    },
+    "match_terms": [
+      "asymptotic additive constant",
+      "additive machine constant"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/AlgorithmicInfo/KolmogorovComplexity.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a33caf6aacea5f663b47c1903788908f1732404d0a52bbad834f67184c5ed61b",
+        "lines_or_sections": "344–364; 406–417",
+        "supports": "Fixed input-independent simulation constants and two-sided bound."
+      }
+    ],
+    "findings": [
+      "Retained no-equality/no-small-relative-error warning. Replaced generic context link with actual bounded-overhead statement."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

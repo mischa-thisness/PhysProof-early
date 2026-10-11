@@ -1,0 +1,597 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-10-11",
+  "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+  "baseline_revision": "4aa3d046db74ae1f0c6d377a11b331bb6dac66e4",
+  "entry_count": 141,
+  "categories": {
+    "sec-infocs": 52,
+    "sec-physics": 89
+  },
+  "dispositions": {
+    "source-reviewed-retained": 88,
+    "corrected-and-source-reviewed": 53
+  },
+  "pending_count": 0,
+  "source_findings": 23,
+  "distinct_local_sources_hash_verified": 98,
+  "distinct_web_sources_cited": 38,
+  "checks": [
+    "141 expected IDs exactly once",
+    "complete canonical payload and stable title/category/vocabulary",
+    "review date/revision and per-entry findings/sources",
+    "every local evidence hash equals working file and exact pinned Git blob",
+    "source-findings references valid receipts",
+    "manifest complete",
+    "tracked changes only inside claimed evidence directory"
+  ],
+  "errors": [],
+  "semantic_limit": "These structural/hash checks do not themselves verify definitions. Entry decisions were authored after source reading; no Lean build, axiom replay, experimental replication, canonical glossary edit or deployment was performed by this batch.",
+  "receipt_sha256": [
+    {
+      "file": "aixi.json",
+      "sha256": "d626f5f34d9100f8cc5904d0b001459e78355efd0a0cc973d6ad1c3789f13952"
+    },
+    {
+      "file": "anomaly-coefficient.json",
+      "sha256": "40652cb507289642dfa625a44ba18ee813e578dc2d1fcb60455dc0b92096fb0c"
+    },
+    {
+      "file": "asymptotic-additive-constant.json",
+      "sha256": "cd374ed12c53babcbb17de3991476dd88a20ca04b05bf2d09a82dc92bd8481ee"
+    },
+    {
+      "file": "asymptotic-freedom.json",
+      "sha256": "67ae741084e622ee9bda9c5f18519bc54fcee023299dca9d6c7cdaaf5b2f110b"
+    },
+    {
+      "file": "aware-sun.json",
+      "sha256": "040199862619eaa834ee97d4742d82327fe0fa6b65fabe0aab56b2e991688211"
+    },
+    {
+      "file": "band-gap.json",
+      "sha256": "54c9e1adccec076644409df476d3c62b69da3a1137c2579e0ce10bc224a299a0"
+    },
+    {
+      "file": "banks-fischler-dimension.json",
+      "sha256": "69bcac74ed1723f46acaa513ac6c1c02a08590a4ecf6ca414fa784708c56eb5a"
+    },
+    {
+      "file": "bayesian-surprise.json",
+      "sha256": "b3760542f80463c68be8356e8d6ebec365365f95f3b6cbf30a05936b68074cde"
+    },
+    {
+      "file": "bekenstein-hawking-entropy.json",
+      "sha256": "02e80050ffe5ffdf922cd6922bc296d048dea16d02079eb7279b9cfde8dd6207"
+    },
+    {
+      "file": "bekenstein.json",
+      "sha256": "b267c2576980c8cc78ca380008834921ee496fa3c19260b00375cb6f443de4ea"
+    },
+    {
+      "file": "berry-keating.json",
+      "sha256": "fcd1d687411b57fb15d338f65c1c702b301d9508ec062f4113609e56ccb8ee40"
+    },
+    {
+      "file": "bit-unit.json",
+      "sha256": "a07d65ef10778d1ff1e01e08470b37cb71708cf62cd399d8028ee5b5ec5da5f4"
+    },
+    {
+      "file": "bloch-theorem.json",
+      "sha256": "0fa6ac1212e626e5bfb47263818afbe28d42baa88a53d96ae8c81ee4323baa17"
+    },
+    {
+      "file": "boltzmann-brain.json",
+      "sha256": "e343a3d1562eb9e8f714f30e2b4b7ba79364edd450e251890e8fd2acae5c9a4f"
+    },
+    {
+      "file": "bravais-lattice.json",
+      "sha256": "cc4f4205a92b512798a729dc4fc608c36fb7a2dc966fc61309d93046fac616b8"
+    },
+    {
+      "file": "casimir-effect.json",
+      "sha256": "8a40159ecc415aaaecef788e4ed6d2e26aa0cb12cdcebae723c35f325c9ae17a"
+    },
+    {
+      "file": "certified-approximation.json",
+      "sha256": "7d68bdef1b206b1ca327526315d5f27044dec57789a0ed55d7c17d410c4e615a"
+    },
+    {
+      "file": "cfc.json",
+      "sha256": "ec94867c18e95e43af805f4d30ce6c5160b2b278cf2fef0b87af6ca3cf8633a1"
+    },
+    {
+      "file": "chsh.json",
+      "sha256": "610f6e9215357dcf30c45f1bc14e1f1fc85e0976c9639d4428b6582d0736d0bc"
+    },
+    {
+      "file": "church-turing-deutsch.json",
+      "sha256": "117f45daca04b2730c01d6d695ddc0e03348450d3b15a34fa192bb712e4ad9bb"
+    },
+    {
+      "file": "cnf.json",
+      "sha256": "0ed7a91bf8d5ff937ff6dd791a1004df98c37364cc7af2b8367db82cb4e2e6da"
+    },
+    {
+      "file": "commensurable-spectrum.json",
+      "sha256": "93d0dff616a04a75f0f288a9805e66f2554997221ba1bd395e9f67f29fec9b03"
+    },
+    {
+      "file": "compression-progress.json",
+      "sha256": "c167927e184fa4fd347b4b17bca6021f731f6825870a891d3d9b1b6e534c2df2"
+    },
+    {
+      "file": "computability-decidability.json",
+      "sha256": "2374b856b9e6ef69867a492834d5c7dad64c38259259910154d4a32c1b6b0d1e"
+    },
+    {
+      "file": "computable-real.json",
+      "sha256": "af1046676520084bd3551c8c7aa2e93485464f878873fb4cf14722b3dfe0ece9"
+    },
+    {
+      "file": "computational-complexity.json",
+      "sha256": "db9844810b4ef8916794f62dbc03ed06179d97b44400aef208b55783df557988"
+    },
+    {
+      "file": "connectivity.json",
+      "sha256": "4cd38000a97c190a257064bbba0a4a7deba79268333b175120602db2b8f58e9c"
+    },
+    {
+      "file": "constructor-task.json",
+      "sha256": "401b9306e51641515b184d52d9c07bad3923b938cae5c07b5012348ead06220a"
+    },
+    {
+      "file": "cook-levin.json",
+      "sha256": "6cc7d1a794ee8768626317b7ce5413d97d8bb1548b1f37637d5405e14169372d"
+    },
+    {
+      "file": "coulomb-hamiltonian.json",
+      "sha256": "5ccd41049ef7a5abb4b2934c15fbe5a4cb40c812ae358dfbd596a5e27f0178db"
+    },
+    {
+      "file": "coupling-unification.json",
+      "sha256": "0578c22913d79dac73b3cfcdd332f951daa52c900346c9f7cdb7860a7221c4f1"
+    },
+    {
+      "file": "cptp-map.json",
+      "sha256": "cae60dfad288dc197afbac1cc82036c8714961c3e3e306a29727025351a3e305"
+    },
+    {
+      "file": "creation-annihilation-operators.json",
+      "sha256": "7c7d20bb398adf2ebd6c73cfad67392b531e5c3bfe4078130222e890cd8262bd"
+    },
+    {
+      "file": "cross-entropy.json",
+      "sha256": "756294cc3df5960bc32b40d39345b94bbdca10ad2e76ddb4344bf087d05ca644"
+    },
+    {
+      "file": "curry-howard.json",
+      "sha256": "f343464851934138902fe2e1ca79110a028bb487597c5f25ff5c32da10a9d83c"
+    },
+    {
+      "file": "de-sitter.json",
+      "sha256": "3695a11914f98b020529eb3446f4c92dc42102f53165464c55ce1121548666a5"
+    },
+    {
+      "file": "density-operator.json",
+      "sha256": "40d13acee5147f7ce92688da37e1757a577b359422253b719a0ca01b68d27b45"
+    },
+    {
+      "file": "einselection-pointer-states.json",
+      "sha256": "21fd0068b1c09a1b0e870b7f6d7e6aa7f314a2930d2c0daa31bf4a4ccc356e63"
+    },
+    {
+      "file": "einstein-from-thermodynamics.json",
+      "sha256": "812581f72e4a0a7becb8bc0d7a2ea892f45e482983e3ccdf940b86e47db2f872"
+    },
+    {
+      "file": "envariance.json",
+      "sha256": "4945dd2589d3cc8ab342995ce598a74432b6ae75338577f1e91a4b59e4f8ad36"
+    },
+    {
+      "file": "essential-self-adjointness-core.json",
+      "sha256": "1423d9eca46ffd290ebc04a15e204868e14ed0f9c7033ee5215d3a611e8dcd63"
+    },
+    {
+      "file": "essential-self-adjointness.json",
+      "sha256": "3374c46ad7878a46010a5115a741c09fb4d4570ac9275f89a8c02b2d804741c4"
+    },
+    {
+      "file": "fermion-generation.json",
+      "sha256": "eb2cd78ee9d813c604d41db57dce6756b8281b0a40f465e940c331f55a215e5c"
+    },
+    {
+      "file": "fine-structure-constant.json",
+      "sha256": "6e43ac75d3445dd125ef22b69fd08db82de6350f44735deb728f2ec458f80bcc"
+    },
+    {
+      "file": "fock-space.json",
+      "sha256": "5ec7495f92e045ce1506643e86325d657c3a2fdb10efec7e74d21b618843635f"
+    },
+    {
+      "file": "formal-proof-axiom.json",
+      "sha256": "f227ef60ea8742eb189881267cb02a212662d3111fc7936210e46d8bb7a22ee4"
+    },
+    {
+      "file": "free-field.json",
+      "sha256": "3b21a4b6e0ba4ee4d122a91e2058b17a4380098f3072c62049bec03db8cf265f"
+    },
+    {
+      "file": "fuel-bounded-execution.json",
+      "sha256": "577606a1fee23e8431257eac2f7f486c396ce2c41e907427f8d044f3c6e3d12a"
+    },
+    {
+      "file": "functional-calculus.json",
+      "sha256": "771a168e77ae7b428586474d4c7bf5baadb56c7122bf250f04eaf233848786db"
+    },
+    {
+      "file": "gaia-hypothesis.json",
+      "sha256": "ff642747cc550e4b049805af0a4dbcddadc282b2b0fa73b60febf0b71c0381f1"
+    },
+    {
+      "file": "gaussian-measure.json",
+      "sha256": "0e3ac391a6ca8fe497d2495adbe9df518e6b3b26cf6e6634d333debf019072a8"
+    },
+    {
+      "file": "georgi-glashow-su5.json",
+      "sha256": "8f9b78cfb3a4e916565752eaa3fa0d5f937398335b35aa069407e0d8f0b3672b"
+    },
+    {
+      "file": "ghz.json",
+      "sha256": "c8d07a522fdb6adc9073ab2564c5d65607376b16340d381dfa1e3b1cb644618e"
+    },
+    {
+      "file": "glueball.json",
+      "sha256": "4d2e8098eb5aaed81a04458d6b8b3599187d1b22cf47dc9ec9a0064baa1af6e0"
+    },
+    {
+      "file": "godel-encoding-vexpr.json",
+      "sha256": "67d05c9369dba2e5d8cb622b09a5558ee993c5af4f3e90977de1eb4e9f7b6690"
+    },
+    {
+      "file": "graph-basics.json",
+      "sha256": "ea91d57094d496b4ff11007ccdc44e3c83ebda0e5d0cb56021b3c280d30fa0cb"
+    },
+    {
+      "file": "grover-search.json",
+      "sha256": "89b2fa36c8470c63e27174d64c5928131fc977011005ab2f4e987e425f3099a3"
+    },
+    {
+      "file": "gw150914.json",
+      "sha256": "c90cef69749a7043d176cafaa456de8d2813ab0be5053fb416ea58d5d9989b69"
+    },
+    {
+      "file": "halting-problem.json",
+      "sha256": "5c271d634906cf4f08764603b8ab8ea8362e63c3264533366882e4f4e0068768"
+    },
+    {
+      "file": "harmonic-oscillator.json",
+      "sha256": "40106cf138cc1c1ee9dbbed5c7c3e46c1dfeac823d3860b1fca51255b011e1a4"
+    },
+    {
+      "file": "hawking-area-theorem.json",
+      "sha256": "b72ab84082c893e47f700685c257f0a2e76728f7dfdb0d8bdee87abf4bac2060"
+    },
+    {
+      "file": "higgs-symmetry-breaking.json",
+      "sha256": "1c40f66a465376e05b37d0f996cffcf620b3e9e7a0e391e8dcafca7c4225d870"
+    },
+    {
+      "file": "impossibility-triangle.json",
+      "sha256": "1797d50b5c5407423b4f8f1f58bd2126accca4c26d30873c089b9511507235cb"
+    },
+    {
+      "file": "information-medium.json",
+      "sha256": "1dfcfb08681f4a52946f5535996134eb834e262ad383bcbb13ec029cf7406353"
+    },
+    {
+      "file": "jacobson-equation-of-state.json",
+      "sha256": "c7fb54f3bd4d30c7fcfb3d64b8ff5504632629e1fa38009f917878eeec68a48d"
+    },
+    {
+      "file": "josephson-effect.json",
+      "sha256": "660f3a19627e7c51a95138043d4cc962a680a4a0399f3f848c5953d109cbeb48"
+    },
+    {
+      "file": "kl-divergence.json",
+      "sha256": "c61754653ea9103f22b147ccc423f821a1b30afd2e7c7964aa44c2f5ff4364b5"
+    },
+    {
+      "file": "kolmogorov-invariance.json",
+      "sha256": "29dbd7a51ee5b49e7cdf1674ffe8bef811293a71d77b65163e75a61595ec9818"
+    },
+    {
+      "file": "ladder-operators.json",
+      "sha256": "e8f894a1b6e30c8557d627bc2219f8989ec3766d952606ec715df0f33e36160f"
+    },
+    {
+      "file": "mass-gap-impossibility.json",
+      "sha256": "07022248a697c358c6cef0458113671e8ef12ad6a10a9ca88400d405515a3389"
+    },
+    {
+      "file": "matrioshka-brain.json",
+      "sha256": "bc04966ce9f2deab274567a01db09cb37cec4f21adf14b71ec2f640a400b9615"
+    },
+    {
+      "file": "max-entropy-uniform.json",
+      "sha256": "267724a0484d9e314086d268d7eba688af83b0ee593d5f372b325479d03b1384"
+    },
+    {
+      "file": "mutual-information.json",
+      "sha256": "9fbfcc80c2dfb18e543d479e44f534a3f7975e0cd239e93810e373567684ce2e"
+    },
+    {
+      "file": "native-decide.json",
+      "sha256": "d62efca2a88225ee5e594680118e9cb2fc26cb1a457c073e590334ff4cd2a2aa"
+    },
+    {
+      "file": "neutrino-oscillation.json",
+      "sha256": "eedf3748fc37d6b3a49c9a8606d33729e2244f03c9671c15488bd8aa2063b861"
+    },
+    {
+      "file": "no-cloning.json",
+      "sha256": "16822d68e1a3d885254467110b57ad77a7e95b5827413cc4f635d94e25f653a1"
+    },
+    {
+      "file": "nonlocal-realism.json",
+      "sha256": "c5d6fc5814d546ea90c758a655ab17beb3afc2029b4e7ff17d9a192720679408"
+    },
+    {
+      "file": "np-completeness.json",
+      "sha256": "edb27153a77a3a93f498fbc21bc582418fabcbb2069b9b7f6825828832638011"
+    },
+    {
+      "file": "number-operator.json",
+      "sha256": "ccb6123bda75468bfd0cc4908b562b8cc287824ce46362c8d570426841555f1f"
+    },
+    {
+      "file": "observable-selfadjoint.json",
+      "sha256": "4dd46bc19bf5e813770d6722988a9e62c17ccde03367f184449731c06060a4a0"
+    },
+    {
+      "file": "one-parameter-unitary-group.json",
+      "sha256": "df97dcc1bb6928b82acf993d21d71a07a8cd703d0fd5bc403095d23793a6ab63"
+    },
+    {
+      "file": "os-reconstruction.json",
+      "sha256": "2d48cbdf4244f6ea91e6bb32ee59f15a652a7fd066d07addf59d87d5801d9c37"
+    },
+    {
+      "file": "p-vs-np.json",
+      "sha256": "86f13930e9da15afae9a545b3cfac89ba49d3b1be4ab9128158f0f37eb98fc7a"
+    },
+    {
+      "file": "past-hypothesis.json",
+      "sha256": "11fe60c180019ce86b270319e9ef81acb7eba086c30e29811e2ff76c6fe4fa5f"
+    },
+    {
+      "file": "pati-salam.json",
+      "sha256": "f4ebcdb760bdc0ce41e81058b5b15f087fe947383fefb0fadeb1e20320e3274c"
+    },
+    {
+      "file": "pauli-matrices.json",
+      "sha256": "546384245b538d735cbf48cf685706676accf4353ff93be8cfeee2211185b6dc"
+    },
+    {
+      "file": "phase-transition.json",
+      "sha256": "ae62e71ba9f937ba19f0139c53fe4b065980cb6c82ed6abddd0a3c1f795ffe14"
+    },
+    {
+      "file": "point-spectrum.json",
+      "sha256": "db3d8fd17bd34fab3dc0eab998baae1b019e6d8a5b79f3c13620accca4a1f5df"
+    },
+    {
+      "file": "polynomial-reduction.json",
+      "sha256": "5fa4ef82f4dd4a63488dea4ba4ef3e06fce4acc10a6f639333bc4f2a2bce6c53"
+    },
+    {
+      "file": "prediction-equivalence.json",
+      "sha256": "76d07a85b632515aed6c7c5bb48e26dce46604bd47f296287b56aee64031a8b8"
+    },
+    {
+      "file": "prefix-free-code.json",
+      "sha256": "1a35eb2444a76fddc7e0c08277658f4565307c76a8bd72b3fd9d0ea7778aa991"
+    },
+    {
+      "file": "projection-valued-measure-form.json",
+      "sha256": "3945618fddae772532e0bb92742c2755c67059a411c38fbc048c1f0a13b52d4a"
+    },
+    {
+      "file": "proton-decay.json",
+      "sha256": "52730ca09adb54e56f5e0b7517b7049e74d813b0465e350644c6bbd1aa709552"
+    },
+    {
+      "file": "qcd-binding.json",
+      "sha256": "018120a0c1dc1fa5145a1592b4902d905268b7dd766007a00324c04292bfb139"
+    },
+    {
+      "file": "qma.json",
+      "sha256": "8e1eef8aac767f088e6510cd01ce2b85007f2cfc4fcb687fb32de9354268e455"
+    },
+    {
+      "file": "quantifiers.json",
+      "sha256": "a88423d799b8bad28a51b1709ad27acc7c3e030823bca42fe5f4a582ccee7071"
+    },
+    {
+      "file": "quantum-boltzmann-entropy.json",
+      "sha256": "81ba556dd4a98872a7495a8865b35eff1acd529a3cdb789b84041c31f12c991d"
+    },
+    {
+      "file": "quantum-discord.json",
+      "sha256": "33c8cf2289420bb5bb96bef0cce73ebe47654bfdfce7eb476aab0a166eddf0ad"
+    },
+    {
+      "file": "quantum-hall-effect.json",
+      "sha256": "126ea0f2336134690344a547f4d3e099828520eea14908acf86c255a4980b62a"
+    },
+    {
+      "file": "quantum-recurrence.json",
+      "sha256": "7b1d362f16e7693f4e747f33904a4a983e677f53ae18085b7e8e391437948ce9"
+    },
+    {
+      "file": "quantum-teleportation.json",
+      "sha256": "b3aefb4a33597a2f7fd0f8dfd402a8b0faa50654218d1d6a5e80899af18283f2"
+    },
+    {
+      "file": "qubit.json",
+      "sha256": "f5fecdc49e23ed8088b2970ebf9128bc5b7b4d8a257093a6eda26528ed7fb59a"
+    },
+    {
+      "file": "register-machine-model.json",
+      "sha256": "e4dfba47e4cdd5b0842a2fd6e72ab209014283cff1b1c3fa404702e40ccddc1a"
+    },
+    {
+      "file": "reservoir-computing.json",
+      "sha256": "af91247768ebe95257b56f528dcb991086de03f24696e3735a2dc86b6cf70f0c"
+    },
+    {
+      "file": "reversible-computation.json",
+      "sha256": "60a26aea7c659237cc7d074c68caebdec8ab3b5ff6af212da0fb7c35ed0e6127"
+    },
+    {
+      "file": "sat.json",
+      "sha256": "5fabfd3e1762d7a8c3e7f1caf77259ca0f720dd86372d1c381ab745eee4d84dd"
+    },
+    {
+      "file": "schmidt-decomposition.json",
+      "sha256": "b0b38b9081dd1a8955781415e8a499c22c4fcb0e7f2719b7c87b303c4c34fdef"
+    },
+    {
+      "file": "schrodinger-equation.json",
+      "sha256": "45ed61913b277d4ab42c91a3fbdf4caafc8f1bb90593d0a93253a525b7463bd2"
+    },
+    {
+      "file": "schwinger-functions.json",
+      "sha256": "0c0084e31eb16d4aed8e598e86d77642d452da04ff483a2de48e795d4d21e473"
+    },
+    {
+      "file": "second-quantization.json",
+      "sha256": "c07f77678cbbaaeb20205692bf424a7c0aceab330a53c0fa8f260ac631dbcb0d"
+    },
+    {
+      "file": "self-organized-criticality.json",
+      "sha256": "e50cf73f9133212760a73adcf52010c6772a117eb3ed16b00520dd53ece2f962"
+    },
+    {
+      "file": "self-reference-diagonalization.json",
+      "sha256": "d6aec03f2ec87648180ef940cad9e9fd7ab0ab86c1a6f2f7bfdd764f6b46394b"
+    },
+    {
+      "file": "self-verification-chain.json",
+      "sha256": "9f676cdab0b0d81f24f8325a984f2af5a46abe3e1fb623f79c400ce2c4878a4d"
+    },
+    {
+      "file": "shannon-code.json",
+      "sha256": "2d26eaa52ed377d4ede772e948e805fac3f422d1be98e605bf2bf586910e7a72"
+    },
+    {
+      "file": "shannon-entropy.json",
+      "sha256": "f640aa8f0499ec5653b8559e1448a2378567c0020ac0a1e7085fd78f2fbba5bb"
+    },
+    {
+      "file": "soundness-completeness.json",
+      "sha256": "483845d35f81e3f2b27e0392b46a090e59fe9d95eb59a6a772c11de1ccdf8b6e"
+    },
+    {
+      "file": "source-coding-theorem.json",
+      "sha256": "9e7e1aeefa669b58d2fb7b2d38aede5b260dea9b81823363e6ed28f1dca4df9b"
+    },
+    {
+      "file": "spectral-gap.json",
+      "sha256": "383a26f44d31b6461568b8a1fe428978d262dba393d8a50d10bb31bc25cbc4f9"
+    },
+    {
+      "file": "spectrum-broadcast-structure.json",
+      "sha256": "622cf08c78875bb0e49132f228709b9283ea212abbca2c4ddcd35457d07edc5a"
+    },
+    {
+      "file": "spin10-gut.json",
+      "sha256": "005cb83df3e4b21a34889d9fccb246791c552ae1c7a1c26f92b4df9eed4f0cc6"
+    },
+    {
+      "file": "state-vector-realism.json",
+      "sha256": "c1c65ee4ce9382d9e794088a501bda10034915639c07c81aa498fe4c9f2db684"
+    },
+    {
+      "file": "strong-subadditivity.json",
+      "sha256": "163fb11dacf5c66d41b322fdd5c7e0fcff7341e8fdc921cf6a4c7e8e3db49729"
+    },
+    {
+      "file": "superconductivity.json",
+      "sha256": "97c6fcdc11bc87fb633bf3e74be63499396afa943343b5e6ee2d316d616ddaab"
+    },
+    {
+      "file": "superdense-coding.json",
+      "sha256": "6ad3d74fe2af43ff7e59627e96d7feaac2b6b426ea44377856c835f715f5387d"
+    },
+    {
+      "file": "surprisal.json",
+      "sha256": "c30052a35858500418273a4d7c898bf6285aeee31fcab32e27806c23246503c9"
+    },
+    {
+      "file": "symmetric-exterior-power.json",
+      "sha256": "fddbac4ad002ef682e90dfe82f24878d7153fd848b7076fa5eb019a737945a67"
+    },
+    {
+      "file": "tight-binding.json",
+      "sha256": "e89bbdec13e0296f805493388faa6c74d4218dd34497832265ff360ddd1cbee2"
+    },
+    {
+      "file": "tsirelson-bound.json",
+      "sha256": "7fe3142fe96ed67c90133f2189d52e439a14ee0c7de75bc1b0021b4a8ea084de"
+    },
+    {
+      "file": "turing-machine.json",
+      "sha256": "a06bf93fbb013a698d34d57681763f18eb35338694dd2e3085c289694e7a0a89"
+    },
+    {
+      "file": "type-theory.json",
+      "sha256": "a5c8ecb8891d20d41872394171d0bbfaa179e1b2edfda9cddfcd566177d224e5"
+    },
+    {
+      "file": "ultimate-laptop.json",
+      "sha256": "0fb94ed352f1c9b86df832d17924f360b11e691b19291aa4c740aff93589ef2d"
+    },
+    {
+      "file": "uncertainty-principle.json",
+      "sha256": "3190fd6102d84e7f0c64b521f92687bf41cf593ae4bae414bed45b2d94a7b064"
+    },
+    {
+      "file": "universal-approximation.json",
+      "sha256": "b4812286625b8bbe7b6d42f29bd1ba3759101e7ee675297a791d8de4d6b49081"
+    },
+    {
+      "file": "universal-interpreter.json",
+      "sha256": "bf0282f41ff52dff559c4987e928862e5f96083b5c80e6db2b06ccd74584d97c"
+    },
+    {
+      "file": "vacuum-state.json",
+      "sha256": "4d7e11370ea9b212621ceacab6327d1130e6c5a315caec94b11275eb90b8f1c1"
+    },
+    {
+      "file": "wdw-minisuperspace.json",
+      "sha256": "2bd123232a50c570d296ff79e84095f86777244e2912251a8756967bc3522def"
+    },
+    {
+      "file": "weinberg-angle.json",
+      "sha256": "b6aebb539c518fd325dc78442a516a2c58fb64f807457cd78c3bca8f035f7311"
+    },
+    {
+      "file": "wick-rotation.json",
+      "sha256": "93f02cea7848ebe7307cbd63d464036bc41ccae658e5be2984f6cf242a8305b8"
+    },
+    {
+      "file": "wightman-functions.json",
+      "sha256": "d8e41185cfc2d096bd989db1a4c004af46605b71c73b37b4f4604618d2359906"
+    },
+    {
+      "file": "wightman.json",
+      "sha256": "fab7d62b171ab7e9dde0a304b088f3d9942730895d19493fbbaa8a305f11a9b7"
+    },
+    {
+      "file": "yang-mills-2d.json",
+      "sha256": "ecb58fa102d9deb04fbca94f8f15bae0f7965ab1f9031913472b76fea9ac658a"
+    }
+  ],
+  "source_findings_sha256": "5f4a20dde41b6f88d8684fb405b62c9f33912b132646cab931ffde8e43f04973"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "computable-real",
+  "entry": {
+    "id": "computable-real",
+    "title": "Computable real (Cauchy sequence + modulus)",
+    "category": {
+      "id": "sec-infocs",
+      "title": "Information & computation"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A computable real has an effective rational approximation procedure with a computable error bound or modulus, allowing any requested precision.</p>\n<p class=\"entry-scope\">A record containing an arbitrary function ℕ→ℚ and a convergence proof does not alone establish that function’s computability. The implementation must distinguish executable constructions from classical existence or arbitrary supplied approximation data.</p>\n\n<p>Source: <code>PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean"
+    },
+    "match_terms": [
+      "computable real",
+      "computable reals",
+      "computable real number"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/ComputableAnalysis/ComputableReal.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "b55fe647945f6b33fe6103f3e9dff3f3dd432ed0e3339a3e9d082bee2f8cffac",
+        "lines_or_sections": "163–197; 412–434",
+        "supports": "Approximation function, rational convergence modulus, examples and real-limit error theorem."
+      }
+    ],
+    "findings": [
+      "Retained effectiveness warning: the structure carries arbitrary ℕ→ℚ data, not a Computable predicate. Executable concrete instances and arbitrary inhabitants differ."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

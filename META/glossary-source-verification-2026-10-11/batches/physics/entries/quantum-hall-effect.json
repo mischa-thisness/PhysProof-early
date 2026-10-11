@@ -1,0 +1,55 @@
+{
+  "id": "quantum-hall-effect",
+  "entry": {
+    "id": "quantum-hall-effect",
+    "title": "Quantum Hall effect",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The quantum Hall effect exhibits plateaus of transverse conductance in two-dimensional electronic systems. Integer and fractional plateaus involve different physics, with conductance expressed in units of e²/h.</p>\n<p class=\"entry-scope\">The plateau index, sample conditions and uncertainty are part of a benchmark. A recorded rational value does not alone prove topological quantization or the many-body mechanism of fractional states.</p>\n\n<p>Source: <code>PhysProof/Validation/CondensedMatter/CasimirQHETest.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://www.nist.gov/programs-projects/integer-and-fractional-quantum-hall-effect"
+    },
+    "match_terms": [
+      "quantum Hall effect",
+      "quantum Hall",
+      "Hall conductance",
+      "QHE"
+    ],
+    "source_references": [
+      "https://www.nist.gov/programs-projects/integer-and-fractional-quantum-hall-effect",
+      "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://www.nist.gov/programs-projects/integer-and-fractional-quantum-hall-effect",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Summary; Integer Quantum Hall Effect; Fractional Quantum Hall Effect",
+        "supports": "Two-dimensional carrier systems, magnetic fields and interaction-sensitive fractional states."
+      },
+      {
+        "path_or_url": "PhysProof/Validation/CondensedMatter/CasimirQHETest.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "a166d8fa808a86b3130730daf0ed6469ce64bc20b6e3511923aa75ca2dda919e",
+        "lines_or_sections": "198–245; 256–259",
+        "supports": "Ratio benchmark and definition-unfolding quantization statement, not a microscopic/topological proof."
+      }
+    ],
+    "findings": [
+      "Retained plateau and uncertainty qualification. Local qhe_resistance uncertainty is zero by rounding/comment despite empirical precision; no exact experimental certainty inferred."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

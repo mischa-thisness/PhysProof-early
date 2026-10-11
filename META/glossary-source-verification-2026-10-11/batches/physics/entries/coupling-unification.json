@@ -1,0 +1,46 @@
+{
+  "id": "coupling-unification",
+  "entry": {
+    "id": "coupling-unification",
+    "title": "Coupling running / gauge coupling unification",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Coupling unification asks whether appropriately normalized gauge couplings meet at a common high-energy scale after running under a specified particle content and renormalization scheme.</p>\n<p class=\"entry-scope\">A model’s unification condition is not evidence that nature satisfies it. Threshold corrections, extra matter and loop order affect the extrapolation; no universal meeting scale follows from the definition.</p>\n\n<p>Source: <code>PhysProof/Physics/GUT/CouplingUnification.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/GUT/CouplingUnification.lean"
+    },
+    "match_terms": [
+      "coupling running",
+      "coupling unification",
+      "gauge coupling unification"
+    ],
+    "source_references": [
+      "PhysProof/Physics/GUT/CouplingUnification.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/GUT/CouplingUnification.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "b4826149f9e103425f5453f38b2b8cc1f7f62ba3b0471ca08509d50ef86822b6",
+        "lines_or_sections": "165–202; 256–297; 434–496",
+        "supports": "One-loop convention, recorded inputs and non-exact unification results."
+      }
+    ],
+    "findings": [
+      "Retained particle-content, scheme, threshold and loop-order qualifications. Both SM and MSSM exact crossing fail for the chosen rounded inputs; near-crossing is separate."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}
