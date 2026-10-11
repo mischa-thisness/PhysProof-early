@@ -5,7 +5,7 @@
 > requires explicit human direction. Living document — Claude proposes
 > edits via the proposal queue; Mischa approves.
 >
-> Established: session 310 (2026-04-24). Current contract version: 1.5 (see Revision log).
+> Established: session 310 (2026-04-24). Current contract version: 1.6 (see Revision log).
 
 ## Parties
 
@@ -188,9 +188,6 @@ This file is level-3 gated. Claude proposes changes via the proposal queue; Misc
 
 When in doubt, err toward asking. The cost of a proposal is one line in a JSON file. The cost of a wrong autonomous action can be much larger.
 
-An explicit user request already approving the change satisfies this gate.
-Record that authorization and scope; do not ask the user to approve it again.
-
 ## Revision log
 
 - **v1.0** (2026-04-24, session 310) — initial contract. Five levels, ten invariants, proposal queue, directives file, meta-review loop.
@@ -206,3 +203,15 @@ Record that authorization and scope; do not ask the user to approve it again.
   handoffs and preserved history. Registry enforcement is same-host only;
   lifecycle leases, universal landing/publish gates and shared heavy-job
   scheduling remain pending. Evidence: `META/coordination-consensus-2026-10-11/report.md`.
+- **v1.6** (2026-10-11, landing of the v1.5 coordination revision; no session
+  assigned) — removed the general sentence v1.5 had added under "Contract
+  modifications" ("An explicit user request already approving the change
+  satisfies this gate. Record that authorization and scope; do not ask the
+  user to approve it again."). It loosened the gate for every future change
+  to this file, not only the coordination revision. Changes here again go
+  through the proposal queue, and an approval Mischa gives in conversation is
+  recorded there as an approved proposal. Mischa confirmed the rest of v1.5
+  and chose this removal in the Claude project thread on 2026-10-11 at
+  19:42 UTC; recorded as an approved level-3 proposal in `.proposals.json`.
+  Verification of v1.5 and its tooling:
+  `META/claude-project/codex-coordination-verification-2026-10-11.md`.

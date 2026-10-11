@@ -1858,6 +1858,18 @@
       "status": "approved",
       "resolved_at": "2026-10-11T15:03:12Z",
       "resolution_note": "Mischa approved in the Claude project thread 2026-10-11; applied by Claude"
+    },
+    {
+      "id": "prop-2026-10-11-001",
+      "created_at": "2026-10-11T20:10:33Z",
+      "expires_at": "2026-11-10T20:10:33Z",
+      "session": null,
+      "level": 3,
+      "title": "AUTONOMY.md v1.5 and v1.6: land the coordination contract revision and remove its general request-satisfies-gate sentence",
+      "rationale": "Codex's coordination branch (065b91f1d) revised AUTONOMY.md to v1.5: Parties now include Codex and cooperating seats, Level 0/1 lifecycle, store and deploy rights go to one named integrator, and invariant 9 applies worktree claims to all writing tasks. It also added, under Contract modifications, a general sentence that an explicit user request already approving a change satisfies this level-3 gate. That sentence was not listed in the v1.5 revision log and loosens the gate for every future change to the file, not only this revision (verification report META/claude-project/codex-coordination-verification-2026-10-11.md, problem 3). Proposed: land v1.5 as written except that sentence, and record the removal as v1.6.",
+      "status": "approved",
+      "resolved_at": "2026-10-11T20:10:34Z",
+      "resolution_note": "Mischa approved in the Claude project thread 2026-10-11 19:42 UTC ('do recommended': land 065b91f1d as it stands; drop the general clause); applied by Claude as integrator"
     }
   ]
 }
