@@ -1,0 +1,52 @@
+{
+  "id": "wick-rotation",
+  "entry": {
+    "id": "wick-rotation",
+    "title": "Wick rotation",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Wick rotation analytically continues suitable time-dependent expressions between real time and imaginary time, conventionally t=−iτ. It often converts oscillatory factors into decaying Euclidean ones.</p>\n<p class=\"entry-scope\">Convergence and analytic continuation require hypotheses. Osterwalder–Schrader reconstruction needs its full axioms; formal replacement of time alone does not establish a rigorous quantum field theory.</p>\n\n<p>Source: <code>docs/PROJECT-CONTEXT.md</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean"
+    },
+    "match_terms": [
+      "Wick rotation"
+    ],
+    "source_references": [
+      "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
+      "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/Axioms/OsterwalderSchrader.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "0c892e913ed948e14838f33ad67c756b93647f6829da3c06594bb4cf30d0ea10",
+        "lines_or_sections": "211–229",
+        "supports": "Euclidean interpretation and encoding caveat."
+      },
+      {
+        "path_or_url": "https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Section 3, positive energy and analytic continuation",
+        "supports": "Conditional relation of Minkowski expectations to Euclidean ones."
+      }
+    ],
+    "findings": [
+      "Retained analytic hypotheses; changing a symbol t to −iτ is not a construction theorem."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

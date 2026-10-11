@@ -1,0 +1,45 @@
+{
+  "id": "chsh",
+  "entry": {
+    "id": "chsh",
+    "title": "CHSH inequality",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">CHSH is a four-correlation expression for two parties choosing two binary measurements each. Local hidden-variable models with independent settings obey |S|≤2; quantum theory permits up to 2√2.</p>\n<p class=\"entry-scope\">An experimental violation tests the joint locality and measurement-independence assumptions with its uncertainty and loophole analysis. It does not exclude nonlocal hidden-variable models.</p>\n\n<p>Source: <code>PhysProof/Physics/Quantum/BellTheorem.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/Quantum/BellTheorem.lean"
+    },
+    "match_terms": [
+      "CHSH",
+      "CHSH inequality"
+    ],
+    "source_references": [
+      "PhysProof/Physics/Quantum/BellTheorem.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/Quantum/BellTheorem.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "3a01220ce112bfe7c12d3dc018f59f009511308add8a9daec5a40bc2d151ccb9",
+        "lines_or_sections": "134–195; 277–285; 344–402",
+        "supports": "Local hidden-variable model, CHSH bound and singlet violation."
+      }
+    ],
+    "findings": [
+      "Retained measurement independence/locality caveats. The theorem concerns a specified correlation model, not a new experiment or a ban on nonlocal theories."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

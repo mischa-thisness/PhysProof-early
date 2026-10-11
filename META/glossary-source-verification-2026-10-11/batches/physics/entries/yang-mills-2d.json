@@ -1,0 +1,45 @@
+{
+  "id": "yang-mills-2d",
+  "entry": {
+    "id": "yang-mills-2d",
+    "title": "2D Yang-Mills exact solution",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Two-dimensional Yang–Mills is a lower-dimensional gauge theory whose heat-kernel descriptions use representation Casimirs. PhysProof’s benchmark uses integer labels j, Casimir j(j+1), dimension 2j+1 and transfer weights exp(−g²j(j+1)/2). Its lowest positive energy is g² for g≠0. This integer-spin model omits the half-integer labels of the full SU(2) representation spectrum. Its normalization-dependent calculation is not a construction of four-dimensional Yang–Mills theory or its mass gap.</p>\n<p><a href=\"https://git.sr.ht/~thisness-us/PhysProof-alpha/tree/1b243a5077a9464ed7bb6b209b4407e67916832b/item/PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean\" rel=\"noopener\" target=\"_blank\">Source: PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean"
+    },
+    "match_terms": [
+      "2D Yang–Mills",
+      "two-dimensional Yang–Mills"
+    ],
+    "source_references": [
+      "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Physics/QFT/TwoDimensional/YangMills2D.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "fc20c66fff0eb3fa995eae63a9ded478672cde4c7c8c34c69170c448add92ee4",
+        "lines_or_sections": "166–179; 211–242; 308–365; 400–405",
+        "supports": "Integer-index Casimir, transfer weights, gap normalization and partition sum."
+      }
+    ],
+    "findings": [
+      "Made integer-spin restriction explicit: j is a natural number, so this does not include all half-integer SU(2) representations. The local gap g² must not be universalized."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

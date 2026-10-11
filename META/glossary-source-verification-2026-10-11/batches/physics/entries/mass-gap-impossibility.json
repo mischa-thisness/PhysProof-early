@@ -1,0 +1,45 @@
+{
+  "id": "mass-gap-impossibility",
+  "entry": {
+    "id": "mass-gap-impossibility",
+    "title": "Mass gap as impossibility",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A mass-gap-as-impossibility formulation describes a task seeking a nonvacuum excitation inside an excluded energy interval. It translates a specified spectral premise into the project’s task language.</p>\n<p class=\"entry-scope\">The premise must already establish the gap and the link between tasks and accessible states. Packaging that implication does not construct the four-dimensional Yang–Mills gap itself.</p>\n\n<p>Source: <code>PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean"
+    },
+    "match_terms": [
+      "mass gap as impossibility",
+      "mass-gap impossibility"
+    ],
+    "source_references": [
+      "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Foundations/ConstructorTheory/MassGapAsImpossibility.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "4ec61776518039c0295348dbcadaeebfa10be074349457406bba21b26f93cce3",
+        "lines_or_sections": "447–477",
+        "supports": "HasMassGap, spectral measure and vacuum-support hypotheses."
+      }
+    ],
+    "findings": [
+      "Retained explicit premise-supported translation; no new gap construction."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

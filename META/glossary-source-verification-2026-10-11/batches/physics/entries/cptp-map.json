@@ -1,0 +1,47 @@
+{
+  "id": "cptp-map",
+  "entry": {
+    "id": "cptp-map",
+    "title": "CPTP map (quantum channel)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">A quantum channel is a completely positive trace-preserving linear map on the relevant operator space. Complete positivity requires positivity after adjoining any auxiliary system.</p>\n<p class=\"entry-scope\">This describes deterministic state transformations in the channel framework. A selected measurement outcome is represented by a trace-nonincreasing operation, with a separate probability; it need not itself be trace-preserving.</p>\n\n<p>Source: <code>PhysProof/Foundations/QuantumDarwinism/QuantumInfoBridge.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://www.preskill.caltech.edu/ph219/chap3_15.pdf"
+    },
+    "match_terms": [
+      "CPTP",
+      "CPTP map",
+      "quantum channel",
+      "quantum channels"
+    ],
+    "source_references": [
+      "https://www.preskill.caltech.edu/ph219/chap3_15.pdf"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://www.preskill.caltech.edu/ph219/chap3_15.pdf",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Sections 3.2.4–3.2.6, pages 14–19",
+        "supports": "Channels, selective operations and positivity after arbitrary auxiliary extension."
+      }
+    ],
+    "findings": [
+      "Retained exact distinction between deterministic channels and selected outcomes. Replaced incidental bridge-module reference with direct channel source."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

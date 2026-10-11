@@ -1,0 +1,44 @@
+{
+  "id": "berry-keating",
+  "entry": {
+    "id": "berry-keating",
+    "title": "Berry-Keating / Riemann spectral bridge",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">Berry–Keating is a proposed spectral approach to the Riemann zeros, motivated by quantizing a classical xp Hamiltonian. A successful spectral identification must imply the full zero location on the critical line.</p>\n<p class=\"entry-scope\">Merely putting the already-real imaginary parts of zeros on a diagonal operator proves no Riemann hypothesis. PhysProof’s weak operator witness, conditional packaging and explicit Riemann-hypothesis assumption must be distinguished from the intended construction.</p>\n\n<p>Source: <code>PhysProof/Targets/RiemannHypothesis.lean</code></p>\n",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "PhysProof/Targets/RiemannHypothesis.lean"
+    },
+    "match_terms": [
+      "Berry–Keating"
+    ],
+    "source_references": [
+      "PhysProof/Targets/RiemannHypothesis.lean"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "PhysProof/Targets/RiemannHypothesis.lean",
+        "revision_or_access_date": "git commit 1b243a5077a9464ed7bb6b209b4407e67916832b",
+        "sha256_if_local": "70b8004d512041e2aae61b7bd2fa352cd26bf078206dcd89afcee0e6a5be9a27",
+        "lines_or_sections": "268–295; 736; 888–947",
+        "supports": "Weak spectral witness, stronger critical-line condition and explicit RH axiom."
+      }
+    ],
+    "findings": [
+      "Retained distinction between real imaginary-parts on a diagonal and a construction implying critical-line location. Explicit riemann_hypothesis_axiom remains an assumption."
+    ],
+    "disposition": "source-reviewed-retained",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "bekenstein-hawking-entropy",
+  "entry": {
+    "id": "bekenstein-hawking-entropy",
+    "title": "Bekenstein-Hawking entropy ($S = A/4$)",
+    "category": {
+      "id": "sec-physics",
+      "title": "Physics"
+    },
+    "aliases": [],
+    "html": "<p class=\"entry-definition\">The semiclassical black-hole entropy law in Einstein gravity is S=kB c³A/(4Gℏ), with horizon area A. In units kB=c=G=ℏ=1 it is S=A/4. Entropy in bits is A/(4ℓP² ln 2). The generalized second law also counts exterior entropy; the area formula does not prohibit semiclassical evaporation. More general gravitational actions can modify the entropy formula.</p>\n<p><a href=\"https://arxiv.org/html/gr-qc/9912119v1\" rel=\"noopener\" target=\"_blank\">Source: https://arxiv.org/html/gr-qc/9912119v1</a></p>",
+    "review": {
+      "date": "2026-10-11",
+      "source_revision": "1b243a5077a9464ed7bb6b209b4407e67916832b",
+      "source": "https://arxiv.org/html/gr-qc/9912119v1"
+    },
+    "match_terms": [
+      "Bekenstein–Hawking entropy",
+      "black-hole entropy"
+    ],
+    "source_references": [
+      "https://arxiv.org/html/gr-qc/9912119v1"
+    ],
+    "editorial_review": {
+      "date": "2026-10-10",
+      "scope": "Definition and surrounding prose screened for internal consistency, stale status, misleading analogies and overclaim. Independent source verification is recorded separately; no fresh kernel replay or experiment replication is implied."
+    }
+  },
+  "evidence": {
+    "sources": [
+      {
+        "path_or_url": "https://arxiv.org/html/gr-qc/9912119v1",
+        "revision_or_access_date": "accessed 2026-10-11",
+        "sha256_if_local": null,
+        "lines_or_sections": "Sections 2–4, equations 9 and 13–14; unit convention",
+        "supports": "Area/4 entropy, Planck units and generalized entropy."
+      }
+    ],
+    "findings": [
+      "Replaced tangential local Ryu–Takayanagi citation with direct black-hole thermodynamics source; retained correct ln2 conversion."
+    ],
+    "disposition": "corrected-and-source-reviewed",
+    "verification_limit": "Source inspection, not a fresh kernel replay, axiom census, experimental replication or proof of empirical premises."
+  }
+}
