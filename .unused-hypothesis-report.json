@@ -1,5 +1,5 @@
 {
-  "generated": "2026-10-11T00:04:19.996342+00:00",
+  "generated": "2026-10-11T00:47:16.384393+00:00",
   "findings": [
     {
       "name": "thermodynamic_limit_exists",
@@ -2968,6 +2968,18 @@
       "proof_preview": "by   obtain \u27e8hlo, hhi\u27e9 := h   intro t ht   by_cases hcase : t < \u03b5   \u00b7 exact hlo t ht.1 hcase   \u00b7 exact hhi t (by linarith [not_lt.mp hcase]) ht.2"
     },
     {
+      "name": "robust_preference",
+      "file": "PhysProof/Foundations/InformationTheory/CompassionateDecision.lean",
+      "line": 170,
+      "unused": [
+        "hgap"
+      ],
+      "total_hypotheses": 12,
+      "confidence": "low",
+      "self_annotated": false,
+      "proof_preview": "by   have e\u2080 := (expectation_sub_le_totalVariation p\u2080 q\u2080 loss L hloss).trans     (mul_le_mul_of_nonneg_left h\u2080 hL)   have e\u2081 := (expectation_sub_le_totalVariati"
+    },
+    {
       "name": "sandbagging_fixed_endpoints",
       "file": "PhysProof/Foundations/InformationTheory/CompressionProgress.lean",
       "line": 401,
@@ -3473,10 +3485,10 @@
     }
   ],
   "stats": {
-    "total_findings": 281,
+    "total_findings": 282,
     "findings_with_3plus": 17,
     "high_confidence": 15,
-    "low_confidence": 266,
+    "low_confidence": 267,
     "high_confidence_3plus": 3
   }
 }
